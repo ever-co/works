@@ -1,6 +1,9 @@
 import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
 import { config } from '../config';
-import { AgentRunRepository } from '../database/repositories/agent-run.repository';
+import {
+    AgentRunRepository,
+    type PassedOverRuns,
+} from '../database/repositories/agent-run.repository';
 import type { AgentRun } from '../entities/agent-run.entity';
 import {
     AGENT_CHAT_REPLY_DISPATCHER,
@@ -27,6 +30,7 @@ import {
     QUEUED_REASON_CONCURRENCY,
     QUEUED_REASON_INSUFFICIENT_CREDITS,
     QUEUED_REASON_KILL_SWITCH,
+    QUEUED_REASON_WORK_BUDGET,
     QUEUED_REASON_WORK_PAUSED,
     type RunAdmissionMiddleware,
 } from './run-admission-chain';
@@ -101,6 +105,34 @@ const RELABELLABLE_PARK_REASONS: ReadonlySet<string> = new Set<string>([
     QUEUED_REASON_WORK_PAUSED,
 ]);
 
+/**
+ * Park reasons that hold one Work only. A run refused for one of these says
+ * nothing about the Agent's runs in its other Works. `concurrency-limit` is
+ * absent because it stands for a full Work and for a full account.
+ */
+const WORK_SCOPED_PARK_REASONS: ReadonlySet<string> = new Set<string>([
+    QUEUED_REASON_WORK_BUDGET,
+    QUEUED_REASON_WORK_PAUSED,
+    QUEUED_REASON_APP_CHANGES_PAUSED,
+]);
+
+/**
+ * Park reasons whose runs the stuck sweep ends once they are old enough,
+ * counted from the day the run was created and not from the day it got the
+ * reason. A run that waited through a pause keeps `agent-paused` instead,
+ * which the sweep leaves alone and tries again on every tick.
+ */
+const PARK_REASONS_ENDED_WITH_AGE: ReadonlySet<string> = new Set<string>([
+    QUEUED_REASON_CONCURRENCY,
+    QUEUED_REASON_INSUFFICIENT_CREDITS,
+]);
+
+/** Runs one release may look at without starting them; the sweep looks at the rest. */
+export const AGENT_RELEASE_MAX_REFUSALS = 25;
+
+/** Written on a held run whose Task was deleted during the pause. */
+export const HELD_RUN_TASK_DELETED_NOTE = 'The Task of this run was deleted while it waited.';
+
 export interface RunDispatchAdmitInput {
     userId: string;
     workId?: string | null;
@@ -128,6 +160,21 @@ export interface RunDispatchDrainResult {
     dispatched: boolean;
     runId?: string;
     reason?: 'no-candidate' | 'over-limit' | 'claim-lost' | 'no-dispatcher' | 'dispatch-failed';
+}
+
+/** What one promotion attempt did, with what only the gate itself needs to know. */
+interface PromotionOutcome extends RunDispatchDrainResult {
+    /** The park reason the run was refused with, when it was. */
+    refusedAs?: string;
+    /** True when the run now carries `refusedAs` as its own reason. */
+    relabelled?: boolean;
+}
+
+function toDrainResult(outcome: PromotionOutcome): RunDispatchDrainResult {
+    const result: RunDispatchDrainResult = { dispatched: outcome.dispatched };
+    if (outcome.runId) result.runId = outcome.runId;
+    if (outcome.reason) result.reason = outcome.reason;
+    return result;
 }
 
 /** Outcome of one {@link RunDispatchGateService.promoteParked} pass. */
@@ -404,7 +451,8 @@ export class RunDispatchGateService {
         try {
             const candidate = await this.runs.findOldestQueuedForConcurrency(workId, queuedReason);
             if (!candidate) return { dispatched: false, reason: 'no-candidate' };
-            return await this.promoteCandidate(candidate, queuedReason, `Work ${workId}`);
+            const outcome = await this.promoteCandidate(candidate, queuedReason, `Work ${workId}`);
+            return toDrainResult(outcome);
         } catch (err) {
             this.logger.warn(`Dispatch gate: drainForWork(${workId}) failed: ${err}`);
             return { dispatched: false, reason: 'dispatch-failed' };
@@ -424,11 +472,15 @@ export class RunDispatchGateService {
      * through the machinery that already works rather than a second
      * implementation of it.
      *
+     * One run that can't start does not hold the others: a run refused for
+     * its Work (spent budget, paused, full) gets that reason and the next
+     * one is tried. Only a refusal that every run of the Agent would get
+     * ends the release: the Agent is paused again, everything is stopped,
+     * credits ran out, the account is full.
+     *
      * Best-effort by contract and never throws: a resume must succeed
-     * even if the drain hiccups. Runs left behind stay parked and the
-     * next Resume (or the ordinary terminal-transition drain, once they
-     * are relabelled) picks them up. Same posture as
-     * {@link promoteParked} after a stop-flag clear.
+     * even if the drain hiccups. Runs left behind stay parked and the next
+     * sweep ({@link promoteParkedForRunningAgents}) picks them up.
      */
     async promoteParkedForAgent(
         agentId: string,
@@ -439,33 +491,127 @@ export class RunDispatchGateService {
         if (!agentId || max === 0) return result;
         if (typeof this.runs.findOldestQueuedForAgent !== 'function') return result;
         try {
-            for (;;) {
+            const passedOver: { runIds: string[]; workIds: string[] } = { runIds: [], workIds: [] };
+            while (passedOver.runIds.length < AGENT_RELEASE_MAX_REFUSALS) {
                 if (result.promoted >= max) {
                     result.budgetExhausted = true;
                     break;
                 }
-                const candidate = await this.runs.findOldestQueuedForAgent(
-                    agentId,
-                    QUEUED_REASON_AGENT_PAUSED,
-                );
+                const candidate = await this.nextHeldRun(agentId, passedOver);
                 if (!candidate) break;
-                const drained = await this.promoteCandidate(
+                if (await this.endIfTaskDeleted(candidate, QUEUED_REASON_AGENT_PAUSED)) {
+                    passedOver.runIds.push(candidate.id);
+                    continue;
+                }
+                const outcome = await this.promoteCandidate(
                     candidate,
                     QUEUED_REASON_AGENT_PAUSED,
                     `Agent ${agentId}`,
                 );
-                // A candidate that did NOT go out is still parked (or was
-                // relabelled / rolled to failed). Either way asking again
-                // would return the same row forever, so stop here and let
-                // the next Resume try.
-                if (!drained.dispatched) break;
-                result.promoted += 1;
+                if (outcome.dispatched) {
+                    result.promoted += 1;
+                    continue;
+                }
+                if (await this.holdsEveryRun(outcome, candidate)) break;
+                passedOver.runIds.push(candidate.id);
+                const keptItsReason = Boolean(outcome.refusedAs) && !outcome.relabelled;
+                if (keptItsReason && candidate.workId) passedOver.workIds.push(candidate.workId);
             }
             this.logger.log(
                 `Dispatch gate: released ${result.promoted} run(s) held for agent ${agentId}.`,
             );
         } catch (err) {
             this.logger.warn(`Dispatch gate: promoteParkedForAgent(${agentId}) failed: ${err}`);
+        }
+        return result;
+    }
+
+    /** The Agent's oldest held run behind the ones this release has looked at. */
+    private async nextHeldRun(
+        agentId: string,
+        passedOver: PassedOverRuns,
+    ): Promise<AgentRun | null> {
+        const candidate = await this.runs.findOldestQueuedForAgent(
+            agentId,
+            QUEUED_REASON_AGENT_PAUSED,
+            passedOver,
+        );
+        const alreadySeen = Boolean(candidate && passedOver.runIds?.includes(candidate.id));
+        if (alreadySeen) return null;
+        return candidate;
+    }
+
+    /**
+     * True when a run that did not start says the same about every other run
+     * of its Agent, so there is no point in asking for the next one.
+     */
+    private async holdsEveryRun(outcome: PromotionOutcome, candidate: AgentRun): Promise<boolean> {
+        // The job runtime refused the run and the run is now failed: trying
+        // the next one would fail them all.
+        if (outcome.reason === 'dispatch-failed') return true;
+        if (!outcome.refusedAs) return false;
+        if (WORK_SCOPED_PARK_REASONS.has(outcome.refusedAs)) return false;
+        if (outcome.refusedAs !== QUEUED_REASON_CONCURRENCY) return true;
+        const isWorkFull = await this.isWorkFull(candidate.workId);
+        return !isWorkFull;
+    }
+
+    /** Whether the Work itself, and not the account, has no free place. */
+    private async isWorkFull(workId?: string | null): Promise<boolean> {
+        const limit = this.resolveWorkLimit();
+        if (!workId || limit <= 0) return false;
+        const inFlight = await this.runs.countInFlightForWork(workId);
+        return inFlight >= limit;
+    }
+
+    /**
+     * End a held run whose Task was deleted while it waited. Starting it
+     * would spend credits on a Task nobody can open.
+     */
+    private async endIfTaskDeleted(candidate: AgentRun, queuedReason: string): Promise<boolean> {
+        if (!candidate.taskId) return false;
+        if (typeof this.runs.isTaskDeleted !== 'function') return false;
+        const isDeleted = await this.runs.isTaskDeleted(candidate.taskId);
+        if (!isDeleted) return false;
+        await this.runs.cancelParked(candidate.id, queuedReason, HELD_RUN_TASK_DELETED_NOTE);
+        this.logger.log(
+            `Dispatch gate: held run ${candidate.id} ended, its task ${candidate.taskId} is deleted.`,
+        );
+        return true;
+    }
+
+    /**
+     * Release the runs that are still held for Agents that run again: a
+     * Resume starts a bounded number, and a full account or empty credits
+     * can end it early. Called by the stuck-run sweeper on every tick, the
+     * Agent with the oldest held run first, bounded per Agent and in total.
+     *
+     * Best-effort by contract and never throws.
+     */
+    async promoteParkedForRunningAgents(
+        maxPromotions: number = PROMOTE_PARKED_MAX_PROMOTIONS,
+    ): Promise<RunDispatchPromoteResult> {
+        const budget = Math.max(0, Math.trunc(maxPromotions));
+        const result: RunDispatchPromoteResult = { promoted: 0, works: 0, budgetExhausted: false };
+        if (budget === 0) return result;
+        if (typeof this.runs.findRunningAgentIdsWithHeldRuns !== 'function') return result;
+        try {
+            const agentIds = await this.runs.findRunningAgentIdsWithHeldRuns(
+                QUEUED_REASON_AGENT_PAUSED,
+                budget,
+            );
+            for (const agentId of agentIds) {
+                const left = budget - result.promoted;
+                if (left <= 0) {
+                    result.budgetExhausted = true;
+                    break;
+                }
+                const group = Math.min(AGENT_RESUME_PROMOTION_BUDGET, left);
+                const released = await this.promoteParkedForAgent(agentId, group);
+                result.promoted += released.promoted;
+            }
+        } catch (err) {
+            this.logger.warn(`Dispatch gate: promoteParkedForRunningAgents failed: ${err}`);
         }
         return result;
     }
@@ -523,7 +669,7 @@ export class RunDispatchGateService {
         candidate: AgentRun,
         queuedReason: string,
         subject: string,
-    ): Promise<RunDispatchDrainResult> {
+    ): Promise<PromotionOutcome> {
         try {
             if (!candidate.taskId) {
                 // Every parking path is Task-keyed (task fan-out, board
@@ -551,28 +697,17 @@ export class RunDispatchGateService {
                 agentId: candidate.agentId ?? null,
             });
             if (!admission.admitted) {
-                if (
-                    RELABELLABLE_PARK_REASONS.has(queuedReason) &&
-                    admission.queuedReason &&
-                    admission.queuedReason !== queuedReason &&
-                    typeof this.runs.relabelQueuedReason === 'function'
-                ) {
-                    // The stop is lifted but something else now parks this
-                    // run. Hand it to the reason that will actually drain
-                    // it (CAS — a raced promotion is a harmless no-op).
-                    try {
-                        await this.runs.relabelQueuedReason(
-                            candidate.id,
-                            queuedReason,
-                            admission.queuedReason,
-                        );
-                    } catch (relabelErr) {
-                        this.logger.warn(
-                            `Dispatch gate: failed to relabel parked run ${candidate.id}: ${relabelErr}`,
-                        );
-                    }
-                }
-                return { dispatched: false, reason: 'over-limit' };
+                const relabelled = await this.relabelRefused(
+                    candidate,
+                    queuedReason,
+                    admission.queuedReason,
+                );
+                return {
+                    dispatched: false,
+                    reason: 'over-limit',
+                    refusedAs: admission.queuedReason ?? queuedReason,
+                    relabelled,
+                };
             }
 
             if (viaChat ? !this.chatDispatcher : !this.dispatcher) {
@@ -655,7 +790,11 @@ export class RunDispatchGateService {
                             `Dispatch gate: failed to re-park run ${candidate.id} after the stop flag refused it: ${restoreErr}`,
                         );
                     }
-                    return { dispatched: false, reason: 'over-limit' };
+                    return {
+                        dispatched: false,
+                        reason: 'over-limit',
+                        refusedAs: QUEUED_REASON_KILL_SWITCH,
+                    };
                 }
                 const notConfigured =
                     err instanceof Error && err.name === 'JobRuntimeNotConfiguredError';
@@ -681,6 +820,46 @@ export class RunDispatchGateService {
             this.logger.warn(`Dispatch gate: promoting ${subject} failed: ${err}`);
             return { dispatched: false, reason: 'dispatch-failed' };
         }
+    }
+
+    /**
+     * The stop this run waited for is lifted but something else now parks
+     * it: hand it to the reason that will drain it (CAS, so a raced
+     * promotion is a harmless no-op). Returns whether the run carries the
+     * new reason now.
+     */
+    private async relabelRefused(
+        candidate: AgentRun,
+        queuedReason: string,
+        refusedAs: string | undefined,
+    ): Promise<boolean> {
+        if (!refusedAs || refusedAs === queuedReason) return false;
+        if (!RELABELLABLE_PARK_REASONS.has(queuedReason)) return false;
+        if (typeof this.runs.relabelQueuedReason !== 'function') return false;
+        const isTriedAgain = queuedReason === QUEUED_REASON_AGENT_PAUSED;
+        if (isTriedAgain && this.wouldSoonBeEnded(candidate, refusedAs)) return false;
+        try {
+            await this.runs.relabelQueuedReason(candidate.id, queuedReason, refusedAs);
+            return true;
+        } catch (relabelErr) {
+            this.logger.warn(
+                `Dispatch gate: failed to relabel parked run ${candidate.id}: ${relabelErr}`,
+            );
+            return false;
+        }
+    }
+
+    /**
+     * Whether the stuck sweep would end this run soon after it got
+     * `refusedAs`: it has spent more than half of the time a parked run gets.
+     */
+    private wouldSoonBeEnded(candidate: AgentRun, refusedAs: string): boolean {
+        if (!PARK_REASONS_ENDED_WITH_AGE.has(refusedAs)) return false;
+        const createdAt = candidate.createdAt?.getTime?.();
+        if (typeof createdAt !== 'number') return false;
+        const allowedMs = config.agents.getRunStuckSweepMinutes() * 60_000;
+        const ageMs = Date.now() - createdAt;
+        return ageMs > allowedMs / 2;
     }
 
     /**
