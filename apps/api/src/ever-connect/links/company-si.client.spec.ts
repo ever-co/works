@@ -209,7 +209,7 @@ describe('Company SI client', () => {
             answer: 'Company A',
             evidence: [{ source: 'example', recordId: 'doc1', observedAt: 1770000000 }],
         });
-        expect(recheck).toHaveBeenCalledTimes(2);
+        expect(recheck).toHaveBeenCalledTimes(3);
         expect(post.mock.calls[0][0]).toBe(
             route.platform + '/v1/instances/me/tenant-links/tie-a/si-app-tokens',
         );
@@ -221,6 +221,64 @@ describe('Company SI client', () => {
         expect(post.mock.calls[1][1].headers.Authorization).toBe('Bearer ' + signed.token);
         expect(post.mock.calls.every(([, init]) => init.redirect === 'error')).toBe(true);
     });
+    it.each(['removed', 'cancelled', 'expired'])(
+        'makes no status request when access is %s during the check after start',
+        async (cause) => {
+            const disconnect = new AbortController();
+            const check = jest
+                .fn(valid)
+                .mockResolvedValueOnce(undefined)
+                .mockImplementationOnce(async () => {
+                    if (cause === 'removed') throw new Error('Membership changed');
+                    if (cause === 'cancelled') disconnect.abort();
+                    if (cause === 'expired')
+                        jest.spyOn(Date, 'now').mockReturnValue(signed.expires_at * 1000);
+                });
+            post.mockResolvedValueOnce(Response.json(signed))
+                .mockResolvedValueOnce(Response.json({ run: result.run }))
+                .mockResolvedValueOnce(Response.json(result));
+            try {
+                await expect(client.consult(query, check, disconnect.signal)).rejects.toThrow();
+                const expected = cause === 'expired' ? 2 : 3;
+                expect(post).toHaveBeenCalledTimes(expected);
+                expect(check).toHaveBeenCalledTimes(2);
+                if (cause !== 'expired') {
+                    expect(post.mock.calls[2][0]).toBe(
+                        route.service + '/v1/app-clients/runs/run-a/stop',
+                    );
+                    expect(post.mock.calls[2][1].method).toBe('POST');
+                    expect(post.mock.calls[2][1].signal.aborted).toBe(false);
+                }
+            } finally {
+                jest.restoreAllMocks();
+            }
+        },
+    );
+    it.each([true, false])(
+        'rechecks before each poll when membership withdrawal is %s',
+        async (withdraw) => {
+            let permitted = true;
+            const check = jest.fn(async () => {
+                if (!permitted) throw new Error('Membership changed');
+            });
+            post.mockResolvedValueOnce(Response.json(signed))
+                .mockResolvedValueOnce(Response.json({ run: result.run }))
+                .mockImplementationOnce(async () => {
+                    permitted = !withdraw;
+                    return Response.json({ run: result.run, status: 'running' });
+                })
+                .mockResolvedValueOnce(Response.json(result));
+            const answer = client.consult(query, check);
+            if (withdraw) await expect(answer).rejects.toThrow('Membership changed');
+            else await expect(answer).resolves.toMatchObject({ answer: result.answer });
+            const run = route.service + '/v1/app-clients/runs/run-a';
+            expect(post).toHaveBeenCalledTimes(4);
+            expect(post.mock.calls[2][0]).toBe(run);
+            expect(post.mock.calls[3][0]).toBe(withdraw ? run + '/stop' : run);
+            expect(post.mock.calls[3][1].method).toBe(withdraw ? 'POST' : 'GET');
+            expect(check).toHaveBeenCalledTimes(withdraw ? 3 : 4);
+        },
+    );
     it('checks a reply against fresh permissions and evidence without starting another run', async () => {
         post.mockResolvedValueOnce(Response.json(signed))
             .mockResolvedValueOnce(Response.json({ run: 'run-a' }))
@@ -265,8 +323,11 @@ describe('Company SI client', () => {
         const changed = jest
             .fn(valid)
             .mockResolvedValueOnce(undefined)
+            .mockResolvedValueOnce(undefined)
             .mockRejectedValueOnce(new Error('revoked'));
         await expect(client.consult(query, changed)).rejects.toThrow('revoked');
+        expect(post).toHaveBeenCalledTimes(4);
+        expect(post.mock.calls[3][1].method).toBe('GET');
     });
     it.each([
         { policy: { secret: 'private' } },

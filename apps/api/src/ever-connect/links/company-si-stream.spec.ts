@@ -113,6 +113,29 @@ describe('Company SI server events', () => {
         expect(post.mock.calls.filter(([url]) => url === service)).toHaveLength(1);
     });
 
+    it('stops without reopening the stream on disconnect during resumed authorization', async () => {
+        const { post, client } = setup(events(progress));
+        const disconnect = new AbortController();
+        let refreshed = false;
+        post.mockImplementationOnce(async () => {
+            refreshed = true;
+            return Response.json(grant);
+        }).mockResolvedValueOnce(events(answer));
+        await expect(
+            client.consult(
+                query,
+                async () => {
+                    if (refreshed) disconnect.abort();
+                },
+                disconnect.signal,
+            ),
+        ).rejects.toThrow('could not complete');
+        expect(post).toHaveBeenCalledTimes(5);
+        expect(post.mock.calls[4][0]).toBe(service + '/one/stop');
+        expect(post.mock.calls[4][1].method).toBe('POST');
+        expect(post.mock.calls[4][1].signal.aborted).toBe(false);
+    });
+
     it('stops after one resume and never retries a refused observation as a status poll', async () => {
         const { post, client } = setup(events(progress));
         post.mockResolvedValueOnce(Response.json(grant)).mockResolvedValueOnce(events(progress));
