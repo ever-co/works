@@ -66,6 +66,7 @@ import type {
 import { deployTargetOf, legacyDeployTargetOf } from './deploy-target';
 import { siteImageTag } from './site-image-label';
 import {
+    isWorkflowSwitchedOff,
     workflowStartRefusal,
     workflowStartRefusalText,
     type WorkflowStart,
@@ -3465,6 +3466,9 @@ export class DeployService {
                 await this.createTriggerCommit(work, user);
                 return true;
             case 'workflow-rejected':
+                if (isWorkflowSwitchedOff(refusal)) {
+                    return false;
+                }
                 return this.websiteUpdateService.updateDeployWorkflows(work, user, {
                     branch: workflows.branch,
                     workflowFiles: workflows.workflowFiles,

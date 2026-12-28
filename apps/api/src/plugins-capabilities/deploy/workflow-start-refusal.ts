@@ -25,6 +25,7 @@ export interface WorkflowStart {
 }
 
 const RATE_LIMIT_TEXT = /rate limit|abuse detection/i;
+const SWITCHED_OFF_TEXT = /\bdisabled\b/i;
 
 const REASON_TEXT: Record<WorkflowStartRefusalReason, string> = {
     permission:
@@ -53,6 +54,11 @@ const REASON_TEXT: Record<WorkflowStartRefusalReason, string> = {
 export function workflowStartRefusal(errors: readonly unknown[]): WorkflowStartRefusal {
     const telling = errors.find((error) => statusOf(error) !== 404) ?? errors[0];
     return { reason: reasonOf(telling), detail: messageOf(telling) };
+}
+
+/** GitHub refused a workflow that is switched off, which another version of its file does not change. */
+export function isWorkflowSwitchedOff(refusal: WorkflowStartRefusal): boolean {
+    return refusal.reason === 'workflow-rejected' && SWITCHED_OFF_TEXT.test(refusal.detail);
 }
 
 /** What the person reads: the reason, the next step, and that their work is still there. */

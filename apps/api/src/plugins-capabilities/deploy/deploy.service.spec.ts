@@ -695,7 +695,7 @@ describe('DeployService — plugin-driven dispatch + secrets', () => {
         });
 
         it('says so when GitHub refuses a workflow that is already up to date', async () => {
-            const built = buildRefused(always(refusal(422, 'Cannot trigger a disabled workflow')));
+            const built = buildRefused(always(refusal(422, 'Unexpected inputs provided')));
             built.websiteUpdateService.updateDeployWorkflows.mockResolvedValue(false);
 
             const result = await built.service.deploy('work-1', 'user-1', {});
@@ -706,6 +706,20 @@ describe('DeployService — plugin-driven dispatch + secrets', () => {
             });
             expect(built.githubPlugin.dispatchWorkflow).toHaveBeenCalledTimes(1);
             expect(built.websiteUpdateService.updateRepository).not.toHaveBeenCalled();
+        });
+
+        it('leaves a workflow alone that is only switched off', async () => {
+            const text = "Cannot trigger a 'workflow_dispatch' on a disabled workflow";
+            const built = buildRefused(always(refusal(422, text)));
+
+            const result = await built.service.deploy('work-1', 'user-1', {});
+
+            expect(result).toMatchObject({
+                dispatched: false,
+                refusal: { reason: 'workflow-rejected' },
+            });
+            expect(built.websiteUpdateService.updateDeployWorkflows).not.toHaveBeenCalled();
+            expect(built.githubPlugin.dispatchWorkflow).toHaveBeenCalledTimes(1);
         });
 
         it('answers with the refusal when the workflow cannot be brought up to date', async () => {
