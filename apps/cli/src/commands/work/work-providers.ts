@@ -6,6 +6,7 @@ import {
 } from '../../services/api.service';
 import { WEB_URL } from '../../utils/constants';
 import { asksNothing, CommandRefusal, type ScriptOptions } from '../../utils/script-command';
+import { loadDeployProviders } from './deploy-providers';
 import { requireProvider } from './providers';
 import { WorkPromptService, type GitProviderChoice } from './work-prompt.service';
 
@@ -38,19 +39,14 @@ async function loadGitProviders(): Promise<GitProviderState[]> {
     );
 }
 
-async function loadDeployProviders(): Promise<DeployProviderInfo[]> {
-    try {
-        const { providers } = await getApiService().getDeployProviders();
-        return providers;
-    } catch {
-        return [];
-    }
-}
-
-async function loadWithSpinner(): Promise<WorkProviders> {
+async function loadWithSpinner(options: DeployProviderRequest): Promise<WorkProviders> {
     const spinner = ora('Fetching providers...').start();
     try {
-        const [git, deploy] = await Promise.all([loadGitProviders(), loadDeployProviders()]);
+        const isDeployProviderNamed = options.deployProvider !== undefined;
+        const [git, deploy] = await Promise.all([
+            loadGitProviders(),
+            loadDeployProviders(isDeployProviderNamed),
+        ]);
         spinner.succeed('Providers loaded');
         return { git, deploy };
     } catch (error) {
@@ -60,8 +56,8 @@ async function loadWithSpinner(): Promise<WorkProviders> {
 }
 
 /** What a new Work can use. Without a configured Git provider there can be none. */
-export async function loadProviders(): Promise<WorkProviders> {
-    const providers = await loadWithSpinner();
+export async function loadProviders(options: DeployProviderRequest): Promise<WorkProviders> {
+    const providers = await loadWithSpinner(options);
     if (providers.git.length === 0) {
         throw new CommandRefusal(
             'operation_failed',
