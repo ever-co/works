@@ -106,6 +106,7 @@ export * from './repositories/notification-channel-delivery-log.repository';
 export * from './repositories/notification-event-type.repository';
 export * from './repositories/user-notification-subscription.repository';
 export * from './repositories/user-notification-preference.repository';
+export * from './repositories/user-home-preference.repository';
 export * from './repositories/user-notification-category-mute.repository';
 export * from './repositories/organization-notification-default.repository';
 export * from './repositories/organization-onboarding-profile.repository';

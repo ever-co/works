@@ -95,6 +95,12 @@ export const BACKUP_DOMAIN_SPECS: readonly BackupDomainSpec[] = Object.freeze([
                 entity: 'AppLauncherPreference',
                 scope: { by: 'user' as const },
             },
+            // AW-19 — the blocks this person has hidden on Home.
+            {
+                file: 'home-preferences.jsonl',
+                entity: 'UserHomePreference',
+                scope: { by: 'user' as const },
+            },
         ]),
     },
 

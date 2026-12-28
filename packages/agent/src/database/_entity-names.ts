@@ -280,6 +280,7 @@ export const AGENT_ENTITY_NAMES: ReadonlyArray<string> = [
     'UpstreamPullRequest',
     'UsageLedgerEntry',
     'User',
+    'UserHomePreference',
     'UserNotificationCategoryMute',
     'UserNotificationPreference',
     'UserNotificationSubscription',
