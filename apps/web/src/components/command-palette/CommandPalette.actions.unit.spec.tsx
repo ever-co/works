@@ -254,6 +254,19 @@ describe('a command that changes something', () => {
         await waitFor(() => expect(mocks.list).toHaveBeenCalledTimes(2));
     });
 
+    it('does not claim that nothing changed when no answer arrived', async () => {
+        mocks.pauseAgent.mockRejectedValue(new TypeError('Failed to fetch'));
+        const input = await choose('pause agent', 'Pause Agent…');
+        await screen.findByText('Wren');
+        press(input, 'Enter');
+        fireEvent.click(await screen.findByTestId('command-palette-confirm-action'));
+        await waitFor(() => expect(mocks.toastError).toHaveBeenCalled());
+        const [title] = mocks.toastError.mock.lastCall ?? [];
+        expect(title).toBe(
+            'The server did not answer. Check whether your change is there before you try again.',
+        );
+    });
+
     it('explains a Task without an Agent in words the page already uses', async () => {
         mocks.list.mockResolvedValue(
             found([

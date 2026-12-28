@@ -13,9 +13,14 @@ import { isRunRefused, runRefusalKey, runRefusalText } from '@/components/tasks/
 import { RUN_AGENT_AMBIGUOUS, RUN_ALREADY_IN_FLIGHT, RUN_NO_AGENT } from '@/lib/api/tasks.shared';
 import type { PaletteStatefulCommandId, PaletteTranslator } from './types';
 
-/** How a command ended. A refusal carries what the person should read, when anything is known. */
+/**
+ * How a command ended. A refusal carries what the person should read, when anything is known.
+ * `unknown`: no answer arrived, so the change may be there or not, and the message says so.
+ */
 export type PaletteCommandOutcome =
-    { kind: 'done'; notice?: string } | { kind: 'refused'; reason: string | null };
+    | { kind: 'done'; notice?: string }
+    | { kind: 'refused'; reason: string | null }
+    | { kind: 'unknown'; message: string };
 
 const DONE: PaletteCommandOutcome = { kind: 'done' };
 
