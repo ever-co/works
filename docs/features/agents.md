@@ -175,7 +175,7 @@ The **Inbox** tab is the Agent's own email, at `/agents/:id/inbox`, with `/agent
 - the tools the Agent is offered, the provider and the model;
 - the estimated cost of the input of the first call. It says **unknown** when no price for the model is known.
 
-Two things join only when a run starts: the memory facts that match it (the pinned ones are in the preview) and the tools of connected MCP servers. Changes you have not saved yet are not included, and a run for a Task or a chat gets further text.
+Three things join only when a run starts: the memory facts that match it (the pinned ones are in the preview), the tools of connected MCP servers, and the line of the new run itself in its list of recent runs. Changes you have not saved yet are not included, and a run for a Task or a chat gets further text.
 
 `POST /api/agents/:id/dry-run` answers the same as JSON. It takes no body, is limited to 30 calls a minute, and answers `404` for an Agent that is not yours.
 
