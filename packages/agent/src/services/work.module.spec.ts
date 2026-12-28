@@ -380,6 +380,8 @@ describe('WorkModule', () => {
                 WorkClaimTransferFollowService,
                 // Only ItemRelationsFillService takes this lock.
                 DistributedTaskLockService,
+                // Listens to finished deployments. DeployReadyPollerService is its only caller.
+                WorkPublishedNoticeService,
             ]);
             for (const provider of providers) {
                 // Check classes here. The quota factory and cleanup alias have separate checks.
