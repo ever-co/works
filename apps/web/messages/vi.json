@@ -4121,6 +4121,17 @@
                     "completed": "Hoàn thành",
                     "failed": "Thất bại",
                     "cancelled": "Đã hủy"
+                },
+                "stop": {
+                    "button": "Dừng",
+                    "aria": "Dừng {name}",
+                    "stopping": "Đang dừng…",
+                    "beforeFirst": "Đã dừng trước bước đầu tiên",
+                    "afterStepOf": "Đã dừng sau bước {step} trên {total}",
+                    "afterStep": "Đã dừng sau bước {step}",
+                    "ended": "Lượt chạy này đã kết thúc nên không còn gì để dừng.",
+                    "gone": "Lượt chạy này không còn tồn tại. Tải lại trang để xem các lượt chạy hiện tại.",
+                    "failed": "Không thể dừng lượt chạy. Hãy thử lại sau giây lát. Lý do: {reason}"
                 }
             }
         },

@@ -4121,6 +4121,17 @@
                     "completed": "Ukończone",
                     "failed": "Niepowodzenie",
                     "cancelled": "Anulowane"
+                },
+                "stop": {
+                    "button": "Zatrzymaj",
+                    "aria": "Zatrzymaj {name}",
+                    "stopping": "Zatrzymywanie…",
+                    "beforeFirst": "Zatrzymano przed pierwszym krokiem",
+                    "afterStepOf": "Zatrzymano po kroku {step} z {total}",
+                    "afterStep": "Zatrzymano po kroku {step}",
+                    "ended": "To uruchomienie już się zakończyło, więc nie było czego zatrzymywać.",
+                    "gone": "To uruchomienie już nie istnieje. Odśwież stronę, aby zobaczyć bieżące uruchomienia.",
+                    "failed": "Nie udało się zatrzymać uruchomienia. Spróbuj ponownie za chwilę. Powód: {reason}"
                 }
             }
         },

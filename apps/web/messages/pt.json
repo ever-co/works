@@ -4121,6 +4121,17 @@
                     "completed": "Concluída",
                     "failed": "Falhou",
                     "cancelled": "Cancelada"
+                },
+                "stop": {
+                    "button": "Parar",
+                    "aria": "Parar {name}",
+                    "stopping": "Parando…",
+                    "beforeFirst": "Parada antes da primeira etapa",
+                    "afterStepOf": "Parada após a etapa {step} de {total}",
+                    "afterStep": "Parada após a etapa {step}",
+                    "ended": "Esta execução já tinha terminado, então não havia nada para parar.",
+                    "gone": "Esta execução não existe mais. Recarregue a página para ver as execuções atuais.",
+                    "failed": "Não foi possível parar a execução. Tente novamente em instantes. Motivo: {reason}"
                 }
             }
         },

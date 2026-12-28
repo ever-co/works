@@ -4121,6 +4121,17 @@
                     "completed": "Completata",
                     "failed": "Non riuscita",
                     "cancelled": "Annullata"
+                },
+                "stop": {
+                    "button": "Ferma",
+                    "aria": "Ferma {name}",
+                    "stopping": "Arresto in corso…",
+                    "beforeFirst": "Fermata prima del primo passaggio",
+                    "afterStepOf": "Fermata dopo il passaggio {step} di {total}",
+                    "afterStep": "Fermata dopo il passaggio {step}",
+                    "ended": "Questa esecuzione era già terminata, quindi non c’era nulla da fermare.",
+                    "gone": "Questa esecuzione non esiste più. Ricarica la pagina per vedere le esecuzioni attuali.",
+                    "failed": "Impossibile fermare l’esecuzione. Riprova tra un momento. Motivo: {reason}"
                 }
             }
         },

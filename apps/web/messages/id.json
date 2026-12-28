@@ -4121,6 +4121,17 @@
                     "completed": "Selesai",
                     "failed": "Gagal",
                     "cancelled": "Dibatalkan"
+                },
+                "stop": {
+                    "button": "Hentikan",
+                    "aria": "Hentikan {name}",
+                    "stopping": "Menghentikan…",
+                    "beforeFirst": "Dihentikan sebelum langkah pertama",
+                    "afterStepOf": "Dihentikan setelah langkah {step} dari {total}",
+                    "afterStep": "Dihentikan setelah langkah {step}",
+                    "ended": "Eksekusi ini sudah selesai, jadi tidak ada yang perlu dihentikan.",
+                    "gone": "Eksekusi ini sudah tidak ada. Muat ulang halaman untuk melihat eksekusi saat ini.",
+                    "failed": "Eksekusi tidak dapat dihentikan. Coba lagi sebentar lagi. Alasan: {reason}"
                 }
             }
         },

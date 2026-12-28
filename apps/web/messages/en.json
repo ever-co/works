@@ -4366,6 +4366,17 @@
                     "completed": "Completed",
                     "failed": "Failed",
                     "cancelled": "Cancelled"
+                },
+                "stop": {
+                    "button": "Stop",
+                    "aria": "Stop {name}",
+                    "stopping": "Stopping…",
+                    "beforeFirst": "Stopped before the first step",
+                    "afterStepOf": "Stopped after step {step} of {total}",
+                    "afterStep": "Stopped after step {step}",
+                    "ended": "This run had already ended, so there was nothing to stop.",
+                    "gone": "This run no longer exists. Reload the page to see the current runs.",
+                    "failed": "The run could not be stopped. Try again in a moment. Reason: {reason}"
                 }
             }
         },

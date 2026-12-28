@@ -4152,6 +4152,17 @@
                     "completed": "Completada",
                     "failed": "Fallida",
                     "cancelled": "Cancelada"
+                },
+                "stop": {
+                    "button": "Detener",
+                    "aria": "Detener {name}",
+                    "stopping": "Deteniendo…",
+                    "beforeFirst": "Detenida antes del primer paso",
+                    "afterStepOf": "Detenida después del paso {step} de {total}",
+                    "afterStep": "Detenida después del paso {step}",
+                    "ended": "Esta ejecución ya había terminado, así que no había nada que detener.",
+                    "gone": "Esta ejecución ya no existe. Vuelve a cargar la página para ver las ejecuciones actuales.",
+                    "failed": "No se pudo detener la ejecución. Inténtalo de nuevo en un momento. Motivo: {reason}"
                 }
             }
         },
