@@ -5686,7 +5686,8 @@
                 "connections": "Conexiones",
                 "repositories": "Repositorios",
                 "agentPlugins": "Complementos de agente",
-                "everPlatform": "Ever Platform"
+                "everPlatform": "Ever Platform",
+                "safety": "Seguridad de los agentes"
             },
             "appLauncher": {
                 "intro": "Elige lo que te muestra el Lanzador de apps. Solo tú ves estas opciones.",
@@ -7925,6 +7926,171 @@
                 "product": "Ever Works",
                 "integrations": "Integraciones",
                 "plugins": "Complementos"
+            },
+            "safety": {
+                "title": "Seguridad de los agentes",
+                "subtitle": "Qué pueden hacer tus agentes por su cuenta y qué se detiene siempre por ti.",
+                "ownerOnly": "Solo el propietario del espacio de trabajo puede cambiar esto.",
+                "retry": "Intentar de nuevo",
+                "safeMode": "Modo seguro: no pudimos leer tus ajustes de seguridad, así que todo lo que cambia algo se detiene por ti hasta que podamos. La lectura no se ve afectada.",
+                "guarantees": {
+                    "title": "Lo que la plataforma hace cumplir",
+                    "showMe": "Ver",
+                    "caps": "Cuando se alcanza un tope de gasto, la plataforma rechaza el gasto.",
+                    "rungs": "Nada de lo que hace un agente supera un nivel que hayas fijado.",
+                    "decisions": "Cuando un agente necesita tu decisión, se detiene y te pregunta.",
+                    "pause": "Un agente en pausa no inicia otra ejecución, digan lo que digan sus instrucciones.",
+                    "secrets": "Los valores secretos de tus conexiones se guardan cifrados y no se vuelven a mostrar."
+                },
+                "ladder": {
+                    "title": "La escalera de confianza",
+                    "subtitle": "Un nivel cada vez. Nada sube por sí solo.",
+                    "notEnforcedNote": "Un ajuste inicial todavía no se aplica. Hasta que elijas un nivel, tus agentes siguen haciendo este tipo de trabajo como hoy.",
+                    "heldNote": "Una acción detenida en una de tus computadoras espera en Mis decisiones y se ejecuta cuando la apruebas. Cualquier otra acción detenida queda anotada abajo y no se ejecuta después por sí sola.",
+                    "loadError": "No pudimos cargar la escalera de confianza.",
+                    "columnWork": "Lo que quiere hacer el agente",
+                    "columnStatus": "Estado",
+                    "states": {
+                        "current": "nivel actual",
+                        "starting": "ajuste inicial, todavía no se aplica",
+                        "available": "disponible",
+                        "notOffered": "no se ofrece para este tipo de trabajo",
+                        "aboveLimit": "por encima del límite para este tipo de trabajo"
+                    },
+                    "statusNever": "Nunca disponible",
+                    "statusStarting": "Todavía no se aplica",
+                    "statusWorkspace": "Fijado para este espacio de trabajo",
+                    "statusDefault": "Ajuste inicial",
+                    "enforce": "Aplicar {rung}",
+                    "goBack": "Volver al ajuste inicial",
+                    "ready": "Listo para subir",
+                    "cellLabel": "{category}: {rung}, {state}"
+                },
+                "category": {
+                    "readInternal": "Leer dentro del espacio de trabajo",
+                    "readExternal": "Navegar por la web",
+                    "writeInternal": "Escribir dentro del espacio de trabajo",
+                    "writeDestructive": "Eliminar sin copia",
+                    "messageInternal": "Escribir a mi equipo",
+                    "messageExternal": "Enviar correos a personas externas",
+                    "publishExternal": "Publicar o fusionar",
+                    "spendMetered": "Gastar créditos",
+                    "spendCommitment": "Comprar, reembolsar, mover dinero",
+                    "accessGrant": "Ampliar su propio acceso",
+                    "machineRun": "Ejecutar comandos en una computadora",
+                    "machineAdmin": "Modificar una computadora",
+                    "agentFanout": "Contratar agentes, definir programaciones"
+                },
+                "categoryHelp": {
+                    "readExternal": "Buscar, abrir páginas, hacer capturas de pantalla.",
+                    "writeInternal": "Crear y cambiar tareas, archivos y notas.",
+                    "writeDestructive": "Quitar algo que no se puede recuperar.",
+                    "messageInternal": "Escribir a personas y agentes de este espacio de trabajo.",
+                    "messageExternal": "Enviar correos y mensajes a canales.",
+                    "publishExternal": "Hacer commits, abrir pull requests, desplegar, fusionar.",
+                    "spendMetered": "Usar créditos y servicios de pago, dentro de tus topes.",
+                    "spendCommitment": "Sale dinero real de tu cuenta.",
+                    "accessGrant": "Darse más herramientas, conexiones o permisos.",
+                    "machineRun": "Sesiones y comandos en tus computadoras.",
+                    "machineAdmin": "Instalar, iniciar, detener o configurar cosas en tus computadoras.",
+                    "agentFanout": "Crear agentes y planificar trabajo periódico."
+                },
+                "rung": {
+                    "off": "Desactivado",
+                    "draft": "Borrador",
+                    "ask": "Preguntar",
+                    "auto": "Automático"
+                },
+                "rungHelp": {
+                    "off": "Se rechaza al agente. Nunca sucede.",
+                    "draft": "Se detiene y ves lo que habría pasado.",
+                    "ask": "Se detiene hasta que lo apruebes.",
+                    "auto": "Sucede sin preguntarte."
+                },
+                "promote": {
+                    "title": "Subir «{category}» un nivel",
+                    "now": "Ahora",
+                    "next": "Después",
+                    "record": "Los últimos {days} días",
+                    "recordCounts": "Decisiones respondidas: {answered}. Aprobadas: {approved}. Rechazadas: {rejected}. Retiradas: {withdrawn}.",
+                    "recordOther": "Detenidas por otras reglas: {count}.",
+                    "recordMissing": "No pudimos cargar el historial de este tipo de trabajo.",
+                    "looksReady": "Parece listo. Subirlo es decisión tuya.",
+                    "notReady": "El historial todavía no muestra que esté listo. Aun así puedes subirlo.",
+                    "nothingGraduates": "Nada sube por sí solo. Puedes volver a bajarlo en cualquier momento, al instante.",
+                    "typeName": "Escribe {name} para confirmar:",
+                    "cancel": "Cancelar",
+                    "confirm": "Pasar a {rung}"
+                },
+                "goBack": {
+                    "title": "¿Quitar el nivel de «{category}»?",
+                    "body": "El ajuste inicial es {rung} y todavía no se aplica. Tus agentes harán este tipo de trabajo sin preguntarte.",
+                    "confirm": "Quitar"
+                },
+                "refuse": {
+                    "skip": "Un nivel cada vez. Pásalo primero a {rung} y luego a {next}, cuando lo hayas observado ahí.",
+                    "ceiling": "Este tipo de trabajo siempre se detiene para una persona. Ningún ajuste lo cambia.",
+                    "money": "Los agentes nunca compran, reembolsan ni mueven dinero. Cuando un agente necesita una compra, te lo pide y la haces tú."
+                },
+                "toast": {
+                    "saved": "«{category}» está ahora en {rung}.",
+                    "failed": "El nivel no se cambió. Inténtalo de nuevo."
+                },
+                "refusals": {
+                    "title": "Lo que se detuvo",
+                    "count": "Detenidas en este periodo: {count}",
+                    "loading": "Cargando lo que se detuvo…",
+                    "loadError": "No pudimos cargar lo que se detuvo. Tus niveles siguen aplicándose.",
+                    "older": "Mostrar anteriores",
+                    "filterPeriod": "Periodo",
+                    "lastDays": "Últimos {days} días",
+                    "filterRail": "Detenido por",
+                    "allRails": "Todas las reglas",
+                    "filterCategory": "Tipo de trabajo",
+                    "allCategories": "Todos los tipos de trabajo",
+                    "filterAgent": "Agente",
+                    "allAgents": "Todos los agentes",
+                    "held": "Te espera a ti",
+                    "refused": "Rechazado",
+                    "openRun": "Abrir la ejecución",
+                    "openAgent": "Abrir el agente",
+                    "many": "Detenido {count} veces el {day}",
+                    "manyHint": "Parece un ajuste o una instrucción incorrectos.",
+                    "showStops": "Mostrarlas",
+                    "hideStops": "Ocultarlas",
+                    "newestStops": "Aquí solo aparecen las {shown} más recientes de {count}.",
+                    "noMatch": "No se detuvo nada que coincida con estos filtros.",
+                    "clearFilters": "Borrar los filtros",
+                    "empty": "No se detuvo nada en los últimos {days} días.",
+                    "emptyHint": "Suele significar que tus niveles encajan con tu forma de trabajar. También puede significar que tus agentes están inactivos.",
+                    "openRuns": "Abrir las ejecuciones"
+                },
+                "rail": {
+                    "platformStop": "Parada de la plataforma",
+                    "workspacePause": "Pausa del espacio de trabajo",
+                    "scopePause": "Pausa del agente o de la misión",
+                    "grants": "Acceso a herramientas",
+                    "ladder": "Escalera de confianza",
+                    "caps": "Tope de gasto",
+                    "rules": "Tus reglas",
+                    "taxonomy": "Tipo de trabajo desconocido"
+                },
+                "reason": {
+                    "platformStopped": "El operador de la plataforma detuvo a todos los agentes.",
+                    "workspacePaused": "El espacio de trabajo está en pausa.",
+                    "scopePaused": "Este agente o su misión está en pausa.",
+                    "rungOff": "Este tipo de trabajo está desactivado.",
+                    "rungHeld": "Este tipo de trabajo se detiene primero para ti.",
+                    "ceilingRefused": "Este tipo de trabajo siempre necesita una persona.",
+                    "capReached": "Se alcanzó un tope de gasto.",
+                    "grantDenied": "El agente no tiene acceso a esta herramienta.",
+                    "ruleBlocked": "Una de tus reglas lo bloqueó.",
+                    "policyRefused": "Una política del espacio de trabajo lo rechazó.",
+                    "unclassifiedAction": "No pudimos determinar qué tipo de trabajo es.",
+                    "instructionWideningAttempt": "Una instrucción afirmó tener permiso permanente. No cambió nada.",
+                    "nonHumanActor": "Una clave de API o una automatización intentó cambiar estos ajustes. Solo puede hacerlo una persona con la sesión iniciada.",
+                    "safeMode": "El modo seguro estaba activo, así que se detuvo para ti."
+                }
             }
         },
         "stats": {

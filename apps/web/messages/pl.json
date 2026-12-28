@@ -5445,7 +5445,8 @@
                 "connections": "Połączenia",
                 "repositories": "Repozytoria",
                 "agentPlugins": "Wtyczki agenta",
-                "everPlatform": "Ever Platform"
+                "everPlatform": "Ever Platform",
+                "safety": "Bezpieczeństwo agentów"
             },
             "appLauncher": {
                 "intro": "Wybierz, co pokazuje Ci program uruchamiający aplikacje. Te wybory widzisz tylko Ty.",
@@ -7684,6 +7685,171 @@
                 "product": "Ever Works",
                 "integrations": "Integracje",
                 "plugins": "Wtyczki"
+            },
+            "safety": {
+                "title": "Bezpieczeństwo agentów",
+                "subtitle": "Co Twoi agenci mogą robić sami, a co zawsze czeka na Ciebie.",
+                "ownerOnly": "Tylko właściciel obszaru roboczego może to zmienić.",
+                "retry": "Spróbuj ponownie",
+                "safeMode": "Tryb bezpieczny: nie udało się odczytać Twoich ustawień bezpieczeństwa, więc do tego czasu wszystko, co coś zmienia, zatrzymuje się i czeka na Ciebie. Odczyt działa bez zmian.",
+                "guarantees": {
+                    "title": "Czego pilnuje platforma",
+                    "showMe": "Pokaż",
+                    "caps": "Gdy limit wydatków zostanie osiągnięty, platforma odmawia wydatku.",
+                    "rungs": "Nic, co robi agent, nie przekracza szczebla, który ustawisz.",
+                    "decisions": "Gdy agent potrzebuje Twojej decyzji, zatrzymuje się i pyta.",
+                    "pause": "Wstrzymany agent nie zaczyna kolejnego uruchomienia, niezależnie od swoich instrukcji.",
+                    "secrets": "Tajne wartości Twoich połączeń są zapisywane w postaci zaszyfrowanej i nigdy więcej nie są pokazywane."
+                },
+                "ladder": {
+                    "title": "Drabina zaufania",
+                    "subtitle": "Jeden szczebel naraz. Nic nie awansuje samo.",
+                    "notEnforcedNote": "Ustawienie początkowe nie jest jeszcze egzekwowane. Dopóki nie wybierzesz szczebla, Twoi agenci wykonują tę pracę tak jak dziś.",
+                    "heldNote": "Zatrzymana akcja na jednym z Twoich komputerów czeka w widoku Moje decyzje i wykonuje się, gdy ją zatwierdzisz. Każda inna zatrzymana akcja jest zapisana poniżej i nie wykona się później sama.",
+                    "loadError": "Nie udało się wczytać drabiny zaufania.",
+                    "columnWork": "Co agent chce zrobić",
+                    "columnStatus": "Status",
+                    "states": {
+                        "current": "obecny szczebel",
+                        "starting": "ustawienie początkowe, jeszcze nieegzekwowane",
+                        "available": "dostępny",
+                        "notOffered": "niedostępny dla tego rodzaju pracy",
+                        "aboveLimit": "powyżej granicy dla tego rodzaju pracy"
+                    },
+                    "statusNever": "Nigdy nie jest dostępne",
+                    "statusStarting": "Jeszcze nieegzekwowane",
+                    "statusWorkspace": "Ustawione dla tego obszaru roboczego",
+                    "statusDefault": "Ustawienie początkowe",
+                    "enforce": "Egzekwuj: {rung}",
+                    "goBack": "Wróć do ustawienia początkowego",
+                    "ready": "Gotowe na wyższy szczebel",
+                    "cellLabel": "{category}: {rung}, {state}"
+                },
+                "category": {
+                    "readInternal": "Czytanie w obszarze roboczym",
+                    "readExternal": "Przeglądanie internetu",
+                    "writeInternal": "Pisanie w obszarze roboczym",
+                    "writeDestructive": "Usuwanie bez kopii",
+                    "messageInternal": "Wiadomości do mojego zespołu",
+                    "messageExternal": "E-maile do osób z zewnątrz",
+                    "publishExternal": "Publikowanie lub scalanie",
+                    "spendMetered": "Wydawanie kredytów",
+                    "spendCommitment": "Zakupy, zwroty, przelewy pieniędzy",
+                    "accessGrant": "Poszerzanie własnego dostępu",
+                    "machineRun": "Uruchamianie poleceń na komputerze",
+                    "machineAdmin": "Zmiana na komputerze",
+                    "agentFanout": "Zatrudnianie agentów, harmonogramy"
+                },
+                "categoryHelp": {
+                    "readExternal": "Wyszukiwanie, otwieranie stron, zrzuty ekranu.",
+                    "writeInternal": "Tworzenie i zmienianie zadań, plików i notatek.",
+                    "writeDestructive": "Usunięcie czegoś, czego nie da się odzyskać.",
+                    "messageInternal": "Pisanie do osób i agentów w tym obszarze roboczym.",
+                    "messageExternal": "Wysyłanie e-maili i wiadomości na kanałach.",
+                    "publishExternal": "Commity, pull requesty, wdrożenia, scalanie.",
+                    "spendMetered": "Korzystanie z kredytów i płatnych usług w ramach Twoich limitów.",
+                    "spendCommitment": "Prawdziwe pieniądze opuszczają Twoje konto.",
+                    "accessGrant": "Przyznawanie sobie kolejnych narzędzi, połączeń lub uprawnień.",
+                    "machineRun": "Sesje i polecenia na Twoich komputerach.",
+                    "machineAdmin": "Instalowanie, uruchamianie, zatrzymywanie lub konfigurowanie na Twoich komputerach.",
+                    "agentFanout": "Tworzenie agentów i planowanie powtarzalnej pracy."
+                },
+                "rung": {
+                    "off": "Wyłączone",
+                    "draft": "Szkic",
+                    "ask": "Pytaj",
+                    "auto": "Automatycznie"
+                },
+                "rungHelp": {
+                    "off": "Agent dostaje odmowę. To nigdy się nie dzieje.",
+                    "draft": "Zatrzymuje się, a Ty widzisz, co by się stało.",
+                    "ask": "Zatrzymuje się, dopóki tego nie zatwierdzisz.",
+                    "auto": "Dzieje się bez pytania Cię o zgodę."
+                },
+                "promote": {
+                    "title": "Podnieś „{category}” o jeden szczebel",
+                    "now": "Teraz",
+                    "next": "Potem",
+                    "record": "Ostatnie {days} dni",
+                    "recordCounts": "Podjęte decyzje: {answered}. Zatwierdzone: {approved}. Odrzucone: {rejected}. Wycofane: {withdrawn}.",
+                    "recordOther": "Zatrzymane przez inne reguły: {count}.",
+                    "recordMissing": "Nie udało się wczytać historii tego rodzaju pracy.",
+                    "looksReady": "Wygląda na gotowe. O podniesieniu decydujesz Ty.",
+                    "notReady": "Historia nie pokazuje jeszcze gotowości. Mimo to możesz podnieść szczebel.",
+                    "nothingGraduates": "Nic nie awansuje samo. W każdej chwili możesz od razu obniżyć szczebel.",
+                    "typeName": "Wpisz {name}, aby potwierdzić:",
+                    "cancel": "Anuluj",
+                    "confirm": "Ustaw: {rung}"
+                },
+                "goBack": {
+                    "title": "Cofnąć szczebel dla „{category}”?",
+                    "body": "Ustawienie początkowe to {rung} i nie jest jeszcze egzekwowane. Twoi agenci będą wykonywać tę pracę bez pytania Cię o zgodę.",
+                    "confirm": "Cofnij"
+                },
+                "refuse": {
+                    "skip": "Jeden szczebel naraz. Najpierw ustaw {rung}, a potem {next}, gdy zobaczysz, jak to działa.",
+                    "ceiling": "Ten rodzaj pracy zawsze zatrzymuje się i czeka na człowieka. Żadne ustawienie tego nie zmienia.",
+                    "money": "Agenci nigdy nie kupują, nie zwracają i nie przelewają pieniędzy. Gdy agent potrzebuje zakupu, pyta Cię, a Ty dokonujesz go osobiście."
+                },
+                "toast": {
+                    "saved": "„{category}” ma teraz szczebel {rung}.",
+                    "failed": "Szczebel nie został zmieniony. Spróbuj ponownie."
+                },
+                "refusals": {
+                    "title": "Co zostało zatrzymane",
+                    "count": "Zatrzymane w tym okresie: {count}",
+                    "loading": "Wczytywanie zatrzymanych akcji…",
+                    "loadError": "Nie udało się wczytać zatrzymanych akcji. Twoje szczeble nadal obowiązują.",
+                    "older": "Pokaż starsze",
+                    "filterPeriod": "Okres",
+                    "lastDays": "Ostatnie {days} dni",
+                    "filterRail": "Zatrzymane przez",
+                    "allRails": "Wszystkie reguły",
+                    "filterCategory": "Rodzaj pracy",
+                    "allCategories": "Wszystkie rodzaje pracy",
+                    "filterAgent": "Agent",
+                    "allAgents": "Wszyscy agenci",
+                    "held": "Czeka na Ciebie",
+                    "refused": "Odmowa",
+                    "openRun": "Otwórz uruchomienie",
+                    "openAgent": "Otwórz agenta",
+                    "many": "Liczba zatrzymań {day}: {count}",
+                    "manyHint": "To wygląda na błędne ustawienie lub instrukcję.",
+                    "showStops": "Pokaż je",
+                    "hideStops": "Ukryj je",
+                    "newestStops": "Tutaj widać tylko najnowsze: {shown} z {count}.",
+                    "noMatch": "Żadna zatrzymana akcja nie pasuje do tych filtrów.",
+                    "clearFilters": "Wyczyść filtry",
+                    "empty": "W ciągu ostatnich {days} dni nic nie zostało zatrzymane.",
+                    "emptyHint": "Zwykle oznacza to, że Twoje szczeble pasują do Twojego sposobu pracy. Może też oznaczać, że Twoi agenci są bezczynni.",
+                    "openRuns": "Otwórz uruchomienia"
+                },
+                "rail": {
+                    "platformStop": "Zatrzymanie platformy",
+                    "workspacePause": "Wstrzymanie obszaru roboczego",
+                    "scopePause": "Wstrzymanie agenta lub misji",
+                    "grants": "Dostęp do narzędzi",
+                    "ladder": "Drabina zaufania",
+                    "caps": "Limit wydatków",
+                    "rules": "Twoje reguły",
+                    "taxonomy": "Nieznany rodzaj pracy"
+                },
+                "reason": {
+                    "platformStopped": "Operator platformy zatrzymał wszystkich agentów.",
+                    "workspacePaused": "Obszar roboczy jest wstrzymany.",
+                    "scopePaused": "Ten agent lub jego misja są wstrzymane.",
+                    "rungOff": "Ten rodzaj pracy jest wyłączony.",
+                    "rungHeld": "Ten rodzaj pracy najpierw czeka na Ciebie.",
+                    "ceilingRefused": "Ten rodzaj pracy zawsze wymaga człowieka.",
+                    "capReached": "Osiągnięto limit wydatków.",
+                    "grantDenied": "Agent nie ma dostępu do tego narzędzia.",
+                    "ruleBlocked": "Zablokowała to jedna z Twoich reguł.",
+                    "policyRefused": "Odmówiły tego zasady obszaru roboczego.",
+                    "unclassifiedAction": "Nie udało się ustalić, jaki to rodzaj pracy.",
+                    "instructionWideningAttempt": "Instrukcja twierdziła, że ma stałe pozwolenie. To niczego nie zmieniło.",
+                    "nonHumanActor": "Klucz API lub automatyzacja próbowały zmienić te ustawienia. Może to zrobić tylko zalogowana osoba.",
+                    "safeMode": "Tryb bezpieczny był włączony, więc akcja zatrzymała się i czekała na Ciebie."
+                }
             }
         },
         "stats": {

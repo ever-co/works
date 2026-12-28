@@ -5445,7 +5445,8 @@
                 "connections": "Bağlantılar",
                 "repositories": "Depolar",
                 "agentPlugins": "Ajan eklentileri",
-                "everPlatform": "Ever Platform"
+                "everPlatform": "Ever Platform",
+                "safety": "Ajan güvenliği"
             },
             "appLauncher": {
                 "intro": "Uygulama başlatıcının size ne göstereceğini seçin. Bu seçimleri yalnızca siz görürsünüz.",
@@ -7684,6 +7685,171 @@
                 "product": "Ever Works",
                 "integrations": "Entegrasyonlar",
                 "plugins": "Eklentiler"
+            },
+            "safety": {
+                "title": "Ajan güvenliği",
+                "subtitle": "Ajanlarınızın kendi başına neler yapabileceği ve nelerin her zaman sizi bekleyeceği.",
+                "ownerOnly": "Bunu yalnızca çalışma alanının sahibi değiştirebilir.",
+                "retry": "Tekrar dene",
+                "safeMode": "Güvenli mod: güvenlik ayarlarınızı okuyamadık, bu yüzden okuyana kadar bir şeyi değiştiren her iş durup sizi bekler. Okuma etkilenmez.",
+                "guarantees": {
+                    "title": "Platformun uyguladıkları",
+                    "showMe": "Göster",
+                    "caps": "Harcama sınırına ulaşıldığında platform harcamayı reddeder.",
+                    "rungs": "Bir ajanın yaptığı hiçbir şey belirlediğiniz basamağı aşmaz.",
+                    "decisions": "Bir ajanın kararınıza ihtiyacı olduğunda durur ve size sorar.",
+                    "pause": "Duraklatılan ajan, talimatları ne derse desin yeni bir çalıştırma başlatmaz.",
+                    "secrets": "Bağlantılarınızın gizli değerleri şifreli saklanır ve bir daha gösterilmez."
+                },
+                "ladder": {
+                    "title": "Güven merdiveni",
+                    "subtitle": "Her seferinde bir basamak. Hiçbir şey kendiliğinden yükselmez.",
+                    "notEnforcedNote": "Başlangıç ayarı henüz uygulanmıyor. Siz bir basamak seçene kadar ajanlarınız bu tür işleri bugünkü gibi yapmaya devam eder.",
+                    "heldNote": "Bilgisayarlarınızdan birinde durdurulan bir işlem Kararlarım bölümünde bekler ve onayladığınızda çalışır. Durdurulan diğer işlemler aşağıya yazılır ve sonradan kendiliğinden çalışmaz.",
+                    "loadError": "Güven merdivenini yükleyemedik.",
+                    "columnWork": "Ajanın yapmak istediği",
+                    "columnStatus": "Durum",
+                    "states": {
+                        "current": "geçerli basamak",
+                        "starting": "başlangıç ayarı, henüz uygulanmıyor",
+                        "available": "kullanılabilir",
+                        "notOffered": "bu tür iş için sunulmuyor",
+                        "aboveLimit": "bu tür iş için sınırın üzerinde"
+                    },
+                    "statusNever": "Hiçbir zaman kullanılamaz",
+                    "statusStarting": "Henüz uygulanmıyor",
+                    "statusWorkspace": "Bu çalışma alanı için ayarlandı",
+                    "statusDefault": "Başlangıç ayarı",
+                    "enforce": "Uygula: {rung}",
+                    "goBack": "Başlangıç ayarına dön",
+                    "ready": "Yükselmeye hazır",
+                    "cellLabel": "{category}: {rung}, {state}"
+                },
+                "category": {
+                    "readInternal": "Çalışma alanında okuma",
+                    "readExternal": "Web’de gezinme",
+                    "writeInternal": "Çalışma alanında yazma",
+                    "writeDestructive": "Kopyası olmadan silme",
+                    "messageInternal": "Ekibime mesaj gönderme",
+                    "messageExternal": "Dışarıdaki kişilere e-posta gönderme",
+                    "publishExternal": "Yayımlama veya birleştirme",
+                    "spendMetered": "Kredi harcama",
+                    "spendCommitment": "Satın alma, iade, para aktarma",
+                    "accessGrant": "Kendi erişimini genişletme",
+                    "machineRun": "Bir bilgisayarda komut çalıştırma",
+                    "machineAdmin": "Bir bilgisayarda değişiklik yapma",
+                    "agentFanout": "Ajan işe alma, zamanlama ayarlama"
+                },
+                "categoryHelp": {
+                    "readExternal": "Arama, sayfa açma, ekran görüntüsü alma.",
+                    "writeInternal": "Görev, dosya ve not oluşturma, değiştirme.",
+                    "writeDestructive": "Geri getirilemeyecek bir şeyi kaldırma.",
+                    "messageInternal": "Bu çalışma alanındaki kişilere ve ajanlara yazma.",
+                    "messageExternal": "E-posta ve kanal mesajı gönderme.",
+                    "publishExternal": "Commit atma, pull request açma, dağıtma, birleştirme.",
+                    "spendMetered": "Sınırlarınız içinde kredi ve ücretli hizmet kullanma.",
+                    "spendCommitment": "Hesabınızdan gerçek para çıkar.",
+                    "accessGrant": "Kendine daha fazla araç, bağlantı veya yetki verme.",
+                    "machineRun": "Bilgisayarlarınızdaki oturumlar ve komutlar.",
+                    "machineAdmin": "Bilgisayarlarınızda bir şey kurma, başlatma, durdurma veya ayarlama.",
+                    "agentFanout": "Ajan oluşturma ve yinelenen iş planlama."
+                },
+                "rung": {
+                    "off": "Kapalı",
+                    "draft": "Taslak",
+                    "ask": "Önce sorar",
+                    "auto": "Otomatik"
+                },
+                "rungHelp": {
+                    "off": "Ajan reddedilir. Hiçbir zaman gerçekleşmez.",
+                    "draft": "Durur ve ne olacağını görürsünüz.",
+                    "ask": "Siz onaylayana kadar durur.",
+                    "auto": "Size sormadan gerçekleşir."
+                },
+                "promote": {
+                    "title": "“{category}” için bir basamak yukarı çık",
+                    "now": "Şimdi",
+                    "next": "Sonra",
+                    "record": "Son {days} gün",
+                    "recordCounts": "Yanıtlanan kararlar: {answered}. Onaylanan: {approved}. Reddedilen: {rejected}. Geri çekilen: {withdrawn}.",
+                    "recordOther": "Diğer kurallarca durdurulan: {count}.",
+                    "recordMissing": "Bu tür işin geçmişini yükleyemedik.",
+                    "looksReady": "Hazır görünüyor. Yükseltmek sizin kararınız.",
+                    "notReady": "Geçmiş henüz hazır olduğunu göstermiyor. Yine de yükseltebilirsiniz.",
+                    "nothingGraduates": "Hiçbir şey kendiliğinden yükselmez. İstediğiniz an hemen geri indirebilirsiniz.",
+                    "typeName": "Onaylamak için {name} yazın:",
+                    "cancel": "İptal",
+                    "confirm": "Geç: {rung}"
+                },
+                "goBack": {
+                    "title": "“{category}” basamağı geri alınsın mı?",
+                    "body": "Başlangıç ayarı {rung} ve henüz uygulanmıyor. Ajanlarınız bu tür işleri size sormadan yapacak.",
+                    "confirm": "Geri al"
+                },
+                "refuse": {
+                    "skip": "Her seferinde bir basamak. Önce {rung}, orada izledikten sonra {next} seçin.",
+                    "ceiling": "Bu tür iş her zaman bir insan için durur. Hiçbir ayar bunu değiştirmez.",
+                    "money": "Ajanlar asla satın alma, iade veya para aktarma yapmaz. Bir ajanın satın almaya ihtiyacı olduğunda size sorar ve bunu siz yaparsınız."
+                },
+                "toast": {
+                    "saved": "“{category}” artık şurada: {rung}.",
+                    "failed": "Basamak değiştirilmedi. Tekrar deneyin."
+                },
+                "refusals": {
+                    "title": "Durdurulanlar",
+                    "count": "Bu dönemde durdurulan: {count}",
+                    "loading": "Durdurulanlar yükleniyor…",
+                    "loadError": "Durdurulanları yükleyemedik. Basamaklarınız geçerliliğini koruyor.",
+                    "older": "Daha eskileri göster",
+                    "filterPeriod": "Dönem",
+                    "lastDays": "Son {days} gün",
+                    "filterRail": "Durduran",
+                    "allRails": "Tüm kurallar",
+                    "filterCategory": "İş türü",
+                    "allCategories": "Tüm iş türleri",
+                    "filterAgent": "Ajan",
+                    "allAgents": "Tüm ajanlar",
+                    "held": "Sizi bekliyor",
+                    "refused": "Reddedildi",
+                    "openRun": "Çalıştırmayı aç",
+                    "openAgent": "Ajanı aç",
+                    "many": "{day} tarihinde {count} kez durduruldu",
+                    "manyHint": "Bu, yanlış bir ayara veya talimata benziyor.",
+                    "showStops": "Göster",
+                    "hideStops": "Gizle",
+                    "newestStops": "Burada {count} durdurmadan yalnızca en yeni {shown} tanesi listeleniyor.",
+                    "noMatch": "Bu filtrelere uyan durdurulmuş bir işlem yok.",
+                    "clearFilters": "Filtreleri temizle",
+                    "empty": "Son {days} günde hiçbir şey durdurulmadı.",
+                    "emptyHint": "Bu genellikle basamaklarınızın çalışma biçiminize uyduğu anlamına gelir. Ajanlarınızın boşta olduğu anlamına da gelebilir.",
+                    "openRuns": "Çalıştırmaları aç"
+                },
+                "rail": {
+                    "platformStop": "Platform durdurması",
+                    "workspacePause": "Çalışma alanı duraklatması",
+                    "scopePause": "Ajan veya misyon duraklatması",
+                    "grants": "Araç erişimi",
+                    "ladder": "Güven merdiveni",
+                    "caps": "Harcama sınırı",
+                    "rules": "Kurallarınız",
+                    "taxonomy": "Bilinmeyen iş türü"
+                },
+                "reason": {
+                    "platformStopped": "Platform işletmecisi tüm ajanları durdurdu.",
+                    "workspacePaused": "Çalışma alanı duraklatıldı.",
+                    "scopePaused": "Bu ajan veya misyonu duraklatıldı.",
+                    "rungOff": "Bu tür iş kapalı.",
+                    "rungHeld": "Bu tür iş önce durup sizi bekler.",
+                    "ceilingRefused": "Bu tür iş her zaman bir insan gerektirir.",
+                    "capReached": "Bir harcama sınırına ulaşıldı.",
+                    "grantDenied": "Ajanın bu araca erişimi yok.",
+                    "ruleBlocked": "Kurallarınızdan biri bunu engelledi.",
+                    "policyRefused": "Bir çalışma alanı politikası bunu reddetti.",
+                    "unclassifiedAction": "Bunun hangi tür iş olduğunu belirleyemedik.",
+                    "instructionWideningAttempt": "Bir talimat kalıcı izni olduğunu öne sürdü. Hiçbir şeyi değiştirmedi.",
+                    "nonHumanActor": "Bir API anahtarı veya otomasyon bu ayarları değiştirmeye çalıştı. Bunu yalnızca oturum açmış bir kişi yapabilir.",
+                    "safeMode": "Güvenli mod açıktı, bu yüzden işlem durup sizi bekledi."
+                }
             }
         },
         "stats": {

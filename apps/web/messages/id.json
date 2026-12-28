@@ -5445,7 +5445,8 @@
                 "connections": "Koneksi",
                 "repositories": "Repositori",
                 "agentPlugins": "Plugin agen",
-                "everPlatform": "Ever Platform"
+                "everPlatform": "Ever Platform",
+                "safety": "Keamanan agen"
             },
             "appLauncher": {
                 "intro": "Pilih apa yang ditampilkan Peluncur Aplikasi kepada Anda. Hanya Anda yang melihat pilihan ini.",
@@ -7684,6 +7685,171 @@
                 "product": "Ever Works",
                 "integrations": "Integrasi",
                 "plugins": "Plugin"
+            },
+            "safety": {
+                "title": "Keamanan agen",
+                "subtitle": "Apa yang boleh dilakukan agen Anda sendiri, dan apa yang selalu berhenti menunggu Anda.",
+                "ownerOnly": "Hanya pemilik ruang kerja yang dapat mengubah ini.",
+                "retry": "Coba lagi",
+                "safeMode": "Mode aman: kami tidak dapat membaca pengaturan keamanan Anda, jadi semua yang mengubah sesuatu berhenti menunggu Anda sampai kami bisa. Membaca tidak terpengaruh.",
+                "guarantees": {
+                    "title": "Yang ditegakkan platform",
+                    "showMe": "Tunjukkan",
+                    "caps": "Saat batas pengeluaran tercapai, platform menolak pengeluaran itu.",
+                    "rungs": "Tidak ada tindakan agen yang melebihi tingkat yang Anda tetapkan.",
+                    "decisions": "Saat agen membutuhkan keputusan Anda, agen berhenti dan bertanya.",
+                    "pause": "Agen yang dijeda tidak memulai eksekusi baru, apa pun isi instruksinya.",
+                    "secrets": "Nilai rahasia koneksi Anda disimpan terenkripsi dan tidak pernah ditampilkan lagi."
+                },
+                "ladder": {
+                    "title": "Tangga kepercayaan",
+                    "subtitle": "Satu tingkat setiap kali. Tidak ada yang naik sendiri.",
+                    "notEnforcedNote": "Pengaturan awal belum diterapkan. Sampai Anda memilih tingkat sendiri, agen Anda tetap melakukan jenis pekerjaan ini seperti sekarang.",
+                    "heldNote": "Tindakan yang dihentikan di salah satu komputer Anda menunggu di Keputusan Saya dan berjalan setelah Anda setujui. Tindakan lain yang dihentikan dicatat di bawah dan tidak berjalan sendiri nanti.",
+                    "loadError": "Kami tidak dapat memuat tangga kepercayaan.",
+                    "columnWork": "Yang ingin dilakukan agen",
+                    "columnStatus": "Status",
+                    "states": {
+                        "current": "tingkat saat ini",
+                        "starting": "pengaturan awal, belum diterapkan",
+                        "available": "tersedia",
+                        "notOffered": "tidak ditawarkan untuk jenis pekerjaan ini",
+                        "aboveLimit": "di atas batas untuk jenis pekerjaan ini"
+                    },
+                    "statusNever": "Tidak pernah tersedia",
+                    "statusStarting": "Belum diterapkan",
+                    "statusWorkspace": "Ditetapkan untuk ruang kerja ini",
+                    "statusDefault": "Pengaturan awal",
+                    "enforce": "Terapkan {rung}",
+                    "goBack": "Kembali ke pengaturan awal",
+                    "ready": "Siap naik",
+                    "cellLabel": "{category}: {rung}, {state}"
+                },
+                "category": {
+                    "readInternal": "Membaca di dalam ruang kerja",
+                    "readExternal": "Menjelajahi web",
+                    "writeInternal": "Menulis di dalam ruang kerja",
+                    "writeDestructive": "Menghapus tanpa salinan",
+                    "messageInternal": "Mengirim pesan ke tim saya",
+                    "messageExternal": "Mengirim email ke orang luar",
+                    "publishExternal": "Menerbitkan atau menggabungkan",
+                    "spendMetered": "Memakai kredit",
+                    "spendCommitment": "Membeli, mengembalikan dana, memindahkan uang",
+                    "accessGrant": "Memperluas aksesnya sendiri",
+                    "machineRun": "Menjalankan perintah di komputer",
+                    "machineAdmin": "Mengubah komputer",
+                    "agentFanout": "Merekrut agen, mengatur jadwal"
+                },
+                "categoryHelp": {
+                    "readExternal": "Mencari, membuka halaman, mengambil tangkapan layar.",
+                    "writeInternal": "Membuat dan mengubah tugas, file, dan catatan.",
+                    "writeDestructive": "Menghapus sesuatu yang tidak dapat dikembalikan.",
+                    "messageInternal": "Menulis kepada orang dan agen di ruang kerja ini.",
+                    "messageExternal": "Mengirim email dan pesan kanal.",
+                    "publishExternal": "Membuat commit, membuka pull request, menerapkan, menggabungkan.",
+                    "spendMetered": "Memakai kredit dan layanan berbayar, dalam batas Anda.",
+                    "spendCommitment": "Uang sungguhan keluar dari akun Anda.",
+                    "accessGrant": "Memberi dirinya lebih banyak alat, koneksi, atau hak.",
+                    "machineRun": "Sesi dan perintah di komputer Anda.",
+                    "machineAdmin": "Memasang, memulai, menghentikan, atau mengatur sesuatu di komputer Anda.",
+                    "agentFanout": "Membuat agen dan merencanakan pekerjaan berulang."
+                },
+                "rung": {
+                    "off": "Nonaktif",
+                    "draft": "Draf",
+                    "ask": "Tanya",
+                    "auto": "Otomatis"
+                },
+                "rungHelp": {
+                    "off": "Agen ditolak. Tidak pernah terjadi.",
+                    "draft": "Berhenti, dan Anda melihat apa yang akan terjadi.",
+                    "ask": "Berhenti sampai Anda menyetujuinya.",
+                    "auto": "Terjadi tanpa bertanya kepada Anda."
+                },
+                "promote": {
+                    "title": "Naikkan “{category}” satu tingkat",
+                    "now": "Sekarang",
+                    "next": "Berikutnya",
+                    "record": "{days} hari terakhir",
+                    "recordCounts": "Keputusan dijawab: {answered}. Disetujui: {approved}. Ditolak: {rejected}. Ditarik: {withdrawn}.",
+                    "recordOther": "Dihentikan aturan lain: {count}.",
+                    "recordMissing": "Kami tidak dapat memuat catatan untuk jenis pekerjaan ini.",
+                    "looksReady": "Ini tampak siap. Menaikkannya adalah keputusan Anda.",
+                    "notReady": "Catatan belum menunjukkan kesiapan. Anda tetap dapat menaikkannya.",
+                    "nothingGraduates": "Tidak ada yang naik sendiri. Anda dapat menurunkannya kembali kapan saja, seketika.",
+                    "typeName": "Ketik {name} untuk mengonfirmasi:",
+                    "cancel": "Batal",
+                    "confirm": "Pindah ke {rung}"
+                },
+                "goBack": {
+                    "title": "Cabut tingkat “{category}”?",
+                    "body": "Pengaturan awalnya {rung}, dan belum diterapkan. Agen Anda akan melakukan jenis pekerjaan ini tanpa bertanya kepada Anda.",
+                    "confirm": "Cabut"
+                },
+                "refuse": {
+                    "skip": "Satu tingkat setiap kali. Pindahkan ke {rung} dulu, lalu ke {next} setelah Anda mengamatinya di sana.",
+                    "ceiling": "Jenis pekerjaan ini selalu berhenti menunggu manusia. Tidak ada pengaturan yang mengubahnya.",
+                    "money": "Agen tidak pernah membeli, mengembalikan dana, atau memindahkan uang. Saat agen membutuhkan pembelian, agen bertanya dan Anda sendiri yang melakukannya."
+                },
+                "toast": {
+                    "saved": "“{category}” sekarang di {rung}.",
+                    "failed": "Tingkat tidak diubah. Coba lagi."
+                },
+                "refusals": {
+                    "title": "Yang dihentikan",
+                    "count": "Dihentikan dalam periode ini: {count}",
+                    "loading": "Memuat yang dihentikan…",
+                    "loadError": "Kami tidak dapat memuat yang dihentikan. Tingkat Anda tetap berlaku.",
+                    "older": "Tampilkan yang lebih lama",
+                    "filterPeriod": "Periode",
+                    "lastDays": "{days} hari terakhir",
+                    "filterRail": "Dihentikan oleh",
+                    "allRails": "Semua aturan",
+                    "filterCategory": "Jenis pekerjaan",
+                    "allCategories": "Semua jenis pekerjaan",
+                    "filterAgent": "Agen",
+                    "allAgents": "Semua agen",
+                    "held": "Menunggu Anda",
+                    "refused": "Ditolak",
+                    "openRun": "Buka eksekusi",
+                    "openAgent": "Buka agen",
+                    "many": "Dihentikan {count} kali pada {day}",
+                    "manyHint": "Ini tampak seperti pengaturan atau instruksi yang salah.",
+                    "showStops": "Tampilkan",
+                    "hideStops": "Sembunyikan",
+                    "newestStops": "Hanya {shown} terbaru dari {count} yang ditampilkan di sini.",
+                    "noMatch": "Tidak ada yang dihentikan sesuai filter ini.",
+                    "clearFilters": "Hapus filter",
+                    "empty": "Tidak ada yang dihentikan dalam {days} hari terakhir.",
+                    "emptyHint": "Biasanya ini berarti tingkat Anda sesuai dengan cara kerja Anda. Bisa juga berarti agen Anda sedang menganggur.",
+                    "openRuns": "Buka daftar eksekusi"
+                },
+                "rail": {
+                    "platformStop": "Penghentian platform",
+                    "workspacePause": "Jeda ruang kerja",
+                    "scopePause": "Jeda agen atau misi",
+                    "grants": "Akses alat",
+                    "ladder": "Tangga kepercayaan",
+                    "caps": "Batas pengeluaran",
+                    "rules": "Aturan Anda",
+                    "taxonomy": "Jenis pekerjaan tidak dikenal"
+                },
+                "reason": {
+                    "platformStopped": "Operator platform telah menghentikan semua agen.",
+                    "workspacePaused": "Ruang kerja sedang dijeda.",
+                    "scopePaused": "Agen ini atau misinya sedang dijeda.",
+                    "rungOff": "Jenis pekerjaan ini dinonaktifkan.",
+                    "rungHeld": "Jenis pekerjaan ini berhenti menunggu Anda dulu.",
+                    "ceilingRefused": "Jenis pekerjaan ini selalu membutuhkan manusia.",
+                    "capReached": "Batas pengeluaran tercapai.",
+                    "grantDenied": "Agen tidak memiliki akses ke alat ini.",
+                    "ruleBlocked": "Salah satu aturan Anda memblokirnya.",
+                    "policyRefused": "Kebijakan ruang kerja menolaknya.",
+                    "unclassifiedAction": "Kami tidak dapat menentukan jenis pekerjaan ini.",
+                    "instructionWideningAttempt": "Sebuah instruksi mengaku memiliki izin tetap. Itu tidak mengubah apa pun.",
+                    "nonHumanActor": "Kunci API atau otomatisasi mencoba mengubah pengaturan ini. Hanya orang yang sudah masuk yang bisa.",
+                    "safeMode": "Mode aman aktif, jadi tindakan berhenti menunggu Anda."
+                }
             }
         },
         "stats": {

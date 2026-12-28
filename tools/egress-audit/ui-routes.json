@@ -578,6 +578,11 @@
 			"source": "router"
 		},
 		{
+			"path": "/:locale/settings/safety",
+			"file": "apps/web/src/app/[locale]/(dashboard)/settings/safety/page.tsx",
+			"source": "router"
+		},
+		{
 			"path": "/:locale/settings/security",
 			"file": "apps/web/src/app/[locale]/(dashboard)/settings/security/page.tsx",
 			"source": "router"

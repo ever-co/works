@@ -5445,7 +5445,8 @@
                 "connections": "Kết nối",
                 "repositories": "Kho lưu trữ",
                 "agentPlugins": "Plugin Agent",
-                "everPlatform": "Ever Platform"
+                "everPlatform": "Ever Platform",
+                "safety": "An toàn"
             },
             "appLauncher": {
                 "intro": "Chọn những gì Trình khởi chạy ứng dụng hiển thị với bạn. Chỉ bạn thấy những lựa chọn này.",
@@ -7684,6 +7685,171 @@
                 "product": "Ever Works",
                 "integrations": "Tích hợp",
                 "plugins": "Plugin"
+            },
+            "safety": {
+                "title": "An toàn",
+                "subtitle": "Những gì Agent của bạn được tự làm, và những gì luôn dừng lại chờ bạn.",
+                "ownerOnly": "Chỉ chủ sở hữu không gian làm việc mới có thể thay đổi mục này.",
+                "retry": "Thử lại",
+                "safeMode": "Chế độ an toàn: chúng tôi không đọc được cài đặt an toàn của bạn, nên mọi việc làm thay đổi điều gì đó sẽ dừng lại chờ bạn cho đến khi đọc được. Việc đọc không bị ảnh hưởng.",
+                "guarantees": {
+                    "title": "Những gì nền tảng bắt buộc",
+                    "showMe": "Cho tôi xem",
+                    "caps": "Khi chạm giới hạn chi tiêu, nền tảng từ chối khoản chi.",
+                    "rungs": "Không việc nào của Agent vượt quá bậc bạn đã đặt.",
+                    "decisions": "Khi Agent cần quyết định của bạn, nó dừng lại và hỏi bạn.",
+                    "pause": "Agent đang tạm dừng sẽ không bắt đầu lượt chạy mới, dù hướng dẫn của nó nói gì.",
+                    "secrets": "Các giá trị bí mật của kết nối được lưu ở dạng mã hóa và không bao giờ hiển thị lại."
+                },
+                "ladder": {
+                    "title": "Thang tin cậy",
+                    "subtitle": "Mỗi lần một bậc. Không có gì tự lên bậc.",
+                    "notEnforcedNote": "Cài đặt ban đầu chưa được áp dụng. Cho đến khi bạn tự chọn một bậc, Agent của bạn vẫn làm loại việc này như hiện nay.",
+                    "heldNote": "Hành động bị dừng trên một máy tính của bạn sẽ chờ trong Quyết định của tôi và chạy khi bạn phê duyệt. Mọi hành động bị dừng khác được ghi lại bên dưới và không tự chạy về sau.",
+                    "loadError": "Chúng tôi không tải được thang tin cậy.",
+                    "columnWork": "Việc Agent muốn làm",
+                    "columnStatus": "Trạng thái",
+                    "states": {
+                        "current": "bậc hiện tại",
+                        "starting": "cài đặt ban đầu, chưa được áp dụng",
+                        "available": "có thể chọn",
+                        "notOffered": "không có cho loại việc này",
+                        "aboveLimit": "vượt giới hạn cho loại việc này"
+                    },
+                    "statusNever": "Không bao giờ có",
+                    "statusStarting": "Chưa được áp dụng",
+                    "statusWorkspace": "Đã đặt cho không gian làm việc này",
+                    "statusDefault": "Cài đặt ban đầu",
+                    "enforce": "Áp dụng {rung}",
+                    "goBack": "Trở lại cài đặt ban đầu",
+                    "ready": "Sẵn sàng lên bậc",
+                    "cellLabel": "{category}: {rung}, {state}"
+                },
+                "category": {
+                    "readInternal": "Đọc trong không gian làm việc",
+                    "readExternal": "Duyệt web",
+                    "writeInternal": "Ghi trong không gian làm việc",
+                    "writeDestructive": "Xóa mà không có bản sao",
+                    "messageInternal": "Nhắn tin cho nhóm của tôi",
+                    "messageExternal": "Gửi email cho người bên ngoài",
+                    "publishExternal": "Xuất bản hoặc hợp nhất",
+                    "spendMetered": "Tiêu tín dụng",
+                    "spendCommitment": "Mua, hoàn tiền, chuyển tiền",
+                    "accessGrant": "Mở rộng quyền truy cập của chính nó",
+                    "machineRun": "Chạy lệnh trên một máy tính",
+                    "machineAdmin": "Thay đổi một máy tính",
+                    "agentFanout": "Thuê Agent, đặt lịch chạy"
+                },
+                "categoryHelp": {
+                    "readExternal": "Tìm kiếm, mở trang, chụp màn hình.",
+                    "writeInternal": "Tạo và thay đổi công việc, tệp và ghi chú.",
+                    "writeDestructive": "Xóa thứ không thể khôi phục.",
+                    "messageInternal": "Viết cho người và Agent trong không gian làm việc này.",
+                    "messageExternal": "Gửi email và tin nhắn kênh.",
+                    "publishExternal": "Commit, mở pull request, triển khai, hợp nhất.",
+                    "spendMetered": "Dùng tín dụng và dịch vụ trả phí, trong giới hạn của bạn.",
+                    "spendCommitment": "Tiền thật rời khỏi tài khoản của bạn.",
+                    "accessGrant": "Tự cấp thêm công cụ, kết nối hoặc quyền.",
+                    "machineRun": "Phiên làm việc và lệnh trên máy tính của bạn.",
+                    "machineAdmin": "Cài đặt, khởi động, dừng hoặc thiết lập trên máy tính của bạn.",
+                    "agentFanout": "Tạo Agent và lên lịch công việc lặp lại."
+                },
+                "rung": {
+                    "off": "Tắt",
+                    "draft": "Bản nháp",
+                    "ask": "Hỏi",
+                    "auto": "Tự động"
+                },
+                "rungHelp": {
+                    "off": "Agent bị từ chối. Việc này không bao giờ xảy ra.",
+                    "draft": "Việc dừng lại và bạn thấy điều đáng lẽ đã xảy ra.",
+                    "ask": "Việc dừng lại cho đến khi bạn phê duyệt.",
+                    "auto": "Việc diễn ra mà không hỏi bạn."
+                },
+                "promote": {
+                    "title": "Đưa “{category}” lên một bậc",
+                    "now": "Hiện tại",
+                    "next": "Tiếp theo",
+                    "record": "{days} ngày qua",
+                    "recordCounts": "Quyết định đã trả lời: {answered}. Phê duyệt: {approved}. Từ chối: {rejected}. Rút lại: {withdrawn}.",
+                    "recordOther": "Bị quy tắc khác dừng: {count}.",
+                    "recordMissing": "Chúng tôi không tải được lịch sử của loại việc này.",
+                    "looksReady": "Có vẻ đã sẵn sàng. Lên bậc hay không là do bạn quyết định.",
+                    "notReady": "Lịch sử chưa cho thấy đã sẵn sàng. Bạn vẫn có thể đưa lên bậc.",
+                    "nothingGraduates": "Không có gì tự lên bậc. Bạn có thể hạ xuống bất cứ lúc nào, ngay lập tức.",
+                    "typeName": "Nhập {name} để xác nhận:",
+                    "cancel": "Hủy",
+                    "confirm": "Chuyển sang {rung}"
+                },
+                "goBack": {
+                    "title": "Bỏ bậc của “{category}”?",
+                    "body": "Cài đặt ban đầu là {rung} và chưa được áp dụng. Agent của bạn sẽ làm loại việc này mà không hỏi bạn.",
+                    "confirm": "Bỏ bậc"
+                },
+                "refuse": {
+                    "skip": "Mỗi lần một bậc. Hãy chuyển sang {rung} trước, rồi sang {next} sau khi bạn đã theo dõi ở đó.",
+                    "ceiling": "Loại việc này luôn dừng lại chờ con người. Không cài đặt nào thay đổi điều đó.",
+                    "money": "Agent không bao giờ mua, hoàn tiền hay chuyển tiền. Khi Agent cần mua gì đó, nó hỏi bạn và bạn tự mua."
+                },
+                "toast": {
+                    "saved": "“{category}” hiện ở bậc {rung}.",
+                    "failed": "Bậc chưa được thay đổi. Hãy thử lại."
+                },
+                "refusals": {
+                    "title": "Những gì đã bị dừng",
+                    "count": "Đã dừng trong khoảng này: {count}",
+                    "loading": "Đang tải những gì đã bị dừng…",
+                    "loadError": "Chúng tôi không tải được những gì đã bị dừng. Các bậc của bạn vẫn có hiệu lực.",
+                    "older": "Hiện các mục cũ hơn",
+                    "filterPeriod": "Khoảng thời gian",
+                    "lastDays": "{days} ngày qua",
+                    "filterRail": "Bị dừng bởi",
+                    "allRails": "Mọi quy tắc",
+                    "filterCategory": "Loại việc",
+                    "allCategories": "Mọi loại việc",
+                    "filterAgent": "Agent",
+                    "allAgents": "Tất cả Agent",
+                    "held": "Đang chờ bạn",
+                    "refused": "Bị từ chối",
+                    "openRun": "Mở lượt chạy",
+                    "openAgent": "Mở Agent",
+                    "many": "Đã dừng {count} lần vào {day}",
+                    "manyHint": "Có vẻ là cài đặt hoặc hướng dẫn sai.",
+                    "showStops": "Hiện",
+                    "hideStops": "Ẩn",
+                    "newestStops": "Ở đây chỉ hiển thị {shown} lần dừng mới nhất trong số {count}.",
+                    "noMatch": "Không có gì bị dừng khớp với các bộ lọc này.",
+                    "clearFilters": "Xóa bộ lọc",
+                    "empty": "Không có gì bị dừng trong {days} ngày qua.",
+                    "emptyHint": "Thường thì điều đó có nghĩa là các bậc của bạn phù hợp với cách bạn làm việc. Cũng có thể Agent của bạn đang rảnh.",
+                    "openRuns": "Mở danh sách lượt chạy"
+                },
+                "rail": {
+                    "platformStop": "Nền tảng dừng",
+                    "workspacePause": "Tạm dừng không gian làm việc",
+                    "scopePause": "Tạm dừng Agent hoặc nhiệm vụ",
+                    "grants": "Quyền dùng công cụ",
+                    "ladder": "Thang tin cậy",
+                    "caps": "Giới hạn chi tiêu",
+                    "rules": "Quy tắc của bạn",
+                    "taxonomy": "Loại việc chưa xác định"
+                },
+                "reason": {
+                    "platformStopped": "Đơn vị vận hành nền tảng đã dừng mọi Agent.",
+                    "workspacePaused": "Không gian làm việc đang tạm dừng.",
+                    "scopePaused": "Agent này hoặc nhiệm vụ của nó đang tạm dừng.",
+                    "rungOff": "Loại việc này đã tắt.",
+                    "rungHeld": "Loại việc này dừng lại chờ bạn trước.",
+                    "ceilingRefused": "Loại việc này luôn cần con người.",
+                    "capReached": "Đã chạm giới hạn chi tiêu.",
+                    "grantDenied": "Agent không có quyền dùng công cụ này.",
+                    "ruleBlocked": "Một quy tắc của bạn đã chặn việc này.",
+                    "policyRefused": "Một chính sách của không gian làm việc đã từ chối việc này.",
+                    "unclassifiedAction": "Chúng tôi không xác định được đây là loại việc nào.",
+                    "instructionWideningAttempt": "Một hướng dẫn tự nhận có quyền vĩnh viễn. Điều đó không thay đổi gì.",
+                    "nonHumanActor": "Một khóa API hoặc quy trình tự động đã thử thay đổi các cài đặt này. Chỉ người đã đăng nhập mới làm được.",
+                    "safeMode": "Chế độ an toàn đang bật nên việc này dừng lại chờ bạn."
+                }
             }
         },
         "stats": {

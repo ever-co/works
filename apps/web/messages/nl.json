@@ -5445,7 +5445,8 @@
                 "connections": "Verbindingen",
                 "repositories": "Repositories",
                 "agentPlugins": "Agent-plug-ins",
-                "everPlatform": "Ever Platform"
+                "everPlatform": "Ever Platform",
+                "safety": "Veiligheid"
             },
             "appLauncher": {
                 "intro": "Kies wat de App-launcher je toont. Alleen jij ziet deze keuzes.",
@@ -7684,6 +7685,171 @@
                 "product": "Ever Works",
                 "integrations": "Integraties",
                 "plugins": "Plug-ins"
+            },
+            "safety": {
+                "title": "Veiligheid",
+                "subtitle": "Wat je agenten zelf mogen doen en wat altijd op jou wacht.",
+                "ownerOnly": "Alleen de eigenaar van de werkruimte kan dit wijzigen.",
+                "retry": "Opnieuw proberen",
+                "safeMode": "Veilige modus: we konden je veiligheidsinstellingen niet lezen, dus alles wat iets verandert stopt voor jou tot het weer lukt. Lezen gaat gewoon door.",
+                "guarantees": {
+                    "title": "Wat het platform afdwingt",
+                    "showMe": "Laat zien",
+                    "caps": "Is een uitgavenlimiet bereikt, dan weigert het platform de uitgave.",
+                    "rungs": "Niets wat een agent doet gaat boven een trede die jij hebt ingesteld.",
+                    "decisions": "Heeft een agent jouw beslissing nodig, dan stopt hij en vraagt hij het je.",
+                    "pause": "Een gepauzeerde agent start geen nieuwe uitvoering, wat zijn instructies ook zeggen.",
+                    "secrets": "De geheime waarden van je verbindingen worden versleuteld opgeslagen en nooit meer getoond."
+                },
+                "ladder": {
+                    "title": "De vertrouwensladder",
+                    "subtitle": "Eén trede tegelijk. Niets klimt vanzelf.",
+                    "notEnforcedNote": "Een startinstelling wordt nog niet afgedwongen. Tot je zelf een trede kiest, doen je agenten dit soort werk zoals nu.",
+                    "heldNote": "Een gestopte actie op een van je computers wacht in Mijn beslissingen en wordt uitgevoerd zodra je haar goedkeurt. Elke andere gestopte actie staat hieronder en wordt later niet vanzelf uitgevoerd.",
+                    "loadError": "We konden de vertrouwensladder niet laden.",
+                    "columnWork": "Wat de agent wil doen",
+                    "columnStatus": "Status",
+                    "states": {
+                        "current": "huidige trede",
+                        "starting": "startinstelling, nog niet afgedwongen",
+                        "available": "beschikbaar",
+                        "notOffered": "niet aangeboden voor dit soort werk",
+                        "aboveLimit": "boven de grens voor dit soort werk"
+                    },
+                    "statusNever": "Nooit beschikbaar",
+                    "statusStarting": "Nog niet afgedwongen",
+                    "statusWorkspace": "Ingesteld voor deze werkruimte",
+                    "statusDefault": "Startinstelling",
+                    "enforce": "{rung} afdwingen",
+                    "goBack": "Terug naar de startinstelling",
+                    "ready": "Klaar voor een hogere trede",
+                    "cellLabel": "{category}: {rung}, {state}"
+                },
+                "category": {
+                    "readInternal": "Lezen in de werkruimte",
+                    "readExternal": "Op het web surfen",
+                    "writeInternal": "Schrijven in de werkruimte",
+                    "writeDestructive": "Verwijderen zonder kopie",
+                    "messageInternal": "Mijn team een bericht sturen",
+                    "messageExternal": "Mensen buiten de werkruimte mailen",
+                    "publishExternal": "Publiceren of samenvoegen",
+                    "spendMetered": "Credits uitgeven",
+                    "spendCommitment": "Kopen, terugbetalen, geld verplaatsen",
+                    "accessGrant": "De eigen toegang uitbreiden",
+                    "machineRun": "Opdrachten uitvoeren op een computer",
+                    "machineAdmin": "Een computer wijzigen",
+                    "agentFanout": "Agenten inhuren, schema’s instellen"
+                },
+                "categoryHelp": {
+                    "readExternal": "Zoeken, pagina’s openen, schermafbeeldingen maken.",
+                    "writeInternal": "Taken, bestanden en notities maken en wijzigen.",
+                    "writeDestructive": "Iets verwijderen wat niet terug te halen is.",
+                    "messageInternal": "Mensen en agenten in deze werkruimte schrijven.",
+                    "messageExternal": "E-mails en kanaalberichten versturen.",
+                    "publishExternal": "Committen, pull requests openen, uitrollen, samenvoegen.",
+                    "spendMetered": "Credits en betaalde diensten gebruiken, binnen je limieten.",
+                    "spendCommitment": "Er gaat echt geld van je rekening.",
+                    "accessGrant": "Zichzelf meer tools, verbindingen of rechten geven.",
+                    "machineRun": "Sessies en opdrachten op je computers.",
+                    "machineAdmin": "Dingen op je computers installeren, starten, stoppen of instellen.",
+                    "agentFanout": "Agenten maken en terugkerend werk plannen."
+                },
+                "rung": {
+                    "off": "Uit",
+                    "draft": "Concept",
+                    "ask": "Vragen",
+                    "auto": "Automatisch"
+                },
+                "rungHelp": {
+                    "off": "De agent wordt geweigerd. Het gebeurt nooit.",
+                    "draft": "Het stopt, en je ziet wat er zou zijn gebeurd.",
+                    "ask": "Het stopt tot je het goedkeurt.",
+                    "auto": "Het gebeurt zonder het je te vragen."
+                },
+                "promote": {
+                    "title": "‘{category}’ één trede hoger zetten",
+                    "now": "Nu",
+                    "next": "Daarna",
+                    "record": "De afgelopen {days} dagen",
+                    "recordCounts": "Beantwoorde beslissingen: {answered}. Goedgekeurd: {approved}. Afgewezen: {rejected}. Ingetrokken: {withdrawn}.",
+                    "recordOther": "Gestopt door andere regels: {count}.",
+                    "recordMissing": "We konden de resultaten voor dit soort werk niet laden.",
+                    "looksReady": "Dit lijkt klaar. Of het hoger gaat, beslis jij.",
+                    "notReady": "De resultaten laten nog niet zien dat het klaar is. Je kunt het toch hoger zetten.",
+                    "nothingGraduates": "Niets klimt vanzelf. Je kunt het altijd meteen weer lager zetten.",
+                    "typeName": "Typ {name} om te bevestigen:",
+                    "cancel": "Annuleren",
+                    "confirm": "Naar {rung}"
+                },
+                "goBack": {
+                    "title": "De trede van ‘{category}’ intrekken?",
+                    "body": "De startinstelling is {rung} en wordt nog niet afgedwongen. Je agenten doen dit soort werk dan zonder het je te vragen.",
+                    "confirm": "Intrekken"
+                },
+                "refuse": {
+                    "skip": "Eén trede tegelijk. Zet het eerst op {rung} en daarna op {next}, als je het daar hebt gevolgd.",
+                    "ceiling": "Dit soort werk stopt altijd voor een mens. Geen instelling verandert dat.",
+                    "money": "Agenten kopen nooit iets, betalen niets terug en verplaatsen geen geld. Heeft een agent een aankoop nodig, dan vraagt hij het je en doe je die zelf."
+                },
+                "toast": {
+                    "saved": "‘{category}’ staat nu op {rung}.",
+                    "failed": "De trede is niet gewijzigd. Probeer het opnieuw."
+                },
+                "refusals": {
+                    "title": "Wat er is gestopt",
+                    "count": "Gestopt in deze periode: {count}",
+                    "loading": "Laden wat er is gestopt…",
+                    "loadError": "We konden niet laden wat er is gestopt. Je tredes gelden nog steeds.",
+                    "older": "Oudere tonen",
+                    "filterPeriod": "Periode",
+                    "lastDays": "Afgelopen {days} dagen",
+                    "filterRail": "Gestopt door",
+                    "allRails": "Elke regel",
+                    "filterCategory": "Soort werk",
+                    "allCategories": "Elk soort werk",
+                    "filterAgent": "Agent",
+                    "allAgents": "Alle agenten",
+                    "held": "Wacht op jou",
+                    "refused": "Geweigerd",
+                    "openRun": "Uitvoering openen",
+                    "openAgent": "Agent openen",
+                    "many": "{count} keer gestopt op {day}",
+                    "manyHint": "Dit lijkt op een verkeerde instelling of instructie.",
+                    "showStops": "Tonen",
+                    "hideStops": "Verbergen",
+                    "newestStops": "Hier staan alleen de nieuwste {shown} van {count}.",
+                    "noMatch": "Er is niets gestopt dat bij deze filters past.",
+                    "clearFilters": "Filters wissen",
+                    "empty": "Er is de afgelopen {days} dagen niets gestopt.",
+                    "emptyHint": "Meestal betekent dat dat je tredes passen bij hoe je werkt. Het kan ook betekenen dat je agenten niets te doen hebben.",
+                    "openRuns": "Uitvoeringen openen"
+                },
+                "rail": {
+                    "platformStop": "Platformstop",
+                    "workspacePause": "Pauze van de werkruimte",
+                    "scopePause": "Pauze van de agent of missie",
+                    "grants": "Toegang tot tools",
+                    "ladder": "Vertrouwensladder",
+                    "caps": "Uitgavenlimiet",
+                    "rules": "Je regels",
+                    "taxonomy": "Onbekend soort werk"
+                },
+                "reason": {
+                    "platformStopped": "De beheerder van het platform heeft alle agenten gestopt.",
+                    "workspacePaused": "De werkruimte is gepauzeerd.",
+                    "scopePaused": "Deze agent of zijn missie is gepauzeerd.",
+                    "rungOff": "Dit soort werk is uitgeschakeld.",
+                    "rungHeld": "Dit soort werk stopt eerst voor jou.",
+                    "ceilingRefused": "Dit soort werk vraagt altijd een mens.",
+                    "capReached": "Er is een uitgavenlimiet bereikt.",
+                    "grantDenied": "De agent heeft geen toegang tot deze tool.",
+                    "ruleBlocked": "Een van je regels heeft het geblokkeerd.",
+                    "policyRefused": "Een beleid van de werkruimte heeft het geweigerd.",
+                    "unclassifiedAction": "We konden niet bepalen wat voor soort werk dit is.",
+                    "instructionWideningAttempt": "Een instructie beweerde blijvende toestemming te hebben. Dat veranderde niets.",
+                    "nonHumanActor": "Een API-sleutel of automatisering probeerde deze instellingen te wijzigen. Dat kan alleen iemand die is ingelogd.",
+                    "safeMode": "De veilige modus stond aan, dus het stopte voor jou."
+                }
             }
         },
         "stats": {

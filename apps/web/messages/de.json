@@ -5686,7 +5686,8 @@
                 "connections": "Verbindungen",
                 "repositories": "Repositories",
                 "agentPlugins": "Agent-Plugins",
-                "everPlatform": "Ever Platform"
+                "everPlatform": "Ever Platform",
+                "safety": "Agentensicherheit"
             },
             "appLauncher": {
                 "intro": "Legen Sie fest, was der App-Starter Ihnen anzeigt. Nur Sie sehen diese Auswahl.",
@@ -7925,6 +7926,171 @@
                 "product": "Ever Works",
                 "integrations": "Integrationen",
                 "plugins": "Plugins"
+            },
+            "safety": {
+                "title": "Agentensicherheit",
+                "subtitle": "Was Ihre Agenten selbstständig tun dürfen und was immer auf Sie wartet.",
+                "ownerOnly": "Nur der Inhaber des Arbeitsbereichs kann das ändern.",
+                "retry": "Erneut versuchen",
+                "safeMode": "Sicherer Modus: Wir konnten Ihre Sicherheitseinstellungen nicht lesen. Bis das wieder geht, hält alles, was etwas ändert, für Sie an. Lesen ist nicht betroffen.",
+                "guarantees": {
+                    "title": "Was die Plattform durchsetzt",
+                    "showMe": "Zeigen",
+                    "caps": "Ist ein Ausgabenlimit erreicht, lehnt die Plattform die Ausgabe ab.",
+                    "rungs": "Nichts, was ein Agent tut, geht über eine Stufe hinaus, die Sie festgelegt haben.",
+                    "decisions": "Braucht ein Agent Ihre Entscheidung, hält er an und fragt Sie.",
+                    "pause": "Ist ein Agent pausiert, startet er keinen neuen Lauf, egal was seine Anweisungen sagen.",
+                    "secrets": "Die geheimen Werte Ihrer Verbindungen werden verschlüsselt gespeichert und nie wieder angezeigt."
+                },
+                "ladder": {
+                    "title": "Die Vertrauensleiter",
+                    "subtitle": "Immer nur eine Stufe auf einmal. Nichts steigt von selbst auf.",
+                    "notEnforcedNote": "Eine Starteinstellung wird noch nicht durchgesetzt. Bis Sie selbst eine Stufe wählen, erledigen Ihre Agenten diese Art von Arbeit so wie heute.",
+                    "heldNote": "Eine angehaltene Aktion auf einem Ihrer Computer wartet unter „Meine Entscheidungen“ und läuft, sobald Sie zustimmen. Jede andere angehaltene Aktion steht unten im Protokoll und läuft später nicht von selbst.",
+                    "loadError": "Wir konnten die Vertrauensleiter nicht laden.",
+                    "columnWork": "Was der Agent tun möchte",
+                    "columnStatus": "Status",
+                    "states": {
+                        "current": "aktuelle Stufe",
+                        "starting": "Starteinstellung, noch nicht durchgesetzt",
+                        "available": "verfügbar",
+                        "notOffered": "für diese Art von Arbeit nicht vorgesehen",
+                        "aboveLimit": "über der Grenze für diese Art von Arbeit"
+                    },
+                    "statusNever": "Nie verfügbar",
+                    "statusStarting": "Noch nicht durchgesetzt",
+                    "statusWorkspace": "Für diesen Arbeitsbereich festgelegt",
+                    "statusDefault": "Starteinstellung",
+                    "enforce": "{rung} durchsetzen",
+                    "goBack": "Zurück zur Starteinstellung",
+                    "ready": "Bereit für die nächste Stufe",
+                    "cellLabel": "{category}: {rung}, {state}"
+                },
+                "category": {
+                    "readInternal": "Im Arbeitsbereich lesen",
+                    "readExternal": "Im Web surfen",
+                    "writeInternal": "Im Arbeitsbereich schreiben",
+                    "writeDestructive": "Ohne Kopie löschen",
+                    "messageInternal": "Meinem Team schreiben",
+                    "messageExternal": "Personen außerhalb E-Mails senden",
+                    "publishExternal": "Veröffentlichen oder zusammenführen",
+                    "spendMetered": "Credits ausgeben",
+                    "spendCommitment": "Kaufen, erstatten, Geld bewegen",
+                    "accessGrant": "Den eigenen Zugriff erweitern",
+                    "machineRun": "Befehle auf einem Computer ausführen",
+                    "machineAdmin": "Einen Computer ändern",
+                    "agentFanout": "Agenten einstellen, Zeitpläne festlegen"
+                },
+                "categoryHelp": {
+                    "readExternal": "Suchen, Seiten öffnen, Screenshots machen.",
+                    "writeInternal": "Aufgaben, Dateien und Notizen anlegen und ändern.",
+                    "writeDestructive": "Etwas entfernen, das sich nicht wiederherstellen lässt.",
+                    "messageInternal": "Personen und Agenten in diesem Arbeitsbereich schreiben.",
+                    "messageExternal": "E-Mails und Kanalnachrichten senden.",
+                    "publishExternal": "Committen, Pull Requests öffnen, bereitstellen, zusammenführen.",
+                    "spendMetered": "Credits und bezahlte Dienste nutzen, innerhalb Ihrer Limits.",
+                    "spendCommitment": "Echtes Geld verlässt Ihr Konto.",
+                    "accessGrant": "Sich selbst mehr Tools, Verbindungen oder Rechte geben.",
+                    "machineRun": "Sitzungen und Befehle auf Ihren Computern.",
+                    "machineAdmin": "Auf Ihren Computern etwas installieren, starten, stoppen oder einrichten.",
+                    "agentFanout": "Agenten anlegen und wiederkehrende Arbeit planen."
+                },
+                "rung": {
+                    "off": "Aus",
+                    "draft": "Entwurf",
+                    "ask": "Nachfragen",
+                    "auto": "Automatisch"
+                },
+                "rungHelp": {
+                    "off": "Der Agent wird abgewiesen. Es passiert nie.",
+                    "draft": "Es hält an, und Sie sehen, was passiert wäre.",
+                    "ask": "Es hält an, bis Sie zustimmen.",
+                    "auto": "Es passiert, ohne Sie zu fragen."
+                },
+                "promote": {
+                    "title": "„{category}“ eine Stufe höher setzen",
+                    "now": "Jetzt",
+                    "next": "Danach",
+                    "record": "Die letzten {days} Tage",
+                    "recordCounts": "Beantwortete Entscheidungen: {answered}. Genehmigt: {approved}. Abgelehnt: {rejected}. Zurückgezogen: {withdrawn}.",
+                    "recordOther": "Durch andere Regeln gestoppt: {count}.",
+                    "recordMissing": "Wir konnten die Bilanz für diese Art von Arbeit nicht laden.",
+                    "looksReady": "Das sieht bereit aus. Ob es höher geht, entscheiden Sie.",
+                    "notReady": "Die Bilanz zeigt noch nicht, dass es bereit ist. Sie können es trotzdem höher setzen.",
+                    "nothingGraduates": "Nichts steigt von selbst auf. Sie können es jederzeit sofort wieder herabsetzen.",
+                    "typeName": "Geben Sie zur Bestätigung {name} ein:",
+                    "cancel": "Abbrechen",
+                    "confirm": "Auf {rung} setzen"
+                },
+                "goBack": {
+                    "title": "Stufe von „{category}“ zurücknehmen?",
+                    "body": "Die Starteinstellung ist {rung} und wird noch nicht durchgesetzt. Ihre Agenten erledigen diese Art von Arbeit dann, ohne Sie zu fragen.",
+                    "confirm": "Zurücknehmen"
+                },
+                "refuse": {
+                    "skip": "Immer nur eine Stufe auf einmal. Setzen Sie es zuerst auf {rung} und dann auf {next}, wenn Sie es dort beobachtet haben.",
+                    "ceiling": "Diese Art von Arbeit hält immer für einen Menschen an. Keine Einstellung ändert das.",
+                    "money": "Agenten kaufen nie etwas, erstatten nichts und bewegen kein Geld. Braucht ein Agent einen Kauf, fragt er Sie, und Sie erledigen ihn selbst."
+                },
+                "toast": {
+                    "saved": "„{category}“ steht jetzt auf {rung}.",
+                    "failed": "Die Stufe wurde nicht geändert. Versuchen Sie es erneut."
+                },
+                "refusals": {
+                    "title": "Was gestoppt wurde",
+                    "count": "In diesem Zeitraum gestoppt: {count}",
+                    "loading": "Gestoppte Aktionen werden geladen …",
+                    "loadError": "Wir konnten nicht laden, was gestoppt wurde. Ihre Stufen gelten weiterhin.",
+                    "older": "Ältere anzeigen",
+                    "filterPeriod": "Zeitraum",
+                    "lastDays": "Letzte {days} Tage",
+                    "filterRail": "Gestoppt durch",
+                    "allRails": "Jede Regel",
+                    "filterCategory": "Art der Arbeit",
+                    "allCategories": "Jede Art von Arbeit",
+                    "filterAgent": "Agent",
+                    "allAgents": "Alle Agenten",
+                    "held": "Wartet auf Sie",
+                    "refused": "Abgelehnt",
+                    "openRun": "Lauf öffnen",
+                    "openAgent": "Agent öffnen",
+                    "many": "Am {day} {count}-mal gestoppt",
+                    "manyHint": "Das sieht nach einer falschen Einstellung oder Anweisung aus.",
+                    "showStops": "Anzeigen",
+                    "hideStops": "Ausblenden",
+                    "newestStops": "Hier stehen nur die neuesten {shown} von {count}.",
+                    "noMatch": "Zu diesen Filtern wurde nichts gestoppt.",
+                    "clearFilters": "Filter zurücksetzen",
+                    "empty": "In den letzten {days} Tagen wurde nichts gestoppt.",
+                    "emptyHint": "Meist heißt das, dass Ihre Stufen zu Ihrer Arbeitsweise passen. Es kann auch heißen, dass Ihre Agenten nichts zu tun haben.",
+                    "openRuns": "Läufe öffnen"
+                },
+                "rail": {
+                    "platformStop": "Plattform-Stopp",
+                    "workspacePause": "Pause des Arbeitsbereichs",
+                    "scopePause": "Pause des Agenten oder der Mission",
+                    "grants": "Tool-Zugriff",
+                    "ladder": "Vertrauensleiter",
+                    "caps": "Ausgabenlimit",
+                    "rules": "Ihre Regeln",
+                    "taxonomy": "Unbekannte Art von Arbeit"
+                },
+                "reason": {
+                    "platformStopped": "Der Betreiber der Plattform hat alle Agenten gestoppt.",
+                    "workspacePaused": "Der Arbeitsbereich ist pausiert.",
+                    "scopePaused": "Dieser Agent oder seine Mission ist pausiert.",
+                    "rungOff": "Diese Art von Arbeit ist ausgeschaltet.",
+                    "rungHeld": "Diese Art von Arbeit hält zuerst für Sie an.",
+                    "ceilingRefused": "Diese Art von Arbeit braucht immer einen Menschen.",
+                    "capReached": "Ein Ausgabenlimit wurde erreicht.",
+                    "grantDenied": "Der Agent hat keinen Zugriff auf dieses Tool.",
+                    "ruleBlocked": "Eine Ihrer Regeln hat es blockiert.",
+                    "policyRefused": "Eine Richtlinie des Arbeitsbereichs hat es abgelehnt.",
+                    "unclassifiedAction": "Wir konnten nicht erkennen, welche Art von Arbeit das ist.",
+                    "instructionWideningAttempt": "Eine Anweisung behauptete, eine Dauererlaubnis zu haben. Das hat nichts geändert.",
+                    "nonHumanActor": "Ein API-Schlüssel oder eine Automatisierung wollte diese Einstellungen ändern. Das kann nur eine angemeldete Person.",
+                    "safeMode": "Der sichere Modus war aktiv, daher hielt es für Sie an."
+                }
             }
         },
         "stats": {

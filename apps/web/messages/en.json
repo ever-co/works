@@ -6016,7 +6016,8 @@
                 "connections": "Connections",
                 "repositories": "Repositories",
                 "agentPlugins": "Agent Plugins",
-                "everPlatform": "Ever Platform"
+                "everPlatform": "Ever Platform",
+                "safety": "Safety"
             },
             "appLauncher": {
                 "intro": "Choose what the App Launcher shows you. Only you see these choices.",
@@ -8255,6 +8256,171 @@
                 "product": "Ever Works",
                 "integrations": "Integrations",
                 "plugins": "Plugins"
+            },
+            "safety": {
+                "title": "Safety",
+                "subtitle": "What your agents can do on their own, and what always stops for you.",
+                "ownerOnly": "Only the workspace owner can change this.",
+                "retry": "Try again",
+                "safeMode": "Safe mode: we could not read your safety settings, so everything that changes anything stops for you until we can. Reading is unaffected.",
+                "guarantees": {
+                    "title": "What the platform enforces",
+                    "showMe": "Show me",
+                    "caps": "When a spending cap is reached, the platform refuses the spend.",
+                    "rungs": "Nothing an agent does goes above a rung you have set.",
+                    "decisions": "When an agent needs your decision, it stops and asks you.",
+                    "pause": "Pausing an agent stops its next run, whatever its instructions say.",
+                    "secrets": "The secret values of your connections are stored encrypted and never shown again."
+                },
+                "ladder": {
+                    "title": "The trust ladder",
+                    "subtitle": "Move one rung at a time. Nothing graduates itself.",
+                    "notEnforcedNote": "A starting setting is not enforced yet. Until you choose a rung yourself, your agents keep doing this kind of work as they do today.",
+                    "heldNote": "A stopped action on one of your computers waits in My Decisions and runs once you approve it. Any other stopped action is written down below and does not run later by itself.",
+                    "loadError": "We could not load the trust ladder.",
+                    "columnWork": "What the agent wants to do",
+                    "columnStatus": "Status",
+                    "states": {
+                        "current": "current rung",
+                        "starting": "starting setting, not enforced yet",
+                        "available": "available",
+                        "notOffered": "not offered for this kind of work",
+                        "aboveLimit": "above the limit for this kind of work"
+                    },
+                    "statusNever": "Never available",
+                    "statusStarting": "Not enforced yet",
+                    "statusWorkspace": "Set for this workspace",
+                    "statusDefault": "Starting setting",
+                    "enforce": "Enforce {rung}",
+                    "goBack": "Back to the starting setting",
+                    "ready": "Ready to move up",
+                    "cellLabel": "{category}: {rung}, {state}"
+                },
+                "category": {
+                    "readInternal": "Read inside the workspace",
+                    "readExternal": "Browse the web",
+                    "writeInternal": "Write inside the workspace",
+                    "writeDestructive": "Delete without a copy",
+                    "messageInternal": "Message my team",
+                    "messageExternal": "Email people outside",
+                    "publishExternal": "Publish or merge",
+                    "spendMetered": "Spend credits",
+                    "spendCommitment": "Buy, refund, move money",
+                    "accessGrant": "Widen its own access",
+                    "machineRun": "Run commands on a computer",
+                    "machineAdmin": "Change a computer",
+                    "agentFanout": "Hire agents, set schedules"
+                },
+                "categoryHelp": {
+                    "readExternal": "Search, open pages, take screenshots.",
+                    "writeInternal": "Create and change tasks, files and notes.",
+                    "writeDestructive": "Remove something that cannot be brought back.",
+                    "messageInternal": "Write to people and agents in this workspace.",
+                    "messageExternal": "Send email and channel messages.",
+                    "publishExternal": "Commit, open pull requests, deploy, merge.",
+                    "spendMetered": "Use credits and paid services, within your caps.",
+                    "spendCommitment": "Real money leaves your account.",
+                    "accessGrant": "Give itself more tools, connections or rights.",
+                    "machineRun": "Sessions and commands on your computers.",
+                    "machineAdmin": "Install, start, stop or set up things on your computers.",
+                    "agentFanout": "Create agents and plan recurring work."
+                },
+                "rung": {
+                    "off": "Off",
+                    "draft": "Draft",
+                    "ask": "Ask",
+                    "auto": "Auto"
+                },
+                "rungHelp": {
+                    "off": "The agent is refused. It never happens.",
+                    "draft": "It stops, and you see what would have happened.",
+                    "ask": "It stops until you approve it.",
+                    "auto": "It happens without asking you."
+                },
+                "promote": {
+                    "title": "Move “{category}” up one rung",
+                    "now": "Now",
+                    "next": "Next",
+                    "record": "The last {days} days",
+                    "recordCounts": "Decisions answered: {answered}. Approved: {approved}. Rejected: {rejected}. Withdrawn: {withdrawn}.",
+                    "recordOther": "Stopped by other rules: {count}.",
+                    "recordMissing": "We could not load the record for this kind of work.",
+                    "looksReady": "This looks ready. Moving it up is your decision.",
+                    "notReady": "The record does not show it is ready yet. You can still move it up.",
+                    "nothingGraduates": "Nothing graduates itself. You can move it back down at any time, at once.",
+                    "typeName": "Type {name} to confirm:",
+                    "cancel": "Cancel",
+                    "confirm": "Move to {rung}"
+                },
+                "goBack": {
+                    "title": "Take back the rung of “{category}”?",
+                    "body": "The starting setting is {rung}, and it is not enforced yet. Your agents will do this kind of work without asking you.",
+                    "confirm": "Take it back"
+                },
+                "refuse": {
+                    "skip": "One rung at a time. Move it to {rung} first, then to {next} once you have watched it there.",
+                    "ceiling": "This kind of work always stops for a person. No setting changes that.",
+                    "money": "Agents never buy, refund or move money. When an agent needs a purchase, it asks you and you make it yourself."
+                },
+                "toast": {
+                    "saved": "“{category}” is now on {rung}.",
+                    "failed": "The rung was not changed. Try again."
+                },
+                "refusals": {
+                    "title": "What was stopped",
+                    "count": "Stopped in this period: {count}",
+                    "loading": "Loading what was stopped…",
+                    "loadError": "We could not load what was stopped. Your rungs still apply.",
+                    "older": "Show older",
+                    "filterPeriod": "Period",
+                    "lastDays": "Last {days} days",
+                    "filterRail": "Stopped by",
+                    "allRails": "Every rule",
+                    "filterCategory": "Kind of work",
+                    "allCategories": "Every kind of work",
+                    "filterAgent": "Agent",
+                    "allAgents": "All agents",
+                    "held": "Held for you",
+                    "refused": "Refused",
+                    "openRun": "Open the run",
+                    "openAgent": "Open the agent",
+                    "many": "Stopped {count} times on {day}",
+                    "manyHint": "This looks like a wrong setting or instruction.",
+                    "showStops": "Show them",
+                    "hideStops": "Hide them",
+                    "newestStops": "Only the newest {shown} of {count} are listed here.",
+                    "noMatch": "Nothing was stopped that matches these filters.",
+                    "clearFilters": "Clear the filters",
+                    "empty": "Nothing was stopped in the last {days} days.",
+                    "emptyHint": "That usually means your rungs match how you work. It can also mean your agents are idle.",
+                    "openRuns": "Open the runs"
+                },
+                "rail": {
+                    "platformStop": "Platform stop",
+                    "workspacePause": "Workspace pause",
+                    "scopePause": "Agent or mission pause",
+                    "grants": "Tool access",
+                    "ladder": "Trust ladder",
+                    "caps": "Spending cap",
+                    "rules": "Your rules",
+                    "taxonomy": "Unknown kind of work"
+                },
+                "reason": {
+                    "platformStopped": "The platform operator has stopped all agents.",
+                    "workspacePaused": "The workspace is paused.",
+                    "scopePaused": "This agent or its mission is paused.",
+                    "rungOff": "This kind of work is switched off.",
+                    "rungHeld": "This kind of work stops for you first.",
+                    "ceilingRefused": "This kind of work always needs a person.",
+                    "capReached": "A spending cap was reached.",
+                    "grantDenied": "The agent has no access to this tool.",
+                    "ruleBlocked": "One of your rules blocked it.",
+                    "policyRefused": "A workspace policy refused it.",
+                    "unclassifiedAction": "We could not tell which kind of work this is.",
+                    "instructionWideningAttempt": "An instruction claimed standing permission. It did not change anything.",
+                    "nonHumanActor": "An API key or an automation tried to change these settings. Only a signed-in person can.",
+                    "safeMode": "Safe mode was on, so it stopped for you."
+                }
             }
         },
         "stats": {

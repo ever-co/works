@@ -5445,7 +5445,8 @@
                 "connections": "连接",
                 "repositories": "仓库",
                 "agentPlugins": "智能体插件",
-                "everPlatform": "Ever Platform"
+                "everPlatform": "Ever Platform",
+                "safety": "智能体安全"
             },
             "appLauncher": {
                 "intro": "选择应用启动器向你显示的内容。这些选择只有你能看到。",
@@ -7684,6 +7685,171 @@
                 "product": "Ever Works",
                 "integrations": "集成",
                 "plugins": "插件"
+            },
+            "safety": {
+                "title": "智能体安全",
+                "subtitle": "您的智能体可以自行做什么，以及什么始终会停下来等您。",
+                "ownerOnly": "只有工作区所有者可以更改此设置。",
+                "retry": "重试",
+                "safeMode": "安全模式：我们无法读取您的安全设置，因此在恢复之前，任何会产生更改的操作都会停下来等您。读取不受影响。",
+                "guarantees": {
+                    "title": "平台强制执行的规则",
+                    "showMe": "查看",
+                    "caps": "达到支出上限时，平台会拒绝该笔支出。",
+                    "rungs": "智能体的任何操作都不会超过您设定的级别。",
+                    "decisions": "当智能体需要您的决定时，它会停下来询问您。",
+                    "pause": "已暂停的智能体不会开始新的运行，无论其指令怎么说。",
+                    "secrets": "连接的机密值会加密存储，且不会再次显示。"
+                },
+                "ladder": {
+                    "title": "信任阶梯",
+                    "subtitle": "一次一级。没有任何工作会自动升级。",
+                    "notEnforcedNote": "初始设置尚未强制执行。在您亲自选择级别之前，智能体仍会像现在一样处理这类工作。",
+                    "heldNote": "在您的计算机上被停下的操作会在“我的决策”中等待，批准后即会运行。其他被停下的操作会记录在下方，之后不会自动运行。",
+                    "loadError": "我们无法加载信任阶梯。",
+                    "columnWork": "智能体想做的事",
+                    "columnStatus": "状态",
+                    "states": {
+                        "current": "当前级别",
+                        "starting": "初始设置，尚未强制执行",
+                        "available": "可选",
+                        "notOffered": "不适用于这类工作",
+                        "aboveLimit": "超出这类工作的上限"
+                    },
+                    "statusNever": "始终不可用",
+                    "statusStarting": "尚未强制执行",
+                    "statusWorkspace": "已为此工作区设定",
+                    "statusDefault": "初始设置",
+                    "enforce": "强制执行“{rung}”",
+                    "goBack": "恢复初始设置",
+                    "ready": "可以升级",
+                    "cellLabel": "{category}：{rung}，{state}"
+                },
+                "category": {
+                    "readInternal": "在工作区内读取",
+                    "readExternal": "浏览网页",
+                    "writeInternal": "在工作区内写入",
+                    "writeDestructive": "无副本删除",
+                    "messageInternal": "给我的团队发消息",
+                    "messageExternal": "给外部人员发邮件",
+                    "publishExternal": "发布或合并",
+                    "spendMetered": "消耗积分",
+                    "spendCommitment": "购买、退款、转移资金",
+                    "accessGrant": "扩大自身的访问权限",
+                    "machineRun": "在计算机上运行命令",
+                    "machineAdmin": "更改计算机",
+                    "agentFanout": "雇用智能体、设置计划"
+                },
+                "categoryHelp": {
+                    "readExternal": "搜索、打开网页、截屏。",
+                    "writeInternal": "创建和更改任务、文件和笔记。",
+                    "writeDestructive": "移除无法恢复的内容。",
+                    "messageInternal": "给此工作区中的人员和智能体写消息。",
+                    "messageExternal": "发送邮件和频道消息。",
+                    "publishExternal": "提交代码、打开拉取请求、部署、合并。",
+                    "spendMetered": "在您的上限内使用积分和付费服务。",
+                    "spendCommitment": "真实资金会从您的账户支出。",
+                    "accessGrant": "给自己更多工具、连接或权限。",
+                    "machineRun": "您计算机上的会话和命令。",
+                    "machineAdmin": "在您的计算机上安装、启动、停止或设置内容。",
+                    "agentFanout": "创建智能体并安排重复性工作。"
+                },
+                "rung": {
+                    "off": "已关闭",
+                    "draft": "草稿",
+                    "ask": "询问",
+                    "auto": "自动"
+                },
+                "rungHelp": {
+                    "off": "智能体会被拒绝，操作不会发生。",
+                    "draft": "操作会停下，您可以看到原本会发生什么。",
+                    "ask": "操作会停下，直到您批准。",
+                    "auto": "操作会直接进行，不会询问您。"
+                },
+                "promote": {
+                    "title": "将“{category}”提升一级",
+                    "now": "当前",
+                    "next": "之后",
+                    "record": "最近 {days} 天",
+                    "recordCounts": "已答复的决策：{answered}。已批准：{approved}。已拒绝：{rejected}。已撤回：{withdrawn}。",
+                    "recordOther": "被其他规则停下：{count}。",
+                    "recordMissing": "我们无法加载这类工作的记录。",
+                    "looksReady": "看起来已经可以升级。是否升级由您决定。",
+                    "notReady": "记录尚未显示可以升级。您仍然可以提升级别。",
+                    "nothingGraduates": "没有任何工作会自动升级。您可以随时立即将其降回。",
+                    "typeName": "输入 {name} 以确认：",
+                    "cancel": "取消",
+                    "confirm": "改为“{rung}”"
+                },
+                "goBack": {
+                    "title": "撤销“{category}”的级别？",
+                    "body": "初始设置为“{rung}”，尚未强制执行。您的智能体将直接处理这类工作，不会询问您。",
+                    "confirm": "撤销"
+                },
+                "refuse": {
+                    "skip": "一次一级。请先改为“{rung}”，观察一段时间后再改为“{next}”。",
+                    "ceiling": "这类工作始终会停下来等待人工处理，任何设置都无法更改。",
+                    "money": "智能体绝不会购买、退款或转移资金。当智能体需要购买时，它会询问您，由您亲自完成。"
+                },
+                "toast": {
+                    "saved": "“{category}”现在为“{rung}”。",
+                    "failed": "级别未更改。请重试。"
+                },
+                "refusals": {
+                    "title": "被停下的操作",
+                    "count": "此期间停下的次数：{count}",
+                    "loading": "正在加载被停下的操作…",
+                    "loadError": "我们无法加载被停下的操作。您设定的级别仍然有效。",
+                    "older": "显示更早的记录",
+                    "filterPeriod": "时间段",
+                    "lastDays": "最近 {days} 天",
+                    "filterRail": "停下原因",
+                    "allRails": "所有规则",
+                    "filterCategory": "工作类型",
+                    "allCategories": "所有工作类型",
+                    "filterAgent": "智能体",
+                    "allAgents": "所有智能体",
+                    "held": "等待您处理",
+                    "refused": "已拒绝",
+                    "openRun": "打开运行",
+                    "openAgent": "打开智能体",
+                    "many": "{day} 停下 {count} 次",
+                    "manyHint": "这看起来像是设置或指令有误。",
+                    "showStops": "显示",
+                    "hideStops": "隐藏",
+                    "newestStops": "此处仅显示 {count} 次中最近的 {shown} 次。",
+                    "noMatch": "没有符合这些筛选条件的记录。",
+                    "clearFilters": "清除筛选条件",
+                    "empty": "最近 {days} 天没有操作被停下。",
+                    "emptyHint": "这通常表示您设定的级别符合您的工作方式，也可能表示您的智能体处于空闲状态。",
+                    "openRuns": "打开运行列表"
+                },
+                "rail": {
+                    "platformStop": "平台停止",
+                    "workspacePause": "工作区暂停",
+                    "scopePause": "智能体或使命暂停",
+                    "grants": "工具访问权限",
+                    "ladder": "信任阶梯",
+                    "caps": "支出上限",
+                    "rules": "您的规则",
+                    "taxonomy": "未知工作类型"
+                },
+                "reason": {
+                    "platformStopped": "平台运营方已停止所有智能体。",
+                    "workspacePaused": "工作区已暂停。",
+                    "scopePaused": "此智能体或其使命已暂停。",
+                    "rungOff": "这类工作已关闭。",
+                    "rungHeld": "这类工作会先停下来等您。",
+                    "ceilingRefused": "这类工作始终需要人工处理。",
+                    "capReached": "已达到支出上限。",
+                    "grantDenied": "智能体无权使用此工具。",
+                    "ruleBlocked": "您的一条规则阻止了它。",
+                    "policyRefused": "工作区策略拒绝了它。",
+                    "unclassifiedAction": "我们无法判断这属于哪类工作。",
+                    "instructionWideningAttempt": "有指令声称拥有长期许可，但没有改变任何设置。",
+                    "nonHumanActor": "有 API 密钥或自动化程序试图更改这些设置。只有已登录的人员才能更改。",
+                    "safeMode": "安全模式已开启，因此操作停下来等您。"
+                }
             }
         },
         "stats": {

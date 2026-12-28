@@ -5445,7 +5445,8 @@
                 "connections": "接続",
                 "repositories": "リポジトリ",
                 "agentPlugins": "エージェントプラグイン",
-                "everPlatform": "Ever Platform"
+                "everPlatform": "Ever Platform",
+                "safety": "安全"
             },
             "appLauncher": {
                 "intro": "アプリランチャーに表示する内容を選べます。この選択はあなただけに表示されます。",
@@ -7684,6 +7685,171 @@
                 "product": "Ever Works",
                 "integrations": "連携",
                 "plugins": "プラグイン"
+            },
+            "safety": {
+                "title": "安全",
+                "subtitle": "エージェントが自分で行えることと、必ずあなたを待つことを決めます。",
+                "ownerOnly": "これを変更できるのはワークスペースの所有者だけです。",
+                "retry": "もう一度試す",
+                "safeMode": "セーフモード：安全設定を読み込めなかったため、読み込めるまで、何かを変更する操作はすべて止まってあなたを待ちます。読み取りには影響しません。",
+                "guarantees": {
+                    "title": "プラットフォームが守らせること",
+                    "showMe": "見る",
+                    "caps": "支出の上限に達すると、プラットフォームがその支出を拒否します。",
+                    "rungs": "エージェントの操作が、あなたの決めた段階を超えることはありません。",
+                    "decisions": "エージェントはあなたの判断が必要になると、止まって尋ねます。",
+                    "pause": "一時停止中のエージェントは、指示の内容にかかわらず新しい実行を始めません。",
+                    "secrets": "接続のシークレット値は暗号化して保存され、再表示されることはありません。"
+                },
+                "ladder": {
+                    "title": "信頼のはしご",
+                    "subtitle": "一度に一段ずつ動かします。自動で上がることはありません。",
+                    "notEnforcedNote": "初期設定はまだ適用されていません。あなたが段階を選ぶまで、エージェントはこの種類の作業を今までどおり行います。",
+                    "heldNote": "あなたのコンピューターで止まった操作は「あなたの判断」で待機し、承認すると実行されます。それ以外の止まった操作は下に記録され、後から自動で実行されることはありません。",
+                    "loadError": "信頼のはしごを読み込めませんでした。",
+                    "columnWork": "エージェントがしたいこと",
+                    "columnStatus": "状態",
+                    "states": {
+                        "current": "現在の段階",
+                        "starting": "初期設定（まだ適用されていません）",
+                        "available": "選択可能",
+                        "notOffered": "この種類の作業では選べません",
+                        "aboveLimit": "この種類の作業の上限を超えています"
+                    },
+                    "statusNever": "利用できません",
+                    "statusStarting": "まだ適用されていません",
+                    "statusWorkspace": "このワークスペースで設定済み",
+                    "statusDefault": "初期設定",
+                    "enforce": "「{rung}」を適用",
+                    "goBack": "初期設定に戻す",
+                    "ready": "一段上げられます",
+                    "cellLabel": "{category}：{rung}、{state}"
+                },
+                "category": {
+                    "readInternal": "ワークスペース内を読む",
+                    "readExternal": "ウェブを閲覧",
+                    "writeInternal": "ワークスペース内に書き込む",
+                    "writeDestructive": "コピーを残さず削除",
+                    "messageInternal": "チームにメッセージを送る",
+                    "messageExternal": "外部の人にメールを送る",
+                    "publishExternal": "公開またはマージ",
+                    "spendMetered": "クレジットを消費",
+                    "spendCommitment": "購入、返金、送金",
+                    "accessGrant": "自分のアクセス権を広げる",
+                    "machineRun": "コンピューターでコマンドを実行",
+                    "machineAdmin": "コンピューターを変更",
+                    "agentFanout": "エージェントの雇用とスケジュールの設定"
+                },
+                "categoryHelp": {
+                    "readExternal": "検索、ページを開く、スクリーンショットの撮影。",
+                    "writeInternal": "タスク、ファイル、メモの作成と変更。",
+                    "writeDestructive": "元に戻せないものの削除。",
+                    "messageInternal": "このワークスペースの人やエージェントへのメッセージ。",
+                    "messageExternal": "メールとチャンネルメッセージの送信。",
+                    "publishExternal": "コミット、プルリクエストの作成、デプロイ、マージ。",
+                    "spendMetered": "上限の範囲内でのクレジットと有料サービスの利用。",
+                    "spendCommitment": "あなたの口座から実際のお金が出ていきます。",
+                    "accessGrant": "自分にツール、接続、権限を追加すること。",
+                    "machineRun": "あなたのコンピューターでのセッションとコマンド。",
+                    "machineAdmin": "あなたのコンピューターでのインストール、起動、停止、設定。",
+                    "agentFanout": "エージェントの作成と繰り返し作業の計画。"
+                },
+                "rung": {
+                    "off": "オフ",
+                    "draft": "ドラフト",
+                    "ask": "確認",
+                    "auto": "自動"
+                },
+                "rungHelp": {
+                    "off": "エージェントは拒否され、実行されることはありません。",
+                    "draft": "止まり、何が起きるはずだったかを確認できます。",
+                    "ask": "あなたが承認するまで止まります。",
+                    "auto": "あなたに尋ねずに実行されます。"
+                },
+                "promote": {
+                    "title": "「{category}」を一段上げる",
+                    "now": "現在",
+                    "next": "変更後",
+                    "record": "過去 {days} 日間",
+                    "recordCounts": "回答した判断：{answered}。承認：{approved}。却下：{rejected}。取り下げ：{withdrawn}。",
+                    "recordOther": "ほかのルールで止まった回数：{count}。",
+                    "recordMissing": "この種類の作業の記録を読み込めませんでした。",
+                    "looksReady": "準備ができているようです。上げるかどうかはあなたが決めます。",
+                    "notReady": "記録ではまだ準備ができているとは言えません。それでも上げることはできます。",
+                    "nothingGraduates": "自動で上がることはありません。いつでもすぐに下げられます。",
+                    "typeName": "確認のため {name} と入力してください：",
+                    "cancel": "キャンセル",
+                    "confirm": "「{rung}」に変更"
+                },
+                "goBack": {
+                    "title": "「{category}」の段階を取り消しますか？",
+                    "body": "初期設定は「{rung}」で、まだ適用されていません。エージェントはこの種類の作業をあなたに尋ねずに行います。",
+                    "confirm": "取り消す"
+                },
+                "refuse": {
+                    "skip": "一度に一段ずつです。まず「{rung}」にして、様子を見てから「{next}」にしてください。",
+                    "ceiling": "この種類の作業は必ず止まって人を待ちます。これを変える設定はありません。",
+                    "money": "エージェントが購入、返金、送金を行うことはありません。購入が必要になるとあなたに尋ね、あなた自身が行います。"
+                },
+                "toast": {
+                    "saved": "「{category}」は「{rung}」になりました。",
+                    "failed": "段階は変更されませんでした。もう一度お試しください。"
+                },
+                "refusals": {
+                    "title": "止められた操作",
+                    "count": "この期間に止まった回数：{count}",
+                    "loading": "止められた操作を読み込んでいます…",
+                    "loadError": "止められた操作を読み込めませんでした。段階の設定は引き続き有効です。",
+                    "older": "以前の記録を表示",
+                    "filterPeriod": "期間",
+                    "lastDays": "過去 {days} 日間",
+                    "filterRail": "止めたルール",
+                    "allRails": "すべてのルール",
+                    "filterCategory": "作業の種類",
+                    "allCategories": "すべての作業の種類",
+                    "filterAgent": "エージェント",
+                    "allAgents": "すべてのエージェント",
+                    "held": "あなたを待っています",
+                    "refused": "拒否",
+                    "openRun": "実行を開く",
+                    "openAgent": "エージェントを開く",
+                    "many": "{day} に {count} 回止まりました",
+                    "manyHint": "設定または指示が間違っているようです。",
+                    "showStops": "表示する",
+                    "hideStops": "隠す",
+                    "newestStops": "ここには {count} 件のうち新しい {shown} 件だけを表示しています。",
+                    "noMatch": "これらのフィルターに一致する記録はありません。",
+                    "clearFilters": "フィルターを解除",
+                    "empty": "過去 {days} 日間に止められた操作はありません。",
+                    "emptyHint": "通常は、段階の設定があなたの働き方に合っていることを意味します。エージェントが動いていない可能性もあります。",
+                    "openRuns": "実行の一覧を開く"
+                },
+                "rail": {
+                    "platformStop": "プラットフォームの停止",
+                    "workspacePause": "ワークスペースの一時停止",
+                    "scopePause": "エージェントまたはミッションの一時停止",
+                    "grants": "ツールの利用権限",
+                    "ladder": "信頼のはしご",
+                    "caps": "支出の上限",
+                    "rules": "あなたのルール",
+                    "taxonomy": "不明な作業の種類"
+                },
+                "reason": {
+                    "platformStopped": "プラットフォームの運営者がすべてのエージェントを停止しました。",
+                    "workspacePaused": "ワークスペースは一時停止中です。",
+                    "scopePaused": "このエージェントまたはそのミッションは一時停止中です。",
+                    "rungOff": "この種類の作業はオフになっています。",
+                    "rungHeld": "この種類の作業は、まず止まってあなたを待ちます。",
+                    "ceilingRefused": "この種類の作業には必ず人が必要です。",
+                    "capReached": "支出の上限に達しました。",
+                    "grantDenied": "エージェントにはこのツールを使う権限がありません。",
+                    "ruleBlocked": "あなたのルールの一つがブロックしました。",
+                    "policyRefused": "ワークスペースのポリシーが拒否しました。",
+                    "unclassifiedAction": "どの種類の作業かを判別できませんでした。",
+                    "instructionWideningAttempt": "ある指示が恒久的な許可を主張しましたが、何も変わっていません。",
+                    "nonHumanActor": "API キーまたは自動化がこの設定を変更しようとしました。変更できるのはサインインした人だけです。",
+                    "safeMode": "セーフモードが有効だったため、止まってあなたを待ちました。"
+                }
             }
         },
         "stats": {

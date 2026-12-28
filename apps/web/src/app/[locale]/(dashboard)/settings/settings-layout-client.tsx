@@ -27,6 +27,7 @@ import {
     LayoutGrid,
     Globe,
     Webhook,
+    ShieldCheck,
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useMemo } from 'react';
@@ -348,6 +349,17 @@ export function SettingsLayoutClient({
         [t, fleetEnabled, appLauncherEnabled, everPlatformEnabled],
     );
 
+    // What agents may do on their own: right above the Danger Zone, at the bottom.
+    const safetyTab: StaticTab = useMemo(
+        () => ({
+            id: 'safety',
+            label: t('tabs.safety'),
+            icon: ShieldCheck,
+            href: ROUTES.DASHBOARD_SETTINGS_SAFETY,
+        }),
+        [t],
+    );
+
     // Danger zone tab (always at bottom)
     const dangerTab: StaticTab = useMemo(
         () => ({
@@ -468,8 +480,11 @@ export function SettingsLayoutClient({
                             </div>
                         )}
 
-                        {/* Danger zone at bottom */}
-                        <div className="pt-4">{renderStaticTab(dangerTab)}</div>
+                        {/* Safety and the danger zone at bottom */}
+                        <div className="pt-4">
+                            {renderStaticTab(safetyTab)}
+                            {renderStaticTab(dangerTab)}
+                        </div>
                     </nav>
                 </div>
 

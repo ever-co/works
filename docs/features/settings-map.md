@@ -11,8 +11,8 @@ under **Settings**. This page is an orientation: what each entry in the settings
 and which feature page covers it in depth.
 
 Settings is laid out as a sidebar next to the page content. The sidebar has the account and platform pages in four labelled groups,
-**Account**, **Organization**, **Ever Works** and **Integrations**, then a **Plugins** group, and **Danger Zone**
-pinned at the bottom.
+**Account**, **Organization**, **Ever Works** and **Integrations**, then a **Plugins** group, and **Safety** and
+**Danger Zone** pinned at the bottom.
 
 ## Account and platform
 
@@ -42,6 +42,7 @@ pinned at the bottom.
 | **Ever Gauzy**      | Connect this workspace to Ever Gauzy so tasks, teams, goals and more stay in sync in both directions, at `/settings/integrations/ever-gauzy`.                                                                                                                                                            |
 | **Billing**         | Your plan, balance, invoices and the credits ledger. See [Credits & Billing](./credits-and-billing.md).                                                                                                                                                                                                  |
 | **Usage & Credits** | Where the credits went — per day, model, agent and Work. See [below](#usage--credits).                                                                                                                                                                                                                   |
+| **Safety**          | What your Agents may do on their own, kind of work by kind of work, and the log of what was stopped. Everyone in the workspace can read it, only its owner can change it. See [below](#safety).                                                                                                          |
 | **Danger Zone**     | Exporting your account data and deleting your account, behind a typed-email confirmation. Always last in the sidebar.                                                                                                                                                                                    |
 
 **Fleet** sits directly above **Job Runtime** on purpose: Fleet is _where_ work can run, Job Runtime
@@ -61,6 +62,25 @@ path. The **Integrations** group label above them is deliberately not a link: `/
 no index page and soft-404s, so always link the pages directly. **Channels** and **Email Addresses**, together
 with **Notifications**, are also the only in-product entry points to those pages — before they were
 added the pages existed but could be reached only by typing the URL.
+
+### Safety
+
+**Settings → Safety** (`/settings/safety`) has three parts.
+
+**What the platform enforces** lists five guarantees, each with a **Show me** link to the page where you can check it.
+
+**The trust ladder** has one row per kind of work (browse the web, publish or merge, run commands on a computer, …) and
+four rungs: **Off** refuses it, **Draft** stops it and shows what would have happened, **Ask** stops it until you
+approve, **Auto** lets it happen. Moving down takes effect at once. Moving up goes one rung at a time and shows you the
+last 30 days first; moving to **Auto** also asks you to type the name of the row. Some rows stop at **Ask**, and
+**Buy, refund, move money** is never available to an Agent.
+
+A row marked **Not enforced yet** shows a starting setting: your Agents keep working as they do today until you choose a
+rung for that row, or press **Enforce**. **Back to the starting setting** takes your choice away again.
+
+**What was stopped** lists the last 7, 30 or 90 days, with filters by rule, kind of work and Agent. A day with many
+identical stops is one line you can open. A held action on one of your computers waits in **My Decisions** and runs once
+you approve it. Any other held action does not run later by itself: move the rung, then let the Agent do it again.
 
 ### Adding an email address
 

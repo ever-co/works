@@ -5686,7 +5686,8 @@
                 "connections": "Connexions",
                 "repositories": "Dépôts",
                 "agentPlugins": "Plugins d’agent",
-                "everPlatform": "Ever Platform"
+                "everPlatform": "Ever Platform",
+                "safety": "Sécurité des agents"
             },
             "appLauncher": {
                 "intro": "Choisissez ce que le Lanceur d’applis vous montre. Vous seul voyez ces choix.",
@@ -7925,6 +7926,171 @@
                 "product": "Ever Works",
                 "integrations": "Intégrations",
                 "plugins": "Plugins"
+            },
+            "safety": {
+                "title": "Sécurité des agents",
+                "subtitle": "Ce que vos agents peuvent faire seuls, et ce qui s’arrête toujours pour vous.",
+                "ownerOnly": "Seul le propriétaire de l’espace de travail peut modifier cela.",
+                "retry": "Réessayer",
+                "safeMode": "Mode sans échec : nous n’avons pas pu lire vos réglages de sécurité, donc tout ce qui modifie quelque chose s’arrête pour vous en attendant. La lecture n’est pas concernée.",
+                "guarantees": {
+                    "title": "Ce que la plateforme impose",
+                    "showMe": "Voir",
+                    "caps": "Quand un plafond de dépenses est atteint, la plateforme refuse la dépense.",
+                    "rungs": "Rien de ce que fait un agent ne dépasse un échelon que vous avez défini.",
+                    "decisions": "Quand un agent a besoin de votre décision, il s’arrête et vous la demande.",
+                    "pause": "Un agent mis en pause ne démarre plus d’exécution, quoi que disent ses instructions.",
+                    "secrets": "Les valeurs secrètes de vos connexions sont stockées chiffrées et ne sont plus jamais affichées."
+                },
+                "ladder": {
+                    "title": "L’échelle de confiance",
+                    "subtitle": "Un échelon à la fois. Rien ne monte tout seul.",
+                    "notEnforcedNote": "Un réglage de départ n’est pas encore appliqué. Tant que vous n’avez pas choisi vous-même un échelon, vos agents font ce type de travail comme aujourd’hui.",
+                    "heldNote": "Une action arrêtée sur l’un de vos ordinateurs attend dans Mes décisions et s’exécute dès que vous l’approuvez. Toute autre action arrêtée est notée ci-dessous et ne s’exécute pas d’elle-même plus tard.",
+                    "loadError": "Nous n’avons pas pu charger l’échelle de confiance.",
+                    "columnWork": "Ce que l’agent veut faire",
+                    "columnStatus": "État",
+                    "states": {
+                        "current": "échelon actuel",
+                        "starting": "réglage de départ, pas encore appliqué",
+                        "available": "disponible",
+                        "notOffered": "non proposé pour ce type de travail",
+                        "aboveLimit": "au-dessus de la limite pour ce type de travail"
+                    },
+                    "statusNever": "Jamais disponible",
+                    "statusStarting": "Pas encore appliqué",
+                    "statusWorkspace": "Défini pour cet espace de travail",
+                    "statusDefault": "Réglage de départ",
+                    "enforce": "Appliquer {rung}",
+                    "goBack": "Revenir au réglage de départ",
+                    "ready": "Prêt à monter",
+                    "cellLabel": "{category}: {rung}, {state}"
+                },
+                "category": {
+                    "readInternal": "Lire dans l’espace de travail",
+                    "readExternal": "Naviguer sur le Web",
+                    "writeInternal": "Écrire dans l’espace de travail",
+                    "writeDestructive": "Supprimer sans copie",
+                    "messageInternal": "Écrire à mon équipe",
+                    "messageExternal": "Envoyer des e-mails à l’extérieur",
+                    "publishExternal": "Publier ou fusionner",
+                    "spendMetered": "Dépenser des crédits",
+                    "spendCommitment": "Acheter, rembourser, déplacer de l’argent",
+                    "accessGrant": "Élargir son propre accès",
+                    "machineRun": "Exécuter des commandes sur un ordinateur",
+                    "machineAdmin": "Modifier un ordinateur",
+                    "agentFanout": "Recruter des agents, planifier"
+                },
+                "categoryHelp": {
+                    "readExternal": "Rechercher, ouvrir des pages, faire des captures d’écran.",
+                    "writeInternal": "Créer et modifier des tâches, des fichiers et des notes.",
+                    "writeDestructive": "Supprimer quelque chose qui ne peut pas être récupéré.",
+                    "messageInternal": "Écrire aux personnes et aux agents de cet espace de travail.",
+                    "messageExternal": "Envoyer des e-mails et des messages dans des canaux.",
+                    "publishExternal": "Faire des commits, ouvrir des pull requests, déployer, fusionner.",
+                    "spendMetered": "Utiliser des crédits et des services payants, dans la limite de vos plafonds.",
+                    "spendCommitment": "De l’argent réel quitte votre compte.",
+                    "accessGrant": "S’accorder plus d’outils, de connexions ou de droits.",
+                    "machineRun": "Sessions et commandes sur vos ordinateurs.",
+                    "machineAdmin": "Installer, démarrer, arrêter ou configurer des éléments sur vos ordinateurs.",
+                    "agentFanout": "Créer des agents et planifier du travail récurrent."
+                },
+                "rung": {
+                    "off": "Désactivé",
+                    "draft": "Brouillon",
+                    "ask": "Demander",
+                    "auto": "Auto"
+                },
+                "rungHelp": {
+                    "off": "L’agent essuie un refus. Cela n’arrive jamais.",
+                    "draft": "Cela s’arrête, et vous voyez ce qui se serait passé.",
+                    "ask": "Cela s’arrête jusqu’à votre approbation.",
+                    "auto": "Cela se fait sans vous demander."
+                },
+                "promote": {
+                    "title": "Monter « {category} » d’un échelon",
+                    "now": "Maintenant",
+                    "next": "Ensuite",
+                    "record": "Les {days} derniers jours",
+                    "recordCounts": "Décisions prises : {answered}. Approuvées : {approved}. Refusées : {rejected}. Retirées : {withdrawn}.",
+                    "recordOther": "Arrêts dus à d’autres règles : {count}.",
+                    "recordMissing": "Nous n’avons pas pu charger le bilan de ce type de travail.",
+                    "looksReady": "Cela semble prêt. C’est à vous de décider de monter.",
+                    "notReady": "Le bilan ne montre pas encore que c’est prêt. Vous pouvez monter quand même.",
+                    "nothingGraduates": "Rien ne monte tout seul. Vous pouvez redescendre à tout moment, immédiatement.",
+                    "typeName": "Saisissez {name} pour confirmer :",
+                    "cancel": "Annuler",
+                    "confirm": "Passer à {rung}"
+                },
+                "goBack": {
+                    "title": "Retirer l’échelon de « {category} » ?",
+                    "body": "Le réglage de départ est {rung}, et il n’est pas encore appliqué. Vos agents feront ce type de travail sans vous demander.",
+                    "confirm": "Retirer"
+                },
+                "refuse": {
+                    "skip": "Un échelon à la fois. Passez d’abord à {rung}, puis à {next} une fois que vous l’aurez observé.",
+                    "ceiling": "Ce type de travail s’arrête toujours pour une personne. Aucun réglage n’y change rien.",
+                    "money": "Les agents n’achètent jamais, ne remboursent jamais et ne déplacent jamais d’argent. Quand un agent a besoin d’un achat, il vous le demande et vous le faites vous-même."
+                },
+                "toast": {
+                    "saved": "« {category} » est maintenant sur {rung}.",
+                    "failed": "L’échelon n’a pas été modifié. Réessayez."
+                },
+                "refusals": {
+                    "title": "Ce qui a été arrêté",
+                    "count": "Arrêts sur cette période : {count}",
+                    "loading": "Chargement de ce qui a été arrêté…",
+                    "loadError": "Nous n’avons pas pu charger ce qui a été arrêté. Vos échelons s’appliquent toujours.",
+                    "older": "Afficher les plus anciens",
+                    "filterPeriod": "Période",
+                    "lastDays": "{days} derniers jours",
+                    "filterRail": "Arrêté par",
+                    "allRails": "Toutes les règles",
+                    "filterCategory": "Type de travail",
+                    "allCategories": "Tous les types de travail",
+                    "filterAgent": "Agent",
+                    "allAgents": "Tous les agents",
+                    "held": "En attente de vous",
+                    "refused": "Refusé",
+                    "openRun": "Ouvrir l’exécution",
+                    "openAgent": "Ouvrir l’agent",
+                    "many": "Arrêté {count} fois le {day}",
+                    "manyHint": "Cela ressemble à un mauvais réglage ou à une mauvaise instruction.",
+                    "showStops": "Les afficher",
+                    "hideStops": "Les masquer",
+                    "newestStops": "Seuls les {shown} plus récents sur {count} sont affichés ici.",
+                    "noMatch": "Aucun arrêt ne correspond à ces filtres.",
+                    "clearFilters": "Effacer les filtres",
+                    "empty": "Rien n’a été arrêté ces {days} derniers jours.",
+                    "emptyHint": "En général, cela veut dire que vos échelons conviennent à votre façon de travailler. Cela peut aussi vouloir dire que vos agents sont inactifs.",
+                    "openRuns": "Ouvrir les exécutions"
+                },
+                "rail": {
+                    "platformStop": "Arrêt de la plateforme",
+                    "workspacePause": "Pause de l’espace de travail",
+                    "scopePause": "Pause de l’agent ou de la mission",
+                    "grants": "Accès aux outils",
+                    "ladder": "Échelle de confiance",
+                    "caps": "Plafond de dépenses",
+                    "rules": "Vos règles",
+                    "taxonomy": "Type de travail inconnu"
+                },
+                "reason": {
+                    "platformStopped": "L’opérateur de la plateforme a arrêté tous les agents.",
+                    "workspacePaused": "L’espace de travail est en pause.",
+                    "scopePaused": "Cet agent ou sa mission est en pause.",
+                    "rungOff": "Ce type de travail est désactivé.",
+                    "rungHeld": "Ce type de travail s’arrête d’abord pour vous.",
+                    "ceilingRefused": "Ce type de travail nécessite toujours une personne.",
+                    "capReached": "Un plafond de dépenses a été atteint.",
+                    "grantDenied": "L’agent n’a pas accès à cet outil.",
+                    "ruleBlocked": "L’une de vos règles l’a bloqué.",
+                    "policyRefused": "Une politique de l’espace de travail l’a refusé.",
+                    "unclassifiedAction": "Nous n’avons pas pu déterminer de quel type de travail il s’agit.",
+                    "instructionWideningAttempt": "Une instruction prétendait avoir une autorisation permanente. Cela n’a rien changé.",
+                    "nonHumanActor": "Une clé API ou une automatisation a essayé de modifier ces réglages. Seule une personne connectée peut le faire.",
+                    "safeMode": "Le mode sans échec était actif, donc cela s’est arrêté pour vous."
+                }
             }
         },
         "stats": {
