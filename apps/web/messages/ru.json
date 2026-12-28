@@ -3885,11 +3885,11 @@
                 "columnErrorTitle": "Не удалось загрузить эту колонку.",
                 "transitionFailed": "Не удалось переместить эту задачу.",
                 "dropRefusedCancelled": "Отменённую задачу можно открыть заново только в колонке «Бэклог» или «К выполнению».",
-                "waitingForYou": "{count, plural, =1 {Ждёт вас} other {Ждёт вас (#)}}",
+                "waitingForYou": "{count, plural, =1 {Ждёт вас} one {Ждёт вас (#)} few {Ждёт вас (#)} many {Ждёт вас (#)} other {Ждёт вас (#)}}",
                 "waitingForYouTitle": "Открыть во входящих решение, которое ждёт дольше всего",
                 "stalled": "Без движения {days, plural, one {# день} few {# дня} many {# дней} other {# дня}}",
                 "stalledTitle": "В процессе, но ничего не выполняется. Последнее изменение: {date}.",
-                "waitingOnYou": "{count, plural, =1 {Ждёт вас: #} other {Ждут вас: #}}",
+                "waitingOnYou": "{count, plural, one {Ждёт вас: #} few {Ждут вас: #} many {Ждут вас: #} other {Ждут вас: #}}",
                 "waitingOnYouUnknown": "Ждут вас: не удалось посчитать",
                 "waitingShowOnly": "Показать только задачи, которые ждут вашего решения",
                 "waitingShowAll": "Снова показать все задачи",
@@ -12080,7 +12080,7 @@
                         "platformAccount": "{provider}, аккаунт Ever Works"
                     },
                     "starts": {
-                        "person": "Запустил(а) {name}",
+                        "person": "Кто запустил: {name}",
                         "byHand": "Запущено вручную",
                         "schedule": "Запущено по расписанию",
                         "contentChange": "Запущено после изменения содержимого",

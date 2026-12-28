@@ -3885,7 +3885,7 @@
                 "columnErrorTitle": "Nie udało się wczytać tej kolumny.",
                 "transitionFailed": "Nie udało się przenieść tego zadania.",
                 "dropRefusedCancelled": "Anulowane zadanie można otworzyć ponownie tylko w kolumnie „Backlog” lub „Do zrobienia”.",
-                "waitingForYou": "{count, plural, =1 {Czeka na Ciebie} other {Czeka na Ciebie (#)}}",
+                "waitingForYou": "{count, plural, =1 {Czeka na Ciebie} one {Czeka na Ciebie (#)} few {Czeka na Ciebie (#)} many {Czeka na Ciebie (#)} other {Czeka na Ciebie (#)}}",
                 "waitingForYouTitle": "Otwórz w skrzynce odbiorczej decyzję, która czeka najdłużej",
                 "stalled": "Bez ruchu od {days, plural, one {# dnia} few {# dni} many {# dni} other {# dnia}}",
                 "stalledTitle": "W toku, ale nic nie jest uruchomione. Ostatnia zmiana: {date}.",
