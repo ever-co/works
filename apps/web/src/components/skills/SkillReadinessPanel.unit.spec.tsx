@@ -28,6 +28,12 @@ vi.mock('@/lib/api/skill-shelf-client', () => ({
     setSkillEnabled: (...args: unknown[]) => setSkillEnabled(...args),
 }));
 
+vi.mock('@/app/actions/skills', () => ({
+    repairSkillAction: vi.fn(),
+    listSkillBindingsAction: vi.fn(),
+}));
+vi.mock('@/app/actions/agents', () => ({ listAgentOptionsAction: vi.fn(async () => []) }));
+
 import { SkillReadinessPanel } from './SkillReadinessPanel';
 
 function makeSkill(over: Partial<Skill> = {}): Skill {
@@ -180,6 +186,16 @@ describe('SkillReadinessPanel', () => {
         });
         await waitFor(() => expect(screen.getByText('staleNote')).toBeTruthy());
         expect(refreshSkillReadiness).toHaveBeenCalledTimes(1);
+    });
+
+    it('R inside an open repair dialog does not re-check the Skill behind it', async () => {
+        render(<SkillReadinessPanel skill={makeSkill()} />);
+        fireEvent.click(screen.getByTestId('skill-repair-here'));
+        const link = await screen.findByRole('link', { name: 'createAgent' });
+
+        fireEvent.keyDown(link, { key: 'r' });
+
+        expect(refreshSkillReadiness).not.toHaveBeenCalled();
     });
 
     it('offers to switch a disabled Skill back on and to attach an unbound one', () => {

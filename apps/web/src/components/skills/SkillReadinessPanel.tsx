@@ -93,6 +93,8 @@ export function SkillReadinessPanel({ skill }: { skill: Skill }) {
 
     const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
         const target = event.target as HTMLElement;
+        // The dialogs are drawn outside the panel, and React still sends their keys here.
+        if (!event.currentTarget.contains(target)) return;
         if (['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) return;
         if (
             (event.key === 'r' || event.key === 'R') &&
