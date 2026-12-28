@@ -3114,6 +3114,12 @@
                 "failed": "De Taak kon niet worden teruggestuurd. Je tekst staat er nog. Probeer het opnieuw.",
                 "cancel": "Annuleren"
             },
+            "chatFiles": {
+                "list": "Bestanden van dit bericht",
+                "unnamed": "Bestand zonder naam",
+                "unavailable": "Niet meer beschikbaar",
+                "dropHere": "Zet de bestanden hier neer"
+            },
             "chatEdit": {
                 "field": "Je bericht",
                 "hint": "Je kunt een bericht tot 5 minuten na het versturen wijzigen.",

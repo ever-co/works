@@ -3114,6 +3114,12 @@
                 "failed": "Tugas tidak dapat dikembalikan. Teks Anda masih ada di sini. Coba lagi.",
                 "cancel": "Batal"
             },
+            "chatFiles": {
+                "list": "Berkas pesan ini",
+                "unnamed": "Berkas tanpa nama",
+                "unavailable": "Tidak tersedia lagi",
+                "dropHere": "Lepaskan berkas di sini"
+            },
             "chatEdit": {
                 "field": "Pesan Anda",
                 "hint": "Anda dapat mengubah pesan hingga 5 menit setelah mengirimnya.",

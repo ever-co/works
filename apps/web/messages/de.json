@@ -3145,6 +3145,12 @@
                 "failed": "Die Aufgabe konnte nicht zurückgegeben werden. Ihr Text ist noch da. Versuchen Sie es noch einmal.",
                 "cancel": "Abbrechen"
             },
+            "chatFiles": {
+                "list": "Dateien dieser Nachricht",
+                "unnamed": "Datei ohne Namen",
+                "unavailable": "Nicht mehr verfügbar",
+                "dropHere": "Dateien hier ablegen"
+            },
             "chatEdit": {
                 "field": "Ihre Nachricht",
                 "hint": "Sie können eine Nachricht bis 5 Minuten nach dem Senden ändern.",

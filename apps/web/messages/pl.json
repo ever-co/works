@@ -3114,6 +3114,12 @@
                 "failed": "Nie udało się zwrócić zadania. Twój tekst nadal tu jest. Spróbuj ponownie.",
                 "cancel": "Anuluj"
             },
+            "chatFiles": {
+                "list": "Pliki tej wiadomości",
+                "unnamed": "Plik bez nazwy",
+                "unavailable": "Już niedostępny",
+                "dropHere": "Upuść pliki tutaj"
+            },
             "chatEdit": {
                 "field": "Twoja wiadomość",
                 "hint": "Wiadomość możesz zmienić przez 5 minut od wysłania.",

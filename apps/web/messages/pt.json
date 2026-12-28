@@ -3114,6 +3114,12 @@
                 "failed": "Não foi possível devolver a tarefa. Seu texto continua aqui. Tente de novo.",
                 "cancel": "Cancelar"
             },
+            "chatFiles": {
+                "list": "Arquivos desta mensagem",
+                "unnamed": "Arquivo sem nome",
+                "unavailable": "Já não está disponível",
+                "dropHere": "Solte os arquivos aqui"
+            },
             "chatEdit": {
                 "field": "Sua mensagem",
                 "hint": "Você pode alterar uma mensagem por 5 minutos depois de enviá-la.",
