@@ -8,6 +8,7 @@ import { ExternalLink, Loader2 } from 'lucide-react';
 import { listWorkIngestedEventsAction } from '@/app/actions/works/pull-requests';
 import type { IngestedEventView } from '@/lib/api/ingested-events';
 import { safeWebUrl } from '@/lib/utils/safe-link';
+import { LoadFailedNotice } from '@/components/common/LoadFailedNotice';
 import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 
 /**
@@ -154,11 +155,8 @@ export function IngestedEventsPanel({
                     {t('loading')}
                 </div>
             ) : error ? (
-                <div
-                    className="rounded-lg border border-danger/40 bg-danger/5 p-3 text-sm text-danger"
-                    data-testid="ingested-events-error"
-                >
-                    {error}
+                <div data-testid="ingested-events-error">
+                    <LoadFailedNotice text={error} onRetry={() => void load(source)} />
                 </div>
             ) : events.length === 0 ? (
                 <p

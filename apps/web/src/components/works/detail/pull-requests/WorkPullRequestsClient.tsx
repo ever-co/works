@@ -9,6 +9,7 @@ import type { PullRequestView, WorkRepoPullRequestsView } from '@/lib/api/pull-r
 import { PullRequestReviewPill, PullRequestStatePill } from './pull-request-pills';
 import { PullRequestDiffPanel } from './PullRequestDiffPanel';
 import { safeHttpsUrl } from '@/lib/utils/safe-link';
+import { LoadFailedNotice } from '@/components/common/LoadFailedNotice';
 import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 
 /**
@@ -89,11 +90,8 @@ export function WorkPullRequestsClient({
 
     if (error) {
         return (
-            <div
-                className="rounded-lg border border-danger/40 bg-danger/5 p-4 text-sm text-danger"
-                data-testid="pull-requests-error"
-            >
-                {error}
+            <div data-testid="pull-requests-error">
+                <LoadFailedNotice text={error} onRetry={() => void load()} />
             </div>
         );
     }

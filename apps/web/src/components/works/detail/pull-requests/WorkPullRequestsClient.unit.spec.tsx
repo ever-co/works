@@ -11,6 +11,7 @@ vi.mock('next-intl', () => ({
         values ? `${key}:${Object.values(values).join(',')}` : key,
     useLocale: () => 'en',
 }));
+vi.mock('@/i18n/navigation', () => ({ Link: () => null }));
 vi.mock('@/app/actions/works/pull-requests', () => ({
     listWorkPullRequestsAction: (...args: unknown[]) => listMock(...args),
     getWorkPullRequestDiffAction: (...args: unknown[]) => diffMock(...args),
@@ -18,6 +19,7 @@ vi.mock('@/app/actions/works/pull-requests', () => ({
     listWorkIngestedEventsAction: vi.fn(),
 }));
 
+import { lostConnection } from '@/lib/__tests__/lost-connection';
 import { WorkPullRequestsClient } from './WorkPullRequestsClient';
 
 const PR = {
@@ -147,6 +149,16 @@ describe('WorkPullRequestsClient', () => {
             'repo not generated yet',
         );
         expect(screen.getByTestId('pull-request-row')).toBeInTheDocument();
+    });
+
+    it('reads the list again after the connection dropped', async () => {
+        listMock.mockRejectedValue(lostConnection());
+        render(<WorkPullRequestsClient workId="work-1" />);
+        expect(await screen.findByText('noAnswer')).toBeInTheDocument();
+        listMock.mockResolvedValue({ success: true, data: { repos: [] } });
+        await userEvent.click(screen.getByText('tryAgain'));
+
+        expect(await screen.findByTestId('pull-requests-shell')).toBeInTheDocument();
     });
 
     it('surfaces a load error instead of an empty list', () => {

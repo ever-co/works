@@ -10,6 +10,7 @@ import {
     requestWorkPullRequestReviewAction,
 } from '@/app/actions/works/pull-requests';
 import type { PullRequestDiffFileView, PullRequestDiffView } from '@/lib/api/pull-requests';
+import { LoadFailedNotice } from '@/components/common/LoadFailedNotice';
 import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 
 /**
@@ -171,11 +172,8 @@ export function PullRequestDiffPanel({
 
     if (error || !diff) {
         return (
-            <div
-                className="rounded-lg border border-danger/40 bg-danger/5 p-4 text-sm text-danger"
-                data-testid="pr-diff-error"
-            >
-                {error ?? t('errors.diff')}
+            <div data-testid="pr-diff-error">
+                <LoadFailedNotice text={error ?? t('errors.diff')} onRetry={() => void load()} />
             </div>
         );
     }
