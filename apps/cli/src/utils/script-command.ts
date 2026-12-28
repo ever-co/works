@@ -120,6 +120,11 @@ export function printJson<T>(data: T): void {
     printEnvelope({ ok: true, data });
 }
 
+/** Why something failed, in the words a person reads. */
+export function reasonOf(error: unknown): string {
+    return errorBody(error).hint;
+}
+
 function errorBody(error: unknown): FleetToolErrorBody {
     if (error instanceof CommandRefusal) {
         return error.toBody();
