@@ -1,4 +1,4 @@
-import type { OptionProblem } from '../../utils/script-command';
+import { CommandRefusal, type OptionProblem } from '../../utils/script-command';
 
 /** For an option that can be given more than once. */
 export function collectOption(value: string, previous: string[] = []): string[] {
@@ -10,6 +10,18 @@ export function splitList(text: string): string[] {
         .split(',')
         .map((part) => part.trim())
         .filter(Boolean);
+}
+
+// Security: validate --limit before use to prevent NaN from reaching API query params
+export function readLimit(value: string): number {
+    const limit = parseInt(value, 10);
+    const isUsable = Number.isFinite(limit) && limit > 0;
+    if (!isUsable) {
+        throw new CommandRefusal('invalid', '--limit must be a positive integer', {
+            option: '--limit',
+        });
+    }
+    return limit;
 }
 
 export interface NamedText {

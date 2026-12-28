@@ -86,7 +86,7 @@ Commands:
 `ever-works ...` does the same.
 ```
 
-Running `works` with no arguments prints the same help on stdout and exits `0`, like `works --help`. Running `works work` with no subcommand prints that group's own menu of thirteen commands and exits `0`; the other groups (`auth`, `org`, `task`, `agent`, `inbox`, `mission`, `idea`, `plugins agent-plugins`, `fleet` and its families, `kb`) print their help and exit `1`. Every group accepts `--help`, and so does every subcommand: `works kb upload --help`.
+Running `works` with no arguments prints the same help on stdout and exits `0`, like `works --help`. Running `works work` with no subcommand prints that group's own menu of fifteen commands and exits `0`; the other groups (`auth`, `org`, `task`, `agent`, `inbox`, `mission`, `idea`, `plugins agent-plugins`, `fleet` and its families, `kb`) print their help and exit `1`. Every group accepts `--help`, and so does every subcommand: `works kb upload --help`.
 
 ## Command groups
 
@@ -135,6 +135,9 @@ Most `work` and `plugins` commands are **interactive** at a terminal: they ask f
 | `works work update`              | `[work]`, `--yes`, `--json`, `--method`, `--pull-request`                                                                                      | Updates a Work and syncs its repository                            |
 | `works work update-website`      | `[work]`, `--yes`, `--json`                                                                                                                    | Updates only the website repository                                |
 | `works work deploy`              | `[work]`, `--yes`, `--json`, `--provider`, `--team`                                                                                            | Triggers a deployment of the Work's website                        |
+| `works work items list`          | `[work]`, `--search`, `--category`, `--limit`, `--all`, `--json`                                                                               | Lists the items of a Work                                          |
+| `works work items export`        | `[work]`, `--output`, `--format`, `--force`, `--json`                                                                                          | Writes the items of a Work to a CSV or Excel file                  |
+| `works work items import`        | `[work]`, `--file`, `--update-existing`, `--check`, `--yes`, `--json`                                                                          | Checks a CSV or Excel file, then imports its items                 |
 | `works work submit-item`         | `[work]`, `--name`, `--url`, `--description`, `--category` and more, `--file`, `--replace-existing`, `--yes`, `--json`                         | Submits an item, or the items of a file, to a Work                 |
 | `works work remove-item`         | `[work]`, `--yes`, `--json`, `--item`, `--reason`                                                                                              | Removes an item from a Work                                        |
 | `works work regenerate-markdown` | `[work]`, `--yes`, `--json`                                                                                                                    | Regenerates the Work's readme markdown                             |

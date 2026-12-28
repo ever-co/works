@@ -1,5 +1,6 @@
 import { type KeptRepository, Work } from '@ever-works/cli-shared';
 import { getHttpClient } from './http-client';
+import type { ItemData } from '@ever-works/contracts';
 import type {
     AnalyzeRepositoryResponseDto,
     CreateItemsGeneratorDto,
@@ -90,6 +91,60 @@ export interface ItemResponse {
 export type ApiResponse<T> = {
     status: 'success' | 'error' | 'pending';
 } & T;
+
+export type WorkItemsResponse = ApiResponse<{
+    items?: ItemData[];
+    /** The repository of the Work could not be read, so the empty list says nothing. */
+    unavailable?: boolean;
+}>;
+
+export type WorkConfigResponse = ApiResponse<{
+    config: { settings?: { export_enabled?: boolean; import_enabled?: boolean } } | null;
+    /** The repository of the Work could not be read, so the missing settings say nothing. */
+    unavailable?: boolean;
+}>;
+
+export type ItemFileFormat = 'csv' | 'xlsx';
+
+export interface ItemImportSettings {
+    import_enabled: boolean;
+    import_max_rows: number;
+}
+
+/** One row of an import file after the check. It goes back to the API as it came. */
+export interface ItemImportRow {
+    /** Counted from 0, without the header row. */
+    rowIndex: number;
+    valid: boolean;
+    errors: string[];
+    warnings: string[];
+    data?: { name?: string; [field: string]: unknown };
+    /** Set when the row is an item the Work has already. */
+    duplicate?: { slug?: string; source_url?: string };
+    [field: string]: unknown;
+}
+
+export interface ItemImportCheckResponse {
+    headers: string[];
+    /** Column of the file to field of the item. A column that is not in it is not read. */
+    suggestedMapping: Record<string, string>;
+    validationResults: ItemImportRow[];
+}
+
+export interface ImportItemsRequest {
+    rows: ItemImportRow[];
+    duplicate_strategy: 'skip' | 'update';
+}
+
+export interface ImportItemsResponse {
+    created: number;
+    updated: number;
+    skipped: number;
+    errors: { rowIndex: number; message: string }[];
+    pr_url?: string;
+    direct_commit?: boolean;
+    pr_withheld_reason?: string;
+}
 
 export interface AnalyzeRepositoryRequest {
     sourceUrl: string;
@@ -235,6 +290,23 @@ export interface DeployCapabilityResponse {
     userHasToken: boolean;
 }
 
+/** The API reads or writes the repository of the Work within these requests, a big one for minutes. */
+const REPOSITORY_TIMEOUT_MS = 10 * 60_000;
+
+/** The refusal of a download comes as bytes like the file. This makes its message readable. */
+function restoreRefusal(error: unknown): void {
+    const { response } = error as { response?: { data?: unknown } };
+    if (!response || !Buffer.isBuffer(response.data)) {
+        return;
+    }
+    try {
+        response.data = JSON.parse(response.data.toString('utf8'));
+    } catch {
+        // A page of a proxy, for example. The status then says what happened.
+        response.data = undefined;
+    }
+}
+
 /**
  * Centralized API service for all work-related operations
  */
@@ -339,6 +411,80 @@ export class ApiService {
             data,
         );
 
+        return response.data;
+    }
+
+    // Item list, export and import
+
+    async getWorkItems(workId: string): Promise<WorkItemsResponse> {
+        const response = await this.httpClient.get<WorkItemsResponse>(`/works/${workId}/items`, {
+            timeout: REPOSITORY_TIMEOUT_MS,
+        });
+        return response.data;
+    }
+
+    async getWorkConfig(workId: string): Promise<WorkConfigResponse> {
+        const response = await this.httpClient.get<WorkConfigResponse>(`/works/${workId}/config`, {
+            timeout: REPOSITORY_TIMEOUT_MS,
+        });
+        return response.data;
+    }
+
+    async getItemExportSettings(workId: string): Promise<{ export_enabled: boolean }> {
+        const response = await this.httpClient.get<{ export_enabled: boolean }>(
+            `/works/${workId}/export-items/settings`,
+            { timeout: REPOSITORY_TIMEOUT_MS },
+        );
+        return response.data;
+    }
+
+    async exportItems(workId: string, format: ItemFileFormat): Promise<Buffer> {
+        try {
+            const response = await this.httpClient.get<ArrayBuffer>(
+                `/works/${workId}/export-items`,
+                {
+                    params: { format },
+                    responseType: 'arraybuffer',
+                    timeout: REPOSITORY_TIMEOUT_MS,
+                },
+            );
+            return Buffer.from(response.data);
+        } catch (error) {
+            restoreRefusal(error);
+            throw error;
+        }
+    }
+
+    async getItemImportSettings(workId: string): Promise<ItemImportSettings> {
+        const response = await this.httpClient.get<ItemImportSettings>(
+            `/works/${workId}/import-items/settings`,
+            { timeout: REPOSITORY_TIMEOUT_MS },
+        );
+        return response.data;
+    }
+
+    /** Reads the file and says what would happen with each row. Writes nothing. */
+    async checkItemImport(workId: string, file: File): Promise<ItemImportCheckResponse> {
+        const form = new FormData();
+        form.append('file', file, file.name);
+        const response = await this.httpClient.post<ItemImportCheckResponse>(
+            `/works/${workId}/import-items/validate`,
+            form,
+            {
+                // Left out, axios writes the content type itself, with the boundary of the form.
+                headers: { 'Content-Type': undefined },
+                timeout: REPOSITORY_TIMEOUT_MS,
+            },
+        );
+        return response.data;
+    }
+
+    async importItems(workId: string, data: ImportItemsRequest): Promise<ImportItemsResponse> {
+        const response = await this.httpClient.post<ImportItemsResponse>(
+            `/works/${workId}/import-items`,
+            data,
+            { timeout: REPOSITORY_TIMEOUT_MS },
+        );
         return response.data;
     }
 

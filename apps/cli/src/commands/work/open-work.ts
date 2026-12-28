@@ -89,6 +89,8 @@ interface WorkCommandRequest {
     need: WorkNeed;
     /** Never a pick from the list: the command goes ahead without asking about the Work again. */
     isNameRequired?: boolean;
+    /** The command writes a file to standard output, so no line for a person may stand there. */
+    isOutputTaken?: boolean;
 }
 
 /**
@@ -100,7 +102,8 @@ export async function runOnWork(
     run: (context: WorkContext) => Promise<object | null>,
 ): Promise<void> {
     const json = Boolean(request.options.json);
-    const print = printer(json);
+    const isQuiet = json || Boolean(request.isOutputTaken);
+    const print = printer(isQuiet);
     try {
         print(chalk.cyan.bold(`\n${request.title}\n`));
         await requireSignIn(json);
@@ -137,6 +140,19 @@ interface StepLabels {
     start: string;
     done: string;
     failed: string;
+}
+
+/** A request whose answer is the result itself, behind the same spinner as {@link runStep}. */
+export async function loadStep<T>(labels: StepLabels, request: () => Promise<T>): Promise<T> {
+    const spinner = ora(labels.start).start();
+    try {
+        const answer = await request();
+        spinner.succeed(labels.done);
+        return answer;
+    } catch (error) {
+        spinner.fail(labels.failed);
+        throw error;
+    }
 }
 
 /** One request to the API behind a spinner, which writes to standard error. */
