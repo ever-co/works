@@ -172,6 +172,13 @@ export const emailAddressesAPI = {
         );
         return data.messages;
     },
+    /** The newest messages of an Agent, with the number of all of them. */
+    listNewestMessagesForAgent: async (agentId: string, limit = 50) => {
+        const query = new URLSearchParams({ agentId, limit: String(limit), includeTotal: 'true' });
+        return serverFetch<{ messages: EmailMessageListItem[]; total: number }>(
+            `/email/messages?${query.toString()}`,
+        );
+    },
     getMessage: async (id: string) => {
         const data = await serverFetch<{ message: EmailMessageDetail }>(
             `/email/messages/${encodeURIComponent(id)}`,
