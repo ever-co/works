@@ -139,4 +139,13 @@ describe('TaskWorkspaceService.keepUnfinishedRun', () => {
             await expect(keep(task, true)).resolves.toBe('saved');
         });
     });
+
+    it('does not bring back a branch that was discarded while the run was ending', async () => {
+        tasks.findById.mockResolvedValue({ ...task, branchRef: null, branchState: 'discarded' });
+
+        await expect(keep(task, true)).resolves.toBe('not-saved');
+
+        expect(workspaceFacade.finalize).not.toHaveBeenCalled();
+        expect(tasks.updateById).not.toHaveBeenCalled();
+    });
 });

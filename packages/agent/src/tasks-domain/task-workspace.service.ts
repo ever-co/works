@@ -2094,6 +2094,9 @@ export class TaskWorkspaceService {
         runId?: string;
     }): Promise<UnfinishedRunWork> {
         const run = { ...input, task: await this.currentTask(input.task) };
+        // Thrown away by a person while the run was still ending: a push would bring it back.
+        const isBranchDiscarded = run.task.branchState === 'discarded' && !run.task.branchRef;
+        if (isBranchDiscarded) return 'not-saved';
         const isOnBranchAlready = await this.isWorkOnBranchAlready(run);
         if (isOnBranchAlready) return 'no-changes';
         const mayPush = await this.unfinishedWorkMayBePushed(run.task, run.agentId);
