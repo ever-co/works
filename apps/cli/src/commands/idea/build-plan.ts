@@ -43,6 +43,8 @@ export interface BuildPlan {
     plugins: PluginOffer[];
     /** Recommended, and left out because they are not set up. */
     missingPlugins: PluginOffer[];
+    /** Recommended and ready, but the last build went without them. */
+    skippedPlugins: PluginOffer[];
 }
 
 export interface BuildChoices {
@@ -105,13 +107,20 @@ function chooseKind(offer: BuildOffer, kind: string | undefined): string {
     return wanted;
 }
 
+type PluginChoice = Pick<BuildPlan, 'plugins' | 'missingPlugins' | 'skippedPlugins'>;
+
 /** Every recommended plugin that is ready, except the ones left out of the last build. */
-function choosePlugins({ plugins, buildPluginIds }: BuildOffer): PluginOffer[] {
-    return plugins.filter(({ pluginId, alwaysOn, setup }) => {
+function choosePlugins({ plugins, buildPluginIds }: BuildOffer): PluginChoice {
+    const isSkipped = ({ pluginId, alwaysOn }: PluginOffer): boolean => {
         const wasLeftOut = buildPluginIds !== null && !buildPluginIds.includes(pluginId);
-        const isWanted = alwaysOn || !wasLeftOut;
-        return setup === null && isWanted;
-    });
+        return wasLeftOut && !alwaysOn;
+    };
+    const ready = plugins.filter(({ setup }) => setup === null);
+    return {
+        plugins: ready.filter((plugin) => !isSkipped(plugin)),
+        missingPlugins: plugins.filter(({ setup }) => setup !== null),
+        skippedPlugins: ready.filter(isSkipped),
+    };
 }
 
 /** The web app has a form for the same Idea, so the person is not stuck here. */
@@ -140,8 +149,7 @@ export async function planBuild(idea: Idea, choices: BuildChoices): Promise<Buil
         idea,
         kind: null,
         target: null,
-        plugins: choosePlugins(offer),
-        missingPlugins: offer.plugins.filter(({ setup }) => setup !== null),
+        ...choosePlugins(offer),
     };
     if (choices.kind === undefined) {
         plan.target = await chooseTarget(offer, choices.into);
@@ -163,6 +171,10 @@ function describeSetup({ name, setup }: PluginOffer): string {
     return `${plainText(name)} (needs a key)`;
 }
 
+function namesOf(plugins: PluginOffer[]): string {
+    return plugins.map(({ name }) => plainText(name)).join(', ');
+}
+
 /** The plan in lines a person agrees to. */
 export async function describePlan(plan: BuildPlan): Promise<string[]> {
     const lines = [`Idea: ${plainText(plan.idea.title)}`];
@@ -172,11 +184,16 @@ export async function describePlan(plan: BuildPlan): Promise<string[]> {
         lines.push(`Creates a new Work: ${plan.kind}`);
     }
     if (plan.plugins.length > 0) {
-        lines.push(`With: ${plan.plugins.map(({ name }) => plainText(name)).join(', ')}`);
+        lines.push(`With: ${namesOf(plan.plugins)}`);
     }
     if (plan.missingPlugins.length > 0) {
         const names = plan.missingPlugins.map(describeSetup).join(', ');
         lines.push(`Without: ${names}. Set up at ${await webAddress('/settings/plugins')}`);
+    }
+    if (plan.skippedPlugins.length > 0) {
+        const names = namesOf(plan.skippedPlugins);
+        const page = await webAddress(`/ideas/${plan.idea.id}`);
+        lines.push(`Without, like the last build: ${names}. Choose again at ${page}`);
     }
     return lines;
 }

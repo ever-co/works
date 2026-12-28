@@ -30,7 +30,7 @@ Every command takes `--json` and works in a script. The exit codes are the ones 
 
 `<idea>` is the id from the list. `--status` takes `pending`, `queued`, `building`, `failed`, `accepted` (it became a Work) and `dismissed`, separated by commas.
 
-`works idea build` first prints what it will do: the kind of the new Work or the Work it improves, the plugins it uses, and the recommended ones that still need a key or an account. Then it asks once; `--yes` skips the question. `--kind <kind>` chooses another kind, `--into <work>` improves a Work instead of creating one.
+`works idea build` first prints what it will do: the kind of the new Work or the Work it improves, the plugins it uses, the recommended ones that still need a key or an account, and the ones the last build went without. Then it asks once; `--yes` skips the question. `--kind <kind>` chooses another kind, `--into <work>` improves a Work instead of creating one.
 
 `--wait` stays until the Work is ready and prints its address. The exit code is `1` when the build failed, with the reason and the page where you solve it. `--timeout <minutes>` gives up waiting for a new Work after that time with exit code `124`; an improvement is followed for 30 minutes at most. Ctrl+C stops the waiting, never the build.
 

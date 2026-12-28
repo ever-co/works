@@ -87,6 +87,16 @@ describe('works idea', () => {
         });
     });
 
+    it('names a ready plugin that the last build went without', async () => {
+        const plugins = OFFER.plugins.map((plugin) => ({ ...plugin, setup: null }));
+        offer = { ...OFFER, plugins, buildPluginIds: ['search'] };
+
+        const { text } = await run(buildCommand, ID, '--yes');
+
+        expect(text).toContain('Without, like the last build: Pictures');
+        expect(http.post.mock.calls[0][1]).toMatchObject({ pluginIds: ['search'] });
+    });
+
     it('improves the Work the Idea was written for', async () => {
         offer = { ...OFFER, targetWorkId: WORK_ID, automaticBuilds: false };
 
