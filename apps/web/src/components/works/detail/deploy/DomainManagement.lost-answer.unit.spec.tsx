@@ -17,7 +17,7 @@ vi.mock('@/i18n/navigation', () => ({
     useRouter: () => ({ refresh: vi.fn() }),
 }));
 // One stable function, so the list is not read again on every render.
-const translate = (key: string) => key;
+let translate = (key: string) => key;
 vi.mock('next-intl', () => ({ useTranslations: () => translate }));
 vi.mock('@/components/anonymous/AccountRequiredNote', () => ({ AccountRequiredNote: () => null }));
 
@@ -66,6 +66,21 @@ describe('DomainManagement: no answer', () => {
 
         expect(await screen.findByText(domain.name)).toBeInTheDocument();
         expect(screen.getByText('noAnswer')).toBeInTheDocument();
+    });
+
+    it('keeps the domains on the screen when reading them again gets no answer', async () => {
+        const domain = { name: 'shop.example.com', verified: true };
+        actions.getDomains.mockResolvedValueOnce({ success: true, domains: [domain] });
+        actions.getDomains.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+        const { rerender } = render(<DomainManagement work={WORK} />);
+        await screen.findByText(domain.name);
+
+        // A refreshed page hands over its texts again, and the list is read once more.
+        translate = (key: string) => key;
+        rerender(<DomainManagement work={{ ...WORK }} />);
+
+        expect(await screen.findByText('noAnswer')).toBeInTheDocument();
+        expect(screen.getByText(domain.name)).toBeInTheDocument();
     });
 
     it('keeps the list when a check or a removal gets no answer', async () => {

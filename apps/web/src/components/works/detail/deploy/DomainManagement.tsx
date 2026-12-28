@@ -59,7 +59,8 @@ function DomainManagementContent({ work }: DomainManagementProps) {
                 setDomains(result.domains);
                 setLoadError(null);
             } else {
-                setDomains([]);
+                // A list that was read before stays: only this new reading failed.
+                setDomains((prev) => prev ?? []);
                 setLoadError(result.error ?? t('loadFailed'));
             }
         });
