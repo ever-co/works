@@ -37,9 +37,20 @@ function splitRecipients(raw: string): string[] {
         .filter((s) => s.length > 0);
 }
 
+export interface ComposeForm {
+    to: string;
+    cc: string;
+    subject: string;
+    bodyText: string;
+    /** The address the composer showed. Left out: the Agent's own default. */
+    fromAddressId?: string;
+    /** The email this one answers. */
+    inReplyToMessageId?: string;
+}
+
 export async function sendAgentEmailAction(
     agentId: string,
-    form: { to: string; cc: string; subject: string; bodyText: string },
+    form: ComposeForm,
 ): Promise<ComposeActionResult> {
     const t = await getTranslations('dashboard.agentsPage.agentInbox.errors');
     const to = splitRecipients(form.to);
@@ -68,6 +79,8 @@ export async function sendAgentEmailAction(
             cc,
             subject: form.subject,
             bodyText: form.bodyText,
+            fromAddressId: form.fromAddressId,
+            inReplyToMessageId: form.inReplyToMessageId,
         });
         return { ok: true, providerMessageId: result.providerMessageId };
     } catch (err) {

@@ -201,4 +201,23 @@ describe('emailAddressesAPI — agent email routes (AW-05)', () => {
             expect.objectContaining({ endpoint: '/email/messages/..%2Faddresses/approve' }),
         );
     });
+
+    it('asks for the sender of an Agent and sends which email is answered', async () => {
+        const { emailAddressesAPI } = await importApi();
+        serverFetchMock.mockResolvedValue({ sender: null });
+        await expect(emailAddressesAPI.getAgentSender('agent-1')).resolves.toBeNull();
+        expect(serverFetchMock).toHaveBeenCalledWith('/email/agents/agent-1/sender');
+
+        const reply = {
+            agentId: 'agent-1',
+            to: ['maria@example.com'],
+            subject: 'Re: Broken lamp',
+            bodyText: 'We send you a new one.',
+            inReplyToMessageId: 'mail-1',
+        };
+        await emailAddressesAPI.sendMessage(reply);
+        expect(serverMutationMock).toHaveBeenCalledWith(
+            expect.objectContaining({ endpoint: '/email/messages', data: reply }),
+        );
+    });
 });
