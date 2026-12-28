@@ -12981,6 +12981,14 @@
                             "succeeded": "Extraído",
                             "skipped": "No extraíble",
                             "failed": "Error de extracción"
+                        },
+                        "recordingProblem": {
+                            "noProvider": "No hay configurado ningún proveedor de IA que convierta voz en texto. Configura uno en Complementos y vuelve a intentarlo.",
+                            "tooLarge": "La grabación es demasiado grande: se pueden convertir en texto 25 MB como máximo de una vez. Divídela en partes más cortas y sube cada una.",
+                            "noConverter": "Esta grabación necesita una conversión que esta instalación no ofrece. Súbela en MP3, M4A, WAV o MP4 con un máximo de 25 MB.",
+                            "noSound": "No se encontró sonido en este archivo, así que no hay nada que convertir en texto.",
+                            "noSpeech": "No se oye ninguna voz en esta grabación.",
+                            "failed": "No se pudo convertir la grabación en texto. Vuelve a intentarlo y, si falla de nuevo, revisa el proveedor de IA en Complementos."
                         }
                     },
                     "editor": {

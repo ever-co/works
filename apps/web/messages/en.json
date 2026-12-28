@@ -13382,6 +13382,14 @@
                             "succeeded": "Extracted",
                             "skipped": "Not extractable",
                             "failed": "Extraction failed"
+                        },
+                        "recordingProblem": {
+                            "noProvider": "No AI provider that can turn speech into text is set up. Set one up under Plugins, then retry.",
+                            "tooLarge": "The recording is too large: at most 25 MB can be turned into text at once. Cut it into shorter parts and upload each of them.",
+                            "noConverter": "This recording needs a conversion that this installation does not offer. Upload it as MP3, M4A, WAV or MP4 with at most 25 MB.",
+                            "noSound": "No sound was found in this file, so there is nothing to turn into text.",
+                            "noSpeech": "No speech was heard in this recording.",
+                            "failed": "The recording could not be turned into text. Retry, and if it fails again, check the AI provider under Plugins."
                         }
                     },
                     "editor": {

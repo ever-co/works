@@ -100,9 +100,9 @@ Everything else is enqueued by something you — or an Agent — did. The API re
 | `workspace-backup`              | You start a [workspace backup](./workspace-backup.md).                              | 60 minutes           |
 | `webhook-delivery`              | An event matches an [outbound webhook](../advanced/webhook-system.md) subscription. | 30 minutes           |
 | `kb-reembed-work`               | A Work's Knowledge Base needs re-embedding wholesale.                               | 30 minutes           |
-| `kb-transcribe`                 | An uploaded audio source needs a transcript.                                        | 30 minutes           |
-| `kb-normalize-video`            | An uploaded video source needs normalizing.                                         | 30 minutes           |
-| `kb-normalize-audio`            | An uploaded audio source needs normalizing.                                         | 15 minutes           |
+| `kb-transcribe`                 | An uploaded audio or video source needs a transcript.                               | 30 minutes           |
+| `kb-normalize-video`            | An uploaded video is too large for the provider, or in a format it does not read.   | 30 minutes           |
+| `kb-normalize-audio`            | An uploaded recording is too large or in a format the provider does not read.       | 15 minutes           |
 | `kb-embed-document`             | A Knowledge Base document is created or updated.                                    | 10 minutes           |
 | `kb-mirror-document`            | A Knowledge Base mutation must be written to its `.yml` sidecar and `.md` body.     | 10 minutes           |
 | `kb-org-overlay-fanout`         | An org-scope Knowledge Base document must fan out to the Works it covers.           | 10 minutes           |

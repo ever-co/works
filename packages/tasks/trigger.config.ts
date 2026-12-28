@@ -1,6 +1,6 @@
 import { defineConfig } from '@trigger.dev/sdk';
 import { emitDecoratorMetadata } from '@trigger.dev/build/extensions/typescript';
-import { additionalPackages, additionalFiles } from '@trigger.dev/build/extensions/core';
+import { additionalPackages, additionalFiles, ffmpeg } from '@trigger.dev/build/extensions/core';
 import { collectPluginDependencies } from './src/build/collect-plugin-deps';
 import { lazyNestOptionalModules } from './src/build/lazy-nest-optional-modules';
 
@@ -77,6 +77,8 @@ export default defineConfig({
             // deploy indexer's fixed 20 s budget and every worker cold start).
             // Off with TRIGGER_NEST_EAGER_OPTIONAL_MODULES=true. See the file.
             lazyNestOptionalModules(),
+            // ffmpeg for the `kb-normalize-*` tasks. Sets FFMPEG_PATH.
+            ffmpeg(),
             // Copy built plugin artifacts into the deployment
             additionalFiles({
                 files: ['./plugins/**'],

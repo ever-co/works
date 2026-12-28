@@ -8,13 +8,18 @@ import {
     Get,
     Headers,
     Logger,
+    NotFoundException,
     OnModuleInit,
     Optional,
     Param,
     Post,
     Query,
+    Req,
+    ServiceUnavailableException,
+    StreamableFile,
     Inject,
 } from '@nestjs/common';
+import type { IncomingMessage } from 'node:http';
 import { WorkProposalsApiService } from '../work-proposals/work-proposals.service';
 import superjson from 'superjson';
 import { timingSafeEqual } from 'crypto';
@@ -43,8 +48,10 @@ import { SkipThrottle } from '@nestjs/throttler';
 import {
     AnonymousUserCleanupService,
     DeployReadyPollerService,
+    KnowledgeBaseMediaNormalizeService,
     KnowledgeBaseReconcileService,
     KnowledgeBaseService,
+    RECORDING_MAX_BYTES,
     WorkOwnershipService,
     WorkScheduleDispatcherService,
     WorkScheduleService,
@@ -88,6 +95,8 @@ import {
 } from '@ever-works/agent/fleet';
 import { fleetAiCompletionRemoteFacade } from '../fleet/fleet-ai-completion.remote';
 import { cacheManagerRemoteTarget } from './cache-manager.remote';
+import { KnowledgeBaseJobsService } from './knowledge-base-jobs.service';
+import { readBodyWithin } from './read-body-within';
 import { knowledgeBaseRemoteFacade } from './knowledge-base.remote';
 import { ModelAccountHealthService } from '@ever-works/agent/model-routing';
 import { DesktopRecordingService } from '@ever-works/agent/computer';
@@ -883,6 +892,16 @@ export class TriggerInternalController implements OnModuleInit {
         // `SkillCaptureModule`. Appended LAST + `@Optional()` per the arity rule above.
         @Optional()
         private readonly skillCaptureService?: SkillCaptureService,
+        // The `kb-embed-document` and `kb-reembed-work` jobs hand their work over by ids and
+        // ask how it stands. Provided by `TriggerInternalModule`. Appended LAST +
+        // `@Optional()` per the arity rule above.
+        @Optional()
+        private readonly knowledgeBaseJobs?: KnowledgeBaseJobsService,
+        // The `kb-normalize-*` jobs convert a recording: the worker has ffmpeg and no storage.
+        // Provided and exported by the agent `KnowledgeBaseModule`. Appended LAST +
+        // `@Optional()` per the arity rule above.
+        @Optional()
+        private readonly recordingFiles?: KnowledgeBaseMediaNormalizeService,
     ) {}
 
     onModuleInit() {
@@ -1131,6 +1150,8 @@ export class TriggerInternalController implements OnModuleInit {
             KnowledgeBaseService: this.knowledgeBaseService
                 ? knowledgeBaseRemoteFacade(this.knowledgeBaseService)
                 : undefined,
+            // The Knowledge Base work a job asks for by ids: `embedDocument`, `reembedWork`.
+            KnowledgeBaseJobs: this.knowledgeBaseJobs,
             // APW-02 T28 — the App upstream trio. `AppUpstreamStateService` backs
             // the `app-fork-readiness` / `app-upstream-sync` jobs' claim and
             // probes, `AppUpstreamSyncDispatcherService` backs the
@@ -1459,6 +1480,61 @@ export class TriggerInternalController implements OnModuleInit {
 
         // Serialize result with SuperJSON so the caller can restore rich types
         return { result: superjson.serialize(result) };
+    }
+
+    /** The bytes of a recording, for the job worker to take the sound out of it. */
+    @Get('kb-recordings/:workId/:uploadId/original')
+    @Public()
+    async getRecording(
+        @Headers('x-trigger-secret') secret: string,
+        @Param('workId') workId: string,
+        @Param('uploadId') uploadId: string,
+        @Headers(DEMO_WORKER_HEADER) demoHeader?: string,
+    ): Promise<StreamableFile> {
+        this.ensureSecret(secret);
+        this.ensureDemoHandshake(demoHeader, 'kb-recordings/original');
+
+        const original = await this.recordingFilesOrThrow().original(workId, uploadId);
+        if (!original) throw new NotFoundException('This recording no longer exists');
+        return new StreamableFile(original.buffer, {
+            type: 'application/octet-stream',
+            length: original.buffer.length,
+        });
+    }
+
+    /** The sound of a recording, small enough for one transcription, which starts from here. */
+    @Post('kb-recordings/:workId/:uploadId/sound')
+    @Public()
+    async saveRecordingSound(
+        @Headers('x-trigger-secret') secret: string,
+        @Param('workId') workId: string,
+        @Param('uploadId') uploadId: string,
+        @Headers('content-type') contentType: string | undefined,
+        @Req() request: IncomingMessage,
+        @Headers(DEMO_WORKER_HEADER) demoHeader?: string,
+    ): Promise<{ transcribeRunId: string | null }> {
+        this.ensureSecret(secret);
+        this.ensureDemoHandshake(demoHeader, 'kb-recordings/sound');
+        const mimeType = contentType?.split(';')[0].trim() ?? '';
+        if (!mimeType.startsWith('audio/')) {
+            throw new BadRequestException('The sound of a recording is expected');
+        }
+
+        const sound = await readBodyWithin(request, RECORDING_MAX_BYTES);
+        if (sound.length === 0) throw new BadRequestException('The sound is empty');
+        const saved = await this.recordingFilesOrThrow().saveSound(
+            workId,
+            uploadId,
+            sound,
+            mimeType,
+        );
+        if (!saved) throw new NotFoundException('This recording no longer exists');
+        return saved;
+    }
+
+    private recordingFilesOrThrow(): KnowledgeBaseMediaNormalizeService {
+        if (this.recordingFiles) return this.recordingFiles;
+        throw new ServiceUnavailableException('This API keeps no recordings');
     }
 
     private ensureSecret(secret?: string) {

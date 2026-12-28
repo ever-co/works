@@ -3,10 +3,10 @@
  * and the Trigger.dev `kb-embed-document` task.
  *
  * The KB service emits one of these after every text-document mutation
- * (create / update) once embedding is wired (row 29c). The task fetches
- * the doc body, chunks it via `chunkMarkdown` (row 28), embeds each
- * chunk against the operator-pinned AI provider, and persists via the
- * `WorkKnowledgeChunkRepository.replaceForDocument` repo (row 29a).
+ * (create / update) once embedding is wired (row 29c). The task hands the
+ * two ids to the API, where `KnowledgeBaseEmbedService` reads the body,
+ * chunks it via `chunkMarkdown` (row 28), embeds each chunk with the AI
+ * provider of the Work and stores the chunks in its vector store.
  *
  * No `delete` operation here: chunk rows are removed by the
  * `onDelete: 'CASCADE'` foreign key on `(document_id)` — when
@@ -14,9 +14,8 @@
  * chunk owned by it disappears with it in the same transaction. The
  * task only handles upserts.
  *
- * **Why `{ workId, documentId }` and nothing else?** The task is a
- * read-from-DB worker: it fetches the document body, the active AI
- * provider settings, and the chunk repo all via Nest DI at run time.
+ * **Why `{ workId, documentId }` and nothing else?** The document body,
+ * the AI provider settings and the vector store are read when the job runs.
  * Stuffing the body or settings into the payload would make the queue
  * messages large + stale (Trigger.dev retries replay the original
  * payload — a body diff between enqueue and run would be silently
@@ -56,3 +55,25 @@ export interface KbEmbedDocumentPayload {
     readonly providerId?: string | null;
     readonly credentialVersion?: number | null;
 }
+
+/** Why a document was not embedded, when asking again would change nothing. */
+export type KbEmbedSkipReason =
+    /** The document was deleted between the save and the run. */
+    | 'document-not-found'
+    /** Nothing but whitespace: the chunks of its earlier text are removed. */
+    | 'empty-body'
+    /** A demo instance creates no embeddings. */
+    | 'embeddings-disabled'
+    /** The AI provider of the Work creates no embeddings. Search ranks by words alone. */
+    | 'embedder-not-configured'
+    /** No vector store plugin is installed, or the database of the bundled one lacks pgvector. */
+    | 'vector-store-not-configured'
+    /** The vector store is set up for vectors of another size than the embedding model makes. */
+    | 'vector-size-not-supported';
+
+/** What became of one `kb-embed-document` run. */
+export type KbEmbedDocumentOutcome =
+    | { readonly status: 'completed'; readonly chunkCount: number; readonly model: string }
+    /** This very text is stored already: nothing was embedded, nothing was paid. */
+    | { readonly status: 'unchanged'; readonly chunkCount: number }
+    | { readonly status: 'skipped'; readonly reason: KbEmbedSkipReason };

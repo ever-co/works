@@ -14,6 +14,7 @@ import type {
 	AskJsonCompletionOptions,
 	AskJsonCompletionResponse
 } from '../contracts/capabilities/ai-provider.interface.js';
+import { EmbeddingsNotSupportedError } from '../contracts/capabilities/ai-provider.interface.js';
 import type { PluginCategory } from '../contracts/plugin-manifest.types.js';
 import type { PluginSettings } from '../settings/settings.types.js';
 import type { AiOperations, AiOperationsConfig } from '../ai/ai-operations.js';
@@ -113,7 +114,7 @@ export abstract class BaseAiProvider extends BasePlugin implements IAiProviderPl
 	}
 
 	async createEmbedding(_options: EmbeddingOptions): Promise<EmbeddingResponse> {
-		throw new Error('Embeddings not supported by this provider');
+		throw new EmbeddingsNotSupportedError('Embeddings not supported by this provider');
 	}
 
 	async validateConnection(settings: Record<string, unknown>): Promise<ConnectionValidationResult> {

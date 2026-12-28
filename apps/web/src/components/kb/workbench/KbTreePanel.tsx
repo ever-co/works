@@ -114,6 +114,8 @@ export function KbTreePanel({
     const tUi = useTranslations('common.ui');
     const [loadFailed, setLoadFailed] = useState(false);
     const [createdCount, setCreatedCount] = useState(0);
+    const [settledCount, setSettledCount] = useState(0);
+    const onOriginalSettled = useCallback(() => setSettledCount((count) => count + 1), []);
     // Memory facets — filter state. Every one of these is applied
     // SERVER-side (they become query params below), not by filtering the
     // already-fetched array: the tree is paginated upstream, so a
@@ -175,7 +177,7 @@ export function KbTreePanel({
         return () => {
             cancelled = true;
         };
-    }, [workId, refreshKey, createdCount, filterQuery]);
+    }, [workId, refreshKey, createdCount, settledCount, filterQuery]);
 
     const filtersActive =
         classFilter.length > 0 || sourceFilter.length > 0 || debouncedSearch.length > 0;
@@ -375,7 +377,11 @@ export function KbTreePanel({
                         />
                     </>
                 ) : tab === 'originals' ? (
-                    <KbOriginalsPanel workId={workId} refreshToken={refreshKey} />
+                    <KbOriginalsPanel
+                        workId={workId}
+                        refreshToken={refreshKey}
+                        onSettled={onOriginalSettled}
+                    />
                 ) : (
                     <AgentMemoryPanel workId={workId} compact />
                 )}

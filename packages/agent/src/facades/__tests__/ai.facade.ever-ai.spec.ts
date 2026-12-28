@@ -8,7 +8,12 @@ import {
     type IAiProviderPlugin,
     type PluginManifest,
 } from '@ever-works/plugin';
-import { AiFacadeError, AiFacadeService, statedCostCents } from '../ai.facade';
+import {
+    AiFacadeError,
+    AiFacadeService,
+    EmbeddingNotConfiguredError,
+    statedCostCents,
+} from '../ai.facade';
 import {
     PluginRegistryService,
     type RegisteredPlugin,
@@ -556,6 +561,14 @@ describe('AiFacadeService — Ever AI', () => {
             );
             expect(response).toMatchObject({ model: 'gpt-own' });
             expect(own.createEmbedding).toHaveBeenCalledTimes(1);
+        });
+
+        it('embed: with Ever AI alone, embeddings are not configured', async () => {
+            plugins = [registered(everAi)];
+
+            await expect(
+                service.embed({ input: ['a'] }, { ...USER, providerOverride: 'ever-ai' }),
+            ).rejects.toThrow(EmbeddingNotConfiguredError);
         });
 
         it('getProviderConfig: the own provider while Ever AI is not available', async () => {

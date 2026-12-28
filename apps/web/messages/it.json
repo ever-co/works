@@ -12598,6 +12598,14 @@
                             "succeeded": "Estratto",
                             "skipped": "Non estraibile",
                             "failed": "Estrazione non riuscita"
+                        },
+                        "recordingProblem": {
+                            "noProvider": "Non è configurato alcun fornitore di IA in grado di trasformare il parlato in testo. Configurane uno in Plugin, poi riprova.",
+                            "tooLarge": "La registrazione è troppo grande: si possono trasformare in testo al massimo 25 MB alla volta. Dividila in parti più brevi e carica ciascuna di esse.",
+                            "noConverter": "Questa registrazione richiede una conversione che questa installazione non offre. Caricala come MP3, M4A, WAV o MP4 con un massimo di 25 MB.",
+                            "noSound": "In questo file non è stato trovato alcun suono, quindi non c'è nulla da trasformare in testo.",
+                            "noSpeech": "In questa registrazione non si sente parlare nessuno.",
+                            "failed": "Non è stato possibile trasformare la registrazione in testo. Riprova e, se non riesce ancora, controlla il fornitore di IA in Plugin."
                         }
                     },
                     "editor": {

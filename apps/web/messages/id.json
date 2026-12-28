@@ -12598,6 +12598,14 @@
                             "succeeded": "Terekstrak",
                             "skipped": "Tidak dapat diekstrak",
                             "failed": "Ekstraksi gagal"
+                        },
+                        "recordingProblem": {
+                            "noProvider": "Belum ada penyedia AI yang dapat mengubah ucapan menjadi teks. Siapkan satu di Plugin, lalu coba lagi.",
+                            "tooLarge": "Rekaman terlalu besar: paling banyak 25 MB dapat diubah menjadi teks sekaligus. Potong menjadi bagian yang lebih pendek dan unggah satu per satu.",
+                            "noConverter": "Rekaman ini perlu dikonversi, dan instalasi ini tidak menyediakannya. Unggah sebagai MP3, M4A, WAV, atau MP4 dengan ukuran paling banyak 25 MB.",
+                            "noSound": "Tidak ada suara dalam file ini, jadi tidak ada yang dapat diubah menjadi teks.",
+                            "noSpeech": "Tidak ada ucapan yang terdengar dalam rekaman ini.",
+                            "failed": "Rekaman tidak dapat diubah menjadi teks. Coba lagi, dan jika gagal lagi, periksa penyedia AI di Plugin."
                         }
                     },
                     "editor": {

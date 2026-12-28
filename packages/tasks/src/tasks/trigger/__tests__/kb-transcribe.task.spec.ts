@@ -1,51 +1,51 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { DemoFeatureDisabledError } from '@ever-works/agent/demo';
 
 /**
- * `kb-transcribe` — what the task does when transcription is refused.
+ * `kb-transcribe` — what the task does with the API's answer.
  *
- * On a demo instance (`DEMO=true`) `AiFacadeService.transcribe` throws
- * `DemoFeatureDisabledError('transcription')` (the service has already marked
- * the upload skipped): the run is skipped and acked, not failed and retried.
- * Any other error still propagates so Trigger.dev's retry/backoff applies.
+ * An outcome is acked, also when there is no text: on a demo instance
+ * (`DEMO=true`) the API answers `transcription-disabled`, and a lasting problem
+ * is already on the upload's row. Any error still propagates so Trigger.dev's
+ * retry/backoff applies, and the row is marked failed after the last try.
  *
- * The worker / agent modules are mocked; `@ever-works/agent/demo` is the real
- * built module, so the class the task matches is the one the facade throws.
+ * The worker modules are mocked; `knowledge-base-jobs.worker.spec.ts` runs the
+ * task in the container the worker really boots.
  */
 
 const h = vi.hoisted(() => ({
-    recorded: [] as Array<{ run: (payload: unknown) => Promise<unknown> }>,
-    transcribeUpload: vi.fn(),
+    recorded: [] as Array<{
+        run: (payload: unknown) => Promise<unknown>;
+        onFailure: (params: { payload: unknown }) => Promise<void>;
+    }>,
+    transcribeRecording: vi.fn(),
+    failRecording: vi.fn(),
+    resolveForWork: vi.fn(),
     logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn(), log: vi.fn() },
 }));
 
 vi.mock('@trigger.dev/sdk', () => ({
-    task: (params: { run: (payload: unknown) => Promise<unknown> }) => {
+    task: (params: (typeof h.recorded)[number]) => {
         h.recorded.push(params);
         return params;
     },
     logger: h.logger,
 }));
 vi.mock('@ever-works/agent/tasks', () => ({}));
-vi.mock('@ever-works/agent/services', () => ({
-    KnowledgeBaseTranscribeService: class KnowledgeBaseTranscribeService {},
-}));
-vi.mock('../../../trigger/worker/services/trigger-plugin-hydrator.service', () => ({
-    TriggerPluginHydratorService: class TriggerPluginHydratorService {},
+vi.mock('@ever-works/agent/services', () => ({ RECORDING_MAX_BYTES: 1 }));
+vi.mock('../../../trigger/worker/modules/trigger-internal.module', () => ({
+    KNOWLEDGE_BASE_JOBS: 'KnowledgeBaseJobs',
 }));
 vi.mock('../../../trigger/worker/services/tenant-runtime-binding-resolver.service', () => ({
     TenantRuntimeBindingResolverService: class TenantRuntimeBindingResolverService {},
 }));
 vi.mock('../../../trigger/worker/utils/worker-context.utils', () => ({
     withWorkerContext: async (_name: string, fn: (ctx: unknown) => Promise<unknown>) => {
-        const byName: Record<string, unknown> = {
-            TriggerPluginHydratorService: { initialize: vi.fn().mockResolvedValue(undefined) },
-            TenantRuntimeBindingResolverService: {
-                resolveForWork: vi.fn().mockResolvedValue({ status: 'no-binding' }),
-            },
-            KnowledgeBaseTranscribeService: { transcribeUpload: h.transcribeUpload },
+        const jobs = {
+            transcribeRecording: h.transcribeRecording,
+            failRecording: h.failRecording,
         };
-        return fn({ get: (token: { name: string }) => byName[token.name] });
+        const binding = { resolveForWork: h.resolveForWork };
+        return fn({ get: (token: unknown) => (token === 'KnowledgeBaseJobs' ? jobs : binding) });
     },
 }));
 
@@ -61,11 +61,14 @@ const run = () => h.recorded[0].run(PAYLOAD);
 
 describe('kb-transcribe task', () => {
     beforeEach(() => {
-        h.transcribeUpload.mockReset();
+        h.transcribeRecording.mockReset();
+        h.failRecording.mockReset();
+        h.resolveForWork.mockReset().mockResolvedValue({ status: 'no-binding' });
     });
 
     it('skips and acks when transcription is disabled in the demo', async () => {
-        h.transcribeUpload.mockRejectedValue(new DemoFeatureDisabledError('transcription'));
+        const result = { status: 'skipped', reason: 'transcription-disabled' };
+        h.transcribeRecording.mockResolvedValue({ status: 'done', result });
 
         await expect(run()).resolves.toEqual({
             status: 'skipped',
@@ -75,20 +78,47 @@ describe('kb-transcribe task', () => {
         });
     });
 
-    it('still fails on any other error so Trigger.dev retries it', async () => {
-        const outage = new Error('provider 502');
-        h.transcribeUpload.mockRejectedValue(outage);
+    it('acks a problem no further try solves', async () => {
+        const result = { status: 'failed', reason: 'no-provider' };
+        h.transcribeRecording.mockResolvedValue({ status: 'done', result });
 
-        await expect(run()).rejects.toBe(outage);
+        await expect(run()).resolves.toMatchObject({ status: 'failed', reason: 'no-provider' });
+        expect(h.failRecording).not.toHaveBeenCalled();
+    });
+
+    it('still fails on any other error so Trigger.dev retries it', async () => {
+        h.transcribeRecording.mockResolvedValue({ status: 'failed', message: 'provider 502' });
+
+        await expect(run()).rejects.toThrow('provider 502');
+        expect(h.failRecording).not.toHaveBeenCalled();
+    });
+
+    it('marks the row failed after the last try', async () => {
+        await h.recorded[0].onFailure({ payload: PAYLOAD });
+
+        expect(h.failRecording).toHaveBeenCalledWith('w1', 'u1', 'failed');
+    });
+
+    it('offers a Retry when the credentials were replaced meanwhile', async () => {
+        h.resolveForWork.mockResolvedValue({ status: 'drained' });
+
+        await expect(run()).resolves.toMatchObject({
+            status: 'skipped',
+            reason: 'credentials-drained',
+        });
+        expect(h.failRecording).toHaveBeenCalledWith('w1', 'u1', 'failed');
+        expect(h.transcribeRecording).not.toHaveBeenCalled();
     });
 
     it('completes with the transcript document', async () => {
-        h.transcribeUpload.mockResolvedValue({
+        const result = {
+            status: 'completed',
             documentId: 'd1',
             providerId: 'whisper-1',
             durationSeconds: 3,
             tokensUsed: 0,
-        });
+        };
+        h.transcribeRecording.mockResolvedValue({ status: 'done', result });
 
         await expect(run()).resolves.toMatchObject({ status: 'completed', documentId: 'd1' });
     });
