@@ -1,6 +1,7 @@
 import type { WorkMetricValue } from '@ever-works/contracts';
 import { ROUTES } from '@/lib/constants';
 import type { WorkPermissions } from '@/lib/permissions';
+import { withRecordTab } from '@/lib/record-visibility';
 
 export interface WorkMetricLinkContext {
     readonly workId: string;
@@ -20,7 +21,8 @@ function listHref(metric: WorkMetricValue, context: WorkMetricLinkContext): stri
     }
     if (metric.value === 0) return null;
     if (metric.id === 'agents') {
-        return `${ROUTES.DASHBOARD_AGENTS}?workId=${workId}`;
+        // The Agents of teammates count too, so the list opens on the tab that shows them.
+        return withRecordTab(`${ROUTES.DASHBOARD_AGENTS}?workId=${workId}`, 'organization');
     }
     if (metric.id === 'works-owned' && organizationId) {
         return `${ROUTES.DASHBOARD_WORKS}?organizationId=${organizationId}`;
