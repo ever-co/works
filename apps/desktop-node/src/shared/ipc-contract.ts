@@ -252,6 +252,43 @@ export interface DesktopExecutionPolicyOutcome {
 	error?: string;
 }
 
+/** The limits the window offers. The free disk floor stays with the command line. */
+export type DesktopLimitsView = Pick<NodeResourceLimits, 'maxConcurrentJobs' | 'maxCpuPercent' | 'maxMemoryMb'>;
+
+export type DesktopLimitsChange = Partial<DesktopLimitsView>;
+
+export interface DesktopCapabilityView {
+	tag: string;
+	/** The owner lets the platform send work that needs it. */
+	offered: boolean;
+	/** False for a capability chosen before that this computer does not have right now. */
+	found: boolean;
+}
+
+/** What this computer offers the platform, as stored and as found on it now. */
+export interface DesktopMachineOfferView {
+	limits: DesktopLimitsView;
+	capabilities: DesktopCapabilityView[];
+	/** Tags that are no choice: what the computer is, and what every job needs. */
+	alwaysReported: string[];
+}
+
+/** Only what the owner changed; the rest stays as stored. */
+export interface DesktopMachineOfferChange {
+	limits?: DesktopLimitsChange;
+	/** The tags to offer from now on. */
+	capabilities?: string[];
+}
+
+export interface DesktopMachineOfferOutcome {
+	ok: boolean;
+	offer?: DesktopMachineOfferView;
+	/** Jobs that finish before the change counts; null when this computer is not connected. */
+	jobsToFinish?: number | null;
+	/** Why nothing was saved. */
+	error?: string;
+}
+
 /** Whether this app starts when the person signs in to the computer. Off until they ask for it. */
 export interface DesktopLoginStartView {
 	/** False when this app cannot register itself, for example when it runs from source. */
@@ -309,6 +346,8 @@ export const IpcChannels = {
 	setConsents: 'consents:set',
 	getExecutionPolicy: 'policy:get',
 	setExecutionPolicy: 'policy:set',
+	getMachineOffer: 'machine-offer:get',
+	setMachineOffer: 'machine-offer:set',
 	getLoginStart: 'login-start:get',
 	setLoginStart: 'login-start:set',
 	loginStartEvent: 'login-start:event',
@@ -348,6 +387,10 @@ export interface DesktopNodeBridge {
 	 * `ever-works-node policy` does and reconnects so a running worker applies it.
 	 */
 	setExecutionPolicy(change: Partial<DesktopExecutionPolicyView>): Promise<DesktopExecutionPolicyOutcome>;
+	/** Limits and capabilities. It looks for the capabilities again, which takes a few seconds. */
+	getMachineOffer(): Promise<DesktopMachineOfferView>;
+	/** Save a change; the node reconnects with it once the jobs running now have finished. */
+	setMachineOffer(change: DesktopMachineOfferChange): Promise<DesktopMachineOfferOutcome>;
 	/** Whether this app starts, hidden in the tray, when the person signs in to the computer. */
 	getLoginStart(): Promise<DesktopLoginStartView>;
 	setLoginStart(enabled: boolean): Promise<DesktopLoginStartOutcome>;

@@ -5,6 +5,7 @@ import type {
 	DesktopConsentsView,
 	DesktopExecutionPolicyView,
 	DesktopLoginStartView,
+	DesktopMachineOfferChange,
 	DesktopNodeBridge,
 	EnrollRequest,
 	LogEntry
@@ -36,6 +37,8 @@ const bridge: DesktopNodeBridge = {
 	setConsents: (next: DesktopConsentsView) => ipcRenderer.invoke('consents:set', next),
 	getExecutionPolicy: () => ipcRenderer.invoke('policy:get'),
 	setExecutionPolicy: (change: Partial<DesktopExecutionPolicyView>) => ipcRenderer.invoke('policy:set', change),
+	getMachineOffer: () => ipcRenderer.invoke('machine-offer:get'),
+	setMachineOffer: (change: DesktopMachineOfferChange) => ipcRenderer.invoke('machine-offer:set', change),
 	getLoginStart: () => ipcRenderer.invoke('login-start:get'),
 	setLoginStart: (enabled: boolean) => ipcRenderer.invoke('login-start:set', enabled),
 	onLoginStart: (listener: (loginStart: DesktopLoginStartView) => void) => {

@@ -62,6 +62,7 @@ import {
 	registerLoginStartIpc,
 	type LoginStartFiles
 } from './login-start';
+import { createMachineOffer, registerMachineOfferIpc } from './machine-offer';
 import { createNodeConfigFile } from './node-config-file';
 import { createPauseRecord } from './pause-record';
 import { startRuntimeInOrder } from './start-order';
@@ -225,6 +226,8 @@ function bootstrap(): void {
 	// Survives a disconnect, and a restart of the app or the computer (`paused` in the node config): an
 	// operator who paused the node expects it to still be paused, not quietly back at work.
 	let pausedByOperator = false;
+	/** The connection whose jobs finish before a reconnect: its worker is on hold, but nobody paused it. */
+	let finishing: NodeRuntime | null = null;
 	// Fleet node link (FL-02 T-26): what this computer lets Ever Works do.
 	// Read before the first connect (below); the defaults are how the app
 	// always ran — work on, live viewing and management off.
@@ -412,9 +415,33 @@ function bootstrap(): void {
 	const resume = async (): Promise<void> => {
 		// The platform first: it refuses the lease of a node it still believes paused.
 		await setPausedByOperator(false);
-		if (!pausedByOperator) {
+		const finishesForReconnect = runtime !== null && finishing === runtime;
+		if (!pausedByOperator && !finishesForReconnect) {
 			runtime?.worker?.resume();
 		}
+	};
+
+	/**
+	 * Reconnect once the running jobs have finished. Until then the heartbeat goes on, so Fleet keeps
+	 * showing this computer, and the worker takes no new job.
+	 */
+	const reconnectAfterJobs = async (current: NodeRuntime): Promise<void> => {
+		if (finishing === current) {
+			return;
+		}
+		finishing = current;
+		try {
+			await current.worker?.pause();
+		} finally {
+			if (finishing === current) {
+				finishing = null;
+			}
+		}
+		if (runtime !== current) {
+			return;
+		}
+		await disconnect();
+		connect();
 	};
 
 	/**
@@ -489,6 +516,34 @@ function bootstrap(): void {
 			await disconnect();
 			connect();
 		}
+	});
+
+	// Unfiltered: the window shows the full detected set as CHOICES; the owner's choice is applied later.
+	const detectCapabilities = async (): Promise<string[]> => {
+		const description = await describeSelf(io.runner, io.environment, io.version);
+		return description.capabilities;
+	};
+
+	const machineOffer = createMachineOffer({
+		file: configFile,
+		config: () => config,
+		detect: detectCapabilities,
+		keep: keepConfig,
+		reconnect: () => {
+			const current = runtime;
+			if (!current) {
+				return null;
+			}
+			const running = current.worker?.getState().activeJobIds.length ?? 0;
+			void reconnectAfterJobs(current).catch((error: unknown) => {
+				logger.error(
+					`Could not reconnect with the new settings: ${logger.redact((error as Error).message)}. ` +
+						'Use Disconnect, then Connect.'
+				);
+			});
+			return running;
+		},
+		logger
 	});
 
 	const loginStart = createLoginStart({
@@ -615,12 +670,7 @@ function bootstrap(): void {
 	// -----------------------------------------------------------------------
 
 	ipcMain.handle(IpcChannels.listApiHosts, () => currentApiHosts());
-	ipcMain.handle(IpcChannels.detectCapabilities, async () => {
-		// Unfiltered: the wizard needs the full detected set to render the
-		// capability CHOICES, and the operator's opt-in is applied later.
-		const description = await describeSelf(io.runner, io.environment, io.version);
-		return description.capabilities;
-	});
+	ipcMain.handle(IpcChannels.detectCapabilities, () => detectCapabilities());
 	ipcMain.handle(IpcChannels.authenticate, (_event, request: AuthenticateRequest) => authenticate(request));
 	ipcMain.handle(IpcChannels.enroll, (_event, request: EnrollRequest) => enroll(request));
 	ipcMain.handle(IpcChannels.getConfig, (): NodeIdentityView => toIdentityView(config));
@@ -637,6 +687,7 @@ function bootstrap(): void {
 		get: () => toExecutionPolicyView(config),
 		set: (request) => setExecutionPolicy(request)
 	});
+	registerMachineOfferIpc(ipcMain, machineOffer);
 	registerLoginStartIpc(ipcMain, { get: () => loginStart.view(), set: setLoginStart });
 
 	// -----------------------------------------------------------------------
