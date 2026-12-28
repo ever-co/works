@@ -1,4 +1,5 @@
 import { DataSource } from 'typeorm';
+import { BudgetOwnerType } from '@src/entities/_types';
 import { PluginUsageEvent } from '@src/entities/plugin-usage-event.entity';
 import { ENTITIES } from '../_entities-inventory';
 import { PluginUsageRepository } from './plugin-usage.repository';
@@ -9,6 +10,7 @@ describe('PluginUsageRepository — spend of an owner per period (integration)',
     let usage: PluginUsageRepository;
 
     const USER = '11111111-1111-4111-8111-111111111111';
+    const WORK = '33333333-3333-4333-8333-333333333333';
     const MISSION = '66666666-6666-4666-8666-666666666666';
     const OTHER_MISSION = '77777777-7777-4777-8777-777777777777';
 
@@ -43,6 +45,7 @@ describe('PluginUsageRepository — spend of an owner per period (integration)',
         const repository = dataSource.getRepository(PluginUsageEvent);
         return repository.save(
             repository.create({
+                workId: WORK,
                 userId: USER,
                 missionId: MISSION,
                 pluginId: 'provider',
@@ -63,9 +66,9 @@ describe('PluginUsageRepository — spend of an owner per period (integration)',
         await spend(40, '2026-09-10T12:00:00.000Z');
         await spend(2, '2026-09-11T12:00:00.000Z', {
             missionId: null,
-            ownerType: 'mission',
+            ownerType: BudgetOwnerType.MISSION,
             ownerId: MISSION,
-        } as Partial<PluginUsageEvent>);
+        });
         await spend(900, '2026-09-10T12:00:00.000Z', { missionId: OTHER_MISSION });
         await spend(100, '2026-10-01T00:00:00.000Z');
 
