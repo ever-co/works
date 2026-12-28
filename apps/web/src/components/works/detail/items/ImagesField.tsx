@@ -112,12 +112,12 @@ export const ImagesField = memo(function ImagesField({
                         <span
                             key={url}
                             className={cn(
-                                'inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs max-w-[200px]',
+                                'inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs max-w-full',
                                 'bg-surface-secondary dark:bg-surface-secondary-dark',
                                 'text-text dark:text-text-dark',
                             )}
                         >
-                            <span dir="auto" className="truncate">
+                            <span dir="auto" title={url} className="truncate">
                                 {url}
                             </span>
                             <button
