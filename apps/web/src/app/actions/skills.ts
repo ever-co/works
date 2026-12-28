@@ -5,10 +5,12 @@ import {
     skillsAPI,
     type Skill,
     type SkillBinding,
+    type SkillBindingUse,
     type SkillFrontmatter,
     type SkillOwnerType,
     type SkillBindingTargetType,
 } from '@/lib/api/skills';
+import { loadWorkSkills, type WorkSkills } from '@/lib/api/work-skills';
 import { ApiResponseError } from '@/lib/api/server-api';
 import { getAuthFromCookie } from '@/lib/auth';
 
@@ -172,6 +174,19 @@ export async function createBindingAction(
 ): Promise<SkillBinding> {
     const res = await skillsAPI.createBinding(skillId, body);
     revalidatePath(`/skills/${skillId}`);
+    return res;
+}
+
+export async function loadWorkSkillsAction(workId: string): Promise<WorkSkills> {
+    return loadWorkSkills(workId);
+}
+
+export async function updateBindingAction(
+    bindingId: string,
+    use: Partial<SkillBindingUse>,
+): Promise<SkillBinding> {
+    const res = await skillsAPI.updateBinding(bindingId, use);
+    revalidatePath(`/skills/${res.skillId}`);
     return res;
 }
 

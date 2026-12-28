@@ -75,7 +75,14 @@ hand the run to an outside automation service (`activepieces`,
 | ------ | -------------------------- | ------------------------------------------------------------------------------------------------------------- |
 | GET    | `/api/skills/:id/bindings` | List all bindings of one Skill.                                                                               |
 | POST   | `/api/skills/:id/bindings` | Create a binding. Body: `{targetType, targetId, priority?, injectIntoAgent?, injectIntoGenerator?}`. (60/min) |
+| GET    | `/api/skill-bindings`      | List your bindings on one target: `?targetType=work&targetId=…`. 404 when the target is not yours.            |
+| PATCH  | `/api/skill-bindings/:id`  | Change one binding. Body: `{priority?, injectIntoAgent?, injectIntoGenerator?}`. (60/min)                     |
 | DELETE | `/api/skill-bindings/:id`  | Remove one binding by id. (60/min)                                                                            |
+
+The list of a target answers `{data, inherited}`: `data` holds the bindings
+on the target itself, `inherited` your tenant bindings, which reach it too.
+Each row carries a short view of its Skill
+(`{id, slug, title, description, version, cardState}`), without the text.
 
 ## Notes
 

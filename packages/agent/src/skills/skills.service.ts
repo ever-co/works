@@ -109,6 +109,20 @@ export interface CreateBindingInput {
     workspace?: { tenantId: string | null; organizationId: string | null };
 }
 
+/** What a run takes a bound Skill for. A value that is left out stays as it is. */
+export interface UpdateBindingInput {
+    priority?: number;
+    injectIntoAgent?: boolean;
+    injectIntoGenerator?: boolean;
+}
+
+export interface TargetSkillBindings {
+    /** The Skills attached to the target itself. */
+    attached: SkillBinding[];
+    /** The Skills attached to the whole account, which reach every target. */
+    inherited: SkillBinding[];
+}
+
 const MAX_BODY_BYTES = 64 * 1024;
 
 /** What the slug starts with when the title has no Latin letter or digit. */
@@ -497,6 +511,27 @@ export class SkillsService {
         return this.bindings.findBySkillId(skillId, userId);
     }
 
+    /** The Skills the caller attached to one target, or 404 when the target is not theirs. */
+    async listTargetBindings(
+        userId: string,
+        targetType: SkillBindingTargetType,
+        targetId?: string,
+    ): Promise<TargetSkillBindings> {
+        if (targetType === 'tenant') {
+            const attached = await this.bindings.findByTargetAndUser(userId, 'tenant', null);
+            return { attached, inherited: [] };
+        }
+        if (!targetId) {
+            throw new BadRequestException(`targetId is required when targetType=${targetType}.`);
+        }
+        await this.assertOwnedScope(userId, targetType, targetId);
+        const [attached, inherited] = await Promise.all([
+            this.bindings.findByTargetAndUser(userId, targetType, targetId),
+            this.bindings.findByTargetAndUser(userId, 'tenant', null),
+        ]);
+        return { attached, inherited };
+    }
+
     async createBinding(userId: string, input: CreateBindingInput): Promise<SkillBinding> {
         await this.getOne(userId, input.skillId);
         if (input.targetType !== 'tenant' && !input.targetId) {
@@ -523,6 +558,25 @@ export class SkillsService {
         });
         await this.refreshReadiness(userId, input.skillId);
         return binding;
+    }
+
+    async updateBinding(
+        userId: string,
+        bindingId: string,
+        input: UpdateBindingInput,
+    ): Promise<SkillBinding> {
+        const binding = await this.bindings.findByIdAndUser(bindingId, userId);
+        if (!binding) throw new NotFoundException(`Skill binding ${bindingId} not found.`);
+        const patch: UpdateBindingInput = {};
+        if (input.priority !== undefined) patch.priority = input.priority;
+        if (input.injectIntoAgent !== undefined) patch.injectIntoAgent = input.injectIntoAgent;
+        if (input.injectIntoGenerator !== undefined) {
+            patch.injectIntoGenerator = input.injectIntoGenerator;
+        }
+        if (Object.keys(patch).length === 0) return binding;
+        await this.bindings.updateByIdAndUser(bindingId, userId, patch);
+        await this.refreshReadiness(userId, binding.skillId);
+        return Object.assign(binding, patch);
     }
 
     async removeBinding(userId: string, bindingId: string): Promise<{ deleted: true }> {

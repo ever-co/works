@@ -113,6 +113,34 @@ export interface SkillBinding {
     createdAt: string;
 }
 
+/** The Skill of a binding, as the list of one target shows it. */
+export interface TargetSkill {
+    id: string;
+    slug: string;
+    title: string;
+    description: string;
+    version: string;
+    cardState: SkillCardState;
+}
+
+/** A binding in the list of the target it belongs to. */
+export type TargetSkillBinding = Omit<SkillBinding, 'userId' | 'createdAt'> & {
+    skill: TargetSkill;
+};
+
+export interface TargetSkillBindings {
+    /** Attached to the target itself. */
+    data: TargetSkillBinding[];
+    /** Attached to the whole account, so they reach the target too. */
+    inherited: TargetSkillBinding[];
+}
+
+/** What a run takes an attached Skill for. */
+export type SkillBindingUse = Pick<
+    SkillBinding,
+    'injectIntoAgent' | 'injectIntoGenerator' | 'priority'
+>;
+
 export interface SkillCatalogEntry {
     slug: string;
     title: string;
@@ -296,6 +324,20 @@ export const skillsAPI = {
             endpoint: `/skills/${skillId}/bindings`,
             data: body,
             method: 'POST',
+            wrapInData: false,
+        });
+    },
+
+    async listTargetBindings(targetType: SkillBindingTargetType, targetId: string) {
+        const params = new URLSearchParams({ targetType, targetId });
+        return serverFetch<TargetSkillBindings>(`/skill-bindings?${params}`, { method: 'GET' });
+    },
+
+    async updateBinding(bindingId: string, body: Partial<SkillBindingUse>) {
+        return serverMutation<SkillBinding>({
+            endpoint: `/skill-bindings/${bindingId}`,
+            data: body,
+            method: 'PATCH',
             wrapInData: false,
         });
     },

@@ -705,6 +705,11 @@ const WORK_SUBPAGES: readonly WorkScreenBuilder[] = [
         title: (t) => t('dashboard.workDetail.tabs.deploy'),
     },
     {
+        id: 'skills',
+        href: ROUTES.DASHBOARD_WORK_SKILLS,
+        title: (t) => t('dashboard.workDetail.tabs.skills'),
+    },
+    {
         id: 'plugins',
         href: ROUTES.DASHBOARD_WORK_PLUGINS,
         title: (t) => t('dashboard.workDetail.tabs.plugins'),

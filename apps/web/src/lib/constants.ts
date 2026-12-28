@@ -192,6 +192,7 @@ export const ROUTES = {
     // route itself is T17's page; this constant exists so the tab, the page and
     // `recheckAppSpecAction`'s `revalidatePath` all build the same href.
     DASHBOARD_WORK_SETTINGS_APP_SPEC: (id: string) => `/works/${id}/settings/app-spec`,
+    DASHBOARD_WORK_SKILLS: (id: string) => `/works/${id}/skills`,
     DASHBOARD_WORK_PLUGINS: (id: string) => `/works/${id}/plugins`,
     // Plugins
     DASHBOARD_PLUGINS: '/plugins',

@@ -828,6 +828,11 @@
 			"source": "router"
 		},
 		{
+			"path": "/:locale/works/:id/skills",
+			"file": "apps/web/src/app/[locale]/(dashboard)/works/[id]/skills/page.tsx",
+			"source": "router"
+		},
+		{
 			"path": "/:locale/works/:id/tasks",
 			"file": "apps/web/src/app/[locale]/(dashboard)/works/[id]/tasks/page.tsx",
 			"source": "router"
