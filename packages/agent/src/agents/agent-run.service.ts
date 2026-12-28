@@ -46,6 +46,7 @@ import { AgentMemoryFacadeService } from '../facades/agent-memory.facade';
 import { resolveMemoryRecall } from '../services/memory-recall';
 import { VisionContextService } from '../services/vision-context.service';
 import { createAgentRunAbortSource } from './agent-run-abort';
+import { modelCallFailureCode } from './run-failure-code';
 // Tool-grant matrix (G4) + grant-aware skill activation (G12). Leaf
 // modules with type-only / contracts-only imports — no runtime graph is
 // pulled into `agents/`.
@@ -71,7 +72,11 @@ import {
     FILES_TOUCHED_CAP,
     type RunCaptureState,
 } from './run-capture';
-import { filterToolNamesBySubAgentScope, type SubAgentScope } from '@ever-works/contracts';
+import {
+    filterToolNamesBySubAgentScope,
+    type RunFailureCode,
+    type SubAgentScope,
+} from '@ever-works/contracts';
 // Pure leaf (type-only imports of its own) — no runtime graph, no cycle.
 import {
     AGENT_REVIEW_BRIEF_MISSING,
@@ -885,6 +890,7 @@ export class AgentRunService {
                 {
                     errored: true,
                     errorMessage: dispatchResult.errorMessage,
+                    failureCode: dispatchResult.failureCode,
                 },
                 memorySessionId,
                 agent,
@@ -1016,6 +1022,7 @@ export class AgentRunService {
          */
         interrupted?: boolean;
         errorMessage?: string;
+        failureCode?: RunFailureCode;
         outcome: AgentRunOutcome;
         iterations: number;
     }> {
@@ -1130,6 +1137,7 @@ export class AgentRunService {
         ];
 
         let iterations = 0;
+        let isCallingModel = false;
         let assistantText: string | null = null;
         let lastFinishReason: 'stop' | 'length' | 'tool_calls' | 'content_filter' | null = null;
         // FU-1 review fix (greptile P2): track whether the last round
@@ -1264,6 +1272,7 @@ export class AgentRunService {
                     await this.captureMessage(context.runId, capture, 'user', injected);
                 }
 
+                isCallingModel = true;
                 const round = await this.aiDispatch!.dispatch({
                     abortSignal: abort.signal,
                     messages,
@@ -1283,6 +1292,7 @@ export class AgentRunService {
                         providerOverride: agent.aiProviderId ?? undefined,
                     },
                 });
+                isCallingModel = false;
 
                 lastFinishReason = round.finishReason;
                 lastRoundHadToolCalls = round.toolCalls.length > 0;
@@ -1442,6 +1452,7 @@ export class AgentRunService {
             return {
                 errored: true,
                 errorMessage,
+                failureCode: isCallingModel ? modelCallFailureCode(errorMessage) : undefined,
                 outcome: { errored: true, errorMessage },
                 iterations,
             };
@@ -2004,6 +2015,16 @@ export class AgentRunService {
         return { summary };
     }
 
+    /** Without a code of its own the failure is sorted from its text where it is written. */
+    private async writeFailure(runId: string, outcome: AgentRunOutcome): Promise<void> {
+        const message = outcome.errorMessage ?? 'Agent run errored';
+        if (outcome.failureCode) {
+            await this.runs.markFailed(runId, message, outcome.failureCode);
+            return;
+        }
+        await this.runs.markFailed(runId, message);
+    }
+
     /**
      * Agents/Skills/Tasks PR #1017 — Phase 15.5.
      *
@@ -2058,9 +2079,7 @@ export class AgentRunService {
         }
 
         if (outcome.errored) {
-            await this.runs
-                .markFailed(context.runId, outcome.errorMessage ?? 'Agent run errored')
-                .catch(() => undefined);
+            await this.writeFailure(context.runId, outcome).catch(() => undefined);
             await this.tryCloseMemorySession(memorySessionId, context, agent ?? null);
             // Schedules P2 — heartbeat runs previously left only an AgentRun
             // row; nothing surfaced in the Activity feed. Emit the terminal
