@@ -18136,6 +18136,7 @@
             },
             "paused": "Pausado",
             "lastFailed": "A última mensagem falhou",
+            "verifiedHint": "A mensagem de teste foi aceita.",
             "actions": {
                 "test": "Testar",
                 "testing": "Testando…",

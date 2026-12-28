@@ -18136,6 +18136,7 @@
             },
             "paused": "Gepauzeerd",
             "lastFailed": "Laatste bericht mislukt",
+            "verifiedHint": "Het testbericht is geaccepteerd.",
             "actions": {
                 "test": "Testen",
                 "testing": "Bezig met testen…",

@@ -18136,6 +18136,7 @@
             },
             "paused": "Duraklatıldı",
             "lastFailed": "Son mesaj iletilemedi",
+            "verifiedHint": "Test mesajı kabul edildi.",
             "actions": {
                 "test": "Test et",
                 "testing": "Test ediliyor…",

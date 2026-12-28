@@ -55,6 +55,8 @@ export interface ChannelTestResult {
     success: boolean;
     status?: string;
     providerMessageId?: string;
+    /** Whether the channel carries the "Verified" mark now. Left out when the API did not answer. */
+    verified?: boolean;
     error?: string;
 }
 
@@ -167,6 +169,7 @@ export async function sendNotificationChannelTest(id: string): Promise<ChannelTe
             success: ok,
             status: result.status,
             providerMessageId: result.providerMessageId,
+            verified: result.verified,
             error: result.error,
         };
     } catch (error) {

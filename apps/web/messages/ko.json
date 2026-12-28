@@ -18136,6 +18136,7 @@
             },
             "paused": "일시중지됨",
             "lastFailed": "마지막 메시지 전송 실패",
+            "verifiedHint": "테스트 메시지가 수락되었습니다.",
             "actions": {
                 "test": "테스트",
                 "testing": "테스트 중…",
