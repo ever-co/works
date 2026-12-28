@@ -213,12 +213,14 @@ export function NotificationChannelsSettings({ initialChannels }: Props) {
                                 return (
                                     <tr key={c.id} className="border-b">
                                         <td className="py-2 pe-4 font-medium">
-                                            {c.name}
-                                            {isPaused && (
-                                                <span className="ms-2 inline-block rounded-full border px-2 text-xs font-normal text-muted-foreground">
-                                                    {t('paused')}
-                                                </span>
-                                            )}
+                                            <span className="flex flex-wrap items-center gap-x-2">
+                                                {c.name}
+                                                {isPaused && (
+                                                    <span className="rounded-full border px-2 text-xs font-normal text-muted-foreground">
+                                                        {t('paused')}
+                                                    </span>
+                                                )}
+                                            </span>
                                             {lastFailed && (
                                                 <span className="block text-xs font-normal text-red-600 dark:text-red-400">
                                                     {t('lastFailed')}
