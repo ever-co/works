@@ -73,8 +73,10 @@ function RepositoryBoxDescription({ text, fullName }: { text: string; fullName: 
  *   2. Deleting it removes the App's cluster workloads, and **Also delete stored
  *      data** is a separate, independent choice that needs the Work's **slug** typed
  *      (FR-40a/FR-40b, Resolution R-15). It is offered only when the deploy target is
- *      not `none` — the target comes from APW-06's `GET /api/works/:id/app-target`,
- *      and a `404` (APW-06 not merged, or no runtime row yet) is treated as `none`.
+ *      not `none`. The target comes from the deletion preview; APW-06's
+ *      `GET /api/works/:id/app-target` answers when the preview can't be read, and a
+ *      `404` there (no runtime row yet) is `none`. When neither can be read the dialog
+ *      says so, and while a removal runs the box shows the choice recorded with it.
  *   3. Neither field is ever sent speculatively: `delete_data_repository` goes only
  *      when the fork box is ticked AND the typed name matches, `delete_stored_data`
  *      only when the stored-data box is ticked AND the typed slug matches.
@@ -148,17 +150,19 @@ export function DeleteComponent({ work }: { work: Work }) {
     /** Only a repository THIS Work created may be deleted from here (R-4, FR-38). */
     const appRepositoryIsOurs = appSource?.createdByThisWork === true;
 
-    const [appTarget, setAppTarget] = useState<AppDeployTargetChoice | null>(null);
+    /** What the separate target read answered: `null` while it runs. */
+    const [appTargetRead, setAppTargetRead] = useState<AppDeployTargetChoice | 'unreadable' | null>(
+        null,
+    );
     const [appForkChecked, setAppForkChecked] = useState(false);
     const [appForkTyped, setAppForkTyped] = useState('');
     const [appStoredDataChecked, setAppStoredDataChecked] = useState(false);
     const [appStoredDataTyped, setAppStoredDataTyped] = useState('');
 
-    // The target is read once, when the dialog opens for an App Work: APW-06's route
-    // answers `404` today, which `getAppDeleteTarget` reports as `none` and which
+    // The target is read once per opening: `getAppDeleteTarget` reports a `404` as `none`, which
     // hides the stored-data box rather than guessing a target.
     useEffect(() => {
-        if (!showDeleteDialog || !isAppWork || appTarget !== null) {
+        if (!showDeleteDialog || !isAppWork || appTargetRead !== null) {
             return;
         }
         let cancelled = false;
@@ -166,15 +170,19 @@ export function DeleteComponent({ work }: { work: Work }) {
             if (cancelled) {
                 return;
             }
-            setAppTarget(result.success ? (result.target ?? 'none') : 'none');
+            if (!result.success) {
+                setAppTargetRead('unreadable');
+                return;
+            }
+            setAppTargetRead(result.target ?? 'none');
         });
         return () => {
             cancelled = true;
         };
-    }, [showDeleteDialog, isAppWork, appTarget, work.id]);
+    }, [showDeleteDialog, isAppWork, appTargetRead, work.id]);
 
     // APW-06 T59 (lane aw-safety, 2026-10-26) — what deleting removes, keeps and (with stored
-    // data) destroys, read once when the dialog opens for an App Work. `undefined` = loading,
+    // data) destroys, read once per opening for an App Work. `undefined` = loading,
     // `null` = the read failed (the dialog says so rather than listing nothing).
     const [appPreview, setAppPreview] = useState<AppDeletionPreviewResponse | null | undefined>(
         undefined,
@@ -195,25 +203,41 @@ export function DeleteComponent({ work }: { work: Work }) {
         };
     }, [showDeleteDialog, isAppWork, appPreview, work.id]);
 
-    const appOffersStoredData = isAppWork && appTarget !== null && appTarget !== 'none';
-    const appTargetLabel =
-        appTarget === 'ever-works-apps'
-            ? t('deleteAppTargetEverWorksApps')
-            : appTarget === 'your-cluster'
-              ? t('deleteAppTargetYourCluster')
-              : t('deleteAppTargetNone');
+    /** A preview that could not read the runtime state answers `none` without knowing it. */
+    const previewKnowsTarget = Boolean(appPreview && !appPreview.stateUnreadable);
+    const appTarget = previewKnowsTarget ? appPreview?.target : appTargetRead;
+    const appOffersStoredData =
+        isAppWork && (appTarget === 'ever-works-apps' || appTarget === 'your-cluster');
+    const appTargetUnreadable = isAppWork && appTarget === 'unreadable' && appPreview !== undefined;
+    let appTargetLabel = t('deleteAppTargetNone');
+    if (appTarget === 'ever-works-apps') appTargetLabel = t('deleteAppTargetEverWorksApps');
+    if (appTarget === 'your-cluster') appTargetLabel = t('deleteAppTargetYourCluster');
+
+    /** The choice made when the running removal started; the server keeps it on every repeat. */
+    const recordedStoredData = appPreview?.deleting ? appPreview.deleteStoredData : undefined;
+    const storedDataIsRecorded = typeof recordedStoredData === 'boolean';
 
     // The fork/copy box is offered only for a repository this Work created; a link
     // says so instead, and an adopted fork is not the platform's to delete at all.
     const appOffersForkBox = isAppWork && appRepositoryIsOurs && appRelation !== 'link';
     const appForkSatisfied = appForkChecked && appForkTyped.trim() === appRepositoryFullName;
     const appStoredDataSatisfied =
-        appStoredDataChecked && appStoredDataTyped.trim() === (work.slug ?? '');
+        !storedDataIsRecorded &&
+        appStoredDataChecked &&
+        appStoredDataTyped.trim() === (work.slug ?? '');
+    const appStoredDataIsDestroyed = appStoredDataSatisfied || recordedStoredData === true;
 
     // Only owners can delete works
     if (!permissions.canDelete) {
         return null;
     }
+
+    const handleOpenDialog = () => {
+        // A removal may have started since the last opening, and a failed read gets a new try.
+        setAppPreview(undefined);
+        setAppTargetRead(null);
+        setShowDeleteDialog(true);
+    };
 
     const handleCloseDialog = () => {
         setShowDeleteDialog(false);
@@ -302,7 +326,7 @@ export function DeleteComponent({ work }: { work: Work }) {
                         {t('deleteWarning')}
                     </p>
                     <Button
-                        onClick={() => setShowDeleteDialog(true)}
+                        onClick={handleOpenDialog}
                         variant="danger"
                         size="sm"
                         title={isGenerating ? t('cantDeleteWhileGenerating') : undefined}
@@ -336,8 +360,18 @@ export function DeleteComponent({ work }: { work: Work }) {
                         {/* APW-01 T39 (R-15) — what happens to the running app. Shown
                             only when the Work actually deploys somewhere: with target
                             `none` (including APW-06's not-yet-mounted route) there is
-                            nothing running and nothing stored to decide about. */}
-                        {isAppWork && appTarget !== null && appTarget !== 'none' && (
+                            nothing running and nothing stored to decide about. A running
+                            removal has its own line, with the choice already made. */}
+                        {appTargetUnreadable && (
+                            <p
+                                role="status"
+                                className="rounded-lg border border-amber-300 bg-amber-50/60 px-4 py-3 text-xs text-amber-800 dark:border-amber-700 dark:bg-amber-900/10 dark:text-amber-200"
+                                data-testid="app-delete-target-unreadable"
+                            >
+                                {t('deleteAppTargetUnreadable')}
+                            </p>
+                        )}
+                        {appOffersStoredData && !storedDataIsRecorded && (
                             <p className="rounded-lg border border-card-border dark:border-border-secondary-dark px-4 py-3 text-xs text-text-secondary dark:text-text-secondary-dark">
                                 {t('deleteAppWorkloadsNote', { target: appTargetLabel })}
                             </p>
@@ -402,7 +436,7 @@ export function DeleteComponent({ work }: { work: Work }) {
                                 {appPreview && appPreview.keeps.length > 0 && (
                                     <div>
                                         <p className="font-medium text-text dark:text-text-dark">
-                                            {appStoredDataSatisfied
+                                            {appStoredDataIsDestroyed
                                                 ? t('deleteAppPreviewDestroysWithData')
                                                 : t('deleteAppPreviewKeeps')}
                                         </p>
@@ -410,7 +444,7 @@ export function DeleteComponent({ work }: { work: Work }) {
                                             className="list-disc ps-5"
                                             data-testid="app-delete-preview-keeps"
                                         >
-                                            {(appStoredDataSatisfied
+                                            {(appStoredDataIsDestroyed
                                                 ? appPreview.destroysWithData
                                                 : appPreview.keeps
                                             ).map((entry, index) => (
@@ -490,7 +524,28 @@ export function DeleteComponent({ work }: { work: Work }) {
                                     </div>
                                 )}
 
-                                {appOffersStoredData && (
+                                {appOffersStoredData && storedDataIsRecorded && (
+                                    <div className="space-y-2 px-4 py-3">
+                                        <Checkbox
+                                            checked={recordedStoredData === true}
+                                            readOnly
+                                            disabled
+                                            label={t('deleteAppStoredData')}
+                                            description={t('deleteAppStoredDataHelper')}
+                                            variant="form"
+                                        />
+                                        <p
+                                            className="text-xs text-text-secondary dark:text-text-secondary-dark"
+                                            data-testid="app-delete-stored-data-recorded"
+                                        >
+                                            {recordedStoredData
+                                                ? t('deleteAppStoredDataRecordedDelete')
+                                                : t('deleteAppStoredDataRecordedKeep')}
+                                        </p>
+                                    </div>
+                                )}
+
+                                {appOffersStoredData && !storedDataIsRecorded && (
                                     <div className="space-y-3 px-4 py-3">
                                         <Checkbox
                                             checked={appStoredDataChecked}

@@ -1472,6 +1472,8 @@ export interface AppDeletionPreviewResponse {
     target: AppDeployTargetChoice;
     deployed: boolean;
     deleting: boolean;
+    /** Only while `deleting`: whether that removal deletes the stored data too. */
+    deleteStoredData?: boolean;
     stateUnreadable: boolean;
     deployInProgress: boolean;
     removes: AppDeletionPreviewEntry[];
