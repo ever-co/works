@@ -67,6 +67,8 @@ export function BulkItemsBar({
     const toUnfeature = picked.filter((item) => item.featured);
     const shownSlugs = slugsOf(shownItems);
     const isRunning = progress !== null;
+    // The note says that these items are still selected
+    const failuresPicked = failures.filter((failure) => selection.slugs.has(failure.item_slug));
 
     const change = async (kind: BulkItemsChange, changedItems: ItemData[]) => {
         const slugs = slugsOf(changedItems);
@@ -185,13 +187,13 @@ export function BulkItemsBar({
                 </p>
             )}
 
-            {failures.length > 0 && (
+            {failuresPicked.length > 0 && (
                 <div role="alert" className="text-sm">
                     <p className="font-medium text-danger">
-                        {t('failed', { count: failures.length })}
+                        {t('failed', { count: failuresPicked.length })}
                     </p>
                     <ul className="mt-1 max-h-40 space-y-1 overflow-y-auto text-text-secondary dark:text-text-secondary-dark">
-                        {failures.map((failure) => (
+                        {failuresPicked.map((failure) => (
                             <li key={failure.item_slug} dir="auto" className="break-words">
                                 {failure.name}: {failure.message}
                             </li>
