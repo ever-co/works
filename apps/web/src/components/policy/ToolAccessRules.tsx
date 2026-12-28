@@ -6,7 +6,12 @@ import { X } from 'lucide-react';
 import type { ScopeToolAccessPayload } from '@ever-works/contracts';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { isToolRule, rulesByName, type ToolAccessChange } from '@/lib/tool-access';
+import {
+    isToolRule,
+    rulesByName,
+    rulesByNameAbove,
+    type ToolAccessChange,
+} from '@/lib/tool-access';
 
 interface Props {
     access: ScopeToolAccessPayload;
@@ -21,9 +26,11 @@ const RULE_EXAMPLE = 'mcp__crm__*';
 /** Blocks tools the list cannot show: those of MCP servers, and whole families by their first letters. */
 export function ToolAccessRules({ access, isBusy, onChange, testIdPrefix }: Props) {
     const t = useTranslations('dashboard.toolAccessCard.rules');
+    const tAbove = useTranslations('dashboard.toolAccessCard.blockedAbove');
     const [text, setText] = useState('');
     const [isInvalid, setIsInvalid] = useState(false);
     const rules = rulesByName(access);
+    const rulesAbove = rulesByNameAbove(access);
     const allowed = access.grantRow?.allow ?? null;
 
     const add = async (event: FormEvent) => {
@@ -47,6 +54,20 @@ export function ToolAccessRules({ access, isBusy, onChange, testIdPrefix }: Prop
                     {allowed.length === 0 && t('allowsNothing')}
                     {allowed.length > 0 && t('allowsOnly', { rules: allowed.join(', ') })}
                 </p>
+            )}
+
+            {rulesAbove.length > 0 && (
+                <ul className="flex flex-wrap gap-2" data-testid={`${testIdPrefix}-rules-above`}>
+                    {rulesAbove.map(({ rule, level }) => (
+                        <li
+                            key={`${level}-${rule}`}
+                            className="inline-flex max-w-full flex-wrap items-center gap-x-1.5 rounded-xl bg-danger/10 px-2.5 py-1 text-[11px] text-danger"
+                        >
+                            <span className="break-all font-mono">{rule}</span>
+                            <span>{tAbove(level)}</span>
+                        </li>
+                    ))}
+                </ul>
             )}
 
             {rules.length > 0 && (

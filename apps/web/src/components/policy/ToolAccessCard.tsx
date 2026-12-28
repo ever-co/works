@@ -12,6 +12,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import {
+    blocksSomething,
     hasOwnRules,
     type ToolAccessChange,
     type ToolAccessResult,
@@ -230,9 +231,9 @@ function ToolAccessSummary({ view, hasFailed, testId }: ToolAccessSummaryProps) 
 
     const summary = () => {
         if (!view) return t('loading');
+        if (!blocksSomething(view.access)) return t('none');
         const total = view.access.tools.length;
         const blocked = view.access.tools.filter((tool) => !tool.decision.allowed).length;
-        if (blocked === 0) return t('none');
         return t('blocked', { blocked, total });
     };
 

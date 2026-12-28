@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import type { AgentStoredToolGrant, ScopeToolAccessPayload } from '@ever-works/contracts';
-import { applyToolAccessChange, rulesByName, saysNothing, toolAccessState } from './tool-access';
+import {
+    applyToolAccessChange,
+    blocksSomething,
+    rulesByName,
+    rulesByNameAbove,
+    saysNothing,
+    toolAccessState,
+} from './tool-access';
 
 function row(over: Partial<AgentStoredToolGrant>): AgentStoredToolGrant {
     return { id: 'g1', allow: null, deny: null, note: null, ...over };
@@ -90,5 +97,53 @@ describe('a Work below an Organization that has a list of allowed tools', () => 
 
     it('lists by name only the rules that no switch stands for', () => {
         expect(rulesByName(access)).toEqual(['deploy_*']);
+    });
+});
+
+describe('a rule of the Organization for the tools of an MCP server', () => {
+    const access: ScopeToolAccessPayload = {
+        scopeType: 'work',
+        scopeId: 'work-1',
+        tools: [
+            {
+                name: 'searchWeb',
+                description: 'Search the web.',
+                source: 'facade',
+                decision: { allowed: true, toolName: 'searchWeb', source: 'default' },
+            },
+        ],
+        grants: {
+            matrix: { allow: ['*'], deny: ['mcp__crm__*'] },
+            source: 'organization',
+            chain: [
+                { scope: 'default', id: null, allow: ['*'], deny: [], rejected: [] },
+                {
+                    scope: 'organization',
+                    id: 'o1',
+                    allow: [],
+                    deny: ['mcp__crm__*'],
+                    rejected: [],
+                },
+                { scope: 'work', id: 'work-1', allow: [], deny: [], rejected: [] },
+            ],
+        },
+        grantRow: null,
+    };
+
+    it('is named at the Work, although no tool of the list is blocked', () => {
+        expect(rulesByName(access)).toEqual([]);
+        expect(rulesByNameAbove(access)).toEqual([{ rule: 'mcp__crm__*', level: 'organization' }]);
+        expect(blocksSomething(access)).toBe(true);
+    });
+
+    it('belongs to the Organization itself in the card of the Organization', () => {
+        const own: ScopeToolAccessPayload = {
+            ...access,
+            scopeType: 'organization',
+            scopeId: 'o1',
+            grantRow: row({ deny: ['mcp__crm__*'] }),
+        };
+        expect(rulesByName(own)).toEqual(['mcp__crm__*']);
+        expect(rulesByNameAbove(own)).toEqual([]);
     });
 });

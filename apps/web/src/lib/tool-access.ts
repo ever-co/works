@@ -48,6 +48,11 @@ export type ToolAccessState =
     | { kind: 'blocked-by-rule' }
     | { kind: 'blocked-above'; level: LevelAbove };
 
+export interface RuleAbove {
+    rule: string;
+    level: LevelAbove;
+}
+
 interface ToolGrantLists {
     allow?: string[];
     deny: string[];
@@ -105,9 +110,27 @@ export function hasOwnRules(row: AgentStoredToolGrant | null): boolean {
 
 /** The blocking rules of this level that no switch of the list stands for. */
 export function rulesByName(access: ScopeToolAccessPayload): string[] {
+    return unlistedRules(access, access.grantRow?.deny ?? []);
+}
+
+/** The same rules of the levels above. They count here too, and only their own level removes them. */
+export function rulesByNameAbove(access: ScopeToolAccessPayload): RuleAbove[] {
+    const above = access.grants.chain.filter((entry) => entry.scope !== access.scopeType);
+    return above.flatMap((entry) => {
+        const level = levelAbove(entry.scope);
+        return unlistedRules(access, entry.deny).map((rule) => ({ rule, level }));
+    });
+}
+
+function unlistedRules(access: ScopeToolAccessPayload, rules: readonly string[]): string[] {
     const listed = access.tools.map((tool) => tool.name);
-    const rules = access.grantRow?.deny ?? [];
     return rules.filter((rule) => !hasRule(listed, rule));
+}
+
+/** Some tool is blocked at this level, whether the list shows it or only a rule names it. */
+export function blocksSomething(access: ScopeToolAccessPayload): boolean {
+    const isListedToolBlocked = access.tools.some((tool) => !tool.decision.allowed);
+    return isListedToolBlocked || access.grants.matrix.deny.length > 0;
 }
 
 function levelAbove(scope: ToolGrantSource | undefined): LevelAbove {

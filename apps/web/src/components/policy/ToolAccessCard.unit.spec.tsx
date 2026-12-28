@@ -76,7 +76,10 @@ const READ_ONLY_GITHUB: AgentAccessLevelRow = {
 };
 
 async function showCard(deny: string[], levels: AgentAccessLevelRow[] = []) {
-    const view = { ...viewWith(deny), levels };
+    await showView({ ...viewWith(deny), levels });
+}
+
+async function showView(view: ToolAccessView) {
     getToolAccess.mockResolvedValue({ success: true, view });
     render(
         <NextIntlClientProvider locale="en" messages={localeMessages('en')} timeZone="UTC">
@@ -145,6 +148,22 @@ describe('ToolAccessCard', () => {
 
         await screen.findByTestId('tools-remove-rule-mcp__crm__*');
         expect(field).toHaveValue('');
+    });
+
+    it('never says that no tool is blocked while a rule of the Organization blocks some', async () => {
+        const view = viewWith([]);
+        const { access } = view;
+        const [, organization] = access.grants.chain;
+        organization.deny = ['mcp__crm__*'];
+        access.grants.matrix.deny = ['mcp__crm__*'];
+        access.tools = [tool('searchWeb')];
+        await showView(view);
+
+        expect(screen.getByTestId('tools-summary')).toHaveTextContent('Blocked tools: 0 of 1');
+        const rulesAbove = screen.getByTestId('tools-rules-above');
+        expect(rulesAbove).toHaveTextContent('mcp__crm__*');
+        expect(rulesAbove).toHaveTextContent('Blocked by the Organization');
+        expect(screen.queryByTestId('tools-remove-rule-mcp__crm__*')).not.toBeInTheDocument();
     });
 
     it('asks before it removes every rule of the Work', async () => {
