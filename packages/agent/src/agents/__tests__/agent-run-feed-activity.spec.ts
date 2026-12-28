@@ -67,6 +67,7 @@ describe('AgentRunService: activity of a run', () => {
     let rows: Array<Record<string, any>>;
     let runs: any;
     let dispatch: jest.Mock;
+    let writeEntry: jest.Mock;
 
     const answer = {
         text: 'Done',
@@ -86,15 +87,16 @@ describe('AgentRunService: activity of a run', () => {
             addTokens: jest.fn().mockResolvedValue(undefined),
         };
         dispatch = jest.fn().mockResolvedValue(answer);
+        writeEntry = jest.fn(async (entry: Record<string, unknown>) => {
+            rows.push(entry);
+            return entry;
+        });
     });
 
     /** The real service over a table in memory, so a second write is really the same key. */
     function makeActivityLog(): ActivityLogService {
         const table = {
-            create: async (entry: Record<string, unknown>) => {
-                rows.push(entry);
-                return entry;
-            },
+            create: writeEntry,
             findByUserAndIngestEventId: async (userId: string, key: string) =>
                 rows.find((row) => row.userId === userId && row.ingestEventId === key) ?? null,
         };
@@ -212,5 +214,16 @@ describe('AgentRunService: activity of a run', () => {
 
         expect(result.status).toBe('dispatched');
         expect(types()).toHaveLength(2);
+    });
+
+    it('goes on and ends the run when no entry can be written', async () => {
+        writeEntry.mockRejectedValue(new Error('activity table locked'));
+
+        const result = await makeService().execute({ ...run, kind: 'task', taskId: 't1' });
+
+        expect(writeEntry).toHaveBeenCalledTimes(2);
+        expect(result.status).toBe('dispatched');
+        expect(runs.markCompleted).toHaveBeenCalled();
+        expect(runs.markFailed).not.toHaveBeenCalled();
     });
 });
