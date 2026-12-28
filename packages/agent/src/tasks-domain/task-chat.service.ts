@@ -26,6 +26,8 @@ import { ActivityLogService } from '../activity-log/activity-log.service';
 import { ActivityActionType, ActivityStatus } from '../entities/activity-log.types';
 import { assertTaskChatBody } from './task-chat-body';
 import { ChatAuthorNames, chatAuthorNamesFrom } from './task-chat-author-names';
+import { TaskMentionPeopleService } from './task-mention-people.service';
+import { TaskNotificationService } from './task-notification.service';
 import { UserRepository } from '../database/repositories/user.repository';
 import { AgentRepository } from '../database/repositories/agent.repository';
 import { optionalTextWithoutNul } from '../utils/sanitize.util';
@@ -114,8 +116,18 @@ export interface MentionLookups {
     ownedAgentSlugs?: Map<string, string>;
     /** Usernames the user can mention — map<slug, userId>. */
     knownUserSlugs?: Map<string, string>;
+    /** Look the message's names up among the people who may read the Task. */
+    mentionPeople?: boolean;
     /** KB doc slugs the user can reach — map<slug, kbDocumentId>. */
     knownKbSlugs?: Map<string, string>;
+}
+
+/** The ids of the people among a message's mentions. */
+function mentionedPeople(mentions: ReadonlyArray<{ type: string; id?: string }>): string[] {
+    return mentions.flatMap((mention) => {
+        if (mention.type !== 'user' || !mention.id) return [];
+        return [mention.id];
+    });
 }
 
 @Injectable()
@@ -170,6 +182,10 @@ export class TaskChatService {
         // (positional-spec arity rule); unbound, comments are listed without names.
         @Optional() private readonly users?: UserRepository,
         @Optional() private readonly agents?: AgentRepository,
+        // Mentioning a person, and telling them. Appended LAST + @Optional() (positional-spec
+        // arity rule); unbound, a person's name in a message stays plain text.
+        @Optional() private readonly mentionPeople?: TaskMentionPeopleService,
+        @Optional() private readonly notifications?: TaskNotificationService,
     ) {}
 
     async list(
@@ -224,7 +240,7 @@ export class TaskChatService {
     async post(
         userId: string,
         input: PostChatInput,
-        lookups: MentionLookups = {},
+        requestedLookups: MentionLookups = {},
         ownershipScope?: OwnershipScope,
     ): Promise<NamedTaskChatMessage> {
         const { task, owned } = await this.resolveReadableTask(
@@ -240,6 +256,7 @@ export class TaskChatService {
         }
         const messageKey = this.normalizeMessageKey(input.messageKey);
 
+        const lookups = await this.withPeople(requestedLookups, body, task);
         const mentions = this.parseMentions(body, lookups);
 
         const data: Partial<TaskChatMessage> = {
@@ -315,6 +332,9 @@ export class TaskChatService {
                     mentions: mentions.records.map((m) => m.slug ?? m.id ?? null),
                 },
             });
+        }
+        if (input.authorType === 'user') {
+            this.tellMentionedPeople(task, row.id, userId, mentionedPeople(mentions.records));
         }
 
         // Phase 15.4 dispatch hook: for every @agent mention that
@@ -548,7 +568,8 @@ export class TaskChatService {
         // The previous version called parseMentions and discarded the
         // result, defeating the "keeps materialized references honest"
         // intent.
-        const reparsed = this.parseMentions(body, lookups);
+        const known = await this.withPeople(lookups, body, ownedTask);
+        const reparsed = this.parseMentions(body, known);
 
         const nextMentions = reparsed.records.length > 0 ? reparsed.records : null;
         const publisher = this.domainEvents;
@@ -587,6 +608,12 @@ export class TaskChatService {
             } catch {
                 // Unique violation — already linked.
             }
+        }
+
+        if (msg.authorType === 'user' && msg.authorId) {
+            const before = new Set(mentionedPeople(msg.mentions ?? []));
+            const added = mentionedPeople(reparsed.records).filter((id) => !before.has(id));
+            this.tellMentionedPeople(ownedTask, messageId, msg.authorId, added);
         }
 
         const refreshed = await this.messages.findById(messageId);
@@ -693,6 +720,55 @@ export class TaskChatService {
     }
 
     // ── internals ─────────────────────────────────────────────────
+
+    /**
+     * The lookups with the people `body` names, when the caller may mention people. A failed
+     * read leaves the names as plain text: it must never lose the message.
+     */
+    private async withPeople(
+        lookups: MentionLookups,
+        body: string,
+        task: Task,
+    ): Promise<MentionLookups> {
+        if (!lookups.mentionPeople || !this.mentionPeople) return lookups;
+        try {
+            const knownUserSlugs = await this.mentionPeople.mentionedIn(
+                body,
+                task,
+                lookups.ownedAgentSlugs,
+            );
+            return { ...lookups, knownUserSlugs };
+        } catch (err) {
+            this.logger.warn(`Task ${task.id}: the people mentioned could not be read: ${err}`);
+            return lookups;
+        }
+    }
+
+    /** Tell each person a message mentions, never its author. */
+    private tellMentionedPeople(
+        task: Task,
+        messageId: string,
+        authorId: string,
+        personIds: string[],
+    ): void {
+        const recipients = personIds.filter((id) => id !== authorId);
+        if (recipients.length === 0) return;
+        void this.notifications
+            ?.emit(
+                'task_mentioned',
+                {
+                    taskId: task.id,
+                    taskSlug: task.slug,
+                    taskTitle: task.title,
+                    actorUserId: authorId,
+                    extra: { messageId },
+                },
+                recipients,
+            )
+            .catch((err) =>
+                this.logger.warn(`Task ${task.id}: a mention could not be sent: ${err}`),
+            );
+    }
 
     /**
      * A person's chat message as the answer to the Task's parked owner question.
