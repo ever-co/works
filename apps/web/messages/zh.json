@@ -3325,6 +3325,17 @@
                 "unsettled": "{count, plural, other {# 次运行}}的费用尚无法归属",
                 "filterHint": "仅显示这些运行"
             },
+            "export": {
+                "button": "下载 CSV",
+                "busy": "正在准备 CSV…",
+                "hint": "将 {window} 的所有运行下载为 CSV 文件",
+                "hintFiltered": "将 {window} 内符合筛选条件的运行下载为 CSV 文件",
+                "nothing": "没有可下载的运行",
+                "done": "下载的文件包含 {window} 的所有运行",
+                "doneFiltered": "下载的文件包含 {window} 内符合筛选条件的运行",
+                "tooManyRuns": "运行超过 {limit, number} 条。请缩短时段或收窄筛选条件，然后重试。",
+                "failed": "无法生成 CSV 文件。您的运行和筛选条件保持不变。请稍后重试。"
+            },
             "filters": {
                 "label": "筛选条件",
                 "search": "搜索摘要和错误",

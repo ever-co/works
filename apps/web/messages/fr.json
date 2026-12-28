@@ -3356,6 +3356,17 @@
                 "unsettled": "{count, plural, one {# exécution} other {# exécutions}} : coût pas encore attribuable",
                 "filterHint": "Afficher uniquement ces exécutions"
             },
+            "export": {
+                "button": "Télécharger le CSV",
+                "busy": "Préparation du CSV…",
+                "hint": "Télécharger toutes les exécutions de la période « {window} » dans un fichier CSV",
+                "hintFiltered": "Télécharger les exécutions de la période « {window} » qui correspondent à vos filtres dans un fichier CSV",
+                "nothing": "Aucune exécution à télécharger",
+                "done": "Le fichier téléchargé contient toutes les exécutions de la période « {window} »",
+                "doneFiltered": "Le fichier téléchargé contient les exécutions de la période « {window} » qui correspondent à vos filtres",
+                "tooManyRuns": "Cela fait plus de {limit, number} exécutions. Choisissez une période plus courte ou des filtres plus précis, puis réessayez.",
+                "failed": "Impossible de créer le fichier CSV. Vos exécutions et vos filtres sont inchangés. Réessayez dans un instant."
+            },
             "filters": {
                 "label": "Filtres",
                 "search": "Rechercher dans les résumés et les erreurs",

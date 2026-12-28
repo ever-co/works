@@ -16,6 +16,7 @@ import { getRunStatsAction, getRunsAction } from '@/app/actions/runs';
 import { RunReceiptPanel } from './RunReceiptPanel';
 import { RunsCalendarBar, formatWindowLabel } from './RunsCalendarBar';
 import { RunsEmptyState, type RunsEmptyVariant } from './RunsEmptyState';
+import { RunsExportButton } from './RunsExportButton';
 import { RunsFilters, type RunsAgentOption } from './RunsFilters';
 import { RunsRail } from './RunsRail';
 import { RunsShortcutSheet } from './RunsShortcutSheet';
@@ -524,6 +525,14 @@ export function RunsClient({
                 filters={view.filters}
                 agents={agents}
                 onChange={setFilters}
+                action={
+                    <RunsExportButton
+                        query={query}
+                        windowLabel={formatWindowLabel(ledgerWindow, locale)}
+                        filtered={activeFilters > 0}
+                        empty={!listLoading && page?.total === 0}
+                    />
+                }
             />
 
             <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_16rem]">

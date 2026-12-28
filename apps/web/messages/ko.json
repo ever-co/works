@@ -3325,6 +3325,17 @@
                 "unsettled": "아직 비용을 배정할 수 없는 {count, plural, other {실행 #개}}",
                 "filterHint": "이 실행만 표시"
             },
+            "export": {
+                "button": "CSV 다운로드",
+                "busy": "CSV 준비 중…",
+                "hint": "{window}의 모든 실행을 CSV 파일로 다운로드",
+                "hintFiltered": "{window}의 실행 중 필터와 일치하는 실행을 CSV 파일로 다운로드",
+                "nothing": "다운로드할 실행이 없습니다",
+                "done": "다운로드한 파일에 {window}의 모든 실행이 들어 있습니다",
+                "doneFiltered": "다운로드한 파일에 {window}의 실행 중 필터와 일치하는 실행이 들어 있습니다",
+                "tooManyRuns": "실행이 {limit, number}개를 넘습니다. 기간을 줄이거나 필터를 좁힌 다음 다시 시도하세요.",
+                "failed": "CSV 파일을 만들지 못했습니다. 실행과 필터는 그대로입니다. 잠시 후 다시 시도하세요."
+            },
             "filters": {
                 "label": "필터",
                 "search": "요약 및 오류 검색",

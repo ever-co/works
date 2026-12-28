@@ -3325,6 +3325,17 @@
                 "unsettled": "{count, plural, other {# lượt chạy}} chưa thể xác định chi phí",
                 "filterHint": "Chỉ hiển thị các lượt chạy này"
             },
+            "export": {
+                "button": "Tải xuống CSV",
+                "busy": "Đang chuẩn bị CSV…",
+                "hint": "Tải xuống mọi lượt chạy của {window} dưới dạng tệp CSV",
+                "hintFiltered": "Tải xuống các lượt chạy của {window} khớp với bộ lọc của bạn dưới dạng tệp CSV",
+                "nothing": "Không có lượt chạy nào để tải xuống",
+                "done": "Tệp đã tải xuống có mọi lượt chạy của {window}",
+                "doneFiltered": "Tệp đã tải xuống có các lượt chạy của {window} khớp với bộ lọc của bạn",
+                "tooManyRuns": "Có hơn {limit, number} lượt chạy. Hãy chọn khoảng thời gian ngắn hơn hoặc bộ lọc hẹp hơn rồi thử lại.",
+                "failed": "Chúng tôi không thể tạo tệp CSV. Các lượt chạy và bộ lọc của bạn không thay đổi. Hãy thử lại sau giây lát."
+            },
             "filters": {
                 "label": "Bộ lọc",
                 "search": "Tìm trong bản tóm tắt và lỗi",

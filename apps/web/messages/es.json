@@ -3356,6 +3356,17 @@
                 "unsettled": "{count, plural, one {# ejecución} other {# ejecuciones}}: costo aún no atribuible",
                 "filterHint": "Mostrar solo estas ejecuciones"
             },
+            "export": {
+                "button": "Descargar CSV",
+                "busy": "Preparando CSV…",
+                "hint": "Descarga todas las ejecuciones de {window} como archivo CSV",
+                "hintFiltered": "Descarga las ejecuciones de {window} que coinciden con tus filtros como archivo CSV",
+                "nothing": "No hay ejecuciones para descargar",
+                "done": "El archivo descargado contiene todas las ejecuciones de {window}",
+                "doneFiltered": "El archivo descargado contiene las ejecuciones de {window} que coinciden con tus filtros",
+                "tooManyRuns": "Son más de {limit, number} ejecuciones. Elige un periodo más corto o filtros más precisos e inténtalo de nuevo.",
+                "failed": "No se pudo crear el archivo CSV. Tus ejecuciones y filtros no han cambiado. Inténtalo de nuevo en un momento."
+            },
             "filters": {
                 "label": "Filtros",
                 "search": "Buscar en resúmenes y errores",

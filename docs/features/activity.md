@@ -122,6 +122,14 @@ Two things about the file are worth knowing before you open it:
 A single download returns at most 10,000 matching entries, and it gives you no warning when it truncates. If your log is larger than that, narrow the filters — by Type or Status — and take several exports rather than one.
 :::
 
+## Taking the runs with you
+
+**Download CSV** at the end of the filter bar in the **Runs** view (and in the **Ledger** view at `/agents/activity`) saves the runs of the day, week or month on screen as one file. It holds every run your filters match, not only the rows loaded so far: pick **Month**, step to November, choose an Agent, and the file is what that Agent did in November.
+
+One line is one run: when it started, finished and was created (UTC), how long it took in milliseconds, the Agent, the trigger, the outcome, the model, the tokens, the cost in cents, the Mission, the Task, the Work, the first 500 characters of its summary, and the ids. An empty cell means that the number was not measured, never that it was zero. Trigger and outcome are the raw values (`heartbeat` is **Scheduled**, `completed` is **Succeeded**).
+
+A file holds at most 50,000 runs and 92 days. A larger one is refused before it starts, so a file you receive is always complete: choose a shorter window or narrower filters. You can download ten files a minute.
+
 ## The Schedules view
 
 The **Schedules** toggle in the page header swaps the log for everything scheduled to run across your account, gathered from every source in one list: **Recurring task**, **Agent heartbeat**, **Work schedule**, **Mission tick**, **Source validation**, **Data sync**, **Inbound trigger**, **Computer** and **Upstream sync**.

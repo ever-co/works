@@ -3570,6 +3570,17 @@
                 "unsettled": "{count, plural, one {# run} other {# runs}} not attributable yet",
                 "filterHint": "Show only these runs"
             },
+            "export": {
+                "button": "Download CSV",
+                "busy": "Preparing CSV…",
+                "hint": "Download every run of {window} as a CSV file",
+                "hintFiltered": "Download the runs of {window} that match your filters as a CSV file",
+                "nothing": "There are no runs to download",
+                "done": "Every run of {window} is in the downloaded file",
+                "doneFiltered": "The downloaded file has the runs of {window} that match your filters",
+                "tooManyRuns": "That is more than {limit, number} runs. Narrow the window or the filters and try again.",
+                "failed": "We could not make the CSV file. Your runs and filters are unchanged. Try again in a moment."
+            },
             "filters": {
                 "label": "Filters",
                 "search": "Search summaries and errors",

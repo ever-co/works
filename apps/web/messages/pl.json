@@ -3325,6 +3325,17 @@
                 "unsettled": "Koszt jeszcze nieustalony: {count, plural, one {# uruchomienie} few {# uruchomienia} many {# uruchomień} other {# uruchomienia}}",
                 "filterHint": "Pokaż tylko te uruchomienia"
             },
+            "export": {
+                "button": "Pobierz CSV",
+                "busy": "Przygotowywanie CSV…",
+                "hint": "Pobierz wszystkie uruchomienia z okresu {window} jako plik CSV",
+                "hintFiltered": "Pobierz uruchomienia z okresu {window} pasujące do Twoich filtrów jako plik CSV",
+                "nothing": "Brak uruchomień do pobrania",
+                "done": "Pobrany plik zawiera wszystkie uruchomienia z okresu {window}",
+                "doneFiltered": "Pobrany plik zawiera uruchomienia z okresu {window} pasujące do Twoich filtrów",
+                "tooManyRuns": "Uruchomień jest więcej niż {limit, number}. Wybierz krótszy okres lub węższe filtry i spróbuj ponownie.",
+                "failed": "Nie udało się utworzyć pliku CSV. Twoje uruchomienia i filtry nie uległy zmianie. Spróbuj ponownie za chwilę."
+            },
             "filters": {
                 "label": "Filtry",
                 "search": "Szukaj w podsumowaniach i błędach",
