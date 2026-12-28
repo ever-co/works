@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState, useTransition } from 'react';
+import { useCallback, useEffect, useMemo, useState, useTransition } from 'react';
 import { Building2, RefreshCw } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
@@ -9,6 +9,7 @@ import type { UserPlugin } from '@/lib/api/plugins';
 import { ROUTES } from '@/lib/constants';
 import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { usePathname } from '@/i18n/navigation';
+import { LoadFailedNotice } from '@/components/common/LoadFailedNotice';
 import { Button } from '@/components/ui/button';
 
 interface GitHubOrganizationsSettingsProps {
@@ -22,30 +23,40 @@ export function GitHubOrganizationsSettings(props: GitHubOrganizationsSettingsPr
     const answerOf = useAnswerOf();
     const [isPending, startTransition] = useTransition();
     const [organizations, setOrganizations] = useState<string[]>([]);
+    const [loadError, setLoadError] = useState<string | null>(null);
     const pathname = usePathname();
 
-    useEffect(() => {
-        if (!props.connected) {
-            return;
-        }
-
+    const readOrganizations = useCallback(() => {
         let cancelled = false;
 
         startTransition(async () => {
             const result = await answerOf(getGitProviderOrganizations(props.plugin.pluginId), {
                 canRepeat: true,
             });
-            if (cancelled || !result.success) {
+            if (cancelled) {
+                return;
+            }
+            if (!result.success) {
+                setLoadError(result.error ?? null);
                 return;
             }
 
+            setLoadError(null);
             setOrganizations(result.organizations.map((organization) => organization.login));
         });
 
         return () => {
             cancelled = true;
         };
-    }, [answerOf, props.connected, props.plugin.pluginId]);
+    }, [answerOf, props.plugin.pluginId]);
+
+    useEffect(() => {
+        if (!props.connected) {
+            return;
+        }
+
+        return readOrganizations();
+    }, [props.connected, readOrganizations]);
 
     const visibleOrganizations = useMemo(() => {
         if (!props.connected) {
@@ -54,6 +65,9 @@ export function GitHubOrganizationsSettings(props: GitHubOrganizationsSettingsPr
 
         return Array.from(new Set(organizations)).sort((a, b) => a.localeCompare(b));
     }, [organizations, props.connected]);
+
+    const hasOrganizations = visibleOrganizations.length > 0;
+    const isReadFailed = props.connected && !hasOrganizations && loadError !== null;
 
     const handleReconnect = () => {
         startTransition(() => {
@@ -105,16 +119,23 @@ export function GitHubOrganizationsSettings(props: GitHubOrganizationsSettingsPr
             </div>
 
             <div className="flex flex-wrap gap-2">
-                {visibleOrganizations.length > 0 ? (
-                    visibleOrganizations.map((login) => (
-                        <span
-                            key={login}
-                            className="inline-flex items-center rounded-full bg-surface-secondary dark:bg-surface-secondary-dark px-3 py-1 text-sm text-text dark:text-text-dark"
-                        >
-                            @{login}
-                        </span>
-                    ))
-                ) : (
+                {visibleOrganizations.map((login) => (
+                    <span
+                        key={login}
+                        className="inline-flex items-center rounded-full bg-surface-secondary dark:bg-surface-secondary-dark px-3 py-1 text-sm text-text dark:text-text-dark"
+                    >
+                        @{login}
+                    </span>
+                ))}
+                {isReadFailed && (
+                    <LoadFailedNotice
+                        text={loadError}
+                        onRetry={readOrganizations}
+                        isRetrying={isPending}
+                        className="w-full"
+                    />
+                )}
+                {!hasOrganizations && !isReadFailed && (
                     <p className="text-sm text-text-muted dark:text-text-muted-dark">
                         {props.connected ? t('noOrganizations') : t('connectToLoad')}
                     </p>
