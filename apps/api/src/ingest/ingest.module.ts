@@ -1,10 +1,13 @@
 import { Module } from '@nestjs/common';
+import { DistributedTaskLockService } from '@ever-works/agent/cache';
 import { DatabaseModule } from '@ever-works/agent/database';
 import { EventIngestModule } from '@ever-works/agent/ingest';
 import { PrReviewModule } from '@ever-works/agent/pr-review';
 import { TasksDomainModule } from '@ever-works/agent/tasks-domain';
 import { AiConversationModule } from '../ai-conversation/ai-conversation.module';
 import { GitHubAppModule } from '../integrations/github-app/github-app.module';
+import { SourceBackfillController } from './backfill/source-backfill.controller';
+import { SourceBackfillService } from './backfill/source-backfill.service';
 import { IngestController } from './ingest.controller';
 import { SlackEventsController } from './slack/slack-events.controller';
 import { SlackCommandsController } from './slack/slack-commands.controller';
@@ -120,6 +123,7 @@ import { TriageTaskFilerService } from './triage/triage-task-filer.service';
     ],
     controllers: [
         IngestController,
+        SourceBackfillController,
         SlackEventsController,
         SlackCommandsController,
         GitHubEventsController,
@@ -129,6 +133,9 @@ import { TriageTaskFilerService } from './triage/triage-task-filer.service';
         SentryBindingsController,
     ],
     providers: [
+        // Older items from a connected source, one run at a time per person.
+        DistributedTaskLockService,
+        SourceBackfillService,
         SlackChatBridgeService,
         GitHubPrReviewBridgeService,
         GitHubWebhookDispatcherService,
