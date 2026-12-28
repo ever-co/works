@@ -1,6 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const summary = vi.fn();
+const updatePreferences = vi.fn();
+const revalidatePath = vi.fn();
 const createTask = vi.fn();
 const getAuth = vi.fn();
 const redirectMock = vi.fn((path: string) => {
@@ -19,17 +21,28 @@ const { FakeApiResponseError } = vi.hoisted(() => {
     return { FakeApiResponseError };
 });
 
+vi.mock('next/cache', () => ({
+    revalidatePath: (...args: unknown[]) => revalidatePath(...args),
+}));
 vi.mock('next/navigation', () => ({ redirect: (path: string) => redirectMock(path) }));
 vi.mock('@/lib/auth', () => ({ getAuthFromCookie: () => getAuth() }));
 vi.mock('@/lib/api/server-api', () => ({ ApiResponseError: FakeApiResponseError }));
 vi.mock('@/lib/api/home', () => ({
-    homeAPI: { summary: (...args: unknown[]) => summary(...args) },
+    homeAPI: {
+        summary: (...args: unknown[]) => summary(...args),
+        updatePreferences: (...args: unknown[]) => updatePreferences(...args),
+    },
 }));
 vi.mock('@/app/actions/tasks', () => ({
     createTaskAction: (...args: unknown[]) => createTask(...args),
 }));
 
-import { createHomeTaskAction, getHomeSummaryAction, refreshHomeBlockAction } from './home';
+import {
+    createHomeTaskAction,
+    getHomeSummaryAction,
+    refreshHomeBlockAction,
+    updateHomePreferencesAction,
+} from './home';
 
 /**
  * Home (AW-19) — the server actions behind the morning read and the composer.
@@ -37,6 +50,8 @@ import { createHomeTaskAction, getHomeSummaryAction, refreshHomeBlockAction } fr
 describe('home server actions', () => {
     beforeEach(() => {
         summary.mockReset();
+        updatePreferences.mockReset();
+        revalidatePath.mockReset();
         createTask.mockReset();
         getAuth.mockReset();
         redirectMock.mockClear();
@@ -49,9 +64,11 @@ describe('home server actions', () => {
 
         await expect(getHomeSummaryAction()).rejects.toThrow('NEXT_REDIRECT');
         await expect(refreshHomeBlockAction('today')).rejects.toThrow('NEXT_REDIRECT');
+        await expect(updateHomePreferencesAction(['today'])).rejects.toThrow('NEXT_REDIRECT');
         await expect(createHomeTaskAction('summarise the week')).rejects.toThrow('NEXT_REDIRECT');
 
         expect(summary).not.toHaveBeenCalled();
+        expect(updatePreferences).not.toHaveBeenCalled();
         expect(createTask).not.toHaveBeenCalled();
     });
 
@@ -62,6 +79,36 @@ describe('home server actions', () => {
             timezone: 'Europe/Kyiv',
         });
         expect(summary).toHaveBeenCalledWith({ tz: 'Europe/Kyiv' });
+    });
+
+    it('keeps the wanted blocks when it retries without a refused timezone', async () => {
+        summary
+            .mockRejectedValueOnce(new FakeApiResponseError('tz', 400))
+            .mockResolvedValueOnce({ timezone: 'UTC' });
+
+        await getHomeSummaryAction('Mars/Base', null, ['glance', 'today']);
+
+        expect(summary).toHaveBeenNthCalledWith(1, {
+            tz: 'Mars/Base',
+            blocks: ['glance', 'today'],
+        });
+        expect(summary).toHaveBeenNthCalledWith(2, { blocks: ['glance', 'today'] });
+    });
+
+    it('saves the hidden blocks and renders Home again', async () => {
+        updatePreferences.mockResolvedValue({ hiddenBlocks: ['today'] });
+
+        await expect(updateHomePreferencesAction(['today'])).resolves.toBe(true);
+
+        expect(updatePreferences).toHaveBeenCalledWith(['today']);
+        expect(revalidatePath).toHaveBeenCalledWith('/[locale]/(dashboard)/(home)', 'page');
+    });
+
+    it('answers that the hidden blocks were not saved', async () => {
+        updatePreferences.mockRejectedValue(new FakeApiResponseError('down', 503));
+
+        await expect(updateHomePreferencesAction([])).resolves.toBe(false);
+        expect(revalidatePath).not.toHaveBeenCalled();
     });
 
     it('retries once without a timezone the API refused', async () => {
