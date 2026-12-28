@@ -9,19 +9,22 @@ import {
     AGENT_STATUS_DOT_CLASS,
     agentStatusHeadlineKey,
     agentStatusLinks,
+    isRefusedAiKey,
 } from './agent-status-reason.shared';
 
 interface Props {
     status: AgentStatusDto;
     /** For a list: the dot and its headline, without the sentence and the links. */
     compact?: boolean;
+    /** A draft that never ran reads "Draft": it waits to be started. */
+    isDraft?: boolean;
 }
 
 /**
  * The one way an Agent's live status is drawn: a dot, and always the words
  * beside it. The reason comes from the API and is never worked out here.
  */
-export function AgentStatusDot({ status, compact = false }: Props) {
+export function AgentStatusDot({ status, compact = false, isDraft = false }: Props) {
     const t = useTranslations('dashboard.agentsPage.status');
     const isWorking = status.reason === 'working';
 
@@ -44,7 +47,7 @@ export function AgentStatusDot({ status, compact = false }: Props) {
                     )}
                 />
                 <span className={cn(compact && 'truncate')}>
-                    {t(agentStatusHeadlineKey(status))}
+                    {t(agentStatusHeadlineKey(status, isDraft))}
                 </span>
             </p>
             {compact ? null : <AgentStatusExplanation status={status} />}
@@ -113,11 +116,13 @@ function useAgentStatusSentence(status: AgentStatusDto): string {
             return since ? t('pausedSince', { time: since }) : t('pausedHint');
         case 'blockedOnCredential': {
             const subject = status.subjectLabel;
+            if (subject && isRefusedAiKey(status)) return t('aiKeyRefusedHint', { subject });
             return subject ? t('blockedOnCredentialBy', { subject }) : t('blockedOnCredentialHint');
         }
         case 'stoppedByFailures':
             return t('stoppedByFailuresHint', { count: status.failureCount ?? 0 });
         case 'stoppedAtACap':
+            if (status.capScope === 'account') return t('stoppedAtTheAccountCapHint');
             return t('stoppedAtACapHint');
         case 'stoppedByThePlatform':
             return t('stoppedByThePlatformHint');
