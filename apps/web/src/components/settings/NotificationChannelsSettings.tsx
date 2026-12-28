@@ -249,7 +249,7 @@ export function NotificationChannelsSettings({ initialChannels }: Props) {
                                             {c.verified && (
                                                 <Tooltip
                                                     content={t('verifiedHint')}
-                                                    position="right"
+                                                    position="left"
                                                 >
                                                     ✓
                                                 </Tooltip>
