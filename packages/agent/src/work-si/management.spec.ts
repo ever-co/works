@@ -319,3 +319,19 @@ it('leaves the report pending when ownership changes at the resolution boundary'
     ).rejects.toMatchObject({ status: 409 });
     expect(await store.feedback.pending(scope)).toEqual([report]);
 });
+
+it.each(['{', 'null', '{}'])(
+    'rejects a malformed persisted manifest (%s) during submission',
+    async (manifest) => {
+        const { scope, input } = await feedback();
+        const submit = store.feedback.submit.bind(store.feedback);
+        jest.spyOn(store.feedback, 'submit').mockImplementationOnce(async (...args) => {
+            await db.getRepository(WorkSiRelease).update({ workId }, { manifest });
+            return submit(...args);
+        });
+        await expect(
+            service.submitFeedback(workId, { id: 'reader' } as User, input),
+        ).rejects.toMatchObject({ status: 409 });
+        expect(await store.feedback.pending(scope)).toEqual([]);
+    },
+);

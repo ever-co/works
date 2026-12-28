@@ -27,8 +27,17 @@ function readLock(manager: EntityManager) {
         : {};
 }
 
+function readRelease(manifest: string) {
+    try {
+        const { release, mac } = JSON.parse(manifest) as { release: Release | null; mac: unknown };
+        return { release, mac };
+    } catch {
+        throw changed();
+    }
+}
+
 function checkRelease(scope: FeedbackWrite, manifest: string) {
-    const { release, mac } = JSON.parse(manifest) as { release: Release | null; mac: unknown };
+    const { release, mac } = readRelease(manifest);
     if (
         !release ||
         release.id !== scope.release ||
