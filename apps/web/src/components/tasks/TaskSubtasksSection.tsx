@@ -11,6 +11,7 @@ import type { Task, TaskStatus, TaskSubtaskRow, TaskSubtasksMeta } from '@/lib/a
 import { useAgentNames } from '@/lib/hooks/use-agent-names';
 import { createTaskAction } from '@/app/actions/tasks';
 import { readableErrorMessage } from '@/lib/readable-error-message';
+import { TASK_SUBTASKS_ANCHOR } from '@/lib/tasks/task-board-family';
 
 /**
  * Tasks upgrades — the Task-detail Subtasks checklist.
@@ -94,7 +95,8 @@ export function TaskSubtasksSection({
 
     return (
         <section
-            className="rounded-xl border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark p-5"
+            id={TASK_SUBTASKS_ANCHOR}
+            className="scroll-mt-6 rounded-xl border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark p-5"
             data-testid="task-subtasks-section"
         >
             <div className="flex items-center justify-between mb-3">
