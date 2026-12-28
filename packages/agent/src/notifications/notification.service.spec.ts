@@ -874,7 +874,7 @@ describe('NotificationService', () => {
 
         it('does not tell a run a second time when its Task was told', async () => {
             const { service, repository } = build();
-            jest.spyOn(service as never, 'isSwitchedOn').mockResolvedValue(true as never);
+            Object.assign(service, { isSwitchedOn: jest.fn().mockResolvedValue(true) });
             const run = { userId: 'u', runId: 'run-1', agentName: 'Nova' };
 
             repository.findByDeduplicationKey.mockResolvedValue({ id: 'n0' });
