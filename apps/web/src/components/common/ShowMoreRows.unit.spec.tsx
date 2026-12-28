@@ -5,7 +5,7 @@ import en from '../../../messages/en.json';
 
 const { replace, search } = vi.hoisted(() => ({ replace: vi.fn(), search: { value: '' } }));
 
-vi.mock('@/i18n/navigation', () => ({ useRouter: () => ({ replace }) }));
+vi.mock('@/i18n/navigation', () => ({ Link: () => null, useRouter: () => ({ replace }) }));
 vi.mock('next/navigation', () => ({
     usePathname: () => '/works/w1/tasks',
     useSearchParams: () => new URLSearchParams(search.value),
