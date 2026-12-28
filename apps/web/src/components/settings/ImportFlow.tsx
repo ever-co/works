@@ -19,6 +19,7 @@ import type {
     AccountExportPayload,
     ImportPreview,
     ConflictResolution,
+    ImportConflict,
     ImportResult,
 } from '@/lib/api/account-transfer.types';
 import { ImportRenameField } from './ImportRenameField';
@@ -377,13 +378,24 @@ export function ImportFlow({ onClose, initialPreview, isPullMode }: ImportFlowPr
                                                 className="max-w-full text-sm rounded-lg border border-border dark:border-border-dark bg-surface dark:bg-surface-dark px-2.5 py-1.5 transition-colors duration-150"
                                             >
                                                 <option value="skip">{t('strategySkip')}</option>
-                                                <option value="overwrite">
-                                                    {t('strategyOverwrite')}
-                                                </option>
+                                                {!conflict.notOverwritable && (
+                                                    <option value="overwrite">
+                                                        {t('strategyOverwrite')}
+                                                    </option>
+                                                )}
                                                 <option value="rename">
                                                     {t('strategyRename')}
                                                 </option>
                                             </select>
+                                            {conflict.notOverwritable && (
+                                                <p className="mt-2 text-xs text-text-muted dark:text-text-muted-dark leading-relaxed">
+                                                    {t(
+                                                        NOT_OVERWRITABLE_TEXTS[
+                                                            conflict.notOverwritable
+                                                        ],
+                                                    )}
+                                                </p>
+                                            )}
                                             <ImportRenameField
                                                 rename={renameOf(conflict.slug)}
                                                 isDisabled={isPending}
@@ -590,6 +602,11 @@ export function ImportFlow({ onClose, initialPreview, isPullMode }: ImportFlowPr
 
     return null;
 }
+
+const NOT_OVERWRITABLE_TEXTS = {
+    'other-owner': 'notOverwritable.otherOwner',
+    'several-works': 'notOverwritable.severalWorks',
+} as const satisfies Record<NonNullable<ImportConflict['notOverwritable']>, string>;
 
 /** The frame, header, badge, icon and title of each way an import can end. */
 const RESULT_LOOKS: Record<

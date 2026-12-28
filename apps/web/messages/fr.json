@@ -6247,6 +6247,10 @@
                     "strategySkip": "Ignorer (conserver l’existant)",
                     "strategyOverwrite": "Remplacer l’existant",
                     "strategyRename": "Importer avec un nouveau slug",
+                    "notOverwritable": {
+                        "otherOwner": "C’est un autre Work : son propriétaire n’est pas celui du Work du fichier, l’importation ne peut donc pas l’écraser. Ignorez-le, ou importez le Work du fichier avec un nouveau slug.",
+                        "severalWorks": "Une importation précédente a créé plusieurs de vos Works à partir de cette entrée, on ne sait donc pas lequel écraser. Ignorez-la, ou importez-la avec un nouveau slug."
+                    },
                     "secretsIncluded": "Cette exportation inclut des paramètres secrets qui seront importés.",
                     "maskedSecretsWarning": "Ce fichier contient des valeurs secrètes masquées (MASKED:***). Veuillez ouvrir le fichier JSON et remplacer toutes les valeurs masquées par vos vraies clés API et identifiants avant l’importation. Les valeurs masquées seront ignorées lors de l’importation.",
                     "repositoriesWillBeCreated": "{count, plural, one {# dépôt privé sera créé} other {# dépôts privés seront créés}} dans le compte Git {account}.",

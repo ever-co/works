@@ -6577,6 +6577,10 @@
                     "strategySkip": "Skip (keep existing)",
                     "strategyOverwrite": "Overwrite existing",
                     "strategyRename": "Import with new slug",
+                    "notOverwritable": {
+                        "otherOwner": "This is another Work: it has a different owner than the one in the file, so the import cannot overwrite it. Skip it, or import the Work of the file with a new slug.",
+                        "severalWorks": "An earlier import made several of your Works from this entry, so the import cannot tell which one to overwrite. Skip it, or import it with a new slug."
+                    },
                     "secretsIncluded": "This export includes secret settings that will be imported.",
                     "maskedSecretsWarning": "This file contains masked secret values (MASKED:***). Please open the JSON file and replace all masked values with your real API keys and credentials before importing. Masked values will be skipped during import.",
                     "repositoriesWillBeCreated": "{count, plural, one {# private repository} other {# private repositories}} will be created in the Git account {account}.",

@@ -5979,6 +5979,10 @@
                     "strategySkip": "건너뛰기(기존 유지)",
                     "strategyOverwrite": "기존 덮어쓰기",
                     "strategyRename": "새 슬러그로 가져오기",
+                    "notOverwritable": {
+                        "otherOwner": "이것은 다른 Work입니다. 파일에 있는 Work와 소유자가 달라 가져오기로 덮어쓸 수 없습니다. 건너뛰거나 파일의 Work를 새 슬러그로 가져오세요.",
+                        "severalWorks": "이전 가져오기가 이 항목으로 Work를 여러 개 만들어 어느 것을 덮어써야 할지 알 수 없습니다. 건너뛰거나 새 슬러그로 가져오세요."
+                    },
                     "secretsIncluded": "이 내보내기는 가져올 비밀 설정을 포함합니다.",
                     "maskedSecretsWarning": "이 파일에는 마스킹된 비밀 값(MASKED:***)이 포함되어 있습니다. 가져오기 전에 JSON 파일을 열어 모든 마스킹된 값을 실제 API 키 및 자격 증명으로 교체하세요. 마스킹된 값은 가져오기 중 건너뜁니다.",
                     "repositoriesWillBeCreated": "Git 계정 {account}에 비공개 저장소 {count}개가 생성됩니다.",

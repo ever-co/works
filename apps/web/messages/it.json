@@ -5979,6 +5979,10 @@
                     "strategySkip": "Ignora (mantieni esistente)",
                     "strategyOverwrite": "Sovrascrivi esistente",
                     "strategyRename": "Importa con nuovo slug",
+                    "notOverwritable": {
+                        "otherOwner": "Questo è un altro Work: il suo proprietario non è quello del Work nel file, quindi l’importazione non può sovrascriverlo. Ignoralo oppure importa il Work del file con un nuovo slug.",
+                        "severalWorks": "Un’importazione precedente ha creato più di un tuo Work da questa voce, quindi non è chiaro quale sovrascrivere. Ignorala oppure importala con un nuovo slug."
+                    },
                     "secretsIncluded": "Questa esportazione include impostazioni segrete che verranno importate.",
                     "maskedSecretsWarning": "Questo file contiene valori segreti mascherati (MASKED:***). Apri il file JSON e sostituisci tutti i valori mascherati con le tue chiavi API e credenziali reali prima di importare. I valori mascherati verranno ignorati durante l'importazione.",
                     "repositoriesWillBeCreated": "{count, plural, one {Verrà creato # repository privato} other {Verranno creati # repository privati}} nell’account Git {account}.",

@@ -37,6 +37,8 @@ export interface ImportConflict {
     slug: string;
     existingName: string;
     incomingName: string;
+    /** Why the import cannot overwrite the existing Work; absent when it can. */
+    notOverwritable?: 'other-owner' | 'several-works';
 }
 
 export interface ImportPreview {

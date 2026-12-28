@@ -5979,6 +5979,10 @@
                     "strategySkip": "スキップ（既存を保持）",
                     "strategyOverwrite": "既存を上書き",
                     "strategyRename": "新しいスラグでインポート",
+                    "notOverwritable": {
+                        "otherOwner": "これは別の Work です。ファイル内の Work とは所有者が異なるため、インポートでは上書きできません。スキップするか、ファイルの Work を新しいスラグでインポートしてください。",
+                        "severalWorks": "以前のインポートがこの項目から複数の Work を作成したため、どれを上書きすべきか判断できません。スキップするか、新しいスラグでインポートしてください。"
+                    },
                     "secretsIncluded": "このエクスポートにはインポートされるシークレット設定が含まれています。",
                     "maskedSecretsWarning": "このファイルにはマスクされたシークレット値（MASKED:***）が含まれています。インポート前に JSON ファイルを開き、全てのマスクされた値を実際の API キーおよび認証情報に置き換えてください。マスクされた値はインポート時にスキップされます。",
                     "repositoriesWillBeCreated": "Git アカウント {account} に非公開リポジトリが {count} 件作成されます。",
