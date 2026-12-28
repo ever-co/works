@@ -10,6 +10,7 @@ import {
 } from '@ever-works/contracts';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
+import { appEnvironmentHref } from '@/lib/works/app-environment-link';
 import {
     appBuildMessageParams,
     isKnownBlockedReason,
@@ -34,11 +35,18 @@ export interface AppBuildBlockedNoticeProps {
     onRebuild?: () => void;
 }
 
+/** The notice lists every missing value; the link leads to the first one. */
+function firstMissingName(build: AppBuildBlockedNoticeProps['build']): string | undefined {
+    const names = build.blockedDetail?.names;
+    if (!Array.isArray(names)) return undefined;
+    return names[0];
+}
+
 function linkFor(
     action: AppBuildBlockedAction,
     props: Pick<
         AppBuildBlockedNoticeProps,
-        'workId' | 'workflowPullRequestUrl' | 'repositoryFullName'
+        'workId' | 'build' | 'workflowPullRequestUrl' | 'repositoryFullName'
     >,
 ): AppBuildBlockedLink {
     const repo = props.repositoryFullName;
@@ -53,9 +61,12 @@ function linkFor(
                 : null;
         case 'openRepositorySettings':
             return repo ? { kind: 'external', href: `https://github.com/${repo}/settings` } : null;
-        case 'setValue':
+        case 'setValue': {
+            const name = firstMissingName(props.build);
+            return { kind: 'internal', href: appEnvironmentHref(props.workId, name) };
+        }
         case 'openEnvironment':
-            return { kind: 'internal', href: ROUTES.DASHBOARD_WORK_SETTINGS(props.workId) };
+            return { kind: 'internal', href: appEnvironmentHref(props.workId) };
         case 'useLargerRunner':
             // Build settings live on the build plugin's Work settings (plan §5).
             return { kind: 'internal', href: ROUTES.DASHBOARD_WORK_PLUGINS(props.workId) };
