@@ -4,7 +4,7 @@ import type { RecordAccessContext } from '../../record-visibility/record-access.
 import type { RecordAccessPolicy } from '../../record-visibility/record-access-policy.service';
 import type { TaskRepository } from '../../database/repositories/task.repository';
 import type { UserRepository } from '../../database/repositories/user.repository';
-import { TaskChatService } from '../task-chat.service';
+import { TaskChatService, type MentionLookups } from '../task-chat.service';
 import {
     TaskMentionPeopleService,
     mentionedNames,
@@ -93,13 +93,8 @@ function buildChat(people = mentionPeople()) {
         notifications,
     ] as unknown as ConstructorParameters<typeof TaskChatService>;
     const chat = new TaskChatService(...dependencies);
-    const post = (body: string, lookups = { mentionPeople: true }) =>
-        chat.post(
-            MARIE,
-            { taskId: 't1', authorType: 'user', authorId: MARIE, body },
-            lookups,
-            SCOPE,
-        );
+    const post = (body: string, lookups: MentionLookups = { mentionPeople: true }, by = MARIE) =>
+        chat.post(by, { taskId: 't1', authorType: 'user', authorId: by, body }, lookups, SCOPE);
     return { chat, post, notifications };
 }
 
@@ -152,10 +147,39 @@ describe('mentioning a person in a Task chat', () => {
     it('mentions nobody for a caller that may not, such as an integration or a run', async () => {
         const { post, notifications } = buildChat();
 
-        const message = await post('@paul look', {} as { mentionPeople: boolean });
+        const message = await post('@paul look', {});
 
         expect(message.mentions).toBeNull();
         expect(notifications.emit).not.toHaveBeenCalled();
+    });
+
+    it('takes a short name an Agent has as the Agent for the owner of the Task', async () => {
+        const { post, notifications } = buildChat();
+        const lookups = { mentionPeople: true, ownedAgentSlugs: new Map([['paul', 'a-paul']]) };
+
+        const message = await post('@paul look', lookups);
+
+        expect(message.mentions).toEqual([{ type: 'agent', id: 'a-paul', slug: 'paul' }]);
+        expect(notifications.emit).not.toHaveBeenCalled();
+    });
+
+    it('takes it as the person for anybody else, whose own Agents start nothing here', async () => {
+        const { post, notifications } = buildChat();
+        const lookups = {
+            mentionPeople: true,
+            ownedAgentSlugs: new Map([
+                ['marie', 'a-marie'],
+                ['writer', 'a-writer'],
+            ]),
+        };
+
+        const message = await post('@marie, see what @writer made', lookups, PAUL);
+
+        expect(message.mentions).toEqual([
+            { type: 'user', id: MARIE, slug: 'marie' },
+            { type: 'agent', id: 'a-writer', slug: 'writer' },
+        ]);
+        expect(notifications.emit.mock.calls[0][2]).toEqual([MARIE]);
     });
 
     it('still saves the message when the people cannot be read', async () => {

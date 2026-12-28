@@ -256,7 +256,7 @@ export class TaskChatService {
         }
         const messageKey = this.normalizeMessageKey(input.messageKey);
 
-        const lookups = await this.withPeople(requestedLookups, body, task);
+        const lookups = await this.withPeople(requestedLookups, body, task, userId);
         const mentions = this.parseMentions(body, lookups);
 
         const data: Partial<TaskChatMessage> = {
@@ -568,7 +568,7 @@ export class TaskChatService {
         // The previous version called parseMentions and discarded the
         // result, defeating the "keeps materialized references honest"
         // intent.
-        const known = await this.withPeople(lookups, body, ownedTask);
+        const known = await this.withPeople(lookups, body, ownedTask, msg.authorId);
         const reparsed = this.parseMentions(body, known);
 
         const nextMentions = reparsed.records.length > 0 ? reparsed.records : null;
@@ -722,22 +722,25 @@ export class TaskChatService {
     // ── internals ─────────────────────────────────────────────────
 
     /**
-     * The lookups with the people `body` names, when the caller may mention people. A failed
-     * read leaves the names as plain text: it must never lose the message.
+     * The lookups with the people `body` names, when the caller may mention people. For the
+     * Task's owner a short name shared by an Agent and a person reaches the Agent; an Agent of
+     * anybody else starts no run here, so for them it reaches the person. A failed read leaves
+     * the names as plain text: it must never lose the message.
      */
     private async withPeople(
         lookups: MentionLookups,
         body: string,
         task: Task,
+        writerId: string | null,
     ): Promise<MentionLookups> {
         if (!lookups.mentionPeople || !this.mentionPeople) return lookups;
+        const agents = [...(lookups.ownedAgentSlugs ?? [])];
+        const agentsGoFirst = task.userId === writerId;
+        const taken = agentsGoFirst ? lookups.ownedAgentSlugs : undefined;
         try {
-            const knownUserSlugs = await this.mentionPeople.mentionedIn(
-                body,
-                task,
-                lookups.ownedAgentSlugs,
-            );
-            return { ...lookups, knownUserSlugs };
+            const knownUserSlugs = await this.mentionPeople.mentionedIn(body, task, taken);
+            const ownedAgentSlugs = new Map(agents.filter(([slug]) => !knownUserSlugs.has(slug)));
+            return { ...lookups, ownedAgentSlugs, knownUserSlugs };
         } catch (err) {
             this.logger.warn(`Task ${task.id}: the people mentioned could not be read: ${err}`);
             return lookups;
