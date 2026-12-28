@@ -11374,7 +11374,7 @@
                     "kubeconfigTooLarge": "Kubeconfig ini lebih besar dari 64 KiB.",
                     "kubeconfigRequired": "Tempel kubeconfig terlebih dahulu.",
                     "ingressClass": "Kelas ingress",
-                    "ingressDefault": "{name} (default)",
+                    "ingressDefault": "{name} (bawaan)",
                     "ingressNone": "Tidak ditemukan kelas ingress",
                     "tls": "TLS",
                     "tlsModes": {

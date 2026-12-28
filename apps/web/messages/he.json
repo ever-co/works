@@ -11614,7 +11614,7 @@
                     "unavailable": "חיבור אשכול עדיין אינו זמין במופע זה.",
                     "kubeconfigTooLarge": "ה-kubeconfig הזה גדול מ-64 KiB.",
                     "kubeconfigRequired": "הדבק קודם kubeconfig.",
-                    "ingressClass": "Ingress class",
+                    "ingressClass": "מחלקת Ingress",
                     "ingressDefault": "{name} (ברירת מחדל)",
                     "ingressNone": "לא נמצאה ingress class",
                     "tls": "TLS",

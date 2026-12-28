@@ -11373,7 +11373,7 @@
                     "unavailable": "Kết nối cụm chưa khả dụng trên phiên bản này.",
                     "kubeconfigTooLarge": "kubeconfig này lớn hơn 64 KiB.",
                     "kubeconfigRequired": "Hãy dán kubeconfig trước.",
-                    "ingressClass": "Ingress class",
+                    "ingressClass": "Lớp Ingress",
                     "ingressDefault": "{name} (mặc định)",
                     "ingressNone": "Không tìm thấy ingress class",
                     "tls": "TLS",
