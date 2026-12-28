@@ -65,6 +65,7 @@ import { TaskGateRunnerService } from './task-gate-runner.service';
 import { TaskGateJudgeService } from './task-gate-judge.service';
 import { TaskRecurrenceDispatcherService } from './task-recurrence-dispatcher.service';
 import { TaskGraphFanoutService } from './task-graph-fanout.service';
+import { AgentTaskFailedListener } from '../agents/agent-task-failed.listener';
 import { AgentTaskNoticeService } from './agent-task-notice.service';
 import { TaskNotificationService } from './task-notification.service';
 import { TaskRunDenormService } from './task-run-denorm.service';
@@ -257,6 +258,9 @@ import { RecordVisibilityModule } from '../record-visibility/record-visibility.m
         TaskGraphFanoutService,
         TaskNotificationService,
         AgentTaskNoticeService,
+        // Tells the owner of a Task that the run of an Agent on it failed.
+        // Here and not in AgentsModule, which has no Tasks to read.
+        AgentTaskFailedListener,
         TaskRunDenormService,
         TaskWorkspaceService,
         // Orchestration M9 - the write half of the rejection loop. Reads
