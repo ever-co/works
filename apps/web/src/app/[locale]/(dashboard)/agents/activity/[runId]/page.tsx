@@ -8,12 +8,24 @@ import { agentsAPI } from '@/lib/api/agents';
 import { tasksAPI } from '@/lib/api/tasks';
 import { runsAPI } from '@/lib/api/runs';
 import { skillsAPI } from '@/lib/api/skills';
+import { workAPI } from '@/lib/api/work';
+import type { WorkMemberRole } from '@/lib/api/enums';
 import { SessionDetailClient } from '@/components/agents/SessionDetailClient';
 import { RunReceiptView } from '@/components/runs/RunReceiptView';
 
 export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations('dashboard.agentsPage.sessions.detail');
     return { title: t('title') };
+}
+
+/** What the person may do in the Work of a run that still waits or works. */
+async function workRoleIn(workId: string): Promise<WorkMemberRole | undefined> {
+    try {
+        const { work } = await workAPI.get(workId);
+        return work.userRole;
+    } catch {
+        return undefined;
+    }
 }
 
 /**
@@ -44,11 +56,14 @@ export default async function AgentSessionDetailPage({
     // the Costs dashboard reads, related work, cited knowledge) rides along
     // below the session. Defensive like the other two reads: a receipt that
     // cannot load simply is not shown, the session renders unchanged.
-    const [agent, task, receipt, skillCapture] = await Promise.all([
+    const isOpen = detail.run.status === 'queued' || detail.run.status === 'running';
+    const openWorkId = isOpen ? detail.run.workId : null;
+    const [agent, task, receipt, skillCapture, workRole] = await Promise.all([
         agentsAPI.get(detail.run.agentId).catch(() => null),
         detail.run.taskId ? tasksAPI.get(detail.run.taskId).catch(() => null) : null,
         runsAPI.receipt(runId).catch(() => null),
         skillsAPI.captureStatus(runId),
+        openWorkId ? workRoleIn(openWorkId) : undefined,
     ]);
     const agentName = agent?.name ?? `${detail.run.agentId.slice(0, 8)}…`;
 
@@ -74,6 +89,8 @@ export default async function AgentSessionDetailPage({
                 agentName={agentName}
                 taskTitle={task?.title ?? null}
                 skillCapture={skillCapture}
+                isAgentPaused={agent ? agent.status === 'paused' : undefined}
+                workRole={workRole}
             />
             {receipt && (
                 <section
