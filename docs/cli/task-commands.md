@@ -59,7 +59,7 @@ works task list --agent Builder --json | jq -r '.data.data[].slug'
 
 `works task run T-12` starts the Agent of the Task. When the Task has several Agents, or none, name one with `--agent`. A run can also wait: for a free place, for credits, or because the Agent is paused. The command says which.
 
-`--wait` prints what the Agent writes and does until the run ends. Ctrl+C stops the watching, never the run. The exit code is `0` only when the run did its work. It is `1` when the run failed, when somebody stopped it, and when the Agent stopped with a question for you. `--timeout <minutes>` gives up watching after that time with exit code `124`.
+`--wait` prints what the Agent writes and does until the run ends. Ctrl+C stops the watching, never the run. The exit code is `0` only when the run did its work. It is `1` when the run failed, when somebody stopped it, and when the Agent stopped with a question for you. [`works inbox`](./inbox-commands.md) shows the question and sends your answer. `--timeout <minutes>` gives up watching after that time with exit code `124`.
 
 ```bash
 works task run T-12 --wait --timeout 60 && works task diff T-12 > change.patch
