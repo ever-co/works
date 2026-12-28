@@ -607,6 +607,34 @@ describe('workbench TiptapEditor', () => {
             expect(lastSetContent?.content).toBe('See [[b.md]]\nxy');
         });
 
+        it('a refused "Keep my version" asks again once the page shows a newer text', async () => {
+            vi.useFakeTimers();
+            updateActionMock
+                .mockResolvedValueOnce({ success: false, problem: 'conflict' })
+                .mockResolvedValueOnce({ success: false, problem: 'locked' })
+                .mockResolvedValue({ success: false, problem: 'conflict' });
+            const { rerender } = render(
+                editorFor(doc({ body: 'one', contentHash: H1, revision: 1 })),
+            );
+            await typeAndSave('mine');
+            fireEvent.click(screen.getByTestId('kb-workbench-conflict-banner-secondary'));
+            await act(async () => {
+                await vi.advanceTimersByTimeAsync(50);
+            });
+            expect(updateActionMock.mock.calls[1][0]).not.toHaveProperty('baseContentHash');
+
+            rerender(editorFor(doc({ body: 'theirs', contentHash: H3, revision: 3 })));
+            await act(async () => {
+                fireEvent.click(screen.getByTestId('kb-workbench-locked-banner-secondary'));
+            });
+
+            expect(updateActionMock.mock.calls[2][0]).toMatchObject({
+                body: { body: 'mine' },
+                baseContentHash: H1,
+            });
+            expect(screen.getByTestId('kb-workbench-conflict-banner')).toBeTruthy();
+        });
+
         it('⭐ a "Keep my version" click does not outlive a re-read that merges', async () => {
             vi.useFakeTimers();
             updateActionMock

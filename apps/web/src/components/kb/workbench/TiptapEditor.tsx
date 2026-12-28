@@ -273,10 +273,10 @@ export function TiptapEditor({
                 typeof ours === 'string'
                     ? mergeLineChanges(baseBodyRef.current, serverBody, ours)
                     : serverBody;
-            if (merged === null) return;
             // The body changed under a pending "Keep my version": the choice
-            // was made about the old one, so the merged text saves with the check.
+            // was made about the old one, so the next save goes with the check.
             keepMineRef.current = false;
+            if (merged === null) return;
             baseHashRef.current = serverHash;
             baseBodyRef.current = serverBody;
             autosave.reset(serverBody);
