@@ -4,6 +4,7 @@ import { GitFacadeService, type GitFacadeOptions } from '../facades/git.facade';
 import { Work } from '../entities/work.entity';
 import { User } from '../entities/user.entity';
 import { DataRepository, IDataConfig } from '../generators/data-generator/data-repository';
+import { editedFieldsAfter, editedFieldsOf } from '../generators/data-generator/edited-item-fields';
 import { slugifyOrHash, slugifyText, trimEdgeChars } from '../utils/text.utils';
 import { ScreenshotFacadeService } from '../facades/screenshot.facade';
 import type { ItemData, MutableItemData } from '@ever-works/contracts';
@@ -107,6 +108,7 @@ type ItemUpdate = {
         health?: { status: 'unchecked' };
         source_validation?: undefined;
         markdown?: string;
+        edited_fields?: string[];
     };
     sourceUrlChanged: boolean;
     markdownChanged: boolean;
@@ -159,6 +161,11 @@ function itemUpdateFor(existingItem: ItemData, updateItemDto: UpdateItemDto): It
 
     if (markdownChanged) {
         itemUpdates.markdown = updateItemDto.markdown;
+    }
+
+    const editedFields = editedFieldsAfter(existingItem, itemUpdates);
+    if (editedFields.length > 0) {
+        itemUpdates.edited_fields = editedFields;
     }
 
     return { updates: itemUpdates, sourceUrlChanged, markdownChanged, detailsChanged };
@@ -1383,12 +1390,17 @@ export class ItemSubmissionService {
             };
         }
 
-        return {
+        const answer: SubmitItemResponseDto = {
             status: 'success',
             slug: work.slug,
             item_name: updatedItem.name,
             item_slug: itemSlug,
             message: `Item "${updatedItem.name}" ${updateKind} updated.`,
         };
+        const editedFields = editedFieldsOf(updatedItem);
+        if (editedFields.length > 0) {
+            answer.edited_fields = editedFields;
+        }
+        return answer;
     }
 }

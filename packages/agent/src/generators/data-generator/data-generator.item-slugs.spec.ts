@@ -213,6 +213,22 @@ describe('DataGeneratorService item slugs', () => {
         });
     });
 
+    it('leaves the fields alone that somebody changed by hand, under the same slug', async () => {
+        const byHand = {
+            name: 'The C language',
+            description: 'Written by hand',
+            source_url: 'https://example.com/c',
+            edited_fields: ['name', 'description'],
+        };
+        await writeFile(path.join(repoDir, 'data', 'c', 'c.yml'), yaml.stringify(byHand), 'utf-8');
+        pipelineItems = [itemOf('C', 'c', { tags: ['old'] })];
+
+        await service.initialize(work, user, update);
+
+        expect(await namesBySlug()).toEqual({ c: 'The C language' });
+        expect(await readItem('c')).toMatchObject({ ...byHand, tags: ['old'] });
+    });
+
     it('takes nothing over from an item that is created anew', async () => {
         await writeFile(
             path.join(repoDir, 'data', 'c', 'c.yml'),

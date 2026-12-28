@@ -1428,6 +1428,7 @@ export class DataRepository {
                 | 'brand_logo_url'
                 | 'images'
                 | 'collection'
+                | 'edited_fields'
             >
         >,
     ): Promise<ItemData | null> {

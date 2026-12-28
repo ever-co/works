@@ -84,7 +84,8 @@ import type { SiteContentEdit, StoredSiteCopy } from '../site-content/site-conte
 import { STORE_DATA_CONFIG, withStoreCatalogBrief, withStorePrices } from './store-catalog';
 import { assignItemSlugs, slugOfItem } from './item-slugs';
 import { keepSavedEntries, keepSavedSettings, savedItemSlugs } from './saved-meanwhile';
-import { keepStoredFields } from './stored-item-fields';
+import { editedFieldsOf } from './edited-item-fields';
+import { keepFieldsSetByHand, keepStoredFields } from './stored-item-fields';
 import { indexRelationTargets, mergeItemRelations, withItemRelations } from './item-relations';
 
 const PARALLEL_WRITE_CONCURRENCY = 10;
@@ -364,13 +365,14 @@ type StoredData = {
     isUnread?: boolean;
 };
 
-/** The price a run found for a product, or the one it has: a person may have entered that. */
-function priceAfterRun(found: unknown, current: string | undefined): string | undefined {
+/** The price a run found for a product, or the one it has. One set by hand is never changed. */
+function priceAfterRun(found: unknown, stored: ItemData | undefined): string | undefined {
+    const isSetByHand = editedFieldsOf(stored).includes('price');
     const isFound = typeof found === 'string' && found.trim() !== '';
-    if (isFound) {
+    if (isFound && !isSetByHand) {
         return found;
     }
-    return current;
+    return stored?.price;
 }
 
 const nothingStored = (): StoredData => ({
@@ -1161,7 +1163,7 @@ export class DataGeneratorService {
                     source_validation: existingItem?.source_validation,
                 };
                 const mutableItem = keepStoredFields(existingItem, found);
-                const price = priceAfterRun(item.price, existingItem?.price);
+                const price = priceAfterRun(item.price, existingItem);
                 if (writesPrice && price) {
                     mutableItem.price = price;
                 }
@@ -2968,7 +2970,7 @@ export class DataGeneratorService {
                 const existingItem = existingItemsBySlug.get(slug);
 
                 return {
-                    ...item,
+                    ...keepFieldsSetByHand(existingItem, item),
                     slug,
                     health: existingItem?.health,
                     source_validation: existingItem?.source_validation,
