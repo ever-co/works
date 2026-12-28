@@ -11980,6 +11980,14 @@
             "promptLabel": "Bạn muốn xây dựng gì?",
             "promptPlaceholder": "Mô tả điều bạn muốn, vd. “Danh sách tuyển chọn hằng tuần các Agent lập trình AI mới” hoặc “Trang đích cho đợt ra mắt SaaS của tôi”.",
             "chipLabel": "Chọn loại",
+            "templates": {
+                "label": "Bắt đầu từ một mẫu (không bắt buộc)",
+                "loading": "Đang tải các mẫu…",
+                "loadFailed": "Không tải được các mẫu. Bạn vẫn có thể chọn mẫu ở trang tiếp theo.",
+                "retry": "Thử lại",
+                "showAll": "Tất cả mẫu ({count})",
+                "showFewer": "Ít mẫu hơn"
+            },
             "chips": {
                 "mission": "Sứ mệnh",
                 "idea": "Ý tưởng",

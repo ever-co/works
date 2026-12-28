@@ -11980,6 +11980,14 @@
             "promptLabel": "Apa yang ingin Anda bangun?",
             "promptPlaceholder": "Jelaskan apa yang Anda inginkan, misalnya “Daftar mingguan pilihan agen pengkodean AI terbaru” atau “Halaman landing untuk peluncuran SaaS saya”.",
             "chipLabel": "Pilih jenis",
+            "templates": {
+                "label": "Mulai dari templat (opsional)",
+                "loading": "Memuat templat…",
+                "loadFailed": "Templat tidak dapat dimuat. Anda tetap bisa memilihnya di halaman berikutnya.",
+                "retry": "Coba lagi",
+                "showAll": "Semua templat ({count})",
+                "showFewer": "Lebih sedikit templat"
+            },
             "chips": {
                 "mission": "Misi",
                 "idea": "Ide",

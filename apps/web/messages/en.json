@@ -12573,6 +12573,14 @@
             "promptLabel": "What do you want to build?",
             "promptPlaceholder": "Describe what you want — e.g. \"A weekly curated list of new AI coding agents\" or \"Landing page for my SaaS launch\".",
             "chipLabel": "Pick a kind",
+            "templates": {
+                "label": "Start from a template (optional)",
+                "loading": "Loading templates…",
+                "loadFailed": "The templates could not be loaded. You can still pick one on the next page.",
+                "retry": "Try again",
+                "showAll": "All templates ({count})",
+                "showFewer": "Fewer templates"
+            },
             "chips": {
                 "mission": "Mission",
                 "idea": "Idea",

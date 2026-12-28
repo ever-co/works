@@ -12221,6 +12221,14 @@
             "promptLabel": "Was möchten Sie bauen?",
             "promptPlaceholder": "Beschreiben Sie, was Sie möchten, z. B. „Eine wöchentlich kuratierte Liste neuer KI-Coding-Agenten“ oder „Landingpage für meinen SaaS-Launch“.",
             "chipLabel": "Art auswählen",
+            "templates": {
+                "label": "Mit einer Vorlage beginnen (optional)",
+                "loading": "Vorlagen werden geladen…",
+                "loadFailed": "Die Vorlagen konnten nicht geladen werden. Sie können auf der nächsten Seite trotzdem eine auswählen.",
+                "retry": "Erneut versuchen",
+                "showAll": "Alle Vorlagen ({count})",
+                "showFewer": "Weniger Vorlagen"
+            },
             "chips": {
                 "mission": "Mission",
                 "idea": "Idee",

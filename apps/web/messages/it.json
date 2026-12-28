@@ -11980,6 +11980,14 @@
             "promptLabel": "Che cosa vuoi costruire?",
             "promptPlaceholder": "Descrivi che cosa vuoi, ad esempio «Una lista settimanale curata di nuovi agenti AI per il coding» oppure «Landing page per il lancio del mio SaaS».",
             "chipLabel": "Scegli un tipo",
+            "templates": {
+                "label": "Parti da un modello (facoltativo)",
+                "loading": "Caricamento dei modelli…",
+                "loadFailed": "Impossibile caricare i modelli. Puoi comunque sceglierne uno nella pagina successiva.",
+                "retry": "Riprova",
+                "showAll": "Tutti i modelli ({count})",
+                "showFewer": "Meno modelli"
+            },
             "chips": {
                 "mission": "Missione",
                 "idea": "Idea",

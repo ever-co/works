@@ -12221,6 +12221,14 @@
             "promptLabel": "Que voulez-vous construire ?",
             "promptPlaceholder": "Décrivez ce que vous voulez, par exemple « Une liste hebdomadaire des nouveaux agents de codage IA » ou « Page de destination pour le lancement de mon SaaS ».",
             "chipLabel": "Choisir un type",
+            "templates": {
+                "label": "Partir d’un modèle (facultatif)",
+                "loading": "Chargement des modèles…",
+                "loadFailed": "Impossible de charger les modèles. Vous pourrez toujours en choisir un sur la page suivante.",
+                "retry": "Réessayer",
+                "showAll": "Tous les modèles ({count})",
+                "showFewer": "Moins de modèles"
+            },
             "chips": {
                 "mission": "Mission",
                 "idea": "Idée",

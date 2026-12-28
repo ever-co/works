@@ -11980,6 +11980,14 @@
             "promptLabel": "Wat wil je bouwen?",
             "promptPlaceholder": "Beschrijf wat je wilt, bijv. “Een wekelijkse, samengestelde lijst met nieuwe AI-codeeragenten” of “Landingspagina voor de lancering van mijn SaaS”.",
             "chipLabel": "Kies een soort",
+            "templates": {
+                "label": "Begin met een sjabloon (optioneel)",
+                "loading": "Sjablonen laden…",
+                "loadFailed": "De sjablonen konden niet worden geladen. U kunt er op de volgende pagina nog steeds een kiezen.",
+                "retry": "Opnieuw proberen",
+                "showAll": "Alle sjablonen ({count})",
+                "showFewer": "Minder sjablonen"
+            },
             "chips": {
                 "mission": "Missie",
                 "idea": "Idee",

@@ -12221,6 +12221,14 @@
             "promptLabel": "¿Qué quieres construir?",
             "promptPlaceholder": "Describe lo que quieres, por ejemplo «Una lista semanal seleccionada de nuevos agentes de IA para programar» o «Página de aterrizaje para el lanzamiento de mi SaaS».",
             "chipLabel": "Elige un tipo",
+            "templates": {
+                "label": "Empezar con una plantilla (opcional)",
+                "loading": "Cargando plantillas…",
+                "loadFailed": "No se pudieron cargar las plantillas. Aún puedes elegir una en la página siguiente.",
+                "retry": "Reintentar",
+                "showAll": "Todas las plantillas ({count})",
+                "showFewer": "Menos plantillas"
+            },
             "chips": {
                 "mission": "Misión",
                 "idea": "Idea",
