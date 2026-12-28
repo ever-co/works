@@ -7,6 +7,8 @@ vi.mock('next-intl', () => ({
     useTranslations: () => (key: string) => key,
 }));
 
+vi.mock('@/i18n/navigation', () => ({ Link: () => null, useRouter: () => ({}) }));
+
 const toastError = vi.fn();
 vi.mock('sonner', () => ({
     toast: { success: vi.fn(), error: (...args: unknown[]) => toastError(...args) },
