@@ -122,6 +122,15 @@ describe('DiscordChannelCard', () => {
         );
     });
 
+    it('does not call a plugin missing that only failed to load', () => {
+        const broken = { ...plugin, state: 'error' } as UserPlugin;
+        render(<DiscordChannelCard plugin={broken} />);
+
+        expect(screen.getByRole('status')).toHaveTextContent('couldNotLoad');
+        expect(screen.queryByTestId('onboarding-communication-discord-missing')).toBeNull();
+        expect(screen.queryByTestId('onboarding-communication-connect-discord')).toBeNull();
+    });
+
     it('offers no button when the installation ships without the plugin', () => {
         render(<DiscordChannelCard plugin={null} />);
 

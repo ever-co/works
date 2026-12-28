@@ -15,6 +15,7 @@ import {
     sendNotificationChannelTest,
 } from '@/app/actions/notification-channels';
 import type { UserPlugin } from '@/lib/api/plugins';
+import { PluginLoadFailure } from '@/components/plugins/PluginLoadFailure';
 import { DISCORD_CHANNEL_PLUGIN_ID, isDiscordWebhookUrl } from './discord-webhook';
 
 const CHANNEL_NAME = 'Discord';
@@ -104,7 +105,9 @@ export function DiscordChannelCard({ plugin }: DiscordChannelCardProps) {
     const t = useTranslations('onboarding.communicationStep.discord');
     const [expanded, setExpanded] = useState(false);
     const [webhookUrl, setWebhookUrl] = useState('');
-    const isUsable = Boolean(plugin) && plugin?.state !== 'error';
+    const isMissing = !plugin;
+    const hasFailedToLoad = plugin?.state === 'error';
+    const isUsable = !isMissing && !hasFailedToLoad;
     const toggleKey = expanded ? 'close' : 'action';
 
     return (
@@ -146,7 +149,12 @@ export function DiscordChannelCard({ plugin }: DiscordChannelCardProps) {
                     <p className="mt-1 text-xs text-text-muted dark:text-text-muted-dark leading-relaxed">
                         {t('description')}
                     </p>
-                    {!isUsable && (
+                    {hasFailedToLoad && (
+                        <div className="mt-2">
+                            <PluginLoadFailure />
+                        </div>
+                    )}
+                    {isMissing && (
                         <p
                             className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-text-muted dark:text-text-muted-dark"
                             data-testid="onboarding-communication-discord-missing"
