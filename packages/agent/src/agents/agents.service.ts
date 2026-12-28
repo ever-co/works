@@ -40,6 +40,7 @@ import { WorkProposal } from '../entities/work-proposal.entity';
 import { UserUpload } from '../entities/user-upload.entity';
 import { Environment } from '../entities/environment.entity';
 import { AgentRepository, type ListAgentsFilter } from '../database/repositories/agent.repository';
+import { membershipRowsOf } from './agent-target-memberships';
 import { AgentMembershipRepository } from '../database/repositories/agent-membership.repository';
 import { AgentBudgetRepository } from '../database/repositories/agent-budget.repository';
 import { addInsertionOrderTieBreak } from '../database/insertion-order';
@@ -691,15 +692,7 @@ export class AgentsService {
         // Agent pinned to one Work can be lent to another (see
         // `addTarget`), and the index is what those surfaces read.
         if (input.targets && input.targets.length > 0) {
-            await this.memberships.replaceForAgent(
-                created.id,
-                input.targets
-                    .filter((t) => t.type !== 'wildcard')
-                    .map((t) => ({
-                        targetType: t.type,
-                        targetId: t.id ?? null,
-                    })),
-            );
+            await this.memberships.replaceForAgent(created.id, membershipRowsOf(input.targets));
         }
 
         await this.recordAgentEvent(created.id, 'agent.created');
@@ -926,12 +919,7 @@ export class AgentsService {
         // Reconcile memberships if targets changed — every scope, for the
         // same reason `create` materializes them for every scope.
         if (input.targets !== undefined) {
-            await this.memberships.replaceForAgent(
-                id,
-                (input.targets ?? [])
-                    .filter((t) => t.type !== 'wildcard')
-                    .map((t) => ({ targetType: t.type, targetId: t.id ?? null })),
-            );
+            await this.memberships.replaceForAgent(id, membershipRowsOf(input.targets));
         }
 
         const refreshed = await this.agents.findById(id);
