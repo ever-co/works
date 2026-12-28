@@ -79,6 +79,20 @@ describe('TaskSendBackButton', () => {
         expect(screen.getByRole('alert')).toHaveTextContent('sentNotStarted: noAgentAssigned');
     });
 
+    it.each([
+        ['waits for a free place', 'concurrency-limit', 'sentQueued'],
+        ['has no credits', 'insufficient-credits', 'sentNotStarted: creditsToast'],
+    ])('says what a run does that %s', async (_why, queuedReason, sentence) => {
+        const held = { ...run, dispatched: false, parked: true, queuedReason };
+        sendTaskBackAction.mockResolvedValue({
+            ok: true,
+            run: { taskId: 't-1', ok: true, run: held },
+        });
+        openWith(FEEDBACK);
+        await send();
+        expect(outcome()).toHaveTextContent(sentence);
+    });
+
     it('never reads a run the platform refused as started', async () => {
         const refused = { ...run, runId: null, dispatched: false, error: 'switch_off: Paused.' };
         sendTaskBackAction.mockResolvedValue({

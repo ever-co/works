@@ -92,6 +92,17 @@ describe('TaskLabelsField', () => {
         expect(screen.getByText('website')).toBeInTheDocument();
     });
 
+    it('takes a pasted line of several labels whole and says when one of them is shortened', () => {
+        render(<TaskLabelsField task={task} canEdit />);
+        const field = screen.getByRole('textbox', { name: 'addLabel' });
+        expect(field).not.toHaveAttribute('maxlength');
+
+        fireEvent.change(field, { target: { value: `urgent, ${'x'.repeat(80)}` } });
+        expect(screen.queryByText('labelsTooLong')).toBeNull();
+        fireEvent.change(field, { target: { value: `urgent, ${'x'.repeat(81)}` } });
+        expect(field).toHaveAccessibleDescription('labelsTooLong');
+    });
+
     it('says that a label is there already and keeps the typed text', async () => {
         render(<TaskLabelsField task={task} canEdit />);
         const field = await type('Website');

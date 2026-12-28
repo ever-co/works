@@ -23,6 +23,11 @@ export function typedTaskLabels(text: string): string[] {
     return labels;
 }
 
+/** Whether `typedTaskLabels` shortens a label of this line. */
+export function hasTooLongTaskLabel(text: string): boolean {
+    return text.split(',').some((part) => part.trim().length > MAX_TASK_LABEL_LENGTH);
+}
+
 /** The API stores a Task without labels as `null`. */
 export function taskLabelsAfter(
     labels: readonly string[] | null | undefined,

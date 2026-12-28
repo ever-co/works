@@ -18,15 +18,20 @@ const START_REFUSALS: ReadonlyMap<string, 'alreadyInFlight' | 'noAgentAssigned' 
         [RUN_AGENT_AMBIGUOUS, 'pickAgent'],
     ]);
 
+/** A run held for this reason is not started later, unlike every other waiting run. */
+const OUT_OF_CREDITS = 'insufficient-credits';
+
 /** Why the new run did not start, or null when it did or waits in the queue. */
 function useStartRefusal() {
     const t = useTranslations('dashboard.tasksPage.runMenu');
+    const tSchedules = useTranslations('dashboard.schedules.runNow');
     return (result: RunBatchItemResult): string | null => {
         if (!result.ok) {
             const key = START_REFUSALS.get(result.error.code);
             if (key) return t(key);
             return result.error.message || t('refusedFallback');
         }
+        if (result.run.queuedReason === OUT_OF_CREDITS) return tSchedules('creditsToast');
         if (!isRunRefused(result.run)) return null;
         const key = runRefusalKey(result.run.error);
         if (key) return t(`refusals.${key}`);
