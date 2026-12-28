@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ReactNode } from 'react';
 import { NextIntlClientProvider } from 'next-intl';
 import type { Work, WorkMember, WorkOwner } from '@/lib/api';
+import { WorkMemberRole } from '@/lib/api/enums';
 import { localeMessages } from '@/lib/__tests__/locale-messages';
 import { WorkHeader } from '../WorkHeader';
 import { MembersList } from './MembersList';
@@ -56,9 +57,9 @@ function member(id: string): WorkMember {
         userId: id,
         username: id,
         email: `${id}@example.com`,
-        role: 'manager',
+        role: WorkMemberRole.MANAGER,
         createdAt: '2026-05-02T09:00:00.000Z',
-    } as WorkMember;
+    };
 }
 
 function draw(children: ReactNode): void {
@@ -142,7 +143,7 @@ describe('Leave a Work from its header', () => {
 
 describe('Leave a Work from the Members page', () => {
     it('is on the own row of the signed-in person only', () => {
-        const work = { ...HERBS, userRole: 'manager' } as Work;
+        const work: Work = { ...HERBS, userRole: WorkMemberRole.MANAGER };
         draw(
             <MembersList
                 work={work}
