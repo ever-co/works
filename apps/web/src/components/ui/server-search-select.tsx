@@ -288,13 +288,10 @@ function PickerPanel({
     const panelRef = useRef<HTMLDivElement>(null);
     const listId = useId();
     const { text, setText, state, searchAgain } = useServerSearch(search);
-    const options = optionsToShow(state, firstPage, noneOption, chosen);
-    const [activeIndex, setActiveIndex] = useState(() =>
-        Math.max(
-            0,
-            options.findIndex((option) => option.value === value),
-        ),
-    );
+    const unfiltered = optionsBeforeSearch(firstPage, noneOption, chosen);
+    const options = optionsToShow(state, unfiltered);
+    const chosenIndex = unfiltered.findIndex((option) => option.value === value);
+    const [activeIndex, setActiveIndex] = useState(chosenIndex);
     const activeOption = options[activeIndex];
 
     useClickOutside([triggerRef, panelRef], onLeave);
@@ -427,19 +424,25 @@ function keepFocusInSearchField(event: ReactMouseEvent<HTMLDivElement>) {
     event.preventDefault();
 }
 
-/** Before a search: "none", the chosen entry when the first page lacks it, and the first page. */
-function optionsToShow(
-    state: ServerSearchState<ServerSearchPage>,
+/** "None", the chosen entry when the first page lacks it, and the first page. */
+function optionsBeforeSearch(
     firstPage: ServerSearchPage,
     noneOption: ServerSearchOption,
     chosen: ServerSearchOption | null,
 ): readonly ServerSearchOption[] {
-    if (state.status === 'found') return state.page.options;
-    if (state.status !== 'idle') return [];
-
-    const isOnFirstPage = firstPage.options.some((option) => option.value === chosen?.value);
-    if (chosen === null || isOnFirstPage) return [noneOption, ...firstPage.options];
+    const listed = [noneOption, ...firstPage.options];
+    const isListed = listed.some((option) => option.value === chosen?.value);
+    if (chosen === null || isListed) return listed;
     return [noneOption, chosen, ...firstPage.options];
+}
+
+function optionsToShow(
+    state: ServerSearchState<ServerSearchPage>,
+    unfiltered: readonly ServerSearchOption[],
+): readonly ServerSearchOption[] {
+    if (state.status === 'idle') return unfiltered;
+    if (state.status === 'found') return state.page.options;
+    return [];
 }
 
 function useClickOutside(refs: readonly RefObject<HTMLElement | null>[], onOutside: () => void) {

@@ -125,6 +125,16 @@ describe('ServerSearchSelect', () => {
         expect(trigger).toHaveTextContent('deadbeef…');
     });
 
+    it('lists "none" once after it was chosen', () => {
+        const trigger = renderPicker({ value: 'a-1' });
+        open(trigger);
+        fireEvent.click(screen.getByRole('option', { name: 'No Agent' }));
+        expect(onChange).toHaveBeenCalledWith('');
+
+        open(trigger);
+        expect(rows()).toEqual(['No Agent', 'Atlas', 'Beacon']);
+    });
+
     it('says that nothing was found', async () => {
         search.mockResolvedValue({ options: [], hasMore: false });
         type(renderPickerAndOpen(), 'qqq');
