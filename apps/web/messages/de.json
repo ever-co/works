@@ -3970,6 +3970,32 @@
                 "linkedPrNeedsAttention": "braucht Aufmerksamkeit",
                 "guardRefusalTitle": "Der Änderungsschutz eines App Works hat diesen Branch blockiert"
             },
+            "boardSubtasks": {
+                "show": "Unteraufgaben anzeigen",
+                "showTitle": "Jede Unteraufgabe bekommt eine eigene Karte. Ist das aus, zählt die Karte der übergeordneten Aufgabe sie.",
+                "done": "{done} von {total} erledigt",
+                "doneTitle": "Unteraufgaben dieser Aufgabe öffnen",
+                "of": "Unteraufgabe von {parent}"
+            },
+            "recurringStrip": {
+                "title": "Wiederkehrende Aufgaben",
+                "count": "{count, plural, one {# wiederkehrende Aufgabe} other {# wiederkehrende Aufgaben}}",
+                "failed": "Die wiederkehrenden Aufgaben konnten nicht geladen werden.",
+                "next": "nächste Ausführung <when></when>",
+                "show": "Anzeigen",
+                "hide": "Ausblenden",
+                "lead": "Jede davon legt zu ihrer Zeit eine neue Aufgabe an. Die neue Aufgabe bekommt ihre Karte in den Spalten.",
+                "asCards": "Als Karten anzeigen",
+                "asCardsOff": "Aus den Spalten nehmen",
+                "schedules": "Zeitpläne öffnen",
+                "more": "{count, plural, one {# weitere steht in den Zeitplänen} other {# weitere stehen in den Zeitplänen}}",
+                "nextAt": "Nächste: {date}",
+                "paused": "Pausiert",
+                "ended": "Beendet",
+                "endedAt": "Beendet, letzte Ausführung {date}",
+                "chip": "Wiederkehrend",
+                "chipTitle": "Legt zu ihrer Zeit eine neue Aufgabe an. Diese Karte lässt sich nicht ziehen."
+            },
             "gateChip": {
                 "green": "Gate bestanden",
                 "red": "Gate nicht bestanden",

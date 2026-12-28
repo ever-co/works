@@ -788,7 +788,7 @@ export class TasksController {
     @Get('board')
     @ApiOperation({
         summary:
-            "Task board: each column with its TRUE total under the filters and its first page of cards. Order: sort=priority (default; stalled first, then p0 → p4, then oldest update) or sort=updated (most recently updated first). Done / Cancelled: terminalWindowDays (default 7, clamped 1..90) or 'all' for every completed Task. Each card carries `openDecisions` (the caller's own open decisions on it) and `counters.waitingOnYou` is the number of Tasks that have any, null when it could not be counted.",
+            "Task board: each column with its TRUE total under the filters and its first page of cards. Order: sort=priority (default; stalled first, then p0 → p4, then oldest update) or sort=updated (most recently updated first). Done / Cancelled: terminalWindowDays (default 7, clamped 1..90) or 'all' for every completed Task. Each card carries `openDecisions` (the caller's own open decisions on it) and `counters.waitingOnYou` is the number of Tasks that have any, null when it could not be counted. A card also carries `subtasks` (`{ done, total }` of its direct sub-tasks) and `parent` (the Task it is a sub-task of); includeRecurring=true adds `recurring`, the recurring Tasks with their rhythm and next run.",
     })
     @HttpCode(HttpStatus.OK)
     async board(@CurrentUser() auth: AuthenticatedUser, @Query() query: TaskBoardQueryDto) {
@@ -1859,13 +1859,19 @@ export class TasksController {
             teamId: query.teamId,
             agentId: query.agentId,
             goalId: query.goalId,
-            includeSubtasks: query.includeSubtasks === 'true',
+            includeSubtasks: this.parseSubtaskChoice(query.includeSubtasks),
             includeTemplates: query.includeTemplates === 'true',
+            includeRecurring: query.includeRecurring === 'true',
             includeHidden: query.includeHidden === 'true',
             includeCancelled: query.includeCancelled === 'true',
             waitingOnYou: query.waitingOnYou === 'true',
             view: normalizeRecordListView(query.view),
         };
+    }
+
+    private parseSubtaskChoice(value?: string): TaskBoardInput['includeSubtasks'] {
+        if (value === 'orphans') return value;
+        return value === 'true';
     }
 
     private parseStatusList(value?: string): TaskStatus | TaskStatus[] | undefined {

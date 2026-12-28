@@ -3970,6 +3970,32 @@
                 "linkedPrNeedsAttention": "requiere atención",
                 "guardRefusalTitle": "La protección de cambios de un App Work bloqueó esta rama"
             },
+            "boardSubtasks": {
+                "show": "Mostrar subtareas",
+                "showTitle": "Cada subtarea tiene su propia tarjeta. Si está desactivado, la tarjeta de la tarea principal las cuenta.",
+                "done": "{done} de {total} hechas",
+                "doneTitle": "Abrir las subtareas de esta tarea",
+                "of": "Subtarea de {parent}"
+            },
+            "recurringStrip": {
+                "title": "Tareas recurrentes",
+                "count": "{count, plural, one {# tarea recurrente} other {# tareas recurrentes}}",
+                "failed": "No se pudieron cargar las tareas recurrentes.",
+                "next": "siguiente ejecución <when></when>",
+                "show": "Mostrar",
+                "hide": "Ocultar",
+                "lead": "Cada una crea una tarea nueva a su hora. La tarea nueva aparece como tarjeta en las columnas.",
+                "asCards": "Mostrar como tarjetas",
+                "asCardsOff": "Quitar de las columnas",
+                "schedules": "Abrir Programaciones",
+                "more": "{count, plural, one {# más está en Programaciones} other {# más están en Programaciones}}",
+                "nextAt": "Siguiente: {date}",
+                "paused": "En pausa",
+                "ended": "Finalizada",
+                "endedAt": "Finalizada, última ejecución {date}",
+                "chip": "Recurrente",
+                "chipTitle": "Crea una tarea nueva a su hora. Esta tarjeta no se puede arrastrar."
+            },
             "gateChip": {
                 "green": "Puerta superada",
                 "red": "Puerta no superada",

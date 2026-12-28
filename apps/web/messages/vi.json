@@ -3939,6 +3939,32 @@
                 "linkedPrNeedsAttention": "cần chú ý",
                 "guardRefusalTitle": "Cơ chế bảo vệ thay đổi của một App Work đã chặn nhánh này"
             },
+            "boardSubtasks": {
+                "show": "Hiển thị Task con",
+                "showTitle": "Mỗi Task con có thẻ riêng. Khi tắt, thẻ của Task cha sẽ đếm chúng.",
+                "done": "Xong {done}/{total}",
+                "doneTitle": "Mở các Task con của Task này",
+                "of": "Task con của {parent}"
+            },
+            "recurringStrip": {
+                "title": "Task định kỳ",
+                "count": "{count, plural, other {# Task định kỳ}}",
+                "failed": "Không thể tải các Task định kỳ.",
+                "next": "lần chạy tiếp theo <when></when>",
+                "show": "Hiện",
+                "hide": "Ẩn",
+                "lead": "Mỗi Task này tạo một Task mới khi đến giờ. Task mới có thẻ trong các cột.",
+                "asCards": "Hiển thị dạng thẻ",
+                "asCardsOff": "Bỏ khỏi các cột",
+                "schedules": "Mở Lịch trình",
+                "more": "{count, plural, other {Còn # Task nữa trong Lịch trình}}",
+                "nextAt": "Tiếp theo: {date}",
+                "paused": "Tạm dừng",
+                "ended": "Đã kết thúc",
+                "endedAt": "Đã kết thúc, lần chạy cuối {date}",
+                "chip": "Định kỳ",
+                "chipTitle": "Tạo một Task mới khi đến giờ. Không thể kéo thẻ này."
+            },
             "gateChip": {
                 "green": "Đã qua cổng",
                 "red": "Không qua cổng",

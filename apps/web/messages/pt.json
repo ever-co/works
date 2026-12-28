@@ -3939,6 +3939,32 @@
                 "linkedPrNeedsAttention": "precisa de atenção",
                 "guardRefusalTitle": "A proteção de alterações de um App Work bloqueou este branch"
             },
+            "boardSubtasks": {
+                "show": "Mostrar subtarefas",
+                "showTitle": "Cada subtarefa tem seu próprio cartão. Quando desativado, o cartão da tarefa principal as conta.",
+                "done": "{done} de {total} concluídas",
+                "doneTitle": "Abrir as subtarefas desta tarefa",
+                "of": "Subtarefa de {parent}"
+            },
+            "recurringStrip": {
+                "title": "Tarefas recorrentes",
+                "count": "{count, plural, one {# tarefa recorrente} other {# tarefas recorrentes}}",
+                "failed": "Não foi possível carregar as tarefas recorrentes.",
+                "next": "próxima execução <when></when>",
+                "show": "Mostrar",
+                "hide": "Ocultar",
+                "lead": "Cada uma cria uma nova tarefa na sua hora. A nova tarefa ganha um cartão nas colunas.",
+                "asCards": "Mostrar como cartões",
+                "asCardsOff": "Tirar das colunas",
+                "schedules": "Abrir Agendamentos",
+                "more": "{count, plural, one {Mais # está em Agendamentos} other {Mais # estão em Agendamentos}}",
+                "nextAt": "Próxima: {date}",
+                "paused": "Pausada",
+                "ended": "Encerrada",
+                "endedAt": "Encerrada, última execução {date}",
+                "chip": "Recorrente",
+                "chipTitle": "Cria uma nova tarefa na sua hora. Este cartão não pode ser arrastado."
+            },
             "gateChip": {
                 "green": "Portão aprovado",
                 "red": "Portão reprovado",

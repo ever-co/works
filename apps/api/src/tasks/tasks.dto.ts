@@ -906,7 +906,10 @@ export class TaskBoardQueryDto {
     @IsUUID()
     goalId?: string;
 
-    @ApiPropertyOptional({ description: "'true' flattens sub-tasks into the columns" })
+    @ApiPropertyOptional({
+        description:
+            "'true' flattens sub-tasks into the columns; 'orphans' adds only those whose parent the filters leave out",
+    })
     @IsOptional()
     @IsString()
     includeSubtasks?: string;
@@ -915,6 +918,13 @@ export class TaskBoardQueryDto {
     @IsOptional()
     @IsString()
     includeTemplates?: string;
+
+    @ApiPropertyOptional({
+        description: "'true' also returns the recurring Tasks with their rhythm and next run",
+    })
+    @IsOptional()
+    @IsString()
+    includeRecurring?: string;
 
     @ApiPropertyOptional({ description: "'true' also shows Tasks a trigger keeps off the board" })
     @IsOptional()

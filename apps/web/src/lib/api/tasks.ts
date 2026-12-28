@@ -318,6 +318,10 @@ export interface Task {
      * list rows. `null` = nothing waits; absent = not asked for, or it could not be read.
      */
     openDecisions?: TaskOpenDecisions | null;
+    /** Board cards only: the direct sub-tasks the reader may see. `null` = it has none. */
+    subtasks?: { done: number; total: number } | null;
+    /** Board cards only: the Task this one is a sub-task of. `null` = none the reader may see. */
+    parent?: { id: string; slug: string; title: string } | null;
     createdAt: string;
     updatedAt: string;
 }
@@ -416,8 +420,11 @@ export interface TaskBoardQuery {
     teamId?: string;
     agentId?: string;
     goalId?: string;
-    includeSubtasks?: boolean;
+    /** `true` = every sub-task; `'orphans'` = only those whose parent the filters leave out. */
+    includeSubtasks?: boolean | 'orphans';
     includeTemplates?: boolean;
+    /** Also read the recurring Tasks with their rhythm and next run. */
+    includeRecurring?: boolean;
     includeHidden?: boolean;
     includeCancelled?: boolean;
     /** Only Tasks with an open decision of the caller. */
@@ -436,6 +443,29 @@ export interface TaskBoardColumn {
     failed: boolean;
 }
 
+/** A recurring Task as the strip above the board names it. */
+export interface TaskBoardRecurringTask {
+    id: string;
+    slug: string;
+    title: string;
+    /** `ended` = it will not run again. */
+    state: 'active' | 'paused' | 'ended';
+    /** The RRULE or cron the rhythm is worded from; `cadenceHuman` is English only. */
+    cadenceRaw: string | null;
+    cadenceHuman: string;
+    timezone: string;
+    /** `null` unless it is active. */
+    nextOccurrenceAt: string | null;
+    /** The newest Task an ended one made. */
+    lastOccurrenceAt: string | null;
+}
+
+export interface TaskBoardRecurring {
+    total: number;
+    /** By next run, the paused and the ended last; the API names at most 100. */
+    tasks: TaskBoardRecurringTask[];
+}
+
 export interface TaskBoardResult {
     layout: TaskBoardLayout;
     columns: TaskBoardColumn[];
@@ -449,6 +479,8 @@ export interface TaskBoardResult {
      * block is absent from an API that does not count yet.
      */
     counters?: { waitingOnYou: number | null };
+    /** Only for `includeRecurring`. `null` = it could not be read. */
+    recurring?: TaskBoardRecurring | null;
 }
 
 function buildBoardQuery(q: TaskBoardQuery = {}, extra: Record<string, string> = {}): string {
@@ -475,9 +507,10 @@ function buildBoardQuery(q: TaskBoardQuery = {}, extra: Record<string, string> =
         const value = q[key];
         if (value) params.set(key, value);
     }
+    if (q.includeSubtasks) params.set('includeSubtasks', String(q.includeSubtasks));
     for (const key of [
-        'includeSubtasks',
         'includeTemplates',
+        'includeRecurring',
         'includeHidden',
         'includeCancelled',
         'waitingOnYou',

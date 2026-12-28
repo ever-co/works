@@ -33,6 +33,7 @@ import {
 import { TaskBranchChip } from './TaskBranchChip';
 import { TaskRunChip } from './TaskRunChip';
 import { isTaskCardStalled, TaskStallFlag, TaskWaitingChip } from './TaskAttentionChips';
+import { TaskParentChip, TaskRecurringChip, TaskSubtasksChip } from './TaskFamilyChips';
 import { GateChip } from './GateChip';
 import { TaskDeliveryChips } from './TaskDeliveryChips';
 import { TaskPrPill } from './TaskPrPill';
@@ -41,6 +42,7 @@ import { TaskDiffSheet } from './TaskDiffSheet';
 import { MoveTaskMenu } from './MoveTaskMenu';
 import { RunWithAgentMenu } from './RunWithAgentMenu';
 import { isRunRefused } from './run-refusal';
+import { withMovedTask } from '@/lib/tasks/task-board-family';
 import { taskRefusalText } from '@/lib/tasks/task-refusal-text.shared';
 import { FixOnComputerButton } from './FixOnComputerButton';
 import { useFleetTaskHandoffEnabled } from '@/components/fleet/tasks/handoff-context';
@@ -247,7 +249,8 @@ function TaskKanbanCard({
 
     return (
         <div
-            draggable
+            // A recurring Task is a schedule: it moves on purpose from its menu, never by a drag.
+            draggable={!task.isRecurring}
             // Board dispatch (kanban M3) — the card is focusable so `r`
             // has something to act on. `tabIndex={0}` + a role keeps it
             // reachable by keyboard without turning the whole card into
@@ -289,7 +292,8 @@ function TaskKanbanCard({
             className={cn(
                 'group flex flex-col gap-2 p-3.5 rounded-lg border wrap-break-word',
                 'bg-card dark:bg-card-primary-dark/70',
-                'transition-all duration-150 cursor-grab active:cursor-grabbing',
+                'transition-all duration-150',
+                !task.isRecurring && 'cursor-grab active:cursor-grabbing',
                 'focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/50',
                 col.cardBorderClass,
                 dragging && 'opacity-50',
@@ -322,6 +326,14 @@ function TaskKanbanCard({
             >
                 {task.title}
             </Link>
+
+            {(task.parent || task.subtasks || task.isRecurring) && (
+                <div className="flex flex-wrap gap-1">
+                    <TaskParentChip task={task} />
+                    <TaskSubtasksChip task={task} />
+                    {task.isRecurring && <TaskRecurringChip />}
+                </div>
+            )}
 
             {/* Wave 2 M7 — isolated-branch chip · Wave 2 run cockpit — run
                 chip · Wave 3 M6 — gate chip when the latest run carries a
@@ -913,9 +925,7 @@ export function TasksKanbanView({
         // The move is a change: without its own stamp, an old Task dragged into In progress
         // would read "No movement for 5 days" until the server answers.
         const movedAt = new Date().toISOString();
-        setTasks((prev) =>
-            prev.map((t) => (t.id === taskId ? { ...t, status: to, updatedAt: movedAt } : t)),
-        );
+        setTasks((prev) => withMovedTask(prev, taskId, { status: to, updatedAt: movedAt }));
         shiftTotals(from, to);
         setErrors((e) => ({ ...e, [taskId]: null }));
         void (async () => {
@@ -944,9 +954,7 @@ export function TasksKanbanView({
             });
             if (!result || !result.ok) {
                 setTasks((prev) =>
-                    prev.map((t) =>
-                        t.id === taskId ? { ...t, status: from, updatedAt: before.updatedAt } : t,
-                    ),
+                    withMovedTask(prev, taskId, { status: from, updatedAt: before.updatedAt }),
                 );
                 shiftTotals(to, from);
                 setErrors((e) => ({
@@ -958,17 +966,12 @@ export function TasksKanbanView({
                 return;
             }
             setTasks((prev) =>
-                prev.map((t) =>
-                    t.id === taskId
-                        ? {
-                              ...t,
-                              status: result.task.status,
-                              // The server stamped the move; the card sits
-                              // where that stamp puts it, as a re-read would.
-                              updatedAt: result.task.updatedAt ?? before.updatedAt,
-                          }
-                        : t,
-                ),
+                withMovedTask(prev, taskId, {
+                    status: result.task.status,
+                    // The server stamped the move; the card sits
+                    // where that stamp puts it, as a re-read would.
+                    updatedAt: result.task.updatedAt ?? before.updatedAt,
+                }),
             );
             // Board dispatch (kanban M3) — a drag into In Progress
             // fans out to the Task's AGENT ASSIGNEES. With none, the

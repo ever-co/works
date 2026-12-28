@@ -3939,6 +3939,32 @@
                 "linkedPrNeedsAttention": "richiede attenzione",
                 "guardRefusalTitle": "La protezione delle modifiche di un App Work ha bloccato questo branch"
             },
+            "boardSubtasks": {
+                "show": "Mostra i sotto-task",
+                "showTitle": "Ogni sotto-task ha una scheda propria. Se è disattivato, li conta la scheda del task principale.",
+                "done": "{done} di {total} completati",
+                "doneTitle": "Apri i sotto-task di questo task",
+                "of": "Sotto-task di {parent}"
+            },
+            "recurringStrip": {
+                "title": "Task ricorrenti",
+                "count": "{count, plural, one {# task ricorrente} other {# task ricorrenti}}",
+                "failed": "Impossibile caricare i task ricorrenti.",
+                "next": "prossima esecuzione <when></when>",
+                "show": "Mostra",
+                "hide": "Nascondi",
+                "lead": "Ognuno crea un nuovo task al suo orario. Il nuovo task ha la sua scheda nelle colonne.",
+                "asCards": "Mostra come schede",
+                "asCardsOff": "Togli dalle colonne",
+                "schedules": "Apri Pianificazioni",
+                "more": "{count, plural, one {# altro è in Pianificazioni} other {# altri sono in Pianificazioni}}",
+                "nextAt": "Prossima: {date}",
+                "paused": "In pausa",
+                "ended": "Terminato",
+                "endedAt": "Terminato, ultima esecuzione {date}",
+                "chip": "Ricorrente",
+                "chipTitle": "Crea un nuovo task al suo orario. Questa scheda non si può trascinare."
+            },
             "gateChip": {
                 "green": "Gate superato",
                 "red": "Gate non superato",

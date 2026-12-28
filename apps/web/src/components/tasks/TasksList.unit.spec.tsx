@@ -385,6 +385,91 @@ describe('TasksList — what waits for the person looking at the board', () => {
     });
 });
 
+describe('TasksList — sub-tasks and recurring Tasks on the /tasks board', () => {
+    const subtasks = () => screen.getByTestId('task-board-subtasks');
+    const recurring = {
+        total: 1,
+        tasks: [
+            {
+                id: 'weekly',
+                slug: 'T-90',
+                title: 'Check the prices',
+                state: 'active' as const,
+                cadenceRaw: '0 9 * * 1',
+                cadenceHuman: 'Mondays at 09:00',
+                timezone: 'UTC',
+                nextOccurrenceAt: '2030-01-07T09:00:00.000Z',
+                lastOccurrenceAt: null,
+            },
+        ],
+    };
+
+    beforeEach(() => {
+        replace.mockReset();
+        search = 'view=board&label=pricing&recurring=1';
+    });
+
+    it('writes "Show sub-tasks" to the address and takes it off again', () => {
+        const query: TaskBoardQuery = { includeSubtasks: 'orphans' };
+        const { rerender } = render(
+            wrap(<TasksList tasks={[]} view="board" board={boardData(query)} />),
+        );
+        expect(subtasks()).toHaveTextContent('Show sub-tasks');
+        expect(subtasks()).toHaveAttribute('aria-pressed', 'false');
+
+        fireEvent.click(subtasks());
+
+        expect(subtasks()).toHaveAttribute('aria-pressed', 'true');
+        expect(lastReplaceUrl().search).toBe('?view=board&label=pricing&recurring=1&subtasks=1');
+
+        search = 'view=board&subtasks=1';
+        const shown = boardData({ includeSubtasks: true });
+        rerender(wrap(<TasksList tasks={[]} view="board" board={shown} />));
+        fireEvent.click(subtasks());
+        expect(lastReplaceUrl().searchParams.has('subtasks')).toBe(false);
+    });
+
+    it('keeps the strip while the recurring Tasks are read as cards', () => {
+        const data = boardData({}, [], { recurring });
+        render(wrap(<TasksList tasks={[]} view="board" board={data} />));
+
+        fireEvent.click(screen.getByRole('button', { name: 'Show as cards' }));
+
+        expect(lastReplaceUrl().searchParams.get('templates')).toBe('1');
+        expect(screen.getByRole('button', { name: 'Remove from the columns' })).toBeTruthy();
+        expect(screen.getByText('Check the prices')).toBeTruthy();
+    });
+
+    it('does not call the board empty when there are recurring Tasks, or nobody knows', () => {
+        const emptyBoard = (result: Partial<TaskBoardResult>) => ({
+            ...boardData({}, [], result),
+            filtersActive: false,
+        });
+        const show = (result: Partial<TaskBoardResult>) =>
+            wrap(<TasksList tasks={[]} view="board" board={emptyBoard(result)} />);
+
+        const { rerender } = render(show({ recurring }));
+        expect(screen.queryByTestId('task-board-empty')).toBeNull();
+
+        expect(screen.queryByTestId('task-recurring-strip-error')).toBeNull();
+
+        rerender(show({ recurring: null }));
+        expect(screen.queryByTestId('task-board-empty')).toBeNull();
+        expect(screen.queryByTestId('task-recurring-strip')).toBeNull();
+        const failure = screen.getByTestId('task-recurring-strip-error');
+        expect(failure).toHaveTextContent("Couldn't load the recurring Tasks.");
+        expect(within(failure).getByRole('link', { name: 'Open Schedules' })).toHaveAttribute(
+            'href',
+            '/activity?view=schedules&source=recurring_task',
+        );
+
+        rerender(show({ recurring: { total: 0, tasks: [] } }));
+        expect(screen.getByTestId('task-board-empty')).toBeTruthy();
+        expect(screen.queryByTestId('task-recurring-strip')).toBeNull();
+        expect(screen.queryByTestId('task-recurring-strip-error')).toBeNull();
+    });
+});
+
 describe('TasksList — board order on a scoped Mission / Work / Idea list', () => {
     beforeEach(() => {
         replace.mockReset();
@@ -422,6 +507,7 @@ describe('TasksList — board order on a scoped Mission / Work / Idea list', () 
     it('offers no completed-Task window, because a scoped list is not windowed', () => {
         openScopedBoard();
         expect(screen.queryByTestId('task-board-done-window')).toBeNull();
+        expect(screen.queryByTestId('task-board-subtasks')).toBeNull();
     });
 });
 

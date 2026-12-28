@@ -3939,6 +3939,32 @@
                 "linkedPrNeedsAttention": "vraagt aandacht",
                 "guardRefusalTitle": "De wijzigingsbewaking van een App Work heeft deze branch geblokkeerd"
             },
+            "boardSubtasks": {
+                "show": "Subtaken tonen",
+                "showTitle": "Elke subtaak krijgt een eigen kaart. Staat dit uit, dan telt de kaart van de hoofdtaak ze.",
+                "done": "{done} van {total} klaar",
+                "doneTitle": "Subtaken van deze taak openen",
+                "of": "Subtaak van {parent}"
+            },
+            "recurringStrip": {
+                "title": "Terugkerende taken",
+                "count": "{count, plural, one {# terugkerende taak} other {# terugkerende taken}}",
+                "failed": "Kon de terugkerende taken niet laden.",
+                "next": "volgende uitvoering <when></when>",
+                "show": "Tonen",
+                "hide": "Verbergen",
+                "lead": "Elk ervan maakt op zijn tijd een nieuwe taak. De nieuwe taak krijgt een kaart in de kolommen.",
+                "asCards": "Als kaarten tonen",
+                "asCardsOff": "Uit de kolommen halen",
+                "schedules": "Planningen openen",
+                "more": "{count, plural, one {Nog # staat in Planningen} other {Nog # staan in Planningen}}",
+                "nextAt": "Volgende: {date}",
+                "paused": "Gepauzeerd",
+                "ended": "Beëindigd",
+                "endedAt": "Beëindigd, laatste uitvoering {date}",
+                "chip": "Terugkerend",
+                "chipTitle": "Maakt op zijn tijd een nieuwe taak. Deze kaart kun je niet slepen."
+            },
             "gateChip": {
                 "green": "Poort geslaagd",
                 "red": "Poort mislukt",

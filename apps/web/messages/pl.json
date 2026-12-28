@@ -3939,6 +3939,32 @@
                 "linkedPrNeedsAttention": "wymaga uwagi",
                 "guardRefusalTitle": "Ochrona zmian w App Work zablokowała tę gałąź"
             },
+            "boardSubtasks": {
+                "show": "Pokaż podzadania",
+                "showTitle": "Każde podzadanie ma własną kartę. Gdy opcja jest wyłączona, liczy je karta zadania nadrzędnego.",
+                "done": "Ukończono {done} z {total}",
+                "doneTitle": "Otwórz podzadania tego zadania",
+                "of": "Podzadanie: {parent}"
+            },
+            "recurringStrip": {
+                "title": "Zadania cykliczne",
+                "count": "{count, plural, one {# zadanie cykliczne} few {# zadania cykliczne} many {# zadań cyklicznych} other {# zadania cyklicznego}}",
+                "failed": "Nie udało się wczytać zadań cyklicznych.",
+                "next": "następne uruchomienie <when></when>",
+                "show": "Pokaż",
+                "hide": "Ukryj",
+                "lead": "Każde z nich tworzy nowe zadanie w swoim czasie. Nowe zadanie dostaje kartę w kolumnach.",
+                "asCards": "Pokaż jako karty",
+                "asCardsOff": "Usuń z kolumn",
+                "schedules": "Otwórz Harmonogramy",
+                "more": "{count, plural, one {Jeszcze # jest w Harmonogramach} few {Jeszcze # są w Harmonogramach} many {Jeszcze # jest w Harmonogramach} other {Jeszcze # jest w Harmonogramach}}",
+                "nextAt": "Następne: {date}",
+                "paused": "Wstrzymane",
+                "ended": "Zakończone",
+                "endedAt": "Zakończone, ostatnie uruchomienie {date}",
+                "chip": "Cykliczne",
+                "chipTitle": "Tworzy nowe zadanie w swoim czasie. Tej karty nie można przeciągać."
+            },
             "gateChip": {
                 "green": "Bramka zaliczona",
                 "red": "Bramka niezaliczona",

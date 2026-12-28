@@ -3939,6 +3939,32 @@
                 "linkedPrNeedsAttention": "조치 필요",
                 "guardRefusalTitle": "App Work의 변경 가드가 이 브랜치를 차단했습니다"
             },
+            "boardSubtasks": {
+                "show": "하위 작업 표시",
+                "showTitle": "하위 작업마다 카드를 따로 표시합니다. 끄면 상위 작업 카드에 개수가 표시됩니다.",
+                "done": "{total}개 중 {done}개 완료",
+                "doneTitle": "이 작업의 하위 작업 열기",
+                "of": "{parent}의 하위 작업"
+            },
+            "recurringStrip": {
+                "title": "반복 작업",
+                "count": "{count, plural, other {반복 작업 #개}}",
+                "failed": "반복 작업을 불러오지 못했습니다.",
+                "next": "다음 실행 <when></when>",
+                "show": "표시",
+                "hide": "숨기기",
+                "lead": "각 반복 작업은 정해진 시간에 새 작업을 만듭니다. 새 작업의 카드는 열에 표시됩니다.",
+                "asCards": "카드로 표시",
+                "asCardsOff": "열에서 빼기",
+                "schedules": "일정 열기",
+                "more": "{count, plural, other {#개가 일정에 더 있습니다}}",
+                "nextAt": "다음: {date}",
+                "paused": "일시중지됨",
+                "ended": "종료됨",
+                "endedAt": "종료됨, 마지막 실행 {date}",
+                "chip": "반복",
+                "chipTitle": "정해진 시간에 새 작업을 만듭니다. 이 카드는 끌어 옮길 수 없습니다."
+            },
             "gateChip": {
                 "green": "게이트 통과",
                 "red": "게이트 실패",
