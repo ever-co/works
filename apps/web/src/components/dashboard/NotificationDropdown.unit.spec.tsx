@@ -35,6 +35,7 @@ vi.mock('@/app/actions/notifications', () => ({
     dismissNotification: (...args: any[]) => dismissNotification(...args),
 }));
 
+import { announceNotificationsChanged } from '@/components/notifications/notifications-changed';
 import { NotificationDropdown } from './NotificationDropdown';
 
 function makeNotif(overrides: Partial<any> = {}) {
@@ -240,6 +241,27 @@ describe('NotificationDropdown — EW-602 auto-toast', () => {
 
         const link = getByText('notifications.settingsLink');
         expect(link.closest('a')?.getAttribute('href')).toBe('/settings/notifications');
+        unmount();
+    });
+
+    it('links from the open bell to the page of all notifications', async () => {
+        getUnreadNotificationCount.mockResolvedValue({ success: true, count: 0 });
+        const { container, getByText, unmount } = render(<NotificationDropdown />);
+
+        fireEvent.click(container.querySelector('button') as HTMLButtonElement);
+
+        expect(getByText('openAll').closest('a')?.getAttribute('href')).toBe('/notifications');
+        unmount();
+    });
+
+    it('counts again when a notification was read on that page', async () => {
+        getUnreadNotificationCount.mockResolvedValue({ success: true, count: 2 });
+        const { unmount } = render(<NotificationDropdown />);
+        await waitFor(() => expect(getUnreadNotificationCount).toHaveBeenCalledTimes(1));
+
+        act(() => announceNotificationsChanged());
+
+        await waitFor(() => expect(getUnreadNotificationCount).toHaveBeenCalledTimes(2));
         unmount();
     });
 

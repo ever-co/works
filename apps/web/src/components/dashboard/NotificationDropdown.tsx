@@ -17,6 +17,7 @@ import { Bell } from 'lucide-react';
 import { Tooltip } from '@/components/ui/tooltip';
 import { NotificationItem } from '@/components/notifications/NotificationItem';
 import { isSafeNavTarget } from '@/components/notifications/safe-nav-target';
+import { onNotificationsChanged } from '@/components/notifications/notifications-changed';
 import { HeaderCountBadge } from './HeaderCountBadge';
 import { ROUTES } from '@/lib/constants';
 
@@ -28,6 +29,7 @@ const POLL_INTERVAL = 30000; // 30 seconds
 
 export function NotificationDropdown({ className }: NotificationDropdownProps) {
     const t = useTranslations('dashboard.header');
+    const tPage = useTranslations('dashboard.notificationsPage');
     const tCommon = useTranslations('common.ui');
     const router = useRouter();
     const [isOpen, setIsOpen] = useState(false);
@@ -125,6 +127,9 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
         }, POLL_INTERVAL);
         return () => clearInterval(interval);
     }, [fetchUnreadCount, surfaceNewAiCreditsToasts]);
+
+    // The page of all notifications reads and dismisses the same rows.
+    useEffect(() => onNotificationsChanged(() => void fetchUnreadCount()), [fetchUnreadCount]);
 
     // Fetch notifications when dropdown opens
     useEffect(() => {
@@ -279,7 +284,17 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
                     </div>
 
                     {/* AW-13 — the way from the bell to choosing what reaches you. */}
-                    <div className="border-t border-border p-2 text-end dark:border-border-dark">
+                    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-border p-2 dark:border-border-dark">
+                        <a
+                            href={ROUTES.DASHBOARD_NOTIFICATIONS}
+                            onClick={(e) => {
+                                e.preventDefault();
+                                handleNavigate(ROUTES.DASHBOARD_NOTIFICATIONS);
+                            }}
+                            className="text-xs text-primary dark:text-primary-dark hover:underline"
+                        >
+                            {tPage('openAll')}
+                        </a>
                         <a
                             href={ROUTES.DASHBOARD_SETTINGS_NOTIFICATIONS}
                             onClick={(e) => {
