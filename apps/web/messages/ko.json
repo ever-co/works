@@ -6118,7 +6118,9 @@
                 "clearFilters": "필터 지우기",
                 "agentLimit": "한 번에 최대 20개의 에이전트를 지켜볼 수 있습니다. 다른 에이전트를 추가하려면 하나를 선택 해제하세요.",
                 "agentsGroup": "에이전트별 필터",
-                "kindsGroup": "종류별 필터"
+                "kindsGroup": "종류별 필터",
+                "away": "자리를 비운 동안",
+                "clearAway": "“자리를 비운 동안” 필터 해제"
             },
             "agentPicker": {
                 "title": "에이전트 지켜보기",
@@ -6236,6 +6238,34 @@
                 "generationCompleted": "<b>{actor}</b> · {hasWork, select, yes {“{work}”} other {Work}} {status, select, pending {생성을 대기열에 추가함} in_progress {생성 시작함} failed {생성하지 못함} cancelled {생성 중지함} other {생성 완료함}}",
                 "memoryFolderSynced": "<b>{actor}</b> · {hasSubject, select, yes {Memory 폴더 “{subject}”} other {Memory 폴더}} 동기화함",
                 "appSpecNewerAccepted": "<b>{actor}</b> · {hasVersion, select, yes {버전 {version} 앱 스펙 파일} other {더 새로운 앱 스펙 파일}}을 읽힌 그대로 수락함{hasWork, select, yes { (“{work}”)} other {}}"
+            },
+            "seen": {
+                "new": "새 소식",
+                "newCount": "새 소식 · {count}",
+                "markAll": "모두 확인함으로 표시",
+                "markAllFailed": "피드를 확인함으로 표시하지 못했습니다. 다시 시도하세요.",
+                "stoppedHere": "지난번에 여기까지 봤습니다",
+                "tabLabel": "{view}, 새 소식 {count}건"
+            },
+            "away": {
+                "title": "자리를 비운 동안",
+                "close": "이 요약 닫기",
+                "failed": "자리를 비운 동안 일어난 일을 집계하지 못했습니다. 아래 피드에는 빠진 내용이 없습니다.",
+                "retry": "다시 시도",
+                "duration": "자리를 비운 시간: {duration}",
+                "countsGroup": "일어난 일 보기",
+                "agentsGroup": "에이전트별로 보기",
+                "total": "{count, plural, other {항목 #건}}",
+                "kinds": {
+                    "work": "{count, plural, other {업무 #건}}",
+                    "decision": "{count, plural, other {결정 #건}}",
+                    "delivery": "{count, plural, other {결과물 #건}}",
+                    "problem": "{count, plural, other {문제 #건}}",
+                    "system": "{count, plural, other {시스템 변경 #건}}"
+                },
+                "otherAgents": "{count, plural, other {외 에이전트 #개}}",
+                "onlyLastDays": "최근 {count, plural, other {#일}}만 집계합니다.",
+                "onlyNewest": "최신 항목 {count, plural, other {#건}}만 집계합니다."
             }
         },
         "works": {

@@ -6118,7 +6118,9 @@
                 "clearFilters": "Очистити фільтри",
                 "agentLimit": "Одночасно можна стежити щонайбільше за 20 агентами. Зніміть вибір з одного, щоб додати іншого.",
                 "agentsGroup": "Фільтр за агентом",
-                "kindsGroup": "Фільтр за типом"
+                "kindsGroup": "Фільтр за типом",
+                "away": "Поки вас не було",
+                "clearAway": "Прибрати фільтр «Поки вас не було»"
             },
             "agentPicker": {
                 "title": "Стежити за агентами",
@@ -6236,6 +6238,34 @@
                 "generationCompleted": "<b>{actor}</b>: {status, select, pending {поставлено в чергу генерацію} in_progress {розпочато генерацію} failed {не вдалася генерація} cancelled {зупинено генерацію} other {завершено генерацію}} {hasWork, select, yes {«{work}»} other {Work}}",
                 "memoryFolderSynced": "<b>{actor}</b>: синхронізовано {hasSubject, select, yes {папку Memory «{subject}»} other {папку Memory}}",
                 "appSpecNewerAccepted": "<b>{actor}</b>: прийнято {hasVersion, select, yes {файл App spec версії {version}} other {новіший файл App spec}} у тому вигляді, у якому він читається{hasWork, select, yes { для «{work}»} other {}}"
+            },
+            "seen": {
+                "new": "Нове",
+                "newCount": "Нове · {count}",
+                "markAll": "Позначити все переглянутим",
+                "markAllFailed": "Не вдалося позначити стрічку переглянутою. Спробуйте ще раз.",
+                "stoppedHere": "Ви зупинилися тут",
+                "tabLabel": "{view}, нових: {count}"
+            },
+            "away": {
+                "title": "Поки вас не було",
+                "close": "Закрити це зведення",
+                "failed": "Не вдалося підрахувати, що сталося, поки вас не було. Стрічка нижче показана повністю.",
+                "retry": "Спробувати ще раз",
+                "duration": "Вас не було {duration}.",
+                "countsGroup": "Показати, що сталося",
+                "agentsGroup": "Показати за агентами",
+                "total": "{count, plural, one {# запис} few {# записи} many {# записів} other {# запису}}",
+                "kinds": {
+                    "work": "{count, plural, one {# робоча подія} few {# робочі події} many {# робочих подій} other {# робочої події}}",
+                    "decision": "{count, plural, one {# рішення} few {# рішення} many {# рішень} other {# рішення}}",
+                    "delivery": "{count, plural, one {# доставка} few {# доставки} many {# доставок} other {# доставки}}",
+                    "problem": "{count, plural, one {# проблема} few {# проблеми} many {# проблем} other {# проблеми}}",
+                    "system": "{count, plural, one {# системна зміна} few {# системні зміни} many {# системних змін} other {# системної зміни}}"
+                },
+                "otherAgents": "{count, plural, one {і ще # агент} few {і ще # агенти} many {і ще # агентів} other {і ще # агента}}",
+                "onlyLastDays": "Враховано лише період за останні {count, plural, one {# день} few {# дні} many {# днів} other {# дня}}.",
+                "onlyNewest": "Враховано лише найновіші записи, не більше ніж {count, plural, one {#} few {#} many {#} other {#}}."
             }
         },
         "works": {

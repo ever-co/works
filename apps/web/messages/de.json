@@ -6501,7 +6501,9 @@
                 "clearFilters": "Filter zurücksetzen",
                 "agentLimit": "Sie können bis zu 20 Agenten gleichzeitig beobachten. Wählen Sie einen ab, um einen anderen hinzuzufügen.",
                 "agentsGroup": "Nach Agent filtern",
-                "kindsGroup": "Nach Art filtern"
+                "kindsGroup": "Nach Art filtern",
+                "away": "Während Ihrer Abwesenheit",
+                "clearAway": "Filter „Während Ihrer Abwesenheit“ entfernen"
             },
             "agentPicker": {
                 "title": "Agenten beobachten",
@@ -6619,6 +6621,34 @@
                 "generationCompleted": "<b>{actor}</b>: Generierung von {hasWork, select, yes {„{work}“} other {einem Work}} {status, select, pending {eingereiht} in_progress {gestartet} failed {fehlgeschlagen} cancelled {abgebrochen} other {abgeschlossen}}",
                 "memoryFolderSynced": "<b>{actor}</b>: {hasSubject, select, yes {Memory-Ordner „{subject}“} other {Memory-Ordner}} synchronisiert",
                 "appSpecNewerAccepted": "<b>{actor}</b>: {hasVersion, select, yes {App-Spec-Datei der Version {version}} other {neuere App-Spec-Datei}}{hasWork, select, yes { für „{work}“} other {}} so akzeptiert, wie sie gelesen wird"
+            },
+            "seen": {
+                "new": "Neu",
+                "newCount": "Neu · {count}",
+                "markAll": "Alles als gesehen markieren",
+                "markAllFailed": "Der Feed konnte nicht als gesehen markiert werden. Versuchen Sie es erneut.",
+                "stoppedHere": "Bis hierhin haben Sie gelesen",
+                "tabLabel": "{view}, {count} neu"
+            },
+            "away": {
+                "title": "Während Ihrer Abwesenheit",
+                "close": "Diese Übersicht schließen",
+                "failed": "Was während Ihrer Abwesenheit passiert ist, konnte nicht gezählt werden. Der Feed darunter ist vollständig.",
+                "retry": "Erneut versuchen",
+                "duration": "Sie waren {duration} abwesend.",
+                "countsGroup": "Zeigen, was passiert ist",
+                "agentsGroup": "Nach Agent zeigen",
+                "total": "{count, plural, one {# Eintrag} other {# Einträge}}",
+                "kinds": {
+                    "work": "{count, plural, one {# Arbeitsschritt} other {# Arbeitsschritte}}",
+                    "decision": "{count, plural, one {# Entscheidung} other {# Entscheidungen}}",
+                    "delivery": "{count, plural, one {# Auslieferung} other {# Auslieferungen}}",
+                    "problem": "{count, plural, one {# Problem} other {# Probleme}}",
+                    "system": "{count, plural, one {# Systemänderung} other {# Systemänderungen}}"
+                },
+                "otherAgents": "{count, plural, one {und # weiterer Agent} other {und # weitere Agenten}}",
+                "onlyLastDays": "Gezählt wird nur die Zeit der letzten {count, plural, one {# Tages} other {# Tage}}.",
+                "onlyNewest": "Gezählt werden nur die neuesten {count, plural, one {# Eintrag} other {# Einträge}}."
             }
         },
         "works": {

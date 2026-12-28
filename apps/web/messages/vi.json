@@ -6118,7 +6118,9 @@
                 "clearFilters": "Xóa bộ lọc",
                 "agentLimit": "Bạn có thể theo dõi tối đa 20 Agent cùng lúc. Bỏ chọn một Agent để thêm Agent khác.",
                 "agentsGroup": "Lọc theo Agent",
-                "kindsGroup": "Lọc theo loại"
+                "kindsGroup": "Lọc theo loại",
+                "away": "Trong lúc bạn vắng mặt",
+                "clearAway": "Bỏ bộ lọc “Trong lúc bạn vắng mặt”"
             },
             "agentPicker": {
                 "title": "Theo dõi Agent",
@@ -6236,6 +6238,34 @@
                 "generationCompleted": "<b>{actor}</b> {status, select, pending {đã xếp hàng đợi tạo} in_progress {đã bắt đầu tạo} failed {không thể tạo} cancelled {đã dừng tạo} other {đã tạo xong}} {hasWork, select, yes {“{work}”} other {một Work}}",
                 "memoryFolderSynced": "<b>{actor}</b> đã đồng bộ {hasSubject, select, yes {thư mục Memory “{subject}”} other {một thư mục Memory}}",
                 "appSpecNewerAccepted": "<b>{actor}</b> đã chấp nhận {hasVersion, select, yes {một tệp spec ứng dụng phiên bản {version}} other {một tệp spec ứng dụng mới hơn}} đúng như được đọc{hasWork, select, yes { cho “{work}”} other {}}"
+            },
+            "seen": {
+                "new": "Mới",
+                "newCount": "Mới · {count}",
+                "markAll": "Đánh dấu tất cả là đã xem",
+                "markAllFailed": "Không thể đánh dấu bảng tin là đã xem. Hãy thử lại.",
+                "stoppedHere": "Bạn đã dừng ở đây",
+                "tabLabel": "{view}, {count} mục mới"
+            },
+            "away": {
+                "title": "Trong lúc bạn vắng mặt",
+                "close": "Đóng phần tóm tắt này",
+                "failed": "Không thể đếm những gì đã xảy ra trong lúc bạn vắng mặt. Bảng tin bên dưới vẫn đầy đủ.",
+                "retry": "Thử lại",
+                "duration": "Bạn đã vắng mặt {duration}.",
+                "countsGroup": "Hiển thị những gì đã xảy ra",
+                "agentsGroup": "Hiển thị theo Agent",
+                "total": "{count, plural, other {# mục}}",
+                "kinds": {
+                    "work": "{count, plural, other {# cập nhật công việc}}",
+                    "decision": "{count, plural, other {# quyết định}}",
+                    "delivery": "{count, plural, other {# lần bàn giao}}",
+                    "problem": "{count, plural, other {# sự cố}}",
+                    "system": "{count, plural, other {# thay đổi hệ thống}}"
+                },
+                "otherAgents": "{count, plural, other {và # Agent khác}}",
+                "onlyLastDays": "Chỉ tính {count, plural, other {# ngày}} gần nhất.",
+                "onlyNewest": "Chỉ tính {count, plural, other {# mục}} mới nhất."
             }
         },
         "works": {

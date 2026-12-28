@@ -6904,7 +6904,9 @@
                 "clearFilters": "Clear filters",
                 "agentLimit": "You can watch up to 20 agents at once. Deselect one to add another.",
                 "agentsGroup": "Filter by agent",
-                "kindsGroup": "Filter by kind"
+                "kindsGroup": "Filter by kind",
+                "away": "While you were away",
+                "clearAway": "Remove the filter “While you were away”"
             },
             "agentPicker": {
                 "title": "Watch agents",
@@ -7022,6 +7024,34 @@
                 "generationCompleted": "<b>{actor}</b> {status, select, pending {queued generation for} in_progress {started generating} failed {could not generate} cancelled {stopped generating} other {finished generating}} {hasWork, select, yes {“{work}”} other {a Work}}",
                 "memoryFolderSynced": "<b>{actor}</b> synced {hasSubject, select, yes {the memory folder “{subject}”} other {a memory folder}}",
                 "appSpecNewerAccepted": "<b>{actor}</b> accepted {hasVersion, select, yes {a version {version} App spec file} other {a newer App spec file}} as it is read{hasWork, select, yes { for “{work}”} other {}}"
+            },
+            "seen": {
+                "new": "New",
+                "newCount": "New · {count}",
+                "markAll": "Mark all seen",
+                "markAllFailed": "Couldn't mark the feed as seen. Try again.",
+                "stoppedHere": "You stopped here",
+                "tabLabel": "{view}, {count} new"
+            },
+            "away": {
+                "title": "While you were away",
+                "close": "Close this summary",
+                "failed": "We couldn't count what happened while you were away. The feed below is complete.",
+                "retry": "Try again",
+                "duration": "You were away for {duration}.",
+                "countsGroup": "Show what happened",
+                "agentsGroup": "Show by agent",
+                "total": "{count, plural, one {# entry} other {# entries}}",
+                "kinds": {
+                    "work": "{count, plural, one {# work update} other {# work updates}}",
+                    "decision": "{count, plural, one {# decision} other {# decisions}}",
+                    "delivery": "{count, plural, one {# delivery} other {# deliveries}}",
+                    "problem": "{count, plural, one {# problem} other {# problems}}",
+                    "system": "{count, plural, one {# system change} other {# system changes}}"
+                },
+                "otherAgents": "{count, plural, one {and # more agent} other {and # more agents}}",
+                "onlyLastDays": "Only the last {count, plural, one {# day} other {# days}} are counted.",
+                "onlyNewest": "Only the newest {count, plural, one {# entry} other {# entries}} are counted."
             }
         },
         "works": {

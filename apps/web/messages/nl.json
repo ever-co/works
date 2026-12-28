@@ -6118,7 +6118,9 @@
                 "clearFilters": "Filters wissen",
                 "agentLimit": "Je kunt maximaal 20 agenten tegelijk volgen. Deselecteer er een om een andere toe te voegen.",
                 "agentsGroup": "Filteren op agent",
-                "kindsGroup": "Filteren op soort"
+                "kindsGroup": "Filteren op soort",
+                "away": "Terwijl je weg was",
+                "clearAway": "Filter ‘Terwijl je weg was’ verwijderen"
             },
             "agentPicker": {
                 "title": "Agenten volgen",
@@ -6236,6 +6238,34 @@
                 "generationCompleted": "<b>{actor}</b>: generatie van {hasWork, select, yes {“{work}”} other {een Work}} {status, select, pending {in de wachtrij gezet} in_progress {gestart} failed {mislukt} cancelled {gestopt} other {voltooid}}",
                 "memoryFolderSynced": "<b>{actor}</b>: {hasSubject, select, yes {Memory-map “{subject}”} other {Memory-map}} gesynchroniseerd",
                 "appSpecNewerAccepted": "<b>{actor}</b>: {hasVersion, select, yes {App-spec-bestand van versie {version}} other {nieuwer App-spec-bestand}}{hasWork, select, yes { voor “{work}”} other {}} geaccepteerd zoals het wordt gelezen"
+            },
+            "seen": {
+                "new": "Nieuw",
+                "newCount": "Nieuw · {count}",
+                "markAll": "Alles als gezien markeren",
+                "markAllFailed": "De feed kon niet als gezien worden gemarkeerd. Probeer het opnieuw.",
+                "stoppedHere": "Hier was je gebleven",
+                "tabLabel": "{view}, {count} nieuw"
+            },
+            "away": {
+                "title": "Terwijl je weg was",
+                "close": "Dit overzicht sluiten",
+                "failed": "Wat er gebeurde terwijl je weg was, kon niet worden geteld. De feed hieronder is volledig.",
+                "retry": "Opnieuw proberen",
+                "duration": "Je was {duration} weg.",
+                "countsGroup": "Tonen wat er is gebeurd",
+                "agentsGroup": "Tonen per agent",
+                "total": "{count, plural, one {# vermelding} other {# vermeldingen}}",
+                "kinds": {
+                    "work": "{count, plural, one {# werkupdate} other {# werkupdates}}",
+                    "decision": "{count, plural, one {# beslissing} other {# beslissingen}}",
+                    "delivery": "{count, plural, one {# oplevering} other {# opleveringen}}",
+                    "problem": "{count, plural, one {# probleem} other {# problemen}}",
+                    "system": "{count, plural, one {# systeemwijziging} other {# systeemwijzigingen}}"
+                },
+                "otherAgents": "{count, plural, one {en nog # agent} other {en nog # agenten}}",
+                "onlyLastDays": "Alleen de periode van de laatste {count, plural, one {# dag} other {# dagen}} telt mee.",
+                "onlyNewest": "Alleen de nieuwste {count, plural, one {# vermelding telt} other {# vermeldingen tellen}} mee."
             }
         },
         "works": {

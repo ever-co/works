@@ -6118,7 +6118,9 @@
                 "clearFilters": "Очистить фильтры",
                 "agentLimit": "Одновременно можно следить не более чем за 20 агентами. Снимите выбор с одного, чтобы добавить другого.",
                 "agentsGroup": "Фильтр по агенту",
-                "kindsGroup": "Фильтр по типу"
+                "kindsGroup": "Фильтр по типу",
+                "away": "Пока вас не было",
+                "clearAway": "Убрать фильтр «Пока вас не было»"
             },
             "agentPicker": {
                 "title": "Следить за агентами",
@@ -6236,6 +6238,34 @@
                 "generationCompleted": "<b>{actor}</b>: {status, select, pending {поставлена в очередь генерация} in_progress {начата генерация} failed {не удалась генерация} cancelled {остановлена генерация} other {завершена генерация}} {hasWork, select, yes {«{work}»} other {Work}}",
                 "memoryFolderSynced": "<b>{actor}</b>: синхронизирована {hasSubject, select, yes {папка Memory «{subject}»} other {папка Memory}}",
                 "appSpecNewerAccepted": "<b>{actor}</b>: принят {hasVersion, select, yes {файл App spec версии {version}} other {более новый файл App spec}} в том виде, в каком он читается{hasWork, select, yes { для «{work}»} other {}}"
+            },
+            "seen": {
+                "new": "Новое",
+                "newCount": "Новое · {count}",
+                "markAll": "Отметить всё просмотренным",
+                "markAllFailed": "Не удалось отметить ленту просмотренной. Повторите попытку.",
+                "stoppedHere": "Вы остановились здесь",
+                "tabLabel": "{view}, новых: {count}"
+            },
+            "away": {
+                "title": "Пока вас не было",
+                "close": "Закрыть эту сводку",
+                "failed": "Не удалось подсчитать, что произошло, пока вас не было. Лента ниже показана полностью.",
+                "retry": "Повторить",
+                "duration": "Вас не было {duration}.",
+                "countsGroup": "Показать, что произошло",
+                "agentsGroup": "Показать по агентам",
+                "total": "{count, plural, one {# запись} few {# записи} many {# записей} other {# записи}}",
+                "kinds": {
+                    "work": "{count, plural, one {# рабочее событие} few {# рабочих события} many {# рабочих событий} other {# рабочего события}}",
+                    "decision": "{count, plural, one {# решение} few {# решения} many {# решений} other {# решения}}",
+                    "delivery": "{count, plural, one {# доставка} few {# доставки} many {# доставок} other {# доставки}}",
+                    "problem": "{count, plural, one {# проблема} few {# проблемы} many {# проблем} other {# проблемы}}",
+                    "system": "{count, plural, one {# системное изменение} few {# системных изменения} many {# системных изменений} other {# системного изменения}}"
+                },
+                "otherAgents": "{count, plural, one {и ещё # агент} few {и ещё # агента} many {и ещё # агентов} other {и ещё # агента}}",
+                "onlyLastDays": "Учитывается только период за последние {count, plural, one {# день} few {# дня} many {# дней} other {# дня}}.",
+                "onlyNewest": "Учитываются только самые новые записи, не более {count, plural, one {#} few {#} many {#} other {#}}."
             }
         },
         "works": {

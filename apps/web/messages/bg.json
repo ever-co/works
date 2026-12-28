@@ -6501,7 +6501,9 @@
                 "clearFilters": "Изчисти филтрите",
                 "agentLimit": "Можете да следите до 20 агента едновременно. Премахнете отметката на един, за да добавите друг.",
                 "agentsGroup": "Филтриране по агент",
-                "kindsGroup": "Филтриране по тип"
+                "kindsGroup": "Филтриране по тип",
+                "away": "Докато ви нямаше",
+                "clearAway": "Премахване на филтъра „Докато ви нямаше“"
             },
             "agentPicker": {
                 "title": "Следене на агенти",
@@ -6619,6 +6621,34 @@
                 "generationCompleted": "<b>{actor}</b>: {status, select, pending {в опашката е добавено генерирането на} in_progress {започнато е генерирането на} failed {не успя генерирането на} cancelled {спряно е генерирането на} other {завършено е генерирането на}} {hasWork, select, yes {„{work}“} other {Work}}",
                 "memoryFolderSynced": "<b>{actor}</b>: синхронизирана е {hasSubject, select, yes {папката „{subject}“ в Memory} other {папка в Memory}}",
                 "appSpecNewerAccepted": "<b>{actor}</b>: приет е {hasVersion, select, yes {файл App spec версия {version}} other {по-нов файл App spec}} така, както се чете{hasWork, select, yes { за „{work}“} other {}}"
+            },
+            "seen": {
+                "new": "Ново",
+                "newCount": "Ново · {count}",
+                "markAll": "Отбелязване на всичко като видяно",
+                "markAllFailed": "Потокът не можа да бъде отбелязан като видян. Опитайте отново.",
+                "stoppedHere": "Стигнахте дотук",
+                "tabLabel": "{view}, нови: {count}"
+            },
+            "away": {
+                "title": "Докато ви нямаше",
+                "close": "Затваряне на това обобщение",
+                "failed": "Случилото се, докато ви нямаше, не можа да бъде преброено. Потокът по-долу е пълен.",
+                "retry": "Опитайте отново",
+                "duration": "Нямаше ви {duration}.",
+                "countsGroup": "Показване на случилото се",
+                "agentsGroup": "Показване по агент",
+                "total": "{count, plural, one {# запис} other {# записа}}",
+                "kinds": {
+                    "work": "{count, plural, one {# работно събитие} other {# работни събития}}",
+                    "decision": "{count, plural, one {# решение} other {# решения}}",
+                    "delivery": "{count, plural, one {# доставка} other {# доставки}}",
+                    "problem": "{count, plural, one {# проблем} other {# проблема}}",
+                    "system": "{count, plural, one {# системна промяна} other {# системни промени}}"
+                },
+                "otherAgents": "{count, plural, one {и още # агент} other {и още # агента}}",
+                "onlyLastDays": "Отчита се само периодът от последните {count, plural, one {# ден} other {# дни}}.",
+                "onlyNewest": "Отчитат се само най-новите {count, plural, one {# запис} other {# записа}}."
             }
         },
         "works": {

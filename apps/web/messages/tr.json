@@ -6118,7 +6118,9 @@
                 "clearFilters": "Filtreleri temizle",
                 "agentLimit": "Aynı anda en fazla 20 ajanı izleyebilirsiniz. Yenisini eklemek için birinin seçimini kaldırın.",
                 "agentsGroup": "Ajana göre filtrele",
-                "kindsGroup": "Türe göre filtrele"
+                "kindsGroup": "Türe göre filtrele",
+                "away": "Siz yokken",
+                "clearAway": "“Siz yokken” filtresini kaldır"
             },
             "agentPicker": {
                 "title": "Ajanları izle",
@@ -6236,6 +6238,34 @@
                 "generationCompleted": "<b>{actor}</b> · {hasWork, select, yes {“{work}”} other {bir Work}} {status, select, pending {için üretim sıraya alındı} in_progress {için üretim başladı} failed {için üretim yapılamadı} cancelled {için üretim durduruldu} other {için üretim tamamlandı}}",
                 "memoryFolderSynced": "<b>{actor}</b> · {hasSubject, select, yes {“{subject}” Memory klasörü} other {bir Memory klasörü}} senkronize edildi",
                 "appSpecNewerAccepted": "<b>{actor}</b> ·{hasWork, select, yes { “{work}” için} other {}} {hasVersion, select, yes {{version} sürümlü bir App spec dosyası} other {daha yeni bir App spec dosyası}} okunduğu hâliyle kabul edildi"
+            },
+            "seen": {
+                "new": "Yeni",
+                "newCount": "Yeni · {count}",
+                "markAll": "Tümünü görüldü olarak işaretle",
+                "markAllFailed": "Akış görüldü olarak işaretlenemedi. Tekrar deneyin.",
+                "stoppedHere": "Burada kalmıştınız",
+                "tabLabel": "{view}, {count} yeni"
+            },
+            "away": {
+                "title": "Siz yokken",
+                "close": "Bu özeti kapat",
+                "failed": "Siz yokken olanlar sayılamadı. Aşağıdaki akış eksiksizdir.",
+                "retry": "Tekrar dene",
+                "duration": "{duration} boyunca yoktunuz.",
+                "countsGroup": "Neler olduğunu göster",
+                "agentsGroup": "Ajana göre göster",
+                "total": "{count, plural, one {# kayıt} other {# kayıt}}",
+                "kinds": {
+                    "work": "{count, plural, one {# iş güncellemesi} other {# iş güncellemesi}}",
+                    "decision": "{count, plural, one {# karar} other {# karar}}",
+                    "delivery": "{count, plural, one {# teslim} other {# teslim}}",
+                    "problem": "{count, plural, one {# sorun} other {# sorun}}",
+                    "system": "{count, plural, one {# sistem değişikliği} other {# sistem değişikliği}}"
+                },
+                "otherAgents": "{count, plural, one {ve # ajan daha} other {ve # ajan daha}}",
+                "onlyLastDays": "Yalnızca son {count, plural, one {# gün} other {# gün}} sayılır.",
+                "onlyNewest": "Yalnızca en yeni {count, plural, one {# kayıt} other {# kayıt}} sayılır."
             }
         },
         "works": {

@@ -6118,7 +6118,9 @@
                 "clearFilters": "ล้างตัวกรอง",
                 "agentLimit": "ติดตามเอเจนต์พร้อมกันได้สูงสุด 20 ตัว ยกเลิกการเลือกหนึ่งตัวเพื่อเพิ่มตัวอื่น",
                 "agentsGroup": "กรองตามเอเจนต์",
-                "kindsGroup": "กรองตามประเภท"
+                "kindsGroup": "กรองตามประเภท",
+                "away": "ระหว่างที่คุณไม่อยู่",
+                "clearAway": "เอาตัวกรอง “ระหว่างที่คุณไม่อยู่” ออก"
             },
             "agentPicker": {
                 "title": "ติดตามเอเจนต์",
@@ -6236,6 +6238,34 @@
                 "generationCompleted": "<b>{actor}</b> {status, select, pending {เพิ่ม} in_progress {เริ่มสร้าง} failed {ไม่สามารถสร้าง} cancelled {หยุดสร้าง} other {สร้าง}} {hasWork, select, yes {“{work}”} other {Work}}{status, select, pending { เข้าคิวสร้างแล้ว} in_progress {} failed { ได้} cancelled {} other { เสร็จแล้ว}}",
                 "memoryFolderSynced": "<b>{actor}</b> ซิงค์{hasSubject, select, yes {โฟลเดอร์ Memory “{subject}”} other {โฟลเดอร์ Memory}}",
                 "appSpecNewerAccepted": "<b>{actor}</b> ยอมรับ{hasVersion, select, yes {ไฟล์สเปกแอปเวอร์ชัน {version}} other {ไฟล์สเปกแอปที่ใหม่กว่า}}ตามที่อ่านได้{hasWork, select, yes { สำหรับ “{work}”} other {}}"
+            },
+            "seen": {
+                "new": "ใหม่",
+                "newCount": "ใหม่ · {count}",
+                "markAll": "ทำเครื่องหมายว่าดูทั้งหมดแล้ว",
+                "markAllFailed": "ทำเครื่องหมายว่าดูฟีดแล้วไม่ได้ ลองอีกครั้ง",
+                "stoppedHere": "คุณหยุดไว้ตรงนี้",
+                "tabLabel": "{view} ใหม่ {count} รายการ"
+            },
+            "away": {
+                "title": "ระหว่างที่คุณไม่อยู่",
+                "close": "ปิดสรุปนี้",
+                "failed": "นับสิ่งที่เกิดขึ้นระหว่างที่คุณไม่อยู่ไม่ได้ ฟีดด้านล่างยังครบถ้วน",
+                "retry": "ลองอีกครั้ง",
+                "duration": "คุณไม่อยู่เป็นเวลา {duration}",
+                "countsGroup": "แสดงสิ่งที่เกิดขึ้น",
+                "agentsGroup": "แสดงตามเอเจนต์",
+                "total": "{count, plural, other {# รายการ}}",
+                "kinds": {
+                    "work": "{count, plural, other {ความคืบหน้างาน # รายการ}}",
+                    "decision": "{count, plural, other {การตัดสินใจ # รายการ}}",
+                    "delivery": "{count, plural, other {การส่งมอบ # รายการ}}",
+                    "problem": "{count, plural, other {ปัญหา # รายการ}}",
+                    "system": "{count, plural, other {การเปลี่ยนแปลงระบบ # รายการ}}"
+                },
+                "otherAgents": "{count, plural, other {และเอเจนต์อีก # ตัว}}",
+                "onlyLastDays": "นับเฉพาะ {count, plural, other {# วัน}}ล่าสุด",
+                "onlyNewest": "นับเฉพาะ {count, plural, other {# รายการ}}ล่าสุด"
             }
         },
         "works": {

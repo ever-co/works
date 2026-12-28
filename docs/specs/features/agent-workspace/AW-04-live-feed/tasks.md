@@ -316,6 +316,11 @@
 > row and 0 unseen entries. The absence is measured from the last visit (or the last closed summary), not from the
 > newest seen entry. The first page of `GET /api/feed` carries the mark and the count, `GET /api/feed/unseen`
 > answers them alone, and the summary's opaque `window` lists exactly the entries it counted.
+>
+> **As built (T35, T36).** The Live Feed is a view of the Activity page and the Inbox is the only side menu entry
+> with a badge, so the unseen count sits on the Live Feed tab of that page. The screen calls server actions, like the
+> rest of the feed, so there are no extra web routes. Two open tabs learn each other's count from the server within
+> 30 seconds; there is no channel between them.
 
 - [x] **T30 · P2.** `FeedReadState` entity.
     - Create `packages/agent/src/entities/feed-read-state.entity.ts` per
@@ -359,7 +364,7 @@
     - Extend `apps/api/src/activity-log/feed.controller.spec.ts` with the new cases, including that
       `POST /seen` is idempotent and monotonic.
 
-- [ ] **T35 · P2.** Web plumbing for seen and the summary.
+- [x] **T35 · P2.** Web plumbing for seen and the summary.
     - Extend `apps/web/src/lib/api/feed.ts` and `apps/web/src/app/actions/feed.ts`.
     - Create the client-callable BFF routes `apps/web/src/app/api/feed/seen/route.ts` and
       `apps/web/src/app/api/feed/away-summary/dismiss/route.ts` — thin cookie-forwarding proxies,
@@ -369,7 +374,7 @@
       2 s, plus `Mark all seen` and cross-tab sync over the same `BroadcastChannel`.
     - **Test**: `apps/web/src/lib/hooks/use-feed-seen.unit.spec.ts`.
 
-- [ ] **T36 · P2.** Divider, badge and away card.
+- [x] **T36 · P2.** Divider, badge and away card.
     - Create `apps/web/src/components/feed/FeedDivider.tsx` (sticky, `role="separator"`, anchored to
       the `lastSeenAt` captured at page load and **not** moved as the watermark advances),
       `apps/web/src/components/feed/AwaySummaryCard.tsx` (all four states: normal, truncated,

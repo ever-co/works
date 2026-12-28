@@ -6118,7 +6118,9 @@
                 "clearFilters": "फ़िल्टर साफ़ करें",
                 "agentLimit": "आप एक साथ अधिकतम 20 एजेंटों पर नज़र रख सकते हैं। दूसरा जोड़ने के लिए किसी एक का चयन हटाएँ।",
                 "agentsGroup": "एजेंट के अनुसार फ़िल्टर करें",
-                "kindsGroup": "प्रकार के अनुसार फ़िल्टर करें"
+                "kindsGroup": "प्रकार के अनुसार फ़िल्टर करें",
+                "away": "आपकी अनुपस्थिति में",
+                "clearAway": "“आपकी अनुपस्थिति में” फ़िल्टर हटाएँ"
             },
             "agentPicker": {
                 "title": "एजेंटों पर नज़र रखें",
@@ -6236,6 +6238,34 @@
                 "generationCompleted": "<b>{actor}</b> · {hasWork, select, yes {“{work}”} other {एक Work}} {status, select, pending {का जनरेशन कतार में डाला गया} in_progress {का जनरेशन शुरू हुआ} failed {का जनरेशन नहीं हो सका} cancelled {का जनरेशन रोक दिया गया} other {का जनरेशन पूरा हुआ}}",
                 "memoryFolderSynced": "<b>{actor}</b> · {hasSubject, select, yes {Memory फ़ोल्डर “{subject}”} other {एक Memory फ़ोल्डर}} सिंक किया गया",
                 "appSpecNewerAccepted": "<b>{actor}</b> ·{hasWork, select, yes { “{work}” के लिए} other {}} {hasVersion, select, yes {संस्करण {version} की App spec फ़ाइल} other {एक ज़्यादा नई App spec फ़ाइल}} जैसी पढ़ी जाती है वैसी ही स्वीकार की गई"
+            },
+            "seen": {
+                "new": "नया",
+                "newCount": "नया · {count}",
+                "markAll": "सभी को देखा हुआ चिह्नित करें",
+                "markAllFailed": "फ़ीड को देखा हुआ चिह्नित नहीं किया जा सका। पुनः प्रयास करें।",
+                "stoppedHere": "आप यहाँ तक देख चुके थे",
+                "tabLabel": "{view}, {count} नई प्रविष्टियाँ"
+            },
+            "away": {
+                "title": "आपकी अनुपस्थिति में",
+                "close": "यह सारांश बंद करें",
+                "failed": "आपकी अनुपस्थिति में जो हुआ, उसकी गिनती नहीं हो सकी। नीचे की फ़ीड पूरी है।",
+                "retry": "पुनः प्रयास करें",
+                "duration": "आप {duration} तक अनुपस्थित थे।",
+                "countsGroup": "जो हुआ वह दिखाएँ",
+                "agentsGroup": "एजेंट के अनुसार दिखाएँ",
+                "total": "{count, plural, one {# प्रविष्टि} other {# प्रविष्टियाँ}}",
+                "kinds": {
+                    "work": "{count, plural, one {# कार्य अपडेट} other {# कार्य अपडेट}}",
+                    "decision": "{count, plural, one {# निर्णय} other {# निर्णय}}",
+                    "delivery": "{count, plural, one {# डिलीवरी} other {# डिलीवरी}}",
+                    "problem": "{count, plural, one {# समस्या} other {# समस्याएँ}}",
+                    "system": "{count, plural, one {# सिस्टम परिवर्तन} other {# सिस्टम परिवर्तन}}"
+                },
+                "otherAgents": "{count, plural, one {और # अन्य एजेंट} other {और # अन्य एजेंट}}",
+                "onlyLastDays": "केवल पिछले {count, plural, one {# दिन} other {# दिनों}} की गिनती होती है।",
+                "onlyNewest": "केवल नवीनतम {count, plural, one {# प्रविष्टि} other {# प्रविष्टियों}} की गिनती होती है।"
             }
         },
         "works": {

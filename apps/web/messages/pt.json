@@ -6118,7 +6118,9 @@
                 "clearFilters": "Limpar filtros",
                 "agentLimit": "Você pode acompanhar até 20 agentes ao mesmo tempo. Desmarque um para adicionar outro.",
                 "agentsGroup": "Filtrar por agente",
-                "kindsGroup": "Filtrar por tipo"
+                "kindsGroup": "Filtrar por tipo",
+                "away": "Enquanto você esteve fora",
+                "clearAway": "Remover o filtro “Enquanto você esteve fora”"
             },
             "agentPicker": {
                 "title": "Acompanhar agentes",
@@ -6236,6 +6238,34 @@
                 "generationCompleted": "<b>{actor}</b>: {status, select, pending {na fila a geração de} in_progress {iniciada a geração de} failed {falhou a geração de} cancelled {interrompida a geração de} other {concluída a geração de}} {hasWork, select, yes {“{work}”} other {um Work}}",
                 "memoryFolderSynced": "<b>{actor}</b>: {hasSubject, select, yes {pasta de Memory “{subject}” sincronizada} other {pasta de Memory sincronizada}}",
                 "appSpecNewerAccepted": "<b>{actor}</b>: {hasVersion, select, yes {arquivo App spec da versão {version}} other {arquivo App spec mais recente}} aceito da forma como é lido{hasWork, select, yes { para “{work}”} other {}}"
+            },
+            "seen": {
+                "new": "Novo",
+                "newCount": "Novo · {count}",
+                "markAll": "Marcar tudo como visto",
+                "markAllFailed": "Não foi possível marcar o feed como visto. Tente novamente.",
+                "stoppedHere": "Você parou aqui",
+                "tabLabel": "{view}, {count} novidades"
+            },
+            "away": {
+                "title": "Enquanto você esteve fora",
+                "close": "Fechar este resumo",
+                "failed": "Não foi possível contar o que aconteceu enquanto você esteve fora. O feed abaixo está completo.",
+                "retry": "Tentar novamente",
+                "duration": "Você esteve fora por {duration}.",
+                "countsGroup": "Mostrar o que aconteceu",
+                "agentsGroup": "Mostrar por agente",
+                "total": "{count, plural, one {# entrada} other {# entradas}}",
+                "kinds": {
+                    "work": "{count, plural, one {# avanço de trabalho} other {# avanços de trabalho}}",
+                    "decision": "{count, plural, one {# decisão} other {# decisões}}",
+                    "delivery": "{count, plural, one {# entrega} other {# entregas}}",
+                    "problem": "{count, plural, one {# problema} other {# problemas}}",
+                    "system": "{count, plural, one {# alteração do sistema} other {# alterações do sistema}}"
+                },
+                "otherAgents": "{count, plural, one {e mais # agente} other {e mais # agentes}}",
+                "onlyLastDays": "Só conta o período dos últimos {count, plural, one {# dia} other {# dias}}.",
+                "onlyNewest": "Só contam as {count, plural, one {# entrada mais recente} other {# entradas mais recentes}}."
             }
         },
         "works": {
