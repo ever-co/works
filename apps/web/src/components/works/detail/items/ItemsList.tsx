@@ -294,7 +294,7 @@ function VirtualizedItemsList({
                         className={cn(
                             'absolute top-0 start-0 w-full',
                             viewMode === 'grid'
-                                ? 'grid @sm/main:grid-cols-2 @3xl/main:grid-cols-3 gap-4'
+                                ? 'grid grid-cols-1 @sm/main:grid-cols-2 @3xl/main:grid-cols-3 gap-4'
                                 : '',
                         )}
                         style={{
