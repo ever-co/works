@@ -85,6 +85,7 @@ describe('OnboardingFactsRepository', () => {
                 riskFlags: [],
                 status: 'pending',
                 createdAt: new Date('2026-09-14T06:00:00.000Z'),
+                updatedAt: new Date('2026-09-14T06:00:00.000Z'),
                 tenantId: TENANT,
                 organizationId: null,
                 ...over,
