@@ -48,8 +48,11 @@ const TYPE_BY_EVENT: Record<TaskNotificationEvent, NotificationType> = {
     task_run_no_agent: NotificationType.WARNING,
 };
 
-/** Notices that ask something of the people named, so the Task's watchers don't get them. */
-const PERSONAL_EVENTS: ReadonlySet<TaskNotificationEvent> = new Set(['task_approval_requested']);
+/** Notices written to the people named, so the Task's watchers don't get them. */
+const PERSONAL_EVENTS: ReadonlySet<TaskNotificationEvent> = new Set([
+    'task_approval_requested',
+    'task_mentioned',
+]);
 
 const UNKNOWN_ACTOR = 'Someone';
 
@@ -128,8 +131,13 @@ export class TaskNotificationService {
                     return context.blockerTaskId ?? context.toStatus ?? '';
                 case 'task_recurrence_fired':
                     return String(context.occurrenceCount ?? '');
-                case 'task_assigned':
                 case 'task_mentioned':
+                    // Once per person and message: the same author may mention them again.
+                    if (typeof context.extra?.messageId === 'string') {
+                        return `message:${context.extra.messageId}`;
+                    }
+                    return context.actorAgentSlug ?? context.actorUserId ?? '';
+                case 'task_assigned':
                     return context.actorAgentSlug ?? context.actorUserId ?? '';
                 case 'task_due_soon': {
                     // EW-P2-3 — one notice per DEADLINE: the same due date is
