@@ -389,9 +389,16 @@ export function InboxDecisionsClient({
             setArchivingId(row.id);
             nextActiveIdRef.current = neighbourId(rows, row.id);
             try {
-                await setInboxItemArchivedAction(row.id, archived);
+                const item = await setInboxItemArchivedAction(row.id, archived);
                 leaveList(row.id);
-                afterArchiving(archived ? t('archive.archived') : t('archive.restored'));
+                let sentence = t('archive.restored');
+                if (archived) {
+                    // Answered elsewhere since this list was read: it keeps that answer.
+                    sentence = item.answeredAt
+                        ? t('archive.allArchived', { count: 1 })
+                        : t('archive.archived');
+                }
+                afterArchiving(sentence);
             } catch {
                 toast.error(archived ? t('archive.archiveFailed') : t('archive.restoreFailed'));
             } finally {

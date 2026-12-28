@@ -91,6 +91,8 @@ export function InboxDecisionDetail({
     const context = decision.decision;
     const agentName = context.agentName;
     const confidence = decisionConfidencePercent(context.confidence);
+    // An answered decision can be archived afterwards: its answer stays on it.
+    const hasAnswer = decision.status === 'answered' || Boolean(decision.answeredAt);
 
     return (
         <div className="space-y-5" data-testid="decision-detail">
@@ -345,7 +347,7 @@ export function InboxDecisionDetail({
                 </>
             )}
 
-            {decision.status === 'answered' && <InboxAnswerSummary item={decision} />}
+            {hasAnswer && <InboxAnswerSummary item={decision} />}
 
             {decision.status === 'archived' && (
                 <div
@@ -357,7 +359,7 @@ export function InboxDecisionDetail({
                             {tDecisions('archive.sourceGone')}
                         </p>
                     )}
-                    <p>{tDecisions('detail.archivedNote')}</p>
+                    {!hasAnswer && <p>{tDecisions('detail.archivedNote')}</p>}
                     <Button
                         variant="secondary"
                         size="sm"

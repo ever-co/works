@@ -213,6 +213,30 @@ describe('InboxDecisionsClient — one decision', () => {
         expect(document.activeElement).toBe(answer);
         expect(answer.value).toBe('Keep both');
     });
+
+    it('does not call an answered decision unanswered', async () => {
+        const answeredAt = '2026-09-04T10:00:00.000Z';
+        actions.setArchived.mockResolvedValue({ status: 'archived', answeredAt });
+        renderQueue([decision('a')]);
+
+        await click(screen.getByTestId('decision-archive'));
+
+        expect(toasts.success).toHaveBeenCalledWith(`${T}.archive.allArchived {"count":1}`);
+    });
+
+    it('shows the answer of a decision that was archived after it was answered', () => {
+        const answered = decision('a', {
+            status: 'archived',
+            answeredAt: '2026-09-04T10:00:00.000Z',
+            answerText: 'Keep both',
+        });
+        renderQueue([answered], { tab: 'archived' });
+
+        expect(screen.getByTestId('inbox-answer').textContent).toContain('Keep both');
+        const note = screen.getByTestId('decision-archived-note');
+        expect(note.textContent).not.toContain('detail.archivedNote');
+        expect(screen.getByTestId('decision-restore')).toBeTruthy();
+    });
 });
 
 describe('InboxDecisionsClient — Archive all', () => {
