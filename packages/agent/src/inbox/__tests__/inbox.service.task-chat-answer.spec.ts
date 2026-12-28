@@ -165,6 +165,23 @@ describe('InboxService.answerParkedTaskQuestion', () => {
         expect(steering.resume).toHaveBeenCalledWith('run-1', 'u1', ANSWER);
     });
 
+    it('names the files sent with the answer to the run, and keeps them out of the stored answer', async () => {
+        const { service, store, steering } = build({ row: makeRow({ sourceType: 'agent-run' }) });
+
+        await service.answerParkedTaskQuestion({
+            taskId: 't1',
+            userId: 'u1',
+            text: ANSWER,
+            attachedFiles: [{ filename: 'prices.pdf', mimeType: 'application/pdf' }],
+        });
+
+        const [, , message] = (steering.resume as jest.Mock).mock.calls[0];
+        expect(message.startsWith(`${ANSWER}\n\n`)).toBe(true);
+        expect(message).toContain('- prices.pdf (application/pdf)');
+        expect(message).toContain('getAttachedFile');
+        expect(store.rows.get('i1')?.answerText).toBe(ANSWER);
+    });
+
     it('answers when the message mentions the agent that asked', async () => {
         const { service, steering } = build();
 
