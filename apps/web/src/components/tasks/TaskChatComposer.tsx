@@ -80,6 +80,24 @@ function useFilesOfWork(workId: string | null) {
     return attachments;
 }
 
+/** Why files were refused. The chip of a file has the reason only as a tooltip, which a phone never shows. */
+function RefusedFiles({ items }: { items: readonly ChatAttachment[] }) {
+    const refused = items.filter((item) => item.error);
+    if (refused.length === 0) return null;
+    return (
+        <div role="alert" data-testid="task-chat-refused-files" className="space-y-1">
+            {refused.map((item) => (
+                <p key={item.localId} className="text-xs text-danger break-words">
+                    <span dir="auto" className="font-medium">
+                        {item.displayName}
+                    </span>{' '}
+                    {item.error}
+                </p>
+            ))}
+        </div>
+    );
+}
+
 /** Writes a message into the chat of a Task. Its text and files stay until it is sent. */
 export function TaskChatComposer({
     taskId,
@@ -216,6 +234,7 @@ export function TaskChatComposer({
                 )}
             />
             <ChatAttachmentChips items={items} onRemove={remove} />
+            <RefusedFiles items={items} />
             {showsNeedsWork && (
                 <p className="text-xs text-text-muted" role="status">
                     {t('attachmentsWorkOnly')}

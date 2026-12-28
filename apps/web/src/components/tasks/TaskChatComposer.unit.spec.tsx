@@ -111,6 +111,7 @@ describe('TaskChatComposer', () => {
         fireEvent.drop(form, dropped(prices));
         const chip = await screen.findByTestId('chat-attachment-chip');
         await waitFor(() => expect(chip.title).toBe(refusal));
+        expect(screen.getByRole('alert').textContent).toBe(`prices.pdf ${refusal}`);
         expect(send.disabled).toBe(true);
 
         fireEvent.change(field, { target: { value: 'The file did not go through' } });
