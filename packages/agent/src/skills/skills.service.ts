@@ -381,12 +381,14 @@ export class SkillsService {
         const empty = await this.skills.findByIdAndUser(id, userId);
         if (!empty) return null;
         const slug = await this.writtenDraftSlug(empty, draft.title);
+        const typedDescription = empty.description;
+        const description = typedDescription || draft.description;
         const written = await this.skills.updateUnwrittenDraft(id, userId, mark, {
             slug,
             title: draft.title,
-            description: draft.description,
+            description,
             instructionsMd: draft.body,
-            frontmatter: { name: slug, description: draft.description, tags: draft.tags },
+            frontmatter: { name: slug, description, tags: draft.tags },
             contentHash: hashBody(draft.body),
         });
         if (!written) return null;

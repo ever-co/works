@@ -262,6 +262,20 @@ describe('SkillCaptureService', () => {
         expect(bindings).toEqual([expect.objectContaining(workspace)]);
     });
 
+    it('keeps the title and the description a person gave the draft on its way', async () => {
+        const { capture, draft, rows, service, ai } = setUp();
+        const { skillId } = await capture.start(OMAR, { runId: RUN });
+        const typed = { title: 'Our refund rules', description: 'For double charges only.' };
+        ai.askJson.mockImplementation(async () => {
+            await service.update(OMAR, skillId!, typed);
+            return { result: WRITTEN };
+        });
+
+        await expect(draft(skillId!)).resolves.toEqual({ status: 'drafted' });
+        expect(rows.get(skillId!)).toMatchObject(typed);
+        expect(rows.get(skillId!)!.instructionsMd).toContain('## Steps');
+    });
+
     it('starts a stranded draft again under the title and the owner asked for now', async () => {
         const { capture, dispatch, rows, bindings } = setUp();
         const { skillId } = await capture.start(OMAR, { runId: RUN });
