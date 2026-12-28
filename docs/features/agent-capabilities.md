@@ -101,7 +101,7 @@ To keep a tool away from every Agent at once, open the **Tool access** card one 
 
 Switch the tool off there. It is blocked for each of your Agents below that level, including the ones you add later, and their Capabilities tab shows the tool as **Denied by** the level that decided. The card counts the blocked tools, can show them alone, and names the level above when a switch is locked because the workspace or the Organization already blocks the tool.
 
-**Rules by name** covers what the list cannot show: the tools of a connected MCP server (`mcp__<server>__<tool>`), or a whole family such as `mcp__crm__*`. Providers that offer **Access levels** (**Read only** / **Read and write**) have their picker on the card too. **Remove all rules set here** deletes the row of that level, after a question.
+**Rules by name** covers what the list cannot show: the tools of a connected MCP server (`mcp__<server>__<tool>`), or a whole family such as `mcp__crm__*`. The card of a Work also lists the rules by name of the levels above it, with the level that has to remove them. Providers that offer **Access levels** (**Read only** / **Read and write**) have their picker on the card too. **Remove all rules set here** deletes the row of that level, after a question.
 
 A rule belongs to the person who sets it and covers the Agents that person owns. Agents of other members keep their own rules. A change counts from the next run of each Agent.
 
