@@ -10667,7 +10667,7 @@
                 },
                 "upload": {
                     "title": "In die Wissensdatenbank hochladen",
-                    "hint": "Ziehen Sie Dateien hierher oder klicken Sie auf Durchsuchen. Markdown, HTML, PDF, DOCX, XLSX, CSV/TSV und PPTX werden automatisch extrahiert.",
+                    "hint": "Ziehen Sie Dateien hierher oder klicken Sie auf Durchsuchen. Markdown, HTML, PDF, DOCX, XLSX, ODT, ODS, ODP, EPUB, RTF, CSV/TSV und PPTX werden automatisch extrahiert.",
                     "browse": "Dateien durchsuchen",
                     "dismiss": "Ausblenden",
                     "status": {

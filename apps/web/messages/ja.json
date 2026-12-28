@@ -10426,7 +10426,7 @@
                 },
                 "upload": {
                     "title": "ナレッジベースにアップロード",
-                    "hint": "ここにファイルをドラッグ＆ドロップするか、「ファイルを参照」をクリックしてください。Markdown、HTML、PDF、DOCX、XLSX、CSV/TSV、PPTX は自動的に抽出されます。",
+                    "hint": "ここにファイルをドラッグ＆ドロップするか、「ファイルを参照」をクリックしてください。Markdown、HTML、PDF、DOCX、XLSX、ODT、ODS、ODP、EPUB、RTF、CSV/TSV、PPTX は自動的に抽出されます。",
                     "browse": "ファイルを参照",
                     "dismiss": "閉じる",
                     "status": {

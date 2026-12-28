@@ -10667,7 +10667,7 @@
                 },
                 "upload": {
                     "title": "Subir a la base de conocimiento",
-                    "hint": "Arrastra y suelta archivos aquí o haz clic en Examinar. Los archivos Markdown, HTML, PDF, DOCX, XLSX, CSV/TSV y PPTX se extraen automáticamente.",
+                    "hint": "Arrastra y suelta archivos aquí o haz clic en Examinar. Los archivos Markdown, HTML, PDF, DOCX, XLSX, ODT, ODS, ODP, EPUB, RTF, CSV/TSV y PPTX se extraen automáticamente.",
                     "browse": "Examinar archivos",
                     "dismiss": "Descartar",
                     "status": {

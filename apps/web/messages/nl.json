@@ -10426,7 +10426,7 @@
                 },
                 "upload": {
                     "title": "Uploaden naar kennisbank",
-                    "hint": "Sleep bestanden hierheen of klik op Bestanden kiezen. Markdown, HTML, PDF, DOCX, XLSX, CSV/TSV en PPTX worden automatisch geëxtraheerd.",
+                    "hint": "Sleep bestanden hierheen of klik op Bestanden kiezen. Markdown, HTML, PDF, DOCX, XLSX, ODT, ODS, ODP, EPUB, RTF, CSV/TSV en PPTX worden automatisch geëxtraheerd.",
                     "browse": "Bestanden kiezen",
                     "dismiss": "Sluiten",
                     "status": {

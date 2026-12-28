@@ -10426,7 +10426,7 @@
                 },
                 "upload": {
                     "title": "Carica nella base di conoscenza",
-                    "hint": "Trascina e rilascia i file qui oppure fai clic su Sfoglia. I file Markdown, HTML, PDF, DOCX, XLSX, CSV/TSV e PPTX vengono estratti automaticamente.",
+                    "hint": "Trascina e rilascia i file qui oppure fai clic su Sfoglia. I file Markdown, HTML, PDF, DOCX, XLSX, ODT, ODS, ODP, EPUB, RTF, CSV/TSV e PPTX vengono estratti automaticamente.",
                     "browse": "Sfoglia file",
                     "dismiss": "Ignora",
                     "status": {

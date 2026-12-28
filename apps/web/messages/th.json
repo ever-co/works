@@ -10426,7 +10426,7 @@
                 },
                 "upload": {
                     "title": "อัปโหลดไปยังฐานความรู้",
-                    "hint": "ลากและวางไฟล์ที่นี่ หรือคลิกเรียกดูไฟล์ ระบบจะดึงข้อความจากไฟล์ Markdown, HTML, PDF, DOCX, XLSX, CSV/TSV และ PPTX โดยอัตโนมัติ",
+                    "hint": "ลากและวางไฟล์ที่นี่ หรือคลิกเรียกดูไฟล์ ระบบจะดึงข้อความจากไฟล์ Markdown, HTML, PDF, DOCX, XLSX, ODT, ODS, ODP, EPUB, RTF, CSV/TSV และ PPTX โดยอัตโนมัติ",
                     "browse": "เรียกดูไฟล์",
                     "dismiss": "ปิด",
                     "status": {

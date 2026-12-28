@@ -10426,7 +10426,7 @@
                 },
                 "upload": {
                     "title": "Unggah ke Basis Pengetahuan",
-                    "hint": "Seret dan lepas berkas di sini, atau klik Pilih berkas. Isi berkas Markdown, HTML, PDF, DOCX, XLSX, CSV/TSV, dan PPTX diekstrak otomatis.",
+                    "hint": "Seret dan lepas berkas di sini, atau klik Pilih berkas. Isi berkas Markdown, HTML, PDF, DOCX, XLSX, ODT, ODS, ODP, EPUB, RTF, CSV/TSV, dan PPTX diekstrak otomatis.",
                     "browse": "Pilih berkas",
                     "dismiss": "Tutup",
                     "status": {

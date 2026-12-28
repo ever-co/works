@@ -10667,7 +10667,7 @@
                 },
                 "upload": {
                     "title": "الرفع إلى قاعدة المعرفة",
-                    "hint": "اسحب الملفات وأفلتها هنا، أو انقر على تصفح الملفات. تُستخرج ملفات Markdown وHTML وPDF وDOCX وXLSX وCSV/TSV وPPTX تلقائيًا.",
+                    "hint": "اسحب الملفات وأفلتها هنا، أو انقر على تصفح الملفات. تُستخرج ملفات Markdown وHTML وPDF وDOCX وXLSX وODT وODS وODP وEPUB وRTF وCSV/TSV وPPTX تلقائيًا.",
                     "browse": "تصفح الملفات",
                     "dismiss": "تجاهل",
                     "status": {
