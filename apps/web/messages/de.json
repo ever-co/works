@@ -2725,7 +2725,7 @@
                 "explainer": "Wenn Sie fortsetzen, starten diese in dieser Reihenfolge. Nichts geht verloren.",
                 "limit": "Ein Fortsetzen startet die {count} ältesten. Der Rest wartet auf das nächste.",
                 "leftTitle": "Wartet noch seit dem letzten Fortsetzen",
-                "leftExplainer": "Ein Fortsetzen startet nur so viele, wie gleichzeitig laufen dürfen. Pausieren Sie {name} und setzen Sie ihn fort, um die nächsten zu starten.",
+                "leftExplainer": "Ein Fortsetzen startet nur so viele, wie gleichzeitig laufen dürfen. Die übrigen starten innerhalb weniger Stunden von selbst. Um sie jetzt zu starten, pausieren Sie {name} und setzen Sie ihn fort.",
                 "kindTask": "Aufgabe",
                 "kindChat": "Chat-Antwort",
                 "kindEmail": "E-Mail",

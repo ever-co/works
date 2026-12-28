@@ -2694,7 +2694,7 @@
                 "explainer": "Quando você retomar, estes começam nesta ordem. Nada se perde.",
                 "limit": "Uma retomada inicia os {count} mais antigos. O restante espera a próxima.",
                 "leftTitle": "Ainda em espera após a última retomada",
-                "leftExplainer": "Uma retomada inicia apenas o que pode ser executado ao mesmo tempo. Pause {name} e retome-o para iniciar os próximos.",
+                "leftExplainer": "Uma retomada inicia apenas o que pode ser executado ao mesmo tempo. Os demais começam sozinhos em algumas horas. Para iniciá-los agora, pause {name} e retome-o.",
                 "kindTask": "Tarefa",
                 "kindChat": "Resposta de chat",
                 "kindEmail": "E-mail",

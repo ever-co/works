@@ -2694,7 +2694,7 @@
                 "explainer": "Po wznowieniu ruszą w tej kolejności. Nic nie przepada.",
                 "limit": "Jedno wznowienie rozpoczyna {count} najstarszych. Reszta czeka na następne.",
                 "leftTitle": "Nadal czeka po ostatnim wznowieniu",
-                "leftExplainer": "Wznowienie rozpoczyna tylko tyle, ile może działać jednocześnie. Wstrzymaj agenta {name} i wznów go, aby rozpocząć następne.",
+                "leftExplainer": "Wznowienie rozpoczyna tylko tyle, ile może działać jednocześnie. Pozostałe rozpoczną się same w ciągu kilku godzin. Aby rozpocząć je teraz, wstrzymaj agenta {name} i wznów go.",
                 "kindTask": "Zadanie",
                 "kindChat": "Odpowiedź na czacie",
                 "kindEmail": "E-mail",

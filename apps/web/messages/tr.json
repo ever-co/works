@@ -2694,7 +2694,7 @@
                 "explainer": "Devam ettirdiğinizde bu sırayla başlarlar. Hiçbir şey kaybolmaz.",
                 "limit": "Bir devam ettirme en eski {count} tanesini başlatır. Kalanlar bir sonrakini bekler.",
                 "leftTitle": "Son sürdürmeden sonra hâlâ bekleyenler",
-                "leftExplainer": "Sürdürme, yalnızca aynı anda çalışabilecek kadarını başlatır. Sonrakileri başlatmak için {name} ajanını duraklatıp sürdürün.",
+                "leftExplainer": "Sürdürme, yalnızca aynı anda çalışabilecek kadarını başlatır. Diğerleri birkaç saat içinde kendiliğinden başlar. Şimdi başlatmak için {name} ajanını duraklatıp sürdürün.",
                 "kindTask": "Görev",
                 "kindChat": "Sohbet yanıtı",
                 "kindEmail": "E-posta",

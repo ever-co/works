@@ -2694,7 +2694,7 @@
                 "explainer": "Quando lo riprendi, partono in quest'ordine. Nulla va perso.",
                 "limit": "Una ripresa avvia i {count} più vecchi. Gli altri aspettano la successiva.",
                 "leftTitle": "Ancora in attesa dopo l'ultima ripresa",
-                "leftExplainer": "Una ripresa avvia solo quanti possono essere eseguiti insieme. Metti in pausa {name} e riprendilo per avviare i successivi.",
+                "leftExplainer": "Una ripresa avvia solo quanti possono essere eseguiti insieme. Gli altri partono da soli entro poche ore. Per avviarli ora, metti in pausa {name} e riprendilo.",
                 "kindTask": "Attività",
                 "kindChat": "Risposta in chat",
                 "kindEmail": "Email",
