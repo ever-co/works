@@ -9555,6 +9555,34 @@
                         "title": "Tambah Artikel Baru",
                         "submit": "Tambah Artikel",
                         "titlePlaceholder": "Masukkan judul artikel"
+                    },
+                    "products": {
+                        "title": "Tambah Produk Baru",
+                        "submit": "Tambah Produk",
+                        "titlePlaceholder": "Masukkan nama produk"
+                    }
+                },
+                "byKind": {
+                    "subtitle": "Tambah, ubah, dan atur apa yang ditampilkan Work ini di situsnya.",
+                    "showing": "Menampilkan {current} dari {total}",
+                    "noMatch": "Tidak ada yang cocok dengan pencarian Anda.",
+                    "emptyDescription": "Work ini belum memiliki konten. Tulis sendiri atau biarkan dibuat otomatis.",
+                    "generate": "Buat konten",
+                    "posts": {
+                        "search": "Cari postingan...",
+                        "emptyTitle": "Belum ada postingan"
+                    },
+                    "pages": {
+                        "search": "Cari halaman...",
+                        "emptyTitle": "Belum ada halaman"
+                    },
+                    "articles": {
+                        "search": "Cari artikel...",
+                        "emptyTitle": "Belum ada artikel"
+                    },
+                    "products": {
+                        "search": "Cari produk...",
+                        "emptyTitle": "Belum ada produk"
                     }
                 },
                 "price": {

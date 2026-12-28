@@ -9555,6 +9555,34 @@
                         "title": "새 문서 추가",
                         "submit": "문서 추가",
                         "titlePlaceholder": "문서 제목을 입력하세요"
+                    },
+                    "products": {
+                        "title": "새 상품 추가",
+                        "submit": "상품 추가",
+                        "titlePlaceholder": "상품 이름을 입력하세요"
+                    }
+                },
+                "byKind": {
+                    "subtitle": "이 Work가 사이트에 보여 주는 내용을 추가하고 편집하고 정리하세요.",
+                    "showing": "{total}개 중 {current}개 표시",
+                    "noMatch": "검색과 일치하는 내용이 없습니다.",
+                    "emptyDescription": "이 Work에는 아직 콘텐츠가 없습니다. 직접 작성하거나 생성하세요.",
+                    "generate": "콘텐츠 생성",
+                    "posts": {
+                        "search": "게시물 검색...",
+                        "emptyTitle": "아직 게시물이 없습니다"
+                    },
+                    "pages": {
+                        "search": "페이지 검색...",
+                        "emptyTitle": "아직 페이지가 없습니다"
+                    },
+                    "articles": {
+                        "search": "문서 검색...",
+                        "emptyTitle": "아직 문서가 없습니다"
+                    },
+                    "products": {
+                        "search": "상품 검색...",
+                        "emptyTitle": "아직 상품이 없습니다"
                     }
                 },
                 "price": {

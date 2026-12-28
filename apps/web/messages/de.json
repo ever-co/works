@@ -9822,6 +9822,34 @@
                         "title": "Neuen Artikel hinzufügen",
                         "submit": "Artikel hinzufügen",
                         "titlePlaceholder": "Titel des Artikels eingeben"
+                    },
+                    "products": {
+                        "title": "Neues Produkt hinzufügen",
+                        "submit": "Produkt hinzufügen",
+                        "titlePlaceholder": "Name des Produkts eingeben"
+                    }
+                },
+                "byKind": {
+                    "subtitle": "Hinzufügen, bearbeiten und ordnen, was dieses Work auf seiner Website zeigt.",
+                    "showing": "{current} von {total} angezeigt",
+                    "noMatch": "Nichts entspricht Ihrer Suche.",
+                    "emptyDescription": "Dieses Work hat noch keine Inhalte. Schreiben Sie sie selbst oder lassen Sie sie erstellen.",
+                    "generate": "Inhalte generieren",
+                    "posts": {
+                        "search": "Beiträge suchen…",
+                        "emptyTitle": "Noch keine Beiträge"
+                    },
+                    "pages": {
+                        "search": "Seiten suchen…",
+                        "emptyTitle": "Noch keine Seiten"
+                    },
+                    "articles": {
+                        "search": "Artikel suchen…",
+                        "emptyTitle": "Noch keine Artikel"
+                    },
+                    "products": {
+                        "search": "Produkte suchen…",
+                        "emptyTitle": "Noch keine Produkte"
                     }
                 },
                 "price": {

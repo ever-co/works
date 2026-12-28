@@ -9555,6 +9555,34 @@
                         "title": "Thêm bài viết mới",
                         "submit": "Thêm bài viết",
                         "titlePlaceholder": "Nhập tiêu đề bài viết"
+                    },
+                    "products": {
+                        "title": "Thêm sản phẩm mới",
+                        "submit": "Thêm sản phẩm",
+                        "titlePlaceholder": "Nhập tên sản phẩm"
+                    }
+                },
+                "byKind": {
+                    "subtitle": "Thêm, sửa và sắp xếp những gì Work này hiển thị trên trang web của nó.",
+                    "showing": "Hiển thị {current} trên {total}",
+                    "noMatch": "Không có gì khớp với tìm kiếm của bạn.",
+                    "emptyDescription": "Work này chưa có nội dung. Hãy tự viết hoặc để hệ thống tạo.",
+                    "generate": "Tạo nội dung",
+                    "posts": {
+                        "search": "Tìm bài viết...",
+                        "emptyTitle": "Chưa có bài viết nào"
+                    },
+                    "pages": {
+                        "search": "Tìm trang...",
+                        "emptyTitle": "Chưa có trang nào"
+                    },
+                    "articles": {
+                        "search": "Tìm bài viết...",
+                        "emptyTitle": "Chưa có bài viết nào"
+                    },
+                    "products": {
+                        "search": "Tìm sản phẩm...",
+                        "emptyTitle": "Chưa có sản phẩm nào"
                     }
                 },
                 "price": {

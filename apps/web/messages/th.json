@@ -9555,6 +9555,34 @@
                         "title": "เพิ่มบทความใหม่",
                         "submit": "เพิ่มบทความ",
                         "titlePlaceholder": "ป้อนชื่อเรื่องของบทความ"
+                    },
+                    "products": {
+                        "title": "เพิ่มสินค้าใหม่",
+                        "submit": "เพิ่มสินค้า",
+                        "titlePlaceholder": "ป้อนชื่อสินค้า"
+                    }
+                },
+                "byKind": {
+                    "subtitle": "เพิ่ม แก้ไข และจัดเรียงสิ่งที่ Work นี้แสดงบนเว็บไซต์",
+                    "showing": "แสดง {current} จาก {total}",
+                    "noMatch": "ไม่พบสิ่งที่ตรงกับการค้นหา",
+                    "emptyDescription": "Work นี้ยังไม่มีเนื้อหา เขียนเองหรือให้ระบบสร้างก็ได้",
+                    "generate": "สร้างเนื้อหา",
+                    "posts": {
+                        "search": "ค้นหาโพสต์...",
+                        "emptyTitle": "ยังไม่มีโพสต์"
+                    },
+                    "pages": {
+                        "search": "ค้นหาหน้า...",
+                        "emptyTitle": "ยังไม่มีหน้า"
+                    },
+                    "articles": {
+                        "search": "ค้นหาบทความ...",
+                        "emptyTitle": "ยังไม่มีบทความ"
+                    },
+                    "products": {
+                        "search": "ค้นหาสินค้า...",
+                        "emptyTitle": "ยังไม่มีสินค้า"
                     }
                 },
                 "price": {
