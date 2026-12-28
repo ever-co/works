@@ -118,7 +118,9 @@ export function OrgInviteForm({ token, organizationName, invitedEmailMasked }: O
                 >
                     {t('form.signIn')}
                 </button>
-                <span className="text-text-secondary">{t('form.or')}</span>
+                <span className="text-text-secondary dark:text-text-secondary-dark">
+                    {t('form.or')}
+                </span>
                 <button
                     type="button"
                     onClick={() => goToAuth('register')}

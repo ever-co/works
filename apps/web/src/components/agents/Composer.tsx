@@ -8,6 +8,7 @@ import {
     type ComposeActionResult,
 } from '@/app/[locale]/(dashboard)/agents/[id]/inbox/compose/actions';
 import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { useMessageInView } from '@/lib/hooks/use-message-in-view';
 import { isLostAnswer } from '@/lib/lost-answer';
 import { TextArrow } from '@/components/ui/text-arrow';
 
@@ -28,6 +29,7 @@ export function Composer({ agentId }: Props) {
     const [subject, setSubject] = useState('');
     const [bodyText, setBodyText] = useState('');
     const [result, setResult] = useState<ComposeActionResult | null>(null);
+    const resultRef = useMessageInView<HTMLDivElement>(result);
     const answerOf = useAnswerOf();
     const [isPending, startTransition] = useTransition();
 
@@ -61,12 +63,18 @@ export function Composer({ agentId }: Props) {
             </header>
 
             {result?.ok ? (
-                <div className="rounded-md border border-green-300 bg-green-50 p-3 text-sm text-green-800">
+                <div
+                    ref={resultRef}
+                    className="scroll-mt-20 rounded-md border border-green-300 bg-green-50 p-3 text-sm text-green-800"
+                >
                     {tInbox('sent', { id: result.providerMessageId ?? '—' })}
                 </div>
             ) : null}
             {result && !result.ok ? (
-                <div className="rounded-md border border-red-300 bg-red-50 p-3 text-sm text-red-800">
+                <div
+                    ref={resultRef}
+                    className="scroll-mt-20 rounded-md border border-red-300 bg-red-50 p-3 text-sm text-red-800"
+                >
                     {result.error}
                     {/* AW-05 — say which send limit refused the message and when it frees up. */}
                     {result.refusal?.kind === 'sendLimit' ? (
