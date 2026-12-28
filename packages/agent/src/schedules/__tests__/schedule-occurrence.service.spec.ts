@@ -329,7 +329,7 @@ describe('ScheduleOccurrenceService', () => {
             summary: 'ticked',
             details: { missionId: mission.id },
             createdAt: new Date('2026-09-15T06:00:30.000Z'),
-        } as ActivityLog);
+        });
         const { calendar, outcomes } = await read();
         expect(outcomes.slice(0, 4)).toEqual([
             '09-14T06:00 unknown',
