@@ -14949,6 +14949,14 @@
             "olderChats": {
                 "show": "Pokaż starsze rozmowy",
                 "failed": "Nie udało się wczytać starszych rozmów."
+            },
+            "workBudget": {
+                "stopped": "Work „{work}” osiągnął swój limit {cap} na ten miesiąc, więc wywołania AI w nim są wstrzymane.",
+                "stoppedPlugin": "Work „{work}” osiągnął w tym miesiącu swój limit {cap} dla {plugin}, więc te wywołania są wstrzymane.",
+                "general": "Osiągnięto limit wydatków, więc wywołania AI są wstrzymane.",
+                "resets": "Ruszą ponownie {date}.",
+                "raise": "Podnieś limit",
+                "noReply": "{agent} nie odpowiedział: jego Work osiągnął miesięczny limit wydatków. Limit można podnieść w ustawieniach Work, w sekcji „{page}”."
             }
         },
         "plugins": {

@@ -14949,6 +14949,14 @@
             "olderChats": {
                 "show": "Daha eski sohbetleri göster",
                 "failed": "Daha eski sohbetler yüklenemedi."
+            },
+            "workBudget": {
+                "stopped": "“{work}” adlı Work bu ay için {cap} tutarındaki limitine ulaştı, bu nedenle içindeki AI çağrıları durduruldu.",
+                "stoppedPlugin": "“{work}” adlı Work bu ay {plugin} için {cap} tutarındaki limitine ulaştı, bu nedenle bu çağrılar durduruldu.",
+                "general": "Bir harcama limitine ulaşıldı, bu nedenle AI çağrıları durduruldu.",
+                "resets": "{date} tarihinde yeniden başlar.",
+                "raise": "Limiti yükselt",
+                "noReply": "{agent} yanıt vermedi: bağlı olduğu Work aylık harcama limitine ulaştı. Limit, Work ayarlarında “{page}” altında yükseltilebilir."
             }
         },
         "plugins": {

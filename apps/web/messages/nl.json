@@ -14949,6 +14949,14 @@
             "olderChats": {
                 "show": "Oudere gesprekken tonen",
                 "failed": "Oudere gesprekken konden niet worden geladen."
+            },
+            "workBudget": {
+                "stopped": "Het Work “{work}” heeft zijn limiet van {cap} voor deze maand bereikt, dus AI-aanroepen erin staan stil.",
+                "stoppedPlugin": "Het Work “{work}” heeft zijn limiet van {cap} voor {plugin} deze maand bereikt, dus die aanroepen staan stil.",
+                "general": "Er is een uitgavenlimiet bereikt, dus AI-aanroepen staan stil.",
+                "resets": "Vanaf {date} gaan ze weer door.",
+                "raise": "Limiet verhogen",
+                "noReply": "{agent} heeft niet geantwoord: het bijbehorende Work heeft de maandelijkse uitgavenlimiet bereikt. De limiet verhoog je in de instellingen van het Work, onder “{page}”."
             }
         },
         "plugins": {

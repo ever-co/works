@@ -15216,6 +15216,14 @@
             "olderChats": {
                 "show": "Ältere Unterhaltungen anzeigen",
                 "failed": "Ältere Unterhaltungen konnten nicht geladen werden."
+            },
+            "workBudget": {
+                "stopped": "Das Work „{work}“ hat seine Obergrenze von {cap} für diesen Monat erreicht, daher sind KI-Aufrufe darin gestoppt.",
+                "stoppedPlugin": "Das Work „{work}“ hat seine Obergrenze von {cap} für {plugin} in diesem Monat erreicht, daher sind Aufrufe dorthin gestoppt.",
+                "general": "Eine Ausgabenobergrenze wurde erreicht, daher sind KI-Aufrufe gestoppt.",
+                "resets": "Am {date} geht es weiter.",
+                "raise": "Obergrenze erhöhen",
+                "noReply": "{agent} hat nicht geantwortet: Das zugehörige Work hat die monatliche Ausgabenobergrenze erreicht. Sie lässt sich in den Einstellungen des Work unter „{page}“ erhöhen."
             }
         },
         "plugins": {
