@@ -12,6 +12,7 @@ export * from './roster-blueprints';
 export * from './roster-skill-binder.port';
 export * from './roster-provisioning.service';
 export * from './agent-file.service';
+export * from './context-file-history.service';
 export * from './agent-schedule-dispatcher.service';
 export * from './agent-export.service';
 export * from './prompt-assembler.service';

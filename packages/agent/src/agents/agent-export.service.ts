@@ -34,6 +34,7 @@ import {
 } from '../database/ownership-scope';
 import { AgentBudgetRepository } from '../database/repositories/agent-budget.repository';
 import { AgentMembershipRepository } from '../database/repositories/agent-membership.repository';
+import { ContextFileHistoryService } from './context-file-history.service';
 import { ActivityLogService } from '../activity-log/activity-log.service';
 import { ActivityActionType, ActivityStatus } from '../entities/activity-log.types';
 import { createHash } from 'crypto';
@@ -291,6 +292,12 @@ export interface AgentImportResult {
     warnings: string[];
 }
 
+/** The five instruction files as an envelope carries them. */
+type ImportedAgentFiles = Record<
+    'soulMd' | 'agentsMd' | 'heartbeatMd' | 'toolsMd' | 'agentYml',
+    string | null
+>;
+
 /**
  * Lives next to AgentsService — orchestrates per-Agent export +
  * import. Bulk account-transfer (ADR-008) is unrelated and ships in
@@ -319,6 +326,8 @@ export class AgentExportService {
         @Optional()
         @InjectRepository(Agent)
         private readonly agentEntityRepo?: Repository<Agent>,
+        // Optional like the two above. AgentsModule provides it.
+        @Optional() private readonly history?: ContextFileHistoryService,
     ) {}
 
     async exportOne(
@@ -906,6 +915,39 @@ export class AgentExportService {
             }
         }
         await this.agents.updateById(target.id, patch);
+        await this.keepReplacedFiles(target, files);
+    }
+
+    /** An import that overwrites an Agent replaces its files: the texts it had stay as versions. */
+    private async keepReplacedFiles(target: Agent, files: ImportedAgentFiles): Promise<void> {
+        const saves = [
+            { fileKey: 'SOUL.md', before: target.soulMd, after: files.soulMd },
+            { fileKey: 'AGENTS.md', before: target.agentsMd, after: files.agentsMd },
+            { fileKey: 'HEARTBEAT.md', before: target.heartbeatMd, after: files.heartbeatMd },
+            { fileKey: 'TOOLS.md', before: target.toolsMd, after: files.toolsMd },
+            { fileKey: 'agent.yml', before: target.agentYml, after: files.agentYml },
+        ];
+        const owner = {
+            userId: target.userId,
+            tenantId: target.tenantId,
+            organizationId: target.organizationId,
+            agentId: target.id,
+        };
+        try {
+            for (const { fileKey, before, after } of saves) {
+                await this.history?.recordSave({
+                    target: { targetType: 'agent', targetId: target.id, fileKey },
+                    owner,
+                    author: { kind: 'user', userId: target.userId },
+                    previousBody: before ?? '',
+                    previousSavedAt: target.updatedAt ?? null,
+                    body: after ?? '',
+                    ownVersion: true,
+                });
+            }
+        } catch (err) {
+            this.logger.warn(`Could not keep the replaced files of agent=${target.id}: ${err}`);
+        }
     }
 
     /**

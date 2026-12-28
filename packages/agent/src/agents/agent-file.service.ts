@@ -5,9 +5,12 @@ import {
     Logger,
     NotFoundException,
     Optional,
+    ServiceUnavailableException,
 } from '@nestjs/common';
 import { Agent, AgentScope } from '../entities/agent.entity';
 import { AgentRepository } from '../database/repositories/agent.repository';
+import type { ContextFileTarget } from '../database/repositories/context-file-revision.repository';
+import type { ContextFileAuthorKind } from '../entities/context-file-revision.entity';
 import { ActivityLogService } from '../activity-log/activity-log.service';
 import { isUuid } from '../activity-log/feed-actor';
 import {
@@ -17,6 +20,11 @@ import {
 } from '../entities/activity-log.types';
 import { assertNoSecrets } from '../utils/secret-scan';
 import { readAgentFleetBlock } from '../fleet/session-git/agent-fleet-block';
+import {
+    ContextFileHistoryService,
+    type ContextFileAuthor,
+    type ContextFileOwner,
+} from './context-file-history.service';
 
 /**
  * The five canonical Agent files (architecture/agent-yml-manifest-schema.md
@@ -34,6 +42,28 @@ export const AGENT_FILE_NAMES: ReadonlyArray<AgentFileName> = [
 ];
 
 const MAX_FILE_BYTES = 64 * 1024; // 64 KB per file (spec §5.10a / §5.6.6).
+
+const VERSIONS_PAGE_DEFAULT = 20;
+const VERSIONS_PAGE_MAX = 50;
+
+/** One earlier (or the current) text of an Agent file, as the list shows it. */
+export interface AgentFileVersion {
+    id: string;
+    /** ISO 8601. The last save that went into this version. */
+    savedAt: string;
+    /** `system`: the text was there before versions were kept, or it came with an import. */
+    authorKind: ContextFileAuthorKind;
+    /** The person who asks wrote it. */
+    byYou: boolean;
+    characters: number;
+    /** The text the file has now. */
+    current: boolean;
+}
+
+export interface AgentFileVersionPage {
+    data: AgentFileVersion[];
+    meta: { total: number; limit: number; offset: number };
+}
 
 /**
  * AgentFileService — read/write the five canonical Agent files.
@@ -75,6 +105,8 @@ export class AgentFileService {
         // without the entire activity-log module DI graph. In production
         // the ActivityLogModule provides it.
         @Optional() private readonly activityLog?: ActivityLogService,
+        // Optional for the same reason. AgentsModule provides it.
+        @Optional() private readonly history?: ContextFileHistoryService,
     ) {}
 
     async read(
@@ -119,6 +151,8 @@ export class AgentFileService {
          * `details.runId` when it is a uuid, so the record opens that run.
          */
         runId?: string;
+        /** The earlier version whose text this is. Set by {@link restoreVersion}. */
+        restoredVersionId?: string;
     }): Promise<{ newHash: string }> {
         const { userId, agentId, name, body, expectedHash } = args;
         this.assertValidName(name);
@@ -187,6 +221,8 @@ export class AgentFileService {
             await this.agents.updateById(agent.id, { ...updates, contentHash: newHash });
         }
 
+        await this.recordVersion(agent, args);
+
         // Activity row — captured before throwing if logger unavailable, so we
         // don't fail the write if telemetry is wedged.
         try {
@@ -203,6 +239,7 @@ export class AgentFileService {
                     prevHash,
                     newHash,
                     diff: this.makeDiffSummary(this.readInline(agent, name) ?? '', body),
+                    ...this.restoredDetails(args.restoredVersionId),
                     ...actor.details,
                 },
             });
@@ -268,6 +305,155 @@ export class AgentFileService {
             removedChars: diff.removedChars,
             changed: current !== body,
         };
+    }
+
+    // ── earlier versions (AW-07, FR-38 and FR-39) ─────────────────
+
+    async listVersions(
+        userId: string,
+        agentId: string,
+        name: AgentFileName,
+        page: { limit?: number; offset?: number } = {},
+    ): Promise<AgentFileVersionPage> {
+        this.assertValidName(name);
+        const agent = await this.requireOwned(userId, agentId);
+        const limit = clamp(page.limit ?? VERSIONS_PAGE_DEFAULT, 1, VERSIONS_PAGE_MAX);
+        const offset = Math.max(0, page.offset ?? 0);
+        const currentBody = this.readInline(agent, name) ?? '';
+        const target = this.versionTarget(agent, name);
+        const listed = await this.history?.list(target, currentBody, { limit, offset });
+        const versions = listed?.versions ?? [];
+        const data = versions.map((version) => ({
+            id: version.id,
+            savedAt: version.savedAt.toISOString(),
+            authorKind: version.authorKind,
+            byYou: version.authorKind === 'user' && version.authorUserId === userId,
+            characters: version.characters,
+            current: version.current,
+        }));
+        return { data, meta: { total: listed?.total ?? 0, limit, offset } };
+    }
+
+    async readVersion(
+        userId: string,
+        agentId: string,
+        name: AgentFileName,
+        versionId: string,
+    ): Promise<{ id: string; savedAt: string; body: string }> {
+        this.assertValidName(name);
+        const agent = await this.requireOwned(userId, agentId);
+        const version = await this.history?.get(this.versionTarget(agent, name), versionId);
+        if (!version) {
+            throw new NotFoundException(`This version of ${name} is not kept any more.`);
+        }
+        return { id: version.id, savedAt: version.savedAt.toISOString(), body: version.body };
+    }
+
+    /**
+     * Make an earlier text the text of the file again. It is saved like any other text, so it
+     * becomes the newest version and the text it replaces stays among the versions.
+     */
+    async restoreVersion(args: {
+        userId: string;
+        agentId: string;
+        name: AgentFileName;
+        versionId: string;
+    }): Promise<{ newHash: string; body: string }> {
+        const { userId, agentId, name, versionId } = args;
+        const { hash } = await this.read(userId, agentId, name);
+        const { body } = await this.readVersion(userId, agentId, name, versionId);
+        const { newHash } = await this.write({
+            userId,
+            agentId,
+            name,
+            body,
+            expectedHash: hash,
+            restoredVersionId: versionId,
+        });
+        return { newHash, body };
+    }
+
+    /**
+     * Keep a text among the versions without making it the text of the file: what a person had
+     * written when they take the other version of a file that changed meanwhile.
+     */
+    async keepVersionAside(args: {
+        userId: string;
+        agentId: string;
+        name: AgentFileName;
+        body: string;
+    }): Promise<{ kept: true }> {
+        const { userId, agentId, name, body } = args;
+        this.assertValidName(name);
+        this.assertSize(body);
+        assertNoSecrets(body, `Agent file ${name}`);
+        const agent = await this.requireOwned(userId, agentId);
+        if (!this.history) {
+            throw new ServiceUnavailableException('Earlier versions are not available right now.');
+        }
+        const file = {
+            target: this.versionTarget(agent, name),
+            owner: this.versionOwner(agent),
+            author: this.versionAuthor(agent, userId, 'user'),
+        };
+        await this.history.keepAside(file, body);
+        return { kept: true };
+    }
+
+    /** The save itself is done here: a version that could not be written is logged, not thrown. */
+    private async recordVersion(
+        agent: Agent,
+        save: {
+            userId: string;
+            name: AgentFileName;
+            body: string;
+            actor?: 'user' | 'agent';
+            restoredVersionId?: string;
+        },
+    ): Promise<void> {
+        try {
+            await this.history?.recordSave({
+                target: this.versionTarget(agent, save.name),
+                owner: this.versionOwner(agent),
+                author: this.versionAuthor(agent, save.userId, save.actor),
+                previousBody: this.readInline(agent, save.name) ?? '',
+                previousSavedAt: agent.updatedAt ?? null,
+                body: save.body,
+                ownVersion: save.restoredVersionId !== undefined,
+            });
+        } catch (err) {
+            const reason = err instanceof Error ? err.message : String(err);
+            this.logger.warn(
+                `Failed to keep a version of ${save.name} for agent=${agent.id}: ${reason}`,
+            );
+        }
+    }
+
+    private versionTarget(agent: Agent, name: AgentFileName): ContextFileTarget {
+        return { targetType: 'agent', targetId: agent.id, fileKey: name };
+    }
+
+    private versionOwner(agent: Agent): ContextFileOwner {
+        return {
+            userId: agent.userId,
+            tenantId: agent.tenantId,
+            organizationId: agent.organizationId,
+            agentId: agent.id,
+        };
+    }
+
+    private versionAuthor(
+        agent: Agent,
+        userId: string,
+        actor: 'user' | 'agent' | undefined,
+    ): ContextFileAuthor {
+        if (actor === 'agent') return { kind: 'agent', agentId: agent.id };
+        return { kind: 'user', userId };
+    }
+
+    private restoredDetails(versionId: string | undefined): { restoredVersionId?: string } {
+        if (versionId === undefined) return {};
+        return { restoredVersionId: versionId };
     }
 
     // ── helpers ───────────────────────────────────────────────────
@@ -423,4 +609,8 @@ export class AgentFileService {
             sample,
         };
     }
+}
+
+function clamp(value: number, min: number, max: number): number {
+    return Math.min(max, Math.max(min, value));
 }

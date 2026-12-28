@@ -16,6 +16,7 @@ import { AgentRunLog } from '../entities/agent-run-log.entity';
 import { AgentBudget } from '../entities/agent-budget.entity';
 import { AgentMembership } from '../entities/agent-membership.entity';
 import { AgentCollaborator } from '../entities/agent-collaborator.entity';
+import { ContextFileRevision } from '../entities/context-file-revision.entity';
 import { AgentEscalation } from '../entities/agent-escalation.entity';
 import { TaskReviewRejection } from '../entities/task-review-rejection.entity';
 import { OnboardingChecklist } from '../entities/onboarding-checklist.entity';
@@ -25,6 +26,7 @@ import { AgentRunLogRepository } from '../database/repositories/agent-run-log.re
 import { AgentBudgetRepository } from '../database/repositories/agent-budget.repository';
 import { AgentMembershipRepository } from '../database/repositories/agent-membership.repository';
 import { AgentCollaboratorRepository } from '../database/repositories/agent-collaborator.repository';
+import { ContextFileRevisionRepository } from '../database/repositories/context-file-revision.repository';
 import { AgentAttachmentRepository } from '../database/repositories/attachment.repositories';
 import { AgentEscalationRepository } from '../database/repositories/agent-escalation.repository';
 import { TaskReviewRejectionRepository } from '../database/repositories/task-review-rejection.repository';
@@ -39,6 +41,7 @@ import { AgentTemplatesService } from './agent-templates.service';
 import { OnboardingRoleSeedingService } from './role-seeding.service';
 import { RosterProvisioningService } from './roster-provisioning.service';
 import { AgentFileService } from './agent-file.service';
+import { ContextFileHistoryService } from './context-file-history.service';
 import { AgentScheduleDispatcherService } from './agent-schedule-dispatcher.service';
 import { AgentRunSweeperService } from './agent-run-sweeper.service';
 import { AgentExportService } from './agent-export.service';
@@ -94,6 +97,8 @@ import {
             AgentMembership,
             // Agent Collaborators — per-agent sub-agent delegation allow-list.
             AgentCollaborator,
+            // AW-07 — earlier versions of the instruction files.
+            ContextFileRevision,
             // Judgment layer G3 - structured escalation records.
             AgentEscalation,
             // Orchestration M9 - durable reviewer rejections replayed by
@@ -160,6 +165,7 @@ import {
         AgentBudgetRepository,
         AgentMembershipRepository,
         AgentCollaboratorRepository,
+        ContextFileRevisionRepository,
         AgentAttachmentRepository,
         AgentEscalationRepository,
         TaskReviewRejectionRepository,
@@ -189,6 +195,7 @@ import {
         // lane-owning specialists) for the onboarding step. Lives with the
         // templates it activates, exactly as the role-seeding service does.
         RosterProvisioningService,
+        ContextFileHistoryService,
         AgentFileService,
         AgentScheduleDispatcherService,
         AgentRunSweeperService,
