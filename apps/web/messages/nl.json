@@ -5123,6 +5123,20 @@
                     "ended": "Deze run was al afgelopen, dus er viel niets te stoppen.",
                     "gone": "Deze run bestaat niet meer. Laad de pagina opnieuw om de huidige runs te zien.",
                     "failed": "De run kon niet worden gestopt. Probeer het zo meteen opnieuw. Reden: {reason}"
+                },
+                "stepAgents": {
+                    "title": "Agents van de stappen",
+                    "hint": "Elk van deze stappen wordt gedaan door de agent die je hier kiest, met wat die agent mag.",
+                    "choose": "Kies een agent",
+                    "save": "Opslaan",
+                    "saving": "Opslaan…",
+                    "saved": "Opgeslagen. De volgende run werkt met deze agents.",
+                    "saveFailed": "Opslaan mislukt: {reason}",
+                    "notChosen": "Stap “{step}” geeft werk aan een agent. Kies welke.",
+                    "notFound": "De agent van stap “{step}” bestaat niet meer.",
+                    "paused": "De agent van stap “{step}” is gepauzeerd. Laat hem weer werken en voer daarna de workflow uit.",
+                    "archived": "De agent van stap “{step}” is gearchiveerd. Kies een andere.",
+                    "otherWork": "De agent van stap “{step}” hoort bij een andere Work. Kies een andere."
                 }
             }
         },

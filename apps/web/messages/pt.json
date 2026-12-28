@@ -5123,6 +5123,20 @@
                     "ended": "Esta execução já tinha terminado, então não havia nada para parar.",
                     "gone": "Esta execução não existe mais. Recarregue a página para ver as execuções atuais.",
                     "failed": "Não foi possível parar a execução. Tente novamente em instantes. Motivo: {reason}"
+                },
+                "stepAgents": {
+                    "title": "Agentes das etapas",
+                    "hint": "Cada uma destas etapas é feita pelo agente que você escolher aqui, com o que ele tem permissão para fazer.",
+                    "choose": "Escolha um agente",
+                    "save": "Salvar",
+                    "saving": "Salvando…",
+                    "saved": "Salvo. A próxima execução trabalha com estes agentes.",
+                    "saveFailed": "Não foi possível salvar: {reason}",
+                    "notChosen": "A etapa “{step}” dá trabalho a um agente. Escolha qual.",
+                    "notFound": "O agente da etapa “{step}” não existe mais.",
+                    "paused": "O agente da etapa “{step}” está pausado. Deixe-o trabalhar de novo e depois execute o fluxo de trabalho.",
+                    "archived": "O agente da etapa “{step}” está arquivado. Escolha outro.",
+                    "otherWork": "O agente da etapa “{step}” pertence a outro Work. Escolha outro."
                 }
             }
         },

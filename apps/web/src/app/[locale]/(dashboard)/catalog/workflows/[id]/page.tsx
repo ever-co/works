@@ -7,6 +7,7 @@ import { cn } from '@/lib/utils/cn';
 import { CatalogPager } from '@/components/catalog/CatalogPager';
 import { WorkflowList } from '@/components/catalog/WorkflowList';
 import { WorkflowRunTrace } from '@/components/catalog/WorkflowRunTrace';
+import { WorkflowStepAgents } from '@/components/catalog/WorkflowStepAgents';
 import {
     WORKFLOW_RUNS_PAGE_SIZE,
     catalogHref,
@@ -16,6 +17,7 @@ import {
     parseCatalogOffset,
     runForWorkflow,
 } from '@/components/catalog/workflow-pages';
+import { agentStepsOf } from '@/components/catalog/workflow-step-agents';
 import { workflowsAPI } from '@/lib/api/workflows';
 import { TextArrow } from '@/components/ui/text-arrow';
 
@@ -58,6 +60,7 @@ export default async function CatalogWorkflowPage({
         throw new Error(workflowResult.message);
     }
     const workflow = workflowResult.data;
+    const agentSteps = agentStepsOf(workflow.graph);
     const runs = runsResult.ok ? runsResult.data.items : [];
     const requestedRun = firstSearchParam(query.run);
     const requestedRunId = isCatalogUuid(requestedRun) ? requestedRun : null;
@@ -118,6 +121,10 @@ export default async function CatalogWorkflowPage({
                     },
                 ]}
             />
+
+            {agentSteps.length > 0 && (
+                <WorkflowStepAgents workflowId={workflow.id} steps={agentSteps} />
+            )}
 
             <div className="grid gap-6 lg:grid-cols-[18rem_1fr]">
                 <section aria-labelledby="workflow-run-history" className="space-y-2">

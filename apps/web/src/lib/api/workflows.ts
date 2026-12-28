@@ -1,6 +1,7 @@
 import 'server-only';
+import type { WorkflowGraph } from '@ever-works/contracts';
 import { toApiResult } from './api-result';
-import { serverFetch, serverMutation } from './server-api';
+import { ApiResponseError, serverFetch, serverMutation } from './server-api';
 import type {
     WorkflowListResult,
     WorkflowRow,
@@ -9,6 +10,24 @@ import type {
     WorkflowRunStatus,
     WorkflowStatus,
 } from './workflows.shared';
+
+/** `stepId`: the step the API refused, when it named one. */
+export type SaveGraphResult =
+    { ok: true } | { ok: false; message: string; code: string | null; stepId: string | null };
+
+function refusedGraph(error: unknown): SaveGraphResult {
+    if (!(error instanceof ApiResponseError)) {
+        const message = error instanceof Error ? error.message : 'Request failed';
+        return { ok: false, message, code: null, stepId: null };
+    }
+    const stepId = error.details?.stepId;
+    return {
+        ok: false,
+        message: error.message,
+        code: error.code ?? null,
+        stepId: typeof stepId === 'string' ? stepId : null,
+    };
+}
 
 /**
  * Saved workflow graphs — server-side client over the EXISTING
@@ -75,6 +94,20 @@ export const workflowsAPI = {
                 wrapInData: false,
             }),
         );
+    },
+
+    async setGraph(id: string, graph: WorkflowGraph): Promise<SaveGraphResult> {
+        try {
+            await serverMutation<WorkflowRow>({
+                endpoint: `/workflows/${encodeURIComponent(id)}`,
+                data: { graph },
+                method: 'PATCH',
+                wrapInData: false,
+            });
+            return { ok: true };
+        } catch (error) {
+            return refusedGraph(error);
+        }
     },
 
     setStatus(id: string, status: WorkflowStatus) {

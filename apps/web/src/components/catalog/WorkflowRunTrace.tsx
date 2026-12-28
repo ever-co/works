@@ -1,10 +1,11 @@
 import { useTranslations } from 'next-intl';
 import { CheckCircle2, XCircle } from 'lucide-react';
 import type { WorkflowGraph } from '@ever-works/contracts';
-import type { WorkflowRunDetail } from '@/lib/api/workflows.shared';
+import type { WorkflowRunDetail, WorkflowRunNodeTrace } from '@/lib/api/workflows.shared';
 import { cn } from '@/lib/utils/cn';
 import { StopWorkflowRun } from './StopWorkflowRun';
 import { isStoppableRun, stoppedRunMessage } from './workflow-pages';
+import { stepAgentProblemText, workflowStepName } from './workflow-step-agents';
 
 function stringifyOutput(output: unknown): string {
     if (typeof output === 'string') return output;
@@ -28,6 +29,22 @@ export function WorkflowRunTrace({ run, graph }: { run: WorkflowRunDetail; graph
     const hasOutput = run.output !== null && run.output !== undefined && run.output !== '';
     const runName = t('runLabel', { id: run.id.slice(0, 8) });
     const stopped = stoppedRunMessage(run.stepCount, graph.nodes.length);
+
+    /** The reason in the reader's language when the Agent of a step is the problem. */
+    const failureText = (
+        failure: Pick<WorkflowRunNodeTrace, 'failureCode' | 'error'>,
+        nodeId: string | null | undefined,
+    ): string | null => {
+        const problem = stepAgentProblemText(failure.failureCode);
+        if (!problem || !nodeId) return failure.error ?? null;
+        const node = graph.nodes.find(({ id }) => id === nodeId);
+        const step = node ? workflowStepName(node) : nodeId;
+        return t(`stepAgents.${problem}`, { step });
+    };
+    const runFailure = failureText(
+        { failureCode: run.failureCode ?? undefined, error: run.errorMessage ?? undefined },
+        run.failedNodeId,
+    );
 
     return (
         <section
@@ -62,9 +79,9 @@ export function WorkflowRunTrace({ run, graph }: { run: WorkflowRunDetail; graph
                 </p>
             )}
 
-            {run.errorMessage && (
+            {runFailure && (
                 <p dir="auto" role="alert" className="text-sm text-danger">
-                    {run.errorMessage}
+                    {runFailure}
                 </p>
             )}
 
@@ -96,7 +113,7 @@ export function WorkflowRunTrace({ run, graph }: { run: WorkflowRunDetail; graph
                         </span>
                         {node.error && (
                             <span dir="auto" className="text-xs text-danger">
-                                {node.error}
+                                {failureText(node, node.nodeId)}
                             </span>
                         )}
                     </li>
