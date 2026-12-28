@@ -45,7 +45,7 @@ function unreadPartsToShow(plugin: UserPlugin): EventSourceUnreadPart[] {
 }
 
 /** "Pipedrive" for "Pipedrive Connector": the sentence is about the service. */
-function serviceName(plugin: UserPlugin): string {
+export function serviceName(plugin: UserPlugin): string {
     return plugin.name.replace(/ Connector$/, '');
 }
 

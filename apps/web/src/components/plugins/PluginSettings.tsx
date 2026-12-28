@@ -19,6 +19,7 @@ import {
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { updatePluginSettings } from '@/app/actions/plugins';
+import { BringInOlderItems } from './BringInOlderItems';
 import { EventSourceFailureNotice } from './EventSourceFailure';
 import { PluginIcon } from './PluginIcon';
 import { PluginSettingsFormFields } from './PluginSettingsFormFields';
@@ -462,6 +463,8 @@ export function PluginSettings({ plugin, oauthConnection, deviceAuthStatus }: Pl
             ) : null}
 
             {!hasSettings && plugin.state === 'error' && <PluginLoadFailure />}
+
+            <BringInOlderItems plugin={plugin} />
 
             {/* Readme Section */}
             {plugin.readme && (
