@@ -10,7 +10,8 @@ import type { Task, TaskStatus, TaskPriority } from '@/lib/api/tasks';
 import { markdownExcerpt } from '@/lib/markdown/markdown-excerpt';
 
 const STATUS_TONES: Record<TaskStatus, string> = {
-    backlog: 'bg-surface-secondary text-text-secondary',
+    backlog:
+        'bg-surface-secondary text-text-secondary dark:bg-surface-secondary-dark dark:text-text-secondary-dark',
     todo: 'bg-info/10 text-info',
     in_progress: 'bg-warning/10 text-warning',
     in_review: 'bg-warning/10 text-warning',
@@ -23,7 +24,7 @@ const PRIORITY_TONES: Record<TaskPriority, string> = {
     p0: 'bg-danger/20 text-danger',
     p1: 'bg-danger/10 text-danger',
     p2: 'bg-warning/10 text-warning',
-    p3: 'bg-surface-secondary text-text-secondary',
+    p3: 'bg-surface-secondary text-text-secondary dark:bg-surface-secondary-dark dark:text-text-secondary-dark',
     p4: 'bg-text-muted/10 text-text-muted',
 };
 

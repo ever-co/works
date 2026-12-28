@@ -16,7 +16,8 @@ export const STATUS_STYLES: Record<string, string> = {
     writing: 'bg-info/10 text-info border-info/20',
     'waiting-for-approval': 'bg-warning/10 text-warning border-warning/20',
     completed: 'bg-success/10 text-success border-success/20',
-    canceled: 'bg-surface-secondary text-text-muted border-border/70',
+    canceled:
+        'bg-surface-secondary text-text-muted border-border/70 dark:bg-surface-secondary-dark',
     failed: 'bg-danger/10 text-danger border-danger/20',
 };
 

@@ -143,7 +143,7 @@ export function UpstreamPullRequestsSection({
                                         className={cn(
                                             'rounded-full px-2 py-0.5 text-xs font-medium',
                                             STATE_TONE[row.state] ??
-                                                'bg-surface-secondary text-text-secondary',
+                                                'bg-surface-secondary text-text-secondary dark:bg-surface-secondary-dark dark:text-text-secondary-dark',
                                         )}
                                     >
                                         {state
