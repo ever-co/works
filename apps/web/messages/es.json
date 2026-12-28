@@ -4759,6 +4759,17 @@
             "error": {
                 "title": "No se pudieron cargar las novedades.",
                 "retry": "Intentar de nuevo"
+            },
+            "page": {
+                "subtitle": "Todo lo que hemos publicado, lo más reciente primero.",
+                "seeAll": "Ver todas las novedades",
+                "copyLink": "Copiar el enlace a esta novedad",
+                "linkCopied": "Enlace copiado",
+                "copyFailed": "No se pudo copiar el enlace",
+                "loadMore": "Cargar más",
+                "capReached": "Estas son las últimas {count} novedades.",
+                "releaseNotes": "Leer las notas de la versión",
+                "unavailable": "Esa novedad no está disponible en esta versión."
             }
         },
         "helpCenter": {
@@ -15923,7 +15934,8 @@
             "help": "Ayuda",
             "deleteAccount": "Eliminar tu cuenta",
             "about": "Acerca de",
-            "onboarding": "Primeros pasos"
+            "onboarding": "Primeros pasos",
+            "whatsNew": "Novedades"
         }
     },
     "api": {

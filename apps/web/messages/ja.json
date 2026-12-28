@@ -4728,6 +4728,17 @@
             "error": {
                 "title": "アップデートを読み込めませんでした。",
                 "retry": "再試行"
+            },
+            "page": {
+                "subtitle": "これまでに公開したすべての内容を新しい順に表示します。",
+                "seeAll": "すべてのアップデートを見る",
+                "copyLink": "このアップデートへのリンクをコピー",
+                "linkCopied": "リンクをコピーしました",
+                "copyFailed": "リンクをコピーできませんでした",
+                "loadMore": "さらに読み込む",
+                "capReached": "直近 {count} 件のアップデートはここまでです。",
+                "releaseNotes": "リリースノートを読む",
+                "unavailable": "このアップデートはこのバージョンでは利用できません。"
             }
         },
         "helpCenter": {
@@ -15924,7 +15935,8 @@
             "help": "ヘルプ",
             "deleteAccount": "アカウントの削除",
             "about": "概要",
-            "onboarding": "はじめに"
+            "onboarding": "はじめに",
+            "whatsNew": "新着情報"
         }
     },
     "api": {

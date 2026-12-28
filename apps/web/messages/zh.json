@@ -4728,6 +4728,17 @@
             "error": {
                 "title": "无法加载更新。",
                 "retry": "重试"
+            },
+            "page": {
+                "subtitle": "我们发布的所有内容，最新的在前。",
+                "seeAll": "查看所有更新",
+                "copyLink": "复制此更新的链接",
+                "linkCopied": "链接已复制",
+                "copyFailed": "无法复制链接",
+                "loadMore": "加载更多",
+                "capReached": "以上是最近的 {count} 条更新。",
+                "releaseNotes": "阅读发行说明",
+                "unavailable": "此版本中没有该更新。"
             }
         },
         "helpCenter": {
@@ -15924,7 +15935,8 @@
             "help": "帮助",
             "deleteAccount": "删除您的账户",
             "about": "关于",
-            "onboarding": "开始使用"
+            "onboarding": "开始使用",
+            "whatsNew": "最新更新"
         }
     },
     "api": {

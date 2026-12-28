@@ -4728,6 +4728,17 @@
             "error": {
                 "title": "업데이트를 불러오지 못했습니다.",
                 "retry": "다시 시도"
+            },
+            "page": {
+                "subtitle": "지금까지 출시한 모든 내용을 최신순으로 보여줍니다.",
+                "seeAll": "모든 업데이트 보기",
+                "copyLink": "이 업데이트의 링크 복사",
+                "linkCopied": "링크가 복사됨",
+                "copyFailed": "링크를 복사할 수 없습니다",
+                "loadMore": "더 불러오기",
+                "capReached": "최근 업데이트 {count}개를 모두 표시했습니다.",
+                "releaseNotes": "릴리스 노트 읽기",
+                "unavailable": "이 버전에서는 해당 업데이트를 볼 수 없습니다."
             }
         },
         "helpCenter": {
@@ -15924,7 +15935,8 @@
             "help": "도움말",
             "deleteAccount": "계정 삭제",
             "about": "정보",
-            "onboarding": "시작하기"
+            "onboarding": "시작하기",
+            "whatsNew": "새로운 소식"
         }
     },
     "api": {

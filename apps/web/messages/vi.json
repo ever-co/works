@@ -4728,6 +4728,17 @@
             "error": {
                 "title": "Không thể tải các bản cập nhật.",
                 "retry": "Thử lại"
+            },
+            "page": {
+                "subtitle": "Mọi thứ chúng tôi đã phát hành, mới nhất trước.",
+                "seeAll": "Xem tất cả bản cập nhật",
+                "copyLink": "Sao chép liên kết đến bản cập nhật này",
+                "linkCopied": "Đã sao chép liên kết",
+                "copyFailed": "Không thể sao chép liên kết",
+                "loadMore": "Tải thêm",
+                "capReached": "Đó là {count} bản cập nhật gần nhất.",
+                "releaseNotes": "Đọc ghi chú phát hành",
+                "unavailable": "Bản cập nhật đó không có trong phiên bản này."
             }
         },
         "helpCenter": {
@@ -15924,7 +15935,8 @@
             "help": "Trợ giúp",
             "deleteAccount": "Xóa tài khoản của bạn",
             "about": "Giới thiệu",
-            "onboarding": "Bắt đầu"
+            "onboarding": "Bắt đầu",
+            "whatsNew": "Có gì mới"
         }
     },
     "api": {

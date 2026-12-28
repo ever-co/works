@@ -4728,6 +4728,17 @@
             "error": {
                 "title": "Tidak dapat memuat pembaruan.",
                 "retry": "Coba lagi"
+            },
+            "page": {
+                "subtitle": "Semua yang telah kami rilis, dari yang terbaru.",
+                "seeAll": "Lihat semua pembaruan",
+                "copyLink": "Salin tautan ke pembaruan ini",
+                "linkCopied": "Tautan disalin",
+                "copyFailed": "Tidak dapat menyalin tautan",
+                "loadMore": "Muat lebih banyak",
+                "capReached": "Itulah {count} pembaruan terakhir.",
+                "releaseNotes": "Baca catatan rilis",
+                "unavailable": "Pembaruan itu tidak tersedia di versi ini."
             }
         },
         "helpCenter": {
@@ -15924,7 +15935,8 @@
             "help": "Bantuan",
             "deleteAccount": "Hapus Akun Anda",
             "about": "Tentang",
-            "onboarding": "Mulai"
+            "onboarding": "Mulai",
+            "whatsNew": "Yang baru"
         }
     },
     "api": {

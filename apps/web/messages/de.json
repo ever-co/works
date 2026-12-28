@@ -4759,6 +4759,17 @@
             "error": {
                 "title": "Neuigkeiten konnten nicht geladen werden.",
                 "retry": "Erneut versuchen"
+            },
+            "page": {
+                "subtitle": "Alles, was wir veröffentlicht haben, das Neueste zuerst.",
+                "seeAll": "Alle Neuigkeiten ansehen",
+                "copyLink": "Link zu dieser Neuigkeit kopieren",
+                "linkCopied": "Link kopiert",
+                "copyFailed": "Der Link konnte nicht kopiert werden",
+                "loadMore": "Mehr laden",
+                "capReached": "Das sind die letzten {count} Neuigkeiten.",
+                "releaseNotes": "Versionshinweise lesen",
+                "unavailable": "Diese Neuigkeit ist in dieser Version nicht verfügbar."
             }
         },
         "helpCenter": {
@@ -15923,7 +15934,8 @@
             "help": "Hilfe",
             "deleteAccount": "Ihr Konto löschen",
             "about": "Info",
-            "onboarding": "Erste Schritte"
+            "onboarding": "Erste Schritte",
+            "whatsNew": "Neuigkeiten"
         }
     },
     "api": {
