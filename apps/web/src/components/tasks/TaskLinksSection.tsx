@@ -118,8 +118,9 @@ export function TaskLinksSection({
                 {canAdd && (
                     <Button
                         type="button"
-                        variant="secondary"
+                        variant="ghost"
                         size="sm"
+                        className="text-xs gap-1.5"
                         data-testid="task-links-add"
                         onClick={() => setAdding(true)}
                     >
