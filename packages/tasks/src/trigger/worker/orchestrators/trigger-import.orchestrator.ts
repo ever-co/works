@@ -26,6 +26,7 @@ export type TriggerImportCancellationOptions = {
 export class TriggerImportOrchestrator extends BaseOrchestrator {
     protected readonly logger = new Logger(TriggerImportOrchestrator.name);
     protected readonly operationLabel = 'Import';
+    protected readonly operation = 'import';
 
     constructor(
         private readonly importExecutor: ImportExecutorService,
@@ -117,6 +118,8 @@ export class TriggerImportOrchestrator extends BaseOrchestrator {
                     itemsCount: result?.itemsImported ?? 0,
                 }),
             ]);
+
+            await this.handleSuccessNotification(user, work);
         } catch (error) {
             const endTime = new Date();
 
