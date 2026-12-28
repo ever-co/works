@@ -190,6 +190,11 @@ _"Ever Works notification channel test message ✓"_ through the plugin and prin
 `✓ Sent` with the delivery status, or `✗` with the provider's error message. That is the fastest way
 to prove a webhook URL or bot token before you subscribe any real event to it.
 
+A test message that the provider accepted turns the `—` into `✓`. The mark says only that: nobody
+checks whether a person read the message. It goes away when you change the provider fields, and when
+a later test fails. A new name keeps it. So does a failed notification, which **Last message
+failed** shows. A channel without the mark works like any other.
+
 **Edit** changes the name and the provider fields, for example after a webhook address was replaced.
 A saved token is never shown: leave its field empty to keep it. The event switches of the channel
 stay as they are, so nothing has to be set up again.
@@ -234,7 +239,7 @@ Delivery details worth knowing:
 | `POST`   | `/api/notification-channels`                | Create one — `pluginId`, `name`, `targetConfig`.                                                       |
 | `PATCH`  | `/api/notification-channels/:id`            | Rename, re-target, or set `disabled`.                                                                  |
 | `DELETE` | `/api/notification-channels/:id`            | Remove it.                                                                                             |
-| `POST`   | `/api/notification-channels/:id/test`       | Send the test message.                                                                                 |
+| `POST`   | `/api/notification-channels/:id/test`       | Send the test message. `verified` says whether the channel carries the mark afterwards.                |
 | `GET`    | `/api/notification-channels/:id/deliveries` | List the last 20 delivery attempts, newest first.                                                      |
 
 ```bash
