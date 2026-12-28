@@ -85,7 +85,7 @@ async function checkFile(workId: string, file: File): Promise<ItemImportCheckRes
 function printCheck(check: FileCheck, { updateExisting }: ImportOptions, print: Print): void {
     let existing = 'stay as they are; --update-existing changes them';
     if (updateExisting) {
-        existing = 'will be updated';
+        existing = 'will be updated; an empty cell takes the value away';
     }
     print(chalk.cyan(`\nRows: ${check.rows}`));
     print(chalk.white(`  New: ${check.new}`));

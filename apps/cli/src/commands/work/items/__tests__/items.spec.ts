@@ -260,6 +260,7 @@ describe('work items', () => {
 
             expect(code).toBe(1);
             expect(api.importItems.mock.calls[0][1].duplicate_strategy).toBe('update');
+            expect(printed).toContain('an empty cell takes the value away');
             expect(failed).toContain('2 of 3 rows were not imported');
             expect(failed).toContain('Row 3 (Table): source_url is required');
             expect(failed).toContain('Row 2 (Chair): The slug is reserved');

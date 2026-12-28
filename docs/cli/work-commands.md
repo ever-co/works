@@ -309,13 +309,13 @@ works work items import products --file products.csv
 
 The API checks the file first and writes nothing: the command shows how many rows are new, already there and refused, and which columns are not read. Then it asks `Import 12 row(s)?` and imports the rows that are accepted. It needs the editor role.
 
-| Option              | Description                                                                                |
-| ------------------- | ------------------------------------------------------------------------------------------ |
-| `--file <path>`     | CSV or Excel file (`.csv`, `.xlsx`), 10 MB at most                                         |
-| `--update-existing` | Change the items the Work has already. Without it they stay as they are                    |
-| `--check`           | Only the check: say what would happen, import nothing, ask nothing                         |
-| `--yes`             | Import without the question                                                                |
-| `--json`            | Prints the counts, the refused rows with their reasons and the address of the pull request |
+| Option              | Description                                                                                                                                                |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--file <path>`     | CSV or Excel file (`.csv`, `.xlsx`), 10 MB at most                                                                                                         |
+| `--update-existing` | Change the items the Work has already. A field without a column stays, an empty cell takes its value away. Without the option these items stay as they are |
+| `--check`           | Only the check: say what would happen, import nothing, ask nothing                                                                                         |
+| `--yes`             | Import without the question                                                                                                                                |
+| `--json`            | Prints the counts, the refused rows with their reasons and the address of the pull request                                                                 |
 
 The exit code is `0` only when every row was accepted. A refused row does not keep the others away: they are imported, the command names each refused row with its reason and ends with `1`. Rows are counted from 1 without the header. A row the Work has already is accepted, so a nightly run of the same file ends with `0`:
 
