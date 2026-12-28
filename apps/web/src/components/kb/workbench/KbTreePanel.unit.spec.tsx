@@ -271,6 +271,15 @@ describe('workbench KbTreePanel', () => {
         });
     });
 
+    it('writes nothing in the faint grey that the dark theme makes unreadable', async () => {
+        mockFetchOnce([doc({ id: 'd1', status: 'draft' }), doc({ id: 'd2', class: 'legal' })]);
+        const { container } = render(
+            <KbTreePanel workId="work-1" currentDocPath="brand/voice.md" />,
+        );
+        await screen.findByTestId('kb-workbench-row-d1-status');
+        expect(container.innerHTML).not.toMatch(/text-text-muted-dark\/\d/);
+    });
+
     it('marks the lock icon on locked rows', async () => {
         mockFetchOnce([
             doc({ id: 'd1', class: 'brand', locked: true, lockMode: 'full', title: 'Voice' }),

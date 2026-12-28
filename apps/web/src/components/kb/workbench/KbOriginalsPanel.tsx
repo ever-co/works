@@ -115,7 +115,7 @@ export function KbOriginalsPanel({ workId, refreshToken = 0 }: KbOriginalsPanelP
                 >
                     <div className="flex items-center gap-2">
                         <FileText
-                            className="h-3.5 w-3.5 shrink-0 text-text-muted dark:text-text-muted-dark/70"
+                            className="h-3.5 w-3.5 shrink-0 text-text-muted dark:text-text-secondary-dark/80"
                             aria-hidden="true"
                         />
                         <span
@@ -141,7 +141,7 @@ export function KbOriginalsPanel({ workId, refreshToken = 0 }: KbOriginalsPanelP
                     <div className="flex items-center gap-3 text-[11px]">
                         <a
                             href={`/api/works/${workId}/kb/uploads/${upload.id}/download`}
-                            className="inline-flex items-center gap-1 text-text-muted hover:underline dark:text-text-muted-dark/70"
+                            className="inline-flex items-center gap-1 text-text-muted hover:underline dark:text-text-secondary-dark/80"
                         >
                             <Download className="h-3 w-3" aria-hidden="true" />
                             {t('download')}
@@ -182,7 +182,7 @@ function StatusChip({ status, label }: { status: Status; label: string }) {
               ? 'bg-red-500/10 text-red-700 dark:text-red-400'
               : status === 'running' || status === 'pending'
                 ? 'bg-amber-500/10 text-amber-700 dark:text-amber-400'
-                : 'bg-card-hover text-text-muted dark:bg-card-primary-dark/40 dark:text-text-muted-dark/70';
+                : 'bg-card-hover text-text-muted dark:bg-card-primary-dark/40 dark:text-text-secondary-dark/80';
     return (
         <span
             className={cn('ms-auto shrink-0 rounded px-1.5 py-0.5 text-[10px] font-medium', tone)}
@@ -201,7 +201,7 @@ function PanelNote({ testId, message, tone }: { testId: string; message: string;
                 'border-border px-4 py-6 text-center text-xs',
                 tone === 'error'
                     ? 'text-red-600 dark:text-red-400'
-                    : 'text-text-muted dark:text-text-muted-dark/60',
+                    : 'text-text-muted dark:text-text-secondary-dark/80',
                 'dark:border-border-dark',
             )}
         >
