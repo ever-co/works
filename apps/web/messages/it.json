@@ -15498,6 +15498,9 @@
                 "waitingDays": "in attesa da {count} g",
                 "blocking": "blocca il lavoro",
                 "open": "Apri",
+                "answering": "Invio della risposta…",
+                "answerGroup": "La tua risposta a: {title}",
+                "answerFailed": "La tua risposta non è stata inviata. Riprova o apri la decisione.",
                 "emptyTitle": "Al momento nulla richiede il tuo intervento.",
                 "emptyBody": "I tuoi agenti ti sottoporranno tutto ciò che non possono decidere da soli."
             },

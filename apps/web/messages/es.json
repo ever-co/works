@@ -15497,6 +15497,9 @@
                 "waitingDays": "esperando desde hace {count} d",
                 "blocking": "bloquea trabajo",
                 "open": "Abrir",
+                "answering": "Enviando la respuesta…",
+                "answerGroup": "Tu respuesta a: {title}",
+                "answerFailed": "Tu respuesta no se envió. Inténtalo de nuevo o abre la decisión.",
                 "emptyTitle": "Nada requiere tu intervención en este momento.",
                 "emptyBody": "Tus agentes te plantearán todo lo que no puedan decidir por sí mismos."
             },

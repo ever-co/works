@@ -15670,6 +15670,9 @@
                 "waitingDays": "waiting {count}d",
                 "blocking": "blocking work",
                 "open": "Open",
+                "answering": "Answering…",
+                "answerGroup": "Your answer to: {title}",
+                "answerFailed": "Your answer wasn't sent. Try again, or open the decision.",
                 "emptyTitle": "Nothing needs you right now.",
                 "emptyBody": "Your agents will raise anything they can't decide themselves."
             },

@@ -15497,6 +15497,9 @@
                 "waitingDays": "wartet seit {count} T",
                 "blocking": "blockiert Arbeit",
                 "open": "Öffnen",
+                "answering": "Antwort wird gesendet…",
+                "answerGroup": "Ihre Antwort auf: {title}",
+                "answerFailed": "Ihre Antwort wurde nicht gesendet. Versuchen Sie es erneut oder öffnen Sie die Entscheidung.",
                 "emptyTitle": "Im Moment wartet nichts auf Sie.",
                 "emptyBody": "Ihre Agenten legen Ihnen alles vor, was sie nicht selbst entscheiden können."
             },

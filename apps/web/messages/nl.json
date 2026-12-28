@@ -15498,6 +15498,9 @@
                 "waitingDays": "wacht al {count} d",
                 "blocking": "houdt werk tegen",
                 "open": "Openen",
+                "answering": "Antwoord wordt verzonden…",
+                "answerGroup": "Je antwoord op: {title}",
+                "answerFailed": "Je antwoord is niet verzonden. Probeer het opnieuw of open de beslissing.",
                 "emptyTitle": "Er wacht nu niets op je.",
                 "emptyBody": "Je agenten leggen je alles voor wat ze niet zelf kunnen beslissen."
             },

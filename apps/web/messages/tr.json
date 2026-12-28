@@ -15498,6 +15498,9 @@
                 "waitingDays": "bekleme: {count} g",
                 "blocking": "işi engelliyor",
                 "open": "Aç",
+                "answering": "Yanıt gönderiliyor…",
+                "answerGroup": "Şuna yanıtınız: {title}",
+                "answerFailed": "Yanıtınız gönderilemedi. Tekrar deneyin veya kararı açın.",
                 "emptyTitle": "Şu anda müdahalenizi gerektiren bir şey yok.",
                 "emptyBody": "Ajanlarınız kendi başlarına karar veremedikleri her şeyi size iletir."
             },

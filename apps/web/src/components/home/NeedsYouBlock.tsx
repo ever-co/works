@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useRef, useState } from 'react';
 import { CircleHelp, Flag, Gavel, Hand } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import type {
@@ -13,8 +14,17 @@ import type { AttentionItem } from '@/components/dashboard/dashboard-signals.typ
 import { Link } from '@/i18n/navigation';
 import { buildDecisionsHref } from '@/lib/api/inbox.shared';
 import { cn } from '@/lib/utils/cn';
+import { DecisionOptions } from './DecisionOptions';
 import { HomeBlockShell } from './HomeBlockShell';
-import { formatCount, formatWaiting, HOME_ALSO_BROKEN_MAX, homeWaitingTone } from './home.shared';
+import {
+    formatCount,
+    formatWaiting,
+    HOME_ALSO_BROKEN_MAX,
+    HOME_CACHE_TTL_MS,
+    homeWaitingTone,
+    withoutAnsweredDecisions,
+} from './home.shared';
+import { useDecisionAnswer } from './use-decision-answer';
 import { TextArrow } from '@/components/ui/text-arrow';
 
 const KIND_ICON: Record<HomeDecisionKind, typeof Gavel> = {
@@ -39,15 +49,21 @@ interface NeedsYouBlockProps {
 
 /**
  * Home (AW-19) — what is blocked on the human: the head of the My Decisions
- * queue, in its own order, with how long each has waited. Every row opens the
- * decision in My Decisions; answering in place arrives with the next phase.
+ * queue, in its own order, with how long each has waited. A decision that came
+ * with one to three choices is answered right here; every row also opens the
+ * decision in My Decisions.
  *
  * Titles are agent-authored and render as plain text.
  */
 export function NeedsYouBlock({ block, alsoBroken, onRetry }: NeedsYouBlockProps) {
     const t = useTranslations('dashboard.home');
     const tAttention = useTranslations('dashboard.attention');
-    const data = block?.status === 'ok' ? block.data : null;
+    const [answeredIds, setAnsweredIds] = useState<ReadonlySet<string>>(new Set());
+    const read = block?.status === 'ok' ? block.data : null;
+    const data = read ? withoutAnsweredDecisions(read, answeredIds) : null;
+    const answeredButListed = read?.rows.filter((row) => answeredIds.has(row.id)) ?? [];
+    useReadAgainWhenBehind(answeredButListed.map((row) => row.id).join(), onRetry);
+    const markAnswered = (id: string) => setAnsweredIds((ids) => new Set(ids).add(id));
     const state = !block
         ? 'loading'
         : block.status === 'failed' || !data
@@ -106,7 +122,7 @@ export function NeedsYouBlock({ block, alsoBroken, onRetry }: NeedsYouBlockProps
                     <>
                         <ul className="divide-y divide-border/40 dark:divide-white/6">
                             {data.rows.map((row) => (
-                                <DecisionRow key={row.id} row={row} />
+                                <DecisionRow key={row.id} row={row} onAnswered={markAnswered} />
                             ))}
                         </ul>
                         {remaining > 0 ? (
@@ -127,8 +143,35 @@ export function NeedsYouBlock({ block, alsoBroken, onRetry }: NeedsYouBlockProps
     );
 }
 
-function DecisionRow({ row }: { row: HomeDecisionRow }) {
+/**
+ * Reads Home again once the API can no longer serve the summary from before
+ * the last answer, so the next waiting decisions take the free places.
+ *
+ * `answeredButListed`: the ids the summary still lists although they are
+ * answered. The wait starts again when they change: a second answer can come
+ * while the summary for the first one is already on its way.
+ */
+function useReadAgainWhenBehind(answeredButListed: string, readAgain: (() => void) | undefined) {
+    const latestReadAgain = useRef(readAgain);
+    useEffect(() => {
+        latestReadAgain.current = readAgain;
+    });
+    useEffect(() => {
+        if (!answeredButListed) return;
+        const timer = setTimeout(() => latestReadAgain.current?.(), HOME_CACHE_TTL_MS);
+        return () => clearTimeout(timer);
+    }, [answeredButListed]);
+}
+
+interface DecisionRowProps {
+    row: HomeDecisionRow;
+    onAnswered: (id: string) => void;
+}
+
+function DecisionRow({ row, onAnswered }: DecisionRowProps) {
     const t = useTranslations('dashboard.home.needsYou');
+    const { state, answer } = useDecisionAnswer(row.id, onAnswered);
+    const hasOptions = Boolean(row.options?.length);
     const Icon = KIND_ICON[row.kind];
     const waiting = formatWaiting(row.waitingMs);
     const tone = homeWaitingTone(row.waitingMs);
@@ -155,7 +198,11 @@ function DecisionRow({ row }: { row: HomeDecisionRow }) {
             ) : null}
             <span
                 dir="auto"
-                className="min-w-0 flex-1 truncate text-sm text-text dark:text-text-dark"
+                className={cn(
+                    'flex-1 text-sm text-text dark:text-text-dark',
+                    // Whoever answers here has to be able to read the whole question.
+                    hasOptions ? 'min-w-[min(100%,16rem)] break-words' : 'min-w-0 truncate',
+                )}
             >
                 {row.title}
             </span>
@@ -173,12 +220,25 @@ function DecisionRow({ row }: { row: HomeDecisionRow }) {
             >
                 {waitingLabel}
             </span>
+            {row.options && hasOptions ? (
+                <DecisionOptions
+                    title={row.title}
+                    options={row.options}
+                    isAnswering={state === 'answering'}
+                    onChoose={answer}
+                />
+            ) : null}
             <Link
                 href={buildDecisionsHref({ tab: 'open' }, row.id)}
                 className="shrink-0 rounded-md border border-border/60 px-2 py-0.5 text-xs font-medium text-text hover:border-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:border-white/12 dark:text-text-dark"
             >
                 {t('open')}
             </Link>
+            {state === 'failed' ? (
+                <p role="alert" className="basis-full text-xs text-danger">
+                    {t('answerFailed')}
+                </p>
+            ) : null}
         </li>
     );
 }

@@ -15498,6 +15498,9 @@
                 "waitingDays": "chờ {count} ngày",
                 "blocking": "đang chặn công việc",
                 "open": "Mở",
+                "answering": "Đang gửi câu trả lời…",
+                "answerGroup": "Câu trả lời của bạn cho: {title}",
+                "answerFailed": "Câu trả lời của bạn chưa được gửi. Hãy thử lại hoặc mở quyết định này.",
                 "emptyTitle": "Hiện không có gì cần bạn xử lý.",
                 "emptyBody": "Các Agent của bạn sẽ báo lên mọi việc mà chúng không thể tự quyết định."
             },
