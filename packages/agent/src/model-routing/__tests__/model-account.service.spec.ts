@@ -101,6 +101,28 @@ describe('ModelAccountService', () => {
         expect(log).not.toHaveBeenCalled();
     });
 
+    it('says that the key was not checked, and saves it only when asked to', async () => {
+        checkCredentials.mockResolvedValue({ ok: false, rejected: false, expiresAt: null });
+        await expect(add('Company key')).rejects.toMatchObject({
+            response: { code: 'credential_not_checked' },
+        });
+        expect(store.rows).toHaveLength(0);
+
+        const saved = await add('Company key', { saveUnchecked: true });
+
+        // No time of a check: the periodic check asks about this one first.
+        expect(saved).toMatchObject({ health: 'unknown', lastCheckedAt: null });
+        expect(store.rows[0].credentials).toEqual({ apiKey: SECRET });
+    });
+
+    it('never saves a refused key, whatever was asked', async () => {
+        checkCredentials.mockResolvedValue({ ok: false, rejected: true, expiresAt: null });
+        await expect(add('Company key', { saveUnchecked: true })).rejects.toMatchObject({
+            response: { code: 'credential_rejected' },
+        });
+        expect(store.rows).toHaveLength(0);
+    });
+
     it('refuses a duplicate name on the same provider, case-insensitively, before checking the key', async () => {
         await add('Company key');
         checkCredentials.mockClear();
@@ -362,6 +384,22 @@ describe('ModelAccountService', () => {
             service.replaceCredentials(ORG, created.id, { apiKey: 'sk-typo' }),
         ).rejects.toMatchObject({ response: { code: 'credential_rejected' } });
         expect(store.rows[0].credentials).toEqual({ apiKey: SECRET });
+    });
+
+    it('keeps the old credential until an unchecked one is saved on purpose', async () => {
+        const created = await add('Company key');
+        checkCredentials.mockResolvedValue({ ok: false, rejected: false, expiresAt: null });
+        const next = { apiKey: 'sk-next' };
+        await expect(service.replaceCredentials(ORG, created.id, next)).rejects.toMatchObject({
+            response: { code: 'credential_not_checked' },
+        });
+        expect(store.rows[0].credentials).toEqual({ apiKey: SECRET });
+
+        const saved = await service.replaceCredentials(ORG, created.id, next, {
+            saveUnchecked: true,
+        });
+        expect(saved).toMatchObject({ id: created.id, position: 1, health: 'unknown' });
+        expect(store.rows[0].credentials).toEqual(next);
     });
 
     it('closes the gap in the order when an account is removed', async () => {

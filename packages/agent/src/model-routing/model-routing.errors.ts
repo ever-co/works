@@ -52,6 +52,18 @@ export function modelAccountCredentialRejected(providerName: string): Unprocessa
     });
 }
 
+/** The provider gave no answer about the key: it is off, busy or out of money. Never says why in its words. */
+export function modelAccountCredentialNotChecked(
+    providerName: string,
+): UnprocessableEntityException {
+    return new UnprocessableEntityException({
+        code: 'credential_not_checked',
+        message:
+            `${providerName} could not check this key right now. Nothing was saved. ` +
+            'Try again, or save it with `saveUnchecked: true` and it is checked later.',
+    });
+}
+
 export function modelProviderUnknown(providerPluginId: string): UnprocessableEntityException {
     return new UnprocessableEntityException({
         code: 'unknown_provider',
