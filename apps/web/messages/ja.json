@@ -5599,7 +5599,19 @@
                     "tasksImported": "タスクがインポートされました",
                     "tasksSkipped": "タスクがスキップされました",
                     "warnings": "警告",
-                    "errors": "エラー"
+                    "errors": "エラー",
+                    "rename": {
+                        "label": "新しいスラッグ",
+                        "empty": "新しい Work のスラッグを入力してください。",
+                        "checking": "利用可否を確認中…",
+                        "available": "{slug} は利用可能です",
+                        "taken": "{slug} はすでにあなたの Works に存在します",
+                        "useSuggestion": "{suggestion} を使用",
+                        "repeated": "{slug} はこのインポートの別の Work ですでに使われています。別のものを選んでください。",
+                        "tooLong": "スラッグは最大 {max} 文字です。短くしてください。",
+                        "unknown": "スラッグを確認できませんでした。このままインポートできますが、使用中の場合、この Work は取り込まれません。",
+                        "blocked": "新しいスラッグを付けるすべての Work に空いているスラッグを付けてから、インポートを実行してください。"
+                    }
                 },
                 "sync": {
                     "loading": "同期状態を読み込み中...",

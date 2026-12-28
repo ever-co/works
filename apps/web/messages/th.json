@@ -5599,7 +5599,19 @@
                     "tasksImported": "งานที่นำเข้า",
                     "tasksSkipped": "งานที่ข้าม",
                     "warnings": "คำเตือน",
-                    "errors": "ข้อผิดพลาด"
+                    "errors": "ข้อผิดพลาด",
+                    "rename": {
+                        "label": "slug ใหม่",
+                        "empty": "ป้อน slug สำหรับ Work ใหม่",
+                        "checking": "กำลังตรวจสอบความพร้อมใช้งาน…",
+                        "available": "{slug} พร้อมใช้งาน",
+                        "taken": "{slug} มีอยู่แล้วใน Works ของคุณ",
+                        "useSuggestion": "ใช้ {suggestion}",
+                        "repeated": "Work อื่นในการนำเข้านี้ใช้ {slug} อยู่แล้ว โปรดเลือกอันอื่น",
+                        "tooLong": "slug ยาวได้ไม่เกิน {max} อักขระ โปรดย่อให้สั้นลง",
+                        "unknown": "ตรวจสอบ slug ไม่ได้ คุณยังนำเข้าได้ แต่ถ้า slug ถูกใช้แล้ว Work นี้จะไม่ถูกนำเข้า",
+                        "blocked": "ตั้ง slug ที่ยังว่างให้ทุก Work ที่ได้ slug ใหม่ แล้วจึงนำเข้าข้อมูล"
+                    }
                 },
                 "sync": {
                     "loading": "กำลังโหลดสถานะซิงค์...",

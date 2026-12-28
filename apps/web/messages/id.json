@@ -5599,7 +5599,19 @@
                     "tasksImported": "Tugas diimpor",
                     "tasksSkipped": "Tugas dilewati",
                     "warnings": "Peringatan",
-                    "errors": "Kesalahan"
+                    "errors": "Kesalahan",
+                    "rename": {
+                        "label": "Slug baru",
+                        "empty": "Masukkan slug untuk Work baru.",
+                        "checking": "Memeriksa ketersediaan…",
+                        "available": "{slug} tersedia",
+                        "taken": "{slug} sudah ada di Works Anda",
+                        "useSuggestion": "Gunakan {suggestion}",
+                        "repeated": "{slug} sudah dipakai Work lain dalam impor ini. Pilih yang lain.",
+                        "tooLong": "Slug paling banyak {max} karakter. Persingkat slug ini.",
+                        "unknown": "Slug tidak dapat diperiksa. Anda tetap dapat mengimpor: jika sudah dipakai, Work ini tidak disertakan.",
+                        "blocked": "Beri slug yang masih tersedia untuk setiap Work yang mendapat slug baru, lalu terapkan impor."
+                    }
                 },
                 "sync": {
                     "loading": "Memuat status sinkronisasi...",

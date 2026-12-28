@@ -6170,7 +6170,19 @@
                     "tasksImported": "Tasks imported",
                     "tasksSkipped": "Tasks skipped",
                     "warnings": "Warnings",
-                    "errors": "Errors"
+                    "errors": "Errors",
+                    "rename": {
+                        "label": "New slug",
+                        "empty": "Enter a slug for the new Work.",
+                        "checking": "Checking availability…",
+                        "available": "{slug} is available",
+                        "taken": "{slug} already exists in your Works",
+                        "useSuggestion": "Use {suggestion}",
+                        "repeated": "{slug} is already used by another Work of this import. Choose another.",
+                        "tooLong": "The slug can be at most {max} characters long. Shorten it.",
+                        "unknown": "The slug could not be checked. You can still import: if it is taken, this Work is left out.",
+                        "blocked": "Give every Work that gets a new slug one that is free, then apply the import."
+                    }
                 },
                 "sync": {
                     "loading": "Loading sync status...",

@@ -5599,7 +5599,19 @@
                     "tasksImported": "Tarefas importadas",
                     "tasksSkipped": "Tarefas ignoradas",
                     "warnings": "Avisos",
-                    "errors": "Erros"
+                    "errors": "Erros",
+                    "rename": {
+                        "label": "Novo slug",
+                        "empty": "Digite um slug para o novo Work.",
+                        "checking": "Verificando disponibilidade…",
+                        "available": "{slug} está disponível",
+                        "taken": "{slug} já existe nos seus Works",
+                        "useSuggestion": "Usar {suggestion}",
+                        "repeated": "{slug} já é usado por outro Work desta importação. Escolha outro.",
+                        "tooLong": "O slug pode ter no máximo {max} caracteres. Encurte-o.",
+                        "unknown": "Não foi possível verificar o slug. Você ainda pode importar: se ele estiver em uso, este Work fica de fora.",
+                        "blocked": "Dê um slug livre a cada Work que recebe um novo e depois aplique a importação."
+                    }
                 },
                 "sync": {
                     "loading": "Carregando status de sincronização...",
