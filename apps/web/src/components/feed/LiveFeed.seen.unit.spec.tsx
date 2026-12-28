@@ -288,12 +288,6 @@ describe('LiveFeed: where the person stopped and what happened since', () => {
         renderFeed();
         await pass(0);
 
-        // Selected again, it gives the usual filters back instead of deleting them.
-        fireEvent.click(card.getByRole('button', { name: '3 problems' }));
-        await pass(0);
-        expect(onFiltersChange).toHaveBeenLastCalledWith('kinds=system');
-        expect(window.localStorage.getItem('activity-feed-filters')).toContain('system');
-
         const card = screen.getByTestId('feed-away-card');
         expect(card).toHaveTextContent("We couldn't count what happened while you were away.");
         expect(screen.getAllByTestId('feed-entry')).toHaveLength(4);
@@ -302,9 +296,25 @@ describe('LiveFeed: where the person stopped and what happened since', () => {
         await pass(10_000);
         expect(actions.markFeedSeen).not.toHaveBeenCalled();
 
-        fireEvent.click(within(card).getByRole('button', { name: 'Try again' }));
+        const tryAgain = () => within(card).getByRole('button', { name: 'Try again' });
+        fireEvent.click(tryAgain());
+        await pass(0);
+        fireEvent.click(tryAgain());
         await pass(0);
         expect(screen.getByTestId('feed-away-card')).toHaveTextContent('140 entries');
         expect(screen.getByText('Only the last 7 days are counted.')).toBeInTheDocument();
     });
 });
+            .mockResolvedValueOnce({ success: false, error: 'load-failed' })
+
+    it('says so as well when the server did not answer at all', async () => {
+        actions.getFeedAwaySummary.mockResolvedValueOnce({ success: false, error: 'load-failed' });
+        renderFeed();
+        await pass(0);
+
+        const card = screen.getByTestId('feed-away-card');
+        expect(card).toHaveTextContent("We couldn't count what happened while you were away.");
+        fireEvent.click(within(card).getByRole('button', { name: 'Try again' }));
+        await pass(0);
+        expect(screen.queryByTestId('feed-away-card')).toBeNull();
+    });

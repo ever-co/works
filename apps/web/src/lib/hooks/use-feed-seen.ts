@@ -65,10 +65,15 @@ function takeInterruptedVisit(head: FeedPageDto): InterruptedVisit | null {
     return isRecent && isSameReader ? left : null;
 }
 
+function timeSinceLastSeen({ asOf, lastSeenAt }: FeedVisitStart): number {
+    if (!lastSeenAt) return 0;
+    return Date.parse(asOf) - Date.parse(lastSeenAt);
+}
+
 /** The last visit was no earlier than the mark, so a fresh mark needs no question to the server. */
 function mayHaveBeenAway({ start, away }: FeedVisit): boolean {
-    if (away || start.unseenCount === 0 || !start.lastSeenAt) return false;
-    return Date.parse(start.asOf) - Date.parse(start.lastSeenAt) >= FEED_AWAY_MIN_MS;
+    if (away || start.unseenCount === 0) return false;
+    return timeSinceLastSeen(start) >= FEED_AWAY_MIN_MS;
 }
 
 function withMark(visit: FeedVisit, { lastSeenEntryId }: FeedSeenDto): FeedVisit {
@@ -139,11 +144,13 @@ export function useFeedSeen({ head, newestId, isNewestOnScreen }: UseFeedSeenOpt
         setSummarizing(true);
         const answer = await getFeedAwaySummary().catch(() => null);
         setSummarizing(false);
-        if (!answer?.success) return;
+        const away: FeedAwaySummaryResponseDto = answer?.success
+            ? answer.data
+            : { state: 'failed', awayForMs: timeSinceLastSeen(start) };
         setVisit((current) => {
             // Everything was marked as seen in the meantime, or a new visit began.
             if (current?.start !== start) return current;
-            return { ...current, away: answer.data };
+            return { ...current, away };
         });
     }, []);
 
