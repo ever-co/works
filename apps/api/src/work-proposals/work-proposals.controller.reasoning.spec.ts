@@ -1,3 +1,6 @@
+// The service's module graph reaches the ESM-only `better-auth`, which this CJS Jest cannot parse.
+jest.mock('./work-proposals.service', () => ({ WorkProposalsApiService: class {} }));
+
 import { WorkProposalsController } from './work-proposals.controller';
 import type { AuthenticatedUser } from '../auth/types/auth.types';
 
