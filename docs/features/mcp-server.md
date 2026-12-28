@@ -386,7 +386,7 @@ What happened in the workspace, for questions such as "what did my agents do las
 | `list_runs`            | The runs of all Agents for one day, week or month                                         |
 | `get_run_stats`        | Totals of that window: runs, success rate, errors, time, spend, tokens                    |
 | `get_run_receipt`      | One run's cost, usage, credits, files touched and Knowledge documents cited               |
-| `list_schedules`       | Every schedule in one list: next run, last run and how it ended                           |
+| `list_schedules`       | Every schedule in one list: next run, and the last result where the schedule keeps one    |
 | `get_schedules_health` | The schedules that can never run, each with the repair that would fix it                  |
 
 ### Agent Plugins (4 tools)

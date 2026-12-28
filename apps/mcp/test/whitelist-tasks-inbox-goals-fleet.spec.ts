@@ -173,6 +173,14 @@ describe('WHITELIST — workspace activity (search, feed, runs, schedules)', () 
 		}
 	});
 
+	it('says how to read on where the answer is one page of a longer list', () => {
+		const pagedTools = ['list_feed', 'list_runs', 'list_schedules'];
+		for (const toolName of pagedTools) {
+			const entry = WHITELIST.find((candidate) => candidate.toolName === toolName);
+			expect(entry?.description, toolName).toContain('nextCursor');
+		}
+	});
+
 	it('leaves running, pausing and resuming a schedule to a person', () => {
 		const scheduleMethods = WHITELIST.filter((entry) => entry.path.startsWith('/api/schedules')).map(
 			(entry) => entry.method

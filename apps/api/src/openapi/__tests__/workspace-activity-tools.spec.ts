@@ -38,6 +38,7 @@ interface DescribedParameter {
     name: string;
     in: string;
     required?: boolean;
+    schema?: { type?: string };
 }
 
 /**
@@ -106,5 +107,12 @@ describe('Workspace activity tools of the MCP server', () => {
         expect(namesOf('/api/schedules/page')).toEqual(
             expect.arrayContaining(['status', 'health', 'agentId', 'cursor']),
         );
+    });
+
+    it('takes the feed filters in the form the text of list_feed names', () => {
+        const typeOf = (name: string) =>
+            parametersOf('/api/feed').find((parameter) => parameter.name === name)?.schema?.type;
+        expect(typeOf('agentIds')).toBe('string');
+        expect(typeOf('kinds')).toBe('array');
     });
 });

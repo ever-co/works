@@ -397,7 +397,7 @@ export const WHITELIST: WhitelistEntry[] = [
 		path: '/api/feed',
 		toolName: 'list_feed',
 		description:
-			'Read the live feed, newest first: what Agents and people did in the workspace and the record each entry points at. failedOnly=true shows only what failed; agentIds and kinds take comma-separated lists; pass the cursor of a page to get the next older one.',
+			'Read the live feed, newest first: what Agents and people did in the workspace and the record each entry points at. failedOnly=true shows only what failed; agentIds is one text with commas between the ids, kinds is a list. Pass the nextCursor of a page as cursor to get the next older one.',
 		annotations: { readOnlyHint: true }
 	},
 	{
@@ -405,7 +405,7 @@ export const WHITELIST: WhitelistEntry[] = [
 		path: '/api/runs',
 		toolName: 'list_runs',
 		description:
-			'List the runs of all Agents for one day, week or month (granularity, date, timezone), newest first. Filter by agentId, status, kind, workId, missionId or text. For the runs of a single Agent there is also list_agent_runs.',
+			'List the runs of all Agents for one day, week or month (granularity, date, timezone), newest first. Filter by agentId, status, kind, workId, missionId or text. A page holds 50 runs unless limit asks for more (at most 200); total counts them all, and nextCursor, sent as cursor, gets the next page. For the runs of a single Agent there is also list_agent_runs.',
 		annotations: { readOnlyHint: true }
 	},
 	{
@@ -429,7 +429,7 @@ export const WHITELIST: WhitelistEntry[] = [
 		path: '/api/schedules/page',
 		toolName: 'list_schedules',
 		description:
-			'List every schedule of the workspace: recurring Tasks, Agent heartbeats, Work schedules, Mission ticks, data syncs, triggers and schedules on computers. Each row names the next run, the last run and how it ended (lastRunStatus). status=error shows those whose Agent or Mission is in error, health=never-runs the ones that cannot fire. The schedule of one Work is get_schedule.',
+			'List every schedule of the workspace: recurring Tasks, Agent heartbeats, Work schedules, Mission ticks, data syncs, triggers and schedules on computers. Each row names the next run, and the last run with its result (lastRunAt, lastRunStatus) where the schedule keeps one: null there does not mean it never ran. The Agent runs that schedules started, failed ones included, are in list_runs. status=error shows those whose Agent or Mission is in error, health=never-runs the ones that cannot fire. A page holds 50 rows; total counts them all, and nextCursor, sent as cursor, gets the next page. The schedule of one Work is get_schedule.',
 		annotations: { readOnlyHint: true }
 	},
 	{
