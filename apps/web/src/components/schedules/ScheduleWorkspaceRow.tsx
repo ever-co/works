@@ -1,6 +1,7 @@
 'use client';
 
 import { useLocale, useTranslations } from 'next-intl';
+import { usePageTimeZone } from '@/components/time-zone/PageTimeZone';
 import { ArrowUpRight } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { useMounted } from '@/lib/hooks/use-mounted';
@@ -45,6 +46,7 @@ export function ScheduleWorkspaceRow({
 }) {
     const t = useTranslations('dashboard.schedules');
     const locale = useLocale();
+    const timeZone = usePageTimeZone();
     const mounted = useMounted();
     const cadenceText = useCadenceText();
     const meta = SOURCE_META[schedule.sourceType];
@@ -53,9 +55,11 @@ export function ScheduleWorkspaceRow({
 
     const localTime =
         mounted && schedule.nextRunAt && schedule.cadenceRaw
-            ? new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit' }).format(
-                  new Date(schedule.nextRunAt),
-              )
+            ? new Intl.DateTimeFormat(locale, {
+                  timeZone,
+                  hour: '2-digit',
+                  minute: '2-digit',
+              }).format(new Date(schedule.nextRunAt))
             : null;
 
     return (
