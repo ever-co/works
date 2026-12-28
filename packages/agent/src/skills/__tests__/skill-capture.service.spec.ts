@@ -251,6 +251,17 @@ describe('SkillCaptureService', () => {
         expect(rows.get(skillId!)!.instructionsMd).toBe('My own words.');
     });
 
+    it('attaches the draft in the workspace of the Skill, also outside a request', async () => {
+        const { capture, draft, rows, bindings } = setUp();
+        const { skillId } = await capture.start(OMAR, { runId: RUN });
+        const workspace = { tenantId: 'tenant-1', organizationId: 'organization-1' };
+        Object.assign(rows.get(skillId!)!, workspace);
+
+        await draft(skillId!);
+
+        expect(bindings).toEqual([expect.objectContaining(workspace)]);
+    });
+
     it('starts a stranded draft again under the title and the owner asked for now', async () => {
         const { capture, dispatch, rows, bindings } = setUp();
         const { skillId } = await capture.start(OMAR, { runId: RUN });

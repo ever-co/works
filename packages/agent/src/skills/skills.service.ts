@@ -105,6 +105,8 @@ export interface CreateBindingInput {
     priority?: number;
     injectIntoAgent?: boolean;
     injectIntoGenerator?: boolean;
+    /** For a caller outside a request. Within one, the row belongs to the workspace of the request. */
+    workspace?: { tenantId: string | null; organizationId: string | null };
 }
 
 const MAX_BODY_BYTES = 64 * 1024;
@@ -509,6 +511,7 @@ export class SkillsService {
             priority: input.priority ?? 100,
             injectIntoAgent: input.injectIntoAgent ?? true,
             injectIntoGenerator: input.injectIntoGenerator ?? false,
+            ...input.workspace,
         });
 
         await this.logActivity({

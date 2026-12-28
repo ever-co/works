@@ -344,6 +344,10 @@ export class SkillCaptureService {
                 skillId: skill.id,
                 targetType: skill.ownerType,
                 targetId,
+                workspace: {
+                    tenantId: skill.tenantId ?? null,
+                    organizationId: skill.organizationId ?? null,
+                },
             });
         } catch (error) {
             this.logger.warn(`Skill ${skill.id} could not be attached: ${messageOf(error)}`);
