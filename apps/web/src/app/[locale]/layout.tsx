@@ -6,6 +6,7 @@ import { Toaster } from 'sonner';
 
 import './globals.css';
 import { themeInitScript } from '@/lib/theme-init';
+import { StoredTheme } from '@/components/stored-theme';
 import { TopLoader } from '@/components/ui/top-loader';
 import { APP_NAME, localeDirection } from '@/lib/constants';
 import { PostHogProvider } from '@/components/posthog/PostHogProvider';
@@ -41,6 +42,7 @@ export default async function RootLayout({
                 <script id="theme-init" dangerouslySetInnerHTML={{ __html: themeInitScript }} />
             </head>
             <body className="antialiased" suppressHydrationWarning>
+                <StoredTheme />
                 <TopLoader />
                 <NextIntlClientProvider>
                     <PostHogProvider>
