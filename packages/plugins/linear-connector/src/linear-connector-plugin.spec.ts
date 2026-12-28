@@ -346,10 +346,17 @@ describe('LinearConnectorPlugin', () => {
 			expect(result.complete).toBeUndefined();
 		});
 
-		it('marks the sweep as a backfill so the per-phase page bound engages', async () => {
-			issuesMock.mockResolvedValue(emptyPage());
-			const result = await plugin.backfill({ since: '2026-05-01T00:00:00.000Z', settings: SETTINGS });
-			expect(JSON.parse(result.nextCursor as string).f).toBe(1);
+		it('pages on past the bound of the first pull', async () => {
+			issuesMock.mockResolvedValue({ nodes: [], pageInfo: { hasNextPage: true, endCursor: 'more' } });
+			const since = '2026-05-01T00:00:00.000Z';
+			const first = await plugin.backfill({ since, settings: SETTINGS });
+			const position = JSON.parse(first.nextCursor as string);
+			const later = await plugin.backfill({
+				since,
+				cursor: JSON.stringify({ ...position, b: LINEAR_BACKFILL_MAX_PAGES }),
+				settings: SETTINGS
+			});
+			expect(JSON.parse(later.nextCursor as string)).toMatchObject({ p: 'issues', n: 'more' });
 		});
 
 		it('resumes from the returned cursor and reports completion at the end', async () => {

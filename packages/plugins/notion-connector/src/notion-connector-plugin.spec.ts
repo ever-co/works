@@ -605,20 +605,20 @@ describe('NotionConnectorPlugin', () => {
 			expect(searchMock).not.toHaveBeenCalled();
 		});
 
-		it('marks the sweep as a backfill so the page bound engages, and resumes from its cursor', async () => {
+		it('pages on past the bound of the first pull, and resumes from its cursor', async () => {
 			searchMock.mockResolvedValue({ results: [], has_more: true, next_cursor: 'more' });
 
 			const first = await plugin.backfill({ since: '2026-05-01T00:00:00.000Z', settings: SETTINGS });
-			const parsed = JSON.parse(first.nextCursor as string);
-			expect(parsed.f).toBe(1);
 			expect(first.complete).toBeUndefined();
 
-			await plugin.backfill({
+			const position = JSON.parse(first.nextCursor as string);
+			const later = await plugin.backfill({
 				since: '2026-05-01T00:00:00.000Z',
-				cursor: first.nextCursor,
+				cursor: JSON.stringify({ ...position, b: NOTION_BACKFILL_MAX_PAGES }),
 				settings: SETTINGS
 			});
 			expect(searchMock.mock.calls[1][0].start_cursor).toBe('more');
+			expect(later.nextCursor).toBeDefined();
 		});
 
 		it('rejects a malformed window loudly instead of sweeping something arbitrary', async () => {
