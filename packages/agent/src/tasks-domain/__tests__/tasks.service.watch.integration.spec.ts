@@ -199,7 +199,6 @@ describe('watching a Task by oneself', () => {
         expect(await tasks.listWatchersByChoice(marie, taskId, scope)).toEqual([paul]);
 
         await repo(User).update(paul, { tenantId: null });
-        await repo(OrganizationMember).delete({ userId: paul });
         expect(await tasks.listWatchersByChoice(marie, taskId, scope)).toEqual([]);
     });
 
