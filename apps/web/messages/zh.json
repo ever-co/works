@@ -11893,6 +11893,19 @@
                     "smokeCount": "{passed}/{total} passed"
                 }
             },
+            "appHealth": {
+                "title": "应用状态",
+                "openDeploy": "打开部署",
+                "unavailable": "无法读取应用状态。请重新加载页面后重试。",
+                "notChecked": "尚未检查",
+                "checkedRecently": "最近几分钟内已检查",
+                "down": "您的应用没有响应。",
+                "degraded": "您的应用有一部分无法运行。",
+                "unreachable": "Ever Works 无法访问您的集群，因此无法判断应用是否正在运行。",
+                "deploying": "正在进行部署。",
+                "lastDeploymentFailed": "上次部署失败。",
+                "outOfMemory": "{name} 在过去 24 小时内内存不足。"
+            },
             "appEnv": {
                 "errors": {
                     "invalidName": "名称须以字母或下划线开头，且只能使用 A–Z、0–9 和 _。",

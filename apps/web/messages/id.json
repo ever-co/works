@@ -11893,6 +11893,19 @@
                     "smokeCount": "{passed}/{total} passed"
                 }
             },
+            "appHealth": {
+                "title": "Status aplikasi",
+                "openDeploy": "Buka Penyebaran",
+                "unavailable": "Status aplikasi tidak dapat dibaca. Muat ulang halaman untuk mencoba lagi.",
+                "notChecked": "Belum diperiksa",
+                "checkedRecently": "Diperiksa dalam beberapa menit terakhir",
+                "down": "Aplikasi Anda tidak merespons.",
+                "degraded": "Sebagian aplikasi Anda tidak berfungsi.",
+                "unreachable": "Ever Works tidak dapat menjangkau kluster Anda, jadi tidak dapat mengetahui apakah aplikasi berjalan.",
+                "deploying": "Penyebaran sedang berjalan.",
+                "lastDeploymentFailed": "Penyebaran terakhir gagal.",
+                "outOfMemory": "{name} kehabisan memori dalam 24 jam terakhir."
+            },
             "appEnv": {
                 "errors": {
                     "invalidName": "Nama diawali huruf atau garis bawah dan hanya menggunakan A–Z, 0–9, dan _.",

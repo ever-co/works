@@ -11893,6 +11893,19 @@
                     "smokeCount": "{passed}/{total} passed"
                 }
             },
+            "appHealth": {
+                "title": "Stan aplikacji",
+                "openDeploy": "Otwórz Wdrożenie",
+                "unavailable": "Nie udało się odczytać stanu aplikacji. Odśwież stronę, aby spróbować ponownie.",
+                "notChecked": "Jeszcze nie sprawdzono",
+                "checkedRecently": "Sprawdzono w ciągu ostatnich kilku minut",
+                "down": "Twoja aplikacja nie odpowiada.",
+                "degraded": "Część Twojej aplikacji nie działa.",
+                "unreachable": "Ever Works nie może połączyć się z Twoim klastrem, więc nie wie, czy aplikacja działa.",
+                "deploying": "Trwa wdrożenie.",
+                "lastDeploymentFailed": "Ostatnie wdrożenie nie powiodło się.",
+                "outOfMemory": "W ciągu ostatnich 24 godzin komponentowi {name} zabrakło pamięci."
+            },
             "appEnv": {
                 "errors": {
                     "invalidName": "Nazwy zaczynają się od litery lub podkreślenia i zawierają tylko A–Z, 0–9 oraz _.",

@@ -11893,6 +11893,19 @@
                     "smokeCount": "{passed}/{total} passed"
                 }
             },
+            "appHealth": {
+                "title": "Status van de app",
+                "openDeploy": "Deployen openen",
+                "unavailable": "De status van de app kon niet worden gelezen. Laad de pagina opnieuw om het nog eens te proberen.",
+                "notChecked": "Nog niet gecontroleerd",
+                "checkedRecently": "In de afgelopen minuten gecontroleerd",
+                "down": "Je app reageert niet.",
+                "degraded": "Een deel van je app werkt niet.",
+                "unreachable": "Ever Works kan je cluster niet bereiken en weet daarom niet of de app draait.",
+                "deploying": "Er loopt nu een deployment.",
+                "lastDeploymentFailed": "De laatste deployment is mislukt.",
+                "outOfMemory": "{name} had in de afgelopen 24 uur te weinig geheugen."
+            },
             "appEnv": {
                 "errors": {
                     "invalidName": "Namen beginnen met een letter of een underscore en gebruiken alleen A–Z, 0–9 en _.",

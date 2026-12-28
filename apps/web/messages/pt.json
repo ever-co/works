@@ -11893,6 +11893,19 @@
                     "smokeCount": "{passed}/{total} passed"
                 }
             },
+            "appHealth": {
+                "title": "Status do aplicativo",
+                "openDeploy": "Abrir Implantação",
+                "unavailable": "Não foi possível ler o status do aplicativo. Recarregue a página para tentar novamente.",
+                "notChecked": "Ainda não verificado",
+                "checkedRecently": "Verificado nos últimos minutos",
+                "down": "Seu aplicativo não está respondendo.",
+                "degraded": "Parte do seu aplicativo não está funcionando.",
+                "unreachable": "O Ever Works não consegue acessar seu cluster e, por isso, não sabe se o aplicativo está no ar.",
+                "deploying": "Há uma implantação em andamento.",
+                "lastDeploymentFailed": "A última implantação falhou.",
+                "outOfMemory": "{name} ficou sem memória nas últimas 24 horas."
+            },
             "appEnv": {
                 "errors": {
                     "invalidName": "Os nomes começam com uma letra ou um sublinhado e usam apenas A–Z, 0–9 e _.",
