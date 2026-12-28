@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useTransition } from 'react';
+import { useEffect, useState, useTransition } from 'react';
 import { AuthUser } from '@/lib/auth';
 import { cn } from '@/lib/utils/cn';
 import { toast } from 'sonner';
@@ -24,8 +24,16 @@ import type {
     ImportEnrichmentConfig,
     ImportSourceType,
 } from '@/lib/api/types-only';
+import {
+    addressWithoutLogin,
+    clearCreateWorkDraft,
+    draftFlag,
+    draftText,
+    type CreateWorkDraftFields,
+    type CreateWorkDraftProps,
+} from '@/lib/works/create-work-draft.shared';
 
-interface WorkImportFormProps {
+interface WorkImportFormProps extends CreateWorkDraftProps {
     user: AuthUser;
     gitProvider?: string;
     deployProvider?: string;
@@ -35,6 +43,7 @@ type ImportStep = 'source' | 'analyzing' | 'choose_mode' | 'configure';
 type ImportPath = 'direct' | 'from_choose_mode';
 type ManualSourceType = Extract<ImportSourceType, 'data_repo' | 'awesome_readme'>;
 type AwesomeReadmeImportMode = 'clone' | 'reuse_source';
+type ImportSourceMethod = 'url' | 'repository';
 
 interface ImportProviderErrors {
     ai?: string;
@@ -68,15 +77,45 @@ function buildImportErrorMessage(
     return error ? `${error}\n${providerMessage}` : providerMessage;
 }
 
-export function WorkImportForm({ gitProvider, deployProvider }: WorkImportFormProps) {
+function draftSourceMethod(draft: CreateWorkDraftFields | null): ImportSourceMethod {
+    if (draftText(draft, 'sourceMethod') === 'repository') {
+        return 'repository';
+    }
+    return 'url';
+}
+
+function draftAwesomeReadmeMode(draft: CreateWorkDraftFields | null): AwesomeReadmeImportMode {
+    if (draftText(draft, 'awesomeReadmeImportMode') === 'reuse_source') {
+        return 'reuse_source';
+    }
+    return 'clone';
+}
+
+export function WorkImportForm({
+    gitProvider,
+    deployProvider,
+    draft = null,
+    onDraftChange,
+}: WorkImportFormProps) {
     const [step, setStep] = useState<ImportStep>('source');
-    const [sourceMethod, setSourceMethod] = useState<'url' | 'repository'>('url');
-    const [sourceUrl, setSourceUrl] = useState('');
-    const [workName, setWorkName] = useState('');
-    const [sync, setSync] = useState(false);
-    const [restoreWorksConfig, setRestoreWorksConfig] = useState(true);
-    const [awesomeReadmeImportMode, setAwesomeReadmeImportMode] =
-        useState<AwesomeReadmeImportMode>('clone');
+    const [sourceMethod, setSourceMethod] = useState<ImportSourceMethod>(() =>
+        draftSourceMethod(draft),
+    );
+    const [sourceUrl, setSourceUrl] = useState(draftText(draft, 'sourceUrl') ?? '');
+    const [workName, setWorkName] = useState(draftText(draft, 'workName') ?? '');
+    const [nameEdited, setNameEdited] = useState(draftFlag(draft, 'nameEdited') ?? false);
+    const [sync, setSync] = useState(draftFlag(draft, 'sync') ?? false);
+    const [restoreWorksConfig, setRestoreWorksConfig] = useState(
+        draftFlag(draft, 'restoreWorksConfig') ?? true,
+    );
+    const [awesomeReadmeImportMode, setAwesomeReadmeImportMode] = useState<AwesomeReadmeImportMode>(
+        () => draftAwesomeReadmeMode(draft),
+    );
+    // The repository is analyzed again after a Connect sign-in. For this address
+    // that one analysis leaves the name and the choices made before the sign-in.
+    const [returnedSourceUrl, setReturnedSourceUrl] = useState(
+        draftText(draft, 'sourceUrl') || null,
+    );
     const [analysisResult, setAnalysisResult] = useState<AnalyzeRepositoryResponseDto | null>(null);
     const [linkAnalysis, setLinkAnalysis] = useState<AnalyzeForLinkingResponseDto | null>(null);
     const [showLinkConfirm, setShowLinkConfirm] = useState(false);
@@ -88,9 +127,39 @@ export function WorkImportForm({ gitProvider, deployProvider }: WorkImportFormPr
     const router = useRouter();
     const t = useTranslations('dashboard.workCreation.import');
 
+    useEffect(() => {
+        onDraftChange?.({
+            sourceMethod,
+            sourceUrl: addressWithoutLogin(sourceUrl),
+            workName,
+            nameEdited,
+            sync,
+            restoreWorksConfig,
+            awesomeReadmeImportMode,
+        });
+    }, [
+        onDraftChange,
+        sourceMethod,
+        sourceUrl,
+        workName,
+        nameEdited,
+        sync,
+        restoreWorksConfig,
+        awesomeReadmeImportMode,
+    ]);
+
     const handleRepositorySelect = (repo: GitRepo) => {
+        if (repo.html_url === sourceUrl) {
+            return;
+        }
         setSourceUrl(repo.html_url);
         setWorkName(repo.name);
+        setNameEdited(false);
+    };
+
+    const handleWorkNameChange = (name: string) => {
+        setWorkName(name);
+        setNameEdited(true);
     };
 
     const handleAnalyze = async () => {
@@ -99,22 +168,31 @@ export function WorkImportForm({ gitProvider, deployProvider }: WorkImportFormPr
             return;
         }
 
+        const keepsReturnedChoices = returnedSourceUrl === sourceUrl;
+        const keepsReturnedName = keepsReturnedChoices && nameEdited;
+
         setStep('analyzing');
-        setWorkName('');
+        if (!keepsReturnedName) {
+            setWorkName('');
+            setNameEdited(false);
+        }
 
         startTransition(async () => {
             const result = await analyzeRepository(sourceUrl, gitProvider);
 
             if (result.success && result.data) {
                 setAnalysisResult(result.data);
-                setRestoreWorksConfig(true);
-                setAwesomeReadmeImportMode('clone');
+                if (!keepsReturnedChoices) {
+                    setRestoreWorksConfig(true);
+                    setAwesomeReadmeImportMode('clone');
+                }
 
                 if (result.data.error) {
                     toast.error(result.data.error);
                     setStep('source');
                 } else {
-                    if (result.data.repo) {
+                    setReturnedSourceUrl(null);
+                    if (result.data.repo && !keepsReturnedName) {
                         let repoName =
                             result.data.worksConfig?.name ||
                             result.data.baseSlug ||
@@ -227,6 +305,7 @@ export function WorkImportForm({ gitProvider, deployProvider }: WorkImportFormPr
             });
 
             if (result.success) {
+                clearCreateWorkDraft();
                 toast.success(result.message || t('success.linked'));
                 router.push(
                     result.workId ? ROUTES.DASHBOARD_WORK(result.workId) : ROUTES.DASHBOARD_WORKS,
@@ -274,6 +353,7 @@ export function WorkImportForm({ gitProvider, deployProvider }: WorkImportFormPr
             });
 
             if (result.success) {
+                clearCreateWorkDraft();
                 toast.success(result.message || t('success.started'));
                 router.push(
                     result.workId ? ROUTES.DASHBOARD_WORK(result.workId) : ROUTES.DASHBOARD_WORKS,
@@ -372,7 +452,7 @@ export function WorkImportForm({ gitProvider, deployProvider }: WorkImportFormPr
                         analysisResult={analysisResult}
                         sourceUrl={sourceUrl}
                         workName={workName}
-                        onWorkNameChange={setWorkName}
+                        onWorkNameChange={handleWorkNameChange}
                         manualSourceType={manualSourceType}
                         onManualSourceTypeChange={setManualSourceType}
                         sync={sync}
