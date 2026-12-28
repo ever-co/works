@@ -40,8 +40,9 @@ const CADENCE_LABELS: Partial<Record<WorkScheduleCadence, string>> = {
     [WorkScheduleCadence.MONTHLY]: '30d',
 };
 
-const formatDate = (date: string, locale: string) => {
+const formatDate = (date: string, locale: string, timeZone: string | undefined) => {
     return new Date(date).toLocaleDateString(locale, {
+        timeZone,
         month: 'short',
         day: 'numeric',
         year: 'numeric',
@@ -158,12 +159,18 @@ function StatusBadge({
     );
 }
 
-const formatScheduledDate = (date: string, locale: string) => {
+const formatScheduledDate = (date: string, locale: string, timeZone: string | undefined) => {
     const d = new Date(date);
-    const datePart = new Intl.DateTimeFormat(locale, { month: 'short', day: 'numeric' }).format(d);
-    const timePart = new Intl.DateTimeFormat(locale, { hour: 'numeric', minute: '2-digit' }).format(
-        d,
-    );
+    const datePart = new Intl.DateTimeFormat(locale, {
+        timeZone,
+        month: 'short',
+        day: 'numeric',
+    }).format(d);
+    const timePart = new Intl.DateTimeFormat(locale, {
+        timeZone,
+        hour: 'numeric',
+        minute: '2-digit',
+    }).format(d);
     return `${datePart}, ${timePart}`;
 };
 

@@ -6004,7 +6004,7 @@
                     "local": "La mia ora locale",
                     "utc": "UTC",
                     "current": "Gli orari sono mostrati nel fuso orario {zone}.",
-                    "unset": "Nessun fuso orario ancora scelto: gli orari sono mostrati in UTC.",
+                    "unset": "Nessun fuso orario ancora scelto: gli orari sono mostrati nel fuso orario di questo browser.",
                     "saveFailed": "Impossibile salvare il tuo fuso orario."
                 }
             },

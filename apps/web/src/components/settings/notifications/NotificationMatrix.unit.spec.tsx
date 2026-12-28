@@ -463,7 +463,21 @@ describe('NotificationMatrix', () => {
             expect(setQuietHours).toHaveBeenCalledWith({
                 quietHoursStart: null,
                 quietHoursEnd: null,
-                timezone: null,
+                timezone: 'UTC',
+            });
+        });
+
+        it('keeps the time zone chosen in Settings when a window is added', async () => {
+            const quietHours = { start: null, end: null, timezone: 'Asia/Tokyo' };
+            render(<NotificationMatrix initialMatrix={matrix({ quietHours })} />);
+            await act(async () => {
+                fireEvent.click(screen.getByText('quietHours.preset'));
+                await vi.advanceTimersByTimeAsync(0);
+            });
+            expect(setQuietHours).toHaveBeenCalledWith({
+                quietHoursStart: '22:00',
+                quietHoursEnd: '07:00',
+                timezone: 'Asia/Tokyo',
             });
         });
 

@@ -6270,7 +6270,7 @@
                     "local": "Mon heure locale",
                     "utc": "UTC",
                     "current": "Les heures sont affichées dans le fuseau {zone}.",
-                    "unset": "Aucun fuseau horaire choisi pour l’instant : les heures sont affichées en UTC.",
+                    "unset": "Aucun fuseau horaire choisi pour l’instant : les heures sont affichées dans le fuseau de ce navigateur.",
                     "saveFailed": "Impossible d’enregistrer votre fuseau horaire."
                 }
             },

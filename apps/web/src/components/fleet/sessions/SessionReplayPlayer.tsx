@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
+import { usePageTimeZone } from '@/components/time-zone/PageTimeZone';
 import { FastForward, Pause, Play, Rewind, SkipBack } from 'lucide-react';
 import type { FleetSessionRecordingManifest } from '@ever-works/contracts';
 import { Button } from '@/components/ui/button';
@@ -50,6 +51,7 @@ export function SessionReplayPlayer({
 }) {
     const t = useTranslations('fleet.sessions.replay');
     const locale = useLocale();
+    const timeZone = usePageTimeZone();
     const hostRef = useRef<HTMLDivElement | null>(null);
     const rendererRef = useRef<TerminalRenderer | null>(null);
     const [manifest, setManifest] = useState<FleetSessionRecordingManifest | null>(null);
@@ -168,9 +170,11 @@ export function SessionReplayPlayer({
               ? t('nothingYet')
               : t('notRecorded');
     const date = manifest?.firstAt
-        ? new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' }).format(
-              new Date(manifest.firstAt),
-          )
+        ? new Intl.DateTimeFormat(locale, {
+              timeZone,
+              dateStyle: 'medium',
+              timeStyle: 'short',
+          }).format(new Date(manifest.firstAt))
         : '';
 
     return (
@@ -323,8 +327,8 @@ export function SessionReplayPlayer({
                                         name: mark.span.requestedBy?.startsWith('agent:')
                                             ? t('anAgent')
                                             : t('someone'),
-                                        from: clock(mark.span.from, locale),
-                                        to: clock(mark.span.to, locale),
+                                        from: clock(mark.span.from, locale, timeZone),
+                                        to: clock(mark.span.to, locale, timeZone),
                                     })}
                                 </li>
                             ))}
@@ -336,9 +340,13 @@ export function SessionReplayPlayer({
     );
 }
 
-function clock(iso: string, locale: string): string {
+function clock(iso: string, locale: string, timeZone: string | undefined): string {
     const at = new Date(iso);
     return Number.isFinite(at.getTime())
-        ? new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit' }).format(at)
+        ? new Intl.DateTimeFormat(locale, {
+              timeZone,
+              hour: '2-digit',
+              minute: '2-digit',
+          }).format(at)
         : '';
 }

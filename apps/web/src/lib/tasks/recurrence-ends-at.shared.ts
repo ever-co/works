@@ -37,8 +37,11 @@ export function validZone(timeZone: string): string | null {
     }
 }
 
-/** `instant`'s wall-clock time in `timeZone`, as epoch ms of the same UTC fields. */
-function wallClock(instant: Date, timeZone: string): number {
+/**
+ * `instant`'s wall-clock time in `timeZone` (without one, the browser's own), as epoch ms of the
+ * same UTC fields.
+ */
+export function wallClock(instant: Date, timeZone: string | undefined): number {
     const parts = new Intl.DateTimeFormat('en-US', {
         timeZone,
         hourCycle: 'h23',

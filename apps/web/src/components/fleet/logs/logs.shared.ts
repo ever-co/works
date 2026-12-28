@@ -9,6 +9,7 @@ import {
     type FleetNodeView,
 } from '@ever-works/contracts';
 import type { SessionErrorRead } from '../sessions/sessions.shared';
+import { wallClock } from '@/lib/tasks/recurrence-ends-at.shared';
 import { sizeText } from '@/lib/utils/size-text';
 
 /**
@@ -360,13 +361,29 @@ export function formatLogBytes(bytes: number, locale: string): string {
     return sizeText(bytes / (1024 * 1024 * 1024), 'GB', locale, 1);
 }
 
+const logClocks = new Map<string | undefined, Intl.DateTimeFormat>();
+
+/** One formatter per zone: a log has thousands of lines, and making one is slow. */
+function logClock(timeZone: string | undefined): Intl.DateTimeFormat {
+    const known = logClocks.get(timeZone);
+    if (known) return known;
+    const clock = new Intl.DateTimeFormat('en-GB', {
+        timeZone,
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hourCycle: 'h23',
+    });
+    logClocks.set(timeZone, clock);
+    return clock;
+}
+
 /** `09:41:02` in the viewer's zone, or '' for a line without a stamp. */
-export function formatLogTime(ts: string | null): string {
+export function formatLogTime(ts: string | null, timeZone?: string): string {
     if (!ts) return '';
     const at = new Date(ts);
     if (Number.isNaN(at.getTime())) return '';
-    const pad = (n: number) => String(n).padStart(2, '0');
-    return `${pad(at.getHours())}:${pad(at.getMinutes())}:${pad(at.getSeconds())}`;
+    return logClock(timeZone).format(at);
 }
 
 /** Copy text (FR-19): plain text, one line per line, the time first when the line has one. */
@@ -380,15 +397,20 @@ export function logsCopyText(lines: readonly HeldLine[]): string {
 }
 
 /** `build-01-nginx.service-20261021-094102.log` (P3 download name, spec FR-40). */
-export function logsDownloadName(computer: string, source: string, at: Date): string {
+export function logsDownloadName(
+    computer: string,
+    source: string,
+    at: Date,
+    timeZone?: string,
+): string {
     const safe = (value: string) =>
         value
             .replace(/^[a-z]+:/, '')
             .replace(/[^A-Za-z0-9._-]+/g, '-')
             .replace(/^-+|-+$/g, '')
             .slice(0, 60) || 'log';
-    const pad = (n: number) => String(n).padStart(2, '0');
-    const stamp = `${at.getFullYear()}${pad(at.getMonth() + 1)}${pad(at.getDate())}-${pad(at.getHours())}${pad(at.getMinutes())}${pad(at.getSeconds())}`;
+    const [day, time] = new Date(wallClock(at, timeZone)).toISOString().split('T');
+    const stamp = `${day.replaceAll('-', '')}-${time.slice(0, 8).replaceAll(':', '')}`;
     return `${safe(computer)}-${safe(source)}-${stamp}.log`;
 }
 
