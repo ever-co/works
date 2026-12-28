@@ -3298,6 +3298,9 @@
                 "notice": "Agenten van {work}",
                 "empty": "Hier zijn geen Agenten van {work}. Probeer een ander tabblad.",
                 "showAll": "Alle Agenten tonen"
+            },
+            "readOnly": {
+                "notice": "Deze agent is van een collega. Alleen de eigenaar kan hem wijzigen."
             }
         },
         "runsPage": {
