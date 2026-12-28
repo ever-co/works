@@ -336,6 +336,44 @@ describe('SkillsService', () => {
         });
     });
 
+    describe('updateFromCatalog', () => {
+        const entry = {
+            slug: 'one',
+            title: 'One, better',
+            description: 'd2',
+            frontmatter: { name: 'one', description: 'd2' },
+            body: '# better',
+            version: '1.1.0',
+        };
+
+        it('replaces what the catalog wrote and keeps everything else', async () => {
+            skills.findByIdAndUser.mockResolvedValue(makeSkill());
+
+            await svc.updateFromCatalog('u1', 'sk1', { entry });
+
+            expect(skills.updateByIdAndUser).toHaveBeenCalledWith('sk1', 'u1', {
+                title: 'One, better',
+                description: 'd2',
+                frontmatter: { name: 'one', description: 'd2' },
+                instructionsMd: '# better',
+                contentHash: expect.any(String),
+                version: '1.1.0',
+                sourceCatalogVersion: '1.1.0',
+                sourceContentHash: expect.any(String),
+            });
+            expect(bindings.deleteByIdAndUser).not.toHaveBeenCalled();
+        });
+
+        it('keeps a text that was edited after the person confirmed', async () => {
+            skills.findByIdAndUser.mockResolvedValue(makeSkill({ contentHash: 'b'.repeat(64) }));
+
+            await expect(
+                svc.updateFromCatalog('u1', 'sk1', { entry, seenContentHash: 'a'.repeat(64) }),
+            ).rejects.toThrow(ConflictException);
+            expect(skills.updateByIdAndUser).not.toHaveBeenCalled();
+        });
+    });
+
     describe('createBinding', () => {
         it('requires targetId for non-tenant types', async () => {
             skills.findByIdAndUser.mockResolvedValueOnce(makeSkill());

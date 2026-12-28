@@ -30,6 +30,7 @@ import { assertNoSecrets } from '../utils/secret-scan';
 import { assertNoInjectionTokens } from '../utils/content-policy';
 import { findFreeSlug } from '../utils/free-slug';
 import { hasLetterOrDigit, slugifyOrHash, slugifyText } from '../utils/text.utils';
+import { hashCatalogContent } from './catalog-update';
 import { normalizeInvocationSlug } from './skill-invocation';
 import { skillBadRequest, skillConflict } from './skill-refusals';
 import { AgentRepository } from '../database/repositories/agent.repository';
@@ -80,6 +81,13 @@ export interface InstallFromCatalogInput {
         body: string;
         version: string;
     };
+}
+
+export interface UpdateFromCatalogInput {
+    /** The newer catalog entry, from `SkillsFacadeService.getEntry`. */
+    entry: InstallFromCatalogInput['entry'];
+    /** `contentHash` of the text the person saw when they confirmed: a later edit refuses the update. */
+    seenContentHash?: string;
 }
 
 export interface CreateBindingInput {
@@ -323,6 +331,7 @@ export class SkillsService {
             contentHash: hashBody(input.entry.body),
             sourceCatalogSlug: input.entry.slug,
             sourceCatalogVersion: input.entry.version,
+            sourceContentHash: hashCatalogContent(input.entry),
             sourcePath: input.catalogProviderId,
             version: input.entry.version,
         });
@@ -334,6 +343,46 @@ export class SkillsService {
         });
         await this.afterSkillWrite(created);
         return created;
+    }
+
+    /**
+     * Replaces what the catalog wrote in an installed Skill by its newer version. What the person
+     * attached it to, its command, its files and its switch stay.
+     */
+    async updateFromCatalog(
+        userId: string,
+        id: string,
+        input: UpdateFromCatalogInput,
+    ): Promise<Skill> {
+        const { entry, seenContentHash } = input;
+        assertBody(entry.body, 'catalog body');
+        const skill = await this.getOne(userId, id);
+        const isEditedMeanwhile =
+            seenContentHash !== undefined && seenContentHash !== skill.contentHash;
+        if (isEditedMeanwhile) {
+            throw skillConflict(
+                'skill_changed_meanwhile',
+                'This Skill was changed in the meantime. Reload the page, then update it.',
+            );
+        }
+        await this.skills.updateByIdAndUser(id, userId, {
+            title: entry.title,
+            description: entry.description,
+            frontmatter: entry.frontmatter,
+            instructionsMd: entry.body,
+            contentHash: hashBody(entry.body),
+            version: entry.version,
+            sourceCatalogVersion: entry.version,
+            sourceContentHash: hashCatalogContent(entry),
+        });
+        const updated = await this.getOne(userId, id);
+        await this.logActivity({
+            userId,
+            skillId: id,
+            actionType: ActivityActionType.SKILL_INSTALLED,
+        });
+        await this.afterSkillWrite(updated);
+        return updated;
     }
 
     // ── Bindings CRUD ─────────────────────────────────────────────
