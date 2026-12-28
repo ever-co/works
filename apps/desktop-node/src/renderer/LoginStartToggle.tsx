@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import type { DesktopLoginStartView, DesktopNodeBridge } from '../shared/ipc-contract';
 
-const READ_FAILED = 'It could not be read whether this app starts when you sign in. Reopen this window.';
+const READ_FAILED = 'It could not be read whether this app starts when you sign in.';
 const SAVE_FAILED = 'This could not be changed. Try again.';
 
 /** Start with the computer: the same switch as in the tray menu. */
@@ -10,13 +10,19 @@ export function LoginStartToggle({ bridge }: { bridge: DesktopNodeBridge }) {
 	const [saving, setSaving] = useState(false);
 	const [error, setError] = useState<string | undefined>();
 
+	const show = useCallback((next: DesktopLoginStartView) => {
+		setLoginStart(next);
+		setError(undefined);
+	}, []);
+
+	const load = useCallback(() => {
+		void bridge.getLoginStart().then(show, () => setError(READ_FAILED));
+	}, [bridge, show]);
+
 	useEffect(() => {
-		void bridge.getLoginStart().then(setLoginStart, () => setError(READ_FAILED));
-		return bridge.onLoginStart((next) => {
-			setLoginStart(next);
-			setError(undefined);
-		});
-	}, [bridge]);
+		load();
+		return bridge.onLoginStart(show);
+	}, [bridge, load, show]);
 
 	const change = async (enabled: boolean) => {
 		setSaving(true);
@@ -49,6 +55,13 @@ export function LoginStartToggle({ bridge }: { bridge: DesktopNodeBridge }) {
 			<p className="muted">The app then starts in the tray without opening this window.</p>
 			{loginStart?.note && <p className="muted">{loginStart.note}</p>}
 			{error && <div className="error-note">{error}</div>}
+			{error && !loginStart && (
+				<div className="actions">
+					<button className="secondary" onClick={load}>
+						Try again
+					</button>
+				</div>
+			)}
 		</div>
 	);
 }

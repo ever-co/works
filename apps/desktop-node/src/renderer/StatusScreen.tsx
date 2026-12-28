@@ -128,9 +128,9 @@ export function StatusScreen({ bridge, identity, onUnenrolled, onOfferSaved }: S
 				</button>
 			</div>
 			<p className="muted">
-				Pausing stops this machine leasing NEW work — the node stays online and jobs already running still
-				finish and report. Un-enrolling only forgets the local credential; the node stays in the Fleet page
-				until it is revoked there.
+				Pausing stops this machine leasing NEW work, also after a restart. The node stays connected, Fleet shows
+				it as paused, and jobs already running still finish and report. Un-enrolling only forgets the local
+				credential; the node stays in the Fleet page until it is revoked there.
 			</p>
 
 			<LoginStartToggle bridge={bridge} />
