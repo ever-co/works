@@ -217,6 +217,14 @@ describe('screens registry', () => {
         expect(hrefs).toContain(ROUTES.DASHBOARD_SETTINGS_NOTIFICATIONS);
     });
 
+    it('finds Settings, Sharing', () => {
+        const t = createEnTranslator();
+        const sharing = screensFor('/tasks').find((screen) => screen.id === 'settings.sharing');
+        expect(sharing?.href).toBe(ROUTES.DASHBOARD_SETTINGS_SHARING);
+        expect(sharing?.title(t)).toBe('Sharing');
+        expect(sharing?.breadcrumb?.(t)).toEqual(['Settings']);
+    });
+
     it('resolves every title and breadcrumb to an existing message', () => {
         const t = createEnTranslator();
         for (const screen of screensFor('/works/sample-id')) {
