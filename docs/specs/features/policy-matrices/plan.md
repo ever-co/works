@@ -106,6 +106,7 @@ Forward-only, per Constitution Principle V:
 | `GET /api/merge-policy/resolve`    | Effective merge policy + `source` + `chain` for a scope combination.  |
 | `GET /api/tool-grants/resolve`     | Effective matrix + `source` + `chain`.                                |
 | `GET /api/tool-grants/check`       | Decide a single tool name against the effective matrix.               |
+| `GET /api/tool-grants/tools`       | Every tool as it stands at one scope, plus the caller's row there.    |
 | `GET /api/tool-grants`             | List stored grant rows for the caller.                                |
 | `PUT /api/tool-grants`             | Upsert one grant row.                                                 |
 | `DELETE /api/tool-grants/:id`      | Delete one grant row.                                                 |

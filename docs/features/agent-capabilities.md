@@ -92,6 +92,19 @@ A tool is only usable when **both** answers are yes: the permission flag is on *
 
 **Reset to inherited** appears only when this Agent has a grant row of its own; it deletes the row so the Agent inherits everything from its Work, organization and tenant again.
 
+### One rule for all your Agents: the Tool access card {#tool-access-card}
+
+To keep a tool away from every Agent at once, open the **Tool access** card one level up:
+
+- **Settings → Organization** (`/settings/organization`) for all the Agents you have in an Organization;
+- the Work's **Settings** for the Agents you have in one Work.
+
+Switch the tool off there. It is blocked for each of your Agents below that level, including the ones you add later, and their Capabilities tab shows the tool as **Denied by** the level that decided. The card counts the blocked tools, can show them alone, and names the level above when a switch is locked because the workspace or the Organization already blocks the tool.
+
+**Rules by name** covers what the list cannot show: the tools of a connected MCP server (`mcp__<server>__<tool>`), or a whole family such as `mcp__crm__*`. Providers that offer **Access levels** (**Read only** / **Read and write**) have their picker on the card too. **Remove all rules set here** deletes the row of that level, after a question.
+
+A rule belongs to the person who sets it and covers the Agents that person owns. Agents of other members keep their own rules. A change counts from the next run of each Agent.
+
 ### Pattern syntax
 
 Grant patterns are deliberately tiny — three forms and nothing else, matched case-insensitively, because a grant that silently misses on capitalisation is a security bug rather than a nicety:
@@ -110,6 +123,7 @@ A tool name must match `^[A-Za-z0-9_.:-]{1,120}$`; an allow or deny pattern is t
 | ----------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
 | `GET /api/tool-grants/resolve?workId=&agentId=&organizationId=`         | The effective matrix, the `source` scope, and the full `chain` (least → most specific, including rejected patterns).  |
 | `GET /api/tool-grants/check?toolName=&workId=&agentId=&organizationId=` | One tool, one answer: `allowed`, the deciding `source`, a stable `code` and a human-readable reason.                  |
+| `GET /api/tool-grants/tools?scopeType=&scopeId=`                        | Every tool as it stands at one scope, with the scope that decided it, the chain and your stored row there.            |
 | `GET /api/tool-grants`                                                  | List your own stored grant rows, one per scope.                                                                       |
 | `PUT /api/tool-grants`                                                  | Create or update one scope's row. A second write for the same scope **updates** it — a scope never contributes twice. |
 | `DELETE /api/tool-grants/:id`                                           | Delete a row; that scope goes back to inheriting.                                                                     |
