@@ -3000,7 +3000,7 @@
                 "conversation": "Обсуждение",
                 "noMessages": "Нет сообщений.",
                 "post": "Отправить",
-                "draftPlaceholder": "Напишите сообщение. Используйте @agent-slug, чтобы связаться с агентом.",
+                "draftPlaceholder": "Напишите сообщение. Введите @, чтобы упомянуть человека или агента.",
                 "attachments": "Вложения",
                 "fileCount": "{count, plural, one {# файл} few {# файла} many {# файлов} other {# файлов}}",
                 "dropFiles": "Перетащите файл сюда или",

@@ -3000,7 +3000,7 @@
                 "conversation": "Conversa",
                 "noMessages": "Nenhuma mensagem ainda.",
                 "post": "Publicar",
-                "draftPlaceholder": "Escreva uma mensagem. Use @agent-slug para pingar um Agente.",
+                "draftPlaceholder": "Escreva uma mensagem. Digite @ para mencionar uma pessoa ou um Agente.",
                 "attachments": "Anexos",
                 "fileCount": "{count, plural, one {# arquivo} other {# arquivos}}",
                 "dropFiles": "Arraste e solte um arquivo aqui ou",
