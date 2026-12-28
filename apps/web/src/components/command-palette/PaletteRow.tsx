@@ -17,14 +17,18 @@ interface PaletteRowProps {
 /**
  * One palette row: icon · title · optional secondary line · optional status
  * badge. Status is always a text badge, never colour alone. Rows are at least
- * 44 px tall on small screens so they stay comfortable touch targets.
+ * 44 px tall on small screens so they stay comfortable touch targets. A row that
+ * cannot be chosen says why at its end, in place of the status, and the list
+ * primitive keeps it out of the keys and the clicks.
  */
 export function PaletteRow({ row, onActivate }: PaletteRowProps) {
     const Icon = row.icon;
     const hasASide = ICONS_WITH_A_SIDE.has(row.icon);
+    const isDisabled = Boolean(row.disabledReason);
     return (
         <Command.Item
             value={row.key}
+            disabled={isDisabled}
             onSelect={() => onActivate(row)}
             data-testid="command-palette-row"
             data-row-key={row.key}
@@ -56,7 +60,15 @@ export function PaletteRow({ row, onActivate }: PaletteRowProps) {
                     </span>
                 ) : null}
             </span>
-            {row.badge ? (
+            {row.disabledReason ? (
+                <span
+                    data-testid="command-palette-row-reason"
+                    className="max-w-[45%] shrink-0 text-end text-xs"
+                >
+                    {row.disabledReason}
+                </span>
+            ) : null}
+            {row.badge && !isDisabled ? (
                 <span
                     data-testid="command-palette-row-badge"
                     className={cn(
