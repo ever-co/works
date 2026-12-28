@@ -14,7 +14,9 @@ export const TASK_REFUSAL_CODES = [
 	'TASK_NOT_PERMITTED',
 	/** The caller approves or rejects a Task nobody asked them to approve. */
 	'TASK_APPROVAL_NOT_ASKED',
-	/** An approval or a rejection of a Task that is not in review. */
+	/** The caller answers the review of a Task nobody asked them to review. */
+	'TASK_REVIEW_NOT_ASKED',
+	/** An approval, a rejection or a review of a Task that is not in review. */
 	'TASK_NOT_IN_REVIEW',
 	/** The parent asked for is the Task itself or one of its sub-tasks. */
 	'TASK_PARENT_CYCLE'
