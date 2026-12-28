@@ -3918,6 +3918,43 @@
                 "description": "Nội dung Skill dùng lại được (quy ước, tài liệu tham khảo, hướng dẫn phong cách) mà Agent của bạn có thể đưa vào qua ràng buộc."
             }
         },
+        "skillPackage": {
+            "button": "Tải xuống dưới dạng gói",
+            "title": "Tải Skill xuống dưới dạng gói",
+            "description": "Một tệp zip gồm các Skill bạn chọn: hướng dẫn và tệp của chúng. Các công cụ hỗ trợ tiêu chuẩn Agent Plugins có thể cài đặt tệp này.",
+            "nameLabel": "Tên gói",
+            "nameHint": "Chữ thường, chữ số, dấu gạch nối và dấu chấm.",
+            "nameRefused": "Gói không thể có tên này. Hãy dùng chữ thường, chữ số, dấu gạch nối và dấu chấm.",
+            "useName": "Dùng {name}",
+            "skillsLabel": "Skill",
+            "search": "Tìm kiếm Skill",
+            "chosen": "Số Skill đã chọn: {count}",
+            "chooseAll": "Chọn tất cả",
+            "clearAll": "Bỏ chọn",
+            "noMatch": "Không có Skill nào khớp với tìm kiếm này.",
+            "tooMany": "Một gói chứa tối đa {max} Skill. Hãy chọn ít hơn.",
+            "packedAs": "Tên trong gói: {name}",
+            "openSkill": "Mở Skill",
+            "loading": "Đang tải các Skill của bạn…",
+            "loadFailed": "Không thể tải các Skill của bạn.",
+            "tryAgain": "Thử lại",
+            "empty": "Không gian làm việc này chưa có Skill nào. Hãy tạo một Skill trước.",
+            "newSkill": "Skill mới",
+            "skillsRefused": "Một số Skill chưa thể đưa vào gói. Hãy sửa hoặc bỏ chúng ra.",
+            "tooLarge": "Tệp của các Skill này cộng lại lớn hơn {max} MB. Hãy chọn ít Skill hơn.",
+            "failed": "Không thể tạo gói. Hãy thử lại.",
+            "done": "Đã tải xuống {name}.",
+            "cancel": "Hủy",
+            "download": "Tải gói xuống",
+            "problem": {
+                "nameRefused": "Không thể dùng tên {name} trong gói.",
+                "nameRepeated": "Một Skill khác đã chọn có tên {name} rồi.",
+                "descriptionMissing": "Skill này không có mô tả, mà gói thì cần. Hãy mở Skill và thêm mô tả.",
+                "descriptionTooLong": "Mô tả dài hơn {max} ký tự. Hãy mở Skill và rút ngắn.",
+                "toolsUnusable": "Các công cụ được phép này có dấu cách mà gói không lưu được: {tools}",
+                "fileUnreadable": "Không còn đọc được các tệp này: {files}. Hãy mở Skill và tải chúng lên lại, hoặc xóa chúng."
+            }
+        },
         "templatesPage": {
             "title": "Mẫu",
             "subtitle": "Các điểm khởi đầu được xây dựng sẵn cho Agent, Skill, và Task.",

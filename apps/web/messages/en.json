@@ -4163,6 +4163,43 @@
                 "description": "Reusable Skill bodies — conventions, references, style guides — your Agents can pull in via bindings."
             }
         },
+        "skillPackage": {
+            "button": "Download as package",
+            "title": "Download skills as a package",
+            "description": "One zip file with the skills you choose: their instructions and their files. Tools that support the Agent Plugins standard can install it.",
+            "nameLabel": "Package name",
+            "nameHint": "Lowercase letters, digits, hyphens and periods.",
+            "nameRefused": "A package cannot have this name. Use lowercase letters, digits, hyphens and periods.",
+            "useName": "Use {name}",
+            "skillsLabel": "Skills",
+            "search": "Search skills",
+            "chosen": "Skills chosen: {count}",
+            "chooseAll": "Choose all",
+            "clearAll": "Clear choice",
+            "noMatch": "No skill matches this search.",
+            "tooMany": "A package can hold {max} skills at most. Choose fewer.",
+            "packedAs": "Name in the package: {name}",
+            "openSkill": "Open skill",
+            "loading": "Loading your skills…",
+            "loadFailed": "Your skills could not be loaded.",
+            "tryAgain": "Try again",
+            "empty": "There are no skills in this workspace yet. Create one first.",
+            "newSkill": "New Skill",
+            "skillsRefused": "Some skills cannot go into the package yet. Fix them, or leave them out.",
+            "tooLarge": "The files of these skills are larger than {max} MB together. Choose fewer skills.",
+            "failed": "The package could not be made. Try again.",
+            "done": "{name} was downloaded.",
+            "cancel": "Cancel",
+            "download": "Download package",
+            "problem": {
+                "nameRefused": "The name {name} cannot be used in a package.",
+                "nameRepeated": "Another chosen skill is already called {name}.",
+                "descriptionMissing": "This skill has no description, and a package needs one. Open the skill and add it.",
+                "descriptionTooLong": "The description is longer than {max} characters. Open the skill and shorten it.",
+                "toolsUnusable": "These allowed tools contain a space, which a package cannot store: {tools}",
+                "fileUnreadable": "These files can no longer be read: {files}. Open the skill and upload them again, or remove them."
+            }
+        },
         "templatesPage": {
             "title": "Templates",
             "subtitle": "Pre-built starting points for Agents, Skills, and Tasks.",

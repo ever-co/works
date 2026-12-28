@@ -3918,6 +3918,43 @@
                 "description": "Herbruikbare Vaardigheidsteksten (conventies, naslag, stijlgidsen) die je Agenten via bindingen kunnen gebruiken."
             }
         },
+        "skillPackage": {
+            "button": "Downloaden als pakket",
+            "title": "Vaardigheden downloaden als pakket",
+            "description": "Eén zipbestand met de vaardigheden die je kiest: hun instructies en hun bestanden. Programma's die de standaard Agent Plugins ondersteunen, kunnen het installeren.",
+            "nameLabel": "Pakketnaam",
+            "nameHint": "Kleine letters, cijfers, koppeltekens en punten.",
+            "nameRefused": "Een pakket kan deze naam niet hebben. Gebruik kleine letters, cijfers, koppeltekens en punten.",
+            "useName": "{name} gebruiken",
+            "skillsLabel": "Vaardigheden",
+            "search": "Vaardigheden zoeken",
+            "chosen": "Gekozen vaardigheden: {count}",
+            "chooseAll": "Alles kiezen",
+            "clearAll": "Keuze wissen",
+            "noMatch": "Geen vaardigheid past bij deze zoekopdracht.",
+            "tooMany": "Een pakket kan hoogstens {max} vaardigheden bevatten. Kies er minder.",
+            "packedAs": "Naam in het pakket: {name}",
+            "openSkill": "Vaardigheid openen",
+            "loading": "Je vaardigheden worden geladen…",
+            "loadFailed": "Je vaardigheden konden niet worden geladen.",
+            "tryAgain": "Opnieuw proberen",
+            "empty": "Er zijn nog geen vaardigheden in deze werkruimte. Maak er eerst een.",
+            "newSkill": "Nieuwe Vaardigheid",
+            "skillsRefused": "Sommige vaardigheden kunnen nog niet in het pakket. Verbeter ze of laat ze weg.",
+            "tooLarge": "De bestanden van deze vaardigheden zijn samen groter dan {max} MB. Kies minder vaardigheden.",
+            "failed": "Het pakket kon niet worden gemaakt. Probeer het opnieuw.",
+            "done": "{name} is gedownload.",
+            "cancel": "Annuleren",
+            "download": "Pakket downloaden",
+            "problem": {
+                "nameRefused": "De naam {name} kan niet in een pakket worden gebruikt.",
+                "nameRepeated": "Een andere gekozen vaardigheid heet al {name}.",
+                "descriptionMissing": "Deze vaardigheid heeft geen beschrijving en een pakket heeft die nodig. Open de vaardigheid en voeg er een toe.",
+                "descriptionTooLong": "De beschrijving is langer dan {max} tekens. Open de vaardigheid en kort haar in.",
+                "toolsUnusable": "Deze toegestane tools bevatten een spatie, die een pakket niet kan opslaan: {tools}",
+                "fileUnreadable": "Deze bestanden kunnen niet meer worden gelezen: {files}. Open de vaardigheid en upload ze opnieuw, of verwijder ze."
+            }
+        },
         "templatesPage": {
             "title": "Sjablonen",
             "subtitle": "Vooraf gebouwde startpunten voor Agenten, Vaardigheden, en Taken.",

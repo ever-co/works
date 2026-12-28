@@ -3949,6 +3949,43 @@
                 "description": "Textos de Habilidades reutilizables (convenciones, referencias, guías de estilo) que tus Agentes pueden incorporar mediante vínculos."
             }
         },
+        "skillPackage": {
+            "button": "Descargar como paquete",
+            "title": "Descargar habilidades como paquete",
+            "description": "Un archivo zip con las habilidades que elijas: sus instrucciones y sus archivos. Las herramientas compatibles con el estándar Agent Plugins pueden instalarlo.",
+            "nameLabel": "Nombre del paquete",
+            "nameHint": "Letras minúsculas, cifras, guiones y puntos.",
+            "nameRefused": "Un paquete no puede llevar este nombre. Usa letras minúsculas, cifras, guiones y puntos.",
+            "useName": "Usar {name}",
+            "skillsLabel": "Habilidades",
+            "search": "Buscar habilidades",
+            "chosen": "Habilidades elegidas: {count}",
+            "chooseAll": "Elegir todas",
+            "clearAll": "Quitar la selección",
+            "noMatch": "Ninguna habilidad coincide con esta búsqueda.",
+            "tooMany": "Un paquete admite como máximo {max} habilidades. Elige menos.",
+            "packedAs": "Nombre en el paquete: {name}",
+            "openSkill": "Abrir habilidad",
+            "loading": "Cargando tus habilidades…",
+            "loadFailed": "No se pudieron cargar tus habilidades.",
+            "tryAgain": "Intentar de nuevo",
+            "empty": "Todavía no hay habilidades en este espacio de trabajo. Crea una primero.",
+            "newSkill": "Nueva Habilidad",
+            "skillsRefused": "Algunas habilidades aún no pueden ir en el paquete. Corrígelas o déjalas fuera.",
+            "tooLarge": "Los archivos de estas habilidades superan juntos los {max} MB. Elige menos habilidades.",
+            "failed": "No se pudo crear el paquete. Inténtalo de nuevo.",
+            "done": "Se ha descargado {name}.",
+            "cancel": "Cancelar",
+            "download": "Descargar paquete",
+            "problem": {
+                "nameRefused": "El nombre {name} no se puede usar en un paquete.",
+                "nameRepeated": "Otra habilidad elegida ya se llama {name}.",
+                "descriptionMissing": "Esta habilidad no tiene descripción y un paquete la necesita. Abre la habilidad y añádela.",
+                "descriptionTooLong": "La descripción supera los {max} caracteres. Abre la habilidad y acórtala.",
+                "toolsUnusable": "Estas herramientas permitidas contienen un espacio, que un paquete no puede guardar: {tools}",
+                "fileUnreadable": "Estos archivos ya no se pueden leer: {files}. Abre la habilidad y vuelve a subirlos, o quítalos."
+            }
+        },
         "templatesPage": {
             "title": "Plantillas",
             "subtitle": "Puntos de partida preconstruidos para Agentes, Habilidades y Tareas.",

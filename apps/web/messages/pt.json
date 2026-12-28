@@ -3918,6 +3918,43 @@
                 "description": "Textos de Habilidades reutilizáveis (convenções, referências, guias de estilo) que seus Agentes podem incluir por meio de vinculações."
             }
         },
+        "skillPackage": {
+            "button": "Baixar como pacote",
+            "title": "Baixar habilidades como pacote",
+            "description": "Um arquivo zip com as habilidades que você escolher: suas instruções e seus arquivos. Ferramentas compatíveis com o padrão Agent Plugins podem instalá-lo.",
+            "nameLabel": "Nome do pacote",
+            "nameHint": "Letras minúsculas, dígitos, hifens e pontos.",
+            "nameRefused": "Um pacote não pode ter este nome. Use letras minúsculas, dígitos, hifens e pontos.",
+            "useName": "Usar {name}",
+            "skillsLabel": "Habilidades",
+            "search": "Pesquisar habilidades",
+            "chosen": "Habilidades escolhidas: {count}",
+            "chooseAll": "Escolher todas",
+            "clearAll": "Limpar escolha",
+            "noMatch": "Nenhuma habilidade corresponde a esta pesquisa.",
+            "tooMany": "Um pacote pode ter no máximo {max} habilidades. Escolha menos.",
+            "packedAs": "Nome no pacote: {name}",
+            "openSkill": "Abrir habilidade",
+            "loading": "Carregando suas habilidades…",
+            "loadFailed": "Não foi possível carregar suas habilidades.",
+            "tryAgain": "Tentar novamente",
+            "empty": "Ainda não há habilidades neste espaço de trabalho. Crie uma primeiro.",
+            "newSkill": "Nova Habilidade",
+            "skillsRefused": "Algumas habilidades ainda não podem entrar no pacote. Corrija-as ou deixe-as de fora.",
+            "tooLarge": "Os arquivos destas habilidades passam juntos de {max} MB. Escolha menos habilidades.",
+            "failed": "Não foi possível criar o pacote. Tente novamente.",
+            "done": "{name} foi baixado.",
+            "cancel": "Cancelar",
+            "download": "Baixar pacote",
+            "problem": {
+                "nameRefused": "O nome {name} não pode ser usado em um pacote.",
+                "nameRepeated": "Outra habilidade escolhida já se chama {name}.",
+                "descriptionMissing": "Esta habilidade não tem descrição, e um pacote precisa de uma. Abra a habilidade e adicione-a.",
+                "descriptionTooLong": "A descrição passa de {max} caracteres. Abra a habilidade e encurte-a.",
+                "toolsUnusable": "Estas ferramentas permitidas contêm um espaço, que um pacote não consegue guardar: {tools}",
+                "fileUnreadable": "Estes arquivos não podem mais ser lidos: {files}. Abra a habilidade e envie-os de novo, ou remova-os."
+            }
+        },
         "templatesPage": {
             "title": "Modelos",
             "subtitle": "Pontos de partida pré-construídos para Agentes, Habilidades e Tarefas.",

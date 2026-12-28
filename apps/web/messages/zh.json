@@ -3918,6 +3918,43 @@
                 "description": "可重复使用的技能内容（约定、参考资料、风格指南），你的智能体可以通过绑定来引入。"
             }
         },
+        "skillPackage": {
+            "button": "下载为软件包",
+            "title": "将技能下载为软件包",
+            "description": "一个 zip 文件，包含您选择的技能及其说明和文件。支持 Agent Plugins 标准的工具可以安装它。",
+            "nameLabel": "软件包名称",
+            "nameHint": "小写字母、数字、连字符和句点。",
+            "nameRefused": "软件包不能使用此名称。请使用小写字母、数字、连字符和句点。",
+            "useName": "使用 {name}",
+            "skillsLabel": "技能",
+            "search": "搜索技能",
+            "chosen": "已选技能：{count}",
+            "chooseAll": "全选",
+            "clearAll": "清除选择",
+            "noMatch": "没有与此搜索匹配的技能。",
+            "tooMany": "一个软件包最多可包含 {max} 项技能。请少选一些。",
+            "packedAs": "在软件包中的名称：{name}",
+            "openSkill": "打开技能",
+            "loading": "正在加载您的技能…",
+            "loadFailed": "无法加载您的技能。",
+            "tryAgain": "重试",
+            "empty": "此工作区还没有技能。请先创建一项。",
+            "newSkill": "新技能",
+            "skillsRefused": "部分技能还不能放入软件包。请修正它们，或不选它们。",
+            "tooLarge": "这些技能的文件合计超过 {max} MB。请少选一些技能。",
+            "failed": "无法创建软件包。请重试。",
+            "done": "已下载 {name}。",
+            "cancel": "取消",
+            "download": "下载软件包",
+            "problem": {
+                "nameRefused": "名称 {name} 不能在软件包中使用。",
+                "nameRepeated": "另一项已选技能已使用名称 {name}。",
+                "descriptionMissing": "此技能没有描述，而软件包需要描述。请打开该技能并添加描述。",
+                "descriptionTooLong": "描述超过 {max} 个字符。请打开该技能并缩短描述。",
+                "toolsUnusable": "这些允许的工具包含空格，软件包无法保存：{tools}",
+                "fileUnreadable": "这些文件已无法读取：{files}。请打开该技能并重新上传，或将其移除。"
+            }
+        },
         "templatesPage": {
             "title": "模板",
             "subtitle": "智能体、技能和任务的预置起点。",

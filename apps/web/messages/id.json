@@ -3918,6 +3918,43 @@
                 "description": "Teks Keterampilan yang dapat dipakai ulang (konvensi, referensi, panduan gaya) yang dapat disertakan Agen Anda melalui penyambungan."
             }
         },
+        "skillPackage": {
+            "button": "Unduh sebagai paket",
+            "title": "Unduh Keterampilan sebagai paket",
+            "description": "Satu file zip berisi Keterampilan yang Anda pilih: instruksi dan filenya. Alat yang mendukung standar Agent Plugins dapat memasangnya.",
+            "nameLabel": "Nama paket",
+            "nameHint": "Huruf kecil, angka, tanda hubung, dan titik.",
+            "nameRefused": "Paket tidak bisa memakai nama ini. Gunakan huruf kecil, angka, tanda hubung, dan titik.",
+            "useName": "Gunakan {name}",
+            "skillsLabel": "Keterampilan",
+            "search": "Cari Keterampilan",
+            "chosen": "Keterampilan dipilih: {count}",
+            "chooseAll": "Pilih semua",
+            "clearAll": "Hapus pilihan",
+            "noMatch": "Tidak ada Keterampilan yang cocok dengan pencarian ini.",
+            "tooMany": "Satu paket memuat paling banyak {max} Keterampilan. Pilih lebih sedikit.",
+            "packedAs": "Nama di dalam paket: {name}",
+            "openSkill": "Buka Keterampilan",
+            "loading": "Memuat Keterampilan Anda…",
+            "loadFailed": "Keterampilan Anda tidak dapat dimuat.",
+            "tryAgain": "Coba lagi",
+            "empty": "Belum ada Keterampilan di ruang kerja ini. Buat satu dulu.",
+            "newSkill": "Keterampilan Baru",
+            "skillsRefused": "Beberapa Keterampilan belum bisa masuk ke paket. Perbaiki atau tinggalkan.",
+            "tooLarge": "File dari Keterampilan ini bersama-sama lebih besar dari {max} MB. Pilih lebih sedikit Keterampilan.",
+            "failed": "Paket tidak dapat dibuat. Coba lagi.",
+            "done": "{name} telah diunduh.",
+            "cancel": "Batal",
+            "download": "Unduh paket",
+            "problem": {
+                "nameRefused": "Nama {name} tidak dapat dipakai dalam paket.",
+                "nameRepeated": "Keterampilan lain yang dipilih sudah bernama {name}.",
+                "descriptionMissing": "Keterampilan ini tidak punya deskripsi, padahal paket membutuhkannya. Buka Keterampilan dan tambahkan.",
+                "descriptionTooLong": "Deskripsinya lebih panjang dari {max} karakter. Buka Keterampilan dan persingkat.",
+                "toolsUnusable": "Alat yang diizinkan ini mengandung spasi, yang tidak dapat disimpan dalam paket: {tools}",
+                "fileUnreadable": "File ini tidak dapat dibaca lagi: {files}. Buka Keterampilan lalu unggah lagi, atau hapus."
+            }
+        },
         "templatesPage": {
             "title": "Template",
             "subtitle": "Titik awal yang telah dibangun sebelumnya untuk Agen, Keterampilan, dan Tugas.",

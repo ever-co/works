@@ -3918,6 +3918,43 @@
                 "description": "에이전트가 바인딩을 통해 가져다 쓸 수 있는 재사용 가능한 스킬 텍스트입니다(규칙, 참고 자료, 스타일 가이드)."
             }
         },
+        "skillPackage": {
+            "button": "패키지로 다운로드",
+            "title": "스킬을 패키지로 다운로드",
+            "description": "선택한 스킬의 지침과 파일을 하나의 zip 파일로 묶습니다. Agent Plugins 표준을 지원하는 도구에서 설치할 수 있습니다.",
+            "nameLabel": "패키지 이름",
+            "nameHint": "영문 소문자, 숫자, 하이픈, 마침표를 사용할 수 있습니다.",
+            "nameRefused": "이 이름은 패키지에 사용할 수 없습니다. 영문 소문자, 숫자, 하이픈, 마침표를 사용하세요.",
+            "useName": "{name} 사용",
+            "skillsLabel": "스킬",
+            "search": "스킬 검색",
+            "chosen": "선택한 스킬: {count}",
+            "chooseAll": "모두 선택",
+            "clearAll": "선택 해제",
+            "noMatch": "이 검색과 일치하는 스킬이 없습니다.",
+            "tooMany": "패키지에는 스킬을 최대 {max}개까지 담을 수 있습니다. 더 적게 선택하세요.",
+            "packedAs": "패키지 안의 이름: {name}",
+            "openSkill": "스킬 열기",
+            "loading": "스킬을 불러오는 중…",
+            "loadFailed": "스킬을 불러오지 못했습니다.",
+            "tryAgain": "다시 시도",
+            "empty": "이 워크스페이스에는 아직 스킬이 없습니다. 먼저 하나를 만드세요.",
+            "newSkill": "새 스킬",
+            "skillsRefused": "일부 스킬은 아직 패키지에 넣을 수 없습니다. 수정하거나 선택에서 빼세요.",
+            "tooLarge": "이 스킬들의 파일을 합치면 {max}MB보다 큽니다. 스킬을 더 적게 선택하세요.",
+            "failed": "패키지를 만들지 못했습니다. 다시 시도하세요.",
+            "done": "{name} 파일을 다운로드했습니다.",
+            "cancel": "취소",
+            "download": "패키지 다운로드",
+            "problem": {
+                "nameRefused": "{name} 이름은 패키지에서 사용할 수 없습니다.",
+                "nameRepeated": "선택한 다른 스킬의 이름이 이미 {name}입니다.",
+                "descriptionMissing": "이 스킬에는 설명이 없지만 패키지에는 설명이 필요합니다. 스킬을 열어 추가하세요.",
+                "descriptionTooLong": "설명이 {max}자보다 깁니다. 스킬을 열어 줄이세요.",
+                "toolsUnusable": "허용된 도구의 이름에 패키지에 저장할 수 없는 공백이 있습니다: {tools}",
+                "fileUnreadable": "다음 파일을 더 이상 읽을 수 없습니다: {files}. 스킬을 열어 다시 업로드하거나 삭제하세요."
+            }
+        },
         "templatesPage": {
             "title": "템플릿",
             "subtitle": "에이전트, 스킬 및 작업을 위한 미리 구축된 시작 지점입니다.",
