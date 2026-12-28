@@ -2017,7 +2017,8 @@
                 "errorMissing": "Dieses Dokument gibt es nicht mehr. Kopieren Sie Ihren Text und legen Sie ein neues Dokument an.",
                 "errorInvalid": "Das wurde nicht gespeichert. Prüfen Sie Titel und Text und versuchen Sie es erneut.",
                 "errorFailed": "Das hat nicht geklappt. Versuchen Sie es gleich noch einmal.",
-                "typeInherited": "Jedes Work der Firma übernimmt Dokumente dieses Typs, sobald sie veröffentlicht sind."
+                "typeInherited": "Jedes Work der Firma übernimmt Dokumente dieses Typs, sobald sie veröffentlicht sind.",
+                "errorSignedOut": "Nicht gespeichert, weil Sie abgemeldet sind. Melden Sie sich in einem neuen Tab wieder an und speichern Sie dann. Ihr Text bleibt hier."
             }
         },
         "agentsPage": {
@@ -12027,6 +12028,14 @@
                         "failed": "Wiederherstellung fehlgeschlagen",
                         "loadFailed": "Der Verlauf konnte nicht geladen werden. Schließen Sie dieses Fenster und öffnen Sie es erneut, um es noch einmal zu versuchen.",
                         "close": "Schließen"
+                    },
+                    "notSaved": {
+                        "message": "Nicht gespeichert. Was Sie geschrieben haben, ist noch hier.",
+                        "forbidden": "Nicht gespeichert. Sie dürfen dieses Dokument lesen, aber nicht ändern.",
+                        "signedOut": "Nicht gespeichert, weil Sie abgemeldet sind. Was Sie geschrieben haben, ist noch hier.",
+                        "signIn": "Erneut anmelden",
+                        "retry": "Erneut versuchen",
+                        "leaveBody": "Was Sie in diesem Dokument geschrieben haben, ist nicht gespeichert."
                     }
                 },
                 "facets": {

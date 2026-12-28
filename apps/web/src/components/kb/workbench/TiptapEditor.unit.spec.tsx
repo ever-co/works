@@ -93,6 +93,10 @@ vi.mock('@/app/actions/works/kb-document', () => ({
     updateKbDocumentAction: (...args: unknown[]) => updateActionMock(...args),
 }));
 
+vi.mock('@/i18n/navigation', () => ({
+    Link: (props: React.ComponentProps<'a'>) => <a {...props} />,
+}));
+
 import { TiptapEditor } from './TiptapEditor';
 import type { KbDocumentBodyDto } from '@ever-works/contracts';
 
@@ -330,6 +334,77 @@ describe('workbench TiptapEditor', () => {
             expect(screen.getByTestId('kb-workbench-locked-banner')).toBeTruthy();
         });
         expect(screen.queryByTestId('kb-workbench-locked-banner-action')).toBeNull();
+    });
+
+    it('shows the conflict banner for the reason the action names', async () => {
+        updateActionMock.mockResolvedValueOnce({
+            success: false,
+            error: 'The text of this document changed in the meantime.',
+            problem: 'conflict',
+        });
+        render(<TiptapEditor workId="work-1" document={doc()} autosaveDebounceMs={0} />);
+
+        await act(async () => {
+            fireEditorUpdate('# Voice — edited');
+        });
+
+        expect(screen.getByTestId('kb-workbench-conflict-banner')).toBeTruthy();
+        expect(screen.queryByTestId('kb-workbench-not-saved-banner')).toBeNull();
+    });
+
+    it('says that a failed save is not saved, and saves the text on "Try again"', async () => {
+        updateActionMock
+            .mockRejectedValueOnce(new Error('Failed to fetch'))
+            .mockResolvedValueOnce({ success: true, data: doc({ body: 'mine' }) });
+        render(<TiptapEditor workId="work-1" document={doc()} autosaveDebounceMs={0} />);
+
+        await act(async () => {
+            fireEditorUpdate('mine');
+        });
+        expect(screen.getByTestId('kb-workbench-not-saved-banner').textContent).toContain(
+            'message',
+        );
+
+        await act(async () => {
+            fireEvent.click(screen.getByTestId('kb-workbench-not-saved-banner-action'));
+        });
+        expect(updateActionMock).toHaveBeenCalledTimes(2);
+        expect(updateActionMock.mock.calls[1][0]).toMatchObject({ body: { body: 'mine' } });
+        expect(screen.queryByTestId('kb-workbench-not-saved-banner')).toBeNull();
+    });
+
+    it('offers to sign in again in a new tab, so the text stays', async () => {
+        updateActionMock.mockResolvedValueOnce({
+            success: false,
+            error: 'You must be signed in to do that.',
+            problem: 'signedOut',
+        });
+        render(<TiptapEditor workId="work-1" document={doc()} autosaveDebounceMs={0} />);
+
+        await act(async () => {
+            fireEditorUpdate('mine');
+        });
+
+        const link = screen.getByTestId('kb-workbench-not-saved-sign-in');
+        expect(link.getAttribute('target')).toBe('_blank');
+    });
+
+    it('asks before a link leaves a text that was refused', async () => {
+        updateActionMock.mockResolvedValue({ success: false, problem: 'conflict' });
+        render(
+            <>
+                <a href="/works/work-1">Overview</a>
+                <TiptapEditor workId="work-1" document={doc()} autosaveDebounceMs={0} />
+            </>,
+        );
+        await act(async () => {
+            fireEditorUpdate('mine');
+        });
+
+        const isFollowed = fireEvent.click(screen.getByText('Overview'));
+
+        expect(isFollowed).toBe(false);
+        expect(screen.getByText('workbench.notSaved.leaveBody')).toBeTruthy();
     });
 
     /**

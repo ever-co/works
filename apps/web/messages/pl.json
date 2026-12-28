@@ -1986,7 +1986,8 @@
                 "errorMissing": "Ten dokument już nie istnieje. Skopiuj swój tekst i utwórz nowy dokument.",
                 "errorInvalid": "Nie zapisano. Sprawdź tytuł i tekst, a potem spróbuj ponownie.",
                 "errorFailed": "Nie udało się. Spróbuj ponownie za chwilę.",
-                "typeInherited": "Każdy Work firmy dziedziczy dokumenty tego typu, gdy tylko zostaną opublikowane."
+                "typeInherited": "Każdy Work firmy dziedziczy dokumenty tego typu, gdy tylko zostaną opublikowane.",
+                "errorSignedOut": "Nie zapisano, bo sesja wygasła. Zaloguj się ponownie w nowej karcie, a potem zapisz. Twój tekst zostaje tutaj."
             }
         },
         "agentsPage": {
@@ -11760,6 +11761,14 @@
                         "failed": "Przywracanie nie powiodło się",
                         "loadFailed": "Nie udało się wczytać historii. Zamknij to okno i otwórz je ponownie, aby spróbować jeszcze raz.",
                         "close": "Zamknij"
+                    },
+                    "notSaved": {
+                        "message": "Nie zapisano. To, co wpisano, nadal tu jest.",
+                        "forbidden": "Nie zapisano. Możesz czytać ten dokument, ale nie możesz go zmieniać.",
+                        "signedOut": "Nie zapisano, bo sesja wygasła. To, co wpisano, nadal tu jest.",
+                        "signIn": "Zaloguj się ponownie",
+                        "retry": "Spróbuj ponownie",
+                        "leaveBody": "To, co wpisano w tym dokumencie, nie jest zapisane."
                     }
                 },
                 "facets": {

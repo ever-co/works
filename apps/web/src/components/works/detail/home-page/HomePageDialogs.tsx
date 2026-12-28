@@ -13,10 +13,13 @@ import {
 
 export function LeaveDialog({
     isOpen,
+    body,
     onStay,
     onLeave,
 }: {
     isOpen: boolean;
+    /** What is not saved, for a screen other than the home page's. */
+    body?: string;
     onStay: () => void;
     onLeave: () => void;
 }) {
@@ -26,7 +29,7 @@ export function LeaveDialog({
             <DialogContent className="max-w-md">
                 <DialogHeader>
                     <DialogTitle>{t('title')}</DialogTitle>
-                    <DialogDescription>{t('body')}</DialogDescription>
+                    <DialogDescription>{body ?? t('body')}</DialogDescription>
                 </DialogHeader>
                 <DialogFooter>
                     <Button variant="ghost" onClick={onLeave}>

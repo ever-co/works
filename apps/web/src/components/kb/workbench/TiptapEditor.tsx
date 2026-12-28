@@ -12,6 +12,8 @@ import { MarkdownText } from '@/components/markdown/markdown-text';
 import { RepresentableEmphasis } from '@/components/markdown/representable-emphasis';
 import { cn } from '@/lib/utils/cn';
 import { updateKbDocumentAction } from '@/app/actions/works/kb-document';
+import { LeaveDialog } from '@/components/works/detail/home-page/HomePageDialogs';
+import { useLeaveGuard } from '@/components/works/detail/home-page/use-leave-guard';
 import { useAutosaveStatus, type SaveStatus } from '@/lib/kb/use-autosave-status';
 import { mergeLineChanges } from '@/lib/kb/merge-line-changes';
 import {
@@ -34,6 +36,7 @@ import {
     WorkbenchMentionSuggestionList,
     type WorkbenchMentionSuggestionListHandle,
 } from './WorkbenchMentionSuggestionList';
+import { KbNotSavedBanner, NoticeBanner } from './KbNotSavedBanner';
 import type { KbDocumentBodyDto, KbDocumentDto } from '@ever-works/contracts';
 
 /**
@@ -108,7 +111,8 @@ export function TiptapEditor({
 
     const save = useCallback(
         async ({ candidate }: { candidate: string }) => {
-            const baseContentHash = keepMineRef.current ? undefined : baseHashRef.current;
+            const isKeepingMine = keepMineRef.current;
+            const baseContentHash = isKeepingMine ? undefined : baseHashRef.current;
             keepMineRef.current = false;
             inFlightRef.current = true;
             let result: Awaited<ReturnType<typeof updateKbDocumentAction>>;
@@ -119,6 +123,9 @@ export function TiptapEditor({
                     body: { body: candidate },
                     ...(baseContentHash ? { baseContentHash } : {}),
                 });
+            } catch (error) {
+                if (isKeepingMine) keepMineRef.current = true;
+                throw error;
             } finally {
                 inFlightRef.current = false;
             }
@@ -132,7 +139,9 @@ export function TiptapEditor({
                 if (result.data) onSaved?.(result.data);
                 return { success: true, confirmedBody };
             }
-            return { success: false, error: result.error };
+            // The choice stands until a save lands: "Try again" must not ask for it a second time.
+            if (isKeepingMine) keepMineRef.current = true;
+            return { success: false, error: result.error, problem: result.problem };
         },
         [workId, document.id, onSaved],
     );
@@ -142,6 +151,23 @@ export function TiptapEditor({
         debounceMs: autosaveDebounceMs,
         save,
     });
+
+    const { hasUnsaved } = autosave;
+    const isRefused = autosave.errorKind !== null;
+    const hasTyped = autosave.status !== 'idle';
+    const isWatchingTab = hasTyped && !isRefused;
+    // A save on its way needs no question inside the app: it lands on the next
+    // page too. A refused one would be lost, so its links wait for an answer.
+    const guard = useLeaveGuard(isRefused);
+
+    useEffect(() => {
+        if (!isWatchingTab) return;
+        const askBeforeClosing = (event: BeforeUnloadEvent) => {
+            if (hasUnsaved()) event.preventDefault();
+        };
+        window.addEventListener('beforeunload', askBeforeClosing);
+        return () => window.removeEventListener('beforeunload', askBeforeClosing);
+    }, [isWatchingTab, hasUnsaved]);
 
     const wikilinkRenderFactory = useMemo(() => createWikilinkRenderFactory(), []);
     const mentionRenderFactory = useMemo(() => createMentionRenderFactory(), []);
@@ -330,9 +356,8 @@ export function TiptapEditor({
             </div>
 
             {autosave.errorKind === 'conflict' ? (
-                <Banner
+                <NoticeBanner
                     testId="kb-workbench-conflict-banner"
-                    tone="warning"
                     message={t('workbench.conflict')}
                     actionLabel={t('workbench.reload')}
                     onAction={reload}
@@ -342,12 +367,22 @@ export function TiptapEditor({
             ) : null}
 
             {autosave.errorKind === 'locked' ? (
-                <Banner
+                <NoticeBanner
                     testId="kb-workbench-locked-banner"
-                    tone="warning"
                     message={t('workbench.locked')}
+                    secondaryActionLabel={t('workbench.notSaved.retry')}
+                    onSecondaryAction={autosave.retry}
                 />
             ) : null}
+
+            <KbNotSavedBanner kind={autosave.errorKind} onRetry={autosave.retry} />
+
+            <LeaveDialog
+                isOpen={guard.isAsking}
+                body={t('workbench.notSaved.leaveBody')}
+                onStay={guard.stay}
+                onLeave={guard.leave}
+            />
 
             <div className="flex flex-1 flex-col overflow-auto">
                 <div
@@ -424,68 +459,6 @@ function StatusIndicator({ status, savedAt, labels }: StatusIndicatorProps) {
         <span data-testid="kb-workbench-status" data-status={status} className="sr-only">
             {status}
         </span>
-    );
-}
-
-interface BannerProps {
-    testId: string;
-    tone: 'warning';
-    message: string;
-    actionLabel?: string;
-    onAction?: () => void;
-    /** A second choice beside the action (the conflict banner's "Keep my version"). */
-    secondaryActionLabel?: string;
-    onSecondaryAction?: () => void;
-}
-
-function Banner({
-    testId,
-    tone: _tone,
-    message,
-    actionLabel,
-    onAction,
-    secondaryActionLabel,
-    onSecondaryAction,
-}: BannerProps) {
-    return (
-        <div
-            data-testid={testId}
-            role="status"
-            className={cn(
-                'mx-4 mt-1 flex items-center gap-3 rounded-md border px-3 py-2 text-xs',
-                'border-amber-500/30 bg-amber-500/10 text-amber-800 dark:text-amber-200',
-            )}
-        >
-            <span className="flex-1">{message}</span>
-            {actionLabel && onAction ? (
-                <button
-                    type="button"
-                    onClick={onAction}
-                    data-testid={`${testId}-action`}
-                    className={cn(
-                        'rounded-md border border-amber-500/40 bg-white/40 px-2 py-1',
-                        'text-amber-900 hover:bg-white/60',
-                        'dark:bg-amber-500/10 dark:text-amber-100 dark:hover:bg-amber-500/20',
-                    )}
-                >
-                    {actionLabel}
-                </button>
-            ) : null}
-            {secondaryActionLabel && onSecondaryAction ? (
-                <button
-                    type="button"
-                    onClick={onSecondaryAction}
-                    data-testid={`${testId}-secondary`}
-                    className={cn(
-                        'rounded-md border border-amber-500/40 px-2 py-1',
-                        'text-amber-900 hover:bg-white/60',
-                        'dark:text-amber-100 dark:hover:bg-amber-500/20',
-                    )}
-                >
-                    {secondaryActionLabel}
-                </button>
-            ) : null}
-        </div>
     );
 }
 
