@@ -2659,6 +2659,26 @@
                 "send": "发送",
                 "sending": "正在发送…",
                 "recipientsExample": "recipient@example.com, another@example.com",
+                "reply": {
+                    "button": "回复",
+                    "title": "回复",
+                    "back": "返回邮件",
+                    "introduction": "{date}，{sender} 写道：",
+                    "missing": "无法打开您要回复的邮件。请从收件箱打开该邮件，然后再次点击“回复”。",
+                    "writeNew": "写新邮件"
+                },
+                "sender": {
+                    "none": "此智能体还没有可用于发信的地址。",
+                    "assign": "分配地址",
+                    "unconfirmed": "{address} 尚未确认，因此无法从该地址发送邮件。",
+                    "confirm": "确认地址"
+                },
+                "unsent": {
+                    "kept": "发送之前会一直保存在此浏览器中。",
+                    "discard": "舍弃这段文字",
+                    "question": "要舍弃您写的内容吗？",
+                    "keep": "保留"
+                },
                 "errors": {
                     "recipientRequired": "请至少填写一位收件人。",
                     "invalidTo": "收件人地址无效：{address}",

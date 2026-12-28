@@ -2659,6 +2659,26 @@
                 "send": "Wyślij",
                 "sending": "Wysyłanie…",
                 "recipientsExample": "recipient@example.com, another@example.com",
+                "reply": {
+                    "button": "Odpowiedz",
+                    "title": "Odpowiedź",
+                    "back": "Wróć do wiadomości",
+                    "introduction": "{date} {sender} pisze:",
+                    "missing": "Nie udało się otworzyć wiadomości, na którą chcesz odpowiedzieć. Otwórz ją ze skrzynki odbiorczej i ponownie kliknij „Odpowiedz”.",
+                    "writeNew": "Napisz nową wiadomość"
+                },
+                "sender": {
+                    "none": "Ten agent nie ma jeszcze adresu, z którego może wysyłać.",
+                    "assign": "Przypisz adres",
+                    "unconfirmed": "Adres {address} nie został jeszcze potwierdzony, więc nie można z niego wysłać wiadomości.",
+                    "confirm": "Potwierdź adres"
+                },
+                "unsent": {
+                    "kept": "Tekst pozostanie w tej przeglądarce, dopóki go nie wyślesz.",
+                    "discard": "Odrzuć ten tekst",
+                    "question": "Odrzucić to, co napisałeś?",
+                    "keep": "Zachowaj"
+                },
                 "errors": {
                     "recipientRequired": "Podaj co najmniej jednego odbiorcę.",
                     "invalidTo": "Nieprawidłowy adres odbiorcy: {address}",

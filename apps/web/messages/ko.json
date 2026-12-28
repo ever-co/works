@@ -2659,6 +2659,26 @@
                 "send": "보내기",
                 "sending": "보내는 중…",
                 "recipientsExample": "recipient@example.com, another@example.com",
+                "reply": {
+                    "button": "회신",
+                    "title": "회신",
+                    "back": "이메일로 돌아가기",
+                    "introduction": "{date}에 {sender} 님이 작성:",
+                    "missing": "회신하려는 이메일을 열 수 없습니다. 받은편지함에서 이메일을 열고 회신을 다시 누르세요.",
+                    "writeNew": "새 이메일 작성"
+                },
+                "sender": {
+                    "none": "이 에이전트에는 아직 보내는 주소가 없습니다.",
+                    "assign": "주소 할당",
+                    "unconfirmed": "{address} 주소가 아직 확인되지 않아 이 주소로는 이메일을 보낼 수 없습니다.",
+                    "confirm": "주소 확인"
+                },
+                "unsent": {
+                    "kept": "보낼 때까지 이 브라우저에 보관됩니다.",
+                    "discard": "이 글 버리기",
+                    "question": "작성한 내용을 버릴까요?",
+                    "keep": "그대로 두기"
+                },
                 "errors": {
                     "recipientRequired": "받는 사람을 한 명 이상 입력하세요.",
                     "invalidTo": "받는 사람 주소가 올바르지 않습니다: {address}",

@@ -2659,6 +2659,26 @@
                 "send": "Enviar",
                 "sending": "Enviando…",
                 "recipientsExample": "recipient@example.com, another@example.com",
+                "reply": {
+                    "button": "Responder",
+                    "title": "Resposta",
+                    "back": "Voltar ao e-mail",
+                    "introduction": "Em {date}, {sender} escreveu:",
+                    "missing": "Não foi possível abrir o e-mail que você quer responder. Abra-o na caixa de entrada e clique em Responder novamente.",
+                    "writeNew": "Escrever um novo e-mail"
+                },
+                "sender": {
+                    "none": "Este agente ainda não tem um endereço para enviar.",
+                    "assign": "Atribuir um endereço",
+                    "unconfirmed": "{address} ainda não foi confirmado, por isso nenhum e-mail pode ser enviado desse endereço.",
+                    "confirm": "Confirmar o endereço"
+                },
+                "unsent": {
+                    "kept": "Fica guardado neste navegador até você enviar.",
+                    "discard": "Descartar este texto",
+                    "question": "Descartar o que você escreveu?",
+                    "keep": "Manter"
+                },
                 "errors": {
                     "recipientRequired": "É necessário pelo menos um destinatário.",
                     "invalidTo": "Endereço de destinatário inválido: {address}",

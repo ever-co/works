@@ -2690,6 +2690,26 @@
                 "send": "إرسال",
                 "sending": "جارٍ الإرسال…",
                 "recipientsExample": "recipient@example.com, another@example.com",
+                "reply": {
+                    "button": "رد",
+                    "title": "رد",
+                    "back": "العودة إلى الرسالة",
+                    "introduction": "في {date}، كتب {sender}:",
+                    "missing": "تعذّر فتح الرسالة التي تريد الرد عليها. افتحها من صندوق الوارد واضغط على «رد» مرة أخرى.",
+                    "writeNew": "كتابة رسالة جديدة"
+                },
+                "sender": {
+                    "none": "لا يملك هذا الوكيل بعد عنوانًا يرسل منه.",
+                    "assign": "تعيين عنوان",
+                    "unconfirmed": "لم يتم تأكيد {address} بعد، لذلك لا يمكن إرسال أي رسالة منه.",
+                    "confirm": "تأكيد العنوان"
+                },
+                "unsent": {
+                    "kept": "يُحفظ النص في هذا المتصفح حتى ترسله.",
+                    "discard": "تجاهل هذا النص",
+                    "question": "هل تريد تجاهل ما كتبته؟",
+                    "keep": "احتفظ به"
+                },
                 "errors": {
                     "recipientRequired": "يلزم مستلم واحد على الأقل.",
                     "invalidTo": "عنوان المستلم غير صالح: {address}",

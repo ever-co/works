@@ -2659,6 +2659,26 @@
                 "send": "Verzenden",
                 "sending": "Verzenden…",
                 "recipientsExample": "recipient@example.com, another@example.com",
+                "reply": {
+                    "button": "Beantwoorden",
+                    "title": "Antwoord",
+                    "back": "Terug naar de e-mail",
+                    "introduction": "Op {date} schreef {sender}:",
+                    "missing": "De e-mail die je wilt beantwoorden kon niet worden geopend. Open hem vanuit de inbox en klik opnieuw op Beantwoorden.",
+                    "writeNew": "Nieuwe e-mail opstellen"
+                },
+                "sender": {
+                    "none": "Deze agent heeft nog geen adres om vanaf te verzenden.",
+                    "assign": "Een adres toewijzen",
+                    "unconfirmed": "{address} is nog niet bevestigd, dus er kan geen e-mail vanaf dit adres worden verzonden.",
+                    "confirm": "Het adres bevestigen"
+                },
+                "unsent": {
+                    "kept": "Blijft in deze browser bewaard tot je het verzendt.",
+                    "discard": "Deze tekst verwerpen",
+                    "question": "Verwerpen wat je hebt geschreven?",
+                    "keep": "Bewaren"
+                },
                 "errors": {
                     "recipientRequired": "Er is minstens één ontvanger nodig.",
                     "invalidTo": "Ongeldig adres van ontvanger: {address}",

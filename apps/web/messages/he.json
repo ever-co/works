@@ -2690,6 +2690,26 @@
                 "send": "שלח",
                 "sending": "שולח…",
                 "recipientsExample": "recipient@example.com, another@example.com",
+                "reply": {
+                    "button": "השב",
+                    "title": "תגובה",
+                    "back": "חזרה להודעה",
+                    "introduction": "ב-{date}, {sender} כתב:",
+                    "missing": "לא ניתן היה לפתוח את ההודעה שרצית להשיב לה. פתח אותה מהדואר הנכנס ולחץ שוב על \"השב\".",
+                    "writeNew": "כתיבת הודעה חדשה"
+                },
+                "sender": {
+                    "none": "לסוכן הזה עדיין אין כתובת שאפשר לשלוח ממנה.",
+                    "assign": "הקצה כתובת",
+                    "unconfirmed": "הכתובת {address} עדיין לא אושרה, ולכן אי אפשר לשלוח ממנה הודעות.",
+                    "confirm": "אשר את הכתובת"
+                },
+                "unsent": {
+                    "kept": "נשמר בדפדפן הזה עד לשליחה.",
+                    "discard": "השלך את הטקסט הזה",
+                    "question": "להשליך את מה שכתבת?",
+                    "keep": "השאר אותו"
+                },
                 "errors": {
                     "recipientRequired": "נדרש נמען אחד לפחות.",
                     "invalidTo": "כתובת נמען לא תקינה: {address}",
