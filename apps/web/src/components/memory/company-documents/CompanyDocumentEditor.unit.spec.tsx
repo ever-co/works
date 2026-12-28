@@ -109,23 +109,6 @@ describe('CompanyDocumentEditor', () => {
         expect(text()).toBe('Half a sentence');
     });
 
-    it('counts the own save as read', async () => {
-        save.mockResolvedValueOnce({
-            ok: true,
-            document: { ...DOCUMENT, body: 'Our new address.', revision: 5 },
-        });
-        render(
-            <CompanyDocumentEditor
-                organizationId="org-1"
-                document={{ ...DOCUMENT, revision: 4 }}
-                readRevision={4}
-            />,
-        );
-        type('Our new address.');
-        click('company-document-save');
-        await waitFor(() => expect(markRead.mock.calls).toEqual([['doc-1', 5]]));
-    });
-
     it('never writes over the text of somebody else without asking', async () => {
         const current = { ...DOCUMENT, body: 'From Paul.', contentHash: 'hash-paul' };
         save.mockResolvedValueOnce({ ok: false, problem: 'conflict', current });
@@ -173,6 +156,23 @@ describe('CompanyDocumentEditor', () => {
         expect(title()).toBe('A newer title');
         fireEvent.click(screen.getByText('discardKept'));
         expect(text()).toBe('Our old address.');
+    });
+
+    it('counts the own save as read', async () => {
+        save.mockResolvedValueOnce({
+            ok: true,
+            document: { ...DOCUMENT, body: 'Our new address.', revision: 5 },
+        });
+        render(
+            <CompanyDocumentEditor
+                organizationId="org-1"
+                document={{ ...DOCUMENT, revision: 4 }}
+                readRevision={4}
+            />,
+        );
+        type('Our new address.');
+        click('company-document-save');
+        await waitFor(() => expect(markRead.mock.calls).toEqual([['doc-1', 5]]));
     });
 
     it('says what to do when the save is refused', async () => {
