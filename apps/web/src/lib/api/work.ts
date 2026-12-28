@@ -3,6 +3,7 @@ import { cache } from 'react';
 import { serverFetch, serverMutation, ApiResponseError } from './server-api';
 import { encodeAddressPart } from '../utils/address-part';
 import { taxonomyEntryPath } from '../works/taxonomy-entry.shared';
+import type { WorkSourceRefreshResponse } from '../works/repository-name-check.shared';
 import {
     GenerateStatusType,
     WorkScheduleCadence,
@@ -959,6 +960,16 @@ export const workAPI = {
             endpoint: `/works/${id}`,
             data,
             method: 'PUT',
+            wrapInData: false,
+        });
+    },
+
+    /** Lets the Work follow its GitHub repository when that was renamed or moved. */
+    refreshSourceRepository: async (id: string) => {
+        return serverMutation<WorkSourceRefreshResponse>({
+            endpoint: `/works/${id}/source/refresh`,
+            data: {},
+            method: 'POST',
             wrapInData: false,
         });
     },
