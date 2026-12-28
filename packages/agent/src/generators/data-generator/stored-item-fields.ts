@@ -69,10 +69,13 @@ function brandToKeep(stored: ItemData, found: MutableItemData): Partial<ItemData
         return {};
     }
     const kept: { -readonly [Field in 'brand' | 'brand_logo_url']?: ItemData[Field] } = {};
-    if (!isEmpty(stored.brand)) {
+    const hasBrand = !isEmpty(stored.brand);
+    if (hasBrand) {
         kept.brand = stored.brand;
     }
-    if (isEmpty(found.brand_logo_url)) {
+    const hasPair = hasBrand && !isEmpty(stored.brand_logo_url);
+    const isLogoWithoutBrand = foundBrand === '' && hasPair;
+    if (isLogoWithoutBrand || isEmpty(found.brand_logo_url)) {
         kept.brand_logo_url = stored.brand_logo_url;
     }
     return kept;

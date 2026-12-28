@@ -77,6 +77,18 @@ describe('keepStoredFields', () => {
         expect(kept.brand_logo_url).toBe('https://example.com/north.png');
     });
 
+    it('takes a logo without a brand only when the item has none', () => {
+        const logoOnly = found({ brand_logo_url: 'https://example.com/other.png' });
+        const withoutLogo = { ...stored, brand_logo_url: undefined };
+
+        expect(keepStoredFields(stored, logoOnly).brand_logo_url).toBe(
+            'https://example.com/north.png',
+        );
+        expect(keepStoredFields(withoutLogo, logoOnly).brand_logo_url).toBe(
+            'https://example.com/other.png',
+        );
+    });
+
     it('keeps a key it does not know and leaves the price to its own rule', () => {
         const withMore = { ...stored, price: '$24.00', updated_at: '2026-12-01', ribbon: 'New' };
 
