@@ -2658,6 +2658,8 @@
                 "count": "{count, plural, one {# élément} other {# éléments}}",
                 "explainer": "À la reprise, ils démarrent dans cet ordre. Rien n'est perdu.",
                 "limit": "Une reprise démarre les {count} plus anciens. Le reste attend la suivante.",
+                "leftTitle": "Encore en attente après la dernière reprise",
+                "leftExplainer": "Une reprise ne démarre que ce qui peut tourner en même temps. Mettez {name} en pause, puis reprenez-le pour démarrer les suivants.",
                 "kindTask": "Tâche",
                 "kindChat": "Réponse au chat",
                 "kindEmail": "E-mail",

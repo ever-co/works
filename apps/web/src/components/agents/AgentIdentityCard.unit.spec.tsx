@@ -112,6 +112,28 @@ describe('AgentIdentityCard', () => {
         expect(toastSuccess).toHaveBeenCalledWith('Resumed. 2 waiting runs were started.');
     });
 
+    it('shows what the last resume left waiting, and how to start it', async () => {
+        listAgentHeldAction.mockResolvedValue({
+            total: 1,
+            items: [
+                {
+                    runId: 'r51',
+                    kind: 'task',
+                    title: 'Check the links',
+                    taskId: 't51',
+                    heldAt: '2026-12-28T10:00:00.000Z',
+                },
+            ],
+        });
+        show(identityOf('active', { heldCount: 1 }));
+
+        expect(await screen.findByRole('link', { name: 'Check the links' })).toBeTruthy();
+        expect(screen.getByText('Still waiting after the last resume')).toBeTruthy();
+        expect(screen.getByText(/Pause Nora and resume it/)).toBeTruthy();
+        expect(screen.queryByTestId('agent-held-resume')).toBeNull();
+        expect(screen.queryByText(/waiting for it to resume/)).toBeNull();
+    });
+
     it('stops the run that still finishes after a pause', async () => {
         show(identityOf('paused', { reason: 'pausedByYou', inFlightCount: 1 }));
 

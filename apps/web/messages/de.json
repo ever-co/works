@@ -2658,6 +2658,8 @@
                 "count": "{count, plural, one {# Eintrag} other {# Einträge}}",
                 "explainer": "Wenn Sie fortsetzen, starten diese in dieser Reihenfolge. Nichts geht verloren.",
                 "limit": "Ein Fortsetzen startet die {count} ältesten. Der Rest wartet auf das nächste.",
+                "leftTitle": "Wartet noch seit dem letzten Fortsetzen",
+                "leftExplainer": "Ein Fortsetzen startet nur so viele, wie gleichzeitig laufen dürfen. Pausieren Sie {name} und setzen Sie ihn fort, um die nächsten zu starten.",
                 "kindTask": "Aufgabe",
                 "kindChat": "Chat-Antwort",
                 "kindEmail": "E-Mail",

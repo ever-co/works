@@ -52,6 +52,8 @@ export function AgentIdentityCard({ initial, avatar, actions, children }: Props)
     const { agent, status } = identity;
     const isStopped = isAgentStopped(status);
     const isFinishing = isStopped && status.inFlightCount > 0;
+    // A resume starts a limited number of runs: what it left behind waits for the next one.
+    const canHoldWork = isStopped || canPauseAgent(agent.status as AgentStatus);
 
     const showChange = () => {
         void refresh();
@@ -176,10 +178,11 @@ export function AgentIdentityCard({ initial, avatar, actions, children }: Props)
                     </IdentityRow>
                 </dl>
 
-                {isStopped && status.heldCount > 0 ? (
+                {canHoldWork && status.heldCount > 0 ? (
                     <AgentHeldWorkPanel
                         agent={agent}
                         heldCount={status.heldCount}
+                        isStopped={isStopped}
                         onResume={resume}
                         isResuming={isChanging}
                     />
@@ -267,6 +270,7 @@ function WorkingOn({ identity }: { identity: AgentIdentityDto }) {
     const tStatus = useTranslations('dashboard.agentsPage.status');
     const { status, workingOn } = identity;
     if (workingOn) return workingOn.activity ?? tStatus('workingNow');
-    if (status.heldCount > 0) return t('nothingHeld', { count: status.heldCount });
+    if (isAgentStopped(status) && status.heldCount > 0)
+        return t('nothingHeld', { count: status.heldCount });
     return t('nothing');
 }
