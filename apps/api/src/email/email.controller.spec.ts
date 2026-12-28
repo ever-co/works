@@ -146,6 +146,15 @@ describe('EmailController', () => {
             ).resolves.toEqual({ messages: [] });
         });
 
+        it('documents the direction and the total as optional', () => {
+            const parameters = Reflect.getMetadata(
+                'swagger/apiParameters',
+                EmailController.prototype.listMessages,
+            ) as Array<{ name: string; required?: boolean }>;
+            const required = Object.fromEntries(parameters.map((p) => [p.name, p.required]));
+            expect(required).toEqual({ direction: false, includeTotal: false });
+        });
+
         it('lists one direction with its total', async () => {
             await expect(
                 controller.listMessages(auth, 'agent-1', '50', '100', 'inbound'),

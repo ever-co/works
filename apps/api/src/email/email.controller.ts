@@ -18,7 +18,7 @@ import {
     Logger,
     NotFoundException,
 } from '@nestjs/common';
-import { ApiTags, ApiBearerAuth, ApiOperation } from '@nestjs/swagger';
+import { ApiTags, ApiBearerAuth, ApiOperation, ApiQuery } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
 import { EmailFacadeService } from '@ever-works/agent/facades';
 import { EmailDraftService } from '@ever-works/agent/email';
@@ -202,6 +202,8 @@ export class EmailController {
     @ApiBearerAuth('JWT-auth')
     @Get('messages')
     @ApiOperation({ summary: 'List email messages (filterable by agent and direction)' })
+    @ApiQuery({ name: 'direction', required: false, enum: ['inbound', 'outbound'] })
+    @ApiQuery({ name: 'includeTotal', required: false, description: '`true` adds `total`' })
     async listMessages(
         @CurrentUser() auth: AuthenticatedUser,
         @Query('agentId') agentId: string,
