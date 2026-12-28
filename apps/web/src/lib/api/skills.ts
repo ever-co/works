@@ -1,5 +1,6 @@
 import 'server-only';
 import type {
+    SkillCaptureStatus,
     SkillCardState,
     SkillProvenance,
     SkillReadinessDetail,
@@ -146,6 +147,15 @@ export interface ListResponse<T> {
     total?: number;
 }
 
+/** What a person asks for when a finished run is saved as a Skill. */
+export interface CaptureSkillInput {
+    runId: string;
+    ownerType: SkillOwnerType;
+    ownerId?: string;
+    title?: string;
+    emphasis?: string;
+}
+
 export const skillsAPI = {
     async listInstalled(
         query: {
@@ -265,6 +275,37 @@ export const skillsAPI = {
             endpoint: `/skills/${id}`,
             data: body as Record<string, unknown>,
             method: 'PATCH',
+            wrapInData: false,
+        });
+    },
+
+    // ── A Skill drafted from a finished run ──────────────────────
+
+    async captureFromRun(body: CaptureSkillInput) {
+        return serverMutation<SkillCaptureStatus>({
+            endpoint: '/skills/from-run',
+            data: { ...body },
+            method: 'POST',
+            wrapInData: false,
+        });
+    },
+
+    /** Where the Skill of a run stands; null when that can't be read. */
+    async captureStatus(runId: string) {
+        try {
+            return await serverFetch<SkillCaptureStatus>(`/skills/from-run/${runId}`, {
+                method: 'GET',
+            });
+        } catch {
+            return null;
+        }
+    },
+
+    async accept(id: string) {
+        return serverMutation<Skill>({
+            endpoint: `/skills/${id}/accept`,
+            data: {},
+            method: 'POST',
             wrapInData: false,
         });
     },
