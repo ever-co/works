@@ -11,6 +11,7 @@ const SECRET = 'sk-live-0123456789abcdef';
 describe('ModelAccountService', () => {
     let store: InMemoryModelAccounts;
     let checkCredentials: jest.Mock;
+    let hasConfiguredCredential: jest.Mock;
     let log: jest.Mock;
     let service: ModelAccountService;
     const providerA = providerDescriptor('provider-a');
@@ -23,6 +24,7 @@ describe('ModelAccountService', () => {
         checkCredentials = jest
             .fn()
             .mockResolvedValue({ ok: true, rejected: false, expiresAt: null });
+        hasConfiguredCredential = jest.fn().mockResolvedValue(false);
         log = jest.fn().mockResolvedValue(undefined);
         const providers = {
             getProvider: jest.fn(
@@ -40,7 +42,11 @@ describe('ModelAccountService', () => {
         service = new ModelAccountService(
             store.asRepository(),
             providers,
-            { checkCredentials, probe: jest.fn() } as unknown as ModelAccountHealthService,
+            {
+                checkCredentials,
+                hasConfiguredCredential,
+                probe: jest.fn(),
+            } as unknown as ModelAccountHealthService,
             { log } as unknown as ActivityLogService,
         );
     });
@@ -425,5 +431,24 @@ describe('ModelAccountService', () => {
             }),
             expect.objectContaining({ providerPluginId: 'local-provider', acceptsAccounts: false }),
         ]);
+    });
+
+    it('says whether a call to a provider finds a key', async () => {
+        const isUsable = async () => {
+            const providers = await service.listProviders(ORG);
+            return providers.find((one) => one.providerPluginId === 'provider-a')?.isUsable;
+        };
+        await expect(isUsable()).resolves.toBe(false);
+
+        // Nobody added an account: the key in the provider's own settings answers.
+        hasConfiguredCredential.mockResolvedValue(true);
+        await expect(isUsable()).resolves.toBe(true);
+
+        hasConfiguredCredential.mockResolvedValue(false);
+        await add('Company key');
+        await expect(isUsable()).resolves.toBe(true);
+
+        store.rows[0].health = 'invalid';
+        await expect(isUsable()).resolves.toBe(false);
     });
 });

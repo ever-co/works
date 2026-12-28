@@ -7,6 +7,7 @@ import type { ModelAccount } from '../entities/model-account.entity';
 import { PluginSettingsService } from '../plugins/services/plugin-settings.service';
 import {
     ModelProviderCatalogService,
+    requiredSecretKeysOf,
     type ModelProviderDescriptor,
 } from './model-provider-catalog.service';
 import { isCredentialRejection } from './model-routing.signals';
@@ -82,6 +83,28 @@ export class ModelAccountHealthService {
             return { ok: available, rejected: false, expiresAt: null };
         } catch (error) {
             return { ok: false, rejected: isCredentialRejection(error), expiresAt: null };
+        }
+    }
+
+    /**
+     * Whether the provider's own settings hold every secret it needs, read the
+     * way a call without an account reads them. Null when they can't be read.
+     */
+    async hasConfiguredCredential(
+        provider: ModelProviderDescriptor,
+        userId: string,
+    ): Promise<boolean | null> {
+        const neededKeys = requiredSecretKeysOf(provider.plugin.settingsSchema);
+        if (neededKeys.length === 0) return true;
+        if (!this.settingsService) return null;
+        try {
+            const settings = await this.settingsService.getSettings(provider.providerPluginId, {
+                userId,
+                includeSecrets: true,
+            });
+            return neededKeys.every((key) => isFilledText(settings[key]));
+        } catch {
+            return null;
         }
     }
 
@@ -182,4 +205,8 @@ export class ModelAccountHealthService {
         }
         return settings;
     }
+}
+
+function isFilledText(value: unknown): boolean {
+    return typeof value === 'string' && value.trim() !== '';
 }
