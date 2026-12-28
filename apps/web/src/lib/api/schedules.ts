@@ -126,7 +126,8 @@ export type ScheduleControlReasonKey =
     | 'noAuthoredForm'
     | 'notAvailableYet'
     | 'nodeOffline'
-    | 'consentMissing';
+    | 'consentMissing'
+    | 'runsOnComputer';
 
 export interface ScheduleControls {
     runNow: boolean;
@@ -137,6 +138,13 @@ export interface ScheduleControls {
     reassign: boolean;
     pauseNeedsAcknowledgement: boolean;
     disabledReasons: Partial<Record<ScheduleControlName, ScheduleControlReasonKey>>;
+}
+
+/** `POST /api/schedules/:id/duplicate`: the copy, paused. */
+export interface ScheduleCopy {
+    id: string;
+    name: string;
+    ownerLink: string;
 }
 
 /** `GET /api/schedules/page` — one page of the workspace list. */
@@ -278,5 +286,17 @@ export const schedulesAPI = {
     resume: async (id: string): Promise<ScheduleEntry> =>
         serverFetch<ScheduleEntry>(`/schedules/${encodeURIComponent(id)}/resume`, {
             method: 'POST',
+        }),
+
+    duplicate: async (id: string): Promise<ScheduleCopy> =>
+        serverFetch<ScheduleCopy>(`/schedules/${encodeURIComponent(id)}/duplicate`, {
+            method: 'POST',
+        }),
+
+    reassign: async (id: string, agentId: string): Promise<ScheduleEntry> =>
+        serverFetch<ScheduleEntry>(`/schedules/${encodeURIComponent(id)}/reassign`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ agentId }),
         }),
 };
