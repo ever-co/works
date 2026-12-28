@@ -6541,7 +6541,8 @@
                 "tabs": {
                     "label": "사용량 보기",
                     "overview": "개요",
-                    "costs": "비용"
+                    "costs": "비용",
+                    "breakdown": "지출 내역"
                 }
             },
             "fleet": {
@@ -7435,6 +7436,72 @@
                 "byModel": {
                     "units": "{units} 단위",
                     "total": "이 기간 전체 모델 합계 {total}"
+                }
+            },
+            "breakdown": {
+                "title": "지출 내역",
+                "subtitle": "이 기간의 지출이 어떤 도구와 어떤 미션에 쓰였고 어떤 계정으로 결제되었는지 보여 줍니다.",
+                "loading": "불러오는 중…",
+                "empty": "이 기간에 기록된 내용이 없습니다.",
+                "total": "합계",
+                "everythingElse": "나머지 전체",
+                "otherCalls": "기타 호출",
+                "noMission": "미션에 속하지 않음",
+                "deletedMission": "삭제된 미션",
+                "missionRuns": "이 미션의 실행 열기",
+                "seeAllTools": "모든 도구 보기",
+                "seeAllMissions": "모든 미션 보기",
+                "shareOfCredits": "비중은 크레딧을 기준으로 합니다.",
+                "shareOfCost": "비중은 비용을 기준으로 합니다.",
+                "listPrice": "여기의 크레딧은 가격표를 따릅니다. 잔액은 제공자의 비용에 따라 차감되므로 두 숫자가 다를 수 있습니다.",
+                "beforeMeters": "{amount}은(는) 지출을 이렇게 나누기 전에 기록되었습니다. 위의 어느 목록에도 포함되지 않습니다.",
+                "columns": {
+                    "tool": "도구",
+                    "mission": "미션",
+                    "meter": "비용 종류",
+                    "credits": "크레딧",
+                    "cost": "비용",
+                    "share": "비중",
+                    "calls": "호출"
+                },
+                "panels": {
+                    "tool": "도구별",
+                    "mission": "미션별",
+                    "meter": "비용 종류별"
+                },
+                "error": {
+                    "tool": "도구별 지출을 불러올 수 없습니다.",
+                    "mission": "미션별 지출을 불러올 수 없습니다.",
+                    "meter": "비용 종류별 지출을 불러올 수 없습니다.",
+                    "fullList": "전체 목록을 불러올 수 없습니다. 상위 항목은 그대로 있습니다.",
+                    "retry": "다시 시도"
+                },
+                "tools": {
+                    "search": "웹 검색",
+                    "page": "페이지 읽기",
+                    "screenshot": "스크린샷",
+                    "ai": "AI 모델",
+                    "metrics": "지표",
+                    "connected": "연결된 도구",
+                    "email": "이메일",
+                    "notification": "알림"
+                },
+                "meters": {
+                    "model": {
+                        "name": "내 제공자 계정",
+                        "help": "요금은 제공자가 청구합니다. 추가되는 금액은 없습니다."
+                    },
+                    "credits": {
+                        "name": "크레딧",
+                        "help": "플랫폼 계정으로 이루어진 호출이며 크레딧으로 결제됩니다."
+                    },
+                    "addon": {
+                        "name": "부가 서비스",
+                        "help": "전송된 이메일과 알림입니다. 크레딧을 사용하지 않습니다."
+                    },
+                    "notMeasured": "측정되지 않음: 이 기간에 호출이 없습니다.",
+                    "free": "캐시에서: {cached, number}. 실패: {failed, number}. 둘 다 크레딧을 사용하지 않습니다.",
+                    "unconfirmed": "누가 결제했는지 확실하지 않은 호출: {count, number}."
                 }
             },
             "agentPlugins": {

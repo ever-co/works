@@ -6541,7 +6541,8 @@
                 "tabs": {
                     "label": "Các chế độ xem mức sử dụng",
                     "overview": "Tổng quan",
-                    "costs": "Chi phí"
+                    "costs": "Chi phí",
+                    "breakdown": "Chi tiết chi tiêu"
                 }
             },
             "fleet": {
@@ -7435,6 +7436,72 @@
                 "byModel": {
                     "units": "{units} đơn vị",
                     "total": "{total} trên tất cả mô hình trong kỳ này"
+                }
+            },
+            "breakdown": {
+                "title": "Chi tiết chi tiêu",
+                "subtitle": "Khoản chi trong kỳ này dùng cho việc gì: công cụ nào, Sứ mệnh nào và tài khoản nào đã trả.",
+                "loading": "Đang tải…",
+                "empty": "Không ghi nhận gì trong kỳ này.",
+                "total": "Tổng",
+                "everythingElse": "Mọi thứ khác",
+                "otherCalls": "Lệnh gọi khác",
+                "noMission": "Không thuộc Sứ mệnh nào",
+                "deletedMission": "Sứ mệnh đã xóa",
+                "missionRuns": "Mở các lượt chạy của Sứ mệnh này",
+                "seeAllTools": "Xem tất cả công cụ",
+                "seeAllMissions": "Xem tất cả Sứ mệnh",
+                "shareOfCredits": "Tỷ lệ tính trên tín dụng.",
+                "shareOfCost": "Tỷ lệ tính trên chi phí.",
+                "listPrice": "Tín dụng ở đây theo bảng giá. Số dư của bạn bị trừ theo chi phí của nhà cung cấp, nên hai con số có thể khác nhau.",
+                "beforeMeters": "{amount} được ghi nhận trước khi chi tiêu được tách như thế này. Khoản này không nằm trong danh sách nào ở trên.",
+                "columns": {
+                    "tool": "Công cụ",
+                    "mission": "Sứ mệnh",
+                    "meter": "Loại chi phí",
+                    "credits": "Tín dụng",
+                    "cost": "Chi phí",
+                    "share": "Tỷ lệ",
+                    "calls": "Lệnh gọi"
+                },
+                "panels": {
+                    "tool": "Theo công cụ",
+                    "mission": "Theo Sứ mệnh",
+                    "meter": "Theo loại chi phí"
+                },
+                "error": {
+                    "tool": "Không tải được chi tiêu theo công cụ.",
+                    "mission": "Không tải được chi tiêu theo Sứ mệnh.",
+                    "meter": "Không tải được chi tiêu theo loại chi phí.",
+                    "fullList": "Không tải được danh sách đầy đủ. Các hàng đầu tiên vẫn còn ở đây.",
+                    "retry": "Thử lại"
+                },
+                "tools": {
+                    "search": "Tìm kiếm web",
+                    "page": "Đọc trang",
+                    "screenshot": "Chụp màn hình",
+                    "ai": "Mô hình AI",
+                    "metrics": "Chỉ số",
+                    "connected": "Công cụ đã kết nối",
+                    "email": "Email",
+                    "notification": "Thông báo"
+                },
+                "meters": {
+                    "model": {
+                        "name": "Tài khoản nhà cung cấp của riêng bạn",
+                        "help": "Nhà cung cấp tính phí với bạn. Không cộng thêm gì."
+                    },
+                    "credits": {
+                        "name": "Tín dụng",
+                        "help": "Lệnh gọi qua tài khoản của nền tảng, trả bằng tín dụng của bạn."
+                    },
+                    "addon": {
+                        "name": "Tiện ích bổ sung",
+                        "help": "Email và thông báo đã gửi. Chúng không bao giờ dùng tín dụng."
+                    },
+                    "notMeasured": "Chưa đo: không có lệnh gọi nào trong kỳ này.",
+                    "free": "Từ bộ nhớ đệm: {cached, number}. Thất bại: {failed, number}. Cả hai đều không dùng tín dụng.",
+                    "unconfirmed": "Lệnh gọi chưa rõ ai đã trả: {count, number}."
                 }
             },
             "agentPlugins": {

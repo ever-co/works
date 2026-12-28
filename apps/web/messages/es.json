@@ -6807,7 +6807,8 @@
                 "tabs": {
                     "label": "Vistas de uso",
                     "overview": "Resumen",
-                    "costs": "Costos"
+                    "costs": "Costos",
+                    "breakdown": "Desglose"
                 }
             },
             "fleet": {
@@ -7701,6 +7702,72 @@
                 "byModel": {
                     "units": "{units} unidades",
                     "total": "{total} entre todos los modelos en este periodo"
+                }
+            },
+            "breakdown": {
+                "title": "Desglose",
+                "subtitle": "En qué se fue el gasto de este periodo: qué herramienta, qué Misión y qué cuenta pagó.",
+                "loading": "Cargando…",
+                "empty": "No se registró nada en este periodo.",
+                "total": "Total",
+                "everythingElse": "Todo lo demás",
+                "otherCalls": "Otras llamadas",
+                "noMission": "Sin Misión",
+                "deletedMission": "Misión eliminada",
+                "missionRuns": "Abrir las ejecuciones de esta Misión",
+                "seeAllTools": "Ver todas las herramientas",
+                "seeAllMissions": "Ver todas las Misiones",
+                "shareOfCredits": "Los porcentajes son sobre los créditos.",
+                "shareOfCost": "Los porcentajes son sobre el costo.",
+                "listPrice": "Los créditos de aquí siguen la lista de precios. Tu saldo se descuenta según el costo del proveedor, así que las dos cifras pueden diferir.",
+                "beforeMeters": "{amount} se registraron antes de que el gasto se separara así. No están en ninguna de las listas de arriba.",
+                "columns": {
+                    "tool": "Herramienta",
+                    "mission": "Misión",
+                    "meter": "Tipo de costo",
+                    "credits": "Créditos",
+                    "cost": "Costo",
+                    "share": "Parte",
+                    "calls": "Llamadas"
+                },
+                "panels": {
+                    "tool": "Por herramienta",
+                    "mission": "Por Misión",
+                    "meter": "Por tipo de costo"
+                },
+                "error": {
+                    "tool": "No se pudo cargar el gasto por herramienta.",
+                    "mission": "No se pudo cargar el gasto por Misión.",
+                    "meter": "No se pudo cargar el gasto por tipo de costo.",
+                    "fullList": "No se pudo cargar la lista completa. Las primeras filas siguen aquí.",
+                    "retry": "Reintentar"
+                },
+                "tools": {
+                    "search": "Búsqueda web",
+                    "page": "Lectura de páginas",
+                    "screenshot": "Capturas de pantalla",
+                    "ai": "Modelos de IA",
+                    "metrics": "Métricas",
+                    "connected": "Herramientas conectadas",
+                    "email": "Correos",
+                    "notification": "Notificaciones"
+                },
+                "meters": {
+                    "model": {
+                        "name": "Tus propias cuentas de proveedores",
+                        "help": "Te lo factura el proveedor. No se añade nada."
+                    },
+                    "credits": {
+                        "name": "Créditos",
+                        "help": "Llamadas con las cuentas de la plataforma, pagadas con tus créditos."
+                    },
+                    "addon": {
+                        "name": "Extras",
+                        "help": "Correos y notificaciones enviados. Nunca gastan créditos."
+                    },
+                    "notMeasured": "Sin medir: no hubo llamadas en este periodo.",
+                    "free": "Desde la caché: {cached, number}. Fallidas: {failed, number}. Ninguna de las dos gasta créditos.",
+                    "unconfirmed": "Llamadas en las que no está claro quién pagó: {count, number}."
                 }
             },
             "agentPlugins": {

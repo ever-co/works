@@ -6541,7 +6541,8 @@
                 "tabs": {
                     "label": "Visualizações de uso",
                     "overview": "Visão geral",
-                    "costs": "Custos"
+                    "costs": "Custos",
+                    "breakdown": "Detalhamento"
                 }
             },
             "fleet": {
@@ -7435,6 +7436,72 @@
                 "byModel": {
                     "units": "{units} unidades",
                     "total": "{total} somando todos os modelos neste período"
+                }
+            },
+            "breakdown": {
+                "title": "Detalhamento",
+                "subtitle": "Em que foi o gasto deste período: qual ferramenta, qual Missão e qual conta pagou.",
+                "loading": "Carregando…",
+                "empty": "Nada foi registrado neste período.",
+                "total": "Valor total",
+                "everythingElse": "Todo o resto",
+                "otherCalls": "Outras chamadas",
+                "noMission": "Fora de uma Missão",
+                "deletedMission": "Missão excluída",
+                "missionRuns": "Abrir as execuções desta Missão",
+                "seeAllTools": "Ver todas as ferramentas",
+                "seeAllMissions": "Ver todas as Missões",
+                "shareOfCredits": "As participações são sobre os créditos.",
+                "shareOfCost": "As participações são sobre o custo.",
+                "listPrice": "Os créditos aqui seguem a lista de preços. Seu saldo é cobrado pelo custo do provedor, então os dois números podem ser diferentes.",
+                "beforeMeters": "{amount} foram registrados antes de o gasto ser separado assim. Não estão em nenhuma das listas acima.",
+                "columns": {
+                    "tool": "Ferramenta",
+                    "mission": "Missão",
+                    "meter": "Tipo de custo",
+                    "credits": "Créditos",
+                    "cost": "Custo",
+                    "share": "Participação",
+                    "calls": "Chamadas"
+                },
+                "panels": {
+                    "tool": "Por ferramenta",
+                    "mission": "Por Missão",
+                    "meter": "Por tipo de custo"
+                },
+                "error": {
+                    "tool": "Não foi possível carregar o gasto por ferramenta.",
+                    "mission": "Não foi possível carregar o gasto por Missão.",
+                    "meter": "Não foi possível carregar o gasto por tipo de custo.",
+                    "fullList": "Não foi possível carregar a lista completa. As primeiras linhas continuam aqui.",
+                    "retry": "Tentar novamente"
+                },
+                "tools": {
+                    "search": "Pesquisa na web",
+                    "page": "Leitura de páginas",
+                    "screenshot": "Capturas de tela",
+                    "ai": "Modelos de IA",
+                    "metrics": "Métricas",
+                    "connected": "Ferramentas conectadas",
+                    "email": "E-mails",
+                    "notification": "Notificações"
+                },
+                "meters": {
+                    "model": {
+                        "name": "Suas próprias contas de provedores",
+                        "help": "O provedor cobra de você. Nada é acrescentado."
+                    },
+                    "credits": {
+                        "name": "Créditos",
+                        "help": "Chamadas nas contas da plataforma, pagas com seus créditos."
+                    },
+                    "addon": {
+                        "name": "Complementos",
+                        "help": "E-mails e notificações enviados. Nunca usam créditos."
+                    },
+                    "notMeasured": "Não medido: nenhuma chamada neste período.",
+                    "free": "Do cache: {cached, number}. Com falha: {failed, number}. Nenhuma das duas usa créditos.",
+                    "unconfirmed": "Chamadas em que não está claro quem pagou: {count, number}."
                 }
             },
             "agentPlugins": {

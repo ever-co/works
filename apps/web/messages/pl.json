@@ -6541,7 +6541,8 @@
                 "tabs": {
                     "label": "Widoki użycia",
                     "overview": "Przegląd",
-                    "costs": "Koszty"
+                    "costs": "Koszty",
+                    "breakdown": "Podział"
                 }
             },
             "fleet": {
@@ -7435,6 +7436,72 @@
                 "byModel": {
                     "units": "{units} jedn.",
                     "total": "{total} łącznie dla wszystkich modeli w tym okresie"
+                }
+            },
+            "breakdown": {
+                "title": "Podział",
+                "subtitle": "Na co poszły wydatki w tym okresie: jakie narzędzie, jaka misja i z którego konta zapłacono.",
+                "loading": "Wczytywanie…",
+                "empty": "W tym okresie nic nie zapisano.",
+                "total": "Razem",
+                "everythingElse": "Cała reszta",
+                "otherCalls": "Inne wywołania",
+                "noMission": "Poza misją",
+                "deletedMission": "Usunięta misja",
+                "missionRuns": "Otwórz uruchomienia tej misji",
+                "seeAllTools": "Pokaż wszystkie narzędzia",
+                "seeAllMissions": "Pokaż wszystkie misje",
+                "shareOfCredits": "Udziały dotyczą kredytów.",
+                "shareOfCost": "Udziały dotyczą kosztu.",
+                "listPrice": "Kredyty są tu liczone według cennika. Twoje saldo jest obciążane według kosztu u dostawcy, więc te liczby mogą się różnić.",
+                "beforeMeters": "{amount} zapisano, zanim wydatki zaczęto tak dzielić. Tej kwoty nie ma na żadnej z list powyżej.",
+                "columns": {
+                    "tool": "Narzędzie",
+                    "mission": "Misja",
+                    "meter": "Rodzaj kosztu",
+                    "credits": "Kredyty",
+                    "cost": "Koszt",
+                    "share": "Udział",
+                    "calls": "Wywołania"
+                },
+                "panels": {
+                    "tool": "Według narzędzia",
+                    "mission": "Według misji",
+                    "meter": "Według rodzaju kosztu"
+                },
+                "error": {
+                    "tool": "Nie udało się wczytać wydatków według narzędzia.",
+                    "mission": "Nie udało się wczytać wydatków według misji.",
+                    "meter": "Nie udało się wczytać wydatków według rodzaju kosztu.",
+                    "fullList": "Nie udało się wczytać pełnej listy. Najwyższe pozycje nadal tu są.",
+                    "retry": "Spróbuj ponownie"
+                },
+                "tools": {
+                    "search": "Wyszukiwanie w sieci",
+                    "page": "Czytanie stron",
+                    "screenshot": "Zrzuty ekranu",
+                    "ai": "Modele AI",
+                    "metrics": "Metryki",
+                    "connected": "Połączone narzędzia",
+                    "email": "E-maile",
+                    "notification": "Powiadomienia"
+                },
+                "meters": {
+                    "model": {
+                        "name": "Twoje własne konta u dostawców",
+                        "help": "Rachunek wystawia Ci dostawca. Nic nie doliczamy."
+                    },
+                    "credits": {
+                        "name": "Kredyty",
+                        "help": "Wywołania na kontach platformy, opłacone Twoimi kredytami."
+                    },
+                    "addon": {
+                        "name": "Dodatki",
+                        "help": "Wysłane e-maile i powiadomienia. Nigdy nie zużywają kredytów."
+                    },
+                    "notMeasured": "Nie zmierzono: brak wywołań w tym okresie.",
+                    "free": "Z pamięci podręcznej: {cached, number}. Nieudane: {failed, number}. Ani jedne, ani drugie nie zużywają kredytów.",
+                    "unconfirmed": "Wywołania, przy których nie wiadomo, kto zapłacił: {count, number}."
                 }
             },
             "agentPlugins": {

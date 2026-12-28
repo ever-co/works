@@ -6541,7 +6541,8 @@
                 "tabs": {
                     "label": "Kullanım görünümleri",
                     "overview": "Genel Bakış",
-                    "costs": "Maliyetler"
+                    "costs": "Maliyetler",
+                    "breakdown": "Dağılım"
                 }
             },
             "fleet": {
@@ -7435,6 +7436,72 @@
                 "byModel": {
                     "units": "{units} birim",
                     "total": "Bu dönemde tüm modellerde toplam {total}"
+                }
+            },
+            "breakdown": {
+                "title": "Dağılım",
+                "subtitle": "Bu dönemdeki harcamanın neye gittiği: hangi araç, hangi Misyon ve hangi hesabın ödediği.",
+                "loading": "Yükleniyor…",
+                "empty": "Bu dönemde hiçbir şey kaydedilmedi.",
+                "total": "Toplam",
+                "everythingElse": "Geri kalan her şey",
+                "otherCalls": "Diğer çağrılar",
+                "noMission": "Bir Misyonda değil",
+                "deletedMission": "Silinmiş Misyon",
+                "missionRuns": "Bu Misyonun çalıştırmalarını aç",
+                "seeAllTools": "Tüm araçları gör",
+                "seeAllMissions": "Tüm Misyonları gör",
+                "shareOfCredits": "Paylar kredi üzerinden hesaplanır.",
+                "shareOfCost": "Paylar maliyet üzerinden hesaplanır.",
+                "listPrice": "Buradaki krediler fiyat listesine göredir. Bakiyenizden sağlayıcının maliyetine göre düşülür, bu yüzden iki sayı farklı olabilir.",
+                "beforeMeters": "{amount}, harcama bu şekilde ayrılmadan önce kaydedildi. Yukarıdaki listelerin hiçbirinde yer almaz.",
+                "columns": {
+                    "tool": "Araç",
+                    "mission": "Misyon",
+                    "meter": "Maliyet türü",
+                    "credits": "Kredi",
+                    "cost": "Maliyet",
+                    "share": "Pay",
+                    "calls": "Çağrılar"
+                },
+                "panels": {
+                    "tool": "Araca göre",
+                    "mission": "Misyona göre",
+                    "meter": "Maliyet türüne göre"
+                },
+                "error": {
+                    "tool": "Araca göre harcama yüklenemedi.",
+                    "mission": "Misyona göre harcama yüklenemedi.",
+                    "meter": "Maliyet türüne göre harcama yüklenemedi.",
+                    "fullList": "Tam liste yüklenemedi. En üstteki satırlar hâlâ burada.",
+                    "retry": "Tekrar dene"
+                },
+                "tools": {
+                    "search": "Web araması",
+                    "page": "Sayfa okuma",
+                    "screenshot": "Ekran görüntüleri",
+                    "ai": "Yapay zekâ modelleri",
+                    "metrics": "Metrikler",
+                    "connected": "Bağlı araçlar",
+                    "email": "E-postalar",
+                    "notification": "Bildirimler"
+                },
+                "meters": {
+                    "model": {
+                        "name": "Sağlayıcılardaki kendi hesaplarınız",
+                        "help": "Faturayı size sağlayıcı keser. Üzerine bir şey eklenmez."
+                    },
+                    "credits": {
+                        "name": "Kredi",
+                        "help": "Platformun hesaplarıyla yapılan, kredilerinizle ödenen çağrılar."
+                    },
+                    "addon": {
+                        "name": "Ek hizmetler",
+                        "help": "Gönderilen e-postalar ve bildirimler. Hiçbir zaman kredi harcamazlar."
+                    },
+                    "notMeasured": "Ölçülmedi: bu dönemde çağrı yok.",
+                    "free": "Önbellekten: {cached, number}. Başarısız: {failed, number}. İkisi de kredi harcamaz.",
+                    "unconfirmed": "Kimin ödediği belli olmayan çağrılar: {count, number}."
                 }
             },
             "agentPlugins": {

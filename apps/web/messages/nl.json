@@ -6541,7 +6541,8 @@
                 "tabs": {
                     "label": "Gebruiksweergaven",
                     "overview": "Overzicht",
-                    "costs": "Kosten"
+                    "costs": "Kosten",
+                    "breakdown": "Uitsplitsing"
                 }
             },
             "fleet": {
@@ -7435,6 +7436,72 @@
                 "byModel": {
                     "units": "{units} eenheden",
                     "total": "{total} over alle modellen in deze periode"
+                }
+            },
+            "breakdown": {
+                "title": "Uitsplitsing",
+                "subtitle": "Waar de uitgaven in deze periode voor waren: welke tool, welke Missie en welk account betaalde.",
+                "loading": "Laden…",
+                "empty": "Niets vastgelegd in deze periode.",
+                "total": "Totaal",
+                "everythingElse": "Al het andere",
+                "otherCalls": "Andere aanroepen",
+                "noMission": "Niet in een Missie",
+                "deletedMission": "Verwijderde Missie",
+                "missionRuns": "Runs van deze Missie openen",
+                "seeAllTools": "Alle tools bekijken",
+                "seeAllMissions": "Alle Missies bekijken",
+                "shareOfCredits": "De aandelen zijn van de credits.",
+                "shareOfCost": "De aandelen zijn van de kosten.",
+                "listPrice": "De credits hier volgen de prijslijst. Je saldo wordt belast op basis van de kosten van de provider, dus de twee kunnen verschillen.",
+                "beforeMeters": "{amount} is vastgelegd voordat de uitgaven zo werden gesplitst. Dat bedrag staat in geen van de lijsten hierboven.",
+                "columns": {
+                    "tool": "Tool",
+                    "mission": "Missie",
+                    "meter": "Soort kosten",
+                    "credits": "Credits",
+                    "cost": "Kosten",
+                    "share": "Aandeel",
+                    "calls": "Aanroepen"
+                },
+                "panels": {
+                    "tool": "Per tool",
+                    "mission": "Per Missie",
+                    "meter": "Per soort kosten"
+                },
+                "error": {
+                    "tool": "De uitgaven per tool konden niet worden geladen.",
+                    "mission": "De uitgaven per Missie konden niet worden geladen.",
+                    "meter": "De uitgaven per soort kosten konden niet worden geladen.",
+                    "fullList": "De volledige lijst kon niet worden geladen. De bovenste rijen staan er nog.",
+                    "retry": "Opnieuw proberen"
+                },
+                "tools": {
+                    "search": "Zoeken op het web",
+                    "page": "Pagina’s lezen",
+                    "screenshot": "Screenshots",
+                    "ai": "AI-modellen",
+                    "metrics": "Statistieken",
+                    "connected": "Gekoppelde tools",
+                    "email": "E-mails",
+                    "notification": "Meldingen"
+                },
+                "meters": {
+                    "model": {
+                        "name": "Je eigen accounts bij providers",
+                        "help": "De provider factureert aan jou. Er komt niets bij."
+                    },
+                    "credits": {
+                        "name": "Credits",
+                        "help": "Aanroepen via de accounts van het platform, betaald met je credits."
+                    },
+                    "addon": {
+                        "name": "Extra’s",
+                        "help": "Verzonden e-mails en meldingen. Ze gebruiken nooit credits."
+                    },
+                    "notMeasured": "Niet gemeten: geen aanroepen in deze periode.",
+                    "free": "Uit de cache: {cached, number}. Mislukt: {failed, number}. Geen van beide gebruikt credits.",
+                    "unconfirmed": "Aanroepen waarbij niet duidelijk is wie betaalde: {count, number}."
                 }
             },
             "agentPlugins": {

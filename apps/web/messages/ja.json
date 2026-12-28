@@ -6541,7 +6541,8 @@
                 "tabs": {
                     "label": "使用量の表示",
                     "overview": "概要",
-                    "costs": "コスト"
+                    "costs": "コスト",
+                    "breakdown": "内訳"
                 }
             },
             "fleet": {
@@ -7435,6 +7436,72 @@
                 "byModel": {
                     "units": "{units} ユニット",
                     "total": "この期間の全モデル合計: {total}"
+                }
+            },
+            "breakdown": {
+                "title": "内訳",
+                "subtitle": "この期間の支出の内訳です。どのツール、どのミッションに使われ、どのアカウントが支払ったかがわかります。",
+                "loading": "読み込み中…",
+                "empty": "この期間の記録はありません。",
+                "total": "合計",
+                "everythingElse": "その他すべて",
+                "otherCalls": "その他の呼び出し",
+                "noMission": "ミッションなし",
+                "deletedMission": "削除されたミッション",
+                "missionRuns": "このミッションの実行を開く",
+                "seeAllTools": "すべてのツールを見る",
+                "seeAllMissions": "すべてのミッションを見る",
+                "shareOfCredits": "割合はクレジットに対するものです。",
+                "shareOfCost": "割合はコストに対するものです。",
+                "listPrice": "ここのクレジットは価格表に基づきます。残高からはプロバイダーのコストに応じて引かれるため、2 つの数字は異なることがあります。",
+                "beforeMeters": "{amount} は、支出がこのように分けられる前に記録されました。上のどの一覧にも含まれていません。",
+                "columns": {
+                    "tool": "ツール",
+                    "mission": "ミッション",
+                    "meter": "コストの種類",
+                    "credits": "クレジット",
+                    "cost": "コスト",
+                    "share": "割合",
+                    "calls": "呼び出し"
+                },
+                "panels": {
+                    "tool": "ツール別",
+                    "mission": "ミッション別",
+                    "meter": "コストの種類別"
+                },
+                "error": {
+                    "tool": "ツール別の支出を読み込めませんでした。",
+                    "mission": "ミッション別の支出を読み込めませんでした。",
+                    "meter": "コストの種類別の支出を読み込めませんでした。",
+                    "fullList": "すべての一覧を読み込めませんでした。上位の行は表示されたままです。",
+                    "retry": "もう一度試す"
+                },
+                "tools": {
+                    "search": "ウェブ検索",
+                    "page": "ページの読み取り",
+                    "screenshot": "スクリーンショット",
+                    "ai": "AI モデル",
+                    "metrics": "メトリクス",
+                    "connected": "接続済みツール",
+                    "email": "メール",
+                    "notification": "通知"
+                },
+                "meters": {
+                    "model": {
+                        "name": "自分のプロバイダーアカウント",
+                        "help": "料金はプロバイダーから請求されます。上乗せはありません。"
+                    },
+                    "credits": {
+                        "name": "クレジット",
+                        "help": "プラットフォームのアカウントでの呼び出しです。クレジットで支払われます。"
+                    },
+                    "addon": {
+                        "name": "追加サービス",
+                        "help": "送信されたメールと通知です。クレジットは使いません。"
+                    },
+                    "notMeasured": "未計測: この期間に呼び出しはありません。",
+                    "free": "キャッシュから: {cached, number}。失敗: {failed, number}。どちらもクレジットを使いません。",
+                    "unconfirmed": "支払元がはっきりしない呼び出し: {count, number}。"
                 }
             },
             "agentPlugins": {

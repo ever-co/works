@@ -194,11 +194,11 @@ it happens rather than reviewing it afterwards, see [Budgets & Usage](./budgets-
 
 ### The Costs tab
 
-The page has two tabs — **Overview** (everything above) and **Costs**. Costs is a separate deep link,
+The page has three tabs: **Overview** (everything above), **Costs** and **Breakdown**. Costs is a separate deep link,
 `/settings/usage?tab=costs`, and it answers a different question: not "where did my credits go?" but
 "what did the AI actually cost, and which Agent spent it?".
 
-The two tabs fetch disjoint sets of endpoints and only the active one loads, so opening Costs costs
+The tabs fetch disjoint sets of endpoints and only the active one loads, so opening Costs costs
 the Overview nothing — and vice versa. An unrecognised `?tab=` value falls back to Overview rather
 than 404ing.
 
@@ -223,16 +223,33 @@ deleted appears as **Deleted agent**, so the panels always add back up to the ti
 metering path does not record cached-read tokens yet, so the figure cannot be computed honestly
 rather than guessed.
 
+### The Breakdown tab
+
+`/settings/usage?tab=breakdown` answers what the spend was **for**. It uses the same rolling windows as Costs (**7d**,
+**30d**, **90d**) and has three panels:
+
+| Panel               | What it shows                                                                                                 |
+| ------------------- | ------------------------------------------------------------------------------------------------------------- |
+| **By tool**         | Web searches, page reads, screenshots, AI models, connected tools and so on, ranked by credits, then by cost. |
+| **By Mission**      | The spend of the Tasks each [Mission](./missions.md) raised. Everything else is **Not in a Mission**.         |
+| **By kind of cost** | Your own provider accounts, credits and add-ons. Every call belongs to exactly one of them.                   |
+
+The first two panels show the ten largest rows and an exact **Everything else** row; **See all** opens the full list. A
+Mission's name opens its runs in the run list. A kind of cost without a single call shows a dash and the reason, because
+nothing was measured. Spend recorded before it was split this way is named apart under the last panel and is in none of
+the lists. When one panel cannot be read, it says so and is tried again alone.
+
 ## Pages the sidebar does not list
 
-Three settings surfaces have no sidebar entry of their own. Two hang off an entry that does, and the
-third is reached by its address only. All three are ordinary, linkable URLs.
+Four settings surfaces have no sidebar entry of their own. Three hang off an entry that does, and the
+fourth is reached by its address only. All four are ordinary, linkable URLs.
 
-| Page                         | Route                              | Reached from                                                                                                     |
-| ---------------------------- | ---------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| **Billing → Payment method** | `/settings/billing/payment-method` | The **Manage payment methods** link on the Billing page's payment card.                                          |
-| **Usage & Credits → Costs**  | `/settings/usage?tab=costs`        | The **Costs** tab at the top of Usage & Credits — see [above](#the-costs-tab).                                   |
-| **Ever ID administration**   | `/settings/admin/ever-id`          | Its address only, for platform administrators; others get a 404. See [Ever ID](./ever-id.md#for-administrators). |
+| Page                            | Route                              | Reached from                                                                                                     |
+| ------------------------------- | ---------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| **Billing → Payment method**    | `/settings/billing/payment-method` | The **Manage payment methods** link on the Billing page's payment card.                                          |
+| **Usage & Credits → Costs**     | `/settings/usage?tab=costs`        | The **Costs** tab at the top of Usage & Credits — see [above](#the-costs-tab).                                   |
+| **Usage & Credits → Breakdown** | `/settings/usage?tab=breakdown`    | The **Breakdown** tab at the top of Usage & Credits, see [above](#the-breakdown-tab).                            |
+| **Ever ID administration**      | `/settings/admin/ever-id`          | Its address only, for platform administrators; others get a 404. See [Ever ID](./ever-id.md#for-administrators). |
 
 ### Billing → Payment method
 

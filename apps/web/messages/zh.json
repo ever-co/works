@@ -6541,7 +6541,8 @@
                 "tabs": {
                     "label": "用量视图",
                     "overview": "概览",
-                    "costs": "费用"
+                    "costs": "费用",
+                    "breakdown": "支出明细"
                 }
             },
             "fleet": {
@@ -7435,6 +7436,72 @@
                 "byModel": {
                     "units": "{units} 单位",
                     "total": "此时段内所有模型合计 {total}"
+                }
+            },
+            "breakdown": {
+                "title": "支出明细",
+                "subtitle": "此时段的支出用在了哪里：哪个工具、哪个使命，以及由哪个账户付款。",
+                "loading": "加载中…",
+                "empty": "此时段内没有记录。",
+                "total": "总计",
+                "everythingElse": "其余全部",
+                "otherCalls": "其他调用",
+                "noMission": "不属于任何使命",
+                "deletedMission": "已删除的使命",
+                "missionRuns": "打开此使命的运行记录",
+                "seeAllTools": "查看全部工具",
+                "seeAllMissions": "查看全部使命",
+                "shareOfCredits": "占比按积分计算。",
+                "shareOfCost": "占比按费用计算。",
+                "listPrice": "这里的积分按价目表计算。您的余额按提供商的费用扣除，因此两个数字可能不同。",
+                "beforeMeters": "{amount} 是在支出按这种方式划分之前记录的，不包含在上面的任何列表中。",
+                "columns": {
+                    "tool": "工具",
+                    "mission": "使命",
+                    "meter": "费用类型",
+                    "credits": "积分",
+                    "cost": "费用",
+                    "share": "占比",
+                    "calls": "调用"
+                },
+                "panels": {
+                    "tool": "按工具",
+                    "mission": "按使命",
+                    "meter": "按费用类型"
+                },
+                "error": {
+                    "tool": "无法加载按工具划分的支出。",
+                    "mission": "无法加载按使命划分的支出。",
+                    "meter": "无法加载按费用类型划分的支出。",
+                    "fullList": "无法加载完整列表。排在前面的行仍在这里。",
+                    "retry": "重试"
+                },
+                "tools": {
+                    "search": "网页搜索",
+                    "page": "页面读取",
+                    "screenshot": "截图",
+                    "ai": "AI 模型",
+                    "metrics": "指标",
+                    "connected": "已连接的工具",
+                    "email": "电子邮件",
+                    "notification": "通知"
+                },
+                "meters": {
+                    "model": {
+                        "name": "您自己的提供商账户",
+                        "help": "由提供商向您收费，不加收任何费用。"
+                    },
+                    "credits": {
+                        "name": "积分",
+                        "help": "通过平台账户进行的调用，用您的积分支付。"
+                    },
+                    "addon": {
+                        "name": "附加服务",
+                        "help": "已发送的电子邮件和通知，从不消耗积分。"
+                    },
+                    "notMeasured": "未测量：此时段内没有调用。",
+                    "free": "来自缓存：{cached, number}。失败：{failed, number}。两者都不消耗积分。",
+                    "unconfirmed": "无法确定由谁付款的调用：{count, number}。"
                 }
             },
             "agentPlugins": {

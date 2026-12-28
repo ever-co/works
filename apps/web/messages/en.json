@@ -7704,7 +7704,8 @@
                 "tabs": {
                     "label": "Usage views",
                     "overview": "Overview",
-                    "costs": "Costs"
+                    "costs": "Costs",
+                    "breakdown": "Breakdown"
                 }
             },
             "digest": {
@@ -8031,6 +8032,72 @@
                 "byModel": {
                     "units": "{units} units",
                     "total": "{total} across all models in this window"
+                }
+            },
+            "breakdown": {
+                "title": "Breakdown",
+                "subtitle": "What the spend in this window was for: which tool, which Mission, and which account paid.",
+                "loading": "Loading…",
+                "empty": "Nothing recorded in this window.",
+                "total": "Total",
+                "everythingElse": "Everything else",
+                "otherCalls": "Other calls",
+                "noMission": "Not in a Mission",
+                "deletedMission": "Deleted Mission",
+                "missionRuns": "Open the runs of this Mission",
+                "seeAllTools": "See all tools",
+                "seeAllMissions": "See all Missions",
+                "shareOfCredits": "Shares are of the credits.",
+                "shareOfCost": "Shares are of the cost.",
+                "listPrice": "Credits here follow the price list. Your balance is charged from the provider's cost, so the two can differ.",
+                "beforeMeters": "{amount} was recorded before spend was split this way. It is in none of the lists above.",
+                "columns": {
+                    "tool": "Tool",
+                    "mission": "Mission",
+                    "meter": "Kind of cost",
+                    "credits": "Credits",
+                    "cost": "Cost",
+                    "share": "Share",
+                    "calls": "Calls"
+                },
+                "panels": {
+                    "tool": "By tool",
+                    "mission": "By Mission",
+                    "meter": "By kind of cost"
+                },
+                "error": {
+                    "tool": "Spend by tool couldn't be loaded.",
+                    "mission": "Spend by Mission couldn't be loaded.",
+                    "meter": "Spend by kind of cost couldn't be loaded.",
+                    "fullList": "The full list couldn't be loaded. The top rows are still here.",
+                    "retry": "Try again"
+                },
+                "tools": {
+                    "search": "Web search",
+                    "page": "Page reading",
+                    "screenshot": "Screenshots",
+                    "ai": "AI models",
+                    "metrics": "Metrics",
+                    "connected": "Connected tools",
+                    "email": "Emails",
+                    "notification": "Notifications"
+                },
+                "meters": {
+                    "model": {
+                        "name": "Your own provider accounts",
+                        "help": "Billed to you by the provider. Nothing is added."
+                    },
+                    "credits": {
+                        "name": "Credits",
+                        "help": "Calls on the platform's accounts, paid with your credits."
+                    },
+                    "addon": {
+                        "name": "Add-ons",
+                        "help": "Emails and notifications that were sent. They never use credits."
+                    },
+                    "notMeasured": "Not measured: no calls in this window.",
+                    "free": "From cache: {cached, number}. Failed: {failed, number}. Neither uses credits.",
+                    "unconfirmed": "Calls where it isn't clear who paid: {count, number}."
                 }
             },
             "agentPlugins": {
