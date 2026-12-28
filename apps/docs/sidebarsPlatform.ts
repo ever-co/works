@@ -438,6 +438,7 @@ const sidebars: SidebarsConfig = {
 				'cli/commands',
 				'cli/auth-commands',
 				'cli/work-commands',
+				'cli/task-commands',
 				'cli/internal-cli',
 				'cli/plugin-commands',
 				'cli/generation-commands'

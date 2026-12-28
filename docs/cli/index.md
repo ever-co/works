@@ -3,29 +3,29 @@ id: index
 title: CLI Overview
 sidebar_label: Overview
 sidebar_position: 1
-description: The Ever Works CLI at a glance, the seven command groups (auth, org, work, plugins, fleet, completion, kb), the published version and Node requirement, and how the API URL is actually resolved.
+description: The Ever Works CLI at a glance, its command groups (auth, org, work, task, plugins, fleet, completion, kb), the published version and Node requirement, and how the API URL is actually resolved.
 ---
 
 # Ever Works CLI
 
-The **Ever Works CLI** (`ever-works-cli`) is a command-line interface that allows you to interact with the Ever Works Platform directly from your terminal. It provides commands for managing Works, authentication, content generation, the Knowledge Base, and the computers you enrolled in Fleet.
+The **Ever Works CLI** (`ever-works-cli`) is a command-line interface that allows you to interact with the Ever Works Platform directly from your terminal. It provides commands for managing Works, Tasks, authentication, content generation, the Knowledge Base, and the computers you enrolled in Fleet.
 
-It installs one program under two names, `works` and `ever-works`, and talks to the same REST API the dashboard uses, signed in as you. Seven command groups are wired in `apps/cli/src/main.ts`: **`auth`**, **`org`**, **`work`**, **`plugins`**, **`fleet`**, **`completion`** and **`kb`**. Anything the CLI has not grown a command for is still reachable over the [API](../api/index.md), the [MCP server](../features/mcp-server.md), or the dashboard.
+It installs one program under two names, `works` and `ever-works`, and talks to the same REST API the dashboard uses, signed in as you. These command groups are wired in `apps/cli/src/main.ts`: **`auth`**, **`org`**, **`work`**, **`task`**, **`plugins`**, **`fleet`**, **`completion`** and **`kb`**. Anything the CLI has not grown a command for is still reachable over the [API](../api/index.md), the [MCP server](../features/mcp-server.md), or the dashboard.
 
 For a step-by-step walkthrough from install to a deployed site, follow the [CLI Quickstart](../guides/cli-quickstart.md).
 
 ## At a glance
 
-| Item             | Value                                                             |
-| ---------------- | ----------------------------------------------------------------- |
-| npm package      | `ever-works-cli`                                                  |
-| Version          | `0.1.5`                                                           |
-| Commands         | `works` and `ever-works`, the same program                        |
-| Node.js          | `>=20.0.0` (the bundle is built for the `node20` target)          |
-| License          | MIT                                                               |
-| Command groups   | `auth`, `org`, `work`, `plugins`, `fleet`, `completion`, `kb`     |
-| Credentials file | `~/.ever-works/.credentials.json` (file `0600`, directory `0700`) |
-| Source           | `apps/cli` in the Ever Works monorepo                             |
+| Item             | Value                                                                 |
+| ---------------- | --------------------------------------------------------------------- |
+| npm package      | `ever-works-cli`                                                      |
+| Version          | `0.1.5`                                                               |
+| Commands         | `works` and `ever-works`, the same program                            |
+| Node.js          | `>=20.0.0` (the bundle is built for the `node20` target)              |
+| License          | MIT                                                                   |
+| Command groups   | `auth`, `org`, `work`, `task`, `plugins`, `fleet`, `completion`, `kb` |
+| Credentials file | `~/.ever-works/.credentials.json` (file `0600`, directory `0700`)     |
+| Source           | `apps/cli` in the Ever Works monorepo                                 |
 
 ## Installation
 
@@ -72,6 +72,7 @@ Commands:
   auth                Authentication commands
   org                 Choose the organization you work in (list, use)
   work                Work management commands
+  task                Tasks: list, show, create, comment, run, move, diff, open
   plugins [options]   Manage plugins
   fleet               Your computers
   completion <shell>  Print a shell completion script (bash, zsh or fish)
@@ -81,7 +82,7 @@ Commands:
 `ever-works ...` does the same.
 ```
 
-Running `works` with no arguments prints the same help on stdout and exits `0`, like `works --help`. Running `works work` with no subcommand prints that group's own menu of thirteen commands and exits `0`; the other groups (`auth`, `org`, `plugins agent-plugins`, `fleet` and its families, `kb`) print their help and exit `1`. Every group accepts `--help`, and so does every subcommand: `works kb upload --help`.
+Running `works` with no arguments prints the same help on stdout and exits `0`, like `works --help`. Running `works work` with no subcommand prints that group's own menu of thirteen commands and exits `0`; the other groups (`auth`, `org`, `task`, `plugins agent-plugins`, `fleet` and its families, `kb`) print their help and exit `1`. Every group accepts `--help`, and so does every subcommand: `works kb upload --help`.
 
 ## Command groups
 
@@ -90,12 +91,13 @@ Running `works` with no arguments prints the same help on stdout and exits `0`, 
 | `auth`       | `works auth …`                       | Browser (OAuth), manual or Ever ID login, session status, logout                                                                                            | [Auth Commands](./auth-commands.md)                            |
 | `org`        | `works org …`                        | The organization your commands work in: list yours, choose one                                                                                              | [Command Reference](./commands.md#organizations-org)           |
 | `work`       | `works work …`                       | Create, generate, update, deploy and delete a Work; submit and remove items; register a repository                                                          | [Work Commands](./work-commands.md)                            |
+| `task`       | `works task …`                       | List, open, write, comment on, start and move your Tasks                                                                                                    | [Task Commands](./task-commands.md)                            |
 | `plugins`    | `works plugins …`                    | Browse, enable and configure plugins; distribution and Agent Plugins subcommands                                                                            | [Plugin Commands](./plugin-commands.md)                        |
 | `kb`         | `works kb …`                         | List, read, upload and lock Knowledge Base documents on a Work                                                                                              | [MCP & CLI Reference](../kb/mcp-cli-reference.md)              |
 | `fleet`      | `works fleet …`                      | Your computers: status, nodes, sessions, commands, checkouts, logs, services, Docker, ports, schedules, virtual and cloud computers, usage, Actions runners | [Command Reference](./commands.md#fleet-fleet)                 |
 | `completion` | `works completion <bash\|zsh\|fish>` | Shell completion for every command above                                                                                                                    | [Command Reference](./commands.md#shell-completion-completion) |
 
-Most `work` and `plugins` commands are **interactive** at a terminal: they ask for what you leave out. The commands you can safely put in a script are `org`, `work list`, `work register`, the `work` commands that take `[work]` in the table below (name the Work and add `--yes`), all of `kb`, `fleet` except `session attach`, `completion`, `auth status` and `auth logout`; see [Scripting the CLI](../guides/cli-quickstart.md#scripting-the-cli). A `fleet` command that takes `--yes` asks for its confirmation only on a terminal; in a script, pass the confirmation flag (`--yes`, `--confirm-name`, or `--confirm` for checkouts), or the command exits without doing anything.
+Most `work` and `plugins` commands are **interactive** at a terminal: they ask for what you leave out. The commands you can safely put in a script are `org`, `work list`, `work register`, the `work` commands that take `[work]` in the table below (name the Work and add `--yes`), all of `task`, all of `kb`, `fleet` except `session attach`, `completion`, `auth status` and `auth logout`; see [Scripting the CLI](../guides/cli-quickstart.md#scripting-the-cli). A `fleet` command that takes `--yes` asks for its confirmation only on a terminal; in a script, pass the confirmation flag (`--yes`, `--confirm-name`, or `--confirm` for checkouts), or the command exits without doing anything.
 
 ### `auth`
 
