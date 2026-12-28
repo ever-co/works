@@ -9,6 +9,7 @@ import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
 import { getActivityFeed } from '@/app/actions/dashboard/activity-feed';
 import type { FeedEntry } from '@/lib/api/works/activity-feed.types';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 
 interface WorkActivityProps {
     workId: string;
@@ -27,6 +28,7 @@ const POLL_INTERVAL = 5000;
  */
 export function WorkActivity({ workId }: WorkActivityProps) {
     const t = useTranslations('dashboard.workDetail.activity');
+    const answerOf = useAnswerOf();
     const relativeTimeText = useRelativeTimeText();
 
     const [entries, setEntries] = useState<FeedEntry[] | null>(null);
@@ -34,7 +36,9 @@ export function WorkActivity({ workId }: WorkActivityProps) {
 
     const fetchFeed = useCallback(async () => {
         const currentRequestId = ++requestIdRef.current;
-        const result = await getActivityFeed(workId, { limit: OVERVIEW_LIMIT });
+        const result = await answerOf(getActivityFeed(workId, { limit: OVERVIEW_LIMIT }), {
+            canRepeat: true,
+        });
         if (currentRequestId !== requestIdRef.current) return;
         if (result.success) {
             setEntries(result.data.entries);
@@ -44,7 +48,7 @@ export function WorkActivity({ workId }: WorkActivityProps) {
             // retry every POLL_INTERVAL and recover if the API comes back.
             setEntries((prev) => (prev === null ? [] : prev));
         }
-    }, [workId]);
+    }, [answerOf, workId]);
 
     useEffect(() => {
         void fetchFeed();
