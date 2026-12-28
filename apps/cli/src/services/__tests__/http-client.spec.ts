@@ -257,6 +257,19 @@ describe('HttpClient and the organization you work in', () => {
         expect(profile.headers['x-scope-slug']).toBeUndefined();
     });
 
+    it('still asks about the person when the variable cannot be read', async () => {
+        vi.stubEnv('EVER_WORKS_SCOPE_SLUG', 'Not A Name');
+        (getCredentials as ReturnType<typeof vi.fn>).mockResolvedValue(signedIn);
+        const { request } = await interceptors();
+
+        const profile = await request({ headers: {}, url: '/auth/profile/fresh' });
+
+        expect(profile.headers).toEqual({ Authorization: 'Bearer session' });
+        await expect(request({ headers: {}, url: '/works' })).rejects.toThrow(
+            /EVER_WORKS_SCOPE_SLUG takes the short name/,
+        );
+    });
+
     it('says which organization was refused and how to go back', async () => {
         (getCredentials as ReturnType<typeof vi.fn>).mockResolvedValue({
             ...signedIn,
