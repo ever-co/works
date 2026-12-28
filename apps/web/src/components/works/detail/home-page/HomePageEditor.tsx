@@ -67,18 +67,25 @@ function LoadFailed({
 export function HomePageEditor({ workId, initial }: { workId: string; initial: SiteContentLoad }) {
     const t = useTranslations('dashboard.workDetail.homePage');
     const { canEdit } = useWorkPermissions();
-    const [retried, setRetried] = useState<SiteContentLoad | null>(null);
+    const [load, setLoad] = useState(initial);
+    const [seen, setSeen] = useState(initial);
     const [isLoading, startLoading] = useTransition();
-    const isRetried = initial.status === 'failed' && retried !== null;
-    let load = initial;
-    if (isRetried) {
-        load = retried;
+
+    // The page is read again when a run ends. If that fails, the form stays: it may hold text
+    // that is not saved yet.
+    if (initial !== seen) {
+        setSeen(initial);
+        const isRead = initial.status === 'loaded';
+        const isFormShown = load.status === 'loaded';
+        if (isRead || !isFormShown) {
+            setLoad(initial);
+        }
     }
 
     const retry = () => {
         startLoading(async () => {
             try {
-                setRetried(await loadSiteContent(workId));
+                setLoad(await loadSiteContent(workId));
             } catch {
                 // The message on the page stays, and so does its button.
             }

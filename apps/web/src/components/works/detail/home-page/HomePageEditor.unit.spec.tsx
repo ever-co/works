@@ -44,13 +44,19 @@ function loaded(content: WorkSiteContent | null, version: string | null = 'v1') 
     return { status: 'loaded' as const, copy };
 }
 
-function show(initial: Parameters<typeof HomePageEditor>[0]['initial'] = loaded(CONTENT)) {
-    return render(
+type Initial = Parameters<typeof HomePageEditor>[0]['initial'];
+
+function page(initial: Initial) {
+    return (
         <NextIntlClientProvider locale="en" messages={messages}>
             <a href="/works/w1/tasks">Tasks</a>
             <HomePageEditor workId="w1" initial={initial} />
-        </NextIntlClientProvider>,
+        </NextIntlClientProvider>
     );
+}
+
+function show(initial: Initial = loaded(CONTENT)) {
+    return render(page(initial));
 }
 
 const headline = () => screen.getByLabelText<HTMLInputElement>('Headline');
@@ -113,6 +119,16 @@ describe('HomePageEditor', () => {
         fireEvent.click(loadTheirs);
 
         expect(await screen.findByDisplayValue('Coffee by Paula')).toBeInTheDocument();
+    });
+
+    it('keeps the typed text when the page is read again and the repository does not answer', () => {
+        const { rerender } = show();
+        type(headline(), 'Better coffee');
+
+        rerender(page({ status: 'failed', message: 'The repository did not answer.' }));
+
+        expect(headline()).toHaveValue('Better coffee');
+        expect(screen.queryByText('The repository did not answer.')).toBeNull();
     });
 
     it('links the pull request and shows the published text again', async () => {
