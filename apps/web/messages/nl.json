@@ -9269,7 +9269,7 @@
                     "looksReady": "Dit lijkt klaar. Of het hoger gaat, beslis jij.",
                     "notReady": "De resultaten laten nog niet zien dat het klaar is. Je kunt het toch hoger zetten.",
                     "nothingGraduates": "Niets klimt vanzelf. Je kunt het altijd meteen weer lager zetten.",
-                    "typeName": "Typ {name} om te bevestigen:",
+                    "typeName": "Typ ‘{name}’ om te bevestigen:",
                     "cancel": "Annuleren",
                     "confirm": "Naar {rung}"
                 },

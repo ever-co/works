@@ -9269,7 +9269,7 @@
                     "looksReady": "Có vẻ đã sẵn sàng. Lên bậc hay không là do bạn quyết định.",
                     "notReady": "Lịch sử chưa cho thấy đã sẵn sàng. Bạn vẫn có thể đưa lên bậc.",
                     "nothingGraduates": "Không có gì tự lên bậc. Bạn có thể hạ xuống bất cứ lúc nào, ngay lập tức.",
-                    "typeName": "Nhập {name} để xác nhận:",
+                    "typeName": "Nhập “{name}” để xác nhận:",
                     "cancel": "Hủy",
                     "confirm": "Chuyển sang {rung}"
                 },

@@ -171,7 +171,7 @@ export default async function AgentDashboardPage({ params }: { params: Promise<{
     const heroActions = (
         <>
             {canAssignTask ? <AssignTaskButton agent={assignableAgent} /> : null}
-            <MessageAgentButton agent={messageTarget} />
+            <MessageAgentButton agent={messageTarget} className="min-h-8 px-3" />
         </>
     );
 
@@ -187,25 +187,29 @@ export default async function AgentDashboardPage({ params }: { params: Promise<{
                     <div className="flex items-start gap-4">
                         {avatar}
                         <div className="min-w-0 flex-1">
-                            <div className="flex flex-wrap items-center gap-2">
-                                <h2
-                                    dir="auto"
-                                    className="text-lg font-semibold text-text dark:text-text-dark truncate"
-                                >
-                                    {agent.name}
-                                </h2>
-                                <AgentLifecycleBadge status={agent.status} />
+                            <div className="flex flex-wrap items-start gap-x-4 gap-y-3">
+                                <div className="min-w-0 flex-1 basis-60">
+                                    <div className="flex flex-wrap items-center gap-2">
+                                        <h2
+                                            dir="auto"
+                                            className="text-lg font-semibold text-text dark:text-text-dark truncate"
+                                        >
+                                            {agent.name}
+                                        </h2>
+                                        <AgentLifecycleBadge status={agent.status} />
+                                    </div>
+                                    <p
+                                        dir="auto"
+                                        className="mt-0.5 text-sm break-words text-text-muted dark:text-text-muted-dark sm:truncate"
+                                    >
+                                        {agent.title ?? t('noTitle')}
+                                    </p>
+                                </div>
                                 {/* Opens a Conversation with this Agent in the docked panel, in place. */}
-                                <div className="ms-auto flex flex-wrap items-center gap-2">
+                                <div className="flex flex-wrap items-center gap-2">
                                     {heroActions}
                                 </div>
                             </div>
-                            <p
-                                dir="auto"
-                                className="mt-0.5 text-sm text-text-muted dark:text-text-muted-dark truncate"
-                            >
-                                {agent.title ?? t('noTitle')}
-                            </p>
                             {facts}
                         </div>
                     </div>

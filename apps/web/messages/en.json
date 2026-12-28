@@ -10055,7 +10055,7 @@
                     "looksReady": "This looks ready. Moving it up is your decision.",
                     "notReady": "The record does not show it is ready yet. You can still move it up.",
                     "nothingGraduates": "Nothing graduates itself. You can move it back down at any time, at once.",
-                    "typeName": "Type {name} to confirm:",
+                    "typeName": "Type “{name}” to confirm:",
                     "cancel": "Cancel",
                     "confirm": "Move to {rung}"
                 },

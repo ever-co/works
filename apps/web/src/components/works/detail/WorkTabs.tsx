@@ -1,6 +1,5 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
 import { cn } from '@/lib/utils/cn';
 import { ROUTES } from '@/lib/constants';
 import { getWorkPart } from '@/lib/utils/work-route';
@@ -9,7 +8,7 @@ import { useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/i18n/navigation';
 import { Work } from '@/lib/api';
 import { useWorkDetail, useWorkPermissions } from './WorkDetailContext';
-import { revealInStrip } from './shared/reveal-in-strip';
+import { useActiveTabInView } from './shared/use-active-tab-in-view';
 import {
     getWorkCapabilities,
     isAppWorkKind,
@@ -31,13 +30,6 @@ interface WorkTabsProps {
      * "not read" — a non-`app` Work is never asked — and withholds the tab.
      */
     appRelation?: AppRepositoryMode | null;
-}
-
-function revealActiveTab(strip: HTMLElement) {
-    const activeTab = strip.querySelector('[aria-current="page"]');
-    if (activeTab) {
-        revealInStrip(strip, activeTab);
-    }
 }
 
 function currentPageMarker(isActive: boolean): 'page' | undefined {
@@ -406,38 +398,12 @@ export function WorkTabs({ work, appRelation }: WorkTabsProps) {
         },
     ].filter((tab) => tab.visible !== false);
 
-    const stripRef = useRef<HTMLDivElement>(null);
-    const activeHref = tabs.find((tab) => tab.isActive)?.href;
-    const visibleTabsKey = tabs.map((tab) => tab.href).join(' ');
-
     // The strip scrolls sideways with its scrollbar hidden, so a tab past its
     // edge shows only what fits: a long label, a narrow window or the docked
-    // chat panel can leave the active tab as a bare icon at the end. Keep the
-    // active tab inside the visible part on every route change, when a tab
-    // comes or goes, and whenever the strip or the active tab changes width
-    // (the chat panel docking, a font that finishes loading). The row itself
-    // shrinks to the strip, so its own width says nothing about the tabs.
-    useEffect(() => {
-        const strip = stripRef.current;
-        if (!strip) {
-            return undefined;
-        }
-        revealActiveTab(strip);
-        if (typeof ResizeObserver === 'undefined') {
-            return undefined;
-        }
-        const observer = new ResizeObserver(() => {
-            revealActiveTab(strip);
-        });
-        observer.observe(strip);
-        const activeTab = strip.querySelector('[aria-current="page"]');
-        if (activeTab) {
-            observer.observe(activeTab);
-        }
-        return () => {
-            observer.disconnect();
-        };
-    }, [activeHref, visibleTabsKey]);
+    // chat panel can leave the active tab as a bare icon at the end.
+    const activeHref = tabs.find((tab) => tab.isActive)?.href;
+    const visibleTabsKey = tabs.map((tab) => tab.href).join(' ');
+    const stripRef = useActiveTabInView<HTMLDivElement>(activeHref, visibleTabsKey);
 
     return (
         <nav className="border-b border-border dark:border-border-dark">

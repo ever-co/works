@@ -20,6 +20,13 @@ export const RUNG_CELL_STYLE: Record<RungCellState, string> = {
         'border-dotted border-border text-text-muted dark:border-border-dark dark:text-text-muted-dark',
 };
 
+/** The sign of a state beside its colour: on the ladder and in the legend. */
+export function RungMark({ state }: { state: RungCellState }) {
+    if (state === 'current') return <Check className="h-3 w-3 shrink-0" aria-hidden />;
+    if (state === 'aboveLimit') return <Lock className="h-3 w-3 shrink-0" aria-hidden />;
+    return null;
+}
+
 const CLICKABLE = 'cursor-pointer';
 const READ_ONLY = 'cursor-default';
 
@@ -80,8 +87,7 @@ export function RungCell({
                     isInert ? READ_ONLY : CLICKABLE,
                 )}
             >
-                {state === 'current' && <Check className="h-3 w-3 shrink-0" aria-hidden />}
-                {state === 'aboveLimit' && <Lock className="h-3 w-3 shrink-0" aria-hidden />}
+                <RungMark state={state} />
                 <span
                     className={cn(
                         'min-w-0 break-words',

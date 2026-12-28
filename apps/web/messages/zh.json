@@ -9269,7 +9269,7 @@
                     "looksReady": "看起来已经可以升级。是否升级由您决定。",
                     "notReady": "记录尚未显示可以升级。您仍然可以提升级别。",
                     "nothingGraduates": "没有任何工作会自动升级。您可以随时立即将其降回。",
-                    "typeName": "输入 {name} 以确认：",
+                    "typeName": "输入“{name}”以确认：",
                     "cancel": "取消",
                     "confirm": "改为“{rung}”"
                 },

@@ -18,7 +18,11 @@ import {
     isSetHere,
     type AgentRungChoice,
 } from '@/components/safety/agent-ladder.shared';
-import { isNeverAvailable, isNotEnforcedYet } from '@/components/safety/ladder.shared';
+import {
+    isNeverAvailable,
+    isNotEnforcedYet,
+    isStillGranted,
+} from '@/components/safety/ladder.shared';
 import { LadderGrid } from '@/components/safety/LadderGrid';
 import { LadderNote } from '@/components/safety/LadderNote';
 import { RungDialog } from '@/components/safety/RungDialog';
@@ -84,8 +88,10 @@ export function AgentSafetyTab({
         const grantId = reverting?.grantId;
         if (!reverting || !grantId) return;
         setNote(null);
-        await change(reverting.category, () => revertSafetyRungAction(grantId, agentId));
-        setReverting(null);
+        const isSaved = await change(reverting.category, () =>
+            revertSafetyRungAction(grantId, agentId),
+        );
+        if (isSaved) setReverting(null);
     };
 
     return (
@@ -123,7 +129,7 @@ export function AgentSafetyTab({
                     )
                 }
             />
-            {reverting && (
+            {reverting && isStillGranted(ladder, reverting) && (
                 <RevertDialog
                     entry={reverting}
                     agentName={agentName}
@@ -172,7 +178,8 @@ function AgentRungStatus({
             {!locked && notEnforcedYet && (
                 <Button
                     size="sm"
-                    variant="secondary"
+                    variant="ghost"
+                    className="border border-border dark:border-border-dark"
                     disabled={disabled}
                     onClick={onHold}
                     data-testid={`hold-${entry.category}`}

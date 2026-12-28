@@ -9269,7 +9269,7 @@
                     "looksReady": "Ini tampak siap. Menaikkannya adalah keputusan Anda.",
                     "notReady": "Catatan belum menunjukkan kesiapan. Anda tetap dapat menaikkannya.",
                     "nothingGraduates": "Tidak ada yang naik sendiri. Anda dapat menurunkannya kembali kapan saja, seketika.",
-                    "typeName": "Ketik {name} untuk mengonfirmasi:",
+                    "typeName": "Ketik “{name}” untuk mengonfirmasi:",
                     "cancel": "Batal",
                     "confirm": "Pindah ke {rung}"
                 },

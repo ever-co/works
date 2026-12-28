@@ -497,7 +497,7 @@ export function SettingsLayoutClient({
                         )}
 
                         {/* Safety and the danger zone at bottom */}
-                        <div className="pt-4">
+                        <div className="space-y-1 pt-4">
                             {renderStaticTab(safetyTab)}
                             {renderStaticTab(dangerTab)}
                         </div>
