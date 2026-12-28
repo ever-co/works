@@ -23,7 +23,7 @@ describe('AiOperations: a provider without an embedding model', () => {
 	it('says so with a code, before any request leaves', async () => {
 		const request = vi.fn();
 		vi.stubGlobal('fetch', request);
-		const operations = new AiOperations({ apiKey: 'test', model: 'chat-only' });
+		const operations = new AiOperations({ apiKey: 'test', model: 'chat-only', providerType: 'openai' });
 
 		const error = await errorOf(operations.createEmbedding({ input: ['The espresso costs 2.40.'] }));
 
