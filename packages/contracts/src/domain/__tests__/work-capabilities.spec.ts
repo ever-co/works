@@ -505,7 +505,7 @@ describe('the store work kind', () => {
 
 	it('has products: items labelled "products", taxonomy, import/export and link checks on', () => {
 		const caps = WORK_KIND_CAPABILITIES.store;
-		expect(caps.items).toEqual({ enabled: true, labelKey: 'products' });
+		expect(caps.items).toEqual({ enabled: true, labelKey: 'products', hasPrice: true });
 		expect(caps.taxonomy).toBe(true);
 		expect(caps.itemImportExport).toBe(true);
 		expect(caps.sourceValidation).toBe(true);
