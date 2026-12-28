@@ -78,6 +78,7 @@ import { TemplateRepository } from './repositories/template.repository';
 import { TenantEmailAddressRepository } from './repositories/tenant-email-address.repository';
 import { TenantRepository } from './repositories/tenant.repository';
 import { UsageLedgerRepository } from './repositories/usage-ledger.repository';
+import { UserHomePreferenceRepository } from './repositories/user-home-preference.repository';
 import { UserNotificationCategoryMuteRepository } from './repositories/user-notification-category-mute.repository';
 import { UserNotificationPreferenceRepository } from './repositories/user-notification-preference.repository';
 import { UserNotificationSubscriptionRepository } from './repositories/user-notification-subscription.repository';
@@ -150,6 +151,7 @@ export const REPOSITORY_PROVIDERS: ReadonlyArray<Type<unknown>> = [
     TenantEmailAddressRepository,
     TenantRepository,
     UsageLedgerRepository,
+    UserHomePreferenceRepository,
     UserNotificationCategoryMuteRepository,
     UserNotificationPreferenceRepository,
     UserNotificationSubscriptionRepository,

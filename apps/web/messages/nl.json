@@ -17921,6 +17921,16 @@
                     "recentActivity": "de recente activiteit"
                 }
             },
+            "hideBlocks": {
+                "options": "Opties voor ‘{block}’",
+                "hide": "Verbergen",
+                "hidden": "‘{block}’ is verborgen. Onderaan de pagina kun je het terughalen.",
+                "showHidden": "Verborgen blokken tonen ({count})",
+                "show": "Tonen",
+                "showOne": "‘{block}’ tonen",
+                "showAll": "Alles tonen",
+                "failed": "Dat is niet opgeslagen. Probeer het opnieuw."
+            },
             "summaryError": {
                 "title": "We konden je ochtendrapport niet laden.",
                 "body": "Alles draait gewoon door: alleen dit scherm kan het nu niet weergeven.",

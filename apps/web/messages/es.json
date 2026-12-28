@@ -17920,6 +17920,16 @@
                     "recentActivity": "la actividad reciente"
                 }
             },
+            "hideBlocks": {
+                "options": "Opciones de «{block}»",
+                "hide": "Ocultar",
+                "hidden": "Has ocultado «{block}». Puedes recuperarlo al final de la página.",
+                "showHidden": "Mostrar bloques ocultos ({count})",
+                "show": "Mostrar",
+                "showOne": "Mostrar «{block}»",
+                "showAll": "Mostrar todos",
+                "failed": "No se ha guardado. Inténtalo de nuevo."
+            },
             "summaryError": {
                 "title": "No pudimos cargar tu informe matutino.",
                 "body": "Todo sigue en marcha: solo esta pantalla no puede mostrarlo ahora mismo.",

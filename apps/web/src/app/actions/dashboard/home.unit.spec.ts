@@ -87,6 +87,20 @@ describe('home server actions', () => {
         expect(summary).toHaveBeenCalledWith({ tz: 'Europe/Kyiv' });
     });
 
+    it('keeps the wanted blocks when it retries without a refused timezone', async () => {
+        summary
+            .mockRejectedValueOnce(new FakeApiResponseError('tz', 400))
+            .mockResolvedValueOnce({ timezone: 'UTC' });
+
+        await getHomeSummaryAction('Mars/Base', null, ['glance', 'today']);
+
+        expect(summary).toHaveBeenNthCalledWith(1, {
+            tz: 'Mars/Base',
+            blocks: ['glance', 'today'],
+        });
+        expect(summary).toHaveBeenNthCalledWith(2, { blocks: ['glance', 'today'] });
+    });
+
     it('retries once without a timezone the API refused', async () => {
         summary
             .mockRejectedValueOnce(new FakeApiResponseError('tz', 400))

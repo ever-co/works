@@ -17921,6 +17921,16 @@
                     "recentActivity": "Son etkinlik"
                 }
             },
+            "hideBlocks": {
+                "options": "“{block}” seçenekleri",
+                "hide": "Gizle",
+                "hidden": "“{block}” gizlendi. Sayfanın sonundan geri getirebilirsiniz.",
+                "showHidden": "Gizli blokları göster ({count})",
+                "show": "Göster",
+                "showOne": "“{block}” bloğunu göster",
+                "showAll": "Tümünü göster",
+                "failed": "Değişiklik kaydedilmedi. Tekrar deneyin."
+            },
             "summaryError": {
                 "title": "Sabah raporunuz yüklenemedi.",
                 "body": "Her şey çalışmaya devam ediyor, yalnızca bu ekran şu anda bunu göremiyor.",

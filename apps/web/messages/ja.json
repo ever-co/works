@@ -17921,6 +17921,16 @@
                     "recentActivity": "最近のアクティビティ"
                 }
             },
+            "hideBlocks": {
+                "options": "「{block}」のオプション",
+                "hide": "非表示にする",
+                "hidden": "「{block}」を非表示にしました。ページの一番下から元に戻せます。",
+                "showHidden": "非表示のブロックを表示 ({count})",
+                "show": "表示",
+                "showOne": "「{block}」を表示",
+                "showAll": "すべて表示",
+                "failed": "保存できませんでした。もう一度お試しください。"
+            },
             "summaryError": {
                 "title": "朝のレポートを読み込めませんでした。",
                 "body": "すべて引き続き動作しています。現在、この画面に表示できないだけです。",

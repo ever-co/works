@@ -17920,6 +17920,16 @@
                     "recentActivity": "l'activité récente"
                 }
             },
+            "hideBlocks": {
+                "options": "Options de « {block} »",
+                "hide": "Masquer",
+                "hidden": "Vous avez masqué « {block} ». Vous pouvez le rétablir en bas de la page.",
+                "showHidden": "Afficher les blocs masqués ({count})",
+                "show": "Afficher",
+                "showOne": "Afficher « {block} »",
+                "showAll": "Tout afficher",
+                "failed": "La modification n’a pas été enregistrée. Réessayez."
+            },
             "summaryError": {
                 "title": "Nous n'avons pas pu charger votre rapport du matin.",
                 "body": "Tout continue de tourner : c'est seulement cet écran qui ne peut pas l'afficher pour le moment.",

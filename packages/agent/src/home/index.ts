@@ -1,4 +1,5 @@
 export { HomeModule } from './home.module';
+export { HomePreferencesService } from './home-preferences.service';
 export { HomeSummaryService, selectBlocks, type HomeSummaryRequest } from './home-summary.service';
 export { HomeSummaryCache, HOME_SUMMARY_CACHE_MAX_ENTRIES } from './home-summary.cache';
 export {

@@ -132,6 +132,7 @@ import { NotificationChannelDeliveryLog } from '../entities/notification-channel
 import { NotificationEventType } from '../entities/notification-event-type.entity';
 import { UserNotificationSubscription } from '../entities/user-notification-subscription.entity';
 import { UserNotificationPreference } from '../entities/user-notification-preference.entity';
+import { UserHomePreference } from '../entities/user-home-preference.entity';
 import { UserNotificationCategoryMute } from '../entities/user-notification-category-mute.entity';
 import { OrganizationNotificationDefault } from '../entities/organization-notification-default.entity';
 import { OrganizationOnboardingProfile } from '../entities/organization-onboarding-profile.entity';
@@ -415,6 +416,7 @@ export const ENTITIES = [
     NotificationEventType,
     UserNotificationSubscription,
     UserNotificationPreference,
+    UserHomePreference,
     UserNotificationCategoryMute,
     OrganizationNotificationDefault,
     // Onboarding "What do you do" answers, mirrored at org level (A53)

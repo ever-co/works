@@ -31,7 +31,7 @@ async function requireHomeAuth() {
  * `tz` is an explicit override (it wins over the profile). `browserTz` is the
  * browser's own zone, which the API uses ONLY when the profile has no
  * timezone — the dashboard always sends it, so the profile keeps winning when
- * set.
+ * set. `blocks` narrows the read to those blocks; omitted = every block.
  *
  * A `400` is retried, never shown as a blank screen: first without the `tz` a
  * runtime may not know, then without `browserTz` too — an API older than the
@@ -42,9 +42,10 @@ async function requireHomeAuth() {
 export async function getHomeSummaryAction(
     tz?: string | null,
     browserTz?: string | null,
+    blocks?: readonly HomeBlockId[],
 ): Promise<HomeSummaryDto> {
     await requireHomeAuth();
-    const attempts = homeSummaryAttempts(tz, browserTz);
+    const attempts = homeSummaryAttempts(tz, browserTz, blocks);
     for (let i = 0; ; i += 1) {
         const params = attempts[i];
         try {
@@ -63,7 +64,11 @@ export async function getHomeSummaryAction(
  * may refuse: an unknown `tz`, then a `browserTz` an older API does not know.
  * Never empty; no set is tried twice.
  */
-function homeSummaryAttempts(tz?: string | null, browserTz?: string | null): HomeSummaryParams[] {
+function homeSummaryAttempts(
+    tz?: string | null,
+    browserTz?: string | null,
+    blocks?: readonly HomeBlockId[],
+): HomeSummaryParams[] {
     const candidates: HomeSummaryParams[] = [{ tz, browserTz }, { browserTz }, { tz }, {}];
     const seen = new Set<string>();
     const attempts: HomeSummaryParams[] = [];
@@ -71,6 +76,7 @@ function homeSummaryAttempts(tz?: string | null, browserTz?: string | null): Hom
         const params: HomeSummaryParams = {};
         if (candidate.tz) params.tz = candidate.tz;
         if (candidate.browserTz) params.browserTz = candidate.browserTz;
+        if (blocks) params.blocks = blocks;
         const key = JSON.stringify(params);
         if (seen.has(key)) continue;
         seen.add(key);

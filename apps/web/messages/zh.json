@@ -17921,6 +17921,16 @@
                     "recentActivity": "最近活动"
                 }
             },
+            "hideBlocks": {
+                "options": "“{block}”的选项",
+                "hide": "隐藏",
+                "hidden": "已隐藏“{block}”。您可以在页面底部将其恢复。",
+                "showHidden": "显示已隐藏的板块（{count}）",
+                "show": "显示",
+                "showOne": "显示“{block}”",
+                "showAll": "全部显示",
+                "failed": "未能保存。请重试。"
+            },
             "summaryError": {
                 "title": "无法加载您的晨间报告。",
                 "body": "一切仍在运行，只是此页面目前无法显示。",

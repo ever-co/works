@@ -17921,6 +17921,16 @@
                     "recentActivity": "a atividade recente"
                 }
             },
+            "hideBlocks": {
+                "options": "Opções de “{block}”",
+                "hide": "Ocultar",
+                "hidden": "Você ocultou “{block}”. Você pode trazê-lo de volta no fim da página.",
+                "showHidden": "Mostrar blocos ocultos ({count})",
+                "show": "Mostrar",
+                "showOne": "Mostrar “{block}”",
+                "showAll": "Mostrar todos",
+                "failed": "A alteração não foi salva. Tente novamente."
+            },
             "summaryError": {
                 "title": "Não foi possível carregar o seu relatório da manhã.",
                 "body": "Tudo continua em execução, só que esta tela não consegue ver isso agora.",
