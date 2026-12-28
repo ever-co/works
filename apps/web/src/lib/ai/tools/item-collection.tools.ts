@@ -77,6 +77,15 @@ function findCollection(text: string, collections: Entry[]): Lookup {
     return { problem: `This Work has no collection "${text}". It has: ${names}.` };
 }
 
+/** The name of an entry, with its key when another entry has the same name. */
+function labelOf(entry: Entry, entries: Entry[]): string {
+    const namesakes = entries.filter(({ name }) => comparable(name) === comparable(entry.name));
+    if (namesakes.length > 1) {
+        return `${entry.name} (${entry.key})`;
+    }
+    return entry.name;
+}
+
 /** What the card shows: the item, the collection it leaves if there is one, and the new one. */
 function moveText(item: string, from: string, to: string): string {
     if (from === '') {
@@ -85,9 +94,12 @@ function moveText(item: string, from: string, to: string): string {
     return `${item}: ${from} → ${to}`;
 }
 
-function nameOfCollection(id: string, collections: Entry[]): string {
+function labelOfCollection(id: string, collections: Entry[]): string {
     const collection = collections.find((entry) => comparable(entry.key) === comparable(id));
-    return collection?.name ?? id;
+    if (!collection) {
+        return id;
+    }
+    return labelOf(collection, collections);
 }
 
 /**
@@ -132,27 +144,29 @@ export function createPutItemInCollectionTool(userConfirmed?: UserConfirmationCh
                 return { success: false, error: collectionLookup.problem };
             }
 
+            const itemLabel = labelOf(chosenItem, items);
+            const collectionLabel = labelOf(chosenCollection, collections);
             const stored = list.items.find(({ slug }) => String(slug) === chosenItem.key);
             const current = String(stored?.collection ?? '');
             if (comparable(current) === comparable(chosenCollection.key)) {
                 return {
                     success: true,
-                    message: `"${chosenItem.name}" is in the collection "${chosenCollection.name}" already.`,
+                    message: `"${itemLabel}" is in the collection "${collectionLabel}" already.`,
                 };
             }
 
             const card = requireUserConfirmation({
                 toolName: 'putItemInCollection',
                 action: 'Put an item into a collection',
-                target: chosenItem.name,
+                target: itemLabel,
                 args: { workId, item, collection },
                 confirmed,
                 userConfirmed,
                 kind: 'change',
                 preview: moveText(
-                    chosenItem.name,
-                    nameOfCollection(current, collections),
-                    chosenCollection.name,
+                    itemLabel,
+                    labelOfCollection(current, collections),
+                    collectionLabel,
                 ),
             });
             if (card) return card;
@@ -167,8 +181,8 @@ export function createPutItemInCollectionTool(userConfirmed?: UserConfirmationCh
             return {
                 success: true,
                 message: result.message,
-                item: chosenItem.name,
-                collection: chosenCollection.name,
+                item: itemLabel,
+                collection: collectionLabel,
             };
         },
     });

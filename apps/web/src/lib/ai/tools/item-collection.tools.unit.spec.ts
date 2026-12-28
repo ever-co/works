@@ -75,6 +75,15 @@ describe('putItemInCollection in the chat', () => {
         expect(card.preview).toBe('Tarp: Winter → Camping');
     });
 
+    it('says which of two items with one name it changes', async () => {
+        const card = await put('stove-b', 'Camping');
+
+        expect(card).toMatchObject({
+            target: 'Stove (stove-b)',
+            preview: 'Stove (stove-b) → Camping',
+        });
+    });
+
     it.each([
         ['Stove', 'Camping', '2 items have the name "Stove": stove-a, stove-b. Which one?'],
         ['tent', 'Camping', 'This Work has no item "tent". Similar names: Dome tent.'],
