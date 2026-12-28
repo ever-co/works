@@ -1,5 +1,6 @@
 import { Logger } from '@nestjs/common';
 import {
+    eventSourceFailureLeavesAPart,
     eventSourceUnreadPartNeedsAttention,
     readEventSourceFailure,
     readEventSourceUnreadParts,
@@ -281,6 +282,23 @@ describe('a part of an event source that cannot be read', () => {
         expect(readEventSourceFailure(metadata)).toMatchObject({ reason });
         expect(unreadParts()).toEqual([]);
         expect(calendars.asked.at(-1)!.calendar).toBe('sales');
+    });
+
+    it.each([
+        ['the first part', ['team'], false],
+        ['a part after one that was read', ['sales'], true],
+        ['a part after one that may not be read', ['sales', 'team'], false],
+    ])('tells what is still read when the key is refused at %s', async (_case, closed, isRead) => {
+        const [refused, ...notReadable] = closed;
+        calendars.closed.set(refused, Object.assign(new Error('no'), { status: 401 }));
+        for (const calendar of notReadable) calendars.closed.set(calendar, notAllowed);
+
+        await pullAtMinute(5);
+
+        const failure = readEventSourceFailure(metadata)!;
+        expect(failure.reason).toBe('credential_rejected');
+        expect(eventSourceFailureLeavesAPart(failure)).toBe(isRead);
+        expect(failure.lastReadAt !== null).toBe(isRead);
     });
 
     it('does not move on while the part cannot be noted', async () => {

@@ -537,15 +537,19 @@ export class EventSourcePullService {
             }
             const { pull, askedAt } = answer;
             sweepStartedAt ??= askedAt;
-            result.pages += 1;
 
-            for (const failedPart of pull.failedParts ?? []) {
+            const failedNow = pull.failedParts ?? [];
+            for (const failedPart of failedNow) {
                 const reason = eventSourceFailureReason(failedPart.error);
                 if (!REASONS_OF_ONE_PART.includes(reason)) {
                     throw new EventSourceCallError(failedPart.error);
                 }
                 failedParts.push(failedPart);
             }
+            // A refused part is no page: when the pull fails later, the notice tells a source of which
+            // nothing was read from one that was read in part.
+            const hasReadSomething = failedNow.length === 0 || pull.events.length > 0;
+            if (hasReadSomething) result.pages += 1;
 
             if (pull.events.length > 0) {
                 const ingest = await this.eventIngestService.ingest(userId, pull.events);
