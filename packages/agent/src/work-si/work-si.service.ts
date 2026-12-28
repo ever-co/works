@@ -137,7 +137,7 @@ export class WorkSiService {
     private async memberRelease(workId: string, user: User) {
         const work = this.directory((await this.access.ensureCanView(workId, user.id)).work);
         const binding = this.runtime.binding(work);
-        const { release } = await this.runtime.status(work);
+        const { release, revision } = await this.runtime.status(work);
         if (!release) throw new NotFoundException('Work SI is unavailable.');
         const current = await this.currentMemberWork(binding, user.id);
         const global = Boolean(
@@ -147,6 +147,7 @@ export class WorkSiService {
         );
         return {
             binding,
+            revision,
             view: {
                 releaseId: release.id,
                 organizationId: work.organizationId ?? null,
@@ -224,17 +225,29 @@ export class WorkSiService {
     private async feedbackScope(workId: string, user: User, ownerOnly: boolean) {
         if (process.env.WORK_SI_FEEDBACK_ENABLED !== 'true') throw new NotFoundException();
         if (ownerOnly) await this.owner(workId, user);
-        const { binding, view } = await this.memberRelease(workId, user);
-        const current = ownerOnly
-            ? await this.owner(workId, user)
-            : this.directory((await this.access.ensureCanView(workId, user.id)).work);
+        const { binding, view, revision } = await this.memberRelease(workId, user);
+        const { work, member } = ownerOnly
+            ? { work: await this.owner(workId, user), member: null }
+            : await this.access.ensureCanView(workId, user.id);
+        const current = this.directory(work);
         if (this.runtime.binding(current).scope !== binding.scope) throw new NotFoundException();
-        return { key: this.registry.signingKey!, binding: binding.scope, release: view.releaseId };
+        return {
+            key: this.registry.signingKey!,
+            binding: binding.scope,
+            release: view.releaseId,
+            revision,
+            workId,
+            ownerId: current.userId,
+            tenantId: current.tenantId ?? null,
+            organizationId: current.organizationId ?? null,
+            actor: user.id,
+            membership: member ? { id: member.id, role: member.role } : null,
+        };
     }
 
     async submitFeedback(workId: string, user: User, input: unknown) {
         const scope = await this.feedbackScope(workId, user, false);
-        return this.store.feedback.submit(scope, user.id, input);
+        return this.store.feedback.submit(scope, input);
     }
 
     async pendingFeedback(workId: string, user: User) {
