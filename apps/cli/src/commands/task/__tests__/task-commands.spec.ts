@@ -98,6 +98,14 @@ describe('works task', () => {
         expect(http.get).not.toHaveBeenCalled();
     });
 
+    it('does not take a word for the length of a list', async () => {
+        const { code, json } = await run(listCommand, '--limit', 'all', '--json');
+
+        expect(code).toBe(2);
+        expect(json.error.hint).toContain('--limit must be a whole number');
+        expect(http.get).not.toHaveBeenCalled();
+    });
+
     it('prints a refused move in the words of the platform and offers no way around it', async () => {
         const message = 'This Task still needs 1 approval.';
         http.post.mockRejectedValue(refusal(403, { message, code: 'APPROVALS_MISSING' }));
