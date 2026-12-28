@@ -20,6 +20,7 @@ import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
 import {
     INBOX_DECISION_KINDS,
+    INBOX_DECISION_MAX_LIMIT,
     INBOX_DECISION_PAGE_SIZE,
     INBOX_POLL_INTERVAL_MS,
     buildDecisionsHref,
@@ -216,7 +217,8 @@ export function InboxDecisionsClient({
     // Archived or restored here: a link to one of these has done its work.
     const doneIdsRef = useRef(new Set<string>());
     // Which list the rows belong to: only a re-read of the same one keeps what was loaded below.
-    const listKeyRef = useRef(buildDecisionsHref(filters));
+    // `null` starts over: a decision came back or many left, so nobody knows what stands below.
+    const listKeyRef = useRef<string | null>(buildDecisionsHref(filters));
     // The on-screen decision the read flip was last sent for.
     const markedReadRef = useRef<string | null>(null);
 
@@ -237,14 +239,22 @@ export function InboxDecisionsClient({
         const isLinkDone = selectedId !== undefined && doneIdsRef.current.has(selectedId);
         const openLink = isLinkDone ? null : linked;
         const openLinkId = isLinkDone ? undefined : selectedId;
-        const nextLinkedRow = shownDecision(openLink);
+        const heldLinkedRow = linkedRow?.id === openLinkId ? linkedRow : null;
+        // A read that failed says nothing about the decision on screen: it stays.
+        const isUnread = openLink?.state === 'failed' && heldLinkedRow !== null;
+        const nextLinkedRow = isUnread ? heldLinkedRow : shownDecision(openLink);
 
         setRows(nextRows);
         setLinkedRow(nextLinkedRow);
         setMissed(missedDecision(openLink));
         setRowTotal(total);
-        // Rows that stay end where "Load more" stopped, so it goes on from there.
-        if (below.length === 0) setCursor(nextCursor);
+        // Rows that stay end where "Load more" stopped, so it goes on from there. After the last
+        // page a new decision ranks below them: "Load more" reads again from the first page on.
+        const lacksRows = nextRows.length < total;
+        setCursor((current) => {
+            const goesOn = below.length > 0 && (current !== null || !lacksRows);
+            return goesOn ? current : nextCursor;
+        });
 
         const nextListed = withLinkedRow(nextRows, nextLinkedRow);
         const isListed = (id: string) => nextListed.some((row) => row.id === id);
@@ -261,7 +271,7 @@ export function InboxDecisionsClient({
             if (isOnTheLink) return decisionToOpen(nextListed, openLinkId);
             return nextListed[0]?.id ?? null;
         });
-        // `answered` is read, not tracked: a re-sync must not be re-run by
+        // `answered` and `linkedRow` are read, not tracked: a re-sync must not be re-run by
         // the answer that caused it. `filters` only changes together with the rows.
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [decisions, total, nextCursor, selectedId, linked]);
@@ -444,6 +454,7 @@ export function InboxDecisionsClient({
     const handleUndone = useCallback(
         ({ item }: InboxUndoOutcome) => {
             keepOnScreen(item);
+            listKeyRef.current = null;
             // The line about the work restarting is no longer true.
             setOutcomes((prev) => {
                 const next = { ...prev };
@@ -522,6 +533,7 @@ export function InboxDecisionsClient({
             if (result.skipped > 0) {
                 sentences.push(t('archive.allSkipped', { count: result.skipped }));
             }
+            listKeyRef.current = null;
             afterArchiving(sentences.join(' '));
         },
         [afterArchiving, t],
@@ -530,6 +542,9 @@ export function InboxDecisionsClient({
     const handleLoadMore = useCallback(async () => {
         if (isLoadingMore) return;
         const generation = listGenerationRef.current;
+        // Rows on screen that this page brings once more, before it gets to a new one.
+        const heldAgain = cursor === nextCursor ? rows.length - decisions.length : 0;
+        const pageSize = INBOX_DECISION_PAGE_SIZE + Math.max(0, heldAgain);
         setIsLoadingMore(true);
         try {
             const page = await listInboxDecisionsAction(
@@ -537,7 +552,7 @@ export function InboxDecisionsClient({
                     ? { ...filters, limit: INBOX_DECISION_PAGE_SIZE, offset: rows.length }
                     : {
                           ...filters,
-                          limit: INBOX_DECISION_PAGE_SIZE,
+                          limit: Math.min(INBOX_DECISION_MAX_LIMIT, pageSize),
                           ...(cursor ? { cursor } : {}),
                       },
             );
@@ -556,7 +571,7 @@ export function InboxDecisionsClient({
         } finally {
             setIsLoadingMore(false);
         }
-    }, [cursor, filters, isLoadingMore, rows.length, t]);
+    }, [cursor, decisions.length, filters, isLoadingMore, nextCursor, rows.length, t]);
 
     const handleSearch = useCallback(
         (event: FormEvent<HTMLFormElement>) => {

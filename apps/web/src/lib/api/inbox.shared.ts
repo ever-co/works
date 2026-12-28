@@ -267,6 +267,9 @@ export function isInboxDecisionKind(kind: unknown): kind is InboxDecisionKind {
 /** Mirrors `INBOX_DECISION_PAGE_SIZE` — the queue pages at 25. */
 export const INBOX_DECISION_PAGE_SIZE = 25;
 
+/** Mirrors `INBOX_DECISION_MAX_LIMIT`: the most decisions one read brings. */
+export const INBOX_DECISION_MAX_LIMIT = 100;
+
 /** What "Archive all" would put aside: every match counted, and the ids of the oldest 200. */
 export interface InboxDecisionArchivePreview {
     total: number;
