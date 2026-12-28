@@ -108,7 +108,7 @@ export class SchedulesController {
     @ApiOperation({
         summary: 'One page of the workspace Schedules list',
         description:
-            'The same projection as GET /api/schedules, paged 50 at a time with an opaque cursor, filterable by source, owner kind, agent, status, health and text. Carries per-source counts, the unfiltered total and the sources whose query failed.',
+            'The same projection as GET /api/schedules, paged 50 at a time with an opaque cursor, filterable by source, owner kind, agent, status, health, text and whether it stopped without a person. Carries per-source counts, the unfiltered total and the sources whose query failed.',
     })
     @ApiResponse({ status: 200, description: 'One page of schedules' })
     async page(
@@ -122,6 +122,7 @@ export class SchedulesController {
         if (query.agentId) filters.agentId = query.agentId;
         if (query.status) filters.status = query.status;
         if (query.health) filters.health = query.health;
+        if (query.stoppedOnly) filters.stoppedOnly = true;
         if (query.q) filters.q = query.q;
         if (query.node) filters.nodeId = query.node;
 

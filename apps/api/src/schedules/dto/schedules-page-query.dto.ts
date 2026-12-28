@@ -57,6 +57,20 @@ export class SchedulePageQueryDto extends ScheduleQueryDto {
     @IsIn(HEALTH)
     health?: (typeof HEALTH)[number];
 
+    @ApiPropertyOptional({
+        type: Boolean,
+        description:
+            'When true, only Schedules that stopped without a person: after failures, because of the plan, or because their source could not be read',
+    })
+    @IsOptional()
+    @Transform(({ value }) => {
+        if (value === 'true') return true;
+        if (value === 'false') return false;
+        return value;
+    })
+    @IsBoolean()
+    stoppedOnly?: boolean;
+
     @ApiPropertyOptional({ description: 'Matches the Schedule name, cadence and Agent name' })
     @IsOptional()
     @IsString()

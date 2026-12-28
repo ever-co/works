@@ -193,6 +193,7 @@ describe('SchedulePageQueryDto — GET /api/schedules/page query contract', () =
                 agentId: '3f2b8c1e-5a4d-4e6f-9a7b-1c2d3e4f5a6b',
                 status: 'paused',
                 health: 'never-runs',
+                stoppedOnly: 'true',
                 q: '  inbox  ',
                 cursor: 'abc',
                 limit: '25',
@@ -204,6 +205,7 @@ describe('SchedulePageQueryDto — GET /api/schedules/page query contract', () =
             agentId: '3f2b8c1e-5a4d-4e6f-9a7b-1c2d3e4f5a6b',
             status: 'paused',
             health: 'never-runs',
+            stoppedOnly: true,
             q: 'inbox',
             cursor: 'abc',
             limit: 25,
@@ -219,6 +221,7 @@ describe('SchedulePageQueryDto — GET /api/schedules/page query contract', () =
         ['a non-uuid agentId', { agentId: 'agent-1' }],
         ['an unknown status', { status: 'running' }],
         ['an unknown health value', { health: 'overlap' }],
+        ['a stoppedOnly that is neither true nor false', { stoppedOnly: 'maybe' }],
         ['an over-long search', { q: 'x'.repeat(121) }],
     ])('rejects %s', async (_label, query) => {
         await expect(transformPage(query)).rejects.toBeInstanceOf(BadRequestException);
