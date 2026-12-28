@@ -4,6 +4,7 @@ import {
     modelAccountNeedsBanner,
     type ModelAccountView,
 } from '@ever-works/contracts';
+import { accountInUse } from '@/components/settings/models/model-accounts.shared';
 
 /** `stopped`: the provider refused the key or it has expired. `expires`: it still works, for now. */
 export type ModelAccountProblem = 'stopped' | 'expires';
@@ -45,11 +46,9 @@ export function replacementOf(
     accounts: readonly ModelAccountView[],
     now: Date,
 ): ModelAccountView | null {
-    const usable = accounts.filter(
-        (account) =>
-            account.providerPluginId === stopped.providerPluginId &&
-            isModelAccountUsable(account, now),
+    const ofProvider = accounts.filter(
+        (account) => account.providerPluginId === stopped.providerPluginId,
     );
-    usable.sort((one, other) => one.position - other.position);
-    return usable[0] ?? null;
+    ofProvider.sort((one, other) => one.position - other.position);
+    return accountInUse(ofProvider, now);
 }

@@ -93,6 +93,12 @@ describe('ModelAccountHealthBanner', () => {
         expect(text).toContain('Company key');
     });
 
+    it('passes over an account that rests, as the calls do', async () => {
+        const resting = account('Resting', { position: 2, cooldownUntil: inHours(1) });
+        const text = await shownText([REFUSED, resting, account('Company', { position: 3 })]);
+        expect(text).toContain('Calls to Provider B will use Company key instead.');
+    });
+
     it('says what is left when no other account of the provider works', async () => {
         const elsewhere = account('Other', { providerPluginId: 'provider-a' });
         const text = await shownText([REFUSED, elsewhere]);
