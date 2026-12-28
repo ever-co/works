@@ -2952,7 +2952,9 @@
                     "back": "Terug naar de e-mail",
                     "introduction": "Op {date} schreef {sender}:",
                     "missing": "De e-mail die je wilt beantwoorden kon niet worden geopend. Open hem vanuit de inbox en klik opnieuw op Beantwoorden.",
-                    "writeNew": "Nieuwe e-mail opstellen"
+                    "writeNew": "Nieuwe e-mail opstellen",
+                    "answersGoTo": "Antwoorden gaan naar {address}.",
+                    "answersCheck": "De e-mail zelf kwam van {sender}, dat is een ander domein. Controleer of dit adres klopt voordat je antwoordt."
                 },
                 "sender": {
                     "none": "Deze agent heeft nog geen adres om vanaf te verzenden.",

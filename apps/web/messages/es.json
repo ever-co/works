@@ -2983,7 +2983,9 @@
                     "back": "Volver al correo",
                     "introduction": "El {date}, {sender} escribió:",
                     "missing": "No se pudo abrir el correo que quieres responder. Ábrelo desde la bandeja de entrada y pulsa Responder de nuevo.",
-                    "writeNew": "Redactar un correo nuevo"
+                    "writeNew": "Redactar un correo nuevo",
+                    "answersGoTo": "Las respuestas van a {address}.",
+                    "answersCheck": "El correo en sí vino de {sender}, que es otro dominio. Comprueba que esta dirección sea correcta antes de responder."
                 },
                 "sender": {
                     "none": "Este agente aún no tiene ninguna dirección desde la que enviar.",

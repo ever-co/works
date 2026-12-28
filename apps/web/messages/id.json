@@ -2952,7 +2952,9 @@
                     "back": "Kembali ke email",
                     "introduction": "Pada {date}, {sender} menulis:",
                     "missing": "Email yang ingin Anda balas tidak dapat dibuka. Buka dari kotak masuk lalu tekan Balas lagi.",
-                    "writeNew": "Tulis email baru"
+                    "writeNew": "Tulis email baru",
+                    "answersGoTo": "Balasan dikirim ke {address}.",
+                    "answersCheck": "Emailnya sendiri datang dari {sender}, yang merupakan domain lain. Pastikan alamat ini benar sebelum Anda membalas."
                 },
                 "sender": {
                     "none": "Agen ini belum memiliki alamat untuk mengirim.",

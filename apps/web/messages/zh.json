@@ -2952,7 +2952,9 @@
                     "back": "返回邮件",
                     "introduction": "{date}，{sender} 写道：",
                     "missing": "无法打开您要回复的邮件。请从收件箱打开该邮件，然后再次点击“回复”。",
-                    "writeNew": "写新邮件"
+                    "writeNew": "写新邮件",
+                    "answersGoTo": "回复将发送到 {address}。",
+                    "answersCheck": "邮件本身来自 {sender}，属于另一个域名。回复之前请确认此地址是否正确。"
                 },
                 "sender": {
                     "none": "此智能体还没有可用于发信的地址。",

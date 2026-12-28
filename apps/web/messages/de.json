@@ -2983,7 +2983,9 @@
                     "back": "Zurück zur E-Mail",
                     "introduction": "Am {date} schrieb {sender}:",
                     "missing": "Die E-Mail, auf die Sie antworten möchten, konnte nicht geöffnet werden. Öffnen Sie sie im Posteingang und klicken Sie erneut auf „Antworten“.",
-                    "writeNew": "Neue E-Mail verfassen"
+                    "writeNew": "Neue E-Mail verfassen",
+                    "answersGoTo": "Antworten gehen an {address}.",
+                    "answersCheck": "Die E-Mail selbst kam von {sender}, das ist eine andere Domain. Prüfen Sie, ob diese Adresse stimmt, bevor Sie antworten."
                 },
                 "sender": {
                     "none": "Dieser Agent hat noch keine Adresse, von der er senden kann.",

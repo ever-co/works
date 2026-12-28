@@ -2952,7 +2952,9 @@
                     "back": "E-postaya dön",
                     "introduction": "{date} tarihinde {sender} şunu yazdı:",
                     "missing": "Yanıtlamak istediğiniz e-posta açılamadı. E-postayı gelen kutusundan açın ve yeniden Yanıtla'ya basın.",
-                    "writeNew": "Yeni e-posta yaz"
+                    "writeNew": "Yeni e-posta yaz",
+                    "answersGoTo": "Yanıtlar {address} adresine gider.",
+                    "answersCheck": "E-postanın kendisi {sender} adresinden geldi; bu farklı bir alan adı. Yanıtlamadan önce bu adresin doğru olduğunu kontrol edin."
                 },
                 "sender": {
                     "none": "Bu ajanın henüz gönderim yapabileceği bir adresi yok.",

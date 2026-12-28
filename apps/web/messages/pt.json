@@ -2952,7 +2952,9 @@
                     "back": "Voltar ao e-mail",
                     "introduction": "Em {date}, {sender} escreveu:",
                     "missing": "Não foi possível abrir o e-mail que você quer responder. Abra-o na caixa de entrada e clique em Responder novamente.",
-                    "writeNew": "Escrever um novo e-mail"
+                    "writeNew": "Escrever um novo e-mail",
+                    "answersGoTo": "As respostas vão para {address}.",
+                    "answersCheck": "O e-mail em si veio de {sender}, que é outro domínio. Verifique se este endereço está certo antes de responder."
                 },
                 "sender": {
                     "none": "Este agente ainda não tem um endereço para enviar.",

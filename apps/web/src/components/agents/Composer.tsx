@@ -4,6 +4,7 @@ import { useMemo, useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
 import { minutesUntil } from '@/lib/agent-email-policy';
 import {
+    answersElsewhereOf,
     EMPTY_MAIL,
     mailAddressOf,
     quotedTextOf,
@@ -24,6 +25,7 @@ import { isLostAnswer } from '@/lib/lost-answer';
 import { useDateTimeText } from '@/components/ui/show-datetime';
 import { TextArrow } from '@/components/ui/text-arrow';
 import { Link } from '@/i18n/navigation';
+import { AnswersElsewhereNote } from './AnswersElsewhereNote';
 import { ComposerDraftNote } from './ComposerDraftNote';
 import { ComposerSender } from './ComposerSender';
 
@@ -31,6 +33,8 @@ interface Props {
     agentId: string;
     /** The address the email leaves from. `null`: the Agent has none. Left out: not known. */
     sender?: AgentMailSender | null;
+    /** Every address of the Agent it can leave from, `sender` included. */
+    senderChoices?: AgentMailSender[];
     /** The email that is answered. Left out: this is a new email. */
     answered?: AnsweredMail;
 }
@@ -72,11 +76,16 @@ function ReplyComposer({ answered, ...props }: Props & { answered: AnsweredMail 
     return <ComposerForm {...props} answered={answered} start={start} />;
 }
 
-function ComposerForm({ agentId, sender, answered, start }: FormProps) {
+function ComposerForm({ agentId, sender, senderChoices = [], answered, start }: FormProps) {
     const t = useTranslations('dashboard.agentsPage.email');
     const tInbox = useTranslations('dashboard.agentsPage.agentInbox');
     const draft = useMailDraft(mailDraftKey(agentId, answered?.id), start);
     const { to, cc, subject, bodyText } = draft.fields;
+    const [pickedId, setPickedId] = useState<string | null>(null);
+    const picked = senderChoices.find(({ id }) => id === pickedId) ?? sender;
+    const answers = answered ? answersElsewhereOf(answered) : null;
+    // Once the person has written another recipient, the asked address is no longer where it goes.
+    const isAnsweredAsAsked = answers !== null && to === start.to;
     const [result, setResult] = useState<ComposeActionResult | null>(null);
     const resultRef = useMessageInView<HTMLDivElement>(result);
     const answerOf = useAnswerOf();
@@ -91,7 +100,7 @@ function ComposerForm({ agentId, sender, answered, start }: FormProps) {
                     cc,
                     subject,
                     bodyText,
-                    fromAddressId: sender?.id,
+                    fromAddressId: picked?.id,
                     inReplyToMessageId: answered?.id,
                 }),
             );
@@ -175,7 +184,12 @@ function ComposerForm({ agentId, sender, answered, start }: FormProps) {
                 </div>
             ) : null}
 
-            <ComposerSender agentId={agentId} sender={sender} />
+            <ComposerSender
+                agentId={agentId}
+                sender={picked}
+                choices={senderChoices}
+                onPick={setPickedId}
+            />
 
             <div className="space-y-1">
                 <label htmlFor="to" className="text-sm font-medium">
@@ -188,6 +202,7 @@ function ComposerForm({ agentId, sender, answered, start }: FormProps) {
                     placeholder={tInbox('recipientsExample')}
                     className="w-full rounded-md border px-3 py-2 text-sm"
                 />
+                {isAnsweredAsAsked && <AnswersElsewhereNote answers={answers} />}
             </div>
 
             <div className="space-y-1">

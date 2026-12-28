@@ -2952,7 +2952,9 @@
                     "back": "Quay lại thư",
                     "introduction": "Vào {date}, {sender} đã viết:",
                     "missing": "Không mở được thư bạn muốn trả lời. Hãy mở thư từ Hộp thư đến rồi nhấn Trả lời lần nữa.",
-                    "writeNew": "Soạn thư mới"
+                    "writeNew": "Soạn thư mới",
+                    "answersGoTo": "Thư trả lời sẽ được gửi đến {address}.",
+                    "answersCheck": "Bản thân email được gửi từ {sender}, là một tên miền khác. Hãy kiểm tra xem địa chỉ này có đúng không trước khi trả lời."
                 },
                 "sender": {
                     "none": "Agent này chưa có địa chỉ nào để gửi thư.",
