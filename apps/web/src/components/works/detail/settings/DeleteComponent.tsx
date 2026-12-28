@@ -206,9 +206,11 @@ export function DeleteComponent({ work }: { work: Work }) {
     /** A preview that could not read the runtime state answers `none` without knowing it. */
     const previewKnowsTarget = Boolean(appPreview && !appPreview.stateUnreadable);
     const appTarget = previewKnowsTarget ? appPreview?.target : appTargetRead;
+    /** Until the preview settles, a running removal and its recorded choice are not known. */
+    const previewSettled = isAppWork && appPreview !== undefined;
     const appOffersStoredData =
-        isAppWork && (appTarget === 'ever-works-apps' || appTarget === 'your-cluster');
-    const appTargetUnreadable = isAppWork && appTarget === 'unreadable' && appPreview !== undefined;
+        previewSettled && (appTarget === 'ever-works-apps' || appTarget === 'your-cluster');
+    const appTargetUnreadable = previewSettled && appTarget === 'unreadable';
     let appTargetLabel = t('deleteAppTargetNone');
     if (appTarget === 'ever-works-apps') appTargetLabel = t('deleteAppTargetEverWorksApps');
     if (appTarget === 'your-cluster') appTargetLabel = t('deleteAppTargetYourCluster');

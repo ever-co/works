@@ -1,5 +1,5 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { Work } from '@/lib/api/types-only';
 
 const { translate } = vi.hoisted(() => ({
@@ -612,6 +612,26 @@ describe('DeleteComponent — an App Work (APW-01 T39)', () => {
 
         expect(await screen.findByText('deleteAppStoredData')).toBeInTheDocument();
         expect(screen.queryByTestId('app-delete-target-unreadable')).not.toBeInTheDocument();
+    });
+
+    it('offers no stored-data choice before it knows whether a removal already recorded one', async () => {
+        let answer: (value: {
+            success: boolean;
+            preview: AppDeletionPreviewResponse;
+        }) => void = () => undefined;
+        vi.mocked(getAppDeletionPreview).mockReturnValue(
+            new Promise((resolve) => {
+                answer = resolve;
+            }),
+        );
+
+        await openAppDialog(makeAppWork());
+        await waitFor(() => expect(getAppDeleteTarget).toHaveBeenCalled());
+        await act(async () => undefined);
+        expect(screen.queryByText('deleteAppStoredData')).not.toBeInTheDocument();
+
+        await act(async () => answer({ success: true, preview: makePreview() }));
+        expect(await screen.findByText('deleteAppStoredData')).toBeInTheDocument();
     });
 
     it.each([
