@@ -9236,6 +9236,12 @@
                     "runFailed": "Çalıştırma tetiklenemedi.",
                     "cancelled": "Program iptal edildi.",
                     "cancelFailed": "Program iptal edilemedi."
+                },
+                "notStarted": {
+                    "workPaused": "Başlatılmadı: Bu Work duraklatılmış. Önce Work’ü sürdürün.",
+                    "plan": "Başlatılmadı: Plan bu zamanlamayı kapsamıyor, bu yüzden zamanlama şimdi duraklatıldı. Devam etmek için zamanlamayı veya planı değiştirin.",
+                    "accountCap": "Başlatılmadı: Hesap bu ayki harcama limitine ulaştı. Limit Ayarlar’dan yükseltilebilir.",
+                    "other": "Güncelleme başlatılmadı."
                 }
             },
             "statusCard": {

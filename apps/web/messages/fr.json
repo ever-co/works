@@ -9521,6 +9521,12 @@
                     "runFailed": "Échec du déclenchement de l'exécution.",
                     "cancelled": "Programmation annulée.",
                     "cancelFailed": "Échec de l'annulation de la programmation."
+                },
+                "notStarted": {
+                    "workPaused": "Non démarré : ce Work est en pause. Reprenez d’abord le Work.",
+                    "plan": "Non démarré : le forfait ne couvre pas cette planification, elle est donc maintenant en pause. Changez la planification ou le forfait pour continuer.",
+                    "accountCap": "Non démarré : le compte a atteint son plafond de dépenses pour ce mois. Le plafond peut être relevé dans les Paramètres.",
+                    "other": "La mise à jour n’a pas démarré."
                 }
             },
             "statusCard": {

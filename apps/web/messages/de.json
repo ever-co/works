@@ -9521,6 +9521,12 @@
                     "runFailed": "Fehler beim Auslösen des Laufs.",
                     "cancelled": "Zeitplan abgebrochen.",
                     "cancelFailed": "Fehler beim Abbrechen des Zeitplans."
+                },
+                "notStarted": {
+                    "workPaused": "Nicht gestartet: Dieses Work ist pausiert. Setzen Sie zuerst das Work fort.",
+                    "plan": "Nicht gestartet: Der Tarif deckt diesen Zeitplan nicht ab, deshalb ist er jetzt pausiert. Ändern Sie den Zeitplan oder den Tarif, um weiterzumachen.",
+                    "accountCap": "Nicht gestartet: Das Konto hat seine Ausgabenobergrenze für diesen Monat erreicht. Die Obergrenze lässt sich in den Einstellungen erhöhen.",
+                    "other": "Die Aktualisierung wurde nicht gestartet."
                 }
             },
             "statusCard": {

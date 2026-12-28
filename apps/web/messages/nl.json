@@ -9236,6 +9236,12 @@
                     "runFailed": "Kon uitvoering niet starten.",
                     "cancelled": "Planning geannuleerd.",
                     "cancelFailed": "Kon planning niet annuleren."
+                },
+                "notStarted": {
+                    "workPaused": "Niet gestart: dit Work is gepauzeerd. Hervat eerst het Work.",
+                    "plan": "Niet gestart: het abonnement dekt deze planning niet, dus die is nu gepauzeerd. Wijzig de planning of het abonnement om door te gaan.",
+                    "accountCap": "Niet gestart: het account heeft de uitgavenlimiet voor deze maand bereikt. De limiet kan worden verhoogd in Instellingen.",
+                    "other": "De update is niet gestart."
                 }
             },
             "statusCard": {

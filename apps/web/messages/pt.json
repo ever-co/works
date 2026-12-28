@@ -9236,6 +9236,12 @@
                     "runFailed": "Falha ao acionar execução.",
                     "cancelled": "Agendamento cancelado.",
                     "cancelFailed": "Falha ao cancelar agendamento."
+                },
+                "notStarted": {
+                    "workPaused": "Não iniciado: este Work está em pausa. Retome o Work primeiro.",
+                    "plan": "Não iniciado: o plano não cobre este agendamento, por isso ele está em pausa agora. Mude o agendamento ou o plano para continuar.",
+                    "accountCap": "Não iniciado: a conta atingiu o limite de gasto deste mês. O limite pode ser aumentado em Configurações.",
+                    "other": "A atualização não foi iniciada."
                 }
             },
             "statusCard": {

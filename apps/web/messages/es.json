@@ -9521,6 +9521,12 @@
                     "runFailed": "No se pudo activar la ejecución.",
                     "cancelled": "Programación cancelada.",
                     "cancelFailed": "No se pudo cancelar la programación."
+                },
+                "notStarted": {
+                    "workPaused": "No se inició: este Work está en pausa. Reanuda primero el Work.",
+                    "plan": "No se inició: el plan no cubre esta programación, así que ahora está en pausa. Cambia la programación o el plan para continuar.",
+                    "accountCap": "No se inició: la cuenta alcanzó su límite de gasto de este mes. El límite se puede aumentar en Configuración.",
+                    "other": "La actualización no se inició."
                 }
             },
             "statusCard": {

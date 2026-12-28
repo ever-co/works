@@ -9236,6 +9236,12 @@
                     "runFailed": "Không thể kích hoạt chạy.",
                     "cancelled": "Đã hủy lịch trình.",
                     "cancelFailed": "Không thể hủy lịch trình."
+                },
+                "notStarted": {
+                    "workPaused": "Chưa bắt đầu: Work này đang tạm dừng. Hãy tiếp tục Work trước.",
+                    "plan": "Chưa bắt đầu: gói không bao gồm lịch trình này nên lịch trình hiện đã tạm dừng. Hãy đổi lịch trình hoặc gói để tiếp tục.",
+                    "accountCap": "Chưa bắt đầu: tài khoản đã chạm hạn mức chi tiêu của tháng này. Có thể tăng hạn mức trong Cài đặt.",
+                    "other": "Bản cập nhật chưa được bắt đầu."
                 }
             },
             "statusCard": {

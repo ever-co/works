@@ -9236,6 +9236,12 @@
                     "runFailed": "触发运行失败。",
                     "cancelled": "计划已取消。",
                     "cancelFailed": "取消计划失败。"
+                },
+                "notStarted": {
+                    "workPaused": "未启动：该 Work 已暂停。请先恢复该 Work。",
+                    "plan": "未启动：套餐不包含此计划，因此该计划现已暂停。请更改计划或套餐以继续。",
+                    "accountCap": "未启动：账户已达到本月的支出上限。可在设置中提高上限。",
+                    "other": "更新未启动。"
                 }
             },
             "statusCard": {

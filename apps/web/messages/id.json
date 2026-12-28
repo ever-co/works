@@ -9236,6 +9236,12 @@
                     "runFailed": "Gagal memicu pelaksanaan.",
                     "cancelled": "Jadwal dibatalkan.",
                     "cancelFailed": "Gagal membatalkan jadwal."
+                },
+                "notStarted": {
+                    "workPaused": "Tidak dimulai: Work ini sedang dijeda. Lanjutkan Work dulu.",
+                    "plan": "Tidak dimulai: paket tidak mencakup jadwal ini, jadi sekarang jadwal dijeda. Ubah jadwal atau paket untuk melanjutkan.",
+                    "accountCap": "Tidak dimulai: akun sudah mencapai batas pengeluarannya untuk bulan ini. Batas dapat dinaikkan di Pengaturan.",
+                    "other": "Pembaruan tidak dimulai."
                 }
             },
             "statusCard": {

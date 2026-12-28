@@ -47,7 +47,11 @@ export interface ItemsGeneratorResponse {
     slug: string;
     status: 'success' | 'error' | 'pending' | 'skipped';
     message?: string;
+    /** Why a scheduled update started nothing, with the status `skipped`. */
+    reason?: ScheduledRunSkipReason;
 }
+
+export type ScheduledRunSkipReason = 'work_paused' | 'plan' | 'account_cap';
 
 export interface ItemResponse {
     status: 'success' | 'error' | 'pending';

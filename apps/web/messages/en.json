@@ -9777,6 +9777,12 @@
                     "runFailed": "Failed to trigger run.",
                     "cancelled": "Schedule cancelled.",
                     "cancelFailed": "Failed to cancel schedule."
+                },
+                "notStarted": {
+                    "workPaused": "Not started: this Work is paused. Resume the Work first.",
+                    "plan": "Not started: the plan does not cover this schedule, so it is paused now. Change the schedule or the plan to go on.",
+                    "accountCap": "Not started: the account has reached its spending cap for this month. The cap can be raised in Settings.",
+                    "other": "The update was not started."
                 }
             },
             "statusCard": {

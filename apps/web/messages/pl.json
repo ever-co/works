@@ -9236,6 +9236,12 @@
                     "runFailed": "Nie udało się uruchomić.",
                     "cancelled": "Harmonogram anulowany.",
                     "cancelFailed": "Nie udało się anulować harmonogramu."
+                },
+                "notStarted": {
+                    "workPaused": "Nie uruchomiono: ten Work jest wstrzymany. Najpierw wznów Work.",
+                    "plan": "Nie uruchomiono: plan nie obejmuje tego harmonogramu, dlatego jest teraz wstrzymany. Zmień harmonogram lub plan, aby kontynuować.",
+                    "accountCap": "Nie uruchomiono: konto osiągnęło limit wydatków na ten miesiąc. Limit można podnieść w Ustawieniach.",
+                    "other": "Aktualizacja nie została uruchomiona."
                 }
             },
             "statusCard": {
