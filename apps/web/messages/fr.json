@@ -17326,6 +17326,15 @@
                 "revoke": "Révoquer",
                 "memberRemoved": "Membre retiré.",
                 "invitationRevoked": "Invitation révoquée.",
+                "roles": {
+                    "admin": "Admin",
+                    "member": "Membre"
+                },
+                "roleOf": "Rôle de {name}",
+                "roleSaved": "Le rôle de {name} est maintenant « {role} ».",
+                "rolesNote": "Un admin peut faire tout ce que fait un membre, et peut aussi créer des clés d'intégration pour cette organisation, la connecter à Ever Platform et contrôler les ordinateurs partagés avec ses admins.",
+                "rolesOwnerNote": "Si vous refaites d'un admin un simple membre, ses clés d'intégration pour cette organisation cessent de fonctionner.",
+                "rolesReaderNote": "Seul le propriétaire de l'espace de travail peut changer les rôles.",
                 "errors": {
                     "invitation_already_pending": "Une invitation est déjà en attente pour cette adresse. Révoquez-la d'abord pour en envoyer une nouvelle.",
                     "user_already_a_member": "Cette personne est déjà membre de cette organisation.",
@@ -17335,7 +17344,10 @@
                     "forbidden": "Seul un administrateur de cette organisation peut inviter des personnes. Demandez à un administrateur d'envoyer l'invitation.",
                     "unknown": "Impossible d'envoyer l'invitation. Veuillez réessayer.",
                     "removeFailed": "Impossible de retirer ce membre. Veuillez réessayer.",
-                    "revokeFailed": "Impossible de révoquer cette invitation. Veuillez réessayer."
+                    "revokeFailed": "Impossible de révoquer cette invitation. Veuillez réessayer.",
+                    "roleForbidden": "Seul le propriétaire de l'espace de travail peut changer les rôles. Demandez-lui de le faire.",
+                    "roleMemberGone": "Cette personne n'est plus membre de cette organisation, il n'y a donc pas de rôle à changer.",
+                    "roleFailed": "Impossible de changer ce rôle. Veuillez réessayer."
                 }
             }
         },

@@ -151,7 +151,20 @@ Nothing moves rows to `expired` on a timer, so a **Pending invitations** row can
 
 ### Roles: admin and member {#roles-exactly-one-today}
 
-A roster row carries a `role` of **`admin`** or **`member`**; an invitation always creates a `member`. Only the workspace owner changes a role, with `PATCH /api/organizations/:orgId/members/:userId` and `{"role":"admin"}` or `{"role":"member"}`. The dashboard has no control for it. Today the `admin` role is what linking the Organization to Ever Platform, or removing that link, requires; for everything else it is **not an authorization input** by default. Authorization for an Organization is a single check: your account's workspace container must be the Organization's. The write-side seam (`ensureAdmin`) exists and is already wired into org-level writes, and by default it resolves to the same check as reading.
+A roster row carries a `role` of **`admin`** or **`member`**; an invitation always creates a `member`. Only the workspace owner changes a role: in the members list, pick **Admin** or **Member** on the person's row. It is saved at once. Everybody else sees the roles without a choice, and the owner's own row keeps its **Owner** label. Through the API it is `PATCH /api/organizations/:orgId/members/:userId` with `{"role":"admin"}` or `{"role":"member"}`.
+
+Today an `admin` can also do what a `member` cannot:
+
+- create [integration keys](./api-keys.md#integration-keys) for the Organization. They stop working when the person becomes a `member` again;
+- link the Organization to Ever Platform, or remove that link;
+- control the computers whose owner shares them with the Organization's admins;
+- on a self-hosted installation, see [its licence and how many members it covers](../ever-platform/licence-and-members.md).
+
+If the workspace owner deletes their account while other people are still in the workspace, the admin who joined first becomes the owner. Without an admin, it is the member who joined first.
+
+An Organization linked to Ever Platform can also receive role changes from there, when the operator has switched on [membership changes from Ever Platform](../ever-platform/connection.md#membership-changes-from-ever-platform). Such a change replaces the role set here.
+
+For everything else the role is **not an authorization input** by default. Authorization for an Organization is a single check: your account's workspace container must be the Organization's. The write-side seam (`ensureAdmin`) exists and is already wired into org-level writes, and by default it resolves to the same check as reading.
 
 So, concretely, today:
 

@@ -13,14 +13,20 @@ import {
 } from '@/app/actions/dashboard/org-members';
 import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { isLostAnswer, type LostAnswer } from '@/lib/lost-answer';
-import type { OrgInvitation, OrgMember } from '@/lib/api/org-members';
+import type { OrgInvitation, OrgMember, OrgMemberRole } from '@/lib/api/org-members';
 import { AccountRequiredNote } from '@/components/anonymous/AccountRequiredNote';
+import { OrganizationMemberRole } from './OrganizationMemberRole';
 
 interface Props {
     organizationId: string;
 }
 
 type Roster = Awaited<ReturnType<typeof listOrgMembersAction>>;
+
+function whoChangesRolesKey(viewerIsOwner: boolean): 'rolesOwnerNote' | 'rolesReaderNote' {
+    if (viewerIsOwner) return 'rolesOwnerNote';
+    return 'rolesReaderNote';
+}
 
 /**
  * Invite people into an Organization, and manage who is already in it.
@@ -125,7 +131,14 @@ export function OrganizationMembersSection({ organizationId }: Props) {
         });
     };
 
+    // Roster row ids belong to one Organization, so an answer that arrives after a switch to
+    // another one changes nothing there.
+    const showNewRole = (memberId: string, role: OrgMemberRole) => {
+        setMembers((shown) => shown.map((m) => (m.id === memberId ? { ...m, role } : m)));
+    };
+
     const pendingInvites = invitations.filter((i) => i.status === 'pending');
+    const viewerIsOwner = members.some((m) => m.isOwner && m.isSelf);
     const hasMembers = !loading && members.length > 0;
     const isRosterEmpty = !loading && !rosterProblem && members.length === 0;
 
@@ -184,52 +197,69 @@ export function OrganizationMembersSection({ organizationId }: Props) {
                 )}
                 {isRosterEmpty && <p className="text-sm text-text-secondary">{t('noMembers')}</p>}
                 {hasMembers && (
+                    <p className="mb-2 text-xs text-text-secondary dark:text-text-secondary-dark">
+                        {t('rolesNote')} {t(whoChangesRolesKey(viewerIsOwner))}
+                    </p>
+                )}
+                {hasMembers && (
                     <ul className="divide-y divide-border" data-testid="org-members-list">
                         {members.map((m) => (
-                            <li key={m.id} className="flex items-center justify-between py-2">
+                            <li key={m.id} className="flex items-center justify-between gap-3 py-2">
                                 {/* Identity comes from the API, which resolves it
                                     from `users`. Rendering `m.userId` showed a raw
                                     UUID — unusable for the one decision this list
                                     exists to support. The id remains the fallback
                                     only if the User row has genuinely vanished. */}
-                                <span className="text-sm">{m.username ?? m.email ?? m.userId}</span>
-                                {/* `isSelf` is computed SERVER-side. This used to
+                                <span dir="auto" className="min-w-0 truncate text-sm">
+                                    {m.username ?? m.email ?? m.userId}
+                                </span>
+                                <div className="flex shrink-0 items-center gap-3">
+                                    {!m.isOwner && (
+                                        <OrganizationMemberRole
+                                            organizationId={organizationId}
+                                            member={m}
+                                            canChange={viewerIsOwner}
+                                            onChanged={(role) => showNewRole(m.id, role)}
+                                        />
+                                    )}
+                                    {/* `isSelf` is computed SERVER-side. This used to
                                     compare against a `currentUserId` prop that the
                                     parent never passed, so it was always undefined
                                     and every member — including you — was offered a
                                     Remove button that clears their own tenant
                                     access. */}
-                                {m.isOwner || m.isSelf ? (
-                                    // The owner is a member by construction, and
-                                    // removing them would orphan every
-                                    // Organization in the Tenant — so they get a
-                                    // label rather than a button, same as you.
-                                    <span className="text-xs text-text-secondary">
-                                        {m.isOwner ? t('owner') : t('you')}
-                                    </span>
-                                ) : (
-                                    <button
-                                        type="button"
-                                        disabled={pending}
-                                        onClick={() =>
-                                            startTransition(async () => {
-                                                try {
-                                                    await removeOrgMemberAction(
-                                                        organizationId,
-                                                        m.userId,
-                                                    );
-                                                    toast.success(t('memberRemoved'));
-                                                } catch {
-                                                    toast.error(t('errors.removeFailed'));
-                                                }
-                                                refresh();
-                                            })
-                                        }
-                                        className="text-xs underline disabled:opacity-50"
-                                    >
-                                        {t('remove')}
-                                    </button>
-                                )}
+                                    {m.isOwner || m.isSelf ? (
+                                        // The owner is a member by construction, and
+                                        // removing them would orphan every
+                                        // Organization in the Tenant — so they get a
+                                        // label rather than a button, same as you.
+                                        <span className="text-xs text-text-secondary dark:text-text-secondary-dark">
+                                            {m.isOwner ? t('owner') : t('you')}
+                                        </span>
+                                    ) : (
+                                        <button
+                                            type="button"
+                                            disabled={pending}
+                                            onClick={() =>
+                                                startTransition(async () => {
+                                                    try {
+                                                        await removeOrgMemberAction(
+                                                            organizationId,
+                                                            m.userId,
+                                                        );
+                                                        toast.success(t('memberRemoved'));
+                                                    } catch {
+                                                        toast.error(t('errors.removeFailed'));
+                                                    }
+                                                    refresh();
+                                                })
+                                            }
+                                            className="text-xs underline disabled:opacity-50"
+                                        >
+                                            {t('remove')}
+                                        </button>
+                                    )}
+                                </div>
                             </li>
                         ))}
                     </ul>

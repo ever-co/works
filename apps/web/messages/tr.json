@@ -17327,6 +17327,15 @@
                 "revoke": "İptal et",
                 "memberRemoved": "Üye kaldırıldı.",
                 "invitationRevoked": "Davet iptal edildi.",
+                "roles": {
+                    "admin": "Yönetici",
+                    "member": "Üye"
+                },
+                "roleOf": "{name} için rol",
+                "roleSaved": "{name} için rol artık “{role}”.",
+                "rolesNote": "Bir yönetici, üyenin yapabildiği her şeyi yapabilir; ayrıca bu kuruluş için entegrasyon anahtarları oluşturabilir, kuruluşu Ever Platform’a bağlayabilir ve yöneticileriyle paylaşılan bilgisayarları kontrol edebilir.",
+                "rolesOwnerNote": "Bir yöneticiyi yeniden üye yaparsanız bu kuruluş için oluşturduğu entegrasyon anahtarları çalışmaz olur.",
+                "rolesReaderNote": "Rolleri yalnızca çalışma alanı sahibi değiştirebilir.",
                 "errors": {
                     "invitation_already_pending": "Bu adres için zaten bekleyen bir davet var. Yeni bir davet göndermek için önce onu iptal edin.",
                     "user_already_a_member": "Bu kişi zaten bu kuruluşun üyesi.",
@@ -17336,7 +17345,10 @@
                     "forbidden": "Bu kuruluşa yalnızca bir yönetici kişi davet edebilir. Daveti göndermesi için bir yöneticiden rica edin.",
                     "unknown": "Davet gönderilemedi. Lütfen tekrar deneyin.",
                     "removeFailed": "Bu üye kaldırılamadı. Lütfen tekrar deneyin.",
-                    "revokeFailed": "Bu davet iptal edilemedi. Lütfen tekrar deneyin."
+                    "revokeFailed": "Bu davet iptal edilemedi. Lütfen tekrar deneyin.",
+                    "roleForbidden": "Rolleri yalnızca çalışma alanı sahibi değiştirebilir. Bunu ondan rica edin.",
+                    "roleMemberGone": "Bu kişi artık bu kuruluşun üyesi değil, bu yüzden değiştirilecek bir rol yok.",
+                    "roleFailed": "Bu rol değiştirilemedi. Lütfen tekrar deneyin."
                 }
             }
         },

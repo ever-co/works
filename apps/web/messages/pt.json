@@ -17327,6 +17327,15 @@
                 "revoke": "Revogar",
                 "memberRemoved": "Membro removido.",
                 "invitationRevoked": "Convite revogado.",
+                "roles": {
+                    "admin": "Administrador",
+                    "member": "Membro"
+                },
+                "roleOf": "Função de {name}",
+                "roleSaved": "A função de {name} agora é “{role}”.",
+                "rolesNote": "Um administrador pode fazer tudo o que um membro pode e também criar chaves de integração para esta organização, conectá-la ao Ever Platform e controlar os computadores compartilhados com seus administradores.",
+                "rolesOwnerNote": "Se você tornar um administrador membro novamente, as chaves de integração dele para esta organização deixam de funcionar.",
+                "rolesReaderNote": "Somente o proprietário do espaço de trabalho pode alterar funções.",
                 "errors": {
                     "invitation_already_pending": "Esse endereço já tem um convite pendente. Revogue-o primeiro para enviar um novo.",
                     "user_already_a_member": "Essa pessoa já é membro desta organização.",
@@ -17336,7 +17345,10 @@
                     "forbidden": "Somente um administrador desta organização pode convidar pessoas. Peça a um administrador para enviar o convite.",
                     "unknown": "Não foi possível enviar o convite. Tente novamente.",
                     "removeFailed": "Não foi possível remover esse membro. Tente novamente.",
-                    "revokeFailed": "Não foi possível revogar esse convite. Tente novamente."
+                    "revokeFailed": "Não foi possível revogar esse convite. Tente novamente.",
+                    "roleForbidden": "Somente o proprietário do espaço de trabalho pode alterar funções. Peça a ele que faça isso.",
+                    "roleMemberGone": "Essa pessoa não é mais membro desta organização, portanto não há função para alterar.",
+                    "roleFailed": "Não foi possível alterar essa função. Tente novamente."
                 }
             }
         },

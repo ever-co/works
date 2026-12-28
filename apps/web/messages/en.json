@@ -17504,6 +17504,15 @@
                 "revoke": "Revoke",
                 "memberRemoved": "Member removed.",
                 "invitationRevoked": "Invitation revoked.",
+                "roles": {
+                    "admin": "Admin",
+                    "member": "Member"
+                },
+                "roleOf": "Role of {name}",
+                "roleSaved": "The role of {name} is now “{role}”.",
+                "rolesNote": "An admin can do everything a member can, and can also create integration keys for this organization, connect it to Ever Platform and control the computers shared with its admins.",
+                "rolesOwnerNote": "If you make an admin a member again, their integration keys for this organization stop working.",
+                "rolesReaderNote": "Only the owner of the workspace can change roles.",
                 "errors": {
                     "invitation_already_pending": "That address already has a pending invitation. Revoke it first to send a new one.",
                     "user_already_a_member": "That person is already a member of this organization.",
@@ -17513,7 +17522,10 @@
                     "forbidden": "Only an admin of this organization can invite people. Ask an admin to send the invitation.",
                     "unknown": "Could not send the invitation. Please try again.",
                     "removeFailed": "Could not remove that member. Please try again.",
-                    "revokeFailed": "Could not revoke that invitation. Please try again."
+                    "revokeFailed": "Could not revoke that invitation. Please try again.",
+                    "roleForbidden": "Only the owner of the workspace can change roles. Ask them to do it.",
+                    "roleMemberGone": "That person is no longer a member of this organization, so there is no role to change.",
+                    "roleFailed": "Could not change that role. Please try again."
                 }
             }
         },
