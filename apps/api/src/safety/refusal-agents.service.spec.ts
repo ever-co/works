@@ -18,9 +18,9 @@ function build(readable: string[] = []) {
         ),
     };
     const access = {
-        findVisibleNotOwned: jest.fn(async ({ id }: { id: string }) =>
-            readable.includes(id) ? { id } : null,
-        ),
+        visibleNotOwnedAmong: jest.fn(async ({ ids }: { ids: string[] }) => {
+            return new Set(ids.filter((id) => readable.includes(id)));
+        }),
     };
     const service = new RefusalAgentsService(agents as never, access as never);
     return { service, agents, access };
@@ -39,7 +39,9 @@ describe('RefusalAgentsService', () => {
         expect(named.groups[0]).toMatchObject({ agentName: 'Researcher', canOpenAgent: true });
         expect(named.total).toBe(9);
         expect(agents.findNamesByIds).toHaveBeenCalledTimes(1);
-        expect(access.findVisibleNotOwned).not.toHaveBeenCalled();
+        expect(access.visibleNotOwnedAmong).toHaveBeenCalledWith(
+            expect.objectContaining({ ids: [] }),
+        );
     });
 
     it('tells a deleted Agent from one the person may not open', async () => {
@@ -55,9 +57,16 @@ describe('RefusalAgentsService', () => {
     });
 
     it("lets the person open a colleague's Agent that is shared with them", async () => {
-        const { service } = build(['foreign']);
-        const [foreign] = await service.nameInStops([stop('foreign')], reader);
+        const { service, access } = build(['foreign']);
+        const [foreign] = await service.nameInStops([stop('foreign'), stop('own')], reader);
         expect(foreign).toMatchObject({ agentName: 'Bookkeeper', canOpenAgent: true });
+        expect(access.visibleNotOwnedAmong).toHaveBeenCalledTimes(1);
+        expect(access.visibleNotOwnedAmong).toHaveBeenCalledWith({
+            aggregate: 'agent',
+            userId: 'rosa',
+            ids: ['foreign'],
+            scope: { tenantId: 'tenant-1', organizationId: 'org-1' },
+        });
     });
 
     it('still answers with the log when the names can not be read', async () => {

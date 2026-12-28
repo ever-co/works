@@ -52,10 +52,12 @@ export class RefusalAgentsService {
         const ids = lines.flatMap((line) => line.agentId ?? []);
         try {
             const agents = await this.agents.findNamesByIds(ids);
+            const foreign = agents.filter((agent) => agent.userId !== reader.userId);
+            const openable = await this.openableAmong(foreign, reader);
             const known = new Map<string, KnownAgent>();
             for (const agent of agents) {
                 const isOwn = agent.userId === reader.userId;
-                const canOpen = isOwn || (await this.canOpenForeign(agent.id, reader));
+                const canOpen = isOwn || openable.has(agent.id);
                 known.set(agent.id, { name: agent.name, canOpen });
             }
             return known;
@@ -68,15 +70,17 @@ export class RefusalAgentsService {
         }
     }
 
-    private async canOpenForeign(id: string, reader: RefusalReader): Promise<boolean> {
+    private openableAmong(
+        agents: ReadonlyArray<{ id: string }>,
+        reader: RefusalReader,
+    ): Promise<Set<string>> {
         const { userId, tenantId, organizationId } = reader;
-        const agent = await this.access.findVisibleNotOwned({
+        return this.access.visibleNotOwnedAmong({
             aggregate: 'agent',
             userId,
-            id,
+            ids: agents.map((agent) => agent.id),
             scope: { tenantId, organizationId },
         });
-        return agent !== null;
     }
 }
 
