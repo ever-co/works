@@ -6,6 +6,7 @@ import { GitFacadeService, type GitFacadeOptions } from '../facades/git.facade';
 import { Work } from '../entities/work.entity';
 import { User } from '../entities/user.entity';
 import { DataRepository } from '../generators/data-generator/data-repository';
+import { editedFieldsAfter } from '../generators/data-generator/edited-item-fields';
 import { config as appConfig } from '../config';
 import { ItemImportService } from './item-import.service';
 import { ImportIdentities } from './item-import-identity';
@@ -376,6 +377,11 @@ export class ItemImportExecutorService {
             // An empty price cell keeps the price the product has.
             if (revalidated.data.price) {
                 itemData.price = revalidated.data.price;
+            }
+            // Who fills in a column of the file writes it by hand.
+            const editedFields = editedFieldsAfter(existing, itemData);
+            if (editedFields.length > 0) {
+                itemData.edited_fields = editedFields;
             }
             plan.push({ kind: 'update', rowIndex: row.rowIndex, itemData });
         }

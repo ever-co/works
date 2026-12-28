@@ -475,7 +475,12 @@ describe('ItemImportExecutorService', () => {
             duplicate_strategy: 'update',
         });
 
-        const update = { ...stored, description: 'New text', tags: [] };
+        const update = {
+            ...stored,
+            description: 'New text',
+            tags: [],
+            edited_fields: ['description', 'tags'],
+        };
         expect(repo.writeItem.mock.calls).toEqual([[update]]);
         expect(repo.getItems).toHaveBeenCalledWith({ articles: false });
     });
