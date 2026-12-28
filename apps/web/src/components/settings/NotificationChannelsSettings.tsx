@@ -237,7 +237,7 @@ export function NotificationChannelsSettings({ initialChannels }: Props) {
                                         <td className={`py-2 text-end ${NARROW_ACTIONS}`}>
                                             <div className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1 @max-2xl:justify-start @max-2xl:text-start">
                                                 {rowError && (
-                                                    <span className="basis-full text-xs text-red-600">
+                                                    <span className="basis-full text-xs text-red-600 dark:text-red-400">
                                                         ✗ {rowError}
                                                     </span>
                                                 )}
@@ -245,8 +245,8 @@ export function NotificationChannelsSettings({ initialChannels }: Props) {
                                                     <span
                                                         className={
                                                             test.status === 'ok'
-                                                                ? 'basis-full text-xs text-green-600'
-                                                                : 'basis-full text-xs text-red-600'
+                                                                ? 'basis-full text-xs text-green-600 dark:text-green-400'
+                                                                : 'basis-full text-xs text-red-600 dark:text-red-400'
                                                         }
                                                     >
                                                         {test.status === 'ok' ? '✓ ' : '✗ '}
@@ -292,7 +292,7 @@ export function NotificationChannelsSettings({ initialChannels }: Props) {
                                                 </button>
                                                 <button
                                                     type="button"
-                                                    className="text-sm text-red-600 hover:text-red-700 disabled:opacity-50"
+                                                    className="text-sm text-red-600 hover:text-red-700 disabled:opacity-50 dark:text-red-400 dark:hover:text-red-300"
                                                     disabled={removing}
                                                     onClick={() => handleRemove(c.id)}
                                                 >
