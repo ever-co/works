@@ -214,7 +214,7 @@ regeneration or autonomous runs. Two modes:
 | `additions-only` | New content may only be **appended** after the existing body (typically new research notes). The server refuses an edit or removal of existing text, a delete and a restore of an earlier version. Title, description and tags stay editable. |
 
 Lock / unlock is exposed in the workbench (the padlock icon), via the
-CLI (`ever-works kb lock <workId> <idOrPath> --mode=full`), and via
+CLI (`ever-works kb lock <work> <idOrPath> --mode=full`), and via
 the MCP `kb.lock` tool (there is no MCP unlock: unlocking is a person's
 decision, in the workbench, the CLI or the API). Every lock change is recorded
 as a `kb-document-locked` / `kb-document-unlocked` activity-log event
