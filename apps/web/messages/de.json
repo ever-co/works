@@ -4264,7 +4264,8 @@
                 "needsAnswer": "Wartet auf Eingabe",
                 "unavailable": "Die Ausführungen dieser Mission konnten nicht geladen werden.",
                 "ownOnly": "Hier stehen nur Ihre eigenen Ausführungen.",
-                "more": "{count, plural, one {# weitere Ausführung} other {# weitere Ausführungen}}"
+                "more": "{count, plural, one {# weitere Ausführung} other {# weitere Ausführungen}}",
+                "moreIdeas": "Weitere Ideen sind in der Warteschlange oder werden gebaut. Alle stehen unter „{section}“ auf dieser Seite."
             },
             "ideas": {
                 "empty": "Diese Mission hat noch keine Ideen erzeugt."

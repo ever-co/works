@@ -4233,7 +4233,8 @@
                 "needsAnswer": "Menunggu masukan",
                 "unavailable": "Eksekusi Misi ini tidak dapat dimuat.",
                 "ownOnly": "Di sini hanya tercantum eksekusi Anda sendiri.",
-                "more": "{count, plural, other {# eksekusi lainnya}}"
+                "more": "{count, plural, other {# eksekusi lainnya}}",
+                "moreIdeas": "Ada Ide lain yang antre atau sedang dibangun. Semuanya ada di “{section}” pada halaman ini."
             },
             "ideas": {
                 "empty": "Belum ada Ide yang dihasilkan oleh Misi ini."

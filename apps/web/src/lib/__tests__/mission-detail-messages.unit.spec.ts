@@ -20,5 +20,5 @@ describeAreaStrings({
         'tabs.agents': ['fr'],
         'team.agents': ['fr'],
     },
-    leafCount: 201,
+    leafCount: 202,
 });

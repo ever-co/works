@@ -4233,7 +4233,8 @@
                 "needsAnswer": "Girdi bekliyor",
                 "unavailable": "Bu Misyonun çalıştırmaları yüklenemedi.",
                 "ownOnly": "Burada yalnızca kendi çalıştırmalarınız listelenir.",
-                "more": "{count, plural, one {# çalıştırma daha} other {# çalıştırma daha}}"
+                "more": "{count, plural, one {# çalıştırma daha} other {# çalıştırma daha}}",
+                "moreIdeas": "Sırada bekleyen veya yapılmakta olan başka Fikirler de var. Tümü bu sayfadaki “{section}” altında."
             },
             "ideas": {
                 "empty": "Bu Misyon henüz hiç Fikir üretmedi."

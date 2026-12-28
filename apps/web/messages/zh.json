@@ -4233,7 +4233,8 @@
                 "needsAnswer": "等待输入",
                 "unavailable": "无法加载此使命的运行。",
                 "ownOnly": "此处仅列出您自己的运行。",
-                "more": "{count, plural, other {还有 # 个运行}}"
+                "more": "{count, plural, other {还有 # 个运行}}",
+                "moreIdeas": "还有其他想法正在排队或构建。它们都在本页的“{section}”中。"
             },
             "ideas": {
                 "empty": "此使命尚未生成任何想法。"
