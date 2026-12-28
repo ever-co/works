@@ -9,6 +9,7 @@ import type {
     RunLedgerPage,
     RunLedgerStatus,
     RunLedgerWindow,
+    RunLedgerWindowDays,
     RunWindowStats,
 } from '@ever-works/contracts';
 import { Button } from '@/components/ui/button';
@@ -157,10 +158,11 @@ export function RunsClient({
         () => ({
             granularity: view.granularity,
             date: view.date ?? undefined,
+            windowDays: view.windowDays,
             timezone: timeZone,
             filters: view.filters,
         }),
-        [view.granularity, view.date, view.filters, timeZone],
+        [view.granularity, view.date, view.windowDays, view.filters, timeZone],
     );
 
     // ── The address bar outranks a replayed server render ─────────────
@@ -237,6 +239,7 @@ export function RunsClient({
             const answers = runsWindowKey({
                 granularity: query.granularity,
                 date: query.date ?? null,
+                windowDays: query.windowDays,
             });
             if (target !== 'stats') {
                 const seq = ++listSeq.current;
@@ -306,7 +309,11 @@ export function RunsClient({
     useEffect(() => {
         if (!live) return;
         let inFlight = false;
-        const answers = runsWindowKey({ granularity: query.granularity, date: query.date ?? null });
+        const answers = runsWindowKey({
+            granularity: query.granularity,
+            date: query.date ?? null,
+            windowDays: query.windowDays,
+        });
         const timer = setInterval(() => {
             if (inFlight || (typeof document !== 'undefined' && document.hidden)) return;
             inFlight = true;
@@ -338,7 +345,7 @@ export function RunsClient({
 
     // ── View mutations ────────────────────────────────────────────────
     const setGranularity = useCallback((granularity: RunLedgerGranularity) => {
-        setView((current) => ({ ...current, granularity }));
+        setView((current) => ({ ...current, granularity, windowDays: undefined }));
         try {
             localStorage.setItem(RUNS_GRANULARITY_STORAGE_KEY, granularity);
         } catch {
@@ -346,12 +353,20 @@ export function RunsClient({
         }
     }, []);
 
+    const showLastDays = useCallback(
+        (windowDays: RunLedgerWindowDays) =>
+            setView((current) => ({ ...current, windowDays, date: null })),
+        [],
+    );
+
     // Steps from the CURRENT view's anchor: the server's (possibly clamped) one
     // once it has answered that view, else the one the viewer asked for — so
-    // arrows pressed before an answer lands each move one more window.
+    // arrows pressed before an answer lands each move one more window. The last
+    // days always end now, so there is nothing to step to.
     const step = useCallback(
         (direction: -1 | 1) => {
             setView((current) => {
+                if (current.windowDays) return current;
                 const anchor =
                     answeredWindowFor(runsWindowKey(current))?.anchorDate ??
                     current.date ??
@@ -365,7 +380,10 @@ export function RunsClient({
         [answeredWindowFor, timeZone],
     );
 
-    const goToday = useCallback(() => setView((current) => ({ ...current, date: null })), []);
+    const goToday = useCallback(
+        () => setView((current) => ({ ...current, date: null, windowDays: undefined })),
+        [],
+    );
 
     const setFilters = useCallback(
         (filters: RunLedgerFilters) => setView((current) => ({ ...current, filters })),
@@ -510,12 +528,19 @@ export function RunsClient({
     const emptyVariant: RunsEmptyVariant =
         activeFilters > 0 ? 'filters' : page?.everRan === false ? 'never' : 'window';
 
+    const loadingText = (): string => {
+        if (view.windowDays) return t('loading.lastDays', { days: view.windowDays });
+        return t(`loading.${view.granularity}`);
+    };
+
     return (
         <div className="w-full space-y-4" data-testid="runs-page">
             <RunsCalendarBar
                 window={ledgerWindow}
                 granularity={view.granularity}
+                windowDays={view.windowDays}
                 onGranularityChange={setGranularity}
+                onWindowDaysChange={showLastDays}
                 onStep={step}
                 onToday={goToday}
                 onShowShortcuts={onShowShortcuts ?? (() => setShortcutsOpen(true))}
@@ -559,7 +584,7 @@ export function RunsClient({
                             role="status"
                         >
                             <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden />
-                            {t(`loading.${view.granularity}`)}
+                            {loadingText()}
                         </p>
                     )}
 
@@ -567,6 +592,7 @@ export function RunsClient({
                         <RunsEmptyState
                             variant={emptyVariant}
                             granularity={view.granularity}
+                            windowDays={view.windowDays}
                             onClearFilters={() => setFilters({})}
                         />
                     )}
@@ -620,6 +646,7 @@ export function RunsClient({
                 <RunsRail
                     stats={stats}
                     granularity={view.granularity}
+                    windowDays={view.windowDays}
                     error={statsError}
                     loading={statsLoading}
                     onRetry={() => void load('stats')}

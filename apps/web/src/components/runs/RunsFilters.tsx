@@ -13,6 +13,8 @@ import {
 } from '@ever-works/contracts';
 import { Button } from '@/components/ui/button';
 import { Select } from '@/components/ui/select';
+import { TOOL_NAMES } from '@/components/settings/usage/breakdown/breakdown.shared';
+import { useToolName } from '@/components/settings/usage/breakdown/use-tool-name';
 import { countActiveFilters, FAILURE_CODES_TO_FILTER, isSearchUsable } from './runs.shared';
 
 export interface RunsAgentOption {
@@ -23,8 +25,15 @@ export interface RunsAgentOption {
 
 const SEARCH_DEBOUNCE_MS = 350;
 
+/** The kinds of call to filter by, with the chosen one even when it has no name here. */
+function toolsToOffer(chosen: string | undefined): string[] {
+    const named = Object.keys(TOOL_NAMES);
+    if (!chosen || named.includes(chosen)) return named;
+    return [...named, chosen];
+}
+
 /**
- * Runs ledger (AW-09) — search plus the Agent / trigger / outcome filters.
+ * Runs ledger (AW-09) — search plus the Agent / trigger / outcome / reason / tool filters.
  * Changing any of them narrows the list AND the rail together (the page owns
  * one filter state for both). The search box is debounced and only applied
  * once it is long enough for the API to accept it.
@@ -43,6 +52,7 @@ export const RunsFilters = forwardRef<
     const tTrigger = useTranslations('dashboard.runsPage.trigger');
     const tOutcome = useTranslations('dashboard.runsPage.outcome');
     const tReason = useTranslations('dashboard.runsPage.failureReason');
+    const toolName = useToolName();
     const [search, setSearch] = useState(filters.search ?? '');
     const [appliedSearch, setAppliedSearch] = useState(filters.search);
 
@@ -174,6 +184,24 @@ export const RunsFilters = forwardRef<
                 {FAILURE_CODES_TO_FILTER.map((code) => (
                     <option key={code} value={code}>
                         {tReason(code)}
+                    </option>
+                ))}
+            </Select>
+
+            <Select
+                value={filters.tool ?? 'all'}
+                onValueChange={(value) =>
+                    onChange({ ...filters, tool: value === 'all' ? undefined : value })
+                }
+                size="sm"
+                className="w-40"
+                aria-label={t('tool')}
+                data-testid="runs-filter-tool"
+            >
+                <option value="all">{t('toolAll')}</option>
+                {toolsToOffer(filters.tool).map((key) => (
+                    <option key={key} value={key}>
+                        {toolName(key)}
                     </option>
                 ))}
             </Select>

@@ -222,6 +222,34 @@ describe('RunsClient', () => {
         expect(addressBar()).toBe('/runs?g=week&d=2026-09-08');
     });
 
+    it('shows the last 30 days, stays there on the arrow keys, and leaves them with Today', async () => {
+        renderClient();
+
+        fireEvent.click(screen.getByTestId('runs-last-days-30'));
+        fireEvent.keyDown(document.body, { key: 'ArrowLeft' });
+
+        await waitFor(() => expect(getRunsAction).toHaveBeenCalledTimes(1));
+        expect(getRunsAction.mock.calls[0][0]).toMatchObject({ windowDays: 30, date: undefined });
+        expect(getRunStatsAction.mock.calls[0][0]).toMatchObject({ windowDays: 30 });
+        expect(addressBar()).toBe('/runs?g=day&days=30');
+
+        fireEvent.click(screen.getByTestId('runs-today'));
+
+        expect(addressBar()).toBe('/runs?g=day');
+    });
+
+    it('keeps the runs that used the chosen tool', async () => {
+        renderClient();
+
+        fireEvent.change(screen.getByTestId('runs-filter-tool'), {
+            target: { value: 'search.query' },
+        });
+
+        await waitFor(() => expect(getRunsAction).toHaveBeenCalled());
+        expect(getRunsAction.mock.calls[0][0]).toMatchObject({ filters: { tool: 'search.query' } });
+        expect(addressBar()).toBe('/runs?g=day&d=2026-09-08&tool=search.query');
+    });
+
     // The e2e "keyboard shortcuts move the window and the URL follows" failed
     // with Week selected and the URL still on `g=day` for 5 s: `router.replace`
     // only commits the URL when its RSC transition commits. The address bar

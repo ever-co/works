@@ -82,6 +82,7 @@ export default async function AgentsActivityPage({
         const query = {
             granularity: runsView.granularity,
             date: runsView.date ?? undefined,
+            windowDays: runsView.windowDays,
             timezone: timeZone,
             filters: runsView.filters,
         };
