@@ -65,7 +65,8 @@ export function EventSourceFailureLabel({
         return null;
     }
 
-    const isReadInPart = hasUnreadParts || eventSourceFailureLeavesAPart(failure);
+    const failureLeavesAPart = failure !== null && eventSourceFailureLeavesAPart(failure);
+    const isReadInPart = hasUnreadParts || failureLeavesAPart;
 
     return (
         <span className={cn('inline-flex items-center gap-1 text-warning', className)}>
