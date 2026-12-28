@@ -1181,7 +1181,12 @@ export class WorksController {
         }
         const itemsResult = await this.workQueryService.workItems(id, user);
         const items = itemsResult.items ?? [];
-        const payload = await this.itemExportService.exportItems(items, format as ExportFormat);
+        const { work } = await this.workOwnershipService.ensureCanView(id, user.id);
+        const payload = await this.itemExportService.exportItems(
+            items,
+            format as ExportFormat,
+            work.kind,
+        );
         res.setHeader('Content-Type', payload.contentType);
         res.setHeader('Content-Disposition', `attachment; filename="${payload.filename}"`);
         res.send(payload.data);
@@ -1250,7 +1255,11 @@ export class WorksController {
                 message: 'Item import is not enabled for this directory',
             });
         }
-        const payload = await this.itemExportService.generateSample(format as ExportFormat);
+        const { work } = await this.workOwnershipService.ensureCanView(id, user.id);
+        const payload = await this.itemExportService.generateSample(
+            format as ExportFormat,
+            work.kind,
+        );
         res.setHeader('Content-Type', payload.contentType);
         res.setHeader('Content-Disposition', `attachment; filename="${payload.filename}"`);
         res.send(payload.data);
@@ -1340,7 +1349,8 @@ export class WorksController {
             source_url: item.source_url,
         }));
 
-        return this.itemImportService.validateRows(parsed, mapping, existingItems);
+        const { work } = await this.workOwnershipService.ensureCanView(id, user.id);
+        return this.itemImportService.validateRows(parsed, mapping, existingItems, work.kind);
     }
 
     @Post('works/:id/import-items')
@@ -1826,7 +1836,7 @@ export class WorksController {
     @ApiOperation({
         summary: 'Submit item',
         description:
-            'Add a single item to a work. A post of a blog, a page of a website and an article of a knowledge base can leave out `source_url`: it then links to its own page on the site, for example `/blog/weekly-notes`. Every other Work needs the `source_url`. A new item never replaces another one: when its slug is taken it gets the next free one, for example `atlas-2`. The same name with the same `source_url` is the same item and is written again. To change the name or the `source_url` of an item, send it again with its `slug` and `replace_existing: true`. What you leave out (tags, brand, images, order, featured, the article) stays as it is, and so do the fields this route does not take, such as the price or the collection. An empty list (`tags: []`) removes the tags or the images, and `null` removes the value of a field you can leave out.',
+            'Add a single item to a work. A post of a blog, a page of a website and an article of a knowledge base can leave out `source_url`: it then links to its own page on the site, for example `/blog/weekly-notes`. Every other Work needs the `source_url`. A product of a store can have a `price`, for example `$24.00`. A new item never replaces another one: when its slug is taken it gets the next free one, for example `atlas-2`. The same name with the same `source_url` is the same item and is written again. To change the name or the `source_url` of an item, send it again with its `slug` and `replace_existing: true`. What you leave out (tags, price, brand, images, order, featured, the article) stays as it is, and so do the fields this route does not take, such as the collection. An empty list (`tags: []`) removes the tags or the images, and `null` removes the value of a field you can leave out.',
     })
     @ApiParam({ name: 'id', description: 'Work ID' })
     @ApiResponse({ status: 200, description: 'Item submitted successfully' })

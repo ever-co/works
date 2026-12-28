@@ -15,6 +15,7 @@ import { ImagesField } from './ImagesField';
 import { useItemsContext } from './ItemsContext';
 import { ScreenshotProviderDialog } from './ScreenshotProviderDialog';
 import { MarkdownBodyField } from './MarkdownBodyField';
+import { PriceField } from './PriceField';
 import { TagsField, withTag } from './TagsField';
 import { WorkSiDraft } from './WorkSiDraft';
 import type { SiteEntry } from './site-entry';
@@ -25,6 +26,7 @@ export interface ItemFormData {
     source_url: string;
     categories: string[];
     tags: string[];
+    price: string;
     featured: boolean;
     pay_and_publish_now: boolean;
     slug: string;
@@ -83,7 +85,7 @@ export const AddItemForm = memo(function AddItemForm({
     const t = useTranslations('dashboard.workDetail.items.addModal');
     const itemsT = useTranslations('dashboard.workDetail.items');
     const labels = useTextLabels(entry);
-    const { workId, screenshotProviders, activeScreenshotProvider } = useItemsContext();
+    const { workId, screenshotProviders, activeScreenshotProvider, hasPrice } = useItemsContext();
     const [isExtracting, setIsExtracting] = useState(false);
     const [isCapturingScreenshot, setIsCapturingScreenshot] = useState(false);
     const [isScreenshotDialogOpen, setIsScreenshotDialogOpen] = useState(false);
@@ -369,6 +371,14 @@ export const AddItemForm = memo(function AddItemForm({
                     variant="form"
                     disabled={isPending}
                 />
+
+                {hasPrice && (
+                    <PriceField
+                        value={formData.price}
+                        onChange={(price) => setFormData({ ...formData, price })}
+                        disabled={isPending}
+                    />
+                )}
 
                 {/* Categories */}
                 <CategoriesField

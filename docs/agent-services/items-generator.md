@@ -153,7 +153,7 @@ const result = await submissionService.updateItem(work, user, {
 });
 ```
 
-Supports updating `featured` status, `order` position and `tags`: the list that is sent replaces the tags of the item, and an empty list removes them all. Uses the same branch/PR strategy as other operations.
+Supports updating `featured` status, `order` position and `tags`: the list that is sent replaces the tags of the item, and an empty list removes them all. Uses the same branch/PR strategy as other operations. In a store it changes the `price` as well, and `null` takes the price away.
 
 ## DTOs
 
@@ -169,6 +169,7 @@ Supports updating `featured` status, `order` position and `tags`: the list that 
 | `tags`                | `string[]` | No          | Keywords and labels                                 |
 | `featured`            | `boolean`  | No          | Featured flag (default: false)                      |
 | `order`               | `number`   | No          | Sort order (min: 0)                                 |
+| `price`               | `string`   | No          | Price of a store's product, such as `$24.00`        |
 | `slug`                | `string`   | No          | URL-friendly identifier (auto-generated from name)  |
 | `brand`               | `string`   | No          | Brand/manufacturer name                             |
 | `brand_logo_url`      | `string`   | No          | Brand logo URL                                      |

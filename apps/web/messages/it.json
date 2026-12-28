@@ -9564,6 +9564,13 @@
                         "titlePlaceholder": "Inserisci il titolo dell’articolo"
                     }
                 },
+                "price": {
+                    "label": "Prezzo (facoltativo)",
+                    "placeholder": "$24.00",
+                    "help": "Viene mostrato come lo scrivi, ad esempio $24.00. Va bene anche «Price on request». Massimo 40 caratteri.",
+                    "edit": "Modifica prezzo",
+                    "editDescription": "Il negozio mostra questo prezzo sul prodotto. Lascia vuoto per togliere il prezzo."
+                },
                 "editDisplay": "Modifica visualizzazione",
                 "editDisplayDescription": "Attiva/disattiva stato in evidenza e imposta ordine di visualizzazione.",
                 "editTags": "Modifica tag",

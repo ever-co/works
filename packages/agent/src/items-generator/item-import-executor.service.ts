@@ -168,7 +168,7 @@ export class ItemImportExecutorService {
                 dir,
                 committer,
                 gitOptions,
-                writeAndStage: (touched) => this.writeAndStageRows(provider, dir, input, touched),
+                writeAndStage: (touched) => this.writeAndStageRows(work, dir, input, touched),
                 commitMessage: (rows) => buildCommitTitle(rows.createdCount, rows.updatedCount),
             });
             return { ...resultOf(input, written), direct_commit: true };
@@ -182,18 +182,18 @@ export class ItemImportExecutorService {
     }
 
     private async writeAndStageRows(
-        provider: string,
+        work: Work,
         dir: string,
         input: ExecuteImportInput,
         touched: string[],
     ): Promise<ImportWrite> {
         const data = await DataRepository.create(dir);
         const existingItems = await this.readExistingItems(data);
-        const written = await this.writeRows(data, input, existingItems, touched);
+        const written = await this.writeRows(data, input, existingItems, touched, work.kind);
         if (wroteNothing(written)) {
             throw new NothingWrittenError(written);
         }
-        await this.gitFacade.addAll(provider, dir, { paths: touched });
+        await this.gitFacade.addAll(work.gitProvider, dir, { paths: touched });
         return written;
     }
 
@@ -226,7 +226,7 @@ export class ItemImportExecutorService {
             true,
         );
 
-        const written = await this.writeRows(data, input, existingItems, touched);
+        const written = await this.writeRows(data, input, existingItems, touched, work.kind);
         const { createdCount, updatedCount, skippedCount, errors } = written;
         if (wroteNothing(written)) {
             this.logNothingWritten(written);
@@ -314,6 +314,7 @@ export class ItemImportExecutorService {
         input: ExecuteImportInput,
         existingItems: readonly ItemData[],
         touched: string[],
+        kind: string | null | undefined,
     ): Promise<ImportWrite> {
         const existingBySlug = new Map(existingItems.map((item) => [item.slug, item] as const));
 
@@ -341,6 +342,7 @@ export class ItemImportExecutorService {
             const revalidated = this.itemImportService.revalidateImportRowData(
                 row.data,
                 row.rowIndex,
+                kind,
             );
             if (!revalidated.valid || !revalidated.data) {
                 errors.push({
@@ -371,6 +373,10 @@ export class ItemImportExecutorService {
 
             const emptied = [...(revalidated.emptied ?? []), ...emptiedCellsOf(row)];
             const itemData = itemAfterImport(existing, revalidated.data, emptied);
+            // An empty price cell keeps the price the product has.
+            if (revalidated.data.price) {
+                itemData.price = revalidated.data.price;
+            }
             plan.push({ kind: 'update', rowIndex: row.rowIndex, itemData });
         }
 
@@ -410,7 +416,7 @@ export class ItemImportExecutorService {
                 : row.category && row.category.length > 0
                   ? row.category
                   : undefined;
-        return {
+        const itemData: MutableItemData = {
             name: row.name,
             description: row.description,
             source_url: row.source_url,
@@ -423,6 +429,10 @@ export class ItemImportExecutorService {
             brand_logo_url: row.brand_logo_url ?? null,
             images: row.images ?? [],
         };
+        if (row.price) {
+            itemData.price = row.price;
+        }
+        return itemData;
     }
 }
 

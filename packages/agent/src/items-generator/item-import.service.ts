@@ -2,7 +2,6 @@ import { Injectable, Logger } from '@nestjs/common';
 import type * as ExcelJS from 'exceljs';
 import Papa from 'papaparse';
 import {
-    ALL_IMPORT_FIELDS,
     ARRAY_IMPORT_FIELDS,
     BOOLEAN_IMPORT_FIELDS,
     EMPTIED_IMPORT_FIELDS,
@@ -10,6 +9,7 @@ import {
     REQUIRED_IMPORT_FIELDS,
     URL_IMPORT_FIELDS,
     type ImportFieldName,
+    importFieldsOf,
     inferColumnMapping,
     parseArrayCell,
     parseBooleanCell,
@@ -18,6 +18,7 @@ import {
 // `exceljs` loads lazily — see `lazy-office-libs.ts` for why.
 import { loadExcelJs } from '../utils/lazy-office-libs';
 import { ImportIdentities } from './item-import-identity';
+import { isPriceWithoutCurrency, PRICE_NOT_VALID, priceOf } from './item-price';
 import type { ImportExistingItem } from './item-import-identity';
 import type {
     ColumnMapping,
@@ -132,18 +133,21 @@ export class ItemImportService {
      *                     Pass an empty object to fall back to the auto-mapper.
      * @param existingItems Already-loaded items from the work's data repo
      *                     (used to compute the `duplicate` field on each row)
+     * @param kind         Kind of the Work, which decides the columns it has
      */
     validateRows(
         parsed: ParsedFile,
         mapping: ColumnMapping,
         existingItems: ReadonlyArray<ImportExistingItem>,
+        kind?: string | null,
     ): ImportValidationResponse {
-        const suggestedMapping = inferColumnMapping(parsed.headers);
+        const fields = importFieldsOf(kind);
+        const suggestedMapping = inferColumnMapping(parsed.headers, fields);
         const effectiveMapping = Object.keys(mapping).length > 0 ? mapping : suggestedMapping;
-        const reverseMapping = invertMapping(effectiveMapping);
+        const reverseMapping = invertMapping(effectiveMapping, fields);
 
         const parsedRows = parsed.rows.map((row, index) =>
-            this.validateSingleRow(row, index, reverseMapping),
+            this.validateSingleRow(row, index, reverseMapping, fields),
         );
         const identities = new ImportIdentities(
             existingItems,
@@ -190,7 +194,7 @@ export class ItemImportService {
      * `validateRows`, this method does not consult a column mapping — the
      * input is already in canonical shape — but it still:
      *
-     *   - whitelists fields to `ALL_IMPORT_FIELDS` (drops anything extra),
+     *   - whitelists fields to the columns of the Work's kind (drops anything extra),
      *   - re-parses array/boolean/integer cells through the same coercers,
      *   - re-checks required fields, URL fields, and the slug pattern.
      *
@@ -199,17 +203,22 @@ export class ItemImportService {
      * Defense against tampered `/import-items` payloads bypassing the
      * Phase 2 validate endpoint.
      */
-    revalidateImportRowData(input: unknown, rowIndex: number): ImportRowValidation {
+    revalidateImportRowData(
+        input: unknown,
+        rowIndex: number,
+        kind?: string | null,
+    ): ImportRowValidation {
         const raw = input && typeof input === 'object' ? (input as Record<string, unknown>) : {};
-        return this.buildValidatedRow(rowIndex, (field) => raw[field]);
+        return this.buildValidatedRow(rowIndex, importFieldsOf(kind), (field) => raw[field]);
     }
 
     private validateSingleRow(
         raw: Record<string, unknown>,
         rowIndex: number,
         reverseMapping: Record<ImportFieldName, string>,
+        fields: readonly ImportFieldName[],
     ): ImportRowValidation {
-        return this.buildValidatedRow(rowIndex, (field) => {
+        return this.buildValidatedRow(rowIndex, fields, (field) => {
             const sourceHeader = reverseMapping[field];
             return sourceHeader ? raw[sourceHeader] : undefined;
         });
@@ -217,6 +226,7 @@ export class ItemImportService {
 
     private buildValidatedRow(
         rowIndex: number,
+        fields: readonly ImportFieldName[],
         getField: (field: ImportFieldName) => unknown,
     ): ImportRowValidation {
         const errors: string[] = [];
@@ -225,7 +235,7 @@ export class ItemImportService {
 
         const emptied: string[] = [];
 
-        for (const field of ALL_IMPORT_FIELDS) {
+        for (const field of fields) {
             const cell = getField(field);
             this.applyField(field, cell, data, errors, warnings);
             if (EMPTIED_IMPORT_FIELDS.includes(field) && isEmptyCell(cell)) {
@@ -327,14 +337,38 @@ export class ItemImportService {
             errors.push(`Field '${field}' must be a valid http(s) URL (got '${text}')`);
             return;
         }
+        if (field === 'price') {
+            this.applyPrice(text, data, errors, warnings);
+            return;
+        }
         (data as Record<string, unknown>)[field] = text;
+    }
+
+    private applyPrice(
+        text: string,
+        data: Partial<ImportRowData>,
+        errors: string[],
+        warnings: string[],
+    ): void {
+        const price = priceOf(text);
+        if (!price) {
+            errors.push(`Field 'price' ${PRICE_NOT_VALID} (got '${text}')`);
+            return;
+        }
+        if (isPriceWithoutCurrency(price)) {
+            warnings.push(`Field 'price' has no currency; the store shows '${price}'`);
+        }
+        data.price = price;
     }
 }
 
-function invertMapping(mapping: ColumnMapping): Record<ImportFieldName, string> {
+function invertMapping(
+    mapping: ColumnMapping,
+    fields: readonly ImportFieldName[],
+): Record<ImportFieldName, string> {
     const reversed: Partial<Record<ImportFieldName, string>> = {};
     for (const [source, target] of Object.entries(mapping)) {
-        if (isImportFieldName(target)) {
+        if (isImportFieldName(target, fields)) {
             reversed[target] = source;
         }
     }
@@ -352,8 +386,11 @@ function isEmptyCell(cell: unknown): boolean {
     return String(cell ?? '').trim() === '';
 }
 
-function isImportFieldName(value: string): value is ImportFieldName {
-    return (ALL_IMPORT_FIELDS as readonly string[]).includes(value);
+function isImportFieldName(
+    value: string,
+    fields: readonly ImportFieldName[],
+): value is ImportFieldName {
+    return (fields as readonly string[]).includes(value);
 }
 
 function isValidHttpUrl(value: string): boolean {

@@ -89,6 +89,11 @@ describe('WORK_KIND_CAPABILITIES', () => {
 		expect([...withSitePath].sort()).toEqual(['blog', 'knowledge-base', 'website']);
 	});
 
+	it('gives a price to the products of a store only', () => {
+		const withPrice = WORK_KINDS.filter((kind) => WORK_KIND_CAPABILITIES[kind].items.hasPrice);
+		expect(withPrice).toEqual(['store']);
+	});
+
 	it('only references metric ids that have a definition', () => {
 		for (const kind of WORK_KINDS) {
 			for (const metricId of WORK_KIND_CAPABILITIES[kind].metrics) {
@@ -500,7 +505,7 @@ describe('the store work kind', () => {
 
 	it('has products: items labelled "products", taxonomy, import/export and link checks on', () => {
 		const caps = WORK_KIND_CAPABILITIES.store;
-		expect(caps.items).toEqual({ enabled: true, labelKey: 'products' });
+		expect(caps.items).toEqual({ enabled: true, labelKey: 'products', hasPrice: true });
 		expect(caps.taxonomy).toBe(true);
 		expect(caps.itemImportExport).toBe(true);
 		expect(caps.sourceValidation).toBe(true);

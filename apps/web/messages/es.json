@@ -9831,6 +9831,13 @@
                         "titlePlaceholder": "Introduzca el título del artículo"
                     }
                 },
+                "price": {
+                    "label": "Precio (opcional)",
+                    "placeholder": "$24.00",
+                    "help": "Se muestra tal como lo escribe, por ejemplo $24.00. También sirve «Price on request». Hasta 40 caracteres.",
+                    "edit": "Editar precio",
+                    "editDescription": "La tienda muestra este precio en el producto. Déjelo vacío para quitar el precio."
+                },
                 "editDisplay": "Editar visualización",
                 "editDisplayDescription": "Alterna el estado destacado y establece el orden de visualización.",
                 "editTags": "Editar etiquetas",

@@ -17,6 +17,7 @@ import { ItemsImportButton } from './ItemsImportButton';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils/cn';
 import { useTranslations } from 'next-intl';
+import { getWorkCapabilities } from '@ever-works/contracts';
 import { Plus, Package, FolderTree, Tags as TagsIcon, Bookmark, ShieldCheck } from 'lucide-react';
 import { getCategoryChoices, getCategoryName } from '@/lib/utils/items';
 import { useWorkDetail, useWorkPermissions } from '../WorkDetailContext';
@@ -44,6 +45,7 @@ export function ItemsPageClient({ workId, sourceValidationSettings }: ItemsPageC
     const permissions = useWorkPermissions();
     const { work } = useWorkDetail();
     const entry = siteEntryOf(work.kind);
+    const hasPrice = getWorkCapabilities(work.kind).items.hasPrice === true;
     const addLabel = entry === null ? t('addItem') : t(`addEntry.${entry}.submit`);
     const [isAddModalOpen, setIsAddModalOpen] = useState(false);
     const [activeTab, setActiveTab] = useState<TabType>('items');
@@ -204,6 +206,7 @@ export function ItemsPageClient({ workId, sourceValidationSettings }: ItemsPageC
             screenshotAvailable,
             screenshotProviders,
             activeScreenshotProvider,
+            hasPrice,
         }),
         [
             activeScreenshotProvider,
@@ -214,6 +217,7 @@ export function ItemsPageClient({ workId, sourceValidationSettings }: ItemsPageC
             loadedCollections,
             screenshotAvailable,
             screenshotProviders,
+            hasPrice,
         ],
     );
 

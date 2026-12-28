@@ -9564,6 +9564,13 @@
                         "titlePlaceholder": "Makalenin başlığını girin"
                     }
                 },
+                "price": {
+                    "label": "Fiyat (İsteğe bağlı)",
+                    "placeholder": "$24.00",
+                    "help": "Yazdığınız gibi gösterilir, örneğin $24.00. “Price on request” de olabilir. En fazla 40 karakter.",
+                    "edit": "Fiyatı düzenle",
+                    "editDescription": "Mağaza bu fiyatı üründe gösterir. Fiyatı kaldırmak için boş bırakın."
+                },
                 "editDisplay": "Görüntülemeyi Düzenle",
                 "editDisplayDescription": "Öne çıkan durumunu değiştirin ve görüntüleme sırasını ayarlayın.",
                 "editTags": "Etiketleri düzenle",

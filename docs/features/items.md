@@ -97,6 +97,7 @@ In a Blog, Website or Knowledge base Work the button reads **Add Post**, **Add P
 | **Description**                  | `description`             | Yes      | Max 5,000 characters.                                                                                                            |
 | **Categories**                   | `categories` / `category` | Yes      | At least one; each name max 200 characters.                                                                                      |
 | **Tags**                         | `tags`                    | No       | Max 50 tags, each max 50 characters.                                                                                             |
+| **Price (Optional)**             | `price`                   | No       | Store Works only, max 40 characters. See [Prices](./store-builder.md#prices).                                                    |
 | **Slug (Optional)**              | `slug`                    | No       | Derived from the name when empty; whatever you type is normalised to lowercase letters, digits, `-` and `_`.                     |
 | **Collection**                   | `collection`              | No       | Shown when the Work has a collection. The API takes its id, for example `editors-picks`, and refuses one the Work does not have. |
 | **Brand (Optional)**             | `brand`                   | No       | Max 200 characters.                                                                                                              |
@@ -135,13 +136,14 @@ Saving an unchanged body closes the dialog without creating a commit, so you nev
 | **Edit details**       | Always                                                     | Corrects the name, description, categories, source URL, collection, brand, brand logo and images. See [below](#how-to-correct-an-item).                      |
 | **Edit display**       | Always                                                     | Toggles **Featured Item** and sets **Display order** — lower numbers show earlier within the featured and non-featured groups.                               |
 | **Edit tags**          | Always                                                     | Shows the tags of the item. Add one, or take away any or all of them.                                                                                        |
+| **Edit price**         | The Work is a store                                        | Changes the [price](./store-builder.md#prices) of the product. An empty field takes the price away.                                                          |
 | **Edit content**       | Always                                                     | Opens the markdown body dialog described above.                                                                                                              |
 | **Re-check source**    | The item has a source URL outside its own site             | Runs a single source-health check now and writes the verdict onto the item.                                                                                  |
 | **Apply suggestion**   | The last check proposed a better source URL                | Replaces `source_url` with the suggested one and resets the item's health to _unchecked_.                                                                    |
 | **Capture screenshot** | An outside source URL and at least one screenshot provider | Opens the provider dialog, captures the page and appends the image to the item.                                                                              |
 | **Delete**             | Always (editors)                                           | Confirms with _"This will remove {name} from the repository."_, and takes an optional **Reason** (max 500 characters) plus a **Create Pull Request** toggle. |
 
-**Edit details**, **Edit display**, **Edit tags**, **Edit content** and **Delete** all offer the same **Create Pull Request** toggle: _"If enabled, changes are proposed via PR instead of direct commit."_
+**Edit details**, **Edit display**, **Edit tags**, **Edit price**, **Edit content** and **Delete** all offer the same **Create Pull Request** toggle: _"If enabled, changes are proposed via PR instead of direct commit."_
 
 ### How to correct an item
 
@@ -272,15 +274,15 @@ Two practical consequences: give a hand-written item a slug the generator is unl
 
 The [MCP server](./mcp-server.md) exposes the item routes as tools, so an agent or an MCP-capable editor can manage items directly:
 
-| Tool                   | Endpoint behind it                   | What it does                                                                                                                                                         |
-| ---------------------- | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `get_work_items`       | `GET /api/works/:id/items`           | Returns every item in the Work.                                                                                                                                      |
-| `submit_item`          | `POST /api/works/:id/submit-item`    | Adds one item, with the same payload as the Add Item form. With `replace_existing: true` it writes over the item that has the slug; what is left out stays as it is. |
-| `update_item`          | `POST /api/works/:id/update-item`    | Updates one item's `name`, `description`, `categories`, `source_url`, `collection`, `brand`, `brand_logo_url`, `images`, `tags`, `markdown`, `featured` or `order`.  |
-| `remove_item`          | `POST /api/works/:id/remove-item`    | Removes one item by `item_slug`, with an optional `reason`.                                                                                                          |
-| `extract_item_details` | `POST /api/extract-item-details`     | The **Retrieve** button: AI-extracts item fields from a URL.                                                                                                         |
-| `update_items`         | `POST /api/works/:id/update`         | Starts an **AI update run** over the Work's existing items — not a batch edit.                                                                                       |
-| `get_categories_tags`  | `GET /api/works/:id/categories-tags` | Reads the Work's taxonomy.                                                                                                                                           |
+| Tool                   | Endpoint behind it                   | What it does                                                                                                                                                                 |
+| ---------------------- | ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `get_work_items`       | `GET /api/works/:id/items`           | Returns every item in the Work.                                                                                                                                              |
+| `submit_item`          | `POST /api/works/:id/submit-item`    | Adds one item, with the same payload as the Add Item form. With `replace_existing: true` it writes over the item that has the slug; what is left out stays as it is.         |
+| `update_item`          | `POST /api/works/:id/update-item`    | Updates one item's `name`, `description`, `categories`, `source_url`, `collection`, `brand`, `brand_logo_url`, `images`, `tags`, `price`, `markdown`, `featured` or `order`. |
+| `remove_item`          | `POST /api/works/:id/remove-item`    | Removes one item by `item_slug`, with an optional `reason`.                                                                                                                  |
+| `extract_item_details` | `POST /api/extract-item-details`     | The **Retrieve** button: AI-extracts item fields from a URL.                                                                                                                 |
+| `update_items`         | `POST /api/works/:id/update`         | Starts an **AI update run** over the Work's existing items — not a batch edit.                                                                                               |
+| `get_categories_tags`  | `GET /api/works/:id/categories-tags` | Reads the Work's taxonomy.                                                                                                                                                   |
 
 Taxonomy writes and the import/export routes are not exposed as MCP tools — use the dashboard or the REST API for those.
 
@@ -301,21 +303,21 @@ Both refuse to continue unless your role on the selected Work is editor or highe
 
 ### REST API
 
-| Method | Path                                 | Purpose                                                                                                                                                                                 |
-| ------ | ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `GET`  | `/api/works/:id/items`               | Full item list. There is no server-side pagination — the dashboard virtualizes it.                                                                                                      |
-| `GET`  | `/api/works/:id/count`               | Item, category and tag counts.                                                                                                                                                          |
-| `GET`  | `/api/works/:id/categories-tags`     | Categories, tags and collections for the Work.                                                                                                                                          |
-| `POST` | `/api/works/:id/submit-item`         | Add one item.                                                                                                                                                                           |
-| `POST` | `/api/works/:id/update-item`         | Change one item: `name`, `description`, `categories`, `source_url`, `collection`, `brand`, `brand_logo_url`, `images`, `tags`, `markdown`, `featured`, `order`. What is left out stays. |
-| `POST` | `/api/works/:id/remove-item`         | Remove one item.                                                                                                                                                                        |
-| `POST` | `/api/works/:id/check-item-health`   | Run one source-health check now.                                                                                                                                                        |
-| `GET`  | `/api/works/:id/source-validation`   | Read the scheduled-check settings.                                                                                                                                                      |
-| `PUT`  | `/api/works/:id/source-validation`   | Enable or disable scheduled checks and set the cadence.                                                                                                                                 |
-| `POST` | `/api/works/:id/bulk-capture-images` | Bulk image capture.                                                                                                                                                                     |
-| `POST` | `/api/works/:id/categories`          | Create a category (`PUT` / `DELETE` on `/:categoryId`).                                                                                                                                 |
-| `POST` | `/api/works/:id/tags`                | Create a tag (`PUT` / `DELETE` on `/:tagId`).                                                                                                                                           |
-| `POST` | `/api/works/:id/collections`         | Create a collection (`PUT` / `DELETE` on `/:collectionId`).                                                                                                                             |
+| Method | Path                                 | Purpose                                                                                                                                                                                          |
+| ------ | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `GET`  | `/api/works/:id/items`               | Full item list. There is no server-side pagination — the dashboard virtualizes it.                                                                                                               |
+| `GET`  | `/api/works/:id/count`               | Item, category and tag counts.                                                                                                                                                                   |
+| `GET`  | `/api/works/:id/categories-tags`     | Categories, tags and collections for the Work.                                                                                                                                                   |
+| `POST` | `/api/works/:id/submit-item`         | Add one item.                                                                                                                                                                                    |
+| `POST` | `/api/works/:id/update-item`         | Change one item: `name`, `description`, `categories`, `source_url`, `collection`, `brand`, `brand_logo_url`, `images`, `tags`, `price`, `markdown`, `featured`, `order`. What is left out stays. |
+| `POST` | `/api/works/:id/remove-item`         | Remove one item.                                                                                                                                                                                 |
+| `POST` | `/api/works/:id/check-item-health`   | Run one source-health check now.                                                                                                                                                                 |
+| `GET`  | `/api/works/:id/source-validation`   | Read the scheduled-check settings.                                                                                                                                                               |
+| `PUT`  | `/api/works/:id/source-validation`   | Enable or disable scheduled checks and set the cadence.                                                                                                                                          |
+| `POST` | `/api/works/:id/bulk-capture-images` | Bulk image capture.                                                                                                                                                                              |
+| `POST` | `/api/works/:id/categories`          | Create a category (`PUT` / `DELETE` on `/:categoryId`).                                                                                                                                          |
+| `POST` | `/api/works/:id/tags`                | Create a tag (`PUT` / `DELETE` on `/:tagId`).                                                                                                                                                    |
+| `POST` | `/api/works/:id/collections`         | Create a collection (`PUT` / `DELETE` on `/:collectionId`).                                                                                                                                      |
 
 Every route is authenticated and scoped to the Work: it answers `401` without credentials and `403` for someone else's Work. The two routes that address an existing item by slug — update-item and remove-item — restrict `item_slug` to lowercase letters, digits, hyphens and underscores at the DTO boundary; submit-item takes the slug as a free string and normalises it server-side to that same character set, so the value stored is always one the other two routes can address. Every write records an entry in the Work's [activity feed](./activity.md).
 

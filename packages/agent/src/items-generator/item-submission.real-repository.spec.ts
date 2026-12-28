@@ -30,6 +30,8 @@ describe('ItemSubmissionService, in a real repository', () => {
         switchBranch: async (_provider: string, _dir: string, branch: string) => branch,
         add: (_provider: string, repoDir: string, filepath: string) =>
             git.add({ fs, dir: repoDir, filepath }),
+        addAll: (_provider: string, repoDir: string, { paths }: { paths: string[] }) =>
+            Promise.all(paths.map((filepath) => git.add({ fs, dir: repoDir, filepath }))),
         commit: (_provider: string, repoDir: string, message: string) =>
             git.commit({ fs, dir: repoDir, message, author: AUTHOR }),
         push: async () => undefined,
@@ -398,6 +400,73 @@ describe('ItemSubmissionService, in a real repository', () => {
                 name: 'Weekly note',
                 source_url: 'https://example.com/one',
             });
+        });
+    });
+
+    describe('the price of a product', () => {
+        const PAGE = 'https://example.com/mug';
+
+        async function addMug(kind: string, more: Record<string, unknown> = {}) {
+            const mug = {
+                name: 'Mug',
+                description: 'A mug',
+                source_url: PAGE,
+                category: 'kitchen',
+                pay_and_publish_now: true,
+                ...more,
+            };
+            return service.submitItem(
+                { ...work, kind } as never,
+                { id: 'user-1' } as never,
+                mug as never,
+            );
+        }
+
+        const change = (kind: string, price: string | null) =>
+            service.updateItem({ ...work, kind } as never, { id: 'user-1' } as never, {
+                item_slug: 'mug',
+                price,
+            });
+
+        const mugNow = async () => (await DataRepository.create(dir)).getItem('mug');
+
+        it('is added, changed and taken away in a store', async () => {
+            await addMug('store', { price: ' $24.00 ' });
+            expect((await mugNow())?.price).toBe('$24.00');
+
+            const changed = await change('store', '$26.00');
+            expect(changed.status).toBe('success');
+            expect(await mugNow()).toMatchObject({ name: 'Mug', price: '$26.00' });
+
+            await change('store', null);
+            expect(await mugNow()).not.toHaveProperty('price');
+        });
+
+        it('stays when the product is sent again without one', async () => {
+            await addMug('store', { price: '$24.00' });
+            await addMug('store', { description: 'A blue mug' });
+
+            expect(await mugNow()).toMatchObject({ description: 'A blue mug', price: '$24.00' });
+        });
+
+        it('changes nothing when it is no price', async () => {
+            await addMug('store', { price: '$24.00' });
+
+            const result = await change('store', 'cheap');
+
+            expect(result.status).toBe('error');
+            expect(result.message).toContain('price needs a number or a currency sign');
+            expect((await mugNow())?.price).toBe('$24.00');
+        });
+
+        it('cannot be set in any other Work', async () => {
+            const added = await addMug('directory', { price: '$24.00' });
+            expect(added).toMatchObject({ status: 'error' });
+            expect(added.message).toContain('price can only be set for a product of a store');
+
+            await addMug('directory');
+            const changed = await change('directory', '$24.00');
+            expect(changed.status).toBe('error');
         });
     });
 

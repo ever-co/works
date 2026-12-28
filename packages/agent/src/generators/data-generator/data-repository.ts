@@ -1416,6 +1416,7 @@ export class DataRepository {
                 | 'featured'
                 | 'order'
                 | 'tags'
+                | 'price'
                 | 'source_url'
                 | 'health'
                 | 'source_validation'

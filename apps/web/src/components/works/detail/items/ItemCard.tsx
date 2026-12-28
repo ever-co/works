@@ -180,6 +180,8 @@ const ItemCardList = memo(function ItemCardList({
                 )}
             </div>
 
+            <ItemPrice item={item} className="max-w-24 sm:max-w-40" />
+
             {/* Links + actions — fixed width area */}
             <div className="flex items-center gap-1 shrink-0">
                 {workWebsite && item.slug && (
@@ -287,6 +289,7 @@ const ItemCardGrid = memo(function ItemCardGrid({
             {/* Footer: metadata + links */}
             <div className="flex items-center justify-between mt-auto pt-1">
                 <div className="flex items-center gap-1.5 min-w-0">
+                    <ItemPrice item={item} className="max-w-40" />
                     {item.order != null && (
                         <span className="px-2 py-0.5 text-[11px] font-medium rounded-full bg-muted/60 dark:bg-muted/20 text-text-muted dark:text-text-muted-dark ring-1 ring-border dark:ring-border-dark">
                             #{item.order}
@@ -331,6 +334,26 @@ const ItemCardGrid = memo(function ItemCardGrid({
 });
 
 // ── Shared components ────────────────────────────────────────────
+
+/** What a product of a store costs, as the store shows it. */
+function ItemPrice({ item, className }: { item: ItemData; className: string }) {
+    const { hasPrice } = useItemsContext();
+    if (!hasPrice || !item.price) {
+        return null;
+    }
+    return (
+        <span
+            dir="auto"
+            title={item.price}
+            className={cn(
+                'shrink-0 truncate text-xs font-medium tabular-nums text-text dark:text-text-dark',
+                className,
+            )}
+        >
+            {item.price}
+        </span>
+    );
+}
 
 function ItemHealthBadge({ item }: { item: ItemData }) {
     const t = useTranslations('dashboard.workDetail.items.sourceValidation');

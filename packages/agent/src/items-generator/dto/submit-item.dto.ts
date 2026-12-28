@@ -103,12 +103,24 @@ export class SubmitItemDto implements ISubmitItemDto {
 
     @ApiPropertyOptional({
         description:
-            'Set to true to change an item that exists: the item with this slug (or with the slug made from the name) is written over. What you leave out (tags, brand, images, order, featured, the article) stays as it is; an empty list removes the tags or the images. Without it, a new item never replaces another one and gets the next free slug, for example `atlas-2`.',
+            'Set to true to change an item that exists: the item with this slug (or with the slug made from the name) is written over. What you leave out (tags, price, brand, images, order, featured, the article) stays as it is; an empty list removes the tags or the images. Without it, a new item never replaces another one and gets the next free slug, for example `atlas-2`.',
         default: false,
     })
     @IsOptional()
     @IsBoolean()
     replace_existing?: boolean;
+
+    @ApiPropertyOptional({
+        description:
+            'Price of a product as the store shows it, for example `$24.00` or `Price on request`. Only for a store Work.',
+        nullable: true,
+        type: String,
+        maxLength: 200,
+    })
+    @IsOptional()
+    @IsString()
+    @MaxLength(200)
+    price?: string | null;
 
     @ApiPropertyOptional({ description: 'Brand name associated with the item', maxLength: 200 })
     @IsOptional()

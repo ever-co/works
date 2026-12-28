@@ -24,10 +24,11 @@ import {
     commitAndPushOnce,
 } from '../utils/git-push.utils';
 import { dataCheckoutOf, inTurnOnSharedCheckout } from '../utils/shared-checkout.utils';
-import { collectionToStore } from './item-collection';
-import { type ItemDetails, detailsAfterEdit } from './item-details';
 import { isHttpSourceUrl } from '../generators/data-generator/item-relations-fill';
 import { isPublishedOnOwnSite, sitePathOf } from '../generators/site-content/site-path';
+import { priceOf, priceProblem } from './item-price';
+import { collectionToStore } from './item-collection';
+import { type ItemDetails, detailsAfterEdit } from './item-details';
 import { tagsAfterEdit } from './item-tags';
 
 const MAX_SLUG_VARIANTS = 100;
@@ -37,6 +38,7 @@ const OPTIONAL_FIELDS = [
     'tags',
     'featured',
     'order',
+    'price',
     'brand',
     'brand_logo_url',
     'images',
@@ -100,6 +102,7 @@ type ItemUpdate = {
         featured?: boolean;
         order?: number;
         tags?: ItemData['tags'];
+        price?: string;
         source_url?: string;
         health?: { status: 'unchecked' };
         source_validation?: undefined;
@@ -139,6 +142,10 @@ function itemUpdateFor(existingItem: ItemData, updateItemDto: UpdateItemDto): It
 
     if (Array.isArray(updateItemDto.tags)) {
         itemUpdates.tags = tagsAfterEdit(existingItem.tags, updateItemDto.tags);
+    }
+
+    if (updateItemDto.price !== undefined) {
+        itemUpdates.price = priceOf(updateItemDto.price);
     }
 
     if (updateItemDto.source_url !== undefined) {
@@ -334,6 +341,15 @@ function isLinkLeftOut(submitItemDto: SubmitItemDto): boolean {
 const LINK_REQUIRED =
     'source_url is required for an item of this Work. Only a post of a blog, a page of a website and an article of a knowledge base can leave it out.';
 
+/** Why the item cannot be added to this kind of Work as it was sent. */
+function submissionProblem(work: Work, submitItemDto: SubmitItemDto): string | undefined {
+    const isLinkMissing = isLinkLeftOut(submitItemDto) && !isPublishedOnOwnSite(work.kind);
+    if (isLinkMissing) {
+        return LINK_REQUIRED;
+    }
+    return priceProblem(work.kind, submitItemDto.price);
+}
+
 /** The line of a pull request that says where the item leads. */
 function linkLine(item: ItemData): string {
     const isOwnPage = item.source_url?.startsWith('/');
@@ -341,6 +357,14 @@ function linkLine(item: ItemData): string {
         return `**Page:** ${item.source_url}\n`;
     }
     return `**Source URL:** ${item.source_url}\n`;
+}
+
+/** The line of a pull request with the price of a product; nothing for an item without one. */
+function priceLine(item: ItemData): string {
+    if (!item.price) {
+        return '';
+    }
+    return `**Price:** ${item.price}\n`;
 }
 
 /**
@@ -613,13 +637,13 @@ export class ItemSubmissionService {
     ): Promise<SubmitItemResponseDto> {
         this.logger.debug(`Submitting item for work: ${work.slug}, item: ${submitItemDto.name}`);
 
-        const isLinkMissing = isLinkLeftOut(submitItemDto) && !isPublishedOnOwnSite(work.kind);
-        if (isLinkMissing) {
+        const problem = submissionProblem(work, submitItemDto);
+        if (problem) {
             return {
                 status: 'error',
                 slug: work.slug,
                 item_name: submitItemDto.name,
-                message: LINK_REQUIRED,
+                message: problem,
             };
         }
 
@@ -801,6 +825,7 @@ export class ItemSubmissionService {
             `**Description:** ${itemWithMarkdown.description}\n` +
             linkLine(itemWithMarkdown) +
             `**Category:** ${itemWithMarkdown.category}\n` +
+            priceLine(itemWithMarkdown) +
             (itemWithMarkdown.brand ? `**Brand:** ${itemWithMarkdown.brand}\n` : '') +
             (itemWithMarkdown.brand_logo_url
                 ? `**Brand Logo:** ${itemWithMarkdown.brand_logo_url}\n`
@@ -879,6 +904,9 @@ export class ItemSubmissionService {
             images: submitItemDto.images || [],
             markdown: submitItemDto.markdown,
         };
+        if (submitItemDto.price !== undefined) {
+            itemData.price = priceOf(submitItemDto.price);
+        }
 
         // Capture screenshot if source URL provided and no images yet. Platform demo mode
         // (R41): screenshots are off on a demo whatever provider is installed, so the
@@ -1130,6 +1158,16 @@ export class ItemSubmissionService {
         user: User,
         updateItemDto: UpdateItemDto,
     ): Promise<SubmitItemResponseDto> {
+        const problem = priceProblem(work.kind, updateItemDto.price);
+        if (problem) {
+            return {
+                status: 'error',
+                slug: work.slug,
+                item_name: 'Unknown',
+                item_slug: updateItemDto.item_slug,
+                message: problem,
+            };
+        }
         return inTurnOnSharedCheckout(dataCheckoutOf(work), () =>
             this.updateInSharedCheckout(work, user, updateItemDto),
         );
@@ -1297,6 +1335,7 @@ export class ItemSubmissionService {
                 `**Item Slug:** ${itemSlug}\n` +
                 `**Featured:** ${String(!!updatedItem.featured)}\n` +
                 `**Order:** ${updatedItem.order ?? 'n/a'}\n` +
+                priceLine(updatedItem) +
                 `**Source URL:** ${updatedItem.source_url}\n` +
                 (markdownChanged ? `**Content:** Updated (see diff)\n` : '') +
                 `\nGenerated by [${appConfig.branding.getAppName()}](${appConfig.branding.getPlatformWebsite()})`;

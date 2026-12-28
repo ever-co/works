@@ -9564,6 +9564,13 @@
                         "titlePlaceholder": "Nhập tiêu đề bài viết"
                     }
                 },
+                "price": {
+                    "label": "Giá (Không bắt buộc)",
+                    "placeholder": "$24.00",
+                    "help": "Hiển thị đúng như bạn viết, ví dụ $24.00. Cũng có thể ghi “Price on request”. Tối đa 40 ký tự.",
+                    "edit": "Sửa giá",
+                    "editDescription": "Cửa hàng hiển thị giá này ở sản phẩm. Để trống để bỏ giá."
+                },
                 "editDisplay": "Chỉnh Sửa Hiển Thị",
                 "editDisplayDescription": "Chuyển đổi trạng thái nổi bật và đặt thứ tự hiển thị.",
                 "editTags": "Chỉnh sửa thẻ",

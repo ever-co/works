@@ -36,6 +36,7 @@ import {
     ShieldAlert,
     Link2,
     FileText,
+    CircleDollarSign,
     Pencil,
     Tags as TagsIcon,
 } from 'lucide-react';
@@ -45,6 +46,7 @@ import { useItemsContext } from './ItemsContext';
 import { ScreenshotProviderDialog } from './ScreenshotProviderDialog';
 import { EditDetailsDialog } from './EditDetailsDialog';
 import { MarkdownBodyField } from './MarkdownBodyField';
+import { PriceField } from './PriceField';
 import { TagsField, withTag } from './TagsField';
 import { ToggleRow } from './ToggleRow';
 
@@ -60,10 +62,11 @@ export const ItemActions = memo(function ItemActions({
     onUpdate,
 }: ItemActionsProps) {
     const t = useTranslations('dashboard.workDetail.items');
-    const { workId, screenshotProviders, activeScreenshotProvider } = useItemsContext();
+    const { workId, screenshotProviders, activeScreenshotProvider, hasPrice } = useItemsContext();
     const [isDetailsDialogOpen, setIsDetailsDialogOpen] = useState(false);
     const [isDisplayDialogOpen, setIsDisplayDialogOpen] = useState(false);
     const [isTagsDialogOpen, setIsTagsDialogOpen] = useState(false);
+    const [isPriceDialogOpen, setIsPriceDialogOpen] = useState(false);
     const [isContentDialogOpen, setIsContentDialogOpen] = useState(false);
     const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
     const [isScreenshotDialogOpen, setIsScreenshotDialogOpen] = useState(false);
@@ -254,6 +257,15 @@ export const ItemActions = memo(function ItemActions({
                         <TagsIcon className="w-4 h-4" />
                         {t('editTags')}
                     </DropdownMenuItem>
+                    {hasPrice && (
+                        <DropdownMenuItem
+                            onClick={() => setIsPriceDialogOpen(true)}
+                            className="flex items-center gap-2 rounded-md px-3 py-2 text-sm text-text dark:text-zinc-200 hover:bg-black/5 dark:hover:bg-white/10 hover:text-text dark:hover:text-white focus:bg-black/5 dark:focus:bg-white/10 transition-colors"
+                        >
+                            <CircleDollarSign className="w-4 h-4" />
+                            {t('price.edit')}
+                        </DropdownMenuItem>
+                    )}
 
                     <DropdownMenuItem
                         onClick={() => setIsContentDialogOpen(true)}
@@ -333,6 +345,15 @@ export const ItemActions = memo(function ItemActions({
             {isTagsDialogOpen && (
                 <TagsDialog
                     onClose={() => setIsTagsDialogOpen(false)}
+                    item={item}
+                    workId={workId}
+                    onUpdate={onUpdate}
+                />
+            )}
+
+            {isPriceDialogOpen && (
+                <PriceDialog
+                    onClose={() => setIsPriceDialogOpen(false)}
                     item={item}
                     workId={workId}
                     onUpdate={onUpdate}
@@ -581,6 +602,84 @@ const TagsDialog = ({ onClose, item, workId, onUpdate }: TagsDialogProps) => {
                         onRemoveTag={handleRemoveTag}
                         isPending={isSubmitting}
                     />
+
+                    <ToggleRow
+                        label={t('createPRLabel')}
+                        description={t('createPRHelp')}
+                        checked={createPr}
+                        onChange={setCreatePr}
+                    />
+                </div>
+
+                <DialogFooter>
+                    <Button variant="secondary" onClick={onClose} disabled={isSubmitting}>
+                        {t('addModal.cancel')}
+                    </Button>
+                    <Button onClick={handleSubmit} disabled={isSubmitting} loading={isSubmitting}>
+                        {t('updateItem')}
+                    </Button>
+                </DialogFooter>
+            </DialogContent>
+        </Dialog>
+    );
+};
+
+type PriceDialogProps = {
+    onClose: () => void;
+    item: ItemData;
+    workId: string;
+    onUpdate?: (item: Partial<ItemData>) => void;
+};
+
+const PriceDialog = ({ onClose, item, workId, onUpdate }: PriceDialogProps) => {
+    const t = useTranslations('dashboard.workDetail.items');
+    const currentPrice = String(item.price ?? '');
+    const [price, setPrice] = useState(currentPrice);
+    const [createPr, setCreatePr] = useState(false);
+    const [isSubmitting, startTransition] = useTransition();
+
+    const handleSubmit = () => {
+        const editedPrice = price.trim();
+        if (editedPrice === currentPrice) {
+            onClose();
+            return;
+        }
+        startTransition(async () => {
+            try {
+                const result = await updateItem(workId, {
+                    item_slug: item.slug!,
+                    price: editedPrice || null,
+                    create_pull_request: createPr,
+                });
+                if (result.status !== 'success') {
+                    toast.error(result.message || t('updateFailed'));
+                    return;
+                }
+                if (createPr) {
+                    toast.success(result.message || t('updateSuccess'));
+                } else {
+                    toast.success(t('updateSuccess'));
+                    onUpdate?.({ price: editedPrice || undefined });
+                }
+                onClose();
+            } catch (error) {
+                toast.error(t('updateError'));
+            }
+        });
+    };
+
+    return (
+        <Dialog open onOpenChange={onClose}>
+            <DialogContent className="max-w-md">
+                <DialogHeader>
+                    <DialogTitle>
+                        {t('price.edit')}: {item.name}
+                    </DialogTitle>
+                    <DialogDescription>{t('price.editDescription')}</DialogDescription>
+                </DialogHeader>
+
+                <div className="space-y-4 py-2">
+                    <PriceField value={price} onChange={setPrice} disabled={isSubmitting} />
 
                     <ToggleRow
                         label={t('createPRLabel')}

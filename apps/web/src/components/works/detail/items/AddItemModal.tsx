@@ -51,6 +51,7 @@ export const AddItemModal = memo(function AddItemModal({
         source_url: '',
         categories: [],
         tags: [],
+        price: '',
         featured: false,
         pay_and_publish_now: true,
         slug: '',
@@ -89,6 +90,7 @@ export const AddItemModal = memo(function AddItemModal({
                         category: formData.categories[0] ?? '',
                         categories: formData.categories,
                         tags: filledList(formData.tags),
+                        price: formData.price.trim() || undefined,
                         featured: formData.featured || undefined,
                         // If user wants to create PR, disable pay_and_publish_now to avoid auto-merge
                         pay_and_publish_now: updateWithPR ? false : formData.pay_and_publish_now,
@@ -122,6 +124,7 @@ export const AddItemModal = memo(function AddItemModal({
                             source_url: '',
                             categories: [],
                             tags: [],
+                            price: '',
                             featured: false,
                             pay_and_publish_now: true,
                             slug: '',
