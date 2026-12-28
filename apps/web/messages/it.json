@@ -9463,6 +9463,7 @@
                 "editDetails": {
                     "title": "Modifica dettagli",
                     "description": "Correggi il nome, il testo, le categorie, il link, il marchio o le immagini. L’indirizzo della pagina resta lo stesso, quindi i link che vi portano continuano a funzionare.",
+                    "descriptionWithCollection": "Correggi il nome, il testo, le categorie, la collezione, il link, il marchio o le immagini. L’indirizzo della pagina resta lo stesso, quindi i link che vi portano continuano a funzionare.",
                     "required": "Compila questo campo.",
                     "addImage": "Aggiungi immagine",
                     "removeImage": "Rimuovi l’immagine {url}"

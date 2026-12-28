@@ -9987,6 +9987,7 @@
                 "editDetails": {
                     "title": "Edit details",
                     "description": "Correct the name, the text, the categories, the link, the brand or the images. The address of the page stays the same, so links to it keep working.",
+                    "descriptionWithCollection": "Correct the name, the text, the categories, the collection, the link, the brand or the images. The address of the page stays the same, so links to it keep working.",
                     "required": "Fill in this field.",
                     "addImage": "Add image",
                     "removeImage": "Remove image {url}"

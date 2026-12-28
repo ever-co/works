@@ -39,6 +39,17 @@ type EditDetailsDialogProps = {
     onUpdate?: (item: Partial<ItemData>) => void;
 };
 
+/** The fields of the dialog in one sentence. A Work without collections has no field for them. */
+function WhatToCorrect() {
+    const t = useTranslations('dashboard.workDetail.items.editDetails');
+    const { collections = [] } = useItemsContext();
+
+    if (collections.length === 0) {
+        return <DialogDescription>{t('description')}</DialogDescription>;
+    }
+    return <DialogDescription>{t('descriptionWithCollection')}</DialogDescription>;
+}
+
 /** Everything a card shows about an item, except its tags and its page text, which have their own dialogs. */
 export function EditDetailsDialog({ onClose, item, onUpdate }: EditDetailsDialogProps) {
     const t = useTranslations('dashboard.workDetail.items');
@@ -137,7 +148,7 @@ export function EditDetailsDialog({ onClose, item, onUpdate }: EditDetailsDialog
                     <DialogTitle>
                         {t('editDetails.title')}: {item.name}
                     </DialogTitle>
-                    <DialogDescription>{t('editDetails.description')}</DialogDescription>
+                    <WhatToCorrect />
                 </DialogHeader>
 
                 <div className="space-y-4 py-2">

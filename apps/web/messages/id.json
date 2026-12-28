@@ -9463,6 +9463,7 @@
                 "editDetails": {
                     "title": "Edit detail",
                     "description": "Perbaiki nama, teks, kategori, tautan, merek, atau gambar. Alamat halaman tetap sama, sehingga tautan ke halaman itu tetap berfungsi.",
+                    "descriptionWithCollection": "Perbaiki nama, teks, kategori, koleksi, tautan, merek, atau gambar. Alamat halaman tetap sama, sehingga tautan ke halaman itu tetap berfungsi.",
                     "required": "Isi kolom ini.",
                     "addImage": "Tambahkan gambar",
                     "removeImage": "Hapus gambar {url}"

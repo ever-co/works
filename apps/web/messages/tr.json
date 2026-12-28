@@ -9463,6 +9463,7 @@
                 "editDetails": {
                     "title": "Ayrıntıları düzenle",
                     "description": "Adı, metni, kategorileri, bağlantıyı, markayı veya görselleri düzeltin. Sayfanın adresi aynı kalır, bu yüzden ona giden bağlantılar çalışmaya devam eder.",
+                    "descriptionWithCollection": "Adı, metni, kategorileri, koleksiyonu, bağlantıyı, markayı veya görselleri düzeltin. Sayfanın adresi aynı kalır, bu yüzden ona giden bağlantılar çalışmaya devam eder.",
                     "required": "Bu alanı doldurun.",
                     "addImage": "Görsel ekle",
                     "removeImage": "{url} görselini kaldır"

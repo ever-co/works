@@ -9463,6 +9463,7 @@
                 "editDetails": {
                     "title": "Sửa chi tiết",
                     "description": "Sửa tên, nội dung, danh mục, liên kết, thương hiệu hoặc hình ảnh. Địa chỉ của trang giữ nguyên nên các liên kết đến trang vẫn hoạt động.",
+                    "descriptionWithCollection": "Sửa tên, nội dung, danh mục, bộ sưu tập, liên kết, thương hiệu hoặc hình ảnh. Địa chỉ của trang giữ nguyên nên các liên kết đến trang vẫn hoạt động.",
                     "required": "Hãy điền vào ô này.",
                     "addImage": "Thêm hình ảnh",
                     "removeImage": "Xóa hình ảnh {url}"

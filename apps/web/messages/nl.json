@@ -9463,6 +9463,7 @@
                 "editDetails": {
                     "title": "Gegevens bewerken",
                     "description": "Verbeter de naam, de tekst, de categorieën, de link, het merk of de afbeeldingen. Het adres van de pagina blijft hetzelfde, dus links ernaartoe blijven werken.",
+                    "descriptionWithCollection": "Verbeter de naam, de tekst, de categorieën, de verzameling, de link, het merk of de afbeeldingen. Het adres van de pagina blijft hetzelfde, dus links ernaartoe blijven werken.",
                     "required": "Vul dit veld in.",
                     "addImage": "Afbeelding toevoegen",
                     "removeImage": "Afbeelding {url} verwijderen"

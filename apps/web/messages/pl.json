@@ -9463,6 +9463,7 @@
                 "editDetails": {
                     "title": "Edytuj szczegóły",
                     "description": "Popraw nazwę, tekst, kategorie, link, markę lub obrazy. Adres strony się nie zmienia, więc linki do niej nadal działają.",
+                    "descriptionWithCollection": "Popraw nazwę, tekst, kategorie, kolekcję, link, markę lub obrazy. Adres strony się nie zmienia, więc linki do niej nadal działają.",
                     "required": "Wypełnij to pole.",
                     "addImage": "Dodaj obraz",
                     "removeImage": "Usuń obraz {url}"

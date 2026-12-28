@@ -9731,6 +9731,7 @@
                 "editDetails": {
                     "title": "Modifier les informations",
                     "description": "Corrigez le nom, le texte, les catégories, le lien, la marque ou les images. L’adresse de la page reste la même, les liens vers elle continuent donc de fonctionner.",
+                    "descriptionWithCollection": "Corrigez le nom, le texte, les catégories, la collection, le lien, la marque ou les images. L’adresse de la page reste la même, les liens vers elle continuent donc de fonctionner.",
                     "required": "Remplissez ce champ.",
                     "addImage": "Ajouter une image",
                     "removeImage": "Retirer l’image {url}"
