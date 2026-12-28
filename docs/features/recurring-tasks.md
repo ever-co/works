@@ -18,6 +18,8 @@ The **Recurring schedule** panel in the detail page's right rail turns a Task in
 
 The platform then spawns instances on that schedule, each pointing back at the template. **Demote to one-off** turns the template back into a plain Task, behind a browser confirmation; existing instances stay, and no new ones spawn.
 
+On the [Task board](./tasks.md#working-on-the-board), recurring Tasks are listed in the line above the columns, and the Tasks they create are ordinary cards.
+
 ## What an instance inherits
 
 Each instance is a copy of the template's identity and its **run settings**, so a scheduled fire and **Run now** start from the same setup:
