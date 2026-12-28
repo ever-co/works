@@ -16406,6 +16406,13 @@
             "typeMismatch": "Zawartość tego pliku nie pasuje do jego typu.",
             "empty": "Ten plik jest pusty."
         },
+        "agentFileHints": {
+            "task": "Agenci pracujący nad tym zadaniem mogą czytać pliki wejściowe.",
+            "mission": "Agenci pracujący nad zadaniami tej Misji mogą czytać te pliki.",
+            "idea": "Agenci pracujący nad zadaniami tego Pomysłu mogą czytać te pliki.",
+            "agent": "Ten Agent może czytać te pliki podczas pracy.",
+            "ownComputer": "Uruchomienie na jednym z Twoich komputerów otrzymuje tylko ich nazwy."
+        },
         "recordEdit": {
             "titleLabel": "Tytuł",
             "descriptionLabel": "Opis",

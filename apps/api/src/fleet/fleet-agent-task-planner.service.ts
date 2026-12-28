@@ -2,7 +2,12 @@ import { randomBytes } from 'node:crypto';
 import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import type { Repository } from 'typeorm';
-import { PromptAssemblerService } from '@ever-works/agent/agents';
+import {
+    isOutsideOwnWork,
+    PersonFilesService,
+    PromptAssemblerService,
+    type PersonFilePlaceIds,
+} from '@ever-works/agent/agents';
 import {
     APP_RUN_BRIEF_SOURCE,
     APP_WORK_TOOL_POLICY_REFUSAL_CODE,
@@ -624,6 +629,8 @@ export class FleetAgentTaskPlannerService implements FleetAgentTaskPlanner {
         // positional-spec arity rule: absent, the brief names no files.
         @Optional() private readonly taskAttachments?: TaskAttachmentRepository,
         @Optional() private readonly workUploads?: WorkKnowledgeUploadRepository,
+        // The files of the Task's Mission and Idea and of the Agent. Same arity rule.
+        @Optional() private readonly personFiles?: PersonFilesService,
     ) {}
 
     /** APW-08 T43 — the evolve-loop events over the App Works sanitizer (built on first use). */
@@ -1191,9 +1198,10 @@ export class FleetAgentTaskPlannerService implements FleetAgentTaskPlanner {
         // Fleet run context — why the Task exists (Work, Mission, Goal) and what other runs
         // already have open on the same Work. Both best-effort: a missing row or a failed read
         // leaves its part (or the whole section) out and never fails the plan.
-        const [runContext, workInFlight] = await Promise.all([
+        const [runContext, workInFlight, standingFiles] = await Promise.all([
             this.resolveRunContext(task, work),
             this.resolveWorkInFlight(task),
+            this.describeStandingFiles(task, agent, appWorkRun),
         ]);
         const { instructions, continuation, unshownReviewFeedbackIds } =
             await this.composeInstructions({
@@ -1210,6 +1218,7 @@ export class FleetAgentTaskPlannerService implements FleetAgentTaskPlanner {
                 mcp,
                 runContext,
                 workInFlight,
+                standingFiles,
             });
         // Review feedback reaches the next run — findings this run carries but
         // the instructions budget could not show go back to pending NOW, for
@@ -1656,6 +1665,34 @@ export class FleetAgentTaskPlannerService implements FleetAgentTaskPlanner {
         }
     }
 
+    /** The files of the Task's Mission and Idea and of the Agent. Never throws. */
+    private async describeStandingFiles(
+        task: Task,
+        agent: Agent,
+        isAppWorkRun: boolean,
+    ): Promise<string | null> {
+        if (!this.personFiles || isAppWorkRun) return null;
+        const isOutside = isOutsideOwnWork({
+            workId: agent.workId,
+            userId: agent.userId,
+            taskId: task.id,
+            taskWorkIds: [task.workId ?? null],
+        });
+        const places: PersonFilePlaceIds = { missionId: task.missionId, ideaId: task.ideaId };
+        if (!isOutside) places.agentId = agent.id;
+        try {
+            const found = await this.personFiles.ofPlaces(agent.userId, places);
+            const blocks = found
+                .map(({ place, files }) => attachedFilesBlock(files, place, 'none'))
+                .filter((block) => block !== null);
+            return blocks.join('\n\n') || null;
+        } catch (error) {
+            const reason = error instanceof Error ? error.message : String(error);
+            this.logger.warn(`Other files skipped for task ${task.id}: ${reason}`);
+            return null;
+        }
+    }
+
     /** The files a person gave the Task, as a block for its brief. Never throws. */
     private async describeInputFiles(task: Task): Promise<string | null> {
         try {
@@ -1663,7 +1700,7 @@ export class FleetAgentTaskPlannerService implements FleetAgentTaskPlanner {
                 attachments: this.taskAttachments,
                 uploads: this.workUploads,
             });
-            return attachedFilesBlock(files, 'taskOnComputer');
+            return attachedFilesBlock(files, 'task', 'none');
         } catch (error) {
             const reason = error instanceof Error ? error.message : String(error);
             this.logger.warn(`Task files skipped for task ${task.id}: ${reason}`);
@@ -1779,6 +1816,8 @@ export class FleetAgentTaskPlannerService implements FleetAgentTaskPlanner {
         runContext?: FleetRunContext | null;
         /** Fleet run context — other runs' open (and recently merged) pull requests on the Work. */
         workInFlight?: FleetWorkInFlight | null;
+        /** The files of the Task's Mission and Idea and of the Agent, each place as a block. */
+        standingFiles?: string | null;
     }): Promise<{
         /** The complete fresh-session prompt — what runs unless a node resumes. */
         instructions: string;
@@ -1952,6 +1991,7 @@ export class FleetAgentTaskPlannerService implements FleetAgentTaskPlanner {
             appInstructions: input.appBrief?.instructions ?? null,
             workInFlight: workInFlightSection,
             runContext: runContextSection,
+            standingFiles: input.standingFiles ?? null,
             inputFiles: await this.describeInputFiles(task),
             trail: trailSection,
         };
@@ -1960,6 +2000,7 @@ export class FleetAgentTaskPlannerService implements FleetAgentTaskPlanner {
                 appRules,
                 composeTaskSection(userMessage, fenceNonce),
                 optional.inputFiles,
+                optional.standingFiles,
                 optional.runContext,
                 optional.workInFlight,
                 optional.trail,
@@ -1988,6 +2029,10 @@ export class FleetAgentTaskPlannerService implements FleetAgentTaskPlanner {
             {
                 key: 'runContext',
                 why: 'the RUN CONTEXT section was left out — the brief alone fills the job payload',
+            },
+            {
+                key: 'standingFiles',
+                why: 'the list of the files of the Mission, the Idea and the Agent was left out — the brief alone fills the job payload',
             },
             {
                 key: 'inputFiles',

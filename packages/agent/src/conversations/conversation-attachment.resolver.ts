@@ -6,16 +6,15 @@ import {
 } from '../database/repositories/user-upload.repository';
 import type { ConversationMessage } from '../entities/conversation-message.entity';
 import type { UserUpload } from '../entities/user-upload.entity';
-import type { AttachedFile } from '../utils/attached-files';
 import { attachmentName } from '../utils/attachment-name';
+import { uploadedFile, uploadSize, type UploadedFile } from '../utils/uploaded-file';
 import type { ConversationAttachmentRef, ConversationAttachmentView } from './conversation.types';
 
-/** A file a person sent in a Conversation, with the place of its bytes. Never sent to a client. */
-export interface ConversationUpload extends AttachedFile {
+/** A file a person sent in a Conversation. */
+export interface ConversationUpload extends UploadedFile {
     /** The message and the position of the file in it. */
     id: string;
     sentAt: Date | null;
-    storagePath: string;
 }
 
 /** The uploads of each author, by content hash. */
@@ -97,16 +96,13 @@ export class ConversationAttachmentResolver {
             for (const [index, ref] of (message.attachments ?? []).entries()) {
                 const upload = found.get(author)?.get(ref.uploadId.toLowerCase());
                 if (!upload) continue;
-                const filename = attachmentName(ref.filename, upload.originalFilename);
-                const sameFile = `${upload.id}:${filename}`;
+                const file = uploadedFile(upload, ref.filename);
+                const sameFile = `${upload.id}:${file.filename}`;
                 if (files.has(sameFile)) continue;
                 files.set(sameFile, {
+                    ...file,
                     id: `${message.id}/${index + 1}`,
                     sentAt: message.createdAt ?? null,
-                    filename,
-                    mimeType: upload.mimeType ?? null,
-                    sizeBytes: uploadSize(upload),
-                    storagePath: upload.storagePath,
                 });
             }
         }
@@ -142,12 +138,6 @@ function uploadIdsByAuthor(messages: readonly MessageWithAttachments[]): Map<str
         byAuthor.set(author, ids);
     }
     return byAuthor;
-}
-
-/** PostgreSQL answers a `bigint` as text. */
-function uploadSize(upload: UserUpload): number | null {
-    if (upload.fileSize == null) return null;
-    return Number(upload.fileSize);
 }
 
 /** The person whose uploads a message's attachments are, when it has any. */

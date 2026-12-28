@@ -8,7 +8,7 @@ import {
     type OpenableFile,
 } from '../agent-tools-attached-file';
 
-const RUN = { agentId: 'agent-1', userId: 'person-1', taskId: 'task-1' };
+const RUN = { agentId: 'agent-1', userId: 'person-1', workId: 'work-1', taskId: 'task-1' };
 
 const openable = (id: string, filename: string, text: string | null): OpenableFile => ({
     id,
@@ -20,7 +20,7 @@ const openable = (id: string, filename: string, text: string | null): OpenableFi
 
 describe('getAttachedFile', () => {
     const filesOf = jest.fn();
-    const tool = createGetAttachedFileTool({ filesOf }, RUN);
+    const tool = createGetAttachedFileTool({ filesOf, standingFilesOf: jest.fn() }, RUN);
 
     beforeEach(() => {
         filesOf.mockReset().mockResolvedValue([]);

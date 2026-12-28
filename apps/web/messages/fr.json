@@ -16405,6 +16405,13 @@
             "typeMismatch": "Le contenu de ce fichier ne correspond pas à son type.",
             "empty": "Ce fichier est vide."
         },
+        "agentFileHints": {
+            "task": "Les Agents qui travaillent sur cette tâche peuvent lire les fichiers d’entrée.",
+            "mission": "Les Agents qui travaillent sur des tâches de cette Mission peuvent lire ces fichiers.",
+            "idea": "Les Agents qui travaillent sur des tâches de cette Idée peuvent lire ces fichiers.",
+            "agent": "Cet Agent peut lire ces fichiers quand il travaille.",
+            "ownComputer": "Une exécution sur l’un de vos propres ordinateurs ne reçoit que leurs noms."
+        },
         "recordEdit": {
             "titleLabel": "Titre",
             "descriptionLabel": "Description",

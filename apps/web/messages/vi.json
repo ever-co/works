@@ -16406,6 +16406,13 @@
             "typeMismatch": "Nội dung tệp không khớp với loại tệp.",
             "empty": "Tệp này trống."
         },
+        "agentFileHints": {
+            "task": "Các Agent làm Task này có thể đọc các tệp đầu vào.",
+            "mission": "Các Agent làm Task của Sứ mệnh này có thể đọc các tệp này.",
+            "idea": "Các Agent làm Task của Ý tưởng này có thể đọc các tệp này.",
+            "agent": "Agent này có thể đọc các tệp này khi làm việc.",
+            "ownComputer": "Lượt chạy trên máy tính của riêng bạn chỉ nhận được tên tệp."
+        },
         "recordEdit": {
             "titleLabel": "Tiêu đề",
             "descriptionLabel": "Mô tả",

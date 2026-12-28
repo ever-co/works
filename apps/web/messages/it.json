@@ -16406,6 +16406,13 @@
             "typeMismatch": "Il contenuto di questo file non corrisponde al suo tipo.",
             "empty": "Questo file è vuoto."
         },
+        "agentFileHints": {
+            "task": "Gli Agenti che lavorano a questo Task possono leggere i file di input.",
+            "mission": "Gli Agenti che lavorano ai Task di questa Missione possono leggere questi file.",
+            "idea": "Gli Agenti che lavorano ai Task di questa Idea possono leggere questi file.",
+            "agent": "Questo Agente può leggere questi file mentre lavora.",
+            "ownComputer": "Un’esecuzione su uno dei tuoi computer riceve solo i loro nomi."
+        },
         "recordEdit": {
             "titleLabel": "Titolo",
             "descriptionLabel": "Descrizione",

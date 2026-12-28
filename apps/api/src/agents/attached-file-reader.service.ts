@@ -1,20 +1,22 @@
 import { Injectable } from '@nestjs/common';
 import {
     ATTACHED_FILE_MAX_BYTES,
+    isOutsideOwnWork,
+    PersonFilesService,
     readFileText,
     type AttachedFileReader,
     type AttachedFileRun,
     type OpenableFile,
+    type PersonFilePlaceIds,
+    type PlaceFiles,
 } from '@ever-works/agent/agents';
-import {
-    ConversationMessageService,
-    type ConversationUpload,
-} from '@ever-works/agent/conversations';
+import { ConversationMessageService } from '@ever-works/agent/conversations';
 import {
     KnowledgeBaseBufferExtractorService,
     KnowledgeBaseService,
 } from '@ever-works/agent/services';
 import { TasksService, type TaskInputUpload } from '@ever-works/agent/tasks-domain';
+import type { UploadedFile } from '@ever-works/agent/utils';
 import { readObjectWithin } from '../uploads/read-object-within';
 import { UploadsService } from '../uploads/uploads.service';
 
@@ -27,14 +29,34 @@ export class AttachedFileReaderService implements AttachedFileReader {
         private readonly extractor: KnowledgeBaseBufferExtractorService,
         private readonly conversations: ConversationMessageService,
         private readonly uploads: UploadsService,
+        private readonly personFiles: PersonFilesService,
     ) {}
 
     async filesOf(run: AttachedFileRun): Promise<OpenableFile[]> {
-        const [ofTask, ofConversation] = await Promise.all([
+        const [ofTask, ofConversation, standing] = await Promise.all([
             this.filesOfTask(run),
             this.filesOfConversation(run),
+            this.standingFilesOf(run),
         ]);
-        return [...ofTask, ...ofConversation];
+        return [...ofTask, ...ofConversation, ...standing.flatMap(({ files }) => files)];
+    }
+
+    async standingFilesOf(run: AttachedFileRun): Promise<PlaceFiles[]> {
+        // Such a run reads the code of others, which must not get at more than the Task's own files.
+        if (run.isAppWorkRun) return [];
+        const ids: PersonFilePlaceIds = await this.placesOfTask(run);
+        if (!isOutsideOwnWork(run)) ids.agentId = run.agentId;
+        const places = await this.personFiles.ofPlaces(run.userId, ids);
+        return places.map(({ place, files }) => ({
+            place,
+            files: files.map(({ id, addedAt, ...file }) => this.fileOfPerson(id, addedAt, file)),
+        }));
+    }
+
+    private async placesOfTask({ taskId, userId }: AttachedFileRun): Promise<PersonFilePlaceIds> {
+        if (!taskId) return {};
+        const { missionId, ideaId } = await this.tasks.getOne(userId, taskId);
+        return { missionId, ideaId };
     }
 
     private async filesOfTask({ taskId, userId }: AttachedFileRun): Promise<OpenableFile[]> {
@@ -49,7 +71,7 @@ export class AttachedFileReaderService implements AttachedFileReader {
             run.userId,
             run.conversationMessageId,
         );
-        return uploads.map((upload) => this.fileOfPerson(upload));
+        return uploads.map(({ id, sentAt, ...file }) => this.fileOfPerson(id, sentAt, file));
     }
 
     private fileOfWork(upload: TaskInputUpload, userId: string): OpenableFile {
@@ -62,12 +84,13 @@ export class AttachedFileReaderService implements AttachedFileReader {
         return this.openable(attachmentId, file, readBytes);
     }
 
-    private fileOfPerson({ id, sentAt, storagePath, ...file }: ConversationUpload): OpenableFile {
+    private fileOfPerson(id: string, addedAt: Date | null, upload: UploadedFile): OpenableFile {
+        const { storagePath, ...file } = upload;
         const readBytes = async () => {
             const storage = await this.uploads.getBackend();
             return readObjectWithin(storage, storagePath, ATTACHED_FILE_MAX_BYTES);
         };
-        return this.openable(id, { ...file, addedAt: sentAt }, readBytes);
+        return this.openable(id, { ...file, addedAt }, readBytes);
     }
 
     private openable(

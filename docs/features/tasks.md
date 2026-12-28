@@ -473,11 +473,14 @@ When a change is refused, the page says why and shows the old value again; a ref
 
 Attachments require a Work: the upload control is disabled on a Task that is not filed under one, and the API refuses the attach.
 
+### What the Agent does with the files {#files-for-the-agent}
+
 An Agent that works on the Task is told the name, type and size of each file attached as input, and opens the ones it needs with its `getAttachedFile` tool. Attach a price list, ask for the pricing page, and the Agent reads the prices from the file. Files marked as a result are not listed.
 
 - It reads the text of PDF, Word, Excel, PowerPoint, CSV, HTML, Markdown, JSON, YAML, XML and plain text files, up to 25 MB each. A long file comes in parts of 20,000 characters. Of a document, table or page with more than 1 MB of text it gets the beginning, and the last part says that the rest is missing.
 - A picture or a scan has no text to read. The Agent says so: paste the part that matters into the description or the chat.
-- It opens only the files of the Task it works on, and only while the person the run belongs to can see the Task and view its Work.
+- It opens the files of the Task it works on only while the person the run belongs to can see the Task and view its Work.
+- It is also told of the files of the Task's [Mission](./missions.md#attachments) and Idea, and of the ones on its own page, and opens them in the same way.
 - A run on one of your own computers still gets the names only.
 
 ## Scheduling a Task: Run once, Scheduled, Recurring
