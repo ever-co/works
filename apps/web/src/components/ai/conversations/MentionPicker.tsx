@@ -259,7 +259,8 @@ export function MentionPicker({
                             <span dir="auto" className="truncate font-medium">
                                 {candidate.name}
                             </span>
-                            <span className="ms-auto min-w-0 font-mono text-[11px] text-text-muted dark:text-text-muted-dark">
+                            {/* The short name gives way first, so that the name stays whole on a phone. */}
+                            <span className="ms-auto min-w-0 shrink-[99] font-mono text-[11px] text-text-muted dark:text-text-muted-dark">
                                 <span dir="auto" className="block truncate">
                                     @{candidate.slug}
                                 </span>

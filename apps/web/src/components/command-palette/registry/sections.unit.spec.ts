@@ -190,6 +190,19 @@ describe('buildPaletteSections', () => {
         expect(tasks?.rows[0].badge).toBe('In review');
     });
 
+    it('takes the start of a meeting out of the UTC text, in results and in Recent', () => {
+        const start = '2026-12-21 17:05 UTC';
+        const found = { ...hit('meeting', 'm1', 'Weekly check'), subtitle: start };
+        const opened = { ...recent('meeting', 'm1', 'Weekly check', 1), subtitle: start };
+        const results = input({ query: 'weekly', response: response([group('meeting', [found])]) });
+
+        const [result] = buildPaletteSections(results)[0].rows;
+        const [remembered] = buildPaletteSections(input({ recents: [opened] }))[0].rows;
+
+        expect(result).toMatchObject({ subtitle: null, startsAt: '2026-12-21T17:05Z' });
+        expect(remembered).toMatchObject({ subtitle: 'Meetings', startsAt: '2026-12-21T17:05Z' });
+    });
+
     it('promotes a group holding an exact match above the rest', () => {
         const sections = buildPaletteSections(
             input({
