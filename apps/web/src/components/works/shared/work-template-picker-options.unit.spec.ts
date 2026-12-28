@@ -1,7 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import type { WebsiteTemplateOption } from '@/lib/api/work';
 import { listBuiltinWorkBlueprints, type WorkBlueprintEntry } from '@/lib/api/work-templates';
-import { buildTemplatePickerOptions } from './work-template-picker-options';
+import {
+    buildTemplatePickerOptions,
+    resolveTemplateHandoff,
+    templateChoicesForKind,
+} from './work-template-picker-options';
 
 /** The built-in catalog rows `GET /api/works/website-templates` lists. */
 const CATALOG: WebsiteTemplateOption[] = [
@@ -323,5 +327,42 @@ describe('buildTemplatePickerOptions — the default is what the API builds the 
         });
 
         expect(defaults(options)).toEqual(['classic']);
+    });
+});
+
+describe('templateChoicesForKind', () => {
+    it('lists what the create form lists for the kind, its default first', () => {
+        const forWebsite = CATALOG.map((template) => ({
+            ...template,
+            defaultForWorkKinds: template.id === 'web' ? ['website'] : [],
+        }));
+        const choices = templateChoicesForKind({
+            customTemplates: forWebsite,
+            blueprints: MANIFEST,
+            workKind: 'website',
+        });
+        expect(choices.map((choice) => choice.slug)).toEqual(['web', 'classic', 'minimal']);
+        expect(choices[0].isDefault).toBe(true);
+    });
+});
+
+describe('resolveTemplateHandoff', () => {
+    const resolve = (slug: string) =>
+        resolveTemplateHandoff({ slug, customTemplates: CATALOG, blueprints: MANIFEST });
+
+    it('turns a blueprint slug into the catalog id the API takes', () => {
+        const handoff = resolve('directory-minimal');
+        expect(handoff?.templateId).toBe('minimal');
+        expect(handoff?.blueprint?.slug).toBe('directory-minimal');
+    });
+
+    it('keeps the id of a website template', () => {
+        expect(resolve('web')).toEqual({ templateId: 'web', blueprint: null });
+    });
+
+    it('ignores an unknown slug, a placeholder and a blueprint without a template', () => {
+        for (const slug of ['', 'nothing', 'store', 'marketing-site']) {
+            expect(resolve(slug)).toBeNull();
+        }
     });
 });
