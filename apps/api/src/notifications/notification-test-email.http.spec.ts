@@ -1,11 +1,16 @@
-jest.mock('../auth', () => ({
-    CurrentUser: () => () => undefined,
-    AuthSessionGuard: class AuthSessionGuard {
-        canActivate(): boolean {
-            return true;
-        }
-    },
-}));
+jest.mock('../auth', () => {
+    const { createParamDecorator } = jest.requireActual('@nestjs/common');
+    return {
+        CurrentUser: createParamDecorator(
+            (_data: unknown, context: ExecutionContext) => context.switchToHttp().getRequest().user,
+        ),
+        AuthSessionGuard: class AuthSessionGuard {
+            canActivate(): boolean {
+                return true;
+            }
+        },
+    };
+});
 jest.mock('./notification-matrix.service', () => ({ NotificationMatrixService: class {} }));
 jest.mock('./notification-preferences.service', () => ({
     NotificationPreferencesService: class {},
