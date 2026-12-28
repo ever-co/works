@@ -69,6 +69,8 @@ export interface AgentInboundEmailDispatchPayload {
     to: string[];
     /** EW-P4-3 — `Cc` recipients; recorded, never used for routing. */
     cc?: string[];
+    /** `Reply-To` mailboxes: where the sender wants answers to go. */
+    replyTo?: readonly string[];
     subject: string;
     bodyText: string;
     bodyHtml?: string;
@@ -171,6 +173,8 @@ export interface InboundEmailTaskSpawnerInput {
     subject: string;
     bodyText: string;
     from: string;
+    /** Where the sender wants answers to go, when the email says so. Sender-written, like `from`. */
+    replyTo?: readonly string[];
     /**
      * EW-P4-3 — the receiving address's tenant / organization: the Task is
      * created in that scope (`null` = personal, as before).
