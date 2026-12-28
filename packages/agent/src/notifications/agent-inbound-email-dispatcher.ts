@@ -98,6 +98,8 @@ export interface InboundEmailAttachment {
     /** Base64-encoded content. */
     readonly content: string;
     readonly cid?: string;
+    /** Set for a file the platform could not keep: its `content` is empty, and it is listed only. */
+    readonly leftOut?: { readonly size: number; readonly reason: string };
 }
 
 /** EW-P4-3 — what the attachment store is asked to keep. */

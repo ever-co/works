@@ -58,6 +58,34 @@ export interface EmailAttachment {
 	readonly cid?: string;
 }
 
+/** Why the platform did not keep a file of an inbound message, and how large it was. */
+export interface EmailAttachmentLeftOut {
+	readonly size: number;
+	readonly reason: string;
+}
+
+/**
+ * An attachment of an inbound message. A file the platform could not keep (too
+ * large, or one too many) is still named: its `content` is empty and `leftOut`
+ * says why, so the Agent and the people reading the message know it was sent.
+ */
+export interface EmailInboundAttachment extends EmailAttachment {
+	readonly leftOut?: EmailAttachmentLeftOut;
+}
+
+/**
+ * A `multipart/form-data` inbound webhook reaches the plugin as a JSON raw
+ * body: every text field under its own name, and the files as a list of
+ * {@link EmailInboundWebhookFile} under this key.
+ */
+export const EMAIL_INBOUND_WEBHOOK_FILES_KEY = 'multipart-files';
+
+/** One file of a `multipart/form-data` inbound webhook. */
+export interface EmailInboundWebhookFile extends EmailInboundAttachment {
+	/** Name of the form field that carried the file (`attachment-1`). */
+	readonly field: string;
+}
+
 /**
  * Canonical send input — handed to every outbound plugin. The
  * facade fills `messageRef` (idempotency key) and resolves
@@ -127,7 +155,7 @@ export interface EmailInboundMessage {
 	readonly subject: string;
 	readonly bodyText: string;
 	readonly bodyHtml?: string;
-	readonly attachments?: readonly EmailAttachment[];
+	readonly attachments?: readonly EmailInboundAttachment[];
 	readonly receivedAt: Date;
 	/** Provider-specific metadata (spam score, DKIM result, …). */
 	readonly metadata: Readonly<Record<string, unknown>>;
