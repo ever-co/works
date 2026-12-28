@@ -4464,6 +4464,17 @@
                     "completed": "Voltooid",
                     "failed": "Mislukt",
                     "cancelled": "Geannuleerd"
+                },
+                "stop": {
+                    "button": "Stoppen",
+                    "aria": "{name} stoppen",
+                    "stopping": "Wordt gestopt…",
+                    "beforeFirst": "Gestopt vóór de eerste stap",
+                    "afterStepOf": "Gestopt na stap {step} van {total}",
+                    "afterStep": "Gestopt na stap {step}",
+                    "ended": "Deze run was al afgelopen, dus er viel niets te stoppen.",
+                    "gone": "Deze run bestaat niet meer. Laad de pagina opnieuw om de huidige runs te zien.",
+                    "failed": "De run kon niet worden gestopt. Probeer het zo meteen opnieuw. Reden: {reason}"
                 }
             }
         },

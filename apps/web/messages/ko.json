@@ -4464,6 +4464,17 @@
                     "completed": "완료",
                     "failed": "실패",
                     "cancelled": "취소됨"
+                },
+                "stop": {
+                    "button": "중지",
+                    "aria": "{name} 중지",
+                    "stopping": "중지하는 중…",
+                    "beforeFirst": "첫 단계 전에 중지됨",
+                    "afterStepOf": "{total}단계 중 {step}단계 후 중지됨",
+                    "afterStep": "{step}단계 후 중지됨",
+                    "ended": "이 실행은 이미 끝나서 중지할 것이 없었습니다.",
+                    "gone": "이 실행은 더 이상 없습니다. 페이지를 새로 고쳐 현재 실행을 확인하세요.",
+                    "failed": "실행을 중지하지 못했습니다. 잠시 후 다시 시도하세요. 이유: {reason}"
                 }
             }
         },

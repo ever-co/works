@@ -4464,6 +4464,17 @@
                     "completed": "已完成",
                     "failed": "失败",
                     "cancelled": "已取消"
+                },
+                "stop": {
+                    "button": "停止",
+                    "aria": "停止 {name}",
+                    "stopping": "正在停止…",
+                    "beforeFirst": "在第一个步骤之前停止",
+                    "afterStepOf": "在第 {step} 步（共 {total} 步）后停止",
+                    "afterStep": "在第 {step} 步后停止",
+                    "ended": "该运行已经结束，没有可停止的内容。",
+                    "gone": "该运行已不存在。请重新加载页面以查看当前运行。",
+                    "failed": "无法停止运行。请稍后重试。原因：{reason}"
                 }
             }
         },

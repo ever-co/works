@@ -4464,6 +4464,17 @@
                     "completed": "Tamamlandı",
                     "failed": "Başarısız",
                     "cancelled": "İptal edildi"
+                },
+                "stop": {
+                    "button": "Durdur",
+                    "aria": "Durdur: {name}",
+                    "stopping": "Durduruluyor…",
+                    "beforeFirst": "İlk adımdan önce durduruldu",
+                    "afterStepOf": "{total} adımdan {step}. adımın ardından durduruldu",
+                    "afterStep": "{step}. adımın ardından durduruldu",
+                    "ended": "Bu çalıştırma zaten bitmişti, durdurulacak bir şey yoktu.",
+                    "gone": "Bu çalıştırma artık yok. Güncel çalıştırmaları görmek için sayfayı yeniden yükleyin.",
+                    "failed": "Çalıştırma durdurulamadı. Birazdan tekrar deneyin. Neden: {reason}"
                 }
             }
         },

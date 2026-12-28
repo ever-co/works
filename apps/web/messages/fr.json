@@ -4495,6 +4495,17 @@
                     "completed": "Terminée",
                     "failed": "Échouée",
                     "cancelled": "Annulée"
+                },
+                "stop": {
+                    "button": "Arrêter",
+                    "aria": "Arrêter {name}",
+                    "stopping": "Arrêt en cours…",
+                    "beforeFirst": "Arrêtée avant la première étape",
+                    "afterStepOf": "Arrêtée après l’étape {step} sur {total}",
+                    "afterStep": "Arrêtée après l’étape {step}",
+                    "ended": "Cette exécution était déjà terminée, il n’y avait rien à arrêter.",
+                    "gone": "Cette exécution n’existe plus. Rechargez la page pour voir les exécutions actuelles.",
+                    "failed": "Impossible d’arrêter l’exécution. Réessayez dans un instant. Raison : {reason}"
                 }
             }
         },

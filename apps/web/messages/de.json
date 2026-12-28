@@ -4495,6 +4495,17 @@
                     "completed": "Abgeschlossen",
                     "failed": "Fehlgeschlagen",
                     "cancelled": "Abgebrochen"
+                },
+                "stop": {
+                    "button": "Stoppen",
+                    "aria": "{name} stoppen",
+                    "stopping": "Wird gestoppt…",
+                    "beforeFirst": "Vor dem ersten Schritt gestoppt",
+                    "afterStepOf": "Nach Schritt {step} von {total} gestoppt",
+                    "afterStep": "Nach Schritt {step} gestoppt",
+                    "ended": "Diese Ausführung war bereits beendet, es gab nichts mehr zu stoppen.",
+                    "gone": "Diese Ausführung gibt es nicht mehr. Laden Sie die Seite neu, um die aktuellen Ausführungen zu sehen.",
+                    "failed": "Die Ausführung konnte nicht gestoppt werden. Versuchen Sie es gleich noch einmal. Grund: {reason}"
                 }
             }
         },
