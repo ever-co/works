@@ -46,10 +46,11 @@ export async function tellGenerationFailed(
 
 /**
  * A run succeeded, so the next failure of this Work is news again, for whoever ran it and for the
- * owner. Never throws: a run that worked must not end as a failed one.
+ * owner. Whoever ran it is told too, when they switched that on. Never throws: a run that worked
+ * must not end as a failed one.
  */
 export async function tellGenerationSucceeded(notice: GenerationNotice): Promise<void> {
-    const { notificationService, logger, user, work } = notice;
+    const { notificationService, logger, user, work, operation } = notice;
     if (!notificationService) {
         return;
     }
@@ -59,7 +60,13 @@ export async function tellGenerationSucceeded(notice: GenerationNotice): Promise
         for (const userId of people) {
             await notificationService.settleGenerationFailure(userId, work.id);
         }
-    } catch (settleError) {
-        logger.warn(`Failed to settle the failure notice of work ${work.id}: ${settleError}`);
+        await notificationService.notifyWorkGenerationFinished({
+            userId: user.id,
+            workId: work.id,
+            workName: work.name,
+            operation,
+        });
+    } catch (notifyError) {
+        logger.warn(`Failed to tell about the finished run of work ${work.id}: ${notifyError}`);
     }
 }

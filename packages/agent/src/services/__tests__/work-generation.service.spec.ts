@@ -231,6 +231,7 @@ describe('WorkGenerationService', () => {
             notifyGenerationAccountError: jest.fn().mockResolvedValue(undefined),
             notifyGenerationFailed: jest.fn().mockResolvedValue(undefined),
             settleGenerationFailure: jest.fn().mockResolvedValue(undefined),
+            notifyWorkGenerationFinished: jest.fn().mockResolvedValue(undefined),
         };
     });
 
@@ -3165,6 +3166,16 @@ describe('WorkGenerationService', () => {
                 ['creator-1', 'work-1'],
             ]);
             expect(notificationService.notifyGenerationFailed).not.toHaveBeenCalled();
+            expect(notificationService.notifyWorkGenerationFinished.mock.calls).toEqual([
+                [
+                    {
+                        userId: 'user-1',
+                        workId: 'work-1',
+                        workName: 'Best Tools',
+                        operation: 'source-sync',
+                    },
+                ],
+            ]);
         });
     });
 

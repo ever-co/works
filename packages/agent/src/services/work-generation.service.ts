@@ -1261,7 +1261,10 @@ Only include image URLs that are absolute URLs (starting with http).`;
 
             if (result.success) {
                 await this.handleSyncSuccess(work.id, schedule.id, history.id);
-                await tellGenerationSucceeded(this.noticeFor(user, current));
+                await tellGenerationSucceeded({
+                    ...this.noticeFor(user, current),
+                    operation: 'source-sync',
+                });
             } else {
                 await this.handleSyncFailure(work.id, schedule.id, history.id, result.error);
                 await this.handleErrorNotification(
