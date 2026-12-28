@@ -36,6 +36,7 @@ import { Throttle } from '@nestjs/throttler';
 import {
     TasksService,
     TaskChatService,
+    TaskMentionPeopleService,
     TaskReviewRejectionService,
     TaskStatus,
     TaskPriority,
@@ -118,6 +119,7 @@ import {
     CreateTaskDto,
     DecideTaskApprovalDto,
     RejectTaskDto,
+    TaskMentionCandidatesQueryDto,
     RequestTaskDeliveryFollowUpDto,
     ResolveEscalationDto,
     PostTaskChatDto,
@@ -154,6 +156,7 @@ import {
  *   DELETE /api/tasks/:id/approvers/:id        remove
  *   POST   /api/tasks/:id/approval             the caller's own approve / reject
  *   GET    /api/tasks/:id/people               assignees, reviewers, approvers with names
+ *   GET    /api/tasks/:id/mention-candidates   people and Agents to mention in the chat
  *   POST   /api/tasks/:id/blocks               add blocker
  *   DELETE /api/tasks/:id/blocks/:blockId      remove
  *   POST   /api/tasks/:id/relations            add related/duplicates/follow-up
@@ -346,6 +349,9 @@ export class TasksController {
         @Optional()
         @Inject(APP_WORK_TASK_CONTAINMENT_READER)
         private readonly containment?: TaskCostContainmentReads,
+        // Whom to mention in the chat. Appended LAST + @Optional() so every positional
+        // construction keeps compiling; absent, the picker finds nobody.
+        @Optional() private readonly mentionPeople?: TaskMentionPeopleService,
     ) {}
 
     /**
@@ -421,7 +427,8 @@ export class TasksController {
 
     /**
      * Review-fix I5: build the `ownedAgentSlugs` map used by
-     * `TaskChatService.parseMentions`. We pull a generous page of the
+     * `TaskChatService.parseMentions`; `mentionPeople` lets the message mention
+     * the people who may read the Task too. We pull a generous page of the
      * user's owned Agents (the platform's Agent count per user is
      * bounded to ~hundreds in v1; this is cheap). The map is rebuilt
      * per post — Agent slugs change rarely enough that caching is
@@ -442,7 +449,7 @@ export class TasksController {
             // Best-effort. A failure here just means @<slug> mentions
             // are stripped (same as v1 default) — never propagated.
         }
-        return { ownedAgentSlugs };
+        return { ownedAgentSlugs, mentionPeople: true };
     }
 
     @Get()
@@ -1954,6 +1961,37 @@ export class TasksController {
         return this.delivery.createFixTask(auth.userId, task);
     }
 
+    @Get(':id/mention-candidates')
+    @ApiOperation({
+        summary:
+            'Up to eight people and Agents to mention in the chat of a Task: people who may read it, and, for its owner, their Agents.',
+    })
+    @HttpCode(HttpStatus.OK)
+    async listMentionCandidates(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', ParseUUIDPipe) id: string,
+        @Query() query: TaskMentionCandidatesQueryDto,
+    ) {
+        const scope = this.scopeContext.getScope();
+        const task = await this.service.getReadable(auth.userId, id, scope);
+        if (!this.mentionPeople) return { candidates: [] };
+        // Only the owner's `@agent` starts a run, so nobody else is offered one.
+        const isOwner = task.userId === auth.userId;
+        const agents = isOwner ? await this.mentionableAgents(auth.userId, scope) : [];
+        const candidates = await this.mentionPeople.candidates(
+            task,
+            auth.userId,
+            query.q ?? '',
+            agents,
+        );
+        return { candidates };
+    }
+
+    private async mentionableAgents(userId: string, scope: OwnershipScope) {
+        const { rows } = await this.agents.findByUserIdScoped(userId, { limit: 500 }, scope);
+        return rows.filter((agent) => agent?.id && agent?.slug);
+    }
+
     @Post(':id/chat')
     @ApiOperation({
         summary:
@@ -1978,8 +2016,8 @@ export class TasksController {
         // user's owned Agent slugs so @<slug> mentions resolve →
         // chat-dispatch fan-out fires `agent-chat-reply` for each
         // mentioned Agent. Unknown tokens are still stripped (T6
-        // posture). Known-user-slugs + known-kb-slugs maps land in
-        // a follow-up once those domains expose lookup helpers.
+        // posture). The known-kb-slugs map lands in a follow-up once
+        // that domain exposes a lookup helper.
         const scope = this.scopeContext.getScope();
         // EW-P1-2 / D9 — an integration's comment never fans out to an agent:
         // with no agent lookups an `@agent` token is stripped like any unknown

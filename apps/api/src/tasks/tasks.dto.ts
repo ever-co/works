@@ -652,6 +652,14 @@ export class AddApproverDto {
     approverId: string;
 }
 
+export class TaskMentionCandidatesQueryDto {
+    @ApiPropertyOptional({ maxLength: 80, description: 'A part of a name or a short name.' })
+    @IsOptional()
+    @IsString()
+    @MaxLength(80)
+    q?: string;
+}
+
 export class DecideTaskApprovalDto {
     @ApiProperty({
         enum: TASK_APPROVAL_DECISIONS,
