@@ -186,6 +186,35 @@ describe('ScheduleRowMenu', () => {
             );
         });
 
+        it('keeps the page and says so when the connection drops during a copy', async () => {
+            vi.mocked(duplicateSchedule).mockRejectedValue(new TypeError('Failed to fetch'));
+            const onChanged = vi.fn();
+            render(<ScheduleRowMenu schedule={recurring()} onChanged={onChanged} />);
+            await openMenu('Hourly price check');
+            fireEvent.click(screen.getByTestId('schedule-control-duplicate'));
+
+            await waitFor(() => expect(toastError).toHaveBeenCalledWith(`${T}.noAnswer`));
+            expect(onChanged).not.toHaveBeenCalled();
+        });
+
+        it('keeps the dialog and the picked Agent when the connection drops', async () => {
+            vi.mocked(reassignSchedule).mockRejectedValue(new TypeError('Failed to fetch'));
+            render(<ScheduleRowMenu schedule={recurring()} />);
+            await openMenu('Hourly price check');
+            fireEvent.click(screen.getByTestId('schedule-control-reassign'));
+            await screen.findByText('Nora');
+            fireEvent.change(screen.getByTestId('schedule-reassign-agent'), {
+                target: { value: 'agent-2' },
+            });
+            fireEvent.click(screen.getByTestId('schedule-reassign-confirm'));
+
+            await waitFor(() => expect(toastError).toHaveBeenCalledWith(`${T}.noAnswer`));
+            expect(screen.getByTestId('schedule-reassign-agent')).toHaveProperty(
+                'value',
+                'agent-2',
+            );
+        });
+
         it("opens the computer's own form for a command on a computer", async () => {
             const command = schedule(
                 {

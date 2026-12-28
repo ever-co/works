@@ -14669,6 +14669,7 @@
             "resumeToast": "Wznowiono. Uruchamia się w swoim zwykłym interwale.",
             "pauseFailed": "Nie udało się wstrzymać tego harmonogramu. Nic się nie zmieniło.",
             "resumeFailed": "Nie udało się wznowić tego harmonogramu. Nic się nie zmieniło.",
+            "noAnswer": "Brak odpowiedzi. Odśwież stronę, aby sprawdzić, czy się udało.",
             "missionPause": {
                 "confirmTitle": "Wstrzymać całą misję „{name}”?",
                 "confirmBody": "Ten interwał należy do misji, więc jego wstrzymanie wstrzymuje samą misję. Misja przestaje zgłaszać nowe pomysły, a tym samym tworzyć nową pracę.",
