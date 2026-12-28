@@ -71,6 +71,8 @@ function DomainManagementContent({ work }: DomainManagementProps) {
 
     const isLoading = domains === null;
     const visibleDomains = domains ?? [];
+    const hasDomains = visibleDomains.length > 0;
+    const isListEmpty = !isLoading && !loadError && !hasDomains;
 
     const handleAddDomain = () => {
         const domain = newDomain.trim();
@@ -198,18 +200,19 @@ function DomainManagementContent({ work }: DomainManagementProps) {
                     </div>
 
                     {/* Domain list */}
-                    {isLoading ? (
+                    {isLoading && (
                         <div className="flex items-center gap-2 text-text-secondary dark:text-text-secondary-dark text-sm py-4">
                             <Loader2 className="w-4 h-4 animate-spin" />
                             {t('loading')}
                         </div>
-                    ) : loadError ? (
-                        <p className="text-sm text-danger py-2">{loadError}</p>
-                    ) : visibleDomains.length === 0 ? (
+                    )}
+                    {loadError && <p className="text-sm text-danger py-2">{loadError}</p>}
+                    {isListEmpty && (
                         <p className="text-sm text-text-secondary dark:text-text-secondary-dark py-2">
                             {t('noDomains')}
                         </p>
-                    ) : (
+                    )}
+                    {hasDomains && (
                         <div className="space-y-2">
                             {visibleDomains.map((domain) => (
                                 <div

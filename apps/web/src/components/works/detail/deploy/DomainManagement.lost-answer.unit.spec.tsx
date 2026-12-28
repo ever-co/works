@@ -53,6 +53,21 @@ describe('DomainManagement: no answer', () => {
         expect(screen.queryByText('loading')).toBeNull();
     });
 
+    it('shows a domain that was added after the list got no answer', async () => {
+        const domain = { name: 'shop.example.com', verified: false };
+        actions.getDomains.mockRejectedValue(new TypeError('Failed to fetch'));
+        actions.addDomain.mockResolvedValue({ success: true, verified: false, domain });
+        render(<DomainManagement work={WORK} />);
+        await screen.findByText('noAnswer');
+
+        const field = screen.getByPlaceholderText('placeholder');
+        fireEvent.change(field, { target: { value: domain.name } });
+        fireEvent.click(screen.getByRole('button', { name: 'addButton' }));
+
+        expect(await screen.findByText(domain.name)).toBeInTheDocument();
+        expect(screen.getByText('noAnswer')).toBeInTheDocument();
+    });
+
     it('keeps the list when a check or a removal gets no answer', async () => {
         const domain = { name: 'shop.example.com', verified: false };
         actions.getDomains.mockResolvedValue({ success: true, domains: [domain] });
