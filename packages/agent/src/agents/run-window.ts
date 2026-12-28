@@ -3,8 +3,10 @@ import {
     RUN_LEDGER_GRANULARITIES,
     RUN_LEDGER_REACH_BACK_MONTHS,
     RUN_LEDGER_REACH_FORWARD_DAYS,
+    RUN_LEDGER_WINDOW_DAYS,
     type RunLedgerGranularity,
     type RunLedgerWindow,
+    type RunLedgerWindowDays,
 } from '@ever-works/contracts';
 
 /**
@@ -150,6 +152,8 @@ export interface ResolveRunWindowInput {
     granularity?: RunLedgerGranularity | string | null;
     /** `YYYY-MM-DD` in `timezone`; defaults to today there. */
     date?: string | null;
+    /** The last 7, 30 or 90 days instead of a day, week or month; anything else is ignored. */
+    windowDays?: number | null;
     /** IANA timezone; an unknown or missing value falls back to UTC. */
     timezone?: string | null;
     /** Injected clock for tests. */
@@ -165,10 +169,32 @@ export function reachableRange(now: Date, timezone: string): { earliest: string;
     };
 }
 
+function isWindowDays(value: number | null | undefined): value is RunLedgerWindowDays {
+    return (RUN_LEDGER_WINDOW_DAYS as readonly unknown[]).includes(value);
+}
+
+/**
+ * Today and the whole days before it. Days begin at midnight UTC, whatever the
+ * viewer's timezone, because the spending pages count theirs that way
+ * (`resolveCostsWindow`) and a row there opens the runs it was counted from.
+ */
+function lastDays(days: RunLedgerWindowDays, now: Date) {
+    const today = calendarDateInTimezone(now, 'UTC');
+    const firstDay = addCalendarDays(today, 1 - days);
+    const tomorrow = addCalendarDays(today, 1);
+    return {
+        windowDays: days,
+        anchorDate: today,
+        from: startOfCalendarDate(firstDay, 'UTC').toISOString(),
+        to: startOfCalendarDate(tomorrow, 'UTC').toISOString(),
+    };
+}
+
 /**
  * Resolve a granularity + anchor date + timezone to a half-open `[from, to)`
  * window. The anchor is clamped into the reachable range (12 months back,
  * 7 days forward) and `clamped` says so; an invalid date anchors on today.
+ * With `windowDays` the window is the last days up to now and has no anchor.
  */
 export function resolveRunWindow(input: ResolveRunWindowInput = {}): RunLedgerWindow {
     const now = input.now ?? new Date();
@@ -178,6 +204,10 @@ export function resolveRunWindow(input: ResolveRunWindowInput = {}): RunLedgerWi
     ).includes(input.granularity ?? '')
         ? (input.granularity as RunLedgerGranularity)
         : 'day';
+
+    if (isWindowDays(input.windowDays)) {
+        return { granularity, ...lastDays(input.windowDays, now), timezone, clamped: false };
+    }
 
     const { earliest, latest } = reachableRange(now, timezone);
     let anchorDate = parseCalendarDate(input.date)

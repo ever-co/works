@@ -67,7 +67,7 @@ export class RunLedgerExportTooLargeError extends Error {
 /** An export that passed the limits: the days it covers and its rows, batch by batch. */
 export interface RunLedgerExport {
     window: RunLedgerWindow;
-    /** First and last calendar day in the window, `YYYY-MM-DD` in its timezone. */
+    /** First and last calendar day in the window, `YYYY-MM-DD`; UTC days for the last 7, 30 or 90. */
     firstDay: string;
     lastDay: string;
     batches: AsyncIterable<RunLedgerExportRow[]>;
@@ -78,6 +78,8 @@ export interface RunLedgerRequest {
     granularity?: RunLedgerGranularity | string | null;
     /** `YYYY-MM-DD` anchor in `timezone`; today when omitted. */
     date?: string | null;
+    /** The last 7, 30 or 90 days instead of a day, week or month. */
+    windowDays?: number | null;
     timezone?: string | null;
     filters?: RunLedgerFilters;
     limit?: number | null;
@@ -287,10 +289,11 @@ export class RunLedgerService {
         }
 
         const lastInstant = new Date(range.to.getTime() - 1);
+        const dayTimezone = dayTimezoneOf(window);
         return {
             window,
-            firstDay: calendarDateInTimezone(range.from, window.timezone),
-            lastDay: calendarDateInTimezone(lastInstant, window.timezone),
+            firstDay: calendarDateInTimezone(range.from, dayTimezone),
+            lastDay: calendarDateInTimezone(lastInstant, dayTimezone),
             batches: this.exportBatches(userId, range, filters, ownershipScope),
         };
     }
@@ -350,6 +353,7 @@ export class RunLedgerService {
         return resolveRunWindow({
             granularity: request.granularity,
             date: request.date,
+            windowDays: request.windowDays,
             timezone: request.timezone,
             now: request.now,
         });
@@ -435,6 +439,12 @@ function clampLimit(limit?: number | null): number {
     return Math.min(Math.trunc(limit), RUN_LEDGER_MAX_LIMIT);
 }
 
+/** The timezone the days of a window begin in. */
+function dayTimezoneOf(window: RunLedgerWindow): string {
+    if (window.windowDays) return 'UTC';
+    return window.timezone;
+}
+
 function toRange(window: RunLedgerWindow): { from: Date; to: Date } {
     return { from: new Date(window.from), to: new Date(window.to) };
 }
@@ -448,6 +458,7 @@ function toQueryFilters(filters?: RunLedgerFilters): RunLedgerQueryFilters {
         failureCodes: filters.failureCodes,
         workId: filters.workId,
         missionId: filters.missionId,
+        tool: filters.tool,
         search: filters.search,
     };
 }
@@ -460,6 +471,7 @@ function hasActiveFilters(filters: RunLedgerQueryFilters): boolean {
         (filters.failureCodes && filters.failureCodes.length > 0) ||
         filters.workId ||
         filters.missionId ||
+        filters.tool ||
         filters.search?.trim(),
     );
 }

@@ -22,6 +22,14 @@ import type { RunReceiptFleetUsage } from '../fleet/fleet-usage.types.js';
 export const RUN_LEDGER_GRANULARITIES = ['day', 'week', 'month'] as const;
 export type RunLedgerGranularity = (typeof RUN_LEDGER_GRANULARITIES)[number];
 
+/**
+ * Windows of the last days up to now, the ones the spending pages offer. Their
+ * days begin at midnight UTC, as on those pages, so a run counted there is
+ * listed here.
+ */
+export const RUN_LEDGER_WINDOW_DAYS = [7, 30, 90] as const;
+export type RunLedgerWindowDays = (typeof RUN_LEDGER_WINDOW_DAYS)[number];
+
 /** Run lifecycle states, mirroring `agent_runs.status`. */
 export const RUN_LEDGER_STATUSES = ['queued', 'running', 'completed', 'failed', 'cancelled'] as const;
 export type RunLedgerStatus = (typeof RUN_LEDGER_STATUSES)[number];
@@ -47,6 +55,9 @@ export const RUN_LEDGER_SEARCH_MAX_LENGTH = 200;
 
 /** Maximum Agents one ledger request may filter by. */
 export const RUN_LEDGER_MAX_AGENT_FILTERS = 20;
+
+/** The longest kind of call (price-list key) a ledger request may filter by. */
+export const RUN_LEDGER_TOOL_MAX_LENGTH = 64;
 
 /**
  * Why a failed run failed (FR-37). A closed set. `unknown` is the honest
@@ -99,6 +110,8 @@ export const RUN_USAGE_DETAIL_RETENTION_MONTHS = 12;
 /** The resolved time window a ledger response was computed over. */
 export interface RunLedgerWindow {
 	granularity: RunLedgerGranularity;
+	/** Set when the window is the last 7, 30 or 90 days; `granularity` then says nothing. */
+	windowDays?: RunLedgerWindowDays;
 	/** The calendar date (`YYYY-MM-DD`, in `timezone`) the window was anchored on. */
 	anchorDate: string;
 	/** Inclusive start instant, ISO 8601 (UTC). */
@@ -118,6 +131,8 @@ export interface RunLedgerFilters {
 	statuses?: RunLedgerStatus[];
 	workId?: string;
 	missionId?: string;
+	/** Runs that used this kind of call, by its price-list key (`search.query`). */
+	tool?: string;
 	/** Runs that failed for one of these reasons. A run without a code never matches. */
 	failureCodes?: RunFailureCode[];
 	/** Free text matched against the run summary and error message. */
