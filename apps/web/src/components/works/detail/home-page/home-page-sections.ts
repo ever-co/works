@@ -1,3 +1,4 @@
+import type { useTranslations } from 'next-intl';
 import { WORK_SITE_SECTIONS, type WorkSiteSection } from '@ever-works/contracts/api';
 
 /** A card of the form: the name and description of the site, or one section of its pages. */
@@ -17,13 +18,19 @@ export type CopyFieldKind =
     /** A label and a link; both empty means no button. */
     | 'button';
 
-export interface CopyField {
+type FieldTexts = ReturnType<typeof useTranslations<'dashboard.workDetail.homePage.fields'>>;
+type HelpTexts = ReturnType<typeof useTranslations<'dashboard.workDetail.homePage.help'>>;
+type FieldLabel = Parameters<FieldTexts>[0];
+type HelpLabel = Parameters<HelpTexts>[0];
+
+export interface CopyField<Label extends FieldLabel = FieldLabel> {
     name: string;
     kind: CopyFieldKind;
     /** Its text under `homePage.fields`. */
-    label: string;
+    label: Label;
     isRequired?: boolean;
-    hasHelp?: boolean;
+    /** Its text under `homePage.help`. */
+    help?: HelpLabel;
 }
 
 export interface CopyList {
@@ -39,15 +46,29 @@ export interface CopySection {
     list?: CopyList;
 }
 
-const line = (name: string, label: string = name): CopyField => ({ name, label, kind: 'line' });
-const paragraph = (name: string, label: string = name): CopyField => ({
-    name,
-    label,
-    kind: 'paragraph',
-});
-const button = (name: string, label: string): CopyField => ({ name, label, kind: 'button' });
-const required = (field: CopyField): CopyField => ({ ...field, isRequired: true });
-const withHelp = (field: CopyField): CopyField => ({ ...field, hasHelp: true });
+function line<Label extends FieldLabel>(label: Label): CopyField<Label>;
+function line<Label extends FieldLabel>(name: string, label: Label): CopyField<Label>;
+function line(name: string, label = name as FieldLabel): CopyField {
+    return { name, label, kind: 'line' };
+}
+
+function paragraph<Label extends FieldLabel>(label: Label): CopyField<Label>;
+function paragraph<Label extends FieldLabel>(name: string, label: Label): CopyField<Label>;
+function paragraph(name: string, label = name as FieldLabel): CopyField {
+    return { name, label, kind: 'paragraph' };
+}
+
+function button<Label extends FieldLabel>(name: string, label: Label): CopyField<Label> {
+    return { name, label, kind: 'button' };
+}
+
+function required<Label extends FieldLabel>(field: CopyField<Label>): CopyField<Label> {
+    return { ...field, isRequired: true };
+}
+
+function withHelp(field: CopyField<HelpLabel>): CopyField {
+    return { ...field, help: field.label };
+}
 
 const HEADING = [withHelp(line('eyebrow')), line('title'), paragraph('subtitle')];
 

@@ -92,9 +92,9 @@ function ButtonField({ field, value, error, isReadOnly, onChange }: CopyFieldPro
                 />
             </div>
             {isInvalid && <p className="mt-1.5 text-sm text-danger">{error}</p>}
-            {field.hasHelp && !isInvalid && (
+            {field.help && !isInvalid && (
                 <p className="mt-1.5 text-xs text-text-muted dark:text-text-muted-dark">
-                    {t(`help.${field.label}`)}
+                    {t(`help.${field.help}`)}
                 </p>
             )}
         </fieldset>
@@ -105,8 +105,8 @@ function CopyFieldInput(props: CopyFieldProps) {
     const t = useTranslations(T);
     const { field, value, error, isReadOnly, onChange } = props;
     let helperText: string | undefined;
-    if (field.hasHelp) {
-        helperText = t(`help.${field.label}`);
+    if (field.help) {
+        helperText = t(`help.${field.help}`);
     }
     const shared = {
         label: t(`fields.${field.label}`),
