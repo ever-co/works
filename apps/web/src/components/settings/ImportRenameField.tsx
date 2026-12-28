@@ -10,9 +10,9 @@ import type { ImportRename } from './use-import-renames';
 
 function Problem({ children }: { children: ReactNode }) {
     return (
-        <span className="flex flex-wrap items-center gap-x-1.5 text-warning">
-            <X aria-hidden="true" className="w-3.5 h-3.5 shrink-0" />
-            {children}
+        <span className="flex items-start gap-1.5 text-warning">
+            <X aria-hidden="true" className="w-3.5 h-3.5 mt-0.5 shrink-0" />
+            <span className="min-w-0">{children}</span>
         </span>
     );
 }
@@ -38,16 +38,16 @@ function StatusText({
             return t('unknown');
         case 'free':
             return (
-                <span className="flex items-center gap-1.5 text-success">
-                    <Check aria-hidden="true" className="w-3.5 h-3.5 shrink-0" />
-                    {t('available', { slug: status.slug })}
+                <span className="flex items-start gap-1.5 text-success">
+                    <Check aria-hidden="true" className="w-3.5 h-3.5 mt-0.5 shrink-0" />
+                    <span className="min-w-0">{t('available', { slug: status.slug })}</span>
                 </span>
             );
         case 'taken': {
             const { slug, suggestion } = status;
             return (
                 <Problem>
-                    <span>{t('taken', { slug })}</span>
+                    {t('taken', { slug })}{' '}
                     {suggestion && (
                         <button
                             type="button"
