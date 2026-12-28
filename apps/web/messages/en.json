@@ -3848,7 +3848,10 @@
                 "lastSkipped": "Last skipped",
                 "stopConfirm": "Stop the recurring schedule? Existing instances stay; no new ones spawn.",
                 "stopError": "Failed to stop the recurring schedule",
-                "saveError": "Failed to save the schedule"
+                "saveError": "Failed to save the schedule",
+                "pausedSince": "Paused since {date}.",
+                "pausedAfterFailures": "{count, plural, one {Paused after # failure, since {date}.} other {Paused after # failures in a row, since {date}.}}",
+                "runningAgain": "Running again. Next: {date}"
             },
             "branch": {
                 "section": "Branch",

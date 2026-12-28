@@ -3593,7 +3593,10 @@
                 "lastSkipped": "最後のスキップ",
                 "stopConfirm": "繰り返しスケジュールを停止しますか？既存のインスタンスは残り、新しいものは作成されません。",
                 "stopError": "繰り返しスケジュールを停止できませんでした",
-                "saveError": "スケジュールを保存できませんでした"
+                "saveError": "スケジュールを保存できませんでした",
+                "pausedSince": "{date} から一時停止中です。",
+                "pausedAfterFailures": "{count, plural, other {# 回連続で失敗したため、{date} から一時停止中です。}}",
+                "runningAgain": "再開しました。次回: {date}"
             },
             "status": {
                 "backlog": "バックログ",

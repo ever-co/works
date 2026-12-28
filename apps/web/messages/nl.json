@@ -3593,7 +3593,10 @@
                 "lastSkipped": "Laatst overgeslagen",
                 "stopConfirm": "Het terugkerende schema stoppen? Bestaande exemplaren blijven bestaan; er worden geen nieuwe aangemaakt.",
                 "stopError": "Het terugkerende schema kon niet worden gestopt",
-                "saveError": "Het schema kon niet worden opgeslagen"
+                "saveError": "Het schema kon niet worden opgeslagen",
+                "pausedSince": "Gepauzeerd sinds {date}.",
+                "pausedAfterFailures": "{count, plural, one {Gepauzeerd na # mislukte uitvoering, sinds {date}.} other {Gepauzeerd na # mislukte uitvoeringen op rij, sinds {date}.}}",
+                "runningAgain": "Loopt weer. Volgende: {date}"
             },
             "status": {
                 "backlog": "Backlog",

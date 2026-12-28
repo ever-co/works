@@ -3593,7 +3593,10 @@
                 "lastSkipped": "마지막 건너뜀",
                 "stopConfirm": "반복 일정을 중지할까요? 기존 인스턴스는 유지되며 새 인스턴스는 생성되지 않습니다.",
                 "stopError": "반복 일정을 중지하지 못했습니다",
-                "saveError": "일정을 저장하지 못했습니다"
+                "saveError": "일정을 저장하지 못했습니다",
+                "pausedSince": "{date}부터 일시중지되었습니다.",
+                "pausedAfterFailures": "{count, plural, other {#회 연속 실패하여 {date}부터 일시중지되었습니다.}}",
+                "runningAgain": "다시 실행됩니다. 다음 실행: {date}"
             },
             "status": {
                 "backlog": "대기열",

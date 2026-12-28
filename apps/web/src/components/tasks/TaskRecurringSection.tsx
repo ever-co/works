@@ -3,7 +3,7 @@
 import { useRouter } from '@/i18n/navigation';
 import { useMemo, useState, useTransition } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { Repeat, Trash2 } from 'lucide-react';
+import { Pause, Play, Repeat, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { NumberInput } from '@/components/ui/number-input';
@@ -11,6 +11,8 @@ import { Select } from '@/components/ui/select';
 import type { Task } from '@/lib/api/tasks';
 import { clearTaskRecurringAction, setTaskRecurringAction } from '@/app/actions/tasks';
 import { MaxOpenInstancesEditor, MaxOpenInstancesField } from './TaskRecurringOverlapControl';
+import { RecurrencePausedNote } from './RecurrencePausedNote';
+import { useRecurrencePause } from './use-recurrence-pause';
 import { parseMaxOpenInstances } from './recurring-overlap';
 import { recurrenceEndsAtFor, validZone } from '@/lib/tasks/recurrence-ends-at.shared';
 import { AccountRequiredNote } from '@/components/anonymous/AccountRequiredNote';
@@ -31,7 +33,8 @@ import { UnreadableNumber } from '@/lib/utils/unreadable-number';
  *     RRULE / Cron) + optional end date / max occurrences.
  *   - Active: shows the current RRULE + nextOccurrenceAt + occurrence
  *     counter, with a "Stop recurring" button that demotes the
- *     template back to a plain Task.
+ *     template back to a plain Task. The owner can also pause and resume it;
+ *     while it is paused the panel says since when and why, and no next date.
  *
  * Both modes carry the overlap limit ("At most N open at a time", blank =
  * no limit): a scheduled fire while that many earlier instances are still
@@ -65,9 +68,16 @@ type Frequency = 'DAILY' | 'WEEKLY' | 'MONTHLY' | 'CUSTOM' | 'CRON';
 /** `HH:MM` from the time input (Daily / Weekly / Monthly need one). */
 const TIME_OF_DAY_PATTERN = /^(\d{1,2}):(\d{2})$/;
 
-export function TaskRecurringSection({ task }: { task: Task }) {
+export function TaskRecurringSection({
+    task,
+    canEdit = false,
+}: {
+    task: Task;
+    /** Only the owner of the Task may pause and resume its repetition. */
+    canEdit?: boolean;
+}) {
     if (task.isRecurring) {
-        return <ActivePanel task={task} />;
+        return <ActivePanel task={task} canEdit={canEdit} />;
     }
     return <InactivePanel task={task} />;
 }
@@ -103,14 +113,20 @@ function Field({
     );
 }
 
-function ActivePanel({ task }: { task: Task }) {
+function ActivePanel({ task, canEdit }: { task: Task; canEdit: boolean }) {
     const t = useTranslations('dashboard.tasksPage.recurring');
+    const tActions = useTranslations('dashboard.schedules.actions');
     const dateTimeText = useDateTimeText();
     const router = useRouter();
     const [pending, startTransition] = useTransition();
     const [error, setError] = useState<string | null>(null);
     // The end is stored as the last moment of a day in the zone of the template.
     const endsAtZone = validZone(task.recurrenceTimezone ?? '') ?? 'UTC';
+    const pausing = useRecurrencePause(task.id);
+    const isPaused = Boolean(task.recurrencePausedAt);
+    const nextOccurrenceAt = isPaused ? null : task.nextOccurrenceAt;
+    const canResume = canEdit && isPaused;
+    const canPause = canEdit && Boolean(nextOccurrenceAt);
 
     const handleStop = () => {
         if (!confirm(t('stopConfirm'))) {
@@ -153,10 +169,10 @@ function ActivePanel({ task }: { task: Task }) {
                         </span>
                     </RecurrenceRow>
                 )}
-                {task.nextOccurrenceAt && (
+                {nextOccurrenceAt && (
                     <RecurrenceRow label={t('nextAt')}>
                         <span className="text-xs text-text-secondary dark:text-text-secondary-dark">
-                            {dateTimeText(task.nextOccurrenceAt)}
+                            {dateTimeText(nextOccurrenceAt)}
                         </span>
                     </RecurrenceRow>
                 )}
@@ -191,8 +207,37 @@ function ActivePanel({ task }: { task: Task }) {
                     </RecurrenceRow>
                 )}
             </dl>
+            <RecurrencePausedNote task={task} />
             <MaxOpenInstancesEditor task={task} />
-            <div className="pt-2 border-t border-border/40 dark:border-border-dark/40">
+            <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-border/40 dark:border-border-dark/40">
+                {canResume && (
+                    <Button
+                        type="button"
+                        size="sm"
+                        variant="secondary"
+                        onClick={pausing.resume}
+                        disabled={pausing.pending}
+                        className="gap-1.5"
+                        data-testid="task-recurring-resume"
+                    >
+                        <Play className="w-3.5 h-3.5" aria-hidden="true" />
+                        {tActions('resume')}
+                    </Button>
+                )}
+                {canPause && (
+                    <Button
+                        type="button"
+                        size="sm"
+                        variant="ghost"
+                        onClick={pausing.pause}
+                        disabled={pausing.pending}
+                        className="gap-1.5"
+                        data-testid="task-recurring-pause"
+                    >
+                        <Pause className="w-3.5 h-3.5" aria-hidden="true" />
+                        {tActions('pause')}
+                    </Button>
+                )}
                 <Button
                     type="button"
                     size="sm"
@@ -206,6 +251,19 @@ function ActivePanel({ task }: { task: Task }) {
                     {pending ? '…' : t('demote')}
                 </Button>
             </div>
+            {pausing.done && (
+                <p
+                    className="text-xs text-text-secondary dark:text-text-secondary-dark"
+                    role="status"
+                >
+                    {pausing.done}
+                </p>
+            )}
+            {pausing.refused && (
+                <p className="text-xs text-danger" role="alert">
+                    {pausing.refused}
+                </p>
+            )}
             {error && (
                 <p className="text-xs text-danger" role="alert">
                     {error}

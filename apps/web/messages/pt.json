@@ -3593,7 +3593,10 @@
                 "lastSkipped": "Última ignorada",
                 "stopConfirm": "Parar a agenda recorrente? As instâncias existentes permanecem; nenhuma nova será criada.",
                 "stopError": "Não foi possível parar a agenda recorrente",
-                "saveError": "Não foi possível salvar a agenda"
+                "saveError": "Não foi possível salvar a agenda",
+                "pausedSince": "Em pausa desde {date}.",
+                "pausedAfterFailures": "{count, plural, one {Em pausa após # falha, desde {date}.} other {Em pausa após # falhas seguidas, desde {date}.}}",
+                "runningAgain": "Em execução novamente. Próxima: {date}"
             },
             "status": {
                 "backlog": "Backlog",

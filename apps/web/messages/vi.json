@@ -3593,7 +3593,10 @@
                 "lastSkipped": "Lần bỏ qua gần nhất",
                 "stopConfirm": "Dừng lịch định kỳ? Các phiên bản hiện có vẫn giữ nguyên; sẽ không tạo phiên bản mới.",
                 "stopError": "Không thể dừng lịch định kỳ",
-                "saveError": "Không thể lưu lịch"
+                "saveError": "Không thể lưu lịch",
+                "pausedSince": "Tạm dừng từ {date}.",
+                "pausedAfterFailures": "{count, plural, other {Tạm dừng sau # lần thất bại liên tiếp, từ {date}.}}",
+                "runningAgain": "Đang chạy lại. Kế tiếp: {date}"
             },
             "status": {
                 "backlog": "Hàng đợi",

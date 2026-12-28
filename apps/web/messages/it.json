@@ -3593,7 +3593,10 @@
                 "lastSkipped": "Ultima saltata",
                 "stopConfirm": "Interrompere il programma ricorrente? Le istanze esistenti restano; non ne verranno create di nuove.",
                 "stopError": "Impossibile interrompere il programma ricorrente",
-                "saveError": "Impossibile salvare il programma"
+                "saveError": "Impossibile salvare il programma",
+                "pausedSince": "In pausa dal {date}.",
+                "pausedAfterFailures": "{count, plural, one {In pausa dopo # errore, dal {date}.} other {In pausa dopo # errori di fila, dal {date}.}}",
+                "runningAgain": "Di nuovo attiva. Prossima: {date}"
             },
             "status": {
                 "backlog": "Backlog",

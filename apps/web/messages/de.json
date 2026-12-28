@@ -3624,7 +3624,10 @@
                 "lastSkipped": "Zuletzt übersprungen",
                 "stopConfirm": "Wiederkehrenden Zeitplan beenden? Bestehende Instanzen bleiben erhalten; es werden keine neuen erzeugt.",
                 "stopError": "Wiederkehrender Zeitplan konnte nicht beendet werden",
-                "saveError": "Zeitplan konnte nicht gespeichert werden"
+                "saveError": "Zeitplan konnte nicht gespeichert werden",
+                "pausedSince": "Pausiert seit {date}.",
+                "pausedAfterFailures": "{count, plural, one {Nach # Fehler pausiert, seit {date}.} other {Nach # Fehlern in Folge pausiert, seit {date}.}}",
+                "runningAgain": "Läuft wieder. Nächste Ausführung: {date}"
             },
             "status": {
                 "backlog": "Backlog",

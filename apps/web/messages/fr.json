@@ -3624,7 +3624,10 @@
                 "lastSkipped": "Dernière ignorée",
                 "stopConfirm": "Arrêter le calendrier récurrent ? Les instances existantes sont conservées ; aucune nouvelle ne sera créée.",
                 "stopError": "Impossible d'arrêter le calendrier récurrent",
-                "saveError": "Impossible d'enregistrer le calendrier"
+                "saveError": "Impossible d'enregistrer le calendrier",
+                "pausedSince": "En pause depuis le {date}.",
+                "pausedAfterFailures": "{count, plural, one {En pause après # échec, depuis le {date}.} other {En pause après # échecs consécutifs, depuis le {date}.}}",
+                "runningAgain": "De nouveau active. Prochaine exécution : {date}"
             },
             "status": {
                 "backlog": "En attente",

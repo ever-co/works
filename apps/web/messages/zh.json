@@ -3593,7 +3593,10 @@
                 "lastSkipped": "上次跳过",
                 "stopConfirm": "停止周期性计划？现有实例将保留，不会再生成新实例。",
                 "stopError": "无法停止周期性计划",
-                "saveError": "无法保存计划"
+                "saveError": "无法保存计划",
+                "pausedSince": "自 {date} 起暂停。",
+                "pausedAfterFailures": "{count, plural, other {连续失败 # 次后，自 {date} 起暂停。}}",
+                "runningAgain": "已重新运行。下次：{date}"
             },
             "status": {
                 "backlog": "积压任务",

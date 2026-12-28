@@ -250,6 +250,13 @@ export interface Task {
     recurrenceMaxOpenInstances?: number | null;
     /** When the latest scheduled fire was skipped by that limit (cleared by the next spawn). */
     recurrenceSkippedAt?: string | null;
+    /** Set while the recurring template is paused. Its cadence is kept, so `nextOccurrenceAt` stays. */
+    recurrencePausedAt?: string | null;
+    /** Set when the platform paused it after too many failures in a row, not a person. */
+    recurrenceAutoPausedAt?: string | null;
+    recurrenceFailureStreak?: number;
+    /** Why the latest failed run of the template failed, without credentials. */
+    recurrenceLastError?: string | null;
     parentRecurringTaskId: string | null;
     /** Schedule mode "Scheduled" — run once at this instant. */
     scheduledAt?: string | null;

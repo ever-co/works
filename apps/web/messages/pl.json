@@ -3593,7 +3593,10 @@
                 "lastSkipped": "Ostatnio pominięte",
                 "stopConfirm": "Zatrzymać harmonogram cykliczny? Istniejące wystąpienia pozostaną; nowe nie będą tworzone.",
                 "stopError": "Nie udało się zatrzymać harmonogramu cyklicznego",
-                "saveError": "Nie udało się zapisać harmonogramu"
+                "saveError": "Nie udało się zapisać harmonogramu",
+                "pausedSince": "Wstrzymane od {date}.",
+                "pausedAfterFailures": "{count, plural, one {Wstrzymane po # niepowodzeniu, od {date}.} few {Wstrzymane po # niepowodzeniach z rzędu, od {date}.} many {Wstrzymane po # niepowodzeniach z rzędu, od {date}.} other {Wstrzymane po # niepowodzeniach z rzędu, od {date}.}}",
+                "runningAgain": "Znowu działa. Następne: {date}"
             },
             "status": {
                 "backlog": "Backlog",

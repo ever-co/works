@@ -144,7 +144,7 @@ export function TaskDetailClient({
     peopleSection = null,
 }: {
     task: Task;
-    /** The Task's owner: only they may edit its title, priority and labels, or send it back. */
+    /** The Task's owner: only they may edit its title, priority and labels, pause its repetition, or send it back. */
     canEdit?: boolean;
     /** The person looking at the page: they may change their own new messages. */
     meId?: string | null;
@@ -921,7 +921,7 @@ export function TaskDetailClient({
                         Scheduled (one-shot) | Recurring (Phase 17.8 panel,
                         rendered by the section for the recurring mode). */}
                     <TaskPlanningSection task={task} />
-                    <TaskScheduleSection task={task} />
+                    <TaskScheduleSection task={task} canEdit={canEdit} />
                 </aside>
             </div>
         </div>
