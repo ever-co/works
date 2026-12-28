@@ -14,6 +14,9 @@ Settings is laid out as a sidebar next to the page content. The sidebar has the 
 **Account**, **Organization**, **Ever Works** and **Integrations**, then a **Plugins** group, and **Danger Zone**
 pinned at the bottom.
 
+If the connection is lost while you save a webhook, an Environment, an e-mail address, a key or an invitation, the form
+keeps what you typed and a message says what to do: try again, or first check whether the change is already there.
+
 ## Account and platform
 
 | Entry               | What lives there                                                                                                                                                                                                                                                                                         |
