@@ -152,6 +152,7 @@ Saving an unchanged body closes the dialog without creating a commit, so you nev
 3. Leave **Create Pull Request** off to commit directly, or switch it on to open a PR.
 4. Click **Update item**.
 
+- A field you changed by hand is yours from then on: an update run leaves it as it is, also when you emptied it. The dialogs say so under the field: _"Changed by hand. Updates leave it as it is."_
 - The slug never changes with the name, so the address of the item's page and every link to it keep working.
 - Only the fields you changed are written. The price, the badges, the links to other items and every field somebody added by hand stay as they are.
 - A new source URL sets the item's health to _unchecked_ until the next check.
@@ -268,7 +269,17 @@ The item's `slug` is the folder and file name — it is never written _inside_ t
 
 An update has nothing for an image, a collection, a brand, the tags, the badges, the display order, the featured mark, the price or the body when the pipeline did not look for it or did not find it. That never empties the field: the collection you chose, the item you featured and the order you set are still there after the run. A brand logo stays as long as the brand stays.
 
-Two practical consequences: give a hand-written item a slug the generator is unlikely to reproduce if you want it left untouched, and treat **Recreate** as destructive to anything you added by hand. Secret-looking values in an item body are redacted on the way into the public markdown repository, so an imported or AI-authored body cannot leak a live-looking credential into a published README.
+A field somebody changed by hand is never touched by an update, whatever the run found. That holds for every change made in the row menu, in the bulk bar, through the API, the MCP server or an [import](./item-import-export.md) that updates items. The names of these fields stand in the item's file, and the website ignores them:
+
+```yaml
+name: Corner Cafe
+collection: editors-picks
+edited_fields:
+    - name
+    - collection
+```
+
+Take a name out of the list in the data repository when updates should write that field again. What you typed when you **added** an item is not in the list: a run that finds the same item may still give it another description. Treat **Recreate** as destructive to anything you added by hand. Secret-looking values in an item body are redacted on the way into the public markdown repository, so an imported or AI-authored body cannot leak a live-looking credential into a published README.
 
 ## Machine access
 
