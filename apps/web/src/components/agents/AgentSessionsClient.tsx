@@ -108,7 +108,7 @@ function SessionRow({
                     this Link) so the two targets never nest. */}
                 <Link
                     href={ROUTES.DASHBOARD_AGENT_SESSION(session.id)}
-                    className="flex items-center gap-3 min-w-0 flex-1"
+                    className="flex flex-wrap @3xl/main:flex-nowrap items-center gap-x-3 gap-y-1.5 min-w-0 flex-1"
                     data-testid="agent-session-detail-link"
                 >
                     {/* Status pill */}
@@ -165,7 +165,7 @@ function SessionRow({
                     {/* Current activity — plain text by contract, never markup. */}
                     <span
                         dir="auto"
-                        className="text-xs text-text-secondary dark:text-text-secondary-dark truncate flex-1 min-w-0"
+                        className="text-xs text-text-secondary dark:text-text-secondary-dark truncate flex-1 min-w-0 basis-full empty:hidden @3xl/main:basis-0 @3xl/main:empty:block"
                         title={session.currentActivity ?? undefined}
                     >
                         {session.currentActivity ?? session.summary ?? ''}
