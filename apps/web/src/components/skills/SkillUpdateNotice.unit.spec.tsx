@@ -8,6 +8,7 @@ const { updateSkillFromCatalogAction } = vi.hoisted(() => ({
     updateSkillFromCatalogAction: vi.fn(),
 }));
 vi.mock('@/app/actions/skills', () => ({ updateSkillFromCatalogAction }));
+vi.mock('@/i18n/navigation', () => ({ Link: () => null }));
 vi.mock('sonner', () => ({ toast: { success: vi.fn() } }));
 
 import { SkillUpdateNotice } from './SkillUpdateNotice';
