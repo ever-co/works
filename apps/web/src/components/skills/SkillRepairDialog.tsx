@@ -13,6 +13,7 @@ import { listSkillBindingsAction } from '@/app/actions/skills';
 import { Button } from '@/components/ui/button';
 import {
     Dialog,
+    DialogClose,
     DialogContent,
     DialogDescription,
     DialogHeader,
@@ -60,6 +61,7 @@ export function SkillRepairDialog({
         <Dialog open={open} onOpenChange={onOpenChange}>
             <DialogContent className="max-w-lg">
                 <RepairDialogBody {...props} onClose={() => onOpenChange(false)} />
+                <DialogClose onClose={() => onOpenChange(false)} />
             </DialogContent>
         </Dialog>
     );
@@ -100,7 +102,7 @@ function RepairDialogBody({
             <DialogHeader className="mb-0">
                 <DialogTitle
                     dir="auto"
-                    className="break-words text-sm font-medium text-text dark:text-text-dark"
+                    className="break-words pe-8 text-sm font-medium text-text dark:text-text-dark"
                 >
                     {t('dialogTitle', { title: skill.title })}
                 </DialogTitle>

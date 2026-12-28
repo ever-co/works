@@ -214,6 +214,16 @@ it('begins with an Agent that is not paused', async () => {
     expect(await screen.findByRole('button', { name: 'askNamed(Mira)' })).toBeTruthy();
 });
 
+it('closes the repair dialog with a button, for a screen without an Escape key', async () => {
+    show('missing_requirements', MISSING);
+    fireEvent.click(screen.getByTestId('skill-repair-here'));
+    await screen.findByTestId('skill-repair-dialog');
+
+    fireEvent.click(screen.getByRole('button', { name: 'close' }));
+
+    await waitFor(() => expect(screen.queryByTestId('skill-repair-dialog')).toBeNull());
+});
+
 it('says that the Task is there when its run did not start', async () => {
     vi.mocked(repairSkillAction).mockResolvedValue({
         success: true,
