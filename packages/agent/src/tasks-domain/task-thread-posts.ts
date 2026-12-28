@@ -56,7 +56,7 @@ export const TASK_THREAD_POST_ENGLISH = Object.freeze({
         'Saved, but not sent as the answer to the question: it is longer than {limit} characters. Shorten it and send it again, or answer in the Inbox.',
     // My Decisions — the owner took back an answer (`InboxAnswerUndoService`). Names the question,
     // never the answer: the answer may be private to its owner, and everyone on the Task reads this.
-    answerWithdrawn: 'The owner withdrew their earlier answer to "{question}".',
+    answerWithdrawn: 'The earlier answer to "{question}" was withdrawn. It waits for a new one.',
 } as const);
 
 export type TaskThreadPostLeaf = keyof typeof TASK_THREAD_POST_ENGLISH;

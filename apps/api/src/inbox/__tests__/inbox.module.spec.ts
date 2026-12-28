@@ -194,7 +194,7 @@ describe('InboxApiModule — INBOX_PRODUCER binding', () => {
             taskId: 't1',
             authorType: 'system',
             authorId: null,
-            body: 'The owner withdrew their earlier answer to "Use Postgres?".',
+            body: 'The earlier answer to "Use Postgres?" was withdrawn. It waits for a new one.',
             messageKey: 'deliveryPosts.answerWithdrawn',
             messageParams: { question: 'Use Postgres?' },
         });
