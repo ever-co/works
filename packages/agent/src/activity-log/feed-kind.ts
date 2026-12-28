@@ -244,6 +244,7 @@ export const FEED_KIND_RULES: Readonly<Record<string, FeedKindRule>> = {
     [ActivityActionType.AGENT_RESUMED]: 'work',
     [ActivityActionType.AGENT_ARCHIVED]: 'work',
     [ActivityActionType.AGENT_UNARCHIVED]: 'work',
+    [ActivityActionType.AGENT_UPDATED]: 'work',
     [ActivityActionType.AGENT_DELETED]: 'work',
     [ActivityActionType.AGENT_HEARTBEAT_STARTED]: 'work',
     [ActivityActionType.AGENT_HEARTBEAT_COMPLETED]: 'work',

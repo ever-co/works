@@ -532,7 +532,9 @@ describe('activity-log.types', () => {
             // +1 relay_token_issued (AI-relay credential, slice a — a person's session was
             //    exchanged for a short-lived relay token), with its `feed-kind.ts` row in the
             //    same change -> 226. Nothing existing moves.
-            expect(literals).toHaveLength(226);
+            // +1 agent_updated (AW-09 FR-44 — an Agent's time limit was changed), with its
+            //    `feed-kind.ts` row in the same change -> 227. Nothing existing moves.
+            expect(literals).toHaveLength(227);
         });
 
         it('every literal fits the varchar(50) action_type column', () => {
