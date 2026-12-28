@@ -8708,6 +8708,20 @@
                     "removeFailed": "移除成员失败。"
                 }
             },
+            "leave": {
+                "menu": "此 Work 的更多操作",
+                "action": "退出此 Work",
+                "title": "要退出 {name} 吗？",
+                "description": "您将失去对此 Work 的访问权限，它也会从您的列表中消失。其中的内容不会被删除。只有所有者或管理员再次邀请您，您才能回来。",
+                "confirm": "退出 Work",
+                "cancel": "取消",
+                "success": "您已退出 {name}。",
+                "errors": {
+                    "owner": "您是此 Work 的所有者，因此无法退出。请先将它转让给其他人。",
+                    "notMember": "您已不再是此 Work 的成员。请打开您的 Works 列表，查看仍可访问的 Work。",
+                    "failed": "无法退出此 Work。请重试。"
+                }
+            },
             "schedule": {
                 "page": {
                     "title": "计划更新",

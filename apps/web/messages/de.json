@@ -8974,6 +8974,20 @@
                     "removeFailed": "Fehler beim Entfernen des Mitglieds."
                 }
             },
+            "leave": {
+                "menu": "Weitere Aktionen für dieses Work",
+                "action": "Dieses Work verlassen",
+                "title": "{name} verlassen?",
+                "description": "Sie verlieren den Zugriff auf dieses Work und es verschwindet aus Ihrer Liste. Darin wird nichts gelöscht. Zurück kommen Sie nur mit einer neuen Einladung des Eigentümers oder eines Verwalters.",
+                "confirm": "Work verlassen",
+                "cancel": "Abbrechen",
+                "success": "Sie haben {name} verlassen.",
+                "errors": {
+                    "owner": "Sie sind der Eigentümer dieses Works und können es deshalb nicht verlassen. Übergeben Sie es zuerst an eine andere Person.",
+                    "notMember": "Sie sind kein Mitglied dieses Works mehr. Öffnen Sie Ihre Liste der Works, um zu sehen, worauf Sie noch Zugriff haben.",
+                    "failed": "Sie konnten dieses Work nicht verlassen. Bitte versuchen Sie es erneut."
+                }
+            },
             "schedule": {
                 "page": {
                     "title": "Geplante Updates",

@@ -8708,6 +8708,20 @@
                     "removeFailed": "Nie udało się usunąć członka."
                 }
             },
+            "leave": {
+                "menu": "Więcej działań dla tego Work",
+                "action": "Opuść ten Work",
+                "title": "Opuścić {name}?",
+                "description": "Stracisz dostęp do tego Work i zniknie on z Twojej listy. Nic w nim nie zostanie usunięte. Wrócić możesz tylko po nowym zaproszeniu od właściciela lub menedżera.",
+                "confirm": "Opuść Work",
+                "cancel": "Anuluj",
+                "success": "Opuszczono {name}.",
+                "errors": {
+                    "owner": "Jesteś właścicielem tego Work, więc nie możesz go opuścić. Najpierw przekaż go innej osobie.",
+                    "notMember": "Nie jesteś już członkiem tego Work. Otwórz swoją listę Works, aby zobaczyć, do których masz jeszcze dostęp.",
+                    "failed": "Nie udało się opuścić tego Work. Spróbuj ponownie."
+                }
+            },
             "schedule": {
                 "page": {
                     "title": "Planowane aktualizacje",

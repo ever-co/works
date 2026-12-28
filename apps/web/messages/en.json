@@ -9230,6 +9230,20 @@
                     "removeFailed": "Failed to remove member."
                 }
             },
+            "leave": {
+                "menu": "More actions for this Work",
+                "action": "Leave this Work",
+                "title": "Leave {name}?",
+                "description": "You lose access to this Work and it disappears from your list. Nothing in it is deleted. Only a new invitation from its Owner or a Manager brings you back.",
+                "confirm": "Leave Work",
+                "cancel": "Cancel",
+                "success": "You left {name}.",
+                "errors": {
+                    "owner": "You are the Owner of this Work, so you cannot leave it. Hand it over to somebody else first.",
+                    "notMember": "You are not a member of this Work any more. Open your list of Works to see what you can still reach.",
+                    "failed": "You could not leave this Work. Please try again."
+                }
+            },
             "schedule": {
                 "page": {
                     "title": "Scheduled updates",

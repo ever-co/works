@@ -16,6 +16,7 @@ interface MembersPageProps {
     owner: WorkOwner;
     invitations?: WorkInvitation[];
     currentUserIsOwner?: boolean;
+    currentUserId?: string;
 }
 
 export function MembersPage({
@@ -24,6 +25,7 @@ export function MembersPage({
     owner,
     invitations = [],
     currentUserIsOwner = false,
+    currentUserId,
 }: MembersPageProps) {
     const t = useTranslations('dashboard.workDetail.members');
     const [members, setMembers] = useState(initialMembers);
@@ -64,6 +66,7 @@ export function MembersPage({
                 work={work}
                 members={members}
                 owner={owner}
+                currentUserId={currentUserId}
                 onMemberRemoved={handleMemberRemoved}
                 onMemberUpdated={handleMemberUpdated}
             />

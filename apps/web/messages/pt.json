@@ -8708,6 +8708,20 @@
                     "removeFailed": "Falha ao remover membro."
                 }
             },
+            "leave": {
+                "menu": "Mais ações para este Work",
+                "action": "Sair deste Work",
+                "title": "Sair de {name}?",
+                "description": "Você perde o acesso a este Work e ele desaparece da sua lista. Nada do que há nele é excluído. Você só pode voltar com um novo convite do proprietário ou de um gerente.",
+                "confirm": "Sair do Work",
+                "cancel": "Cancelar",
+                "success": "Você saiu de {name}.",
+                "errors": {
+                    "owner": "Você é o proprietário deste Work, por isso não pode sair dele. Transfira-o primeiro para outra pessoa.",
+                    "notMember": "Você não é mais membro deste Work. Abra sua lista de Works para ver a quais ainda tem acesso.",
+                    "failed": "Não foi possível sair deste Work. Tente novamente."
+                }
+            },
             "schedule": {
                 "page": {
                     "title": "Atualizações agendadas",

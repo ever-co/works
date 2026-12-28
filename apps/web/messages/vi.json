@@ -8708,6 +8708,20 @@
                     "removeFailed": "Không thể xóa thành viên."
                 }
             },
+            "leave": {
+                "menu": "Thao tác khác cho Work này",
+                "action": "Rời khỏi Work này",
+                "title": "Rời khỏi {name}?",
+                "description": "Bạn mất quyền truy cập vào Work này và Work sẽ biến mất khỏi danh sách của bạn. Không có gì bên trong bị xóa. Bạn chỉ có thể quay lại khi chủ sở hữu hoặc một quản lý mời lại bạn.",
+                "confirm": "Rời khỏi Work",
+                "cancel": "Hủy",
+                "success": "Bạn đã rời khỏi {name}.",
+                "errors": {
+                    "owner": "Bạn là chủ sở hữu của Work này nên không thể rời khỏi. Hãy chuyển quyền sở hữu cho người khác trước.",
+                    "notMember": "Bạn không còn là thành viên của Work này. Hãy mở danh sách Works của bạn để xem bạn còn truy cập được những Work nào.",
+                    "failed": "Không thể rời khỏi Work này. Vui lòng thử lại."
+                }
+            },
             "schedule": {
                 "page": {
                     "title": "Cập nhật theo lịch",
