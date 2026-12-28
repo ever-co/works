@@ -42,6 +42,7 @@ const WORKSPACE_EXIT_PATHS = [
     '/org-invite',
     '/register',
     '/reset-password',
+    '/share',
     '/verify-email',
 ] as const;
 

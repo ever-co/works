@@ -24,7 +24,7 @@ Connect the MCP server to Claude Desktop, Claude Code, or any MCP-compatible cli
 The MCP server is a standalone NestJS application in `apps/mcp/` that:
 
 1. **Fetches** the Ever Works API's OpenAPI spec at startup
-2. **Filters** endpoints through a curated whitelist of 243 operations
+2. **Filters** endpoints through a curated whitelist of 251 operations
 3. **Converts** OpenAPI schemas to MCP tool definitions automatically
 4. **Proxies** tool calls to the API using your API key
 
@@ -46,7 +46,9 @@ This means tool descriptions, parameter names, types, and validation rules are a
 
 ### Organization scope
 
-Every whitelisted route is unprefixed, so without `EVER_WORKS_SCOPE_SLUG` each call runs in the caller's personal scope: lists show personal Tasks / Goals / Agents only, and the Organization-only tools (Fleet node affinity) answer `400`. Set the variable to an Organization slug to run under that Organization; the API resolves and authorises the slug exactly as it does for the web client, so it selects a scope the caller already has and cannot widen one. In HTTP mode the value applies to every caller of the server.
+Every whitelisted route is unprefixed, so without `EVER_WORKS_SCOPE_SLUG` each call runs in the caller's personal scope: lists show personal Tasks / Goals / Agents only, and the Organization-only tools (Fleet node affinity) answer `400`. Set the variable to an Organization slug to run under that Organization; the API resolves and authorises the slug exactly as it does for the web client, so it selects a scope the caller already has and cannot widen one.
+
+In HTTP mode one server serves many people, so each connection can choose for itself: send the header `x-ever-works-scope` with an Organization slug, or `@personal` for the personal workspace. `list_organizations` names the slugs you can use. Without the header the connection runs in the personal scope, as before. A value that cannot be a slug is refused with a `400` that names the header, and an Organization you don't belong to is refused by the API. When the operator set `EVER_WORKS_SCOPE_SLUG`, that value applies to every caller and the header is ignored.
 
 ### From a fleet run
 
@@ -99,7 +101,7 @@ EVER_WORKS_API_KEY=ew_live_... pnpm --filter=ever-works-mcp start:stdio
 EVER_WORKS_API_KEY=ew_live_... pnpm --filter=ever-works-mcp start:http
 ```
 
-In HTTP mode, every request to the `/mcp` endpoint needs a credential: an `Authorization: Bearer <API_KEY>` header, a per-user JWT in `x-ever-works-jwt`, or both, as `EVER_WORKS_MCP_AUTH_MODE` requires.
+In HTTP mode, every request to the `/mcp` endpoint needs a credential: an `Authorization: Bearer <API_KEY>` header, a personal API key or user JWT in `x-ever-works-jwt`, or both, as `EVER_WORKS_MCP_AUTH_MODE` requires.
 
 ## Claude Desktop Integration
 
@@ -150,9 +152,9 @@ Add the MCP server to your project's `.mcp.json`:
 > the Agent tools and `ever-works fleet …`: the same confirmation fields, the same typed refusals. See
 > [Fleet tools for Agents, the MCP server and the CLI](./fleet-agent-tools.md).
 
-The MCP server exposes 243 tools from the OpenAPI whitelist (all of them with `MCP_PRIVILEGED_TOOLS=true`; the privileged ones stay unregistered while it is off, the default), organized by domain below. The tables cover the main domains; the fleet machine tools (computers, sessions, checkouts, logs, commands, schedules, ports, files, virtual and cloud computers, Actions runners, usage) follow the fleet tool catalogue in `packages/contracts/src/fleet/fleet-tools.types.ts`. Each one's parameters and descriptions are auto-generated from the API's OpenAPI specification. The authoritative list is `apps/mcp/src/openapi-tools/whitelist.ts`; `apps/mcp/test/whitelist-tasks-inbox-goals-fleet.spec.ts` checks the counts on this page against it.
+The MCP server exposes 251 tools from the OpenAPI whitelist (all of them with `MCP_PRIVILEGED_TOOLS=true`; the privileged ones stay unregistered while it is off, the default), organized by domain below. The tables cover the main domains; the fleet machine tools (computers, sessions, checkouts, logs, commands, schedules, ports, files, virtual and cloud computers, Actions runners, usage) follow the fleet tool catalogue in `packages/contracts/src/fleet/fleet-tools.types.ts`. Each one's parameters and descriptions are auto-generated from the API's OpenAPI specification. The authoritative list is `apps/mcp/src/openapi-tools/whitelist.ts`; `apps/mcp/test/whitelist-tasks-inbox-goals-fleet.spec.ts` checks the counts on this page against it.
 
-Seven more tools are hand-written rather than derived from the spec and so are not in the whitelist or the tables below: the five `kb.*` Knowledge Base tools (`kb.list`, `kb.get`, `kb.create`, `kb.update`, `kb.lock`), `register_work` and `ping`. A connected client therefore sees at most **250 tools** in all: that count is with `MCP_PRIVILEGED_TOOLS=true`. With the switch off (the default) the privileged tools — deploy, plugin settings, run starters, destructive tools and the state-changing App Works tools — are not registered, so a client sees 207 tools (243 minus the 43 privileged ones, plus the seven hand-written tools). There is deliberately no `kb.unlock`: a lock is how the owner keeps agents off a document, so unlocking is a person's decision; a person unlocks in the app, the API or the CLI. Every `kb.*` result is fenced as untrusted data.
+Seven more tools are hand-written rather than derived from the spec and so are not in the whitelist or the tables below: the five `kb.*` Knowledge Base tools (`kb.list`, `kb.get`, `kb.create`, `kb.update`, `kb.lock`), `register_work` and `ping`. A connected client therefore sees at most **258 tools** in all: that count is with `MCP_PRIVILEGED_TOOLS=true`. With the switch off (the default) the privileged tools — deploy, plugin settings, run starters, destructive tools and the state-changing App Works tools — are not registered, so a client sees 215 tools (251 minus the 43 privileged ones, plus the seven hand-written tools). There is deliberately no `kb.unlock`: a lock is how the owner keeps agents off a document, so unlocking is a person's decision; a person unlocks in the app, the API or the CLI. Every `kb.*` result is fenced as untrusted data.
 
 ### Human-in-the-loop gates are not tools
 
@@ -190,7 +192,7 @@ The API cannot tell an MCP caller holding the owner's key from the owner. A tool
 | ---------------------- | ------------------------------------------------------------------- |
 | `submit_item`          | Add a single item to a work, or correct one with `replace_existing` |
 | `remove_item`          | Remove an item from a work                                          |
-| `update_item`          | Update item metadata (featured, order, tags)                        |
+| `update_item`          | Change the fields you send of an item, the others stay              |
 | `extract_item_details` | Extract item details from a URL using AI                            |
 
 ### Deployment (4 tools)
@@ -338,7 +340,7 @@ Goals are outcome-driven autopilot: the platform observes a metric and dispatche
 
 ### Fleet (8 tools)
 
-The Fleet is the owner's own machines enrolled as nodes; node-facing routes (enroll, heartbeat, lease) and enrollment tokens are deliberately not exposed. The three node-affinity tools are Organization-scoped: they need `EVER_WORKS_SCOPE_SLUG` (see [Organization scope](#organization-scope)) and answer `400` in the personal scope.
+The Fleet is the owner's own machines enrolled as nodes; node-facing routes (enroll, heartbeat, lease) and enrollment tokens are deliberately not exposed. The three node-affinity tools are Organization-scoped: they need an Organization, from the `x-ever-works-scope` header or `EVER_WORKS_SCOPE_SLUG` (see [Organization scope](#organization-scope)), and answer `400` in the personal scope.
 
 | Tool                              | Description                                                                                              |
 | --------------------------------- | -------------------------------------------------------------------------------------------------------- |
@@ -366,6 +368,26 @@ Agents are the workers; runs are their executions.
 | `pause_agent`      | Pause an Agent                 |
 | `resume_agent`     | Resume a paused Agent          |
 | `get_agent_budget` | Budget and spend of an Agent   |
+
+### Organizations (1 tool)
+
+| Tool                 | Description                                                                                                       |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `list_organizations` | The Organizations you belong to, with the slug for the `x-ever-works-scope` header ([scope](#organization-scope)) |
+
+### Workspace activity (7 tools)
+
+What happened in the workspace, for questions such as "what did my agents do last night, and did a schedule fail?". All seven only read. Running, pausing or resuming a schedule is not a tool: a person does it in the app.
+
+| Tool                   | Description                                                                               |
+| ---------------------- | ----------------------------------------------------------------------------------------- |
+| `search_workspace`     | Find Missions, Tasks, Agents, Works, Ideas, Skills, Teams and Knowledge documents by text |
+| `list_feed`            | The live feed, newest first; filter by Agent or kind, or show only what failed            |
+| `list_runs`            | The runs of all Agents for one day, week or month                                         |
+| `get_run_stats`        | Totals of that window: runs, success rate, errors, time, spend, tokens                    |
+| `get_run_receipt`      | One run's cost, usage, credits, files touched and Knowledge documents cited               |
+| `list_schedules`       | Every schedule in one list: next run, and the last result where the schedule keeps one    |
+| `get_schedules_health` | The schedules that can never run, each with the repair that would fix it                  |
 
 ### Agent Plugins (4 tools)
 
@@ -446,7 +468,7 @@ The tool's description, parameters, and validation are derived automatically fro
 - **API key authentication** — all requests are authenticated with your Ever Works API key
 - **Whitelist filtering** — only explicitly allowed endpoints are exposed as tools
 - **Human gates stay human** — the routes that answer an approval, resolve an escalation, approve a definition of done, force a Task past its approvers or switch its approver policy off (`requireAllApprovers`) are not tools, so an Agent bound to this server cannot approve its own work; never bind the server to an Agent with the owner's credentials
-- **Scope selection, not widening** — `EVER_WORKS_SCOPE_SLUG` is forwarded as `x-scope-slug` and the API authorises the caller against it the same way it does for the web client
+- **Scope selection, not widening** — `EVER_WORKS_SCOPE_SLUG`, or the caller's own `x-ever-works-scope` header, is forwarded as `x-scope-slug` and the API authorises the caller against it the same way it does for the web client
 - **Fleet run tokens are the narrowest credential here** — a run on one of your machines authenticates with an `ew_run_…` token bound to one job, one run, one Organization and one machine, expiring with that job's lease and revoked when it settles. It reaches the tool surface only: not `/api/auth/**`, not the fleet lease protocol, and not the fleet mutations. See [From a fleet run](#from-a-fleet-run)
 - **Request timeout** — API calls time out after 30 seconds
 

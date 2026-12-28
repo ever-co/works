@@ -8,6 +8,14 @@ const { inboxState, streamMock, approveMock, discardMock } = vi.hoisted(() => ({
         isLoading: true,
         error: null as Error | null,
         mutate: vi.fn(async () => undefined),
+        filter: 'all',
+        total: null as number | null,
+        totalOfAll: null as number | null,
+        messagesOfAll: [] as unknown[],
+        olderFailed: false,
+        setFilter: vi.fn(),
+        loadOlder: vi.fn(async () => undefined),
+        retry: vi.fn(async () => undefined),
     },
     streamMock: vi.fn(),
     approveMock: vi.fn(),
@@ -24,6 +32,12 @@ vi.mock('@/lib/hooks/use-inbox-stream', () => ({ useInboxStream: streamMock }));
 vi.mock('@/app/[locale]/(dashboard)/agents/[id]/inbox/actions', () => ({
     approveDraftAction: approveMock,
     discardDraftAction: discardMock,
+}));
+
+vi.mock('@/i18n/navigation', () => ({
+    Link: ({ children, href }: { children: React.ReactNode; href: string }) => (
+        <a href={href}>{children}</a>
+    ),
 }));
 
 import { AgentInboxPanel } from './AgentInboxPanel';
@@ -50,6 +64,14 @@ describe('AgentInboxPanel (AW-05)', () => {
         inboxState.messages = [];
         inboxState.isLoading = true;
         inboxState.error = null;
+        inboxState.filter = 'all';
+        inboxState.total = null;
+        inboxState.totalOfAll = null;
+        inboxState.messagesOfAll = [];
+        inboxState.olderFailed = false;
+        inboxState.setFilter.mockClear();
+        inboxState.loadOlder.mockClear();
+        inboxState.retry.mockClear();
         inboxState.mutate.mockClear();
         streamMock.mockClear();
         approveMock.mockReset();
@@ -169,5 +191,74 @@ describe('AgentInboxPanel (AW-05)', () => {
         fireEvent.click(screen.getByRole('button', { name: 'drafts.discard' }));
         expect(await screen.findByText('drafts.discarded')).toBeInTheDocument();
         expect(discardMock).toHaveBeenCalledWith('agent-1', 'd-1');
+    });
+
+    it('counts all the messages and loads older ones while there are any', () => {
+        const newest = [message({ id: 'm-1' }), message({ id: 'm-2' })];
+        const { rerender } = render(
+            <AgentInboxPanel agentId="agent-1" initialMessages={newest} initialTotal={120} />,
+        );
+        expect(screen.getByText('summary:{"count":120}')).toBeInTheDocument();
+        expect(screen.getByText('list.shown:{"shown":2,"total":120}')).toBeInTheDocument();
+        fireEvent.click(screen.getByRole('button', { name: 'list.older' }));
+        expect(inboxState.loadOlder).toHaveBeenCalledTimes(1);
+
+        inboxState.isLoading = false;
+        inboxState.messages = newest;
+        inboxState.total = 2;
+        inboxState.totalOfAll = 2;
+        rerender(<AgentInboxPanel agentId="agent-1" initialMessages={newest} initialTotal={120} />);
+        expect(screen.queryByRole('button', { name: 'list.older' })).not.toBeInTheDocument();
+    });
+
+    it('keeps the messages and the button when older ones could not be loaded', () => {
+        inboxState.olderFailed = true;
+        render(
+            <AgentInboxPanel
+                agentId="agent-1"
+                initialMessages={[message({ subject: 'Still here' })]}
+                initialTotal={120}
+            />,
+        );
+        expect(screen.getByRole('alert')).toHaveTextContent('list.failed');
+        expect(screen.getByText('Still here')).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'list.older' })).toBeEnabled();
+    });
+
+    it('shows the chosen direction and still announces the drafts of all messages', () => {
+        inboxState.isLoading = false;
+        inboxState.filter = 'inbound';
+        inboxState.total = 0;
+        inboxState.totalOfAll = 1;
+        inboxState.messagesOfAll = [message({ id: 'd-1', status: 'draft' })];
+        render(<AgentInboxPanel agentId="agent-1" initialMessages={[]} />);
+
+        const received = screen.getByRole('button', { name: 'list.received' });
+        expect(received).toHaveAttribute('aria-pressed', 'true');
+        expect(screen.getByText('list.noneReceived')).toBeInTheDocument();
+        expect(screen.getByTestId('agent-inbox-waiting-drafts')).toBeInTheDocument();
+
+        fireEvent.click(screen.getByRole('button', { name: 'list.sent' }));
+        expect(inboxState.setFilter).toHaveBeenCalledWith('outbound');
+    });
+
+    it('says that the messages could not be loaded instead of that there are none', () => {
+        inboxState.isLoading = false;
+        inboxState.error = new Error('offline');
+        render(<AgentInboxPanel agentId="agent-1" initialMessages={[]} />);
+        expect(screen.queryByText('empty')).not.toBeInTheDocument();
+        expect(screen.queryByText('summary:{"count":0}')).not.toBeInTheDocument();
+        fireEvent.click(screen.getByRole('button', { name: 'list.retry' }));
+        expect(inboxState.retry).toHaveBeenCalledTimes(1);
+    });
+
+    it('stays quiet when a refresh fails after the messages of a direction were loaded', () => {
+        inboxState.isLoading = false;
+        inboxState.filter = 'inbound';
+        inboxState.messages = [message({ direction: 'inbound', subject: 'Loaded before' })];
+        inboxState.error = new Error('offline');
+        render(<AgentInboxPanel agentId="agent-1" initialMessages={[]} />);
+        expect(screen.getByText('Loaded before')).toBeInTheDocument();
+        expect(screen.queryByRole('alert')).not.toBeInTheDocument();
     });
 });

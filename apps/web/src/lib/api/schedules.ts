@@ -28,6 +28,15 @@ export type ScheduleOwnerType =
 
 export type ScheduleStatus = 'active' | 'paused' | 'disabled' | 'error' | 'ended';
 
+/** The failures in a row of a recurring Task, as the row shows them. */
+export interface ScheduleFailures {
+    streak: number;
+    lastError: string | null;
+    /** Set when the platform paused it for failing. */
+    autoPausedAt: string | null;
+    pausesAfter: number;
+}
+
 /**
  * One unified schedule row returned by `GET /api/schedules`. Mirrors the
  * agent-side `ScheduleView` (kept as a local interface, matching the
@@ -55,6 +64,7 @@ export interface ScheduleEntry {
     controls?: ScheduleControls;
     pausedAt?: string | null;
     nextRunReasonKey?: ScheduleNextRunReasonKey | null;
+    failures?: ScheduleFailures | null;
     // Schedules on computers (FL-13) — workspace reads only.
     nodeId?: string | null;
     nodeName?: string | null;
@@ -116,7 +126,11 @@ export type ScheduleControlReasonKey =
     | 'noAuthoredForm'
     | 'notAvailableYet'
     | 'nodeOffline'
-    | 'consentMissing';
+    | 'consentMissing'
+    | 'runsOnComputer'
+    | 'resumeFirst'
+    | 'workPaused'
+    | 'workReadOnly';
 
 export interface ScheduleControls {
     runNow: boolean;
@@ -127,6 +141,13 @@ export interface ScheduleControls {
     reassign: boolean;
     pauseNeedsAcknowledgement: boolean;
     disabledReasons: Partial<Record<ScheduleControlName, ScheduleControlReasonKey>>;
+}
+
+/** `POST /api/schedules/:id/duplicate`: the copy, paused. */
+export interface ScheduleCopy {
+    id: string;
+    name: string;
+    ownerLink: string;
 }
 
 /** `GET /api/schedules/page` — one page of the workspace list. */
@@ -158,6 +179,66 @@ export interface GetSchedulePageParams extends GetSchedulesParams {
     q?: string;
 }
 
+export type ScheduleOccurrenceOutcome =
+    'upcoming' | 'paused' | 'running' | 'ran' | 'failed' | 'did-not-run' | 'unknown';
+
+/** Translation key (under `dashboard.schedules.calendar.reasons`) per reason. */
+export type ScheduleOccurrenceReasonKey =
+    | 'pausedAtTheTime'
+    | 'noAgent'
+    | 'tooManyOpen'
+    | 'cancelled'
+    | 'computerOffline'
+    | 'stillRunning'
+    | 'syncSkipped';
+
+/** One time of one schedule. */
+export interface ScheduleOccurrence {
+    scheduleId: string;
+    expectedAt: string;
+    outcome: ScheduleOccurrenceOutcome;
+    evidence: 'run' | 'sourceRecord' | 'none';
+    runId: string | null;
+    /** Where the outcome is told when there is no run to open. */
+    link: string | null;
+    durationMs: number | null;
+    costCents: number | null;
+    reasonKey: ScheduleOccurrenceReasonKey | null;
+}
+
+export interface ScheduleCalendarEntry {
+    id: string;
+    sourceType: ScheduleSourceType;
+    name: string;
+    link: string;
+    cadenceRaw: string | null;
+    cadenceHuman: string;
+    status: ScheduleStatus;
+    agentId: string | null;
+    agentName: string | null;
+}
+
+/** `GET /api/schedules/calendar`: every time inside a window. */
+export interface ScheduleCalendar {
+    from: string;
+    to: string;
+    generatedAt: string;
+    schedules: ScheduleCalendarEntry[];
+    occurrences: ScheduleOccurrence[];
+    /** Schedules with more times than fit: only their first `shown` are here, or none. */
+    truncated: { scheduleId: string; shown: number }[];
+    neverRuns: number;
+    eventDriven: number;
+    /** The next planned time of the matching schedules, also outside the window. */
+    nextRunAt: string | null;
+    degradedSources: ScheduleSourceType[];
+}
+
+export interface GetScheduleCalendarParams extends Omit<GetSchedulePageParams, 'cursor' | 'limit'> {
+    from: string;
+    to: string;
+}
+
 export interface ScheduleHealthFlag {
     id: string;
     sourceType: ScheduleSourceType;
@@ -184,7 +265,7 @@ export interface ScheduleHealthSummary {
     degradedSources: ScheduleSourceType[];
 }
 
-/** `POST /api/schedules/:id/run-now`. A Mission tick carries no run id. */
+/** `POST /api/schedules/:id/run-now`. Only `run` carries run ids: the other kinds make no Run. */
 export type ScheduleRunNowResult =
     | {
           kind: 'run';
@@ -203,12 +284,40 @@ export type ScheduleRunNowResult =
           outcome: string;
           ideasCreated: number | null;
           ideasQueued: number | null;
+      }
+    | {
+          kind: 'work-update';
+          scheduleId: string;
+          workId: string;
+          ownerLink: string;
+          nextRunAt: string | null;
+      }
+    | {
+          kind: 'data-sync';
+          scheduleId: string;
+          workId: string;
+          ownerLink: string;
+          outcome: 'synced' | 'started' | 'skipped' | 'failed';
+          reason: string | null;
       };
 
 export interface GetSchedulesParams {
     sourceType?: ScheduleSourceType;
     entityKind?: ScheduleOwnerType;
     enabledOnly?: boolean;
+}
+
+/** The filters the list and the calendar share. */
+function filterQuery(params: GetSchedulePageParams): URLSearchParams {
+    const query = new URLSearchParams();
+    if (params.sourceType) query.set('sourceType', params.sourceType);
+    if (params.entityKind) query.set('entityKind', params.entityKind);
+    if (params.enabledOnly) query.set('enabledOnly', 'true');
+    if (params.agentId) query.set('agentId', params.agentId);
+    if (params.status) query.set('status', params.status);
+    if (params.health) query.set('health', params.health);
+    if (params.q) query.set('q', params.q);
+    return query;
 }
 
 export const schedulesAPI = {
@@ -222,18 +331,18 @@ export const schedulesAPI = {
     },
 
     getPage: async (params: GetSchedulePageParams = {}): Promise<SchedulePage> => {
-        const searchParams = new URLSearchParams();
-        if (params.sourceType) searchParams.set('sourceType', params.sourceType);
-        if (params.entityKind) searchParams.set('entityKind', params.entityKind);
-        if (params.enabledOnly) searchParams.set('enabledOnly', 'true');
+        const searchParams = filterQuery(params);
         if (params.cursor) searchParams.set('cursor', params.cursor);
         if (params.limit) searchParams.set('limit', String(params.limit));
-        if (params.agentId) searchParams.set('agentId', params.agentId);
-        if (params.status) searchParams.set('status', params.status);
-        if (params.health) searchParams.set('health', params.health);
-        if (params.q) searchParams.set('q', params.q);
         const query = searchParams.toString();
         return serverFetch<SchedulePage>(`/schedules/page${query ? `?${query}` : ''}`);
+    },
+
+    getCalendar: async (params: GetScheduleCalendarParams): Promise<ScheduleCalendar> => {
+        const searchParams = filterQuery(params);
+        searchParams.set('from', params.from);
+        searchParams.set('to', params.to);
+        return serverFetch<ScheduleCalendar>(`/schedules/calendar?${searchParams.toString()}`);
     },
 
     getHealth: async (): Promise<ScheduleHealthSummary> =>
@@ -268,5 +377,17 @@ export const schedulesAPI = {
     resume: async (id: string): Promise<ScheduleEntry> =>
         serverFetch<ScheduleEntry>(`/schedules/${encodeURIComponent(id)}/resume`, {
             method: 'POST',
+        }),
+
+    duplicate: async (id: string): Promise<ScheduleCopy> =>
+        serverFetch<ScheduleCopy>(`/schedules/${encodeURIComponent(id)}/duplicate`, {
+            method: 'POST',
+        }),
+
+    reassign: async (id: string, agentId: string): Promise<ScheduleEntry> =>
+        serverFetch<ScheduleEntry>(`/schedules/${encodeURIComponent(id)}/reassign`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ agentId }),
         }),
 };

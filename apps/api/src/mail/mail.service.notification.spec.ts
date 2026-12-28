@@ -51,6 +51,16 @@ describe('MailService.sendNotificationEmail', () => {
         });
     });
 
+    it('says why it came in the words of the sender, escaped, when no switch caused it', async () => {
+        await service.sendNotificationEmail('owner@example.com', 'owner', {
+            ...context,
+            reason: 'You asked for a <test> email.',
+        });
+        const { text } = mailer.sendMail.mock.calls[0][0].context;
+        expect(text.reason).toBe('You asked for a &lt;test&gt; email.');
+        expect(text.change).toBe('Change what you hear about');
+    });
+
     it('carries every field the strict template reads, even without an action', async () => {
         await service.sendNotificationEmail('owner@example.com', 'owner', {
             ...context,

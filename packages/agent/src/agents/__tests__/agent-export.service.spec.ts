@@ -139,6 +139,36 @@ describe('AgentExportService', () => {
             const env = await svc.exportOne('u1', 'src-a');
             expect('memoryRecallEnabled' in env.model).toBe(false);
         });
+
+        it('leaves every id of the workspace out of a portable file', async () => {
+            agents.findByIdAndUser.mockResolvedValueOnce(
+                makeAgent({
+                    targets: [{ type: 'work', id: 'work-1' }],
+                    avatarMode: AgentAvatarMode.IMAGE,
+                    avatarImageUploadId: 'upload-1',
+                }),
+            );
+
+            const env = await svc.exportOne('u1', 'src-a', undefined, { portable: true });
+
+            const text = JSON.stringify(env);
+            for (const id of ['src-a', 'u1', 'work-1', 'upload-1']) {
+                expect(text).not.toContain(`"${id}"`);
+            }
+            expect('targets' in env.runtime).toBe(false);
+            expect(env.avatar.mode).toBe(AgentAvatarMode.INITIALS);
+            expect(env.files.soulMd).toBe('# Who I am\nThe boss.');
+        });
+
+        it('refuses a portable file with a key in the capabilities text', async () => {
+            const withKey = makeAgent({ capabilities: `Use sk-ant-${'a1B2'.repeat(12)}` });
+            agents.findByIdAndUser.mockResolvedValue(withKey);
+
+            await expect(
+                svc.exportOne('u1', 'src-a', undefined, { portable: true }),
+            ).rejects.toThrow(BadRequestException);
+            await expect(svc.exportOne('u1', 'src-a')).resolves.toBeDefined();
+        });
     });
 
     describe('importOne', () => {
@@ -303,6 +333,33 @@ describe('AgentExportService', () => {
                 'existing-ceo',
                 expect.objectContaining({ soulMd: '# Hi' }),
             );
+        });
+
+        it('keeps the assignments of an overwritten Agent when the file carries none', async () => {
+            const existing = makeAgent({
+                id: 'existing-ceo',
+                targets: [{ type: 'work', id: 'work-1' }],
+            });
+            agents.findByUserIdAndSlug.mockResolvedValueOnce(existing);
+            agents.findByIdAndUser.mockResolvedValueOnce(existing);
+            const env = baseEnvelope();
+            delete env.runtime.targets;
+
+            await svc.importOne('u1', env, { onConflict: 'overwrite' });
+
+            const [, patch] = agents.updateById.mock.calls[0];
+            expect('targets' in patch).toBe(false);
+        });
+
+        it('creates an Agent without assignments from a file that carries none', async () => {
+            agents.findByUserIdAndSlug.mockResolvedValue(null);
+            agents.create.mockResolvedValueOnce(makeAgent({ id: 'new-a' }));
+            const env = baseEnvelope();
+            delete env.runtime.targets;
+
+            await svc.importOne('u1', env);
+
+            expect(agents.create).toHaveBeenCalledWith(expect.objectContaining({ targets: null }));
         });
 
         describe('a schedule with no upcoming time', () => {

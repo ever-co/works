@@ -2,8 +2,9 @@ import type { Metadata } from 'next';
 import { pluginsAPI } from '@/lib/api/plugins';
 import { deviceAuthAPI } from '@/lib/api/plugins-capabilities/device-auth';
 import { oauthAPI, OAuthConnectionInfo } from '@/lib/api/plugins-capabilities/oauth';
+import { notFoundOrThrow } from '@/lib/api/not-found-or-throw';
 import { PluginSettings } from '@/components/plugins/PluginSettings';
-import { notFound } from 'next/navigation';
+import { resolvePublicApiBaseUrl } from '@/lib/fleet-flags';
 import { getTranslations } from 'next-intl/server';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -21,8 +22,8 @@ export default async function PluginDetailPage({ params }: PluginDetailPageProps
 
     try {
         plugin = await pluginsAPI.get(pluginId);
-    } catch {
-        notFound();
+    } catch (error) {
+        notFoundOrThrow(error);
     }
 
     let oauthConnection: OAuthConnectionInfo | null | undefined;
@@ -49,6 +50,7 @@ export default async function PluginDetailPage({ params }: PluginDetailPageProps
                 plugin={plugin}
                 oauthConnection={oauthConnection}
                 deviceAuthStatus={deviceAuthStatus}
+                apiBaseUrl={resolvePublicApiBaseUrl()}
             />
         </div>
     );

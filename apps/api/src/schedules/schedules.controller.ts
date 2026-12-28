@@ -15,8 +15,14 @@ import { Throttle } from '@nestjs/throttler';
 import { CurrentUser } from '../auth/decorators/user.decorator';
 import type { AuthenticatedUser } from '../auth/types/auth.types';
 import { ScopeContextService } from '../scope';
-import { ScheduleControlService, SchedulesService } from '@ever-works/agent/schedules';
+import {
+    ScheduleControlService,
+    ScheduleOccurrenceService,
+    SchedulesService,
+} from '@ever-works/agent/schedules';
 import type {
+    ScheduleCalendar,
+    ScheduleDuplicateResult,
     ScheduleHealthSummary,
     ScheduleOwnerType,
     SchedulePage,
@@ -28,8 +34,11 @@ import type {
 import { ScheduleQueryDto } from './dto/schedules-query.dto';
 import {
     PauseScheduleDto,
+    ReassignScheduleDto,
     RunScheduleNowDto,
+    ScheduleCalendarQueryDto,
     SchedulePageQueryDto,
+    ScheduleWorkspaceQueryDto,
 } from './dto/schedules-page-query.dto';
 import { ParseScheduleIdPipe } from './pipes/parse-schedule-id.pipe';
 
@@ -44,8 +53,8 @@ import { ParseScheduleIdPipe } from './pipes/parse-schedule-id.pipe';
  * `organizationId IS NULL`). There is no cross-user path — every source
  * query filters by `userId`, so isolation is structural (404-never-403).
  *
- * Schedules workspace: the paged read, the health dry run and the three
- * row controls. Literal segments (`page`, `health`) are declared before the
+ * Schedules workspace: the paged read, the health dry run and the row
+ * controls. Literal segments (`page`, `calendar`, `health`) are declared before the
  * `:id` routes, and a schedule id is validated by `ParseScheduleIdPipe`,
  * never `ParseUUIDPipe` — it is `${sourceType}:${ownerId}`.
  */
@@ -60,6 +69,7 @@ export class SchedulesController {
         // positional construction in the existing spec keeps compiling; a
         // module graph without it answers 503 on the control routes only.
         @Optional() private readonly controls?: ScheduleControlService,
+        @Optional() private readonly occurrences?: ScheduleOccurrenceService,
     ) {}
 
     @Get()
@@ -113,21 +123,32 @@ export class SchedulesController {
         @CurrentUser() auth: AuthenticatedUser,
         @Query() query: SchedulePageQueryDto,
     ): Promise<SchedulePage> {
-        const filters: SchedulePageFilters = {};
-        if (query.sourceType) filters.sourceType = query.sourceType;
-        if (query.entityKind) filters.ownerType = query.entityKind;
-        if (query.enabledOnly) filters.enabledOnly = true;
-        if (query.agentId) filters.agentId = query.agentId;
-        if (query.status) filters.status = query.status;
-        if (query.health) filters.health = query.health;
-        if (query.q) filters.q = query.q;
-        if (query.node) filters.nodeId = query.node;
-
         return this.schedulesService.getPage(
             { userId: auth.userId, organizationId: this.scopeContext.getOrganizationId() },
-            filters,
+            pageFilters(query),
             query.cursor ?? null,
             query.limit,
+        );
+    }
+
+    @Get('calendar')
+    @ApiOperation({
+        summary: 'When the schedules run inside a window, and whether they did',
+        description:
+            'Every time of every matching schedule between `from` and `to`: upcoming, paused, running, ran, failed, did-not-run or unknown. A time is did-not-run only when its source would have left a record; everything else without one is unknown. At most 500 times per schedule and 2,000 per answer, the rare schedules first; `truncated` names the ones that did not fit. 400 codes: CALENDAR_RANGE_TOO_WIDE (more than 92 days), CALENDAR_RANGE_INVALID. Takes the filters of GET /api/schedules/page.',
+    })
+    @ApiResponse({ status: 200, description: 'The times inside the window' })
+    async calendar(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Query() query: ScheduleCalendarQueryDto,
+    ): Promise<ScheduleCalendar> {
+        if (!this.occurrences) {
+            throw new ServiceUnavailableException('The calendar is not available here.');
+        }
+        return this.occurrences.getCalendar(
+            { userId: auth.userId, organizationId: this.scopeContext.getOrganizationId() },
+            { from: new Date(query.from), to: new Date(query.to) },
+            pageFilters(query),
         );
     }
 
@@ -151,7 +172,7 @@ export class SchedulesController {
     @ApiOperation({
         summary: 'Run a schedule now, out of band',
         description:
-            'Dispatches one fire immediately without moving the next scheduled fire. A recurring task or heartbeat returns the run ids; a mission tick raises ideas and returns the mission link instead. 409 codes: SCHEDULE_ALREADY_RUNNING, SCHEDULE_NO_AGENT, SCHEDULE_OWNER_ARCHIVED, SCHEDULE_CONTROL_UNAVAILABLE, SCHEDULE_TOO_MANY_OPEN (a recurring task at its open-instance limit; `force: true` runs it anyway). 404 for a schedule that is not yours.',
+            'Dispatches one fire immediately without moving the next scheduled fire. A recurring task or heartbeat returns the run ids; a mission tick raises ideas and returns the mission link instead. The content update of a Work goes on in the Work (`kind: work-update`), and a data sync answers how it went (`kind: data-sync`). 409 codes: SCHEDULE_ALREADY_RUNNING, SCHEDULE_NO_AGENT, SCHEDULE_OWNER_ARCHIVED, SCHEDULE_CONTROL_UNAVAILABLE, SCHEDULE_TOO_MANY_OPEN (a recurring task at its open-instance limit; `force: true` runs it anyway). 404 for a schedule that is not yours.',
     })
     async runNow(
         @CurrentUser() auth: AuthenticatedUser,
@@ -171,7 +192,7 @@ export class SchedulesController {
     @ApiOperation({
         summary: 'Pause a schedule, keeping its cadence',
         description:
-            'Pauses without deleting anything. A mission tick requires acknowledgeMissionPause=true (409 MISSION_PAUSE_NOT_ACKNOWLEDGED otherwise), because it pauses the whole mission. Returns the refreshed row.',
+            'Pauses without deleting anything. A mission tick requires acknowledgeMissionPause=true (409 MISSION_PAUSE_NOT_ACKNOWLEDGED otherwise), because it pauses the whole mission. The content update of a Work pauses for whoever may change that Work. Returns the refreshed row.',
     })
     async pause(
         @CurrentUser() auth: AuthenticatedUser,
@@ -198,6 +219,36 @@ export class SchedulesController {
         return this.requireControls().resume(this.context(auth), id);
     }
 
+    @Post(':id/duplicate')
+    @Throttle({ long: { limit: 30, ttl: 60_000 } })
+    @ApiOperation({
+        summary: 'Copy a recurring task schedule',
+        description:
+            'Copies the instructions, the cadence, the options and the assignees, not the run history. The copy has the same name with "(copy)" at the end and starts paused. Only a recurring task can be copied (409 SCHEDULE_NOT_DUPLICABLE otherwise). 404 for a schedule that is not yours.',
+    })
+    async duplicate(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', ParseScheduleIdPipe) id: string,
+    ): Promise<ScheduleDuplicateResult> {
+        return this.requireControls().duplicate(this.context(auth), id);
+    }
+
+    @Post(':id/reassign')
+    @HttpCode(HttpStatus.OK)
+    @Throttle({ long: { limit: 30, ttl: 60_000 } })
+    @ApiOperation({
+        summary: 'Hand a recurring task schedule to another agent',
+        description:
+            'The agent replaces every agent the schedule had. The instructions, the cadence, the options and the next fire stay. Only a recurring task can be reassigned (409 SCHEDULE_NOT_REASSIGNABLE otherwise). 409 AGENT_ARCHIVED for an archived agent, 404 for a schedule or an agent that is not yours. Returns the refreshed row.',
+    })
+    async reassign(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', ParseScheduleIdPipe) id: string,
+        @Body() body: ReassignScheduleDto,
+    ): Promise<ScheduleView> {
+        return this.requireControls().reassign(this.context(auth), id, body.agentId);
+    }
+
     private context(auth: AuthenticatedUser) {
         const scope = this.scopeContext.getScope();
         return {
@@ -213,4 +264,17 @@ export class SchedulesController {
         }
         return this.controls;
     }
+}
+
+function pageFilters(query: ScheduleWorkspaceQueryDto): SchedulePageFilters {
+    const filters: SchedulePageFilters = {};
+    if (query.sourceType) filters.sourceType = query.sourceType;
+    if (query.entityKind) filters.ownerType = query.entityKind;
+    if (query.enabledOnly) filters.enabledOnly = true;
+    if (query.agentId) filters.agentId = query.agentId;
+    if (query.status) filters.status = query.status;
+    if (query.health) filters.health = query.health;
+    if (query.q) filters.q = query.q;
+    if (query.node) filters.nodeId = query.node;
+    return filters;
 }

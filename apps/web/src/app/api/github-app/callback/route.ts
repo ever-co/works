@@ -1,5 +1,6 @@
 import { setAuthCookies } from '@/lib/auth';
 import { githubAppSetupCookieName, githubAppSetupCookieOptions } from '@/lib/auth/cookies';
+import { visitorBrowser } from '@/lib/api/sign-in-browser';
 import { API_URL, ROUTES } from '@/lib/constants';
 import { publicOriginFor } from '@/lib/public-origin';
 import { NextRequest, NextResponse } from 'next/server';
@@ -38,12 +39,14 @@ export async function GET(request: NextRequest) {
         );
 
     const binding = request.cookies.get(githubAppSetupCookieName())?.value;
+    const browser = visitorBrowser(request.headers);
     const response = await fetch(callbackUrl.toString(), {
         method: 'GET',
         headers: {
             Accept: 'application/json',
             // Server-to-server only; the API compares it with the state's hash.
             ...(binding ? { 'X-Ever-Works-Setup-Binding': binding } : {}),
+            ...(browser ? { 'User-Agent': browser } : {}),
         },
         cache: 'no-store',
     });

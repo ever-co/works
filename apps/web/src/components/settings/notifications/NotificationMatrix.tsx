@@ -31,6 +31,7 @@ import { MatrixGroup } from './MatrixGroup';
 import { MatrixRow, type RowState } from './MatrixRow';
 import { QuietHoursRow } from './QuietHoursRow';
 import { ResetDefaultsDialog } from './ResetDefaultsDialog';
+import { TestEmailButton } from './TestEmailButton';
 
 /** Clicks on one row inside this window collapse into one write carrying the final positions. */
 export const MATRIX_SAVE_DEBOUNCE_MS = 400;
@@ -111,6 +112,7 @@ export function NotificationMatrix({ initialMatrix }: { initialMatrix: Notificat
     const gridRef = useRef<HTMLDivElement>(null);
 
     const email = matrix.email;
+    const offersTestEmail = email.availability !== 'not-configured' && email.hasAddress !== false;
     const { visible, overflow } = useMemo(
         () => splitColumns(matrix.columns, matrix.limits.maxColumns),
         [matrix.columns, matrix.limits.maxColumns],
@@ -494,10 +496,11 @@ export function NotificationMatrix({ initialMatrix }: { initialMatrix: Notificat
                 })}
             </div>
 
-            <footer className="text-sm">
+            <footer className="flex flex-wrap items-start justify-between gap-x-6 gap-y-2 text-sm">
                 <Link href={ROUTES.DASHBOARD_SETTINGS_CHANNELS} className="text-primary underline">
                     {t('links.connectChannel')}
                 </Link>
+                {offersTestEmail && <TestEmailButton />}
             </footer>
 
             <div aria-live="polite" role="status" className="sr-only">

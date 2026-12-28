@@ -218,5 +218,11 @@
         "paidPlan": "planu płatnego",
         "eventTitle": "Rozliczenia",
         "action": "Zarządzaj rozliczeniami"
+    },
+    "test-email": {
+        "title": "Testowy e-mail",
+        "message": "E-mail działa. Powiadomienia, dla których włączysz E-mail, będą przychodzić na ten adres.",
+        "reason": "Otrzymujesz tę wiadomość, ponieważ w ustawieniach powiadomień wybrano wysłanie testowego e-maila.",
+        "action": "Otwórz ustawienia powiadomień"
     }
 }

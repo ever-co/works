@@ -57,9 +57,9 @@ import {
  *
  * ## What is NOT here
  *
- * `base64url-raw` and `pkcs12` are T42's (`tasks.md:156-157`, "the `pem` keypair
- * format here; other formats in T42"), so this spec asserts they are REFUSED
- * rather than implementing them.
+ * The other two keypair formats are T42's (`tasks.md:156-157`, "the `pem` keypair
+ * format here; other formats in T42"): `base64url-raw` has its own spec,
+ * `keypair-formats.spec.ts`, and `pkcs12` is asserted REFUSED here.
  */
 
 /**
@@ -421,10 +421,6 @@ describe('AppEnv generators (T10, plan §4.3:377-402)', () => {
         });
 
         it.each([
-            ['ed25519', 'base64url-raw'],
-            ['ec-p256', 'base64url-raw'],
-            ['rsa-2048', 'base64url-raw'],
-            ['rsa-4096', 'base64url-raw'],
             ['ed25519', 'pkcs12'],
             ['ec-p256', 'pkcs12'],
             ['rsa-2048', 'pkcs12'],

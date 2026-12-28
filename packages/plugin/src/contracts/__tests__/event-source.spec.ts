@@ -4,6 +4,7 @@ import {
 	isEventSourcePlugin,
 	supportsEventSourceBackfill,
 	clampEventSourceBackfillDays,
+	eventSourcePartStart,
 	EVENT_SOURCE_BACKFILL_MAX_DAYS,
 	type IEventSourcePlugin,
 	// Annotated so the destructured `backfill` parameter is typed: without it the
@@ -139,5 +140,23 @@ describe('event-source backfill (audit item (l))', () => {
 		expect(EVENT_SOURCE_BACKFILL_MAX_DAYS).toBe(90);
 		// A caller may tighten the bound but the clamp still applies.
 		expect(clampEventSourceBackfillDays(60, 30)).toBe(30);
+	});
+});
+
+describe('eventSourcePartStart', () => {
+	const sweep = { since: '2026-12-20T08:00:00.000Z', backfill: false };
+	const missed = { since: '2026-12-01T08:00:00.000Z', backfill: true };
+
+	it('starts a part an earlier pull missed where it is still to be read', () => {
+		const input = { since: sweep.since, missedParts: [{ part: 'deals', start: missed }] };
+
+		expect(eventSourcePartStart(input, 'deals', sweep)).toEqual(missed);
+	});
+
+	it('starts every other part with the sweep', () => {
+		const input = { since: sweep.since, missedParts: [{ part: 'deals', start: missed }] };
+
+		expect(eventSourcePartStart(input, 'contacts', sweep)).toEqual(sweep);
+		expect(eventSourcePartStart({ since: sweep.since }, 'deals', sweep)).toEqual(sweep);
 	});
 });

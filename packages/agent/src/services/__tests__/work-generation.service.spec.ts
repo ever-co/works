@@ -31,6 +31,11 @@ import { GenerationMethod } from '@src/items-generator/dto/create-items-generato
 import { createGenerationCancelledError, isGenerationCancelledError } from '@src/utils';
 import { GENERATION_CANCELLED } from '@src/constants/messages';
 import { WorkMemberRole } from '@src/entities/types';
+import {
+    toAccountBudgetExceeded,
+    type AccountBudgetGuardService,
+} from '@src/budgets/account-budget-guard.service';
+import type { UserBudgetSummary } from '@src/budgets/budget.service';
 import type { WorkAccessResult } from '../work-ownership.service';
 import type {
     CreateItemsGeneratorDto,
@@ -107,6 +112,7 @@ describe('WorkGenerationService', () => {
         opts: {
             withDispatcher?: boolean;
             withNotifications?: boolean;
+            accountBudgetGuard?: AccountBudgetGuardService;
         } = {},
     ): WorkGenerationService => {
         const withDispatcher = opts.withDispatcher ?? false;
@@ -135,7 +141,29 @@ describe('WorkGenerationService', () => {
             withNotifications ? notificationService : undefined,
             // EW-742 P3.2 T22 — Optional() stamper, undefined by default.
             withStamper as never,
+            undefined,
+            undefined,
+            opts.accountBudgetGuard,
         );
+    };
+
+    /** An account with overage off that spent $50.12 of its $50.00. */
+    const stoppedAccountGuard = (): AccountBudgetGuardService => {
+        const summary: UserBudgetSummary = {
+            userId: 'user-1',
+            periodStart: '2026-12-01T00:00:00.000Z',
+            periodEnd: '2027-01-01T00:00:00.000Z',
+            currentSpendCents: 5_012,
+            capCents: 5_000,
+            currency: 'usd',
+            percentUsed: 100.24,
+            allowOverage: false,
+            blocked: true,
+        };
+        return {
+            summarize: jest.fn().mockResolvedValue(summary),
+            assertCanSpend: jest.fn().mockRejectedValue(toAccountBudgetExceeded(summary)),
+        } as unknown as AccountBudgetGuardService;
     };
 
     let errorSpy: jest.SpyInstance;
@@ -1456,6 +1484,22 @@ describe('WorkGenerationService', () => {
             expect(dataGenerator.getConfig).not.toHaveBeenCalled();
         });
 
+        it('skips the slot, without a failure, while the account is stopped at its own monthly cap', async () => {
+            const user = buildUser();
+            const schedule = buildSchedule({ user: user as any, work: buildWork() as any });
+            workScheduleService.validateRunEntitlement.mockResolvedValue(true);
+            const service = buildService({ accountBudgetGuard: stoppedAccountGuard() });
+
+            const result = await service.runScheduledUpdate(schedule);
+
+            expect(result).toMatchObject({ slug: 'best-tools', status: 'skipped' });
+            expect(workScheduleService.finalizeScheduleRun).toHaveBeenCalledWith('schedule-1', {
+                status: 'skipped',
+                reason: expect.stringContaining('monthly spending cap of $50.00'),
+            });
+            expect(workRepository.claimGenerationStart).not.toHaveBeenCalled();
+        });
+
         it('skipped envelope falls back to schedule.workId when work.slug missing', async () => {
             const user = buildUser();
             const schedule = buildSchedule({
@@ -2310,6 +2354,17 @@ describe('WorkGenerationService', () => {
             await expect(
                 service.generateItems('work-1', { name: 'X', prompt: 'p' } as any, buildUser()),
             ).rejects.toBeInstanceOf(ConflictException);
+            expect(generationHistoryRepository.createEntry).not.toHaveBeenCalled();
+        });
+
+        it('starts nothing for an account stopped at its own monthly cap, and says which cap', async () => {
+            ownershipService.ensureCanEdit.mockResolvedValue({ work: buildWork() } as any);
+            const service = buildService({ accountBudgetGuard: stoppedAccountGuard() });
+
+            await expect(
+                service.generateItems('work-1', { name: 'X', prompt: 'p' } as any, buildUser()),
+            ).rejects.toThrow('monthly spending cap of $50.00');
+            expect(workRepository.claimGenerationStart).not.toHaveBeenCalled();
             expect(generationHistoryRepository.createEntry).not.toHaveBeenCalled();
         });
 

@@ -62,8 +62,8 @@ import { assertUuid } from '../../trigger/worker/utils/assert-uuid.utils';
  * failure BEFORE or AROUND it — `assertUuid` rejecting a payload id, the Nest
  * context failing to boot, `TriggerPluginHydratorService.initialize()`
  * throwing, an unexpected error out of the executor, or `maxDuration` expiry
- * — left the row `queued`/`running` forever, with `finishedAt` and
- * `durationMs` NULL and no cancel route to clear it.
+ * — left the row `queued`/`running` until its owner pressed Stop, with
+ * `finishedAt` and `durationMs` NULL.
  *
  * Two layers now cover that, the same pair `agent_runs` has:
  *

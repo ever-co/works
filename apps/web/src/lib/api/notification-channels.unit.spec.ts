@@ -34,6 +34,18 @@ describe('notificationChannelsAPI — endpoint URL shape (no /api double-prefix)
         expect(serverFetchMock).toHaveBeenCalledWith('/notification-channels');
     });
 
+    it('list asks for the paused channels only on request', async () => {
+        const { notificationChannelsAPI } = await importApi();
+        await notificationChannelsAPI.list({ includeDisabled: true });
+        expect(serverFetchMock).toHaveBeenCalledWith('/notification-channels?includeDisabled=true');
+    });
+
+    it('deliveries GETs /notification-channels/:id/deliveries', async () => {
+        const { notificationChannelsAPI } = await importApi();
+        await notificationChannelsAPI.deliveries('ch-1');
+        expect(serverFetchMock).toHaveBeenCalledWith('/notification-channels/ch-1/deliveries');
+    });
+
     it('create POSTs /notification-channels', async () => {
         const { notificationChannelsAPI } = await importApi();
         await notificationChannelsAPI.create({ pluginId: 'p', name: 'n', targetConfig: {} });

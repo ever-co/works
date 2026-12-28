@@ -310,7 +310,10 @@ describe('OnboardingRosterController', () => {
             expect(h.checklists.patch).toHaveBeenCalledWith(
                 'user-1',
                 null,
-                expect.objectContaining({ rosterAcknowledgedAt: expect.any(Date) }),
+                expect.objectContaining({
+                    rosterAcknowledgedAt: expect.any(Date),
+                    evaluatedAt: null,
+                }),
             );
         });
 

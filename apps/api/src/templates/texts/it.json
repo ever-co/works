@@ -218,5 +218,11 @@
         "paidPlan": "a pagamento",
         "eventTitle": "Fatturazione",
         "action": "Gestisci la fatturazione"
+    },
+    "test-email": {
+        "title": "Email di prova",
+        "message": "L’email funziona. Le notifiche per cui attivi Email arriveranno a questo indirizzo.",
+        "reason": "Ricevi questa email perché hai chiesto un’email di prova nelle impostazioni delle notifiche.",
+        "action": "Apri le impostazioni delle notifiche"
     }
 }

@@ -26,8 +26,8 @@ export interface WorkflowRunSweepSummary {
  * `workflow-run` task owns it from `markStarted` onward. That task declares
  * `retry: { maxAttempts: 1 }` — deliberately, because a graph walk is not
  * safely re-runnable — so if its machine dies before a terminal write there is
- * no redelivery. The row then reads `queued`/`running` forever, with
- * `finishedAt` and `durationMs` NULL, and there is no cancel route to clear it.
+ * no redelivery. The row then reads `queued`/`running` until its owner presses
+ * Stop, with `finishedAt` and `durationMs` NULL.
  *
  * The task's `onFailure` hook is the PRIMARY recovery path and covers every
  * failure the runtime reports. This sweep is the backstop for the failures it

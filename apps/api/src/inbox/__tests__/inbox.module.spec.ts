@@ -10,11 +10,22 @@ jest.mock('../../auth/auth.module', () => ({
     AuthModule: class AuthModule {},
 }));
 
-import { INBOX_PRODUCER, InboxService, type InboxProducer } from '@ever-works/agent/inbox';
+import { DistributedTaskLockService } from '@ever-works/agent/cache';
 import {
+    INBOX_PRODUCER,
+    INBOX_TASK_THREAD,
+    InboxAnswerUndoService,
+    InboxModule as AgentInboxModule,
+    InboxService,
+    type InboxProducer,
+    type InboxTaskThread,
+} from '@ever-works/agent/inbox';
+import {
+    TaskChatService,
     TASK_QUESTION_ANSWER_PORT,
     type TaskQuestionAnswerPort,
 } from '@ever-works/agent/tasks-domain';
+import { InboxDecisionSweepCronService } from '../inbox-decision-sweep-cron.service';
 import { InboxApiModule } from '../inbox.module';
 
 /**
@@ -162,6 +173,41 @@ describe('InboxApiModule — INBOX_PRODUCER binding', () => {
         expect(inbox.answerParkedTaskQuestion).toHaveBeenCalledWith(input);
     });
 
+    it('gets both services of the controller from the agent module', () => {
+        // Provided there but not exported = the API does not start.
+        const exported = Reflect.getMetadata(MODULE_METADATA.EXPORTS, AgentInboxModule);
+        expect(exported).toEqual(expect.arrayContaining([InboxService, InboxAnswerUndoService]));
+    });
+
+    it('tells the Task thread about a withdrawn answer as a line of the platform', async () => {
+        const providers = Reflect.getMetadata(MODULE_METADATA.PROVIDERS, InboxApiModule) as Array<
+            Record<string, unknown>
+        >;
+        const provider = providers.find((entry) => entry?.provide === INBOX_TASK_THREAD);
+        // InboxAnswerUndoService lives in another module: an unexported token never reaches it.
+        expect(Reflect.getMetadata(MODULE_METADATA.EXPORTS, InboxApiModule)).toContain(
+            INBOX_TASK_THREAD,
+        );
+        expect(provider!.inject).toEqual([ModuleRef]);
+
+        const chat = { post: jest.fn(async () => undefined) };
+        const get = jest.fn(() => chat);
+        const thread = (provider!.useFactory as (ref: unknown) => InboxTaskThread)({ get });
+        expect(get).not.toHaveBeenCalled();
+
+        await thread.answerWithdrawn({ userId: 'u1', taskId: 't1', question: 'Use Postgres?' });
+
+        expect(get).toHaveBeenCalledWith(TaskChatService, { strict: false });
+        expect(chat.post).toHaveBeenCalledWith('u1', {
+            taskId: 't1',
+            authorType: 'system',
+            authorId: null,
+            body: 'The earlier answer to "Use Postgres?" was withdrawn. It waits for a new one.',
+            messageKey: 'deliveryPosts.answerWithdrawn',
+            messageParams: { question: 'Use Postgres?' },
+        });
+    });
+
     it('the cyclic graph shape boots (this hangs with useExisting)', async () => {
         const TOKEN = 'PROBE_INBOX_PRODUCER';
 
@@ -213,4 +259,13 @@ describe('InboxApiModule — INBOX_PRODUCER binding', () => {
         expect(approvals.inbox).toBeDefined();
         await expect(approvals.inbox!.ping()).resolves.toBe('pong');
     }, 20_000);
+});
+
+describe('InboxApiModule — the decision clean-up', () => {
+    it('provides the schedule together with the lock it needs', () => {
+        const providers = Reflect.getMetadata(MODULE_METADATA.PROVIDERS, InboxApiModule);
+
+        expect(providers).toContain(InboxDecisionSweepCronService);
+        expect(providers).toContain(DistributedTaskLockService);
+    });
 });

@@ -45,6 +45,7 @@ export class NotificationRepository {
             offset = 0,
             category,
             includeSilent = false,
+            silentOnly = false,
         } = options;
 
         const queryBuilder = this.repository
@@ -67,7 +68,9 @@ export class NotificationRepository {
 
         // Attention controls (AW-13): a row written silently (the user turned
         // in-app off for its event) stays out of the default list.
-        if (!includeSilent) {
+        if (silentOnly) {
+            queryBuilder.andWhere('notification.isSilent = :isSilent', { isSilent: true });
+        } else if (!includeSilent) {
             queryBuilder.andWhere('notification.isSilent = :isSilent', { isSilent: false });
         }
 
@@ -76,7 +79,13 @@ export class NotificationRepository {
             now: Date.now(),
         });
 
-        queryBuilder.orderBy('notification.createdAt', 'DESC').skip(offset).take(limit);
+        // The id settles rows written in the same moment, so that no page
+        // repeats one or leaves one out.
+        queryBuilder
+            .orderBy('notification.createdAt', 'DESC')
+            .addOrderBy('notification.id', 'DESC')
+            .skip(offset)
+            .take(limit);
 
         return await queryBuilder.getMany();
     }

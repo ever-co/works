@@ -47,6 +47,7 @@ import { PluginSettingsService } from '../plugins/services/plugin-settings.servi
 import { WorkPluginRepository } from '../plugins/repositories/work-plugin.repository';
 import { PluginUsageService } from '../usage/plugin-usage.service';
 import { BudgetGuardService } from '../budgets/budget-guard.service';
+import { AccountBudgetGuardService } from '../budgets/account-budget-guard.service';
 import { PluginUsageCapability } from '@src/entities/plugin-usage-event.entity';
 import { UsageOutcome } from '@src/entities/_types';
 import { BaseFacadeService, FacadeError } from './base.facade';
@@ -173,6 +174,14 @@ function toPromptJsonSchema(schema: z.ZodType): Record<string, unknown> {
     }) as Record<string, unknown>;
 }
 
+/** What {@link AiFacadeService.describeChatModel} answers. */
+export interface ChatModelChoice {
+    providerId: string;
+    providerName: string;
+    /** `null` when nothing names a model: the provider then picks its own default. */
+    modelId: string | null;
+}
+
 @Injectable()
 export class AiFacadeService extends BaseFacadeService implements IAiFacade {
     protected readonly logger = new Logger(AiFacadeService.name);
@@ -196,6 +205,8 @@ export class AiFacadeService extends BaseFacadeService implements IAiFacade {
         private readonly modelRoutePlanner?: ModelRoutePlanner,
         // Platform demo mode — counts each AI call on a demo instance.
         @Optional() @Inject(DEMO_AI_QUOTA) private readonly demoQuota?: DemoAiQuotaPort,
+        // The account-wide monthly cap: it holds for calls without a Work too (chat, Ideas).
+        @Optional() private readonly accountBudgetGuard?: AccountBudgetGuardService,
     ) {
         super(registry, settingsService, workPluginRepository);
     }
@@ -396,9 +407,9 @@ export class AiFacadeService extends BaseFacadeService implements IAiFacade {
         settings: Record<string, unknown>,
         requestedMaxTokens?: number,
     ): Promise<void> {
-        if (!this.budgetGuard || !facadeOptions.workId || !facadeOptions.userId) {
-            return;
-        }
+        if (!facadeOptions.userId) return;
+        await this.accountBudgetGuard?.assertCanSpend(facadeOptions.userId);
+        if (!this.budgetGuard || !facadeOptions.workId) return;
         const estimatedCostCents = await this.estimateMaxCostCents(
             plugin,
             modelId,
@@ -738,10 +749,27 @@ export class AiFacadeService extends BaseFacadeService implements IAiFacade {
         }
     }
 
-    async createChatCompletion(
-        options: ChatCompletionOptions,
+    /**
+     * The provider and the model {@link createChatCompletion} would use for this
+     * call, without making it: nothing is sent, counted or recorded. Throws like
+     * the call itself when no provider is set up.
+     */
+    async describeChatModel(
+        options: Pick<ChatCompletionOptions, 'model'>,
         facadeOptions: FacadeOptions,
-    ): Promise<ChatCompletionResponse> {
+    ): Promise<ChatModelChoice> {
+        const { plugin, effectiveModel } = await this.chooseChatModel(options, facadeOptions);
+        return {
+            providerId: plugin.id,
+            providerName: plugin.providerName,
+            modelId: effectiveModel ?? null,
+        };
+    }
+
+    private async chooseChatModel(
+        options: Pick<ChatCompletionOptions, 'model'>,
+        facadeOptions: FacadeOptions,
+    ) {
         const routingHints = options as unknown as AiRoutingOptions;
         const route = await this.planModelRoute(facadeOptions, {
             providerId: facadeOptions.providerOverride,
@@ -776,6 +804,17 @@ export class AiFacadeService extends BaseFacadeService implements IAiFacade {
         const effectiveModel = demo
             ? pickFreeModel(requestedModel, settings, routingHints.complexity)
             : requestedModel;
+
+        return { route, demo, plugin, settings, account, effectiveModel };
+    }
+
+    async createChatCompletion(
+        options: ChatCompletionOptions,
+        facadeOptions: FacadeOptions,
+    ): Promise<ChatCompletionResponse> {
+        const routingHints = options as unknown as AiRoutingOptions;
+        const { route, demo, plugin, settings, account, effectiveModel } =
+            await this.chooseChatModel(options, facadeOptions);
 
         if (demo) await this.consumeDemoQuota(facadeOptions, 'interactive');
         await this.enforceBudget(

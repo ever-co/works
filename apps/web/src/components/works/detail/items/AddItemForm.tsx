@@ -1,29 +1,24 @@
 'use client';
 
-import {
-    useState,
-    useCallback,
-    memo,
-    Dispatch,
-    SetStateAction,
-    KeyboardEvent,
-    useEffect,
-} from 'react';
+import { useState, useCallback, memo, Dispatch, SetStateAction, useEffect } from 'react';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
-import { cn } from '@/lib/utils/cn';
 import { useTranslations } from 'next-intl';
-import { Loader2, Link2, Plus, X, Camera } from 'lucide-react';
+import { Loader2, Link2 } from 'lucide-react';
 import { extractItemDetails, captureScreenshot } from '@/app/actions/dashboard/items';
 import { toast } from 'sonner';
 import { CategoriesField } from './CategoriesField';
+import { CollectionField } from './CollectionField';
+import { ImagesField } from './ImagesField';
 import { useItemsContext } from './ItemsContext';
 import { ScreenshotProviderDialog } from './ScreenshotProviderDialog';
 import { MarkdownBodyField } from './MarkdownBodyField';
+import { PriceField } from './PriceField';
 import { TagsField, withTag } from './TagsField';
 import { WorkSiDraft } from './WorkSiDraft';
+import type { SiteEntry } from './site-entry';
 
 export interface ItemFormData {
     name: string;
@@ -31,16 +26,21 @@ export interface ItemFormData {
     source_url: string;
     categories: string[];
     tags: string[];
+    price: string;
     featured: boolean;
     pay_and_publish_now: boolean;
     slug: string;
     brand: string;
     brand_logo_url: string;
     images: string[];
+    /** Id of the collection, empty for none. */
+    collection: string;
     markdown: string;
 }
 
 interface AddItemFormProps {
+    /** Set when the items are pages of the Work's own site: the text comes first, a link is optional. */
+    entry?: SiteEntry | null;
     categories: string[];
     formData: ItemFormData;
     setFormData: Dispatch<SetStateAction<ItemFormData>>;
@@ -49,7 +49,32 @@ interface AddItemFormProps {
     isPending: boolean;
 }
 
+function useTextLabels(entry: SiteEntry | null) {
+    const tItem = useTranslations('dashboard.workDetail.items.addModal');
+    const tEntry = useTranslations('dashboard.workDetail.items.addEntry');
+    if (entry === null) {
+        return {
+            name: tItem('name'),
+            namePlaceholder: tItem('namePlaceholder'),
+            description: tItem('description'),
+            descriptionPlaceholder: tItem('descriptionPlaceholder'),
+            link: `${tItem('sourceUrl')} *`,
+            linkHelp: tItem('sourceUrlHelp'),
+        };
+    }
+    return {
+        name: tEntry('titleLabel'),
+        namePlaceholder: tEntry(`${entry}.titlePlaceholder`),
+        description: tEntry('shortDescription'),
+        descriptionPlaceholder: tEntry('shortDescriptionPlaceholder'),
+        link: tEntry('link'),
+        linkHelp: tEntry('linkHelp'),
+        bodyHelp: tEntry('bodyHelp'),
+    };
+}
+
 export const AddItemForm = memo(function AddItemForm({
+    entry = null,
     categories,
     formData,
     setFormData,
@@ -59,7 +84,8 @@ export const AddItemForm = memo(function AddItemForm({
 }: AddItemFormProps) {
     const t = useTranslations('dashboard.workDetail.items.addModal');
     const itemsT = useTranslations('dashboard.workDetail.items');
-    const { workId, screenshotProviders, activeScreenshotProvider } = useItemsContext();
+    const labels = useTextLabels(entry);
+    const { workId, screenshotProviders, activeScreenshotProvider, hasPrice } = useItemsContext();
     const [isExtracting, setIsExtracting] = useState(false);
     const [isCapturingScreenshot, setIsCapturingScreenshot] = useState(false);
     const [isScreenshotDialogOpen, setIsScreenshotDialogOpen] = useState(false);
@@ -257,26 +283,26 @@ export const AddItemForm = memo(function AddItemForm({
         await handleCaptureScreenshot(selectedScreenshotProvider);
     };
 
-    return (
+    const hasLink = Boolean(formData.source_url);
+    const offersLinkActions = entry === null || hasLink;
+
+    const sourceFields = (
         <>
-            <div className="space-y-4">
-                {/* Source URL with Extract Button */}
-                <div className="space-y-2">
-                    <label className="text-sm font-medium text-text dark:text-text-dark">
-                        {t('sourceUrl')} *
-                    </label>
-                    <div className="flex gap-2">
-                        <Input
-                            type="url"
-                            value={formData.source_url}
-                            onChange={(e) =>
-                                setFormData({ ...formData, source_url: e.target.value })
-                            }
-                            placeholder={t('sourceUrlPlaceholder')}
-                            variant="form"
-                            className="flex-1"
-                            disabled={isPending}
-                        />
+            <div className="space-y-2">
+                <label className="text-sm font-medium text-text dark:text-text-dark">
+                    {labels.link}
+                </label>
+                <div className="flex gap-2">
+                    <Input
+                        type="url"
+                        value={formData.source_url}
+                        onChange={(e) => setFormData({ ...formData, source_url: e.target.value })}
+                        placeholder={t('sourceUrlPlaceholder')}
+                        variant="form"
+                        className="flex-1"
+                        disabled={isPending}
+                    />
+                    {offersLinkActions && (
                         <Button
                             type="button"
                             variant="secondary"
@@ -291,43 +317,68 @@ export const AddItemForm = memo(function AddItemForm({
                             )}
                             <span className="ms-2">{t('extract')}</span>
                         </Button>
-                    </div>
-                    <p className="text-xs text-text-muted dark:text-text-muted-dark">
-                        {t('sourceUrlHelp')}
-                    </p>
+                    )}
                 </div>
+                <p className="text-xs text-text-muted dark:text-text-muted-dark">
+                    {labels.linkHelp}
+                </p>
+            </div>
 
-                {process.env.NEXT_PUBLIC_WORK_SI_ENABLED === 'true' && workId && (
-                    <WorkSiDraft
-                        key={workId + '-' + formData.source_url}
-                        workId={workId}
-                        url={formData.source_url}
-                        disabled={isPending || isExtracting}
-                        onApply={(item) => setFormData((prev) => ({ ...prev, ...item }))}
-                    />
-                )}
+            {process.env.NEXT_PUBLIC_WORK_SI_ENABLED === 'true' && workId && (
+                <WorkSiDraft
+                    key={workId + '-' + formData.source_url}
+                    workId={workId}
+                    url={formData.source_url}
+                    disabled={isPending || isExtracting}
+                    onApply={(item) => setFormData((prev) => ({ ...prev, ...item }))}
+                />
+            )}
+        </>
+    );
+
+    const bodyField = (
+        <MarkdownBodyField
+            value={formData.markdown}
+            onChange={(value) => setFormData({ ...formData, markdown: value })}
+            disabled={isPending}
+            help={labels.bodyHelp}
+        />
+    );
+
+    return (
+        <>
+            <div className="space-y-4">
+                {entry === null && sourceFields}
 
                 {/* Name */}
                 <Input
-                    label={`${t('name')} *`}
+                    label={`${labels.name} *`}
                     type="text"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    placeholder={t('namePlaceholder')}
+                    placeholder={labels.namePlaceholder}
                     variant="form"
                     disabled={isPending}
                 />
 
                 {/* Description */}
                 <Textarea
-                    label={`${t('description')} *`}
+                    label={`${labels.description} *`}
                     value={formData.description}
                     onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                    placeholder={t('descriptionPlaceholder')}
+                    placeholder={labels.descriptionPlaceholder}
                     rows={3}
                     variant="form"
                     disabled={isPending}
                 />
+
+                {hasPrice && (
+                    <PriceField
+                        value={formData.price}
+                        onChange={(price) => setFormData({ ...formData, price })}
+                        disabled={isPending}
+                    />
+                )}
 
                 {/* Categories */}
                 <CategoriesField
@@ -335,6 +386,14 @@ export const AddItemForm = memo(function AddItemForm({
                     selectedCategories={formData.categories}
                     onAddCategory={handleAddCategory}
                     onRemoveCategory={handleRemoveCategory}
+                    isPending={isPending}
+                />
+
+                {entry !== null && bodyField}
+
+                <CollectionField
+                    value={formData.collection}
+                    onChange={(collection) => setFormData({ ...formData, collection })}
                     isPending={isPending}
                 />
 
@@ -386,12 +445,8 @@ export const AddItemForm = memo(function AddItemForm({
                     disabled={isPending}
                 />
 
-                {/* Long-form markdown body (optional) */}
-                <MarkdownBodyField
-                    value={formData.markdown}
-                    onChange={(value) => setFormData({ ...formData, markdown: value })}
-                    disabled={isPending}
-                />
+                {entry === null && bodyField}
+                {entry !== null && sourceFields}
 
                 {/* Images (optional) */}
                 <ImagesField
@@ -400,7 +455,9 @@ export const AddItemForm = memo(function AddItemForm({
                     setImageInput={setImageInput}
                     onAddImage={handleAddImage}
                     onRemoveImage={handleRemoveImage}
-                    onCaptureScreenshot={handleOpenScreenshotDialog}
+                    onCaptureScreenshot={
+                        offersLinkActions ? handleOpenScreenshotDialog : undefined
+                    }
                     isCapturingScreenshot={isCapturingScreenshot}
                     sourceUrl={formData.source_url}
                     isPending={isPending}
@@ -438,126 +495,5 @@ export const AddItemForm = memo(function AddItemForm({
                 isSubmitting={isCapturingScreenshot}
             />
         </>
-    );
-});
-
-interface ImagesFieldProps {
-    images: string[];
-    imageInput: string;
-    setImageInput: (value: string) => void;
-    onAddImage: () => void;
-    onRemoveImage: (url: string) => void;
-    onCaptureScreenshot: () => void;
-    isCapturingScreenshot: boolean;
-    sourceUrl: string;
-    isPending: boolean;
-}
-
-const ImagesField = memo(function ImagesField({
-    images,
-    imageInput,
-    setImageInput,
-    onAddImage,
-    onRemoveImage,
-    onCaptureScreenshot,
-    isCapturingScreenshot,
-    sourceUrl,
-    isPending,
-}: ImagesFieldProps) {
-    const t = useTranslations('dashboard.workDetail.items.addModal');
-    const { screenshotProviders } = useItemsContext();
-
-    const isValidHttpUrl = (value: string) => {
-        try {
-            const url = new URL(value);
-            return url.protocol === 'http:' || url.protocol === 'https:';
-        } catch {
-            return false;
-        }
-    };
-
-    return (
-        <div className="space-y-2">
-            <label className="text-sm font-medium text-text dark:text-text-dark">
-                {t('images')}
-            </label>
-            <div className="flex gap-2">
-                <Input
-                    type="url"
-                    value={imageInput}
-                    onChange={(e) => setImageInput(e.target.value)}
-                    onKeyDown={(e: KeyboardEvent) => {
-                        if (e.key === 'Enter') {
-                            e.preventDefault();
-                            onAddImage();
-                        }
-                    }}
-                    placeholder={t('imagePlaceholder')}
-                    variant="form"
-                    className="flex-1"
-                    disabled={isPending}
-                />
-                <Button
-                    type="button"
-                    variant="secondary"
-                    onClick={onAddImage}
-                    disabled={isPending || !imageInput.trim()}
-                >
-                    <Plus className="w-4 h-4" />
-                </Button>
-            </div>
-            {screenshotProviders.length > 0 && (
-                <div className="flex items-center gap-2">
-                    <Button
-                        type="button"
-                        variant="secondary"
-                        size="sm"
-                        onClick={onCaptureScreenshot}
-                        disabled={
-                            isPending ||
-                            isCapturingScreenshot ||
-                            !sourceUrl ||
-                            !isValidHttpUrl(sourceUrl)
-                        }
-                        className="shrink-0"
-                    >
-                        {isCapturingScreenshot ? (
-                            <Loader2 className="w-4 h-4 animate-spin" />
-                        ) : (
-                            <Camera className="w-4 h-4" />
-                        )}
-                        <span className="ms-2">{t('captureScreenshot')}</span>
-                    </Button>
-                    <p className="text-xs text-text-muted dark:text-text-muted-dark">
-                        {t('captureScreenshotHelp')}
-                    </p>
-                </div>
-            )}
-            {images.length > 0 && (
-                <div className="flex flex-wrap gap-2 mt-2">
-                    {images.map((url) => (
-                        <span
-                            key={url}
-                            className={cn(
-                                'inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs max-w-[200px]',
-                                'bg-surface-secondary dark:bg-surface-secondary-dark',
-                                'text-text dark:text-text-dark',
-                            )}
-                        >
-                            <span dir="auto" className="truncate">
-                                {url}
-                            </span>
-                            <button
-                                type="button"
-                                onClick={() => onRemoveImage(url)}
-                                className="hover:opacity-70 shrink-0"
-                            >
-                                <X className="w-3 h-3" />
-                            </button>
-                        </span>
-                    ))}
-                </div>
-            )}
-        </div>
     );
 });

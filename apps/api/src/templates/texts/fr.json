@@ -218,5 +218,11 @@
         "paidPlan": "payant",
         "eventTitle": "Facturation",
         "action": "Gérer la facturation"
+    },
+    "test-email": {
+        "title": "E-mail de test",
+        "message": "L’e-mail fonctionne. Les notifications pour lesquelles vous activez E-mail arriveront à cette adresse.",
+        "reason": "Vous recevez cet e-mail parce que vous avez demandé un e-mail de test dans vos paramètres de notification.",
+        "action": "Ouvrir les paramètres de notification"
     }
 }

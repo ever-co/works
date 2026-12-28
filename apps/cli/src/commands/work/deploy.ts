@@ -1,432 +1,306 @@
 import { Command } from 'commander';
 import chalk from 'chalk';
-import ora from 'ora';
+import ora, { type Ora } from 'ora';
 import inquirer from 'inquirer';
 import { workRepositoryNames } from '@ever-works/cli-shared';
-import { requireAuth } from '../auth';
 import {
     getApiService,
-    DeploymentTeam,
-    DeployCapabilityResponse,
-    DeployProviderInfo,
+    type DeployCapabilityResponse,
+    type DeploymentTeam,
+    type DeployProviderInfo,
 } from '../../services/api.service';
-import { Work, WorkPromptService, GenerateStatusType, canEdit } from './work-prompt.service';
-import { handleCliError } from '../../utils/error';
+import {
+    addScriptOptions,
+    CommandRefusal,
+    confirmAction,
+    missingOption,
+    requireSomeoneToConfirm,
+    type Print,
+    type ScriptOptions,
+} from '../../utils/script-command';
+import { canAsk } from '../../utils/terminal';
+import { loadDeployProviders } from './deploy-providers';
+import { addWorkArgument, ensureDone, runOnWork, runStep, type WorkContext } from './open-work';
+import { idsOf, requireProvider } from './providers';
+import { watchWork } from './watch-work';
+import { GenerateStatusType, WorkPromptService, type Work } from './work-prompt.service';
 
-export const deployCommand = new Command('deploy')
-    .description('Deploy the website for a Work')
-    .action(async () => {
-        try {
-            console.log(chalk.cyan.bold('\nDeploy Website\n'));
+const MAX_UNATTENDED_WAIT = 30 * 60 * 1000;
 
-            // Step 1: Ensure user is authenticated
-            await requireAuth();
-
-            const apiService = getApiService();
-            const workPrompt = new WorkPromptService();
-
-            // Step 2: Select work
-            const selection = await workPrompt.promptWorkSelection();
-            if (selection.cancelled || !selection.work) {
-                console.log(chalk.yellow('\nOperation cancelled.'));
-                return;
-            }
-
-            const role = selection.role!;
-            const isShared = selection.isShared!;
-
-            console.log(
-                chalk.green(
-                    `\n✓ Selected Work: ${workPrompt.formatSelectedWork(selection.work, role, isShared)}`,
-                ),
-            );
-
-            if (!canEdit(role)) {
-                console.log(chalk.yellow('\n⚠ You do not have permission to perform this action.'));
-                console.log(chalk.gray(`  Your role: ${role}. Required: editor or higher.`));
-                return;
-            }
-
-            // Step 3: Parallel fetch — fresh work, deploy capability, deploy providers
-            const checkSpinner = ora('Checking deployment status...').start();
-
-            let work: Work;
-            let deployCheck: DeployCapabilityResponse;
-            let deployProviders: DeployProviderInfo[] = [];
-
-            try {
-                const [workResult, capabilityResult, providersResult] = await Promise.all([
-                    apiService.getWork(selection.work.id),
-                    apiService.checkDeployCapability(selection.work.id),
-                    apiService
-                        .getDeployProviders()
-                        .catch(() => ({ status: 'error', providers: [] })),
-                ]);
-
-                work = workResult.work;
-                deployCheck = capabilityResult;
-                deployProviders = providersResult.providers || [];
-                checkSpinner.stop();
-            } catch (error: any) {
-                checkSpinner.fail('Failed to check deployment status');
-                throw error;
-            }
-
-            // Step 4: generateStatus check
-            if (work.generateStatus?.status !== GenerateStatusType.GENERATED) {
-                console.log(chalk.yellow('\n⚠ Work content must be generated before deploying.'));
-                console.log(chalk.gray("  Use 'work generate' first."));
-                return;
-            }
-
-            // Step 5: State branching on deployProvider + canDeploy + isShared
-
-            // STATE A — No deploy provider set
-            if (!work.deployProvider) {
-                console.log(
-                    chalk.yellow('\n⚠ No deployment provider is configured for this Work.'),
-                );
-
-                if (deployProviders.length === 0) {
-                    console.log(
-                        chalk.gray(
-                            '  No deploy providers found. Configure one in Settings > Plugins.',
-                        ),
-                    );
-                    return;
-                }
-
-                const selectedProvider = await workPrompt.promptDeployProviderSelection(
-                    deployProviders.map((p) => ({
-                        id: p.id,
-                        name: p.name,
-                        enabled: p.enabled,
-                    })),
-                );
-
-                if (!selectedProvider) {
-                    console.log(chalk.yellow('\nDeployment skipped.'));
-                    return;
-                }
-
-                // Patch work with selected deploy provider
-                const patchSpinner = ora('Setting deploy provider...').start();
-                try {
-                    const patchResult = await apiService.patchWork(work.id, {
-                        deployProvider: selectedProvider,
-                    });
-                    work = withAnsweredNames(patchResult.work, work);
-                    patchSpinner.succeed(
-                        `Deploy provider set to ${chalk.white(getProviderName(selectedProvider, deployProviders))}`,
-                    );
-                } catch (error: any) {
-                    patchSpinner.fail('Failed to set deploy provider');
-                    throw error;
-                }
-
-                // Re-check capability after setting provider
-                try {
-                    deployCheck = await apiService.checkDeployCapability(work.id);
-                } catch {
-                    // If check fails, fall through — executeDeploy will handle errors
-                }
-
-                if (!deployCheck.canDeploy) {
-                    // Fall through to State B/C logic
-                    showTokenMessage(work, deployCheck, deployProviders);
-                    return;
-                }
-
-                // Provider set and can deploy — proceed to State D
-                await executeDeploy(apiService, work, deployProviders);
-                return;
-            }
-
-            // STATE B — Has provider, can't deploy, shared work
-            if (!deployCheck.canDeploy && deployCheck.isShared) {
-                const providerName = getProviderName(work.deployProvider, deployProviders);
-                console.log(chalk.gray(`\nDeploy provider: ${chalk.white(providerName)}`));
-                console.log(
-                    chalk.yellow(
-                        `\n⚠ The Work owner needs to configure their ${providerName} token in Settings > Plugins.`,
-                    ),
-                );
-                return;
-            }
-
-            // STATE C — Has provider, can't deploy, owned work
-            if (!deployCheck.canDeploy && !deployCheck.isShared) {
-                const providerName = getProviderName(work.deployProvider, deployProviders);
-                console.log(chalk.gray(`\nDeploy provider: ${chalk.white(providerName)}`));
-                console.log(
-                    chalk.yellow(`\n⚠ Configure your ${providerName} token in Settings > Plugins.`),
-                );
-
-                if (deployProviders.length > 0) {
-                    const { switchProvider } = await inquirer.prompt([
-                        {
-                            type: 'confirm',
-                            name: 'switchProvider',
-                            message: 'Would you like to switch deploy provider?',
-                            default: false,
-                        },
-                    ]);
-
-                    if (switchProvider) {
-                        const selectedProvider = await workPrompt.promptDeployProviderSelection(
-                            deployProviders.map((p) => ({
-                                id: p.id,
-                                name: p.name,
-                                enabled: p.enabled,
-                            })),
-                        );
-
-                        if (!selectedProvider) {
-                            console.log(chalk.yellow('\nDeployment skipped.'));
-                            return;
-                        }
-
-                        const patchSpinner = ora('Switching deploy provider...').start();
-                        try {
-                            const patchResult = await apiService.patchWork(work.id, {
-                                deployProvider: selectedProvider,
-                            });
-                            work = withAnsweredNames(patchResult.work, work);
-                            patchSpinner.succeed(
-                                `Deploy provider set to ${chalk.white(getProviderName(selectedProvider, deployProviders))}`,
-                            );
-                        } catch (error: any) {
-                            patchSpinner.fail('Failed to switch deploy provider');
-                            throw error;
-                        }
-
-                        // Re-check capability with new provider
-                        try {
-                            deployCheck = await apiService.checkDeployCapability(work.id);
-                        } catch {
-                            // Proceed anyway
-                        }
-
-                        if (deployCheck.canDeploy) {
-                            await executeDeploy(apiService, work, deployProviders);
-                            return;
-                        }
-
-                        // Still can't deploy with new provider
-                        const newProviderName = getProviderName(
-                            work.deployProvider!,
-                            deployProviders,
-                        );
-                        console.log(
-                            chalk.yellow(
-                                `\n⚠ Configure your ${newProviderName} token in Settings > Plugins.`,
-                            ),
-                        );
-                    }
-                }
-                return;
-            }
-
-            // STATE D — Has provider, can deploy
-            await executeDeploy(apiService, work, deployProviders);
-        } catch (error: any) {
-            handleCliError(error);
-
-            if (error.response?.status === 400) {
-                console.log(
-                    chalk.yellow('\n⚠ Deployment failed. Please verify your setup and try again.'),
-                );
-                const message = error.response?.data?.message;
-                if (message) {
-                    console.log(chalk.gray(`Details: ${message}`));
-                }
-            }
-
-            process.exit(1);
-        }
-    });
-
-/** The answer to a change of a Work carries no repository names. */
-function withAnsweredNames(changed: Work, before: Work): Work {
-    return { ...changed, repositoryNames: before.repositoryNames };
+interface DeployOptions extends ScriptOptions {
+    provider?: string;
+    team?: string;
 }
 
-/**
- * Executes the deployment flow (State D):
- * lookup existing deployment → team selection → confirm → deploy → poll
- */
-async function executeDeploy(
-    apiService: ReturnType<typeof getApiService>,
-    work: Work,
-    deployProviders: DeployProviderInfo[],
-) {
-    const providerName = getProviderName(work.deployProvider, deployProviders);
-    console.log(chalk.gray(`\nDeploy provider: ${chalk.white(providerName)}`));
+interface DeploySetup {
+    work: Work;
+    capability: DeployCapabilityResponse;
+    providers: DeployProviderInfo[];
+}
 
-    // Lookup existing deployment
+async function loadSetup(workId: string, options: DeployOptions): Promise<DeploySetup> {
+    const apiService = getApiService();
+    const spinner = ora('Checking deployment status...').start();
     try {
-        const lookup = await apiService.lookupExistingDeployment(work.id);
-        if (lookup.found && lookup.website) {
-            console.log(chalk.gray('Existing deployment:'), chalk.white(lookup.website));
-        }
-    } catch {
-        // Swallowed — same as web
-    }
-
-    // Fetch deployment teams
-    let deploymentTeams: DeploymentTeam[] = [];
-    let teamScope: string | undefined;
-
-    try {
-        const teamResponse = await apiService.getDeployTeamsForWork(work.id);
-        if (teamResponse.status === 'success' && Array.isArray(teamResponse.teams)) {
-            deploymentTeams = teamResponse.teams;
-        }
-    } catch {
-        // Continue without team selection
-    }
-
-    if (deploymentTeams.length > 0) {
-        console.log('');
-        const choices = deploymentTeams.map((team) => ({
-            name: team.name ? `${team.name} (${team.slug})` : team.slug,
-            value: team.slug,
-        }));
-
-        const { selectedTeamScope } = await inquirer.prompt([
-            {
-                type: 'list',
-                name: 'selectedTeamScope',
-                message: 'Select the team to deploy to:',
-                choices,
-                loop: false,
-            },
+        const [{ work }, capability, providers] = await Promise.all([
+            apiService.getWork(workId),
+            apiService.checkDeployCapability(workId),
+            loadDeployProviders(options.provider !== undefined),
         ]);
-
-        teamScope = selectedTeamScope;
-        const selectedChoice = choices.find((c) => c.value === teamScope);
-        console.log(
-            chalk.green(`\n✓ Selected deployment team: ${selectedChoice?.name || teamScope}`),
-        );
-    }
-
-    // Deploy summary and confirmation
-    console.log('');
-    console.log(chalk.gray('This will:'));
-    console.log(chalk.gray('  • Trigger the deployment workflow'));
-    console.log(chalk.gray('  • Deploy the website'));
-
-    const { website } = workRepositoryNames(work);
-    if (website) {
-        console.log(chalk.gray('\nSource repository:'), chalk.white(website));
-    }
-
-    const confirmed = await inquirer.prompt([
-        {
-            type: 'confirm',
-            name: 'proceed',
-            message: 'Proceed with deployment?',
-            default: true,
-        },
-    ]);
-
-    if (!confirmed.proceed) {
-        console.log(chalk.yellow('\nOperation cancelled.'));
-        return;
-    }
-
-    // Deploy website
-    const spinner = ora('Deploying website...').start();
-
-    try {
-        const response = await apiService.deployWebsite(work.id, {
-            teamScope,
-        });
-
-        if (response.status === 'error') {
-            spinner.fail('Deployment failed to start');
-            const message = (response as any).message || 'The API returned an error status.';
-            console.log(chalk.red(`\n✗ ${message}`));
-            if ((response as any).message?.toLowerCase().includes('token')) {
-                console.log(
-                    chalk.gray(
-                        'Hint: ensure your deployment token is configured in Plugin Settings.',
-                    ),
-                );
-            }
-            return;
-        }
-
-        console.log(chalk.green('\n✓ Deployment request accepted!'));
-        if (response.deploymentId) {
-            console.log(chalk.gray('Deployment ID:'), chalk.white(response.deploymentId));
-        }
-        if (response.repository) {
-            console.log(chalk.gray('Repository:'), chalk.white(response.repository));
-        }
-        if (teamScope) {
-            const teamLabel =
-                deploymentTeams.find((team) => team.slug === teamScope)?.name || teamScope;
-            console.log(chalk.gray('Deployment team:'), chalk.white(teamLabel));
-        }
-
-        const STOP_STATES = ['READY', 'ERROR', 'CANCELED', 'TIMEOUT'];
-
-        while (true) {
-            const { work: freshWork } = await apiService.getWork(work.id);
-
-            if (isDeploying(freshWork)) {
-                spinner.text = `Deployment state: ${freshWork.deploymentState}`;
-                await new Promise((resolve) => setTimeout(resolve, 5000));
-                continue;
-            }
-
-            switch (freshWork.deploymentState) {
-                case 'READY':
-                    spinner.succeed('Deployment completed successfully');
-                    break;
-                case 'ERROR':
-                    spinner.fail('Deployment failed');
-                    if (freshWork.generateStatus?.error) {
-                        console.log(chalk.red(`\n✗ ${freshWork.generateStatus.error}`));
-                    }
-                    break;
-                case 'CANCELED':
-                    spinner.warn('Deployment cancelled');
-                    break;
-                case 'TIMEOUT':
-                    spinner.fail('Deployment timed out');
-                    break;
-                case 'QUEUED':
-                    spinner.text = 'Deployment queued...';
-                    break;
-                case 'BUILDING':
-                    spinner.text = 'Deployment in progress...';
-                    break;
-                default:
-                    spinner.stop();
-                    break;
-            }
-
-            if (STOP_STATES.includes(freshWork.deploymentState as any)) {
-                console.log(
-                    chalk.blue('\nWebsite URL:'),
-                    chalk.white(freshWork.website || work.website || 'N/A'),
-                );
-                break;
-            }
-
-            await new Promise((resolve) => setTimeout(resolve, 5000));
-        }
+        spinner.stop();
+        return { work, capability, providers };
     } catch (error) {
-        spinner.fail('Deployment failed');
+        spinner.fail('Failed to check deployment status');
         throw error;
     }
 }
 
-function isDeploying(work: Work) {
+function getProviderName(providerId: string | undefined, providers: DeployProviderInfo[]): string {
+    if (!providerId) return 'Unknown';
+    const provider = providers.find((p) => p.id === providerId);
+    return provider?.name || providerId;
+}
+
+/** The provider named with `--provider`, once it is known and configured. */
+function readProvider(options: DeployOptions, providers: DeployProviderInfo[]): string | undefined {
+    if (options.provider === undefined) {
+        return undefined;
+    }
+    const named = { option: '--provider', kind: 'deploy provider', id: options.provider };
+    return requireProvider(named, providers).id;
+}
+
+async function askForProvider(
+    options: DeployOptions,
+    providers: DeployProviderInfo[],
+): Promise<string | null> {
+    if (!canAsk(Boolean(options.json))) {
+        throw missingOption(
+            '--provider',
+            `This Work has no deploy provider yet. Choose one with --provider: ${idsOf(providers)}.`,
+        );
+    }
+    const choices = providers.map(({ id, name, enabled }) => ({ id, name, enabled }));
+    return new WorkPromptService().promptDeployProviderSelection(choices);
+}
+
+/** Saves another deploy provider for the Work and checks again whether it can deploy. */
+async function changeProvider(setup: DeploySetup, provider: string): Promise<DeploySetup> {
+    const { work, providers } = setup;
+    const name = getProviderName(provider, providers);
+    const answer = await runStep(
+        {
+            start: 'Setting deploy provider...',
+            done: `Deploy provider set to ${chalk.white(name)}`,
+            failed: 'Failed to set deploy provider',
+        },
+        () => getApiService().patchWork(work.id, { deployProvider: provider }),
+    );
+    ensureDone(answer);
+
+    // The answer to a change of a Work carries no repository names.
+    const changed: Work = { ...answer.work, repositoryNames: work.repositoryNames };
+    try {
+        const capability = await getApiService().checkDeployCapability(work.id);
+        return { work: changed, capability, providers };
+    } catch {
+        return { ...setup, work: changed };
+    }
+}
+
+function describeMissingToken({ work, capability, providers }: DeploySetup): string {
+    const name = getProviderName(work.deployProvider, providers);
+    if (capability.isShared) {
+        return `The Work owner needs to configure their ${name} token in Settings > Plugins.`;
+    }
+    return `Configure your ${name} token in Settings > Plugins.`;
+}
+
+/** Offers another provider when the one of the Work has no token. Null when the person says no. */
+async function offerOtherProvider(
+    setup: DeploySetup,
+    options: DeployOptions,
+    print: Print,
+): Promise<DeploySetup | null> {
+    const { work, capability, providers } = setup;
+    const isOffered = !capability.isShared && providers.length > 0 && canAsk(Boolean(options.json));
+    if (!isOffered) {
+        return setup;
+    }
+
+    print(
+        chalk.gray(
+            `\nDeploy provider: ${chalk.white(getProviderName(work.deployProvider, providers))}`,
+        ),
+    );
+    print(chalk.yellow(`\n⚠ ${describeMissingToken(setup)}`));
+    const { switchProvider } = await inquirer.prompt([
+        {
+            type: 'confirm',
+            name: 'switchProvider',
+            message: 'Would you like to switch deploy provider?',
+            default: false,
+        },
+    ]);
+    if (!switchProvider) {
+        return setup;
+    }
+    const provider = await askForProvider(options, providers);
+    if (!provider) {
+        return null;
+    }
+    return changeProvider(setup, provider);
+}
+
+/** A Work with a deploy provider that can deploy it, or null when the person stopped. */
+async function prepareProvider(
+    setup: DeploySetup,
+    options: DeployOptions,
+    print: Print,
+): Promise<DeploySetup | null> {
+    const named = readProvider(options, setup.providers);
+    let ready: DeploySetup | null = setup;
+
+    if (named && named !== setup.work.deployProvider) {
+        ready = await changeProvider(setup, named);
+    } else if (!setup.work.deployProvider) {
+        print(chalk.yellow('\n⚠ No deployment provider is configured for this Work.'));
+        if (setup.providers.length === 0) {
+            throw new CommandRefusal(
+                'operation_failed',
+                'No deploy providers found. Configure one in Settings > Plugins.',
+            );
+        }
+        const chosen = await askForProvider(options, setup.providers);
+        if (!chosen) {
+            return null;
+        }
+        ready = await changeProvider(setup, chosen);
+    } else if (!setup.capability.canDeploy) {
+        ready = await offerOtherProvider(setup, options, print);
+    }
+
+    if (ready && !ready.capability.canDeploy) {
+        throw new CommandRefusal('operation_failed', describeMissingToken(ready));
+    }
+    return ready;
+}
+
+async function showExistingDeployment(workId: string, print: Print): Promise<void> {
+    try {
+        const lookup = await getApiService().lookupExistingDeployment(workId);
+        if (lookup.found && lookup.website) {
+            print(chalk.gray('Existing deployment:'), chalk.white(lookup.website));
+        }
+    } catch {
+        // Swallowed — same as web
+    }
+}
+
+/** The teams of the deploy provider, null when it did not tell them. */
+async function loadTeams(workId: string): Promise<DeploymentTeam[] | null> {
+    try {
+        const answer = await getApiService().getDeployTeamsForWork(workId);
+        const hasTeams = answer.status === 'success' && Array.isArray(answer.teams);
+        if (hasTeams) {
+            return answer.teams;
+        }
+    } catch {
+        // Only a team named on the command line needs the list
+    }
+    return null;
+}
+
+function teamLabel(team: DeploymentTeam): string {
+    if (!team.name) {
+        return team.slug;
+    }
+    return `${team.name} (${team.slug})`;
+}
+
+function findTeam(slug: string, teams: DeploymentTeam[] | null): DeploymentTeam {
+    if (!teams) {
+        throw new CommandRefusal(
+            'operation_failed',
+            `The teams of the deploy provider could not be read, so "${slug}" could not be checked. Nothing was deployed.`,
+        );
+    }
+    const team = teams.find((candidate) => candidate.slug === slug);
+    if (team) {
+        return team;
+    }
+    const known = teams.map((candidate) => candidate.slug).join(', ') || 'none';
+    throw new CommandRefusal(
+        'invalid',
+        `--team: the deploy provider has no team "${slug}". Its teams: ${known}.`,
+        { option: '--team' },
+    );
+}
+
+async function chooseTeam(
+    teams: DeploymentTeam[] | null,
+    options: DeployOptions,
+    print: Print,
+): Promise<DeploymentTeam | undefined> {
+    if (options.team !== undefined) {
+        return findTeam(options.team, teams);
+    }
+    if (!teams || teams.length === 0) {
+        return undefined;
+    }
+    if (!canAsk(Boolean(options.json))) {
+        if (teams.length === 1) {
+            return teams[0];
+        }
+        const slugs = teams.map((team) => team.slug).join(', ');
+        throw missingOption('--team', `Choose the team to deploy to with --team: ${slugs}.`);
+    }
+
+    print('');
+    const { selectedTeamScope } = await inquirer.prompt([
+        {
+            type: 'list',
+            name: 'selectedTeamScope',
+            message: 'Select the team to deploy to:',
+            choices: teams.map((team) => ({ name: teamLabel(team), value: team.slug })),
+            loop: false,
+        },
+    ]);
+    const team = findTeam(selectedTeamScope, teams);
+    print(chalk.green(`\n✓ Selected deployment team: ${teamLabel(team)}`));
+    return team;
+}
+
+async function requestDeployment(work: Work, team: DeploymentTeam | undefined, print: Print) {
+    try {
+        const response = await runStep(
+            {
+                start: 'Deploying website...',
+                done: 'Deployment request accepted!',
+                failed: 'Deployment failed to start',
+            },
+            () => getApiService().deployWebsite(work.id, { teamScope: team?.slug }),
+        );
+        const isTokenMissing =
+            response.status === 'error' && response.message?.toLowerCase().includes('token');
+        if (isTokenMissing) {
+            print(
+                chalk.gray('Hint: ensure your deployment token is configured in Plugin Settings.'),
+            );
+        }
+        ensureDone(response);
+        return response;
+    } catch (error) {
+        if (error.response?.status === 400) {
+            print(chalk.yellow('\n⚠ Deployment failed. Please verify your setup and try again.'));
+        }
+        throw error;
+    }
+}
+
+function isDeploying(work: Work): boolean {
     const hasDeploymentState = ['INITIALIZING', 'QUEUED', 'BUILDING'].includes(
-        work.deploymentState as any,
+        work.deploymentState as string,
     );
 
     const hasStartedAt =
@@ -436,29 +310,148 @@ function isDeploying(work: Work) {
     return Boolean(hasDeploymentState && hasStartedAt);
 }
 
-function getProviderName(providerId: string | undefined, providers: DeployProviderInfo[]): string {
-    if (!providerId) return 'Unknown';
-    const provider = providers.find((p) => p.id === providerId);
-    return provider?.name || providerId;
-}
-
-function showTokenMessage(
-    work: Work,
-    deployCheck: DeployCapabilityResponse,
-    deployProviders: DeployProviderInfo[],
-) {
-    const providerName = getProviderName(work.deployProvider, deployProviders);
-    console.log(chalk.gray(`\nDeploy provider: ${chalk.white(providerName)}`));
-
-    if (deployCheck.isShared) {
-        console.log(
-            chalk.yellow(
-                `\n⚠ The Work owner needs to configure their ${providerName} token in Settings > Plugins.`,
-            ),
-        );
-    } else {
-        console.log(
-            chalk.yellow(`\n⚠ Configure your ${providerName} token in Settings > Plugins.`),
-        );
+function waitingText(work: Work): string {
+    if (isDeploying(work)) {
+        return `Deployment state: ${work.deploymentState}`;
+    }
+    switch (work.deploymentState) {
+        case 'QUEUED':
+            return 'Deployment queued...';
+        case 'BUILDING':
+            return 'Deployment in progress...';
+        default:
+            return 'Waiting for the deployment...';
     }
 }
+
+/** Waits for the end of the deployment. Without a person who can stop it, at most 30 minutes. */
+async function followDeployment(work: Work, spinner: Ora, isUnattended: boolean): Promise<Work> {
+    const STOP_STATES = ['READY', 'ERROR', 'CANCELED', 'TIMEOUT'];
+    const startedAt = Date.now();
+    return watchWork<Work>(work.id, (current) => {
+        const hasEnded =
+            !isDeploying(current) && STOP_STATES.includes(current.deploymentState as string);
+        if (hasEnded) {
+            return current;
+        }
+        const hasWaitedTooLong = isUnattended && Date.now() - startedAt > MAX_UNATTENDED_WAIT;
+        if (hasWaitedTooLong) {
+            throw new CommandRefusal(
+                'timeout',
+                'The deployment was still running after 30 minutes. "works work status" shows how it ends.',
+                { deploymentState: current.deploymentState ?? null },
+            );
+        }
+        spinner.text = waitingText(current);
+        return null;
+    });
+}
+
+const FAILED_ENDS = {
+    ERROR: { label: 'Deployment failed', code: 'operation_failed' },
+    CANCELED: { label: 'Deployment cancelled', code: 'operation_failed' },
+    TIMEOUT: { label: 'Deployment timed out', code: 'timeout' },
+} as const;
+
+function failedEndOf(work: Work) {
+    return FAILED_ENDS[work.deploymentState as keyof typeof FAILED_ENDS];
+}
+
+/** The Work as it is after the deployment. Stops the command when the website is not online. */
+async function waitForDeployment(work: Work, options: DeployOptions, print: Print): Promise<Work> {
+    const spinner = ora('Waiting for the deployment...').start();
+    let deployed: Work;
+    try {
+        deployed = await followDeployment(work, spinner, !canAsk(Boolean(options.json)));
+    } catch (error) {
+        spinner.fail('Lost sight of the deployment');
+        throw error;
+    }
+
+    const website = deployed.website || work.website;
+    const failure = failedEndOf(deployed);
+    if (failure) {
+        spinner.fail(failure.label);
+        print(chalk.blue('\nWebsite URL:'), chalk.white(website || 'N/A'));
+        const reason = deployed.generateStatus?.error || `${failure.label}.`;
+        const details = { deploymentState: deployed.deploymentState, website: website ?? null };
+        throw new CommandRefusal(failure.code, reason, details);
+    }
+    spinner.succeed('Deployment completed successfully');
+    print(chalk.blue('\nWebsite URL:'), chalk.white(website || 'N/A'));
+    return { ...deployed, website };
+}
+
+async function deployWork(
+    { work: selected, print }: WorkContext,
+    options: DeployOptions,
+): Promise<object | null> {
+    requireSomeoneToConfirm(options);
+    const setup = await loadSetup(selected.id, options);
+    if (setup.work.generateStatus?.status !== GenerateStatusType.GENERATED) {
+        throw new CommandRefusal(
+            'operation_failed',
+            "Work content must be generated before deploying.\n  Use 'work generate' first.",
+        );
+    }
+
+    const ready = await prepareProvider(setup, options, print);
+    if (!ready) {
+        return null;
+    }
+    const { work, providers } = ready;
+    const providerName = getProviderName(work.deployProvider, providers);
+    print(chalk.gray(`\nDeploy provider: ${chalk.white(providerName)}`));
+    await showExistingDeployment(work.id, print);
+    const team = await chooseTeam(await loadTeams(work.id), options, print);
+
+    print('');
+    print(chalk.gray('This will:'));
+    print(chalk.gray('  • Trigger the deployment workflow'));
+    print(chalk.gray('  • Deploy the website'));
+    const { website: repository } = workRepositoryNames(work);
+    if (repository) {
+        print(chalk.gray('\nSource repository:'), chalk.white(repository));
+    }
+
+    const question = { message: 'Proceed with deployment?', default: true };
+    const isConfirmed = await confirmAction(question, options);
+    if (!isConfirmed) {
+        return null;
+    }
+
+    const response = await requestDeployment(work, team, print);
+    if (response.deploymentId) {
+        print(chalk.gray('Deployment ID:'), chalk.white(response.deploymentId));
+    }
+    if (response.repository) {
+        print(chalk.gray('Repository:'), chalk.white(response.repository));
+    }
+    if (team) {
+        print(chalk.gray('Deployment team:'), chalk.white(team.name || team.slug));
+    }
+
+    const deployed = await waitForDeployment(work, options, print);
+    return {
+        id: work.id,
+        slug: work.slug,
+        deploymentId: response.deploymentId ?? null,
+        deployProvider: work.deployProvider ?? null,
+        team: team?.slug ?? null,
+        repository: response.repository ?? repository,
+        deploymentState: deployed.deploymentState ?? null,
+        website: deployed.website ?? null,
+    };
+}
+
+const command = addWorkArgument(new Command('deploy').description('Deploy the website for a Work'))
+    .option('--provider <id>', 'Deploy provider to use; the Work keeps it')
+    .option('--team <slug>', 'Team of the deploy provider to deploy to');
+
+export const deployCommand = addScriptOptions(command).action(
+    async (reference: string | undefined, options: DeployOptions) => {
+        await runOnWork({ title: 'Deploy Website', reference, options, need: 'edit' }, (context) =>
+            deployWork(context, options),
+        );
+    },
+);

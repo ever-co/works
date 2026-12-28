@@ -1,5 +1,5 @@
 import { Logger } from '@nestjs/common';
-import { tasks } from '@trigger.dev/sdk';
+import { runs, tasks } from '@trigger.dev/sdk';
 import type { WorkflowRunDispatcher, WorkflowRunPayload } from '@ever-works/agent/tasks';
 
 /**
@@ -81,6 +81,17 @@ export const workflowRunTriggerAdapter: WorkflowRunDispatcher = {
                 err instanceof Error ? err.stack : undefined,
             );
             return null;
+        }
+    },
+
+    async cancelWorkflowRun(triggerRunId: string): Promise<boolean> {
+        try {
+            await runs.cancel(triggerRunId);
+            return true;
+        } catch (err) {
+            const reason = err instanceof Error ? err.message : String(err);
+            logger.warn(`workflow-run cancel failed (triggerRunId=${triggerRunId}): ${reason}`);
+            return false;
         }
     },
 };

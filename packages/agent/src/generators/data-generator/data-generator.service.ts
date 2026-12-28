@@ -16,6 +16,7 @@ import type {
     DirectoryChatConfig,
     Identifiable,
     ItemData,
+    MutableItemData,
     Category,
     Collection,
     Tag,
@@ -35,7 +36,7 @@ import { getWorkOwner } from '../../utils/work.utils';
 import pMap from 'p-map';
 import { config } from '../../config';
 import { PipelineOrchestratorService } from '../../pipeline';
-import { buildWorkChangelog } from '../../utils/work-changelog.utils';
+import { buildWorkChangelog, withChangelogNote } from '../../utils/work-changelog.utils';
 import { cloneFreshRepository } from '../../utils/fresh-repository-clone.utils';
 import {
     assertContentRepositoryTarget,
@@ -62,7 +63,11 @@ import { WorksConfigWriterService } from '@src/works-config/services/works-confi
 import { worksConfigSpecSource } from '@src/works-config/works-config-spec';
 import type { ResolvedWorksConfig } from '@src/works-config/services/works-config.service';
 import { redactSecrets } from '../../utils/secret-scan';
-import { commitAndPushChange } from '../../utils/git-push.utils';
+import {
+    commitAndPushChange,
+    commitAndPushOnce,
+    type CheckoutChange,
+} from '../../utils/git-push.utils';
 import { dataCheckoutOf, inTurnOnSharedCheckout } from '../../utils/shared-checkout.utils';
 import {
     pullAndRead,
@@ -75,8 +80,26 @@ import { SiteContentGeneratorService } from '../site-content/site-content-genera
 import { isSiteContentProfile, resolveGenerationProfile } from '../site-content/generation-profile';
 import { readEntriesPerRun, type EntriesPerRunSource } from '../site-content/entries-per-run';
 import { SITE_CONTENT_OUTPUT_KEY, type SiteContent } from '../site-content/site-content.types';
+import type { SiteContentEdit, StoredSiteCopy } from '../site-content/site-content.edit';
 import { STORE_DATA_CONFIG, withStoreCatalogBrief, withStorePrices } from './store-catalog';
 import { assignItemSlugs, slugOfItem } from './item-slugs';
+import {
+    changedParts,
+    keptPartsOf,
+    markSiteCopy,
+    marksAfter,
+    mergeKeptParts,
+    namePartsForPeople,
+    type KeptSiteCopy,
+    type SiteCopy,
+    type SiteCopyMarks,
+} from '../site-content/site-copy-marks';
+import {
+    FIRST_RUN_COMMIT,
+    lastGeneratedSiteCopy,
+    LATER_RUN_COMMIT,
+    RUN_PULL_REQUEST_TITLE,
+} from './generated-site-copy';
 import { keepSavedEntries, keepSavedSettings, savedItemSlugs } from './saved-meanwhile';
 import { indexRelationTargets, mergeItemRelations, withItemRelations } from './item-relations';
 
@@ -214,6 +237,39 @@ export type WebsiteCustomMenu = {
  */
 export type DataListChange<T, R> = (entries: T[]) => { entries: T[]; result: R };
 
+/** The site copy (`site.yml`) as its file holds it. */
+export type StoredSiteContent = { source: string; content: StoredSiteCopy };
+
+/** What a save of the site copy left behind. */
+export type SavedSiteContent = {
+    /** The copy as written. */
+    content: StoredSiteCopy;
+    /** The text of the published file: the one the save read when it was only proposed. */
+    source: string;
+    changed: SiteContentEdit['changed'];
+    /** The commit that published the change, when the git provider can tell. */
+    commit: string | null;
+    pullRequest: { number: number; url: string; branch: string } | null;
+};
+
+/** How a change that is proposed instead of published is presented. */
+type ProposedChange<T> = {
+    branchPrefix: string;
+    title: string;
+    body: (written: T) => string;
+};
+
+/** The change is on its branch, but the checks of the Work let no pull request open for it. */
+export class PullRequestWithheldError extends Error {
+    constructor(public readonly branch: string) {
+        super(
+            `No pull request was opened because the checks of this Work did not pass. ` +
+                `Your change is on the branch ${branch} of the data repository.`,
+        );
+        this.name = PullRequestWithheldError.name;
+    }
+}
+
 /** What a save of the website settings changes in `.works/works.yml`. */
 type WebsiteSettingsChange = {
     settings: WebsiteSettings;
@@ -303,6 +359,8 @@ export type InitializeResult =
            * orchestrators its website needs generating.
            */
           siteContentWritten?: boolean;
+          /** The parts of the site copy a person changed, which the run left as they were. */
+          keptSiteSections?: string[];
       }
     | {
           success: false;
@@ -320,9 +378,23 @@ type StoredData = {
     existingReferences: ReferenceEntry[];
     existingConfig: (IDataConfig & EntriesPerRunSource) | null;
     hasSiteContent?: boolean;
+    /** The site copy of a content kind, and what the run that wrote it remembered. */
+    siteCopy?: SiteCopy | null;
+    siteCopyMarks?: SiteCopyMarks | null;
+    /** The parts of the site copy a person changed: the run writes the others to go with them. */
+    keptSiteCopy?: SiteCopy;
     /** The repository could not be read, so this is not what it holds. */
     isUnread?: boolean;
 };
+
+/** The price a run found for a product, or the one it has: a person may have entered that. */
+function priceAfterRun(found: unknown, current: string | undefined): string | undefined {
+    const isFound = typeof found === 'string' && found.trim() !== '';
+    if (isFound) {
+        return found;
+    }
+    return current;
+}
 
 const nothingStored = (): StoredData => ({
     existingItems: [],
@@ -350,7 +422,15 @@ type GenerationRun = {
     createdRepository: GitRepository;
     warnings?: string[];
     worksConfig?: ResolvedWorksConfig | null;
+    logCollector?: GenerationLogCollector;
     throwIfCancelled: () => void;
+};
+
+/** The site copy a run puts into the repository. */
+type SiteCopyToWrite = {
+    /** Null when the stored copy stays as it is. */
+    copy: SiteCopy | null;
+    kept: KeptSiteCopy | null;
 };
 
 /** What a run wrote, committed and pushed. */
@@ -362,6 +442,7 @@ type WrittenGeneration = {
     prBody: string;
     mayOpenPullRequest: boolean;
     stats: GenerationStats;
+    keptSiteSections: string[];
 };
 
 type UpdateMarkdownTemplateResult = {
@@ -369,6 +450,21 @@ type UpdateMarkdownTemplateResult = {
     reason?: 'not_initialized' | 'no_changes';
     message?: string;
 };
+
+/** Says what a run left of the stored copy, for its log and its result; null when nothing. */
+function keptSiteCopyNote(siteCopy: SiteCopyToWrite | null): string | null {
+    if (!siteCopy?.kept) {
+        return null;
+    }
+    if (!siteCopy.copy) {
+        return (
+            'Nothing tells which sections of the stored copy a person changed, so this run left ' +
+            'all of it as it was. Recreate the Work to have the copy written new.'
+        );
+    }
+    const sections = namePartsForPeople(siteCopy.kept.parts).join(', ');
+    return `Kept the sections a person changed: ${sections}`;
+}
 
 @Injectable()
 export class DataGeneratorService {
@@ -559,6 +655,16 @@ export class DataGeneratorService {
         }
         throwIfCancelled();
 
+        // A landing page is written anew by every run, except for what a person changed on it.
+        const isRecreate = createItemsGeneratorDto.generation_method === GenerationMethod.RECREATE;
+        if (profile === 'landing-page' && !isRecreate) {
+            const kept = await this.findKeptSiteCopy(work, before);
+            if (kept) {
+                before = { ...before, siteCopyMarks: kept.marks };
+                existingData = { ...existingData, keptSiteCopy: keptPartsOf(kept) };
+            }
+        }
+
         // Execute pipeline to generate items
         const pipelineResult = await this.executePipeline(
             work,
@@ -719,6 +825,7 @@ export class DataGeneratorService {
                 createdRepository,
                 warnings,
                 worksConfig: options?.worksConfig,
+                logCollector,
                 throwIfCancelled,
             }),
         );
@@ -799,6 +906,9 @@ export class DataGeneratorService {
             };
             if (siteContent) {
                 result.siteContentWritten = true;
+            }
+            if (written.keptSiteSections.length > 0) {
+                result.keptSiteSections = written.keptSiteSections;
             }
             return result;
         } catch (err) {
@@ -881,6 +991,7 @@ export class DataGeneratorService {
             // Without a reading of the run's start to compare with, nothing counts as saved since.
             const now = before.isUnread ? before : await this.readStored(data, before);
             const savedItems = savedItemSlugs(before.existingItems, now.existingItems);
+            const siteCopy = siteContent ? await this.siteCopyToWrite(run, data) : null;
 
             // Name of the new branch if we are in update mode
             let newBranchName: string | null = null;
@@ -967,8 +1078,8 @@ export class DataGeneratorService {
                 );
             }
 
-            if (siteContent) {
-                promises.push(data.writeSiteContent(this.redactSiteContent(work, siteContent)));
+            if (siteCopy?.copy) {
+                promises.push(this.writeSiteCopy(data, siteCopy.copy, siteCopy.kept));
             } else {
                 // A run that keeps the stored copy (an update of a blog, website or
                 // knowledge base) still keeps its `kind` in step with the Work.
@@ -1046,7 +1157,7 @@ export class DataGeneratorService {
             await this.gitFacade.commit(
                 provider,
                 data.dir,
-                existed ? 'update items' : 'init repository',
+                existed ? LATER_RUN_COMMIT : FIRST_RUN_COMMIT,
                 work.resolveCommitter(user),
             );
 
@@ -1093,7 +1204,7 @@ export class DataGeneratorService {
                     ? [...(item.tags as readonly string[])]
                     : [...(item.tags as readonly Tag[])];
 
-                const mutableItem: ItemData = {
+                const mutableItem: MutableItemData = {
                     name: item.name,
                     description: item.description,
                     source_url: item.source_url,
@@ -1110,11 +1221,11 @@ export class DataGeneratorService {
                     images: item.images ? [...item.images] : undefined,
                     health: existingItem?.health,
                     source_validation: existingItem?.source_validation,
-                    // A store product's price (`withStorePrices`); no key for an item without one.
-                    ...(writesPrice && typeof item.price === 'string' && item.price.trim()
-                        ? { price: item.price }
-                        : {}),
                 };
+                const price = priceAfterRun(item.price, existingItem?.price);
+                if (writesPrice && price) {
+                    mutableItem.price = price;
+                }
                 const relations = mergeItemRelations(existingItem?.relations, item.relations, {
                     selfSlug: slug,
                     targets: relationTargets,
@@ -1206,7 +1317,10 @@ export class DataGeneratorService {
                 updatedItemsCount,
                 totalItemsCount: newItems.length,
                 metrics: this.convertPipelineMetrics(pipelineResult),
-                changelog: buildWorkChangelog(changelogEntries),
+                changelog: withChangelogNote(
+                    buildWorkChangelog(changelogEntries),
+                    keptSiteCopyNote(siteCopy),
+                ),
             };
 
             // The gate runs in the copy, so it needs the run's branch to be the one checked out.
@@ -1221,11 +1335,103 @@ export class DataGeneratorService {
                 prBody,
                 mayOpenPullRequest,
                 stats,
+                keptSiteSections: namePartsForPeople(siteCopy?.kept?.parts ?? []),
             };
         } catch (err) {
             this.logger.error('Failed to initialize data repository', err);
             return this.generationFailure(err, warnings);
         }
+    }
+
+    /**
+     * The copy a run writes: its own, and what a person changed as it stands right now. So a save
+     * made while the AI was at work stays too.
+     */
+    private async siteCopyToWrite(
+        run: GenerationRun,
+        data: DataRepository,
+    ): Promise<SiteCopyToWrite> {
+        const { work, before, logCollector } = run;
+        const generated = this.redactSiteContent(work, run.siteContent) as SiteCopy;
+        const stored = await this.readSiteCopy(work, data);
+        const kept = await this.findKeptSiteCopyOfRun(run, stored);
+        if (!kept) {
+            return { copy: generated, kept: null };
+        }
+
+        const siteCopy: SiteCopyToWrite = { copy: null, kept };
+        const profile = resolveGenerationProfile(work.kind);
+        if (kept.marks && isSiteContentProfile(profile)) {
+            siteCopy.copy = mergeKeptParts(generated, kept, profile);
+        }
+        const note = keptSiteCopyNote(siteCopy);
+        this.logger.log(`Site copy of "${work.slug}": ${note}`);
+        logCollector?.message(note, siteCopy.copy ? 'info' : 'warn');
+        return siteCopy;
+    }
+
+    /** What this run leaves of the copy in the repository; null when it writes all of it. */
+    private async findKeptSiteCopyOfRun(
+        run: GenerationRun,
+        stored: Pick<StoredData, 'siteCopy' | 'siteCopyMarks'>,
+    ): Promise<KeptSiteCopy | null> {
+        const { work, before, dto } = run;
+        if (dto.generation_method !== GenerationMethod.RECREATE) {
+            const siteCopyMarks = stored.siteCopyMarks ?? before.siteCopyMarks;
+            return this.findKeptSiteCopy(work, { ...stored, siteCopyMarks });
+        }
+
+        // A recreate writes everything new, except for what was saved after it started.
+        if (!stored.siteCopy || before.isUnread) {
+            return null;
+        }
+        const parts = changedParts(stored.siteCopy, markSiteCopy(before.siteCopy ?? {}));
+        return parts.length > 0 ? { copy: stored.siteCopy, parts, marks: {} } : null;
+    }
+
+    /**
+     * The parts of the stored copy a person changed after the run that wrote it, or null when there
+     * are none. Without marks of that run, the history of the file tells what it wrote; when that
+     * says nothing either, all of the copy is kept.
+     */
+    private async findKeptSiteCopy(
+        work: Work,
+        stored: Pick<StoredData, 'siteCopy' | 'siteCopyMarks'>,
+    ): Promise<KeptSiteCopy | null> {
+        const { siteCopy } = stored;
+        if (!siteCopy) {
+            return null;
+        }
+        const marks = stored.siteCopyMarks ?? (await this.marksFromHistory(work));
+        const parts = changedParts(siteCopy, marks ?? {});
+        return parts.length > 0 ? { copy: siteCopy, parts, marks } : null;
+    }
+
+    private async marksFromHistory(work: Work): Promise<SiteCopyMarks | null> {
+        const repository = { owner: work.getRepoOwner(), repo: work.getDataRepo() };
+        try {
+            const generated = await lastGeneratedSiteCopy(this.gitFacade, repository, {
+                userId: this.getWorkOwner(work).id,
+                providerId: work.gitProvider,
+                workId: work.id,
+            });
+            return generated ? markSiteCopy(generated) : null;
+        } catch (error) {
+            const reason = error instanceof Error ? error.message : String(error);
+            this.logger.warn(
+                `The history of ${SITE_CONTENT_FILE} of "${work.slug}" cannot be read: ${reason}`,
+            );
+            return null;
+        }
+    }
+
+    private async writeSiteCopy(
+        data: DataRepository,
+        copy: SiteCopy,
+        kept: KeptSiteCopy | null,
+    ): Promise<void> {
+        await data.writeSiteContent(copy);
+        await data.writeSiteContentMarks(marksAfter(copy, kept));
     }
 
     private generationFailure(
@@ -1501,6 +1707,76 @@ export class DataGeneratorService {
     }
 
     /**
+     * The site copy of a content kind as its file stands, or null when no run has written one. A
+     * repository that can't be read, or a file that is no copy any more, throws.
+     */
+    async getSiteContent(work: Work, user: User): Promise<StoredSiteContent | null> {
+        return this.readRepository(readForPage, work, user, (data) =>
+            data.readSiteContentFile<StoredSiteCopy>(),
+        );
+    }
+
+    /**
+     * Change the site copy as its file stands. `edit` gets the stored copy, read again after the
+     * pull that follows a refused push, and may refuse the change by throwing. A change that says
+     * nothing new is not committed. With `propose` the change goes to a branch of its own and a pull
+     * request, and the published copy stays as it is.
+     */
+    async changeSiteContent(
+        work: Work,
+        user: User,
+        edit: (stored: StoredSiteContent | null) => SiteContentEdit,
+        options: { propose?: boolean } = {},
+    ): Promise<SavedSiteContent> {
+        const unchanged: { saved?: SavedSiteContent } = {};
+        const write = async (data: DataRepository, touched: string[]) => {
+            const stored = await data.readSiteContentFile<StoredSiteCopy>();
+            const { next, changed } = edit(stored);
+            if (stored && changed.length === 0) {
+                unchanged.saved = { ...stored, changed, commit: null, pullRequest: null };
+                throw new NothingToCommitError();
+            }
+            const content = this.redactSiteContent(work, next) as StoredSiteCopy;
+            touched.push(SITE_CONTENT_FILE);
+            await data.writeSiteContent(content);
+            return { content, changed, before: stored?.source ?? '' };
+        };
+        const message = 'update home page copy';
+        try {
+            if (options.propose) {
+                const proposed = await this.proposeDataChange(work, user, message, write, {
+                    branchPrefix: 'update-home-page',
+                    title: `Update home page copy - ${format(new Date(), 'MM/dd/yyyy HH:mm')}`,
+                    body: ({ changed }) => this.siteContentPullRequestBody(changed),
+                });
+                const { content, changed, before } = proposed.written;
+                const { pullRequest } = proposed;
+                return { content, source: before, changed, commit: null, pullRequest };
+            }
+            let published = { source: '', commit: null as string | null };
+            const written = await this.commitDataChange(work, user, message, write, async (dir) => {
+                const data = await DataRepository.create(dir, getWorkDefaultDataConfig(work));
+                const file = await data.readSiteContentFile();
+                const commit = await this.gitFacade.resolveRef(work.gitProvider, dir, 'HEAD');
+                published = { source: file?.source ?? '', commit };
+            });
+            const { content, changed } = written;
+            return { content, changed, ...published, pullRequest: null };
+        } catch (error) {
+            if (error instanceof NothingToCommitError && unchanged.saved) {
+                return unchanged.saved;
+            }
+            throw error;
+        }
+    }
+
+    private siteContentPullRequestBody(changed: SiteContentEdit['changed']): string {
+        const parts = changed.map((part) => `- ${part}`).join('\n');
+        const platform = `[${config.branding.getAppName()}](${config.branding.getPlatformWebsite()})`;
+        return `Update the home page copy in \`${SITE_CONTENT_FILE}\`:\n\n${parts}\n\nGenerated by ${platform}`;
+    }
+
+    /**
      * Write a change into the Work's data repository, then commit and push it. A push refused
      * because somebody pushed after the pull is tried once more on top of their commits: `write`
      * runs again on a repository read anew, since this one keeps what it read the first time.
@@ -1508,45 +1784,110 @@ export class DataGeneratorService {
      * back for those only. The change takes the turn of the Work's item calls on the shared copy,
      * so that it is never taken back while one of them is between its write and its commit, and
      * nothing pulls over what one of them staged. A Work without a repository is refused first.
+     * `afterPush` reads the pushed copy while the turn still lasts.
      */
     private async commitDataChange<T>(
         work: Work,
         user: User,
         message: string,
         write: (data: DataRepository, touched: string[]) => Promise<T>,
+        afterPush?: (dir: string) => Promise<void>,
     ): Promise<T> {
         assertWorkHasRepository(work);
+        return inTurnOnSharedCheckout(dataCheckoutOf(work), async () => {
+            const change = await this.dataChangeInCheckout(work, user, message, write);
+            const written = await commitAndPushChange(this.gitFacade, change);
+            await afterPush?.(change.dir);
+            return written;
+        });
+    }
+
+    /**
+     * Write a change into the Work's data repository on a branch of its own and open a pull request
+     * for it, in the Work's turn on the shared copy, which is back on its main branch afterwards.
+     */
+    private async proposeDataChange<T>(
+        work: Work,
+        user: User,
+        message: string,
+        write: (data: DataRepository, touched: string[]) => Promise<T>,
+        proposal: ProposedChange<T>,
+    ): Promise<{ written: T; pullRequest: { number: number; url: string; branch: string } }> {
+        assertWorkHasRepository(work);
+        return inTurnOnSharedCheckout(dataCheckoutOf(work), async () => {
+            const change = await this.dataChangeInCheckout(work, user, message, write);
+            const { provider, owner, repo, dir, gitOptions } = change;
+            const base = await this.gitFacade.getMainBranch(provider, dir);
+            if (!base) {
+                throw new BadRequestException(
+                    `The data repository ${owner}/${repo} has no main branch to open a pull request against.`,
+                );
+            }
+            const branch = await this.gitFacade.switchBranch(
+                provider,
+                dir,
+                `${proposal.branchPrefix}-${Date.now()}`,
+                true,
+            );
+            try {
+                const written = await commitAndPushOnce(this.gitFacade, change);
+                if (!(await this.prAllowed(work, dir))) {
+                    throw new PullRequestWithheldError(branch);
+                }
+                const { number, url } = await this.gitFacade.createPullRequest(
+                    {
+                        owner,
+                        repo,
+                        head: branch,
+                        base,
+                        title: proposal.title,
+                        body: proposal.body(written),
+                    },
+                    gitOptions,
+                );
+                return { written, pullRequest: { number, url, branch } };
+            } finally {
+                await this.gitFacade.switchBranch(provider, dir, base).catch((error: unknown) => {
+                    const reason = error instanceof Error ? error.message : String(error);
+                    this.logger.warn(`${dir} stays on the branch ${branch}: ${reason}`);
+                });
+            }
+        });
+    }
+
+    /** A change of the Work's data repository, in its shared copy pulled up to date. */
+    private async dataChangeInCheckout<T>(
+        work: Work,
+        user: User,
+        message: string,
+        write: (data: DataRepository, touched: string[]) => Promise<T>,
+    ): Promise<CheckoutChange<T>> {
         const workOwner = this.getWorkOwner(work);
         const committer = work.resolveCommitter(user);
+        const owner = work.getRepoOwner();
         const repo = work.getDataRepo();
         const gitOptions = {
             userId: workOwner.id,
             providerId: work.gitProvider,
             workId: work.id,
         };
+        const dir = await this.gitFacade.cloneOrPull({ owner, repo, committer }, gitOptions);
 
-        return inTurnOnSharedCheckout(dataCheckoutOf(work), async () => {
-            const dest = await this.gitFacade.cloneOrPull(
-                { owner: work.getRepoOwner(), repo, committer },
-                gitOptions,
-            );
-
-            return commitAndPushChange(this.gitFacade, {
-                provider: work.gitProvider,
-                owner: work.getRepoOwner(),
-                repo,
-                dir: dest,
-                committer,
-                gitOptions,
-                writeAndStage: async (touched) => {
-                    const data = await DataRepository.create(dest, getWorkDefaultDataConfig(work));
-                    const written = await write(data, touched);
-                    await this.gitFacade.addAll(work.gitProvider, data.dir, { paths: touched });
-                    return written;
-                },
-                commitMessage: () => message,
-            });
-        });
+        return {
+            provider: work.gitProvider,
+            owner,
+            repo,
+            dir,
+            committer,
+            gitOptions,
+            writeAndStage: async (touched) => {
+                const data = await DataRepository.create(dir, getWorkDefaultDataConfig(work));
+                const written = await write(data, touched);
+                await this.gitFacade.addAll(work.gitProvider, data.dir, { paths: touched });
+                return written;
+            },
+            commitMessage: () => message,
+        };
     }
 
     async count(work: Work, user: User) {
@@ -1860,6 +2201,7 @@ export class DataGeneratorService {
             existingReferences: ReferenceEntry[];
             existingConfig: any;
             hasSiteContent?: boolean;
+            keptSiteCopy?: SiteCopy;
         },
         onProgress?: (progress: PipelineProgress) => void,
         tryResume?: boolean,
@@ -1955,6 +2297,7 @@ export class DataGeneratorService {
             );
             return this.siteContentGenerator.generate(profile, workRef, request, pluginExisting, {
                 hasSiteContent: existing.hasSiteContent,
+                keptCopy: existing.keptSiteCopy,
                 entriesPerRun,
                 onProgress,
                 onLogEntry,
@@ -2111,23 +2454,34 @@ export class DataGeneratorService {
 
         const stored = await this.readStored(data, nothingStored());
 
-        // A content kind writes its copy on an update run when `site.yml`
-        // is missing (or no longer parses). Never read for a directory.
-        const hasSiteContent = isSiteContentProfile(resolveGenerationProfile(work.kind))
-            ? await data.getSiteContent().then(
-                  (site) => site !== null,
-                  (error: unknown) => {
-                      // Treated as missing so this run writes a fresh copy over it.
-                      this.logger.warn(
-                          `${SITE_CONTENT_FILE} of "${work.slug}" cannot be read, so this run ` +
-                              `rewrites it: ${error instanceof Error ? error.message : String(error)}`,
-                      );
-                      return false;
-                  },
-              )
-            : undefined;
+        return { ...stored, ...(await this.readSiteCopy(work, data)) };
+    }
 
-        return { ...stored, hasSiteContent };
+    /** The stored copy of a content kind. Never read for a directory. */
+    private async readSiteCopy(
+        work: Work,
+        data: DataRepository,
+    ): Promise<Pick<StoredData, 'hasSiteContent' | 'siteCopy' | 'siteCopyMarks'>> {
+        if (!isSiteContentProfile(resolveGenerationProfile(work.kind))) {
+            return {};
+        }
+        let siteCopy: SiteCopy | null;
+        try {
+            siteCopy = await data.getSiteContent<SiteCopy>();
+        } catch (error) {
+            // Treated as missing so this run writes a fresh copy over it: a content kind writes
+            // its copy on an update run too when `site.yml` is missing or no longer parses.
+            this.logger.warn(
+                `${SITE_CONTENT_FILE} of "${work.slug}" cannot be read, so this run ` +
+                    `rewrites it: ${error instanceof Error ? error.message : String(error)}`,
+            );
+            siteCopy = null;
+        }
+        if (!siteCopy) {
+            return { hasSiteContent: false, siteCopy: null };
+        }
+        const siteCopyMarks = await data.getSiteContentMarks();
+        return { hasSiteContent: true, siteCopy, siteCopyMarks };
     }
 
     /**
@@ -2364,7 +2718,7 @@ export class DataGeneratorService {
     }
 
     private getPRDetails(work: Work) {
-        const title = `Update data - ${format(new Date(), 'MM/dd/yyyy HH:mm')}`;
+        const title = `${RUN_PULL_REQUEST_TITLE}${format(new Date(), 'MM/dd/yyyy HH:mm')}`;
         const appName = config.branding.getAppName();
         const platformWebsite = config.branding.getPlatformWebsite();
         const body = `Update data for ${work.slug}\n\nGenerated by [${appName}](${platformWebsite})`;

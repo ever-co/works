@@ -47,6 +47,7 @@ export * from './repositories/github-app-installation.repository';
 export * from './repositories/github-app-installation-repository.repository';
 export * from './repositories/github-app-user-link.repository';
 export * from './repositories/onboarding-checklist.repository';
+export * from './repositories/onboarding-facts.repository';
 export * from './repositories/onboarding-request.repository';
 export * from './repositories/template.repository';
 export * from './repositories/template-customization.repository';
@@ -70,6 +71,7 @@ export * from './repositories/agent-run.repository';
 export * from './repositories/agent-run-log.repository';
 export * from './repositories/agent-budget.repository';
 export * from './repositories/agent-membership.repository';
+export * from './repositories/context-file-revision.repository';
 export * from './repositories/agent-collaborator.repository';
 // Agents/Skills/Tasks PR #1017 — Phase 8. Skill catalog repositories.
 export * from './repositories/skill.repository';

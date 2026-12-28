@@ -10,6 +10,8 @@ import { useDurationUnitText, type DurationUnitText } from '@/lib/hooks/use-dura
 import { useAgentNames } from '@/lib/hooks/use-agent-names';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
+import { RepositoryNameCheck } from '@/components/works/RepositoryNameCheck';
+import { mayHaveMovedRepository } from '@/lib/works/repository-name-check.shared';
 import {
     isFleetRun,
     type AgentRunSession,
@@ -94,12 +96,15 @@ function RunRow({
     const tHistory = useTranslations('dashboard.tasksPage.runHistory');
     const tChip = useTranslations('dashboard.tasksPage.runChip');
     const tGate = useTranslations('dashboard.tasksPage.gateChip');
+    const tRepository = useTranslations('dashboard.workDetail.settings.repositoryNameCheck');
     const dateTimeText = useDateTimeText();
     const unitText = useDurationUnitText();
     const locale = useLocale();
     const tokens = formatTokens(run.totalTokens, locale);
     const duration = formatDuration(run.durationMs, unitText);
     const started = run.startedAt ?? run.createdAt;
+    const isRepositoryRefusal =
+        isLatest && run.status === 'failed' && mayHaveMovedRepository(run.errorMessage);
 
     return (
         <li
@@ -189,6 +194,13 @@ function RunRow({
                         {tHistory('viewLogs')}
                     </Link>
                 </div>
+            )}
+            {isRepositoryRefusal && run.workId && (
+                <RepositoryNameCheck workId={run.workId} movedHint={tRepository('runAgain')}>
+                    <span className="text-[11px] text-text-secondary dark:text-text-secondary-dark">
+                        {tRepository('runHint')}
+                    </span>
+                </RepositoryNameCheck>
             )}
             {run.status !== 'failed' && run.summary && (
                 <p

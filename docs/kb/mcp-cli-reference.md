@@ -177,7 +177,10 @@ cases:
 The CLI mounts at `ever-works kb <subcommand>`. Auth uses the same
 token store as the rest of `ever-works` (`ever-works auth login`).
 
-### `ever-works kb list <workId>`
+`<work>` is the short name of the Work (its slug) or its id. `ever-works work list`
+prints both.
+
+### `ever-works kb list <work>`
 
 | Flag       | Type      | Default | Notes                                   |
 | ---------- | --------- | ------- | --------------------------------------- |
@@ -190,11 +193,11 @@ token store as the rest of `ever-works` (`ever-works auth login`).
 Example:
 
 ```bash
-ever-works kb list 5b2f...d8e1 --class brand --limit 50
+ever-works kb list recipes --class brand --limit 50
 ever-works kb list 5b2f...d8e1 --q "tone of voice"
 ```
 
-### `ever-works kb get <workId> <idOrPath>`
+### `ever-works kb get <work> <idOrPath>`
 
 Fetch a single document. Renders metadata + the Markdown body to
 stdout, or pass `--json` for the raw DTO (pipe to `jq` for scripting).
@@ -213,7 +216,7 @@ ever-works kb get 5b2f...d8e1 brand/voice --json | jq '.tags'
 The path arg legitimately accepts `/` separators — only path segments
 are URL-encoded, slashes survive.
 
-### `ever-works kb upload <workId> <filePath>`
+### `ever-works kb upload <work> <filePath>`
 
 Upload a source file. The server runs the full ingest pipeline
 (storage → MIME sniff → media normalize → transcribe / extract →
@@ -239,7 +242,7 @@ from the magic bytes regardless.
 **Output:** the upload row + the resulting KB document (or a notice
 that no document was created because no extractor matches the MIME).
 
-### `ever-works kb lock <workId> <idOrPath> --mode <full|additions-only>`
+### `ever-works kb lock <work> <idOrPath> --mode <full|additions-only>`
 
 Lock a document. `--mode` is required.
 
@@ -251,7 +254,7 @@ ever-works kb lock 5b2f...d8e1 research/competitor-acme --mode additions-only
 Resolves `idOrPath` to a UUID before issuing the POST (the lock route
 on the server is `:docId`-scoped).
 
-### `ever-works kb unlock <workId> <idOrPath>`
+### `ever-works kb unlock <work> <idOrPath>`
 
 Symmetric to `lock`.
 
@@ -261,10 +264,11 @@ ever-works kb unlock 5b2f...d8e1 legal/disclaimer
 
 ### Common exit codes
 
-| Code | Cause                                                                                 |
-| ---- | ------------------------------------------------------------------------------------- |
-| `0`  | Success                                                                               |
-| `1`  | Validation error (bad flag value, file not found, missing required field, server 4xx) |
+| Code | Cause                                                                                                              |
+| ---- | ------------------------------------------------------------------------------------------------------------------ |
+| `0`  | Success                                                                                                            |
+| `1`  | Validation error (bad flag value, file not found, missing required field, server 4xx) or a Work that was not found |
+| `2`  | Two of your Works have this short name: use the id                                                                 |
 
 Server-side errors are pretty-printed via the shared `handleCliError`
 helper — JSON body with status code, message, and request id when the

@@ -38,6 +38,9 @@ export * from './memory-fact-embed-dispatcher';
 // AW-07 — runtime-neutral handlers + ids for the two memory-fact jobs, so
 // every job-runtime provider registers the same behaviour.
 export * from './memory-fact-jobs';
+export * from './skill-capture.types';
+export * from './skill-capture-dispatcher';
+export * from './skill-capture-job';
 export * from './kb-org-overlay-fanout.types';
 export * from './kb-org-overlay-fanout-dispatcher';
 export * from './kb-normalize-media.types';

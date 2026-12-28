@@ -7,6 +7,7 @@ import {
 import { PluginRegistryService } from '../../plugins/services/plugin-registry.service';
 import { PluginSettingsService } from '../../plugins/services/plugin-settings.service';
 import { NotificationChannelRepository } from '../../database/repositories/notification-channel.repository';
+import type { NotificationChannel } from '../../entities/notification-channel.entity';
 
 /**
  * EW-672 / T11 — NotificationChannelFacadeService construction + fan-out
@@ -197,6 +198,24 @@ describe('NotificationChannelFacadeService channel-ownership scoping', () => {
 
         expect(result.status).toBe('failed');
         expect(channels.findById).not.toHaveBeenCalled();
+    });
+
+    it('does not ask for another try while the channel is paused', async () => {
+        channels.findByIdForUser.mockResolvedValue({
+            id: 'ch-1',
+            pluginId: 'slack-channel',
+            userId: 'user-1',
+            disabledAt: new Date('2026-12-01T09:00:00Z'),
+            targetConfig: {},
+        } as unknown as NotificationChannel);
+
+        await expect(
+            facade.deliverToChannelOrThrow(
+                'ch-1',
+                { text: 'hi', messageRef: 'ref-1' },
+                { userId: 'user-1' },
+            ),
+        ).resolves.toMatchObject({ status: 'failed', error: 'channel disabled' });
     });
 
     it('redacts credential-shaped tokens from the delivery error message', async () => {

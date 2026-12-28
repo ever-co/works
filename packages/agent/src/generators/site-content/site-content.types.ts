@@ -1,3 +1,4 @@
+import { WORK_SITE_FEATURE_ICONS } from '@ever-works/contracts/api';
 import type { SiteContentProfile } from './generation-profile';
 
 /**
@@ -98,14 +99,7 @@ export interface SiteContent {
 }
 
 /** The feature icons the `web` template maps by name (`components/sections/features.tsx`). */
-export const SITE_FEATURE_ICONS = [
-    'Zap',
-    'ShieldCheck',
-    'Sparkles',
-    'BarChart3',
-    'Puzzle',
-    'Headphones',
-] as const;
+export const SITE_FEATURE_ICONS = WORK_SITE_FEATURE_ICONS;
 
 /** `PipelineOutputs.extra` key that carries the generated {@link SiteContent}. */
 export const SITE_CONTENT_OUTPUT_KEY = 'siteContent';

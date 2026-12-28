@@ -46,11 +46,15 @@ jest.mock('@src/subscriptions', () => ({
 jest.mock('@src/notifications', () => ({
     NotificationsModule: class NotificationsModule {},
 }));
+jest.mock('@src/budgets/budgets.module', () => ({
+    BudgetsModule: class BudgetsModule {},
+}));
 
 // Provider classes — replace with empty shells so the metadata still records
 // the right class identities without dragging in the full implementations.
 jest.mock('./work-detail.service', () => ({ WorkDetailService: class {} }));
 jest.mock('./work-prompt-topic.service', () => ({ WorkPromptTopicService: class {} }));
+jest.mock('./work-site-content.service', () => ({ WorkSiteContentService: class {} }));
 jest.mock('../work-si/work-si.service', () => ({ WorkSiService: class {} }));
 jest.mock('../work-si/store', () => ({ ReleaseStore: class {} }));
 jest.mock('./work-ownership.service', () => ({ WorkOwnershipService: class {} }));
@@ -147,6 +151,7 @@ import {
 } from '@src/ever-works-providers';
 import { WorkDetailService } from './work-detail.service';
 import { WorkPromptTopicService } from './work-prompt-topic.service';
+import { WorkSiteContentService } from './work-site-content.service';
 import { WorkSiService } from '../work-si/work-si.service';
 import { ReleaseStore } from '../work-si/store';
 import { WorkOwnershipService } from './work-ownership.service';
@@ -201,7 +206,7 @@ const meta = (key: string): unknown[] => Reflect.getMetadata(key, WorkModule) ??
 
 describe('WorkModule', () => {
     describe('imports', () => {
-        it('imports the documented 15-module set (DatabaseModule + 6 generator/feature modules + Subscriptions/Notifications/CommunityPr/ComparisonGenerator/TemplateCatalog/AppWorksModule + ActivityLogModule + DomainEventsModule)', () => {
+        it('imports the documented 16-module set (DatabaseModule + 6 generator/feature modules + Subscriptions/Notifications/CommunityPr/ComparisonGenerator/TemplateCatalog/AppWorksModule + ActivityLogModule + DomainEventsModule + BudgetsModule)', () => {
             const imports = meta('imports') as Array<{ name?: string }>;
             const names = imports.map((m) => m?.name).filter(Boolean) as string[];
 
@@ -230,10 +235,13 @@ describe('WorkModule', () => {
                     // EW-P1-1 B2: provides the `DomainEventPublisher` the work
                     // services record `work.*` domain events through.
                     'DomainEventsModule',
+                    // Provides `AccountBudgetGuardService`: a generation of an account
+                    // stopped at its own monthly cap is refused before it starts.
+                    'BudgetsModule',
                 ]),
             );
             // Pin the count too — silent additions break this regression guard.
-            expect(imports).toHaveLength(15);
+            expect(imports).toHaveLength(16);
         });
 
         it('does NOT import PluginsModule directly (it is registered globally via forRoot at the app root, per JSDoc)', () => {
@@ -263,6 +271,7 @@ describe('WorkModule', () => {
             WorkMemoryService,
             WorkDetailService,
             WorkPromptTopicService,
+            WorkSiteContentService,
             WorkScheduleService,
             WorkScheduleDispatcherService,
             AnonymousUserCleanupService,
@@ -403,7 +412,7 @@ describe('WorkModule', () => {
             expect(exports).toContain(TemplateCatalogModule);
         });
 
-        it('keeps the exports list at the documented 39-entry shape (36 services + 3 re-exported modules)', () => {
+        it('keeps the exports list at the documented 40-entry shape (37 services + 3 re-exported modules)', () => {
             // Bumped to 28 with the PlatformSyncSecretService resurrection for
             // EW-120 dual-mode (pull/push/disabled) Activity Feed sync.
             // Bumped to 29 with AnonymousUserCleanupService for EW-617 G2
@@ -421,7 +430,8 @@ describe('WorkModule', () => {
             // Bumped to 36 with WorkSourceRepositoryRefreshService (follow a moved repository).
             // WorkSiService is public. ReleaseStore belongs to this module only.
             // Bumped to 39 with ItemRelationsFillService (fill item relations on demand).
-            expect(meta('exports')).toHaveLength(39);
+            // Bumped to 40 with WorkSiteContentService (the home page copy of a Work).
+            expect(meta('exports')).toHaveLength(40);
         });
 
         it('does NOT re-export DatabaseModule (callers must import it explicitly when they need entities/repositories)', () => {

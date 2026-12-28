@@ -24,6 +24,7 @@ import {
     MessageCircle,
     LifeBuoy,
     ChevronDown,
+    ListChecks,
     Server,
     Lightbulb,
     type LucideIcon,
@@ -37,6 +38,8 @@ interface HelpDrawerProps {
         totalSteps: number;
         onOpen: () => void;
     };
+    /** Shows the "Get set up" card on Home again (AW-20). Omitted: no entry for it. */
+    onShowChecklist?: () => void;
     /**
      * Tab to show each time the drawer opens. Omitted keeps the drawer on the
      * tab the operator last chose (the Manual on first open).
@@ -48,6 +51,11 @@ interface HelpDrawerProps {
      * Manual tab at that article; it wins over `initialTab`.
      */
     initialTarget?: string | null;
+    /**
+     * Counts the articles asked for from the command palette, which opens over an open drawer: a
+     * new number shows `initialTarget` in place of what the manual showed.
+     */
+    articleRequest?: number;
 }
 
 export type HelpDrawerTab = 'manual' | 'tips' | 'shortcuts' | 'faq' | 'resources';
@@ -137,12 +145,49 @@ function OnboardingEntry({
     );
 }
 
+/**
+ * "Set up Ever Works": brings the first-hour checklist back to Home, also
+ * after it was hidden. Sits right under the guided setup's entry.
+ */
+function ChecklistEntry({ onShow, onClose }: { onShow: () => void; onClose: () => void }) {
+    const t = useTranslations('dashboard.header.help');
+    return (
+        <button
+            type="button"
+            onClick={() => {
+                onShow();
+                onClose();
+            }}
+            className={cn(
+                CARD,
+                'w-full p-4 text-start transition-colors',
+                'bg-surface dark:bg-surface-secondary-dark',
+                'hover:border-primary/50',
+            )}
+        >
+            <div className="flex items-start justify-between gap-3">
+                <div className="space-y-1">
+                    <p className="text-xs font-medium text-text dark:text-text-dark">
+                        {t('setUp.action')}
+                    </p>
+                    <p className="text-xs text-text-secondary dark:text-text-secondary-dark">
+                        {t('setUp.description')}
+                    </p>
+                </div>
+                <ListChecks className="h-5 w-5 flex-shrink-0 text-text-secondary dark:text-text-secondary-dark" />
+            </div>
+        </button>
+    );
+}
+
 export function HelpDrawer({
     open,
     onClose,
     onboarding,
+    onShowChecklist,
     initialTab,
     initialTarget,
+    articleRequest = 0,
 }: HelpDrawerProps) {
     const t = useTranslations('dashboard.header.help');
     const tCommon = useTranslations('common.ui');
@@ -153,7 +198,7 @@ export function HelpDrawer({
     useEffect(() => {
         if (open && initialTarget) setActiveTab('manual');
         else if (open && initialTab) setActiveTab(initialTab);
-    }, [open, initialTab, initialTarget]);
+    }, [open, initialTab, initialTarget, articleRequest]);
 
     const quickTips = [
         { icon: '1', text: t('quickTips.tip1') },
@@ -198,6 +243,14 @@ export function HelpDrawer({
         { label: t('links.issues'), href: ISSUES_URL, icon: Bug },
         { label: t('links.community'), href: DISCUSSIONS_URL, icon: MessageCircle },
     ];
+
+    const hasSetupEntries = Boolean(onboarding || onShowChecklist);
+    const setupEntries = hasSetupEntries ? (
+        <div className="space-y-3">
+            {onboarding && <OnboardingEntry onboarding={onboarding} onClose={onClose} />}
+            {onShowChecklist && <ChecklistEntry onShow={onShowChecklist} onClose={onClose} />}
+        </div>
+    ) : null;
 
     const tabs = [
         { id: 'manual' as const, label: tManual('tabLabel') },
@@ -312,27 +365,16 @@ export function HelpDrawer({
                                         <div className="flex-1 px-6 py-6 space-y-7">
                                             {activeTab === 'manual' && (
                                                 <HelpCenterPanel
+                                                    key={articleRequest}
                                                     initialTarget={initialTarget}
                                                     onClose={onClose}
-                                                    lead={
-                                                        onboarding ? (
-                                                            <OnboardingEntry
-                                                                onboarding={onboarding}
-                                                                onClose={onClose}
-                                                            />
-                                                        ) : null
-                                                    }
+                                                    lead={setupEntries}
                                                 />
                                             )}
 
                                             {activeTab === 'tips' && (
                                                 <>
-                                                    {onboarding && (
-                                                        <OnboardingEntry
-                                                            onboarding={onboarding}
-                                                            onClose={onClose}
-                                                        />
-                                                    )}
+                                                    {setupEntries}
 
                                                     {/* Quick Tips */}
                                                     <section>

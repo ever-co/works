@@ -2,6 +2,7 @@
 
 import type { ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
+import { usePageTimeZone } from '@/components/time-zone/PageTimeZone';
 import { ExternalLink } from 'lucide-react';
 import type { FleetActionsRunnerView } from '@ever-works/contracts';
 import { Link } from '@/i18n/navigation';
@@ -52,9 +53,10 @@ export function RunnerRow({
     actions?: ReactNode;
 }) {
     const t = useTranslations('fleet.runners.row');
+    const timeZone = usePageTimeZone();
     const status = runnerStatus(runner);
     const job = runner.state === 'working' ? runner.currentJob : null;
-    const checked = formatClock(runner.lastCheckAt);
+    const checked = formatClock(runner.lastCheckAt, timeZone);
     // P3 (FR-28): GitHub publishes a newer build for this runner's platform; Reinstall takes it.
     const update = runnerUpdateAvailable(runner);
     // FL-18 A16 (owner decision 2026-10-27): a runner that failed because the GitHub App lacks

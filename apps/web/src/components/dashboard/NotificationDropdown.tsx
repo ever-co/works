@@ -1,12 +1,9 @@
 'use client';
 
-import { TextArrow } from '@/components/ui/text-arrow';
 import { useRouter } from '@/i18n/navigation';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useTranslations } from 'next-intl';
-import { useRelativeTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
-import { NOTIFICATION_TYPE_STYLES } from '@/lib/utils/notification-styles';
 import { Notification } from '@/lib/api/notifications';
 import {
     getNotifications,
@@ -16,8 +13,16 @@ import {
     dismissNotification,
 } from '@/app/actions/notifications';
 import { toast } from 'sonner';
-import { Bell, X } from 'lucide-react';
+import { Bell, BellOff } from 'lucide-react';
 import { Tooltip } from '@/components/ui/tooltip';
+import { NotificationItem } from '@/components/notifications/NotificationItem';
+import { countsAsUnread } from '@/components/notifications/counts-as-unread';
+import { isSafeNavTarget } from '@/components/notifications/safe-nav-target';
+import {
+    announceNotificationsChange,
+    onNotificationsChange,
+} from '@/components/notifications/notifications-changed';
+import { notificationsHref } from '@/components/notifications/notifications-view';
 import { HeaderCountBadge } from './HeaderCountBadge';
 import { ROUTES } from '@/lib/constants';
 
@@ -26,122 +31,23 @@ interface NotificationDropdownProps {
 }
 
 const POLL_INTERVAL = 30000; // 30 seconds
-
-// Security: notification.actionUrl is server-sourced and only ever meant to be a
-// relative in-app path (e.g. "/works/123", "/settings"). Guard router.push against
-// open redirect: accept only same-origin absolute URLs or single-leading-slash
-// relative paths, rejecting protocol-relative ("//evil.com"), backslash-obfuscated
-// ("/\evil.com") and any other-origin/scheme target a compromised writer could inject.
-function isSafeNavTarget(raw: string): boolean {
-    const url = raw.trim();
-    if (!url) return false;
-    if (url.startsWith('/')) {
-        return !url.startsWith('//') && !url.startsWith('/\\');
-    }
-    try {
-        return new URL(url).origin === window.location.origin;
-    } catch {
-        return false;
-    }
-}
-
-function NotificationItem({
-    notification,
-    onMarkAsRead,
-    onDismiss,
-    onNavigate,
-    dismissLabel,
-}: {
-    notification: Notification;
-    onMarkAsRead: (id: string) => void;
-    onDismiss: (id: string) => void;
-    onNavigate: (url: string) => void;
-    dismissLabel: string;
-}) {
-    const styles = NOTIFICATION_TYPE_STYLES[notification.type];
-    const relativeTimeText = useRelativeTimeText();
-    const TypeIcon = styles.icon;
-
-    const handleClick = () => {
-        if (!notification.isRead) {
-            onMarkAsRead(notification.id);
-        }
-        if (notification.actionUrl) {
-            onNavigate(notification.actionUrl);
-        }
-    };
-
-    return (
-        <div
-            className={cn(
-                'p-3 cursor-pointer transition-colors border-s-2',
-                !notification.isRead
-                    ? [styles.dropdown.bg, styles.dropdown.border]
-                    : 'bg-transparent border-s-transparent',
-                'hover:bg-gray-50 dark:hover:bg-white/4',
-            )}
-            onClick={handleClick}
-        >
-            <div className="flex items-start gap-3">
-                <div className="flex-shrink-0 mt-0.5">
-                    <TypeIcon className={cn('w-4 h-4', styles.iconColor)} />
-                </div>
-                <div className="flex-1 min-w-0">
-                    <div className="flex items-start justify-between gap-2">
-                        <p
-                            className={cn(
-                                'text-sm font-medium',
-                                !notification.isRead
-                                    ? 'text-text dark:text-text-dark'
-                                    : 'text-text-secondary dark:text-text-secondary-dark',
-                            )}
-                        >
-                            {notification.title}
-                        </p>
-                        {!notification.isPersistent && (
-                            <button
-                                onClick={(e) => {
-                                    e.stopPropagation();
-                                    onDismiss(notification.id);
-                                }}
-                                className="flex-shrink-0 p-1 cursor-pointer rounded hover:bg-gray-200 dark:hover:bg-white/10"
-                                aria-label={dismissLabel}
-                                title={dismissLabel}
-                            >
-                                <X className="w-4 h-4 text-text-muted dark:text-text-muted-dark" />
-                            </button>
-                        )}
-                    </div>
-                    <p
-                        dir="auto"
-                        className="text-xs text-text-secondary dark:text-text-secondary-dark mt-1 line-clamp-2"
-                    >
-                        {notification.message}
-                    </p>
-                    <div className="flex items-center justify-between mt-2">
-                        <span className="text-xs text-text-muted dark:text-text-muted-dark">
-                            {relativeTimeText(notification.createdAt)}
-                        </span>
-                        {notification.actionUrl && notification.actionLabel && (
-                            <span className="text-xs font-medium text-primary dark:text-primary-dark">
-                                {notification.actionLabel} <TextArrow />
-                            </span>
-                        )}
-                    </div>
-                </div>
-            </div>
-        </div>
-    );
-}
+const LATEST_NOTIFICATIONS = { limit: 20 };
+const LATEST_MUTED_NOTIFICATIONS = { ...LATEST_NOTIFICATIONS, silentOnly: true };
 
 export function NotificationDropdown({ className }: NotificationDropdownProps) {
     const t = useTranslations('dashboard.header');
+    const tPage = useTranslations('dashboard.notificationsPage');
+    const tMuted = useTranslations('dashboard.mutedNotifications');
     const tCommon = useTranslations('common.ui');
     const router = useRouter();
     const [isOpen, setIsOpen] = useState(false);
     const [notifications, setNotifications] = useState<Notification[]>([]);
     const [unreadCount, setUnreadCount] = useState(0);
     const [isLoading, setIsLoading] = useState(false);
+    const [showsMuted, setShowsMuted] = useState(false);
+    // The filter on screen, for an answer that arrives after it was changed.
+    const showsMutedRef = useRef(false);
+    const [hasReadFailed, setHasReadFailed] = useState(false);
     const dropdownRef = useRef<HTMLDivElement>(null);
 
     // EW-602: track unread count and last-seen notification id across polls so
@@ -154,15 +60,22 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
 
     const fetchNotifications = useCallback(async () => {
         try {
-            const result = await getNotifications({ limit: 20 });
+            const result = await getNotifications(
+                showsMuted ? LATEST_MUTED_NOTIFICATIONS : LATEST_NOTIFICATIONS,
+            );
+            if (showsMutedRef.current !== showsMuted) return;
+            const wasRead = result.success && result.notifications !== undefined;
+            setHasReadFailed(!wasRead);
             if (result.success && result.notifications) {
                 setNotifications(result.notifications);
             }
         } catch (error) {
             console.error('Failed to fetch notifications:', error);
+            if (showsMutedRef.current !== showsMuted) return;
+            setHasReadFailed(true);
             toast.error(t('notifications.fetchFailed'));
         }
-    }, [t]);
+    }, [t, showsMuted]);
 
     // Returns the freshly-fetched count so the polling effect can compare
     // previous-vs-current without racing the React commit (the
@@ -234,6 +147,12 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
         return () => clearInterval(interval);
     }, [fetchUnreadCount, surfaceNewAiCreditsToasts]);
 
+    // The page of all notifications reads and dismisses the same rows.
+    useEffect(
+        () => onNotificationsChange('page', () => void fetchUnreadCount()),
+        [fetchUnreadCount],
+    );
+
     // Fetch notifications when dropdown opens
     useEffect(() => {
         if (isOpen) {
@@ -242,13 +161,25 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
                 try {
                     await fetchNotifications();
                 } finally {
-                    setIsLoading(false);
+                    if (showsMutedRef.current === showsMuted) setIsLoading(false);
                 }
             };
 
             void loadNotifications();
         }
-    }, [isOpen, fetchNotifications]);
+    }, [isOpen, fetchNotifications, showsMuted]);
+
+    const showMuted = (muted: boolean) => {
+        if (muted === showsMutedRef.current) return;
+        showsMutedRef.current = muted;
+        setShowsMuted(muted);
+        setNotifications([]);
+    };
+
+    const toggleOpen = () => {
+        setIsOpen(!isOpen);
+        showMuted(false);
+    };
 
     // Close dropdown when clicking outside
     useEffect(() => {
@@ -273,7 +204,11 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
             setNotifications((prev) =>
                 prev.map((n) => (n.id === notificationId ? { ...n, isRead: true } : n)),
             );
-            setUnreadCount((prev) => Math.max(0, prev - 1));
+            const notification = notifications.find((n) => n.id === notificationId);
+            if (!notification?.isSilent) {
+                setUnreadCount((prev) => Math.max(0, prev - 1));
+            }
+            announceNotificationsChange('bell', { kind: 'read', id: notificationId });
         }
     };
 
@@ -282,6 +217,7 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
         if (result.success) {
             setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })));
             setUnreadCount(0);
+            announceNotificationsChange('bell', { kind: 'allRead' });
         }
     };
 
@@ -290,12 +226,25 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
         if (result.success) {
             setNotifications((prev) => prev.filter((n) => n.id !== notificationId));
             const notification = notifications.find((n) => n.id === notificationId);
-            if (notification && !notification.isRead) {
+            if (notification && countsAsUnread(notification)) {
                 setUnreadCount((prev) => Math.max(0, prev - 1));
             }
+            announceNotificationsChange('bell', { kind: 'dismissed', id: notificationId });
         } else {
             toast.error(result.error || t('notifications.dismissFailed'));
         }
+    };
+
+    const allNotificationsHref = notificationsHref({
+        unreadOnly: false,
+        category: null,
+        mutedOnly: showsMuted,
+    });
+
+    const emptyText = (): string => {
+        if (hasReadFailed) return t('notifications.fetchFailed');
+        if (showsMuted) return tMuted('empty');
+        return t('notifications.empty');
     };
 
     const handleNavigate = (url: string) => {
@@ -310,7 +259,7 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
             <Tooltip content={t('notifications.title')} position="bottom">
                 <button
                     type="button"
-                    onClick={() => setIsOpen(!isOpen)}
+                    onClick={toggleOpen}
                     aria-label={t('notifications.title')}
                     aria-expanded={isOpen}
                     className={cn(
@@ -336,7 +285,7 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
                         'border border-border dark:border-border-dark',
                     )}
                 >
-                    <div className="flex items-center justify-between p-4 border-b border-border dark:border-border-dark">
+                    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 p-4 border-b border-border dark:border-border-dark">
                         <h3 className="text-sm font-semibold text-text dark:text-text-dark">
                             {t('notifications.title')}
                             {unreadCount > 0 && (
@@ -345,14 +294,30 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
                                 </span>
                             )}
                         </h3>
-                        {unreadCount > 0 && (
+                        <div className="flex items-center gap-3">
+                            {unreadCount > 0 && (
+                                <button
+                                    onClick={handleMarkAllAsRead}
+                                    className="text-xs text-primary dark:text-primary-dark hover:underline"
+                                >
+                                    {t('notifications.markAllRead')}
+                                </button>
+                            )}
                             <button
-                                onClick={handleMarkAllAsRead}
-                                className="text-xs text-primary dark:text-primary-dark hover:underline"
+                                type="button"
+                                aria-pressed={showsMuted}
+                                onClick={() => showMuted(!showsMuted)}
+                                className={cn(
+                                    'inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-xs cursor-pointer',
+                                    showsMuted
+                                        ? 'border-primary text-primary dark:border-primary-dark dark:text-primary-dark'
+                                        : 'border-border text-text-secondary hover:bg-surface dark:border-border-dark dark:text-text-secondary-dark dark:hover:bg-white/4',
+                                )}
                             >
-                                {t('notifications.markAllRead')}
+                                <BellOff className="h-3 w-3" aria-hidden="true" />
+                                {tMuted('filter')}
                             </button>
-                        )}
+                        </div>
                     </div>
 
                     <div className="max-h-96 overflow-y-auto">
@@ -367,7 +332,7 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
                                     strokeWidth={1.5}
                                 />
                                 <p className="text-sm text-text-muted dark:text-text-muted-dark">
-                                    {t('notifications.empty')}
+                                    {emptyText()}
                                 </p>
                             </div>
                         ) : (
@@ -380,6 +345,7 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
                                         onDismiss={handleDismiss}
                                         onNavigate={handleNavigate}
                                         dismissLabel={tCommon('dismiss')}
+                                        mutedLabel={tMuted('badge')}
                                     />
                                 ))}
                             </div>
@@ -387,7 +353,17 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
                     </div>
 
                     {/* AW-13 — the way from the bell to choosing what reaches you. */}
-                    <div className="border-t border-border p-2 text-end dark:border-border-dark">
+                    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-border p-2 dark:border-border-dark">
+                        <a
+                            href={allNotificationsHref}
+                            onClick={(e) => {
+                                e.preventDefault();
+                                handleNavigate(allNotificationsHref);
+                            }}
+                            className="text-xs text-primary dark:text-primary-dark hover:underline"
+                        >
+                            {tPage('openAll')}
+                        </a>
                         <a
                             href={ROUTES.DASHBOARD_SETTINGS_NOTIFICATIONS}
                             onClick={(e) => {

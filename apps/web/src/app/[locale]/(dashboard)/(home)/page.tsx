@@ -4,8 +4,9 @@ import { getAuthFromCookie } from '@/lib/auth';
 import { redirect } from 'next/navigation';
 import { ROUTES, GET_WORK_LIST_LIMIT } from '@/lib/constants';
 import DashboardClient from './dashboard-client';
+import { getSetupChecklist } from './setup-checklist-data';
 import { getWorks, getWorkStats } from '@/app/actions/dashboard/works';
-import { workProposalsAPI } from '@/lib/api/work-proposals';
+import { workProposalsAPI, type WorkProposalsRefreshStatus } from '@/lib/api/work-proposals';
 import { matchIdeasToWorks } from '@/components/ideas/idea-work-match';
 import { workAPI } from '@/lib/api/work';
 import { missionsAPI } from '@/lib/api/missions';
@@ -20,7 +21,7 @@ import { agentApprovalsAPI } from '@/lib/api/agent-approvals';
 // Dashboard blocks (spec §3) — Teams count, Soon runs, and the
 // server-composed Attention list. All three degrade gracefully (and log)
 // when their backend call fails.
-import { composeAttentionItems, getTeamsTotal } from './dashboard-data';
+import { composeAttentionItems, getAttentionSchedules, getTeamsTotal } from './dashboard-data';
 // Home (AW-19) — the composed morning read, plus the job-runtime health flag
 // the dashboard layout already reads (React-cache()d, so no second request).
 import { getHomeSummaryAction } from '@/app/actions/dashboard/home';
@@ -96,11 +97,13 @@ export default async function Dashboard({ searchParams }: DashboardPageProps) {
         // signals instead of breaking the home page.
         erroredAgents,
         blockedTaskRows,
+        attentionSchedules,
         teamsTotal,
         matchCandidateWorks,
         homeSummary,
         jobRuntimeConfigured,
         disabledWorkKinds,
+        setupChecklist,
     ] = await Promise.all([
         searchParams,
         getAuthFromCookie(),
@@ -118,7 +121,9 @@ export default async function Dashboard({ searchParams }: DashboardPageProps) {
             totalIdeas: 0,
         })),
         workProposalsAPI.list(['pending']).catch(() => []),
-        workProposalsAPI.status().catch(() => ({ researching: false, canRefresh: true }) as const),
+        workProposalsAPI
+            .status()
+            .catch((): WorkProposalsRefreshStatus => ({ researching: false, canRefresh: true })),
         missionsAPI.list().catch(() => []),
         workProposalsAPI
             .list(['pending', 'queued', 'building', 'failed', 'accepted', 'dismissed'])
@@ -161,6 +166,9 @@ export default async function Dashboard({ searchParams }: DashboardPageProps) {
         tasksAPI
             .list({ status: 'blocked' as any, limit: 6 })
             .catch(() => ({ data: [], meta: { total: 0, limit: 6, offset: 0 } })),
+        // Schedules that failed or stopped (Attention: schedule-failed and
+        // schedule-paused). Never rejects.
+        getAttentionSchedules(),
         // Teams count (9th tile) — `undefined` until Teams (PR #1647) wires it.
         getTeamsTotal().catch(() => undefined),
         // The Soon block's upcoming-runs read is superseded by the morning
@@ -189,6 +197,8 @@ export default async function Dashboard({ searchParams }: DashboardPageProps) {
         // a kind disabled platform-wide is disabled in the Dashboard composer
         // too. Never throws; a slow PostHog costs nothing (1500 ms cap).
         getDisabledWorkKinds(ALL_NEW_CHIP_VALUES),
+        // The "Get set up" card (AW-20). Never rejects, and never holds the page back.
+        getSetupChecklist(),
     ]);
 
     // Security: defense-in-depth guard — if middleware matcher is misconfigured and
@@ -201,14 +211,15 @@ export default async function Dashboard({ searchParams }: DashboardPageProps) {
     const totalWorks = statsResponse.success ? statsResponse.totalWorks : worksResponse.total;
 
     // Dashboard blocks (spec §3.2) — compose the Attention list from
-    // signals the page already has: errored agents, failed generations
-    // (the all-status Ideas list), blocked tasks, and the account-wide
-    // budget. Pure/synchronous — all fetches happened above in parallel.
+    // signals the page already has: errored agents, failed or stopped
+    // schedules, failed generations (the all-status Ideas list), blocked
+    // tasks, and the account-wide budget. Pure/synchronous — all fetches happened above in parallel.
     const attentionItems = composeAttentionItems({
         erroredAgents: erroredAgents.data ?? [],
         blockedTasks: blockedTaskRows.data ?? [],
         allIdeas,
         accountWide,
+        schedules: attentionSchedules,
     });
 
     // Built-state backstop for the Ideas preview, resolved exactly as
@@ -232,6 +243,7 @@ export default async function Dashboard({ searchParams }: DashboardPageProps) {
             initialProposals={allIdeas}
             initiallyResearching={proposalsStatus.researching}
             initiallyCanRefresh={proposalsStatus.canRefresh}
+            initialRefreshDisabledReason={proposalsStatus.refreshDisabledReason}
             autoStartProposals={newUser === 'true' && proposals.length === 0}
             initialMissions={missions}
             initialAllIdeas={allIdeas}
@@ -253,6 +265,7 @@ export default async function Dashboard({ searchParams }: DashboardPageProps) {
             homeSummary={homeSummary}
             jobRuntimeConfigured={jobRuntimeConfigured}
             disabledKinds={Array.from(disabledWorkKinds)}
+            setupChecklist={setupChecklist}
         />
     );
 }

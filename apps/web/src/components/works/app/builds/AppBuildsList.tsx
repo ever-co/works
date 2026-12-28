@@ -42,9 +42,16 @@ export interface AppBuildsListProps {
     workId: string;
     initialState: AppBuildsListState;
     canEdit: boolean;
+    /** The operator has switched new App Work changes off (APW-08 T49). */
+    changesPaused?: boolean;
 }
 
-export function AppBuildsList({ workId, initialState, canEdit }: AppBuildsListProps) {
+export function AppBuildsList({
+    workId,
+    initialState,
+    canEdit,
+    changesPaused = false,
+}: AppBuildsListProps) {
     const t = useTranslations('dashboard.workDetail.builds');
     const unitText = useDurationUnitText();
     const [state, setState] = useState<AppBuildsListState>(initialState);
@@ -396,6 +403,7 @@ export function AppBuildsList({ workId, initialState, canEdit }: AppBuildsListPr
                 canEdit={canEdit}
                 workflowPullRequestUrl={list?.workflow.pullRequestUrl ?? null}
                 repositoryFullName={list?.repository?.fullName ?? null}
+                changesPaused={changesPaused}
                 onRebuild={(commitSha) => start(commitSha)}
             />
         </div>

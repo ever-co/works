@@ -51,7 +51,9 @@ describe('SkillsService', () => {
         bindings = {
             findBySkillId: jest.fn().mockResolvedValue([]),
             findByIdAndUser: jest.fn(),
+            findByTargetAndUser: jest.fn().mockResolvedValue([]),
             create: jest.fn(),
+            updateByIdAndUser: jest.fn(),
             deleteById: jest.fn(),
             deleteByIdAndUser: jest.fn(),
             resolveActive: jest.fn().mockResolvedValue([]),
@@ -336,6 +338,44 @@ describe('SkillsService', () => {
         });
     });
 
+    describe('updateFromCatalog', () => {
+        const entry = {
+            slug: 'one',
+            title: 'One, better',
+            description: 'd2',
+            frontmatter: { name: 'one', description: 'd2' },
+            body: '# better',
+            version: '1.1.0',
+        };
+
+        it('replaces what the catalog wrote and keeps everything else', async () => {
+            skills.findByIdAndUser.mockResolvedValue(makeSkill());
+
+            await svc.updateFromCatalog('u1', 'sk1', { entry });
+
+            expect(skills.updateByIdAndUser).toHaveBeenCalledWith('sk1', 'u1', {
+                title: 'One, better',
+                description: 'd2',
+                frontmatter: { name: 'one', description: 'd2' },
+                instructionsMd: '# better',
+                contentHash: expect.any(String),
+                version: '1.1.0',
+                sourceCatalogVersion: '1.1.0',
+                sourceContentHash: expect.any(String),
+            });
+            expect(bindings.deleteByIdAndUser).not.toHaveBeenCalled();
+        });
+
+        it('keeps a text that was edited after the person confirmed', async () => {
+            skills.findByIdAndUser.mockResolvedValue(makeSkill({ contentHash: 'b'.repeat(64) }));
+
+            await expect(
+                svc.updateFromCatalog('u1', 'sk1', { entry, seenContentHash: 'a'.repeat(64) }),
+            ).rejects.toThrow(ConflictException);
+            expect(skills.updateByIdAndUser).not.toHaveBeenCalled();
+        });
+    });
+
     describe('createBinding', () => {
         it('requires targetId for non-tenant types', async () => {
             skills.findByIdAndUser.mockResolvedValueOnce(makeSkill());
@@ -379,6 +419,70 @@ describe('SkillsService', () => {
             skills.findByIdAndUser.mockResolvedValueOnce(makeSkill());
             await svc.listBindings('u1', 'sk1');
             expect(bindings.findBySkillId).toHaveBeenCalledWith('sk1', 'u1');
+        });
+    });
+
+    describe('listTargetBindings', () => {
+        const withWork = (work: { id: string; userId: string } | null) =>
+            new SkillsService(skills, bindings, activity, undefined, undefined, {
+                findById: jest.fn().mockResolvedValue(work),
+            } as any);
+
+        it('lists what the person attached to their Work and what reaches it from the account', async () => {
+            const onWork = { id: 'b1', targetType: 'work', targetId: 'w1' };
+            const onAccount = { id: 'b2', targetType: 'tenant', targetId: null };
+            bindings.findByTargetAndUser.mockImplementation(async (_user: string, type: string) =>
+                type === 'work' ? [onWork] : [onAccount],
+            );
+
+            const found = await withWork({ id: 'w1', userId: 'u1' }).listTargetBindings(
+                'u1',
+                'work',
+                'w1',
+            );
+
+            expect(found).toEqual({ attached: [onWork], inherited: [onAccount] });
+            expect(bindings.findByTargetAndUser).toHaveBeenCalledWith('u1', 'work', 'w1');
+            expect(bindings.findByTargetAndUser).toHaveBeenCalledWith('u1', 'tenant', null);
+        });
+
+        it("404s for somebody else's Work and reads nothing", async () => {
+            const service = withWork({ id: 'w1', userId: 'someone-else' });
+
+            await expect(service.listTargetBindings('u1', 'work', 'w1')).rejects.toThrow(
+                NotFoundException,
+            );
+            expect(bindings.findByTargetAndUser).not.toHaveBeenCalled();
+        });
+    });
+
+    describe('updateBinding', () => {
+        it('changes only what was sent, on a binding of the caller', async () => {
+            bindings.findByIdAndUser.mockResolvedValueOnce({
+                id: 'b1',
+                skillId: 'sk1',
+                injectIntoAgent: true,
+                injectIntoGenerator: false,
+            });
+
+            const changed = await svc.updateBinding('u1', 'b1', {
+                priority: undefined,
+                injectIntoGenerator: true,
+            });
+
+            expect(bindings.updateByIdAndUser).toHaveBeenCalledWith('b1', 'u1', {
+                injectIntoGenerator: true,
+            });
+            expect(changed).toMatchObject({ injectIntoAgent: true, injectIntoGenerator: true });
+        });
+
+        it('404s for a binding of another user', async () => {
+            bindings.findByIdAndUser.mockResolvedValueOnce(null);
+
+            await expect(svc.updateBinding('u1', 'b1', { priority: 5 })).rejects.toThrow(
+                NotFoundException,
+            );
+            expect(bindings.updateByIdAndUser).not.toHaveBeenCalled();
         });
     });
 

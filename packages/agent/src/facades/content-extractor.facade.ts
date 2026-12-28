@@ -20,6 +20,7 @@ import { PluginSettingsService } from '../plugins/services/plugin-settings.servi
 import { WorkPluginRepository } from '../plugins/repositories/work-plugin.repository';
 import { PluginUsageService } from '../usage/plugin-usage.service';
 import { BudgetGuardService } from '../budgets/budget-guard.service';
+import { AccountBudgetGuardService } from '../budgets/account-budget-guard.service';
 import { PluginUsageCapability } from '@src/entities/plugin-usage-event.entity';
 import { UsageOutcome } from '@src/entities/_types';
 import {
@@ -70,6 +71,7 @@ export class ContentExtractorFacadeService
         @Optional() workPluginRepository?: WorkPluginRepository,
         @Optional() private readonly pluginUsageService?: PluginUsageService,
         @Optional() private readonly budgetGuard?: BudgetGuardService,
+        @Optional() private readonly accountBudgetGuard?: AccountBudgetGuardService,
     ) {
         super(registry, settingsService, workPluginRepository);
     }
@@ -124,6 +126,12 @@ export class ContentExtractorFacadeService
             // failed extraction.
             let providerCalled = false;
             try {
+                if (facadeOptions.userId) {
+                    await this.accountBudgetGuard?.assertCanPayFor(
+                        facadeOptions.userId,
+                        candidate.plugin,
+                    );
+                }
                 if (this.budgetGuard && facadeOptions.workId && facadeOptions.userId) {
                     await this.budgetGuard.checkBudget(
                         facadeOptions.workId,

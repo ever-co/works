@@ -3,6 +3,7 @@ import { cache } from 'react';
 import { serverFetch, serverMutation, ApiResponseError } from './server-api';
 import { encodeAddressPart } from '../utils/address-part';
 import { taxonomyEntryPath } from '../works/taxonomy-entry.shared';
+import type { WorkSourceRefreshResponse } from '../works/repository-name-check.shared';
 import {
     GenerateStatusType,
     WorkScheduleCadence,
@@ -963,6 +964,16 @@ export const workAPI = {
         });
     },
 
+    /** Lets the Work follow its GitHub repository when that was renamed or moved. */
+    refreshSourceRepository: async (id: string) => {
+        return serverMutation<WorkSourceRefreshResponse>({
+            endpoint: `/works/${id}/source/refresh`,
+            data: {},
+            method: 'POST',
+            wrapInData: false,
+        });
+    },
+
     // Delete a work by ID
     delete: async (id: string, data: DeleteWorkDto) => {
         return serverMutation<DeleteWorkResponse>({
@@ -1472,6 +1483,8 @@ export interface AppDeletionPreviewResponse {
     target: AppDeployTargetChoice;
     deployed: boolean;
     deleting: boolean;
+    /** Only while `deleting`: whether that removal deletes the stored data too. */
+    deleteStoredData?: boolean;
     stateUnreadable: boolean;
     deployInProgress: boolean;
     removes: AppDeletionPreviewEntry[];

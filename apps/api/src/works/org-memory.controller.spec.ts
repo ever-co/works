@@ -38,7 +38,7 @@ describe('OrgMemoryController — memory health', () => {
 
     let kb: Record<string, jest.Mock>;
     let consolidation: Record<string, jest.Mock>;
-    let membership: { ensureMember: jest.Mock; ensureAdmin: jest.Mock };
+    let membership: { ensureMember: jest.Mock; ensureAdmin: jest.Mock; mayAdminister: jest.Mock };
     let scopeContext: { getOrganizationId: jest.Mock };
     let health: { getOrgHealth: jest.Mock; emptyHealth: jest.Mock };
     let controller: OrgMemoryController;
@@ -49,6 +49,7 @@ describe('OrgMemoryController — memory health', () => {
         membership = {
             ensureMember: jest.fn().mockResolvedValue({ id: 'o-1' }),
             ensureAdmin: jest.fn().mockResolvedValue({ id: 'o-1' }),
+            mayAdminister: jest.fn().mockResolvedValue(false),
         };
         scopeContext = { getOrganizationId: jest.fn().mockReturnValue('o-1') };
         health = {
@@ -62,6 +63,7 @@ describe('OrgMemoryController — memory health', () => {
             membership as unknown as OrganizationMembershipService,
             scopeContext as unknown as ScopeContextService,
             health as unknown as MemoryHealthService,
+            {} as never,
             {} as never,
             {} as never,
         );
@@ -106,5 +108,14 @@ describe('OrgMemoryController — memory health', () => {
             NotFoundException,
         );
         expect(health.getOrgHealth).not.toHaveBeenCalled();
+    });
+
+    it('says which organization the Memory page shows, and whether the caller may write to it', async () => {
+        const reader = await controller.getMemory(auth, {});
+        expect(reader).toEqual({ documents: [], organization: { id: 'o-1', canEdit: false } });
+
+        membership.mayAdminister.mockResolvedValue(true);
+        const admin = await controller.getMemory(auth, {});
+        expect(admin).toMatchObject({ organization: { id: 'o-1', canEdit: true } });
     });
 });

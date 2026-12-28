@@ -60,6 +60,52 @@ describe('NotificationService', () => {
         expect(rows[0].deduplicationKey).not.toBe(rows[1].deduplicationKey);
     });
 
+    it('tells about the account-wide cap once per month and threshold, and says what stops', async () => {
+        const rows: Array<Record<string, any>> = [];
+        const repository = makeRepository({
+            findByDeduplicationKey: jest.fn(async (userId: string, key: string) =>
+                rows.find((row) => row.userId === userId && row.deduplicationKey === key),
+            ),
+            create: jest.fn(async (dto: Record<string, any>) => {
+                const row = { id: `n${rows.length + 1}`, isDismissed: false, ...dto };
+                rows.push(row);
+                return row;
+            }),
+        });
+        const service = new NotificationService(repository as any);
+        const reached = {
+            userId: 'u1',
+            threshold: 100 as const,
+            currentSpendCents: 5_012,
+            capCents: 5_000,
+            currency: 'usd',
+            allowOverage: false,
+        };
+
+        await service.notifyAccountBudgetThreshold({
+            ...reached,
+            periodStart: new Date('2026-12-01T00:00:00.000Z'),
+        });
+        await service.notifyAccountBudgetThreshold({
+            ...reached,
+            periodStart: new Date('2026-12-01T00:00:00.000Z'),
+        });
+        await service.notifyAccountBudgetThreshold({
+            ...reached,
+            allowOverage: true,
+            periodStart: new Date('2027-01-01T00:00:00.000Z'),
+        });
+
+        expect(rows).toHaveLength(2);
+        expect(rows[0]).toMatchObject({
+            title: 'Monthly spending cap reached',
+            actionUrl: '/settings/work-agent#account-budgets',
+        });
+        expect(rows[0].message).toContain('spent $50.12 of its monthly cap of $50.00');
+        expect(rows[0].message).toContain('are stopped until next month');
+        expect(rows[1].message).toContain('Overage is allowed, so nothing stops.');
+    });
+
     describe('create — deduplication', () => {
         it('returns the existing notification when one with the dedup key is present and not dismissed', async () => {
             const existing = { id: 'n1', isDismissed: false };
@@ -211,6 +257,25 @@ describe('NotificationService', () => {
 
             expect(result).toBe(existing);
             expect(repository.findByDeduplicationKey).toHaveBeenCalledTimes(2);
+        });
+
+        it('answers a dismissed notice again on better-sqlite3 instead of failing', async () => {
+            const dismissed = { id: 'n-dismissed', isDismissed: true };
+            const { service } = makeService({
+                findByDeduplicationKey: jest.fn().mockResolvedValue(dismissed),
+                create: jest.fn().mockRejectedValue({ code: 'SQLITE_CONSTRAINT_UNIQUE' }),
+            });
+
+            const result = await service.create({
+                userId: 'u1',
+                type: NotificationType.INFO,
+                category: NotificationCategory.SYSTEM,
+                title: 't',
+                message: 'm',
+                deduplicationKey: 'dk-dismissed',
+            } as any);
+
+            expect(result).toBe(dismissed);
         });
 
         it('rethrows the original error when the post-error refetch returns null', async () => {

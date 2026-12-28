@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, PickType } from '@nestjs/swagger';
 import { Transform, Type } from 'class-transformer';
 import {
     ArrayMaxSize,
@@ -162,6 +162,15 @@ export class ListRunsQueryDto extends RunLedgerFilterQueryDto {
     @Matches(CURSOR_PATTERN, { message: 'cursor is malformed' })
     cursor?: string;
 }
+
+/** `GET /api/runs/open` — what is going on now, so it takes no window and no status. */
+export class OpenRunsQueryDto extends PickType(ListRunsQueryDto, [
+    'agentId',
+    'kind',
+    'workId',
+    'missionId',
+    'limit',
+] as const) {}
 
 /** `GET /api/runs/stats` — the window totals. */
 export class RunStatsQueryDto extends RunLedgerFilterQueryDto {}

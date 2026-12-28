@@ -278,6 +278,20 @@ export class UserResearchService {
             };
         }
 
+        // A run takes minutes: nothing is kept of a person who turned research off meanwhile.
+        const latest = await this.users.findById(userId);
+        if (latest?.userResearchOptOut) {
+            this.logger.log(
+                `User ${userId} opted out while research was running; no profile persisted`,
+            );
+            return {
+                status: 'no-data',
+                tokensUsed,
+                toolCallsCount,
+                durationMs: Date.now() - startedAt,
+            };
+        }
+
         // Re-parse to lock the type — AI SDK's tool execute() hands back a partial.
         const validated = inferredProfileSchema.parse(finalProfile);
         // Security (prompt-injection hardening): this profile is synthesized by

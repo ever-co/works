@@ -1,6 +1,6 @@
 import inquirer from 'inquirer';
 import chalk from 'chalk';
-import { GIT_USERNAME_REGEX } from '../utils/validation-utils';
+import { GIT_USERNAME_REGEX, validateNumberText } from '../utils/validation-utils';
 
 export abstract class BasePromptService {
 	/**
@@ -352,19 +352,7 @@ export abstract class BasePromptService {
 				name: 'value',
 				message,
 				default: defaultValue?.toString(),
-				validate: (input: string) => {
-					const num = parseFloat(input);
-					if (isNaN(num)) {
-						return 'Please enter a valid number (decimals allowed, e.g., 0.7)';
-					}
-					if (min !== undefined && num < min) {
-						return `Value must be at least ${min}`;
-					}
-					if (max !== undefined && num > max) {
-						return `Value must be at most ${max}`;
-					}
-					return true;
-				}
+				validate: (input: string) => validateNumberText(input, min, max)
 			}
 		]);
 		return parseFloat(value);

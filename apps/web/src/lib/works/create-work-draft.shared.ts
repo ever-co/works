@@ -9,8 +9,8 @@ import { ROUTES } from '@/lib/constants';
  */
 export type CreateWorkDraftFields = Record<string, string | boolean>;
 
-/** The forms that keep a draft: the AI creator and the Repository form. */
-export type CreateWorkDraftForm = 'ai-creator' | 'repository';
+/** The forms that keep a draft: the AI creator, the Repository form and the Import form. */
+export type CreateWorkDraftForm = 'ai-creator' | 'repository' | 'import';
 
 export interface CreateWorkDraft {
     form: CreateWorkDraftForm;
@@ -27,7 +27,7 @@ export interface CreateWorkDraftProps {
 
 export const CREATE_WORK_DRAFT_STORAGE_KEY = 'ever-works:create-work-draft';
 
-const DRAFT_FORMS: readonly CreateWorkDraftForm[] = ['ai-creator', 'repository'];
+const DRAFT_FORMS: readonly CreateWorkDraftForm[] = ['ai-creator', 'repository', 'import'];
 
 /** The parameters the OAuth callback adds to the address it sends the person back to. */
 const OAUTH_RETURN_PARAMS = ['oauth_connected', 'oauth_error', 'oauth_provider'];
@@ -109,6 +109,22 @@ export function draftFlag(fields: CreateWorkDraftFields | null, name: string): b
         return value;
     }
     return undefined;
+}
+
+const ADDRESS_LOGIN = /^([a-z][a-z0-9+.-]*:\/\/)?[^/]*@/i;
+
+/**
+ * A pasted repository address without the parts that can carry a token: the
+ * login in front of the host, the query and the fragment. An address whose
+ * login cannot be told apart is not kept at all.
+ */
+export function addressWithoutLogin(address: string): string {
+    const [withoutQuery] = address.trim().split(/[?#]/);
+    const kept = withoutQuery.replace(ADDRESS_LOGIN, '$1');
+    if (kept.includes('@')) {
+        return '';
+    }
+    return kept;
 }
 
 /** Stores the draft, or forgets it when there is none. Blocked storage only means no draft. */

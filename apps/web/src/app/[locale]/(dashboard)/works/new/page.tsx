@@ -39,6 +39,12 @@ import {
     resolveBlueprintHandoff,
     workspaceOfBlueprintHandoff,
 } from '@/lib/works/blueprint-handoff.server';
+import {
+    configuredDeployProviderOf,
+    connectedGitProviderOf,
+    readTemplateParam,
+} from '@/lib/works/template-handoff.shared';
+import { resolveTemplateHandoff } from '@/components/works/shared/work-template-picker-options';
 import { currentWorkspace, inCurrentWorkspace } from '@/lib/current-workspace';
 import { buildWorkspaceHref } from '@/lib/workspace-scope';
 
@@ -58,6 +64,8 @@ interface NewWorkPageProps {
         mode?: string;
         prompt?: string;
         kind?: string;
+        /** The template picked on `/new`: a Website Template id or a Work blueprint slug. */
+        template?: string | string[];
         // A Blueprint hand-off from Ever Platform's marketplace
         // (`@/lib/works/blueprint-handoff.shared`): read only with `kind=app`,
         // and only with `EVER_CONNECT_BLUEPRINT_HANDOFF_ENABLED=true`.
@@ -199,6 +207,20 @@ export default async function NewWorkPage({ searchParams }: NewWorkPageProps) {
         workBlueprints = [];
     }
 
+    // The template picked on `/new`. One that cannot be created here is ignored
+    // and the form opens on the kind's default. The providers it asks for are
+    // only a starting point: the connected ones, behind the onboarding answer.
+    const handedTemplate = resolveTemplateHandoff({
+        slug: readTemplateParam(params.template),
+        customTemplates: websiteTemplates,
+        blueprints: workBlueprints,
+    });
+    const templateGitProvider = connectedGitProviderOf(handedTemplate?.blueprint, providers);
+    const templateDeployProvider = configuredDeployProviderOf(
+        handedTemplate?.blueprint,
+        deployProviders,
+    );
+
     let proposal: WorkProposal | null = null;
     if (proposalId) {
         // `get` now rethrows transient failures (only 404/403 → null). This
@@ -237,7 +259,10 @@ export default async function NewWorkPage({ searchParams }: NewWorkPageProps) {
     // so its own default would otherwise replace that answer.
     const [managedStorage, deployDefault] = await Promise.all([
         resolveManagedStorageStatus(),
-        resolveNewWorkDeployDefault(deployProviders, defaultDeployProviderId),
+        resolveNewWorkDeployDefault(
+            deployProviders,
+            templateDeployProvider ?? defaultDeployProviderId,
+        ),
     ]);
 
     // A kind disabled by a feature flag must not be preselectable via the
@@ -246,6 +271,11 @@ export default async function NewWorkPage({ searchParams }: NewWorkPageProps) {
     // disabled, drop it back to the default (null → client defaults to
     // its own first live kind).
     const safeInitialKind = initialKind && disabledSet.has(initialKind) ? null : initialKind;
+    // A template picked for a kind that is switched off is not carried to another kind.
+    let initialTemplateId: string | undefined;
+    if (safeInitialKind === initialKind) {
+        initialTemplateId = handedTemplate?.templateId;
+    }
 
     // The Blueprint of a hand-off, as this installation's Apps catalog names it.
     // Read only when the App form will be shown; a catalog that cannot be read,
@@ -259,7 +289,7 @@ export default async function NewWorkPage({ searchParams }: NewWorkPageProps) {
         <NewWorkClient
             user={user!}
             providers={providers}
-            defaultProviderId={defaultProviderId}
+            defaultProviderId={templateGitProvider ?? defaultProviderId}
             deployProviders={deployDefault.providers}
             defaultDeployProviderId={deployDefault.defaultProviderId}
             websiteTemplates={websiteTemplates}
@@ -268,6 +298,7 @@ export default async function NewWorkPage({ searchParams }: NewWorkPageProps) {
             initialMode={initialMode}
             initialPrompt={initialPrompt}
             initialKind={safeInitialKind}
+            initialTemplateId={initialTemplateId}
             appBlueprintHandoff={appBlueprintHandoff}
             disabledKinds={disabledKinds}
             managedGitStorage={managedStorage.managedGitActive}

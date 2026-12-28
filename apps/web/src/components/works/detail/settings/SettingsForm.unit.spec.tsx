@@ -66,6 +66,9 @@ vi.mock('./QualityGatesSettings', () => ({
 vi.mock('./MergePolicySettings', () => ({
     MergePolicySettings: () => <div data-testid="card-merge-policy" />,
 }));
+vi.mock('./ToolAccessSettings', () => ({
+    ToolAccessSettings: () => <div data-testid="card-tool-access" />,
+}));
 vi.mock('./ExternalRefsSettings', () => ({
     ExternalRefsSettings: () => <div data-testid="card-external-refs" />,
 }));
@@ -100,12 +103,13 @@ describe('SettingsForm — cards per Work kind', () => {
         expect(screen.getByTestId('card-delete')).toBeInTheDocument();
     });
 
-    it('mounts the default-Agent card for every kind', () => {
+    it('mounts the default-Agent and the tool-access card for every kind', () => {
         for (const kind of ['default', 'repo', 'app']) {
             const { unmount } = render(
                 <SettingsForm work={makeWork(kind)} user={USER} initialRepositories={[]} />,
             );
             expect(screen.getByTestId('card-default-agent')).toBeInTheDocument();
+            expect(screen.getByTestId('card-tool-access')).toBeInTheDocument();
             unmount();
         }
     });

@@ -9,6 +9,11 @@ import { sanitizeResponse } from './sanitize.js';
 export const MCP_RELAY_HEADER = 'x-ever-works-relay';
 export const MCP_RELAY_HEADER_VALUE = 'mcp';
 
+export interface ApiRequestOptions {
+	/** Leave out the Organization the caller chose. A server pinned by its operator stays pinned. */
+	withoutCallerScope?: boolean;
+}
+
 /**
  * H-21 — HTTP client that acts as the caller of the request in flight.
  *
@@ -50,8 +55,9 @@ export class ApiClientService {
 		@Inject(CallerContextService) private readonly callerContext: CallerContextService
 	) {}
 
-	async request<T>(method: string, path: string, body?: unknown): Promise<T> {
+	async request<T>(method: string, path: string, body?: unknown, options: ApiRequestOptions = {}): Promise<T> {
 		const url = `${this.config.apiUrl}${path}`;
+		const scopeSlug = this.scopeSlugFor(options);
 
 		// H-21: forward the per-user JWT if present, fall back to shared key.
 		// In `per-user-jwt` mode the shared key is null on the config, so
@@ -66,13 +72,13 @@ export class ApiClientService {
 		// today's behaviour exactly. The shared-key and stdio paths never exchange anything.
 		const relayToken = callerJwt ? await this.relayTokens.tokenFor(callerJwt) : null;
 
-		let response = await this.send(method, url, body, callerJwt, relayToken);
+		let response = await this.send(method, url, body, callerJwt, relayToken, scopeSlug);
 		if (relayToken && callerJwt && response.status === 401) {
 			// The API no longer accepts the token (its secret rotated, the switch went off, or it
 			// expired between the cache check and the call). A 401 means nothing ran, so repeating
 			// the call with the session, as before slice (b), is safe.
 			this.relayTokens.forget(callerJwt);
-			response = await this.send(method, url, body, callerJwt, null);
+			response = await this.send(method, url, body, callerJwt, null, scopeSlug);
 		}
 
 		let data: unknown;
@@ -94,12 +100,24 @@ export class ApiClientService {
 		return sanitizeResponse(data as T);
 	}
 
+	/** The operator's pinned Organization wins over the caller's own choice. */
+	private scopeSlugFor(options: ApiRequestOptions): string | null {
+		if (this.config.scopeSlug) {
+			return this.config.scopeSlug;
+		}
+		if (options.withoutCallerScope) {
+			return null;
+		}
+		return this.callerContext.getCallerScopeSlug();
+	}
+
 	private send(
 		method: string,
 		url: string,
 		body: unknown,
 		callerJwt: string | null,
-		relayToken: string | null
+		relayToken: string | null,
+		scopeSlug: string | null
 	): Promise<Response> {
 		const headers: Record<string, string> = {
 			'Content-Type': 'application/json',
@@ -122,8 +140,8 @@ export class ApiClientService {
 		// so this header is the only way an upstream call can run under an
 		// Organization (the API resolves it exactly as it does for the web
 		// client, then authorises the caller against it). Absent = personal.
-		if (this.config.scopeSlug) {
-			headers['x-scope-slug'] = this.config.scopeSlug;
+		if (scopeSlug) {
+			headers['x-scope-slug'] = scopeSlug;
 		}
 
 		const init: RequestInit = {

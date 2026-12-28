@@ -76,5 +76,7 @@ export * from './upstream-rate-limits';
 export * from './upstream-eligibility.rules';
 export * from './upstream-eligibility.service';
 export * from './upstream-pull-requests.module';
+// T18, first half — the scheduled read of the pull requests that are open upstream.
+export * from './upstream-status.service';
 // Gauzy Ever Works #37 - plan 9.1's telemetry.
 export * from './upstream-pr.telemetry';

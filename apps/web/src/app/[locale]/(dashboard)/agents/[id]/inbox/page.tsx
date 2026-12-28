@@ -12,10 +12,8 @@ import { AgentEmailSendPolicyPanel } from '@/components/agents/AgentEmailSendPol
  */
 export default async function AgentInboxPage({ params }: { params: Promise<{ id: string }> }) {
     const { id } = await params;
-    const [messages, policy, assignments, addresses] = await Promise.all([
-        emailAddressesAPI
-            .listMessagesForAgent(id, 50, 0)
-            .catch(() => [] as Awaited<ReturnType<typeof emailAddressesAPI.listMessagesForAgent>>),
+    const [newest, policy, assignments, addresses] = await Promise.all([
+        emailAddressesAPI.listNewestMessagesForAgent(id).catch(() => null),
         emailAddressesAPI.getAgentSendPolicy(id).catch(() => null),
         emailAddressesAPI
             .listAgentAssignments(id)
@@ -26,7 +24,11 @@ export default async function AgentInboxPage({ params }: { params: Promise<{ id:
     ]);
     return (
         <div className="space-y-6">
-            <AgentInboxPanel agentId={id} initialMessages={messages} />
+            <AgentInboxPanel
+                agentId={id}
+                initialMessages={newest?.messages ?? []}
+                initialTotal={newest?.total}
+            />
             <AgentEmailSendPolicyPanel
                 agentId={id}
                 initialPolicy={policy}

@@ -50,6 +50,7 @@ import {
     type OwnershipScope,
 } from '../database/ownership-scope';
 import { Agent } from '../entities/agent.entity';
+import { PersonFilesService, type PersonFile } from '../agents/person-files.service';
 import { NotificationService } from '../notifications/notification.service';
 import { classifyGenerationError } from '../services/utils/error-classification.utils';
 import { AppChangeTelemetry } from '../app-works/app-change.telemetry';
@@ -476,6 +477,8 @@ export class MissionTickService {
         // What an auto-built Idea is built into, with no person to ask. TRAILING + @Optional():
         // absent, the Idea is queued with nothing recorded, as before.
         @Optional() private readonly buildChoices?: IdeaBuildChoicesService,
+        // TRAILING + @Optional(): absent, Ideas are generated without the names of the files.
+        @Optional() private readonly personFiles?: PersonFilesService,
         // Tells the owner when a failed tick stops the Mission. TRAILING + @Optional().
         @Optional() private readonly notifications?: NotificationService,
     ) {}
@@ -692,6 +695,7 @@ export class MissionTickService {
                     // mounts the per-Mission KB; until then the
                     // generator just gets the Mission's prose Goal.
                     existingWorks: await this.loadExistingWorks(mission),
+                    files: await this.loadFiles(mission),
                 },
                 targetCount,
             });
@@ -849,6 +853,18 @@ export class MissionTickService {
                     error instanceof Error ? error.message : String(error)
                 }`,
             );
+            return [];
+        }
+    }
+
+    /** The files a person added to the Mission. Without them, Ideas are generated all the same. */
+    private async loadFiles(mission: Mission): Promise<PersonFile[]> {
+        if (!this.personFiles) return [];
+        try {
+            return await this.personFiles.ofMission(mission.userId, mission.id);
+        } catch (error) {
+            const reason = error instanceof Error ? error.message : String(error);
+            this.logger.warn(`Mission ${mission.id}: its files could not be read: ${reason}`);
             return [];
         }
     }

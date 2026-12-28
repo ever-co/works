@@ -218,5 +218,11 @@
         "paidPlan": "gói trả phí",
         "eventTitle": "Thanh toán",
         "action": "Quản lý thanh toán"
+    },
+    "test-email": {
+        "title": "Email thử",
+        "message": "Email hoạt động. Thông báo mà bạn bật cho Email sẽ đến địa chỉ này.",
+        "reason": "Bạn nhận được email này vì bạn đã yêu cầu một email thử trong cài đặt thông báo.",
+        "action": "Mở cài đặt thông báo"
     }
 }

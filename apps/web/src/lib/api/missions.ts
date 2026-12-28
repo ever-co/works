@@ -164,6 +164,15 @@ export interface OwnerBudgetSummary {
     blocked: boolean;
 }
 
+/** Shape of `GET /:id/spend-history`: the running calendar month (UTC) and the five before it. */
+export interface MissionSpendHistory {
+    /** Oldest first. `month` is `YYYY-MM`. */
+    months: { month: string; spendCents: number }[];
+    /** The monthly cap of today; earlier caps are not kept. */
+    capCents: number | null;
+    currency: string;
+}
+
 /** Phase 3 PR J — shape of the `POST /:id/run-now` response. */
 export interface MissionRunNowResponse {
     status:
@@ -317,6 +326,12 @@ export const missionsAPI = {
         });
     },
 
+    async getSpendHistory(id: string): Promise<MissionSpendHistory> {
+        return serverFetch<MissionSpendHistory>(`/me/missions/${id}/spend-history`, {
+            method: 'GET',
+        });
+    },
+
     // Attachment surface — list/add/remove `MissionAttachment` rows.
     // Used by the PromptComposer-driven create flow on /new (Mission
     // template inline-create path) and by future Mission detail
@@ -362,6 +377,20 @@ export const missionsAPI = {
      */
     async getTeam(id: string): Promise<MissionTeamView> {
         return serverFetch<MissionTeamView>(`/me/missions/${id}/team`, { method: 'GET' });
+    },
+
+    /** `GET /me/missions/:id/activity` → one page of what happened on this Mission, newest first. */
+    async getActivity(
+        id: string,
+        page: { limit: number; offset: number },
+    ): Promise<MissionActivityPage> {
+        const params = new URLSearchParams({
+            limit: String(page.limit),
+            offset: String(page.offset),
+        });
+        return serverFetch<MissionActivityPage>(`/me/missions/${id}/activity?${params}`, {
+            method: 'GET',
+        });
     },
 
     /** `GET /me/missions/:id/works` → the Works this Mission relates to. */
@@ -552,6 +581,31 @@ export interface MissionTeamView {
             readonly workName: string | null;
         }
     >;
+}
+
+/** One event of a Mission (agent-side `MissionActivityEntry`; `createdAt` is an ISO string). */
+export interface MissionActivityEntry {
+    readonly id: string;
+    readonly actionType: string;
+    readonly status: string;
+    readonly createdAt: string;
+    readonly details: {
+        readonly outcome?: string;
+        readonly reason?: string;
+        readonly message?: string;
+        readonly count?: number;
+        readonly ideasCreated?: number;
+        readonly ideasQueued?: number;
+        readonly tasksFiled?: number;
+        readonly outstanding?: number;
+        readonly cap?: number;
+    };
+}
+
+/** `GET /me/missions/:id/activity` (agent-side `MissionActivityPage`). */
+export interface MissionActivityPage {
+    readonly data: ReadonlyArray<MissionActivityEntry>;
+    readonly meta: { readonly total: number };
 }
 
 /**

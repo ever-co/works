@@ -7,8 +7,10 @@ import {
     type EverIdErrorCode,
     type EverIdWireErrorCode,
 } from '@ever-works/contracts';
+import { keepOrganization } from '../../services/organization-scope';
 import { wait } from '../../utils/wait';
-import { CredentialsService } from './credentials.service';
+import { CredentialsService, type Credentials } from './credentials.service';
+import { printOrganizationAfterSignIn } from './organization-notice';
 
 /**
  * `ever-works auth login --ever-id` — sign in with Ever ID using a code shown in the
@@ -139,13 +141,17 @@ interface EverWorksSession {
     username: string | null;
 }
 
+interface SignedIn {
+    displayName: string | null;
+    previousCredentials: Credentials | null;
+    credentials: Credentials;
+}
+
 /**
  * Runs the device sign-in and stores the session. Throws {@link EverIdDeviceLoginError}
  * carrying the exact line to show for every failure it recognises.
  */
-export async function signInWithEverIdDevice(
-    options: EverIdDeviceLoginOptions,
-): Promise<{ displayName: string | null }> {
+export async function signInWithEverIdDevice(options: EverIdDeviceLoginOptions): Promise<SignedIn> {
     const seams: Seams = {
         fetch: options.fetch ?? fetch,
         now: options.now ?? Date.now,
@@ -169,16 +175,18 @@ export async function signInWithEverIdDevice(
 
     const session = await obtainSession(seams, apiBase, endpoints.token, clientId, grant);
 
-    // The same file, shape and permissions as the browser sign-in (FR-42).
-    await CredentialsService.save(
-        CredentialsService.createWithExpiry(
-            session.token,
-            options.apiUrl,
-            session.email ?? undefined,
-        ),
+    const previousCredentials = await CredentialsService.get();
+    const newCredentials = CredentialsService.createWithExpiry(
+        session.token,
+        options.apiUrl,
+        session.email ?? undefined,
     );
+    const credentials = keepOrganization(previousCredentials, newCredentials);
+    // The same file, shape and permissions as the browser sign-in (FR-42).
+    await CredentialsService.save(credentials);
 
-    return { displayName: session.email ?? session.username };
+    const displayName = session.email ?? session.username;
+    return { displayName, previousCredentials, credentials };
 }
 
 /**
@@ -187,7 +195,8 @@ export async function signInWithEverIdDevice(
  */
 export async function runEverIdDeviceLogin(options: EverIdDeviceLoginOptions): Promise<number> {
     try {
-        const { displayName } = await signInWithEverIdDevice(options);
+        const { displayName, previousCredentials, credentials } =
+            await signInWithEverIdDevice(options);
         console.log(
             chalk.green(
                 displayName
@@ -195,6 +204,7 @@ export async function runEverIdDeviceLogin(options: EverIdDeviceLoginOptions): P
                     : EVER_ID_DEVICE_MESSAGES.signedInAnonymous,
             ),
         );
+        printOrganizationAfterSignIn(previousCredentials, credentials);
         return 0;
     } catch (error) {
         const line =

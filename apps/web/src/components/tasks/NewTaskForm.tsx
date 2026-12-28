@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
+import { usePageTimeZone } from '@/components/time-zone/PageTimeZone';
 import { ChevronDown, ChevronRight, ListChecks } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
 import type { TaskAcceptanceCheck, TaskExtraRepo } from '@ever-works/contracts';
@@ -41,6 +42,7 @@ import {
 // input (mirrors the pattern used in NewAgentDialog.tsx).
 import { sanitizeName, sanitizePrompt } from '@/lib/utils/sanitize';
 import { readableErrorMessage } from '@/lib/readable-error-message';
+import { instantOfInput } from '@/lib/zoned-input';
 
 type CreateTaskFn = (input: {
     /** EW-P2-3 — planning dates (ISO) + estimate in whole minutes. */
@@ -125,28 +127,30 @@ type CreationMode = 'blank' | 'template';
 
 /**
  * EW-P2-3 — turn the form's planning inputs into the create payload. A date
- * input yields `YYYY-MM-DD`: the due date is the END of that local day and the
- * start date its beginning, so "due on the 20th" stays due all of the 20th.
+ * input yields `YYYY-MM-DD`: the due date is the END of that day in the zone of
+ * the page and the start date its beginning, so "due on the 20th" stays due all
+ * of the 20th.
  */
 export function planningPayload(
     dueDate: string,
     startDate: string,
     estimate: FieldNumber,
+    timeZone?: string,
 ): {
     dueAt?: string;
     startAt?: string;
     estimateMinutes?: number;
     error?: 'errorStartAfterDue' | 'errorEstimate';
 } {
-    const dueAt = dueDate ? new Date(`${dueDate}T23:59:59`) : null;
-    const startAt = startDate ? new Date(`${startDate}T00:00:00`) : null;
+    const dueAt = instantOfInput(`${dueDate}T23:59:59`, timeZone);
+    const startAt = instantOfInput(`${startDate}T00:00:00`, timeZone);
     if (dueAt && startAt && startAt.getTime() > dueAt.getTime()) {
         return { error: 'errorStartAfterDue' };
     }
     if (!isEstimateMinutes(estimate)) return { error: 'errorEstimate' };
     return {
-        dueAt: dueAt && !Number.isNaN(dueAt.getTime()) ? dueAt.toISOString() : undefined,
-        startAt: startAt && !Number.isNaN(startAt.getTime()) ? startAt.toISOString() : undefined,
+        dueAt: dueAt?.toISOString(),
+        startAt: startAt?.toISOString(),
         estimateMinutes: estimate ?? undefined,
     };
 }
@@ -155,6 +159,7 @@ export function NewTaskForm({ createTask }: { createTask: CreateTaskFn }) {
     const t = useTranslations('dashboard.tasksPage.newDialog');
     const tChecks = useTranslations('dashboard.tasksPage.checksEditor');
     const tNumbers = useTranslations('dashboard.plugins');
+    const timeZone = usePageTimeZone();
     const router = useRouter();
     const searchParams = useSearchParams();
     // Tasks upgrades — workflow templates expand into a parent Task plus
@@ -363,7 +368,7 @@ export function NewTaskForm({ createTask }: { createTask: CreateTaskFn }) {
                         .split(',')
                         .map((l) => l.trim().slice(0, MAX_LABEL_LENGTH).trim())
                         .filter(Boolean);
-                    const planning = planningPayload(dueDate, startDate, estimate);
+                    const planning = planningPayload(dueDate, startDate, estimate, timeZone);
                     if (planning.error) {
                         setError(t(planning.error));
                         return;

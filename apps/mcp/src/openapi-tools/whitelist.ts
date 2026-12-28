@@ -38,6 +38,12 @@ export interface WhitelistEntry {
 	 * here. Off with `TASK_RESERVED_LABELS_ENFORCED=false`.
 	 */
 	reservedTaskLabels?: 'create' | 'update';
+	/**
+	 * The call leaves out the Organization of the caller's `x-ever-works-scope`
+	 * header. For a list that helps to correct that header: the API refuses
+	 * every request that names an unknown Organization.
+	 */
+	withoutCallerScope?: true;
 }
 
 /**
@@ -46,7 +52,7 @@ export interface WhitelistEntry {
  * Organization scope instead of discovering it from a 400.
  */
 const AFFINITY_SCOPE_NOTE =
-	'Requires an Organization scope: set EVER_WORKS_SCOPE_SLUG to the Organization slug on the MCP server, otherwise the API answers 400.';
+	'Requires an Organization scope: send the Organization slug in the x-ever-works-scope header of the connection, or set EVER_WORKS_SCOPE_SLUG on the MCP server, otherwise the API answers 400. list_organizations names the slugs.';
 
 export const WHITELIST: WhitelistEntry[] = [
 	// Works (12)
@@ -151,7 +157,7 @@ export const WHITELIST: WhitelistEntry[] = [
 		path: '/api/works/{id}/submit-item',
 		toolName: 'submit_item',
 		description:
-			'Add a single item to a work. To correct an item that exists (a typo in its name, another source URL), first read it with get_work_items, then send it again with its slug and replace_existing: true. What you leave out (tags, brand, images, order, featured, the article in markdown) stays as it is, and so does what this tool does not take, such as the price or the collection. An empty list (tags: []) removes the tags or the images. Without replace_existing a changed name or source URL adds a second item with a slug such as atlas-2.'
+			'Add a single item to a work. In a blog, a website or a knowledge base leave out source_url for a post, page or article you write yourself: it links to its own page on the site. In every other work source_url is required. In a store give the product its price, for example $24.00. To correct an item that exists (a typo in its name, another source URL), first read it with get_work_items, then send it again with its slug and replace_existing: true. What you leave out (tags, price, brand, images, order, featured, the article in markdown) stays as it is, and so does what this tool does not take, such as the collection. An empty list (tags: []) removes the tags or the images. Without replace_existing a changed name or source URL adds a second item with a slug such as atlas-2.'
 	},
 	{ method: 'POST', path: '/api/works/{id}/remove-item', toolName: 'remove_item' },
 	{ method: 'POST', path: '/api/works/{id}/update-item', toolName: 'update_item' },
@@ -353,6 +359,87 @@ export const WHITELIST: WhitelistEntry[] = [
 	{ method: 'POST', path: '/api/me/work-proposals/{id}/rebuild', toolName: 'rebuild_idea' },
 	{ method: 'POST', path: '/api/me/work-proposals/{id}/improve', toolName: 'improve_work_with_idea' },
 	{ method: 'POST', path: '/api/me/work-proposals/{id}/accept', toolName: 'accept_idea' },
+
+	// Organizations (1) — `apps/api/src/organizations/organizations.controller.ts`.
+	// Only the caller's own list, so an assistant can name the choices for the
+	// `x-ever-works-scope` header. Creating or changing one stays with a person.
+	// Not granted to a fleet run: its token is bound to one Organization.
+	{
+		method: 'GET',
+		path: '/api/organizations',
+		toolName: 'list_organizations',
+		description:
+			'List the Organizations you belong to, with their slug and name. To work inside one, put its slug in the x-ever-works-scope header of this MCP connection (@personal, or no header, is your personal workspace). The header is part of the connection settings, so a tool call cannot change it.',
+		annotations: { readOnlyHint: true },
+		withoutCallerScope: true
+	},
+
+	// Workspace activity (7) — `workspace-search`, `feed`, `runs` and `schedules`
+	// controllers in `apps/api/src`. What an assistant needs to answer "what did
+	// my agents do last night, and did a schedule fail?" without asking Agent
+	// after Agent. Reads only: running, pausing or resuming a schedule starts or
+	// stops work on the owner's clock and stays with a person in the app. None of
+	// them is granted to a fleet run (`FLEET_RUN_TOKEN_ROUTES`): each one answers
+	// for the whole workspace, a run sees its own Task. The results carry text
+	// written by Agents and outside people; the handler fences it as untrusted.
+	{
+		method: 'GET',
+		path: '/api/workspace-search',
+		toolName: 'search_workspace',
+		description:
+			'Search the workspace by text and get the matches grouped by kind: Missions, Tasks, Agents, Works, Ideas, Skills, Teams and Knowledge documents. q needs at least 2 characters; a shorter one finds nothing.',
+		// Keys of recently opened records, which only the app's search box has.
+		omitArgs: ['recent'],
+		annotations: { readOnlyHint: true }
+	},
+	{
+		method: 'GET',
+		path: '/api/feed',
+		toolName: 'list_feed',
+		description:
+			'Read the live feed, newest first: what Agents and people did in the workspace and the record each entry points at. failedOnly=true shows only what failed; agentIds is one text with commas between the ids, kinds is a list. Pass the nextCursor of a page as cursor to get the next older one.',
+		annotations: { readOnlyHint: true }
+	},
+	{
+		method: 'GET',
+		path: '/api/runs',
+		toolName: 'list_runs',
+		description:
+			'List the runs of all Agents for one day, week or month (granularity, date, timezone), newest first. Filter by agentId, status, kind, workId, missionId or text. A page holds 50 runs unless limit asks for more (at most 200); total counts them all, and nextCursor, sent as cursor, gets the next page. For the runs of a single Agent there is also list_agent_runs.',
+		annotations: { readOnlyHint: true }
+	},
+	{
+		method: 'GET',
+		path: '/api/runs/stats',
+		toolName: 'get_run_stats',
+		description:
+			'Totals for one day, week or month of runs: how many, success rate, errors, agent time, spend, tokens and the schedules that failed repeatedly. Takes the same window and filters as list_runs.',
+		annotations: { readOnlyHint: true }
+	},
+	{
+		method: 'GET',
+		path: '/api/runs/{runId}/receipt',
+		toolName: 'get_run_receipt',
+		description:
+			'The itemised receipt of one run: cost, metered usage, credits, files touched and Knowledge documents cited. Take runId from list_runs.',
+		annotations: { readOnlyHint: true }
+	},
+	{
+		method: 'GET',
+		path: '/api/schedules/page',
+		toolName: 'list_schedules',
+		description:
+			'List every schedule of the workspace: recurring Tasks, Agent heartbeats, Work schedules, Mission ticks, data syncs, triggers and schedules on computers. Each row names the next run, and the last run with its result (lastRunAt, lastRunStatus) where the schedule keeps one: null there does not mean it never ran. The Agent runs that schedules started, failed ones included, are in list_runs. status=error shows those whose Agent or Mission is in error, health=never-runs the ones that cannot fire. A page holds 50 rows; total counts them all, and nextCursor, sent as cursor, gets the next page. The schedule of one Work is get_schedule.',
+		annotations: { readOnlyHint: true }
+	},
+	{
+		method: 'GET',
+		path: '/api/schedules/health',
+		toolName: 'get_schedules_health',
+		description:
+			'Count the schedules that can never run and list them with the repair that would fix each one. Changes nothing.',
+		annotations: { readOnlyHint: true }
+	},
 
 	// Account-wide usage (1)
 	{
@@ -580,8 +667,9 @@ export const WHITELIST: WhitelistEntry[] = [
 	//
 	// Node affinity is an Organization feature: the API answers 400 unless
 	// the request runs under an Organization scope, and an MCP call only
-	// carries one when `EVER_WORKS_SCOPE_SLUG` is set (forwarded as
-	// `x-scope-slug`). The explicit descriptions say so, because the spec
+	// carries one when the caller sends `x-ever-works-scope` or the server has
+	// `EVER_WORKS_SCOPE_SLUG` (both forwarded as `x-scope-slug`). The explicit
+	// descriptions say so, because the spec
 	// summaries alone leave the LLM guessing why the tool refused.
 	{
 		method: 'GET',

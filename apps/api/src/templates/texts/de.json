@@ -218,5 +218,11 @@
         "paidPlan": "den kostenpflichtigen Plan",
         "eventTitle": "Abrechnung",
         "action": "Abrechnung verwalten"
+    },
+    "test-email": {
+        "title": "Test-E-Mail",
+        "message": "E-Mail funktioniert. Benachrichtigungen, für die Sie E-Mail einschalten, kommen an dieser Adresse an.",
+        "reason": "Sie erhalten diese E-Mail, weil Sie in Ihren Benachrichtigungseinstellungen eine Test-E-Mail angefordert haben.",
+        "action": "Benachrichtigungseinstellungen öffnen"
     }
 }

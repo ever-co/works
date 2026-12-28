@@ -26,7 +26,9 @@ export interface ActionResult {
 export async function getNotifications(options?: {
     unreadOnly?: boolean;
     limit?: number;
+    offset?: number;
     category?: NotificationCategory;
+    silentOnly?: boolean;
 }): Promise<NotificationsResult> {
     try {
         const response = await notificationsAPI.getAll(options);

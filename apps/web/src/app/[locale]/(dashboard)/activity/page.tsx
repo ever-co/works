@@ -13,8 +13,9 @@ import {
     filtersFromSearchParams,
     pageParamsFor,
 } from '@/components/schedules/schedules-filters.shared';
+import { layoutFromSearchParams } from '@/components/schedules/schedules-layout.shared';
 import { agentsAPI } from '@/lib/api/agents';
-import { notificationPreferencesAPI } from '@/lib/api/notification-preferences';
+import { loadLedgerTimeZone } from '@/lib/ledger-time-zone';
 import { runsAPI } from '@/lib/api/runs';
 import { fleetAPI } from '@/lib/api/fleet';
 import { fleetSessionsAPI } from '@/lib/api/fleet-sessions';
@@ -78,6 +79,9 @@ export default async function ActivityPage({
     const scheduleFilters = schedulesRequested
         ? filtersFromSearchParams(asSearchParams(params))
         : null;
+    const schedulesLayout = layoutFromSearchParams(
+        schedulesRequested ? asSearchParams(params) : null,
+    );
 
     // The Runs view's CONTEXT — the viewer's timezone and the Agent roster its
     // filter offers — is fetched on every load, not only when the view was
@@ -87,10 +91,7 @@ export default async function ActivityPage({
     // either miss the archived Agents the filter marks, or flash a dropdown
     // that offers nothing but "All agents". They ride in the same parallel
     // batch as everything else, so they cost latency no one waits on.
-    const timeZone = notificationPreferencesAPI
-        .getPreferences()
-        .then((prefs) => prefs.preference?.timezone || 'UTC')
-        .catch(() => 'UTC');
+    const timeZone = loadLedgerTimeZone();
 
     const sessionFilters = {
         ...(sessionsView.nodeId ? { nodeId: sessionsView.nodeId } : {}),
@@ -194,6 +195,7 @@ export default async function ActivityPage({
                 }}
                 schedules={{
                     filters: scheduleFilters ?? EMPTY_SCHEDULE_FILTERS,
+                    layout: schedulesLayout,
                     page: schedules?.page ?? null,
                     failed: schedules?.failed ?? false,
                     health: schedules?.health ?? null,

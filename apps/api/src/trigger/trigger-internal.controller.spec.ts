@@ -1991,6 +1991,27 @@ describe('TriggerInternalController', () => {
         });
     });
 
+    describe('the APW-09 UpstreamStatusService remote target', () => {
+        it('reaches runSweep only, and never with the clock of the caller', async () => {
+            const summary = { skipped: null, scanned: 1, merged: 1 };
+            const statuses = { runSweep: jest.fn().mockResolvedValue(summary), sweep: jest.fn() };
+            (controller as any).upstreamStatusService = statuses;
+            controller.onModuleInit();
+
+            const call = (method: string) =>
+                controller.callRemote(VALID_SECRET, {
+                    name: 'UpstreamStatusService',
+                    method,
+                    args: superjson.serialize([Date.parse('2099-01-01T00:00:00.000Z')]) as any,
+                });
+            const response = await call('runSweep');
+
+            expect(statuses.runSweep).toHaveBeenCalledWith();
+            expect(superjson.deserialize(response.result as any)).toEqual(summary);
+            await expect(call('sweep')).rejects.toThrow('Method not in allow-list');
+        });
+    });
+
     // -------------------------------------------------------------------
     // APW-08 T50 — the one-shot `app-work-isolation-backfill` task's remote target
     // -------------------------------------------------------------------
@@ -2524,7 +2545,9 @@ describe('TriggerInternalController', () => {
             ).rejects.toThrow('Unknown remote target: KnowledgeBaseService');
         });
 
-        it('appends the service last, in the @Optional() tail', () => {
+        // A later service is appended behind this one, so what holds is the rule itself: from here
+        // to the end every parameter is optional.
+        it('sits in the @Optional() tail', () => {
             const paramTypes: unknown[] =
                 Reflect.getMetadata('design:paramtypes', TriggerInternalController) ?? [];
             const optionalIndices: number[] =
@@ -2532,9 +2555,10 @@ describe('TriggerInternalController', () => {
             const at = paramTypes.findIndex(
                 (type) => (type as { name?: string })?.name === 'KnowledgeBaseService',
             );
+            const tail = paramTypes.map((_type, index) => index).slice(at);
 
-            expect(at).toBe(paramTypes.length - 1);
-            expect(optionalIndices).toContain(at);
+            expect(at).toBeGreaterThan(-1);
+            expect(optionalIndices).toEqual(expect.arrayContaining(tail));
         });
     });
 

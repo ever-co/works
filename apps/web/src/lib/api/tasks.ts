@@ -1,5 +1,6 @@
 import 'server-only';
 import type {
+    ConversationMentionCandidate,
     AgentEscalationDto,
     DecisionConflictReportDto,
     GateStatus,
@@ -63,6 +64,15 @@ export interface TaskRun {
     /** Quality gates (Wave 3 M6) — latest-run gate verdict for the board
      *  chip. `null`/absent = the run has no gate verdict. */
     gateStatus?: GateStatus | null;
+    /** The run stopped on a question to a person; its `status` then reads `completed`. */
+    awaitingInput?: boolean;
+}
+
+/** What waits for the person looking at a Task: how many open decisions, and the oldest one. */
+export interface TaskOpenDecisions {
+    count: number;
+    /** The Inbox item that has waited longest. */
+    firstId: string;
 }
 
 // ── PR insights (kanban M5 / M6) ──────────────────────────────────
@@ -155,6 +165,15 @@ export type RunBatchItemResult =
     | { taskId: string; ok: true; run: RunTaskResult }
     | { taskId: string; ok: false; error: { code: string; message: string } };
 
+/** A recorded send-back. `run` is there only when a new run was asked for with it. */
+export interface TaskRejection {
+    id: string;
+    taskId: string;
+    source: string;
+    createdAt: string;
+    run?: RunBatchItemResult | null;
+}
+
 /**
  * Hand mirror of `TaskLinkedPullRequest` in `@ever-works/agent`
  * (`entities/task.entity.ts`), which apps/web cannot import: the API returns
@@ -182,6 +201,8 @@ export interface TaskLinkedPullRequest {
 export interface Task {
     id: string;
     userId: string;
+    /** `null` for a personal Task. */
+    organizationId?: string | null;
     slug: string;
     title: string;
     description: string | null;
@@ -292,6 +313,11 @@ export interface Task {
      * `null` for an untracked Task.
      */
     delivery?: TaskDeliveryEmbed | null;
+    /**
+     * The caller's own open decisions on this Task, on board cards and `includeDecisions=true`
+     * list rows. `null` = nothing waits; absent = not asked for, or it could not be read.
+     */
+    openDecisions?: TaskOpenDecisions | null;
     createdAt: string;
     updatedAt: string;
 }
@@ -321,8 +347,12 @@ export interface ListTasksQuery {
     deliveryState?: TaskDeliveryStateFilter | readonly TaskDeliveryStateFilter[];
     /** APW-08 T24 — attach each row's `delivery` (the board chips' inputs). */
     includeDelivery?: boolean;
+    /** Attach each row's `openDecisions` (the board's "Waiting for you" chip). */
+    includeDecisions?: boolean;
     /** Row order: `updatedAt` (the API default — omitted) or `createdAt` (newest first). */
     orderBy?: 'updatedAt' | 'createdAt';
+    /** Only Tasks this Agent takes part in: as assignee, reviewer, approver or own Agent. */
+    involvedAgentId?: string;
 }
 
 function buildQuery(q: ListTasksQuery = {}): string {
@@ -344,8 +374,10 @@ function buildQuery(q: ListTasksQuery = {}): string {
         if (tokens.length > 0) params.set('deliveryState', tokens.join(','));
     }
     if (q.includeDelivery) params.set('includeDelivery', 'true');
+    if (q.includeDecisions) params.set('includeDecisions', 'true');
     if (q.view && q.view !== 'mine') params.set('view', q.view);
     if (q.orderBy === 'createdAt') params.set('orderBy', 'createdAt');
+    if (q.involvedAgentId) params.set('involvedAgentId', q.involvedAgentId);
     const s = params.toString();
     return s ? `?${s}` : '';
 }
@@ -388,6 +420,8 @@ export interface TaskBoardQuery {
     includeTemplates?: boolean;
     includeHidden?: boolean;
     includeCancelled?: boolean;
+    /** Only Tasks with an open decision of the caller. */
+    waitingOnYou?: boolean;
 }
 
 /** One board column: its TRUE total under the filters, and a page of its cards. */
@@ -410,6 +444,11 @@ export interface TaskBoardResult {
     terminalWindowDays: TaskBoardTerminalWindow;
     /** The card order the API applied. */
     sort: TaskBoardSort;
+    /**
+     * Across every column, under the active filters. `null` = could not be counted; the whole
+     * block is absent from an API that does not count yet.
+     */
+    counters?: { waitingOnYou: number | null };
 }
 
 function buildBoardQuery(q: TaskBoardQuery = {}, extra: Record<string, string> = {}): string {
@@ -441,6 +480,7 @@ function buildBoardQuery(q: TaskBoardQuery = {}, extra: Record<string, string> =
         'includeTemplates',
         'includeHidden',
         'includeCancelled',
+        'waitingOnYou',
     ] as const) {
         if (q[key]) params.set(key, 'true');
     }
@@ -654,6 +694,16 @@ export const tasksAPI = {
         });
     },
 
+    /** 409 when the Agent is an assignee of the Task already. */
+    async addAgentAssignee(id: string, agentId: string) {
+        return serverMutation<{ id: string }>({
+            endpoint: `/tasks/${id}/assignees`,
+            data: { assigneeType: 'agent', assigneeId: agentId },
+            method: 'POST',
+            wrapInData: false,
+        });
+    },
+
     /** Run several Tasks at once — per-item results, never all-or-nothing. */
     async runBatch(items: { taskId: string; agentId?: string | null }[]) {
         return serverMutation<{ results: RunBatchItemResult[] }>({
@@ -664,6 +714,16 @@ export const tasksAPI = {
                     ...(item.agentId ? { agentId: item.agentId } : {}),
                 })),
             },
+            method: 'POST',
+            wrapInData: false,
+        });
+    },
+
+    /** Keep feedback for the next run of the Task; `runNow` starts that run right away. */
+    async reject(id: string, input: { feedback: string; runNow: boolean }) {
+        return serverMutation<TaskRejection>({
+            endpoint: `/tasks/${id}/reject`,
+            data: input,
             method: 'POST',
             wrapInData: false,
         });
@@ -695,6 +755,12 @@ export const tasksAPI = {
             method: 'POST',
             wrapInData: false,
         });
+    },
+
+    async mentionCandidates(id: string, query: string) {
+        return serverFetch<{ candidates: ConversationMentionCandidate[] }>(
+            `/tasks/${id}/mention-candidates?q=${encodeURIComponent(query)}`,
+        );
     },
 
     async editChat(messageId: string, body: string) {

@@ -1,11 +1,16 @@
 import {
     Injectable,
+    Optional,
     ConflictException,
     UnauthorizedException,
     BadRequestException,
     Logger,
 } from '@nestjs/common';
-import { UserRepository, AuthAccountRepository } from '@ever-works/agent/database';
+import {
+    UserRepository,
+    AuthAccountRepository,
+    UserNotificationPreferenceRepository,
+} from '@ever-works/agent/database';
 import * as bcrypt from 'bcrypt';
 import { createHash, randomBytes } from 'crypto';
 
@@ -68,6 +73,8 @@ export class AuthService {
         private eventEmitter: EventEmitter2,
         // Optional so a hand-built AuthService (specs) still works without a container.
         private readonly moduleRef?: ModuleRef,
+        @Optional()
+        private readonly notificationPreferences?: UserNotificationPreferenceRepository,
     ) {
         this.webAppUrl = config.webAppUrl();
         // C-04: parse ALLOWED_CALLBACK_HOSTS once at boot. The default always
@@ -844,8 +851,10 @@ export class AuthService {
         } = user;
 
         // Get connected providers from account records
-        const providerAccounts =
-            await this.authAccountRepository.findProviderAccountsByUserId(userId);
+        const [providerAccounts, timezone] = await Promise.all([
+            this.authAccountRepository.findProviderAccountsByUserId(userId),
+            this.getSavedTimezone(userId),
+        ]);
         const connectedProviders = providerAccounts
             .filter((account) => this.isConnectedProviderAccount(account))
             .map((account) => ({
@@ -857,7 +866,35 @@ export class AuthService {
             ...userProfile,
             oauthTokens: connectedProviders,
             demo: await this.getDemoProfile(user),
+            timezone,
+            hasPassword: await this.hasPassword(userId),
         };
+    }
+
+    /**
+     * The time zone chosen in Settings, `null` when there is none. It is stored with the quiet
+     * hours. When it cannot be read the profile still answers, without `timezone`: `null` would
+     * say that the choice is gone.
+     */
+    private async getSavedTimezone(userId: string): Promise<string | null | undefined> {
+        if (!this.notificationPreferences) return undefined;
+        try {
+            const preference = await this.notificationPreferences.findByUser(userId);
+            return preference?.timezone ?? null;
+        } catch (error) {
+            const reason = error instanceof Error ? error.name : 'unknown';
+            this.logger.warn(`The saved time zone could not be read: ${reason}`);
+            return undefined;
+        }
+    }
+
+    /**
+     * Whether changing the password can work, which compares with the password of this same row.
+     * `user.password` says nothing: an account made with a social provider holds a random one.
+     */
+    private async hasPassword(userId: string): Promise<boolean> {
+        const account = await this.authAccountRepository.findProviderAccount(userId, 'credential');
+        return Boolean(account?.password);
     }
 
     /**

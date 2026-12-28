@@ -11,8 +11,11 @@ under **Settings**. This page is an orientation: what each entry in the settings
 and which feature page covers it in depth.
 
 Settings is laid out as a sidebar next to the page content. The sidebar has the account and platform pages in four labelled groups,
-**Account**, **Organization**, **Ever Works** and **Integrations**, then a **Plugins** group, and **Danger Zone**
-pinned at the bottom.
+**Account**, **Organization**, **Ever Works** and **Integrations**, then a **Plugins** group, and **Safety** and
+**Danger Zone** pinned at the bottom.
+
+If the connection is lost while you save a webhook, an Environment, an e-mail address, a key or an invitation, the form
+keeps what you typed and a message says what to do: try again, or first check whether the change is already there.
 
 ## Account and platform
 
@@ -21,9 +24,10 @@ pinned at the bottom.
 | **Profile**         | Your name, the Git committer name and email used in your commits, the budget-alert email toggle, your time zone, and the banner that resends the verification email while your address is unconfirmed. Your email address is shown but cannot be changed here. This is the landing page for `/settings`. |
 | **Preferences**     | Theme (light, dark or system), the App Launcher position where the launcher is on, and the language Ever Works uses in this browser and in the emails it sends you.                                                                                                                                      |
 | **Organization**    | The organizations you belong to and, for the one you pick, its Vision, its merge policy and its members and invitations. See [Teams & Organizations](../advanced/teams-and-organizations.md).                                                                                                            |
-| **Security**        | Changing your password, and connecting or disconnecting Ever ID under **Connected identities** when your installation offers it. See [Ever ID](./ever-id.md).                                                                                                                                            |
+| **Sharing**         | One link to a read-only view of an Organization's Task board, for people without an account: turn it on or off, preview it, regenerate the link. See [Settings → Sharing](./organizations.md#settings--sharing).                                                                                         |
+| **Security**        | Changing your password, seeing where you are signed in and signing out a lost device, and connecting or disconnecting Ever ID under **Connected identities** when your installation offers it. See [Ever ID](./ever-id.md).                                                                              |
 | **API Keys**        | Programmatic keys for the REST API and the CLI. See [API Keys](./api-keys.md).                                                                                                                                                                                                                           |
-| **Data**            | Export your account data as JSON, import it back, and sync your configuration to a private GitHub repository. See [Data Management](./data-management.md).                                                                                                                                               |
+| **Data**            | Take a dated [backup of the workspace](./workspace-backup.md), export your account data as JSON, import it back, and sync your configuration to a private GitHub repository. See [Data Management](./data-management.md).                                                                                |
 | **GitHub App**      | The Ever Works GitHub App installations linked to this workspace — inspect them, re-sync the repository snapshot, and onboard a repository.                                                                                                                                                              |
 | **Repositories**    | The account-level registry of repositories an Agent can be granted — manual entries, one-click GitHub App imports, and read-only rows derived from your Works. See [Repositories Registry](./repositories.md).                                                                                           |
 | **Work Agent**      | The agent that turns a high-level build request into an approval-ready plan, and the guardrails it must stay inside. See [Agents](./agents.md).                                                                                                                                                          |
@@ -32,6 +36,7 @@ pinned at the bottom.
 | **Environments**    | Named, publishable runtime recipes — pip and npm packages plus a networking posture — that you assign to an Agent. See [Environments](./environments.md).                                                                                                                                                |
 | **Connections**     | External MCP servers your Agents may call as tools. Auth header values are stored encrypted and never shown again. See [MCP Connections](./mcp-connections.md).                                                                                                                                          |
 | **Agent Plugins**   | Packages in the open Agent Plugins format that add skills and MCP servers to this workspace. See [Agent Plugins](./agent-plugins.md).                                                                                                                                                                    |
+| **Models**          | This workspace's accounts with AI providers: which key is used first, which one takes its place, and which one is broken. Also the default model of your Agents. See [below](#several-accounts-for-one-ai-provider).                                                                                     |
 | **Digest**          | Scheduled activity briefings and their cadence. The personal digest and the organization digest are separate settings — turning one on never changes the other.                                                                                                                                          |
 | **Ever Platform**   | This installation's connection to Ever Platform and its anonymous usage statistics. Listed while the API has that module; only a platform administrator can change anything there. See [Anonymous usage statistics](../ever-platform/anonymous-statistics.md).                                           |
 | **Notifications**   | The event × channel preference grid, plus the optional Novu inbox embed. Each switch saves as soon as you change it, with quiet hours and **Reset to recommended** on the same page. See [Notifications](./notifications.md).                                                                            |
@@ -42,7 +47,8 @@ pinned at the bottom.
 | **Ever Gauzy**      | Connect this workspace to Ever Gauzy so tasks, teams, goals and more stay in sync in both directions, at `/settings/integrations/ever-gauzy`.                                                                                                                                                            |
 | **Billing**         | Your plan, balance, invoices and the credits ledger. See [Credits & Billing](./credits-and-billing.md).                                                                                                                                                                                                  |
 | **Usage & Credits** | Where the credits went — per day, model, agent and Work. See [below](#usage--credits).                                                                                                                                                                                                                   |
-| **Danger Zone**     | Exporting your account data and deleting your account, behind a typed-email confirmation. Always last in the sidebar.                                                                                                                                                                                    |
+| **Safety**          | What your Agents may do on their own, kind of work by kind of work, and the log of what was stopped. Everyone in the workspace can read it, only its owner can change it. See [below](#safety).                                                                                                          |
+| **Danger Zone**     | Exporting your account data and deleting your account, behind a typed-email confirmation, below a note that says when the workspace was last backed up. Always last in the sidebar.                                                                                                                      |
 
 **Fleet** sits directly above **Job Runtime** on purpose: Fleet is _where_ work can run, Job Runtime
 is _how_ it gets dispatched.
@@ -62,6 +68,29 @@ no index page and soft-404s, so always link the pages directly. **Channels** and
 with **Notifications**, are also the only in-product entry points to those pages — before they were
 added the pages existed but could be reached only by typing the URL.
 
+### Safety
+
+**Settings → Safety** (`/settings/safety`) has three parts.
+
+**What the platform enforces** lists five guarantees, each with a **Show me** link to the page where you can check it.
+
+**The trust ladder** has one row per kind of work (browse the web, publish or merge, run commands on a computer, …) and
+four rungs: **Off** refuses it, **Draft** stops it and shows what would have happened, **Ask** stops it until you
+approve, **Auto** lets it happen. Moving down takes effect at once. Moving up goes one rung at a time and shows you the
+last 30 days first; moving to **Auto** also asks you to type the name of the row. Some rows stop at **Ask**, and
+**Buy, refund, move money** is never available to an Agent.
+
+A row marked **Not enforced yet** shows a starting setting: your Agents keep working as they do today until you choose a
+rung for that row, or press **Enforce**. **Back to the starting setting** takes your choice away again.
+
+**What was stopped** lists the last 7, 30 or 90 days, with filters by rule, kind of work and Agent. A day with many
+identical stops is one line you can open. A held action on one of your computers waits in **My Decisions** and runs once
+you approve it. Any other held action does not run later by itself: move the rung, then let the Agent do it again.
+
+To make one Agent more careful than the rest, open its **Safety** tab (`/agents/:id/safety`). It shows the same rows,
+starting from the workspace ladder, and only goes down: choose a lower rung and it holds that Agent alone, at once.
+**Back to the workspace setting** takes it away again. To let an Agent do more, change the workspace ladder.
+
 ### Adding an email address
 
 **Settings → Email Addresses** (`/settings/integrations/emails`) renders the list of registered tenant
@@ -80,6 +109,38 @@ the API:
 The rest of the feature — outbound and inbound addresses, provider plugins,
 routing rules, per-Agent assignment — is described in
 [Agent Email & Inboxes](./agent-email.md).
+
+### Several accounts for one AI provider
+
+**Settings → Models** (`/settings/models`) holds the accounts of the workspace you are in, grouped by AI provider and
+numbered in the order they are used. Agents use the first account that works. When it is paused, has expired or its
+key was refused, the next calls use the one below it; the row marked **Used first** is the one that answers now.
+
+- **Add account** asks for a name and the provider's own secret fields, and checks the key with the provider before
+  anything is saved. A stored key is never shown again, to anyone.
+- The menu of a row has **Move up**, **Move down**, **Check now**, **Rename**, **Replace key**, **Pause** and
+  **Remove**. Replacing a key keeps the name, the place and the history of the account; removing one says first which
+  account the calls use afterwards.
+- A provider can have up to 8 accounts and a workspace up to 32.
+- In an organization everybody can see the accounts; where the installation enforces the admin role, only admins can
+  change them.
+
+People who may change the accounts also see one line under the header of every page when a provider refuses a key, when
+a key has expired, or in its last three days. The line says which account takes over. Closing it lasts until the problem
+changes.
+
+A key set for a Work itself still wins for that Work. Without a working account, calls use the key in the provider's
+own settings under **Plugins**, as before.
+
+### One default model for all your Agents
+
+**Default model**, at the end of the same page, is the AI provider and model for every Agent that has none of its own.
+Choose both and click **Save default**; Agents use it from their next run. A model you type yourself is saved too, with
+a note when the provider doesn't list it. **Use the providers' own settings** removes the default, and each provider
+uses the model in its own settings under **Plugins** again.
+
+An Agent with its own provider or model keeps it, and in a Work with its own AI provider that provider answers. Changing
+the default takes the same right as changing the accounts; everybody else in the workspace sees the value.
 
 ## The Plugins section
 
@@ -147,11 +208,11 @@ it happens rather than reviewing it afterwards, see [Budgets & Usage](./budgets-
 
 ### The Costs tab
 
-The page has two tabs — **Overview** (everything above) and **Costs**. Costs is a separate deep link,
+The page has three tabs: **Overview** (everything above), **Costs** and **Breakdown**. Costs is a separate deep link,
 `/settings/usage?tab=costs`, and it answers a different question: not "where did my credits go?" but
 "what did the AI actually cost, and which Agent spent it?".
 
-The two tabs fetch disjoint sets of endpoints and only the active one loads, so opening Costs costs
+The tabs fetch disjoint sets of endpoints and only the active one loads, so opening Costs costs
 the Overview nothing — and vice versa. An unrecognised `?tab=` value falls back to Overview rather
 than 404ing.
 
@@ -176,16 +237,33 @@ deleted appears as **Deleted agent**, so the panels always add back up to the ti
 metering path does not record cached-read tokens yet, so the figure cannot be computed honestly
 rather than guessed.
 
+### The Breakdown tab
+
+`/settings/usage?tab=breakdown` answers what the spend was **for**. It uses the same rolling windows as Costs (**7d**,
+**30d**, **90d**) and has three panels:
+
+| Panel               | What it shows                                                                                                 |
+| ------------------- | ------------------------------------------------------------------------------------------------------------- |
+| **By tool**         | Web searches, page reads, screenshots, AI models, connected tools and so on, ranked by credits, then by cost. |
+| **By Mission**      | The spend of the Tasks each [Mission](./missions.md) raised. Everything else is **Not in a Mission**.         |
+| **By kind of cost** | Your own provider accounts, credits and add-ons. Every call belongs to exactly one of them.                   |
+
+The first two panels show the ten largest rows and an exact **Everything else** row; **See all** opens the full list. A
+Mission's name opens its runs in the run list. A kind of cost without a single call shows a dash and the reason, because
+nothing was measured. Spend recorded before it was split this way is named apart under the last panel and is in none of
+the lists. When one panel cannot be read, it says so and is tried again alone.
+
 ## Pages the sidebar does not list
 
-Three settings surfaces have no sidebar entry of their own. Two hang off an entry that does, and the
-third is reached by its address only. All three are ordinary, linkable URLs.
+Four settings surfaces have no sidebar entry of their own. Three hang off an entry that does, and the
+fourth is reached by its address only. All four are ordinary, linkable URLs.
 
-| Page                         | Route                              | Reached from                                                                                                     |
-| ---------------------------- | ---------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| **Billing → Payment method** | `/settings/billing/payment-method` | The **Manage payment methods** link on the Billing page's payment card.                                          |
-| **Usage & Credits → Costs**  | `/settings/usage?tab=costs`        | The **Costs** tab at the top of Usage & Credits — see [above](#the-costs-tab).                                   |
-| **Ever ID administration**   | `/settings/admin/ever-id`          | Its address only, for platform administrators; others get a 404. See [Ever ID](./ever-id.md#for-administrators). |
+| Page                            | Route                              | Reached from                                                                                                     |
+| ------------------------------- | ---------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| **Billing → Payment method**    | `/settings/billing/payment-method` | The **Manage payment methods** link on the Billing page's payment card.                                          |
+| **Usage & Credits → Costs**     | `/settings/usage?tab=costs`        | The **Costs** tab at the top of Usage & Credits — see [above](#the-costs-tab).                                   |
+| **Usage & Credits → Breakdown** | `/settings/usage?tab=breakdown`    | The **Breakdown** tab at the top of Usage & Credits, see [above](#the-breakdown-tab).                            |
+| **Ever ID administration**      | `/settings/admin/ever-id`          | Its address only, for platform administrators; others get a 404. See [Ever ID](./ever-id.md#for-administrators). |
 
 ### Billing → Payment method
 

@@ -573,11 +573,9 @@ export class AgentRun {
      * Resolved for EVERY run of a Mission's Task (review of #3061): `dispatchAgentRun` and the
      * Task chat's mention runs read the Mission's cap themselves, and a resume carries it over.
      *
-     * Follow-up (review of #3061): the in-process (non-Fleet) executor does NOT enforce this cap
-     * yet. Its only spend control is the per-Agent period budget checked before the run starts
-     * (`AgentRunService.checkBudget`); the tool loop has no per-run spend hook to stop a run
-     * mid-way, so honouring the cap there needs one (tracked as an APW-08 follow-up, not built
-     * here).
+     * In the cloud the tool loop compares it with the run's own usage rows before every model call
+     * (`AgentRunService.isRunBudgetReached`), and the worker asks again between two attempts at
+     * the acceptance checks.
      */
     @Column({ type: 'int', nullable: true })
     budgetCapCents?: number | null;

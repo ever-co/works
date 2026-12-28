@@ -12,11 +12,12 @@
  * against). So everything both sides call lives here: no `'use client'`, and no
  * `server-only` either, because the client components import it too.
  */
-import type {
-    AppBuildBlockedReason,
-    AppBuildStatus,
-    AppBuildSummary,
-    AppBuildTrigger,
+import {
+    APP_BUILD_PULL_TOKEN_EXPIRY_WARN_DAYS,
+    type AppBuildBlockedReason,
+    type AppBuildStatus,
+    type AppBuildSummary,
+    type AppBuildTrigger,
 } from '@ever-works/contracts';
 import type { DurationUnitText } from '@/lib/hooks/use-duration-unit-text';
 
@@ -34,6 +35,31 @@ export interface AppBuildsPullAccess {
     visibility: 'public' | 'private' | 'unknown';
     tokenSet: boolean;
     tokenExpiresAt: string | null;
+}
+
+export interface AppBuildPullTokenExpiry {
+    state: 'expiringSoon' | 'expired';
+    expiresAt: Date;
+}
+
+const DAY_MS = 86_400_000;
+
+/**
+ * Whether the stored pull token needs the member's attention (FR-51), counted in whole days as the
+ * API does. `null` without a token, for a token that never expires, and while there is time left.
+ */
+export function appBuildPullTokenExpiry(
+    pullAccess: AppBuildsPullAccess | null,
+    now: number,
+): AppBuildPullTokenExpiry | null {
+    if (!pullAccess?.tokenSet || !pullAccess.tokenExpiresAt) return null;
+    const expiresAt = new Date(pullAccess.tokenExpiresAt);
+    const msLeft = expiresAt.getTime() - now;
+    if (Number.isNaN(msLeft)) return null;
+    if (msLeft <= 0) return { state: 'expired', expiresAt };
+    const daysLeft = Math.floor(msLeft / DAY_MS);
+    if (daysLeft > APP_BUILD_PULL_TOKEN_EXPIRY_WARN_DAYS) return null;
+    return { state: 'expiringSoon', expiresAt };
 }
 
 /** The workflow-preparation state the list response carries (plan §5, `APW05-G03`). */

@@ -2,6 +2,31 @@ import { Command } from 'commander';
 import chalk from 'chalk';
 import { CredentialsService } from './credentials.service';
 import { getApiService } from '../../services/api.service';
+import {
+    chooseOrganization,
+    ORGANIZATION_VARIABLE,
+    OrganizationSource,
+} from '../../services/organization-scope';
+
+const CHOSEN_WITH: Record<OrganizationSource, string> = {
+    option: '--org',
+    variable: ORGANIZATION_VARIABLE,
+    saved: '"works org use"',
+};
+
+function describeOrganization(savedOrganization: string | undefined): string {
+    try {
+        const { slug, source } = chooseOrganization(savedOrganization);
+        if (!slug || !source) {
+            return 'none, your personal workspace';
+        }
+        return `${slug} (chosen with ${CHOSEN_WITH[source]})`;
+    } catch (error) {
+        // An unreadable variable is what a person looks for here, so the rest still has to show.
+        const reason = error instanceof Error ? error.message : String(error);
+        return `not readable. ${reason}`;
+    }
+}
 
 export const statusCommand = new Command('status')
     .description('Check authentication status')
@@ -30,6 +55,9 @@ export const statusCommand = new Command('status')
                 );
             }
             console.log(chalk.gray(`  API URL: ${credentials.apiUrl}`));
+            console.log(
+                chalk.gray(`  Organization: ${describeOrganization(credentials.organization)}`),
+            );
 
             // Check token expiry
             const expiryInfo = CredentialsService.getTokenExpiryInfo(credentials);

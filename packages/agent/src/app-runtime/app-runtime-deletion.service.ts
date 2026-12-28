@@ -299,6 +299,11 @@ export interface AppDeletionDescription {
     deployed: boolean;
     /** `true` while a removal is already in progress (the Work reads **Deleting…**). */
     deleting: boolean;
+    /**
+     * Only while `deleting`: the **Also delete stored data** choice recorded when that removal
+     * started. A repeated delete keeps it, whatever it asks for.
+     */
+    deleteStoredData?: boolean;
     /** `true` when the runtime state could not be read — the dialog says so instead of guessing. */
     stateUnreadable: boolean;
     /** `true` while a Deployment holds the deploy lock — deleting is refused until it ends. */
@@ -861,7 +866,7 @@ export class AppRuntimeDeletionService implements AppWorkDeletionPort {
             destroysWithData.push({ ...entry });
         }
 
-        return {
+        const description: AppDeletionDescription = {
             target,
             deployed,
             deleting: hasDeletionRequest(state),
@@ -871,6 +876,10 @@ export class AppRuntimeDeletionService implements AppWorkDeletionPort {
             keeps,
             destroysWithData,
         };
+        if (description.deleting) {
+            description.deleteStoredData = state?.deletionDeleteData === true;
+        }
+        return description;
     }
 
     /**

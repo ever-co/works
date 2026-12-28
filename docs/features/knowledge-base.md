@@ -51,6 +51,9 @@ A dedicated page at **`/works/:id/kb`** gives you:
 - A center editor — a WYSIWYG markdown editor for `.md` documents, and inline viewers for PDFs, spreadsheets, video, and other originals.
 - An **AI side panel** scoped to the KB — `@mention` any document (`@kb:brand/voice`) to pin it into context; answers come back with citations.
 - A top bar with search and filters by class, tag, status, and lock state.
+- A **New document** button above the tree, for everyone who may edit the Work. It asks for a class, a title and, if you like, a description and tags, then opens the new document in the editor. When the tree is filtered to one class, or a document is open, the dialog starts on that class.
+
+A Work without any document shows starter cards in the middle instead: brand voice, legal text, your buyers, glossary and writing style. **Create document** on a card opens the same dialog with the class and a title filled in, and the document starts with a short outline to complete. Somebody who may only view the Work sees neither the button nor the cards.
 
 A sibling page at **`/works/:id/kb/review`** holds the review queue for agent-written material — see [Memory & Decisions](./memory-decisions.md).
 
@@ -159,7 +162,8 @@ How this differs from file storage — and why one never implies the other — i
 - **Pull request review** puts documents into its prompt: the `brand`, `legal`, `glossary`, `style`, `personas` and page-matched `seo` documents, plus the `research`, `freeform` and `output` documents most similar to the change, capped by a token budget with class-precedence truncation.
 - **On demand**: Agents search and read documents with their KB tools (below), and the AI chat reads the documents you name with `@kb`.
 - **Generation of items** reads the `brand`, `legal`, `style` and `glossary` documents, the ones most similar to the prompt and the files attached to the start of the Work, up to 16,000 characters together. The standard pipeline reads them when it works out the subject, writes the search queries and lets the AI name items first. The items a document lists become items of the Work.
-- **Not yet**: a blog post is written from the prompt, the Work's name and its description only. An agent run gets no documents in its prompt; a Task run can recall from an outside agent-memory provider when one is configured.
+- **Generation of a blog, website, landing page or knowledge base** reads the same documents, picked the same way and with the same limit, for the home page, for the plan of posts, pages or articles and for each of them. So a post can name the price or the supplier an attached file states. When the documents cannot be read at that moment, the content is written from the prompt, the name and the description.
+- **Not yet**: an agent run gets no documents in its prompt; a Task run can recall from an outside agent-memory provider when one is configured.
 - **Agents write back** — research notes and generated artifacts land in the KB as `output`-class documents, under the same governance (locks, audit trail, Git history) as your own documents.
 
 In-platform Agents reach the KB through their own tool names — `kb_search`, `kb_read`, `kb_write`, `kb_lock`, `kb_unlock` — which are separate from the MCP `kb.*` tools below. `kb_unlock` always refuses: unlocking is a person's decision. A `kb_write` that edits an existing document puts it back to `proposed`, out of agent context until a person accepts it. `kb_write` upserts by path, so an Agent creating and then updating the same document is one idempotent call.
@@ -168,9 +172,12 @@ In-platform Agents reach the KB through their own tool names — `kb_search`, `k
 
 - **Per-document locks** (`full` or `additions-only`) protect a document from being changed by scheduled regeneration or Agent runs.
 - **Org-level inheritance** — `legal`, `style`, and `seo` documents can be published once at the organization level and inherited by every Work, with per-Work override. (See [Tenants & Organizations](../advanced/multi-tenancy.md).)
+- **One file per document** — a document created at a path that is taken gets the next free name (`terms-2.md`), in a Work and in an organization, so no document replaces another one in a repository. Two names that differ only in their extension (`voice.md` and `voice.txt`) count as taken too: both would keep their details in `voice.yml`.
 - **Full audit** — every KB mutation flows through the activity log and Git history.
 
-Organization-level documents are created by uploading into org-wide Memory, or by calling `POST /api/organizations/:orgId/kb/documents` directly; writes go through an organization-admin gate and only the three inheritable classes are accepted. `GET /api/works/:id/kb/inheritable` reports which organization documents a given Work actually inherits — the Work's own organization decides that, never an `orgId` supplied by the caller.
+Organization-level documents are created by uploading into org-wide Memory, or by calling `POST /api/organizations/:orgId/kb/documents` directly; writes go through an organization-admin gate, and only the three inheritable classes reach the Works. The same address with the document's id reads (`GET`), changes (`PATCH`) or deletes (`DELETE`) one of them; `GET` takes its path too. Every Work that inherits the document reads the change. `PATCH` with `status: archived` takes it away from all of them until another status brings it back, and a Work's own version is never touched. `GET /api/works/:id/kb/inheritable` reports which organization documents a given Work actually inherits — the Work's own organization decides that, never an `orgId` supplied by the caller.
+
+In the workbench of a Work, these documents stand in the tree under **Inherited from organization**, each with an **Inherited** badge. Opening one shows it read only, with a line that says it belongs to the organization. **Override in this Work** copies it to the same path of the Work, where the copy can be edited: from then on the Work uses its own version, and deleting that version brings the organization's document back. Somebody who may only view the Work can read the document and gets no override.
 
 ### Beyond one Work: org-wide Memory
 

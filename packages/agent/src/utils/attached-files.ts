@@ -11,13 +11,25 @@ const MAX_NAME_CHARS = 120;
 const MAX_TYPE_CHARS = 127;
 const MAX_LISTED_FILES = 25;
 
-const FILES_LEADS = {
-    message:
-        'The files below were sent with this message. You have the name, type and size of each, not its ' +
-        'content: when you need the content, ask for it.',
-    task:
-        'The files below belong to this Task. You cannot open them: you have the name, type and size ' +
-        'of each, not its content. When you need the content, say so.',
+/** Where the files hang. */
+const PLACE_LEADS = {
+    message: 'The files below were sent with this message.',
+    task: 'The files below belong to this Task.',
+    mission: 'The files below belong to the Mission of this Task.',
+    idea: 'The files below belong to the Idea of this Task.',
+    agent: 'The files below are on your own page: a person gave them to you for all of your work.',
+} as const;
+
+export type FilePlace = keyof typeof PLACE_LEADS;
+
+const ACCESS_LEADS = {
+    tool:
+        'You have the name, type and size of each. Open the ones you need with the getAttachedFile ' +
+        'tool. Without that tool, say which content you need.',
+    /** A run on the computer of a person, which has no such tool. */
+    none:
+        'You cannot open them: you have the name, type and size of each, not its content. When you ' +
+        'need the content, say so.',
 } as const;
 
 function fileLine(file: AttachedFile): string {
@@ -42,17 +54,19 @@ export function attachedFileLines(files: readonly AttachedFile[] | null | undefi
 }
 
 /**
- * The files of the message an Agent has to answer, or of the Task it works on, as a block of its
- * own. A name is text from a person and may come from anywhere, so it never stands inside the
- * message or the brief the Agent acts on.
+ * The files a run may need, as a block of its own for each place they hang on. A name is text from
+ * a person and may come from anywhere, so it never stands inside the message or the brief the
+ * Agent acts on.
  */
 export function attachedFilesBlock(
     files: readonly AttachedFile[] | null | undefined,
-    owner: keyof typeof FILES_LEADS = 'message',
+    place: FilePlace = 'message',
+    access: keyof typeof ACCESS_LEADS = 'tool',
 ): string | null {
     const lines = attachedFileLines(files);
     if (lines.length === 0) return null;
+    const namesAreData = untrustedPreamble('the names of these files');
     return fenceUntrusted('attached_files', lines.join('\n'), {
-        preamble: `${FILES_LEADS[owner]} ${untrustedPreamble('the names of these files')}`,
+        preamble: `${PLACE_LEADS[place]} ${ACCESS_LEADS[access]} ${namesAreData}`,
     });
 }

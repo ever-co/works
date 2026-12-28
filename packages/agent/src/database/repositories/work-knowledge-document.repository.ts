@@ -3,6 +3,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import {
     Brackets,
     EntityManager,
+    FindOptionsWhere,
     In,
     IsNull,
     Like,
@@ -126,6 +127,8 @@ export interface KbLibraryListOptions extends KbLibraryScope {
     folderId?: string | null;
     archived: 'exclude' | 'only' | 'include';
     classes?: KbDocumentClass[];
+    /** Only these documents (the reader's pins); the other filters still apply. */
+    documentIds?: string[];
     /** Title, description or slug contains. */
     q?: string;
     sort: 'recent' | 'title' | 'unread';
@@ -161,6 +164,12 @@ export interface OrgMemoryFacetCount {
     value: string;
     count: number;
 }
+
+/**
+ * Whose paths a lookup is about: the documents of a Work (its id), or the
+ * documents an Organization holds itself.
+ */
+export type KbPathOwner = string | { readonly organizationId: string };
 
 /**
  * Repository for WorkKnowledgeDocument.
@@ -276,9 +285,8 @@ export class WorkKnowledgeDocumentRepository {
      *
      * `workId IS NULL` is asserted at the DB level so a Work-scope row
      * that happens to share the same path can NEVER leak via this
-     * lookup. The composite `(organizationId, path)` uniqueness
-     * (migration `1779971000000-CreateWorkKnowledgeDocuments`) means
-     * at most one row matches.
+     * lookup. No index makes `(organizationId, path)` unique: a create
+     * takes a free path, but documents written before it did can share one.
      */
     async findOrgByPath(
         organizationId: string,
@@ -706,44 +714,70 @@ export class WorkKnowledgeDocumentRepository {
         return qb.getMany();
     }
 
+    /** `id` and `path` of the documents of `owner`. */
+    private pathsOf(owner: KbPathOwner): SelectQueryBuilder<WorkKnowledgeDocument> {
+        const qb = this.repository.createQueryBuilder('doc').select(['doc.id', 'doc.path']);
+        if (typeof owner === 'string') {
+            return qb.where('doc.workId = :workId', { workId: owner });
+        }
+        return qb
+            .where('doc.organizationId = :organizationId', {
+                organizationId: owner.organizationId,
+            })
+            .andWhere('doc.workId IS NULL');
+    }
+
     /**
-     * A document of the Work, other than `excludeId`, that would clash with
+     * A document of the owner, other than `excludeId`, that would clash with
      * `path` as a file and a folder clash on disk: one AT a parent of it
      * (`parents`, e.g. `brand/guide.md` for `brand/guide.md/voice.md`) or
      * one NESTED under it (`path/…`). Its path, or `null`.
      */
     async findPathNestingClash(
-        workId: string,
+        owner: KbPathOwner,
         path: string,
         parents: string[],
         excludeId?: string,
     ): Promise<string | null> {
         // `_` and `%` are LIKE wildcards and `_` is a legal path character.
         const nested = `${path.replace(/[\\%_]/g, (c) => `\\${c}`)}/%`;
-        const qb = this.repository
-            .createQueryBuilder('doc')
-            .select(['doc.id', 'doc.path'])
-            .where('doc.workId = :workId', { workId })
-            .andWhere(
-                new Brackets((clash) => {
-                    clash.where("doc.path LIKE :nested ESCAPE '\\'", { nested });
-                    if (parents.length > 0) {
-                        clash.orWhere('doc.path IN (:...parents)', { parents });
-                    }
-                }),
-            );
+        const qb = this.pathsOf(owner).andWhere(
+            new Brackets((clash) => {
+                clash.where("doc.path LIKE :nested ESCAPE '\\'", { nested });
+                if (parents.length > 0) {
+                    clash.orWhere('doc.path IN (:...parents)', { parents });
+                }
+            }),
+        );
         if (excludeId) qb.andWhere('doc.id != :excludeId', { excludeId });
         const row = await qb.getOne();
         return row?.path ?? null;
     }
 
-    /** The first of `paths` a document of the Work is at, or `null` (one query). */
-    async findExistingPath(workId: string, paths: string[]): Promise<string | null> {
+    /**
+     * The paths of the owner's documents, other than `excludeId`, that begin
+     * with `stem` and a dot, or are `stem` itself: every document whose
+     * metadata file in the git mirror may be the one of `stem`.
+     */
+    async findPathsWithStem(
+        owner: KbPathOwner,
+        stem: string,
+        excludeId?: string,
+    ): Promise<string[]> {
+        const variants = `${stem.replace(/[\\%_]/g, (c) => `\\${c}`)}.%`;
+        const qb = this.pathsOf(owner).andWhere(
+            "(doc.path = :stem OR doc.path LIKE :variants ESCAPE '\\')",
+            { stem, variants },
+        );
+        if (excludeId) qb.andWhere('doc.id != :excludeId', { excludeId });
+        const rows = await qb.getMany();
+        return rows.map((row) => row.path);
+    }
+
+    /** The first of `paths` a document of the owner is at, or `null` (one query). */
+    async findExistingPath(owner: KbPathOwner, paths: string[]): Promise<string | null> {
         if (paths.length === 0) return null;
-        const row = await this.repository
-            .createQueryBuilder('doc')
-            .select(['doc.id', 'doc.path'])
-            .where('doc.workId = :workId', { workId })
+        const row = await this.pathsOf(owner)
             .andWhere('doc.path IN (:...paths)', { paths })
             .getOne();
         return row?.path ?? null;
@@ -752,8 +786,15 @@ export class WorkKnowledgeDocumentRepository {
     /**
      * Path-collision check used to suffix on conflict (see service).
      */
-    async pathExists(workId: string, path: string, excludeId?: string): Promise<boolean> {
-        const where = excludeId ? { workId, path, id: Not(excludeId) } : { workId, path };
+    async pathExists(owner: KbPathOwner, path: string, excludeId?: string): Promise<boolean> {
+        const where: FindOptionsWhere<WorkKnowledgeDocument> = { path };
+        if (typeof owner === 'string') {
+            where.workId = owner;
+        } else {
+            where.organizationId = owner.organizationId;
+            where.workId = IsNull();
+        }
+        if (excludeId) where.id = Not(excludeId);
         const count = await this.repository.count({ where });
         return count > 0;
     }
@@ -844,9 +885,9 @@ export class WorkKnowledgeDocumentRepository {
      * `recent` orders by `revisionAt` (the last SUBSTANTIVE change), never
      * `updatedAt`, which background mirror / embed writes move; a row with
      * no revision timestamp falls back to `createdAt`, so the order is the
-     * same on every driver. `title` is case-insensitive A→Z. `unread` has no
-     * read state to order by until per-person read state is wired in, so it
-     * orders like `recent`. Every sort ends on `id`, a total order.
+     * same on every driver. `title` is case-insensitive A→Z. `unread` does
+     * not order by the reader's state yet and orders like `recent`. Every
+     * sort ends on `id`, a total order.
      *
      * Pagination is keyset: `nextAfter` is the boundary of the last row
      * returned (`null` on the last page), and passing it back as `after`
@@ -873,6 +914,9 @@ export class WorkKnowledgeDocumentRepository {
         }
         if (opts.classes && opts.classes.length > 0) {
             qb.andWhere('doc.kbDocumentClass IN (:...libClasses)', { libClasses: opts.classes });
+        }
+        if (opts.documentIds) {
+            qb.andWhere('doc.id IN (:...libDocumentIds)', { libDocumentIds: opts.documentIds });
         }
         const pattern = prepareCaseInsensitiveContainsPattern(opts.q);
         if (pattern) {

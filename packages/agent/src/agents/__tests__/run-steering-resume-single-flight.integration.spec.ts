@@ -622,6 +622,40 @@ describe('RunSteeringService — resume single-flight (better-sqlite3)', () => {
             expect(after.resumeSuccessorRunId).toBeNull();
         });
 
+        it('a successor cancelled before it began does not block the owner either', async () => {
+            // An answer taken back before its run started: the next answer resumes the asking run.
+            const earlier = await seedSuccessor({ status: 'cancelled' });
+            const source = await seedSource({
+                resumeClaimToken: DEAD_HOLDER,
+                resumeClaimedAt: expired(),
+                resumeSuccessorRunId: earlier.id,
+            });
+
+            const outcome = await makeSvc().resume(source.id, USER, 'Use Postgres');
+
+            expect(outcome.dispatched).toBe('new-run');
+            expect(dispatcher.enqueue).toHaveBeenCalledTimes(1);
+        });
+
+        it('a successor cancelled while it ran still completes the earlier resume', async () => {
+            const earlier = await seedSuccessor({
+                status: 'cancelled',
+                startedAt: minutesAgo(90),
+                finishedAt: minutesAgo(60),
+            });
+            const source = await seedSource({
+                resumeClaimToken: DEAD_HOLDER,
+                resumeClaimedAt: expired(),
+                resumeSuccessorRunId: earlier.id,
+            });
+
+            await expect(makeSvc().resume(source.id, USER, 'Use Postgres')).rejects.toBeInstanceOf(
+                ConflictException,
+            );
+
+            expect(dispatcher.enqueue).not.toHaveBeenCalled();
+        });
+
         it('a failed enqueue keeps its successor linked, so a retry reconciles it', async () => {
             const source = await seedSource();
             dispatcher.enqueue.mockRejectedValueOnce(new Error('runtime down'));

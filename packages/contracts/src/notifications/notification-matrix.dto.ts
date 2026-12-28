@@ -138,6 +138,11 @@ export interface NotificationMatrixDto {
 		readonly availability: NotificationEmailAvailability;
 		/** The profile setting that governs rows with `emailGovernedByProfile`. */
 		readonly profileBudgetAlerts: boolean;
+		/**
+		 * False for an account without an email address, such as an anonymous one.
+		 * The server always sends it; optional so older readers keep compiling.
+		 */
+		readonly hasAddress?: boolean;
 	};
 	/** Attention budget meters. Empty until budgets are enforced on this workspace. */
 	readonly budgets: readonly AttentionBudgetSnapshot[];
@@ -150,4 +155,25 @@ export interface NotificationMatrixDto {
 export interface NotificationMatrixResetResultDto {
 	/** Number of stored choices removed; those rows now follow their defaults. */
 	readonly changed: number;
+}
+
+/** How many test emails one person may send themselves, and within how many minutes. */
+export const NOTIFICATION_TEST_EMAIL_LIMIT = { max: 3, minutes: 10 } as const;
+
+/** The `code` of the `429` that answers a test email over the limit. */
+export const NOTIFICATION_TEST_EMAIL_THROTTLED = 'too_many_test_emails';
+
+/** Why a test email did not leave. Renderers own the words. */
+export type NotificationTestEmailFailure =
+	| 'not-configured'
+	| 'no-address'
+	| 'address-unverified'
+	/** The mail server or service did not take the message. */
+	| 'refused';
+
+export interface NotificationTestEmailResultDto {
+	readonly status: 'sent' | 'failed';
+	/** The account's own address, the only one a test email goes to. */
+	readonly address: string | null;
+	readonly error: NotificationTestEmailFailure | null;
 }

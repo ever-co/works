@@ -1,7 +1,9 @@
 import 'server-only';
 import { serverFetch, serverMutation } from './server-api';
 import type {
+    ChecklistResponse,
     OnboardingCatalogResponse,
+    OnboardingMilestoneKey,
     OnboardingStateResponse,
     OnboardingStatePatchRequest,
     RosterBlueprintSlug,
@@ -138,6 +140,33 @@ export const onboardingAPI = {
     acknowledgeRoster() {
         return serverMutation<RosterStateResponse>({
             endpoint: '/onboarding/roster/acknowledge',
+            data: {},
+            method: 'POST',
+            wrapInData: false,
+        });
+    },
+
+    // ── AW-20 P2: the first-hour checklist ──────────────────────────
+
+    /** How far this person got. The API creates it on the first read. */
+    getChecklist() {
+        return serverFetch<ChecklistResponse>('/onboarding/checklist');
+    },
+
+    /** Takes a milestone out of the count, or puts it back. */
+    changeMilestone(change: 'skip' | 'unskip', milestone: OnboardingMilestoneKey) {
+        return serverMutation<ChecklistResponse>({
+            endpoint: `/onboarding/checklist/${change}`,
+            data: { milestone },
+            method: 'POST',
+            wrapInData: false,
+        });
+    },
+
+    /** Puts the checklist away, or brings it back. */
+    changeChecklist(change: 'hide' | 'show' | 'dismiss') {
+        return serverMutation<ChecklistResponse>({
+            endpoint: `/onboarding/checklist/${change}`,
             data: {},
             method: 'POST',
             wrapInData: false,

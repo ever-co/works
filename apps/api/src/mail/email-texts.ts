@@ -37,6 +37,7 @@ export const EMAIL_PHRASE_SECTIONS = [
     'defaults',
     'budget-alert-states',
     'trial-ending',
+    'test-email',
 ] as const;
 
 export type EmailPhraseSection = (typeof EMAIL_PHRASE_SECTIONS)[number];
@@ -235,6 +236,17 @@ export function writtenEmail(
         subject: written.subject,
         context: { ...values, text: written.text, lang: written.lang, rtl: written.rtl },
     };
+}
+
+/** The context of a written e-mail with one of its sentences replaced by a plain-text one. */
+export function withOwnSentence(
+    written: WrittenEmail,
+    key: string,
+    sentence: string,
+): Record<string, unknown> {
+    const sentences = written.context.text as Record<string, string>;
+    const text = { ...sentences, [key]: Handlebars.escapeExpression(sentence) };
+    return { ...written.context, text };
 }
 
 // The ES2022 library this project compiles against has no type for
