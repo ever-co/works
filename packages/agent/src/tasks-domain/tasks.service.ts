@@ -55,7 +55,11 @@ import {
 } from './task-transition.service';
 import { approverDecisionCountsTowardDone, resolveCompletionGateHead } from './task-agent-review';
 import { ActivityLogService } from '../activity-log/activity-log.service';
-import { ActivityActionType, ActivityStatus } from '../entities/activity-log.types';
+import {
+    ActivityActionType,
+    ActivityStatus,
+    type CreateActivityLogDto,
+} from '../entities/activity-log.types';
 import { assertNoSecrets } from '../utils/secret-scan';
 import { attachmentName } from '../utils/attachment-name';
 import {
@@ -115,6 +119,7 @@ import { isAwaitingOwner, withoutAwaitingOwner } from './awaiting-owner';
 import { resolveWorkDefaultAgent } from './work-default-agent';
 import { withTaskTitle } from './task-activity-details';
 import { chatAuthorNamesFrom } from './task-chat-author-names';
+import { taskHistoryRow, taskHistoryStart, type TaskHistoryPage } from './task-history';
 import {
     approverPerson,
     assigneePerson,
@@ -2676,6 +2681,7 @@ export class TasksService {
             actionType: ActivityActionType.TASK_TRANSITIONED,
             title: task.title,
             details: { from, to, force: opts.force ?? false },
+            actor: moveActor(opts),
         });
         return result;
     }
@@ -2705,6 +2711,7 @@ export class TasksService {
                 actionType: ActivityActionType.TASK_TRANSITIONED,
                 title: task.title,
                 details: { from: hop.from, to: hop.to, force: opts.force ?? false, mode: 'sync' },
+                actor: moveActor(opts),
             }),
         );
     }
@@ -2927,7 +2934,7 @@ export class TasksService {
         const task = await this.getOne(userId, taskId, ownershipScope);
         // Review-fix I4: validate the actor exists / belongs to user.
         await this.assertActorIsValid(userId, reviewerType, reviewerId, task);
-        return this.insertOrConflict(
+        const row = await this.insertOrConflict(
             () =>
                 this.withTaskEvent(
                     (manager) =>
@@ -2944,6 +2951,35 @@ export class TasksService {
                 ),
             `Task ${taskId} already has reviewer ${reviewerId}.`,
         );
+        await this.logAsked(userId, task, {
+            action: 'task.reviewer_added',
+            reviewerType,
+            reviewerId,
+            ...(await this.nameDetail(reviewerType, reviewerId)),
+        });
+        return row;
+    }
+
+    /** The row that says who was asked to review or to approve. */
+    private async logAsked(
+        userId: string,
+        task: Task,
+        details: Record<string, unknown>,
+    ): Promise<void> {
+        await this.logActivity({
+            userId,
+            taskId: task.id,
+            scope: ownershipScopeOf(task),
+            actionType: ActivityActionType.TASK_UPDATED,
+            title: task.title,
+            details,
+        });
+    }
+
+    /** The name as it is now, kept on the row for when the person or the Agent is gone. */
+    private async nameDetail(type: TaskActorType, id: string): Promise<{ name?: string }> {
+        const name = await chatAuthorNamesFrom(this.users, this.agents).nameOf(type, id);
+        return name ? { name } : {};
     }
 
     async addApprover(
@@ -2973,6 +3009,12 @@ export class TasksService {
                 ),
             `Task ${taskId} already has approver ${approverId}.`,
         );
+        await this.logAsked(userId, task, {
+            action: 'task.approver_added',
+            approverType,
+            approverId,
+            ...(await this.nameDetail(approverType, approverId)),
+        });
         const askedNow = task.status === TaskStatus.IN_REVIEW && approverId !== userId;
         if (approverType === 'user' && askedNow) {
             this.askForApproval(task, approverId);
@@ -3057,6 +3099,32 @@ export class TasksService {
             details: { approverType: existing.approverType, approverId: existing.approverId },
         });
         return { deleted: true } as const;
+    }
+
+    /**
+     * What everybody did to a Task, newest first, for everyone who may read it. A row of somebody
+     * else says who did what, without the texts and the technical columns stored with it.
+     */
+    async listHistory(
+        userId: string,
+        taskId: string,
+        page: { limit?: number; offset?: number } = {},
+        ownershipScope?: OwnershipScope,
+    ): Promise<TaskHistoryPage> {
+        const task = await this.getReadable(userId, taskId, ownershipScope);
+        if (!this.activityLog) return { data: [], meta: { total: 0 } };
+        const { activities, total } = await this.activityLog.findResourceEventsForReader({
+            readerId: userId,
+            ownerId: task.userId,
+            scope: ownershipScopeOf(task),
+            since: taskHistoryStart(task.createdAt),
+            resourceType: 'task',
+            resourceId: taskId,
+            ...page,
+        });
+        const names = chatAuthorNamesFrom(this.users, this.agents);
+        const data = await Promise.all(activities.map((row) => taskHistoryRow(row, userId, names)));
+        return { data, meta: { total } };
     }
 
     /** Who works on, reviews and approves a Task, for everyone who may read it. */
@@ -3972,6 +4040,8 @@ export class TasksService {
         details?: Record<string, unknown>;
         /** The Task's title, kept on the row so it still has a name after a rename or a deletion. */
         title: string;
+        /** Set when it was not the person of `userId`: an Agent of theirs, or the platform. */
+        actor?: ActivityActor;
     }): Promise<void> {
         if (!this.activityLog) return;
         try {
@@ -3990,11 +4060,21 @@ export class TasksService {
                     resourceType: 'task',
                     resourceId: args.taskId,
                 },
+                ...(args.actor ?? {}),
             });
         } catch (err) {
             this.logger.warn(`Failed to log activity ${args.actionType}: ${err}`);
         }
     }
+}
+
+type ActivityActor = Pick<CreateActivityLogDto, 'actorKind' | 'actorAgentId'>;
+
+/** Who made a move, when it was not the person it is filed under. */
+function moveActor(opts: TransitionOptions): ActivityActor | undefined {
+    if (opts.byPlatform === true) return { actorKind: 'system' };
+    if (opts.actorType !== 'agent' || !opts.actorAgentId) return undefined;
+    return { actorKind: 'agent', actorAgentId: opts.actorAgentId };
 }
 
 /**
