@@ -9,6 +9,7 @@ import {
 } from '@/lib/api/costs.shared';
 import { rowKey, shareBase } from './breakdown.shared';
 import { Button } from '@/components/ui/button';
+import { NARROW_FIGURE, NARROW_NAME, NARROW_ROW, NARROW_TABLE } from './narrow-table';
 
 interface BreakdownTableProps {
     breakdown: CostsBreakdown;
@@ -20,7 +21,8 @@ interface BreakdownTableProps {
     onSeeAll: () => void;
 }
 
-const NUMBER_CELL = 'py-2 ps-4 text-end tabular-nums whitespace-nowrap';
+const NUMBER_CELL = `py-2 ps-4 text-end tabular-nums whitespace-nowrap ${NARROW_FIGURE}`;
+const NUMBER_HEADING = `py-2 ps-4 text-end font-medium ${NARROW_FIGURE}`;
 const MUTED = 'text-text-muted dark:text-text-muted-dark';
 
 /** Ranked spend with an exact last row for what is folded, and the total every share is part of. */
@@ -44,36 +46,39 @@ export function BreakdownTable({
 
     return (
         <div className="space-y-3">
-            <div className="overflow-x-auto">
-                <table className="w-full text-sm">
-                    <thead>
+            <div className="@container overflow-x-auto">
+                <table className={`w-full text-sm ${NARROW_TABLE}`}>
+                    <thead className={NARROW_TABLE}>
                         <tr
-                            className={`border-b border-border text-xs dark:border-border-dark ${MUTED}`}
+                            className={`border-b border-border text-xs dark:border-border-dark ${MUTED} ${NARROW_ROW}`}
                         >
-                            <th scope="col" className="py-2 text-start font-medium">
+                            <th
+                                scope="col"
+                                className={`py-2 text-start font-medium ${NARROW_NAME}`}
+                            >
                                 {nameHeading}
                             </th>
-                            <th scope="col" className="py-2 ps-4 text-end font-medium">
+                            <th scope="col" className={NUMBER_HEADING}>
                                 {t('columns.credits')}
                             </th>
-                            <th scope="col" className="py-2 ps-4 text-end font-medium">
+                            <th scope="col" className={NUMBER_HEADING}>
                                 {t('columns.cost')}
                             </th>
-                            <th scope="col" className="py-2 ps-4 text-end font-medium">
+                            <th scope="col" className={NUMBER_HEADING}>
                                 {t('columns.share')}
                             </th>
                         </tr>
                     </thead>
-                    <tbody>
+                    <tbody className={NARROW_TABLE}>
                         {breakdown.rows.map((row) => (
                             <tr
                                 key={rowKey(row)}
                                 data-testid="breakdown-row"
-                                className="border-b border-border/60 dark:border-border-dark/60"
+                                className={`border-b border-border/60 dark:border-border-dark/60 ${NARROW_ROW}`}
                             >
                                 <th
                                     scope="row"
-                                    className="min-w-28 max-w-56 py-2 text-start font-normal text-text dark:text-text-dark"
+                                    className={`min-w-28 max-w-56 py-2 text-start font-normal text-text dark:text-text-dark ${NARROW_NAME}`}
                                 >
                                     <div dir="auto" className="break-words">
                                         {renderName(row)}
@@ -89,9 +94,12 @@ export function BreakdownTable({
                             </tr>
                         ))}
                     </tbody>
-                    <tfoot>
-                        <tr data-testid="breakdown-total" className="font-medium">
-                            <th scope="row" className="py-2 text-start font-medium">
+                    <tfoot className={NARROW_TABLE}>
+                        <tr data-testid="breakdown-total" className={`font-medium ${NARROW_ROW}`}>
+                            <th
+                                scope="row"
+                                className={`py-2 text-start font-medium ${NARROW_NAME}`}
+                            >
                                 {t('total')}
                             </th>
                             <td className={NUMBER_CELL}>{count.format(breakdown.totalCredits)}</td>

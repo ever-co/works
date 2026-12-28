@@ -4,8 +4,10 @@ import { useLocale, useTranslations } from 'next-intl';
 import { formatCents } from '@/lib/api/credits.shared';
 import type { CostsByMeter, CostsMeterTotals } from '@/lib/api/costs.shared';
 import { creditsAreListPrice } from './breakdown.shared';
+import { NARROW_FIGURE, NARROW_NAME, NARROW_ROW, NARROW_TABLE } from './narrow-table';
 
-const NUMBER_CELL = 'py-3 ps-4 align-top text-end tabular-nums whitespace-nowrap';
+const NUMBER_CELL = `py-3 ps-4 align-top text-end tabular-nums whitespace-nowrap ${NARROW_FIGURE}`;
+const NUMBER_HEADING = `py-2 ps-4 text-end font-medium ${NARROW_FIGURE}`;
 const MUTED = 'text-text-muted dark:text-text-muted-dark';
 
 /** A figure nobody measured: a dash to the eye, the reason to a screen reader. */
@@ -29,9 +31,9 @@ function MeterRow({ meter }: { meter: CostsMeterTotals }) {
     return (
         <tr
             data-testid={`breakdown-meter-${meter.meter}`}
-            className="border-b border-border/60 last:border-0 dark:border-border-dark/60"
+            className={`border-b border-border/60 last:border-0 dark:border-border-dark/60 ${NARROW_ROW}`}
         >
-            <th scope="row" className="min-w-48 py-3 text-start font-normal">
+            <th scope="row" className={`min-w-48 py-3 text-start font-normal ${NARROW_NAME}`}>
                 <span className="text-text dark:text-text-dark">
                     {t(`meters.${meter.meter}.name`)}
                 </span>
@@ -75,27 +77,30 @@ export function MeterTable({ byMeter }: { byMeter: CostsByMeter }) {
 
     return (
         <div className="space-y-3">
-            <div className="overflow-x-auto">
-                <table className="w-full text-sm">
-                    <thead>
+            <div className="@container overflow-x-auto">
+                <table className={`w-full text-sm ${NARROW_TABLE}`}>
+                    <thead className={NARROW_TABLE}>
                         <tr
-                            className={`border-b border-border text-xs dark:border-border-dark ${MUTED}`}
+                            className={`border-b border-border text-xs dark:border-border-dark ${MUTED} ${NARROW_ROW}`}
                         >
-                            <th scope="col" className="py-2 text-start font-medium">
+                            <th
+                                scope="col"
+                                className={`py-2 text-start font-medium ${NARROW_NAME}`}
+                            >
                                 {t('columns.meter')}
                             </th>
-                            <th scope="col" className="py-2 ps-4 text-end font-medium">
+                            <th scope="col" className={NUMBER_HEADING}>
                                 {t('columns.credits')}
                             </th>
-                            <th scope="col" className="py-2 ps-4 text-end font-medium">
+                            <th scope="col" className={NUMBER_HEADING}>
                                 {t('columns.cost')}
                             </th>
-                            <th scope="col" className="py-2 ps-4 text-end font-medium">
+                            <th scope="col" className={NUMBER_HEADING}>
                                 {t('columns.calls')}
                             </th>
                         </tr>
                     </thead>
-                    <tbody>
+                    <tbody className={NARROW_TABLE}>
                         {byMeter.meters.map((meter) => (
                             <MeterRow key={meter.meter} meter={meter} />
                         ))}

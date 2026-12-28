@@ -102,7 +102,7 @@ export function UsageBreakdown({ initialWindowDays, initialSnapshot }: UsageBrea
     };
 
     return (
-        <div className="space-y-8" data-testid="usage-breakdown">
+        <div className="@container space-y-8" data-testid="usage-breakdown">
             <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
                     <h2 className="mb-2 text-xl font-semibold text-text dark:text-text-dark">
@@ -132,7 +132,7 @@ export function UsageBreakdown({ initialWindowDays, initialSnapshot }: UsageBrea
                 </div>
             </div>
 
-            <div className="grid gap-4 @3xl/main:grid-cols-2">
+            <div className="grid gap-4 @4xl:grid-cols-2">
                 <BreakdownPanel
                     testId="breakdown-by-tool"
                     title={t('panels.tool')}
