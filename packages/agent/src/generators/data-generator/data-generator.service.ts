@@ -324,6 +324,15 @@ type StoredData = {
     isUnread?: boolean;
 };
 
+/** The price a run found for a product, or the one it has: a person may have entered that. */
+function priceAfterRun(found: unknown, current: string | undefined): string | undefined {
+    const isFound = typeof found === 'string' && found.trim() !== '';
+    if (isFound) {
+        return found;
+    }
+    return current;
+}
+
 const nothingStored = (): StoredData => ({
     existingItems: [],
     existingCategories: [],
@@ -1110,11 +1119,11 @@ export class DataGeneratorService {
                     images: item.images ? [...item.images] : undefined,
                     health: existingItem?.health,
                     source_validation: existingItem?.source_validation,
-                    // A store product's price (`withStorePrices`); no key for an item without one.
-                    ...(writesPrice && typeof item.price === 'string' && item.price.trim()
-                        ? { price: item.price }
-                        : {}),
                 };
+                const price = priceAfterRun(item.price, existingItem?.price);
+                if (writesPrice && price) {
+                    mutableItem.price = price;
+                }
                 const relations = mergeItemRelations(existingItem?.relations, item.relations, {
                     selfSlug: slug,
                     targets: relationTargets,
