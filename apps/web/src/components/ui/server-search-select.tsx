@@ -298,6 +298,11 @@ function PickerPanel({
 
     const changeText = (next: string) => {
         setText(next);
+        if (next.trim() === '') {
+            // Enter then keeps the choice. The first row is "none" and would clear it.
+            setActiveIndex(chosenIndex);
+            return;
+        }
         setActiveIndex(0);
     };
 

@@ -135,6 +135,16 @@ describe('ServerSearchSelect', () => {
         expect(rows()).toEqual(['No Agent', 'Atlas', 'Beacon']);
     });
 
+    it('keeps the choice when the text is taken back and Enter is pressed', () => {
+        const field = open(renderPicker({ value: 'a-2' }));
+        type(field, 'z');
+        type(field, '');
+        expect(activeRow()).toBe('Beacon');
+
+        fireEvent.keyDown(field, { key: 'Enter' });
+        expect(onChange).toHaveBeenCalledWith('a-2');
+    });
+
     it('says that nothing was found', async () => {
         search.mockResolvedValue({ options: [], hasMore: false });
         type(renderPickerAndOpen(), 'qqq');
