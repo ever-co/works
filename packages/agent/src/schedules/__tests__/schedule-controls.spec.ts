@@ -1,5 +1,7 @@
 import { buildScheduleControls } from '../schedule-controls';
-import type { ScheduleHealth, ScheduleView } from '../schedule-view.types';
+import type { ScheduleHealth } from '../schedule-view.types';
+
+type ControlState = Parameters<typeof buildScheduleControls>[0];
 
 const OK: ScheduleHealth = {
     ok: true,
@@ -9,7 +11,7 @@ const OK: ScheduleHealth = {
     checkedAt: null,
 };
 
-function row(over: Partial<Pick<ScheduleView, 'sourceType' | 'status' | 'pausedAt' | 'health'>>) {
+function row(over: Partial<ControlState>) {
     return {
         sourceType: 'recurring_task' as const,
         status: 'active' as const,
