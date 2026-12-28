@@ -97,12 +97,12 @@ key was refused, the next calls use the one below it; the row marked **Used firs
 - In an organization everybody can see the accounts; where the installation enforces the admin role, only admins can
   change them.
 
-A key set for a Work itself still wins for that Work. Without a working account, calls use the key in the provider's
-own settings under **Plugins**, as before.
-
 People who may change the accounts also see one line under the header of every page when a provider refuses a key, when
 a key has expired, or in its last three days. The line says which account takes over. Closing it lasts until the problem
 changes.
+
+A key set for a Work itself still wins for that Work. Without a working account, calls use the key in the provider's
+own settings under **Plugins**, as before.
 
 ## The Plugins section
 
