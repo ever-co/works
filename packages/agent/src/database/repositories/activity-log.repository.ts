@@ -432,65 +432,12 @@ export class ActivityLogRepository {
         options: ActivityFeedQueryOptions,
         ownershipScope: OwnershipScope,
     ): Promise<ActivityFeedPageRows> {
-        const postgres = this.isPostgres();
-        const sqlite = this.isSqlite();
-        // Only these two engines have a known stored text form for the
-        // ordering column, so only they can hand the cursor the store's own
-        // key. Anything else takes the portable path in full.
-        const storedSortKey = postgres || sqlite;
         const qb = this.repository
             .createQueryBuilder('activity')
             .leftJoin('activity.work', 'work')
-            .addSelect(['work.id', 'work.name'])
-            .where('activity.userId = :feedUserId', { feedUserId: options.userId })
-            .andWhere('activity.createdAt >= :feedSince', { feedSince: options.since });
-
-        const ownership = ownershipSqlPredicate('activity', ownershipScope, 'feedOwnership');
-        if (ownership) {
-            qb.andWhere(ownership.clause, ownership.parameters);
-        }
-
-        if (options.agentIds && options.agentIds.length > 0) {
-            this.applyFeedAgentFilter(qb, options.agentIds);
-        }
-
-        if (options.kindFilter && options.kindFilter.kinds.length > 0) {
-            this.applyFeedKindFilter(qb, options.kindFilter);
-        }
-
-        if (options.cursor) {
-            // Both text-keyed engines compare the store's OWN key for the last
-            // row of the previous page, so the predicate compares exactly what
-            // `ORDER BY activity.createdAt` orders by. Postgres: a
-            // microsecond-precise text key the timestamp column parses back to
-            // the same instant. The sqlite family: the stored text verbatim —
-            // the column holds what `datetime('now')` wrote, which has no
-            // fractional second, and a JS `Date` binds as '…:12.000', which
-            // sorts AFTER '…:12' and brings the cursor row back on every page.
-            // Every other driver binds the typed `Date` the key came from,
-            // which its own date column compares as an instant, not as text.
-            const cursorCreatedAt = this.feedCursorBinding(options.cursor.createdAt);
-            qb.andWhere(
-                '(activity.createdAt < :feedCursorCreatedAt OR (activity.createdAt = :feedCursorCreatedAt AND activity.id < :feedCursorId))',
-                { feedCursorCreatedAt: cursorCreatedAt, feedCursorId: options.cursor.id },
-            );
-        }
-
-        // On the two text-keyed engines the key a cursor carries is the
-        // store's own text for the row, never a re-rendering of it through a
-        // JS `Date`. The column reference comes from the builder's own
-        // identifier escaping, so a quoting style can never leak into a
-        // dialect that reads it as something else: `"createdAt"` is an
-        // identifier on Postgres and sqlite but a string literal on MySQL.
-        const createdAtColumn = `activity.${qb.escape('createdAt')}`;
-        if (postgres) {
-            qb.addSelect(
-                `to_char(${createdAtColumn}, 'YYYY-MM-DD"T"HH24:MI:SS.US')`,
-                'feed_sort_key',
-            );
-        } else if (sqlite) {
-            qb.addSelect(`replace(CAST(${createdAtColumn} AS TEXT), ' ', 'T')`, 'feed_sort_key');
-        }
+            .addSelect(['work.id', 'work.name']);
+        this.applyFeedFilters(qb, options, ownershipScope);
+        const storedSortKey = this.addFeedSortKeySelect(qb);
 
         qb.orderBy('activity.createdAt', 'DESC')
             .addOrderBy('activity.id', 'DESC')
@@ -531,6 +478,79 @@ export class ActivityLogRepository {
             }
         }
         return { rows, sortKeys, hasMore: entities.length > options.limit };
+    }
+
+    /**
+     * Every condition a feed read is bounded by: the owner, the request's
+     * ownership scope, the history floor and the caller's filters.
+     */
+    private applyFeedFilters(
+        qb: ActivityQueryBuilder,
+        options: ActivityFeedQueryOptions,
+        ownershipScope: OwnershipScope,
+    ): void {
+        qb.where('activity.userId = :feedUserId', { feedUserId: options.userId }).andWhere(
+            'activity.createdAt >= :feedSince',
+            { feedSince: options.since },
+        );
+
+        const ownership = ownershipSqlPredicate('activity', ownershipScope, 'feedOwnership');
+        if (ownership) {
+            qb.andWhere(ownership.clause, ownership.parameters);
+        }
+
+        if (options.agentIds && options.agentIds.length > 0) {
+            this.applyFeedAgentFilter(qb, options.agentIds);
+        }
+
+        if (options.kindFilter && options.kindFilter.kinds.length > 0) {
+            this.applyFeedKindFilter(qb, options.kindFilter);
+        }
+
+        if (options.cursor) {
+            // Both text-keyed engines compare the store's OWN key for the last
+            // row of the previous page, so the predicate compares exactly what
+            // `ORDER BY activity.createdAt` orders by. Postgres: a
+            // microsecond-precise text key the timestamp column parses back to
+            // the same instant. The sqlite family: the stored text verbatim —
+            // the column holds what `datetime('now')` wrote, which has no
+            // fractional second, and a JS `Date` binds as '…:12.000', which
+            // sorts AFTER '…:12' and brings the cursor row back on every page.
+            // Every other driver binds the typed `Date` the key came from,
+            // which its own date column compares as an instant, not as text.
+            const cursorCreatedAt = this.feedCursorBinding(options.cursor.createdAt);
+            qb.andWhere(
+                '(activity.createdAt < :feedCursorCreatedAt OR (activity.createdAt = :feedCursorCreatedAt AND activity.id < :feedCursorId))',
+                { feedCursorCreatedAt: cursorCreatedAt, feedCursorId: options.cursor.id },
+            );
+        }
+    }
+
+    /**
+     * Select the ordering timestamp of each row as the store holds it.
+     * Answers whether this engine has a known stored text form at all: only
+     * those two can hand the cursor the store's own key. Anything else takes
+     * the portable path in full.
+     */
+    private addFeedSortKeySelect(qb: ActivityQueryBuilder): boolean {
+        const postgres = this.isPostgres();
+        const sqlite = this.isSqlite();
+        // On the two text-keyed engines the key a cursor carries is the
+        // store's own text for the row, never a re-rendering of it through a
+        // JS `Date`. The column reference comes from the builder's own
+        // identifier escaping, so a quoting style can never leak into a
+        // dialect that reads it as something else: `"createdAt"` is an
+        // identifier on Postgres and sqlite but a string literal on MySQL.
+        const createdAtColumn = `activity.${qb.escape('createdAt')}`;
+        if (postgres) {
+            qb.addSelect(
+                `to_char(${createdAtColumn}, 'YYYY-MM-DD"T"HH24:MI:SS.US')`,
+                'feed_sort_key',
+            );
+        } else if (sqlite) {
+            qb.addSelect(`replace(CAST(${createdAtColumn} AS TEXT), ' ', 'T')`, 'feed_sort_key');
+        }
+        return postgres || sqlite;
     }
 
     /**
