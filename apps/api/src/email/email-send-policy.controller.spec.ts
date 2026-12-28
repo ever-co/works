@@ -174,6 +174,11 @@ describe('EmailSendPolicyController', () => {
             });
         });
 
+        it('answers an error, not a "no", when the check for an admin breaks', async () => {
+            membership.ensureAdmin.mockRejectedValue(new Error('connection lost'));
+            await expect(controller.getOrganizationPolicy(auth)).rejects.toThrow('connection lost');
+        });
+
         it('requires an organization admin to change the policy', async () => {
             membership.ensureAdmin.mockRejectedValue(new ForbiddenException());
             const body = Object.assign(new UpdateOrganizationEmailSendPolicyDto(), {

@@ -1,6 +1,7 @@
 import {
     Body,
     Controller,
+    ForbiddenException,
     Get,
     NotFoundException,
     Param,
@@ -131,10 +132,14 @@ export class EmailSendPolicyController {
 
     /** The answer the `PATCH` route would give this person, so a page can show the policy read-only. */
     private async canManage(organizationId: string, userId: string): Promise<boolean> {
-        return this.membership.ensureAdmin(organizationId, userId).then(
-            () => true,
-            () => false,
-        );
+        try {
+            await this.membership.ensureAdmin(organizationId, userId);
+            return true;
+        } catch (error) {
+            // Only a refusal is a "no". A check that broke must not tell an admin they are none.
+            if (error instanceof ForbiddenException) return false;
+            throw error;
+        }
     }
 
     private describeOrganization(organizationId: string, policy: EmailSendPolicyOverride | null) {
