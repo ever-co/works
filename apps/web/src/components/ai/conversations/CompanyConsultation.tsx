@@ -8,6 +8,8 @@ import { askCompanySi, checkCompanyReply } from '@/app/actions/dashboard/company
 import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
 
 type Reply = Awaited<ReturnType<typeof askCompanySi>>;
+const CHECK_MS = 15000;
+const MAX_DISPLAY_MS = 300000;
 
 async function consult(orgId: string, question: string, signal: AbortSignal): Promise<Reply> {
     if (process.env.NEXT_PUBLIC_COMPANY_SI_CANCEL_ENABLED !== 'true')
@@ -30,12 +32,34 @@ function currentReceipt(result: Reply) {
     return typeof expires === 'number' && Number.isSafeInteger(expires) && expires > Date.now();
 }
 
+// Access can change while a reply is in transit. Check its receipt before rendering
+// and release the pending answer on clear, expiry or an unavailable authority.
+async function mayDisplay(orgId: string, receipt: Reply['receipt'], signal: AbortSignal) {
+    const until = Math.min(receipt.expiresAt, Date.now() + CHECK_MS);
+    if (signal.aborted || until <= Date.now()) return false;
+    let stop!: () => void;
+    const interrupted = new Promise<undefined>((resolve) => {
+        stop = () => resolve(undefined);
+    });
+    const timer = window.setTimeout(stop, until - Date.now());
+    signal.addEventListener('abort', stop, { once: true });
+    try {
+        const result = await Promise.race([checkCompanyReply(orgId, receipt), interrupted]);
+        return result?.current === true && !signal.aborted && Date.now() < until;
+    } catch {
+        return false;
+    } finally {
+        window.clearTimeout(timer);
+        signal.removeEventListener('abort', stop);
+    }
+}
+
 // This component owns transient text. It never writes to the assistant or agent message stores.
 export function CompanyConsultation({ orgId }: { orgId: string }) {
     const t = useTranslations('organizations.settings.companySi');
     const [question, setQuestion] = useState('');
     const [busy, setBusy] = useState(false);
-    const [reply, setReply] = useState<Reply>();
+    const [reply, setReply] = useState<Reply & { displayUntil: number }>();
     const [error, setError] = useState<'askError' | 'expired'>();
     const sequence = useRef(0);
     const pending = useRef<AbortController | null>(null);
@@ -70,7 +94,7 @@ export function CompanyConsultation({ orgId }: { orgId: string }) {
         reset();
         setError('expired');
     }, [reset]);
-    useDisplayPermission(orgId, reply?.receipt, expire);
+    useDisplayPermission(orgId, reply?.receipt, reply?.displayUntil, expire);
 
     async function ask() {
         if (busy || !question.trim()) return;
@@ -85,7 +109,11 @@ export function CompanyConsultation({ orgId }: { orgId: string }) {
             const result = await consult(orgId, question.trim(), controller.signal);
             if (request !== sequence.current || document.hidden) return;
             if (!currentReceipt(result)) return expire();
-            setReply(result);
+            const displayUntil = Math.min(result.receipt.expiresAt, Date.now() + MAX_DISPLAY_MS);
+            const allowed = await mayDisplay(orgId, result.receipt, controller.signal);
+            if (request !== sequence.current || document.hidden) return;
+            if (!allowed || Date.now() >= displayUntil) return expire();
+            setReply({ ...result, displayUntil });
         } catch {
             if (request === sequence.current) setError('askError');
         } finally {
@@ -150,15 +178,16 @@ export function CompanyConsultation({ orgId }: { orgId: string }) {
 function useDisplayPermission(
     orgId: string,
     receipt: Reply['receipt'] | undefined,
+    displayUntil: number | undefined,
     expire: () => void,
 ) {
     useEffect(() => {
-        if (!receipt) return;
+        if (!receipt || displayUntil === undefined) return;
         let active = true;
         let pending = false;
         const deadline = window.setTimeout(
             expire,
-            Math.max(0, Math.min(300000, receipt.expiresAt - Date.now())),
+            Math.max(0, Math.min(MAX_DISPLAY_MS, displayUntil - Date.now())),
         );
         const timer = window.setInterval(async () => {
             if (pending) {
@@ -168,14 +197,14 @@ function useDisplayPermission(
             pending = true;
             const result = await checkCompanyReply(orgId, receipt).catch(() => undefined);
             pending = false;
-            if (active && !result?.current) expire();
-        }, 15000);
+            if (active && (result?.current !== true || Date.now() >= displayUntil)) expire();
+        }, CHECK_MS);
         return () => {
             active = false;
             window.clearTimeout(deadline);
             window.clearInterval(timer);
         };
-    }, [orgId, receipt, expire]);
+    }, [orgId, receipt, displayUntil, expire]);
 }
 
 function CompanyAnswer({ reply }: { reply: Reply }) {

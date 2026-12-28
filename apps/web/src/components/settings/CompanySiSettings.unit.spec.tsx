@@ -3,12 +3,13 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { CompanySiSettings } from './CompanySiSettings';
 vi.mock('@/i18n/navigation', () => ({ Link: 'a' }));
 
-const { get, save, ask, preview, deliver } = vi.hoisted(() => ({
+const { get, save, ask, check, preview, deliver } = vi.hoisted(() => ({
     preview: vi.fn(),
     deliver: vi.fn(),
     get: vi.fn(),
     save: vi.fn(),
     ask: vi.fn(),
+    check: vi.fn(),
 }));
 vi.mock('next-intl', () => ({
     useTranslations: () => (key: string) => key,
@@ -18,6 +19,7 @@ vi.mock('@/app/actions/dashboard/company-si', () => ({
     getCompanyModel: get,
     setCompanyModel: save,
     askCompanySi: ask,
+    checkCompanyReply: check,
     previewCompanyCatalog: preview,
     deliverCompanyCatalog: deliver,
 }));
@@ -25,6 +27,7 @@ vi.mock('@/app/actions/dashboard/company-si', () => ({
 describe('Company SI', () => {
     beforeEach(() => vi.resetAllMocks());
     it('sends only this question and drops the private reply when the organization changes', async () => {
+        check.mockResolvedValue({ current: true });
         ask.mockResolvedValue({
             answer: 'Organization A only',
             receipt: { expiresAt: Date.now() + 300000 },
@@ -36,6 +39,7 @@ describe('Company SI', () => {
         fireEvent.click(screen.getByText('ask'));
         await screen.findByText('Organization A only');
         expect(ask).toHaveBeenCalledWith('a', 'My question');
+        expect(check).toHaveBeenCalledWith('a', { expiresAt: expect.any(Number) });
         rerender(<CompanySiSettings key="b" orgId="b" />);
         expect(screen.queryByText('Organization A only')).toBeNull();
         expect(screen.getByLabelText('question')).toHaveValue('');
