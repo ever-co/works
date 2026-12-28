@@ -1032,6 +1032,27 @@ export class WorkKnowledgeDocumentRepository {
     }
 
     /**
+     * The non-archived documents filed in any of `folderIds`, with how many
+     * there are. More than `max` of them returns the number alone, so asking
+     * for a huge folder never loads its texts.
+     */
+    async findInLibraryFolders(
+        scope: KbLibraryScope,
+        folderIds: string[],
+        max: number,
+    ): Promise<{ total: number; documents: WorkKnowledgeDocument[] }> {
+        if (folderIds.length === 0) return { total: 0, documents: [] };
+        const qb = this.repository.createQueryBuilder('doc');
+        this.applyOrgAggregateScope(qb, scope);
+        this.applyArchivedFilter(qb, 'exclude');
+        qb.andWhere('doc.folderId IN (:...libFolderIds)', { libFolderIds: folderIds });
+        const total = await qb.getCount();
+        if (total > max) return { total, documents: [] };
+        const documents = await qb.getMany();
+        return { total, documents };
+    }
+
+    /**
      * File documents into a folder (`null` = Unfiled). Touches ONLY the
      * folder column — `revision` and the fingerprint are untouched, because
      * moving a document is not a change to what it says.

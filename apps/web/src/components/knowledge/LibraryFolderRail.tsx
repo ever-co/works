@@ -6,6 +6,7 @@ import {
     Archive,
     ChevronDown,
     ChevronRight,
+    Download,
     FolderClosed,
     FolderPlus,
     Inbox,
@@ -17,6 +18,7 @@ import {
     Trash2,
 } from 'lucide-react';
 import {
+    KB_EXPORT_SYNC_MAX_DOCS,
     KB_LIBRARY_FOLDER_MAX_DEPTH,
     KB_LIBRARY_FOLDER_NAME_MAX,
     KB_LIBRARY_FOLDERS_MAX_PER_ORG,
@@ -44,6 +46,12 @@ export interface LibraryFolderRailProps {
     onDeleteFolder: (folderId: string) => Promise<void>;
     /** Mark the folder and everything below it as read, for this person. */
     onMarkFolderRead?: (folderId: string) => void;
+    /** Download the folder and everything below it as one `.zip`. */
+    onDownloadFolder?: (folderId: string) => void;
+    /** A download of the library is being prepared; the next one waits for it. */
+    isDownloading?: boolean;
+    /** The folder that download is for. */
+    downloadingFolderId?: string | null;
     /** Bumped by the parent to open the top-level New folder dialog. */
     createRequest?: number;
 }
@@ -55,8 +63,8 @@ type NameDialog =
 /**
  * The library's folder rail: All documents, the shared folder tree with
  * document counts, Unfiled, and the Archived view — plus New folder and a
- * per-folder menu (Mark folder as read, Rename…, New subfolder…, Delete
- * folder…). A dot says that something in the folder or below it is new or
+ * per-folder menu (Mark folder as read, Download folder, Rename…, New
+ * subfolder…, Delete folder…). A dot says that something in the folder or below it is new or
  * changed for this person; Shift+A on a folder marks it as read.
  *
  * Folder writes need organization admin access; everyone else sees the same
@@ -76,6 +84,9 @@ export function LibraryFolderRail({
     onRenameFolder,
     onDeleteFolder,
     onMarkFolderRead,
+    onDownloadFolder,
+    isDownloading = false,
+    downloadingFolderId = null,
     createRequest = 0,
 }: LibraryFolderRailProps) {
     const t = useTranslations('dashboard.memoryPage.library');
@@ -142,11 +153,24 @@ export function LibraryFolderRail({
         (candidate.kind !== 'folder' ||
             (selection.kind === 'folder' && selection.id === candidate.id));
 
+    /** Why a folder cannot be downloaded right now; `undefined` when it can. */
+    const downloadBlockReason = (node: KbLibraryFolderNodeDto): string | undefined => {
+        const count = node.subtreeDocumentCount;
+        if (isDownloading) return t('downloadRunning');
+        if (count === 0) return t('downloadFolderEmpty');
+        if (count > KB_EXPORT_SYNC_MAX_DOCS) {
+            return t('downloadFolderLimit', { max: KB_EXPORT_SYNC_MAX_DOCS, count });
+        }
+        return undefined;
+    };
+
     const renderFolder = (node: KbLibraryFolderNodeDto) => {
         const open = expanded.has(node.id);
         const Chevron = open ? ChevronDown : ChevronRight;
         const atDepthLimit = node.depth >= KB_LIBRARY_FOLDER_MAX_DEPTH;
         const manageReason = canManage ? undefined : t('noManageFolders');
+        const downloadReason = downloadBlockReason(node);
+        const isPreparing = downloadingFolderId === node.id;
         return (
             <li key={node.id} data-testid={`library-folder-${node.id}`}>
                 <div
@@ -204,7 +228,15 @@ export function LibraryFolderRail({
                         }
                         className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded text-text-muted opacity-70 hover:bg-surface-secondary hover:opacity-100 dark:text-text-muted-dark dark:hover:bg-white/5"
                     >
-                        <MoreHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
+                        {isPreparing ? (
+                            <Loader2
+                                data-testid={`library-folder-downloading-${node.id}`}
+                                className="h-3.5 w-3.5 animate-spin"
+                                aria-hidden="true"
+                            />
+                        ) : (
+                            <MoreHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
+                        )}
                     </button>
                     {menuFor === node.id ? (
                         <FolderMenu onClose={() => setMenuFor(null)}>
@@ -218,6 +250,19 @@ export function LibraryFolderRail({
                                     onClick={() => {
                                         setMenuFor(null);
                                         onMarkFolderRead(node.id);
+                                    }}
+                                />
+                            ) : null}
+                            {onDownloadFolder ? (
+                                <RowMenuItem
+                                    testId={`library-folder-download-${node.id}`}
+                                    icon={<Download className="h-3.5 w-3.5" aria-hidden="true" />}
+                                    label={t('downloadFolder')}
+                                    disabled={downloadReason !== undefined}
+                                    disabledReason={downloadReason}
+                                    onClick={() => {
+                                        setMenuFor(null);
+                                        onDownloadFolder(node.id);
                                     }}
                                 />
                             ) : null}

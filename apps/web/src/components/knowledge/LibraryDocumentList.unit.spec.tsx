@@ -95,6 +95,47 @@ describe('LibraryDocumentList', () => {
         expect(onFileSelected).not.toHaveBeenCalled();
     });
 
+    it('downloads the selection, also when a document of it cannot be edited', () => {
+        const onDownloadSelected = vi.fn();
+        renderList({
+            documents: [libraryDoc({ id: 'a', canEdit: false })],
+            selectedIds: new Set(['a']),
+            onDownloadSelected,
+        });
+
+        fireEvent.click(screen.getByTestId('library-selection-download'));
+        expect(onDownloadSelected).toHaveBeenCalledTimes(1);
+    });
+
+    it('says how many documents one download holds when more are selected', () => {
+        const onDownloadSelected = vi.fn();
+        const documents = Array.from({ length: 26 }, (_v, i) => libraryDoc({ id: `d${i}` }));
+        renderList({
+            documents,
+            selectedIds: new Set(documents.map((d) => d.id)),
+            onDownloadSelected,
+        });
+
+        expect(screen.getByTestId('library-selection-over-download-limit').textContent).toBe(
+            'downloadLimit:{"max":25,"count":26}',
+        );
+        fireEvent.click(screen.getByTestId('library-selection-download'));
+        expect(onDownloadSelected).not.toHaveBeenCalled();
+        // Filing takes up to 100, so it stays possible.
+        const file = screen.getByTestId('library-selection-file');
+        expect(file.getAttribute('aria-disabled')).toBe('false');
+    });
+
+    it('starts no second download while one is prepared', () => {
+        const onDownloadSelected = vi.fn();
+        renderList({ selectedIds: new Set(['a']), onDownloadSelected, isDownloading: true });
+
+        const download = screen.getByTestId('library-selection-download');
+        expect(download.getAttribute('aria-busy')).toBe('true');
+        fireEvent.click(download);
+        expect(onDownloadSelected).not.toHaveBeenCalled();
+    });
+
     it('loads the next page from the Load more button', () => {
         const { onLoadMore } = renderList({ hasMore: true });
 

@@ -263,6 +263,9 @@ export const DOMAIN_EVENT_ROUTE_COVERAGE: Readonly<Record<string, RouteCoverage>
     },
     'DELETE /api/organizations/:orgId/kb/documents/:docId': { events: ['kb.document.deleted'] },
     'PATCH /api/knowledge/documents/file': { events: ['kb.document.moved'] },
+    'POST /api/knowledge/documents/export': {
+        exempt: 'Reads documents into one download; no document changes.',
+    },
     'POST /api/knowledge/documents/:docId/archive': { events: ['kb.document.archived'] },
     'POST /api/knowledge/documents/:docId/unarchive': { events: ['kb.document.unarchived'] },
     'POST /api/knowledge/documents/:docId/read': {
