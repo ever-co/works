@@ -72,6 +72,15 @@ function readAnswer(
         }
         throw new CommandRefusal('invalid', hint, { option: '--choose' });
     }
+    // A session takes the choice alone, so the text would be lost without a word.
+    const isTooMuch = message.sourceType === 'fleet-session' && answer.text && answer.option;
+    if (isTooMuch) {
+        throw new CommandRefusal(
+            'invalid',
+            'A session takes one answer: write a text or use --choose, not both.',
+            { option: '--choose' },
+        );
+    }
     return answer;
 }
 

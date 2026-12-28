@@ -89,6 +89,16 @@ describe('works inbox', () => {
         expect(text).toContain('works agent follow a1 r1');
     });
 
+    it('does not drop the text a session would not get next to a choice', async () => {
+        message = { ...QUESTION, sourceType: 'fleet-session' };
+
+        const { code, text } = await run(replyCommand, ID, 'Only today', '--choose', 'staging');
+
+        expect(code).toBe(2);
+        expect(text).toContain('write a text or use --choose, not both');
+        expect(http.post).not.toHaveBeenCalled();
+    });
+
     it('says when a message was answered and what the answer was', async () => {
         const answered = {
             ...QUESTION,
