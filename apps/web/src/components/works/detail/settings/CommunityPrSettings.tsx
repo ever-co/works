@@ -9,6 +9,8 @@ import { Loader2 } from 'lucide-react';
 import { updateCommunityPrSettings } from '@/app/actions/dashboard/works';
 import { useRouter } from '@/i18n/navigation';
 import { toast } from 'sonner';
+import { canEdit } from '@/lib/permissions';
+import { CommunityPrStatusPanel } from './CommunityPrStatusPanel';
 
 export function CommunityPrSettings() {
     const t = useTranslations('dashboard.workDetail.settings');
@@ -116,6 +118,14 @@ export function CommunityPrSettings() {
                             />
                         </div>
                     </div>
+                )}
+
+                {work.communityPrEnabled && (
+                    <CommunityPrStatusPanel
+                        workId={work.id}
+                        isPaused={Boolean(work.pausedAt)}
+                        canCheck={canEdit(work.userRole)}
+                    />
                 )}
             </div>
         </div>
