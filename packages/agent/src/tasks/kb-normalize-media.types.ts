@@ -2,12 +2,12 @@
  * EW-643 Phase 3 slice 2 — payload contract for the two ffmpeg-backed
  * normalization tasks (`kb-normalize-video`, `kb-normalize-audio`).
  *
- * Triggered from `KnowledgeBaseService` immediately after a
- * `WorkKnowledgeUpload` row lands for a video/* or audio/* MIME family
- * AND `KB_MEDIA_NORMALIZE` is enabled. The task fetches the original
- * bytes via the configured storage plugin, runs ffmpeg, writes the
- * normalized output back to storage under
- * `kb-originals/normalized/{sha256}.{ext}`, and dispatches the follow-up
+ * Triggered from `KnowledgeBaseService` after an upload or on Retry, for a
+ * video/* or audio/* file that a speech-to-text provider does not read as it
+ * is (too large, or another format), while `KB_MEDIA_NORMALIZE` is enabled.
+ * The task gets the original from the API, takes its sound out with ffmpeg and
+ * sends it back; the API stores it under
+ * `kb-originals/normalized/{sha256}.{ext}` and dispatches the follow-up
  * `kb-transcribe` task.
  *
  * Idempotent: re-running the same payload re-derives the normalized

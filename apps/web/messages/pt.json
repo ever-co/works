@@ -11612,6 +11612,14 @@
                             "succeeded": "Extraído",
                             "skipped": "Não extraível",
                             "failed": "Falha na extração"
+                        },
+                        "recordingProblem": {
+                            "noProvider": "Não há nenhum provedor de IA configurado que transforme fala em texto. Configure um em Plugins e tente novamente.",
+                            "tooLarge": "A gravação é grande demais: no máximo 25 MB podem ser transformados em texto de cada vez. Divida-a em partes mais curtas e envie cada uma delas.",
+                            "noConverter": "Esta gravação precisa de uma conversão que esta instalação não oferece. Envie-a como MP3, M4A, WAV ou MP4 com no máximo 25 MB.",
+                            "noSound": "Nenhum som foi encontrado neste arquivo, então não há nada para transformar em texto.",
+                            "noSpeech": "Nenhuma fala foi ouvida nesta gravação.",
+                            "failed": "Não foi possível transformar a gravação em texto. Tente novamente e, se falhar de novo, verifique o provedor de IA em Plugins."
                         }
                     },
                     "editor": {

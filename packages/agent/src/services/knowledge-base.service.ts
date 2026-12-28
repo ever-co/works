@@ -76,6 +76,7 @@ import { KB_MIRROR_DOCUMENT_DISPATCHER, type KbMirrorDocumentDispatcher } from '
 import { KB_EMBED_DOCUMENT_DISPATCHER, type KbEmbedDocumentDispatcher } from '../tasks';
 import { KB_ORG_OVERLAY_FANOUT_DISPATCHER, type KbOrgOverlayFanoutDispatcher } from '../tasks';
 import { KB_NORMALIZE_MEDIA_DISPATCHER, type KbNormalizeMediaDispatcher } from '../tasks';
+import { KB_TRANSCRIBE_DISPATCHER, type KbTranscribeDispatcher } from '../tasks';
 import { RuntimeBindingStamperService } from '../tasks';
 import { WorkRepository } from '../database/repositories/work.repository';
 import { OrganizationRepository } from '../database/repositories/organization.repository';
@@ -88,6 +89,7 @@ import {
 import { z } from 'zod';
 import { KB_DOCUMENT_CLASSES } from '@ever-works/contracts';
 import { sanitizeDescription } from '../utils/sanitize.util';
+import { bareType, needsConversion, recordingKindOf, recordingSourceOf } from './kb-recording';
 import { trimEdgeChars } from '../utils/text.utils';
 import type {
     CitationDto,
@@ -557,6 +559,11 @@ export class KnowledgeBaseService {
         // write (best-effort, `recordAfterWrite`). Appended LAST + @Optional:
         // every existing test module and graph without it behaves as before.
         @Optional() private readonly domainEvents?: DomainEventPublisher,
+        // Recordings a speech-to-text provider can read as they are skip the
+        // conversion above. Without it they stay "not extractable", as before.
+        @Optional()
+        @Inject(KB_TRANSCRIBE_DISPATCHER)
+        private readonly transcribeDispatcher?: KbTranscribeDispatcher,
     ) {}
 
     /**
@@ -623,7 +630,7 @@ export class KnowledgeBaseService {
      * (byte-identical pre-overlay path).
      *
      * Called by every workId-bound dispatch site in this service
-     * (enqueueEmbed / enqueueMirror / maybeDispatchMediaNormalize). The
+     * (enqueueEmbed / enqueueMirror / startTranscription). The
      * org-overlay fanout uses {@link stampForOrganization} instead.
      */
     private async stampForWork(
@@ -762,53 +769,58 @@ export class KnowledgeBaseService {
     }
 
     /**
-     * EW-643 Phase 3 slice 2c — dispatch the ffmpeg-backed normalize
-     * task for one KB upload, iff the upload's reported MIME family is
-     * `video/*` or `audio/*` AND the dispatcher token is bound (i.e.
-     * Trigger.dev is wired into this deployment).
+     * EW-643 Phase 3 slice 2c — start the job that turns a recording into
+     * text: the transcription itself when a provider can read the file as it
+     * is, else the conversion, which starts the transcription when it is done.
      *
-     * Fire-and-forget: any error from the dispatcher is logged but
-     * never bubbles back to the caller. The upload row already lives
-     * in the DB; rolling the whole `createUpload` back on a queue
-     * outage would be an unrecoverable user-facing failure for a
-     * deferred-side-effect.
-     *
-     * Slice 5's reconciliation job catches uploads whose normalize
-     * dispatch silently dropped.
+     * Answers whether a job runs. It never throws: the upload is stored, and a
+     * queue outage must not take it back. Without a job (no job runtime, an
+     * outage) the caller settles the row, and Retry starts one later.
      */
-    private async maybeDispatchMediaNormalize(
+    private async startTranscription(
+        workId: string,
         upload: WorkKnowledgeUpload,
-        mimeType: string,
-        sha256: string,
-    ): Promise<void> {
-        if (!this.normalizeMediaDispatcher) {
-            return;
-        }
-        const bare = mimeType.split(';')[0].trim().toLowerCase();
-        const mediaKind: 'video' | 'audio' | null = bare.startsWith('video/')
-            ? 'video'
-            : bare.startsWith('audio/')
-              ? 'audio'
-              : null;
-        if (!mediaKind) {
-            return;
-        }
+        file: { mimeType: string; originalFilename: string; buffer: Buffer },
+        mediaKind: 'video' | 'audio',
+    ): Promise<boolean> {
         // EW-742 P3.2 T22 — see stampForWork JSDoc.
-        const binding = await this.stampForWork(upload.workId, 'maybeDispatchMediaNormalize');
+        const binding = await this.stampForWork(workId, 'startTranscription');
+        const source = recordingSourceOf(upload);
+        const isConverted = source.storagePath !== upload.storagePath;
+        const mustConvert =
+            !isConverted &&
+            needsConversion({
+                filename: file.originalFilename,
+                mimeType: file.mimeType,
+                bytes: file.buffer.length,
+            });
         try {
-            await this.normalizeMediaDispatcher.dispatchKbNormalizeMedia({
-                workId: upload.workId,
+            if (mustConvert) {
+                const runId = await this.normalizeMediaDispatcher?.dispatchKbNormalizeMedia({
+                    workId,
+                    uploadId: upload.id,
+                    mediaKind,
+                    originalSha256: upload.sha256,
+                    originalMimeType: bareType(file.mimeType),
+                    providerId: binding.providerId,
+                    credentialVersion: binding.credentialVersion,
+                });
+                return Boolean(runId);
+            }
+            const runId = await this.transcribeDispatcher?.dispatchKbTranscribe({
+                workId,
                 uploadId: upload.id,
-                mediaKind,
-                originalSha256: sha256,
-                originalMimeType: bare,
+                sourceStoragePath: source.storagePath,
+                sourceMimeType: source.mimeType,
                 providerId: binding.providerId,
                 credentialVersion: binding.credentialVersion,
             });
+            return Boolean(runId);
         } catch (error) {
             this.logger.warn(
-                `Failed to enqueue KB media-normalize for upload ${upload.id} (work=${upload.workId}, kind=${mediaKind}): ${(error as Error).message}`,
+                `Failed to enqueue the transcription of upload ${upload.id} (work=${workId}, kind=${mediaKind}): ${(error as Error).message}`,
             );
+            return false;
         }
     }
 
@@ -4390,16 +4402,6 @@ export class KnowledgeBaseService {
             },
         );
 
-        // EW-643 Phase 3 slice 2c — branch on MIME family. For video/*
-        // and audio/* uploads, fire-and-forget enqueue the ffmpeg-backed
-        // normalize task (which in turn dispatches transcribe). We do
-        // NOT skip the existing extract+materialize path — the row-21b
-        // viewable stub still gets created so the media is reachable
-        // from the KB tree while the background pipeline runs. Wrapped
-        // in try/catch + logger.warn so a queue outage (Trigger.dev
-        // disabled / disposed) never rolls back the upload row.
-        await this.maybeDispatchMediaNormalize(upload, input.file.mimeType, sha256);
-
         const document = await this.extractAndMaterialize(upload, input);
         // `upload` above was returned from `uploadRepository.create` with
         // `extractionStatus = RUNNING`. `extractAndMaterialize` mutates the
@@ -4442,6 +4444,9 @@ export class KnowledgeBaseService {
         const stub = await this.retryTargetOf(workId, upload);
 
         const fetched = await this.storage.getObject(upload.storagePath);
+        // Some storages only guess the type from the bytes and answer this when they can't.
+        const isUnknown = fetched.mimeType === 'application/octet-stream';
+        const storedType = isUnknown ? null : fetched.mimeType;
 
         const refreshed = await this.uploadRepository.update(upload.id, {
             extractionStatus: KbUploadExtractionStatus.RUNNING,
@@ -4456,7 +4461,7 @@ export class KnowledgeBaseService {
             file: {
                 buffer: fetched.buffer,
                 originalFilename: upload.originalFilename,
-                mimeType: fetched.mimeType ?? upload.mimeType,
+                mimeType: storedType ?? upload.mimeType,
             },
             targetClass: undefined,
             tags: upload.tags ?? undefined,
@@ -4628,24 +4633,29 @@ export class KnowledgeBaseService {
             }
         }
 
-        if (body === null) {
-            await this.uploadRepository.update(upload.id, {
-                extractionStatus: KbUploadExtractionStatus.SKIPPED,
-                extractionFinishedAt: new Date(),
-                extractionError: `No extractor route for ${input.file.mimeType}. The original file is kept, but no text was taken from it. To use its text, upload a Markdown or plain-text copy.`,
-            });
-            await this.recordUploadActivity(
+        const mediaKind = recordingKindOf(input.file.mimeType);
+        if (body === null && mediaKind) {
+            // The job writes the end state of the row, so nothing here touches
+            // the row once it is started: the document that plays the
+            // recording comes first.
+            const player = await this.maybeCreateViewableUploadStub(upload, input);
+            const isStarted = await this.startTranscription(
                 input.workId,
-                input.userId,
-                ActivityActionType.KB_UPLOAD_EXTRACTION_SKIPPED,
-                `Extraction skipped for ${input.file.originalFilename}`,
-                { uploadId: upload.id, mimeType: input.file.mimeType },
+                upload,
+                input.file,
+                mediaKind,
             );
-            // Non-text-extractable MIME (image / video / audio, or a
-            // binary with no extractor route yet). For a MIME the row-21b
-            // viewer can render, surface a viewable stub document so the
-            // bytes render via the viewer dispatcher; opaque types
-            // (octet-stream, unknown) stay document-less.
+            if (!isStarted) await this.skipExtraction(upload, input);
+            return player;
+        }
+
+        if (body === null) {
+            await this.skipExtraction(upload, input);
+            // Non-text-extractable MIME (an image, or a binary with no
+            // extractor route yet). For a MIME the row-21b viewer can
+            // render, surface a viewable stub document so the bytes render
+            // via the viewer dispatcher; opaque types (octet-stream,
+            // unknown) stay document-less.
             return this.maybeCreateViewableUploadStub(upload, input);
         }
 
@@ -4725,6 +4735,29 @@ export class KnowledgeBaseService {
             );
             throw error;
         }
+    }
+
+    /** The file is kept, and nothing reads a text from it. */
+    private async skipExtraction(
+        upload: WorkKnowledgeUpload,
+        input: {
+            workId: string;
+            userId: string;
+            file: { mimeType: string; originalFilename: string };
+        },
+    ): Promise<void> {
+        await this.uploadRepository.update(upload.id, {
+            extractionStatus: KbUploadExtractionStatus.SKIPPED,
+            extractionFinishedAt: new Date(),
+            extractionError: `No extractor route for ${input.file.mimeType}. The original file is kept, but no text was taken from it. To use its text, upload a Markdown or plain-text copy.`,
+        });
+        await this.recordUploadActivity(
+            input.workId,
+            input.userId,
+            ActivityActionType.KB_UPLOAD_EXTRACTION_SKIPPED,
+            `Extraction skipped for ${input.file.originalFilename}`,
+            { uploadId: upload.id, mimeType: input.file.mimeType },
+        );
     }
 
     /**

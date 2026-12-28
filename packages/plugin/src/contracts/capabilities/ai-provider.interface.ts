@@ -365,6 +365,31 @@ export interface TranscriptionSegment {
 	readonly text: string;
 }
 
+/** The `code` of an {@link EmbeddingsNotSupportedError} (read across bundles, where `instanceof` fails). */
+export const EMBEDDINGS_NOT_SUPPORTED_CODE = 'embeddings_not_supported';
+
+/**
+ * The provider has no embeddings, or no embedding model is set for it. Asking
+ * again gives the same answer until the configuration changes, unlike an outage.
+ */
+export class EmbeddingsNotSupportedError extends Error {
+	readonly code = EMBEDDINGS_NOT_SUPPORTED_CODE;
+
+	constructor(message: string) {
+		super(message);
+		this.name = 'EmbeddingsNotSupportedError';
+	}
+}
+
+/**
+ * Whether `error` is an {@link EmbeddingsNotSupportedError}. By shape, not by
+ * class: a plugin bundles its own copy of this package.
+ */
+export function isEmbeddingsNotSupportedError(error: unknown): error is EmbeddingsNotSupportedError {
+	if (typeof error !== 'object' || error === null) return false;
+	return (error as { code?: unknown }).code === EMBEDDINGS_NOT_SUPPORTED_CODE;
+}
+
 /**
  * AI provider plugin interface
  * Capability: 'ai-provider'

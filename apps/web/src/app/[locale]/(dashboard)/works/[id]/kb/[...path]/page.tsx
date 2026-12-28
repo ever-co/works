@@ -174,6 +174,8 @@ export default async function WorkKnowledgeBaseDocumentPage({ params }: Params) 
         bareMime.length > 0 &&
         bareMime !== 'text/markdown' &&
         bareMime !== 'text/plain';
+    const isRecording = bareMime.startsWith('audio/') || bareMime.startsWith('video/');
+    const showsTranscript = useInlineViewer && isRecording && doc.body.trim().length > 0;
     const downloadUrl = upload ? `/api/works/${id}/kb/uploads/${upload.id}/download` : undefined;
 
     return (
@@ -205,6 +207,13 @@ export default async function WorkKnowledgeBaseDocumentPage({ params }: Params) 
                                     filename={upload.originalFilename}
                                     downloadUrl={downloadUrl}
                                 />
+                                {showsTranscript && (
+                                    <TiptapEditor
+                                        workId={id}
+                                        document={doc}
+                                        initialBody={doc.body}
+                                    />
+                                )}
                             </div>
                         ) : (
                             <TiptapEditor workId={id} document={doc} initialBody={doc.body} />

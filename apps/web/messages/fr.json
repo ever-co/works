@@ -11880,6 +11880,14 @@
                             "succeeded": "Extrait",
                             "skipped": "Non extractible",
                             "failed": "Échec de l'extraction"
+                        },
+                        "recordingProblem": {
+                            "noProvider": "Aucun fournisseur d'IA capable de convertir la parole en texte n'est configuré. Configurez-en un dans Plugins, puis réessayez.",
+                            "tooLarge": "L'enregistrement est trop volumineux : 25 Mo au maximum peuvent être convertis en texte à la fois. Découpez-le en parties plus courtes et importez chacune d'elles.",
+                            "noConverter": "Cet enregistrement nécessite une conversion que cette installation ne propose pas. Importez-le en MP3, M4A, WAV ou MP4, 25 Mo au maximum.",
+                            "noSound": "Aucun son n'a été trouvé dans ce fichier, il n'y a donc rien à convertir en texte.",
+                            "noSpeech": "Aucune parole n'a été entendue dans cet enregistrement.",
+                            "failed": "L'enregistrement n'a pas pu être converti en texte. Réessayez et, en cas de nouvel échec, vérifiez le fournisseur d'IA dans Plugins."
                         }
                     },
                     "editor": {

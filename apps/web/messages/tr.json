@@ -11612,6 +11612,14 @@
                             "succeeded": "Çıkarıldı",
                             "skipped": "Çıkarılamaz",
                             "failed": "Çıkarma başarısız"
+                        },
+                        "recordingProblem": {
+                            "noProvider": "Konuşmayı metne dönüştürebilen bir yapay zekâ sağlayıcısı ayarlanmamış. Eklentiler bölümünden bir tane ayarlayın ve yeniden deneyin.",
+                            "tooLarge": "Kayıt çok büyük: tek seferde en fazla 25 MB metne dönüştürülebilir. Kaydı daha kısa parçalara bölün ve her birini yükleyin.",
+                            "noConverter": "Bu kaydın dönüştürülmesi gerekiyor, ancak bu kurulum bunu sunmuyor. Kaydı en fazla 25 MB boyutunda MP3, M4A, WAV veya MP4 olarak yükleyin.",
+                            "noSound": "Bu dosyada ses bulunamadı, bu yüzden metne dönüştürülecek bir şey yok.",
+                            "noSpeech": "Bu kayıtta konuşma duyulmadı.",
+                            "failed": "Kayıt metne dönüştürülemedi. Yeniden deneyin; yine başarısız olursa Eklentiler bölümünde yapay zekâ sağlayıcısını kontrol edin."
                         }
                     },
                     "editor": {

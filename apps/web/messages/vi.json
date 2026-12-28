@@ -11612,6 +11612,14 @@
                             "succeeded": "Đã trích xuất",
                             "skipped": "Không thể trích xuất",
                             "failed": "Trích xuất thất bại"
+                        },
+                        "recordingProblem": {
+                            "noProvider": "Chưa thiết lập nhà cung cấp AI nào có thể chuyển giọng nói thành văn bản. Hãy thiết lập trong mục Plugin rồi thử lại.",
+                            "tooLarge": "Bản ghi quá lớn: mỗi lần chỉ chuyển được tối đa 25 MB thành văn bản. Hãy cắt thành các phần ngắn hơn và tải từng phần lên.",
+                            "noConverter": "Bản ghi này cần được chuyển đổi định dạng, nhưng bản cài đặt này không hỗ trợ. Hãy tải lên dưới dạng MP3, M4A, WAV hoặc MP4 tối đa 25 MB.",
+                            "noSound": "Không tìm thấy âm thanh trong tệp này nên không có gì để chuyển thành văn bản.",
+                            "noSpeech": "Không nghe thấy lời nói nào trong bản ghi này.",
+                            "failed": "Không thể chuyển bản ghi thành văn bản. Hãy thử lại, và nếu vẫn thất bại, hãy kiểm tra nhà cung cấp AI trong mục Plugin."
                         }
                     },
                     "editor": {

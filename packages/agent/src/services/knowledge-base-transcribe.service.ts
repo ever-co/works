@@ -8,8 +8,15 @@ import { WorkKnowledgeUploadRepository } from '../database/repositories/work-kno
 import { WorkKnowledgeDocumentRepository } from '../database/repositories/work-knowledge-document.repository';
 import { KnowledgeBaseService, KB_STORAGE_PLUGIN } from './knowledge-base.service';
 import type { IStoragePlugin } from '@ever-works/plugin';
-import { KbDocumentClass, KbDocumentSource, KbUploadExtractionStatus } from '../entities/kb-types';
+import {
+    KbDocumentClass,
+    KbDocumentSource,
+    KbReviewState,
+    KbUploadExtractionStatus,
+} from '../entities/kb-types';
 import { DemoFeatureDisabledError } from '../demo';
+import { convertedFilename, recordingFilename } from './kb-recording';
+import type { WorkKnowledgeUpload } from '../entities/work-knowledge-upload.entity';
 
 /**
  * EW-643 Phase 3 — speech-to-text service backing the `kb-transcribe`
@@ -48,6 +55,14 @@ export interface KbTranscribeResult {
     readonly providerId: string;
     readonly durationSeconds: number;
     readonly tokensUsed: number;
+}
+
+/** The provider answered, and heard nobody speak. Asking again changes nothing. */
+export class NoSpeechHeardError extends Error {
+    constructor() {
+        super('No speech was heard in the recording');
+        this.name = 'NoSpeechHeardError';
+    }
 }
 
 @Injectable()
@@ -117,7 +132,7 @@ export class KnowledgeBaseTranscribeService {
         }
 
         const fetched = await this.storage.getObject(payload.sourceStoragePath);
-        const filename = friendlyFilename(upload.originalFilename, payload.sourceMimeType);
+        const filename = filenameForProvider(upload, payload);
 
         const response = await this.aiFacade
             .transcribe(
@@ -138,6 +153,8 @@ export class KnowledgeBaseTranscribeService {
                 }
                 throw error;
             });
+
+        if (response.text.trim().length === 0) throw new NoSpeechHeardError();
 
         const targetClass = resolveTargetClass(config.kb.getTranscriptionTargetClass());
         const docPath = `${targetClass}/transcripts/${upload.id}.md`;
@@ -165,6 +182,7 @@ export class KnowledgeBaseTranscribeService {
             language: response.language ?? payload.language ?? undefined,
             source: KbDocumentSource.AGENT,
             sourceUploadId: upload.id,
+            reviewState: await this.reviewStateOf(payload.workId, upload),
             sourceUrl: null,
             generatedByAgentRunId: null,
             metadata: {
@@ -191,6 +209,19 @@ export class KnowledgeBaseTranscribeService {
             durationSeconds: response.durationSeconds ?? 0,
             tokensUsed: 0,
         };
+    }
+
+    /**
+     * The transcript is as trusted as the recording: accepted when a person
+     * uploaded it, waiting for review when the upload waits for it too.
+     */
+    private async reviewStateOf(
+        workId: string,
+        upload: WorkKnowledgeUpload,
+    ): Promise<KbReviewState | undefined> {
+        if (!upload.extractedDocumentId) return undefined;
+        const recording = await this.documents.findById(workId, upload.extractedDocumentId);
+        return recording?.reviewState ?? undefined;
     }
 
     /**
@@ -265,21 +296,11 @@ function resolveTargetClass(raw: string): KbDocumentClass {
         : KbDocumentClass.RESEARCH;
 }
 
-function friendlyFilename(original: string, mimeType: string): string {
-    // OpenAI's Whisper endpoint detects format from the filename
-    // extension. Pass through the original filename if it has a
-    // plausible extension; otherwise synthesize one from the MIME.
-    const ext = original.toLowerCase().split('.').pop();
-    if (ext && ext.length >= 2 && ext.length <= 5) return original;
-    const synthesised =
-        mimeType === 'audio/mpeg'
-            ? 'audio.mp3'
-            : mimeType === 'audio/mp4'
-              ? 'audio.m4a'
-              : mimeType === 'video/mp4'
-                ? 'video.mp4'
-                : 'media.bin';
-    return synthesised;
+/** Speech-to-text goes by the file ending, and the converted sound is no longer what the upload's name says. */
+function filenameForProvider(upload: WorkKnowledgeUpload, payload: KbTranscribePayload): string {
+    const isConverted = payload.sourceStoragePath !== upload.storagePath;
+    if (isConverted) return convertedFilename(upload.originalFilename, payload.sourceMimeType);
+    return recordingFilename(upload.originalFilename, payload.sourceMimeType);
 }
 
 // Re-export to keep the surface narrow for callers (the task handler in

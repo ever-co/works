@@ -1,9 +1,16 @@
+import { randomUUID } from 'node:crypto';
 import { logger, task } from '@trigger.dev/sdk';
-import { KbReembedWorkPayload } from '@ever-works/agent/tasks';
-import { KnowledgeBaseReembedService } from '@ever-works/agent/services';
-import { TriggerPluginHydratorService } from '../../trigger/worker/services/trigger-plugin-hydrator.service';
+import type { KbReembedWorkPayload, KnowledgeBaseJobs } from '@ever-works/agent/tasks';
+import { KNOWLEDGE_BASE_JOBS } from '../../trigger/worker/modules/trigger-internal.module';
 import { TenantRuntimeBindingResolverService } from '../../trigger/worker/services/tenant-runtime-binding-resolver.service';
+import { watchBackgroundCall } from '../../trigger/worker/utils/watch-background-call.utils';
 import { withWorkerContext } from '../../trigger/worker/utils/worker-context.utils';
+
+/** The job runtime's hard ceiling for this task, in seconds. */
+const MAX_DURATION_SECONDS = 1800;
+
+/** How long before that ceiling the task stops watching: one last ask takes up to 45 s. */
+const WATCH_MARGIN_MS = 60_000;
 
 /**
  * EW-642 D7 — on-demand re-embed sweep for a single Work.
@@ -27,6 +34,10 @@ import { withWorkerContext } from '../../trigger/worker/utils/worker-context.uti
  * companion reconciliation cron (slice 5) catches drift from missed
  * dispatch events.
  *
+ * The sweep runs in the API (`KnowledgeBaseReembedService`), which holds the
+ * documents and the vector stores. The task hands over the Work and the models
+ * and watches it (`watchBackgroundCall`).
+ *
  * `maxDuration: 1800` — 30 minutes. KBs can be big and the embed
  * batch is one network round-trip per document. Concurrency is keyed
  * on `workId` via the dispatcher (the service serialises per-Work
@@ -40,11 +51,11 @@ import { withWorkerContext } from '../../trigger/worker/utils/worker-context.uti
  */
 export const kbReembedWorkTask = task<'kb-reembed-work', KbReembedWorkPayload>({
     id: 'kb-reembed-work',
-    maxDuration: 1800,
+    maxDuration: MAX_DURATION_SECONDS,
     run: async (payload) => {
-        return withWorkerContext('KbReembedWork', async (appContext) => {
-            await appContext.get(TriggerPluginHydratorService).initialize();
+        const watchUntil = Date.now() + MAX_DURATION_SECONDS * 1000 - WATCH_MARGIN_MS;
 
+        return withWorkerContext('KbReembedWork', async (appContext) => {
             // EW-742 P3.2 T22 — see kb-embed-document.task.ts for the
             // pattern. The kb-reembed-work sweep is idempotent at the
             // (work, model-pair) grain (the service already skips
@@ -72,14 +83,26 @@ export const kbReembedWorkTask = task<'kb-reembed-work', KbReembedWorkPayload>({
                 };
             }
 
-            const svc = appContext.get(KnowledgeBaseReembedService);
+            const jobs = appContext.get<KnowledgeBaseJobs>(KNOWLEDGE_BASE_JOBS);
+            const callId = randomUUID();
+            const { workId, previousModel, newModel, newDims } = payload;
             logger.info('kb-reembed-work starting', {
                 workId: payload.workId,
                 previousModel: payload.previousModel,
                 newModel: payload.newModel,
                 newDims: payload.newDims,
             });
-            const result = await svc.reembedWork(payload);
+            const result = await watchBackgroundCall(
+                () => jobs.reembedWork(workId, { previousModel, newModel, newDims }, callId),
+                watchUntil,
+            );
+            if (result.skippedReason) {
+                return {
+                    status: 'skipped' as const,
+                    reason: result.skippedReason,
+                    workId: payload.workId,
+                };
+            }
             return {
                 status: 'completed' as const,
                 workId: result.workId,

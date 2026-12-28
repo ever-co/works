@@ -3,12 +3,14 @@
  * Trigger.dev task.
  *
  * Triggered either:
- *   1. directly from `KnowledgeBaseService` after upload, when the
- *      operator has `KB_MEDIA_NORMALIZE=false` (no normalize stage), or
- *   2. from `kb-normalize-{video,audio}` as a follow-up enqueue once
- *      ffmpeg has produced the normalized object.
+ *   1. directly from `KnowledgeBaseService` after upload or on Retry, when a
+ *      speech-to-text provider reads the recording as it is (or the
+ *      operator has `KB_MEDIA_NORMALIZE=false`), or
+ *   2. from the API once `kb-normalize-{video,audio}` has sent it the
+ *      sound of the recording.
  *
- * The task body resolves the AI-provider plugin via
+ * The API does the work (`KnowledgeBaseJobs`): the worker has neither the
+ * database nor the storage. It resolves the AI-provider plugin via
  * `AiFacadeService.transcribe()` (selection chain documented on
  * `IAiProviderPlugin.transcribe`), streams the bytes through, and
  * materializes the returned text as the body of a new

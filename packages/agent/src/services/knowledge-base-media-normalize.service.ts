@@ -16,10 +16,17 @@ import {
 import { WorkKnowledgeUploadRepository } from '../database/repositories/work-knowledge-upload.repository';
 import { WorkRepository } from '../database/repositories/work.repository';
 import { KB_STORAGE_PLUGIN } from './knowledge-base.service';
+import type { WorkKnowledgeUpload } from '../entities/work-knowledge-upload.entity';
 import type { IStoragePlugin } from '@ever-works/plugin';
 
 /**
  * EW-643 Phase 3 — ffmpeg-backed media normalization service.
+ *
+ * The job worker has ffmpeg, but no storage and no database. It takes the
+ * recording from {@link KnowledgeBaseMediaNormalizeService.original}, takes the
+ * sound out of it, and hands that back to
+ * {@link KnowledgeBaseMediaNormalizeService.saveSound}. `normalizeVideo` and
+ * `normalizeAudio` do the whole pipeline in one process that has all three.
  *
  * Pipeline for one media upload (video/* or audio/*):
  *
@@ -52,6 +59,12 @@ export interface KbNormalizeResult {
     readonly normalizedSha256: string;
     readonly normalizedDurationMs: number;
     readonly transcribeRunId: string | null;
+}
+
+/** A recording as it was uploaded, for the job worker to convert. */
+export interface KbRecordingOriginal {
+    readonly buffer: Buffer;
+    readonly mimeType: string;
 }
 
 export class FfmpegFailedError extends Error {
@@ -139,16 +152,51 @@ export class KnowledgeBaseMediaNormalizeService {
         return this.normalize(payload, 'audio');
     }
 
+    /** The bytes a conversion starts from. Null when the upload is gone. */
+    async original(workId: string, uploadId: string): Promise<KbRecordingOriginal | null> {
+        const storage = this.storageFor('original');
+        const upload = await this.uploads.findById(workId, uploadId);
+        if (!upload) return null;
+        const { buffer } = await storage.getObject(upload.storagePath);
+        return { buffer, mimeType: upload.mimeType };
+    }
+
+    /**
+     * Keeps the sound a job worker took out of a recording and sends it on to the
+     * transcription. Null when the upload is gone.
+     */
+    async saveSound(
+        workId: string,
+        uploadId: string,
+        sound: Buffer,
+        mimeType: string,
+    ): Promise<{ transcribeRunId: string | null } | null> {
+        const storage = this.storageFor('sound');
+        const upload = await this.uploads.findById(workId, uploadId);
+        if (!upload) return null;
+        const ext = AUDIO_EXTENSIONS[mimeType] ?? config.kb.getAudioOutputExt();
+        const { transcribeRunId } = await this.storeAndTranscribe(storage, workId, upload, {
+            buffer: sound,
+            mimeType,
+            ext,
+            originalSha256: upload.sha256,
+        });
+        return { transcribeRunId };
+    }
+
+    private storageFor(stage: string): IStoragePlugin {
+        if (this.storage) return this.storage;
+        throw new Error(
+            `kb-normalize-${stage}: KB_STORAGE_PLUGIN is not provided in this DI scope — ` +
+                `wire KbStorageModule (or equivalent) when dispatching media normalize tasks.`,
+        );
+    }
+
     private async normalize(
         payload: KbNormalizeMediaPayload,
         stage: 'video' | 'audio',
     ): Promise<KbNormalizeResult> {
-        if (!this.storage) {
-            throw new Error(
-                `kb-normalize-${stage}: KB_STORAGE_PLUGIN is not provided in this DI scope — ` +
-                    `wire KbStorageModule (or equivalent) when dispatching media normalize tasks.`,
-            );
-        }
+        const storage = this.storageFor(stage);
         const started = Date.now();
         const upload = await this.uploads.findById(payload.workId, payload.uploadId);
         if (!upload) {
@@ -157,7 +205,7 @@ export class KnowledgeBaseMediaNormalizeService {
             );
         }
 
-        const original = await this.storage.getObject(upload.storagePath);
+        const original = await storage.getObject(upload.storagePath);
         const inputExt =
             guessExtension(upload.originalFilename, original.mimeType) ?? defaultInputExt(stage);
         const outputExt =
@@ -179,16 +227,29 @@ export class KnowledgeBaseMediaNormalizeService {
             void rm(tmp, { recursive: true, force: true }).catch(() => undefined);
         }
 
-        const normalizedSha256 = createHash('sha256').update(normalizedBuffer).digest('hex');
-        const normalizedMimeType = mimeForExt(outputExt, stage);
-        const normalizedKey = `kb-originals/normalized/${normalizedSha256}.${outputExt}`;
-        const putResult = await this.storage.putObject({
+        const stored = await this.storeAndTranscribe(storage, payload.workId, upload, {
             buffer: normalizedBuffer,
-            filename: normalizedKey,
-            mimeType: normalizedMimeType,
-            size: normalizedBuffer.byteLength,
+            mimeType: mimeForExt(outputExt, stage),
+            ext: outputExt,
+            originalSha256: payload.originalSha256 || upload.sha256,
+        });
+        return { ...stored, normalizedDurationMs: Date.now() - started };
+    }
+
+    private async storeAndTranscribe(
+        storage: IStoragePlugin,
+        workId: string,
+        upload: WorkKnowledgeUpload,
+        converted: { buffer: Buffer; mimeType: string; ext: string; originalSha256: string },
+    ): Promise<Omit<KbNormalizeResult, 'normalizedDurationMs'>> {
+        const normalizedSha256 = createHash('sha256').update(converted.buffer).digest('hex');
+        const putResult = await storage.putObject({
+            buffer: converted.buffer,
+            filename: `kb-originals/normalized/${normalizedSha256}.${converted.ext}`,
+            mimeType: converted.mimeType,
+            size: converted.buffer.byteLength,
             ownerId: upload.uploadedById ?? undefined,
-            workId: payload.workId,
+            workId,
         });
 
         // Persist normalize result on the upload row's metadata so the
@@ -197,23 +258,24 @@ export class KnowledgeBaseMediaNormalizeService {
         // for the downstream `kb-transcribe` task.
         const nextMetadata: Record<string, unknown> = {
             ...((upload.metadata as Record<string, unknown> | null | undefined) ?? {}),
-            originalSha256: payload.originalSha256 || upload.sha256,
+            originalSha256: converted.originalSha256,
             normalizedStoragePath: putResult.key,
             normalizedSha256,
-            normalizedMimeType,
+            normalizedMimeType: converted.mimeType,
+            normalizedBytes: converted.buffer.byteLength,
             normalizedAt: new Date().toISOString(),
         };
-        await this.uploads.updateById(payload.workId, payload.uploadId, { metadata: nextMetadata });
+        await this.uploads.updateById(workId, upload.id, { metadata: nextMetadata });
 
         // EW-742 P3.2 T22 — stamp the transcribe enqueue with the
         // tenant runtime binding so the worker host can resolveSnapshot.
-        const binding = await this.stampForWork(payload.workId);
+        const binding = await this.stampForWork(workId);
         const transcribeRunId =
             (await this.transcribeDispatcher?.dispatchKbTranscribe({
-                workId: payload.workId,
-                uploadId: payload.uploadId,
+                workId,
+                uploadId: upload.id,
                 sourceStoragePath: putResult.key,
-                sourceMimeType: normalizedMimeType,
+                sourceMimeType: converted.mimeType,
                 language: config.kb.getTranscriptionLanguage(),
                 providerId: binding.providerId,
                 credentialVersion: binding.credentialVersion,
@@ -222,7 +284,6 @@ export class KnowledgeBaseMediaNormalizeService {
         return {
             normalizedStoragePath: putResult.key,
             normalizedSha256,
-            normalizedDurationMs: Date.now() - started,
             transcribeRunId,
         };
     }

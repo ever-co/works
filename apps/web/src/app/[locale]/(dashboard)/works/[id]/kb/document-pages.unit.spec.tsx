@@ -1,3 +1,5 @@
+import { renderToStaticMarkup } from 'react-dom/server';
+import type { ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const { serverFetch } = vi.hoisted(() => ({ serverFetch: vi.fn() }));
@@ -15,15 +17,19 @@ vi.mock('next/navigation', () => ({
 }));
 vi.mock('next-intl/server', () => ({ getTranslations: async () => (key: string) => key }));
 vi.mock('@/components/kb/EmbeddedKbViewer', () => ({ EmbeddedKbViewer: () => null }));
-vi.mock('@/components/kb/workbench/WorkbenchShell', () => ({ WorkbenchShell: () => null }));
+vi.mock('@/components/kb/workbench/WorkbenchShell', () => ({
+    WorkbenchShell: ({ center }: { center: ReactNode }) => center,
+}));
 vi.mock('@/components/kb/workbench/WorkbenchUploadCoordinator', () => ({
     WorkbenchUploadCoordinator: () => null,
 }));
 vi.mock('@/components/kb/workbench/KbDocumentHeader', () => ({ KbDocumentHeader: () => null }));
-vi.mock('@/components/kb/workbench/TiptapEditor', () => ({ TiptapEditor: () => null }));
+vi.mock('@/components/kb/workbench/TiptapEditor', () => ({
+    TiptapEditor: ({ initialBody }: { initialBody: string }) => <article>{initialBody}</article>,
+}));
 vi.mock('@/components/kb/workbench/KbMetadataPanel', () => ({ KbMetadataPanel: () => null }));
 vi.mock('@/components/kb/workbench/KbDocumentViewerSwitch', () => ({
-    KbDocumentViewerSwitch: () => null,
+    KbDocumentViewerSwitch: () => <figure />,
 }));
 vi.mock('@/components/kb/workbench/KbSearchPalette', () => ({ KbSearchPalette: () => null }));
 vi.mock('@/components/kb/workbench/KbReviewBanner', () => ({ KbReviewBanner: () => null }));
@@ -79,4 +85,31 @@ describe.each(PAGES)('%s of the Knowledge Base', (_name, Page, generateMetadata)
             expect(serverFetch).not.toHaveBeenCalled();
         },
     );
+});
+
+describe('the document of an uploaded file', () => {
+    async function pageOf(mimeType: string, body: string): Promise<string> {
+        const doc = {
+            id: 'd1',
+            title: 'Call',
+            path: 'research/call.md',
+            body,
+            sourceUploadId: 'u1',
+        };
+        const upload = { id: 'u1', mimeType, fileSize: 9, originalFilename: 'call' };
+        serverFetch.mockImplementation(async (endpoint: string) =>
+            endpoint.includes('/kb/uploads/') ? upload : doc,
+        );
+        return renderToStaticMarkup(await DocumentPage(paramsOf(['research', 'call.md'])));
+    }
+
+    it.each([
+        ['audio/mpeg', 'We agreed on Monday', '<figure></figure><article>We agreed on Monday'],
+        ['video/mp4', 'We agreed on Monday', '<figure></figure><article>We agreed on Monday'],
+        ['audio/mpeg', '', '<figure></figure></div>'],
+        ['application/pdf', 'Price list', '<figure></figure></div>'],
+        ['text/plain', 'A note', '<article>A note'],
+    ])('shows a %s with the text "%s"', async (mimeType, body, shown) => {
+        await expect(pageOf(mimeType, body)).resolves.toContain(shown);
+    });
 });
