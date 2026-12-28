@@ -17,6 +17,7 @@ vi.mock('@/app/actions/dashboard/org-members', () => ({
     listOrgMembersAction: mocks.list,
     changeOrgMemberRoleAction: mocks.changeRole,
 }));
+vi.mock('@/i18n/navigation', () => ({ Link: () => null }));
 vi.mock('@/components/anonymous/AccountRequiredNote', () => ({ AccountRequiredNote: () => null }));
 vi.mock('sonner', () => ({
     toast: { success: mocks.toastSuccess, error: mocks.toastError },
