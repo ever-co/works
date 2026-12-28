@@ -10,6 +10,11 @@ const sendAgentEmailAction = vi.hoisted(() => vi.fn());
 vi.mock('@/app/[locale]/(dashboard)/agents/[id]/inbox/compose/actions', () => ({
     sendAgentEmailAction,
 }));
+vi.mock('@/i18n/navigation', () => ({
+    Link: ({ children, href }: { children: React.ReactNode; href: string }) => (
+        <a href={href}>{children}</a>
+    ),
+}));
 
 import { Composer } from './Composer';
 import { MessageDetail } from './MessageDetail';

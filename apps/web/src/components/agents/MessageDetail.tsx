@@ -3,6 +3,7 @@ import type { EmailMessageDetail } from '@/lib/api/email-addresses';
 import { canReplyTo } from '@/lib/agent-mail-reply';
 import { ShowDateTime } from '@/components/ui/show-datetime';
 import { TextArrow } from '@/components/ui/text-arrow';
+import { Link } from '@/i18n/navigation';
 
 interface Props {
     agentId: string;
@@ -20,16 +21,16 @@ export function MessageDetail({ agentId, message }: Props) {
     return (
         <div className="space-y-4">
             <div className="flex items-center justify-between gap-4">
-                <a href={`/agents/${agentId}/inbox`} className="text-sm text-muted-foreground">
+                <Link href={`/agents/${agentId}/inbox`} className="text-sm text-muted-foreground">
                     <TextArrow to="back" /> {t('back')}
-                </a>
+                </Link>
                 {canReplyTo(message, agentId) && (
-                    <a
+                    <Link
                         href={`/agents/${agentId}/inbox/compose?replyTo=${message.id}`}
                         className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
                     >
                         {t('reply.button')}
-                    </a>
+                    </Link>
                 )}
             </div>
 

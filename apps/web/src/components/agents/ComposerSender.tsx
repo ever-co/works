@@ -1,6 +1,7 @@
 import { useTranslations } from 'next-intl';
 import type { AgentMailSender } from '@/lib/api/email-addresses';
 import { ROUTES } from '@/lib/constants';
+import { Link } from '@/i18n/navigation';
 
 interface Props {
     agentId: string;
@@ -19,9 +20,12 @@ export function ComposerSender({ agentId, sender }: Props) {
         return (
             <p className={NOTICE}>
                 {t('sender.none')}{' '}
-                <a href={ROUTES.DASHBOARD_AGENT_INBOX(agentId)} className="font-medium underline">
+                <Link
+                    href={ROUTES.DASHBOARD_AGENT_INBOX(agentId)}
+                    className="font-medium underline"
+                >
                     {t('sender.assign')}
-                </a>
+                </Link>
             </p>
         );
     }
@@ -30,9 +34,9 @@ export function ComposerSender({ agentId, sender }: Props) {
         return (
             <p className={NOTICE}>
                 {t('sender.unconfirmed', { address: sender.address })}{' '}
-                <a href={ROUTES.DASHBOARD_SETTINGS_EMAILS} className="font-medium underline">
+                <Link href={ROUTES.DASHBOARD_SETTINGS_EMAILS} className="font-medium underline">
                     {t('sender.confirm')}
-                </a>
+                </Link>
             </p>
         );
     }

@@ -22,6 +22,7 @@ import { useMounted } from '@/lib/hooks/use-mounted';
 import { isLostAnswer } from '@/lib/lost-answer';
 import { useDateTimeText } from '@/components/ui/show-datetime';
 import { TextArrow } from '@/components/ui/text-arrow';
+import { Link } from '@/i18n/navigation';
 import { ComposerDraftNote } from './ComposerDraftNote';
 import { ComposerSender } from './ComposerSender';
 
@@ -108,17 +109,17 @@ function ComposerForm({ agentId, sender, answered, start }: FormProps) {
                 {!answered && tInbox('compose')}
             </h1>
             {answered && (
-                <a
+                <Link
                     href={`/agents/${agentId}/inbox/${answered.id}`}
                     className="text-sm text-muted-foreground"
                 >
                     <TextArrow to="back" /> {tInbox('reply.back')}
-                </a>
+                </Link>
             )}
             {!answered && (
-                <a href={`/agents/${agentId}/inbox`} className="text-sm text-muted-foreground">
+                <Link href={`/agents/${agentId}/inbox`} className="text-sm text-muted-foreground">
                     <TextArrow to="back" /> {tInbox('back')}
-                </a>
+                </Link>
             )}
         </header>
     );
