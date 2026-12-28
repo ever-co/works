@@ -199,7 +199,7 @@ Every step has **Back**, **Skip step** and **Next**, and progress is saved on th
 | **Manual** | Configure every step yourself — provider, template, items, deploy.               |
 | **Import** | Bring in a Work you already have — repository, items and provider settings.      |
 
-On the entry view you pick a **kind** chip — Website, Landing Page, Blog, Directory, Awesome Repo, Knowledge Base, Repository, App (where App Works are switched on) and Store, plus an inert **Company** chip, since a company is registered from `/new` — and the form adapts: its template picker merges **your own website templates** with the **Blueprints** published for that kind, and separate pickers choose the **Git provider** and the **deploy provider**. **Create Work Manually** and **Import Existing Work** open the other two modes, and **Start a campaign** hands off to `/works/new/campaign` for go-to-market Works.
+On the entry view you pick a **kind** chip — Website, Landing Page, Blog, Directory, Awesome Repo, Knowledge Base, Repository, App (where App Works are switched on) and Store — and the form adapts (the **Company** chip after them opens the form to register a company instead): its template picker merges **your own website templates** with the **Blueprints** published for that kind, and separate pickers choose the **Git provider** and the **deploy provider**. **Create Work Manually** and **Import Existing Work** open the other two modes, and **Start a campaign** hands off to `/works/new/campaign` for go-to-market Works.
 
 **Continue to the Work form** in an Idea's **Build this Idea** dialog sends you here with `?proposal=<id>`, which pre-fills the form from the proposal and starts you in AI mode.
 
