@@ -72,7 +72,7 @@ function kinds(overrides: Partial<BuildPaletteSectionsInput>): string[] {
         locale: 'en',
         query: 'goals',
         filter: null,
-        commandContext: { t } as BuildPaletteSectionsInput['commandContext'],
+        commandContext: { t } as unknown as BuildPaletteSectionsInput['commandContext'],
         commands: [],
         screens: [],
         recents: [],

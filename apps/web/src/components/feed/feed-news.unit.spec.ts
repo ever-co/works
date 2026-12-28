@@ -13,7 +13,7 @@ const entry = (id: string, minute: number, own = false): FeedEntryDto => ({
     actionType: 'agent_run_completed',
     actor: own ? { kind: 'user', label: 'You' } : { kind: 'agent', agentId: 'a', label: 'Ivy' },
     narration: { key: 'agentRunCompleted', params: {} },
-    target: { type: 'none' },
+    target: null,
 });
 
 const start = (extra: Partial<FeedVisitStart> = {}): FeedVisitStart => ({
