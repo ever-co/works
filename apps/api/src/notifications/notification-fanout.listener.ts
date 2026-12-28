@@ -11,6 +11,10 @@ import {
     type ResolvedChannelTarget,
 } from '@ever-works/agent/facades';
 import { NOTIFICATION_TARGET_EMAIL } from '@ever-works/contracts';
+import {
+    NotificationLanguageService,
+    type NotificationWords,
+} from './notification-language.service';
 
 /**
  * EW-664 / EW-678 / T20 + T22 — Producer fanout listener.
@@ -34,6 +38,7 @@ export class NotificationFanoutListener {
     constructor(
         @Optional() private readonly channelFacade?: NotificationChannelFacadeService,
         @Optional() private readonly subscriptions?: UserNotificationSubscriptionService,
+        @Optional() private readonly language?: NotificationLanguageService,
     ) {}
 
     @OnEvent(NOTIFICATION_FANOUT_EVENT, { async: true, suppressErrors: true })
@@ -43,20 +48,21 @@ export class NotificationFanoutListener {
             return;
         }
         try {
+            const words = await this.wordsFor(payload);
             const results = await this.channelFacade.send(
                 payload.userId,
                 payload.eventKey,
                 {
-                    text: `${payload.title}: ${payload.message}`,
+                    text: `${words.title}: ${words.message}`,
                     messageRef: `${payload.eventKey}-${payload.userId}-${Date.now()}`,
                     eventType: payload.eventKey,
                     // Attention controls (AW-13): the built-in email target
                     // renders a title, a message and one action button.
                     content: {
-                        title: payload.title,
-                        message: payload.message,
+                        title: words.title,
+                        message: words.message,
                         actionUrl: payload.actionUrl,
-                        actionLabel: payload.actionLabel,
+                        actionLabel: words.actionLabel,
                     },
                 },
                 (userId, eventKey) => this.resolveChannelIds(userId, eventKey, payload),
@@ -73,6 +79,11 @@ export class NotificationFanoutListener {
                 err instanceof Error ? err.stack : String(err),
             );
         }
+    }
+
+    private async wordsFor(payload: NotificationFanoutEvent): Promise<NotificationWords> {
+        if (!this.language) return payload;
+        return this.language.wordsFor(payload);
     }
 
     /**
