@@ -37,6 +37,8 @@ function isToldElsewhere(run: AgentRun): boolean {
  * also ends in other places: on a person's own computer, and in the worker's
  * quality gate. A run the sweeper parked reads `completed` too, but it
  * stopped half-way and is offered back with a Resume button, so it is left out.
+ * So is a run that ended with a question (`awaitingInput`): the question has its
+ * own notification, and the run that takes the answer tells when it is done.
  */
 @Injectable()
 export class AgentRunFinishedListener {
@@ -61,7 +63,7 @@ export class AgentRunFinishedListener {
         }
         try {
             const run = await this.runs.findById(event.runId);
-            if (!run || isToldElsewhere(run)) {
+            if (!run || run.awaitingInput || isToldElsewhere(run)) {
                 return;
             }
             const agent = await this.agents.findById(run.agentId);
