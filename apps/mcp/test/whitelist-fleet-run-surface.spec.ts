@@ -177,6 +177,8 @@ const REFUSED_FOR_RUN_TOKENS: Record<string, string> = {
 	fleet_checkouts_changes: "the uncommitted diff of a person's checkout",
 	// Inbound triggers: a trigger starts runs later (configuration a later run inherits).
 	inbound_triggers_github_for_me: 'creates an inbound trigger that starts runs',
+	// The choices for a person's connection; a run token is bound to one Organization.
+	list_organizations: "a person's Organizations (a run token already has its own)",
 	// FL-11 P2 files: writes on a computer.
 	fleet_files_copy: "writes files on a person's computer",
 	fleet_files_delete: "destructive: deletes files on a person's computer",

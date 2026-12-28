@@ -38,6 +38,12 @@ export interface WhitelistEntry {
 	 * here. Off with `TASK_RESERVED_LABELS_ENFORCED=false`.
 	 */
 	reservedTaskLabels?: 'create' | 'update';
+	/**
+	 * The call leaves out the Organization of the caller's `x-ever-works-scope`
+	 * header. For a list that helps to correct that header: the API refuses
+	 * every request that names an unknown Organization.
+	 */
+	withoutCallerScope?: true;
 }
 
 /**
@@ -46,7 +52,7 @@ export interface WhitelistEntry {
  * Organization scope instead of discovering it from a 400.
  */
 const AFFINITY_SCOPE_NOTE =
-	'Requires an Organization scope: set EVER_WORKS_SCOPE_SLUG to the Organization slug on the MCP server, otherwise the API answers 400.';
+	'Requires an Organization scope: send the Organization slug in the x-ever-works-scope header of the connection, or set EVER_WORKS_SCOPE_SLUG on the MCP server, otherwise the API answers 400. list_organizations names the slugs.';
 
 export const WHITELIST: WhitelistEntry[] = [
 	// Works (12)
@@ -354,6 +360,20 @@ export const WHITELIST: WhitelistEntry[] = [
 	{ method: 'POST', path: '/api/me/work-proposals/{id}/improve', toolName: 'improve_work_with_idea' },
 	{ method: 'POST', path: '/api/me/work-proposals/{id}/accept', toolName: 'accept_idea' },
 
+	// Organizations (1) — `apps/api/src/organizations/organizations.controller.ts`.
+	// Only the caller's own list, so an assistant can name the choices for the
+	// `x-ever-works-scope` header. Creating or changing one stays with a person.
+	// Not granted to a fleet run: its token is bound to one Organization.
+	{
+		method: 'GET',
+		path: '/api/organizations',
+		toolName: 'list_organizations',
+		description:
+			'List the Organizations you belong to, with their slug and name. To work inside one, put its slug in the x-ever-works-scope header of this MCP connection (@personal, or no header, is your personal workspace). The header is part of the connection settings, so a tool call cannot change it.',
+		annotations: { readOnlyHint: true },
+		withoutCallerScope: true
+	},
+
 	// Account-wide usage (1)
 	{
 		method: 'GET',
@@ -580,8 +600,9 @@ export const WHITELIST: WhitelistEntry[] = [
 	//
 	// Node affinity is an Organization feature: the API answers 400 unless
 	// the request runs under an Organization scope, and an MCP call only
-	// carries one when `EVER_WORKS_SCOPE_SLUG` is set (forwarded as
-	// `x-scope-slug`). The explicit descriptions say so, because the spec
+	// carries one when the caller sends `x-ever-works-scope` or the server has
+	// `EVER_WORKS_SCOPE_SLUG` (both forwarded as `x-scope-slug`). The explicit
+	// descriptions say so, because the spec
 	// summaries alone leave the LLM guessing why the tool refused.
 	{
 		method: 'GET',
