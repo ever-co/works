@@ -209,6 +209,9 @@ jest.mock('./agent-collaborators.controller', () => ({
 jest.mock('./agent-templates.controller', () => ({
     AgentTemplatesController: class AgentTemplatesController {},
 }));
+jest.mock('./agent-prompt-preview.controller', () => ({
+    AgentPromptPreviewController: class AgentPromptPreviewController {},
+}));
 jest.mock('./agent-template-catalog.service', () => ({
     AgentTemplateCatalogService: class AgentTemplateCatalogService {},
 }));

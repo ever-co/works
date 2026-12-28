@@ -28,6 +28,7 @@ const CONTROLLER_FILES: readonly string[] = [
     'onboarding/org-invite.controller.ts',
     'agents/agents.controller.ts',
     'agents/agent-collaborators.controller.ts',
+    'agents/agent-prompt-preview.controller.ts',
     'works/members.controller.ts',
     'works/works.controller.ts',
     'work-proposals/work-proposals.controller.ts',

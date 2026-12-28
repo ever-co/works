@@ -268,6 +268,7 @@ import { AgentsController } from './agents.controller';
 import { AgentIdentityService } from './agent-identity.service';
 import { AgentCollaboratorsController } from './agent-collaborators.controller';
 import { AgentTemplatesController } from './agent-templates.controller';
+import { AgentPromptPreviewController } from './agent-prompt-preview.controller';
 import { AgentTemplateCatalogService } from './agent-template-catalog.service';
 
 /**
@@ -527,7 +528,12 @@ function normalizeRepoPath(tool: string, raw: unknown): string {
         // api-side), so no cycle is introduced.
         AgentApprovalsModule,
     ],
-    controllers: [AgentsController, AgentCollaboratorsController, AgentTemplatesController],
+    controllers: [
+        AgentsController,
+        AgentCollaboratorsController,
+        AgentTemplatesController,
+        AgentPromptPreviewController,
+    ],
     providers: [
         AgentTemplateCatalogService,
         // AW-23 — composes the one payload the identity card paints from.
