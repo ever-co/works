@@ -10,6 +10,7 @@ import {
     Optional,
     ServiceUnavailableException,
 } from '@nestjs/common';
+import { isUUID } from 'class-validator';
 import type { IStoragePlugin } from '@ever-works/plugin';
 import { ActivityLogService } from '../activity-log/activity-log.service';
 import { ActivityActionType, ActivityStatus } from '../entities/activity-log.types';
@@ -716,10 +717,9 @@ export class KnowledgeBaseService {
      *
      * NOT called from the per-Work `createDocument` / `updateDocument`
      * / `deleteDocument` paths — those only touch `workId !== null`
-     * rows and use the existing `enqueueMirror` per-Work fanout. The
-     * single producer on develop today is `createOrgDocument`;
-     * `updateOrgDocument` / `deleteOrgDocument` are tracked as
-     * follow-up rows (37e) since those service methods don't yet exist.
+     * rows and use the existing `enqueueMirror` per-Work fanout. Its
+     * producers are the organization writes: create, edit, accept, archive,
+     * restore and delete.
      */
     private async enqueueOrgOverlayFanout(
         organizationId: string,
@@ -3253,7 +3253,8 @@ export class KnowledgeBaseService {
         // into every Work repository: a `proposed` one (machine-written,
         // review-gated) is materialized when a person accepts it
         // (`acceptOrgDocument` runs the same fanout).
-        if (isInheritable && doc.reviewState !== KbReviewState.PROPOSED) {
+        const isPublished = doc.status === KbDocumentStatus.ACTIVE;
+        if (isInheritable && isPublished && doc.reviewState !== KbReviewState.PROPOSED) {
             await this.enqueueOrgOverlayFanout(
                 organizationId,
                 doc.id,
@@ -3268,9 +3269,118 @@ export class KnowledgeBaseService {
     }
 
     /**
+     * One document of the Organization, by id or by path, whatever its class
+     * and status. `null` when the Organization has none there. Authorization
+     * (Organization membership) is the caller's, as for {@link listOrgDocuments}.
+     */
+    async getOrgDocument(
+        organizationId: string,
+        idOrPath: string,
+    ): Promise<KbDocumentBodyDto | null> {
+        const doc = isUUID(idOrPath)
+            ? await this.documentRepository.findOrgById(organizationId, idOrPath)
+            : await this.documentRepository.findOrgByPath(organizationId, idOrPath);
+        return doc ? this.toBodyDto(doc) : null;
+    }
+
+    /**
+     * The app's edit of an organization document: {@link updateOrgDocument}
+     * for its content, while a `status` that archives or restores it goes
+     * through {@link archiveOrgDocument} / {@link unarchiveOrgDocument}, which
+     * keep who did it and when.
+     *
+     * The order gives every Work's repository one run at most: a document is
+     * archived before its content changes, and restored after.
+     */
+    async editOrgDocument(
+        organizationId: string,
+        docId: string,
+        userId: string,
+        input: UpdateDocumentInput,
+        options: { readonly baseContentHash?: string } = {},
+    ): Promise<KbDocumentBodyDto | null> {
+        const existing = await this.documentRepository.findOrgById(organizationId, docId);
+        if (!existing) return null;
+
+        const { status, ...content } = input;
+        const isArchived = existing.status === KbDocumentStatus.ARCHIVED;
+        const archives = status === KbDocumentStatus.ARCHIVED;
+        const restores = isArchived && status !== undefined && !archives;
+        const movesStatus = archives || restores;
+        const edit: UpdateDocumentInput = movesStatus ? content : input;
+        const hasEdit = Object.values(edit).some((value) => value !== undefined);
+
+        // Before anything is written: a refused edit must not leave the
+        // document archived.
+        if (hasEdit || movesStatus) this.assertNotLockedFull(existing);
+        if (hasEdit) {
+            this.assertBaseContent(existing, options.baseContentHash);
+            this.assertAdditionsOnlyKept(existing, edit.body);
+        }
+        if (archives) await this.archiveOrgDocument(organizationId, docId, userId);
+        if (hasEdit) {
+            await this.updateOrgDocument(organizationId, docId, userId, edit, options);
+        }
+        if (restores) {
+            await this.unarchiveOrgDocument(organizationId, docId, userId);
+        }
+        if (restores && status === KbDocumentStatus.DRAFT) {
+            await this.updateOrgDocument(organizationId, docId, userId, { status });
+        }
+        return this.getOrgDocument(organizationId, docId);
+    }
+
+    /**
+     * Delete an organization document for good. The Work twin is
+     * {@link deleteDocument}, with one step less: an organization document is
+     * never embedded, so the search index holds nothing of it. The copy in the
+     * repository of every Work goes away; a Work's own document at the same
+     * path (its override) is another row and stays.
+     *
+     * Authorization (organization admin) is the caller's, as for
+     * {@link createOrgDocument}. `false` when the document is not this
+     * organization's.
+     */
+    async deleteOrgDocument(
+        organizationId: string,
+        docId: string,
+        userId: string,
+    ): Promise<boolean> {
+        const existing = await this.documentRepository.findOrgById(organizationId, docId);
+        if (!existing) return false;
+        this.assertNotLockedFull(existing);
+        this.refuseUnderAdditionsLock(existing, 'deleting it would remove its existing text');
+
+        const tombstone = await this.kbDocumentTombstone(docId);
+        await this.documentRepository.delete(docId);
+        await this.recordKbDocumentDeleted(docId, tombstone);
+        await this.recordDocumentActivity(
+            userId,
+            ActivityActionType.KB_DOCUMENT_DELETED,
+            `Deleted knowledge document ${existing.title}`,
+            existing,
+            { path: existing.path, class: existing.kbDocumentClass },
+        );
+
+        const isInheritable = (
+            KB_ORG_INHERITABLE_CLASSES as ReadonlyArray<KbDocumentClass>
+        ).includes(existing.kbDocumentClass);
+        if (isInheritable) {
+            await this.enqueueOrgOverlayFanout(
+                organizationId,
+                existing.id,
+                'delete',
+                existing.path,
+                existing.kbDocumentClass,
+            );
+        }
+        return true;
+    }
+
+    /**
      * EW-P3-2 — edit an organization document (the integration `PATCH
-     * /kb/documents/:id` of an organization-scoped document; the app edits
-     * organization knowledge through review and consolidation). The Work
+     * /kb/documents/:id` of an organization-scoped document, and the app
+     * through {@link editOrgDocument}). The Work
      * twin is {@link updateDocument}: content, fingerprint and revision land in
      * one compare-and-set on the revision the patch is computed from, a
      * fully locked document refuses, and an inheritable class re-runs the
@@ -3285,6 +3395,8 @@ export class KnowledgeBaseService {
         docId: string,
         userId: string,
         input: UpdateDocumentInput,
+        /** The body the edit was made on, as in {@link updateDocument}: 409 when it changed since. */
+        options: { readonly baseContentHash?: string } = {},
     ): Promise<KbDocumentBodyDto | null> {
         const existing = await this.documentRepository.findOrgById(organizationId, docId);
         if (!existing) return null;
@@ -3301,6 +3413,7 @@ export class KnowledgeBaseService {
             docId,
             existing,
             (row) => {
+                this.assertBaseContent(row, options.baseContentHash);
                 this.assertAdditionsOnlyKept(row, input.body);
                 return this.contentPatch(row, userId, input);
             },
@@ -3317,11 +3430,9 @@ export class KnowledgeBaseService {
         // Works-security lane 3a — an edit that left the document `proposed`
         // (review-gated) is not copied into the Work repositories; the last
         // accepted copy stays until a person accepts the new one.
-        if (
-            isInheritable &&
-            updated.status !== KbDocumentStatus.ARCHIVED &&
-            updated.reviewState !== KbReviewState.PROPOSED
-        ) {
+        const isPublished = updated.status === KbDocumentStatus.ACTIVE;
+        const isWithdrawn = existing.status === KbDocumentStatus.ACTIVE && !isPublished;
+        if (isInheritable && isPublished && updated.reviewState !== KbReviewState.PROPOSED) {
             await this.enqueueOrgOverlayFanout(
                 organizationId,
                 updated.id,
@@ -3329,8 +3440,9 @@ export class KnowledgeBaseService {
                 updated.path,
                 updated.kbDocumentClass,
             );
-        } else if (wasInheritable && !isInheritable) {
-            // Re-classed out of the inheritable set: take the overlay back.
+        } else if (wasInheritable && (!isInheritable || isWithdrawn)) {
+            // Re-classed out of the inheritable set, or no longer active (a
+            // Work inherits active documents only): take the overlay back.
             await this.enqueueOrgOverlayFanout(
                 organizationId,
                 updated.id,

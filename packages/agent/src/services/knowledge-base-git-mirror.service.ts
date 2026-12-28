@@ -23,6 +23,7 @@ import {
     KbDecisionState,
     KbDecisionStatus,
     KbDocumentClass,
+    KbDocumentStatus,
     KbReviewState,
 } from '../entities/kb-types';
 
@@ -311,6 +312,23 @@ export class KnowledgeBaseGitMirrorService {
                 `KB org document not found for overlay materialization: ${documentId} (org=${organizationId})`,
             );
         }
+        // A Work inherits active documents only. An edit and the archive right
+        // after it are two runs, and they can arrive in either order: the text
+        // must not come back after the archive.
+        if (doc.status !== KbDocumentStatus.ACTIVE) {
+            this.logger.log(
+                `KB org overlay of ${doc.path} (work=${workId}) skipped: the document is ${doc.status}`,
+            );
+            return;
+        }
+        // Accepting it runs this again. A rejected proposal that is restored
+        // from the archive waits for its review once more.
+        if (doc.reviewState === KbReviewState.PROPOSED) {
+            this.logger.log(
+                `KB org overlay of ${doc.path} (work=${workId}) skipped: the document waits for a review`,
+            );
+            return;
+        }
 
         await this.runInRepo(workId, async ({ dir, work, committer }) => {
             await this.ensureSkeletonOnDisk(dir);
@@ -336,6 +354,10 @@ export class KnowledgeBaseGitMirrorService {
      * when the org row was deleted (the DB row is gone by the time we
      * run, so `path` + `class` carry the resolution forward — mirrors
      * the per-Work `removeDocument` contract).
+     *
+     * When another document of the Organization is at the same path (two could
+     * be created there before a create took the next free one), the file
+     * becomes that document's instead of going away.
      */
     async removeOrgDocument(
         workId: string,
@@ -343,6 +365,19 @@ export class KnowledgeBaseGitMirrorService {
     ): Promise<void> {
         await this.runInRepo(workId, async ({ dir, work, committer }) => {
             await this.ensureSkeletonOnDisk(dir);
+
+            const remaining = await this.findInheritedAt(work, options.path, options.documentId);
+            if (remaining) {
+                await this.writeOrgDocumentFiles(dir, remaining);
+                await this.writeIndex(dir, workId);
+                await this.commitAndPush(
+                    work,
+                    dir,
+                    `[kb] upsert org overlay ${remaining.kbDocumentClass}/${remaining.slug}`,
+                    committer,
+                );
+                return;
+            }
 
             const removed = await this.removeOrgDocumentFiles(dir, options.path);
             await this.writeIndex(dir, workId);
@@ -353,6 +388,17 @@ export class KnowledgeBaseGitMirrorService {
 
             await this.commitAndPush(work, dir, message, committer);
         });
+    }
+
+    /** The document, other than `exceptId`, that the Work inherits at `docPath`. */
+    private async findInheritedAt(
+        work: Work,
+        docPath: string,
+        exceptId: string,
+    ): Promise<WorkKnowledgeDocument | null> {
+        if (!work.organizationId) return null;
+        const inherited = await this.documentRepository.listInheritableForOrg(work.organizationId);
+        return inherited.find((doc) => doc.path === docPath && doc.id !== exceptId) ?? null;
     }
 
     /**
