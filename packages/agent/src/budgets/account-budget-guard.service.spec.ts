@@ -112,6 +112,19 @@ describe('AccountBudgetGuardService', () => {
         expect(emit.mock.calls[0][1]).toMatchObject({ threshold: 80 });
     });
 
+    it('reads every call from 80% of a hard cap on, so a burst cannot run past it', async () => {
+        const { guard, getTotalSpendCentsForUser } = build({
+            capCents: String(CAP_CENTS),
+            allowOverage: false,
+            spentCents: 4_900,
+        });
+        await guard.assertCanSpend(USER_ID);
+
+        getTotalSpendCentsForUser.mockResolvedValue(SPENT_CENTS);
+
+        await expect(guard.assertCanSpend(USER_ID)).rejects.toBeInstanceOf(BudgetExceededException);
+    });
+
     it('stops only the providers that charge for a call', async () => {
         const { guard } = build({
             capCents: String(CAP_CENTS),

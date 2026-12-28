@@ -33,8 +33,9 @@ interface RememberedAnswer {
  * cap, no further paid call starts for it, whether or not the call belongs to a
  * Work. An account without a cap, or with overage allowed, is never stopped.
  *
- * Only an answer that lets calls through is remembered. A refusal is read fresh
- * every time, so raising the cap works on the very next call.
+ * Only an answer that is far from a stop is remembered. From 80% of a hard cap on,
+ * every call reads the spend, so a burst cannot run past the cap on an old answer,
+ * and raising the cap works on the very next call.
  */
 @Injectable()
 export class AccountBudgetGuardService {
@@ -85,7 +86,7 @@ export class AccountBudgetGuardService {
             if (isStillThisAnswer) this.answers.delete(userId);
         };
         summary.then((result) => {
-            if (result?.blocked) forget();
+            if (result && isNearHardStop(result)) forget();
         }, forget);
         return summary;
     }
@@ -129,7 +130,11 @@ export class AccountBudgetGuardService {
                     accountWideAllowOverage: true,
                 },
             });
-            return row ? toAccountWideBudgetPrefs(row) : null;
+            if (!row) return null;
+            return toAccountWideBudgetPrefs({
+                accountWideMonthlyCapCents: row.accountWideMonthlyCapCents ?? null,
+                accountWideAllowOverage: row.accountWideAllowOverage,
+            });
         } catch (error) {
             this.logger.warn(
                 `Could not read the account-wide cap of user ${userId}; the call goes on: ${describe(error)}`,
@@ -185,6 +190,11 @@ function crossedThreshold(summary: UserBudgetSummary): AccountBudgetThreshold | 
     if (summary.percentUsed >= 100) return 100;
     if (summary.percentUsed >= 80) return 80;
     return null;
+}
+
+function isNearHardStop(summary: UserBudgetSummary): boolean {
+    if (summary.allowOverage) return false;
+    return crossedThreshold(summary) !== null;
 }
 
 function describe(error: unknown): string {
