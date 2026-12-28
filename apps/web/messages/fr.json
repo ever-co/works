@@ -3267,6 +3267,31 @@
                 "linkedPrNeedsAttention": "à examiner",
                 "guardRefusalTitle": "La protection des modifications d’un App Work a bloqué cette branche"
             },
+            "boardSubtasks": {
+                "show": "Afficher les sous-tâches",
+                "showTitle": "Chaque sous-tâche a sa propre carte. Si l’option est désactivée, la carte de la tâche parente les compte.",
+                "done": "{done} sur {total} terminées",
+                "doneTitle": "Ouvrir les sous-tâches de cette tâche",
+                "of": "Sous-tâche de {parent}"
+            },
+            "recurringStrip": {
+                "title": "Tâches récurrentes",
+                "count": "{count, plural, one {# tâche récurrente} other {# tâches récurrentes}}",
+                "next": "prochaine exécution <when></when>",
+                "show": "Afficher",
+                "hide": "Masquer",
+                "lead": "Chacune crée une nouvelle tâche à son heure. La nouvelle tâche a sa carte dans les colonnes.",
+                "asCards": "Afficher en cartes",
+                "asCardsOff": "Retirer des colonnes",
+                "schedules": "Ouvrir les planifications",
+                "more": "{count, plural, one {# autre se trouve dans les planifications} other {# autres se trouvent dans les planifications}}",
+                "nextAt": "Prochaine : {date}",
+                "paused": "En pause",
+                "ended": "Terminée",
+                "endedAt": "Terminée, dernière exécution {date}",
+                "chip": "Récurrente",
+                "chipTitle": "Crée une nouvelle tâche à son heure. Cette carte ne peut pas être glissée."
+            },
             "gateChip": {
                 "green": "Barrière franchie",
                 "red": "Barrière non franchie",

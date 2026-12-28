@@ -3236,6 +3236,31 @@
                 "linkedPrNeedsAttention": "需要处理",
                 "guardRefusalTitle": "App Work 的变更防护阻止了此分支"
             },
+            "boardSubtasks": {
+                "show": "显示子任务",
+                "showTitle": "每个子任务都有自己的卡片。关闭后，由父任务的卡片统计。",
+                "done": "已完成 {done}/{total}",
+                "doneTitle": "打开此任务的子任务",
+                "of": "{parent} 的子任务"
+            },
+            "recurringStrip": {
+                "title": "定期任务",
+                "count": "{count, plural, other {# 个定期任务}}",
+                "next": "下次运行在<when></when>",
+                "show": "显示",
+                "hide": "隐藏",
+                "lead": "它们会按时创建新任务，新任务的卡片会出现在各列中。",
+                "asCards": "以卡片显示",
+                "asCardsOff": "从各列中移除",
+                "schedules": "打开计划任务",
+                "more": "{count, plural, other {计划任务中还有 # 个}}",
+                "nextAt": "下次：{date}",
+                "paused": "已暂停",
+                "ended": "已结束",
+                "endedAt": "已结束，上次运行 {date}",
+                "chip": "定期",
+                "chipTitle": "会按时创建新任务。此卡片无法拖动。"
+            },
             "gateChip": {
                 "green": "门禁通过",
                 "red": "门禁未通过",

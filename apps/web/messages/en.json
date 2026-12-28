@@ -3481,6 +3481,31 @@
                 "waitingShowAll": "Show all Tasks again",
                 "waitingNone": "No Task is waiting for your decision."
             },
+            "boardSubtasks": {
+                "show": "Show sub-tasks",
+                "showTitle": "Give every sub-task a card of its own. When this is off, the card of the parent counts them.",
+                "done": "{done} of {total} done",
+                "doneTitle": "Open the sub-tasks of this Task",
+                "of": "Sub-task of {parent}"
+            },
+            "recurringStrip": {
+                "title": "Recurring Tasks",
+                "count": "{count, plural, one {# recurring Task} other {# recurring Tasks}}",
+                "next": "next run <when></when>",
+                "show": "Show",
+                "hide": "Hide",
+                "lead": "Each of these makes a new Task at its time. The new Task gets its card in the columns.",
+                "asCards": "Show as cards",
+                "asCardsOff": "Remove from the columns",
+                "schedules": "Open Schedules",
+                "more": "{count, plural, one {# more is in Schedules} other {# more are in Schedules}}",
+                "nextAt": "Next: {date}",
+                "paused": "Paused",
+                "ended": "Ended",
+                "endedAt": "Ended, last run {date}",
+                "chip": "Recurring",
+                "chipTitle": "Makes a new Task at its time. This card cannot be dragged."
+            },
             "gateChip": {
                 "green": "Gate passed",
                 "red": "Gate failed",

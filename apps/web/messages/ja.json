@@ -3236,6 +3236,31 @@
                 "linkedPrNeedsAttention": "要対応",
                 "guardRefusalTitle": "App Work の変更ガードがこのブランチをブロックしました"
             },
+            "boardSubtasks": {
+                "show": "サブタスクを表示",
+                "showTitle": "サブタスクごとにカードを表示します。オフのときは、親タスクのカードに件数が表示されます。",
+                "done": "{total} 件中 {done} 件完了",
+                "doneTitle": "このタスクのサブタスクを開く",
+                "of": "{parent} のサブタスク"
+            },
+            "recurringStrip": {
+                "title": "定期タスク",
+                "count": "{count, plural, other {定期タスク # 件}}",
+                "next": "次回の実行は<when></when>",
+                "show": "表示",
+                "hide": "隠す",
+                "lead": "それぞれが決まった時刻に新しいタスクを作成します。新しいタスクのカードは列に表示されます。",
+                "asCards": "カードで表示",
+                "asCardsOff": "列から外す",
+                "schedules": "スケジュールを開く",
+                "more": "{count, plural, other {ほか # 件はスケジュールにあります}}",
+                "nextAt": "次回: {date}",
+                "paused": "一時停止中",
+                "ended": "終了",
+                "endedAt": "終了、最後の実行 {date}",
+                "chip": "定期",
+                "chipTitle": "決まった時刻に新しいタスクを作成します。このカードはドラッグできません。"
+            },
             "gateChip": {
                 "green": "ゲート合格",
                 "red": "ゲート不合格",

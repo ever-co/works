@@ -3236,6 +3236,31 @@
                 "linkedPrNeedsAttention": "perlu perhatian",
                 "guardRefusalTitle": "Pelindung perubahan sebuah App Work memblokir cabang ini"
             },
+            "boardSubtasks": {
+                "show": "Tampilkan subtugas",
+                "showTitle": "Setiap subtugas mendapat kartunya sendiri. Jika dimatikan, kartu tugas induk yang menghitungnya.",
+                "done": "{done} dari {total} selesai",
+                "doneTitle": "Buka subtugas dari tugas ini",
+                "of": "Subtugas dari {parent}"
+            },
+            "recurringStrip": {
+                "title": "Tugas berulang",
+                "count": "{count, plural, other {# tugas berulang}}",
+                "next": "pelaksanaan berikutnya <when></when>",
+                "show": "Tampilkan",
+                "hide": "Sembunyikan",
+                "lead": "Masing-masing membuat tugas baru pada waktunya. Tugas baru itu mendapat kartu di kolom.",
+                "asCards": "Tampilkan sebagai kartu",
+                "asCardsOff": "Keluarkan dari kolom",
+                "schedules": "Buka Jadwal",
+                "more": "{count, plural, other {# lagi ada di Jadwal}}",
+                "nextAt": "Berikutnya: {date}",
+                "paused": "Dijeda",
+                "ended": "Berakhir",
+                "endedAt": "Berakhir, terakhir berjalan {date}",
+                "chip": "Berulang",
+                "chipTitle": "Membuat tugas baru pada waktunya. Kartu ini tidak dapat diseret."
+            },
             "gateChip": {
                 "green": "Gerbang lolos",
                 "red": "Gerbang gagal",

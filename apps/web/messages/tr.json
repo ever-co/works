@@ -3236,6 +3236,31 @@
                 "linkedPrNeedsAttention": "ilgi gerekiyor",
                 "guardRefusalTitle": "Bir App Work’ün değişiklik koruması bu dalı engelledi"
             },
+            "boardSubtasks": {
+                "show": "Alt görevleri göster",
+                "showTitle": "Her alt görevin kendi kartı olur. Kapalıyken bunları üst görevin kartı sayar.",
+                "done": "{done} / {total} tamamlandı",
+                "doneTitle": "Bu görevin alt görevlerini aç",
+                "of": "Şunun alt görevi: {parent}"
+            },
+            "recurringStrip": {
+                "title": "Yinelenen görevler",
+                "count": "{count, plural, one {# yinelenen görev} other {# yinelenen görev}}",
+                "next": "sonraki çalıştırma <when></when>",
+                "show": "Göster",
+                "hide": "Gizle",
+                "lead": "Her biri zamanı gelince yeni bir görev oluşturur. Yeni görevin kartı sütunlarda yer alır.",
+                "asCards": "Kart olarak göster",
+                "asCardsOff": "Sütunlardan çıkar",
+                "schedules": "Zamanlamaları aç",
+                "more": "{count, plural, one {# tane daha Zamanlamalar sayfasında} other {# tane daha Zamanlamalar sayfasında}}",
+                "nextAt": "Sonraki: {date}",
+                "paused": "Duraklatıldı",
+                "ended": "Sona erdi",
+                "endedAt": "Sona erdi, son çalıştırma {date}",
+                "chip": "Yinelenen",
+                "chipTitle": "Zamanı gelince yeni bir görev oluşturur. Bu kart sürüklenemez."
+            },
             "gateChip": {
                 "green": "Kapı geçildi",
                 "red": "Kapı başarısız",
