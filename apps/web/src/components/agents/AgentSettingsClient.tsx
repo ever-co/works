@@ -34,12 +34,14 @@ import {
 // card's Team select (v1 UI: one team per Agent).
 import { addTeamMemberAction, removeTeamMemberAction } from '@/app/actions/dashboard/teams';
 import { AgentScorecardCard } from '@/components/agents/AgentScorecardCard';
+import { AgentTimeLimitField } from '@/components/agents/AgentTimeLimitField';
 import { ArchiveAgentDialog } from '@/components/agents/ArchiveAgentDialog';
 import { DeleteAgentDialog } from '@/components/agents/DeleteAgentDialog';
 import { RunAgentNowButton } from '@/components/agents/RunAgentNowButton';
 import { AGENT_STATUS_KEY } from '@/components/agents/agent-card.shared';
 import { AGENT_PERMISSION_KEYS } from '@/components/agents/agent-permissions.shared';
 import { canPauseAgent, canResumeAgent } from '@/components/agents/agent-status-actions';
+import { minutesToSeconds, secondsToMinutes } from '@/components/agents/agent-time-limit.shared';
 import { MergePolicyCard } from '@/components/policy/MergePolicyCard';
 import type { MergePolicyOverride } from '@ever-works/contracts';
 import { SearchableSelect, type SearchableSelectOption } from '@/components/ui/searchable-select';
@@ -180,6 +182,9 @@ export function AgentSettingsClient({
     const [pauseAfterFailures, setPauseAfterFailures] = useState<FieldNumber>(
         agent.pauseAfterFailures,
     );
+    const [timeLimitMinutes, setTimeLimitMinutes] = useState<FieldNumber>(
+        secondsToMinutes(agent.maxRunDurationSeconds),
+    );
     const numbersToSave = useNumbersToSave();
     const [permissions, setPermissions] = useState<AgentPermissions>(agent.permissions);
     // Both terminal actions in the Identity header confirm through a
@@ -263,8 +268,12 @@ export function AgentSettingsClient({
                 value: pauseAfterFailures,
                 isNeeded: true,
             },
+            timeLimitMinutes: { label: t('timeLimit'), value: timeLimitMinutes },
         });
         if (!numbers) return;
+        const { timeLimitMinutes: minutes, ...neededNumbers } = numbers;
+        const maxRunDurationSeconds = minutesToSeconds(minutes);
+        const isNewTimeLimit = maxRunDurationSeconds !== (agent.maxRunDurationSeconds ?? null);
         startSaving(async () => {
             try {
                 const normalizedCadence = heartbeatCadence.trim();
@@ -280,7 +289,8 @@ export function AgentSettingsClient({
                             ? null
                             : normalizedCadence,
                     ...idleBehaviorUpdate(idleBehavior),
-                    ...numbers,
+                    ...neededNumbers,
+                    ...(isNewTimeLimit ? { maxRunDurationSeconds } : {}),
                     permissions,
                 });
                 setAgent(updated);
@@ -613,6 +623,13 @@ export function AgentSettingsClient({
                         value={pauseAfterFailures}
                         onChange={setPauseAfterFailures}
                     />
+                    {agent.runTimeLimitDefaults && (
+                        <AgentTimeLimitField
+                            minutes={timeLimitMinutes}
+                            defaults={agent.runTimeLimitDefaults}
+                            onChange={setTimeLimitMinutes}
+                        />
+                    )}
                 </div>
             </section>
 
