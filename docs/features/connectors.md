@@ -126,6 +126,10 @@ flowchart TD
 
 **A slow service.** The pairs are pulled one after another, so each one has a time limit. After one minute no further page is begun, and the next tick goes on from the saved cursor. After two minutes the next pair is pulled. The pages read until then are kept and the next tick goes on after them; a pair that has not read a page by then counts as failed. If the late answer arrives within ten minutes, the next tick uses it instead of asking again, so a page that needs longer than two minutes gets through too. A connector whose client repeats failed calls for a long time should give up early in `pullEvents`, as the Slack connector does, and let an outage in the middle of a page fail the pull: an event is stored once, so what is missing in it stays missing.
 
+**A cursor the service refuses.** Services let a cursor expire. One that is refused three times in a row is dropped, and the next sweep starts again at the watermark, as it does after a pause of the same length. Events already ingested are dropped as duplicates. A very first sweep has no watermark yet: it starts again from `backfillDays` ago when that is set, and otherwise from the moment the stopped sweep began, never from the epoch. A refused key, a missing permission, a rate limit or a service that is down keeps the cursor.
+
+**A part that cannot be read.** HubSpot and Pipedrive read one kind of record after another, Google Workspace reads Drive and then each calendar, and Notion one database after another. When one of them fails because of a missing permission or for an unknown reason, the pull goes on with the next one. The part, the reason and the point it still has to be read from are kept beside the source, so the events it missed arrive as soon as it can be read again. Google keeps the changes of a calendar for a few weeks only: a calendar that was away for longer goes on from the current pull. A refused key, a rate limit and a service that is down still stop the whole pull. Slack stops at a channel it can't read, as before.
+
 **Push.** `POST /api/ingest/events` takes a batch of envelopes for the authenticated caller. It is the same road: pushed and pulled events are indistinguishable downstream.
 
 | Guarantee             | Detail                                                                                                                                                                      |
@@ -152,6 +156,8 @@ Mara's Pipedrive token was revoked on 17 December. In **Settings → Connectors*
 | The service limits requests  | After three tries   | Nothing. Reading goes on by itself.                                        |
 | The service can't be reached | After three tries   | Usually nothing. If it lasts, check the settings.                          |
 | Anything else                | After three tries   | Check the settings and save them, then tell whoever runs the installation. |
+
+When the pull goes on without a part, the notice names it: _"Not all events from HubSpot have been read since Dec 17, 2026. Not read: deals."_
 
 The tries follow the pull, so three of them usually take about fifteen minutes. The first pull that works takes the notice and the label away. A connector is never switched off because it fails, and what the service answered word for word is only in the server log. Every person sees this for their own connectors only.
 
