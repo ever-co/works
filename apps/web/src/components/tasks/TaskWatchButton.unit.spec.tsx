@@ -10,7 +10,10 @@ vi.mock('@/app/actions/task-watch', () => ({
     setTaskWatchAction: (...args: unknown[]) => setTaskWatchAction(...args),
 }));
 const replace = vi.fn();
-vi.mock('@/i18n/navigation', () => ({ useRouter: () => ({ replace, refresh: vi.fn() }) }));
+vi.mock('@/i18n/navigation', () => ({
+    Link: 'a',
+    useRouter: () => ({ replace, refresh: vi.fn() }),
+}));
 
 import type { TaskWatchState } from '@/lib/api/task-watch.shared';
 import { TaskWatchButton } from './TaskWatchButton';
