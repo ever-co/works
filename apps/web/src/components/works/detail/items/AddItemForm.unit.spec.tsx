@@ -6,6 +6,7 @@ import { localeMessages } from '@/lib/__tests__/locale-messages';
 import type { SiteEntry } from './site-entry';
 
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
+vi.mock('@/i18n/navigation', () => ({ Link: () => null }));
 vi.mock('@/app/actions/dashboard/items', () => ({
     extractItemDetails: vi.fn(),
     captureScreenshot: vi.fn(),

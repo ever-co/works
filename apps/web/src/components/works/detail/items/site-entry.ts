@@ -13,3 +13,11 @@ export function siteEntryOf(kind?: string | null): SiteEntry | null {
     }
     return SITE_ENTRIES.find((entry) => entry === labelKey) ?? null;
 }
+
+/** What the slug of a title in another alphabet starts with, the same as for generated entries. */
+export function slugPrefixOf(entry: SiteEntry | null): string {
+    if (entry === null) {
+        return 'item';
+    }
+    return 'post';
+}
