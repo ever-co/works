@@ -229,7 +229,7 @@ The `WEB_URL` compiled into the build decides which web app the OAuth page opens
 
 ## What the CLI does not cover yet
 
-The command tree is `auth`, `org`, `work`, `plugins`, `kb`, `fleet` and `completion`. There are no commands to manage Agents, Missions, Ideas, Teams or Memory; Tasks appear only where Fleet hands one to a computer (`fleet tasks handoff-options`, `fleet session start --task`). There is no `work import`, and no `kb create` / `kb update`. Drive those from the dashboard, the [API](../api/index.md), or the [MCP server](../features/mcp-server.md). `auth login --manual` accepts a session token or a platform API key. The full list of gaps, each with its supported alternative, is in [CLI Quickstart](../guides/cli-quickstart.md#what-the-cli-cannot-do-yet).
+There are no commands to manage Agents, Missions, Ideas, Teams or Memory. There is no `work import`, and no `kb create` / `kb update`. Drive those from the dashboard, the [API](../api/index.md), or the [MCP server](../features/mcp-server.md). `auth login --manual` accepts a session token or a platform API key. The full list of gaps, each with its supported alternative, is in [CLI Quickstart](../guides/cli-quickstart.md#what-the-cli-cannot-do-yet).
 
 ## Related
 
