@@ -3030,6 +3030,24 @@
                 "title": "Agent templates",
                 "back": "Agents",
                 "description": "Pre-built Agent shapes you can spin up in a click. Click “Use template” to open the New flow with the body pre-filled."
+            },
+            "find": {
+                "label": "Find an Agent",
+                "status": "Status",
+                "allStatuses": "All",
+                "scope": "Scope",
+                "allScopes": "All scopes",
+                "search": "Search Agents",
+                "searchPlaceholder": "Search by name or title",
+                "showing": "Showing {shown} of {total}",
+                "loadMore": "Load more",
+                "moreFailed": "More Agents could not be loaded. Try again.",
+                "noMatch": "No Agent matches.",
+                "noMatchHint": "Change the filters or the search, or reset them to see every Agent.",
+                "reset": "Reset filters",
+                "readFailed": "Your Agents could not be loaded.",
+                "readFailedHint": "They are still there. Check your connection and try again.",
+                "tryAgain": "Try again"
             }
         },
         "runsPage": {

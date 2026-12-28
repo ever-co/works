@@ -2786,6 +2786,24 @@
                 "title": "Mẫu Agent",
                 "back": "Agent",
                 "description": "Các Agent dựng sẵn mà bạn có thể tạo chỉ với một cú nhấp. Nhấp vào “Sử dụng mẫu” để mở quy trình tạo mới với nội dung đã được điền sẵn."
+            },
+            "find": {
+                "label": "Tìm Agent",
+                "status": "Trạng thái",
+                "allStatuses": "Tất cả",
+                "scope": "Phạm vi",
+                "allScopes": "Mọi phạm vi",
+                "search": "Tìm kiếm Agent",
+                "searchPlaceholder": "Tìm theo tên hoặc chức danh",
+                "showing": "Hiển thị {shown} trên {total}",
+                "loadMore": "Tải thêm",
+                "moreFailed": "Không thể tải thêm Agent. Hãy thử lại.",
+                "noMatch": "Không có Agent nào phù hợp.",
+                "noMatchHint": "Hãy đổi bộ lọc hoặc từ khóa, hoặc đặt lại để xem tất cả Agent.",
+                "reset": "Đặt lại bộ lọc",
+                "readFailed": "Không thể tải các Agent của bạn.",
+                "readFailedHint": "Chúng vẫn còn đó. Hãy kiểm tra kết nối rồi thử lại.",
+                "tryAgain": "Thử lại"
             }
         },
         "runsPage": {

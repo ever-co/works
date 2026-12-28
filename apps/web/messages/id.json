@@ -2786,6 +2786,24 @@
                 "title": "Template agen",
                 "back": "Agen",
                 "description": "Agen siap pakai yang dapat Anda buat dengan sekali klik. Klik “Gunakan template” untuk membuka alur pembuatan agen baru dengan isi yang sudah terisi."
+            },
+            "find": {
+                "label": "Temukan Agen",
+                "status": "Status",
+                "allStatuses": "Semua",
+                "scope": "Cakupan",
+                "allScopes": "Semua cakupan",
+                "search": "Cari Agen",
+                "searchPlaceholder": "Cari berdasarkan nama atau jabatan",
+                "showing": "Menampilkan {shown} dari {total}",
+                "loadMore": "Muat lebih banyak",
+                "moreFailed": "Agen lainnya tidak dapat dimuat. Coba lagi.",
+                "noMatch": "Tidak ada Agen yang cocok.",
+                "noMatchHint": "Ubah filter atau pencarian, atau atur ulang untuk melihat semua Agen.",
+                "reset": "Atur ulang filter",
+                "readFailed": "Agen Anda tidak dapat dimuat.",
+                "readFailedHint": "Agen Anda masih ada. Periksa koneksi Anda, lalu coba lagi.",
+                "tryAgain": "Coba lagi"
             }
         },
         "runsPage": {

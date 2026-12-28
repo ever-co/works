@@ -2817,6 +2817,24 @@
                 "title": "Plantillas de agentes",
                 "back": "Agentes",
                 "description": "Agentes ya preparados que puedes poner en marcha con un clic. Haz clic en «Usar plantilla» para abrir la creación de un agente con el contenido ya rellenado."
+            },
+            "find": {
+                "label": "Buscar un Agente",
+                "status": "Estado",
+                "allStatuses": "Todos",
+                "scope": "Ámbito",
+                "allScopes": "Todos los ámbitos",
+                "search": "Buscar Agentes",
+                "searchPlaceholder": "Buscar por nombre o título",
+                "showing": "Mostrando {shown} de {total}",
+                "loadMore": "Cargar más",
+                "moreFailed": "No se pudieron cargar más Agentes. Inténtalo de nuevo.",
+                "noMatch": "Ningún Agente coincide.",
+                "noMatchHint": "Cambia los filtros o la búsqueda, o restablécelos para ver todos los Agentes.",
+                "reset": "Restablecer filtros",
+                "readFailed": "No se pudieron cargar tus Agentes.",
+                "readFailedHint": "Siguen ahí. Comprueba tu conexión e inténtalo de nuevo.",
+                "tryAgain": "Intentar de nuevo"
             }
         },
         "runsPage": {

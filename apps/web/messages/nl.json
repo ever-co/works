@@ -2786,6 +2786,24 @@
                 "title": "Agentsjablonen",
                 "back": "Agenten",
                 "description": "Kant-en-klare agenten die je met één klik opzet. Klik op ‘Gebruik sjabloon’ om het aanmaken van een nieuwe agent te openen met de inhoud al ingevuld."
+            },
+            "find": {
+                "label": "Agent zoeken",
+                "status": "Status",
+                "allStatuses": "Alle",
+                "scope": "Scope",
+                "allScopes": "Alle scopes",
+                "search": "Agenten zoeken",
+                "searchPlaceholder": "Zoek op naam of titel",
+                "showing": "{shown} van {total} weergegeven",
+                "loadMore": "Meer laden",
+                "moreFailed": "Er konden niet meer Agenten worden geladen. Probeer het opnieuw.",
+                "noMatch": "Geen Agent komt overeen.",
+                "noMatchHint": "Wijzig de filters of de zoekopdracht, of stel ze opnieuw in om alle Agenten te zien.",
+                "reset": "Filters opnieuw instellen",
+                "readFailed": "Je Agenten konden niet worden geladen.",
+                "readFailedHint": "Ze zijn er nog. Controleer je verbinding en probeer het opnieuw.",
+                "tryAgain": "Opnieuw proberen"
             }
         },
         "runsPage": {

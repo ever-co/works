@@ -2786,6 +2786,24 @@
                 "title": "Szablony agentów",
                 "back": "Agenci",
                 "description": "Gotowe wzorce agentów, które utworzysz jednym kliknięciem. Kliknij „Użyj szablonu”, aby otworzyć tworzenie nowego agenta z już wypełnioną treścią."
+            },
+            "find": {
+                "label": "Znajdź Agenta",
+                "status": "Status",
+                "allStatuses": "Wszystkie",
+                "scope": "Zasięg",
+                "allScopes": "Wszystkie zasięgi",
+                "search": "Szukaj Agentów",
+                "searchPlaceholder": "Szukaj po nazwie lub stanowisku",
+                "showing": "Wyświetlono {shown} z {total}",
+                "loadMore": "Załaduj więcej",
+                "moreFailed": "Nie udało się załadować kolejnych Agentów. Spróbuj ponownie.",
+                "noMatch": "Żaden Agent nie pasuje.",
+                "noMatchHint": "Zmień filtry lub wyszukiwanie albo zresetuj je, aby zobaczyć wszystkich Agentów.",
+                "reset": "Resetuj filtry",
+                "readFailed": "Nie udało się załadować Twoich Agentów.",
+                "readFailedHint": "Nadal tam są. Sprawdź połączenie i spróbuj ponownie.",
+                "tryAgain": "Spróbuj ponownie"
             }
         },
         "runsPage": {

@@ -2786,6 +2786,24 @@
                 "title": "智能体模板",
                 "back": "智能体",
                 "description": "预先配置好的智能体，点击一下即可创建。点击“使用模板”会打开新建流程，内容已预先填好。"
+            },
+            "find": {
+                "label": "查找智能体",
+                "status": "状态",
+                "allStatuses": "全部",
+                "scope": "范围",
+                "allScopes": "所有范围",
+                "search": "搜索智能体",
+                "searchPlaceholder": "按名称或头衔搜索",
+                "showing": "显示 {shown} 个，共 {total} 个",
+                "loadMore": "加载更多",
+                "moreFailed": "无法加载更多智能体。请重试。",
+                "noMatch": "没有匹配的智能体。",
+                "noMatchHint": "请更改筛选条件或搜索词，或重置以查看所有智能体。",
+                "reset": "重置筛选",
+                "readFailed": "无法加载您的智能体。",
+                "readFailedHint": "它们仍然存在。请检查网络连接后重试。",
+                "tryAgain": "重试"
             }
         },
         "runsPage": {

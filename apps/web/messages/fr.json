@@ -2817,6 +2817,24 @@
                 "title": "Modèles d'agents",
                 "back": "Agents",
                 "description": "Des agents prêts à l'emploi, à mettre en place en un clic. Cliquez sur « Utiliser le modèle » pour ouvrir la création d'un agent avec le contenu déjà rempli."
+            },
+            "find": {
+                "label": "Trouver un Agent",
+                "status": "Statut",
+                "allStatuses": "Tous",
+                "scope": "Étendue",
+                "allScopes": "Toutes les étendues",
+                "search": "Rechercher des Agents",
+                "searchPlaceholder": "Rechercher par nom ou titre",
+                "showing": "{shown} sur {total} affichés",
+                "loadMore": "Charger plus",
+                "moreFailed": "Les Agents suivants n’ont pas pu être chargés. Réessayez.",
+                "noMatch": "Aucun Agent ne correspond.",
+                "noMatchHint": "Modifiez les filtres ou la recherche, ou réinitialisez-les pour voir tous les Agents.",
+                "reset": "Réinitialiser les filtres",
+                "readFailed": "Vos Agents n’ont pas pu être chargés.",
+                "readFailedHint": "Ils sont toujours là. Vérifiez votre connexion et réessayez.",
+                "tryAgain": "Réessayer"
             }
         },
         "runsPage": {
