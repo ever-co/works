@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const { api, getAuthMock } = vi.hoisted(() => ({
-    api: { list: vi.fn(), update: vi.fn() },
+    api: { list: vi.fn(), update: vi.fn(), sendTest: vi.fn() },
     getAuthMock: vi.fn(),
 }));
 
@@ -14,7 +14,12 @@ vi.mock('next/navigation', () => ({
 }));
 vi.mock('next/cache', () => ({ revalidatePath: vi.fn() }));
 
-import { editNotificationChannel, pauseNotificationChannel } from './notification-channels';
+import { revalidatePath } from 'next/cache';
+import {
+    editNotificationChannel,
+    pauseNotificationChannel,
+    sendNotificationChannelTest,
+} from './notification-channels';
 
 const SAVED = {
     id: 'channel-1',
@@ -68,4 +73,15 @@ describe('changing a notification channel', () => {
         await expect(pauseNotificationChannel('channel-1', true)).rejects.toThrow('NEXT_REDIRECT');
         expect(api.update).not.toHaveBeenCalled();
     });
+});
+
+it('reads the channels again after a test, which can change the "Verified" mark', async () => {
+    vi.resetAllMocks();
+    getAuthMock.mockResolvedValue({ id: 'user-1' });
+    api.sendTest.mockResolvedValue({ status: 'delivered', verified: true });
+
+    const result = await sendNotificationChannelTest('channel-1');
+
+    expect(result).toMatchObject({ success: true, verified: true });
+    expect(revalidatePath).toHaveBeenCalledWith('/', 'layout');
 });
