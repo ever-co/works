@@ -1,3 +1,6 @@
+// Only a DI token here. The real barrel loads the whole platform, sign-in included.
+jest.mock('@ever-works/agent/schedules', () => ({ SchedulesService: class {} }));
+
 import { randomUUID } from 'node:crypto';
 import { DataSource } from 'typeorm';
 import { OnboardingChecklistRepository } from '@ever-works/agent/database';

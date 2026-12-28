@@ -1,3 +1,6 @@
+// Only a DI token here. The real barrel loads the whole platform, sign-in included.
+jest.mock('@ever-works/agent/schedules', () => ({ SchedulesService: class {} }));
+
 import { plainToInstance } from 'class-transformer';
 import { validate } from 'class-validator';
 import { OnboardingChecklistController } from './onboarding-checklist.controller';
