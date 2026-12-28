@@ -79,6 +79,7 @@ export default async function NewAgentPage() {
             teamsAPI.list(activeOrg.id).catch(() => null),
             teamsAPI.orgChart(activeOrg.id).catch(() => null),
         ]);
+        if (!chart) couldNotLoad = 'orgChart';
         if (!teams) couldNotLoad = 'teams';
         teamOptions = (teams ?? []).map((team) => ({ id: team.id, label: team.name }));
         agentOptions = (chart?.agents ?? [])

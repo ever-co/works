@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { Users } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
-import { teamsAPI, type Team } from '@/lib/api/teams';
-import { agentsAPI, type Agent } from '@/lib/api/agents';
-import { PageListLoadFailed } from '@/components/common/ListLoadFailed';
+import { teamsAPI } from '@/lib/api/teams';
+import { agentsAPI } from '@/lib/api/agents';
+import { PageListLoadFailed, type NamedList } from '@/components/common/ListLoadFailed';
 import { NewTeamDialog } from '@/components/teams/NewTeamDialog';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -16,8 +16,8 @@ export async function generateMetadata(): Promise<Metadata> {
  * Teams & Prebuilt Companies §4.2 — `/teams/new`. Server-fetches the
  * active org's team list (parent-team select) and the Agent list
  * (manager select) so the dialog can offer both pickers without extra
- * round-trips. Both fetches are defensive (`.catch(() => [])`) so a
- * flaky API renders an option-less select instead of a 500.
+ * round-trips. A list that could not be read leaves its select without
+ * options, and a line above the form says so.
  */
 export default async function NewTeamPage() {
     const orgs = await teamsAPI.findOrganizations();
@@ -60,18 +60,27 @@ export default async function NewTeamPage() {
 
     const org = orgs[0];
     const [teams, agentsResp] = await Promise.all([
-        teamsAPI.list(org.id).catch(() => [] as Team[]),
-        agentsAPI.list({ limit: 100 }).catch(() => ({
-            data: [] as Agent[],
-            meta: { total: 0, limit: 100, offset: 0 },
-        })),
+        teamsAPI.list(org.id).catch(() => null),
+        agentsAPI.list({ limit: 100 }).catch(() => null),
     ]);
+    let couldNotLoad: NamedList | null = null;
+    if (!agentsResp) couldNotLoad = 'agents';
+    if (!teams) couldNotLoad = 'teams';
 
-    const agents = agentsResp.data.map((agent) => ({
+    const agents = (agentsResp?.data ?? []).map((agent) => ({
         id: agent.id,
         name: agent.name,
         title: agent.title,
     }));
 
-    return <NewTeamDialog org={org} teams={teams} agents={agents} />;
+    return (
+        <>
+            {couldNotLoad && (
+                <div className="max-w-xl mx-auto px-6 pt-6">
+                    <PageListLoadFailed list={couldNotLoad} />
+                </div>
+            )}
+            <NewTeamDialog org={org} teams={teams ?? []} agents={agents} />
+        </>
+    );
 }

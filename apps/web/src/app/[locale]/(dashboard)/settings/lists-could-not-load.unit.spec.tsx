@@ -14,6 +14,9 @@ const { reads, refresh } = vi.hoisted(() => ({
         addresses: vi.fn(),
         connections: vi.fn(),
         channels: vi.fn(),
+        teams: vi.fn(),
+        orgChart: vi.fn(),
+        agents: vi.fn(),
     },
     refresh: vi.fn(),
 }));
@@ -32,8 +35,21 @@ vi.mock('@/lib/api/api-keys', () => ({
         mcpServer: async () => ({ url: null }),
     },
 }));
-vi.mock('@/lib/api/teams', () => ({ teamsAPI: { findOrganizations: reads.organizations } }));
-vi.mock('@/lib/api/agents', () => ({ agentsAPI: {} }));
+vi.mock('@/lib/api/teams', () => ({
+    teamsAPI: {
+        findOrganizations: reads.organizations,
+        list: reads.teams,
+        orgChart: reads.orgChart,
+    },
+}));
+vi.mock('@/lib/api/agents', () => ({ agentsAPI: { list: reads.agents } }));
+vi.mock('@/lib/api/missions', () => ({ missionsAPI: { list: async () => [] } }));
+vi.mock('@/lib/api/work', () => ({ workAPI: { getAll: async () => ({ works: [] }) } }));
+vi.mock('@/lib/api/work-proposals', () => ({ workProposalsAPI: { list: async () => [] } }));
+vi.mock('@/lib/api/free-seats', () => ({ getFreeSeats: async () => null }));
+vi.mock('@/lib/api/agent-templates.server', () => ({ fetchAgentTemplateCatalog: async () => [] }));
+vi.mock('@/app/actions/agents', () => ({ createAgentAction: vi.fn() }));
+vi.mock('@/components/agents', () => ({ NewAgentDialog: () => <p>new agent form</p> }));
 vi.mock('@/lib/api/email-addresses', () => ({ emailAddressesAPI: { list: reads.addresses } }));
 vi.mock('@/lib/api/mcp-connections', () => ({ mcpConnectionsAPI: { list: reads.connections } }));
 vi.mock('@/lib/api/notification-channels', () => ({
@@ -49,8 +65,9 @@ vi.mock('@/components/settings/AddEmailAddressWizard', () => ({
 vi.mock('@/components/settings/NotificationChannelsSettings', () => ({
     NotificationChannelsSettings: () => <p>channels list</p>,
 }));
-vi.mock('@/components/teams/NewTeamDialog', () => ({ NewTeamDialog: () => null }));
+vi.mock('@/components/teams/NewTeamDialog', () => ({ NewTeamDialog: () => <p>new team form</p> }));
 
+import NewAgentPage from '../agents/new/page';
 import NewTeamPage from '../teams/new/page';
 import ApiKeysSettingsPage from './api-keys/page';
 import ConnectionsSettingsPage from './connections/page';
@@ -126,5 +143,23 @@ describe('a list of the settings that could not be read', () => {
 
         expect(screen.getByRole('alert')).toHaveTextContent('organizations');
         expect(screen.queryByTestId('teams-no-org')).toBeNull();
+    });
+
+    it.each([
+        ['teams', reads.teams, 'new team form', () => NewTeamPage()],
+        ['agents', reads.agents, 'new team form', () => NewTeamPage()],
+        ['teams', reads.teams, 'new agent form', () => NewAgentPage()],
+        ['orgChart', reads.orgChart, 'new agent form', () => NewAgentPage()],
+    ])('names the choices that are missing: %s in the %s', async (list, read, form, openPage) => {
+        reads.organizations.mockResolvedValue([{ id: 'org-1', displayName: 'Acme' }]);
+        reads.teams.mockResolvedValue([]);
+        reads.agents.mockResolvedValue({ data: [] });
+        reads.orgChart.mockResolvedValue({ agents: [] });
+        read.mockImplementation(failed);
+
+        render(await openPage());
+
+        expect(screen.getByRole('alert')).toHaveTextContent(list);
+        expect(screen.getByText(form)).toBeInTheDocument();
     });
 });
