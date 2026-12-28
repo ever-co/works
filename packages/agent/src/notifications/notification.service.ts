@@ -1,10 +1,7 @@
 import { Injectable, Logger, BadRequestException, Optional } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import type { NotificationTextValue } from '@ever-works/contracts';
-import {
-    ACCOUNT_BUDGET_SETTINGS_PATH,
-    formatBudgetAmount,
-} from '@src/budgets/budget-exceeded.exception';
+import { ACCOUNT_BUDGET_SETTINGS_PATH } from '@src/budgets/budget-exceeded.exception';
 import { NotificationRepository } from '@src/database/repositories/notification.repository';
 import { Notification } from '@src/entities/notification.entity';
 import {
@@ -1005,19 +1002,30 @@ export class NotificationService {
     }): Promise<void> {
         const reached = args.threshold === 100;
         const eventKey = reached ? 'budget_threshold_reached' : 'budget_threshold_warning';
-        const title = reached ? 'Monthly spending cap reached' : 'Monthly spending cap at 80%';
-        const message = describeAccountBudget(args);
-        const actionLabel = 'Open account-wide budgets';
+        let headline: NotificationSentences['title'] = 'accountBudgetNear';
+        if (reached) {
+            headline = 'accountBudgetReached';
+        }
+        const words = writeNotification({
+            title: headline,
+            message: accountBudgetMessage(args),
+            action: 'openAccountBudgets',
+            values: {
+                percent: { percent: args.threshold },
+                spent: { cents: args.currentSpendCents, currency: args.currency },
+                cap: { cents: args.capCents, currency: args.currency },
+            },
+        });
         const month = args.periodStart.toISOString().slice(0, 7);
         const inApp = await this.writeInApp({
             eventKey,
             userId: args.userId,
             type: NotificationType.WARNING,
             category: NotificationCategory.AI_CREDITS,
-            title,
-            message,
+            title: words.title,
+            message: words.message,
             actionUrl: ACCOUNT_BUDGET_SETTINGS_PATH,
-            actionLabel,
+            actionLabel: words.actionLabel,
             isPersistent: false,
             metadata: {
                 scope: 'account',
@@ -1025,16 +1033,17 @@ export class NotificationService {
                 currentSpendCents: args.currentSpendCents,
                 capCents: args.capCents,
                 currency: args.currency,
+                text: words.text,
             },
             deduplicationKey: `account_budget_${args.threshold}_${month}_${args.capCents}`,
         });
         await this.dispatchFanout({
             userId: args.userId,
             eventKey,
-            title,
-            message,
+            title: words.title,
+            message: words.message,
             actionUrl: ACCOUNT_BUDGET_SETTINGS_PATH,
-            actionLabel,
+            actionLabel: words.actionLabel,
             urgent: reached,
             deduplicated: !inApp.created,
         });
@@ -2006,21 +2015,15 @@ export class NotificationService {
     }
 }
 
-function describeAccountBudget(args: {
+function accountBudgetMessage(args: {
     threshold: 80 | 100;
-    currentSpendCents: number;
-    capCents: number;
-    currency: string;
     allowOverage: boolean;
-}): string {
-    const spent = formatBudgetAmount(args.currentSpendCents, args.currency);
-    const cap = formatBudgetAmount(args.capCents, args.currency);
-    const spentOfCap = `Your account spent ${spent} of its monthly cap of ${cap}.`;
+}): NotificationSentences['message'] {
     if (args.allowOverage) {
-        return `${spentOfCap} Overage is allowed, so nothing stops.`;
+        return 'accountBudgetOverage';
     }
     if (args.threshold === 80) {
-        return `${spentOfCap} At the cap, new AI calls and Agent runs in the cloud stop until next month or until you raise it.`;
+        return 'accountBudgetNear';
     }
-    return `${spentOfCap} New AI calls and Agent runs in the cloud are stopped until next month. Raise the cap or allow overage to go on now.`;
+    return 'accountBudgetReached';
 }
