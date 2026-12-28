@@ -69,9 +69,9 @@ export function BreakdownPanel({
             className="min-w-0 space-y-3 rounded-lg border border-border p-5 dark:border-border-dark"
         >
             <h3 className="text-sm font-semibold text-text dark:text-text-dark">{title}</h3>
-            {failed && <LoadError text={errorText} onRetry={onRetry} />}
             {loading && !hasData && <Skeleton label={t('loading')} />}
             {hasData && children}
+            {failed && <LoadError text={errorText} onRetry={onRetry} />}
         </section>
     );
 }
