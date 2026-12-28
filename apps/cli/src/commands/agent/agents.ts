@@ -1,3 +1,4 @@
+import { loadAllPages } from '../../services/all-pages';
 import { CommandRefusal } from '../../utils/script-command';
 import { fleetRequest } from '../fleet/fleet-client';
 import { FLEET_CLI_UUID } from '../fleet/fleet-output';
@@ -9,29 +10,18 @@ export interface Agent {
     slug: string;
     status: string;
     title: string | null;
+    /** What the owner wrote when pausing it. */
+    haltNote?: string | null;
+    /** How often it starts on its own, or null when it does not. */
+    heartbeatCadence?: string | null;
+    nextHeartbeatAt?: string | null;
+    /** How its last run ended, only in a list. */
+    latestRun?: { status: string; finishedAt: string } | null;
 }
 
-interface AgentPage {
+export interface AgentPage {
     data: Agent[];
-    meta: { total: number };
-}
-
-const PAGE_SIZE = 200;
-
-export async function loadAllAgents(): Promise<Agent[]> {
-    const agents: Agent[] = [];
-    while (true) {
-        const page = await fleetRequest<AgentPage>({
-            method: 'GET',
-            path: '/agents',
-            query: { limit: PAGE_SIZE, offset: agents.length },
-        });
-        agents.push(...page.data);
-        const isLastPage = page.data.length === 0 || agents.length >= page.meta.total;
-        if (isLastPage) {
-            return agents;
-        }
-    }
+    meta: { total: number; limit: number; offset: number };
 }
 
 export async function loadAgent(id: string): Promise<Agent> {
@@ -44,7 +34,7 @@ export async function findAgent(reference: string): Promise<Agent> {
     if (FLEET_CLI_UUID.test(name)) {
         return loadAgent(name);
     }
-    const agents = await loadAllAgents();
+    const agents = await loadAllPages<Agent>('/agents');
     const matches = agents.filter(
         (agent) => agent.name.toLowerCase() === name || agent.slug.toLowerCase() === name,
     );
@@ -60,6 +50,14 @@ export async function findAgent(reference: string): Promise<Agent> {
         );
     }
     return matches[0];
+}
+
+/** The name as it is typed after a command, in quotes when it has a space. */
+export function quoteReference(reference: string): string {
+    if (/^[\w.-]+$/.test(reference)) {
+        return reference;
+    }
+    return `"${reference}"`;
 }
 
 /** The id alone, for the commands that send nothing else. An id costs no request. */
