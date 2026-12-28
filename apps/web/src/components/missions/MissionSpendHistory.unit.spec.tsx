@@ -5,6 +5,8 @@ import de from '../../../messages/de.json';
 import en from '../../../messages/en.json';
 import type { MissionSpendHistory as SpendHistory } from '@/lib/api/missions';
 
+vi.mock('@/i18n/navigation', () => ({ Link: () => null }));
+
 const getMissionSpendHistoryAction = vi.fn();
 vi.mock('@/app/actions/dashboard/missions', () => ({
     getMissionSpendHistoryAction: (...args: unknown[]) => getMissionSpendHistoryAction(...args),
