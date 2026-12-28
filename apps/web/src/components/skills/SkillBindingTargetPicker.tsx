@@ -23,10 +23,13 @@ export function SkillBindingTargetPicker({
     targetType,
     value,
     onChange,
+    id = 'skill-binding-target',
 }: {
     targetType: SkillBindingTargetType;
     value: string;
     onChange: (v: string) => void;
+    /** Another id where a second picker sits on the same page. */
+    id?: string;
 }) {
     type Option = { id: string; label: string };
     const t = useTranslations('dashboard.skillsPage.detail.picker');
@@ -99,7 +102,7 @@ export function SkillBindingTargetPicker({
     if (loadFailed || (!loading && options.length === 0)) {
         return (
             <Input
-                id="skill-binding-target"
+                id={id}
                 variant="form"
                 type="text"
                 value={value}
@@ -108,7 +111,7 @@ export function SkillBindingTargetPicker({
                 autoComplete="off"
                 spellCheck={false}
                 className="h-8 px-2 text-xs font-mono"
-                data-testid="skill-binding-target-picker"
+                data-testid={`${id}-picker`}
             />
         );
     }
@@ -139,7 +142,9 @@ export function SkillBindingTargetPicker({
                 e.preventDefault();
                 select(filtered[activeIndex]);
             }
-        } else if (e.key === 'Escape') {
+        } else if (e.key === 'Escape' && open) {
+            // Handled here: a dialog around the picker stays open.
+            e.preventDefault();
             setOpen(false);
         }
     };
@@ -153,12 +158,12 @@ export function SkillBindingTargetPicker({
         >
             <Search className="absolute start-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-text-muted pointer-events-none" />
             <Input
-                id="skill-binding-target"
+                id={id}
                 variant="form"
                 type="text"
                 role="combobox"
                 aria-expanded={open}
-                aria-controls="skill-binding-target-listbox"
+                aria-controls={`${id}-listbox`}
                 aria-autocomplete="list"
                 autoComplete="off"
                 spellCheck={false}
@@ -176,14 +181,14 @@ export function SkillBindingTargetPicker({
                 onKeyDown={handleKeyDown}
                 placeholder={selected ? selected.label : t('searchPlaceholder')}
                 className="h-8 ps-7 pe-7 text-xs"
-                data-testid="skill-binding-target-picker"
+                data-testid={`${id}-picker`}
             />
             <ChevronDown
                 className={`absolute end-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-text-muted pointer-events-none transition-transform ${open ? 'rotate-180' : ''}`}
             />
             {open && (
                 <ul
-                    id="skill-binding-target-listbox"
+                    id={`${id}-listbox`}
                     role="listbox"
                     ref={listRef}
                     className="absolute z-50 mt-1 w-full max-h-56 overflow-auto rounded-lg border border-border dark:border-border-dark bg-surface dark:bg-surface-dark shadow-lg p-1"
