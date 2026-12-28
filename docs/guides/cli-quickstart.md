@@ -284,7 +284,7 @@ When the deployment has the feature off, each command says so and names the sett
 
 ## 8. Drive the Knowledge Base
 
-The `kb` group is mounted at the top level (`works kb …`, not under `work`) and mirrors the per-Work KB REST surface. Every subcommand takes the **Work UUID** as its first argument — copy it from the address bar on `/works/:id`.
+The `kb` group is mounted at the top level (`works kb …`, not under `work`) and mirrors the per-Work KB REST surface. Every subcommand takes the Work as its first argument: its short name or its id. `works work list` prints both.
 
 | Command                              | Arguments           | Flags                                                     |
 | ------------------------------------ | ------------------- | --------------------------------------------------------- |
