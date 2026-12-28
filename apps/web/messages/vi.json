@@ -3000,7 +3000,7 @@
                 "conversation": "Cuộc trò chuyện",
                 "noMessages": "Chưa có tin nhắn nào.",
                 "post": "Đăng",
-                "draftPlaceholder": "Viết một tin nhắn. Sử dụng @agent-slug để ping một Agent.",
+                "draftPlaceholder": "Viết một tin nhắn. Gõ @ để nhắc đến một người hoặc một Agent.",
                 "attachments": "Đính kèm",
                 "fileCount": "{count, plural, other {# file}}",
                 "dropFiles": "Kéo & thả một file vào đây hoặc",

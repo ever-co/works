@@ -3031,7 +3031,7 @@
                 "conversation": "Gespräch",
                 "noMessages": "Noch keine Nachrichten.",
                 "post": "Posten",
-                "draftPlaceholder": "Schreiben Sie eine Nachricht. Verwenden Sie @agent-slug, um einen Agenten zu benachrichtigen.",
+                "draftPlaceholder": "Schreiben Sie eine Nachricht. Mit @ erwähnen Sie eine Person oder einen Agenten.",
                 "attachments": "Anhänge",
                 "fileCount": "{count, plural, one {1 Datei} other {# Dateien}}",
                 "dropFiles": "Datei hierher ziehen und ablegen oder",

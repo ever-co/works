@@ -3253,7 +3253,7 @@
                 "conversation": "Conversation",
                 "noMessages": "No messages yet.",
                 "post": "Post",
-                "draftPlaceholder": "Write a message. Use @agent-slug to ping an Agent.",
+                "draftPlaceholder": "Write a message. Type @ to mention a person or an Agent.",
                 "attachments": "Attachments",
                 "fileCount": "{count, plural, one {1 file} other {# files}}",
                 "dropFiles": "Drag & drop a file here or",

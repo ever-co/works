@@ -3000,7 +3000,7 @@
                 "conversation": "会話",
                 "noMessages": "まだメッセージがありません。",
                 "post": "投稿",
-                "draftPlaceholder": "メッセージを書いてください。エージェントに通知するには@agent-slugを使用してください。",
+                "draftPlaceholder": "メッセージを書いてください。@を入力すると、人またはエージェントをメンションできます。",
                 "attachments": "添付ファイル",
                 "fileCount": "{count, plural, one {1ファイル} other {#ファイル}}",
                 "dropFiles": "ファイルをここにドラッグ＆ドロップするか",

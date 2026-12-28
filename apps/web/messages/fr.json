@@ -3031,7 +3031,7 @@
                 "conversation": "Conversation",
                 "noMessages": "Aucun message pour l'instant.",
                 "post": "Poster",
-                "draftPlaceholder": "Écrivez un message. Utilisez @agent-slug pour signaler un Agent.",
+                "draftPlaceholder": "Écrivez un message. Tapez @ pour mentionner une personne ou un Agent.",
                 "attachments": "Pièces jointes",
                 "fileCount": "{count, plural, one {# fichier} other {# fichiers}}",
                 "dropFiles": "Glissez-déposez un fichier ici ou",

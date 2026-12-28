@@ -3000,7 +3000,7 @@
                 "conversation": "Gesprek",
                 "noMessages": "Nog geen berichten.",
                 "post": "Plaats",
-                "draftPlaceholder": "Schrijf een bericht. Gebruik @agent-slug om een Agent te pinggen.",
+                "draftPlaceholder": "Schrijf een bericht. Typ @ om een persoon of een Agent te vermelden.",
                 "attachments": "Bijlagen",
                 "fileCount": "{count, plural, one {1 bestand} other {# bestanden}}",
                 "dropFiles": "Sleep & drop een bestand hier of",

@@ -3000,7 +3000,7 @@
                 "conversation": "对话",
                 "noMessages": "还没有消息。",
                 "post": "发布",
-                "draftPlaceholder": "写一条消息。使用@agent-slug来提醒智能体。",
+                "draftPlaceholder": "写一条消息。输入 @ 可提及某个人或智能体。",
                 "attachments": "附件",
                 "fileCount": "{count, plural, one {1 个文件} other {# 个文件}}",
                 "dropFiles": "拖放文件到这里或",

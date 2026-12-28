@@ -3000,7 +3000,7 @@
                 "conversation": "बातचीत",
                 "noMessages": "अभी तक कोई संदेश नहीं।",
                 "post": "पोस्ट करें",
-                "draftPlaceholder": "एक संदेश लिखें। किसी एजेंट को पिंग करने के लिए @agent-slug का उपयोग करें।",
+                "draftPlaceholder": "एक संदेश लिखें। किसी व्यक्ति या एजेंट का उल्लेख करने के लिए @ टाइप करें।",
                 "attachments": "अनुलग्नक",
                 "fileCount": "{count, plural, one {# फ़ाइल} other {# फ़ाइलें}}",
                 "dropFiles": "यहाँ एक फ़ाइल खींचें और छोड़ें या",

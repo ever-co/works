@@ -61,6 +61,7 @@ import { TasksService } from './tasks.service';
 import { TaskBoardService } from './task-board.service';
 import { TaskTemplatesService } from './task-templates.service';
 import { TaskChatService } from './task-chat.service';
+import { TaskMentionPeopleService } from './task-mention-people.service';
 import { TaskGateRunnerService } from './task-gate-runner.service';
 import { TaskGateJudgeService } from './task-gate-judge.service';
 import { TaskRecurrenceDispatcherService } from './task-recurrence-dispatcher.service';
@@ -249,6 +250,7 @@ import { RecordVisibilityModule } from '../record-visibility/record-visibility.m
         TaskBoardService,
         TaskTemplatesService,
         TaskChatService,
+        TaskMentionPeopleService,
         TaskRecurrenceDispatcherService,
         // Task-graph fan-out (slice AH) — starts TODO Tasks whose blockers
         // have cleared, through the same gated dispatch path everything
@@ -381,6 +383,7 @@ import { RecordVisibilityModule } from '../record-visibility/record-visibility.m
         TaskBoardService,
         TaskTemplatesService,
         TaskChatService,
+        TaskMentionPeopleService,
         TaskRecurrenceDispatcherService,
         TaskGraphFanoutService,
         TaskNotificationService,
