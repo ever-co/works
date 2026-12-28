@@ -10117,8 +10117,8 @@
                 },
                 "price": {
                     "label": "가격 (선택 사항)",
-                    "placeholder": "$24.00",
-                    "help": "입력한 그대로 표시됩니다. 예: $24.00. “Price on request”도 사용할 수 있습니다. 최대 40자.",
+                    "placeholder": "{amount}",
+                    "help": "입력한 그대로 표시됩니다. 예: {amount}. “Price on request”도 사용할 수 있습니다. 최대 40자.",
                     "edit": "가격 편집",
                     "editDescription": "스토어가 상품에 이 가격을 표시합니다. 가격을 없애려면 비워 두세요."
                 },

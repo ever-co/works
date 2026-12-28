@@ -54,6 +54,7 @@ jest.mock('@src/budgets/budgets.module', () => ({
 // the right class identities without dragging in the full implementations.
 jest.mock('./work-detail.service', () => ({ WorkDetailService: class {} }));
 jest.mock('./work-prompt-topic.service', () => ({ WorkPromptTopicService: class {} }));
+jest.mock('./work-site-content.service', () => ({ WorkSiteContentService: class {} }));
 jest.mock('../work-si/work-si.service', () => ({ WorkSiService: class {} }));
 jest.mock('../work-si/store', () => ({ ReleaseStore: class {} }));
 jest.mock('./work-ownership.service', () => ({ WorkOwnershipService: class {} }));
@@ -149,6 +150,7 @@ import {
 } from '@src/ever-works-providers';
 import { WorkDetailService } from './work-detail.service';
 import { WorkPromptTopicService } from './work-prompt-topic.service';
+import { WorkSiteContentService } from './work-site-content.service';
 import { WorkSiService } from '../work-si/work-si.service';
 import { ReleaseStore } from '../work-si/store';
 import { WorkOwnershipService } from './work-ownership.service';
@@ -267,6 +269,7 @@ describe('WorkModule', () => {
             WorkMemoryService,
             WorkDetailService,
             WorkPromptTopicService,
+            WorkSiteContentService,
             WorkScheduleService,
             WorkScheduleDispatcherService,
             AnonymousUserCleanupService,
@@ -404,7 +407,7 @@ describe('WorkModule', () => {
             expect(exports).toContain(TemplateCatalogModule);
         });
 
-        it('keeps the exports list at the documented 39-entry shape (36 services + 3 re-exported modules)', () => {
+        it('keeps the exports list at the documented 40-entry shape (37 services + 3 re-exported modules)', () => {
             // Bumped to 28 with the PlatformSyncSecretService resurrection for
             // EW-120 dual-mode (pull/push/disabled) Activity Feed sync.
             // Bumped to 29 with AnonymousUserCleanupService for EW-617 G2
@@ -422,7 +425,8 @@ describe('WorkModule', () => {
             // Bumped to 36 with WorkSourceRepositoryRefreshService (follow a moved repository).
             // WorkSiService is public. ReleaseStore belongs to this module only.
             // Bumped to 39 with ItemRelationsFillService (fill item relations on demand).
-            expect(meta('exports')).toHaveLength(39);
+            // Bumped to 40 with WorkSiteContentService (the home page copy of a Work).
+            expect(meta('exports')).toHaveLength(40);
         });
 
         it('does NOT re-export DatabaseModule (callers must import it explicitly when they need entities/repositories)', () => {
