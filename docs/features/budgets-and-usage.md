@@ -91,6 +91,12 @@ The card shows:
 
 If the cap is `null` (no cap set), no percentage is shown and the card just renders the current spend.
 
+### When a Work reaches its cap
+
+A Work can have a monthly cap of its own, and one for a single plugin, under **Settings → Budgets & Usage** of the Work. Without overage, a call over the cap is refused. A chat that uses the Work then names the Work, the cap and the day it starts again (the first of the next month, UTC), and its owner and managers get **Raise the cap**. Someone who may not see what the Work spends reads only that a spending cap was reached. An Agent of the Work that could not reply for this reason says so under your message.
+
+Programs that call the chat endpoint get a `402` with `error.code` `work_budget_exceeded`; the account's own cap keeps `account_budget_exceeded`.
+
 ## Billing modes
 
 A scheduled Work's runs can be billed in one of two modes:
