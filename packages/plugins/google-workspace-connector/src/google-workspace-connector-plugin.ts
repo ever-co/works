@@ -153,6 +153,11 @@ function googleErrorMessage(err: unknown): string {
 	return e.errors?.[0]?.message ?? e.message ?? 'unknown error';
 }
 
+function isGoneError(err: unknown): boolean {
+	const e = err as { status?: number | string; code?: number | string } | undefined;
+	return Number(e?.status ?? e?.code) === 410;
+}
+
 /**
  * Opaque pull cursor. `p` is the sweep phase, `i` the index into the
  * configured calendar list (calendar phase only), `n` the API page
@@ -543,12 +548,7 @@ export class GoogleWorkspaceConnectorPlugin implements IConnectorPlugin, IEventS
 				}
 				nextPageToken = page.nextPageToken ?? undefined;
 			} else {
-				const page = await client.listCalendarEvents({
-					calendarId,
-					updatedMin: toIso(start.since),
-					maxResults: GOOGLE_PULL_PAGE_SIZE,
-					...(pageToken ? { pageToken } : {})
-				});
+				const page = await this.listCalendarPage(client, calendarId, pageToken, start.since, since);
 				for (const event of page.items ?? []) {
 					const envelope = this.normalizeCalendarEvent(event, calendarId);
 					if (envelope) events.push(envelope);
@@ -644,6 +644,31 @@ export class GoogleWorkspaceConnectorPlugin implements IConnectorPlugin, IEventS
 		return page.nextCursor
 			? { events: page.events, nextCursor: page.nextCursor }
 			: { events: page.events, complete: true };
+	}
+
+	/**
+	 * Google keeps the changes of a calendar for some weeks only and answers 410 to an older start. A
+	 * calendar that was away for longer is read from the start of the sweep, else it would fail for good.
+	 */
+	private async listCalendarPage(
+		client: GoogleWorkspaceClientLike,
+		calendarId: string,
+		pageToken: string | undefined,
+		missedSince: string,
+		sweepSince: string
+	): Promise<CalendarEventsPage> {
+		const request = {
+			calendarId,
+			maxResults: GOOGLE_PULL_PAGE_SIZE,
+			...(pageToken ? { pageToken } : {})
+		};
+		try {
+			return await client.listCalendarEvents({ ...request, updatedMin: toIso(missedSince) });
+		} catch (error) {
+			const isEarlierStart = Date.parse(missedSince) < Date.parse(sweepSince);
+			if (!isEarlierStart || !isGoneError(error)) throw error;
+			return client.listCalendarEvents({ ...request, updatedMin: toIso(sweepSince) });
+		}
 	}
 
 	/**

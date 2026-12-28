@@ -201,6 +201,28 @@ describe('GoogleWorkspaceConnectorPlugin', () => {
 			expect(askedSince).toEqual(['2026-07-20T00:00:00.000Z', '2026-07-01T00:00:00.000Z']);
 		});
 
+		it('reads a calendar again whose start Google no longer keeps', async () => {
+			const tooOld = Object.assign(new Error('updatedMinTooLongAgo'), { status: 410 });
+			listCalendarEventsMock.mockRejectedValueOnce(tooOld).mockResolvedValueOnce({ items: [] });
+			const missedStart = { since: '2026-04-01T00:00:00.000Z', backfill: false };
+			const res = await plugin.pullEvents({
+				since: '2026-07-20T00:00:00.000Z',
+				settings: CALENDAR_ONLY,
+				missedParts: [{ part: 'Google Calendar (primary)', start: missedStart }]
+			});
+			const askedSince = listCalendarEventsMock.mock.calls.map(([query]) => query.updatedMin);
+			expect(askedSince).toEqual(['2026-04-01T00:00:00.000Z', '2026-07-20T00:00:00.000Z']);
+			expect(res.failedParts).toBeUndefined();
+		});
+
+		it('fails when Google does not keep the start of the pull itself', async () => {
+			const tooOld = Object.assign(new Error('updatedMinTooLongAgo'), { status: 410 });
+			listCalendarEventsMock.mockRejectedValueOnce(tooOld);
+			const pull = plugin.pullEvents({ since: '2026-04-01T00:00:00.000Z', settings: CALENDAR_ONLY });
+			await expect(pull).rejects.toThrow('updatedMinTooLongAgo');
+			expect(listCalendarEventsMock).toHaveBeenCalledTimes(1);
+		});
+
 		it('reads the files it missed from where it stopped', async () => {
 			listDriveFilesMock.mockResolvedValueOnce({ files: [] });
 			const missedStart = { since: '2026-07-01T00:00:00.000Z', backfill: false };
