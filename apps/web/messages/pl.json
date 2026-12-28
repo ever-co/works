@@ -747,10 +747,26 @@
             },
             "discord": {
                 "name": "Discord",
-                "description": "Aplikacja Ever Works dla Discorda jest w drodze.",
-                "comingSoon": "Wkrótce"
+                "description": "Publikuj powiadomienia z Ever Works na kanale Discorda. Wysyła tylko wiadomości: nie czyta kanału i nie odpowiada na nim.",
+                "action": "Połącz Discorda",
+                "close": "Zamknij",
+                "loading": "Szukanie połączonego kanału Discorda…",
+                "webhookHelp": "W Discordzie otwórz ustawienia kanału, wybierz Integracje, potem Webhooki, i skopiuj adres webhooka.",
+                "connect": "Połącz i wyślij wiadomość testową",
+                "invalidUrl": "To nie jest adres webhooka Discorda. Powinien zaczynać się od https://discord.com/api/webhooks/",
+                "saveFailed": "Nie udało się zapisać kanału Discorda. Spróbuj ponownie.",
+                "testFailed": "Discord nie przyjął wiadomości testowej. Sprawdź, czy adres webhooka jest pełny i nadal istnieje, a potem spróbuj ponownie.",
+                "notRemoved": "Wiadomość testowa nie dotarła, a zapisanego kanału nie udało się usunąć. Usuń go poniżej w „{link}”, a potem spróbuj ponownie.",
+                "connected": "Discord jest połączony. Na Twoim kanale jest teraz wiadomość testowa.",
+                "alreadyConnected": "Już połączono: {names}",
+                "nextStep": "Nic więcej nie zostanie opublikowane, dopóki nie wybierzesz, które powiadomienia tam trafiają.",
+                "chooseNotifications": "Wybierz powiadomienia",
+                "notInstalled": "Discord nie jest częścią tej instalacji. Administrator może go dodać.",
+                "notChecked": "Nie udało się sprawdzić, czy Discord jest tu dostępny. Odśwież stronę, aby spróbować ponownie.",
+                "allPlugins": "Zobacz wszystkie wtyczki",
+                "allChannels": "Wszystkie kanały powiadomień"
             },
-            "skipHint": "Możesz je połączyć w dowolnej chwili w sekcji Ustawienia → Wtyczki."
+            "skipHint": "Możesz je połączyć w dowolnej chwili w Ustawieniach."
         },
         "profileStep": {
             "title": "Czym się zajmujesz?",
@@ -15962,7 +15978,10 @@
                 "notAvailableYet": "Jeszcze niedostępne dla tego harmonogramu",
                 "nodeOffline": "Komputer jest rozłączony",
                 "consentMissing": "Komputer uruchomiono bez --manage",
-                "runsOnComputer": "Działa jako sesja na komputerze, więc pozostaje przy agencie tego komputera"
+                "runsOnComputer": "Działa jako sesja na komputerze, więc pozostaje przy agencie tego komputera",
+                "resumeFirst": "Wstrzymany. Najpierw go wznów",
+                "workPaused": "Work jest wstrzymany. Najpierw wznów Work",
+                "workReadOnly": "Możesz przeglądać ten Work, ale nie możesz go zmieniać"
             },
             "nextReasons": {
                 "paused": "Wstrzymany: interwał jest zachowany",
@@ -16078,6 +16097,20 @@
             "create": {
                 "button": "Utwórz",
                 "inboundTriggerHint": "Podpisany webhook, który tworzy zadanie"
+            },
+            "workControls": {
+                "updateStarted": "Aktualizacja „{name}” trwa. Postęp widać w Work.",
+                "synced": "„{name}” jest zsynchronizowany ze swoim repozytorium danych.",
+                "syncStarted": "Synchronizacja „{name}” nadal trwa. Wynik pojawi się w Aktywności.",
+                "syncRetryLater": "Ostatnia synchronizacja „{name}” przed chwilą się nie powiodła. Spróbuj ponownie za kilka minut.",
+                "syncBusy": "„{name}” jest właśnie aktualizowany. Spróbuj ponownie, gdy to się skończy.",
+                "syncNothing": "„{name}” nie ma jeszcze danych do synchronizacji.",
+                "syncSkipped": "„{name}” nie został zsynchronizowany. Powód widać w Aktywności.",
+                "syncFailed": "Synchronizacja „{name}” nie powiodła się. Powód widać w Aktywności.",
+                "openActivity": "Otwórz Aktywność",
+                "resumeRefused": "Nie udało się wznowić „{name}”. Strona harmonogramu pokazuje, czego brakuje.",
+                "planLimit": "Twój plan nie pozwala na więcej Works z harmonogramem. Wstrzymaj inny lub zmień plan.",
+                "openSchedule": "Otwórz harmonogram"
             }
         },
         "triggers": {

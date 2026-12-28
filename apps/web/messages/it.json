@@ -747,10 +747,26 @@
             },
             "discord": {
                 "name": "Discord",
-                "description": "L'app Ever Works per Discord è in arrivo.",
-                "comingSoon": "Prossimamente"
+                "description": "Pubblica le notifiche di Ever Works in un canale Discord. Invia soltanto messaggi: non legge il canale e non risponde lì.",
+                "action": "Connetti Discord",
+                "close": "Chiudi",
+                "loading": "Ricerca di un canale Discord connesso…",
+                "webhookHelp": "In Discord, apri le impostazioni del canale, scegli Integrazioni, poi Webhook, e copia l’URL del webhook.",
+                "connect": "Connetti e invia un messaggio di prova",
+                "invalidUrl": "Questo non è un URL webhook di Discord. Dovrebbe iniziare con https://discord.com/api/webhooks/",
+                "saveFailed": "Impossibile salvare il canale Discord. Riprova.",
+                "testFailed": "Discord non ha accettato il messaggio di prova. Controlla che l’URL del webhook sia completo ed esista ancora, poi riprova.",
+                "notRemoved": "Il messaggio di prova non è arrivato e non è stato possibile rimuovere il canale salvato. Rimuovilo da «{link}» qui sotto, poi riprova.",
+                "connected": "Discord è connesso. Ora nel tuo canale c’è un messaggio di prova.",
+                "alreadyConnected": "Già connesso: {names}",
+                "nextStep": "Non viene pubblicato altro finché non scegli quali notifiche inviare lì.",
+                "chooseNotifications": "Scegli le notifiche",
+                "notInstalled": "Discord non fa parte di questa installazione. Un amministratore può aggiungerlo.",
+                "notChecked": "Impossibile verificare se Discord è disponibile qui. Ricarica la pagina per riprovare.",
+                "allPlugins": "Vedi tutti i plugin",
+                "allChannels": "Tutti i canali di notifica"
             },
-            "skipHint": "Puoi connetterli in qualsiasi momento da Impostazioni → Plugin."
+            "skipHint": "Puoi connetterli in qualsiasi momento da Impostazioni."
         },
         "profileStep": {
             "title": "Di cosa ti occupi?",
@@ -15962,7 +15978,10 @@
                 "notAvailableYet": "Non ancora disponibile per questa pianificazione",
                 "nodeOffline": "Il computer è offline",
                 "consentMissing": "Il computer non è stato avviato con --manage",
-                "runsOnComputer": "Viene eseguita come sessione su un computer, quindi resta con l’agente di quel computer"
+                "runsOnComputer": "Viene eseguita come sessione su un computer, quindi resta con l’agente di quel computer",
+                "resumeFirst": "In pausa. Riprendila prima",
+                "workPaused": "Il Work è in pausa. Riprendi prima il Work",
+                "workReadOnly": "Puoi vedere questo Work, ma non modificarlo"
             },
             "nextReasons": {
                 "paused": "In pausa: la cadenza viene mantenuta",
@@ -16078,6 +16097,20 @@
             "create": {
                 "button": "Crea",
                 "inboundTriggerHint": "Un webhook firmato che crea un task"
+            },
+            "workControls": {
+                "updateStarted": "L’aggiornamento di “{name}” è in corso. Il Work ne mostra l’avanzamento.",
+                "synced": "“{name}” è sincronizzato con il suo repository dei dati.",
+                "syncStarted": "La sincronizzazione di “{name}” è ancora in corso. Il risultato comparirà in Attività.",
+                "syncRetryLater": "L’ultima sincronizzazione di “{name}” è appena fallita. Riprova tra qualche minuto.",
+                "syncBusy": "“{name}” è in fase di aggiornamento. Riprova quando avrà finito.",
+                "syncNothing": "“{name}” non ha ancora dati da sincronizzare.",
+                "syncSkipped": "“{name}” non è stato sincronizzato. Il motivo è in Attività.",
+                "syncFailed": "La sincronizzazione di “{name}” non è riuscita. Il motivo è in Attività.",
+                "openActivity": "Apri Attività",
+                "resumeRefused": "Impossibile riprendere “{name}”. La pagina della sua pianificazione mostra che cosa manca.",
+                "planLimit": "Il tuo piano non consente altri Work pianificati. Mettine in pausa un altro o cambia piano.",
+                "openSchedule": "Apri la sua pianificazione"
             }
         },
         "triggers": {

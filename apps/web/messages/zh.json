@@ -747,10 +747,26 @@
             },
             "discord": {
                 "name": "Discord",
-                "description": "适用于 Discord 的 Ever Works 应用正在准备中。",
-                "comingSoon": "即将推出"
+                "description": "将 Ever Works 的通知发布到 Discord 频道。它只发送消息：不会读取频道，也不会在其中回复。",
+                "action": "连接 Discord",
+                "close": "关闭",
+                "loading": "正在查找已连接的 Discord 频道…",
+                "webhookHelp": "在 Discord 中打开该频道的设置，依次选择“整合”和“Webhook”，然后复制 Webhook URL。",
+                "connect": "连接并发送测试消息",
+                "invalidUrl": "这不是 Discord 的 Webhook URL。它应以 https://discord.com/api/webhooks/ 开头",
+                "saveFailed": "无法保存 Discord 频道。请重试。",
+                "testFailed": "Discord 未接受测试消息。请检查 Webhook URL 是否完整且仍然存在，然后重试。",
+                "notRemoved": "测试消息未送达，且无法移除已保存的频道。请在下方的“{link}”中将其移除，然后重试。",
+                "connected": "Discord 已连接。您的频道中现在有一条测试消息。",
+                "alreadyConnected": "已连接：{names}",
+                "nextStep": "在您选择要发送哪些通知之前，不会发布其他内容。",
+                "chooseNotifications": "选择通知",
+                "notInstalled": "此安装不包含 Discord。管理员可以添加它。",
+                "notChecked": "无法确认此处是否可以使用 Discord。请刷新页面后重试。",
+                "allPlugins": "查看所有插件",
+                "allChannels": "所有通知频道"
             },
-            "skipHint": "您可以随时在 设置 → 插件 中连接这些应用。"
+            "skipHint": "您可以随时在设置中连接这些应用。"
         },
         "profileStep": {
             "title": "您从事什么工作？",
@@ -15962,7 +15978,10 @@
                 "notAvailableYet": "此计划任务暂不支持该操作",
                 "nodeOffline": "计算机处于离线状态",
                 "consentMissing": "该计算机启动时未使用 --manage",
-                "runsOnComputer": "它在一台电脑上以会话方式运行，因此仍由该电脑的智能体负责"
+                "runsOnComputer": "它在一台电脑上以会话方式运行，因此仍由该电脑的智能体负责",
+                "resumeFirst": "已暂停。请先恢复",
+                "workPaused": "Work 已暂停。请先恢复该 Work",
+                "workReadOnly": "你可以查看此 Work，但不能更改"
             },
             "nextReasons": {
                 "paused": "已暂停：节奏保持不变",
@@ -16078,6 +16097,20 @@
             "create": {
                 "button": "创建",
                 "inboundTriggerHint": "用于创建任务的已签名 Webhook"
+            },
+            "workControls": {
+                "updateStarted": "“{name}”正在更新。进度显示在该 Work 中。",
+                "synced": "“{name}”已与其数据仓库同步。",
+                "syncStarted": "“{name}”仍在同步。结果将显示在“活动”中。",
+                "syncRetryLater": "“{name}”上一次同步刚刚失败。请几分钟后重试。",
+                "syncBusy": "“{name}”正在更新。请在完成后重试。",
+                "syncNothing": "“{name}”还没有可同步的数据。",
+                "syncSkipped": "“{name}”未同步。原因显示在“活动”中。",
+                "syncFailed": "“{name}”同步失败。原因显示在“活动”中。",
+                "openActivity": "打开“活动”",
+                "resumeRefused": "无法恢复“{name}”。其计划页面会显示缺少什么。",
+                "planLimit": "你的套餐不允许更多已计划的 Work。请暂停另一个，或更改套餐。",
+                "openSchedule": "打开其计划"
             }
         },
         "triggers": {

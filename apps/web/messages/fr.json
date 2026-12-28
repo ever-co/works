@@ -747,10 +747,26 @@
             },
             "discord": {
                 "name": "Discord",
-                "description": "L'application Ever Works pour Discord arrive bientôt.",
-                "comingSoon": "Bientôt disponible"
+                "description": "Publiez les notifications d’Ever Works dans un salon Discord. Il envoie seulement des messages : il ne lit pas le salon et n’y répond pas.",
+                "action": "Connecter Discord",
+                "close": "Fermer",
+                "loading": "Recherche d’un salon Discord connecté…",
+                "webhookHelp": "Dans Discord, ouvrez les paramètres du salon, choisissez Intégrations, puis Webhooks, et copiez l’URL du webhook.",
+                "connect": "Connecter et envoyer un message de test",
+                "invalidUrl": "Ce n’est pas une URL de webhook Discord. Elle doit commencer par https://discord.com/api/webhooks/",
+                "saveFailed": "Impossible d’enregistrer le salon Discord. Veuillez réessayer.",
+                "testFailed": "Discord n’a pas accepté le message de test. Vérifiez que l’URL du webhook est complète et existe toujours, puis réessayez.",
+                "notRemoved": "Le message de test n’est pas arrivé, et le canal enregistré n’a pas pu être supprimé. Supprimez-le sous « {link} » ci-dessous, puis réessayez.",
+                "connected": "Discord est connecté. Un message de test se trouve maintenant dans votre salon.",
+                "alreadyConnected": "Déjà connecté : {names}",
+                "nextStep": "Rien d’autre n’est publié tant que vous n’avez pas choisi les notifications à y envoyer.",
+                "chooseNotifications": "Choisir les notifications",
+                "notInstalled": "Discord ne fait pas partie de cette installation. Un administrateur peut l’ajouter.",
+                "notChecked": "Impossible de vérifier si Discord est disponible ici. Rechargez la page pour réessayer.",
+                "allPlugins": "Voir tous les plugins",
+                "allChannels": "Tous les canaux de notification"
             },
-            "skipHint": "Vous pouvez les connecter à tout moment depuis Paramètres → Plugins."
+            "skipHint": "Vous pouvez les connecter à tout moment depuis Paramètres."
         },
         "profileStep": {
             "title": "Que faites-vous dans la vie ?",
@@ -5460,7 +5476,10 @@
                 "notAvailableYet": "Pas encore disponible pour cette planification",
                 "nodeOffline": "L’ordinateur est hors ligne",
                 "consentMissing": "L’ordinateur n’a pas été démarré avec --manage",
-                "runsOnComputer": "Elle s’exécute comme une session sur un ordinateur, elle reste donc avec l’agent de cet ordinateur"
+                "runsOnComputer": "Elle s’exécute comme une session sur un ordinateur, elle reste donc avec l’agent de cet ordinateur",
+                "resumeFirst": "En pause. Reprenez-la d’abord",
+                "workPaused": "Le Work est en pause. Reprenez d’abord le Work",
+                "workReadOnly": "Vous pouvez consulter ce Work, mais pas le modifier"
             },
             "nextReasons": {
                 "paused": "En pause : la cadence est conservée",
@@ -5576,6 +5595,20 @@
             "create": {
                 "button": "Créer",
                 "inboundTriggerHint": "Un webhook signé qui crée une tâche"
+            },
+            "workControls": {
+                "updateStarted": "La mise à jour de « {name} » est en cours. Le Work affiche sa progression.",
+                "synced": "« {name} » est synchronisé avec son dépôt de données.",
+                "syncStarted": "La synchronisation de « {name} » est toujours en cours. Le résultat apparaîtra dans Activité.",
+                "syncRetryLater": "La dernière synchronisation de « {name} » vient d’échouer. Réessayez dans quelques minutes.",
+                "syncBusy": "« {name} » est en cours de mise à jour. Réessayez une fois celle-ci terminée.",
+                "syncNothing": "« {name} » n’a pas encore de données à synchroniser.",
+                "syncSkipped": "« {name} » n’a pas été synchronisé. La raison figure dans Activité.",
+                "syncFailed": "La synchronisation de « {name} » a échoué. La raison figure dans Activité.",
+                "openActivity": "Ouvrir Activité",
+                "resumeRefused": "Impossible de reprendre « {name} ». La page de sa planification indique ce qui manque.",
+                "planLimit": "Votre forfait ne permet pas d’autres Works planifiés. Mettez-en un autre en pause ou changez de forfait.",
+                "openSchedule": "Ouvrir sa planification"
             }
         },
         "activity": {

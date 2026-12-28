@@ -40,6 +40,13 @@ vi.mock('../OnboardingPluginStep', () => ({
     ),
 }));
 
+// The Discord card has a spec of its own.
+vi.mock('./DiscordChannelCard', () => ({
+    DiscordChannelCard: ({ plugin }: { plugin?: { pluginId: string } | null }) => (
+        <div data-testid="stub-discord-card">discord:{plugin?.pluginId ?? 'none'}</div>
+    ),
+}));
+
 import { CommunicationStep, SLACK_CONNECTOR_PLUGIN_ID } from './CommunicationStep';
 import type { UserPlugin } from '@/lib/api/plugins';
 
@@ -141,9 +148,16 @@ describe('CommunicationStep', () => {
         expect(screen.queryByTestId('onboarding-communication-slack-enable')).toBeNull();
     });
 
-    it('keeps the advanced-settings escape hatch and the Discord coming-soon chip', async () => {
+    it('hands the Discord card the channel plugin of this installation', () => {
+        const discordPlugin = { pluginId: 'discord-channel' } as unknown as UserPlugin;
+        render(<CommunicationStep discordPlugin={discordPlugin} />);
+        expect(screen.getByTestId('stub-discord-card')).toHaveTextContent(
+            'discord:discord-channel',
+        );
+    });
+
+    it('keeps the advanced-settings escape hatch', async () => {
         render(<CommunicationStep slackPlugin={slackPlugin()} />);
-        expect(screen.getByTestId('onboarding-communication-discord-soon')).toBeInTheDocument();
 
         await userEvent.click(screen.getByTestId('onboarding-communication-connect-slack'));
         expect(screen.getByTestId('onboarding-communication-slack-settings-link')).toHaveAttribute(

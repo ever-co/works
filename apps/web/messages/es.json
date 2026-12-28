@@ -747,10 +747,26 @@
             },
             "discord": {
                 "name": "Discord",
-                "description": "La app de Ever Works para Discord está en camino.",
-                "comingSoon": "Próximamente"
+                "description": "Publica las notificaciones de Ever Works en un canal de Discord. Solo envía mensajes: no lee el canal ni responde en él.",
+                "action": "Conectar Discord",
+                "close": "Cerrar",
+                "loading": "Buscando un canal de Discord conectado…",
+                "webhookHelp": "En Discord, abre los ajustes del canal, elige Integraciones, luego Webhooks, y copia la URL del webhook.",
+                "connect": "Conectar y enviar un mensaje de prueba",
+                "invalidUrl": "Esto no es una URL de webhook de Discord. Debería empezar por https://discord.com/api/webhooks/",
+                "saveFailed": "No se pudo guardar el canal de Discord. Inténtalo de nuevo.",
+                "testFailed": "Discord no aceptó el mensaje de prueba. Comprueba que la URL del webhook esté completa y siga existiendo, y vuelve a intentarlo.",
+                "notRemoved": "El mensaje de prueba no llegó y no se pudo quitar el canal guardado. Quítalo en «{link}», más abajo, y vuelve a intentarlo.",
+                "connected": "Discord está conectado. Ya hay un mensaje de prueba en tu canal.",
+                "alreadyConnected": "Ya conectado: {names}",
+                "nextStep": "No se publica nada más hasta que elijas qué notificaciones van allí.",
+                "chooseNotifications": "Elegir notificaciones",
+                "notInstalled": "Discord no forma parte de esta instalación. Un administrador puede añadirlo.",
+                "notChecked": "No se pudo comprobar si Discord está disponible aquí. Recarga la página para volver a intentarlo.",
+                "allPlugins": "Ver todos los complementos",
+                "allChannels": "Todos los canales de notificación"
             },
-            "skipHint": "Puedes conectarlos en cualquier momento desde Configuración → Complementos."
+            "skipHint": "Puedes conectarlos en cualquier momento desde Configuración."
         },
         "profileStep": {
             "title": "¿A qué te dedicas?",
@@ -5460,7 +5476,10 @@
                 "notAvailableYet": "Aún no disponible para esta programación",
                 "nodeOffline": "La computadora está sin conexión",
                 "consentMissing": "La computadora no se inició con --manage",
-                "runsOnComputer": "Se ejecuta como una sesión en una computadora, así que se queda con el agente de esa computadora"
+                "runsOnComputer": "Se ejecuta como una sesión en una computadora, así que se queda con el agente de esa computadora",
+                "resumeFirst": "En pausa. Reanúdala primero",
+                "workPaused": "El Work está en pausa. Reanuda primero el Work",
+                "workReadOnly": "Puedes ver este Work, pero no cambiarlo"
             },
             "nextReasons": {
                 "paused": "En pausa: se conserva la cadencia",
@@ -5576,6 +5595,20 @@
             "create": {
                 "button": "Crear",
                 "inboundTriggerHint": "Un webhook firmado que crea una tarea"
+            },
+            "workControls": {
+                "updateStarted": "La actualización de «{name}» está en marcha. El Work muestra su progreso.",
+                "synced": "«{name}» está sincronizado con su repositorio de datos.",
+                "syncStarted": "La sincronización de «{name}» sigue en marcha. El resultado aparecerá en Actividad.",
+                "syncRetryLater": "La última sincronización de «{name}» falló hace un momento. Inténtalo de nuevo en unos minutos.",
+                "syncBusy": "«{name}» se está actualizando ahora mismo. Inténtalo de nuevo cuando termine.",
+                "syncNothing": "«{name}» aún no tiene datos que sincronizar.",
+                "syncSkipped": "«{name}» no se sincronizó. Actividad muestra el motivo.",
+                "syncFailed": "La sincronización de «{name}» falló. Actividad muestra el motivo.",
+                "openActivity": "Abrir Actividad",
+                "resumeRefused": "No se pudo reanudar «{name}». La página de su programación muestra qué falta.",
+                "planLimit": "Tu plan no permite más Works programados. Pausa otro o cambia de plan.",
+                "openSchedule": "Abrir su programación"
             }
         },
         "activity": {

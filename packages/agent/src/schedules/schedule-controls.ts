@@ -22,7 +22,11 @@ import type {
  *    cannot be separated from its Mission, so pausing asks first);
  *  - inbound Trigger — pause / resume; it fires on an external event, so
  *    there is nothing to run now;
- *  - the three Work-owned sources — managed on the Work's own settings;
+ *  - a Work's content update — run now, pause and resume, for whoever may
+ *    change the Work, exactly as on the Work's own schedule page;
+ *  - a Work's data sync — run now only: its pause is the interval in the
+ *    Work's own settings;
+ *  - source validation and the upstream sync — managed on the Work;
  *  - a Command schedule on a computer (FL-13) — run now (needs the computer
  *    online and started with `--manage`), pause / resume, and duplicate /
  *    reassign (move to another computer) through the computer's own dialog.
@@ -43,7 +47,18 @@ type RowState = Pick<ScheduleView, 'sourceType' | 'status' | 'pausedAt' | 'healt
     nodeLinkUp?: boolean;
     /** FL-13: a recurring Task that runs as an Agent session on a computer. */
     agentSession?: boolean;
+    /** A Work-owned row whose whole Work is paused. */
+    workPaused?: boolean;
+    /** A Work-owned row whose Work the person may only look at. */
+    workReadOnly?: boolean;
 };
+
+/** What keeps every control of a Work-owned row from working, or null. */
+function workBlock(row: RowState): ScheduleControlReasonKey | null {
+    if (row.workReadOnly) return 'workReadOnly';
+    if (row.workPaused) return 'workPaused';
+    return null;
+}
 
 export function buildScheduleControls(row: RowState): ScheduleControls {
     const reasons: Partial<Record<ScheduleControlName, ScheduleControlReasonKey>> = {};
@@ -131,9 +146,28 @@ export function buildScheduleControls(row: RowState): ScheduleControls {
             else resume = 'notPaused';
             break;
         }
-        case 'work_schedule':
+        case 'work_schedule': {
+            const blocked = workBlock(row);
+            const paused = row.status === 'paused';
+            if (blocked) {
+                runNow = blocked;
+                pause = blocked;
+                resume = blocked;
+            } else if (paused) {
+                runNow = 'resumeFirst';
+                pause = 'alreadyPaused';
+            } else {
+                resume = 'notPaused';
+            }
+            break;
+        }
+        case 'data_sync': {
+            runNow = workBlock(row);
+            pause = 'managedOnWork';
+            resume = 'managedOnWork';
+            break;
+        }
         case 'source_validation':
-        case 'data_sync':
         // APW-02 T53: the upstream sync is spec-owned; Sync now is on the Work's Upstream tab.
         case 'app_upstream_sync':
         default: {

@@ -27,6 +27,7 @@ import { createOrganizationViaAPI } from './helpers/organizations';
 
 const SLACK_PLUGIN_ID = 'slack-connector';
 const DISCORD_PLUGIN_ID = 'discord-connector';
+const DISCORD_CHANNEL_PLUGIN_ID = 'discord-channel';
 
 interface CatalogResponse {
     plugins: Array<{ pluginId: string }>;
@@ -92,6 +93,7 @@ test.describe('Onboarding — Communication step connects in place (audit item b
         const ids = (catalog.plugins ?? []).map((p) => p.pluginId);
         expect(ids).not.toContain(SLACK_PLUGIN_ID);
         expect(ids).not.toContain(DISCORD_PLUGIN_ID);
+        expect(ids).not.toContain(DISCORD_CHANNEL_PLUGIN_ID);
     });
 
     test('UI: the Slack card connects inside the wizard instead of navigating to Settings', async ({
@@ -115,8 +117,13 @@ test.describe('Onboarding — Communication step connects in place (audit item b
             await expect(connectAction).toBeVisible({ timeout: 3_000 });
         }).toPass({ timeout: 45_000 });
 
-        // The Discord coming-soon chip still renders — the step is additive.
-        await expect(page.getByTestId('onboarding-communication-discord-soon')).toBeVisible();
+        // The Discord card connects in place too, or says that this image ships without it.
+        await expect(
+            page
+                .getByTestId('onboarding-communication-connect-discord')
+                .or(page.getByTestId('onboarding-communication-discord-missing'))
+                .first(),
+        ).toBeVisible();
 
         const urlBefore = page.url();
         const isInPlace = (await connectAction.evaluate((el) => el.tagName)) === 'BUTTON';

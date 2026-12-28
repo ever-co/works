@@ -4,6 +4,7 @@ import {
     SchedulesModule as AgentSchedulesModule,
 } from '@ever-works/agent/schedules';
 import { SchedulesController } from './schedules.controller';
+import { WorkScheduleControlModule } from './work-schedule-control.module';
 
 /**
  * Schedules ("Cadence") — API module (spec §9).
@@ -11,11 +12,12 @@ import { SchedulesController } from './schedules.controller';
  * Thin HTTP surface over the agent-side `SchedulesService`, plus the
  * Schedules workspace controls (`ScheduleControlsModule`), which delegate
  * every write to the Task, Agent, Mission and inbound-Trigger domain
- * services. `ScopeContextService` is provided globally by `ScopeModule`, so
+ * services. `WorkScheduleControlModule` binds the controls of the schedules a
+ * Work owns. `ScopeContextService` is provided globally by `ScopeModule`, so
  * it needs no import.
  */
 @Module({
-    imports: [AgentSchedulesModule, ScheduleControlsModule],
+    imports: [AgentSchedulesModule, ScheduleControlsModule, WorkScheduleControlModule],
     controllers: [SchedulesController],
 })
 export class SchedulesModule {}

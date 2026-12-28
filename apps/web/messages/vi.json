@@ -747,10 +747,26 @@
             },
             "discord": {
                 "name": "Discord",
-                "description": "Ứng dụng Ever Works cho Discord đang được chuẩn bị.",
-                "comingSoon": "Sắp ra mắt"
+                "description": "Đăng thông báo của Ever Works vào một kênh Discord. Chỉ gửi tin nhắn: không đọc kênh và không trả lời ở đó.",
+                "action": "Kết nối Discord",
+                "close": "Đóng",
+                "loading": "Đang tìm kênh Discord đã kết nối…",
+                "webhookHelp": "Trong Discord, mở phần cài đặt của kênh, chọn Tích hợp, rồi Webhook, và sao chép URL webhook.",
+                "connect": "Kết nối và gửi tin nhắn thử",
+                "invalidUrl": "Đây không phải URL webhook của Discord. URL phải bắt đầu bằng https://discord.com/api/webhooks/",
+                "saveFailed": "Không thể lưu kênh Discord. Vui lòng thử lại.",
+                "testFailed": "Discord không nhận tin nhắn thử. Hãy kiểm tra xem URL webhook có đầy đủ và còn tồn tại không, rồi thử lại.",
+                "notRemoved": "Tin nhắn thử không đến nơi và không thể xóa kênh đã lưu. Hãy xóa kênh đó trong “{link}” bên dưới, rồi thử lại.",
+                "connected": "Đã kết nối Discord. Hiện có một tin nhắn thử trong kênh của bạn.",
+                "alreadyConnected": "Đã kết nối trước đó: {names}",
+                "nextStep": "Không có gì khác được đăng cho đến khi bạn chọn thông báo nào sẽ gửi tới đó.",
+                "chooseNotifications": "Chọn thông báo",
+                "notInstalled": "Discord không có trong bản cài đặt này. Quản trị viên có thể thêm vào.",
+                "notChecked": "Không thể kiểm tra xem Discord có khả dụng ở đây không. Hãy tải lại trang để thử lại.",
+                "allPlugins": "Xem tất cả plugin",
+                "allChannels": "Tất cả kênh thông báo"
             },
-            "skipHint": "Bạn có thể kết nối các ứng dụng này bất cứ lúc nào trong Cài đặt → Plugin."
+            "skipHint": "Bạn có thể kết nối các ứng dụng này bất cứ lúc nào trong Cài đặt."
         },
         "profileStep": {
             "title": "Bạn làm công việc gì?",
@@ -15962,7 +15978,10 @@
                 "notAvailableYet": "Chưa khả dụng cho lịch trình này",
                 "nodeOffline": "Máy tính đang ngoại tuyến",
                 "consentMissing": "Máy tính không được khởi động với --manage",
-                "runsOnComputer": "Lịch này chạy như một phiên trên máy tính, nên vẫn thuộc về Agent của máy tính đó"
+                "runsOnComputer": "Lịch này chạy như một phiên trên máy tính, nên vẫn thuộc về Agent của máy tính đó",
+                "resumeFirst": "Đang tạm dừng. Hãy tiếp tục lịch này trước",
+                "workPaused": "Work đang tạm dừng. Hãy tiếp tục Work trước",
+                "workReadOnly": "Bạn có thể xem Work này nhưng không thể thay đổi"
             },
             "nextReasons": {
                 "paused": "Đã tạm dừng: chu kỳ vẫn được giữ",
@@ -16078,6 +16097,20 @@
             "create": {
                 "button": "Tạo",
                 "inboundTriggerHint": "Webhook có chữ ký, dùng để tạo Task"
+            },
+            "workControls": {
+                "updateStarted": "Đang cập nhật “{name}”. Tiến độ hiển thị trong Work.",
+                "synced": "“{name}” đã đồng bộ với kho dữ liệu của nó.",
+                "syncStarted": "“{name}” vẫn đang đồng bộ. Kết quả sẽ hiển thị trong Hoạt động.",
+                "syncRetryLater": "Lần đồng bộ gần nhất của “{name}” vừa thất bại. Hãy thử lại sau vài phút.",
+                "syncBusy": "“{name}” đang được cập nhật. Hãy thử lại khi việc đó xong.",
+                "syncNothing": "“{name}” chưa có dữ liệu để đồng bộ.",
+                "syncSkipped": "“{name}” chưa được đồng bộ. Lý do hiển thị trong Hoạt động.",
+                "syncFailed": "Đồng bộ “{name}” không thành công. Lý do hiển thị trong Hoạt động.",
+                "openActivity": "Mở Hoạt động",
+                "resumeRefused": "Không thể tiếp tục “{name}”. Trang lịch trình của nó cho biết còn thiếu gì.",
+                "planLimit": "Gói của bạn không cho phép thêm Work có lịch trình. Hãy tạm dừng một Work khác hoặc đổi gói.",
+                "openSchedule": "Mở lịch trình của nó"
             }
         },
         "triggers": {

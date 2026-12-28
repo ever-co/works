@@ -747,10 +747,26 @@
             },
             "discord": {
                 "name": "Discord",
-                "description": "Die Ever Works-App für Discord ist unterwegs.",
-                "comingSoon": "Bald verfügbar"
+                "description": "Veröffentlichen Sie Benachrichtigungen von Ever Works in einem Discord-Kanal. Es werden nur Nachrichten gesendet: Der Kanal wird nicht gelesen und dort wird nicht geantwortet.",
+                "action": "Discord verbinden",
+                "close": "Schließen",
+                "loading": "Verbundener Discord-Kanal wird gesucht…",
+                "webhookHelp": "Öffnen Sie in Discord die Einstellungen des Kanals, wählen Sie Integrationen, dann Webhooks, und kopieren Sie die Webhook-URL.",
+                "connect": "Verbinden und Testnachricht senden",
+                "invalidUrl": "Das ist keine Webhook-URL von Discord. Sie sollte mit https://discord.com/api/webhooks/ beginnen",
+                "saveFailed": "Der Discord-Kanal konnte nicht gespeichert werden. Bitte versuchen Sie es erneut.",
+                "testFailed": "Discord hat die Testnachricht nicht angenommen. Prüfen Sie, ob die Webhook-URL vollständig ist und noch existiert, und versuchen Sie es erneut.",
+                "notRemoved": "Die Testnachricht ist nicht angekommen, und der gespeicherte Kanal konnte nicht entfernt werden. Entfernen Sie ihn unten unter „{link}“ und versuchen Sie es erneut.",
+                "connected": "Discord ist verbunden. In Ihrem Kanal steht jetzt eine Testnachricht.",
+                "alreadyConnected": "Bereits verbunden: {names}",
+                "nextStep": "Sonst wird nichts gesendet, bis Sie auswählen, welche Benachrichtigungen dorthin gehen.",
+                "chooseNotifications": "Benachrichtigungen auswählen",
+                "notInstalled": "Discord ist nicht Teil dieser Installation. Ein Administrator kann es hinzufügen.",
+                "notChecked": "Es konnte nicht geprüft werden, ob Discord hier verfügbar ist. Laden Sie die Seite neu, um es erneut zu versuchen.",
+                "allPlugins": "Alle Plugins ansehen",
+                "allChannels": "Alle Benachrichtigungskanäle"
             },
-            "skipHint": "Sie können diese jederzeit unter Einstellungen → Plugins verbinden."
+            "skipHint": "Sie können diese jederzeit unter Einstellungen verbinden."
         },
         "profileStep": {
             "title": "Was machen Sie beruflich?",
@@ -5460,7 +5476,10 @@
                 "notAvailableYet": "Für diesen Zeitplan noch nicht verfügbar",
                 "nodeOffline": "Der Computer ist offline",
                 "consentMissing": "Der Computer wurde nicht mit --manage gestartet",
-                "runsOnComputer": "Er läuft als Sitzung auf einem Computer und bleibt deshalb beim Agenten dieses Computers"
+                "runsOnComputer": "Er läuft als Sitzung auf einem Computer und bleibt deshalb beim Agenten dieses Computers",
+                "resumeFirst": "Pausiert. Setzen Sie ihn zuerst fort",
+                "workPaused": "Das Work ist pausiert. Setzen Sie zuerst das Work fort",
+                "workReadOnly": "Sie können dieses Work ansehen, aber nicht ändern"
             },
             "nextReasons": {
                 "paused": "Pausiert: Das Intervall bleibt erhalten",
@@ -5576,6 +5595,20 @@
             "create": {
                 "button": "Erstellen",
                 "inboundTriggerHint": "Ein signierter Webhook, der eine Aufgabe anlegt"
+            },
+            "workControls": {
+                "updateStarted": "Die Aktualisierung von „{name}“ läuft. Das Work zeigt den Fortschritt.",
+                "synced": "„{name}“ ist mit seinem Daten-Repository synchron.",
+                "syncStarted": "Die Synchronisierung von „{name}“ läuft noch. Das Ergebnis steht in der Aktivität.",
+                "syncRetryLater": "Die letzte Synchronisierung von „{name}“ ist gerade erst fehlgeschlagen. Versuchen Sie es in ein paar Minuten erneut.",
+                "syncBusy": "„{name}“ wird gerade aktualisiert. Versuchen Sie es erneut, wenn das fertig ist.",
+                "syncNothing": "„{name}“ hat noch keine Daten zum Synchronisieren.",
+                "syncSkipped": "„{name}“ wurde nicht synchronisiert. Der Grund steht in der Aktivität.",
+                "syncFailed": "Die Synchronisierung von „{name}“ ist fehlgeschlagen. Der Grund steht in der Aktivität.",
+                "openActivity": "Aktivität öffnen",
+                "resumeRefused": "„{name}“ konnte nicht fortgesetzt werden. Die Seite mit seinem Zeitplan zeigt, was fehlt.",
+                "planLimit": "Ihr Tarif erlaubt keine weiteren geplanten Works. Pausieren Sie ein anderes oder ändern Sie Ihren Tarif.",
+                "openSchedule": "Zeitplan öffnen"
             }
         },
         "activity": {

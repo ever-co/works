@@ -471,10 +471,26 @@
             },
             "discord": {
                 "name": "Discord",
-                "description": "The Ever Works app for Discord is on the way.",
-                "comingSoon": "Coming soon"
+                "description": "Post notifications from Ever Works into a Discord channel. It only sends messages: it does not read the channel or answer there.",
+                "action": "Connect Discord",
+                "close": "Close",
+                "loading": "Looking for a connected Discord channel…",
+                "webhookHelp": "In Discord, open the settings of the channel, choose Integrations, then Webhooks, and copy the webhook URL.",
+                "connect": "Connect and send a test message",
+                "invalidUrl": "This is not a Discord webhook URL. It should start with https://discord.com/api/webhooks/",
+                "saveFailed": "The Discord channel could not be saved. Please try again.",
+                "testFailed": "Discord did not accept the test message. Check that the webhook URL is complete and still exists, then try again.",
+                "notRemoved": "The test message did not arrive, and the saved channel could not be removed. Remove it under “{link}” below, then try again.",
+                "connected": "Discord is connected. A test message is now in your channel.",
+                "alreadyConnected": "Already connected: {names}",
+                "nextStep": "Nothing else is posted until you choose which notifications go there.",
+                "chooseNotifications": "Choose notifications",
+                "notInstalled": "Discord is not part of this installation. An administrator can add it.",
+                "notChecked": "It could not be checked whether Discord is available here. Reload the page to try again.",
+                "allPlugins": "See all plugins",
+                "allChannels": "All notification channels"
             },
-            "skipHint": "You can connect these anytime from Settings → Plugins."
+            "skipHint": "You can connect these anytime from Settings."
         },
         "profileStep": {
             "title": "What do you do?",
@@ -5788,7 +5804,10 @@
                 "notAvailableYet": "Not available for this schedule yet",
                 "nodeOffline": "The computer is offline",
                 "consentMissing": "The computer was not started with --manage",
-                "runsOnComputer": "It runs as a session on a computer, so it stays with that computer's agent"
+                "runsOnComputer": "It runs as a session on a computer, so it stays with that computer's agent",
+                "resumeFirst": "Paused. Resume it first",
+                "workPaused": "The Work is paused. Resume the Work first",
+                "workReadOnly": "You can view this Work, but not change it"
             },
             "nextReasons": {
                 "paused": "Paused — the cadence is kept",
@@ -5906,6 +5925,20 @@
             "create": {
                 "button": "Create",
                 "inboundTriggerHint": "A signed webhook that spawns a task"
+            },
+            "workControls": {
+                "updateStarted": "The update of “{name}” is running. The Work shows its progress.",
+                "synced": "“{name}” is in sync with its data repository.",
+                "syncStarted": "The sync of “{name}” is still running. Activity shows the result.",
+                "syncRetryLater": "The last sync of “{name}” failed a moment ago. Try again in a few minutes.",
+                "syncBusy": "“{name}” is being updated right now. Try again when that is done.",
+                "syncNothing": "“{name}” has no data to sync yet.",
+                "syncSkipped": "“{name}” was not synced. Activity shows the reason.",
+                "syncFailed": "The sync of “{name}” failed. Activity shows the reason.",
+                "openActivity": "Open Activity",
+                "resumeRefused": "“{name}” could not be resumed. Its schedule page shows what is missing.",
+                "planLimit": "Your plan allows no more scheduled Works. Pause another one, or change your plan.",
+                "openSchedule": "Open its schedule"
             }
         },
         "activity": {

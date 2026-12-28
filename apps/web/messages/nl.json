@@ -747,10 +747,26 @@
             },
             "discord": {
                 "name": "Discord",
-                "description": "De Ever Works-app voor Discord is onderweg.",
-                "comingSoon": "Binnenkort beschikbaar"
+                "description": "Plaats meldingen van Ever Works in een Discord-kanaal. Er worden alleen berichten verstuurd: het kanaal wordt niet gelezen en er wordt daar niet geantwoord.",
+                "action": "Discord verbinden",
+                "close": "Sluiten",
+                "loading": "Zoeken naar een verbonden Discord-kanaal…",
+                "webhookHelp": "Open in Discord de instellingen van het kanaal, kies Integraties, dan Webhooks, en kopieer de webhook-URL.",
+                "connect": "Verbinden en testbericht sturen",
+                "invalidUrl": "Dit is geen webhook-URL van Discord. Die hoort te beginnen met https://discord.com/api/webhooks/",
+                "saveFailed": "Het Discord-kanaal kon niet worden opgeslagen. Probeer het opnieuw.",
+                "testFailed": "Discord heeft het testbericht niet geaccepteerd. Controleer of de webhook-URL volledig is en nog bestaat, en probeer het opnieuw.",
+                "notRemoved": "Het testbericht is niet aangekomen en het opgeslagen kanaal kon niet worden verwijderd. Verwijder het hieronder via “{link}” en probeer het opnieuw.",
+                "connected": "Discord is verbonden. Er staat nu een testbericht in je kanaal.",
+                "alreadyConnected": "Al verbonden: {names}",
+                "nextStep": "Er wordt verder niets geplaatst totdat je kiest welke meldingen daarheen gaan.",
+                "chooseNotifications": "Meldingen kiezen",
+                "notInstalled": "Discord maakt geen deel uit van deze installatie. Een beheerder kan het toevoegen.",
+                "notChecked": "Er kon niet worden nagegaan of Discord hier beschikbaar is. Laad de pagina opnieuw om het nog eens te proberen.",
+                "allPlugins": "Alle plug-ins bekijken",
+                "allChannels": "Alle meldingskanalen"
             },
-            "skipHint": "Je kunt deze op elk moment verbinden via Instellingen → Plug-ins."
+            "skipHint": "Je kunt deze op elk moment verbinden via Instellingen."
         },
         "profileStep": {
             "title": "Wat voor werk doe je?",
@@ -15962,7 +15978,10 @@
                 "notAvailableYet": "Nog niet beschikbaar voor deze planning",
                 "nodeOffline": "De computer is offline",
                 "consentMissing": "De computer is niet gestart met --manage",
-                "runsOnComputer": "Hij draait als sessie op een computer en blijft daarom bij de agent van die computer"
+                "runsOnComputer": "Hij draait als sessie op een computer en blijft daarom bij de agent van die computer",
+                "resumeFirst": "Gepauzeerd. Hervat het eerst",
+                "workPaused": "Het Work is gepauzeerd. Hervat eerst het Work",
+                "workReadOnly": "Je kunt dit Work bekijken, maar niet wijzigen"
             },
             "nextReasons": {
                 "paused": "Gepauzeerd: de frequentie blijft bewaard",
@@ -16078,6 +16097,20 @@
             "create": {
                 "button": "Aanmaken",
                 "inboundTriggerHint": "Een ondertekende webhook die een taak aanmaakt"
+            },
+            "workControls": {
+                "updateStarted": "De update van “{name}” loopt. Het Work toont de voortgang.",
+                "synced": "“{name}” is gesynchroniseerd met zijn gegevensrepository.",
+                "syncStarted": "De synchronisatie van “{name}” loopt nog. Het resultaat komt in Activiteit.",
+                "syncRetryLater": "De laatste synchronisatie van “{name}” is zojuist mislukt. Probeer het over een paar minuten opnieuw.",
+                "syncBusy": "“{name}” wordt nu bijgewerkt. Probeer het opnieuw als dat klaar is.",
+                "syncNothing": "“{name}” heeft nog geen gegevens om te synchroniseren.",
+                "syncSkipped": "“{name}” is niet gesynchroniseerd. De reden staat in Activiteit.",
+                "syncFailed": "De synchronisatie van “{name}” is mislukt. De reden staat in Activiteit.",
+                "openActivity": "Activiteit openen",
+                "resumeRefused": "“{name}” kon niet worden hervat. De pagina met de planning laat zien wat er ontbreekt.",
+                "planLimit": "Je abonnement staat niet meer geplande Works toe. Pauzeer een ander Work of wijzig je abonnement.",
+                "openSchedule": "Planning openen"
             }
         },
         "triggers": {

@@ -127,7 +127,10 @@ export type ScheduleControlReasonKey =
     | 'notAvailableYet'
     | 'nodeOffline'
     | 'consentMissing'
-    | 'runsOnComputer';
+    | 'runsOnComputer'
+    | 'resumeFirst'
+    | 'workPaused'
+    | 'workReadOnly';
 
 export interface ScheduleControls {
     runNow: boolean;
@@ -202,7 +205,7 @@ export interface ScheduleHealthSummary {
     degradedSources: ScheduleSourceType[];
 }
 
-/** `POST /api/schedules/:id/run-now`. A Mission tick carries no run id. */
+/** `POST /api/schedules/:id/run-now`. Only `run` carries run ids: the other kinds make no Run. */
 export type ScheduleRunNowResult =
     | {
           kind: 'run';
@@ -221,6 +224,21 @@ export type ScheduleRunNowResult =
           outcome: string;
           ideasCreated: number | null;
           ideasQueued: number | null;
+      }
+    | {
+          kind: 'work-update';
+          scheduleId: string;
+          workId: string;
+          ownerLink: string;
+          nextRunAt: string | null;
+      }
+    | {
+          kind: 'data-sync';
+          scheduleId: string;
+          workId: string;
+          ownerLink: string;
+          outcome: 'synced' | 'started' | 'skipped' | 'failed';
+          reason: string | null;
       };
 
 export interface GetSchedulesParams {

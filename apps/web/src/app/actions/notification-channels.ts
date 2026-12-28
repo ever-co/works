@@ -64,6 +64,22 @@ function apiErrorText(error: unknown): string | undefined {
     return undefined;
 }
 
+/**
+ * The names of the person's channels of one provider. Only the names: the full
+ * record carries the webhook address. Empty when the list cannot be read.
+ */
+export async function listNotificationChannelNames(pluginId: string): Promise<string[]> {
+    await ensureAuth();
+    try {
+        const channels = await notificationChannelsAPI.list();
+        return channels
+            .filter((channel) => channel.pluginId === pluginId)
+            .map((channel) => channel.name);
+    } catch {
+        return [];
+    }
+}
+
 /** Create a notification channel (Add-channel wizard submit). */
 export async function createNotificationChannel(
     input: CreateChannelDto,

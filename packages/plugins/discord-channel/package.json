@@ -64,6 +64,10 @@
 					}
 				}
 			},
+			"uiHints": {
+				"includeInOnboarding": true,
+				"onboardingPriority": 2
+			},
 			"distribution": "registry"
 		}
 	},
