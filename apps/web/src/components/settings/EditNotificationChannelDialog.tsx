@@ -2,7 +2,7 @@
 
 import { useState, useTransition, type FormEvent } from 'react';
 import { useTranslations } from 'next-intl';
-import { updateNotificationChannel } from '@/app/actions/notification-channels';
+import { editNotificationChannel, type ChannelEdit } from '@/app/actions/notification-channels';
 import { Button } from '@/components/ui/button';
 import {
     Dialog,
@@ -12,7 +12,7 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
-import type { NotificationChannel, UpdateChannelDto } from '@/lib/api/notification-channels';
+import type { NotificationChannel } from '@/lib/api/notification-channels';
 import { NotificationChannelFields } from './NotificationChannelFields';
 import { isNameTaken } from './notification-channel-names';
 import { findProvider, providerLabel, type ProviderField } from './notification-channel-providers';
@@ -88,16 +88,15 @@ export function EditNotificationChannelDialog({ channel, channels, onClose, onSa
         return t('errors.fieldRequired', { field: t(`fields.${missing.labelKey}`) });
     }
 
-    function changes(): UpdateChannelDto {
-        const input: UpdateChannelDto = {};
-        if (newName !== channel.name) input.name = newName;
+    function changes(): ChannelEdit {
+        const edit: ChannelEdit = {};
+        if (newName !== channel.name) edit.name = newName;
         const changedFields = fields.filter(isChanged);
         if (changedFields.length > 0) {
             const changed = changedFields.map((field) => [field.key, typedValue(field)]);
-            // The API replaces the details as a whole: what this form does not show stays.
-            input.targetConfig = { ...channel.targetConfig, ...Object.fromEntries(changed) };
+            edit.details = Object.fromEntries(changed);
         }
-        return input;
+        return edit;
     }
 
     const hasChanges = Object.keys(changes()).length > 0;
@@ -120,7 +119,7 @@ export function EditNotificationChannelDialog({ channel, channels, onClose, onSa
         }
         startSaving(async () => {
             try {
-                const result = await updateNotificationChannel(channel.id, changes());
+                const result = await editNotificationChannel(channel.id, changes());
                 if (result.success && result.channel) {
                     onSaved(result.channel);
                     return;

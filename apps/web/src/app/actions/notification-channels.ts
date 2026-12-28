@@ -81,14 +81,54 @@ export async function createNotificationChannel(
     }
 }
 
-/** Change the name or the delivery details of a channel, or pause and resume it. */
-export async function updateNotificationChannel(
+/** What a person changed in the edit form. `details` holds only the changed fields. */
+export interface ChannelEdit {
+    name?: string;
+    details?: Record<string, string>;
+}
+
+/**
+ * The API replaces the details as a whole, and the page may be older than what is saved. So the
+ * changed fields go into the details of now: a token replaced in another tab stays.
+ */
+async function savedDetailsWith(
     id: string,
-    input: UpdateChannelDto,
+    changed: Record<string, string>,
+): Promise<Record<string, unknown>> {
+    const channels = await notificationChannelsAPI.list({ includeDisabled: true });
+    const saved = channels.find((channel) => channel.id === id);
+    return { ...saved?.targetConfig, ...changed };
+}
+
+/** Change the name or the delivery details of a channel. */
+export async function editNotificationChannel(
+    id: string,
+    edit: ChannelEdit,
 ): Promise<ChannelMutationResult> {
     await ensureAuth();
     try {
+        const input: UpdateChannelDto = {};
+        if (edit.name) input.name = edit.name;
+        if (edit.details) input.targetConfig = await savedDetailsWith(id, edit.details);
         const channel = await notificationChannelsAPI.update(id, input);
+        revalidateChannels();
+        return { success: true, channel };
+    } catch (error) {
+        return {
+            success: false,
+            error: apiErrorText(error),
+        };
+    }
+}
+
+/** Pause a channel, or resume it. */
+export async function pauseNotificationChannel(
+    id: string,
+    disabled: boolean,
+): Promise<ChannelMutationResult> {
+    await ensureAuth();
+    try {
+        const channel = await notificationChannelsAPI.update(id, { disabled });
         revalidateChannels();
         return { success: true, channel };
     } catch (error) {

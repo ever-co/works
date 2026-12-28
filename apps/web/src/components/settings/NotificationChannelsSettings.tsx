@@ -7,7 +7,7 @@ import {
     createNotificationChannel,
     sendNotificationChannelTest,
     deleteNotificationChannel,
-    updateNotificationChannel,
+    pauseNotificationChannel,
     type ChannelTestResult,
 } from '@/app/actions/notification-channels';
 import { EditNotificationChannelDialog } from './EditNotificationChannelDialog';
@@ -121,9 +121,7 @@ export function NotificationChannelsSettings({ initialChannels }: Props) {
         const isPaused = Boolean(channel.disabledAt);
         const failedText = pauseFailedText(isPaused);
         try {
-            const result = await updateNotificationChannel(channel.id, {
-                disabled: !isPaused,
-            });
+            const result = await pauseNotificationChannel(channel.id, !isPaused);
             if (!result.success || !result.channel) return result.error || failedText;
             changeChannel(channel.id, result.channel);
             return null;

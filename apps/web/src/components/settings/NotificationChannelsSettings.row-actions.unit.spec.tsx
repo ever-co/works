@@ -8,7 +8,8 @@ const actions = vi.hoisted(() => ({
     createNotificationChannel: vi.fn(),
     sendNotificationChannelTest: vi.fn(),
     deleteNotificationChannel: vi.fn(),
-    updateNotificationChannel: vi.fn(),
+    editNotificationChannel: vi.fn(),
+    pauseNotificationChannel: vi.fn(),
     listNotificationChannelDeliveries: vi.fn(),
 }));
 vi.mock('@/app/actions/notification-channels', () => actions);
@@ -60,9 +61,9 @@ describe('what can be done with a channel after it was added', () => {
     beforeEach(() => vi.resetAllMocks());
     afterEach(cleanup);
 
-    it('changes the address and keeps the details that the form does not show', async () => {
+    it('sends only what was changed, so that nothing else is replaced', async () => {
         const saved = { ...TEAM_CHANNEL, name: 'Shop alerts' };
-        actions.updateNotificationChannel.mockResolvedValue({ success: true, channel: saved });
+        actions.editNotificationChannel.mockResolvedValue({ success: true, channel: saved });
         renderPage([TEAM_CHANNEL]);
 
         press('Edit');
@@ -72,15 +73,15 @@ describe('what can be done with a channel after it was added', () => {
         press('Save changes');
 
         expect(await screen.findByText('Shop alerts')).toBeVisible();
-        expect(actions.updateNotificationChannel).toHaveBeenCalledWith('channel-1', {
+        expect(actions.editNotificationChannel).toHaveBeenCalledWith('channel-1', {
             name: 'Shop alerts',
-            targetConfig: { webhookUrl: NEW_ADDRESS, username: 'Works' },
+            details: { webhookUrl: NEW_ADDRESS },
         });
         await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
     });
 
     it('never shows a saved token, and keeps it when its field stays empty', async () => {
-        actions.updateNotificationChannel.mockResolvedValue({
+        actions.editNotificationChannel.mockResolvedValue({
             success: true,
             channel: BOT_CHANNEL,
         });
@@ -92,8 +93,8 @@ describe('what can be done with a channel after it was added', () => {
         press('Save changes');
 
         await waitFor(() =>
-            expect(actions.updateNotificationChannel).toHaveBeenCalledWith('channel-2', {
-                targetConfig: { botToken: 'sample-token', chatId: '@new' },
+            expect(actions.editNotificationChannel).toHaveBeenCalledWith('channel-2', {
+                details: { chatId: '@new' },
             }),
         );
     });
@@ -114,7 +115,7 @@ describe('what can be done with a channel after it was added', () => {
         press('Save changes');
         expect(screen.getByRole('alert')).toHaveTextContent('Incoming Webhook URL is required.');
         expect(screen.getByLabelText('Name')).toHaveValue('Shop alerts');
-        expect(actions.updateNotificationChannel).not.toHaveBeenCalled();
+        expect(actions.editNotificationChannel).not.toHaveBeenCalled();
     });
 
     it('does not add a channel under the name of a paused one', () => {
@@ -136,8 +137,8 @@ describe('what can be done with a channel after it was added', () => {
 
     it('pauses a channel, and resumes one that was paused before', async () => {
         const paused = { ...TEAM_CHANNEL, disabledAt: '2026-12-20T09:00:00.000Z' };
-        actions.updateNotificationChannel.mockResolvedValueOnce({ success: true, channel: paused });
-        actions.updateNotificationChannel.mockResolvedValueOnce({
+        actions.pauseNotificationChannel.mockResolvedValueOnce({ success: true, channel: paused });
+        actions.pauseNotificationChannel.mockResolvedValueOnce({
             success: true,
             channel: TEAM_CHANNEL,
         });
@@ -150,14 +151,14 @@ describe('what can be done with a channel after it was added', () => {
         press('Resume');
         expect(await screen.findByRole('button', { name: 'Test' })).toBeVisible();
         expect(screen.queryByText('Paused')).toBeNull();
-        expect(actions.updateNotificationChannel.mock.calls).toEqual([
-            ['channel-1', { disabled: true }],
-            ['channel-1', { disabled: false }],
+        expect(actions.pauseNotificationChannel.mock.calls).toEqual([
+            ['channel-1', true],
+            ['channel-1', false],
         ]);
     });
 
     it('says that a channel could not be paused, also when no answer came', async () => {
-        actions.updateNotificationChannel.mockRejectedValue(new Error('offline'));
+        actions.pauseNotificationChannel.mockRejectedValue(new Error('offline'));
         renderPage([TEAM_CHANNEL]);
 
         press('Pause');
@@ -208,7 +209,7 @@ describe('what can be done with a channel after it was added', () => {
             success: true,
             status: 'delivered',
         });
-        actions.updateNotificationChannel.mockResolvedValue({
+        actions.editNotificationChannel.mockResolvedValue({
             success: true,
             channel: { id: TEAM_CHANNEL.id, name: 'Shop alerts' },
         });
