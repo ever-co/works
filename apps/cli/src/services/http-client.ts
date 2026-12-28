@@ -75,9 +75,12 @@ export class HttpClient {
                         this.apiUrl = this.ensureApiEndpoint(credentials.apiUrl);
                         config.baseURL = this.apiUrl;
                     }
-                    const organization = chooseOrganization(credentials.organization);
-                    if (organization.slug && !isPersonalRequest(config.url)) {
-                        config.headers[ORGANIZATION_HEADER] = organization.slug;
+                    // Reading the choice can fail, and that must not stop a personal request.
+                    if (!isPersonalRequest(config.url)) {
+                        const organization = chooseOrganization(credentials.organization);
+                        if (organization.slug) {
+                            config.headers[ORGANIZATION_HEADER] = organization.slug;
+                        }
                     }
                 }
                 return config;
