@@ -8267,7 +8267,7 @@
             "leave": {
                 "menu": "Autres actions pour ce Work",
                 "action": "Quitter ce Work",
-                "title": "Quitter {name} ?",
+                "title": "Quitter {name} ?",
                 "description": "Vous perdez l'accès à ce Work et il disparaît de votre liste. Rien de ce qu'il contient n'est supprimé. Seule une nouvelle invitation du propriétaire ou d'un gestionnaire vous permet de revenir.",
                 "confirm": "Quitter le Work",
                 "cancel": "Annuler",
