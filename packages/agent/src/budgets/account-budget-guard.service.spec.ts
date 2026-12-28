@@ -140,6 +140,21 @@ describe('AccountBudgetGuardService', () => {
         await expect(guard.assertCanPayFor(USER_ID, free)).resolves.toBeUndefined();
     });
 
+    it('a price that cannot be read stops nobody but a stopped account', async () => {
+        const provider = { getPricing: () => Promise.reject(new Error('no price list')) };
+        const withoutCap = build({ capCents: null, allowOverage: true, spentCents: 0 });
+        const stopped = build({
+            capCents: String(CAP_CENTS),
+            allowOverage: false,
+            spentCents: SPENT_CENTS,
+        });
+
+        await expect(withoutCap.guard.assertCanPayFor(USER_ID, provider)).resolves.toBeUndefined();
+        await expect(stopped.guard.assertCanPayFor(USER_ID, provider)).rejects.toBeInstanceOf(
+            BudgetExceededException,
+        );
+    });
+
     it('lets the call through when the settings cannot be read', async () => {
         const { guard, findOne } = build({
             capCents: String(CAP_CENTS),
