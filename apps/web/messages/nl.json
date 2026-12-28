@@ -20760,5 +20760,42 @@
         "confirming": "Bevestigen…",
         "confirmed": "Adres bevestigd. Agenten kunnen er nu e-mail vanaf sturen.",
         "invalid": "Deze link is ongeldig of verlopen (links werken 24 uur). Stuur een nieuwe via {settings} → {integrations} → {emails}."
+    },
+    "share": {
+        "readOnly": "Alleen-lezen weergave",
+        "description": "Een alleen-lezen weergave van een workspace: het takenbord, de agenten en wat ze het laatst hebben gedaan.",
+        "justNow": "zojuist",
+        "updated": "Bijgewerkt {time}",
+        "paused": "Gepauzeerd",
+        "resume": "Hervatten",
+        "refresh": "Nu vernieuwen",
+        "throttled": "Te veel verzoeken. Deze weergave wordt over een minuut weer vernieuwd.",
+        "loadFailed": "Deze weergave kon niet worden geladen. Er wordt vanzelf een nieuwe poging gedaan.",
+        "refreshFailed": "Deze weergave kon niet worden vernieuwd. Je ziet de laatste update; er wordt vanzelf een nieuwe poging gedaan.",
+        "empty": "Nog niets op het bord.",
+        "emptyColumn": "Niets hier",
+        "more": "+{count} meer",
+        "stale": "Geen recente voortgang",
+        "waitingOnPerson": "Wacht op een persoon",
+        "columns": {
+            "backlog": "Backlog",
+            "inFlight": "In uitvoering",
+            "needsYou": "Jij bent aan zet",
+            "done": "Klaar"
+        },
+        "agents": {
+            "title": "Agenten",
+            "working": "Bezig",
+            "idle": "Inactief",
+            "paused": "Gepauzeerd",
+            "inFlight": "{count} in uitvoering"
+        },
+        "recently": "Recent",
+        "someone": "Iemand",
+        "moved": "<b>{actor}</b>: taak verplaatst naar {to, select, backlog {“Backlog”} in_flight {“In uitvoering”} needs_you {“Jij bent aan zet”} done {“Klaar”} other {een andere kolom}}",
+        "notActive": {
+            "title": "Deze link is niet meer actief",
+            "body": "Als iemand hem met je heeft gedeeld, vraag dan om een nieuwe."
+        }
     }
 }

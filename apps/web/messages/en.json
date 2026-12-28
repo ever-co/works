@@ -20876,5 +20876,42 @@
         "confirming": "Confirming…",
         "confirmed": "Address confirmed. Agents can now send email from it.",
         "invalid": "This link is invalid or has expired (links work for 24 hours). Send a new one from {settings} → {integrations} → {emails}."
+    },
+    "share": {
+        "readOnly": "Read-only view",
+        "description": "A read-only view of a workspace: its task board, its agents and what they did last.",
+        "justNow": "just now",
+        "updated": "Updated {time}",
+        "paused": "Paused",
+        "resume": "Resume",
+        "refresh": "Refresh now",
+        "throttled": "Too many requests. This view will refresh again in a minute.",
+        "loadFailed": "This view could not be loaded. It tries again by itself.",
+        "refreshFailed": "This view could not be refreshed. You are looking at the last update; it tries again by itself.",
+        "empty": "Nothing on the board yet.",
+        "emptyColumn": "Nothing here",
+        "more": "+{count} more",
+        "stale": "No recent progress",
+        "waitingOnPerson": "Waiting on a person",
+        "columns": {
+            "backlog": "Backlog",
+            "inFlight": "In flight",
+            "needsYou": "Needs you",
+            "done": "Done"
+        },
+        "agents": {
+            "title": "Agents",
+            "working": "Working",
+            "idle": "Idle",
+            "paused": "Paused",
+            "inFlight": "{count} in flight"
+        },
+        "recently": "Recently",
+        "someone": "Someone",
+        "moved": "<b>{actor}</b> moved a task to {to, select, backlog {Backlog} in_flight {In flight} needs_you {Needs you} done {Done} other {another column}}",
+        "notActive": {
+            "title": "This link is no longer active",
+            "body": "If someone shared it with you, ask them for a new one."
+        }
     }
 }

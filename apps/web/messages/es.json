@@ -20759,5 +20759,42 @@
         "confirming": "Confirmando…",
         "confirmed": "Dirección confirmada. Los agentes ya pueden enviar correos desde ella.",
         "invalid": "Este enlace no es válido o ha caducado (los enlaces funcionan durante 24 horas). Envía uno nuevo desde {settings} → {integrations} → {emails}."
+    },
+    "share": {
+        "readOnly": "Vista de solo lectura",
+        "description": "Una vista de solo lectura de un espacio de trabajo: su tablero de tareas, sus agentes y lo último que hicieron.",
+        "justNow": "ahora mismo",
+        "updated": "Actualizado {time}",
+        "paused": "En pausa",
+        "resume": "Reanudar",
+        "refresh": "Actualizar ahora",
+        "throttled": "Demasiadas solicitudes. Esta vista se actualizará de nuevo en un minuto.",
+        "loadFailed": "No se pudo cargar esta vista. Lo intentará de nuevo automáticamente.",
+        "refreshFailed": "No se pudo actualizar esta vista. Estás viendo la última actualización; lo intentará de nuevo automáticamente.",
+        "empty": "Todavía no hay nada en el tablero.",
+        "emptyColumn": "No hay nada aquí",
+        "more": "+{count} más",
+        "stale": "Sin avances recientes",
+        "waitingOnPerson": "Esperando a una persona",
+        "columns": {
+            "backlog": "Pendiente",
+            "inFlight": "En progreso",
+            "needsYou": "Requiere tu intervención",
+            "done": "Hecho"
+        },
+        "agents": {
+            "title": "Agentes",
+            "working": "Trabajando",
+            "idle": "Inactivo",
+            "paused": "En pausa",
+            "inFlight": "{count} en progreso"
+        },
+        "recently": "Recientemente",
+        "someone": "Alguien",
+        "moved": "<b>{actor}</b>: tarea movida a {to, select, backlog {«Pendiente»} in_flight {«En progreso»} needs_you {«Requiere tu intervención»} done {«Hecho»} other {otra columna}}",
+        "notActive": {
+            "title": "Este enlace ya no está activo",
+            "body": "Si alguien lo compartió contigo, pídele uno nuevo."
+        }
     }
 }

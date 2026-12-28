@@ -20760,5 +20760,42 @@
         "confirming": "Mengonfirmasi…",
         "confirmed": "Alamat dikonfirmasi. Agen kini bisa mengirim email darinya.",
         "invalid": "Tautan ini tidak valid atau sudah kedaluwarsa (tautan berlaku 24 jam). Kirim yang baru dari {settings} → {integrations} → {emails}."
+    },
+    "share": {
+        "readOnly": "Tampilan hanya-baca",
+        "description": "Tampilan hanya-baca sebuah ruang kerja: papan tugasnya, agennya, dan yang terakhir mereka kerjakan.",
+        "justNow": "baru saja",
+        "updated": "Diperbarui {time}",
+        "paused": "Dijeda",
+        "resume": "Lanjutkan",
+        "refresh": "Segarkan sekarang",
+        "throttled": "Terlalu banyak permintaan. Tampilan ini akan disegarkan lagi dalam satu menit.",
+        "loadFailed": "Tampilan ini tidak dapat dimuat. Akan dicoba lagi secara otomatis.",
+        "refreshFailed": "Tampilan ini tidak dapat disegarkan. Anda melihat pembaruan terakhir; akan dicoba lagi secara otomatis.",
+        "empty": "Belum ada apa pun di papan.",
+        "emptyColumn": "Tidak ada apa pun di sini",
+        "more": "+{count} lainnya",
+        "stale": "Tidak ada kemajuan baru-baru ini",
+        "waitingOnPerson": "Menunggu seseorang",
+        "columns": {
+            "backlog": "Daftar tunggu",
+            "inFlight": "Dalam proses",
+            "needsYou": "Perlu tindakan Anda",
+            "done": "Selesai"
+        },
+        "agents": {
+            "title": "Agen",
+            "working": "Bekerja",
+            "idle": "Senggang",
+            "paused": "Dijeda",
+            "inFlight": "{count} dalam proses"
+        },
+        "recently": "Baru-baru ini",
+        "someone": "Seseorang",
+        "moved": "<b>{actor}</b> memindahkan sebuah tugas ke {to, select, backlog {Daftar tunggu} in_flight {Dalam proses} needs_you {Perlu tindakan Anda} done {Selesai} other {kolom lain}}",
+        "notActive": {
+            "title": "Tautan ini tidak aktif lagi",
+            "body": "Jika seseorang membagikannya kepada Anda, mintalah tautan yang baru."
+        }
     }
 }

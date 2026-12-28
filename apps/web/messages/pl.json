@@ -20760,5 +20760,42 @@
         "confirming": "Potwierdzanie…",
         "confirmed": "Adres potwierdzony. Agenci mogą teraz wysyłać z niego wiadomości.",
         "invalid": "Ten link jest nieprawidłowy lub wygasł (linki działają przez 24 godziny). Wyślij nowy w: {settings} → {integrations} → {emails}."
+    },
+    "share": {
+        "readOnly": "Widok tylko do odczytu",
+        "description": "Widok obszaru roboczego tylko do odczytu: tablica zadań, agenci i to, co ostatnio zrobili.",
+        "justNow": "przed chwilą",
+        "updated": "Zaktualizowano {time}",
+        "paused": "Wstrzymano",
+        "resume": "Wznów",
+        "refresh": "Odśwież teraz",
+        "throttled": "Zbyt wiele żądań. Ten widok odświeży się ponownie za minutę.",
+        "loadFailed": "Nie udało się wczytać tego widoku. Kolejna próba nastąpi automatycznie.",
+        "refreshFailed": "Nie udało się odświeżyć tego widoku. Widzisz ostatnią aktualizację; kolejna próba nastąpi automatycznie.",
+        "empty": "Na tablicy jeszcze nic nie ma.",
+        "emptyColumn": "Nic tu nie ma",
+        "more": "+{count} więcej",
+        "stale": "Brak postępów w ostatnim czasie",
+        "waitingOnPerson": "Czeka na człowieka",
+        "columns": {
+            "backlog": "Backlog",
+            "inFlight": "W toku",
+            "needsYou": "Czeka na Ciebie",
+            "done": "Zrobione"
+        },
+        "agents": {
+            "title": "Agenci",
+            "working": "Pracuje",
+            "idle": "Bezczynny",
+            "paused": "Wstrzymany",
+            "inFlight": "{count} w toku"
+        },
+        "recently": "Ostatnio",
+        "someone": "Ktoś",
+        "moved": "<b>{actor}</b>: przeniesiono zadanie do {to, select, backlog {„Backlog”} in_flight {„W toku”} needs_you {„Czeka na Ciebie”} done {„Zrobione”} other {innej kolumny}}",
+        "notActive": {
+            "title": "Ten link nie jest już aktywny",
+            "body": "Jeśli ktoś Ci go udostępnił, poproś o nowy."
+        }
     }
 }

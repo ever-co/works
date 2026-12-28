@@ -20760,5 +20760,42 @@
         "confirming": "Conferma in corso…",
         "confirmed": "Indirizzo confermato. Ora gli agenti possono inviare email da questo indirizzo.",
         "invalid": "Questo link non è valido o è scaduto (i link funzionano per 24 ore). Inviane uno nuovo da {settings} → {integrations} → {emails}."
+    },
+    "share": {
+        "readOnly": "Vista in sola lettura",
+        "description": "Una vista in sola lettura di un workspace: la sua bacheca dei task, i suoi agenti e le loro ultime attività.",
+        "justNow": "proprio ora",
+        "updated": "Aggiornato {time}",
+        "paused": "In pausa",
+        "resume": "Riprendi",
+        "refresh": "Aggiorna ora",
+        "throttled": "Troppe richieste. Questa vista si aggiornerà di nuovo tra un minuto.",
+        "loadFailed": "Impossibile caricare questa vista. Verrà fatto un nuovo tentativo automatico.",
+        "refreshFailed": "Impossibile aggiornare questa vista. Stai vedendo l’ultimo aggiornamento; verrà fatto un nuovo tentativo automatico.",
+        "empty": "Ancora niente sulla bacheca.",
+        "emptyColumn": "Niente qui",
+        "more": "+{count} in più",
+        "stale": "Nessun progresso recente",
+        "waitingOnPerson": "In attesa di una persona",
+        "columns": {
+            "backlog": "Backlog",
+            "inFlight": "In corso",
+            "needsYou": "Richiede il tuo intervento",
+            "done": "Completato"
+        },
+        "agents": {
+            "title": "Agenti",
+            "working": "Al lavoro",
+            "idle": "Inattivo",
+            "paused": "In pausa",
+            "inFlight": "{count} in corso"
+        },
+        "recently": "Di recente",
+        "someone": "Qualcuno",
+        "moved": "<b>{actor}</b>: task spostato in {to, select, backlog {«Backlog»} in_flight {«In corso»} needs_you {«Richiede il tuo intervento»} done {«Completato»} other {un’altra colonna}}",
+        "notActive": {
+            "title": "Questo link non è più attivo",
+            "body": "Se qualcuno lo ha condiviso con te, chiedigliene uno nuovo."
+        }
     }
 }

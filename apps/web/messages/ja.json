@@ -20760,5 +20760,42 @@
         "confirming": "確認中…",
         "confirmed": "アドレスを確認しました。エージェントはこのアドレスからメールを送信できます。",
         "invalid": "このリンクは無効か、有効期限が切れています（リンクの有効期間は 24 時間です）。{settings} → {integrations} → {emails} から新しいリンクを送信してください。"
+    },
+    "share": {
+        "readOnly": "読み取り専用ビュー",
+        "description": "ワークスペースの読み取り専用ビューです。タスクボード、エージェント、最近の作業を表示します。",
+        "justNow": "たった今",
+        "updated": "更新: {time}",
+        "paused": "一時停止中",
+        "resume": "再開",
+        "refresh": "今すぐ更新",
+        "throttled": "リクエストが多すぎます。このビューは 1 分後に再び更新されます。",
+        "loadFailed": "このビューを読み込めませんでした。自動的に再試行します。",
+        "refreshFailed": "このビューを更新できませんでした。表示しているのは最後の更新です。自動的に再試行します。",
+        "empty": "ボードにはまだ何もありません。",
+        "emptyColumn": "ここには何もありません",
+        "more": "他 +{count} 件",
+        "stale": "最近の進展なし",
+        "waitingOnPerson": "人の対応待ち",
+        "columns": {
+            "backlog": "バックログ",
+            "inFlight": "進行中",
+            "needsYou": "対応が必要",
+            "done": "完了"
+        },
+        "agents": {
+            "title": "エージェント",
+            "working": "作業中",
+            "idle": "アイドル",
+            "paused": "一時停止",
+            "inFlight": "{count} 件進行中"
+        },
+        "recently": "最近",
+        "someone": "誰か",
+        "moved": "<b>{actor}</b> がタスクを{to, select, backlog {「バックログ」} in_flight {「進行中」} needs_you {「対応が必要」} done {「完了」} other {別の列}}に移動しました",
+        "notActive": {
+            "title": "このリンクは無効になりました",
+            "body": "共有してくれた人に、新しいリンクを依頼してください。"
+        }
     }
 }

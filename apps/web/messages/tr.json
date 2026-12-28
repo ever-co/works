@@ -20760,5 +20760,42 @@
         "confirming": "Doğrulanıyor…",
         "confirmed": "Adres doğrulandı. Ajanlar artık bu adresten e-posta gönderebilir.",
         "invalid": "Bu bağlantı geçersiz veya süresi dolmuş (bağlantılar 24 saat çalışır). {settings} → {integrations} → {emails} bölümünden yenisini gönderin."
+    },
+    "share": {
+        "readOnly": "Salt okunur görünüm",
+        "description": "Bir çalışma alanının salt okunur görünümü: görev panosu, ajanları ve en son yaptıkları.",
+        "justNow": "az önce",
+        "updated": "Güncellendi: {time}",
+        "paused": "Duraklatıldı",
+        "resume": "Sürdür",
+        "refresh": "Şimdi yenile",
+        "throttled": "Çok fazla istek var. Bu görünüm bir dakika içinde yeniden yenilenecek.",
+        "loadFailed": "Bu görünüm yüklenemedi. Otomatik olarak yeniden denenecek.",
+        "refreshFailed": "Bu görünüm yenilenemedi. Son güncellemeyi görüyorsunuz; otomatik olarak yeniden denenecek.",
+        "empty": "Panoda henüz bir şey yok.",
+        "emptyColumn": "Burada bir şey yok",
+        "more": "+{count} daha",
+        "stale": "Son zamanlarda ilerleme yok",
+        "waitingOnPerson": "Bir kişiyi bekliyor",
+        "columns": {
+            "backlog": "Bekleyenler",
+            "inFlight": "Devam ediyor",
+            "needsYou": "Müdahaleniz gerekiyor",
+            "done": "Tamamlandı"
+        },
+        "agents": {
+            "title": "Ajanlar",
+            "working": "Çalışıyor",
+            "idle": "Boşta",
+            "paused": "Duraklatıldı",
+            "inFlight": "{count} görev devam ediyor"
+        },
+        "recently": "Son zamanlarda",
+        "someone": "Bir kişi",
+        "moved": "<b>{actor}</b> · bir görev şu sütuna taşındı: {to, select, backlog {Bekleyenler} in_flight {Devam ediyor} needs_you {Müdahaleniz gerekiyor} done {Tamamlandı} other {başka bir sütun}}",
+        "notActive": {
+            "title": "Bu bağlantı artık etkin değil",
+            "body": "Biri bunu sizinle paylaştıysa ondan yenisini isteyin."
+        }
     }
 }

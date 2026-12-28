@@ -20760,5 +20760,42 @@
         "confirming": "Confirmando…",
         "confirmed": "Endereço confirmado. Os agentes já podem enviar e-mails a partir dele.",
         "invalid": "Este link é inválido ou expirou (os links funcionam por 24 horas). Envie um novo em {settings} → {integrations} → {emails}."
+    },
+    "share": {
+        "readOnly": "Visualização somente leitura",
+        "description": "Uma visualização somente leitura de um espaço de trabalho: o quadro de tarefas, os agentes e o que eles fizeram por último.",
+        "justNow": "agora mesmo",
+        "updated": "Atualizado {time}",
+        "paused": "Em pausa",
+        "resume": "Retomar",
+        "refresh": "Atualizar agora",
+        "throttled": "Solicitações demais. Esta visualização será atualizada de novo em um minuto.",
+        "loadFailed": "Não foi possível carregar esta visualização. Uma nova tentativa será feita automaticamente.",
+        "refreshFailed": "Não foi possível atualizar esta visualização. Você está vendo a última atualização; uma nova tentativa será feita automaticamente.",
+        "empty": "Ainda não há nada no quadro.",
+        "emptyColumn": "Nada aqui",
+        "more": "+{count} mais",
+        "stale": "Sem avanços recentes",
+        "waitingOnPerson": "Aguardando uma pessoa",
+        "columns": {
+            "backlog": "Backlog",
+            "inFlight": "Em andamento",
+            "needsYou": "Precisa de você",
+            "done": "Concluído"
+        },
+        "agents": {
+            "title": "Agentes",
+            "working": "Trabalhando",
+            "idle": "Ocioso",
+            "paused": "Pausado",
+            "inFlight": "{count} em andamento"
+        },
+        "recently": "Recentemente",
+        "someone": "Alguém",
+        "moved": "<b>{actor}</b>: tarefa movida para {to, select, backlog {“Backlog”} in_flight {“Em andamento”} needs_you {“Precisa de você”} done {“Concluído”} other {outra coluna}}",
+        "notActive": {
+            "title": "Este link não está mais ativo",
+            "body": "Se alguém o compartilhou com você, peça um novo."
+        }
     }
 }

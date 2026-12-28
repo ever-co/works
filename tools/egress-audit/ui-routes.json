@@ -603,6 +603,11 @@
 			"source": "router"
 		},
 		{
+			"path": "/:locale/share/:token",
+			"file": "apps/web/src/app/[locale]/share/[token]/page.tsx",
+			"source": "router"
+		},
+		{
 			"path": "/:locale/skills",
 			"file": "apps/web/src/app/[locale]/(dashboard)/skills/page.tsx",
 			"source": "router"

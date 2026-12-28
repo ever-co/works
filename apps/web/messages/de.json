@@ -20759,5 +20759,42 @@
         "confirming": "Wird bestätigt…",
         "confirmed": "Adresse bestätigt. Agenten können jetzt E-Mails von ihr senden.",
         "invalid": "Dieser Link ist ungültig oder abgelaufen (Links gelten 24 Stunden). Senden Sie einen neuen unter {settings} → {integrations} → {emails}."
+    },
+    "share": {
+        "readOnly": "Schreibgeschützte Ansicht",
+        "description": "Eine schreibgeschützte Ansicht eines Arbeitsbereichs: das Aufgabenboard, die Agenten und was sie zuletzt getan haben.",
+        "justNow": "gerade eben",
+        "updated": "Aktualisiert {time}",
+        "paused": "Pausiert",
+        "resume": "Fortsetzen",
+        "refresh": "Jetzt aktualisieren",
+        "throttled": "Zu viele Anfragen. Diese Ansicht wird in einer Minute wieder aktualisiert.",
+        "loadFailed": "Diese Ansicht konnte nicht geladen werden. Es wird automatisch erneut versucht.",
+        "refreshFailed": "Diese Ansicht konnte nicht aktualisiert werden. Sie sehen den letzten Stand; es wird automatisch erneut versucht.",
+        "empty": "Auf dem Board ist noch nichts.",
+        "emptyColumn": "Hier ist nichts",
+        "more": "+{count} mehr",
+        "stale": "Kein Fortschritt in letzter Zeit",
+        "waitingOnPerson": "Wartet auf eine Person",
+        "columns": {
+            "backlog": "Backlog",
+            "inFlight": "In Bearbeitung",
+            "needsYou": "Sie sind gefragt",
+            "done": "Erledigt"
+        },
+        "agents": {
+            "title": "Agenten",
+            "working": "Arbeitet",
+            "idle": "Untätig",
+            "paused": "Pausiert",
+            "inFlight": "{count} in Bearbeitung"
+        },
+        "recently": "Zuletzt",
+        "someone": "Jemand",
+        "moved": "<b>{actor}</b>: Aufgabe nach {to, select, backlog {„Backlog“} in_flight {„In Bearbeitung“} needs_you {„Sie sind gefragt“} done {„Erledigt“} other {einer anderen Spalte}} verschoben",
+        "notActive": {
+            "title": "Dieser Link ist nicht mehr aktiv",
+            "body": "Wenn ihn jemand mit Ihnen geteilt hat, bitten Sie um einen neuen."
+        }
     }
 }

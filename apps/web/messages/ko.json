@@ -20760,5 +20760,42 @@
         "confirming": "확인 중…",
         "confirmed": "주소가 확인되었습니다. 이제 에이전트가 이 주소로 이메일을 보낼 수 있습니다.",
         "invalid": "이 링크는 잘못되었거나 만료되었습니다(링크는 24시간 동안 유효합니다). {settings} → {integrations} → {emails}에서 새 링크를 보내세요."
+    },
+    "share": {
+        "readOnly": "읽기 전용 보기",
+        "description": "워크스페이스의 읽기 전용 보기입니다. 작업 보드, 에이전트, 최근에 한 일을 보여 줍니다.",
+        "justNow": "방금",
+        "updated": "{time} 업데이트됨",
+        "paused": "일시중지됨",
+        "resume": "재개",
+        "refresh": "지금 새로 고침",
+        "throttled": "요청이 너무 많습니다. 이 보기는 1분 후에 다시 새로 고쳐집니다.",
+        "loadFailed": "이 보기를 불러오지 못했습니다. 자동으로 다시 시도합니다.",
+        "refreshFailed": "이 보기를 새로 고치지 못했습니다. 지금 보이는 것은 마지막 업데이트이며, 자동으로 다시 시도합니다.",
+        "empty": "보드에 아직 아무것도 없습니다.",
+        "emptyColumn": "여기에는 아무것도 없습니다",
+        "more": "+{count}개 더",
+        "stale": "최근 진행 없음",
+        "waitingOnPerson": "사람을 기다리는 중",
+        "columns": {
+            "backlog": "대기열",
+            "inFlight": "진행 중",
+            "needsYou": "조치 필요",
+            "done": "완료됨"
+        },
+        "agents": {
+            "title": "에이전트",
+            "working": "작업 중",
+            "idle": "유휴",
+            "paused": "일시중지",
+            "inFlight": "{count}개 진행 중"
+        },
+        "recently": "최근",
+        "someone": "누군가",
+        "moved": "<b>{actor}</b> · 작업을 {to, select, backlog {대기열} in_flight {진행 중} needs_you {조치 필요} done {완료됨} other {다른}} 열로 이동함",
+        "notActive": {
+            "title": "이 링크는 더 이상 활성 상태가 아닙니다",
+            "body": "누군가 이 링크를 공유했다면 새 링크를 요청하세요."
+        }
     }
 }

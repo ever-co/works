@@ -20759,5 +20759,42 @@
         "confirming": "Confirmation…",
         "confirmed": "Adresse confirmée. Les agents peuvent maintenant envoyer des e-mails depuis celle-ci.",
         "invalid": "Ce lien n’est pas valide ou a expiré (les liens fonctionnent 24 heures). Envoyez-en un nouveau depuis {settings} → {integrations} → {emails}."
+    },
+    "share": {
+        "readOnly": "Vue en lecture seule",
+        "description": "Une vue en lecture seule d’un espace de travail : son tableau de tâches, ses agents et leurs dernières actions.",
+        "justNow": "à l’instant",
+        "updated": "Mise à jour : {time}",
+        "paused": "En pause",
+        "resume": "Reprendre",
+        "refresh": "Actualiser maintenant",
+        "throttled": "Trop de requêtes. Cette vue sera de nouveau actualisée dans une minute.",
+        "loadFailed": "Cette vue n’a pas pu être chargée. Un nouvel essai se fait tout seul.",
+        "refreshFailed": "Cette vue n’a pas pu être actualisée. Vous voyez la dernière mise à jour ; un nouvel essai se fait tout seul.",
+        "empty": "Rien sur le tableau pour l’instant.",
+        "emptyColumn": "Rien ici",
+        "more": "+{count} de plus",
+        "stale": "Pas d’avancée récente",
+        "waitingOnPerson": "En attente d’une personne",
+        "columns": {
+            "backlog": "En attente",
+            "inFlight": "En cours",
+            "needsYou": "Votre intervention est requise",
+            "done": "Terminé"
+        },
+        "agents": {
+            "title": "Agents",
+            "working": "En activité",
+            "idle": "Inactif",
+            "paused": "En pause",
+            "inFlight": "{count} en cours"
+        },
+        "recently": "Récemment",
+        "someone": "Quelqu’un",
+        "moved": "<b>{actor}</b> : tâche passée dans {to, select, backlog {« En attente »} in_flight {« En cours »} needs_you {« Votre intervention est requise »} done {« Terminé »} other {une autre colonne}}",
+        "notActive": {
+            "title": "Ce lien n’est plus actif",
+            "body": "Si quelqu’un l’a partagé avec vous, demandez-lui-en un nouveau."
+        }
     }
 }

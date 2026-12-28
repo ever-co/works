@@ -20760,5 +20760,42 @@
         "confirming": "正在确认…",
         "confirmed": "地址已确认。智能体现在可以用它发送邮件。",
         "invalid": "此链接无效或已过期（链接有效期为 24 小时）。请从 {settings} → {integrations} → {emails} 发送新链接。"
+    },
+    "share": {
+        "readOnly": "只读视图",
+        "description": "工作区的只读视图：任务看板、智能体以及它们最近完成的工作。",
+        "justNow": "刚刚",
+        "updated": "更新于{time}",
+        "paused": "已暂停",
+        "resume": "恢复",
+        "refresh": "立即刷新",
+        "throttled": "请求过多。此视图将在一分钟后再次刷新。",
+        "loadFailed": "无法加载此视图。系统会自动重试。",
+        "refreshFailed": "无法刷新此视图。您看到的是上次更新的内容，系统会自动重试。",
+        "empty": "看板上还没有内容。",
+        "emptyColumn": "这里没有内容",
+        "more": "还有 +{count} 个",
+        "stale": "近期没有进展",
+        "waitingOnPerson": "等待人员处理",
+        "columns": {
+            "backlog": "积压任务",
+            "inFlight": "进行中",
+            "needsYou": "需要您处理",
+            "done": "完成"
+        },
+        "agents": {
+            "title": "智能体",
+            "working": "工作中",
+            "idle": "空闲",
+            "paused": "暂停",
+            "inFlight": "{count} 个进行中"
+        },
+        "recently": "最近",
+        "someone": "某人",
+        "moved": "<b>{actor}</b> 将一项任务移至{to, select, backlog {“积压任务”} in_flight {“进行中”} needs_you {“需要您处理”} done {“完成”} other {另一列}}",
+        "notActive": {
+            "title": "此链接已失效",
+            "body": "如果是别人分享给您的，请向对方索取新链接。"
+        }
     }
 }

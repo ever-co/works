@@ -20760,5 +20760,42 @@
         "confirming": "Đang xác nhận…",
         "confirmed": "Đã xác nhận địa chỉ. Giờ đây các Agent có thể gửi email từ địa chỉ này.",
         "invalid": "Liên kết này không hợp lệ hoặc đã hết hạn (liên kết có hiệu lực trong 24 giờ). Hãy gửi liên kết mới từ {settings} → {integrations} → {emails}."
+    },
+    "share": {
+        "readOnly": "Chế độ chỉ đọc",
+        "description": "Bản xem chỉ đọc của một không gian làm việc: bảng Task, các Agent và những việc họ vừa làm.",
+        "justNow": "vừa xong",
+        "updated": "Đã cập nhật {time}",
+        "paused": "Đã tạm dừng",
+        "resume": "Tiếp tục",
+        "refresh": "Làm mới ngay",
+        "throttled": "Quá nhiều yêu cầu. Trang này sẽ làm mới lại sau một phút.",
+        "loadFailed": "Không tải được trang này. Hệ thống sẽ tự thử lại.",
+        "refreshFailed": "Không làm mới được trang này. Bạn đang xem lần cập nhật gần nhất; hệ thống sẽ tự thử lại.",
+        "empty": "Chưa có gì trên bảng.",
+        "emptyColumn": "Không có gì ở đây",
+        "more": "+{count} nữa",
+        "stale": "Gần đây không có tiến triển",
+        "waitingOnPerson": "Đang chờ một người",
+        "columns": {
+            "backlog": "Hàng đợi",
+            "inFlight": "Đang tiến hành",
+            "needsYou": "Cần bạn xử lý",
+            "done": "Hoàn thành"
+        },
+        "agents": {
+            "title": "Agent",
+            "working": "Đang làm việc",
+            "idle": "Nhàn rỗi",
+            "paused": "Tạm dừng",
+            "inFlight": "{count} đang tiến hành"
+        },
+        "recently": "Gần đây",
+        "someone": "Ai đó",
+        "moved": "<b>{actor}</b> đã chuyển một Task sang {to, select, backlog {Hàng đợi} in_flight {Đang tiến hành} needs_you {Cần bạn xử lý} done {Hoàn thành} other {một cột khác}}",
+        "notActive": {
+            "title": "Liên kết này không còn hoạt động",
+            "body": "Nếu ai đó đã chia sẻ liên kết này với bạn, hãy xin họ một liên kết mới."
+        }
     }
 }

@@ -201,4 +201,11 @@ describe('isAnalyticsExcludedPath (self-serve account deletion pages)', () => {
         expect(isAnalyticsExcludedPath('/org/acme/dashboard')).toBe(false);
         expect(isAnalyticsExcludedPath('/settings/danger')).toBe(false);
     });
+
+    it('excludes a published view, whose address is its secret', async () => {
+        const { isAnalyticsExcludedPath } = await import('./PostHogProvider');
+        expect(isAnalyticsExcludedPath('/share/tok-123')).toBe(true);
+        expect(isAnalyticsExcludedPath('/org/acme/share/tok-123')).toBe(true);
+        expect(isAnalyticsExcludedPath('/settings/sharing')).toBe(false);
+    });
 });

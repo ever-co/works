@@ -445,6 +445,12 @@ export const ROUTES = {
     ORG_INVITE: '/org-invite/:token',
     /** Concrete href for a given token. */
     orgInvite: (token: string) => `/org-invite/${token}`,
+    // The published, read-only view of a workspace. Anyone with the link reads it, with or
+    // without an account, so it is public. The token is the last segment of this address and
+    // nowhere else: the page trades it for a short-lived view session in a request body.
+    SHARE_VIEW: '/share/:token',
+    /** Concrete href for a given share token. */
+    shareView: (token: string) => `/share/${token}`,
     // EW-P4-3 — where a tenant email address's confirmation link lands,
     // straight from that mailbox, often in another browser with no session.
     // Public (the token is the proof); the page confirms only on a click, so
@@ -528,6 +534,8 @@ export const PUBLIC_ROUTES = [
     // segment. The page itself grants nothing: it renders a preview and
     // sends the visitor to register or sign in.
     ROUTES.ORG_INVITE,
+    // The published view behind a share link (see ROUTES).
+    ROUTES.SHARE_VIEW,
     // EW-P4-3 — tenant email address confirmation link (see ROUTES).
     ROUTES.EMAIL_ADDRESS_VERIFY,
     // Self-serve account deletion — request form and email-link confirm page.

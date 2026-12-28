@@ -14,7 +14,13 @@ import type { OwnershipScope } from '../database/ownership-scope';
 import { OrganizationRepository } from '../database/repositories/organization.repository';
 import type { SharedView } from '../entities/shared-view.entity';
 import { TaskBoardService, type TaskBoardColumnResult } from '../tasks-domain/task-board.service';
-import { publishActivityLine, publishAgent, publishTaskCard } from './publish-filter';
+import {
+    keepLineToBoard,
+    publishActivityLine,
+    publishAgent,
+    publishedStripTitle,
+    publishTaskCard,
+} from './publish-filter';
 
 /** Roster rows a published board carries at most. */
 export const SHARED_VIEW_ROSTER_LIMIT = 50;
@@ -33,7 +39,7 @@ export const SHARED_VIEW_ROSTER_LIMIT = 50;
  *     sits in which column, or in what order.
  *   - roster: `FeedService.getActors` — the Workspace's Agents and statuses.
  *   - strip: `FeedService.getPage` — the Live Feed's own narrated entries,
- *     reduced to the publishable allowlist.
+ *     reduced to the publishable allowlist and to the cards the columns show.
  *
  * Scope is always the view's own Workspace and owner, taken from the stored
  * row — never from a request — so a share link can never read another
@@ -55,7 +61,7 @@ export class SharedViewProjectionService {
             organizationId: view.organizationId,
         };
 
-        const [organization, board, actors, recent] = await Promise.all([
+        const [organization, board, actors, activity] = await Promise.all([
             this.organizations.findById(view.organizationId),
             this.board.getBoard(
                 view.ownerUserId,
@@ -101,7 +107,7 @@ export class SharedViewProjectionService {
             sections: { board: view.sections.board, knowledge: view.sections.knowledge },
             columns,
             agents,
-            recent,
+            recent: this.publishRecent(activity, columns),
             generatedAt: now.toISOString(),
         };
     }
@@ -121,6 +127,18 @@ export class SharedViewProjectionService {
             .slice(0, SHARED_VIEW_LIMITS.columnCardLimit)
             .map((card) => publishTaskCard(card, { column: key, agentNames, now }));
         return { key, cards, moreCount: Math.max(0, column.total - cards.length) };
+    }
+
+    private publishRecent(
+        activity: PublishedActivityLineDto[],
+        columns: PublishedColumnDto[],
+    ): PublishedActivityLineDto[] {
+        const cards = columns.flatMap((column) => column.cards);
+        const stripTitles = new Set(cards.map((card) => publishedStripTitle(card.title)));
+        return activity
+            .map((line) => keepLineToBoard(line, stripTitles))
+            .filter((line) => line !== null)
+            .slice(0, SHARED_VIEW_LIMITS.activityLineLimit);
     }
 
     private async readRoster(
@@ -153,7 +171,6 @@ export class SharedViewProjectionService {
             for (const entry of page.items) {
                 const line = publishActivityLine(entry);
                 if (line) lines.push(line);
-                if (lines.length >= SHARED_VIEW_LIMITS.activityLineLimit) break;
             }
             return lines;
         } catch (error) {
