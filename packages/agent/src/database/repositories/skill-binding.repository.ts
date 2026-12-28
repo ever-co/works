@@ -123,6 +123,15 @@ export class SkillBindingRepository {
         );
     }
 
+    /** Let Agent runs use every binding of this Skill again. Answers how many were muted. */
+    async unmuteBySkillAndUser(skillId: string, userId: string): Promise<number> {
+        const result = await this.repository.update(
+            { skillId, userId, injectIntoAgent: false },
+            { injectIntoAgent: true },
+        );
+        return result.affected ?? 0;
+    }
+
     /**
      * Resolve the active set of `{ binding, skill }` rows for a
      * concrete AI call. Joins per target type + dedupes by skillId
