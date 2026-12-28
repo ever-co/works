@@ -1,7 +1,9 @@
 import { type KeptRepository, Work } from '@ever-works/cli-shared';
 import { getHttpClient } from './http-client';
 import type {
+    AnalyzeRepositoryResponseDto,
     CreateItemsGeneratorDto,
+    ImportWorkDto,
     UpdateItemsGeneratorDto,
     ProvidersDto,
     SubmitItemDto,
@@ -24,7 +26,9 @@ import type {
 
 // Re-export types used by other CLI modules
 export type {
+    AnalyzeRepositoryResponseDto,
     CreateItemsGeneratorDto,
+    ImportWorkDto,
     UpdateItemsGeneratorDto,
     ProvidersDto,
     SubmitItemDto,
@@ -86,6 +90,30 @@ export interface ItemResponse {
 export type ApiResponse<T> = {
     status: 'success' | 'error' | 'pending';
 } & T;
+
+export interface AnalyzeRepositoryRequest {
+    sourceUrl: string;
+    gitProvider: string;
+}
+
+interface RelatedRepositoryStatus {
+    exists: boolean;
+    name: string | null;
+}
+
+export interface AnalyzeForLinkingResponse {
+    canLink: boolean;
+    relatedRepos: {
+        data: RelatedRepositoryStatus;
+        markdown: RelatedRepositoryStatus;
+        website: RelatedRepositoryStatus;
+    };
+    itemCount?: number;
+    categoryCount?: number;
+    error?: string;
+}
+
+export type ImportWorkResponse = ApiResponse<{ workId?: string; message: string }>;
 
 export interface UpdateWebsiteRepositoryResponse {
     status: 'success' | 'error';
@@ -232,6 +260,27 @@ export class ApiService {
 
     async createWork(data: CreateWorkDto) {
         const response = await this.httpClient.post<ApiResponse<{ work: Work }>>('/works', data);
+        return response.data;
+    }
+
+    async analyzeRepository(data: AnalyzeRepositoryRequest): Promise<AnalyzeRepositoryResponseDto> {
+        const response = await this.httpClient.post<AnalyzeRepositoryResponseDto>(
+            '/works/import/analyze',
+            data,
+        );
+        return response.data;
+    }
+
+    async analyzeForLinking(data: AnalyzeRepositoryRequest): Promise<AnalyzeForLinkingResponse> {
+        const response = await this.httpClient.post<AnalyzeForLinkingResponse>(
+            '/works/import/analyze-for-linking',
+            data,
+        );
+        return response.data;
+    }
+
+    async importWork(data: ImportWorkDto): Promise<ImportWorkResponse> {
+        const response = await this.httpClient.post<ImportWorkResponse>('/works/import', data);
         return response.data;
     }
 

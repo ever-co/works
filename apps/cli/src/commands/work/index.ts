@@ -1,5 +1,6 @@
 import { Command } from 'commander';
 import { createCommand } from './create';
+import { importCommand } from './import';
 import { listCommand } from './list';
 import { generateCommand } from './generate';
 import { updateCommand } from './update';
@@ -16,6 +17,7 @@ import { registerCommand } from './register';
 export const workCommand = new Command('work')
     .description('Work management commands')
     .addCommand(createCommand)
+    .addCommand(importCommand)
     .addCommand(listCommand)
     .addCommand(generateCommand)
     .addCommand(updateCommand)
@@ -31,6 +33,7 @@ export const workCommand = new Command('work')
     .action(() => {
         console.log('Available work commands:');
         console.log('  create              - Create a new Work');
+        console.log('  import              - Make a Work from a repository you already have');
         console.log('  list                - List all Works');
         console.log('  generate            - Generate data and create a repository for a Work');
         console.log('  update              - Update a Work and its repository');

@@ -1,5 +1,6 @@
 import { WorkMemberRole, type Work } from '@ever-works/cli-shared';
 import { getApiService } from '../../services/api.service';
+import { WEB_URL } from '../../utils/constants';
 import { CommandRefusal } from '../../utils/script-command';
 import { FLEET_CLI_UUID } from '../fleet/fleet-output';
 
@@ -76,4 +77,12 @@ export function describeWork(work: Work) {
         deploymentState: work.deploymentState ?? null,
         deploymentStartedAt: work.deploymentStartedAt ?? null,
     };
+}
+
+/** Where the Work opens in the web application. */
+export function addressOf(workId: string, organization: string | null): string {
+    if (organization) {
+        return `${WEB_URL}/org/${organization}/works/${workId}`;
+    }
+    return `${WEB_URL}/works/${workId}`;
 }

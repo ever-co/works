@@ -46,7 +46,7 @@ flowchart LR
 
 - **Node.js 20 or newer.** The published package declares `engines.node: ">=20.0.0"` and is bundled for the `node20` target (`apps/cli/build.js`).
 - **An Ever Works account** on the platform you intend to drive — the hosted API at `https://api.ever.works`, or your own self-hosted API.
-- **A git provider connected** (`/settings/plugins/git-provider`) if you plan to use `work create` or `work generate`. Without one, `work create` stops with _"No git providers are configured. Please configure a git provider in Settings > Plugins."_
+- **A git provider connected** (`/settings/plugins/git-provider`) if you plan to use `work create`, `work import` or `work generate`. Without one, `work create` stops with _"No git providers are configured. Please configure a git provider in Settings > Plugins."_
 - **An AI provider connected** (`/settings/plugins/ai-provider`) before `work generate` — generation and every Agent call route through it.
 - The **editor** role or higher on an **existing** Work for every command that changes it. `work create` needs only a login —
   there is no Work to hold a role on yet — and `work delete` is owner-only.
@@ -195,6 +195,7 @@ In state D it looks up any existing deployment, offers the deployment team when 
 | Command                    | Flags                                                    | What it does                                                                                                            |
 | -------------------------- | -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | `work create`              | `--name`, `--description` and more                       | Work creation with git/deploy provider and slug-conflict handling                                                       |
+| `work import`              | `<repository>`, `--name`, `--link`, `--owner`            | Makes a Work from a repository you already have: shows what it found, asks, then copies or links it                     |
 | `work list`                | `--limit <n>` (`20`), `--search`, `--all`, `--json`      | Lists Works you can see with role badges, slug, id, owner, description, website; non-interactive                        |
 | `work generate`            | `[work]`, `--prompt`, `--provider`, `--field`, `--wait`  | Full generation flow: pipeline, providers, prompt, options, confirmation                                                |
 | `work status`              | `[work]`, `--wait`, `--json`                             | Polls generation status every 5s (30-minute cap) and prints a summary                                                   |
@@ -208,7 +209,7 @@ In state D it looks up any existing deployment, offers the deployment team when 
 | `work delete`              | `[work]`, `--delete-…-repository`, `--force`, `--reason` | Owner-only. Choose which repositories to delete, optional force + reason, type the slug to confirm                      |
 | `work register`            | see below                                                | Non-interactive repo registration against `POST /api/register-work`                                                     |
 
-`[work]` is the short name or the id of the Work; without it you pick one from a list you can search. The commands that take it, and `work create`, also take `--yes` and `--json`.
+`[work]` is the short name or the id of the Work; without it you pick one from a list you can search. The commands that take it, `work create` and `work import` also take `--yes` and `--json`.
 
 Every one of these requires a login; `generate`, `update`, `update-website`, `deploy`, `submit-item`, `remove-item`, `regenerate-markdown` and `plugins` additionally require the **editor** role or higher and say so (`Your role: <role>. Required: editor or higher.`) when you do not have it.
 
@@ -367,16 +368,16 @@ The CLI can do step 2 as well: `works plugins --category pipeline` opens the bro
 
 These commands are safe in a script. The rest open prompts and need a terminal.
 
-| Scriptable today                                                                                                                                                                                                                             | Interactive (prompts, no flags)  |
-| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
-| `auth status`, `auth logout`                                                                                                                                                                                                                 | `auth login` (browser or manual) |
-| `org list`, `org use`                                                                                                                                                                                                                        | —                                |
-| `work list`, `work create`, `work register`, and with a named Work: `generate`, `submit-item`, `status`, `deploy`, `delete`, `update`, `update-website`, `regenerate-markdown`, `remove-item`, `plugins` (pass `--yes` where a command asks) | —                                |
-| `plugins catalog`, `plugins install`, `plugins uninstall`, `plugins install-status`, `plugins agent-plugins …`                                                                                                                               | `plugins` (the browser view)     |
-| `task …`, `agent …`, `inbox …` (an approval or an escalation needs a person at the terminal)                                                                                                                                                 | —                                |
-| `mission …`, `idea …` (pass `--yes` to `mission complete` and `idea build`)                                                                                                                                                                  | —                                |
-| `kb list`, `kb get`, `kb upload`, `kb lock`, `kb unlock`                                                                                                                                                                                     | —                                |
-| `fleet …` (pass `--yes`, `--confirm-name` or `--confirm` where a command asks)                                                                                                                                                               | `fleet session attach`           |
+| Scriptable today                                                                                                                                                                                                                                            | Interactive (prompts, no flags)  |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
+| `auth status`, `auth logout`                                                                                                                                                                                                                                | `auth login` (browser or manual) |
+| `org list`, `org use`                                                                                                                                                                                                                                       | —                                |
+| `work list`, `work create`, `work import`, `work register`, and with a named Work: `generate`, `submit-item`, `status`, `deploy`, `delete`, `update`, `update-website`, `regenerate-markdown`, `remove-item`, `plugins` (pass `--yes` where a command asks) | —                                |
+| `plugins catalog`, `plugins install`, `plugins uninstall`, `plugins install-status`, `plugins agent-plugins …`                                                                                                                                              | `plugins` (the browser view)     |
+| `task …`, `agent …`, `inbox …` (an approval or an escalation needs a person at the terminal)                                                                                                                                                                | —                                |
+| `mission …`, `idea …` (pass `--yes` to `mission complete` and `idea build`)                                                                                                                                                                                 | —                                |
+| `kb list`, `kb get`, `kb upload`, `kb lock`, `kb unlock`                                                                                                                                                                                                    | —                                |
+| `fleet …` (pass `--yes`, `--confirm-name` or `--confirm` where a command asks)                                                                                                                                                                              | `fleet session attach`           |
 
 Deploy a site every night. `recipes` is the short name `work list` shows, and the job fails when the deployment does:
 
@@ -446,7 +447,6 @@ API failures are printed by a shared handler that shows the server's message, an
 
 Honest gaps, all of which have another supported route today:
 
-- **No `work import`.** Importing a data repository, an awesome-list README, or linking an existing repo is dashboard and API only — see [Work Import](../features/work-import.md).
 - **No Teams or Memory commands.** Drive those over REST or from the dashboard chat rail — see [Do Everything From Chat](./do-everything-from-chat.md).
 - **No `kb create` / `kb update`.** Body editing lives in the workbench and the MCP tools; `kb upload` covers file-driven creation.
 - **No device-auth subcommand.** Connect Codex — the one pipeline that uses the device-code flow — in `/settings/plugins/pipeline`

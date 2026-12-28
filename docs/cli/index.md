@@ -105,7 +105,7 @@ Running `works` with no arguments prints the same help on stdout and exits `0`, 
 | `fleet`      | `works fleet …`                      | Your computers: status, nodes, sessions, commands, checkouts, logs, services, Docker, ports, schedules, virtual and cloud computers, usage, Actions runners | [Command Reference](./commands.md#fleet-fleet)                 |
 | `completion` | `works completion <bash\|zsh\|fish>` | Shell completion for every command above                                                                                                                    | [Command Reference](./commands.md#shell-completion-completion) |
 
-Most `work` and `plugins` commands are **interactive** at a terminal: they ask for what you leave out. The commands you can safely put in a script are `org`, `work list`, `work register`, `work create`, the `work` commands that take `[work]` in the table below (name the Work and add `--yes`), all of `task` and `agent`, `inbox` except the answer to an approval or an escalation, all of `mission` and `idea` (add `--yes` where a command asks), all of `kb`, `fleet` except `session attach`, `completion`, `auth status` and `auth logout`; see [Scripting the CLI](../guides/cli-quickstart.md#scripting-the-cli). A `fleet` command that takes `--yes` asks for its confirmation only on a terminal; in a script, pass the confirmation flag (`--yes`, `--confirm-name`, or `--confirm` for checkouts), or the command exits without doing anything.
+Most `work` and `plugins` commands are **interactive** at a terminal: they ask for what you leave out. The commands you can safely put in a script are `org`, `work list`, `work register`, `work create`, `work import` with `--yes`, the `work` commands that take `[work]` in the table below (name the Work and add `--yes`), all of `task` and `agent`, `inbox` except the answer to an approval or an escalation, all of `mission` and `idea` (add `--yes` where a command asks), all of `kb`, `fleet` except `session attach`, `completion`, `auth status` and `auth logout`; see [Scripting the CLI](../guides/cli-quickstart.md#scripting-the-cli). A `fleet` command that takes `--yes` asks for its confirmation only on a terminal; in a script, pass the confirmation flag (`--yes`, `--confirm-name`, or `--confirm` for checkouts), or the command exits without doing anything.
 
 ### `auth`
 
@@ -128,6 +128,7 @@ Most `work` and `plugins` commands are **interactive** at a terminal: they ask f
 | Command                          | Arguments and options                                                                                                                          | What it does                                                       |
 | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
 | `works work create`              | `--name`, `--slug`, `--description`, `--git-provider`, `--deploy-provider`, `--owner`, `--yes`, `--json`                                       | Creates a Work and its repository                                  |
+| `works work import`              | `<repository>`, `--name`, `--link`, `--owner`, `--git-provider`, `--yes`, `--json`                                                             | Makes a Work from a repository you already have                    |
 | `works work list`                | `--limit <limit>` (default `20`), `--search`, `--all`, `--json`                                                                                | Lists the Works you own or share                                   |
 | `works work generate`            | `[work]`, `--prompt`, `--prompt-file`, `--method`, `--provider`, `--field`, `--pull-request`, `--wait`, `--yes`, `--json`                      | Starts the content-generation pipeline for a Work                  |
 | `works work status`              | `[work]`, `--wait`, `--json`                                                                                                                   | Shows the current pipeline state for a Work                        |
@@ -219,7 +220,7 @@ The `WEB_URL` compiled into the build decides which web app the OAuth page opens
 
 - **Node.js** v20 or higher: the published package declares `engines.node: ">=20.0.0"` and the bundle targets `node20`
 - A running instance of the **Ever Works Platform API** (locally or remote)
-- A **git provider** connected in the dashboard at `/settings/plugins/git-provider` before `work create` or `work generate`
+- A **git provider** connected in the dashboard at `/settings/plugins/git-provider` before `work create`, `work import` or `work generate`
 - An **AI provider** connected at `/settings/plugins/ai-provider` before `work generate`
 - The **editor** role or higher on a Work for write commands; `work delete` is owner-only
 
