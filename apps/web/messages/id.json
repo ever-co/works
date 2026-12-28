@@ -756,6 +756,7 @@
                 "invalidUrl": "Ini bukan URL webhook Discord. URL seharusnya diawali dengan https://discord.com/api/webhooks/",
                 "saveFailed": "Saluran Discord tidak dapat disimpan. Silakan coba lagi.",
                 "testFailed": "Discord tidak menerima pesan uji. Periksa apakah URL webhook lengkap dan masih ada, lalu coba lagi.",
+                "notRemoved": "Pesan uji tidak sampai, dan saluran yang tersimpan tidak dapat dihapus. Hapus lewat “{link}” di bawah, lalu coba lagi.",
                 "connected": "Discord terhubung. Pesan uji kini ada di saluran Anda.",
                 "alreadyConnected": "Sudah terhubung: {names}",
                 "nextStep": "Tidak ada lagi yang dikirim sampai Anda memilih notifikasi yang masuk ke sana.",

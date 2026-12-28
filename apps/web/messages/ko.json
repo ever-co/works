@@ -756,6 +756,7 @@
                 "invalidUrl": "Discord 웹훅 URL이 아닙니다. https://discord.com/api/webhooks/ 로 시작해야 합니다",
                 "saveFailed": "Discord 채널을 저장하지 못했습니다. 다시 시도해 주세요.",
                 "testFailed": "Discord가 테스트 메시지를 받지 않았습니다. 웹훅 URL이 완전하고 아직 존재하는지 확인한 뒤 다시 시도해 주세요.",
+                "notRemoved": "테스트 메시지가 도착하지 않았고 저장된 채널도 삭제할 수 없었습니다. 아래 “{link}”에서 삭제한 뒤 다시 시도해 주세요.",
                 "connected": "Discord가 연결되었습니다. 채널에 테스트 메시지가 도착했습니다.",
                 "alreadyConnected": "이미 연결됨: {names}",
                 "nextStep": "어떤 알림을 보낼지 선택하기 전에는 다른 메시지가 게시되지 않습니다.",

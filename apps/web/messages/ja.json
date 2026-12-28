@@ -756,6 +756,7 @@
                 "invalidUrl": "これは Discord の Webhook URL ではありません。https://discord.com/api/webhooks/ で始まる必要があります",
                 "saveFailed": "Discord チャンネルを保存できませんでした。もう一度お試しください。",
                 "testFailed": "Discord がテストメッセージを受け付けませんでした。Webhook URL が完全で、まだ存在することを確認してから、もう一度お試しください。",
+                "notRemoved": "テストメッセージが届かず、保存したチャンネルも削除できませんでした。下の「{link}」から削除して、もう一度お試しください。",
                 "connected": "Discord を接続しました。チャンネルにテストメッセージが届いています。",
                 "alreadyConnected": "接続済み: {names}",
                 "nextStep": "どの通知を送るかを選ぶまで、ほかには何も投稿されません。",

@@ -756,6 +756,7 @@
                 "invalidUrl": "Dit is geen webhook-URL van Discord. Die hoort te beginnen met https://discord.com/api/webhooks/",
                 "saveFailed": "Het Discord-kanaal kon niet worden opgeslagen. Probeer het opnieuw.",
                 "testFailed": "Discord heeft het testbericht niet geaccepteerd. Controleer of de webhook-URL volledig is en nog bestaat, en probeer het opnieuw.",
+                "notRemoved": "Het testbericht is niet aangekomen en het opgeslagen kanaal kon niet worden verwijderd. Verwijder het hieronder via “{link}” en probeer het opnieuw.",
                 "connected": "Discord is verbonden. Er staat nu een testbericht in je kanaal.",
                 "alreadyConnected": "Al verbonden: {names}",
                 "nextStep": "Er wordt verder niets geplaatst totdat je kiest welke meldingen daarheen gaan.",

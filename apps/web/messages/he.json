@@ -756,6 +756,7 @@
                 "invalidUrl": "זו אינה כתובת Webhook של Discord. היא צריכה להתחיל ב-https://discord.com/api/webhooks/",
                 "saveFailed": "לא ניתן היה לשמור את ערוץ Discord. נסו שוב.",
                 "testFailed": "Discord לא קיבל את הודעת הבדיקה. ודאו שכתובת ה-Webhook מלאה ועדיין קיימת, ונסו שוב.",
+                "notRemoved": "הודעת הבדיקה לא הגיעה, ולא ניתן היה להסיר את הערוץ שנשמר. הסירו אותו דרך \"{link}\" למטה ונסו שוב.",
                 "connected": "Discord מחובר. הודעת בדיקה נמצאת כעת בערוץ שלכם.",
                 "alreadyConnected": "כבר מחובר: {names}",
                 "nextStep": "שום דבר נוסף לא יפורסם עד שתבחרו אילו התראות יישלחו לשם.",

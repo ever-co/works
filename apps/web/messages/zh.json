@@ -756,6 +756,7 @@
                 "invalidUrl": "这不是 Discord 的 Webhook URL。它应以 https://discord.com/api/webhooks/ 开头",
                 "saveFailed": "无法保存 Discord 频道。请重试。",
                 "testFailed": "Discord 未接受测试消息。请检查 Webhook URL 是否完整且仍然存在，然后重试。",
+                "notRemoved": "测试消息未送达，且无法移除已保存的频道。请在下方的“{link}”中将其移除，然后重试。",
                 "connected": "Discord 已连接。您的频道中现在有一条测试消息。",
                 "alreadyConnected": "已连接：{names}",
                 "nextStep": "在您选择要发送哪些通知之前，不会发布其他内容。",

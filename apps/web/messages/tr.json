@@ -756,6 +756,7 @@
                 "invalidUrl": "Bu bir Discord webhook URL’si değil. Şununla başlamalı: https://discord.com/api/webhooks/",
                 "saveFailed": "Discord kanalı kaydedilemedi. Lütfen tekrar deneyin.",
                 "testFailed": "Discord test mesajını kabul etmedi. Webhook URL’sinin eksiksiz olduğunu ve hâlâ var olduğunu kontrol edip tekrar deneyin.",
+                "notRemoved": "Test mesajı ulaşmadı ve kaydedilen kanal kaldırılamadı. Kanalı aşağıdaki “{link}” bölümünden kaldırıp tekrar deneyin.",
                 "connected": "Discord bağlandı. Kanalınızda artık bir test mesajı var.",
                 "alreadyConnected": "Zaten bağlı: {names}",
                 "nextStep": "Oraya hangi bildirimlerin gideceğini seçene kadar başka bir şey yayınlanmaz.",

@@ -756,6 +756,7 @@
                 "invalidUrl": "Ce n’est pas une URL de webhook Discord. Elle doit commencer par https://discord.com/api/webhooks/",
                 "saveFailed": "Impossible d’enregistrer le salon Discord. Veuillez réessayer.",
                 "testFailed": "Discord n’a pas accepté le message de test. Vérifiez que l’URL du webhook est complète et existe toujours, puis réessayez.",
+                "notRemoved": "Le message de test n’est pas arrivé, et le canal enregistré n’a pas pu être supprimé. Supprimez-le sous « {link} » ci-dessous, puis réessayez.",
                 "connected": "Discord est connecté. Un message de test se trouve maintenant dans votre salon.",
                 "alreadyConnected": "Déjà connecté : {names}",
                 "nextStep": "Rien d’autre n’est publié tant que vous n’avez pas choisi les notifications à y envoyer.",

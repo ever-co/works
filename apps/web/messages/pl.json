@@ -756,6 +756,7 @@
                 "invalidUrl": "To nie jest adres webhooka Discorda. Powinien zaczynać się od https://discord.com/api/webhooks/",
                 "saveFailed": "Nie udało się zapisać kanału Discorda. Spróbuj ponownie.",
                 "testFailed": "Discord nie przyjął wiadomości testowej. Sprawdź, czy adres webhooka jest pełny i nadal istnieje, a potem spróbuj ponownie.",
+                "notRemoved": "Wiadomość testowa nie dotarła, a zapisanego kanału nie udało się usunąć. Usuń go poniżej w „{link}”, a potem spróbuj ponownie.",
                 "connected": "Discord jest połączony. Na Twoim kanale jest teraz wiadomość testowa.",
                 "alreadyConnected": "Już połączono: {names}",
                 "nextStep": "Nic więcej nie zostanie opublikowane, dopóki nie wybierzesz, które powiadomienia tam trafiają.",

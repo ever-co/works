@@ -19,7 +19,17 @@ import { DISCORD_CHANNEL_PLUGIN_ID, isDiscordWebhookUrl } from './discord-webhoo
 
 const CHANNEL_NAME = 'Discord';
 
-type ConnectFailure = 'invalidUrl' | 'saveFailed' | 'testFailed';
+type ConnectFailure = 'invalidUrl' | 'saveFailed' | 'testFailed' | 'notRemoved';
+
+/** A request that got no answer counts as a "no": the caller has to know, not to crash. */
+async function hasSucceeded(request: Promise<{ success: boolean }>): Promise<boolean> {
+    try {
+        const { success } = await request;
+        return success;
+    } catch {
+        return false;
+    }
+}
 
 /**
  * Saves the channel and sends one message through it. A channel that Discord
@@ -37,12 +47,16 @@ async function connectChannel(webhookUrl: string): Promise<ConnectFailure | null
     if (!created.success || !created.channel) {
         return 'saveFailed';
     }
-    const test = await sendNotificationChannelTest(created.channel.id);
-    if (test.success) {
+    const channelId = created.channel.id;
+    const isDelivered = await hasSucceeded(sendNotificationChannelTest(channelId));
+    if (isDelivered) {
         return null;
     }
-    await deleteNotificationChannel(created.channel.id);
-    return 'testFailed';
+    const isRemoved = await hasSucceeded(deleteNotificationChannel(channelId));
+    if (isRemoved) {
+        return 'testFailed';
+    }
+    return 'notRemoved';
 }
 
 /** Monochrome Discord mark, rendered at currentColor. */
@@ -259,7 +273,7 @@ function DiscordWebhookForm({
     const [failure, setFailure] = useState<ConnectFailure | null>(null);
     const [isConnecting, setIsConnecting] = useState(false);
     const address = webhookUrl.trim();
-    const failureText = failure ? t(failure) : undefined;
+    const failureText = failure ? t(failure, { link: t('allChannels') }) : undefined;
 
     const connect = async () => {
         setFailure(null);

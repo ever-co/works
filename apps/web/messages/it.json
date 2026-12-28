@@ -756,6 +756,7 @@
                 "invalidUrl": "Questo non è un URL webhook di Discord. Dovrebbe iniziare con https://discord.com/api/webhooks/",
                 "saveFailed": "Impossibile salvare il canale Discord. Riprova.",
                 "testFailed": "Discord non ha accettato il messaggio di prova. Controlla che l’URL del webhook sia completo ed esista ancora, poi riprova.",
+                "notRemoved": "Il messaggio di prova non è arrivato e non è stato possibile rimuovere il canale salvato. Rimuovilo da «{link}» qui sotto, poi riprova.",
                 "connected": "Discord è connesso. Ora nel tuo canale c’è un messaggio di prova.",
                 "alreadyConnected": "Già connesso: {names}",
                 "nextStep": "Non viene pubblicato altro finché non scegli quali notifiche inviare lì.",

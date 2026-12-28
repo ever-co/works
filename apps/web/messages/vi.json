@@ -756,6 +756,7 @@
                 "invalidUrl": "Đây không phải URL webhook của Discord. URL phải bắt đầu bằng https://discord.com/api/webhooks/",
                 "saveFailed": "Không thể lưu kênh Discord. Vui lòng thử lại.",
                 "testFailed": "Discord không nhận tin nhắn thử. Hãy kiểm tra xem URL webhook có đầy đủ và còn tồn tại không, rồi thử lại.",
+                "notRemoved": "Tin nhắn thử không đến nơi và không thể xóa kênh đã lưu. Hãy xóa kênh đó trong “{link}” bên dưới, rồi thử lại.",
                 "connected": "Đã kết nối Discord. Hiện có một tin nhắn thử trong kênh của bạn.",
                 "alreadyConnected": "Đã kết nối trước đó: {names}",
                 "nextStep": "Không có gì khác được đăng cho đến khi bạn chọn thông báo nào sẽ gửi tới đó.",

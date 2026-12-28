@@ -79,6 +79,21 @@ describe('DiscordChannelCard', () => {
         );
     });
 
+    it.each([
+        ['is refused', () => Promise.resolve({ success: false })],
+        ['gets no answer', () => Promise.reject(new Error('offline'))],
+    ])('says that the channel is still there when its removal %s', async (_case, removal) => {
+        actions.sendNotificationChannelTest.mockResolvedValue({ success: false, error: '404' });
+        actions.deleteNotificationChannel.mockImplementation(removal);
+        await connectWith(WEBHOOK_URL);
+
+        expect(await screen.findByText('notRemoved')).toBeInTheDocument();
+        expect(screen.getByRole('link', { name: 'allChannels' })).toHaveAttribute(
+            'href',
+            '/settings/integrations/channels',
+        );
+    });
+
     it('saves nothing for an address that is not a Discord webhook', async () => {
         await connectWith('https://example.com/api/webhooks/123/example');
 
