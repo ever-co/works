@@ -25,7 +25,9 @@ import {
     parseTasksBoardDoneWindow,
     resolveTasksBoardDoneWindow,
     resolveTasksBoardSort,
-    TASKS_BOARD_WAITING_ON,
+    setTasksBoardSwitch,
+    TASKS_BOARD_SUBTASKS_PARAM,
+    TASKS_BOARD_TEMPLATES_PARAM,
     TASKS_BOARD_WAITING_PARAM,
     TASKS_BOARD_DONE_PARAM,
     TASKS_BOARD_DONE_WINDOWS,
@@ -40,10 +42,11 @@ import {
     TasksKanbanSkeleton,
     TasksKanbanView,
 } from './TasksKanbanView';
+import { RecurringStrip } from './RecurringStrip';
 import { TaskBoardWaitingCounter } from './TaskBoardWaitingCounter';
 import { TaskScopeRowMenu } from './TaskScopeRowMenu';
 import { TaskDeliveryChips } from './TaskDeliveryChips';
-import { LayoutGrid, Table2, Kanban, type LucideIcon } from 'lucide-react';
+import { LayoutGrid, ListTree, Table2, Kanban, type LucideIcon } from 'lucide-react';
 import { markdownExcerpt } from '@/lib/markdown/markdown-excerpt';
 
 const STATUS_TONES: Record<TaskStatus, string> = {
@@ -119,6 +122,23 @@ export interface TasksListBoardData {
     tableHref: string;
 }
 
+/** Everything somebody can choose about the `/tasks` board; all of it is in the address. */
+interface BoardOptions {
+    sort: TaskBoardSort;
+    done: TasksBoardDoneWindow;
+    /** Only the Tasks that wait for the person looking. */
+    waiting: boolean;
+    /** Every sub-task has a card of its own. */
+    subtasks: boolean;
+    /** The recurring Tasks stand in the columns too. */
+    templates: boolean;
+}
+
+function boardOptionsKey(options: BoardOptions): string {
+    const { sort, done, waiting, subtasks, templates } = options;
+    return [sort, done, waiting, subtasks, templates].join('|');
+}
+
 export function TasksList({
     tasks,
     enableStatusFilter = true,
@@ -171,19 +191,26 @@ export function TasksList({
             ? (parseTasksBoardDoneWindow(board.query.terminalWindowDays) ??
               DEFAULT_TASKS_BOARD_DONE_WINDOW)
             : resolveTasksBoardDoneWindow(searchParams?.get(TASKS_BOARD_DONE_PARAM));
-    const urlWaiting = board?.query.waitingOnYou === true;
-    const optionsKey = `${urlSort}|${urlDone}|${urlWaiting}`;
+    const urlOptions: BoardOptions = {
+        sort: urlSort,
+        done: urlDone,
+        waiting: board?.query.waitingOnYou === true,
+        subtasks: board?.query.includeSubtasks === true,
+        templates: board?.query.includeTemplates === true,
+    };
+    const optionsKey = boardOptionsKey(urlOptions);
     const [pendingOptions, setPendingOptions] = useState<{
         from: string;
-        sort: TaskBoardSort;
-        done: TasksBoardDoneWindow;
-        waiting: boolean;
+        options: BoardOptions;
     } | null>(null);
     const livePendingOptions =
-        urlDriven && pendingOptions && pendingOptions.from === optionsKey ? pendingOptions : null;
-    const sort: TaskBoardSort = urlDriven ? (livePendingOptions?.sort ?? urlSort) : localSort;
-    const doneWindow: TasksBoardDoneWindow = livePendingOptions?.done ?? urlDone;
-    const waitingOnly = livePendingOptions?.waiting ?? urlWaiting;
+        urlDriven && pendingOptions && pendingOptions.from === optionsKey
+            ? pendingOptions.options
+            : null;
+    const boardOptions = livePendingOptions ?? urlOptions;
+    const sort: TaskBoardSort = urlDriven ? boardOptions.sort : localSort;
+    const doneWindow = boardOptions.done;
+    const waitingOnly = boardOptions.waiting;
 
     const pendingView = pending && pending.from === serverView ? pending.to : null;
     const view: ViewKey = urlDriven ? (pendingView ?? serverView) : localView;
@@ -194,56 +221,35 @@ export function TasksList({
         ((pendingView !== null && pendingView !== serverView) ||
             (view === 'board' && livePendingOptions !== null));
 
-    const selectBoardOptions = useCallback(
-        (next: { sort?: TaskBoardSort; done?: TasksBoardDoneWindow; waiting?: boolean }) => {
-            if (!urlDriven) {
-                if (next.sort) setLocalSort(next.sort);
-                return;
-            }
-            const nextSort = next.sort ?? sort;
-            const nextDone = next.done ?? doneWindow;
-            const nextWaiting = next.waiting ?? waitingOnly;
-            const sameOptions = nextSort === sort && nextDone === doneWindow;
-            if (sameOptions && nextWaiting === waitingOnly) return;
-            const backToUrlOptions = nextSort === urlSort && nextDone === urlDone;
-            setPendingOptions(
-                backToUrlOptions && nextWaiting === urlWaiting
-                    ? null
-                    : { from: optionsKey, sort: nextSort, done: nextDone, waiting: nextWaiting },
-            );
-            const params = new URLSearchParams(searchParams?.toString() ?? '');
-            // The options belong to the board, so the link names the board too.
-            params.set('view', 'board');
-            // Write the option just chosen, and any earlier choice whose
-            // navigation has not landed yet, so a quick second click never
-            // drops the first from the URL.
-            if (next.sort || nextSort !== urlSort) params.set(TASKS_BOARD_SORT_PARAM, nextSort);
-            if (next.done !== undefined || nextDone !== urlDone) {
-                params.set(TASKS_BOARD_DONE_PARAM, String(nextDone));
-            }
-            if (nextWaiting) {
-                params.set(TASKS_BOARD_WAITING_PARAM, TASKS_BOARD_WAITING_ON);
-            } else {
-                params.delete(TASKS_BOARD_WAITING_PARAM);
-            }
-            startViewTransition(() => {
-                router.replace(`${pathname}?${params.toString()}`, { scroll: false });
-            });
-        },
-        [
-            urlDriven,
-            sort,
-            doneWindow,
-            waitingOnly,
-            urlSort,
-            urlDone,
-            urlWaiting,
-            optionsKey,
-            searchParams,
-            pathname,
-            router,
-        ],
-    );
+    const selectBoardOptions = (next: Partial<BoardOptions>) => {
+        if (!urlDriven) {
+            if (next.sort) setLocalSort(next.sort);
+            return;
+        }
+        const chosen = { ...boardOptions, ...next };
+        const chosenKey = boardOptionsKey(chosen);
+        if (chosenKey === boardOptionsKey(boardOptions)) return;
+        const isBackToUrl = chosenKey === optionsKey;
+        setPendingOptions(isBackToUrl ? null : { from: optionsKey, options: chosen });
+        const params = new URLSearchParams(searchParams?.toString() ?? '');
+        // The options belong to the board, so the link names the board too.
+        params.set('view', 'board');
+        // Write the option just chosen, and any earlier choice whose
+        // navigation has not landed yet, so a quick second click never
+        // drops the first from the URL.
+        if (next.sort || chosen.sort !== urlSort) {
+            params.set(TASKS_BOARD_SORT_PARAM, chosen.sort);
+        }
+        if (next.done !== undefined || chosen.done !== urlDone) {
+            params.set(TASKS_BOARD_DONE_PARAM, String(chosen.done));
+        }
+        setTasksBoardSwitch(params, TASKS_BOARD_WAITING_PARAM, chosen.waiting);
+        setTasksBoardSwitch(params, TASKS_BOARD_SUBTASKS_PARAM, chosen.subtasks);
+        setTasksBoardSwitch(params, TASKS_BOARD_TEMPLATES_PARAM, chosen.templates);
+        startViewTransition(() => {
+            router.replace(`${pathname}?${params.toString()}`, { scroll: false });
+        });
+    };
 
     const selectView = useCallback(
         (next: ViewKey) => {
@@ -306,6 +312,9 @@ export function TasksList({
     // A column that failed to load counts as 0: only a complete read can say that nothing waits.
     const boardIsComplete = boardFailedStatuses.length === 0;
     const nothingWaits = waitingOnly && boardIsComplete && boardGrandTotal === 0;
+    const recurring = boardResult?.recurring;
+    // Recurring Tasks are Tasks too, and `null` means that nobody knows whether there are any.
+    const mayHaveRecurring = recurring === null || (recurring?.total ?? 0) > 0;
     const boardQuery = board?.query;
     const loadBoardColumn = useCallback(
         async (status: TaskStatus, offset: number) => {
@@ -442,7 +451,22 @@ export function TasksList({
                             onToggle={() => selectBoardOptions({ waiting: !waitingOnly })}
                         />
                     )}
+                    {urlDriven && (
+                        <BoardSubtasksSwitch
+                            isOn={boardOptions.subtasks}
+                            onToggle={() =>
+                                selectBoardOptions({ subtasks: !boardOptions.subtasks })
+                            }
+                        />
+                    )}
                 </div>
+            )}
+            {view === 'board' && recurring && (
+                <RecurringStrip
+                    recurring={recurring}
+                    asCards={boardOptions.templates}
+                    onAsCardsChange={(templates) => selectBoardOptions({ templates })}
+                />
             )}
 
             {/* ── Content ─────────────────────────────────────────────────── */}
@@ -458,7 +482,7 @@ export function TasksList({
             ) : view === 'board' && serverBoard ? (
                 boardResult ? (
                     <div className="space-y-4">
-                        {boardGrandTotal === 0 && !board.filtersActive && (
+                        {boardGrandTotal === 0 && !board.filtersActive && !mayHaveRecurring && (
                             <TasksKanbanEmptyNotice />
                         )}
                         {nothingWaits && (
@@ -511,6 +535,29 @@ export function TasksList({
                 <TaskTable tasks={filtered} scope={scope} />
             )}
         </div>
+    );
+}
+
+/** "Show sub-tasks": pressed, every sub-task has a card; otherwise its parent's card counts it. */
+function BoardSubtasksSwitch({ isOn, onToggle }: { isOn: boolean; onToggle: () => void }) {
+    const t = useTranslations('dashboard.tasksPage.boardSubtasks');
+    return (
+        <button
+            type="button"
+            onClick={onToggle}
+            aria-pressed={isOn}
+            title={t('showTitle')}
+            data-testid="task-board-subtasks"
+            className={cn(
+                'inline-flex items-center gap-1.5 rounded-lg border border-border px-2.5 py-1.5 text-xs font-medium transition-colors dark:border-border-dark',
+                isOn
+                    ? 'bg-card text-text shadow-sm dark:bg-card-primary-dark dark:text-text-dark'
+                    : 'bg-surface text-text-muted hover:text-text-secondary dark:bg-surface-dark dark:text-text-muted-dark dark:hover:text-text-secondary-dark',
+            )}
+        >
+            <ListTree className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            {t('show')}
+        </button>
     );
 }
 
