@@ -121,12 +121,15 @@ export interface TasksListBoardData {
 
 export function TasksList({
     tasks,
+    total = tasks.length,
     enableStatusFilter = true,
     scope,
     view: serverView,
     board,
 }: {
     tasks: Task[];
+    /** Every Task of the list, when `tasks` holds only the first of them. */
+    total?: number;
     enableStatusFilter?: boolean;
     /**
      * Set only when this list IS a scope's tab. Turns on the per-row
@@ -324,6 +327,16 @@ export function TasksList({
         [enableStatusFilter, tasks, statusFilter],
     );
 
+    const hasStatusFilter = view !== 'board' && enableStatusFilter;
+    const isFiltered = hasStatusFilter && statusFilter !== 'all';
+    let countText = String(tasks.length);
+    if (hasStatusFilter) {
+        countText = isolateLeftToRight(`${filtered.length} / ${tasks.length}`);
+    }
+    if (total > tasks.length && !isFiltered) {
+        countText = isolateLeftToRight(`${tasks.length} / ${total}`);
+    }
+
     return (
         <div className="space-y-4">
             {/* ── Toolbar ─────────────────────────────────────────────────── */}
@@ -357,11 +370,7 @@ export function TasksList({
                     totals when the server read it), so only the list-level
                     filter ratio is meaningful in cards/table. */}
                 <span className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium border border-border dark:border-border-dark text-text-muted dark:text-text-muted-dark bg-card dark:bg-card-primary-dark self-start @sm/main:self-auto">
-                    {view === 'board' && serverBoard
-                        ? boardGrandTotal
-                        : view === 'board' || !enableStatusFilter
-                          ? tasks.length
-                          : isolateLeftToRight(`${filtered.length} / ${tasks.length}`)}
+                    {view === 'board' && serverBoard ? boardGrandTotal : countText}
                 </span>
             </div>
 

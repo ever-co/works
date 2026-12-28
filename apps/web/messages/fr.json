@@ -3111,6 +3111,11 @@
                 "help": "Cette liste"
             }
         },
+        "shownRows": {
+            "tasks": "{shown, number} Tâches sur {total, number}",
+            "agents": "{shown, number} agents archivés sur {total, number}",
+            "showMore": "Afficher plus"
+        },
         "tasksPage": {
             "title": "Tâches",
             "subtitle": "Éléments de travail traçables assignés à des personnes ou des Agents.",

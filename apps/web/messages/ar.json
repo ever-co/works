@@ -3111,6 +3111,11 @@
                 "help": "هذه القائمة"
             }
         },
+        "shownRows": {
+            "tasks": "المهام المعروضة: {shown, number} من أصل {total, number}",
+            "agents": "الوكلاء المؤرشفون المعروضون: {shown, number} من أصل {total, number}",
+            "showMore": "عرض المزيد"
+        },
         "tasksPage": {
             "title": "المهام",
             "subtitle": "عناصر عمل قابلة للتتبع يتم تعيينها للأشخاص أو الوكلاء.",

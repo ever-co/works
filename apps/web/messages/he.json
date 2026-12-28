@@ -3111,6 +3111,11 @@
                 "help": "הרשימה הזו"
             }
         },
+        "shownRows": {
+            "tasks": "{shown, number} מתוך {total, number} משימות",
+            "agents": "{shown, number} מתוך {total, number} סוכנים בארכיון",
+            "showMore": "הצג עוד"
+        },
         "tasksPage": {
             "title": "משימות",
             "subtitle": "פריטי עבודה ניתנים למעקש שהוקצו לאנשים או לסוכנים.",

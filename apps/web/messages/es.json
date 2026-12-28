@@ -3111,6 +3111,11 @@
                 "help": "Esta lista"
             }
         },
+        "shownRows": {
+            "tasks": "{shown, number} de {total, number} Tareas",
+            "agents": "{shown, number} de {total, number} agentes archivados",
+            "showMore": "Mostrar más"
+        },
         "tasksPage": {
             "title": "Tareas",
             "subtitle": "Elementos de trabajo asignables a personas o Agentes.",

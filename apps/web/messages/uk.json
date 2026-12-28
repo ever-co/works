@@ -3080,6 +3080,11 @@
                 "help": "Цей список"
             }
         },
+        "shownRows": {
+            "tasks": "Показано завдань: {shown, number} із {total, number}",
+            "agents": "Показано архівних агентів: {shown, number} із {total, number}",
+            "showMore": "Показати ще"
+        },
         "tasksPage": {
             "title": "Завдання",
             "subtitle": "Відстежувані робочі елементи, призначені людям або Агентам.",

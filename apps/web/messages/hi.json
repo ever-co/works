@@ -3080,6 +3080,11 @@
                 "help": "यह सूची"
             }
         },
+        "shownRows": {
+            "tasks": "{total, number} में से {shown, number} टास्क",
+            "agents": "{total, number} में से {shown, number} संग्रहीत एजेंट",
+            "showMore": "और दिखाएँ"
+        },
         "tasksPage": {
             "title": "टास्क",
             "subtitle": "लोगों या एजेंट्स को असाइन किए गए ट्रैक करने योग्य कार्य आइटम।",

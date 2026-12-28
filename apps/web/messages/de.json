@@ -3111,6 +3111,11 @@
                 "help": "Diese Liste"
             }
         },
+        "shownRows": {
+            "tasks": "{shown, number} von {total, number} Aufgaben",
+            "agents": "{shown, number} von {total, number} archivierten Agenten",
+            "showMore": "Mehr anzeigen"
+        },
         "tasksPage": {
             "title": "Aufgaben",
             "subtitle": "Nachverfolgbare Arbeitsaufgaben, die Personen oder Agenten zugewiesen sind.",

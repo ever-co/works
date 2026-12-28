@@ -3080,6 +3080,11 @@
                 "help": "此列表"
             }
         },
+        "shownRows": {
+            "tasks": "已显示 {shown, number} 个任务，共 {total, number} 个",
+            "agents": "已显示 {shown, number} 个已归档的智能体，共 {total, number} 个",
+            "showMore": "显示更多"
+        },
         "tasksPage": {
             "title": "任务",
             "subtitle": "分配给人员或智能体的可追踪工作项。",

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
-import { tasksAPI } from '@/lib/api/tasks';
+import { readScopedTasks } from '@/lib/api/scoped-tasks';
 import { missionsAPI } from '@/lib/api/missions';
 import { TasksScopedSection } from '@/components/tasks/TasksScopedSection';
 
@@ -28,8 +28,15 @@ export async function generateMetadata(): Promise<Metadata> {
  * caught it either. A bad id in a URL is an ordinary client error; it
  * must render the not-found surface, not a server error.
  */
-export default async function MissionTasksTabPage({ params }: { params: Promise<{ id: string }> }) {
+export default async function MissionTasksTabPage({
+    params,
+    searchParams,
+}: {
+    params: Promise<{ id: string }>;
+    searchParams?: Promise<{ shown?: string | string[] }>;
+}) {
     const { id } = await params;
+    const query = (await searchParams) ?? {};
 
     // Mirrors `/missions/[id]`: resolve the Mission, 404 when it does not
     // resolve. `missionsAPI.get` maps every failure to null, so a
@@ -55,16 +62,15 @@ export default async function MissionTasksTabPage({ params }: { params: Promise<
     // failure and must reach the dashboard error boundary (which offers a
     // retry) rather than render as an empty Tasks tab — "the API is down"
     // and "this Mission has no tasks" must never look the same.
-    const result = await tasksAPI.list({
-        missionId: id,
-        limit: 100,
-        includeRun: true,
-        includeDecisions: true,
-    });
+    const result = await readScopedTasks(
+        { missionId: id },
+        { includeRun: true, includeDecisions: true },
+        query.shown,
+    );
 
     return (
         <div className="p-6 max-w-screen-2xl mx-auto">
-            <TasksScopedSection tasks={result.data} scopeLabel="Mission" scopeId={id} />
+            <TasksScopedSection {...result} scopeLabel="Mission" scopeId={id} />
         </div>
     );
 }
