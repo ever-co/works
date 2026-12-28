@@ -1,3 +1,4 @@
+import type { AgentRunTimeLimitDefaults } from '@ever-works/contracts';
 import type {
     Agent,
     AgentAvatarMode,
@@ -13,6 +14,7 @@ import type {
 import type { AgentBudget, AgentBudgetIntervalUnit } from '../entities/agent-budget.entity';
 import type { AgentRun, AgentRunStatus, AgentRunTriggerKind } from '../entities/agent-run.entity';
 import type { AgentGuardrails } from './guardrails';
+import { runTimeLimitDefaults } from './run-time-limit';
 
 /**
  * Wire-format projection of `Agent` returned by `AgentsService`.
@@ -84,6 +86,10 @@ export interface AgentDto {
     recurringTasks?: AgentRecurringTasksSummary;
     errorCount: number;
     pauseAfterFailures: number;
+    /** How long a run may take, in seconds; `null` = the deployment's limit applies. */
+    maxRunDurationSeconds: number | null;
+    /** What applies while `maxRunDurationSeconds` is null. */
+    runTimeLimitDefaults: AgentRunTimeLimitDefaults;
     // ── Halt reason (AW-23) — why this agent is not working ──
     // Additive fields on an existing DTO. Every one is `null` for an
     // agent that has never halted, and for every agent that was already
@@ -174,6 +180,8 @@ export function toAgentDto(agent: Agent): AgentDto {
         lastRunStatus: agent.lastRunStatus ?? null,
         errorCount: agent.errorCount,
         pauseAfterFailures: agent.pauseAfterFailures,
+        maxRunDurationSeconds: agent.maxRunDurationSeconds ?? null,
+        runTimeLimitDefaults: runTimeLimitDefaults(),
         haltReason: agent.haltReason ?? null,
         haltNote: agent.haltNote ?? null,
         haltedAt: agent.haltedAt ?? null,

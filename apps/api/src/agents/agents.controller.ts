@@ -159,6 +159,7 @@ const AGENT_LIFECYCLE_EVENT_TYPES: ActivityActionType[] = [
     ActivityActionType.AGENT_RESUMED,
     ActivityActionType.AGENT_ARCHIVED,
     ActivityActionType.AGENT_UNARCHIVED,
+    ActivityActionType.AGENT_UPDATED,
     ActivityActionType.AGENT_EXPORTED,
     ActivityActionType.AGENT_IMPORTED,
     ActivityActionType.AGENT_BUDGET_EXCEEDED,
@@ -874,6 +875,7 @@ export class AgentsController {
                 mergePolicy: body.mergePolicy,
                 // Capabilities tab — init script (advisory v1).
                 initScript: body.initScript,
+                maxRunDurationSeconds: body.maxRunDurationSeconds,
             },
             this.scopeContext?.getScope(),
         );
