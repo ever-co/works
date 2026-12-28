@@ -18,22 +18,54 @@ export async function copyDeployWorkflows(
     workflowFiles: readonly string[],
 ): Promise<string[]> {
     const workflows = await readDeployWorkflows(templateDir, workflowFiles);
+    return writeWorkflows(websiteDir, workflows, (current, content) => current !== content);
+}
+
+/**
+ * Adds the start file of a hosting provider, and the workflows it calls, to a website checkout.
+ * The start file is the first of `workflowFiles` the template has: a provider names further ones
+ * for older websites, and one of those may deploy on every push. A file the website has already
+ * stays as it is, whatever it holds.
+ *
+ * @returns the added files, as paths in the repository; empty when the template has no start file
+ * or the website has them all.
+ */
+export async function addMissingStartFile(
+    templateDir: string,
+    websiteDir: string,
+    workflowFiles: readonly string[],
+): Promise<string[]> {
+    for (const startFile of workflowFiles) {
+        const workflows = await readDeployWorkflows(templateDir, [startFile]);
+        if (workflows.size > 0) {
+            return writeWorkflows(websiteDir, workflows, (current) => current === null);
+        }
+    }
+    return [];
+}
+
+/** Writes the workflows for which `isWanted` says yes, and answers their paths in the repository. */
+async function writeWorkflows(
+    websiteDir: string,
+    workflows: ReadonlyMap<string, string>,
+    isWanted: (current: string | null, content: string) => boolean,
+): Promise<string[]> {
     if (workflows.size === 0) {
         return [];
     }
 
     const targetDir = await makeWorkflowsDir(websiteDir);
-    const changed: string[] = [];
+    const written: string[] = [];
     for (const [name, content] of workflows) {
         const target = path.join(targetDir, name);
         const current = await readRegularFile(target);
-        if (current === content) {
+        if (!isWanted(current, content)) {
             continue;
         }
         await fs.writeFile(target, content);
-        changed.push([...WORKFLOWS_PATH, name].join('/'));
+        written.push([...WORKFLOWS_PATH, name].join('/'));
     }
-    return changed;
+    return written;
 }
 
 async function readDeployWorkflows(

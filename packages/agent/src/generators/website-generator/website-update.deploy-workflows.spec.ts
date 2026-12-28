@@ -38,7 +38,7 @@ const TEMPLATE_FILES = {
 };
 const UPDATE = { branch: 'main', workflowFiles: ['deploy_prod.yaml'] };
 
-(hasGit ? describe : describe.skip)('WebsiteUpdateService.updateDeployWorkflows', () => {
+(hasGit ? describe : describe.skip)('WebsiteUpdateService and the deploy workflows', () => {
     const user = { id: 'marie' } as any;
     const work = {
         id: 'work-bakery',
@@ -54,6 +54,8 @@ const UPDATE = { branch: 'main', workflowFiles: ['deploy_prod.yaml'] };
     let remotes: BareRemotes;
     let service: WebsiteUpdateService;
     let handMade: string;
+    let branches: string[];
+    let addMissingFromTemplate: jest.Mock;
 
     const fileOf = (file: string) => runGit(['show', `main:${file}`], remotes.dir(BAKERY));
     const history = () => runGit(['rev-list', 'main'], remotes.dir(BAKERY)).split('\n');
@@ -90,12 +92,15 @@ const UPDATE = { branch: 'main', workflowFiles: ['deploy_prod.yaml'] };
             resolvePluginAndToken: async () => ({ plugin: provider, token: 'token' }),
             getPlugin: async () => provider,
             repositoryExists: async () => true,
-            listBranches: async () => [],
+            listBranches: async () => branches.map((name) => ({ name })),
             getLatestCommit: async () => null,
+            updateRepository: async () => undefined,
         });
+        branches = ['main'];
+        addMissingFromTemplate = jest.fn();
         service = new WebsiteUpdateService(
             facade,
-            { syncFromTemplate: async () => null } as any,
+            { syncFromTemplate: async () => null, addMissingFromTemplate } as any,
             {
                 resolveForWork: async () => ({ id: 'classic', ...TEMPLATE, branch: 'main' }),
             } as any,
@@ -142,5 +147,61 @@ const UPDATE = { branch: 'main', workflowFiles: ['deploy_prod.yaml'] };
 
         expect(remotes.branches(BAKERY)).toEqual(['main']);
         expect(remotes.tip(BAKERY, 'main')).toBe(handMade);
+    });
+
+    describe('addMissingStartFile', () => {
+        const NEW_PROVIDER = {
+            branch: 'main',
+            workflowFiles: ['deploy_vercel.yaml', 'deploy_prod.yaml'],
+        };
+
+        it('adds one file in one commit and keeps every page', async () => {
+            const update = await service.addMissingStartFile(work, user, NEW_PROVIDER);
+
+            expect(update).toEqual({ added: [CALLED], isFilled: false });
+            expect(fileOf(CALLED)).toBe('on: workflow_dispatch');
+            expect(fileOf(PAGE)).toBe("Marie's page");
+            // Older than the template's, but not asked for.
+            expect(fileOf(DEPLOY)).toBe('on: push');
+            expect(fileOf(CI)).toBe('name: old');
+            expect(history()).toContain(handMade);
+            expect(history()).toHaveLength(3);
+        });
+
+        it('leaves a start file alone that is there', async () => {
+            const update = await service.addMissingStartFile(work, user, UPDATE);
+
+            expect(update.added).toEqual([CALLED]);
+            expect(fileOf(DEPLOY)).toBe('on: push');
+        });
+
+        it('adds nothing when the template has no such file', async () => {
+            const unknown = { branch: 'main', workflowFiles: ['deploy_elsewhere.yaml'] };
+
+            await expect(service.addMissingStartFile(work, user, unknown)).resolves.toEqual({
+                added: [],
+                isFilled: false,
+            });
+            expect(remotes.tip(BAKERY, 'main')).toBe(handMade);
+        });
+
+        it('takes the whole template only into a repository without any commit', async () => {
+            branches = [];
+
+            const update = await service.addMissingStartFile(work, user, NEW_PROVIDER);
+
+            expect(update).toEqual({ added: [], isFilled: true });
+            expect(fileOf(PAGE)).toBe('new template page');
+        });
+
+        it('adds the branch the website lacks and touches no other', async () => {
+            const beta = { ...NEW_PROVIDER, branch: 'beta' };
+
+            const update = await service.addMissingStartFile(work, user, beta);
+
+            expect(update.isFilled).toBe(true);
+            expect(addMissingFromTemplate).toHaveBeenCalledWith(work, user);
+            expect(remotes.tip(BAKERY, 'main')).toBe(handMade);
+        });
     });
 });
