@@ -1322,19 +1322,27 @@ export class TaskRepository {
         return this.findById(templateId);
     }
 
-    /** Failing schedules — a fire worked: the failures in a row end. Writes only when there were any. */
-    async clearRecurrenceFailures(templateId: string): Promise<boolean> {
-        const keepUpdatedAt = this.repository.manager.connection.driver.escape('updatedAt');
+    /**
+     * Failing schedules — a fire worked: the failures in a row before it end. `remaining` is what
+     * newer fires added since. Writes only while the streak is still `judgedStreak`, the one the
+     * caller decided by, so a failure counted in the meantime is never wiped.
+     */
+    async endRecurrenceFailures(
+        templateId: string,
+        judgedStreak: number,
+        remaining: number,
+    ): Promise<boolean> {
+        const patch: QueryDeepPartialEntity<Task> = {
+            recurrenceFailureStreak: remaining,
+            updatedAt: () => this.repository.manager.connection.driver.escape('updatedAt'),
+        };
+        if (remaining === 0) patch.recurrenceLastError = null;
         const result = await this.repository
             .createQueryBuilder()
             .update(Task)
-            .set({
-                recurrenceFailureStreak: 0,
-                recurrenceLastError: null,
-                updatedAt: () => keepUpdatedAt,
-            })
+            .set(patch)
             .where('id = :id', { id: templateId })
-            .andWhere('recurrenceFailureStreak > 0')
+            .andWhere('recurrenceFailureStreak = :judgedStreak', { judgedStreak })
             .execute();
         return (result.affected ?? 0) > 0;
     }

@@ -14,6 +14,7 @@ import { RecurringTaskFailuresListener } from '../recurring-task-failures.listen
 
 const USER = '11111111-1111-4111-8111-111111111111';
 const AGENT = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+const OTHER_AGENT = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb';
 const ERROR = 'The model account was refused: wrong password';
 
 /**
@@ -205,6 +206,80 @@ describe('RecurringTaskFailuresListener', () => {
         const session = await startRun(good, { triggerKind: 'session' });
         await runs.markCompleted(session.id, 'done');
         expect((await reload()).recurrenceFailureStreak).toBe(0);
+    });
+
+    describe('with two Agents on the same Task', () => {
+        /** Both runs start together, as the dispatcher starts them. */
+        async function startBoth(task: Task): Promise<{ bad: AgentRun; good: AgentRun }> {
+            const bad = await startRun(task, { agentId: AGENT });
+            const good = await startRun(task, { agentId: OTHER_AGENT });
+            return { bad, good };
+        }
+
+        it('counts the failure of one, whichever ends last', async () => {
+            const first = await startBoth(await fire());
+            await runs.markFailed(first.bad.id, ERROR);
+            await runs.markCompleted(first.good.id, 'done');
+            expect((await reload()).recurrenceFailureStreak).toBe(1);
+
+            const second = await startBoth(await fire());
+            await runs.markCompleted(second.good.id, 'done');
+            await runs.markFailed(second.bad.id, ERROR);
+            expect(await reload()).toMatchObject({
+                recurrenceFailureStreak: 2,
+                recurrenceLastError: ERROR,
+            });
+            expect(notifications.notifyTaskScheduleFailing).toHaveBeenCalledTimes(1);
+        });
+
+        it('pauses after five starts in which the same Agent failed', async () => {
+            for (let count = 0; count < 5; count += 1) {
+                const { bad, good } = await startBoth(await fire());
+                await runs.markFailed(bad.id, ERROR);
+                await runs.markCompleted(good.id, 'done');
+            }
+            expect((await reload()).recurrenceAutoPausedAt).toBeInstanceOf(Date);
+            expect(notifications.notifyTaskSchedulePaused).toHaveBeenCalledTimes(1);
+        });
+
+        it('starts again at zero once both worked, also when one was cancelled', async () => {
+            await failedFire();
+            const both = await startBoth(await fire());
+            await runs.markCompleted(both.good.id, 'done');
+            expect((await reload()).recurrenceFailureStreak).toBe(1);
+            await runs.markCompleted(both.bad.id, 'done');
+            expect((await reload()).recurrenceFailureStreak).toBe(0);
+
+            await failedFire();
+            const oneCancelled = await startBoth(await fire());
+            await runs.markCompleted(oneCancelled.good.id, 'done');
+            await runs.cancel(oneCancelled.bad.id, USER);
+            expect((await reload()).recurrenceFailureStreak).toBe(0);
+        });
+
+        it('takes a failure back when a second try of that Agent works', async () => {
+            const task = await fire();
+            const { bad, good } = await startBoth(task);
+            await runs.markFailed(bad.id, ERROR);
+            await runs.markCompleted(good.id, 'done');
+            const retry = await startRun(task, {
+                agentId: AGENT,
+                createdAt: new Date(Date.now() + 60_000),
+            });
+            await runs.markCompleted(retry.id, 'done');
+            expect((await reload()).recurrenceFailureStreak).toBe(0);
+        });
+    });
+
+    it('keeps the failure of a newer start when an older one works late', async () => {
+        await failedFire();
+        const slow = await startRun(await fire());
+        await failedFire();
+        await runs.markCompleted(slow.id, 'done');
+        expect(await reload()).toMatchObject({
+            recurrenceFailureStreak: 1,
+            recurrenceLastError: ERROR,
+        });
     });
 
     it('leaves a session somebody opens on a fired Task alone', async () => {
