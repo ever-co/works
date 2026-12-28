@@ -9920,8 +9920,8 @@
                 },
                 "price": {
                     "label": "Giá (Không bắt buộc)",
-                    "placeholder": "$24.00",
-                    "help": "Hiển thị đúng như bạn viết, ví dụ $24.00. Cũng có thể ghi “Price on request”. Tối đa 40 ký tự.",
+                    "placeholder": "{amount}",
+                    "help": "Hiển thị đúng như bạn viết, ví dụ {amount}. Cũng có thể ghi “Price on request”. Tối đa 40 ký tự.",
                     "edit": "Sửa giá",
                     "editDescription": "Cửa hàng hiển thị giá này ở sản phẩm. Để trống để bỏ giá."
                 },

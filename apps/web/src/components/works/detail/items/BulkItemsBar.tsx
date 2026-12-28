@@ -79,6 +79,7 @@ export function BulkItemsBar({
         const failed = await runBulkItems({
             slugs,
             call: (group) => changeItemsTogether(workId, kind, group),
+            noAnswerText: tItems('updateError'),
             onGroupDone: (group, changed) => {
                 done += group.length;
                 setProgress({ done, total: slugs.length });

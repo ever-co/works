@@ -1,6 +1,6 @@
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { aBackup, aRunningBackup, anOverview } from './workspace-backup.test-data';
+import { aBackup, aRunningBackup, anOverview } from './__tests__/workspace-backup.test-data';
 
 const actions = vi.hoisted(() => ({
     getWorkspaceBackupOverview: vi.fn(),

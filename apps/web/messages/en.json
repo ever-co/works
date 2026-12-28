@@ -10461,8 +10461,8 @@
                 },
                 "price": {
                     "label": "Price (Optional)",
-                    "placeholder": "$24.00",
-                    "help": "Shown as you write it, for example $24.00. “Price on request” works too. Up to 40 characters.",
+                    "placeholder": "{amount}",
+                    "help": "Shown as you write it, for example {amount}. “Price on request” works too. Up to 40 characters.",
                     "edit": "Edit price",
                     "editDescription": "The store shows this price on the product. Leave it empty to take the price away."
                 },
