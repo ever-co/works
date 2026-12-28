@@ -14,6 +14,8 @@ import { DistributedTaskLockService } from '@ever-works/agent/cache';
 import {
     INBOX_PRODUCER,
     INBOX_TASK_THREAD,
+    InboxAnswerUndoService,
+    InboxModule as AgentInboxModule,
     InboxService,
     type InboxProducer,
     type InboxTaskThread,
@@ -169,6 +171,12 @@ describe('InboxApiModule — INBOX_PRODUCER binding', () => {
         });
         expect(get).toHaveBeenCalledWith(InboxService, { strict: false });
         expect(inbox.answerParkedTaskQuestion).toHaveBeenCalledWith(input);
+    });
+
+    it('gets both services of the controller from the agent module', () => {
+        // Provided there but not exported = the API does not start.
+        const exported = Reflect.getMetadata(MODULE_METADATA.EXPORTS, AgentInboxModule);
+        expect(exported).toEqual(expect.arrayContaining([InboxService, InboxAnswerUndoService]));
     });
 
     it('tells the Task thread about a withdrawn answer as a line of the platform', async () => {

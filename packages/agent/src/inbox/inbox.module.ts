@@ -57,6 +57,6 @@ import { InboxBudgetAlertListener } from './inbox-budget-alert.listener';
         InboxAnswerUndoService,
         InboxBudgetAlertListener,
     ],
-    exports: [InboxItemRepository, InboxService],
+    exports: [InboxItemRepository, InboxService, InboxAnswerUndoService],
 })
 export class InboxModule {}
