@@ -38,13 +38,13 @@ const choices = { projects: null, tasks: 4, documents: 2, messages: null, employ
 const encoded = (fields: object = {}) =>
     JSON.stringify({ ...identity(), grants: choices, ...fields });
 const source = (read: IncomingAuthoritySource['committedIncoming']): IncomingAuthoritySource => ({
-    currentBinding: async (scope) => identity(scope),
+    currentBinding: (scope) => Promise.resolve(identity(scope)),
     committedIncoming: read,
 });
 const unavailable = 'Protected answer unavailable';
 
 it('requires a complete inbound grant set, independent member binding and committed version', async () => {
-    const checked = incomingAuthority(source(async () => encoded()));
+    const checked = incomingAuthority(source(() => Promise.resolve(encoded())));
     expect(await checked(member)).toEqual({
         ...member,
         tieEpoch: 5,
@@ -81,7 +81,7 @@ it('requires a complete inbound grant set, independent member binding and commit
             evidence: [{ recordId: 'entry', source: 'tasks', observedAt: 1 }],
         }),
     ])
-        await expect(incomingAuthority(source(async () => raw))(member)).rejects.toThrow(
+        await expect(incomingAuthority(source(() => Promise.resolve(raw)))(member)).rejects.toThrow(
             unavailable,
         );
 });
@@ -97,9 +97,9 @@ it('bounds input before parsing or constructing grants, including multi-byte dat
             JSON.stringify({ grants: new Array(4097).fill(null) }),
         ]) {
             const resolve = incomingAuthority(
-                source(async (_scope, max) => {
+                source((_scope, max) => {
                     limits.push(max);
-                    return raw;
+                    return Promise.resolve(raw);
                 }),
             );
             failed.push(await resolve(member).catch(() => true));
@@ -130,8 +130,8 @@ it('accepts a complete maximum-length scope and all supported epochs', async () 
     };
     const grants = { projects: max, tasks: max, documents: max, messages: max, employees: max };
     const read = incomingAuthority({
-        currentBinding: async () => structuredClone(binding),
-        committedIncoming: async () => JSON.stringify({ ...binding, grants }),
+        currentBinding: () => Promise.resolve(structuredClone(binding)),
+        committedIncoming: () => Promise.resolve(JSON.stringify({ ...binding, grants })),
     });
     expect(await read(local)).toMatchObject({ ...local, grants });
 });
@@ -141,28 +141,28 @@ it('never accepts a changed binding during the lookup or invokes getter-backed f
         const get = jest.fn();
         const hidden = Object.defineProperty(identity(), field, { get });
         const resolve = incomingAuthority({
-            ...source(async () => encoded()),
-            currentBinding: async () => hidden,
+            ...source(() => Promise.resolve(encoded())),
+            currentBinding: () => Promise.resolve(hidden),
         });
         await expect(resolve(member)).rejects.toThrow(unavailable);
         expect(get).not.toHaveBeenCalled();
         const live = identity();
         const raced = incomingAuthority({
-            ...source(async () => {
+            ...source(() => {
                 Object.assign(live, { [field]: field.endsWith('Epoch') ? 42 : 'changed' });
-                return encoded();
+                return Promise.resolve(encoded());
             }),
-            currentBinding: async () => live,
+            currentBinding: () => Promise.resolve(live),
         });
         await expect(raced(member)).rejects.toThrow(unavailable);
     }
     let revoked = false;
     const race = incomingAuthority({
-        ...source(async () => {
+        ...source(() => {
             revoked = true;
-            return encoded();
+            return Promise.resolve(encoded());
         }),
-        currentBinding: async () => (revoked ? null : identity()),
+        currentBinding: () => Promise.resolve(revoked ? null : identity()),
     });
     expect(await race(member)).toBeNull();
 });
@@ -209,8 +209,8 @@ describe('retained answer lifecycle', () => {
         const live = identity();
         let grants: Record<string, number | null> = { ...choices, employees: 3 };
         const host: IncomingAuthoritySource = {
-            currentBinding: async () => live,
-            committedIncoming: async () => JSON.stringify({ ...live, grants }),
+            currentBinding: () => Promise.resolve(live),
+            committedIncoming: () => Promise.resolve(JSON.stringify({ ...live, grants })),
         };
         await (
             await start(host).begin(one)
@@ -226,9 +226,7 @@ describe('retained answer lifecycle', () => {
         expect(JSON.stringify(before)).not.toContain(mark);
         const offline = start({
             ...host,
-            committedIncoming: async () => {
-                throw new Error(mark);
-            },
+            committedIncoming: () => Promise.reject(new Error(mark)),
         });
         await expect(offline.read(one)).rejects.toThrow(unavailable);
         now += 30 * 60000;
@@ -270,10 +268,12 @@ describe('retained answer lifecycle', () => {
     });
     it('never saves a generation after its confirmed entitlement has ended', async () => {
         let issued = true;
-        const host = source(async () =>
-            encoded({
-                grants: issued ? choices : { ...choices, tasks: null, documents: null },
-            }),
+        const host = source(() =>
+            Promise.resolve(
+                encoded({
+                    grants: issued ? choices : { ...choices, tasks: null, documents: null },
+                }),
+            ),
         );
         const save = await start(host).begin(one);
         issued = false;
@@ -286,8 +286,8 @@ describe('retained answer lifecycle', () => {
             const live = identity();
             const grants = { ...choices };
             const host: IncomingAuthoritySource = {
-                currentBinding: async () => live,
-                committedIncoming: async () => JSON.stringify({ ...live, grants }),
+                currentBinding: () => Promise.resolve(live),
+                committedIncoming: () => Promise.resolve(JSON.stringify({ ...live, grants })),
             };
             await (
                 await start(host).begin(one)
@@ -308,9 +308,10 @@ describe('retained answer lifecycle', () => {
     it('rechecks each scoped row and isolates neighboring members, organizations and tenants', async () => {
         const stopped = new Set<string>();
         const host: IncomingAuthoritySource = {
-            currentBinding: async (scope) => (stopped.has(key(scope)) ? null : identity(scope)),
-            committedIncoming: async (scope) =>
-                JSON.stringify({ ...identity(scope), grants: choices }),
+            currentBinding: (scope) =>
+                Promise.resolve(stopped.has(key(scope)) ? null : identity(scope)),
+            committedIncoming: (scope) =>
+                Promise.resolve(JSON.stringify({ ...identity(scope), grants: choices })),
         };
         for (const ref of [one, two, otherOrg, otherTenant])
             await (

@@ -22,7 +22,7 @@ export interface IncomingAuthoritySource {
     /** Resolve fresh membership, tie and committed send policy. Only confirmed loss returns null.
      * The host assigns durable, never reused epochs to each reinstatement. A cached settings
      * version or transient link lookup failure cannot establish continuity or withdrawal. */
-    currentBinding(member: Readonly<ChatMember>): Promise<IncomingBinding | null>;
+    currentBinding: (scope: Readonly<ChatMember>) => Promise<IncomingBinding | null>;
 
     /**
      * Independent, authenticated inbound retention decisions. Bound at the source before buffering.
@@ -30,7 +30,7 @@ export interface IncomingAuthoritySource {
      * Throw on uncertainty or partial data. A feed receipt, draft, pending approval or chat
      * response cannot supply this. Never construct the projection from client-supplied fields.
      */
-    committedIncoming(member: Readonly<ChatMember>, maxBytes: number): Promise<string>;
+    committedIncoming: (scope: Readonly<ChatMember>, maxBytes: number) => Promise<string>;
 }
 
 const limit = 1536;
