@@ -1,13 +1,13 @@
-import type { AgentScorecardMetric } from '../entities/agent.entity';
+import type { AgentScorecardMetric, AgentScorecardSource } from '../entities/agent.entity';
 
 /**
- * Agent Scorecards increment 1 — pure helpers over the
+ * Agent Scorecards — pure helpers over the
  * `agents.scorecard` JSON column (see `AgentScorecardMetric` on the
  * entity). No IO / no Nest deps so both the service layer and future
  * roll-up surfaces can reuse them.
  *
- * Follow-ups (NOT in this increment): auto-updating `current` from run
- * output, and the org-dashboard at-risk roll-up.
+ * A metric with `countedFrom` gets its `current` from `./scorecard-counts`.
+ * Follow-up (NOT built): the org-dashboard at-risk roll-up.
  */
 
 /** Derived health of one metric. */
@@ -39,22 +39,50 @@ export const SCORECARD_KEY_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 const SCORECARD_PERIODS = ['weekly', 'monthly', 'quarterly'] as const;
 
+/** Everything `countedFrom` may name. */
+export const SCORECARD_SOURCES = [
+    'runs-completed',
+    'tasks-done',
+    'prs-merged',
+] as const satisfies readonly AgentScorecardSource[];
+
+/** Does the platform count this metric, instead of a person typing it? */
+export function isCountedMetric(
+    metric: AgentScorecardMetric,
+): metric is AgentScorecardMetric & { countedFrom: AgentScorecardSource } {
+    return metric.countedFrom != null;
+}
+
+/** The form a scorecard is stored in: a counted metric keeps no number of its own. */
+export function toStoredScorecard(metrics: AgentScorecardMetric[]): AgentScorecardMetric[] {
+    return metrics.map((metric) => {
+        if (!isCountedMetric(metric)) return metric;
+        return { ...metric, current: null };
+    });
+}
+
 /**
- * Classify one metric:
+ * Classify one metric; `null` when its count could not be read, because a
+ * missing number is neither behind nor critical:
  *
  * - `critical`  — `floor` is set and `current` is below it.
  * - `exceeded`  — `stretch` is set and `current` is at/above it.
  * - `on_track`  — `current` is at/above `target`.
  * - `behind`    — everything else (below target, but not under the floor).
  */
-export function scorecardStatus(metric: AgentScorecardMetric): AgentScorecardStatus {
-    if (metric.floor != null && metric.current < metric.floor) return 'critical';
-    if (metric.stretch != null && metric.current >= metric.stretch) return 'exceeded';
-    if (metric.current >= metric.target) return 'on_track';
+export function scorecardStatus(metric: AgentScorecardMetric): AgentScorecardStatus | null {
+    const { current } = metric;
+    if (current === null) return null;
+    if (metric.floor != null && current < metric.floor) return 'critical';
+    if (metric.stretch != null && current >= metric.stretch) return 'exceeded';
+    if (current >= metric.target) return 'on_track';
     return 'behind';
 }
 
-/** Roll a scorecard up into per-status counts (order-independent). */
+/**
+ * Roll a scorecard up into per-status counts (order-independent). A metric
+ * whose count could not be read is part of `total` and of no status.
+ */
 export function summarizeScorecard(metrics: AgentScorecardMetric[]): AgentScorecardSummary {
     let summary: AgentScorecardSummary = {
         total: metrics.length,
@@ -86,6 +114,11 @@ function isFiniteNumber(value: unknown): value is number {
     return typeof value === 'number' && Number.isFinite(value);
 }
 
+function hasUsableCurrent(metric: AgentScorecardMetric): boolean {
+    if (isCountedMetric(metric) && metric.current == null) return true;
+    return isFiniteNumber(metric.current);
+}
+
 /**
  * Validate a scorecard write. Returns the FIRST violation as a
  * human-readable message, or `null` when the array is acceptable.
@@ -96,7 +129,8 @@ function isFiniteNumber(value: unknown): value is number {
  * Rules: <= {@link SCORECARD_MAX_METRICS} metrics; kebab-case keys,
  * unique within the array; non-empty labels <= 80 chars; finite
  * numbers for target/current (and floor/stretch when set); a known
- * period.
+ * period; a known `countedFrom` when set, and only then `current` may be
+ * missing.
  */
 export function validateScorecard(metrics: AgentScorecardMetric[]): string | null {
     if (!Array.isArray(metrics)) {
@@ -124,7 +158,10 @@ export function validateScorecard(metrics: AgentScorecardMetric[]): string | nul
         ) {
             return `scorecard metric "${metric.key}" needs a non-empty label of at most ${SCORECARD_LABEL_MAX_LENGTH} characters.`;
         }
-        if (!isFiniteNumber(metric.target) || !isFiniteNumber(metric.current)) {
+        if (metric.countedFrom != null && !SCORECARD_SOURCES.includes(metric.countedFrom)) {
+            return `scorecard metric "${metric.key}" countedFrom must be one of: ${SCORECARD_SOURCES.join(', ')}.`;
+        }
+        if (!isFiniteNumber(metric.target) || !hasUsableCurrent(metric)) {
             return `scorecard metric "${metric.key}" target and current must be finite numbers.`;
         }
         if (metric.floor != null && !isFiniteNumber(metric.floor)) {
