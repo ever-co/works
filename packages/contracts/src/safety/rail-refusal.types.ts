@@ -34,8 +34,17 @@ export const RAIL_REFUSAL_SUBJECT_TYPES: readonly RailRefusalSubjectType[] = Obj
 	'trigger'
 ] as readonly RailRefusalSubjectType[]);
 
+/** The Agent a refusal is about, or `null` when it is about none. */
+export interface RailRefusalAgent {
+	agentId: string | null;
+	/** `null` when the Agent was deleted. Left out by an API that does not send names. */
+	agentName?: string | null;
+	/** `false` for an Agent of somebody else that this person can't open. */
+	canOpenAgent?: boolean;
+}
+
 /** One recorded refusal or hold, as the API returns it. */
-export interface RailRefusalDto {
+export interface RailRefusalDto extends RailRefusalAgent {
 	id: string;
 	railId: SafetyRailId;
 	/** `null` only for a `taxonomy` row — an action nothing classified. */
@@ -44,7 +53,6 @@ export interface RailRefusalDto {
 	reasonCode: SafetyReasonCode;
 	subjectType: RailRefusalSubjectType;
 	subjectId: string | null;
-	agentId: string | null;
 	runId: string | null;
 	/** Credential-free, ≤ 500 characters. */
 	summary: string;
@@ -61,11 +69,10 @@ export interface RailRefusalDto {
  * A day's worth of the same rail refusing the same agent in the same
  * category, collapsed (FR-68). `Expand` fetches the rows behind it.
  */
-export interface RailRefusalGroupDto {
+export interface RailRefusalGroupDto extends RailRefusalAgent {
 	collapseKey: string;
 	railId: SafetyRailId;
 	category: ActionCategory | null;
-	agentId: string | null;
 	/** Calendar day, `YYYY-MM-DD` in UTC. */
 	day: string;
 	count: number;
