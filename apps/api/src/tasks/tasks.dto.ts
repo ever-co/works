@@ -12,6 +12,7 @@ import {
     IsOptional,
     IsString,
     IsUUID,
+    Matches,
     Max,
     MaxLength,
     Min,
@@ -26,6 +27,7 @@ import {
     TaskStatus,
     type TaskActorType,
     type TaskApprovalDecision,
+    type TaskReviewDecision,
     type TaskIsolationMode,
 } from '@ever-works/agent/tasks-domain';
 import { AcceptanceCheckDto, TaskExtraRepoDto } from '@ever-works/agent/dto';
@@ -40,6 +42,7 @@ import { SentFileName } from '../common/sent-file-name.decorator';
 
 const TASK_ACTOR_TYPES: TaskActorType[] = ['user', 'agent'];
 const TASK_APPROVAL_DECISIONS: TaskApprovalDecision[] = ['approved', 'rejected'];
+const TASK_REVIEW_DECISIONS: TaskReviewDecision[] = ['approved', 'requested-changes'];
 const TASK_ISOLATION_MODES: TaskIsolationMode[] = ['on', 'off'];
 
 export class CreateTaskDto {
@@ -667,6 +670,27 @@ export class DecideTaskApprovalDto {
     })
     @IsIn(TASK_APPROVAL_DECISIONS)
     decision: TaskApprovalDecision;
+}
+
+export class AnswerTaskReviewDto {
+    @ApiProperty({
+        enum: TASK_REVIEW_DECISIONS,
+        description:
+            "The caller's own answer to the review they were asked for. It is advice: only approvers hold a Task.",
+    })
+    @IsIn(TASK_REVIEW_DECISIONS)
+    state: TaskReviewDecision;
+
+    @ApiPropertyOptional({
+        maxLength: 8000,
+        description:
+            'What to change, required with `requested-changes`. The next run of the Task is given it.',
+    })
+    @ValidateIf((body: AnswerTaskReviewDto) => body.state === 'requested-changes')
+    @IsString()
+    @MaxLength(8000)
+    @Matches(/\S/, { message: 'feedback should say what to change' })
+    feedback?: string;
 }
 
 export class AddBlockerDto {

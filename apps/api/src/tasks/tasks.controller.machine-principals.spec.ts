@@ -26,8 +26,11 @@ jest.mock('@ever-works/agent/activity-log', () => ({ ActivityLogService: class {
 jest.mock('@ever-works/agent/agents', () => ({ AgentEscalationService: class {} }));
 
 import { ForbiddenException } from '@nestjs/common';
+import { plainToInstance } from 'class-transformer';
+import { validate } from 'class-validator';
 import { IntegrationHttpException } from '../auth/integration/integration-http.exception';
 import { TasksController } from './tasks.controller';
+import { AnswerTaskReviewDto } from './tasks.dto';
 
 /**
  * Works-security lane 3a (2026-10-18) — what a NON-SESSION principal may not
@@ -90,6 +93,7 @@ function build(opts: { permissions?: Record<string, Record<string, boolean>> } =
         addApprover: jest.fn().mockResolvedValue({ id: 'p1' }),
         removeApprover: jest.fn().mockResolvedValue({ deleted: true }),
         decideApproval: jest.fn().mockResolvedValue({ id: 'p1', state: 'approved' }),
+        answerReview: jest.fn().mockResolvedValue({ id: 'p1', state: 'approved' }),
         getOne: jest.fn().mockResolvedValue({ id: TASK_ID, userId: USER_ID }),
         getReadable: jest.fn().mockResolvedValue({ id: TASK_ID, visibility: 'team' }),
     };
@@ -451,6 +455,43 @@ describe('a fleet run never hands a Task to a wider Agent', () => {
         await controller.create(session, { title: 'x', agentId: OTHER_AGENT } as never, {});
         expect(agents.findByIdAndUser).not.toHaveBeenCalled();
         expect(service.create).toHaveBeenCalled();
+    });
+});
+
+describe('a review is answered by the person asked, in the app', () => {
+    const body = { state: 'requested-changes' as const, feedback: 'The prices are without tax.' };
+
+    it('refuses a personal key, an integration, a fleet run and a call an AI relays', async () => {
+        const { controller, service } = build();
+        const relayed = { headers: { 'x-ever-works-relay': 'mcp' } } as never;
+
+        for (const auth of [personalKey, integration, { userId: USER_ID } as never]) {
+            await expect(controller.answerReview(auth, TASK_ID, body)).rejects.toThrow();
+        }
+        for (const request of [runToken, relayed]) {
+            await expect(
+                controller.answerReview(session, TASK_ID, body, request),
+            ).rejects.toBeInstanceOf(ForbiddenException);
+        }
+        expect(service.answerReview).not.toHaveBeenCalled();
+    });
+
+    it("passes a person's own answer on under their own id", async () => {
+        const { controller, service } = build();
+
+        await controller.answerReview(session, TASK_ID, body, {});
+
+        expect(service.answerReview).toHaveBeenCalledWith(USER_ID, TASK_ID, body, scope);
+    });
+
+    it('asks for words with a request for changes only', async () => {
+        const problems = (answer: object) => validate(plainToInstance(AnswerTaskReviewDto, answer));
+
+        expect(await problems({ state: 'approved' })).toEqual([]);
+        expect(await problems(body)).toEqual([]);
+        expect(await problems({ state: 'requested-changes' })).toHaveLength(1);
+        expect(await problems({ state: 'requested-changes', feedback: '  ' })).toHaveLength(1);
+        expect(await problems({ state: 'pending' })).toHaveLength(1);
     });
 });
 

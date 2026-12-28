@@ -42,6 +42,7 @@ export const DOMAIN_EVENT_ROUTE_COVERAGE: Readonly<Record<string, RouteCoverage>
     'POST /api/tasks/:id/approvers': { events: ['task.updated'] },
     'DELETE /api/tasks/:id/approvers/:approverId': { events: ['task.updated'] },
     'POST /api/tasks/:id/approval': { events: ['task.updated'] },
+    'POST /api/tasks/:id/review': { events: ['task.updated'] },
     'POST /api/tasks/:id/blocks': { events: ['task.block.added'] },
     'DELETE /api/tasks/:id/blocks/:blockId': { events: ['task.block.removed'] },
     'POST /api/tasks/:id/attachments': { events: ['task.attachment.added'] },
