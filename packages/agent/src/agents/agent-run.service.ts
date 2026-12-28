@@ -5,10 +5,7 @@ import { AgentRunRepository } from '../database/repositories/agent-run.repositor
 import { AgentRunLogRepository } from '../database/repositories/agent-run-log.repository';
 import { AgentBudgetRepository } from '../database/repositories/agent-budget.repository';
 import { PluginUsageRepository } from '../database/repositories/plugin-usage.repository';
-import {
-    SkillBindingRepository,
-    type ResolvedSkill,
-} from '../database/repositories/skill-binding.repository';
+import { SkillBindingRepository } from '../database/repositories/skill-binding.repository';
 import { SkillRepository } from '../database/repositories/skill.repository';
 import { SkillFileRepository } from '../database/repositories/skill-file.repository';
 import { buildInvokedSkillBlock, parseSlashInvocation } from '../skills/skill-invocation';
@@ -20,6 +17,13 @@ import {
     type AssembledPrompt,
     type AgentRunKind,
 } from './prompt-assembler.service';
+import {
+    DEFAULT_SKILL_CONTEXT_TOKENS,
+    loadRunSkills,
+    PROMPT_RECENT_RUNS,
+    recentRunsForPrompt,
+    type RunSkill,
+} from './run-prompt-inputs';
 import { readTaskWorkIds, RUN_TASK_READER, type RunTaskReader } from './run-task-works';
 import { getCurrentPeriodStart, getNextPeriodStart } from './budget-period';
 import {
@@ -50,7 +54,6 @@ import { createAgentRunAbortSource } from './agent-run-abort';
 // modules with type-only / contracts-only imports — no runtime graph is
 // pulled into `agents/`.
 import { TOOL_GRANT_ENFORCER, type ToolGrantEnforcer } from '../policy/tool-grant.enforcer';
-import { filterSkillsByToolGrants } from '../policy/skill-activation';
 import { withRunSuppression } from '../skills/skill-readiness.ladder';
 import { fitSkillsToTokenBudget } from '../skills/skill-budget';
 import type { AttachedFile } from '../utils/attached-files';
@@ -506,7 +509,7 @@ export class AgentRunService {
         // loaders land in Phase 14 (Mission tab strip). PR-6 adds the
         // company-vision lookup (active-Org vision, best-effort null).
         const [recentRuns, recentActivityRows, resolvedSkills, companyVision] = await Promise.all([
-            this.runs.findByAgent(agent.id, 5, 0).catch(() => []),
+            this.runs.findByAgent(agent.id, PROMPT_RECENT_RUNS, 0).catch(() => []),
             this.findRecentActivityForAgent(agent.userId, agent.id).catch(() => []),
             this.resolveSkillsForRun(agent, context.runId).catch(() => []),
             this.visionContext
@@ -521,7 +524,7 @@ export class AgentRunService {
         // WARN run-log row per dropped Skill (spec §10.4 + plan §10).
         const skillsForPrompt = this.selectSkillsWithinBudget(
             resolvedSkills,
-            agent.maxSkillContextTokens ?? 4000,
+            agent.maxSkillContextTokens ?? DEFAULT_SKILL_CONTEXT_TOKENS,
             context.runId,
         );
 
@@ -542,13 +545,7 @@ export class AgentRunService {
             scopeContext: context.scopeContext ?? null,
             advancedPrompts: null, // Phase 7.5+ wires WorkAdvancedPrompts on Work-scoped Agents
             recentActivity: recentActivityRows,
-            recentRuns: recentRuns.map((r: any) => ({
-                at:
-                    (r.startedAt ?? r.createdAt ?? new Date()).toISOString?.() ??
-                    String(r.startedAt ?? r.createdAt),
-                status: r.status,
-                summary: r.summary ?? null,
-            })),
+            recentRuns: recentRunsForPrompt(recentRuns),
             outputSchemaName: context.outputSchemaName,
         });
 
@@ -2731,36 +2728,16 @@ export class AgentRunService {
      * tools — the overwhelming majority — are unaffected, as is every
      * install with no grant rows (the default matrix grants `*`).
      */
-    private async resolveSkillsForRun(
-        agent: Agent,
-        runId?: string,
-    ): Promise<
-        Array<{
-            slug: string;
-            body: string;
-            priority: number;
-            files?: Array<{ filename: string; kind: string; sizeBytes: number }>;
-        }>
-    > {
-        if (!this.skillBindings) return [];
-        const rows: ResolvedSkill[] = await this.skillBindings.resolveActive({
-            userId: agent.userId,
-            agentId: agent.id,
-            workId: agent.workId ?? undefined,
-            missionId: agent.missionId ?? undefined,
-            ideaId: agent.ideaId ?? undefined,
-            forAgentRun: true,
-        });
-        const candidates = rows.map(({ binding, skill }) => ({
-            skillId: skill.id,
-            slug: skill.slug,
-            body: skill.instructionsMd,
-            priority: binding.priority,
-            allowedTools: skill.frontmatter?.allowedTools ?? null,
-        }));
-
-        const grants = await this.resolveGrantsForSkills(agent);
-        const { active, suppressed } = filterSkillsByToolGrants(candidates, grants);
+    private async resolveSkillsForRun(agent: Agent, runId?: string): Promise<RunSkill[]> {
+        const { active, suppressed } = await loadRunSkills(
+            {
+                bindings: this.skillBindings,
+                files: this.skillFiles,
+                grants: this.toolGrants,
+                warn: (message) => this.logger.warn(message),
+            },
+            agent,
+        );
 
         for (const entry of suppressed) {
             void this.runLogs
@@ -2788,40 +2765,7 @@ export class AgentRunService {
             ).catch(() => undefined);
         }
 
-        // Skill files feature — attach the per-skill companion-file
-        // manifest (one batched query). Best-effort: a failed lookup
-        // degrades to "no manifest", never to a failed run.
-        let filesBySkillId = new Map<
-            string,
-            Array<{ filename: string; kind: string; sizeBytes: number }>
-        >();
-        if (this.skillFiles && active.length > 0) {
-            try {
-                const fileRows = await this.skillFiles.findBySkillIds(
-                    active.map((entry) => entry.skillId),
-                    agent.userId,
-                );
-                filesBySkillId = fileRows.reduce((map, file) => {
-                    const list = map.get(file.skillId) ?? [];
-                    list.push({
-                        filename: file.filename,
-                        kind: file.kind,
-                        sizeBytes: file.sizeBytes,
-                    });
-                    map.set(file.skillId, list);
-                    return map;
-                }, filesBySkillId);
-            } catch (err) {
-                this.logger.warn(
-                    `Skill-file manifest lookup failed for agent ${agent.id}; skills inject without manifests: ${err}`,
-                );
-            }
-        }
-
-        return active.map(({ skillId, slug, body, priority }) => {
-            const files = filesBySkillId.get(skillId);
-            return files ? { slug, body, priority, files } : { slug, body, priority };
-        });
+        return active;
     }
 
     /**
@@ -2843,32 +2787,6 @@ export class AgentRunService {
             readinessDetail: next.detail,
             readinessCheckedAt: now,
         });
-    }
-
-    /**
-     * Resolve the grant matrix for skill activation, or `null` when no
-     * enforcer is wired (which leaves every skill active).
-     *
-     * Never throws: a failed lookup must not take the run's skills away.
-     */
-    private async resolveGrantsForSkills(agent: Agent) {
-        if (!this.toolGrants) return null;
-        try {
-            return await this.toolGrants.resolve({
-                userId: agent.userId,
-                agentId: agent.id,
-                workId: agent.workId ?? null,
-                organizationId: agent.organizationId ?? null,
-                tenantId: agent.tenantId ?? null,
-            });
-        } catch (err) {
-            this.logger.warn(
-                `Agent ${agent.id}: tool-grant resolution failed during skill activation; all bound skills stay active: ${
-                    err instanceof Error ? err.message : String(err)
-                }`,
-            );
-            return null;
-        }
     }
 
     /**
