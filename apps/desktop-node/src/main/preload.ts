@@ -4,6 +4,7 @@ import type {
 	ConnectionStatusView,
 	DesktopConsentsView,
 	DesktopExecutionPolicyView,
+	DesktopLoginStartView,
 	DesktopNodeBridge,
 	EnrollRequest,
 	LogEntry
@@ -35,6 +36,13 @@ const bridge: DesktopNodeBridge = {
 	setConsents: (next: DesktopConsentsView) => ipcRenderer.invoke('consents:set', next),
 	getExecutionPolicy: () => ipcRenderer.invoke('policy:get'),
 	setExecutionPolicy: (change: Partial<DesktopExecutionPolicyView>) => ipcRenderer.invoke('policy:set', change),
+	getLoginStart: () => ipcRenderer.invoke('login-start:get'),
+	setLoginStart: (enabled: boolean) => ipcRenderer.invoke('login-start:set', enabled),
+	onLoginStart: (listener: (loginStart: DesktopLoginStartView) => void) => {
+		const handler = (_event: unknown, loginStart: DesktopLoginStartView) => listener(loginStart);
+		ipcRenderer.on('login-start:event', handler);
+		return () => ipcRenderer.removeListener('login-start:event', handler);
+	},
 	onStatus: (listener: (status: ConnectionStatusView) => void) => {
 		const handler = (_event: unknown, status: ConnectionStatusView) => listener(status);
 		ipcRenderer.on('node:status-event', handler);

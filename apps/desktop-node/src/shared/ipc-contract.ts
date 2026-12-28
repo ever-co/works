@@ -252,6 +252,22 @@ export interface DesktopExecutionPolicyOutcome {
 	error?: string;
 }
 
+/** Whether this app starts when the person signs in to the computer. Off until they ask for it. */
+export interface DesktopLoginStartView {
+	/** False when this app cannot register itself, for example when it runs from source. */
+	supported: boolean;
+	enabled: boolean;
+	/** Why it is not possible, or what the person still has to do in the system settings. */
+	note?: string;
+}
+
+export interface DesktopLoginStartOutcome {
+	ok: boolean;
+	/** What the system has registered now. */
+	loginStart: DesktopLoginStartView;
+	error?: string;
+}
+
 export interface EnrollOutcome {
 	ok: boolean;
 	identity?: NodeIdentityView;
@@ -293,6 +309,9 @@ export const IpcChannels = {
 	setConsents: 'consents:set',
 	getExecutionPolicy: 'policy:get',
 	setExecutionPolicy: 'policy:set',
+	getLoginStart: 'login-start:get',
+	setLoginStart: 'login-start:set',
+	loginStartEvent: 'login-start:event',
 	statusEvent: 'node:status-event',
 	logEvent: 'node:log-event'
 } as const;
@@ -329,6 +348,11 @@ export interface DesktopNodeBridge {
 	 * `ever-works-node policy` does and reconnects so a running worker applies it.
 	 */
 	setExecutionPolicy(change: Partial<DesktopExecutionPolicyView>): Promise<DesktopExecutionPolicyOutcome>;
+	/** Whether this app starts, hidden in the tray, when the person signs in to the computer. */
+	getLoginStart(): Promise<DesktopLoginStartView>;
+	setLoginStart(enabled: boolean): Promise<DesktopLoginStartOutcome>;
+	/** Told when it was changed from the tray while the window is open. */
+	onLoginStart(listener: (loginStart: DesktopLoginStartView) => void): () => void;
 	onStatus(listener: (status: ConnectionStatusView) => void): () => void;
 	onLog(listener: (entry: LogEntry) => void): () => void;
 }
