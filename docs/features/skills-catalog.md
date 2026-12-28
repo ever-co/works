@@ -242,6 +242,22 @@ description). This keeps templates forward-compatible with Skills that
 haven't landed in the catalog.
 :::
 
+## Skills of a Work
+
+The **Skills** tab of a Work, between the Worker and the Plugins, shows the
+Skills the Work follows. Its owner attaches a Skill from the library there and
+decides what each one is used for:
+
+- **Generation**: the runs the owner starts or schedules follow the Skill when
+  they write the content of the Work. It is on when you attach a Skill in this
+  tab, and is not offered for a Work whose content is not generated.
+- **Agents of this Work**: the Agents that belong to the Work follow the Skill
+  in their runs.
+
+A Skill that is switched off or waits for your review stays in the list with a
+note, because no run uses it. Skills attached to your whole account reach the
+Work too and are listed below; open one to detach it.
+
 ## Related pages
 
 - [Skills API](/api/skills) — catalog reads and per-user install endpoints.
