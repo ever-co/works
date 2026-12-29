@@ -4528,7 +4528,8 @@
                 "title": "Qui fait quoi",
                 "nobody": "Personne pour l'instant",
                 "add": "Ajouter {name}",
-                "loadFailed": "Impossible de charger qui fait quelle étape. Chaque étape reçoit quand même son Agent au démarrage."
+                "loadFailed": "Impossible de charger qui fait quelle étape. Chaque étape reçoit quand même son Agent au démarrage.",
+                "agentGone": "L’Agent choisi pour l’étape « {step} » ne peut plus être utilisé. Choisissez-en un autre."
             }
         },
         "workflowEditor": {

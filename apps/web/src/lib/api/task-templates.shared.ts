@@ -94,6 +94,11 @@ export interface InstantiateTemplateInput {
     agents?: Record<string, string | null>;
 }
 
+/** Nothing was made: the Agent chosen for the step at this 0-based position can't be used. */
+export interface RefusedStepAgent {
+    refusedStep: number;
+}
+
 /** Where a workflow is going to start. */
 export interface TaskTemplatePlace {
     workId?: string | null;

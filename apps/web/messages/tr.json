@@ -4497,7 +4497,8 @@
                 "title": "Kim ne yapıyor",
                 "nobody": "Henüz kimse yok",
                 "add": "{name} ekle",
-                "loadFailed": "Hangi adımı kimin yaptığı yüklenemedi. Başlattığınızda her adım yine de ajanını alır."
+                "loadFailed": "Hangi adımı kimin yaptığı yüklenemedi. Başlattığınızda her adım yine de ajanını alır.",
+                "agentGone": "“{step}” adımı için seçilen ajan artık kullanılamıyor. Başka birini seçin."
             }
         },
         "workflowEditor": {

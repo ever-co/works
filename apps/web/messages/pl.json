@@ -4497,7 +4497,8 @@
                 "title": "Kto co robi",
                 "nobody": "Jeszcze nikt",
                 "add": "Dodaj: {name}",
-                "loadFailed": "Nie udało się wczytać, kto wykonuje który krok. Przy starcie każdy krok i tak dostanie swojego agenta."
+                "loadFailed": "Nie udało się wczytać, kto wykonuje który krok. Przy starcie każdy krok i tak dostanie swojego agenta.",
+                "agentGone": "Agent wybrany dla kroku „{step}” nie może już być używany. Wybierz innego."
             }
         },
         "workflowEditor": {

@@ -4742,7 +4742,8 @@
                 "title": "Who does what",
                 "nobody": "Nobody yet",
                 "add": "Add {name}",
-                "loadFailed": "We could not load who does which step. Each step still gets its Agent when you start."
+                "loadFailed": "We could not load who does which step. Each step still gets its Agent when you start.",
+                "agentGone": "The Agent chosen for step “{step}” can no longer be used. Choose another one."
             }
         },
         "workflowEditor": {

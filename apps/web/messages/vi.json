@@ -4497,7 +4497,8 @@
                 "title": "Ai làm việc gì",
                 "nobody": "Chưa có ai",
                 "add": "Thêm {name}",
-                "loadFailed": "Không tải được ai làm bước nào. Khi bạn bắt đầu, mỗi bước vẫn nhận được Agent của mình."
+                "loadFailed": "Không tải được ai làm bước nào. Khi bạn bắt đầu, mỗi bước vẫn nhận được Agent của mình.",
+                "agentGone": "Agent đã chọn cho bước “{step}” không còn dùng được nữa. Hãy chọn Agent khác."
             }
         },
         "workflowEditor": {

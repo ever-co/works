@@ -4497,7 +4497,8 @@
                 "title": "Chi fa cosa",
                 "nobody": "Ancora nessuno",
                 "add": "Aggiungi {name}",
-                "loadFailed": "Non è stato possibile caricare chi fa quale passaggio. All'avvio ogni passaggio riceve comunque il suo Agente."
+                "loadFailed": "Non è stato possibile caricare chi fa quale passaggio. All'avvio ogni passaggio riceve comunque il suo Agente.",
+                "agentGone": "L’Agente scelto per il passaggio «{step}» non può più essere usato. Scegline un altro."
             }
         },
         "workflowEditor": {
