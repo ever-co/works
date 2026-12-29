@@ -58,6 +58,7 @@ import type {
     InboxProposalDecidedInput,
     InboxProposalPendingInput,
     InboxQuestionRaisedInput,
+    InboxReminder,
     InboxSessionAttentionClearedInput,
     InboxSessionAttentionRaisedInput,
 } from './inbox-producer.port';
@@ -1141,6 +1142,21 @@ export class InboxService implements InboxProducer {
         await this.items.setArchived(row.id, row.userId, true, 'source-gone');
         await this.recordChanged(row.id, 'inbox.item.state_changed', ['status'], {
             status: 'open',
+        });
+    }
+
+    /** {@link InboxProducer.proposalReminder} */
+    async proposalReminder(proposalId: string, reminder: InboxReminder): Promise<void> {
+        const row = await this.items.findByProposalId(proposalId);
+        if (!row || row.status !== 'open') return;
+        await this.setUnread(row.id, row.userId, true);
+        await this.notifications?.notifyInboxItem({
+            userId: row.userId,
+            itemId: row.id,
+            kind: 'approval',
+            title: reminder.title,
+            message: reminder.message,
+            isReminder: true,
         });
     }
 

@@ -1734,6 +1734,33 @@ describe('InboxService — My Decisions', () => {
         });
     });
 
+    describe('an approval nobody answered', () => {
+        const REMINDER = { title: 'Still waiting', message: 'Dropped on 2026-03-16.' };
+
+        it('is unread again, with one more notification', async () => {
+            const notifications = { notifyInboxItem: jest.fn(async () => undefined) };
+            const row = makeRow({ kind: 'approval', proposalId: 'p-1', unread: false });
+            const { service, store } = build({ store: makeStore([row]), notifications });
+
+            await service.proposalReminder('p-1', REMINDER);
+
+            expect((await store.findByProposalId('p-1'))?.unread).toBe(true);
+            expect(notifications.notifyInboxItem).toHaveBeenCalledWith(
+                expect.objectContaining({ ...REMINDER, itemId: row.id, isReminder: true }),
+            );
+        });
+
+        it('stays quiet when it was put aside or answered', async () => {
+            const notifications = { notifyInboxItem: jest.fn(async () => undefined) };
+            const row = makeRow({ kind: 'approval', proposalId: 'p-1', status: 'archived' });
+            const { service } = build({ store: makeStore([row]), notifications });
+
+            await service.proposalReminder('p-1', REMINDER);
+
+            expect(notifications.notifyInboxItem).not.toHaveBeenCalled();
+        });
+    });
+
     describe('other doors — escalationResolved / proposalDecided', () => {
         it('closes the escalation mirror with the note and resumes the parked run once', async () => {
             const store = makeStore([
