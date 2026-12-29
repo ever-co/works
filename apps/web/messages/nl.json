@@ -2068,7 +2068,8 @@
                 "restoredAsDraft": "Teruggezet als concept.",
                 "restoredPublished": "Teruggezet en gepubliceerd.",
                 "errorSignedOut": "Niet opgeslagen, omdat je bent uitgelogd. Log opnieuw in op een nieuw tabblad en sla dan op. Je tekst blijft hier staan."
-            }
+            },
+            "openDocument": "{title} openen"
         },
         "agentsPage": {
             "title": "Agenten",

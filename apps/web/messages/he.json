@@ -2099,7 +2099,8 @@
                 "restoredAsDraft": "שוחזר כטיוטה.",
                 "restoredPublished": "שוחזר ופורסם.",
                 "errorSignedOut": "לא נשמר, כי אינכם מחוברים. התחברו שוב בכרטיסייה חדשה ואז שמרו. הטקסט שלכם נשאר כאן."
-            }
+            },
+            "openDocument": "פתיחת {title}"
         },
         "agentsPage": {
             "title": "סוכנים",

@@ -21,6 +21,7 @@ import type {
     KnowledgeBaseService,
     MemoryConsolidationService,
     MemoryHealthService,
+    OrgMemoryGroupsService,
 } from '@ever-works/agent/services';
 import type { AuthenticatedUser } from '@src/auth/types/auth.types';
 
@@ -40,6 +41,7 @@ describe('OrgMemoryController — memory health', () => {
     let consolidation: Record<string, jest.Mock>;
     let membership: { ensureMember: jest.Mock; ensureAdmin: jest.Mock; mayAdminister: jest.Mock };
     let scopeContext: { getOrganizationId: jest.Mock; getScope: jest.Mock };
+    let groups: { forOrganization: jest.Mock };
     let health: { getOrgHealth: jest.Mock; emptyHealth: jest.Mock };
     let controller: OrgMemoryController;
 
@@ -55,6 +57,7 @@ describe('OrgMemoryController — memory health', () => {
             getOrganizationId: jest.fn().mockReturnValue('o-1'),
             getScope: jest.fn().mockReturnValue({ tenantId: 't-1', organizationId: 'o-1' }),
         };
+        groups = { forOrganization: jest.fn().mockResolvedValue({ missions: [], teams: [] }) };
         health = {
             getOrgHealth: jest.fn().mockResolvedValue({ recallHitRate: 0.5 }),
             emptyHealth: jest.fn().mockReturnValue({ recallHitRate: null }),
@@ -68,7 +71,7 @@ describe('OrgMemoryController — memory health', () => {
             health as unknown as MemoryHealthService,
             {} as never,
             {} as never,
-            { forOrganization: jest.fn().mockResolvedValue({ missions: [], teams: [] }) } as never,
+            groups as unknown as OrgMemoryGroupsService,
         );
     });
 
@@ -115,6 +118,10 @@ describe('OrgMemoryController — memory health', () => {
 
     it('says which organization the Memory page shows, and whether the caller may write to it', async () => {
         const reader = await controller.getMemory(auth, {});
+        expect(kb.aggregateOrgMemory).toHaveBeenCalledWith(
+            'o-1',
+            expect.objectContaining({ readerId: 'u-1' }),
+        );
         expect(reader).toEqual({ documents: [], organization: { id: 'o-1', canEdit: false } });
 
         membership.mayAdminister.mockResolvedValue(true);

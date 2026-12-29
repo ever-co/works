@@ -2068,7 +2068,8 @@
                 "restoredAsDraft": "초안으로 복원했습니다.",
                 "restoredPublished": "복원하고 게시했습니다.",
                 "errorSignedOut": "로그아웃되어 저장되지 않았습니다. 새 탭에서 다시 로그인한 뒤 저장하세요. 작성한 본문은 여기에 남아 있습니다."
-            }
+            },
+            "openDocument": "{title} 열기"
         },
         "agentsPage": {
             "title": "에이전트",

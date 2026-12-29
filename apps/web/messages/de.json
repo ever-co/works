@@ -2099,7 +2099,8 @@
                 "restoredAsDraft": "Als Entwurf wiederhergestellt.",
                 "restoredPublished": "Wiederhergestellt und veröffentlicht.",
                 "errorSignedOut": "Nicht gespeichert, weil Sie abgemeldet sind. Melden Sie sich in einem neuen Tab wieder an und speichern Sie dann. Ihr Text bleibt hier."
-            }
+            },
+            "openDocument": "{title} öffnen"
         },
         "agentsPage": {
             "title": "Agenten",

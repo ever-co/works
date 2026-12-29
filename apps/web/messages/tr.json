@@ -2068,7 +2068,8 @@
                 "restoredAsDraft": "Taslak olarak geri yüklendi.",
                 "restoredPublished": "Geri yüklendi ve yayımlandı.",
                 "errorSignedOut": "Oturumunuz kapalı olduğu için kaydedilmedi. Yeni bir sekmede tekrar oturum açın, sonra kaydedin. Metniniz burada kalır."
-            }
+            },
+            "openDocument": "{title} belgesini aç"
         },
         "agentsPage": {
             "title": "Ajanlar",

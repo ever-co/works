@@ -2068,7 +2068,8 @@
                 "restoredAsDraft": "已恢复为草稿。",
                 "restoredPublished": "已恢复并发布。",
                 "errorSignedOut": "未保存，因为您已退出登录。请在新标签页中重新登录，然后保存。您的正文仍在这里。"
-            }
+            },
+            "openDocument": "打开 {title}"
         },
         "agentsPage": {
             "title": "智能体",

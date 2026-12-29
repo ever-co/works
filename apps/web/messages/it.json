@@ -2068,7 +2068,8 @@
                 "restoredAsDraft": "Ripristinato come bozza.",
                 "restoredPublished": "Ripristinato e pubblicato.",
                 "errorSignedOut": "Non salvato, perché non hai effettuato l'accesso. Accedi di nuovo in una nuova scheda, poi salva. Il tuo testo resta qui."
-            }
+            },
+            "openDocument": "Apri {title}"
         },
         "agentsPage": {
             "title": "Agenti",

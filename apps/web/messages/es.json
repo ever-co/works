@@ -2099,7 +2099,8 @@
                 "restoredAsDraft": "Restaurado como borrador.",
                 "restoredPublished": "Restaurado y publicado.",
                 "errorSignedOut": "No se guardó porque tu sesión está cerrada. Vuelve a iniciar sesión en una pestaña nueva y guarda después. Tu texto se queda aquí."
-            }
+            },
+            "openDocument": "Abrir {title}"
         },
         "agentsPage": {
             "title": "Agentes",

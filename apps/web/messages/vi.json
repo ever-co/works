@@ -2068,7 +2068,8 @@
                 "restoredAsDraft": "Đã khôi phục dưới dạng bản nháp.",
                 "restoredPublished": "Đã khôi phục và xuất bản.",
                 "errorSignedOut": "Chưa lưu vì bạn đã đăng xuất. Hãy đăng nhập lại trong thẻ mới rồi lưu. Văn bản của bạn vẫn ở đây."
-            }
+            },
+            "openDocument": "Mở {title}"
         },
         "agentsPage": {
             "title": "Agent",

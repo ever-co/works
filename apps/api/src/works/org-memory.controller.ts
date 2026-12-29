@@ -410,6 +410,7 @@ export class OrgMemoryController {
                 statuses: query.status,
                 sources: query.source,
                 workIds: query.work,
+                readerId: auth.userId,
                 groups,
                 missionIds: query.mission,
                 teamIds: query.team,

@@ -2068,7 +2068,8 @@
                 "restoredAsDraft": "Restaurado como rascunho.",
                 "restoredPublished": "Restaurado e publicado.",
                 "errorSignedOut": "Não foi salvo porque sua sessão foi encerrada. Entre novamente em uma nova aba e depois salve. Seu texto continua aqui."
-            }
+            },
+            "openDocument": "Abrir {title}"
         },
         "agentsPage": {
             "title": "Agentes",

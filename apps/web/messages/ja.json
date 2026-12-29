@@ -2068,7 +2068,8 @@
                 "restoredAsDraft": "ドラフトとして復元しました。",
                 "restoredPublished": "復元して公開しました。",
                 "errorSignedOut": "サインアウトしているため保存されていません。新しいタブでもう一度サインインしてから保存してください。本文はここに残ります。"
-            }
+            },
+            "openDocument": "{title} を開く"
         },
         "agentsPage": {
             "title": "エージェント",

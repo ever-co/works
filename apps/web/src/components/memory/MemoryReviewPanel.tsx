@@ -7,6 +7,7 @@ import { noteLibraryChange } from '@/components/knowledge/reader-state-signal';
 import { cn } from '@/lib/utils/cn';
 import { LoadFailedNotice } from '@/components/common/LoadFailedNotice';
 import { browserApiFetch } from '@/lib/api/browser-api';
+import { MemoryDocumentTitle } from './MemoryDocumentTitle';
 
 /**
  * The Memory review queue.
@@ -37,6 +38,7 @@ interface ReviewDocument {
     readonly id: string;
     readonly title: string;
     readonly path: string;
+    readonly workId?: string | null;
     readonly description?: string | null;
     readonly class?: string;
     readonly updatedAt?: string;
@@ -161,12 +163,13 @@ export function MemoryReviewPanel() {
                         className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 py-2"
                     >
                         <div className="min-w-0 flex-1 basis-60">
-                            <p
-                                dir="auto"
-                                className="wrap-break-word text-sm text-text dark:text-text-dark"
-                            >
-                                {doc.title}
-                            </p>
+                            <MemoryDocumentTitle
+                                // Only documents of the organization itself wait here,
+                                // and every member may open those.
+                                document={{ ...doc, workId: doc.workId ?? null }}
+                                isOpenable
+                                className="block whitespace-normal wrap-break-word text-sm text-text dark:text-text-dark"
+                            />
                             <p
                                 dir="auto"
                                 className={cn(

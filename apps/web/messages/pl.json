@@ -2068,7 +2068,8 @@
                 "restoredAsDraft": "Przywrócono jako szkic.",
                 "restoredPublished": "Przywrócono i opublikowano.",
                 "errorSignedOut": "Nie zapisano, bo sesja wygasła. Zaloguj się ponownie w nowej karcie, a potem zapisz. Twój tekst zostaje tutaj."
-            }
+            },
+            "openDocument": "Otwórz {title}"
         },
         "agentsPage": {
             "title": "Agenci",

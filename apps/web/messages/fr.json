@@ -2099,7 +2099,8 @@
                 "restoredAsDraft": "Restauré comme brouillon.",
                 "restoredPublished": "Restauré et publié.",
                 "errorSignedOut": "Non enregistré, car vous êtes déconnecté. Reconnectez-vous dans un nouvel onglet, puis enregistrez. Votre texte reste ici."
-            }
+            },
+            "openDocument": "Ouvrir {title}"
         },
         "agentsPage": {
             "title": "Agents",

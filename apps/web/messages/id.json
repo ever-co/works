@@ -2068,7 +2068,8 @@
                 "restoredAsDraft": "Dipulihkan sebagai draf.",
                 "restoredPublished": "Dipulihkan dan diterbitkan.",
                 "errorSignedOut": "Tidak tersimpan karena Anda sudah keluar. Masuk lagi di tab baru, lalu simpan. Teks Anda tetap di sini."
-            }
+            },
+            "openDocument": "Buka {title}"
         },
         "agentsPage": {
             "title": "Agen",
