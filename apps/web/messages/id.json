@@ -3844,7 +3844,10 @@
                 "lastSkipped": "Terakhir dilewati",
                 "stopConfirm": "Hentikan jadwal berulang? Instance yang ada tetap ada; tidak ada yang baru dibuat.",
                 "stopError": "Gagal menghentikan jadwal berulang",
-                "saveError": "Gagal menyimpan jadwal"
+                "saveError": "Gagal menyimpan jadwal",
+                "pausedSince": "Dijeda sejak {date}.",
+                "pausedAfterFailures": "{count, plural, other {Dijeda setelah # kegagalan berturut-turut, sejak {date}.}}",
+                "runningAgain": "Berjalan lagi. Berikutnya: {date}"
             },
             "status": {
                 "backlog": "Daftar tunggu",

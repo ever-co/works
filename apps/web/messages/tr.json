@@ -3844,7 +3844,10 @@
                 "lastSkipped": "Son atlanan",
                 "stopConfirm": "Tekrarlayan zamanlama durdurulsun mu? Mevcut örnekler kalır; yenileri oluşturulmaz.",
                 "stopError": "Tekrarlayan zamanlama durdurulamadı",
-                "saveError": "Zamanlama kaydedilemedi"
+                "saveError": "Zamanlama kaydedilemedi",
+                "pausedSince": "{date} tarihinden beri duraklatılmış.",
+                "pausedAfterFailures": "{count, plural, one {# başarısızlıktan sonra duraklatıldı, {date} tarihinden beri.} other {Art arda # başarısızlıktan sonra duraklatıldı, {date} tarihinden beri.}}",
+                "runningAgain": "Yeniden çalışıyor. Sonraki: {date}"
             },
             "status": {
                 "backlog": "Bekleyenler",
