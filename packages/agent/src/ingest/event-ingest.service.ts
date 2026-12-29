@@ -5,7 +5,12 @@ import { ActivityLogService } from '../activity-log/activity-log.service';
 import { AgentMemoryFacadeService } from '../facades/agent-memory.facade';
 import { ActivityActionType, ActivityStatus } from '../entities/activity-log.types';
 import type { IngestedEvent } from '../entities/ingested-event.entity';
-import { IngestedEventRepository } from './ingested-event.repository';
+import { fitEnvelope, isRefusedValueError } from './fit-envelope';
+import {
+    computeDedupeKey,
+    IngestedEventRepository,
+    type CreateIngestedEventData,
+} from './ingested-event.repository';
 import { WorkHintResolverService } from './work-hint-resolver.service';
 import { IngestSalienceService } from './ingest-salience.service';
 import { ExternalIssueLinkService } from './external-issue-link.service';
@@ -51,7 +56,7 @@ export interface IngestResult {
     inserted: number;
     /** Envelopes dropped because their dedupe identity already landed. */
     duplicates: number;
-    /** Envelopes rejected before insert (oversized payload, bad shape). */
+    /** Envelopes left out: oversized payload, bad shape, or values the database refuses. */
     rejected: number;
     /**
      * Envelopes dropped by the salience filter — well-formed, just not
@@ -243,31 +248,64 @@ export class EventIngestService {
 
             const isHistory = historyBefore !== undefined && occurredAt < historyBefore;
 
-            const { created } = await this.repository.createIfNew({
-                userId,
-                organizationId: envelope.organizationId ?? null,
+            const outcome = await this.storeOrLeaveOut({
+                ...this.toRow(userId, envelope),
                 workId: await this.resolveWorkId(userId, envelope),
-                source: envelope.source,
-                sourceEventId: envelope.sourceEventId,
-                kind: envelope.kind,
                 occurredAt,
-                actorName: envelope.actor?.name ?? null,
-                subjectType: envelope.subject?.type ?? null,
-                subjectExternalId: envelope.subject?.externalId ?? null,
-                title: envelope.subject?.title ?? null,
-                sourceUrl: envelope.sourceUrl ?? null,
-                payload: envelope.payload ?? {},
                 ...(isHistory ? { isHistory } : {}),
             });
-
-            if (created) {
-                result.inserted += 1;
-            } else {
-                result.duplicates += 1;
-            }
+            result[outcome] += 1;
         }
 
         return result;
+    }
+
+    private toRow(
+        userId: string,
+        envelope: IngestedEventEnvelope,
+    ): Omit<CreateIngestedEventData, 'workId' | 'occurredAt'> {
+        const fitted = fitEnvelope(envelope);
+        return {
+            userId,
+            organizationId: envelope.organizationId ?? null,
+            source: envelope.source,
+            kind: envelope.kind,
+            subjectType: envelope.subject?.type ?? null,
+            ...fitted,
+            payload: envelope.payload ?? {},
+            dedupeKey: this.keyOfShortenedId(userId, envelope, fitted.sourceEventId),
+        };
+    }
+
+    /** From the whole id: a database without column widths has stored long ids under this key. */
+    private keyOfShortenedId(
+        userId: string,
+        { source, sourceEventId }: IngestedEventEnvelope,
+        storedId: string,
+    ): string | undefined {
+        if (storedId === sourceEventId) return undefined;
+        return computeDedupeKey(userId, source, sourceEventId);
+    }
+
+    /**
+     * One entry the database refuses is left out, so that the ones behind it still arrive. Every other
+     * error goes on to the caller, which then keeps its place and reads the page again.
+     */
+    private async storeOrLeaveOut(
+        row: CreateIngestedEventData,
+    ): Promise<'inserted' | 'duplicates' | 'rejected'> {
+        try {
+            const { created } = await this.repository.createIfNew(row);
+            if (created) return 'inserted';
+            return 'duplicates';
+        } catch (error) {
+            if (!isRefusedValueError(error)) throw error;
+            this.logger.warn(
+                `Ingest: left out ${row.source}/${row.kind} ${row.sourceEventId}, ` +
+                    `the database refuses its values: ${(error as Error).message}`,
+            );
+            return 'rejected';
+        }
     }
 
     /**

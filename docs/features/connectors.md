@@ -159,6 +159,8 @@ Mara's Pipedrive token was revoked on 17 December. In **Settings → Connectors*
 
 When the pull goes on without a part, the notice names it: _"Not all events from HubSpot have been read since Dec 17, 2026. Not read: deals."_
 
+One entry never stops a source: a title that is too long is shortened, an address over 2,048 characters is left out, and an entry the database still refuses is left out and counted as `rejected` while everything behind it arrives.
+
 The tries follow the pull, so three of them usually take about fifteen minutes. The first pull that works takes the notice and the label away. A connector is never switched off because it fails, and what the service answered word for word is only in the server log. Every person sees this for their own connectors only.
 
 ### Install bindings
@@ -295,6 +297,7 @@ Reference details live in [Twenty CRM API](../api/twenty-crm.md) and [Integratio
 | The same event appears twice               | It should not — dedupe is on `(source, sourceEventId)` per owner. Two _different accounts_ legitimately ingesting the same source event is a separate row for each, by design.                       |
 | A Slack delivery is rejected with `401`    | The receiver fails closed. Either no install is configured, the signing secret does not match, or the delivery came from a workspace no account has connected.                                       |
 | History is missing after enabling          | `backfillDays` only widens the **first** pull. Later, use [Bring in older items](#bringing-in-older-items-later).                                                                                    |
+| The title of an event ends with "…"        | Titles are kept up to 500 characters and names up to 200, so that one long entry can't stop the source. The link leads to the whole text.                                                            |
 | Only some Drive files or calendars show up | Check `surfaces`, `driveFolderIds` and `calendarIds` — the connector ingests exactly what they scope it to.                                                                                          |
 
 ## Related
