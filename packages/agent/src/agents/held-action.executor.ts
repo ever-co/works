@@ -91,6 +91,22 @@ export class HeldActionExecutor {
         await this.finishFailed(row, refusal);
     }
 
+    /**
+     * What a server that stopped in the middle left behind. An action that had begun is not tried
+     * again: it may have been done, so its person is asked to look.
+     */
+    async finishLeftBehind(now: Date = new Date()): Promise<{ started: number; closed: number }> {
+        const running = await this.heldActions.findLeftRunning(now);
+        for (const row of running) {
+            await this.finishFailed(row, 'interrupted');
+        }
+        const approved = await this.heldActions.findLeftApproved(now);
+        for (const row of approved) {
+            await this.carryOut(row.id);
+        }
+        return { started: approved.length, closed: running.length };
+    }
+
     private async perform(row: AgentActionProposal): Promise<Refusal> {
         const { payload } = row;
         if (!isHeldToolCallPayload(payload) || !fitsItsFingerprint(row)) return 'contentChanged';

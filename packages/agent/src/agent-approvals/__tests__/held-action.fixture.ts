@@ -8,6 +8,30 @@ import { HeldActionService } from '../held-action.service';
 
 export const NOW = new Date('2026-03-02T09:00:00Z');
 
+/** Only the date stands still: the benches wait on real timers. */
+export function pinToday(): void {
+    beforeEach(() => {
+        jest.useFakeTimers({
+            now: NOW,
+            doNotFake: [
+                'hrtime',
+                'nextTick',
+                'performance',
+                'queueMicrotask',
+                'setImmediate',
+                'clearImmediate',
+                'setInterval',
+                'clearInterval',
+                'setTimeout',
+                'clearTimeout',
+            ],
+        });
+    });
+    afterEach(() => {
+        jest.useRealTimers();
+    });
+}
+
 export const EMAIL = {
     to: ['ann@example.com'],
     subject: 'Offer for March',
@@ -27,11 +51,21 @@ function likeToRegExp(pattern: string): RegExp {
     return new RegExp(`^${escaped.replace(/%/g, '.*')}$`);
 }
 
+type Operator = { _type?: string; _value?: unknown };
+
+const OPERATORS: Record<string, (value: unknown, wanted: unknown) => boolean> = {
+    like: (value, wanted) => likeToRegExp(String(wanted)).test(`${value}`),
+    isNull: (value) => value === null || value === undefined,
+    lessThan: (value, wanted) => (value as Date) < (wanted as Date),
+    moreThan: (value, wanted) => (value as string) > (wanted as string),
+};
+
 function fits(row: Row, where: Record<string, unknown>): boolean {
     return Object.entries(where).every(([key, wanted]) => {
         const value = row[key as keyof Row];
-        const pattern = (wanted as { _type?: string; _value?: string } | null) ?? {};
-        if (pattern._type === 'like') return likeToRegExp(String(pattern._value)).test(`${value}`);
+        const { _type, _value } = (wanted as Operator | null) ?? {};
+        const operator = _type ? OPERATORS[_type] : undefined;
+        if (operator) return operator(value, _value);
         return value === wanted;
     });
 }
@@ -47,8 +81,13 @@ function proposalsTable() {
             rows.push(saved);
             return { ...saved };
         }),
-        find: async ({ where }: { where: Record<string, unknown> }) =>
-            rows.filter((row) => fits(row, where)).map((row) => ({ ...row })),
+        find: jest.fn(
+            async ({ where, take }: { where: Record<string, unknown>; take?: number }) =>
+                rows
+                    .filter((row) => fits(row, where))
+                    .slice(0, take)
+                    .map((row) => ({ ...row })),
+        ),
         findOne: async ({ where }: { where: Record<string, unknown> }) => {
             const row = rows.find((candidate) => fits(candidate, where));
             return row ? { ...row } : null;
@@ -92,6 +131,7 @@ export function heldActionBench() {
         proposalPending: jest.fn(async () => undefined),
         proposalDecided: jest.fn(async () => undefined),
         proposalDropped: jest.fn(async () => undefined),
+        proposalReminder: jest.fn(async () => undefined),
         notice: jest.fn(async () => undefined),
     };
     const git = { branchHead: jest.fn(async (): Promise<string | null> => 'sha-1') };

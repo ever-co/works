@@ -6,7 +6,7 @@ import {
     type HeldActionProblem,
     type LadderedActionCategory,
 } from '@ever-works/contracts';
-import { Like, Repository } from 'typeorm';
+import { IsNull, LessThan, Like, MoreThan, Repository } from 'typeorm';
 import { AgentActionProposal } from '../entities/agent-action-proposal.entity';
 import { Agent } from '../entities/agent.entity';
 import { INBOX_PRODUCER, type InboxProducer } from '../inbox/inbox-producer.port';
@@ -22,10 +22,20 @@ import {
     heldActionSubjectKey,
     heldActionTitle,
     heldActionType,
+    isOverdueHeldAction,
+    needsHeldActionReminder,
     type HoldActionInput,
 } from './held-action';
 
 const ERROR_MAX = 500;
+const SWEEP_BATCH = 200;
+const MINUTE_MS = 60_000;
+
+/** An approval normally starts within a second; after this time its server is gone. */
+const LEFT_APPROVED_MS = 5 * MINUTE_MS;
+
+/** No message and no commit takes this long. */
+const LEFT_RUNNING_MS = 60 * MINUTE_MS;
 
 export interface HeldAction {
     decisionId: string;
@@ -33,6 +43,12 @@ export interface HeldAction {
 }
 
 export type HeldActionDrop = 'expired' | 'discarded';
+
+export interface HeldActionSweep {
+    expired: number;
+    discarded: number;
+    reminded: number;
+}
 
 /** What the person reads when an action they were asked about is dropped without them. */
 const DROP_NOTICES: Readonly<Record<HeldActionDrop, { title: string; body: string }>> = {
@@ -162,6 +178,94 @@ export class HeldActionService {
             if (isOff && (await this.drop(row, 'discarded'))) dropped += 1;
         }
         return dropped;
+    }
+
+    /**
+     * FR-25 and FR-27, for every person: ends what waited too long or was switched off, and reminds
+     * once. Every step is a compare-and-set, so a pass that overlaps another repeats nothing.
+     */
+    async sweepWaiting(now: Date = new Date()): Promise<HeldActionSweep> {
+        const done: HeldActionSweep = { expired: 0, discarded: 0, reminded: 0 };
+        let rows = await this.findWaitingAfter(null);
+        while (rows.length > 0) {
+            for (const row of rows) {
+                const step = await this.sweepOne(row, now);
+                if (step) done[step] += 1;
+            }
+            const isLastPage = rows.length < SWEEP_BATCH;
+            rows = isLastPage ? [] : await this.findWaitingAfter(rows[rows.length - 1].id);
+        }
+        return done;
+    }
+
+    private findWaitingAfter(id: string | null): Promise<AgentActionProposal[]> {
+        return this.proposals.find({
+            where: {
+                status: 'pending',
+                executionState: 'pending',
+                ...(id ? { id: MoreThan(id) } : {}),
+            },
+            order: { id: 'ASC' },
+            take: SWEEP_BATCH,
+        });
+    }
+
+    /** One row that fails is left for the next pass. */
+    private async sweepOne(
+        row: AgentActionProposal,
+        now: Date,
+    ): Promise<keyof HeldActionSweep | null> {
+        try {
+            if (isOverdueHeldAction(row, now)) {
+                return (await this.drop(row, 'expired', now)) ? 'expired' : null;
+            }
+            if (await this.isSwitchedOff(row)) {
+                return (await this.drop(row, 'discarded', now)) ? 'discarded' : null;
+            }
+            if (!needsHeldActionReminder(row, now)) return null;
+            return (await this.remind(row, now)) ? 'reminded' : null;
+        } catch (error) {
+            this.logger.warn(`Stopped action ${row.id} was not looked at: ${messageOf(error)}`);
+            return null;
+        }
+    }
+
+    private async remind(row: AgentActionProposal, now: Date): Promise<boolean> {
+        const result = await this.proposals.update(
+            { id: row.id, status: 'pending', executionState: 'pending', remindedAt: IsNull() },
+            { remindedAt: now, updatedAt: now },
+        );
+        if ((result.affected ?? 0) === 0) return false;
+        const lastDay = row.expiresAt?.toISOString().slice(0, 10);
+        await this.inbox?.proposalReminder?.(row.id, {
+            title: `Still waiting for your answer: ${row.title}`,
+            message: `Without an answer it is dropped on ${lastDay} and nothing happens.`,
+        });
+        return true;
+    }
+
+    /** Approved, but the server stopped before anything began. */
+    async findLeftApproved(now: Date = new Date()): Promise<AgentActionProposal[]> {
+        return this.proposals.find({
+            where: {
+                status: 'approved',
+                decidedVia: 'user',
+                executionState: 'pending',
+                decidedAt: LessThan(new Date(now.getTime() - LEFT_APPROVED_MS)),
+            },
+            take: SWEEP_BATCH,
+        });
+    }
+
+    /** Begun, but never finished: nobody can tell whether it was done. */
+    async findLeftRunning(now: Date = new Date()): Promise<AgentActionProposal[]> {
+        return this.proposals.find({
+            where: {
+                executionState: 'executing',
+                updatedAt: LessThan(new Date(now.getTime() - LEFT_RUNNING_MS)),
+            },
+            take: SWEEP_BATCH,
+        });
     }
 
     /** An unreadable level switches nothing off here; the approval asks again. */

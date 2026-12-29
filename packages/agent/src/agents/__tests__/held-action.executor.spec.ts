@@ -4,6 +4,8 @@ import {
     COMMIT,
     EMAIL,
     heldActionBench,
+    NOW,
+    pinToday,
 } from '../../agent-approvals/__tests__/held-action.fixture';
 import { HeldActionExecutor } from '../held-action.executor';
 
@@ -55,6 +57,8 @@ function setup() {
 }
 
 describe('HeldActionExecutor', () => {
+    pinToday();
+
     it('sends an approved message once, with the content that was stopped', async () => {
         const { approve, executor, sendEmail, toolService, gate, table, activityLog, thread } =
             setup();
@@ -162,5 +166,23 @@ describe('HeldActionExecutor', () => {
         await executor.carryOut(withoutTool);
 
         expect(table.rows.map((row) => row.executionError)).toEqual(['checkedByInbox', 'toolGone']);
+    });
+
+    it('starts what a stopped server had not begun, and only asks about what it had', async () => {
+        const { approve, executor, sendEmail, service, table, inbox } = setup();
+        await approve();
+        const begun = await approve({ ...EMAIL, subject: 'Offer for April' });
+        await service.claim(begun);
+        const later = (minutes: number) => new Date(NOW.getTime() + minutes * 60_000);
+
+        expect(await executor.finishLeftBehind(later(4))).toEqual({ started: 0, closed: 0 });
+        expect(await executor.finishLeftBehind(later(61))).toEqual({ started: 1, closed: 1 });
+        expect(await executor.finishLeftBehind(later(200))).toEqual({ started: 0, closed: 0 });
+
+        expect(sendEmail).toHaveBeenCalledTimes(1);
+        expect(sendEmail).toHaveBeenCalledWith(EMAIL);
+        expect(table.rows.map((row) => row.executionState)).toEqual(['executed', 'failed']);
+        expect(table.rows[1].executionError).toBe('interrupted');
+        expect(inbox.notice).toHaveBeenCalledTimes(1);
     });
 });
