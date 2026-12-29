@@ -3146,7 +3146,7 @@
                     "provider": "Provider",
                     "model": "Modello",
                     "providerDefault": "quello predefinito del provider",
-                    "cost": "Prima chiamata, solo input",
+                    "cost": "Costo della prima chiamata, solo input",
                     "costAbout": "circa {cost}",
                     "costUnknown": "sconosciuto",
                     "none": "Nessun provider di IA è configurato, quindi un'esecuzione fallirebbe.",

@@ -3177,7 +3177,7 @@
                     "provider": "Anbieter",
                     "model": "Modell",
                     "providerDefault": "Standard des Anbieters",
-                    "cost": "Erster Aufruf, nur Eingabe",
+                    "cost": "Kosten des ersten Aufrufs, nur Eingabe",
                     "costAbout": "etwa {cost}",
                     "costUnknown": "unbekannt",
                     "none": "Es ist kein KI-Anbieter eingerichtet, ein Lauf würde also fehlschlagen.",

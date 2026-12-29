@@ -99,6 +99,7 @@ vi.mock('sonner', () => ({
     toast: { success: vi.fn(), error: vi.fn(), warning: vi.fn() },
 }));
 
+import { listAgentFileVersionsAction } from '@/app/actions/agent-file-versions';
 import { AgentInstructionsEditor } from './AgentInstructionsEditor';
 
 const NAMES: AgentFileName[] = ['SOUL.md', 'AGENTS.md', 'HEARTBEAT.md', 'TOOLS.md', 'agent.yml'];
@@ -277,5 +278,22 @@ describe('AgentInstructionsEditor', () => {
             expect(screen.getByLabelText('SOUL.md')).toHaveProperty('value', 'Old soul.'),
         );
         expect(server.saves).toEqual([{ name: 'SOUL.md', body: 'New soul.' }]);
+    });
+
+    it('shows no list of the last time when the versions cannot be loaded again', async () => {
+        openEditor();
+        fireEvent.click(button('Earlier versions'));
+        fireEvent.click(await screen.findByRole('button', { name: 'Restore' }));
+        await waitFor(() => expect(screen.queryByText('Current')).toBeNull());
+
+        const list = vi.mocked(listAgentFileVersionsAction);
+        list.mockResolvedValueOnce({ ok: false, message: 'refused' });
+        fireEvent.click(button('Earlier versions'));
+        const retry = await screen.findByRole('button', { name: 'Try again' });
+        expect(screen.queryByText('Current')).toBeNull();
+
+        fireEvent.click(retry);
+        expect(await screen.findByText('Current')).toBeTruthy();
+        expect(list).toHaveBeenLastCalledWith('agent-1', 'SOUL.md', 0);
     });
 });

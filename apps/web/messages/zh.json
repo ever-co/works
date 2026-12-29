@@ -3146,7 +3146,7 @@
                     "provider": "提供商",
                     "model": "模型",
                     "providerDefault": "提供商的默认模型",
-                    "cost": "首次调用，仅输入",
+                    "cost": "首次调用的费用，仅输入",
                     "costAbout": "约 {cost}",
                     "costUnknown": "未知",
                     "none": "尚未设置 AI 提供商，因此运行会失败。",

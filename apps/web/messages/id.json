@@ -3146,7 +3146,7 @@
                     "provider": "Penyedia",
                     "model": "Model",
                     "providerDefault": "bawaan penyedia",
-                    "cost": "Panggilan pertama, hanya masukan",
+                    "cost": "Biaya panggilan pertama, hanya masukan",
                     "costAbout": "sekitar {cost}",
                     "costUnknown": "tidak diketahui",
                     "none": "Belum ada penyedia AI yang disiapkan, jadi proses akan gagal.",

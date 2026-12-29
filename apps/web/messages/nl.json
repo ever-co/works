@@ -3146,7 +3146,7 @@
                     "provider": "Provider",
                     "model": "Model",
                     "providerDefault": "de standaard van de provider",
-                    "cost": "Eerste aanroep, alleen invoer",
+                    "cost": "Kosten van de eerste aanroep, alleen invoer",
                     "costAbout": "ongeveer {cost}",
                     "costUnknown": "onbekend",
                     "none": "Er is geen AI-provider ingesteld, dus een run zou mislukken.",

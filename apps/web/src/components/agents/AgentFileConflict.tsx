@@ -59,7 +59,8 @@ export function AgentFileConflict({
                 </Button>
                 <Button
                     size="sm"
-                    variant="secondary"
+                    variant="ghost"
+                    className="border border-border dark:border-border-dark"
                     disabled={busy}
                     onClick={() => void takeOther()}
                 >

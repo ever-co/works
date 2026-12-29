@@ -3146,7 +3146,7 @@
                     "provider": "Nhà cung cấp",
                     "model": "Mô hình",
                     "providerDefault": "mặc định của nhà cung cấp",
-                    "cost": "Lần gọi đầu tiên, chỉ đầu vào",
+                    "cost": "Chi phí lần gọi đầu tiên, chỉ đầu vào",
                     "costAbout": "khoảng {cost}",
                     "costUnknown": "không xác định",
                     "none": "Chưa thiết lập nhà cung cấp AI nào nên lượt chạy sẽ thất bại.",

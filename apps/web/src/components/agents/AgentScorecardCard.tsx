@@ -303,8 +303,8 @@ export function AgentScorecardCard({ agent }: AgentScorecardCardProps) {
                             key={draft.key ?? `new-${index}`}
                             className="rounded-lg border border-border/50 dark:border-border-dark/50 p-3 space-y-3"
                         >
-                            <div className="flex items-end gap-3">
-                                <div className="flex-1">
+                            <div className="flex flex-wrap items-end gap-3">
+                                <div className="min-w-40 flex-1">
                                     <label className="block text-xs font-medium text-text dark:text-text-dark mb-1.5">
                                         {t('fields.label')}
                                     </label>
