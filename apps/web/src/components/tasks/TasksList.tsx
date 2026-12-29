@@ -603,7 +603,7 @@ function BoardOptionGroup<T extends string | number>({
             role="group"
             aria-labelledby={labelId}
             data-testid={testId}
-            className="flex items-center gap-2"
+            className="flex flex-wrap items-center gap-x-2 gap-y-1"
         >
             <span id={labelId} className="text-xs text-text-muted dark:text-text-muted-dark">
                 {label}
