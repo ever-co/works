@@ -294,6 +294,30 @@ describe('ScheduleRowMenu', () => {
             expect(push).toHaveBeenCalledWith('/works/work-1');
         });
 
+        it('says why an update did not start, and where to go on', async () => {
+            vi.mocked(runScheduleNow).mockResolvedValue({
+                ok: true,
+                result: {
+                    kind: 'work-update',
+                    scheduleId: 'work_schedule:work-1',
+                    workId: 'work-1',
+                    ownerLink: '/works/work-1/generator/schedule',
+                    nextRunAt: null,
+                    skipped: 'plan',
+                },
+            });
+            render(<ScheduleRowMenu schedule={update({ runNow: true, disabledReasons: {} })} />);
+            await openMenu('Garden guide');
+            fireEvent.click(screen.getByTestId('schedule-control-runNow'));
+
+            await waitFor(() => expect(toastError).toHaveBeenCalled());
+            expect(toastSuccess).not.toHaveBeenCalled();
+            const [message, options] = toastError.mock.calls[0];
+            expect(message).toBe('dashboard.workDetail.schedule.notStarted.plan');
+            options.action.onClick();
+            expect(push).toHaveBeenCalledWith('/works/work-1/generator/schedule');
+        });
+
         it('says what is missing when a Work cannot be resumed', async () => {
             const refusal = { ok: false as const, reasonKey: null, status: 400, runId: null };
             vi.mocked(resumeSchedule)

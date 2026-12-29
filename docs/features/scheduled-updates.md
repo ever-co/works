@@ -185,6 +185,16 @@ curl -X POST http://localhost:3100/api/works/<work-id>/schedule/run \
 
 Returns `202 Accepted`. The schedule must be in `active` status — returns `400` otherwise.
 
+`status` is `pending` when the update starts. It is `skipped` when nothing starts, and `reason` says why. The schedule page and **Activity → Schedules** show the same reason, and the activity entry is marked as cancelled.
+
+| `reason`      | Meaning                                                                                       |
+| ------------- | --------------------------------------------------------------------------------------------- |
+| `work_paused` | The Work is paused. Resume the Work first.                                                    |
+| `plan`        | The plan no longer covers the schedule. The schedule is paused now.                           |
+| `account_cap` | The account reached its spending cap for this month. A sync of a source is not stopped by it. |
+
+`PUT /api/works/:id/schedule` with `runImmediately: true` answers the same under `run` when the first update did not start.
+
 ## Schedule Statuses
 
 | Status     | Description                                                          |

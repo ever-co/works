@@ -6801,6 +6801,7 @@
                 "gitMerged": "<b>{actor}</b>: слята е заявка за сливане в {hasSubject, select, yes {{subject}} other {хранилище}}",
                 "externalEventIngested": "<b>{actor}</b>: изпратено е {hasSubject, select, yes {събитие „{subject}“} other {събитие}}",
                 "scheduleExecuted": "<b>{actor}</b>: изпълнена е планирана актуализация{hasWork, select, yes { за „{work}“} other {}}",
+                "scheduleNotStarted": "<b>{actor}</b>: планираната актуализация{hasWork, select, yes { за „{work}“} other {}} не започна",
                 "deploymentCompleted": "<b>{actor}</b>: {status, select, pending {в опашката е добавено разполагането на} in_progress {започнато е разполагането на} failed {не успя разполагането на} cancelled {спряно е разполагането на} other {завършено е разполагането на}} {hasWork, select, yes {„{work}“} other {Work}}",
                 "generationCompleted": "<b>{actor}</b>: {status, select, pending {в опашката е добавено генерирането на} in_progress {започнато е генерирането на} failed {не успя генерирането на} cancelled {спряно е генерирането на} other {завършено е генерирането на}} {hasWork, select, yes {„{work}“} other {Work}}",
                 "memoryFolderSynced": "<b>{actor}</b>: синхронизирана е {hasSubject, select, yes {папката „{subject}“ в Memory} other {папка в Memory}}",
@@ -10367,6 +10368,12 @@
                     "runFailed": "Неуспешно задействане на изпълнение.",
                     "cancelled": "Графикът е отменен.",
                     "cancelFailed": "Неуспешно отменяне на графика."
+                },
+                "notStarted": {
+                    "workPaused": "Не е стартирано: този Work е на пауза. Първо възобновете Work.",
+                    "plan": "Не е стартирано: планът не включва този график, затова той вече е на пауза. Сменете графика или плана, за да продължите.",
+                    "accountCap": "Не е стартирано: акаунтът достигна лимита си на разходите за този месец. Лимитът може да се повиши в Настройки.",
+                    "other": "Обновяването не беше стартирано."
                 }
             },
             "statusCard": {

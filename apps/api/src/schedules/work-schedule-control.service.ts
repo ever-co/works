@@ -9,6 +9,7 @@ import {
 } from '@ever-works/agent/schedules';
 import {
     isGenerating,
+    type ScheduledRunSkip,
     WorkGenerationService,
     WorkOwnershipService,
     WorkScheduleService,
@@ -52,7 +53,7 @@ export class WorkScheduleControlService implements WorkScheduleControl {
         private readonly dataSync: DataSyncService,
     ) {}
 
-    async runUpdate(workId: string, actor: { userId: string }): Promise<void> {
+    async runUpdate(workId: string, actor: { userId: string }): Promise<ScheduledRunSkip | null> {
         const user = await this.requireUser(actor.userId);
         await this.ownership.ensureCanEdit(workId, user.id);
         const schedule = await this.schedules.getScheduleEntity(workId, user);
@@ -66,6 +67,8 @@ export class WorkScheduleControlService implements WorkScheduleControl {
         if (schedule.work && isGenerating(schedule.work)) {
             throw alreadyRunning();
         }
+        const skip = await this.generation.skipOfManualRun(schedule);
+        if (skip) return skip;
         // The update takes minutes, so it goes on after the answer.
         void this.generation.runScheduledUpdate(schedule).catch((error: unknown) => {
             this.logger.error(
@@ -73,6 +76,7 @@ export class WorkScheduleControlService implements WorkScheduleControl {
                 error instanceof Error ? error.stack : String(error),
             );
         });
+        return null;
     }
 
     async pauseUpdates(workId: string, actor: { userId: string }): Promise<void> {

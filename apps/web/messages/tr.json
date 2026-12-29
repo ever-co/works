@@ -6418,6 +6418,7 @@
                 "gitMerged": "<b>{actor}</b> · {hasSubject, select, yes {{subject} deposunda} other {bir depoda}} bir pull request birleştirildi",
                 "externalEventIngested": "<b>{actor}</b> · {hasSubject, select, yes {“{subject}” olayı} other {bir olay}} gönderildi",
                 "scheduleExecuted": "<b>{actor}</b> ·{hasWork, select, yes { “{work}” için} other {}} planlanmış bir güncelleme çalıştırıldı",
+                "scheduleNotStarted": "<b>{actor}</b> ·{hasWork, select, yes { “{work}” için} other {}} planlanmış güncelleme başlatılmadı",
                 "deploymentCompleted": "<b>{actor}</b> · {hasWork, select, yes {“{work}”} other {bir Work}} {status, select, pending {için dağıtım sıraya alındı} in_progress {için dağıtım başladı} failed {dağıtılamadı} cancelled {için dağıtım durduruldu} other {dağıtıldı}}",
                 "generationCompleted": "<b>{actor}</b> · {hasWork, select, yes {“{work}”} other {bir Work}} {status, select, pending {için üretim sıraya alındı} in_progress {için üretim başladı} failed {için üretim yapılamadı} cancelled {için üretim durduruldu} other {için üretim tamamlandı}}",
                 "memoryFolderSynced": "<b>{actor}</b> · {hasSubject, select, yes {“{subject}” Memory klasörü} other {bir Memory klasörü}} senkronize edildi",
@@ -9984,6 +9985,12 @@
                     "runFailed": "Çalıştırma tetiklenemedi.",
                     "cancelled": "Program iptal edildi.",
                     "cancelFailed": "Program iptal edilemedi."
+                },
+                "notStarted": {
+                    "workPaused": "Başlatılmadı: Bu Work duraklatılmış. Önce Work’ü sürdürün.",
+                    "plan": "Başlatılmadı: Plan bu zamanlamayı kapsamıyor, bu yüzden zamanlama şimdi duraklatıldı. Devam etmek için zamanlamayı veya planı değiştirin.",
+                    "accountCap": "Başlatılmadı: Hesap bu ayki harcama limitine ulaştı. Limit Ayarlar’dan yükseltilebilir.",
+                    "other": "Güncelleme başlatılmadı."
                 }
             },
             "statusCard": {

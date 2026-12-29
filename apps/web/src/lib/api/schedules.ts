@@ -1,5 +1,6 @@
 import 'server-only';
 import type { FleetScheduleView } from '@ever-works/contracts';
+import type { ScheduledRunSkipReason } from './items-generator';
 import { serverFetch } from './server-api';
 
 /** Which scheduling mechanism a row projects from (mirrors the API contract). */
@@ -291,6 +292,8 @@ export type ScheduleRunNowResult =
           workId: string;
           ownerLink: string;
           nextRunAt: string | null;
+          /** Why nothing started. Absent when the update started. */
+          skipped?: ScheduledRunSkipReason;
       }
     | {
           kind: 'data-sync';

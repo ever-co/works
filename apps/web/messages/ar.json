@@ -6801,6 +6801,7 @@
                 "gitMerged": "<b>{actor}</b> · تم دمج طلب سحب في {hasSubject, select, yes {{subject}} other {مستودع}}",
                 "externalEventIngested": "<b>{actor}</b> · أُرسل {hasSubject, select, yes {حدث «{subject}»} other {حدث}}",
                 "scheduleExecuted": "<b>{actor}</b> · تم تشغيل تحديث مجدول{hasWork, select, yes { لـ «{work}»} other {}}",
+                "scheduleNotStarted": "<b>{actor}</b> · لم يبدأ التحديث المجدول{hasWork, select, yes { لـ «{work}»} other {}}",
                 "deploymentCompleted": "<b>{actor}</b> · {status, select, pending {في قائمة الانتظار: نشر} in_progress {بدأ نشر} failed {تعذّر نشر} cancelled {أُوقف نشر} other {تم نشر}} {hasWork, select, yes {«{work}»} other {Work}}",
                 "generationCompleted": "<b>{actor}</b> · {status, select, pending {في قائمة الانتظار: توليد} in_progress {بدأ توليد} failed {تعذّر توليد} cancelled {أُوقف توليد} other {اكتمل توليد}} {hasWork, select, yes {«{work}»} other {Work}}",
                 "memoryFolderSynced": "<b>{actor}</b> · تمت مزامنة {hasSubject, select, yes {مجلد Memory «{subject}»} other {مجلد Memory}}",
@@ -10367,6 +10368,12 @@
                     "runFailed": "فشل في تشغيل التشغيل.",
                     "cancelled": "تم إلغاء الجدولة.",
                     "cancelFailed": "فشل في إلغاء الجدولة."
+                },
+                "notStarted": {
+                    "workPaused": "لم يبدأ: هذا الـ Work متوقف مؤقتًا. استأنف الـ Work أولًا.",
+                    "plan": "لم يبدأ: لا تشمل الخطة هذا الجدول، لذا أُوقف الآن مؤقتًا. غيّر الجدول أو الخطة للمتابعة.",
+                    "accountCap": "لم يبدأ: بلغ الحساب حد الإنفاق لهذا الشهر. يمكن رفع الحد في الإعدادات.",
+                    "other": "لم يبدأ التحديث."
                 }
             },
             "statusCard": {

@@ -6418,6 +6418,7 @@
                 "gitMerged": "<b>{actor}</b> menggabungkan sebuah pull request di {hasSubject, select, yes {{subject}} other {sebuah repositori}}",
                 "externalEventIngested": "<b>{actor}</b> mengirim {hasSubject, select, yes {peristiwa “{subject}”} other {sebuah peristiwa}}",
                 "scheduleExecuted": "<b>{actor}</b> menjalankan pembaruan terjadwal{hasWork, select, yes { untuk “{work}”} other {}}",
+                "scheduleNotStarted": "<b>{actor}</b> meminta pembaruan terjadwal{hasWork, select, yes { untuk “{work}”} other {}}, tetapi tidak dimulai",
                 "deploymentCompleted": "<b>{actor}</b> {status, select, pending {mengantrekan penyebaran} in_progress {mulai menyebarkan} failed {tidak dapat menyebarkan} cancelled {menghentikan penyebaran} other {menyebarkan}} {hasWork, select, yes {“{work}”} other {sebuah Work}}",
                 "generationCompleted": "<b>{actor}</b> {status, select, pending {mengantrekan pembuatan isi untuk} in_progress {mulai membuat isi untuk} failed {tidak dapat membuat isi untuk} cancelled {menghentikan pembuatan isi untuk} other {selesai membuat isi untuk}} {hasWork, select, yes {“{work}”} other {sebuah Work}}",
                 "memoryFolderSynced": "<b>{actor}</b> menyinkronkan {hasSubject, select, yes {folder Memory “{subject}”} other {sebuah folder Memory}}",
@@ -9984,6 +9985,12 @@
                     "runFailed": "Gagal memicu pelaksanaan.",
                     "cancelled": "Jadwal dibatalkan.",
                     "cancelFailed": "Gagal membatalkan jadwal."
+                },
+                "notStarted": {
+                    "workPaused": "Tidak dimulai: Work ini sedang dijeda. Lanjutkan Work dulu.",
+                    "plan": "Tidak dimulai: paket tidak mencakup jadwal ini, jadi sekarang jadwal dijeda. Ubah jadwal atau paket untuk melanjutkan.",
+                    "accountCap": "Tidak dimulai: akun sudah mencapai batas pengeluarannya untuk bulan ini. Batas dapat dinaikkan di Pengaturan.",
+                    "other": "Pembaruan tidak dimulai."
                 }
             },
             "statusCard": {

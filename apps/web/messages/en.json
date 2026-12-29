@@ -7204,6 +7204,7 @@
                 "gitMerged": "<b>{actor}</b> merged a pull request in {hasSubject, select, yes {{subject}} other {a repository}}",
                 "externalEventIngested": "<b>{actor}</b> sent {hasSubject, select, yes {a “{subject}” event} other {an event}}",
                 "scheduleExecuted": "<b>{actor}</b> ran a scheduled update{hasWork, select, yes { for “{work}”} other {}}",
+                "scheduleNotStarted": "<b>{actor}</b> asked for a scheduled update{hasWork, select, yes { for “{work}”} other {}}, but it did not start",
                 "deploymentCompleted": "<b>{actor}</b> {status, select, pending {queued a deployment of} in_progress {started deploying} failed {could not deploy} cancelled {stopped deploying} other {deployed}} {hasWork, select, yes {“{work}”} other {a Work}}",
                 "generationCompleted": "<b>{actor}</b> {status, select, pending {queued generation for} in_progress {started generating} failed {could not generate} cancelled {stopped generating} other {finished generating}} {hasWork, select, yes {“{work}”} other {a Work}}",
                 "memoryFolderSynced": "<b>{actor}</b> synced {hasSubject, select, yes {the memory folder “{subject}”} other {a memory folder}}",
@@ -10696,6 +10697,12 @@
                     "runFailed": "Failed to trigger run.",
                     "cancelled": "Schedule cancelled.",
                     "cancelFailed": "Failed to cancel schedule."
+                },
+                "notStarted": {
+                    "workPaused": "Not started: this Work is paused. Resume the Work first.",
+                    "plan": "Not started: the plan does not cover this schedule, so it is paused now. Change the schedule or the plan to go on.",
+                    "accountCap": "Not started: the account has reached its spending cap for this month. The cap can be raised in Settings.",
+                    "other": "The update was not started."
                 }
             },
             "statusCard": {

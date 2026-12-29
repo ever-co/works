@@ -6418,6 +6418,7 @@
                 "gitMerged": "<b>{actor}</b> · {hasSubject, select, yes {{subject}} other {एक रिपॉज़िटरी}} में एक पुल रिक्वेस्ट मर्ज की गई",
                 "externalEventIngested": "<b>{actor}</b> · {hasSubject, select, yes {“{subject}” इवेंट} other {एक इवेंट}} भेजा गया",
                 "scheduleExecuted": "<b>{actor}</b> ·{hasWork, select, yes { “{work}” के लिए} other {}} अनुसूचित अपडेट चलाया गया",
+                "scheduleNotStarted": "<b>{actor}</b> ·{hasWork, select, yes { “{work}” के लिए} other {}} अनुसूचित अपडेट शुरू नहीं हुआ",
                 "deploymentCompleted": "<b>{actor}</b> · {hasWork, select, yes {“{work}”} other {एक Work}} {status, select, pending {का डिप्लॉयमेंट कतार में डाला गया} in_progress {का डिप्लॉयमेंट शुरू हुआ} failed {का डिप्लॉयमेंट नहीं हो सका} cancelled {का डिप्लॉयमेंट रोक दिया गया} other {का डिप्लॉयमेंट पूरा हुआ}}",
                 "generationCompleted": "<b>{actor}</b> · {hasWork, select, yes {“{work}”} other {एक Work}} {status, select, pending {का जनरेशन कतार में डाला गया} in_progress {का जनरेशन शुरू हुआ} failed {का जनरेशन नहीं हो सका} cancelled {का जनरेशन रोक दिया गया} other {का जनरेशन पूरा हुआ}}",
                 "memoryFolderSynced": "<b>{actor}</b> · {hasSubject, select, yes {Memory फ़ोल्डर “{subject}”} other {एक Memory फ़ोल्डर}} सिंक किया गया",
@@ -9984,6 +9985,12 @@
                     "runFailed": "रन ट्रिगर करने में विफल।",
                     "cancelled": "अनुसूची रद्द।",
                     "cancelFailed": "अनुसूची रद्द करने में विफल।"
+                },
+                "notStarted": {
+                    "workPaused": "शुरू नहीं हुआ: यह Work रुका हुआ है। पहले Work को फिर शुरू करें।",
+                    "plan": "शुरू नहीं हुआ: प्लान में यह शेड्यूल शामिल नहीं है, इसलिए यह अब रुका हुआ है। जारी रखने के लिए शेड्यूल या प्लान बदलें।",
+                    "accountCap": "शुरू नहीं हुआ: खाता इस महीने की अपनी खर्च सीमा तक पहुँच गया है। सीमा को सेटिंग्स में बढ़ाया जा सकता है।",
+                    "other": "अपडेट शुरू नहीं हुआ।"
                 }
             },
             "statusCard": {

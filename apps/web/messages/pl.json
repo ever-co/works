@@ -6418,6 +6418,7 @@
                 "gitMerged": "<b>{actor}</b>: scalono pull request w {hasSubject, select, yes {{subject}} other {repozytorium}}",
                 "externalEventIngested": "<b>{actor}</b>: wysłano {hasSubject, select, yes {zdarzenie „{subject}”} other {zdarzenie}}",
                 "scheduleExecuted": "<b>{actor}</b>: wykonano zaplanowaną aktualizację{hasWork, select, yes { dla „{work}”} other {}}",
+                "scheduleNotStarted": "<b>{actor}</b>: zaplanowana aktualizacja{hasWork, select, yes { dla „{work}”} other {}} nie została uruchomiona",
                 "deploymentCompleted": "<b>{actor}</b>: {status, select, pending {dodano do kolejki wdrożenie} in_progress {rozpoczęto wdrożenie} failed {nie powiodło się wdrożenie} cancelled {zatrzymano wdrożenie} other {zakończono wdrożenie}} {hasWork, select, yes {„{work}”} other {Work}}",
                 "generationCompleted": "<b>{actor}</b>: {status, select, pending {dodano do kolejki generowanie} in_progress {rozpoczęto generowanie} failed {nie powiodło się generowanie} cancelled {zatrzymano generowanie} other {zakończono generowanie}} {hasWork, select, yes {„{work}”} other {Work}}",
                 "memoryFolderSynced": "<b>{actor}</b>: zsynchronizowano {hasSubject, select, yes {folder Memory „{subject}”} other {folder Memory}}",
@@ -9984,6 +9985,12 @@
                     "runFailed": "Nie udało się uruchomić.",
                     "cancelled": "Harmonogram anulowany.",
                     "cancelFailed": "Nie udało się anulować harmonogramu."
+                },
+                "notStarted": {
+                    "workPaused": "Nie uruchomiono: ten Work jest wstrzymany. Najpierw wznów Work.",
+                    "plan": "Nie uruchomiono: plan nie obejmuje tego harmonogramu, dlatego jest teraz wstrzymany. Zmień harmonogram lub plan, aby kontynuować.",
+                    "accountCap": "Nie uruchomiono: konto osiągnęło limit wydatków na ten miesiąc. Limit można podnieść w Ustawieniach.",
+                    "other": "Aktualizacja nie została uruchomiona."
                 }
             },
             "statusCard": {

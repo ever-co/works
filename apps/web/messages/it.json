@@ -6418,6 +6418,7 @@
                 "gitMerged": "<b>{actor}</b>: pull request unita in {hasSubject, select, yes {{subject}} other {un repository}}",
                 "externalEventIngested": "<b>{actor}</b>: {hasSubject, select, yes {evento «{subject}»} other {evento}} inviato",
                 "scheduleExecuted": "<b>{actor}</b>: aggiornamento pianificato eseguito{hasWork, select, yes { per «{work}»} other {}}",
+                "scheduleNotStarted": "<b>{actor}</b>: aggiornamento pianificato{hasWork, select, yes { per «{work}»} other {}} non avviato",
                 "deploymentCompleted": "<b>{actor}</b>: distribuzione di {hasWork, select, yes {«{work}»} other {un Work}} {status, select, pending {messa in coda} in_progress {avviata} failed {non riuscita} cancelled {interrotta} other {completata}}",
                 "generationCompleted": "<b>{actor}</b>: generazione di {hasWork, select, yes {«{work}»} other {un Work}} {status, select, pending {messa in coda} in_progress {avviata} failed {non riuscita} cancelled {interrotta} other {completata}}",
                 "memoryFolderSynced": "<b>{actor}</b>: {hasSubject, select, yes {cartella Memory «{subject}»} other {cartella Memory}} sincronizzata",
@@ -9984,6 +9985,12 @@
                     "runFailed": "Impossibile attivare l'esecuzione.",
                     "cancelled": "Programmazione annullata.",
                     "cancelFailed": "Impossibile annullare la programmazione."
+                },
+                "notStarted": {
+                    "workPaused": "Non avviato: questo Work è in pausa. Riprendi prima il Work.",
+                    "plan": "Non avviato: il piano non copre questa pianificazione, che ora è in pausa. Cambia la pianificazione o il piano per continuare.",
+                    "accountCap": "Non avviato: l’account ha raggiunto il suo limite di spesa per questo mese. Il limite si può aumentare nelle Impostazioni.",
+                    "other": "L’aggiornamento non è stato avviato."
                 }
             },
             "statusCard": {

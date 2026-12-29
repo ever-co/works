@@ -6418,6 +6418,7 @@
                 "gitMerged": "<b>{actor}</b> · {hasSubject, select, yes {{subject}} other {리포지토리}}의 풀 리퀘스트 병합함",
                 "externalEventIngested": "<b>{actor}</b> · {hasSubject, select, yes {“{subject}” 이벤트} other {이벤트}} 보냄",
                 "scheduleExecuted": "<b>{actor}</b> · 예약된 업데이트 실행함{hasWork, select, yes { (“{work}”)} other {}}",
+                "scheduleNotStarted": "<b>{actor}</b> · 예약된 업데이트가 시작되지 않음{hasWork, select, yes { (“{work}”)} other {}}",
                 "deploymentCompleted": "<b>{actor}</b> · {hasWork, select, yes {“{work}”} other {Work}} {status, select, pending {배포를 대기열에 추가함} in_progress {배포 시작함} failed {배포하지 못함} cancelled {배포 중지함} other {배포함}}",
                 "generationCompleted": "<b>{actor}</b> · {hasWork, select, yes {“{work}”} other {Work}} {status, select, pending {생성을 대기열에 추가함} in_progress {생성 시작함} failed {생성하지 못함} cancelled {생성 중지함} other {생성 완료함}}",
                 "memoryFolderSynced": "<b>{actor}</b> · {hasSubject, select, yes {Memory 폴더 “{subject}”} other {Memory 폴더}} 동기화함",
@@ -9984,6 +9985,12 @@
                     "runFailed": "실행 트리거 실패.",
                     "cancelled": "스케줄 취소됨.",
                     "cancelFailed": "스케줄 취소 실패."
+                },
+                "notStarted": {
+                    "workPaused": "시작되지 않음: 이 Work는 일시중지되어 있습니다. 먼저 Work를 재개하세요.",
+                    "plan": "시작되지 않음: 요금제에 이 일정이 포함되지 않아 일정이 일시중지되었습니다. 계속하려면 일정이나 요금제를 변경하세요.",
+                    "accountCap": "시작되지 않음: 계정이 이번 달 지출 한도에 도달했습니다. 한도는 설정에서 올릴 수 있습니다.",
+                    "other": "업데이트가 시작되지 않았습니다."
                 }
             },
             "statusCard": {

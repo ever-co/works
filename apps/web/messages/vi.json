@@ -6418,6 +6418,7 @@
                 "gitMerged": "<b>{actor}</b> đã hợp nhất một pull request trong {hasSubject, select, yes {{subject}} other {một kho mã}}",
                 "externalEventIngested": "<b>{actor}</b> đã gửi {hasSubject, select, yes {một sự kiện “{subject}”} other {một sự kiện}}",
                 "scheduleExecuted": "<b>{actor}</b> đã chạy một bản cập nhật theo lịch{hasWork, select, yes { cho “{work}”} other {}}",
+                "scheduleNotStarted": "<b>{actor}</b> đã yêu cầu bản cập nhật theo lịch{hasWork, select, yes { cho “{work}”} other {}}, nhưng nó không bắt đầu",
                 "deploymentCompleted": "<b>{actor}</b> {status, select, pending {đã xếp hàng đợi triển khai} in_progress {đã bắt đầu triển khai} failed {không thể triển khai} cancelled {đã dừng triển khai} other {đã triển khai}} {hasWork, select, yes {“{work}”} other {một Work}}",
                 "generationCompleted": "<b>{actor}</b> {status, select, pending {đã xếp hàng đợi tạo} in_progress {đã bắt đầu tạo} failed {không thể tạo} cancelled {đã dừng tạo} other {đã tạo xong}} {hasWork, select, yes {“{work}”} other {một Work}}",
                 "memoryFolderSynced": "<b>{actor}</b> đã đồng bộ {hasSubject, select, yes {thư mục Memory “{subject}”} other {một thư mục Memory}}",
@@ -9984,6 +9985,12 @@
                     "runFailed": "Không thể kích hoạt chạy.",
                     "cancelled": "Đã hủy lịch trình.",
                     "cancelFailed": "Không thể hủy lịch trình."
+                },
+                "notStarted": {
+                    "workPaused": "Chưa bắt đầu: Work này đang tạm dừng. Hãy tiếp tục Work trước.",
+                    "plan": "Chưa bắt đầu: gói không bao gồm lịch trình này nên lịch trình hiện đã tạm dừng. Hãy đổi lịch trình hoặc gói để tiếp tục.",
+                    "accountCap": "Chưa bắt đầu: tài khoản đã chạm hạn mức chi tiêu của tháng này. Có thể tăng hạn mức trong Cài đặt.",
+                    "other": "Bản cập nhật chưa được bắt đầu."
                 }
             },
             "statusCard": {

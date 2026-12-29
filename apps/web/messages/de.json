@@ -6801,6 +6801,7 @@
                 "gitMerged": "<b>{actor}</b>: Pull Request in {hasSubject, select, yes {{subject}} other {einem Repository}} zusammengeführt",
                 "externalEventIngested": "<b>{actor}</b>: {hasSubject, select, yes {Ereignis „{subject}“} other {Ereignis}} gesendet",
                 "scheduleExecuted": "<b>{actor}</b>: geplante Aktualisierung{hasWork, select, yes { für „{work}“} other {}} ausgeführt",
+                "scheduleNotStarted": "<b>{actor}</b>: geplante Aktualisierung{hasWork, select, yes { für „{work}“} other {}} nicht gestartet",
                 "deploymentCompleted": "<b>{actor}</b>: Bereitstellung von {hasWork, select, yes {„{work}“} other {einem Work}} {status, select, pending {eingereiht} in_progress {gestartet} failed {fehlgeschlagen} cancelled {abgebrochen} other {abgeschlossen}}",
                 "generationCompleted": "<b>{actor}</b>: Generierung von {hasWork, select, yes {„{work}“} other {einem Work}} {status, select, pending {eingereiht} in_progress {gestartet} failed {fehlgeschlagen} cancelled {abgebrochen} other {abgeschlossen}}",
                 "memoryFolderSynced": "<b>{actor}</b>: {hasSubject, select, yes {Memory-Ordner „{subject}“} other {Memory-Ordner}} synchronisiert",
@@ -10367,6 +10368,12 @@
                     "runFailed": "Fehler beim Auslösen des Laufs.",
                     "cancelled": "Zeitplan abgebrochen.",
                     "cancelFailed": "Fehler beim Abbrechen des Zeitplans."
+                },
+                "notStarted": {
+                    "workPaused": "Nicht gestartet: Dieses Work ist pausiert. Setzen Sie zuerst das Work fort.",
+                    "plan": "Nicht gestartet: Der Tarif deckt diesen Zeitplan nicht ab, deshalb ist er jetzt pausiert. Ändern Sie den Zeitplan oder den Tarif, um weiterzumachen.",
+                    "accountCap": "Nicht gestartet: Das Konto hat seine Ausgabenobergrenze für diesen Monat erreicht. Die Obergrenze lässt sich in den Einstellungen erhöhen.",
+                    "other": "Die Aktualisierung wurde nicht gestartet."
                 }
             },
             "statusCard": {

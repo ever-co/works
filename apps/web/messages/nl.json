@@ -6418,6 +6418,7 @@
                 "gitMerged": "<b>{actor}</b>: pull request samengevoegd in {hasSubject, select, yes {{subject}} other {een repository}}",
                 "externalEventIngested": "<b>{actor}</b>: {hasSubject, select, yes {gebeurtenis “{subject}”} other {gebeurtenis}} verzonden",
                 "scheduleExecuted": "<b>{actor}</b>: geplande update uitgevoerd{hasWork, select, yes { voor “{work}”} other {}}",
+                "scheduleNotStarted": "<b>{actor}</b>: geplande update{hasWork, select, yes { voor “{work}”} other {}} niet gestart",
                 "deploymentCompleted": "<b>{actor}</b>: deployment van {hasWork, select, yes {“{work}”} other {een Work}} {status, select, pending {in de wachtrij gezet} in_progress {gestart} failed {mislukt} cancelled {gestopt} other {voltooid}}",
                 "generationCompleted": "<b>{actor}</b>: generatie van {hasWork, select, yes {“{work}”} other {een Work}} {status, select, pending {in de wachtrij gezet} in_progress {gestart} failed {mislukt} cancelled {gestopt} other {voltooid}}",
                 "memoryFolderSynced": "<b>{actor}</b>: {hasSubject, select, yes {Memory-map “{subject}”} other {Memory-map}} gesynchroniseerd",
@@ -9984,6 +9985,12 @@
                     "runFailed": "Kon uitvoering niet starten.",
                     "cancelled": "Planning geannuleerd.",
                     "cancelFailed": "Kon planning niet annuleren."
+                },
+                "notStarted": {
+                    "workPaused": "Niet gestart: dit Work is gepauzeerd. Hervat eerst het Work.",
+                    "plan": "Niet gestart: het abonnement dekt deze planning niet, dus die is nu gepauzeerd. Wijzig de planning of het abonnement om door te gaan.",
+                    "accountCap": "Niet gestart: het account heeft de uitgavenlimiet voor deze maand bereikt. De limiet kan worden verhoogd in Instellingen.",
+                    "other": "De update is niet gestart."
                 }
             },
             "statusCard": {

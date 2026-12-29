@@ -6418,6 +6418,7 @@
                 "gitMerged": "<b>{actor}</b> が{hasSubject, select, yes { {subject} } other {リポジトリ}}のプルリクエストをマージしました",
                 "externalEventIngested": "<b>{actor}</b> が{hasSubject, select, yes {「{subject}」イベント} other {イベント}}を送信しました",
                 "scheduleExecuted": "<b>{actor}</b> がスケジュールされた更新を実行しました{hasWork, select, yes {（「{work}」）} other {}}",
+                "scheduleNotStarted": "<b>{actor}</b> がスケジュールされた更新を求めましたが、開始されませんでした{hasWork, select, yes {（「{work}」）} other {}}",
                 "deploymentCompleted": "<b>{actor}</b> が{hasWork, select, yes {「{work}」} other { Work }}{status, select, pending {のデプロイをキューに追加しました} in_progress {のデプロイを開始しました} failed {をデプロイできませんでした} cancelled {のデプロイを中止しました} other {をデプロイしました}}",
                 "generationCompleted": "<b>{actor}</b> が{hasWork, select, yes {「{work}」} other { Work }}{status, select, pending {の生成をキューに追加しました} in_progress {の生成を開始しました} failed {を生成できませんでした} cancelled {の生成を中止しました} other {の生成を完了しました}}",
                 "memoryFolderSynced": "<b>{actor}</b> が{hasSubject, select, yes { Memory フォルダー「{subject}」} other { Memory フォルダー}}を同期しました",
@@ -9984,6 +9985,12 @@
                     "runFailed": "実行のトリガーに失敗しました。",
                     "cancelled": "スケジュールがキャンセルされました。",
                     "cancelFailed": "スケジュールのキャンセルに失敗しました。"
+                },
+                "notStarted": {
+                    "workPaused": "開始されませんでした: この Work は一時停止中です。先に Work を再開してください。",
+                    "plan": "開始されませんでした: プランがこのスケジュールに対応していないため、スケジュールを一時停止しました。続けるには、スケジュールまたはプランを変更してください。",
+                    "accountCap": "開始されませんでした: アカウントが今月の支出上限に達しています。上限は設定で引き上げられます。",
+                    "other": "更新は開始されませんでした。"
                 }
             },
             "statusCard": {

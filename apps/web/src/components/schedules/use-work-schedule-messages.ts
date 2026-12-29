@@ -2,9 +2,11 @@ import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { useRouter } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
+import { notStartedTextKey } from '@/lib/scheduled-run-skip';
 import type { ScheduleEntry, ScheduleRunNowResult } from '@/lib/api/schedules';
 
 type WorkRunResult = Extract<ScheduleRunNowResult, { kind: 'work-update' | 'data-sync' }>;
+type UpdateResult = Extract<ScheduleRunNowResult, { kind: 'work-update' }>;
 type SyncResult = Extract<ScheduleRunNowResult, { kind: 'data-sync' }>;
 
 const PLAN_LIMIT = 'PLAN_LIMIT_EXCEEDED';
@@ -26,6 +28,7 @@ export function useWorkScheduleMessages(schedule: Pick<ScheduleEntry, 'ownerName
     explainResumeRefusal: (code: string) => void;
 } {
     const t = useTranslations('dashboard.schedules');
+    const tNotStarted = useTranslations('dashboard.workDetail.schedule.notStarted');
     const router = useRouter();
     const name = schedule.ownerName;
 
@@ -65,17 +68,34 @@ export function useWorkScheduleMessages(schedule: Pick<ScheduleEntry, 'ownerName
         }
     };
 
+    const openSchedule = {
+        action: {
+            label: t('workControls.openSchedule'),
+            onClick: () => router.push(schedule.ownerLink),
+        },
+    };
+
+    const announceUpdate = (result: UpdateResult) => {
+        const openWork = {
+            action: {
+                label: t('actions.openWork'),
+                onClick: () => router.push(ROUTES.DASHBOARD_WORK(result.workId)),
+            },
+        };
+        if (!result.skipped) {
+            toast.success(t('workControls.updateStarted', { name }), openWork);
+            return;
+        }
+        const whereToGoOn = result.skipped === 'plan' ? openSchedule : openWork;
+        toast.error(tNotStarted(notStartedTextKey(result.skipped)), whereToGoOn);
+    };
+
     const announceWorkRun = (result: WorkRunResult) => {
         if (result.kind === 'data-sync') {
             announceSync(result);
             return;
         }
-        toast.success(t('workControls.updateStarted', { name }), {
-            action: {
-                label: t('actions.openWork'),
-                onClick: () => router.push(ROUTES.DASHBOARD_WORK(result.workId)),
-            },
-        });
+        announceUpdate(result);
     };
 
     const explainResumeRefusal = (code: string) => {
@@ -83,12 +103,7 @@ export function useWorkScheduleMessages(schedule: Pick<ScheduleEntry, 'ownerName
             toast.error(t('workControls.planLimit'));
             return;
         }
-        toast.error(t('workControls.resumeRefused', { name }), {
-            action: {
-                label: t('workControls.openSchedule'),
-                onClick: () => router.push(schedule.ownerLink),
-            },
-        });
+        toast.error(t('workControls.resumeRefused', { name }), openSchedule);
     };
 
     return { announceWorkRun, explainResumeRefusal };

@@ -6418,6 +6418,7 @@
                 "gitMerged": "<b>{actor}</b>: pull request mesclado em {hasSubject, select, yes {{subject}} other {um repositório}}",
                 "externalEventIngested": "<b>{actor}</b>: {hasSubject, select, yes {evento “{subject}” enviado} other {evento enviado}}",
                 "scheduleExecuted": "<b>{actor}</b>: atualização agendada executada{hasWork, select, yes { para “{work}”} other {}}",
+                "scheduleNotStarted": "<b>{actor}</b>: atualização agendada{hasWork, select, yes { para “{work}”} other {}} não iniciada",
                 "deploymentCompleted": "<b>{actor}</b>: {status, select, pending {na fila a implantação de} in_progress {iniciada a implantação de} failed {falhou a implantação de} cancelled {interrompida a implantação de} other {concluída a implantação de}} {hasWork, select, yes {“{work}”} other {um Work}}",
                 "generationCompleted": "<b>{actor}</b>: {status, select, pending {na fila a geração de} in_progress {iniciada a geração de} failed {falhou a geração de} cancelled {interrompida a geração de} other {concluída a geração de}} {hasWork, select, yes {“{work}”} other {um Work}}",
                 "memoryFolderSynced": "<b>{actor}</b>: {hasSubject, select, yes {pasta de Memory “{subject}” sincronizada} other {pasta de Memory sincronizada}}",
@@ -9984,6 +9985,12 @@
                     "runFailed": "Falha ao acionar execução.",
                     "cancelled": "Agendamento cancelado.",
                     "cancelFailed": "Falha ao cancelar agendamento."
+                },
+                "notStarted": {
+                    "workPaused": "Não iniciado: este Work está em pausa. Retome o Work primeiro.",
+                    "plan": "Não iniciado: o plano não cobre este agendamento, por isso ele está em pausa agora. Mude o agendamento ou o plano para continuar.",
+                    "accountCap": "Não iniciado: a conta atingiu o limite de gasto deste mês. O limite pode ser aumentado em Configurações.",
+                    "other": "A atualização não foi iniciada."
                 }
             },
             "statusCard": {
