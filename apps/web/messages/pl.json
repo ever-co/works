@@ -13432,7 +13432,7 @@
                     },
                     "missingBuildValue": {
                         "title": "Brakuje wartości kompilacji: {names}",
-                        "suggestion": "Ustaw ją w Ustawienia ▸ Środowisko, a następnie skompiluj ponownie."
+                        "suggestion": "Ustaw ją na stronie Wdrożenie, w sekcji Środowisko, a następnie skompiluj ponownie."
                     },
                     "secretInImage": {
                         "title": "Sekret zostałby opublikowany wewnątrz obrazu: {name}",
@@ -13936,7 +13936,7 @@
                             "specUnavailable": "Ta aplikacja nie ma jeszcze użytecznej specyfikacji.",
                             "secureStorageUnavailable": "Bezpieczny magazyn nie jest skonfigurowany w tej instalacji, więc nie można zapisać wartości.",
                             "storeUnavailable": "Magazyn środowiska jest teraz niedostępny. Nic nie zostało zmienione.",
-                            "tooLarge": "Ten plik jest większy niż 1 MiB.",
+                            "tooLarge": "Ten plik jest większy niż {size} KiB lub ma więcej niż {lines} wierszy.",
                             "tooMany": "Ten plik ma więcej wierszy, niż to dozwolone.",
                             "forbidden": "Aby importować wartości, potrzebujesz dostępu do edycji tej aplikacji.",
                             "invalid": "To nie jest plik .env, który Ever Works może odczytać."
@@ -13961,6 +13961,10 @@
                             "rateLimited": "Zbyt wiele rotacji. Spróbuj ponownie później.",
                             "forbidden": "Aby zmieniać wygenerowane wartości, potrzebujesz dostępu do edycji tej aplikacji."
                         }
+                    },
+                    "asked": {
+                        "set": "Wartość {name} jest ustawiona. Użyje jej następna kompilacja.",
+                        "readOnly": "Wartość {name} nie jest jeszcze ustawiona. Osoby z dostępem do edycji tej aplikacji mogą ją tu ustawić."
                     }
                 },
                 "dependencies": {

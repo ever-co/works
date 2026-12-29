@@ -154,7 +154,7 @@ describe('AppBuildsList', () => {
         expect(screen.getByText('Waiting for 1 build value: LICENSE_KEY')).toBeInTheDocument();
         expect(screen.getByRole('link', { name: 'Set it' })).toHaveAttribute(
             'href',
-            '/works/w1/settings',
+            '/works/w1/deploy?name=LICENSE_KEY#environment',
         );
     });
 

@@ -13432,7 +13432,7 @@
                     },
                     "missingBuildValue": {
                         "title": "Bir derleme değeri eksik: {names}",
-                        "suggestion": "Ayarlar ▸ Ortam bölümünde ayarlayın, ardından yeniden derleyin."
+                        "suggestion": "Dağıt sayfasındaki Ortam bölümünde ayarlayın, ardından yeniden derleyin."
                     },
                     "secretInImage": {
                         "title": "Bir gizli bilgi imajın içinde yayımlanacaktı: {name}",
@@ -13936,7 +13936,7 @@
                             "specUnavailable": "Bu uygulamanın henüz kullanılabilir bir uygulama belirtimi yok.",
                             "secureStorageUnavailable": "Bu kurulumda güvenli depolama yapılandırılmamış; bu yüzden değerler kaydedilemiyor.",
                             "storeUnavailable": "Ortam deposu şu anda kullanılamıyor. Hiçbir şey değiştirilmedi.",
-                            "tooLarge": "Bu dosya 1 MiB'tan büyük.",
+                            "tooLarge": "Bu dosya {size} KiB’tan büyük veya {lines} satırdan fazla.",
                             "tooMany": "Bu dosyada izin verilenden fazla satır var.",
                             "forbidden": "Değerleri içe aktarmak için bu uygulamada düzenleme erişimine ihtiyacınız var.",
                             "invalid": "Bu, Ever Works'ün okuyabileceği bir .env dosyası değil."
@@ -13961,6 +13961,10 @@
                             "rateLimited": "Çok fazla yenileme. Daha sonra tekrar deneyin.",
                             "forbidden": "Değerleri yenilemek için bu uygulamada düzenleme erişimine ihtiyacınız var."
                         }
+                    },
+                    "asked": {
+                        "set": "{name} ayarlı. Sonraki derleme bunu kullanır.",
+                        "readOnly": "{name} henüz ayarlanmadı. Bu uygulamada düzenleme erişimi olan kişiler burada ayarlayabilir."
                     }
                 },
                 "dependencies": {

@@ -13432,7 +13432,7 @@
                     },
                     "missingBuildValue": {
                         "title": "Thiếu một giá trị build: {names}",
-                        "suggestion": "Đặt nó trong Cài đặt ▸ Môi trường, rồi dựng lại."
+                        "suggestion": "Đặt nó trên trang Triển khai, trong mục Môi trường, rồi dựng lại."
                     },
                     "secretInImage": {
                         "title": "Một secret lẽ ra đã bị công bố bên trong image: {name}",
@@ -13936,7 +13936,7 @@
                             "specUnavailable": "Ứng dụng này chưa có đặc tả dùng được.",
                             "secureStorageUnavailable": "Bộ lưu trữ an toàn chưa được cấu hình trên bản cài đặt này nên không thể lưu giá trị.",
                             "storeUnavailable": "Kho lưu môi trường hiện không khả dụng. Không có gì thay đổi.",
-                            "tooLarge": "Tệp này lớn hơn 1 MiB.",
+                            "tooLarge": "Tệp này lớn hơn {size} KiB hoặc có hơn {lines} dòng.",
                             "tooMany": "Tệp này có nhiều dòng hơn mức cho phép.",
                             "forbidden": "Bạn cần quyền chỉnh sửa ứng dụng này để nhập giá trị.",
                             "invalid": "Đây không phải là tệp .env mà Ever Works đọc được."
@@ -13961,6 +13961,10 @@
                             "rateLimited": "Quá nhiều lần xoay vòng. Hãy thử lại sau.",
                             "forbidden": "Bạn cần quyền chỉnh sửa ứng dụng này để xoay giá trị."
                         }
+                    },
+                    "asked": {
+                        "set": "{name} đã được đặt. Bản dựng tiếp theo sẽ dùng giá trị này.",
+                        "readOnly": "{name} chưa được đặt. Những người có quyền chỉnh sửa ứng dụng này có thể đặt tại đây."
                     }
                 },
                 "dependencies": {

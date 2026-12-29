@@ -13815,7 +13815,7 @@
                     },
                     "missingBuildValue": {
                         "title": "Ein Build-Wert fehlt: {names}",
-                        "suggestion": "Legen Sie ihn unter Einstellungen ▸ Umgebung fest und bauen Sie dann neu."
+                        "suggestion": "Legen Sie ihn auf der Seite „Bereitstellung“ unter „Umgebung“ fest und bauen Sie dann neu."
                     },
                     "secretInImage": {
                         "title": "Ein Secret wäre im Image veröffentlicht worden: {name}",
@@ -14319,7 +14319,7 @@
                             "specUnavailable": "Diese App hat noch keine verwendbare App-Spezifikation.",
                             "secureStorageUnavailable": "Sicherer Speicher ist auf dieser Installation nicht eingerichtet, daher können keine Werte gespeichert werden.",
                             "storeUnavailable": "Der Speicher für Umgebungswerte ist gerade nicht erreichbar. Es wurde nichts geändert.",
-                            "tooLarge": "Diese Datei ist größer als 1 MiB.",
+                            "tooLarge": "Diese Datei ist größer als {size} KiB oder hat mehr als {lines} Zeilen.",
                             "tooMany": "Diese Datei hat mehr Zeilen als erlaubt.",
                             "forbidden": "Um Werte zu importieren, brauchen Sie Bearbeitungszugriff auf diese App.",
                             "invalid": "Das ist keine .env-Datei, die Ever Works lesen kann."
@@ -14344,6 +14344,10 @@
                             "rateLimited": "Zu viele Rotationen. Versuchen Sie es später erneut.",
                             "forbidden": "Um Werte zu rotieren, brauchen Sie Bearbeitungszugriff auf diese App."
                         }
+                    },
+                    "asked": {
+                        "set": "{name} ist festgelegt. Der nächste Build verwendet den Wert.",
+                        "readOnly": "{name} ist noch nicht festgelegt. Personen mit Bearbeitungszugriff auf diese App können den Wert hier festlegen."
                     }
                 },
                 "dependencies": {
