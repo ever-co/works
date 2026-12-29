@@ -399,7 +399,7 @@ _Delivers spec FR-21 … FR-30: an action held by the ladder is stored verbatim,
       skips kept actions, each needs its own look. When the branch moved since, the approval answers
       409 with `held_action_changed` until it is sent again with `confirmedChange`.
 
-- [ ] **T28. Staleness and expiry sweeper.**
+- [x] **T28. Staleness and expiry sweeper.**
       **Create** `packages/tasks/src/tasks/trigger/held-action-sweeper.task.ts` — a `schedules.task`
       at `*/15 * * * *` marking `staleReason` from the four triggers of FR-26, warning at 7 days
       (`safety.heldActionExpiring`), and discarding at 14 days with a notice on the decision. Uses the
@@ -407,6 +407,12 @@ _Delivers spec FR-21 … FR-30: an action held by the ladder is stored verbatim,
       **Modify** `packages/tasks/src/tasks/trigger/index.ts`.
       **Done when**: a held row crosses each boundary exactly once and the sweeper is idempotent
       across overlapping ticks.
+      _Shipped:_ `apps/api/src/agent-approvals/held-action-sweep-cron.service.ts`, every 15 minutes
+      in the API under a lock of its own, so it needs no job runtime. After 7 days the decision is
+      unread again with one more notification, after 14 it is dropped with a notice. The pass also
+      drops what was switched off, starts an approved action its server never began, and closes one
+      that began more than an hour ago as failed, because it may have been done. `staleReason` is
+      set when the person approves: that is the moment a moved branch matters.
 
 - [ ] **T29. Notification event keys.**
       **Modify** the notification event-type registry consumed by
@@ -432,6 +438,8 @@ _Delivers spec FR-21 … FR-30: an action held by the ladder is stored verbatim,
       activity namespace.
 
 - [ ] **T31. The held decision card and the Rails block.**
+      _Shipped so far:_ the card, `apps/web/src/components/approvals/HeldActionCard.tsx`, in My
+      Decisions and in the approvals on Home. The **Rails** block of the run receipt is open.
       **Create** `apps/web/src/components/safety/HeldActionPanel.tsx` +
       `HeldActionPanel.unit.spec.tsx` rendering [spec §6.12](./spec.md) — why, the exact payload,
       expiry, and the stale variant with its second confirmation.

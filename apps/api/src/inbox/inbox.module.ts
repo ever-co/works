@@ -82,6 +82,8 @@ import { InboxDecisionSweepCronService } from './inbox-decision-sweep-cron.servi
                     escalationResolved: (input) => inbox().escalationResolved(input),
                     proposalDecided: (input) => inbox().proposalDecided(input),
                     proposalDropped: (proposalId) => inbox().proposalDropped(proposalId),
+                    proposalReminder: (proposalId, reminder) =>
+                        inbox().proposalReminder(proposalId, reminder),
                 };
             },
         },

@@ -1,5 +1,6 @@
 import {
     HELD_ACTION_DAYS,
+    HELD_ACTION_REMINDER_DAYS,
     HELD_TOOL_CALL_PROPOSAL_KIND,
     isHeldActionTool,
     type ActionCategory,
@@ -163,6 +164,24 @@ export function isWaitingHeldAction(
     row: Pick<AgentActionProposal, 'status' | 'executionState'>,
 ): boolean {
     return row.status === 'pending' && row.executionState === 'pending';
+}
+
+/** Its last day is over: nothing carries it out any more (FR-25). */
+export function isOverdueHeldAction(
+    row: Pick<AgentActionProposal, 'expiresAt'>,
+    now: Date = new Date(),
+): boolean {
+    return row.expiresAt ? row.expiresAt.getTime() <= now.getTime() : false;
+}
+
+/** Due once, `HELD_ACTION_REMINDER_DAYS` after the action was stopped. */
+export function needsHeldActionReminder(
+    row: Pick<AgentActionProposal, 'expiresAt' | 'remindedAt'>,
+    now: Date = new Date(),
+): boolean {
+    if (!row.expiresAt || row.remindedAt) return false;
+    const daysAfterReminder = HELD_ACTION_DAYS - HELD_ACTION_REMINDER_DAYS;
+    return row.expiresAt.getTime() - now.getTime() <= daysAfterReminder * DAY_MS;
 }
 
 export function fitsItsFingerprint(

@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import type { InboxDecision } from '@/lib/api/inbox.shared';
@@ -81,7 +81,14 @@ function show(onReplied = vi.fn()) {
 }
 
 describe('My Decisions with a stopped action', () => {
-    beforeEach(() => vi.clearAllMocks());
+    beforeEach(() => {
+        vi.clearAllMocks();
+        vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-03-02T09:00:00.000Z') });
+    });
+
+    afterEach(() => {
+        vi.useRealTimers();
+    });
 
     it('shows its content, and confirms a change only after the person has seen it', async () => {
         mocks.getApprovalAction
@@ -111,6 +118,20 @@ describe('My Decisions with a stopped action', () => {
             optionId: 'approve',
             confirmedChange: 'branchMoved:sha-2',
         });
+    });
+
+    it('offers no answer once the last day is over', async () => {
+        mocks.getApprovalAction.mockResolvedValue(PROPOSAL);
+        mocks.replyToHeldActionAction.mockRejectedValue(new Error('too late'));
+        const onReplied = show();
+        fireEvent.click(await screen.findByLabelText('Approve and publish'));
+
+        vi.setSystemTime(new Date('2026-03-16T09:00:00.000Z'));
+        fireEvent.click(screen.getByTestId('inbox-send-reply'));
+
+        expect(await screen.findByText(/^Nobody answered in time/)).toBeTruthy();
+        expect(screen.queryByTestId('inbox-send-reply')).toBeNull();
+        expect(onReplied).not.toHaveBeenCalled();
     });
 
     it('says when the content could not be read, and reads it again', async () => {

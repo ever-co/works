@@ -1236,6 +1236,7 @@
             "held": {
                 "heading": "Wat de agent wil doen",
                 "waiting": "Wacht op je ja tot {date}.",
+                "waitingLong": "Dit wacht al een week. Zonder je antwoord vervalt het op {date}.",
                 "running": "Goedgekeurd. Het wordt nu gedaan.",
                 "done": "Gedaan, {date}.",
                 "failed": "Het kon niet worden gedaan: {reason}",

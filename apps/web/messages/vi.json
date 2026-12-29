@@ -1236,6 +1236,7 @@
             "held": {
                 "heading": "Việc tác nhân muốn làm",
                 "waiting": "Chờ bạn đồng ý đến {date}.",
+                "waitingLong": "Việc này đã chờ một tuần. Nếu bạn không trả lời, nó sẽ bị bỏ vào {date}.",
                 "running": "Đã duyệt. Đang được thực hiện.",
                 "done": "Đã xong, {date}.",
                 "failed": "Không thực hiện được: {reason}",

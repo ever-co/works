@@ -1,9 +1,17 @@
 import { fitsItsFingerprint, HELD_ACTION_MAX_BYTES } from '../held-action';
-import { HeldActionChangedException } from '../held-action-check.service';
+import {
+    HeldActionChangedException,
+    HeldActionOverdueException,
+} from '../held-action-check.service';
 import { requiresIndividualDecision } from '../individual-decision';
-import { COMMIT, EMAIL, heldActionBench as setup, NOW } from './held-action.fixture';
+import { COMMIT, EMAIL, heldActionBench as setup, NOW, pinToday } from './held-action.fixture';
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+const afterDays = (days: number) => new Date(NOW.getTime() + days * DAY_MS);
 
 describe('HeldActionService', () => {
+    pinToday();
+
     it('keeps a stopped message with its exact content for 14 days', async () => {
         const { hold, table } = setup();
 
@@ -173,5 +181,62 @@ describe('HeldActionService', () => {
         await approvals.decide('u1', id, 'approved');
 
         expect(table.rows[0].status).toBe('approved');
+    });
+
+    it('reminds once after 7 days, and drops the action after 14', async () => {
+        const { hold, service, inbox, table } = setup();
+        await hold();
+
+        expect(await service.sweepWaiting(afterDays(6))).toMatchObject({ reminded: 0 });
+        expect(await service.sweepWaiting(afterDays(7))).toMatchObject({ reminded: 1 });
+        expect(await service.sweepWaiting(afterDays(8))).toMatchObject({ reminded: 0 });
+        expect(inbox.proposalReminder.mock.calls).toEqual([
+            [
+                'p1',
+                {
+                    title: 'Still waiting for your answer: Send "Offer for March" to ann@example.com',
+                    message: 'Without an answer it is dropped on 2026-03-16 and nothing happens.',
+                },
+            ],
+        ]);
+
+        expect(await service.sweepWaiting(afterDays(14))).toMatchObject({ expired: 1 });
+        expect(await service.sweepWaiting(afterDays(15))).toMatchObject({ expired: 0 });
+        expect(table.rows[0]).toMatchObject({ status: 'rejected', executionState: 'expired' });
+        expect(inbox.proposalDropped).toHaveBeenCalledTimes(1);
+        expect(inbox.notice).toHaveBeenCalledTimes(1);
+    });
+
+    it('takes no approval after the last day, even before the row is dropped', async () => {
+        const { hold, approvals, table } = setup();
+        const id = (await hold())?.decisionId ?? '';
+        jest.setSystemTime(afterDays(14));
+
+        await expect(approvals.decide('u1', id, 'approved')).rejects.toBeInstanceOf(
+            HeldActionOverdueException,
+        );
+
+        expect(table.rows[0].status).toBe('pending');
+    });
+
+    it('reads the levels of an Agent once in a pass over all that waits', async () => {
+        const { hold, ladder, service } = setup();
+        await hold();
+        await hold({ ...EMAIL, subject: 'Offer for April' });
+        ladder.resolve.mockClear();
+
+        await service.sweepWaiting(afterDays(1));
+
+        expect(ladder.resolve).toHaveBeenCalledTimes(1);
+    });
+
+    it('looks at the other rows when one can not be written', async () => {
+        const { hold, service, table } = setup();
+        await hold();
+        await hold({ ...EMAIL, subject: 'Offer for April' });
+        table.update.mockRejectedValueOnce(new Error('no answer'));
+
+        expect(await service.sweepWaiting(afterDays(14))).toMatchObject({ expired: 1 });
+        expect(await service.sweepWaiting(afterDays(14))).toMatchObject({ expired: 1 });
     });
 });

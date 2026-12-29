@@ -1962,6 +1962,8 @@ export class NotificationService {
         kind: 'question' | 'approval' | 'escalation' | 'notice';
         title: string;
         message: string;
+        /** Told although the first notification about the item is still unread. */
+        isReminder?: boolean;
     }): Promise<void> {
         const eventKeyByKind: Record<typeof args.kind, string> = {
             question: 'inbox_question',
@@ -1979,6 +1981,7 @@ export class NotificationService {
         // encode it rather than trusting the shape of a value that reaches
         // here through a producer input.
         const actionUrl = `/inbox?id=${encodeURIComponent(args.itemId)}`;
+        const firstKey = `inbox_item_${args.itemId}`;
         const inApp = await this.writeInApp({
             eventKey: eventKeyByKind[args.kind],
             userId: args.userId,
@@ -1989,7 +1992,7 @@ export class NotificationService {
             actionUrl,
             actionLabel: 'Open inbox',
             metadata: { inboxItemId: args.itemId, kind: args.kind },
-            deduplicationKey: `inbox_item_${args.itemId}`,
+            deduplicationKey: args.isReminder ? `${firstKey}_reminder` : firstKey,
         });
         await this.dispatchFanout({
             userId: args.userId,

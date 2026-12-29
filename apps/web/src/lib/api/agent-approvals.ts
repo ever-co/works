@@ -50,6 +50,7 @@ export interface AgentActionProposal {
     /** A `HeldActionProblem`, or the sentence of the service that refused. */
     executionError?: string | null;
     expiresAt?: string | null;
+    remindedAt?: string | null;
     /** What changed since it was stopped; the next approval sends it back to confirm it. */
     staleReason?: string | null;
     tenantId: string | null;

@@ -55,7 +55,10 @@ function StateLine({ proposal }: { proposal: AgentActionProposal }) {
     const problem = heldActionProblem(proposal);
     const reason = problem ? t(`problem.${problem}`) : (proposal.executionError ?? '');
     const texts: Record<HeldActionState, () => string> = {
-        waiting: () => t('waiting', { date: dateTimeText(proposal.expiresAt) }),
+        waiting: () => {
+            const date = dateTimeText(proposal.expiresAt);
+            return proposal.remindedAt ? t('waitingLong', { date }) : t('waiting', { date });
+        },
         running: () => t('running'),
         done: () => t('done', { date: dateTimeText(proposal.executedAt) }),
         failed: () => t('failed', { reason }),

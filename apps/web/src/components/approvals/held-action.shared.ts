@@ -110,7 +110,18 @@ export function heldActionState(proposal: AgentActionProposal): HeldActionState 
     if (executionState === 'discarded') {
         return decidedVia === 'guardrail' ? 'switchedOff' : 'rejected';
     }
-    return status === 'approved' ? 'running' : 'waiting';
+    if (status === 'approved') return 'running';
+    return isOverdue(proposal) ? 'expired' : 'waiting';
+}
+
+/** A stopped action that nobody can approve any more: its last day is over. */
+export function isHeldActionOver(proposal: AgentActionProposal): boolean {
+    return isHeldActionProposal(proposal) && heldActionState(proposal) === 'expired';
+}
+
+/** The server takes no approval after the last day, and drops the action within minutes. */
+function isOverdue({ expiresAt }: AgentActionProposal): boolean {
+    return Boolean(expiresAt) && Date.parse(expiresAt ?? '') <= Date.now();
 }
 
 export function heldActionProblem(proposal: AgentActionProposal): HeldActionProblem | null {

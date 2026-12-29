@@ -40,6 +40,7 @@ export interface AgentActionProposalDto {
     /** A `HeldActionProblem`, or the sentence of the receiving service. */
     executionError: string | null;
     expiresAt: Date | null;
+    remindedAt: Date | null;
     /** What changed since it was stopped, as its person was last told. */
     staleReason: string | null;
     category: ActionCategory | null;
@@ -69,6 +70,7 @@ export function toAgentActionProposalDto(row: AgentActionProposal): AgentActionP
         executedAt: row.executedAt ?? null,
         executionError: row.executionError ?? null,
         expiresAt: row.expiresAt ?? null,
+        remindedAt: row.remindedAt ?? null,
         staleReason: row.staleReason ?? null,
         category: row.category ?? null,
         rung: row.rung ?? null,

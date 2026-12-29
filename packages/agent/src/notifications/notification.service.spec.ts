@@ -1231,6 +1231,22 @@ describe('NotificationService', () => {
             expect(payload.eventKey).toBe('inbox_question');
         });
 
+        it('rings again for a reminder although the first notification is unread', async () => {
+            const { service, repository } = makeInboxService();
+
+            await service.notifyInboxItem({
+                userId: 'u1',
+                itemId: 'item-9',
+                kind: 'approval',
+                title: 'Still waiting',
+                message: 'Dropped on 2026-03-16.',
+                isReminder: true,
+            });
+
+            const args = (repository.create as jest.Mock).mock.calls[0][0];
+            expect(args.deduplicationKey).toBe('inbox_item_item-9_reminder');
+        });
+
         it('treats a question as urgent and everything else as informational', async () => {
             const urgent = makeInboxService();
             await urgent.service.notifyInboxItem({

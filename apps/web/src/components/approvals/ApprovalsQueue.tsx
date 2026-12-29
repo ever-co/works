@@ -16,7 +16,7 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils/cn';
 import { FleetActionDecisionCard } from './FleetActionDecisionCard';
 import { HeldActionCard, useHeldActionApproveLabel } from './HeldActionCard';
-import { isHeldActionProposal } from './held-action.shared';
+import { isHeldActionOver, isHeldActionProposal } from './held-action.shared';
 import { FLEET_TOOL_CALL_KIND, isFleetActionDecisionPayload } from './fleet-action-decision.shared';
 
 interface ApprovalsQueueProps {
@@ -340,7 +340,7 @@ export function ApprovalsQueue({ initialApprovals }: ApprovalsQueueProps) {
                                         type="button"
                                         size="sm"
                                         onClick={() => handleApprove(p.id)}
-                                        disabled={busy}
+                                        disabled={busy || isHeldActionOver(p)}
                                         data-testid={`approval-approve-${p.id}`}
                                         className="gap-1.5"
                                     >

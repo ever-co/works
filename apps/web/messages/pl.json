@@ -1236,6 +1236,7 @@
             "held": {
                 "heading": "Co chce zrobić agent",
                 "waiting": "Czeka na Twoją zgodę do {date}.",
+                "waitingLong": "To czeka już tydzień. Bez Twojej odpowiedzi przepadnie {date}.",
                 "running": "Zatwierdzono. Właśnie jest wykonywane.",
                 "done": "Gotowe, {date}.",
                 "failed": "Nie udało się tego wykonać: {reason}",

@@ -29,6 +29,13 @@ export class HeldActionChangedException extends ConflictException {
     }
 }
 
+/** Its last day is over: nobody can approve it any more (FR-25). */
+export class HeldActionOverdueException extends ConflictException {
+    constructor() {
+        super('Nobody decided about this in time, so it is dropped. Ask the Agent again.');
+    }
+}
+
 interface ActionTarget {
     userId: string;
     agentId: string;

@@ -1236,6 +1236,7 @@
             "held": {
                 "heading": "에이전트가 하려는 일",
                 "waiting": "{date}까지 승인을 기다립니다.",
+                "waitingLong": "일주일째 기다리고 있습니다. 답하지 않으면 {date}에 취소됩니다.",
                 "running": "승인되었습니다. 지금 실행 중입니다.",
                 "done": "완료, {date}.",
                 "failed": "실행하지 못했습니다: {reason}",

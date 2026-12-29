@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import type { AgentActionProposal } from '@/lib/api/agent-approvals';
@@ -63,6 +63,14 @@ function show(children: React.ReactNode) {
     );
 }
 
+beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-03-02T09:00:00.000Z') });
+});
+
+afterEach(() => {
+    vi.useRealTimers();
+});
+
 describe('HeldActionCard', () => {
     it('shows everything that will be sent, and until when it waits', () => {
         show(<HeldActionCard proposal={held()} />);
@@ -80,6 +88,11 @@ describe('HeldActionCard', () => {
 
     it.each([
         [{ executionState: 'executed', executedAt: '2026-03-02T10:00:00.000Z' }, /^Done, Mar 2/],
+        [
+            { status: 'pending', remindedAt: '2026-03-02T09:00:00.000Z' },
+            /^This has waited for a week\. Without your answer it is dropped on Mar 16, 2026/,
+        ],
+        [{ status: 'pending', expiresAt: '2026-03-02T08:00:00.000Z' }, /^Nobody answered in time/],
         [
             { executionState: 'failed', executionError: 'toolGone' },
             /^It could not be done: The Agent may not do this any more/,
@@ -102,6 +115,15 @@ describe('HeldActionCard', () => {
 
 describe('ApprovalsQueue with a stopped action', () => {
     beforeEach(() => vi.clearAllMocks());
+
+    it('can not be approved after its last day', () => {
+        show(
+            <ApprovalsQueue initialApprovals={[held({ expiresAt: '2026-03-02T08:00:00.000Z' })]} />,
+        );
+
+        expect(screen.getByTestId('approval-approve-p1').hasAttribute('disabled')).toBe(true);
+        expect(screen.getByText(/^Nobody answered in time/)).toBeTruthy();
+    });
 
     it('asks to look again when something changed, then sends that change back', async () => {
         actions.approveHeldActionAction

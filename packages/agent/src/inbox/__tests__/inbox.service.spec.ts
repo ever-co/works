@@ -1,6 +1,7 @@
 import { BadRequestException, ConflictException, NotFoundException } from '@nestjs/common';
 import type { InboxAnswerEffect } from '@ever-works/contracts';
 import { resolveFeedActor, withDerivedActor } from '../../activity-log/feed-actor';
+import { HeldActionOverdueException } from '../../agent-approvals/held-action-check.service';
 import { composeFleetAnswerMessage, InboxService } from '../inbox.service';
 import type { InboxItem } from '../../entities/inbox-item.entity';
 import type { CreateInboxItemInput } from '../../database/repositories/inbox-item.repository';
@@ -777,6 +778,32 @@ describe('InboxService', () => {
 
             expect(approvals.decide).toHaveBeenCalledWith('u1', 'p1', 'rejected');
             expect(outcome.routed).toBe('rejected');
+        });
+
+        it('stays open when a stopped action is approved after its last day', async () => {
+            const store = makeStore([
+                makeRow({
+                    id: 'i1',
+                    kind: 'approval',
+                    proposalId: 'p1',
+                    options: [
+                        { id: 'approve', label: 'Approve' },
+                        { id: 'reject', label: 'Reject' },
+                    ],
+                }),
+            ]);
+            const approvals = {
+                decide: jest.fn(async () => {
+                    throw new HeldActionOverdueException();
+                }),
+            };
+            const { service } = build({ store, approvals });
+
+            await expect(service.reply('u1', 'i1', { optionId: 'approve' })).rejects.toBeInstanceOf(
+                HeldActionOverdueException,
+            );
+
+            expect((await store.findByProposalId('p1'))?.status).toBe('open');
         });
 
         it('reports already-decided (not a 409) when the proposal was decided elsewhere', async () => {
@@ -1731,6 +1758,33 @@ describe('InboxService — My Decisions', () => {
             );
             expect(steering.resume).not.toHaveBeenCalled();
             expect(steering.steer).not.toHaveBeenCalled();
+        });
+    });
+
+    describe('an approval nobody answered', () => {
+        const REMINDER = { title: 'Still waiting', message: 'Dropped on 2026-03-16.' };
+
+        it('is unread again, with one more notification', async () => {
+            const notifications = { notifyInboxItem: jest.fn(async () => undefined) };
+            const row = makeRow({ kind: 'approval', proposalId: 'p-1', unread: false });
+            const { service, store } = build({ store: makeStore([row]), notifications });
+
+            await service.proposalReminder('p-1', REMINDER);
+
+            expect((await store.findByProposalId('p-1'))?.unread).toBe(true);
+            expect(notifications.notifyInboxItem).toHaveBeenCalledWith(
+                expect.objectContaining({ ...REMINDER, itemId: row.id, isReminder: true }),
+            );
+        });
+
+        it('stays quiet when it was put aside or answered', async () => {
+            const notifications = { notifyInboxItem: jest.fn(async () => undefined) };
+            const row = makeRow({ kind: 'approval', proposalId: 'p-1', status: 'archived' });
+            const { service } = build({ store: makeStore([row]), notifications });
+
+            await service.proposalReminder('p-1', REMINDER);
+
+            expect(notifications.notifyInboxItem).not.toHaveBeenCalled();
         });
     });
 

@@ -1236,6 +1236,7 @@
             "held": {
                 "heading": "Ajanın yapmak istediği",
                 "waiting": "{date} tarihine kadar onayınızı bekliyor.",
+                "waitingLong": "Bu bir haftadır bekliyor. Yanıt vermezseniz {date} tarihinde iptal edilir.",
                 "running": "Onaylandı. Şu anda yapılıyor.",
                 "done": "Yapıldı, {date}.",
                 "failed": "Yapılamadı: {reason}",

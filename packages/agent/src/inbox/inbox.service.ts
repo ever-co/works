@@ -35,7 +35,10 @@ import { AgentRunRepository } from '../database/repositories/agent-run.repositor
 import { RunSteeringService } from '../agents/run-steering.service';
 import { AgentApprovalsService } from '../agent-approvals/agent-approvals.service';
 import { approvalDecisionIsFinal } from '../agent-approvals/final-decision';
-import { HeldActionChangedException } from '../agent-approvals/held-action-check.service';
+import {
+    HeldActionChangedException,
+    HeldActionOverdueException,
+} from '../agent-approvals/held-action-check.service';
 import { AgentEscalationService } from '../agents/agent-escalation.service';
 import { NotificationService } from '../notifications/notification.service';
 import { ActivityLogService } from '../activity-log/activity-log.service';
@@ -58,6 +61,7 @@ import type {
     InboxProposalDecidedInput,
     InboxProposalPendingInput,
     InboxQuestionRaisedInput,
+    InboxReminder,
     InboxSessionAttentionClearedInput,
     InboxSessionAttentionRaisedInput,
 } from './inbox-producer.port';
@@ -1144,6 +1148,21 @@ export class InboxService implements InboxProducer {
         });
     }
 
+    /** {@link InboxProducer.proposalReminder} */
+    async proposalReminder(proposalId: string, reminder: InboxReminder): Promise<void> {
+        const row = await this.items.findByProposalId(proposalId);
+        if (!row || row.status !== 'open') return;
+        await this.setUnread(row.id, row.userId, true);
+        await this.notifications?.notifyInboxItem({
+            userId: row.userId,
+            itemId: row.id,
+            kind: 'approval',
+            title: reminder.title,
+            message: reminder.message,
+            isReminder: true,
+        });
+    }
+
     // ── domain events (EW-P3-1) ───────────────────────────────────
 
     /** `inbox.item.created` at version 1, right after the row is filed. */
@@ -1408,6 +1427,8 @@ export class InboxService implements InboxProducer {
         } catch (err) {
             // Not decided yet: the person has to look at what changed first.
             if (err instanceof HeldActionChangedException) throw err;
+            // Not decided and not decided elsewhere: the item must not read as answered.
+            if (err instanceof HeldActionOverdueException) throw err;
             if (err instanceof ConflictException) {
                 // Decided elsewhere (queue UI, chat tool) — the item is
                 // stale, not the human wrong. Record and move on.
