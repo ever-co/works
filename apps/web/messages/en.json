@@ -18350,7 +18350,8 @@
             "integrationKeys": "We could not load the integration keys.",
             "organizations": "We could not load your Organizations.",
             "hint": "Nothing is lost. Try again in a moment.",
-            "tasks": "We could not load your Tasks."
+            "tasks": "We could not load your Tasks.",
+            "memoryDocuments": "We could not load these documents."
         },
         "orgChartPage": {
             "title": "Org Chart",

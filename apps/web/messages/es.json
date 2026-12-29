@@ -17744,7 +17744,8 @@
             "integrationKeys": "No se pudieron cargar las claves de integración.",
             "organizations": "No se pudieron cargar tus organizaciones.",
             "hint": "No se ha perdido nada. Inténtalo de nuevo en un momento.",
-            "tasks": "No se pudieron cargar tus Tareas."
+            "tasks": "No se pudieron cargar tus Tareas.",
+            "memoryDocuments": "No se pudieron cargar estos documentos."
         },
         "orgChartPage": {
             "title": "Organigrama",

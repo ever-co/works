@@ -17366,7 +17366,8 @@
             "integrationKeys": "Não foi possível carregar as chaves de integração.",
             "organizations": "Não foi possível carregar suas organizações.",
             "hint": "Nada foi perdido. Tente novamente em instantes.",
-            "tasks": "Não foi possível carregar suas Tarefas."
+            "tasks": "Não foi possível carregar suas Tarefas.",
+            "memoryDocuments": "Não foi possível carregar estes documentos."
         },
         "orgChartPage": {
             "title": "Organograma",

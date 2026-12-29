@@ -17366,7 +17366,8 @@
             "integrationKeys": "De integratiesleutels konden niet worden geladen.",
             "organizations": "Je organisaties konden niet worden geladen.",
             "hint": "Er is niets verloren gegaan. Probeer het over een ogenblik opnieuw.",
-            "tasks": "Je Taken konden niet worden geladen."
+            "tasks": "Je Taken konden niet worden geladen.",
+            "memoryDocuments": "Deze documenten konden niet worden geladen."
         },
         "orgChartPage": {
             "title": "Organogram",
