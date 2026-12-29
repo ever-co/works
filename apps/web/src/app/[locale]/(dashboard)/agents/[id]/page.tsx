@@ -152,7 +152,8 @@ export default async function AgentDashboardPage({ params }: { params: Promise<{
                 >
                     <Button
                         size="sm"
-                        variant="secondary"
+                        variant="ghost"
+                        className="border border-border dark:border-border-dark"
                         href={ROUTES.DASHBOARD_AGENT_COMPUTER(agent.id)}
                     >
                         <Monitor className="me-1.5 h-3.5 w-3.5" aria-hidden />
