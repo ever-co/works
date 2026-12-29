@@ -15641,7 +15641,7 @@
             },
             "check": {
                 "failed": "La dernière vérification a échoué.",
-                "lastGood": "Dernière vérification réussie : {date}. Le chiffre est peut-être ancien.",
+                "lastGood": "Dernière vérification réussie : {date}. Le chiffre est peut-être ancien.",
                 "neverGood": "Aucune vérification n’a encore réussi.",
                 "openSource": "Ouvrir les paramètres de la source",
                 "openPlugins": "Ouvrir Plugins",
