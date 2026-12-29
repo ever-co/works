@@ -147,6 +147,7 @@ describe('the open repair of a Skill', () => {
             undefined,
             undefined,
             { getScope: () => SCOPE } as never,
+            undefined,
             repairs as never,
         );
         return { controller, repairs };
