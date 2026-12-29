@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { TaskTemplateRow, TaskTemplateStepAgent } from '@/lib/api/task-templates.shared';
@@ -72,11 +72,13 @@ function answerWith(steps: TaskTemplateStepAgent[]) {
     return { success: true, templates: [{ templateId: 'template-1', steps }], agents: [OTHER] };
 }
 
-let sent: StepAgentChoices = {};
+const onChosen = vi.fn<(choices: StepAgentChoices) => void>();
+/** What the form would send now. */
+const sent = () => onChosen.mock.lastCall?.[0] ?? {};
 
 function Form() {
     const [choices, setChoices] = useState<StepAgentChoices>({});
-    sent = choices;
+    useEffect(() => onChosen(choices), [choices]);
     return (
         <TaskStepAgents
             template={TEMPLATE}
@@ -105,14 +107,14 @@ describe('who does which step of a workflow', () => {
 
         expect(pickerOf(1).selectedOptions[0].textContent).toBe('nobody');
         expect(screen.getByText('pausedHint')).toBeTruthy();
-        expect(chosenStepAgents(sent)).toBeUndefined();
+        expect(chosenStepAgents(sent())).toBeUndefined();
 
         fireEvent.change(pickerOf(0), { target: { value: '' } });
         fireEvent.change(pickerOf(1), { target: { value: 'other' } });
-        expect(chosenStepAgents(sent)).toEqual({ '0': null, '1': 'other' });
+        expect(chosenStepAgents(sent())).toEqual({ '0': null, '1': 'other' });
 
         fireEvent.change(pickerOf(0), { target: { value: 'planner' } });
-        expect(chosenStepAgents(sent)).toEqual({ '1': 'other' });
+        expect(chosenStepAgents(sent())).toEqual({ '1': 'other' });
     });
 
     it('makes the missing Agent and puts it on the step', async () => {
