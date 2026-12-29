@@ -4,6 +4,7 @@ export * from './agents.module';
 export * from './agents.service';
 export * from './agent-templates';
 export * from './agent-templates.service';
+export * from './agent-template-setup-error';
 export * from './role-seeding';
 export * from './role-seeding.service';
 // AW-20 P1 — the roster: blueprints (build-time content), the seam that
