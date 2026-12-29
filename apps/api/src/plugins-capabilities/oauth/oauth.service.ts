@@ -16,6 +16,7 @@ import {
     type ReadPackagesTokenScopeStatus,
 } from './read-packages-token-scope.service';
 import { ReadPackagesTokenRevocationService } from './read-packages-token-revocation.service';
+import { GitSignInNoticesService } from './git-sign-in-notices.service';
 
 export { READ_PACKAGES_OAUTH_SCOPES, scopesBeyondReadPackages };
 
@@ -41,6 +42,8 @@ export class OAuthService {
         // Optional likewise; absent means a replaced Connect token is not revoked.
         @Optional()
         private readonly readPackagesTokenRevocation?: ReadPackagesTokenRevocationService,
+        // Optional likewise; absent means an old notice about the sign-in stays open.
+        @Optional() private readonly gitSignInNotices?: GitSignInNoticesService,
     ) {}
 
     isConfigured(): boolean {
@@ -173,6 +176,7 @@ export class OAuthService {
                 avatarUrl: user.avatarUrl,
             },
         });
+        await this.gitSignInNotices?.settle(userId, providerId);
 
         const providerInfo = this.oauthFacade
             .getAvailableProviders()

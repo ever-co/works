@@ -23,6 +23,7 @@ import {
     ReadPackagesTokenRevocationService,
     type TokenRevokeFetch,
 } from './read-packages-token-revocation.service';
+import type { GitSignInNoticesService } from './git-sign-in-notices.service';
 import type { OAuthFacadeService } from '@ever-works/agent/facades';
 import type { AuthAccountRepository } from '@ever-works/agent/database';
 import type { PluginSettingsService } from '@ever-works/agent/plugins';
@@ -458,6 +459,24 @@ describe('OAuthService', () => {
                 avatarUrl: 'https://x/a.png',
             });
             oauthFacade.getAvailableProviders.mockReturnValue([provider]);
+        });
+
+        it('settles the notice about the expired sign-in once the new one is saved', async () => {
+            const settle = jest.fn().mockResolvedValue(undefined);
+            const connecting = new OAuthService(
+                oauthFacade as unknown as OAuthFacadeService,
+                authAccountRepository as unknown as AuthAccountRepository,
+                pluginSettingsService as unknown as PluginSettingsService,
+                undefined,
+                undefined,
+                { settle } as unknown as GitSignInNoticesService,
+            );
+
+            await connecting.handleOAuthCallback('user-1', 'github', 'code-abc');
+
+            expect(settle).toHaveBeenCalledWith('user-1', 'github');
+            const [savedAt] = authAccountRepository.upsertProviderAccount.mock.invocationCallOrder;
+            expect(savedAt).toBeLessThan(settle.mock.invocationCallOrder[0]);
         });
 
         it('exchanges code, fetches user, upserts account with plugin: prefix and connectionSource=plugin', async () => {
