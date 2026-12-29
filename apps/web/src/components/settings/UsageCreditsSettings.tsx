@@ -189,7 +189,13 @@ export function UsageCreditsSettings({
 
     const selectedMonth = isUsageMonthPeriod(period) ? period : '';
     const exportHref = `/api/credits/usage/export${buildUsageExportQuery({ period, scope })}`;
-    const periodLabel = isUsageMonthPeriod(period) ? formatUsageMonthLabel(period, locale) : period;
+    const labelOf = (shown: string): string => {
+        if (isUsageMonthPeriod(shown)) return formatUsageMonthLabel(shown, locale);
+        const range = USAGE_ROLLING_PERIODS.find((one) => one === shown);
+        if (range) return t(`charts.range${range}`);
+        return isolateLeftToRight(shown);
+    };
+    const periodLabel = labelOf(period);
 
     // `accountWide` is the CURRENT month's account-wide spend; it must not
     // stand in for the tile once the user selects another period.
@@ -332,7 +338,7 @@ export function UsageCreditsSettings({
             ) : null}
             {totals ? (
                 <p className="text-xs text-text-muted dark:text-text-muted-dark -mt-4">
-                    {t('tiles.periodNote', { period: isolateLeftToRight(totals.period) })}
+                    {t('tiles.periodNote', { period: labelOf(totals.period) })}
                 </p>
             ) : null}
             {pricing ? (
