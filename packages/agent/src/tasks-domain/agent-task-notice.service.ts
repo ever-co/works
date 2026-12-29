@@ -4,6 +4,7 @@ import {
     ATTENTION_REASON_STALE_PARKED,
 } from '../database/repositories/agent-run.repository';
 import { AgentRepository } from '../database/repositories/agent.repository';
+import type { AgentRun } from '../entities/agent-run.entity';
 import { TaskStatus, type Task } from '../entities/task.entity';
 import { NotificationService } from '../notifications/notification.service';
 
@@ -14,6 +15,18 @@ import { NotificationService } from '../notifications/notification.service';
 export function isAgentHandover(from: TaskStatus, to: TaskStatus): boolean {
     const isHandedOver = to === TaskStatus.IN_REVIEW || to === TaskStatus.DONE;
     return isHandedOver && from !== TaskStatus.IN_REVIEW;
+}
+
+/**
+ * A run the sweeper parked, and one that ended with a question for the owner,
+ * read `completed` as well, but their work is not over.
+ */
+function isFinishedTaskRun(run: AgentRun): boolean {
+    const wasParked = run.attentionReason === ATTENTION_REASON_STALE_PARKED;
+    if (wasParked || run.awaitingInput) {
+        return false;
+    }
+    return run.status === 'completed' && run.triggerKind === 'task';
 }
 
 /**
@@ -66,8 +79,7 @@ export class AgentTaskNoticeService {
         }
         try {
             const run = await this.runs.findById(runId);
-            const wasParked = run?.attentionReason === ATTENTION_REASON_STALE_PARKED;
-            if (run?.status !== 'completed' || run.triggerKind !== 'task' || wasParked) {
+            if (!run || !isFinishedTaskRun(run)) {
                 return;
             }
             const agent = await this.agents.findById(run.agentId);
