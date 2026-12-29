@@ -24,6 +24,16 @@ export interface AgentEmailSendPolicyView {
 /** What an approval choice can hold: a mode, or `inherit` where the scope above decides. */
 export type EmailApprovalChoice = AgentInboxMode | 'inherit';
 
+/** How much of an Agent's mail leaves without a person, from least to most. */
+const SENT_ALONE_FROM_LEAST = ['nothing', 'to-known-people', 'to-anyone'] as const;
+
+export type MailSentAlone = (typeof SENT_ALONE_FROM_LEAST)[number];
+
+/** `true` when some mail that waited for a person until now would leave without one. */
+export function sendsMoreAlone(current: MailSentAlone, next: MailSentAlone): boolean {
+    return SENT_ALONE_FROM_LEAST.indexOf(next) > SENT_ALONE_FROM_LEAST.indexOf(current);
+}
+
 /** The four per-Agent limits a person can set. */
 export const AGENT_INBOX_CAP_FIELDS = [
     'dailySendCap',

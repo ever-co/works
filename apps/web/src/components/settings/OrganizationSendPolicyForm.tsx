@@ -9,10 +9,12 @@ import {
 } from '@/app/actions/settings/organization-agent-email';
 import { EmailApprovalField, EmailLimitFields } from '@/components/agents/EmailSendPolicyFields';
 import { Button } from '@/components/ui/button';
+import type { EmailApprovalChoice } from '@/lib/agent-email-policy';
 import {
     ORGANIZATION_ACCOUNT_CAP_FIELDS,
     ORGANIZATION_AGENT_CAP_FIELDS,
     hasInvalidLimit,
+    mailSentAloneByPlatform,
     sendPolicyChanges,
     sendPolicyDraft,
     type OrganizationSendPolicyView,
@@ -35,7 +37,7 @@ export function OrganizationSendPolicyForm({ organizationSlug, initialView }: Pr
     const modeName = useId();
     const [view, setView] = useState(initialView);
     const [draft, setDraft] = useState(() => sendPolicyDraft(initialView.policy));
-    const [isConfirming, setIsConfirming] = useState(false);
+    const [confirmingMode, setConfirmingMode] = useState<EmailApprovalChoice | null>(null);
     const [notice, setNotice] = useState<Notice>(null);
     const [isSaving, startSaving] = useTransition();
 
@@ -122,18 +124,28 @@ export function OrganizationSendPolicyForm({ organizationSlug, initialView }: Pr
                     {
                         value: 'inherit',
                         label: t('modePlatform', { mode: t(`mode.${platform.defaultMode}`) }),
+                        sentAlone: mailSentAloneByPlatform(platform.defaultMode),
+                        confirmText: t('autoSendConfirmPlatform'),
                     },
-                    { value: 'draft-review', label: t('modeDraftReview') },
-                    { value: 'auto-send', label: t('modeAutoSend') },
+                    {
+                        value: 'draft-review',
+                        label: t('modeDraftReview'),
+                        sentAlone: 'nothing',
+                    },
+                    {
+                        value: 'auto-send',
+                        label: t('modeAutoSend'),
+                        sentAlone: 'to-anyone',
+                        confirmText: t('autoSendConfirm'),
+                    },
                 ]}
                 value={draft.mode}
                 onChange={(mode) => {
                     setNotice(null);
                     setDraft((prev) => ({ ...prev, mode }));
                 }}
-                confirmText={t('autoSendConfirm')}
-                isConfirming={isConfirming}
-                onConfirmingChange={setIsConfirming}
+                confirming={confirmingMode}
+                onConfirmingChange={setConfirmingMode}
                 disabled={isLocked}
             />
 
