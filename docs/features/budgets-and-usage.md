@@ -39,7 +39,7 @@ The **Month Spend** tile on the dashboard shows your current calendar-month tota
 | `accountWideMonthlyCapCents` | Monthly cap in cents. Empty means no account-wide cap.                                                                                             |
 | `accountWideAllowOverage`    | When true (the default), the cap is advisory: you are alerted and work continues. When false, new AI calls are refused once spend reaches the cap. |
 
-Set under **Settings → Work Agent → Account-wide budgets** (**Set a monthly cap**, **Monthly spend cap (USD)**, **Allow overage past the cap (with warning)**). You get one notification a month at 80% and one at 100%; there is no separate alert-threshold setting for the account-wide cap.
+Set under **Settings → Work Agent → Account-wide budgets** (**Set a monthly cap**, **Monthly spend cap (USD)**, **Allow overage past the cap (with warning)**). You get one notification a month at 80% and one at 100%, and new ones when you change the cap and reach it again; there is no separate alert-threshold setting for the account-wide cap.
 
 With overage switched off, reaching the cap stops:
 
