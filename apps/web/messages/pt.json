@@ -19618,7 +19618,7 @@
                 "inviteSent": "Convite enviado para {email}.",
                 "addedDirectly": "Já existia uma conta aqui para {email}, por isso a pessoa foi adicionada imediatamente.",
                 "tenantWideNote": "As pessoas que você convida podem ver todas as organizações deste espaço de trabalho, não apenas esta.",
-                "membersHeading": "Membros",
+                "membersHeading": "Membros atuais",
                 "pendingHeading": "Convites pendentes",
                 "loading": "Carregando…",
                 "noMembers": "Nenhum membro ainda.",

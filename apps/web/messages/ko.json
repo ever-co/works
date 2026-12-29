@@ -19618,7 +19618,7 @@
                 "inviteSent": "{email} 주소로 초대를 보냈습니다.",
                 "addedDirectly": "{email} 사용자는 이미 여기에 계정이 있어 바로 추가되었습니다.",
                 "tenantWideNote": "초대한 사람은 이 조직뿐만 아니라 이 워크스페이스의 모든 조직을 볼 수 있습니다.",
-                "membersHeading": "멤버",
+                "membersHeading": "현재 멤버",
                 "pendingHeading": "대기 중인 초대",
                 "loading": "불러오는 중…",
                 "noMembers": "아직 멤버가 없습니다.",
