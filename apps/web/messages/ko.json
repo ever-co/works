@@ -17382,7 +17382,8 @@
                 "runsOnComputer": "컴퓨터에서 세션으로 실행되므로 해당 컴퓨터의 에이전트를 유지합니다",
                 "resumeFirst": "일시중지되었습니다. 먼저 재개하세요",
                 "workPaused": "Work가 일시중지되었습니다. 먼저 Work를 재개하세요",
-                "workReadOnly": "이 Work를 볼 수는 있지만 변경할 수는 없습니다"
+                "workReadOnly": "이 Work를 볼 수는 있지만 변경할 수는 없습니다",
+                "updatesSwitchedOff": "이 서버에서는 예약된 업데이트가 꺼져 있습니다"
             },
             "nextReasons": {
                 "paused": "일시중지됨: 주기는 유지됩니다",

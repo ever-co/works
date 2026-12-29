@@ -6175,7 +6175,8 @@
                 "runsOnComputer": "Se ejecuta como una sesión en una computadora, así que se queda con el agente de esa computadora",
                 "resumeFirst": "En pausa. Reanúdala primero",
                 "workPaused": "El Work está en pausa. Reanuda primero el Work",
-                "workReadOnly": "Puedes ver este Work, pero no cambiarlo"
+                "workReadOnly": "Puedes ver este Work, pero no cambiarlo",
+                "updatesSwitchedOff": "Las actualizaciones programadas están desactivadas en este servidor"
             },
             "nextReasons": {
                 "paused": "En pausa: se conserva la cadencia",

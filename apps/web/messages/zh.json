@@ -17382,7 +17382,8 @@
                 "runsOnComputer": "它在一台电脑上以会话方式运行，因此仍由该电脑的智能体负责",
                 "resumeFirst": "已暂停。请先恢复",
                 "workPaused": "Work 已暂停。请先恢复该 Work",
-                "workReadOnly": "你可以查看此 Work，但不能更改"
+                "workReadOnly": "你可以查看此 Work，但不能更改",
+                "updatesSwitchedOff": "此服务器已关闭计划更新"
             },
             "nextReasons": {
                 "paused": "已暂停：节奏保持不变",

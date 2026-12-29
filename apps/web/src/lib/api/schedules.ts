@@ -147,7 +147,8 @@ export type ScheduleControlReasonKey =
     | 'runsOnComputer'
     | 'resumeFirst'
     | 'workPaused'
-    | 'workReadOnly';
+    | 'workReadOnly'
+    | 'updatesSwitchedOff';
 
 export interface ScheduleControls {
     runNow: boolean;

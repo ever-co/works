@@ -17382,7 +17382,8 @@
                 "runsOnComputer": "Lịch này chạy như một phiên trên máy tính, nên vẫn thuộc về Agent của máy tính đó",
                 "resumeFirst": "Đang tạm dừng. Hãy tiếp tục lịch này trước",
                 "workPaused": "Work đang tạm dừng. Hãy tiếp tục Work trước",
-                "workReadOnly": "Bạn có thể xem Work này nhưng không thể thay đổi"
+                "workReadOnly": "Bạn có thể xem Work này nhưng không thể thay đổi",
+                "updatesSwitchedOff": "Cập nhật theo lịch đang tắt trên máy chủ này"
             },
             "nextReasons": {
                 "paused": "Đã tạm dừng: chu kỳ vẫn được giữ",

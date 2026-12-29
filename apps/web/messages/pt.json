@@ -17382,7 +17382,8 @@
                 "runsOnComputer": "Ele roda como uma sessão em um computador, por isso fica com o agente desse computador",
                 "resumeFirst": "Em pausa. Retome-o primeiro",
                 "workPaused": "O Work está em pausa. Retome o Work primeiro",
-                "workReadOnly": "Você pode ver este Work, mas não alterá-lo"
+                "workReadOnly": "Você pode ver este Work, mas não alterá-lo",
+                "updatesSwitchedOff": "As atualizações agendadas estão desativadas neste servidor"
             },
             "nextReasons": {
                 "paused": "Pausado: o ritmo foi mantido",
