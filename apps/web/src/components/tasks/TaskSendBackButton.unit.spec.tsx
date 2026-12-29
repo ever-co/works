@@ -104,6 +104,31 @@ describe('TaskSendBackButton', () => {
         expect(outcome()).toHaveTextContent('sentNotStarted: refusals.appChangesPaused');
     });
 
+    it.each([
+        ['a reason that says so itself', 'agent-not-found: Gone.', 'refusals.agentNotFound'],
+        ['no reason at all', '', 'refusedFallback'],
+    ])('says only once that nothing started, with %s', async (_what, error, reason) => {
+        const refused = { ...run, runId: null, dispatched: false, error };
+        sendTaskBackAction.mockResolvedValue({
+            ok: true,
+            run: { taskId: 't-1', ok: true, run: refused },
+        });
+        openWith(FEEDBACK);
+        await send();
+        expect(outcome()).toHaveTextContent(`sentWithReason: ${reason}`);
+    });
+
+    it("still says that nothing started when it only has the API's own words", async () => {
+        const refused = { ...run, runId: null, dispatched: false, error: 'new_code: Not today.' };
+        sendTaskBackAction.mockResolvedValue({
+            ok: true,
+            run: { taskId: 't-1', ok: true, run: refused },
+        });
+        openWith(FEEDBACK);
+        await send();
+        expect(outcome()).toHaveTextContent('sentNotStarted: Not today.');
+    });
+
     it("shows the API's reason and keeps the typed feedback when it refuses", async () => {
         sendTaskBackAction.mockResolvedValue({ ok: false, message: 'Task t-1 not found.' });
         openWith(FEEDBACK);
