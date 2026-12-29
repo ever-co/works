@@ -1023,6 +1023,49 @@ describe('NotificationService', () => {
         });
     });
 
+    describe('notifyGoalCheckFailing', () => {
+        const FAILING = {
+            userId: 'u',
+            goalId: 'g7',
+            goalTitle: 'Orders',
+            failures: 3,
+            reason: 'Its key was refused.',
+        };
+
+        it('says which Goal it is and why, and opens it', async () => {
+            const { service, repository } = makeService({
+                findByDeduplicationKey: jest.fn().mockResolvedValue(null),
+                create: jest.fn().mockResolvedValue({ id: 'c' }),
+            });
+
+            await service.notifyGoalCheckFailing(FAILING);
+
+            expect(repository.create).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    eventKey: 'goal_check_failing',
+                    message:
+                        'The last 3 checks of "Orders" failed. Its key was refused. ' +
+                        'The number it shows may be old.',
+                    actionUrl: '/goals/g7',
+                }),
+            );
+        });
+
+        it('is told again after an earlier one was put away', async () => {
+            const releaseDeduplicationKey = jest.fn();
+            const { service, repository } = makeService({
+                findByDeduplicationKey: jest.fn().mockResolvedValue({ id: 'a', isDismissed: true }),
+                releaseDeduplicationKey,
+                create: jest.fn().mockResolvedValue({ id: 'c' }),
+            });
+
+            await service.notifyGoalCheckFailing(FAILING);
+
+            expect(releaseDeduplicationKey).toHaveBeenCalledWith('u', 'goal_check_failing_g7');
+            expect(repository.create).toHaveBeenCalledTimes(1);
+        });
+    });
+
     describe('notifySchedulePaused', () => {
         it('emits a WARNING notification routed to the per-work schedule page', async () => {
             const { service, repository } = makeService({

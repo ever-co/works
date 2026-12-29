@@ -206,6 +206,15 @@ export const CORE_NOTIFICATION_EVENTS: readonly CoreNotificationEvent[] = [
         defaultChannels: IN_APP,
     },
     {
+        key: 'goal_check_failing',
+        category: 'agent',
+        title: "Goal's number cannot be read",
+        description:
+            'Three checks of a Goal in a row failed, so the number it shows may be old. Nothing was stopped.',
+        urgent: false,
+        defaultChannels: IN_APP,
+    },
+    {
         key: 'agent_run_escalated',
         category: 'agent',
         title: 'Agent needs a decision',

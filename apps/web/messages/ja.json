@@ -15632,6 +15632,7 @@
                 },
                 "nextCheckPrefix": "次回のチェック:",
                 "windowPrefix": "集計期間:",
+                "lastCheckFailed": "前回のチェックに失敗",
                 "window": {
                     "day": "日次",
                     "week": "週次",
@@ -15772,9 +15773,27 @@
                 "checkFrequency": "チェック頻度",
                 "minutes": "{count} 分",
                 "nextCheck": "次回のチェック",
+                "lastGoodCheck": "最後に成功したチェック",
                 "deadline": "期限",
                 "noDeadline": "期限なし",
                 "lastObserved": "最終観測"
+            },
+            "check": {
+                "failed": "前回のチェックに失敗しました。",
+                "lastGood": "最後に成功したチェック: {date}。数値が古い可能性があります。",
+                "neverGood": "まだ成功したチェックはありません。",
+                "openSource": "取得元の設定を開く",
+                "openPlugins": "プラグインを開く",
+                "openUsage": "使用量と上限を開く",
+                "reasons": {
+                    "keyRefused": "取得元がキーを拒否しました。新しいキーを入力してください。",
+                    "notReachable": "取得元に接続できませんでした。",
+                    "numberMissing": "取得元にこの数値がありません。このゴールの指標を確認してください。",
+                    "capReached": "支出上限に達したため、取得元に問い合わせていません。",
+                    "notConnected": "取得元がインストールされていないか、オフになっています。",
+                    "settingsMissing": "取得元の設定が不足しているか、間違っています。",
+                    "noAnswer": "取得元から使える回答がありませんでした。"
+                }
             },
             "outcome": {
                 "hint": "このゴールがどのように終わったかを示します。評価によって自動で設定され、いつでも自分で変更できます。",

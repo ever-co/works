@@ -15632,6 +15632,7 @@
                 },
                 "nextCheckPrefix": "Następne sprawdzenie:",
                 "windowPrefix": "Okres:",
+                "lastCheckFailed": "Ostatnie sprawdzenie nieudane",
                 "window": {
                     "day": "Dzienny",
                     "week": "Tygodniowy",
@@ -15772,9 +15773,27 @@
                 "checkFrequency": "Częstotliwość sprawdzeń",
                 "minutes": "{count} min",
                 "nextCheck": "Następne sprawdzenie",
+                "lastGoodCheck": "Ostatnie udane sprawdzenie",
                 "deadline": "Termin",
                 "noDeadline": "Bez terminu",
                 "lastObserved": "Ostatni pomiar"
+            },
+            "check": {
+                "failed": "Ostatnie sprawdzenie nie powiodło się.",
+                "lastGood": "Ostatnie udane sprawdzenie: {date}. Liczba może być nieaktualna.",
+                "neverGood": "Żadne sprawdzenie jeszcze się nie udało.",
+                "openSource": "Otwórz ustawienia źródła",
+                "openPlugins": "Otwórz „Wtyczki”",
+                "openUsage": "Otwórz użycie i limity",
+                "reasons": {
+                    "keyRefused": "Źródło odrzuciło klucz. Wpisz nowy.",
+                    "notReachable": "Nie udało się połączyć ze źródłem.",
+                    "numberMissing": "Źródło nie ma takiej liczby. Sprawdź metrykę tego celu.",
+                    "capReached": "Limit wydatków został osiągnięty, więc źródło nie zostało zapytane.",
+                    "notConnected": "Źródło nie jest zainstalowane lub jest wyłączone.",
+                    "settingsMissing": "Brakuje ustawienia źródła lub jest ono błędne.",
+                    "noAnswer": "Źródło nie dało użytecznej odpowiedzi."
+                }
             },
             "outcome": {
                 "hint": "Jak zakończył się ten cel. Wynik ustawia automatycznie sprawdzenie, a Ty zawsze możesz go zmienić.",

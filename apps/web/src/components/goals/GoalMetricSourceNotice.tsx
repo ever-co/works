@@ -22,8 +22,14 @@ function isGoalWindow(window: string): window is GoalWindow {
 }
 
 /** A finished or archived Goal is not measured any more, so there is nothing to put right. */
-function isStillMeasured(goal: Goal): boolean {
+export function isStillMeasured(goal: Goal): boolean {
     return goal.status !== 'completed' && !goal.archivedAt;
+}
+
+/** Whether the server named a problem of the source, so that this notice says it. */
+export function hasSourceProblem(source: WorkMetricsSourceStatus | null): boolean {
+    const state = source?.state ?? 'notChecked';
+    return state !== 'ready' && state !== 'notChecked';
 }
 
 /**
