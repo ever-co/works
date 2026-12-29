@@ -26,9 +26,9 @@ function workspaceModelOf(
 }
 
 /** Nothing for an Agent of a Work: the Work can hold a key of its own, which this list leaves out. */
-async function readModelProviders(agent: Agent): Promise<ModelProviderView[]> {
+function providersWithKnownKeys(agent: Agent, installed: ModelProviderView[]): ModelProviderView[] {
     if (agent.workId) return [];
-    return modelAccountsAPI.providers().catch(() => []);
+    return installed;
 }
 
 export default async function AgentSettingsPage({ params }: { params: Promise<{ id: string }> }) {
@@ -44,17 +44,17 @@ export default async function AgentSettingsPage({ params }: { params: Promise<{ 
     // Runtime picker options. A failed read degrades to an empty list: the
     // picker still accepts a typed provider id, so a flaky plugins API never
     // blocks the settings page.
-    const [aiPlugins, modelDefaults, modelProviders] = await Promise.all([
+    const [aiPlugins, modelDefaults, installedProviders] = await Promise.all([
         pluginsAPI.listByCategory('ai-provider').catch(() => []),
         modelPoliciesAPI.workspace().catch(() => null),
-        readModelProviders(agent),
+        modelAccountsAPI.providers().catch(() => []),
     ]);
     const switchedOn = aiPlugins.map((plugin) => ({
         id: plugin.id,
         name: plugin.name ?? plugin.id,
     }));
     const workspaceModel = workspaceModelOf(modelDefaults);
-    const aiProviders = agentAiProviders(switchedOn, modelProviders, [
+    const aiProviders = agentAiProviders(switchedOn, installedProviders, [
         agent.aiProviderId,
         workspaceModel?.providerPluginId,
     ]);
@@ -100,7 +100,7 @@ export default async function AgentSettingsPage({ params }: { params: Promise<{ 
                 organization={organization}
                 aiProviders={aiProviders}
                 workspaceModel={workspaceModel}
-                modelProviders={modelProviders}
+                modelProviders={providersWithKnownKeys(agent, installedProviders)}
                 canManageModels={modelDefaults?.canManage ?? false}
                 environments={environments}
             />
