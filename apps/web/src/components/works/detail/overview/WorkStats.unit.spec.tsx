@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
-import type { WorkMetricsResponse } from '@ever-works/contracts';
+import { act, render, screen } from '@testing-library/react';
+import type { AppRuntimeState, WorkMetricsResponse } from '@ever-works/contracts';
 import { WorkMemberRole } from '@/lib/api/enums';
 import type { Work } from '@/lib/api/types-only';
 
@@ -133,5 +133,58 @@ describe('WorkStats: the numbers the server counts', () => {
         });
 
         expect(linkOf('states.keptBySite')).toBe('/works/w-1/activity');
+    });
+});
+
+describe('WorkStats: the Deploy Status of an App', () => {
+    const APP = { ...WORK, kind: 'app', website: null } as unknown as Work;
+
+    async function renderApp(appState?: Promise<AppRuntimeState | null>) {
+        await act(async () => {
+            render(
+                <WorkStats
+                    categoriesCount={0}
+                    itemsCount={0}
+                    tagsCount={0}
+                    comparisonsCount={0}
+                    work={APP}
+                    appState={appState}
+                />,
+            );
+        });
+        return screen.getByTestId('work-stat-tile-deploy-status');
+    }
+
+    it.each([
+        ['live', 'live'],
+        ['degraded', 'degraded'],
+        ['unreachable', 'unreachable'],
+        ['paused', 'paused'],
+    ] as const)('says the state of the App: %s', async (state, label) => {
+        const tile = await renderApp(Promise.resolve(state));
+
+        expect(screen.getByTestId('work-stat-value-deploy-status')).toHaveTextContent(label);
+        expect(tile).not.toHaveTextContent('states.notDeployed');
+    });
+
+    it('asks for a first deployment only when there is none', async () => {
+        const tile = await renderApp(Promise.resolve('not-deployed'));
+
+        expect(tile).toHaveTextContent('—');
+        expect(tile).toHaveTextContent('states.notDeployed');
+    });
+
+    it('says that the state could not be read', async () => {
+        const tile = await renderApp(Promise.resolve(null));
+
+        expect(tile).toHaveTextContent('states.unavailable');
+        expect(tile).not.toHaveTextContent('states.notDeployed');
+    });
+
+    it('makes no claim while the state is still being read', async () => {
+        const tile = await renderApp(new Promise(() => undefined));
+
+        expect(tile).toHaveTextContent('—');
+        expect(tile).not.toHaveTextContent('states.');
     });
 });
