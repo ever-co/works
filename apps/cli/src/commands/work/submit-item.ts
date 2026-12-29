@@ -19,10 +19,13 @@ import {
     buildItem,
     checkItemText,
     ITEM_FIELDS,
+    itemFieldsOf,
+    kindProblems,
+    priceProblems,
     type ItemField,
     type ItemTexts,
 } from './item-fields';
-import { readItemFile } from './item-file';
+import { readItemFile, refuseItemsOfAnotherKind } from './item-file';
 import { addWorkArgument, ensureDone, runOnWork, runStep, type WorkContext } from './open-work';
 
 interface SubmitItemOptions extends ScriptOptions {
@@ -30,6 +33,7 @@ interface SubmitItemOptions extends ScriptOptions {
     name?: string;
     description?: string;
     category?: string;
+    price?: string;
     tags?: string;
     brand?: string;
     brandLogoUrl?: string;
@@ -52,6 +56,7 @@ function readTexts(options: SubmitItemOptions): ItemTexts {
         name: options.name,
         description: options.description,
         category: options.category,
+        price: options.price,
         tags: options.tags,
         brand: options.brand,
         brand_logo_url: options.brandLogoUrl,
@@ -91,10 +96,19 @@ function findMissing(texts: ItemTexts): OptionProblem[] {
     );
 }
 
-async function askForItem(texts: ItemTexts, options: SubmitItemOptions): Promise<SubmitItemDto> {
-    const isOpen = (field: ItemField) => texts[field.key] === undefined;
+async function askForItem(
+    texts: ItemTexts,
+    options: SubmitItemOptions,
+    kind: string | undefined,
+): Promise<SubmitItemDto> {
+    const isOpen = (field: ItemField) => {
+        const text = texts[field.key];
+        const isMissing = field.isRequired && text === '';
+        return text === undefined || isMissing;
+    };
+    const openFields = itemFieldsOf(kind).filter(isOpen);
     const { featured, ...answers } = await inquirer.prompt([
-        ...ITEM_FIELDS.filter(isOpen).map((field) => ({
+        ...openFields.map((field) => ({
             type: 'input' as const,
             name: field.key,
             message: field.question,
@@ -110,27 +124,33 @@ async function askForItem(texts: ItemTexts, options: SubmitItemOptions): Promise
     ]);
 
     const all: ItemTexts = { ...texts };
-    for (const { key } of ITEM_FIELDS.filter(isOpen)) {
+    for (const { key } of openFields) {
         // Enter at an optional question leaves the field out.
         all[key] = answers[key]?.trim() || undefined;
     }
     return buildItem(all, options.featured ?? featured);
 }
 
-async function readItem(texts: ItemTexts, options: SubmitItemOptions): Promise<SubmitItemDto> {
+async function readItem(
+    texts: ItemTexts,
+    options: SubmitItemOptions,
+    kind: string | undefined,
+): Promise<SubmitItemDto> {
     if (!asksNothing(options)) {
-        return askForItem(texts, options);
+        refuseProblems(priceProblems(texts, kind));
+        return askForItem(texts, options, kind);
     }
-    refuseProblems(findMissing(texts));
+    refuseProblems([...findMissing(texts), ...kindProblems(texts, kind)]);
     return buildItem(texts, options.featured);
 }
 
 function printItem(item: SubmitItemDto, print: Print): void {
-    const lines: [string, string | undefined][] = [
+    const lines: [string, string | null | undefined][] = [
         ['URL:', item.source_url],
         ['Name:', item.name],
         ['Description:', item.description],
         ['Category:', item.category],
+        ['Price:', item.price],
         ['Tags:', item.tags?.join(', ')],
         ['Brand:', item.brand],
         ['Brand Logo:', item.brand_logo_url],
@@ -188,7 +208,7 @@ async function submitOne(
     texts: ItemTexts,
     options: SubmitItemOptions,
 ): Promise<object | null> {
-    const item = await readItem(texts, options);
+    const item = await readItem(texts, options, work.kind);
 
     print('');
     print(chalk.gray('Work:'), chalk.white(work.slug));
@@ -230,6 +250,7 @@ async function submitList(
     items: SubmitItemDto[],
     options: SubmitItemOptions,
 ): Promise<object | null> {
+    refuseItemsOfAnotherKind(items, work.kind);
     print('');
     print(chalk.gray('Work:'), chalk.white(work.slug));
     print(chalk.gray('Items:'), chalk.white(items.map((item) => item.name).join(', ')));
@@ -261,10 +282,11 @@ async function submitList(
 }
 
 const command = addWorkArgument(new Command('submit-item').description('Submit an item to a Work'))
-    .option('--url <url>', 'Address of the item')
+    .option('--url <url>', 'Address of the item; a post, page or article can do without')
     .option('--name <name>', 'Name of the item')
     .option('--description <text>', 'What the item is')
     .option('--category <name>', 'Category of the item')
+    .option('--price <text>', 'Price of a product as the store shows it, for example "$24.00"')
     .option('--tags <list>', 'Tags, separated by commas')
     .option('--brand <name>', 'Brand of the item')
     .option('--brand-logo-url <url>', 'Address of the logo of the brand')

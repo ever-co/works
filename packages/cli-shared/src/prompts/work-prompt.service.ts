@@ -71,6 +71,8 @@ export interface Work {
 	id: string;
 	name: string;
 	slug: string;
+	/** `blog`, `store`, ... Absent from an API that does not answer it yet. */
+	kind?: string;
 	website?: string;
 	owner: string;
 	companyName?: string;
