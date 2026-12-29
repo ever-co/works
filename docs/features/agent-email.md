@@ -314,6 +314,7 @@ Mail you write yourself from the Inbox is never held, since you are the one appr
 - An empty field keeps what the deployment sets and shows that number. `0` means no limit.
 - The two limits _for all agents of one person together_ count everything sent from the account that owns the Agents, in all its organizations. Agents of another member count for that member.
 - **Auto-send** chosen here also ends the hold on mail to someone an Agent has never written to. Leave the choice on _As set by the platform_ to keep it.
+- The form asks first when a choice lets mail leave that waited for a person until now. That includes _As set by the platform_ when the platform is set to **Auto-send**. A choice that only makes more mail wait counts at once.
 - An Agent with settings of its own keeps its own approval mode, and each limit it sets. The list under the form shows which of your Agents follow the rules and which have their own.
 - Members who may not change the rules see them read-only.
 
