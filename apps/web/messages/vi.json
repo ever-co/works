@@ -3328,6 +3328,9 @@
                 "notice": "Agent của {work}",
                 "empty": "Không có Agent nào của {work} ở đây. Hãy thử tab khác.",
                 "showAll": "Hiển thị tất cả Agent"
+            },
+            "readOnly": {
+                "notice": "Agent này thuộc về một đồng nghiệp. Chỉ chủ sở hữu mới có thể thay đổi."
             }
         },
         "runsPage": {

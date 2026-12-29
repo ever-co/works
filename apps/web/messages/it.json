@@ -3328,6 +3328,9 @@
                 "notice": "Agenti di {work}",
                 "empty": "Qui non ci sono Agenti di {work}. Prova un'altra scheda.",
                 "showAll": "Mostra tutti gli Agenti"
+            },
+            "readOnly": {
+                "notice": "Questo Agente appartiene a un collega. Solo il proprietario può modificarlo."
             }
         },
         "runsPage": {

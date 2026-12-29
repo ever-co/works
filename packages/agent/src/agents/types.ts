@@ -27,6 +27,12 @@ import { runTimeLimitDefaults } from './run-time-limit';
 export interface AgentDto {
     id: string;
     userId: string;
+    /**
+     * Whether the person who asks may change this Agent and read what only its owner reads (its
+     * files, runs, budgets, ...). Only `GET /api/agents/:id` says it: the other routes answer the
+     * owner alone. A hint for screens, never a permission.
+     */
+    viewerCanManage?: boolean;
     tenantId: string | null;
     organizationId: string | null;
     scope: AgentScope;

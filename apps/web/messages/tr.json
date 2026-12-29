@@ -3328,6 +3328,9 @@
                 "notice": "{work} Ajanları",
                 "empty": "Burada {work} için Ajan yok. Başka bir sekme deneyin.",
                 "showAll": "Tüm Ajanları göster"
+            },
+            "readOnly": {
+                "notice": "Bu ajan bir iş arkadaşınıza ait. Onu yalnızca sahibi değiştirebilir."
             }
         },
         "runsPage": {

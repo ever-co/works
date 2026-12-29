@@ -3572,6 +3572,9 @@
                 "notice": "Agents of {work}",
                 "empty": "No Agents of {work} here. Try another tab.",
                 "showAll": "Show all Agents"
+            },
+            "readOnly": {
+                "notice": "This Agent belongs to a colleague. Only the owner can change it."
             }
         },
         "runsPage": {

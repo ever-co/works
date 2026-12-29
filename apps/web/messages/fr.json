@@ -3359,6 +3359,9 @@
                 "notice": "Agents de {work}",
                 "empty": "Aucun Agent de {work} ici. Essayez un autre onglet.",
                 "showAll": "Afficher tous les Agents"
+            },
+            "readOnly": {
+                "notice": "Cet Agent appartient à un collègue. Seul son propriétaire peut le modifier."
             }
         },
         "runsPage": {

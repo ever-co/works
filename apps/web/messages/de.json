@@ -3359,6 +3359,9 @@
                 "notice": "Agenten von {work}",
                 "empty": "Hier sind keine Agenten von {work}. Versuchen Sie einen anderen Tab.",
                 "showAll": "Alle Agenten anzeigen"
+            },
+            "readOnly": {
+                "notice": "Dieser Agent gehört einer Kollegin oder einem Kollegen. Nur wem er gehört, kann ihn ändern."
             }
         },
         "runsPage": {

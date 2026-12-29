@@ -1,7 +1,10 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { getTranslations } from 'next-intl/server';
+import { Lock } from 'lucide-react';
 import { agentsAPI } from '@/lib/api/agents';
 import { AgentDetailTabs } from '@/components/agents';
+import { AgentOverviewOnly } from '@/components/agents/AgentOverviewOnly';
 import { isFleetEnabled } from '@/lib/fleet-flags';
 
 type LayoutParams = {
@@ -27,7 +30,9 @@ export async function generateMetadata({
  * cleanly instead of rendering an undefined header.
  *
  * Individual tab content lives in nested `page.tsx` files under
- * this layout — see `./instructions/page.tsx` etc.
+ * this layout — see `./instructions/page.tsx` etc. Of a colleague's Agent
+ * only the overview is shown, whatever address was opened: the other
+ * pages read what the API gives to the owner alone.
  */
 export default async function AgentLayout({ params, children }: LayoutParams) {
     const { id } = await params;
@@ -35,6 +40,8 @@ export default async function AgentLayout({ params, children }: LayoutParams) {
     if (!agent) {
         notFound();
     }
+    const isReadOnly = agent.viewerCanManage === false;
+    const t = await getTranslations('dashboard.agentsPage.readOnly');
 
     return (
         <div className="flex flex-col h-full min-h-0">
@@ -48,8 +55,23 @@ export default async function AgentLayout({ params, children }: LayoutParams) {
                     </p>
                 )}
             </header>
-            <AgentDetailTabs agentId={agent.id} showComputer={isFleetEnabled()} />
-            <div className="flex-1 min-h-0 overflow-auto">{children}</div>
+            <AgentDetailTabs
+                agentId={agent.id}
+                showComputer={isFleetEnabled()}
+                isReadOnly={isReadOnly}
+            />
+            {isReadOnly && (
+                <p
+                    className="flex items-start gap-2 px-6 pt-4 text-sm text-text-secondary dark:text-text-secondary-dark"
+                    data-testid="agent-read-only"
+                >
+                    <Lock className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+                    {t('notice')}
+                </p>
+            )}
+            <div className="flex-1 min-h-0 overflow-auto">
+                {isReadOnly ? <AgentOverviewOnly>{children}</AgentOverviewOnly> : children}
+            </div>
         </div>
     );
 }

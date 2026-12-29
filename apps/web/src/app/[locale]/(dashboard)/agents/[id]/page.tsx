@@ -96,6 +96,8 @@ export default async function AgentDashboardPage({ params }: { params: Promise<{
     // An Agent shared with the viewer is readable, but its runs and Tasks are its owner's.
     const isOwner = viewer?.id === agent.userId;
     const canAssignTask = isOwner && agent.status !== 'archived';
+    // Whatever would only be refused is left out. An older API does not say it, and shows it all.
+    const isReadOnly = agent.viewerCanManage === false;
 
     const t = await getTranslations('dashboard.agentsPage.overview');
     const tCard = await getTranslations('dashboard.agentsPage.card');
@@ -125,7 +127,7 @@ export default async function AgentDashboardPage({ params }: { params: Promise<{
     // Agent computers — the primary action row's "Watch computer", shown
     // with the fleet it watches. With no computer yet it still opens the
     // page, whose empty state is the way to add one.
-    const showWatchComputer = isFleetEnabled();
+    const showWatchComputer = isFleetEnabled() && !isReadOnly;
     const tComputer = await getTranslations('dashboard.computer');
     const tIdleBehavior = await getTranslations('dashboard.agentsPage.settings.idleBehavior');
     // A stored value outside the enum (an imported envelope) shows as written.
@@ -184,7 +186,9 @@ export default async function AgentDashboardPage({ params }: { params: Promise<{
     const heroActions = (
         <>
             {canAssignTask ? <AssignTaskButton agent={assignableAgent} /> : null}
-            <MessageAgentButton agent={messageTarget} className="min-h-8 px-3" />
+            {isReadOnly ? null : (
+                <MessageAgentButton agent={messageTarget} className="min-h-8 px-3" />
+            )}
         </>
     );
 
@@ -305,13 +309,17 @@ export default async function AgentDashboardPage({ params }: { params: Promise<{
                 )}
             </section>
 
-            {/* Dispatch guardrails */}
-            <AgentGuardrailsCard agentId={id} initial={agent.guardrails ?? null} />
+            {isReadOnly ? null : (
+                <>
+                    {/* Dispatch guardrails */}
+                    <AgentGuardrailsCard agentId={id} initial={agent.guardrails ?? null} />
 
-            {/* Sessions on computers (FL-04 P2) — renders nothing unless FLEET_SESSIONS_ENABLED. */}
-            <AgentSessionsBlock agentId={id} agentName={agent.name} />
+                    {/* Sessions on computers (FL-04 P2) — renders nothing unless FLEET_SESSIONS_ENABLED. */}
+                    <AgentSessionsBlock agentId={id} agentName={agent.name} />
 
-            <AgentAttachmentsPanel agentId={id} initial={attachments} />
+                    <AgentAttachmentsPanel agentId={id} initial={attachments} />
+                </>
+            )}
         </div>
     );
 }

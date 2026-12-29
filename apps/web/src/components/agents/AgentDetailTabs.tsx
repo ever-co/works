@@ -17,6 +17,7 @@ import { useActiveTabInView } from '@/components/works/detail/shared/use-active-
 export function AgentDetailTabs({
     agentId,
     showComputer = false,
+    isReadOnly = false,
 }: {
     agentId: string;
     /**
@@ -25,16 +26,18 @@ export function AgentDetailTabs({
      * Absent keeps the strip exactly as it was.
      */
     showComputer?: boolean;
+    /** Somebody else's Agent: every page behind the other tabs is its owner's. */
+    isReadOnly?: boolean;
 }) {
     const t = useTranslations('dashboard.agentsPage.tabs');
     const pathname = usePathname() ?? '';
 
-    const tabs = [
-        {
-            key: 'dashboard',
-            href: ROUTES.DASHBOARD_AGENT_DASHBOARD(agentId),
-            label: t('dashboard'),
-        },
+    const overviewTab = {
+        key: 'dashboard',
+        href: ROUTES.DASHBOARD_AGENT_DASHBOARD(agentId),
+        label: t('dashboard'),
+    };
+    const ownerTabs = [
         { key: 'activity', href: ROUTES.DASHBOARD_AGENT_ACTIVITY(agentId), label: t('activity') },
         { key: 'terminal', href: ROUTES.DASHBOARD_AGENT_TERMINAL(agentId), label: t('terminal') },
         ...(showComputer
@@ -74,6 +77,7 @@ export function AgentDetailTabs({
         { key: 'inbox', href: ROUTES.DASHBOARD_AGENT_INBOX(agentId), label: t('inbox') },
         { key: 'settings', href: ROUTES.DASHBOARD_AGENT_SETTINGS(agentId), label: t('settings') },
     ];
+    const tabs = isReadOnly ? [overviewTab] : [overviewTab, ...ownerTabs];
 
     const isActiveTab = (tab: (typeof tabs)[number]) => {
         if (tab.key === 'dashboard') return pathname.endsWith(`/agents/${agentId}`);

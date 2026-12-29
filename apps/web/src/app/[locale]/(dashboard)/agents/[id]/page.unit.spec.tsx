@@ -41,8 +41,12 @@ vi.mock('@/lib/api/agents', () => ({
 }));
 vi.mock('@/lib/auth', () => ({ getAuthFromCookie: getViewer }));
 vi.mock('@/lib/fleet-flags', () => ({ isFleetEnabled: () => false }));
-vi.mock('@/components/agents/AgentAttachmentsPanel', () => ({ AgentAttachmentsPanel: () => null }));
-vi.mock('@/components/agents/AgentGuardrailsCard', () => ({ AgentGuardrailsCard: () => null }));
+vi.mock('@/components/agents/AgentAttachmentsPanel', () => ({
+    AgentAttachmentsPanel: () => <div data-testid="attachments" />,
+}));
+vi.mock('@/components/agents/AgentGuardrailsCard', () => ({
+    AgentGuardrailsCard: () => <div data-testid="guardrails" />,
+}));
 vi.mock('@/components/agents/AgentIdentityCard', () => ({ AgentIdentityCard: () => null }));
 vi.mock('@/components/agents/AgentOverviewCard', () => ({ AgentOverviewLoading: () => null }));
 vi.mock('@/components/agents/AgentRecentTasks', () => ({
@@ -59,7 +63,7 @@ vi.mock('@/components/ui/show-datetime', () => ({
     ShowDateTime: ({ value }: { value: string }) => <time>{value}</time>,
 }));
 vi.mock('@/components/ai/conversations/ConversationEntryButtons', () => ({
-    MessageAgentButton: () => null,
+    MessageAgentButton: () => <div data-testid="message" />,
 }));
 vi.mock('@/components/markdown/CollapsibleMarkdown', () => ({ CollapsibleMarkdown: () => null }));
 vi.mock('@/components/ui/button', () => ({ Button: () => null }));
@@ -159,6 +163,23 @@ describe('Agent Dashboard tab: who can give the Agent a Task', () => {
 
     it('shows none of them to a person the Agent is shared with', async () => {
         expect(await shownParts('somebody-else')).toEqual([]);
+    });
+
+    it('leaves out for a colleague whatever would only be refused', async () => {
+        const refused = ['message', 'guardrails', 'attachments'];
+        const shown = () => refused.filter((part) => screen.queryByTestId(part) !== null);
+        getViewer.mockResolvedValue({ id: 'somebody-else' });
+
+        // An older API does not say who can manage the Agent.
+        getAgent.mockResolvedValue(agent('propose'));
+        await renderDashboard();
+        expect(shown()).toEqual(refused);
+        cleanup();
+
+        getAgent.mockResolvedValue(agent('propose', { viewerCanManage: false }));
+        await renderDashboard();
+        expect(shown()).toEqual([]);
+        expect(screen.getByText('Researcher')).toBeTruthy();
     });
 
     it('offers no Task for an archived Agent', async () => {

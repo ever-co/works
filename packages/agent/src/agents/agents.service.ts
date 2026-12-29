@@ -573,7 +573,7 @@ export class AgentsService {
     ): Promise<AgentDto> {
         try {
             const own = await this.getOne(userId, id, ownershipScope);
-            return await this.withLatestRun(own);
+            return await this.withLatestRun({ ...own, viewerCanManage: true });
         } catch (error) {
             if (
                 !(error instanceof NotFoundException) ||
@@ -593,7 +593,7 @@ export class AgentsService {
                 ownershipScope,
             );
             if (!shared) throw error;
-            return this.withLatestRun(toAgentDto(shared));
+            return this.withLatestRun({ ...toAgentDto(shared), viewerCanManage: false });
         }
     }
 
