@@ -17,7 +17,8 @@ vi.mock('@/app/actions/works/kb-document', () => ({
 // mock stays as a safety net in case any transitive code path still
 // hits it; both share the same hoisted `pushMock` so existing
 // assertions keep working.
-vi.mock('next/navigation', () => ({
+vi.mock('next/navigation', async (importOriginal) => ({
+    ...(await importOriginal<typeof import('next/navigation')>()),
     useRouter: () => ({ push: pushMock }),
 }));
 vi.mock('@/i18n/navigation', () => ({
@@ -112,7 +113,7 @@ describe('KbInheritedOverrideButton (row 38d)', () => {
         fireEvent.click(screen.getByTestId('kb-inherited-override-cta'));
 
         const err = await screen.findByTestId('kb-inherited-override-error');
-        expect(err.textContent).toBe('inherited.overrideErrorFallback');
+        expect(err.textContent).toBe('noAnswerToChange');
         await waitFor(() =>
             expect(screen.getByTestId('kb-inherited-override-cta').hasAttribute('disabled')).toBe(
                 false,
