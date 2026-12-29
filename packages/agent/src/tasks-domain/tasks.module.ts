@@ -72,7 +72,6 @@ import { AgentTaskFailedListener } from '../agents/agent-task-failed.listener';
 import { AgentTaskNoticeService } from './agent-task-notice.service';
 import { TaskNotificationService } from './task-notification.service';
 import { TaskRunDenormService } from './task-run-denorm.service';
-import { UnreadRunMessagesService } from './unread-run-messages.service';
 import { TaskReviewRejectionService } from './task-review-rejection.service';
 import { TaskReviewApprovalService } from './task-review-approval.service';
 import { TaskMergeGateService } from './task-merge-gate.service';
@@ -81,6 +80,7 @@ import { TaskPullRequestReferenceService } from './task-pr-reference-link.servic
 import { TaskWorkspaceService } from './task-workspace.service';
 import { TaskPrStatusService } from './task-pr-status.service';
 import { TaskCiAutoResumeService } from './task-ci-auto-resume.service';
+import { UnreadRunMessagesService } from './unread-run-messages.service';
 import { TaskAgentReviewService } from './task-agent-review.service';
 import { AgentReviewNotRunNotice } from './agent-review-not-run.notice';
 import { FacadesModule } from '../facades/facades.module';
