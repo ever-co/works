@@ -125,6 +125,20 @@ describe('OrganizationAgentEmailSection', () => {
         expect(saveButton()).toHaveProperty('disabled', false);
     });
 
+    it('takes the old error away while it saves again', async () => {
+        saveMock.mockResolvedValueOnce({ ok: false, error: 'failed', message: null });
+        saveMock.mockReturnValueOnce(new Promise(() => {}));
+        renderSection();
+        fireEvent.change(await limitField('inboxBurstSends'), { target: { value: '7' } });
+        fireEvent.click(saveButton());
+        await screen.findByText(/could not be saved/);
+
+        fireEvent.click(saveButton());
+
+        await waitFor(() => expect(screen.queryByText(/could not be saved/)).toBeNull());
+        expect(saveMock).toHaveBeenCalledTimes(2);
+    });
+
     it('shows the rules without a way to change them to a member who is no admin', async () => {
         loadMock.mockResolvedValue({ ok: true, view: view({ canManage: false }) });
         renderSection();
