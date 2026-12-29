@@ -11,9 +11,10 @@ import {
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
-import type { Skill } from '@/lib/api/skills';
+import type { Skill, SkillReadiness } from '@/lib/api/skills';
 import { refreshSkillReadiness, setSkillEnabled } from '@/lib/api/skill-shelf-client';
 import { SkillReadinessBadge } from './SkillReadinessBadge';
+import { SkillRepairActions } from './SkillRepairActions';
 
 const PROVENANCE_KEYS = {
     firstParty: 'provenanceFirstParty',
@@ -28,8 +29,9 @@ const PROVENANCE_KEYS = {
  * Title (links to the full definition), description, tags, provenance,
  * version and reach, plus the two things that change the product: the on/off
  * toggle (optimistic, reverted with an inline error if the save fails) and the
- * readiness badge, whose action is the shortest repair path for its state —
- * switch it back on, attach it, or re-check.
+ * readiness badge. A state with one answer is repaired from the badge itself
+ * (switch it back on, review it, re-check); the repair buttons below it cover
+ * the ones that need a choice, and asking an Agent.
  */
 export function SkillShelfCard({ skill }: { skill: Skill }) {
     const t = useTranslations('dashboard.skillsPage.shelf');
@@ -42,6 +44,7 @@ export function SkillShelfCard({ skill }: { skill: Skill }) {
         state: skill.cardState ?? deriveSkillCardState(skill),
         detail: skill.readinessDetail ?? null,
     });
+    const [openRepair, setOpenRepair] = useState(skill.openRepair ?? null);
     const [error, setError] = useState<string | null>(null);
     const [saving, startSaving] = useTransition();
     const [checking, startChecking] = useTransition();
@@ -52,6 +55,7 @@ export function SkillShelfCard({ skill }: { skill: Skill }) {
             state: skill.cardState ?? deriveSkillCardState(skill),
             detail: skill.readinessDetail ?? null,
         });
+        setOpenRepair(skill.openRepair ?? null);
     }, [skill]);
 
     // The switch is layered over the verdict: turning a Skill back on shows
@@ -79,12 +83,18 @@ export function SkillShelfCard({ skill }: { skill: Skill }) {
         });
     };
 
+    const showReadiness = (
+        next: Pick<SkillReadiness, 'cardState' | 'readinessDetail' | 'openRepair'>,
+    ) => {
+        setReadiness({ state: next.cardState, detail: next.readinessDetail });
+        setOpenRepair((current) => (next.openRepair === undefined ? current : next.openRepair));
+    };
+
     const onRecheck = () => {
         setError(null);
         startChecking(async () => {
             try {
-                const result = await refreshSkillReadiness(skill.id);
-                setReadiness({ state: result.cardState, detail: result.readinessDetail });
+                showReadiness(await refreshSkillReadiness(skill.id));
             } catch {
                 setError(tr('recheckFailed'));
             }
@@ -102,14 +112,6 @@ export function SkillShelfCard({ skill }: { skill: Skill }) {
             >
                 {tr('fixSwitchOn')}
             </button>
-        ) : shownState === 'needs_setup' ? (
-            <Link
-                href={`${ROUTES.DASHBOARD_SKILL(skill.id)}#skill-bindings`}
-                data-testid="skill-card-attach"
-                className="underline underline-offset-2"
-            >
-                {tr('fixAttach')}
-            </Link>
         ) : shownState === 'needs_review' ? (
             <Link
                 href={ROUTES.DASHBOARD_SKILL(skill.id)}
@@ -247,6 +249,15 @@ export function SkillShelfCard({ skill }: { skill: Skill }) {
                 showRequirements={shownState === 'missing_requirements'}
                 pending={checking}
                 action={action}
+            />
+            <SkillRepairActions
+                className="mt-2"
+                skill={skill}
+                state={shownState}
+                detail={readiness.detail}
+                openRepair={openRepair}
+                onRepaired={showReadiness}
+                onAlreadyOpen={setOpenRepair}
             />
             {shownState === 'disabled' ? (
                 <p className="mt-1 text-[11px] text-text-muted dark:text-text-muted-dark">

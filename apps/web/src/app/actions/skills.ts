@@ -1,16 +1,18 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
-import type { SkillCaptureStatus } from '@ever-works/contracts';
+import type { SkillCaptureStatus, SkillOpenRepair } from '@ever-works/contracts';
 import {
     skillsAPI,
     type CaptureSkillInput,
+    type RepairSkillInput,
     type Skill,
     type SkillBinding,
     type SkillBindingUse,
     type SkillFrontmatter,
     type SkillOwnerType,
     type SkillBindingTargetType,
+    type SkillRepairAnswer,
 } from '@/lib/api/skills';
 import { loadWorkSkills, type WorkSkills } from '@/lib/api/work-skills';
 import { ApiResponseError } from '@/lib/api/server-api';
@@ -278,6 +280,78 @@ export async function acceptSkillDraftAction(id: string): Promise<AcceptSkillRes
     revalidatePath('/agents');
     revalidatePath(`/skills/${id}`);
     return { success: true };
+}
+
+// ── Repairing a Skill no run can use ─────────────────────────────
+
+export async function listSkillBindingsAction(skillId: string): Promise<SkillBinding[]> {
+    return skillsAPI.listBindings(skillId);
+}
+
+export type SkillRepairRefusal =
+    'alreadyAttached' | 'nothingToRepair' | 'notAllowed' | 'notFound' | 'tooMany';
+
+export type RepairSkillResult =
+    | { success: true; repair: SkillRepairAnswer }
+    | { success: false; reason: SkillRepairRefusal }
+    | { success: false; reason: 'repairInProgress'; openRepair: SkillOpenRepair | null };
+
+const REPAIR_REFUSALS_BY_CODE: Record<string, SkillRepairRefusal> = {
+    bindingExists: 'alreadyAttached',
+    nothingToRepair: 'nothingToRepair',
+};
+
+const REPAIR_REFUSALS_BY_STATUS: Record<number, SkillRepairRefusal> = {
+    403: 'notAllowed',
+    404: 'notFound',
+    429: 'tooMany',
+};
+
+function openRepairIn(details: Record<string, unknown> | undefined): SkillOpenRepair | null {
+    const fields: Record<string, unknown> = details ?? {};
+    const { taskId, taskSlug, agentId, agentName, openedAt, openedById } = fields;
+    if (typeof taskId !== 'string' || typeof openedAt !== 'string') return null;
+    return {
+        taskId,
+        taskSlug: String(taskSlug ?? ''),
+        agentId: typeof agentId === 'string' ? agentId : null,
+        agentName: typeof agentName === 'string' ? agentName : null,
+        openedAt,
+        openedById: String(openedById ?? ''),
+    };
+}
+
+function repairRefusalOf(error: unknown): RepairSkillResult | null {
+    if (!(error instanceof ApiResponseError)) return null;
+    if (error.code === 'repairInProgress') {
+        return {
+            success: false,
+            reason: 'repairInProgress',
+            openRepair: openRepairIn(error.details),
+        };
+    }
+    const byCode = REPAIR_REFUSALS_BY_CODE[error.code ?? ''];
+    const reason = byCode ?? REPAIR_REFUSALS_BY_STATUS[error.statusCode];
+    if (!reason) return null;
+    return { success: false, reason };
+}
+
+/** Repairs a Skill. A refusal comes back as a value, like in `createCustomSkillAction`. */
+export async function repairSkillAction(
+    id: string,
+    input: RepairSkillInput,
+): Promise<RepairSkillResult> {
+    try {
+        const repair = await skillsAPI.repair(id, input);
+        revalidatePath('/skills');
+        revalidatePath('/agents');
+        revalidatePath(`/skills/${id}`);
+        return { success: true, repair };
+    } catch (error) {
+        const refusal = repairRefusalOf(error);
+        if (!refusal) throw error;
+        return refusal;
+    }
 }
 
 // ── Skill files (companion files) ────────────────────────────────

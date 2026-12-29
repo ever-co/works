@@ -29,6 +29,7 @@ import type { Agent } from '@/lib/api/agents';
 import type { AgentMcpServerState } from '@/lib/api/mcp-connections';
 import type { AgentRepoDto } from '@/lib/api/repo-connections';
 import { readableErrorMessage } from '@/lib/readable-error-message';
+import { agentToolRowId } from '@/lib/skill-readiness';
 import { listAgentSkillsAction, updateAgentAction } from '@/app/actions/agents';
 import {
     clearAgentMcpBindingAction,
@@ -532,7 +533,8 @@ export function AgentCapabilitiesClient({
                                 return (
                                     <article
                                         key={tool.name}
-                                        className="p-4 flex items-center gap-4"
+                                        id={agentToolRowId(tool.name)}
+                                        className="p-4 flex items-center gap-4 scroll-mt-6"
                                         data-testid={`capabilities-tool-${tool.name}`}
                                     >
                                         <div className="min-w-0 flex-1">

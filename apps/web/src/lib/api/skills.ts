@@ -2,10 +2,13 @@ import 'server-only';
 import type {
     SkillCaptureStatus,
     SkillCardState,
+    SkillOpenRepair,
     SkillProvenance,
     SkillReadinessDetail,
     SkillReadinessFilter,
     SkillReadinessState,
+    SkillRepairAction,
+    SkillRepairRunState,
     SkillShelfSort,
 } from '@ever-works/contracts';
 import { serverFetch, serverMutation } from './server-api';
@@ -89,6 +92,8 @@ export interface Skill {
     latestCatalogVersion?: string | null;
     /** One Skill only: whether an update replaces the person's changes. Null when not known. */
     changedSinceInstall?: boolean | null;
+    /** The unfinished Task an Agent repairs this Skill in. */
+    openRepair?: SkillOpenRepair | null;
 }
 
 /** Skills shelf — how many Skills sit in each card state. */
@@ -106,6 +111,7 @@ export interface SkillReadiness {
     readinessCheckedAt: string | null;
     cardState: SkillCardState;
     stale?: boolean;
+    openRepair?: SkillOpenRepair | null;
 }
 
 export interface SkillBinding {
@@ -188,6 +194,27 @@ export interface CaptureSkillInput {
     ownerId?: string;
     title?: string;
     emphasis?: string;
+}
+
+/** What a person asks for when a Skill is repaired. */
+export interface RepairSkillInput {
+    action: SkillRepairAction;
+    targetType?: SkillBindingTargetType;
+    /** Left out for the whole workspace. */
+    targetId?: string;
+    agentId?: string;
+    /** Cancel the repair that is open and start a new one. */
+    restart?: boolean;
+}
+
+export interface SkillRepairAnswer {
+    action: SkillRepairAction;
+    bindingId?: string;
+    unmutedCount?: number;
+    taskId?: string;
+    runId?: string | null;
+    runState?: SkillRepairRunState;
+    readiness: SkillReadiness;
 }
 
 export const skillsAPI = {
@@ -344,6 +371,15 @@ export const skillsAPI = {
         return serverMutation<Skill>({
             endpoint: `/skills/${id}/accept`,
             data: {},
+            method: 'POST',
+            wrapInData: false,
+        });
+    },
+
+    async repair(id: string, body: RepairSkillInput) {
+        return serverMutation<SkillRepairAnswer>({
+            endpoint: `/skills/${id}/repair`,
+            data: { ...body },
             method: 'POST',
             wrapInData: false,
         });
