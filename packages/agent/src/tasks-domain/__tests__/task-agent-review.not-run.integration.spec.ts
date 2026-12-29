@@ -65,6 +65,7 @@ describe('a review by an Agent that did not run', () => {
     const critic = async () => (await tasks.listPeople(GRETA, task.id)).approvers[0];
     const changeTask = (change: Partial<Task>) =>
         dataSource.getRepository(Task).update(task.id, change);
+    const currentTask = () => dataSource.getRepository(Task).findOneByOrFail({ id: task.id });
     const askAgain = (reviewId: string) => tasks.retryAgentReview(GRETA, task.id, reviewId);
     const endRun = async (status: string, errorMessage: string | null = null) => {
         const run = [...runs.values()].at(-1)!;
@@ -383,14 +384,34 @@ describe('a review by an Agent that did not run', () => {
             process.env.TASK_AGENT_REVIEW_MAX_RUNS = '1';
             await transitions.requestAgentReviews(task);
             const [first] = await ledger();
-            const answer = { state: 'changes-requested', decidedAt: new Date() } as const;
-            await dataSource.getRepository(TaskAgentReview).update(first.id, answer);
+            await reviews.recordVerdict({
+                reviewId: first.id,
+                state: 'changes-requested',
+                approver: {
+                    id: first.approverId,
+                    taskId: task.id,
+                    reviewerAgentId: CRITIC,
+                    approvalState: 'rejected',
+                    decidedByRunId: first.runId,
+                    decidedHeadSha: FIRST_COMMIT,
+                },
+            });
             expect((await critic()).lastReview).toMatchObject({ status: 'answered' });
+            expect(create).not.toHaveBeenCalled();
 
+            liveCommit = SECOND_COMMIT;
             await changeTask({ prHeadSha: SECOND_COMMIT });
+            await transitions.requestAgentReviews(await currentTask());
 
-            const { lastReview } = await critic();
-            expect(lastReview).toMatchObject({ reason: 'reviews-used-up', askAgain: 'no' });
+            const { state, lastReview } = await critic();
+            expect(state).toBe('rejected');
+            expect(lastReview).toMatchObject({
+                status: 'not-run',
+                reason: 'reviews-used-up',
+                at: null,
+                askAgain: 'no',
+            });
+            expect(create).toHaveBeenCalledTimes(1);
         });
     });
 });

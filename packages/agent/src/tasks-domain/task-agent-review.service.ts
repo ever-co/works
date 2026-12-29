@@ -922,8 +922,10 @@ export class TaskAgentReviewService {
         const headSha = normalizeCommitSha(resolveReviewHead(task));
         const madeBy = (row: TaskApprover) => made.filter((review) => review.approverId === row.id);
         const waiting = approvers.filter((row) => {
-            const isPending = row.approvalState === 'pending';
-            return isPending && !coversPresentCommit(madeBy(row), headSha);
+            // Reviews that are used up leave an answer about an older commit where it is.
+            const isOutdated = headSha !== null && agentApproverNeedsReview(row, headSha);
+            const isAwaited = row.approvalState === 'pending' || isOutdated;
+            return isAwaited && !coversPresentCommit(madeBy(row), headSha);
         });
         if (waiting.length === 0) return problems;
 
