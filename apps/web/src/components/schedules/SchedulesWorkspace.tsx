@@ -352,7 +352,9 @@ export function SchedulesWorkspace({
                             {t('pauseAll.button')}
                         </Button>
                     )}
-                    <SchedulesCreateMenu onNewTrigger={() => createTriggerRef?.current?.()} />
+                    <div className="shrink-0">
+                        <SchedulesCreateMenu onNewTrigger={() => createTriggerRef?.current?.()} />
+                    </div>
                 </div>
             }
         />
