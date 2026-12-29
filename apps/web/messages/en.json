@@ -11530,6 +11530,7 @@
                         "prOpened": "Pull request #{number} opened",
                         "prNote": "Items will appear after the pull request is merged.",
                         "directCommit": "Items were committed directly to the main branch (automatic approval is on).",
+                        "pagesNotRenewed": "{count, plural, one {# page} other {# pages}} could not be renewed.",
                         "rowErrors": "Per-row errors",
                         "rowError": "<strong>Row {row}:</strong> {message}"
                     }

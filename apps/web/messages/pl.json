@@ -10818,6 +10818,7 @@
                         "prOpened": "Otwarto Pull Request #{number}",
                         "prNote": "Elementy pojawią się po scaleniu Pull Requesta.",
                         "directCommit": "Elementy zapisano bezpośrednio w głównej gałęzi (automatyczne zatwierdzanie jest włączone).",
+                        "pagesNotRenewed": "{count, plural, one {Nie udało się odnowić # strony} few {Nie udało się odnowić # stron} many {Nie udało się odnowić # stron} other {Nie udało się odnowić # strony}}.",
                         "rowErrors": "Błędy w wierszach",
                         "rowError": "<strong>Wiersz {row}:</strong> {message}"
                     }

@@ -11201,6 +11201,7 @@
                         "prOpened": "Demande de tirage n° {number} ouverte",
                         "prNote": "Les éléments apparaîtront une fois la demande de tirage fusionnée.",
                         "directCommit": "Les éléments ont été ajoutés directement à la branche principale (l’approbation automatique est activée).",
+                        "pagesNotRenewed": "{count, plural, one {# page n''a pas pu être renouvelée} other {# pages n''ont pas pu être renouvelées}}.",
                         "rowErrors": "Erreurs par ligne",
                         "rowError": "<strong>Ligne {row} :</strong> {message}"
                     }

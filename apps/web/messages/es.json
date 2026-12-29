@@ -11201,6 +11201,7 @@
                         "prOpened": "Solicitud de extracción n.º {number} abierta",
                         "prNote": "Los elementos aparecerán cuando se fusione la solicitud de extracción.",
                         "directCommit": "Los elementos se guardaron directamente en la rama principal (la aprobación automática está activada).",
+                        "pagesNotRenewed": "{count, plural, one {No se pudo renovar # página} other {No se pudieron renovar # páginas}}.",
                         "rowErrors": "Errores por fila",
                         "rowError": "<strong>Fila {row}:</strong> {message}"
                     }

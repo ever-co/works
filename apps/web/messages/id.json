@@ -10818,6 +10818,7 @@
                         "prOpened": "Pull Request #{number} dibuka",
                         "prNote": "Item akan muncul setelah Pull Request digabungkan.",
                         "directCommit": "Item langsung di-commit ke branch utama (persetujuan otomatis aktif).",
+                        "pagesNotRenewed": "{count, plural, other {# halaman tidak dapat diperbarui}}.",
                         "rowErrors": "Kesalahan per baris",
                         "rowError": "<strong>Baris {row}:</strong> {message}"
                     }

@@ -10818,6 +10818,7 @@
                         "prOpened": "Pull Request #{number} aberto",
                         "prNote": "Os itens aparecerão depois que o Pull Request for mesclado.",
                         "directCommit": "Os itens foram gravados diretamente na branch principal (a aprovação automática está ativada).",
+                        "pagesNotRenewed": "{count, plural, one {Não foi possível renovar # página} other {Não foi possível renovar # páginas}}.",
                         "rowErrors": "Erros por linha",
                         "rowError": "<strong>Linha {row}:</strong> {message}"
                     }

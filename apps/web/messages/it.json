@@ -10818,6 +10818,7 @@
                         "prOpened": "Pull Request #{number} aperta",
                         "prNote": "Gli elementi compariranno dopo il merge della Pull Request.",
                         "directCommit": "Gli elementi sono stati salvati direttamente nel branch principale (l’approvazione automatica è attiva).",
+                        "pagesNotRenewed": "{count, plural, one {Non è stato possibile rinnovare # pagina} other {Non è stato possibile rinnovare # pagine}}.",
                         "rowErrors": "Errori per riga",
                         "rowError": "<strong>Riga {row}:</strong> {message}"
                     }

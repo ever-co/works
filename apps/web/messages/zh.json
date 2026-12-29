@@ -10818,6 +10818,7 @@
                         "prOpened": "已创建拉取请求 #{number}",
                         "prNote": "拉取请求合并后，项目就会显示。",
                         "directCommit": "项目已直接提交到主分支（自动批准已开启）。",
+                        "pagesNotRenewed": "{count, plural, other {# 个页面未能更新}}。",
                         "rowErrors": "各行错误",
                         "rowError": "<strong>第 {row} 行：</strong>{message}"
                     }

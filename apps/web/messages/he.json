@@ -11201,6 +11201,7 @@
                         "prOpened": "נפתחה בקשת משיכה מספר {number}",
                         "prNote": "הפריטים יופיעו לאחר מיזוג בקשת המשיכה.",
                         "directCommit": "הפריטים נשמרו ישירות בענף הראשי (האישור האוטומטי פועל).",
+                        "pagesNotRenewed": "{count, plural, one {לא ניתן היה לחדש דף אחד} other {לא ניתן היה לחדש # דפים}}.",
                         "rowErrors": "שגיאות לפי שורה",
                         "rowError": "<strong>שורה {row}:</strong> {message}"
                     }

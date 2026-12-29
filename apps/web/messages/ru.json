@@ -10818,6 +10818,7 @@
                         "prOpened": "Открыт Pull Request #{number}",
                         "prNote": "Элементы появятся после слияния Pull Request.",
                         "directCommit": "Элементы записаны сразу в основную ветку (автоматическое одобрение включено).",
+                        "pagesNotRenewed": "{count, plural, one {Не удалось обновить # страницу} few {Не удалось обновить # страницы} many {Не удалось обновить # страниц} other {Не удалось обновить # страницы}}.",
                         "rowErrors": "Ошибки по строкам",
                         "rowError": "<strong>Строка {row}:</strong> {message}"
                     }
