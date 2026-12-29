@@ -19,12 +19,15 @@ const MESSAGES: Record<string, string> = {
 };
 
 vi.mock('next-intl', () => ({
-    useTranslations: () => (key: string, values?: Record<string, unknown>) => {
-        let text = MESSAGES[key] ?? key;
-        for (const [name, value] of Object.entries(values ?? {})) {
-            text = text.replace(`{${name}}`, String(value));
-        }
-        return text;
+    useTranslations: () => {
+        const t = (key: string, values?: Record<string, unknown>) => {
+            let text = MESSAGES[key] ?? key;
+            for (const [name, value] of Object.entries(values ?? {})) {
+                text = text.replace(`{${name}}`, String(value));
+            }
+            return text;
+        };
+        return Object.assign(t, { has: (key: string) => key in MESSAGES });
     },
     useLocale: () => 'en',
 }));

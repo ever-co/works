@@ -34,6 +34,7 @@ import { MatrixRow, type RowState } from './MatrixRow';
 import { QuietHoursRow } from './QuietHoursRow';
 import { ResetDefaultsDialog } from './ResetDefaultsDialog';
 import { TestEmailButton } from './TestEmailButton';
+import { useEventsInWords } from './use-events-in-words';
 
 /** Clicks on one row inside this window collapse into one write carrying the final positions. */
 export const MATRIX_SAVE_DEBOUNCE_MS = 400;
@@ -120,12 +121,13 @@ export function NotificationMatrix({ initialMatrix }: { initialMatrix: Notificat
         () => splitColumns(matrix.columns, matrix.limits.maxColumns),
         [matrix.columns, matrix.limits.maxColumns],
     );
+    const events = useEventsInWords(matrix.events);
     const orderedEvents = useMemo(
         () =>
             NOTIFICATION_MATRIX_GROUPS.flatMap((group) =>
-                matrix.events.filter((event) => event.group === group),
+                events.filter((event) => event.group === group),
             ),
-        [matrix.events],
+        [events],
     );
 
     const rowIndexByKey = useMemo(
@@ -469,11 +471,11 @@ export function NotificationMatrix({ initialMatrix }: { initialMatrix: Notificat
                     </div>
                 </div>
                 {NOTIFICATION_MATRIX_GROUPS.map((group) => {
-                    const events = orderedEvents.filter((e) => e.group === group);
-                    if (events.length === 0) return null;
+                    const groupEvents = orderedEvents.filter((e) => e.group === group);
+                    if (groupEvents.length === 0) return null;
                     return (
                         <MatrixGroup key={group} group={group}>
-                            {events.map((event) => {
+                            {groupEvents.map((event) => {
                                 const rowIndex = rowIndexByKey.get(event.key) ?? 0;
                                 return (
                                     <MatrixRow
