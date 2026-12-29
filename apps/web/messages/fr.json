@@ -1983,6 +1983,7 @@
                 "archiveFailed": "Impossible d’archiver le document. Réessayez.",
                 "restoredToast": "« {title} » restauré dans {folder}.",
                 "restoredToUnfiledToast": "« {title} » restauré dans « Sans dossier » : son dossier n’existe plus.",
+                "restoredAsDraft": "Restauré comme brouillon.",
                 "restoreFailed": "Impossible de restaurer le document. Réessayez.",
                 "archivedTitle": "Archivés",
                 "archivedSubtitle": "Les documents archivés gardent leur historique sans vous encombrer. Restaurez-les à tout moment : d’ici là, les agents ne les lisent plus.",
@@ -2086,6 +2087,8 @@
                 "errorInvalid": "Ce n'est pas enregistré. Vérifiez le titre et le texte, puis réessayez.",
                 "errorFailed": "Cela n'a pas fonctionné. Réessayez dans un instant.",
                 "typeInherited": "Chaque Work de l'entreprise hérite des documents de ce type dès leur publication.",
+                "restoredAsDraft": "Restauré comme brouillon.",
+                "restoredPublished": "Restauré et publié.",
                 "errorSignedOut": "Non enregistré, car vous êtes déconnecté. Reconnectez-vous dans un nouvel onglet, puis enregistrez. Votre texte reste ici."
             }
         },

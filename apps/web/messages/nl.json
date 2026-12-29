@@ -1952,6 +1952,7 @@
                 "archiveFailed": "Het document kon niet worden gearchiveerd. Probeer het opnieuw.",
                 "restoredToast": "\"{title}\" teruggezet in {folder}.",
                 "restoredToUnfiledToast": "\"{title}\" teruggezet in \"Zonder map\", want de oorspronkelijke map bestaat niet meer.",
+                "restoredAsDraft": "Teruggezet als concept.",
                 "restoreFailed": "Het document kon niet worden hersteld. Probeer het opnieuw.",
                 "archivedTitle": "Gearchiveerd",
                 "archivedSubtitle": "Gearchiveerde documenten behouden hun geschiedenis en staan niet in de weg. Je kunt ze altijd herstellen; tot die tijd lezen agenten ze niet meer.",
@@ -2055,6 +2056,8 @@
                 "errorInvalid": "Dat is niet opgeslagen. Controleer de titel en de tekst en probeer het opnieuw.",
                 "errorFailed": "Dat is niet gelukt. Probeer het zo nog eens.",
                 "typeInherited": "Elk Work van het bedrijf neemt documenten van dit type over zodra ze gepubliceerd zijn.",
+                "restoredAsDraft": "Teruggezet als concept.",
+                "restoredPublished": "Teruggezet en gepubliceerd.",
                 "errorSignedOut": "Niet opgeslagen, omdat je bent uitgelogd. Log opnieuw in op een nieuw tabblad en sla dan op. Je tekst blijft hier staan."
             }
         },

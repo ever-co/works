@@ -1983,6 +1983,7 @@
                 "archiveFailed": "Das Dokument konnte nicht archiviert werden. Versuchen Sie es erneut.",
                 "restoredToast": "„{title}“ in {folder} wiederhergestellt.",
                 "restoredToUnfiledToast": "„{title}“ unter „Ohne Ordner“ wiederhergestellt, da der ursprüngliche Ordner nicht mehr existiert.",
+                "restoredAsDraft": "Als Entwurf wiederhergestellt.",
                 "restoreFailed": "Das Dokument konnte nicht wiederhergestellt werden. Versuchen Sie es erneut.",
                 "archivedTitle": "Archiviert",
                 "archivedSubtitle": "Archivierte Dokumente behalten ihren Verlauf und stehen nicht im Weg. Sie können sie jederzeit wiederherstellen, bis dahin lesen Agenten sie nicht mehr.",
@@ -2086,6 +2087,8 @@
                 "errorInvalid": "Das wurde nicht gespeichert. Prüfen Sie Titel und Text und versuchen Sie es erneut.",
                 "errorFailed": "Das hat nicht geklappt. Versuchen Sie es gleich noch einmal.",
                 "typeInherited": "Jedes Work der Firma übernimmt Dokumente dieses Typs, sobald sie veröffentlicht sind.",
+                "restoredAsDraft": "Als Entwurf wiederhergestellt.",
+                "restoredPublished": "Wiederhergestellt und veröffentlicht.",
                 "errorSignedOut": "Nicht gespeichert, weil Sie abgemeldet sind. Melden Sie sich in einem neuen Tab wieder an und speichern Sie dann. Ihr Text bleibt hier."
             }
         },

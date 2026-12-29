@@ -103,7 +103,7 @@ An archived document:
 - stays readable, exportable and in its folder, with its full history;
 - is listed in the **Archived** view, which shows when it was archived.
 
-**Restore** in the Archived view puts the document back on the shelf, in the folder it was archived from. If that folder has been deleted in the meantime, the document is restored to Unfiled and the confirmation says so. Both actions offer **Undo** for a moment afterwards, and both need edit access to the document's Work.
+**Restore** in the Archived view puts the document back on the shelf, in the folder it was archived from. If that folder has been deleted in the meantime, the document is restored to Unfiled and the confirmation says so. Both actions offer **Undo** for a moment afterwards, and both need edit access to the document's Work. A draft comes back as a draft, a published document comes back published.
 
 ## Export
 

@@ -1983,6 +1983,7 @@
                 "archiveFailed": "No se pudo archivar el documento. Inténtalo de nuevo.",
                 "restoredToast": "«{title}» restaurado en {folder}.",
                 "restoredToUnfiledToast": "«{title}» restaurado en «Sin carpeta»: su carpeta ya no existe.",
+                "restoredAsDraft": "Restaurado como borrador.",
                 "restoreFailed": "No se pudo restaurar el documento. Inténtalo de nuevo.",
                 "archivedTitle": "Archivados",
                 "archivedSubtitle": "Los documentos archivados conservan su historial y no estorban. Restáuralos cuando quieras; hasta entonces, los agentes dejan de leerlos.",
@@ -2086,6 +2087,8 @@
                 "errorInvalid": "No se ha guardado. Revisa el título y el texto, y vuelve a intentarlo.",
                 "errorFailed": "No ha funcionado. Vuelve a intentarlo en un momento.",
                 "typeInherited": "Todos los Works de la empresa heredan los documentos de este tipo en cuanto se publican.",
+                "restoredAsDraft": "Restaurado como borrador.",
+                "restoredPublished": "Restaurado y publicado.",
                 "errorSignedOut": "No se guardó porque tu sesión está cerrada. Vuelve a iniciar sesión en una pestaña nueva y guarda después. Tu texto se queda aquí."
             }
         },

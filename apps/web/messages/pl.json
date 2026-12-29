@@ -1952,6 +1952,7 @@
                 "archiveFailed": "Nie udało się zarchiwizować dokumentu. Spróbuj ponownie.",
                 "restoredToast": "Przywrócono „{title}” do {folder}.",
                 "restoredToUnfiledToast": "Przywrócono „{title}” do „Bez folderu”: jego folder już nie istnieje.",
+                "restoredAsDraft": "Przywrócono jako szkic.",
                 "restoreFailed": "Nie udało się przywrócić dokumentu. Spróbuj ponownie.",
                 "archivedTitle": "Zarchiwizowane",
                 "archivedSubtitle": "Zarchiwizowane dokumenty zachowują historię i nie przeszkadzają. Możesz je przywrócić w dowolnej chwili, a do tego czasu agenci ich nie czytają.",
@@ -2055,6 +2056,8 @@
                 "errorInvalid": "Nie zapisano. Sprawdź tytuł i tekst, a potem spróbuj ponownie.",
                 "errorFailed": "Nie udało się. Spróbuj ponownie za chwilę.",
                 "typeInherited": "Każdy Work firmy dziedziczy dokumenty tego typu, gdy tylko zostaną opublikowane.",
+                "restoredAsDraft": "Przywrócono jako szkic.",
+                "restoredPublished": "Przywrócono i opublikowano.",
                 "errorSignedOut": "Nie zapisano, bo sesja wygasła. Zaloguj się ponownie w nowej karcie, a potem zapisz. Twój tekst zostaje tutaj."
             }
         },

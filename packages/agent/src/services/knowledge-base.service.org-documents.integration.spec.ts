@@ -116,6 +116,31 @@ describe('KnowledgeBaseService: one document of an Organization', () => {
         expect(mirrored()).toEqual(['upsert style/tone.md', 'delete style/tone.md']);
     });
 
+    it('brings an archived draft back as a draft, and publishes it only when asked to', async () => {
+        const draft = await kb.createOrgDocument(ORG, ADMIN, {
+            path: 'legal/travel.md',
+            title: 'Travel',
+            class: KbDocumentClass.LEGAL,
+            body: 'Half a policy.',
+            status: KbDocumentStatus.DRAFT,
+        });
+        const archived = await kb.editOrgDocument(ORG, draft.id, ADMIN, {
+            status: KbDocumentStatus.ARCHIVED,
+        });
+        expect(archived?.archivedFromStatus).toBe('draft');
+
+        const restored = await kb.unarchiveOrgDocument(ORG, draft.id, ADMIN);
+        expect(restored?.document.status).toBe('draft');
+        expect(mirrored()).not.toContain('upsert legal/travel.md');
+
+        await kb.editOrgDocument(ORG, draft.id, ADMIN, { status: KbDocumentStatus.ARCHIVED });
+        const published = await kb.editOrgDocument(ORG, draft.id, ADMIN, {
+            status: KbDocumentStatus.ACTIVE,
+        });
+        expect(published?.status).toBe('active');
+        expect(mirrored()).toContain('upsert legal/travel.md');
+    });
+
     it('deletes it for good, with an entry in the activity log', async () => {
         expect(await kb.deleteOrgDocument(ORG, docId, ADMIN)).toBe(true);
         expect(await kb.getOrgDocument(ORG, docId)).toBeNull();

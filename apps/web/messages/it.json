@@ -1952,6 +1952,7 @@
                 "archiveFailed": "Impossibile archiviare il documento. Riprova.",
                 "restoredToast": "«{title}» ripristinato in {folder}.",
                 "restoredToUnfiledToast": "«{title}» ripristinato in «Senza cartella»: la sua cartella non esiste più.",
+                "restoredAsDraft": "Ripristinato come bozza.",
                 "restoreFailed": "Impossibile ripristinare il documento. Riprova.",
                 "archivedTitle": "Archiviati",
                 "archivedSubtitle": "I documenti archiviati conservano la cronologia e non intralciano. Puoi ripristinarli in qualsiasi momento: fino ad allora gli agenti non li leggono più.",
@@ -2055,6 +2056,8 @@
                 "errorInvalid": "Non è stato salvato. Controlla il titolo e il testo, poi riprova.",
                 "errorFailed": "Non ha funzionato. Riprova tra un momento.",
                 "typeInherited": "Ogni Work dell'azienda eredita i documenti di questo tipo appena vengono pubblicati.",
+                "restoredAsDraft": "Ripristinato come bozza.",
+                "restoredPublished": "Ripristinato e pubblicato.",
                 "errorSignedOut": "Non salvato, perché non hai effettuato l'accesso. Accedi di nuovo in una nuova scheda, poi salva. Il tuo testo resta qui."
             }
         },

@@ -1952,6 +1952,7 @@
                 "archiveFailed": "Belge arşivlenemedi. Tekrar deneyin.",
                 "restoredToast": "\"{title}\" şuraya geri yüklendi: {folder}.",
                 "restoredToUnfiledToast": "\"{title}\" Klasörsüz görünümüne geri yüklendi, çünkü klasörü artık yok.",
+                "restoredAsDraft": "Taslak olarak geri yüklendi.",
                 "restoreFailed": "Belge geri yüklenemedi. Tekrar deneyin.",
                 "archivedTitle": "Arşivlenenler",
                 "archivedSubtitle": "Arşivlenen belgeler geçmişlerini korur ve ortalığı kalabalıklaştırmaz. İstediğiniz zaman geri yükleyin: o zamana kadar ajanlar bunları okumaz.",
@@ -2055,6 +2056,8 @@
                 "errorInvalid": "Bu kaydedilmedi. Başlığı ve metni kontrol edip yeniden deneyin.",
                 "errorFailed": "Olmadı. Birazdan yeniden deneyin.",
                 "typeInherited": "Şirketin her Work'ü bu türdeki belgeleri yayımlandıkları anda devralır.",
+                "restoredAsDraft": "Taslak olarak geri yüklendi.",
+                "restoredPublished": "Geri yüklendi ve yayımlandı.",
                 "errorSignedOut": "Oturumunuz kapalı olduğu için kaydedilmedi. Yeni bir sekmede tekrar oturum açın, sonra kaydedin. Metniniz burada kalır."
             }
         },

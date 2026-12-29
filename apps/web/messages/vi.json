@@ -1952,6 +1952,7 @@
                 "archiveFailed": "Không thể lưu trữ tài liệu. Hãy thử lại.",
                 "restoredToast": "Đã khôi phục \"{title}\" vào {folder}.",
                 "restoredToUnfiledToast": "Đã khôi phục \"{title}\" vào Chưa xếp thư mục vì thư mục cũ không còn tồn tại.",
+                "restoredAsDraft": "Đã khôi phục dưới dạng bản nháp.",
                 "restoreFailed": "Không thể khôi phục tài liệu. Hãy thử lại.",
                 "archivedTitle": "Đã lưu trữ",
                 "archivedSubtitle": "Tài liệu đã lưu trữ vẫn giữ lịch sử và không làm vướng mắt bạn. Khôi phục bất cứ lúc nào: cho đến khi đó, các Agent sẽ không đọc chúng.",
@@ -2055,6 +2056,8 @@
                 "errorInvalid": "Chưa lưu được. Kiểm tra tiêu đề và văn bản, rồi thử lại.",
                 "errorFailed": "Không thành công. Hãy thử lại sau giây lát.",
                 "typeInherited": "Mọi Work của công ty đều kế thừa tài liệu thuộc loại này ngay khi được xuất bản.",
+                "restoredAsDraft": "Đã khôi phục dưới dạng bản nháp.",
+                "restoredPublished": "Đã khôi phục và xuất bản.",
                 "errorSignedOut": "Chưa lưu vì bạn đã đăng xuất. Hãy đăng nhập lại trong thẻ mới rồi lưu. Văn bản của bạn vẫn ở đây."
             }
         },

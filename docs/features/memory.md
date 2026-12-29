@@ -115,7 +115,7 @@ Click a company document in the list or in the Library to open it at `/memory/do
 | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Save**                  | Every Work that inherits the document reads the new text. Nothing is sent while you type; an unsaved text is still there when you come back. |
 | **Publish**               | A draft becomes active, and every Work inherits it.                                                                                          |
-| **Archive** / **Restore** | The document leaves every Work and stays in Memory, until you restore it.                                                                    |
+| **Archive** / **Restore** | The document leaves every Work and stays in Memory, until you restore it. A draft comes back as a draft.                                     |
 | **Delete**                | The document is gone for good, in every Work that inherits it.                                                                               |
 
 If somebody else changed the text while you were writing, your save waits: you see their text or save yours, as you choose. A locked document opens for reading only.
