@@ -213,7 +213,7 @@ The recipient, the Agent and the run are bound from the run context at tool-buil
 
 Every producer writes **additively**. The escalation, the proposal and the run keep their own lifecycles; the Inbox row is the message about them, and it deliberately survives their deletion — _"what did the agent ask me last week?"_ is still a valid question after the run is gone.
 
-Each write also files an activity row (`INBOX_ITEM_CREATED`, and `INBOX_ITEM_ANSWERED` when you reply), so the Inbox is fully auditable from [Activity](./activity.md).
+Each write also files an activity row (`INBOX_ITEM_CREATED`, `INBOX_ITEM_ANSWERED` when you reply, and `INBOX_ANSWER_WITHDRAWN` when you take the answer back; the text of the answer is in none of them), so the Inbox is fully auditable from [Activity](./activity.md).
 
 ## API
 

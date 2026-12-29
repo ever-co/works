@@ -24,6 +24,7 @@ export const ACTIVITY_TYPE_KEYS: Record<string, string> = {
     member_invited: 'memberInvited',
     member_role_changed: 'memberRoleChanged',
     member_removed: 'memberRemoved',
+    member_left: 'memberLeft',
     schedule_created: 'scheduleCreated',
     schedule_executed: 'scheduleExecuted',
     // Recurring Tasks overlap limit — a scheduled fire skipped at the open-instance limit.
@@ -167,6 +168,7 @@ export const ACTIVITY_TYPE_KEYS: Record<string, string> = {
     environment_published: 'environmentPublished',
     environment_deleted: 'environmentDeleted',
     skill_installed: 'skillInstalled',
+    skill_updated: 'skillUpdated',
     skill_attached_to_agent: 'skillAttachedToAgent',
     skill_invoked: 'skillInvoked',
     skill_file_edited: 'skillFileEdited',
@@ -205,6 +207,7 @@ export const ACTIVITY_TYPE_KEYS: Record<string, string> = {
     mcp_binding_updated: 'mcpBindingUpdated',
     inbox_item_created: 'inboxItemCreated',
     inbox_item_answered: 'inboxItemAnswered',
+    inbox_answer_withdrawn: 'inboxAnswerWithdrawn',
     memory_fact_created: 'memoryFactCreated',
     memory_fact_updated: 'memoryFactUpdated',
     memory_fact_forgotten: 'memoryFactForgotten',

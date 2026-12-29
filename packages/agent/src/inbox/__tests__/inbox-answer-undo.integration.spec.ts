@@ -39,6 +39,7 @@ describe('InboxAnswerUndoService (better-sqlite3)', () => {
     let undoAnswers: InboxAnswerUndoService;
     let remoteCancel: jest.Mock;
     let thread: { answerWithdrawn: jest.Mock };
+    let log: jest.Mock;
 
     beforeAll(async () => {
         dataSource = new DataSource({
@@ -70,6 +71,7 @@ describe('InboxAnswerUndoService (better-sqlite3)', () => {
         runs = new AgentRunRepository(runRows);
         remoteCancel = jest.fn(async () => 'cancelled');
         thread = { answerWithdrawn: jest.fn(async () => undefined) };
+        log = jest.fn(async () => undefined);
         const dispatcher = {
             enqueue: jest.fn(async ({ runId }: { runId: string }) => ({ runId: `job-${runId}` })),
         };
@@ -95,6 +97,7 @@ describe('InboxAnswerUndoService (better-sqlite3)', () => {
             escalations,
             undefined,
             thread,
+            { log } as never,
         );
     });
 
@@ -183,6 +186,24 @@ describe('InboxAnswerUndoService (better-sqlite3)', () => {
             taskId: TASK,
             question: QUESTION,
         });
+    });
+
+    it('writes one line into the activity, without the answer', async () => {
+        const { item } = await askedQuestion();
+        await inbox.reply(OWNER, item.id, { text: 'The free plan' });
+
+        await undoAnswers.undo(OWNER, item.id);
+        await undoAnswers.undo(OWNER, item.id);
+
+        expect(log).toHaveBeenCalledTimes(1);
+        expect(log).toHaveBeenCalledWith(
+            expect.objectContaining({
+                userId: OWNER,
+                actionType: 'inbox_answer_withdrawn',
+                details: expect.objectContaining({ inboxItemId: item.id }),
+            }),
+        );
+        expect(JSON.stringify(log.mock.calls)).not.toContain('The free plan');
     });
 
     it('starts a run for the second answer too, from the Inbox and from the Task chat', async () => {

@@ -578,6 +578,17 @@ export enum ActivityActionType {
     // the Agent (`resourceType: 'agent'`, `resourceId`, `agentName`) when it was for one Agent.
     // Additive member — `actionType` is a plain varchar, so no migration is needed.
     SAFETY_RUNG_CHANGED = 'safety_rung_changed',
+    // Things that used to borrow a neighbour's type. Additive members — `actionType` is a plain
+    // varchar, so no migration is needed.
+    //   MEMBER_LEFT             a person left a Work by themselves. Older rows carry
+    //                           MEMBER_REMOVED with `action: 'member.left'`.
+    //   SKILL_UPDATED           an installed Skill took the catalog's newer version;
+    //                           `details` = `{ resourceType: 'skill', resourceId, skillName, version }`.
+    //   INBOX_ANSWER_WITHDRAWN  a person took back an answer within its ten minutes; `details` as on
+    //                           INBOX_ITEM_ANSWERED, never the answer text.
+    MEMBER_LEFT = 'member_left',
+    SKILL_UPDATED = 'skill_updated',
+    INBOX_ANSWER_WITHDRAWN = 'inbox_answer_withdrawn',
 }
 
 /**

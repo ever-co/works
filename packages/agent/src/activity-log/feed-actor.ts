@@ -117,6 +117,7 @@ export const FEED_USER_ACTION_TYPES: ReadonlySet<string> = new Set<string>([
     ActivityActionType.MEMBER_INVITED,
     ActivityActionType.MEMBER_ROLE_CHANGED,
     ActivityActionType.MEMBER_REMOVED,
+    ActivityActionType.MEMBER_LEFT,
     ActivityActionType.SCHEDULE_CREATED,
     ActivityActionType.SCHEDULE_UPDATED,
     ActivityActionType.SCHEDULE_DELETED,
@@ -170,6 +171,7 @@ export const FEED_USER_ACTION_TYPES: ReadonlySet<string> = new Set<string>([
     ActivityActionType.ENVIRONMENT_PUBLISHED,
     ActivityActionType.ENVIRONMENT_DELETED,
     ActivityActionType.SKILL_INSTALLED,
+    ActivityActionType.SKILL_UPDATED,
     ActivityActionType.SKILL_ATTACHED_TO_AGENT,
     ActivityActionType.SKILL_FILE_EDITED,
     ActivityActionType.REPO_CONNECTION_CREATED,
@@ -198,6 +200,7 @@ export const FEED_USER_ACTION_TYPES: ReadonlySet<string> = new Set<string>([
     ActivityActionType.MCP_CONNECTION_TESTED,
     ActivityActionType.MCP_BINDING_UPDATED,
     ActivityActionType.INBOX_ITEM_ANSWERED,
+    ActivityActionType.INBOX_ANSWER_WITHDRAWN,
     ActivityActionType.SAFETY_RUNG_CHANGED,
 ]);
 

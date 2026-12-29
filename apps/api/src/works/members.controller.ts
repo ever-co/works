@@ -181,7 +181,7 @@ export class MembersController {
             .log({
                 userId: auth.userId,
                 workId,
-                actionType: ActivityActionType.MEMBER_REMOVED,
+                actionType: ActivityActionType.MEMBER_LEFT,
                 action: 'member.left',
                 status: ActivityStatus.COMPLETED,
                 summary: 'Left the work',
