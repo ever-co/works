@@ -740,10 +740,16 @@
                 "action": "Slack verbinden",
                 "close": "Sluiten",
                 "enable": "Slack inschakelen",
-                "enabled": "Slack is verbonden",
-                "enabledToast": "Slack verbonden",
+                "enabled": "Slack staat aan.",
+                "enabledToast": "Slack staat aan",
                 "enableFailed": "Slack kon niet worden ingeschakeld. Probeer het opnieuw.",
-                "advancedSettings": "Geavanceerde instellingen"
+                "advancedSettings": "Geavanceerde instellingen",
+                "checking": "De verbinding wordt gecontroleerd…",
+                "tokenMissing": "Vul hierboven een token in en sla het op om verbinding te maken.",
+                "tokenRefused": "Slack heeft het token niet geaccepteerd. Vul hierboven een nieuw token in en sla het op.",
+                "notChecked": "De verbinding kon nu niet worden gecontroleerd. Je kunt verdergaan en het later proberen.",
+                "connectedTo": "Verbonden met {workspace}.",
+                "opensInNewTab": "(opent in een nieuw tabblad)"
             },
             "discord": {
                 "name": "Discord",

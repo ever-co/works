@@ -740,10 +740,16 @@
                 "action": "连接 Slack",
                 "close": "关闭",
                 "enable": "启用 Slack",
-                "enabled": "Slack 已连接",
-                "enabledToast": "已连接 Slack",
+                "enabled": "Slack 已启用。",
+                "enabledToast": "Slack 已启用",
                 "enableFailed": "无法启用 Slack。请重试。",
-                "advancedSettings": "高级设置"
+                "advancedSettings": "高级设置",
+                "checking": "正在检查连接…",
+                "tokenMissing": "请在上方添加令牌并保存以完成连接。",
+                "tokenRefused": "Slack 未接受该令牌。请在上方输入新令牌并保存。",
+                "notChecked": "目前无法检查连接。您可以继续，稍后再试。",
+                "connectedTo": "已连接到 {workspace}。",
+                "opensInNewTab": "（在新标签页中打开）"
             },
             "discord": {
                 "name": "Discord",

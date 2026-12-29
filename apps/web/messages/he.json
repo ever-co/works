@@ -740,10 +740,16 @@
                 "action": "חיבור Slack",
                 "close": "סגור",
                 "enable": "הפעלת Slack",
-                "enabled": "Slack מחובר",
-                "enabledToast": "Slack חובר",
+                "enabled": "Slack מופעל.",
+                "enabledToast": "Slack מופעל",
                 "enableFailed": "לא ניתן היה להפעיל את Slack. נא לנסות שוב.",
-                "advancedSettings": "הגדרות מתקדמות"
+                "advancedSettings": "הגדרות מתקדמות",
+                "checking": "בודק את החיבור…",
+                "tokenMissing": "הוסיפו אסימון למעלה ושמרו אותו כדי להתחבר.",
+                "tokenRefused": "Slack לא קיבל את האסימון. הזינו אסימון חדש למעלה ושמרו אותו.",
+                "notChecked": "לא ניתן היה לבדוק את החיבור כרגע. אפשר להמשיך ולנסות מאוחר יותר.",
+                "connectedTo": "מחובר אל {workspace}.",
+                "opensInNewTab": "(נפתח בכרטיסייה חדשה)"
             },
             "discord": {
                 "name": "Discord",

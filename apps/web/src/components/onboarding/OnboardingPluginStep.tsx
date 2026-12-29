@@ -25,6 +25,8 @@ interface OnboardingPluginStepProps {
     deviceAuthStatus?: PluginDeviceAuthStatus | null;
     isStatusLoading?: boolean;
     returnPath?: string;
+    /** Fired after the settings were stored, also when the service then refused them. */
+    onSaved?: () => void;
 }
 
 /**
@@ -67,10 +69,8 @@ function OnboardingStatusLoading() {
 function FieldBasedPluginStep({
     plugin,
     deviceAuthStatus,
-}: {
-    plugin: UserPlugin;
-    deviceAuthStatus?: PluginDeviceAuthStatus | null;
-}) {
+    onSaved,
+}: Pick<OnboardingPluginStepProps, 'plugin' | 'deviceAuthStatus' | 'onSaved'>) {
     const t = useTranslations('onboarding.pluginStep');
     const answerOf = useAnswerOf();
 
@@ -85,6 +85,7 @@ function FieldBasedPluginStep({
             if (!result.success) {
                 throw new PluginSaveError(result);
             }
+            onSaved?.();
             const validation = (result.data as Record<string, unknown>)?.validation as
                 { success: boolean; message: string } | null | undefined;
 
@@ -95,7 +96,7 @@ function FieldBasedPluginStep({
                 return { validationSuccess: validation.message };
             }
         },
-        [answerOf, plugin.pluginId],
+        [answerOf, plugin.pluginId, onSaved],
     );
 
     const {
@@ -230,6 +231,7 @@ export function OnboardingPluginStep({
     deviceAuthStatus,
     isStatusLoading = false,
     returnPath,
+    onSaved,
 }: OnboardingPluginStepProps) {
     const isOAuth = plugin.capabilities.includes('oauth');
     const isGitProvider = plugin.capabilities.includes('git-provider');
@@ -252,5 +254,11 @@ export function OnboardingPluginStep({
         );
     }
 
-    return <FieldBasedPluginStep plugin={plugin} deviceAuthStatus={deviceAuthStatus} />;
+    return (
+        <FieldBasedPluginStep
+            plugin={plugin}
+            deviceAuthStatus={deviceAuthStatus}
+            onSaved={onSaved}
+        />
+    );
 }

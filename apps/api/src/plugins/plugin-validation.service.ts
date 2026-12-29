@@ -237,6 +237,7 @@ export class PluginValidationService {
                 throw new BadRequestException({
                     message: result.message,
                     modelResults: result.modelResults,
+                    code: result.details?.code,
                 });
             }
             return result;

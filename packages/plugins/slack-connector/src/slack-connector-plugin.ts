@@ -16,6 +16,7 @@ import type {
 	ConnectorChallengeResponse,
 	ConnectorInboundEvent,
 	ConnectorReply,
+	ConnectionValidationResult,
 	ChannelSendInput,
 	ChannelSendResult,
 	ChannelTargetConfig,
@@ -146,6 +147,22 @@ const PULL_CLIENT_OPTIONS: WebClientOptions = {
 	timeout: 20_000
 };
 
+/** Slack answers these with "no" as well, but they say nothing about the token. */
+const TROUBLES_OF_SLACK: ReadonlySet<string> = new Set([
+	'fatal_error',
+	'internal_error',
+	'ratelimited',
+	'request_timeout',
+	'service_unavailable'
+]);
+
+/** A person waits for this answer. */
+const CHECK_CLIENT_OPTIONS: WebClientOptions = {
+	retryConfig: { retries: 0 },
+	rejectRateLimitedCalls: true,
+	timeout: 10_000
+};
+
 /**
  * Slack itself said no. After anything else (an outage, a limit, no connection) the page has to be
  * read again: an event is stored once, so a missing link or a missed mention would stay for good.
@@ -265,6 +282,40 @@ export class SlackConnectorPlugin implements IConnectorPlugin, IEventSourcePlugi
 			};
 		} catch (err) {
 			return { valid: false, message: `Slack auth.test failed: ${slackErrorMessage(err)}` };
+		}
+	}
+
+	/**
+	 * Asks Slack whether the token works. `details.code` tells a missing token, a refused one and a
+	 * Slack that does not answer apart, for a screen in the language of the person.
+	 */
+	async validateConnection(settings: PluginSettings): Promise<ConnectionValidationResult> {
+		const token = settings.botToken;
+		if (typeof token !== 'string' || token.length === 0) {
+			return {
+				success: false,
+				message: 'Add the bot token to connect Slack.',
+				details: { code: 'token_missing' }
+			};
+		}
+		try {
+			const { team, team_id: teamId } = await new WebClient(token, CHECK_CLIENT_OPTIONS).auth.test();
+			return { success: true, message: `Connected to ${team ?? 'Slack'}.`, details: { team, teamId } };
+		} catch (err) {
+			const answer = slackErrorMessage(err);
+			const isAboutTheToken = isRefusalBySlack(err) && !TROUBLES_OF_SLACK.has(answer);
+			if (isAboutTheToken) {
+				return {
+					success: false,
+					message: `Slack refused the token: ${answer}`,
+					details: { code: 'token_refused' }
+				};
+			}
+			return {
+				success: false,
+				message: 'Slack could not be reached to check the token. Try again later.',
+				details: { code: 'not_checked' }
+			};
 		}
 	}
 

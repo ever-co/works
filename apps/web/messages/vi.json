@@ -740,10 +740,16 @@
                 "action": "Kết nối Slack",
                 "close": "Đóng",
                 "enable": "Bật Slack",
-                "enabled": "Slack đã được kết nối",
-                "enabledToast": "Đã kết nối Slack",
+                "enabled": "Slack đã được bật.",
+                "enabledToast": "Slack đã được bật",
                 "enableFailed": "Không bật được Slack. Vui lòng thử lại.",
-                "advancedSettings": "Cài đặt nâng cao"
+                "advancedSettings": "Cài đặt nâng cao",
+                "checking": "Đang kiểm tra kết nối…",
+                "tokenMissing": "Thêm token ở trên và lưu lại để kết nối.",
+                "tokenRefused": "Slack không chấp nhận token. Nhập token mới ở trên và lưu lại.",
+                "notChecked": "Hiện không thể kiểm tra kết nối. Bạn có thể tiếp tục và thử lại sau.",
+                "connectedTo": "Đã kết nối với {workspace}.",
+                "opensInNewTab": "(mở trong thẻ mới)"
             },
             "discord": {
                 "name": "Discord",
