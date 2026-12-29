@@ -84,61 +84,98 @@ export function WorkHeader({
     return (
         <div className="relative mb-6">
             <div className="relative">
-                <div className="flex items-start justify-between gap-4">
-                    <div className="min-w-0 flex-1">
-                        {/* Title + inline status badges */}
-                        <div className="mb-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
-                            <h1 className="text-xl font-bold leading-tight text-text dark:text-text-dark sm:text-2xl">
-                                {work.name}
-                            </h1>
+                {/* On a phone the buttons go below the name, from `sm` on beside it. */}
+                <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-x-4 sm:grid-cols-[minmax(0,1fr)_auto]">
+                    {/* Title + inline status badges */}
+                    <div className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1.5">
+                        <h1 className="min-w-0 wrap-break-word text-xl font-bold leading-tight text-text dark:text-text-dark sm:text-2xl">
+                            {work.name}
+                        </h1>
 
-                            {showStatusBadge && (
-                                <span
-                                    className={cn(
-                                        'inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-normal whitespace-nowrap shrink-0',
-                                        statusStyle.badge,
-                                        isGenerating && 'animate-pulse',
-                                    )}
-                                >
-                                    {isGenerating ? <ShinyText text={statusLabel} /> : statusLabel}
-                                    {statusStyle.labelKey === 'generatedWithWarnings' && (
-                                        <AlertTriangle className="w-3 h-3" />
-                                    )}
-                                </span>
-                            )}
+                        {showStatusBadge && (
+                            <span
+                                className={cn(
+                                    'inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-normal whitespace-nowrap shrink-0',
+                                    statusStyle.badge,
+                                    isGenerating && 'animate-pulse',
+                                )}
+                            >
+                                {isGenerating ? <ShinyText text={statusLabel} /> : statusLabel}
+                                {statusStyle.labelKey === 'generatedWithWarnings' && (
+                                    <AlertTriangle className="w-3 h-3" />
+                                )}
+                            </span>
+                        )}
 
-                            {showScheduledBadge && (
-                                <span className="inline-flex items-center gap-1 rounded-full bg-blue-100 px-2 py-0.5 text-[11px] font-normal shrink-0 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300">
-                                    {hasWarnings && <AlertTriangle className="w-3 h-3" />}
-                                    {statusLabel}
-                                    <AnimatedClock className="w-3 h-3" />
-                                </span>
-                            )}
+                        {showScheduledBadge && (
+                            <span className="inline-flex items-center gap-1 rounded-full bg-blue-100 px-2 py-0.5 text-[11px] font-normal shrink-0 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300">
+                                {hasWarnings && <AlertTriangle className="w-3 h-3" />}
+                                {statusLabel}
+                                <AnimatedClock className="w-3 h-3" />
+                            </span>
+                        )}
 
-                            {isPaused && (
-                                <span
-                                    className="inline-flex items-center gap-1 rounded-full bg-black/5 px-2 py-0.5 text-[11px] font-normal shrink-0 text-text-secondary dark:bg-white/8 dark:text-text-secondary-dark"
-                                    title={work.pauseReason || t('pause.badgeTooltip')}
-                                    data-testid="work-paused-badge"
-                                >
-                                    <Pause className="w-3 h-3" />
-                                    {t('pause.badge')}
-                                </span>
-                            )}
+                        {isPaused && (
+                            <span
+                                className="inline-flex items-center gap-1 rounded-full bg-black/5 px-2 py-0.5 text-[11px] font-normal shrink-0 text-text-secondary dark:bg-white/8 dark:text-text-secondary-dark"
+                                title={work.pauseReason || t('pause.badgeTooltip')}
+                                data-testid="work-paused-badge"
+                            >
+                                <Pause className="w-3 h-3" />
+                                {t('pause.badge')}
+                            </span>
+                        )}
 
-                            {isShared && (
-                                <span
-                                    className="inline-flex items-center gap-1 rounded-full bg-purple-100 px-2 py-0.5 text-[11px] font-normal shrink-0 text-purple-700 dark:bg-purple-900/30 dark:text-purple-300"
-                                    title={t('shared.tooltip', { role: t(`role.${role}`) })}
-                                >
-                                    <Users className="w-3 h-3" />
-                                    {t(`role.${role}`)}
-                                </span>
-                            )}
+                        {isShared && (
+                            <span
+                                className="inline-flex items-center gap-1 rounded-full bg-purple-100 px-2 py-0.5 text-[11px] font-normal shrink-0 text-purple-700 dark:bg-purple-900/30 dark:text-purple-300"
+                                title={t('shared.tooltip', { role: t(`role.${role}`) })}
+                            >
+                                <Users className="w-3 h-3" />
+                                {t(`role.${role}`)}
+                            </span>
+                        )}
 
-                            {isShared && <WorkHeaderMenu workId={work.id} workName={work.name} />}
-                        </div>
+                        {isShared && <WorkHeaderMenu workId={work.id} workName={work.name} />}
+                    </div>
 
+                    <div
+                        className="mt-3 flex flex-wrap items-center gap-2 sm:col-start-2 sm:row-span-2 sm:row-start-1 sm:mt-0 sm:flex-nowrap"
+                        data-testid="work-header-actions"
+                    >
+                        {/* Work pause — editors and above, the bar the API enforces. */}
+                        {canEdit && (
+                            <WorkPauseControl
+                                workId={work.id}
+                                workName={work.name}
+                                paused={isPaused}
+                            />
+                        )}
+
+                        {/* Agents on this Work — list + the two on-ramps in
+                            the dropdown footer: assign an existing Agent, or
+                            create a new one (the FU-3 flow). */}
+                        <WorkAgentsDropdown
+                            workId={work.id}
+                            agents={agents}
+                            total={agentsTotal}
+                            assignedAgentIds={assignedAgentIds}
+                        />
+
+                        {/* External link */}
+                        {externalWebsiteUrl && (
+                            <Link
+                                href={externalWebsiteUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="rounded-lg border border-border dark:border-border-dark p-2 text-text-secondary dark:text-text-secondary-dark hover:border-primary/40 hover:text-primary dark:hover:text-primary transition-colors"
+                            >
+                                <IconLink className="w-4 h-4" />
+                            </Link>
+                        )}
+                    </div>
+
+                    <div className="min-w-0 sm:col-start-1">
                         {/* Description */}
                         {work.description && (
                             <CollapsibleMarkdown
@@ -158,9 +195,9 @@ export function WorkHeader({
                             {appSource && <AppSourceRelation summary={appSource} />}
 
                             {/* Slug */}
-                            <div className="flex items-center gap-1 text-[11px] text-text-secondary dark:text-text-secondary-dark">
-                                <Cog className="w-3.5 h-3.5 opacity-60" />
-                                <code className="rounded bg-black/5 px-1.5 py-0.5 font-mono dark:bg-white/8">
+                            <div className="flex min-w-0 items-center gap-1 text-[11px] text-text-secondary dark:text-text-secondary-dark">
+                                <Cog className="w-3.5 h-3.5 shrink-0 opacity-60" />
+                                <code className="min-w-0 wrap-break-word rounded bg-black/5 px-1.5 py-0.5 font-mono dark:bg-white/8">
                                     {work.slug}
                                 </code>
                             </div>
@@ -204,39 +241,6 @@ export function WorkHeader({
                                 <span>{dateTimeText(work.createdAt, SHORT_DATE)}</span>
                             </div>
                         </div>
-                    </div>
-
-                    <div className="flex items-center gap-2 shrink-0">
-                        {/* Work pause — editors and above, the bar the API enforces. */}
-                        {canEdit && (
-                            <WorkPauseControl
-                                workId={work.id}
-                                workName={work.name}
-                                paused={isPaused}
-                            />
-                        )}
-
-                        {/* Agents on this Work — list + the two on-ramps in
-                            the dropdown footer: assign an existing Agent, or
-                            create a new one (the FU-3 flow). */}
-                        <WorkAgentsDropdown
-                            workId={work.id}
-                            agents={agents}
-                            total={agentsTotal}
-                            assignedAgentIds={assignedAgentIds}
-                        />
-
-                        {/* External link */}
-                        {externalWebsiteUrl && (
-                            <Link
-                                href={externalWebsiteUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="rounded-lg border border-border dark:border-border-dark p-2 text-text-secondary dark:text-text-secondary-dark hover:border-primary/40 hover:text-primary dark:hover:text-primary transition-colors"
-                            >
-                                <IconLink className="w-4 h-4" />
-                            </Link>
-                        )}
                     </div>
                 </div>
             </div>

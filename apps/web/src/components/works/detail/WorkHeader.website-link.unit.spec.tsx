@@ -79,6 +79,21 @@ describe('WorkHeader: the link to the published site', () => {
     });
 });
 
+describe('WorkHeader: the buttons', () => {
+    afterEach(cleanup);
+
+    it('stand between the name and the details, so a phone shows them below the name', () => {
+        render(<WorkHeader work={work} />);
+
+        const buttons = screen.getByTestId('work-header-actions');
+        const name = screen.getByRole('heading', { name: 'Herbs' });
+        const slug = screen.getByText('herbs');
+
+        expect(buttons.compareDocumentPosition(name)).toBe(Node.DOCUMENT_POSITION_PRECEDING);
+        expect(buttons.compareDocumentPosition(slug)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    });
+});
+
 describe('WorkHeader: the organization of the Work', () => {
     afterEach(cleanup);
 
