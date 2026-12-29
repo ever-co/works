@@ -206,6 +206,21 @@ describe('InboxApiModule — INBOX_PRODUCER binding', () => {
             messageKey: 'deliveryPosts.answerWithdrawn',
             messageParams: { question: 'Use Postgres?' },
         });
+
+        await thread.approvedActionFinished?.({
+            userId: 'u1',
+            taskId: 't1',
+            action: 'Send "Offer for March" to ann@example.com',
+            done: true,
+        });
+
+        expect(chat.post).toHaveBeenLastCalledWith(
+            'u1',
+            expect.objectContaining({
+                body: 'What was approved is done: Send "Offer for March" to ann@example.com',
+                messageKey: 'deliveryPosts.approvedActionDone',
+            }),
+        );
     });
 
     it('the cyclic graph shape boots (this hangs with useExisting)', async () => {

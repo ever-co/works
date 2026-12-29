@@ -4411,7 +4411,9 @@
                 "runBudgetReachedNotSaved": "已达到单次运行的上限 {cap}，运行已停止。本次运行的更改未能保存到此任务的分支上。恢复运行即可按相同上限继续。",
                 "answerRoutingFailed": "已保存，但无法作为问题的回答发送给运行。请在收件箱中查看该问题，如果仍未解决，请在那里回答。",
                 "answerTooLong": "已保存，但未作为问题的回答发送：内容超过 {limit} 个字符。请缩短后重新发送，或在收件箱中回答。",
-                "answerWithdrawn": "对“{question}”的先前回答已撤回，正在等待新的回答。"
+                "answerWithdrawn": "对“{question}”的先前回答已撤回，正在等待新的回答。",
+                "approvedActionDone": "已执行获批的操作：{action}",
+                "approvedActionFailed": "未能执行获批的操作：{action}。原因写在“我的决策”中的该项里。"
             },
             "changesSheet": {
                 "title": "变更",

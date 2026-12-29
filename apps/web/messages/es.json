@@ -4442,7 +4442,9 @@
                 "runBudgetReachedNotSaved": "Detenida en el límite de {cap} para una ejecución. No se pudieron guardar los cambios de esta ejecución en la rama de esta Tarea. Reanuda la ejecución para seguir con el mismo límite.",
                 "answerRoutingFailed": "Guardado, pero no se pudo enviar a la ejecución como respuesta a la pregunta. Revisa la pregunta en la Bandeja de entrada y responde allí si sigue abierta.",
                 "answerTooLong": "Guardado, pero no enviado como respuesta a la pregunta: el texto supera los {limit} caracteres. Acórtalo y envíalo de nuevo, o responde en la Bandeja de entrada.",
-                "answerWithdrawn": "La respuesta anterior a «{question}» se retiró. Falta una nueva."
+                "answerWithdrawn": "La respuesta anterior a «{question}» se retiró. Falta una nueva.",
+                "approvedActionDone": "Lo aprobado está hecho: {action}",
+                "approvedActionFailed": "No se pudo hacer lo aprobado: {action}. El motivo está en la decisión, en «Mis decisiones»."
             },
             "changesSheet": {
                 "title": "Cambios",

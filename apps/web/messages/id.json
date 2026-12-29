@@ -4411,7 +4411,9 @@
                 "runBudgetReachedNotSaved": "Berhenti pada batas {cap} untuk satu eksekusi. Perubahan dari eksekusi ini tidak dapat disimpan di branch Tugas ini. Lanjutkan eksekusi untuk meneruskan dengan batas yang sama.",
                 "answerRoutingFailed": "Disimpan, tetapi tidak dapat dikirim ke eksekusi sebagai jawaban atas pertanyaan itu. Periksa pertanyaannya di kotak masuk dan jawab di sana jika masih terbuka.",
                 "answerTooLong": "Disimpan, tetapi tidak dikirim sebagai jawaban atas pertanyaan itu: panjangnya lebih dari {limit} karakter. Persingkat lalu kirim lagi, atau jawab di kotak masuk.",
-                "answerWithdrawn": "Jawaban sebelumnya untuk \"{question}\" ditarik. Menunggu jawaban baru."
+                "answerWithdrawn": "Jawaban sebelumnya untuk \"{question}\" ditarik. Menunggu jawaban baru.",
+                "approvedActionDone": "Yang disetujui sudah dijalankan: {action}",
+                "approvedActionFailed": "Yang disetujui tidak dapat dijalankan: {action}. Alasannya ada pada keputusan di “Keputusan Saya”."
             },
             "changesSheet": {
                 "title": "Perubahan",

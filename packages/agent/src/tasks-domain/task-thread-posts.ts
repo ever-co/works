@@ -65,6 +65,10 @@ export const TASK_THREAD_POST_ENGLISH = Object.freeze({
     // My Decisions — the owner took back an answer (`InboxAnswerUndoService`). Names the question,
     // never the answer: the answer may be private to its owner, and everyone on the Task reads this.
     answerWithdrawn: 'The earlier answer to "{question}" was withdrawn. It waits for a new one.',
+    // An action the trust ladder had stopped (`HeldActionExecutor`).
+    approvedActionDone: 'What was approved is done: {action}',
+    approvedActionFailed:
+        'What was approved could not be done: {action}. The decision in My Decisions says why.',
 } as const);
 
 export type TaskThreadPostLeaf = keyof typeof TASK_THREAD_POST_ENGLISH;
