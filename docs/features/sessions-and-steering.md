@@ -179,6 +179,8 @@ The response tells you which of two things happened:
 
 In Task chat, posting a message while a run is live steers that run rather than dispatching a second one.
 
+A message queued into a Task run whose Agent is done already, while its checks run or its pull request is opened, is not lost: the Agent's [next run starts with it](./task-isolation.md#when-a-run-is-finished).
+
 On the session detail the message box appears whenever the run is live **or** awaiting input, with **Interrupt** beside it while the run is `running` and **Cancel** while it is open at all. The two outcomes read back as _"Message queued — it will be injected into the live run."_ and _"This run already finished — start a new run to continue."_ Every steer, interrupt and resume is stamped into the run's own log under the `steering` step, carrying the acting user — best-effort, so an audit-row failure never fails the control action it describes.
 
 ## Interrupting
