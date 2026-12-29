@@ -33,7 +33,7 @@ import { createAgentViaAPI } from './helpers/agents-tasks';
  *       * non-tenant targetType WITHOUT targetId → 400 "targetId is required when targetType=<t>."
  *       * unknown targetType → 400 (class-validator enum guard:
  *         "targetType must be one of the following values: …").
- *       * an IDENTICAL (skill+targetType+targetId) binding → 500 (uq_skill_binding).
+ *       * an IDENTICAL (skill+targetType+targetId) binding → 409 (skill_already_attached).
  *       * targetId OWNERSHIP IS ENFORCED (hardened): a non-tenant targetId must
  *         be a REAL entity the caller owns — SkillsService.createBinding runs
  *         assertOwnedScope(userId, targetType, targetId). Binding onto a FOREIGN
