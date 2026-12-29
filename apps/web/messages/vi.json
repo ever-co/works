@@ -6767,6 +6767,10 @@
                     "strategySkip": "Bỏ qua (giữ hiện có)",
                     "strategyOverwrite": "Ghi đè hiện có",
                     "strategyRename": "Nhập với slug mới",
+                    "notOverwritable": {
+                        "otherOwner": "Đây là một Work khác: chủ sở hữu không phải là chủ sở hữu của Work trong tệp, nên lần nhập này không thể ghi đè. Hãy bỏ qua, hoặc nhập Work trong tệp với slug mới.",
+                        "severalWorks": "Một lần nhập trước đã tạo nhiều Work của bạn từ mục này, nên không rõ cần ghi đè Work nào. Hãy bỏ qua, hoặc nhập với slug mới."
+                    },
                     "secretsIncluded": "Xuất này bao gồm cài đặt bí mật sẽ được nhập.",
                     "maskedSecretsWarning": "Tệp này chứa giá trị bí mật bị che (MASKED:***). Vui lòng mở tệp JSON và thay thế tất cả giá trị bị che bằng khóa API và thông tin xác thực thực của bạn trước khi nhập. Giá trị bị che sẽ bị bỏ qua trong quá trình nhập.",
                     "repositoriesWillBeCreated": "{count} kho lưu trữ riêng tư sẽ được tạo trong tài khoản Git {account}.",

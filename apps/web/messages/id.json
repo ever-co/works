@@ -6767,6 +6767,10 @@
                     "strategySkip": "Lewati (simpan yang ada)",
                     "strategyOverwrite": "Timpa yang ada",
                     "strategyRename": "Impor dengan slug baru",
+                    "notOverwritable": {
+                        "otherOwner": "Ini Work lain: pemiliknya bukan pemilik Work di dalam file, jadi impor tidak bisa menimpanya. Lewati, atau impor Work dari file dengan slug baru.",
+                        "severalWorks": "Impor sebelumnya membuat beberapa Work Anda dari entri ini, jadi tidak jelas mana yang harus ditimpa. Lewati, atau impor dengan slug baru."
+                    },
                     "secretsIncluded": "Ekspor ini menyertakan pengaturan rahasia yang akan diimpor.",
                     "maskedSecretsWarning": "File ini berisi nilai rahasia tersembunyi (MASKED:***). Buka file JSON dan ganti semua nilai tersembunyi dengan kunci API dan kredensial asli Anda sebelum mengimpor. Nilai tersembunyi akan dilewati saat impor.",
                     "repositoriesWillBeCreated": "{count} repositori privat akan dibuat di akun Git {account}.",

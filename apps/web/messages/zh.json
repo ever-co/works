@@ -6767,6 +6767,10 @@
                     "strategySkip": "跳过（保留现有）",
                     "strategyOverwrite": "覆盖现有",
                     "strategyRename": "使用新 slug 导入",
+                    "notOverwritable": {
+                        "otherOwner": "这是另一个 Work：它的所有者与文件中的 Work 不同，因此导入无法覆盖它。请跳过，或使用新 slug 导入文件中的 Work。",
+                        "severalWorks": "之前的一次导入用此条目创建了您的多个 Work，因此无法判断应覆盖哪一个。请跳过，或使用新 slug 导入。"
+                    },
                     "secretsIncluded": "此导出包含将导入的机密设置。",
                     "maskedSecretsWarning": "此文件包含掩码机密值 (MASKED:***)。请打开 JSON 文件，并在导入前将所有掩码值替换为您的真实 API 密钥和凭据。导入期间将跳过掩码值。",
                     "repositoriesWillBeCreated": "将在 Git 账户 {account} 中创建 {count} 个私有仓库。",

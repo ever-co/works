@@ -1226,6 +1226,15 @@ export class WorkRepository {
         return row?.importedFromOwner ?? null;
     }
 
+    /** The person's Works of this short name, under any owner or none, the oldest first. */
+    async findAllByUserAndSlug(userId: string, slug: string): Promise<Work[]> {
+        return this.repository.find({
+            where: { userId, slug },
+            relations: ['user'],
+            order: { createdAt: 'ASC' },
+        });
+    }
+
     /** How many of the person's Works have this short name, under any owner. */
     async countByUserAndSlug(userId: string, slug: string): Promise<number> {
         return this.repository.count({ where: { userId, slug } });

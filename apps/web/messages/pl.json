@@ -6767,6 +6767,10 @@
                     "strategySkip": "Pomiń (zachowaj istniejący)",
                     "strategyOverwrite": "Nadpisz istniejący",
                     "strategyRename": "Importuj z nowym identyfikatorem",
+                    "notOverwritable": {
+                        "otherOwner": "To inny Work: ma innego właściciela niż Work z pliku, więc import nie może go nadpisać. Pomiń go albo zaimportuj Work z pliku z nowym identyfikatorem.",
+                        "severalWorks": "Wcześniejszy import utworzył z tego wpisu kilka Twoich Works, więc nie wiadomo, który nadpisać. Pomiń go albo zaimportuj z nowym identyfikatorem."
+                    },
                     "secretsIncluded": "Ten eksport zawiera tajne ustawienia, które zostaną zaimportowane.",
                     "maskedSecretsWarning": "Ten plik zawiera zamaskowane wartości tajne (MASKED:***). Otwórz plik JSON i zastąp wszystkie zamaskowane wartości prawdziwymi kluczami API i poświadczeniami przed importem. Zamaskowane wartości zostaną pominięte podczas importu.",
                     "repositoriesWillBeCreated": "Prywatne repozytoria, które zostaną utworzone na koncie Git {account}: {count}",

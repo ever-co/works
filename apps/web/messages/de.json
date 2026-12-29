@@ -7150,6 +7150,10 @@
                     "strategySkip": "Überspringen (vorhandenes behalten)",
                     "strategyOverwrite": "Vorhandenes überschreiben",
                     "strategyRename": "Mit neuem Slug importieren",
+                    "notOverwritable": {
+                        "otherOwner": "Das ist ein anderer Work: Er hat einen anderen Eigentümer als der in der Datei, deshalb kann der Import ihn nicht überschreiben. Überspringen Sie ihn, oder importieren Sie den Work der Datei mit neuem Slug.",
+                        "severalWorks": "Ein früherer Import hat aus diesem Eintrag mehrere Ihrer Works gemacht, deshalb ist nicht klar, welcher überschrieben werden soll. Überspringen Sie ihn, oder importieren Sie ihn mit neuem Slug."
+                    },
                     "secretsIncluded": "Dieser Export enthält geheime Einstellungen, die importiert werden.",
                     "maskedSecretsWarning": "Diese Datei enthält maskierte geheime Werte (MASKED:***). Bitte öffnen Sie die JSON-Datei und ersetzen Sie alle maskierten Werte durch Ihre echten API-Schlüssel und Anmeldeinformationen vor dem Importieren. Maskierte Werte werden beim Import übersprungen.",
                     "repositoriesWillBeCreated": "{count, plural, one {# privates Repository wird} other {# private Repositorys werden}} im Git-Konto {account} erstellt.",

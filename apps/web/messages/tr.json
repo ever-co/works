@@ -6767,6 +6767,10 @@
                     "strategySkip": "Atla (mevcudu koru)",
                     "strategyOverwrite": "Mevcudu üzerine yaz",
                     "strategyRename": "Yeni slug ile içe aktar",
+                    "notOverwritable": {
+                        "otherOwner": "Bu başka bir Work: sahibi, dosyadaki Work’ün sahibi değil, bu yüzden içe aktarma onun üzerine yazamaz. Onu atlayın veya dosyadaki Work’ü yeni bir slug ile içe aktarın.",
+                        "severalWorks": "Önceki bir içe aktarma bu kayıttan birden fazla Work oluşturdu, bu yüzden hangisinin üzerine yazılacağı belli değil. Kaydı atlayın veya yeni bir slug ile içe aktarın."
+                    },
                     "secretsIncluded": "Bu dışa aktarma, içe aktarılacak gizli ayarlar içeriyor.",
                     "maskedSecretsWarning": "Bu dosya maskelenmiş gizli değerler (MASKED:*** ) içeriyor. Lütfen JSON dosyasını açın ve içe aktarmadan önce tüm maskelenmiş değerleri gerçek API anahtarlarınız ve kimlik bilgilerinizle değiştirin. Maskelenmiş değerler içe aktarma sırasında atlanacak.",
                     "repositoriesWillBeCreated": "{account} Git hesabında {count} özel depo oluşturulacak.",
