@@ -581,7 +581,6 @@ export const HELP_ARTICLES = [
                 text: 'Mentioning somebody in the chat',
                 level: 2,
             },
-            { id: 'files-in-the-chat', text: 'Sending files in the chat', level: 3 },
             { id: 'correcting-your-message', text: 'Correcting your message', level: 3 },
             {
                 id: 'editing-a-task-afterwards',
