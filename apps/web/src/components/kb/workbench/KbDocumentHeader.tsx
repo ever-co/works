@@ -103,7 +103,7 @@ export function KbDocumentHeader({ workId, document }: KbDocumentHeaderProps) {
                 }}
                 aria-label={t('panes.editor.title')}
                 className={cn(
-                    'min-w-0 grow basis-full bg-transparent text-base font-semibold outline-none @lg:basis-0 rtl:text-right',
+                    'min-w-0 grow basis-full text-ellipsis bg-transparent text-base font-semibold outline-none @lg:basis-0 rtl:text-right',
                     'text-text dark:text-text-dark',
                     'focus:ring-2 focus:ring-primary/40 focus:rounded',
                     'px-1 py-0.5',
