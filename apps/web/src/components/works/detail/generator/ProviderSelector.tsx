@@ -43,8 +43,8 @@ export function ProviderSelector({
     );
 
     return (
-        <div className="flex items-center gap-4 px-5 py-3">
-            <div className="w-36 shrink-0">
+        <div className="flex flex-col gap-2 px-5 py-3 sm:flex-row sm:items-center sm:gap-4">
+            <div className="shrink-0 sm:w-36">
                 <code className="text-xs font-mono font-medium text-text-secondary dark:text-text-secondary-dark bg-surface-secondary dark:bg-surface-secondary-dark px-1.5 py-0.5 rounded">
                     {label}
                 </code>
