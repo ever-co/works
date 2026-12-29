@@ -653,7 +653,7 @@ export function TaskDetailClient({
                                                     : '👤'}
                                         </div>
                                         <div className="min-w-0 flex-1">
-                                            <div className="flex items-center justify-between gap-2 text-[11px] text-text-muted">
+                                            <div className="flex flex-wrap items-center justify-between gap-x-2 text-[11px] text-text-muted">
                                                 <TaskChatAuthorName
                                                     message={m}
                                                     words={authorWords}
