@@ -101,7 +101,7 @@ export function ConfirmActionDialog({
                         </label>
                     ) : null}
                     <DialogFooter>
-                        <Button type="button" variant="secondary" onClick={onCancel}>
+                        <Button type="button" variant="ghost" onClick={onCancel}>
                             {t('cancel')}
                         </Button>
                         <Button

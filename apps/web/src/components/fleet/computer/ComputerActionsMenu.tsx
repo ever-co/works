@@ -463,7 +463,7 @@ export function ComputerActionsMenu({
                             </DialogDescription>
                         </DialogHeader>
                         <DialogFooter>
-                            <Button variant="secondary" onClick={() => setDrainOpen(false)}>
+                            <Button variant="ghost" onClick={() => setDrainOpen(false)}>
                                 {t('cancel')}
                             </Button>
                             <Button
@@ -518,7 +518,7 @@ export function ComputerActionsMenu({
                         <DialogFooter>
                             <Button
                                 type="button"
-                                variant="secondary"
+                                variant="ghost"
                                 onClick={() => setRemoveOpen(false)}
                             >
                                 {t('cancel')}

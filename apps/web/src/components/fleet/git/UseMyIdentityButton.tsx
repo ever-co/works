@@ -145,7 +145,7 @@ export function UseMyIdentityButton({
                     <DialogFooter>
                         <Button
                             type="button"
-                            variant="secondary"
+                            variant="ghost"
                             onClick={() => setProposal(null)}
                             disabled={pending}
                         >
