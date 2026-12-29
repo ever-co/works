@@ -56,7 +56,7 @@ export function RepositoryNameCheck({ workId, children, movedHint }: RepositoryN
                     data-testid="repository-name-check"
                     onClick={() => void handleCheck()}
                 >
-                    {!isChecking && <RefreshCw className="me-1.5 h-3.5 w-3.5" />}
+                    {!isChecking && <RefreshCw className="h-3.5 w-3.5" />}
                     {t('action')}
                 </Button>
             </div>
