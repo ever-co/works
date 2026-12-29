@@ -3121,7 +3121,7 @@
                     "provider": "Dostawca",
                     "model": "Model",
                     "providerDefault": "domyślny model dostawcy",
-                    "cost": "Pierwsze wywołanie, samo wejście",
+                    "cost": "Koszt pierwszego wywołania, samo wejście",
                     "costAbout": "około {cost}",
                     "costUnknown": "nieznany",
                     "none": "Nie skonfigurowano dostawcy AI, więc uruchomienie by się nie powiodło.",

@@ -3121,7 +3121,7 @@
                     "provider": "プロバイダー",
                     "model": "モデル",
                     "providerDefault": "プロバイダーの既定",
-                    "cost": "最初の呼び出し、入力のみ",
+                    "cost": "最初の呼び出しの費用、入力のみ",
                     "costAbout": "約 {cost}",
                     "costUnknown": "不明",
                     "none": "AI プロバイダーが設定されていないため、実行は失敗します。",

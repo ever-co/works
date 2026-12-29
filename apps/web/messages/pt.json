@@ -3121,7 +3121,7 @@
                     "provider": "Provedor",
                     "model": "Modelo",
                     "providerDefault": "o padrão do provedor",
-                    "cost": "Primeira chamada, só entrada",
+                    "cost": "Custo da primeira chamada, só entrada",
                     "costAbout": "cerca de {cost}",
                     "costUnknown": "desconhecido",
                     "none": "Nenhum provedor de IA está configurado, então uma execução falharia.",

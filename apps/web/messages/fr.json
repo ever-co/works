@@ -3152,7 +3152,7 @@
                     "provider": "Fournisseur",
                     "model": "Modèle",
                     "providerDefault": "celui du fournisseur par défaut",
-                    "cost": "Premier appel, entrée seule",
+                    "cost": "Coût du premier appel, entrée seule",
                     "costAbout": "environ {cost}",
                     "costUnknown": "inconnu",
                     "none": "Aucun fournisseur d'IA n'est configuré : une exécution échouerait.",

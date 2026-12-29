@@ -3365,7 +3365,7 @@
                     "provider": "Provider",
                     "model": "Model",
                     "providerDefault": "the provider's default",
-                    "cost": "First call, input only",
+                    "cost": "Cost of the first call, input only",
                     "costAbout": "about {cost}",
                     "costUnknown": "unknown",
                     "none": "No AI provider is set up, so a run would fail.",

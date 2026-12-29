@@ -3121,7 +3121,7 @@
                     "provider": "Sağlayıcı",
                     "model": "Model",
                     "providerDefault": "sağlayıcının varsayılanı",
-                    "cost": "İlk çağrı, yalnızca girdi",
+                    "cost": "İlk çağrının maliyeti, yalnızca girdi",
                     "costAbout": "yaklaşık {cost}",
                     "costUnknown": "bilinmiyor",
                     "none": "Bir yapay zeka sağlayıcısı ayarlanmadığı için çalıştırma başarısız olurdu.",
