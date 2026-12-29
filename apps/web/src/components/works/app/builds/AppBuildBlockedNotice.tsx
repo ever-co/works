@@ -10,6 +10,7 @@ import {
 } from '@ever-works/contracts';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
+import { cn } from '@/lib/utils/cn';
 import { appEnvironmentHref } from '@/lib/works/app-environment-link';
 import {
     appBuildMessageParams,
@@ -79,6 +80,12 @@ function linkFor(
     }
 }
 
+/** These lead to the Deploy page, which opens only for people who may edit the App. */
+const ACTIONS_WITH_EDIT_ACCESS: ReadonlySet<AppBuildBlockedAction> = new Set([
+    'setValue',
+    'openEnvironment',
+]);
+
 const actionClass =
     'inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline dark:text-primary-dark';
 
@@ -90,6 +97,8 @@ export function AppBuildBlockedNotice(props: AppBuildBlockedNoticeProps) {
     const params = appBuildMessageParams(props.build.blockedDetail ?? undefined);
     const action = APP_BUILD_BLOCKED_REASON_ACTIONS[reason];
     const link = action ? linkFor(action, props) : null;
+    const isForEditors = action !== null && ACTIONS_WITH_EDIT_ACCESS.has(action);
+    const isOutOfReach = isForEditors && !props.canEdit;
 
     return (
         <div
@@ -111,10 +120,25 @@ export function AppBuildBlockedNotice(props: AppBuildBlockedNoticeProps) {
                     <ExternalLink className="h-3 w-3" aria-hidden="true" />
                 </a>
             )}
-            {action && link?.kind === 'internal' && (
+            {action && link?.kind === 'internal' && !isOutOfReach && (
                 <Link href={link.href} className={actionClass}>
                     {t(`blockedAction.${action}`)}
                 </Link>
+            )}
+            {action && isOutOfReach && (
+                <>
+                    <button
+                        type="button"
+                        disabled
+                        className={cn(
+                            actionClass,
+                            'cursor-not-allowed opacity-60 hover:no-underline',
+                        )}
+                    >
+                        {t(`blockedAction.${action}`)}
+                    </button>
+                    <span className="text-xs">{t('viewerDisabled')}</span>
+                </>
             )}
             {action && link?.kind === 'rebuild' && props.onRebuild && (
                 <button
