@@ -169,13 +169,16 @@ export function toJqlDateTime(iso: string): string {
 	)}:${pad(date.getUTCMinutes())}`;
 }
 
+/** The order of the issues in a sweep: `DESC` is newest change first. */
+export type JiraSweepOrder = 'ASC' | 'DESC';
+
 /** Build the bounded, ordered JQL the sweep runs. */
-export function buildJql(since: string, projectKeys: string[]): string {
+export function buildJql(since: string, projectKeys: string[], order: JiraSweepOrder = 'ASC'): string {
 	const clauses = [`updated >= "${toJqlDateTime(since)}"`];
 	if (projectKeys.length > 0) {
 		clauses.push(`project in (${projectKeys.join(', ')})`);
 	}
-	return `${clauses.join(' AND ')} ORDER BY updated ASC`;
+	return `${clauses.join(' AND ')} ORDER BY updated ${order}`;
 }
 
 /** One node of an Atlassian Document Format tree (only what we read). */
@@ -209,8 +212,10 @@ export function adfToText(value: unknown): string {
  * Opaque pull cursor. `n` is the API's `nextPageToken`, `s` the
  * effective since-watermark the sweep was started with (kept here so
  * later pages of the same sweep use the SAME window), `f` flags a
- * first-pull backfill sweep and `b` counts pages used (backfill page
- * bound). Malformed input restarts the sweep — safe, the ingest
+ * first-pull backfill sweep, `b` counts pages used (backfill page
+ * bound) and `o` flags a sweep that reads the newest change first: Jira
+ * answers a page token only for the query it came from, so later pages
+ * keep the order. Malformed input restarts the sweep — safe, the ingest
  * pipeline dedupes on `(source, sourceEventId)`.
  */
 interface JiraPullCursor {
@@ -218,6 +223,7 @@ interface JiraPullCursor {
 	s: string;
 	f?: 1;
 	b?: number;
+	o?: 1;
 }
 
 function parsePullCursor(cursor: string | undefined): JiraPullCursor | undefined {
@@ -399,6 +405,7 @@ export class JiraConnectorPlugin implements IConnectorPlugin, IEventSourcePlugin
 			backfillDays: {
 				type: 'number',
 				title: 'Historical backfill window in days on first pull (0 = off, max 90)',
+				description: `The first read brings at most the ${JIRA_PULL_PAGE_SIZE * JIRA_BACKFILL_MAX_PAGES} issues that changed last. "Bring in older items" gets the rest.`,
 				default: 0,
 				minimum: 0,
 				maximum: 90
@@ -525,7 +532,8 @@ export class JiraConnectorPlugin implements IConnectorPlugin, IEventSourcePlugin
 	 *
 	 * First pull (epoch/absent watermark, no cursor): the window is
 	 * `now - backfillDays` when the opt-in backfill is on, otherwise
-	 * `now` — history stays untouched unless the user asked for it.
+	 * `now` — history stays untouched unless the user asked for it. It is
+	 * read newest change first, every later pull oldest first.
 	 */
 	async pullEvents(input: EventSourcePullInput): Promise<EventSourcePullResult> {
 		const credentials = resolveCredentials(undefined, input.settings);
@@ -540,12 +548,14 @@ export class JiraConnectorPlugin implements IConnectorPlugin, IEventSourcePlugin
 		let since: string;
 		let backfill: boolean;
 		let pagesUsed: number;
+		let order: JiraSweepOrder = 'ASC';
 
 		if (cursor) {
 			pageToken = cursor.n;
 			since = cursor.s;
 			backfill = cursor.f === 1;
 			pagesUsed = cursor.b ?? 0;
+			if (cursor.o === 1) order = 'DESC';
 		} else {
 			const sinceMs = Date.parse(input.since);
 			const firstPull = !Number.isFinite(sinceMs) || sinceMs <= 0;
@@ -554,6 +564,8 @@ export class JiraConnectorPlugin implements IConnectorPlugin, IEventSourcePlugin
 				const start = backfillDays > 0 ? Date.now() - backfillDays * 86400_000 : Date.now();
 				since = new Date(start).toISOString();
 				backfill = backfillDays > 0;
+				// The page bound cuts the end off, so the oldest changes have to be there.
+				if (backfill) order = 'DESC';
 			} else {
 				since = new Date(sinceMs).toISOString();
 				backfill = false;
@@ -565,7 +577,7 @@ export class JiraConnectorPlugin implements IConnectorPlugin, IEventSourcePlugin
 		const client = this.createClient(credentials);
 		const projectKeys = resolveProjectKeys(input.settings);
 		const page = await client.searchIssues({
-			jql: buildJql(since, projectKeys),
+			jql: buildJql(since, projectKeys, order),
 			maxResults: JIRA_PULL_PAGE_SIZE,
 			fields: [...JIRA_ISSUE_FIELDS],
 			...(pageToken ? { nextPageToken: pageToken } : {})
@@ -586,12 +598,12 @@ export class JiraConnectorPlugin implements IConnectorPlugin, IEventSourcePlugin
 		const nextPageToken =
 			typeof page.nextPageToken === 'string' && page.nextPageToken.length > 0 ? page.nextPageToken : undefined;
 
-		const next: JiraPullCursor | undefined =
-			nextPageToken && !pageBudgetExhausted
-				? { n: nextPageToken, s: since, ...(backfill ? { f: 1 as const } : {}), b: pagesUsed }
-				: undefined;
+		if (!nextPageToken || pageBudgetExhausted) return { events };
 
-		return next ? { events, nextCursor: JSON.stringify(next) } : { events };
+		const next: JiraPullCursor = { n: nextPageToken, s: since, b: pagesUsed };
+		if (backfill) next.f = 1;
+		if (order === 'DESC') next.o = 1;
+		return { events, nextCursor: JSON.stringify(next) };
 	}
 
 	/**
