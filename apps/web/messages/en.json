@@ -1369,6 +1369,7 @@
                 "manual": "Leave in backlog"
             },
             "detail": {
+                "olderTasks": "Older Tasks are on the Tasks page with “{name}” switched on.",
                 "title": "Trigger",
                 "fireNow": "Fire now",
                 "pause": "Pause",
@@ -4081,6 +4082,18 @@
                 "add": "Add",
                 "saveFailed": "That did not work, and nothing changed. Try again."
             },
+            "cancelRuns": {
+                "title": "Stop the run too?",
+                "working": "{count, plural, one {{agents} is working on this Task.} other {{agents} are working on this Task.}}",
+                "stopToo": "Cancel Task and stop the run",
+                "taskOnly": "Cancel Task only",
+                "stillWorking": "{count, plural, one {{agents} is still working on it.} other {{agents} are still working on it.}}",
+                "stopRun": "Stop the run",
+                "stopped": "{count, plural, one {The run was stopped.} other {The runs were stopped.}}",
+                "stopFailed": "The run could not be stopped. Try again.",
+                "takenOut": "{count, plural, one {The run that waited was taken out of the queue.} other {The runs that waited were taken out of the queue.}}",
+                "someAgent": "An Agent"
+            },
             "sendBack": {
                 "action": "Send back",
                 "title": "Send this Task back",
@@ -4100,6 +4113,11 @@
                 "unnamed": "File without a name",
                 "unavailable": "No longer available",
                 "dropHere": "Drop the files here"
+            },
+            "chatThread": {
+                "showEarlier": "Show earlier messages ({count})",
+                "earlierFailed": "Earlier messages could not be loaded.",
+                "newMessage": "New message from {name}"
             },
             "chatEdit": {
                 "field": "Your message",
@@ -4248,6 +4266,12 @@
                 "waitingShowOnly": "Show only Tasks that wait for your decision",
                 "waitingShowAll": "Show all Tasks again",
                 "waitingNone": "No Task is waiting for your decision."
+            },
+            "boardHidden": {
+                "show": "Show trigger Tasks",
+                "showTitle": "Also shows the Tasks a trigger keeps off the board.",
+                "chip": "Hidden",
+                "chipTitle": "A trigger keeps this off the board."
             },
             "boardSubtasks": {
                 "show": "Show sub-tasks",

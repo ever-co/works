@@ -142,6 +142,9 @@ export const TASKS_BOARD_SUBTASKS_PARAM = 'subtasks';
 /** `?templates=1`: the recurring Tasks stand in the columns as cards too. */
 export const TASKS_BOARD_TEMPLATES_PARAM = 'templates';
 
+/** `?hidden=1`: the Tasks a trigger keeps off the board are shown too, in every view. */
+export const TASKS_BOARD_HIDDEN_PARAM = 'hidden';
+
 /** `?recurring=1`: the strip above the columns names every recurring Task. */
 export const TASKS_BOARD_RECURRING_PARAM = 'recurring';
 

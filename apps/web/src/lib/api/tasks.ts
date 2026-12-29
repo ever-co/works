@@ -235,6 +235,8 @@ export interface Task {
     startedAt: string | null;
     completedAt: string | null;
     isRecurring: boolean;
+    /** A trigger made this Task and keeps it off the board. */
+    hiddenFromBoard?: boolean;
     recurrenceRule: string | null;
     /** Alternative recurring cadence — 5-field cron (XOR with recurrenceRule). */
     recurrenceCron?: string | null;
@@ -351,6 +353,8 @@ export interface ListTasksQuery {
     offset?: number;
     /** Kanban run cockpit (Wave 2) — embed each row's latest AgentRun. */
     includeRun?: boolean;
+    /** Also the Tasks a trigger keeps off the board. */
+    includeHidden?: boolean;
     /**
      * APW-08 T24 — the App Work Tasks tab's Delivery filter: delivery states and/or `waiting`
      * (not merged yet), OR-ed.
@@ -380,6 +384,7 @@ function buildQuery(q: ListTasksQuery = {}): string {
     if (q.limit !== undefined) params.set('limit', String(q.limit));
     if (q.offset !== undefined) params.set('offset', String(q.offset));
     if (q.includeRun) params.set('includeRun', 'true');
+    if (q.includeHidden) params.set('includeHidden', 'true');
     if (q.deliveryState) {
         const tokens = typeof q.deliveryState === 'string' ? [q.deliveryState] : q.deliveryState;
         if (tokens.length > 0) params.set('deliveryState', tokens.join(','));
@@ -527,6 +532,26 @@ function buildBoardQuery(q: TaskBoardQuery = {}, extra: Record<string, string> =
     for (const [key, value] of Object.entries(extra)) params.set(key, value);
     const s = params.toString();
     return s ? `?${s}` : '';
+}
+
+/** Which runs end with the Task: those that wait for their turn, or also those that work on it. */
+export type TaskStopRuns = 'waiting' | 'all';
+
+/** A run that works on a Task, with the name of its Agent (empty when that is unknown). */
+export interface WorkingTaskRun {
+    id: string;
+    agentId: string;
+    agentName: string;
+}
+
+export interface CancelledTask extends Task {
+    stoppedRuns?: number;
+    liveRuns?: WorkingTaskRun[];
+}
+
+function refusesStopRuns(err: unknown): boolean {
+    if (!(err instanceof ApiResponseError)) return false;
+    return err.statusCode === 400 && err.message.includes('stopRuns');
 }
 
 export const tasksAPI = {
@@ -778,14 +803,36 @@ export const tasksAPI = {
         });
     },
 
-    async listChat(id: string, opts: { limit?: number; offset?: number } = {}) {
+    /**
+     * Cancel a Task and end its runs. An API from before `stopRuns` refuses the
+     * field; the Task is then cancelled as it always was, and the answer says
+     * nothing about runs.
+     */
+    async cancelWithRuns(id: string, stopRuns: TaskStopRuns): Promise<CancelledTask> {
+        try {
+            return await serverMutation<CancelledTask>({
+                endpoint: `/tasks/${id}/transition`,
+                data: { to: 'cancelled', force: false, stopRuns },
+                method: 'POST',
+                wrapInData: false,
+            });
+        } catch (err) {
+            if (!refusesStopRuns(err)) throw err;
+            return tasksAPI.transition(id, 'cancelled');
+        }
+    },
+
+    /** `meta` comes with `newest` only, and never from an API that does not know `newest`. */
+    async listChat(id: string, opts: { limit?: number; offset?: number; newest?: boolean } = {}) {
         const params = new URLSearchParams();
+        if (opts.newest) params.set('newest', 'true');
         if (opts.limit !== undefined) params.set('limit', String(opts.limit));
         if (opts.offset !== undefined) params.set('offset', String(opts.offset));
         const qs = params.toString();
-        return serverFetch<{ data: TaskChatMessage[] }>(`/tasks/${id}/chat${qs ? `?${qs}` : ''}`, {
-            method: 'GET',
-        });
+        return serverFetch<{ data: TaskChatMessage[]; meta?: { total: number } }>(
+            `/tasks/${id}/chat${qs ? `?${qs}` : ''}`,
+            { method: 'GET' },
+        );
     },
 
     async postChat(id: string, body: string, attachments?: SentTaskChatFile[]) {

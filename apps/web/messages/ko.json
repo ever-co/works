@@ -3826,6 +3826,18 @@
                 "add": "추가",
                 "saveFailed": "처리되지 않았으며 변경된 내용이 없습니다. 다시 시도하세요."
             },
+            "cancelRuns": {
+                "title": "실행도 중지할까요?",
+                "working": "{count, plural, one {{agents} 에이전트가 이 작업을 진행 중입니다.} other {{agents} 에이전트가 이 작업을 진행 중입니다.}}",
+                "stopToo": "작업 취소 및 실행 중지",
+                "taskOnly": "작업만 취소",
+                "stillWorking": "{count, plural, one {{agents} 에이전트가 아직 진행 중입니다.} other {{agents} 에이전트가 아직 진행 중입니다.}}",
+                "stopRun": "실행 중지",
+                "stopped": "{count, plural, one {실행을 중지했습니다.} other {모든 실행을 중지했습니다.}}",
+                "stopFailed": "실행을 중지하지 못했습니다. 다시 시도하세요.",
+                "takenOut": "{count, plural, one {대기 중이던 실행을 대기열에서 뺐습니다.} other {대기 중이던 실행을 모두 대기열에서 뺐습니다.}}",
+                "someAgent": "이름 없는"
+            },
             "sendBack": {
                 "action": "돌려보내기",
                 "title": "이 작업 돌려보내기",
@@ -3845,6 +3857,11 @@
                 "unnamed": "이름 없는 파일",
                 "unavailable": "더 이상 사용할 수 없음",
                 "dropHere": "여기에 파일을 놓으세요"
+            },
+            "chatThread": {
+                "showEarlier": "이전 메시지 보기 ({count})",
+                "earlierFailed": "이전 메시지를 불러오지 못했습니다.",
+                "newMessage": "{name}의 새 메시지"
             },
             "chatEdit": {
                 "field": "내 메시지",
@@ -4003,6 +4020,12 @@
                 "linkedPrRefusedDoNotMerge": "이 풀 리퀘스트에는 해당 규칙이 거부하는 변경이 포함되어 있습니다. 현재 상태로 병합하지 마세요.",
                 "linkedPrNeedsAttention": "조치 필요",
                 "guardRefusalTitle": "App Work의 변경 가드가 이 브랜치를 차단했습니다"
+            },
+            "boardHidden": {
+                "show": "트리거 작업 표시",
+                "showTitle": "트리거가 보드에 올리지 않은 작업도 표시합니다.",
+                "chip": "숨김",
+                "chipTitle": "트리거가 이 작업을 보드에 올리지 않습니다."
             },
             "boardSubtasks": {
                 "show": "하위 작업 표시",
@@ -17784,6 +17807,7 @@
                 "manual": "대기열에 남겨두기"
             },
             "detail": {
+                "olderTasks": "이전 작업은 작업 페이지에서 ‘{name}’을(를) 켜면 볼 수 있습니다.",
                 "title": "트리거",
                 "fireNow": "지금 실행",
                 "pause": "일시중지",

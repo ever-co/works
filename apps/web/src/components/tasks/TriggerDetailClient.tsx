@@ -16,6 +16,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
+import { TASKS_BOARD_HIDDEN_PARAM, TASKS_BOARD_SWITCH_ON } from '@/lib/tasks-view';
 import {
     fireNowInboundTriggerAction,
     listInboundTriggerFiresAction,
@@ -40,6 +41,11 @@ interface TriggerDetailClientProps {
     apiBaseUrl: string;
 }
 
+/** The API answers with this many fires at most. */
+const RECENT_FIRES_SHOWN = 50;
+
+const HIDDEN_TASKS_HREF = `${ROUTES.DASHBOARD_TASKS}?${TASKS_BOARD_HIDDEN_PARAM}=${TASKS_BOARD_SWITCH_ON}`;
+
 const STATUS_CLASSES: Record<InboundTriggerFireStatus, string> = {
     running: 'bg-primary-500/10 text-primary-600 dark:text-primary-400',
     done: 'bg-success/10 text-success',
@@ -63,6 +69,7 @@ export function TriggerDetailClient({
 }: TriggerDetailClientProps) {
     const t = useTranslations('dashboard.taskTriggers.detail');
     const tShared = useTranslations('dashboard.taskTriggers');
+    const tTasks = useTranslations('dashboard.tasksPage');
     const answerOf = useAnswerOf();
     const tellLostStart = useLostStartToast();
     const [trigger, setTrigger] = useState<InboundTriggerView>(initialTrigger);
@@ -71,6 +78,8 @@ export function TriggerDetailClient({
     const [copied, setCopied] = useState<string | null>(null);
     const [curlOpen, setCurlOpen] = useState(false);
     const [revealedSecret, setRevealedSecret] = useState<string | null>(null);
+
+    const hasOlderHiddenTasks = !trigger.showOnBoard && fires.length >= RECENT_FIRES_SHOWN;
 
     const fireUrl = `${apiBaseUrl}/api/inbound-triggers/${trigger.id}/fire`;
     const curlExample = [
@@ -334,7 +343,7 @@ export function TriggerDetailClient({
                                 <ActivityTimestamp value={fire.firedAt} />
                                 {/* Trigger-spawned Tasks are hidden from the
                                     board unless `showOnBoard` is set, so this
-                                    link is the only route to them. */}
+                                    link is the shortest way to them. */}
                                 {fire.taskId ? (
                                     <Link
                                         href={ROUTES.DASHBOARD_TASK(fire.taskId)}
@@ -355,6 +364,17 @@ export function TriggerDetailClient({
                             </li>
                         ))}
                     </ul>
+                )}
+                {hasOlderHiddenTasks && (
+                    <p className="text-xs text-text-muted dark:text-text-muted-dark">
+                        <Link
+                            href={HIDDEN_TASKS_HREF}
+                            className="hover:underline"
+                            data-testid="trigger-older-tasks"
+                        >
+                            {t('olderTasks', { name: tTasks('boardHidden.show') })}
+                        </Link>
+                    </p>
                 )}
             </section>
         </div>

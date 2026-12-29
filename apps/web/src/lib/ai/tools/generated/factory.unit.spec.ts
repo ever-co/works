@@ -22,6 +22,15 @@ const specs: OperationSpec[] = [
         ],
     },
     {
+        toolName: 'get_newest_things',
+        method: 'GET',
+        path: '/api/things',
+        summary: 'Get the newest things',
+        kind: 'read',
+        params: [{ name: 'limit', in: 'query', type: 'number' }],
+        fixedQuery: { newest: 'true' },
+    },
+    {
         toolName: 'make_thing',
         method: 'POST',
         path: '/api/things',
@@ -67,6 +76,13 @@ describe('buildGeneratedTools', () => {
                 pathParams: { id: '42' },
                 query: { q: 'x' },
             }),
+        );
+    });
+
+    it('always sends the fixed query values, whatever the model asks for', async () => {
+        await run(tools.get_newest_things, { limit: 5, newest: 'false' });
+        expect(callApi).toHaveBeenCalledWith(
+            expect.objectContaining({ query: { newest: 'true', limit: 5 } }),
         );
     });
 

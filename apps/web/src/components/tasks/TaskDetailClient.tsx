@@ -19,15 +19,24 @@ import type {
     TaskStatus,
     TaskSubtaskRow,
     TaskSubtasksMeta,
+    TaskStopRuns,
+    WorkingTaskRun,
 } from '@/lib/api/tasks';
 import type { AgentRunSession } from '@/lib/api/agents.shared';
-import { transitionTaskBoardAction, updateTaskAction } from '@/app/actions/tasks';
+import {
+    cancelTaskAction,
+    listWorkingTaskRunsAction,
+    transitionTaskBoardAction,
+    updateTaskAction,
+} from '@/app/actions/tasks';
 import { taskRefusalText } from '@/lib/tasks/task-refusal-text.shared';
 import { TaskScheduleSection } from './TaskScheduleSection';
 import { TaskTitleEditor } from './TaskTitleEditor';
 import { TaskLabelsField, TaskPriorityField } from './TaskPriorityLabelsEditor';
 import { TaskChatMessageBody } from './TaskChatMessageBody';
-import type { TaskChatAuthorWords } from './task-chat-author';
+import { taskChatAuthorLabel, type TaskChatAuthorWords } from './task-chat-author';
+import { TaskChatEarlier } from './TaskChatEarlier';
+import { useTaskChat } from './use-task-chat';
 import { TaskChatAuthorName } from './TaskChatAuthorName';
 import { TaskChatComposer } from './TaskChatComposer';
 import { TaskChatFiles } from './TaskChatFiles';
@@ -45,6 +54,8 @@ import { RunWithAgentMenu } from './RunWithAgentMenu';
 import { TaskSendBackButton } from './TaskSendBackButton';
 import { TaskDecisionConflicts } from './TaskDecisionConflicts';
 import { TaskDeleteButton } from './TaskDeleteButton';
+import { TaskCancelRunsDialog } from './TaskCancelRunsDialog';
+import { useCancelledTaskRuns } from './use-cancelled-task-runs';
 import { WorkSelect } from './WorkSelect';
 import { AgentSelect } from './AgentSelect';
 import { TaskExtraReposPicker } from './TaskExtraReposPicker';
@@ -114,6 +125,7 @@ export function TaskDetailClient({
     canEdit = false,
     meId = null,
     initialChat,
+    initialChatTotal = null,
     initialAttachments = [],
     initialChatError = null,
     initialAttachmentsError = null,
@@ -158,7 +170,10 @@ export function TaskDetailClient({
     linksSection?: ReactNode;
     /** Assignees, reviewers and approvers (spec FR-21), read by the page (`TaskPeopleSlot`). */
     peopleSection?: ReactNode;
+    /** The newest messages of the chat, in the order they were written. */
     initialChat: TaskChatMessage[];
+    /** How many messages the chat has. Null when the API does not tell. */
+    initialChatTotal?: number | null;
     initialAttachments?: TaskAttachmentRow[];
     initialChatError?: string | null;
     initialAttachmentsError?: string | null;
@@ -206,11 +221,12 @@ export function TaskDetailClient({
         deletedPerson: t('deletedPersonAuthor'),
         deletedAgent: t('deletedAgentAuthor'),
     };
+    const tChatThread = useTranslations('dashboard.tasksPage.chatThread');
     const tRefusal = useTranslations('dashboard.tasksPage.refusal');
     const dateTimeText = useDateTimeText();
     const tTasks = useTranslations('dashboard.tasksPage');
     const tStatus = useTranslations('dashboard.tasksPage.status');
-    const [messages, setMessages] = useState(initialChat);
+    const { listRef, ...chat } = useTaskChat(task.id, initialChat, initialChatTotal);
     const [currentStatus, setCurrentStatus] = useState<TaskStatus>(task.status);
     const [pendingTransition, startTransition] = useTransition();
     const [transitionError, setTransitionError] = useState<string | null>(null);
@@ -241,19 +257,54 @@ export function TaskDetailClient({
     // intent — "created OR its description is edited".
     const [conflictKey, setConflictKey] = useState(0);
 
-    const handleMessageSent = (sent: TaskChatMessage) => setMessages((prev) => [...prev, sent]);
+    // The runs that work on the Task while the person is asked what to do with them.
+    const [runsToAskAbout, setRunsToAskAbout] = useState<WorkingTaskRun[]>([]);
+    const cancelledRuns = useCancelledTaskRuns(() => router.refresh());
 
-    const handleMessageEdited = (edited: TaskChatMessage) => {
-        setMessages((prev) =>
-            prev.map((message) => {
-                if (message.id === edited.id) return edited;
-                return message;
-            }),
-        );
+    const cancelTask = async (stopRuns: TaskStopRuns, asked: WorkingTaskRun[]) => {
+        const transitionFailed = tTasks('board.transitionFailed');
+        const result = await cancelTaskAction(task.id, stopRuns).catch(() => null);
+        if (!result || !result.ok) {
+            setTransitionError(taskRefusalText(result, tRefusal, transitionFailed));
+            return;
+        }
+        setCurrentStatus(result.task.status);
+        if (asked.length === 0) {
+            cancelledRuns.tell(result.runs);
+        } else if (stopRuns === 'all' && !result.runs) {
+            // An API that does not stop runs with the Task: each is stopped on its own.
+            await cancelledRuns.stop(asked);
+        } else if (stopRuns === 'all' && result.runs?.working.length) {
+            cancelledRuns.tellStillWorking(result.runs.working);
+        }
+        router.refresh();
+    };
+
+    /** Asks first when an Agent works on the Task. */
+    const handleCancelTask = () => {
+        setTransitionError(null);
+        startTransition(async () => {
+            const working = await listWorkingTaskRunsAction(task.id).catch(() => []);
+            if (working.length > 0) {
+                setRunsToAskAbout(working);
+                return;
+            }
+            await cancelTask('waiting', []);
+        });
+    };
+
+    const handleRunsAnswer = (stopRuns: TaskStopRuns) => {
+        const asked = runsToAskAbout;
+        setRunsToAskAbout([]);
+        startTransition(() => cancelTask(stopRuns, asked));
     };
 
     const handleTransition = (to: TaskStatus) => {
         if (to === currentStatus) return;
+        if (to === 'cancelled') {
+            handleCancelTask();
+            return;
+        }
         const transitionFailed = tTasks('board.transitionFailed');
         setTransitionError(null);
         startTransition(() => {
@@ -395,6 +446,13 @@ export function TaskDetailClient({
 
     return (
         <div className="max-w-screen-xl mx-auto p-6 wrap-break-word">
+            {runsToAskAbout.length > 0 && (
+                <TaskCancelRunsDialog
+                    runs={runsToAskAbout}
+                    onChoose={handleRunsAnswer}
+                    onClose={() => setRunsToAskAbout([])}
+                />
+            )}
             <div className="mb-4">
                 <Link
                     href={ROUTES.DASHBOARD_TASKS}
@@ -644,11 +702,17 @@ export function TaskDetailClient({
                                 {initialChatError}
                             </p>
                         )}
-                        {messages.length === 0 ? (
+                        <TaskChatEarlier
+                            count={chat.earlierCount}
+                            isLoading={chat.isLoadingEarlier}
+                            hasFailed={chat.hasEarlierFailed}
+                            onLoad={() => void chat.loadEarlier()}
+                        />
+                        {chat.messages.length === 0 ? (
                             <p className="text-xs text-text-muted">{t('noMessages')}</p>
                         ) : (
-                            <ul className="space-y-4">
-                                {messages.map((m) => (
+                            <ul ref={listRef} tabIndex={-1} className="space-y-4 outline-none">
+                                {chat.messages.map((m) => (
                                     <li key={m.id} className="flex gap-3">
                                         <div
                                             className="shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-sm bg-surface-secondary dark:bg-surface-secondary-dark"
@@ -676,7 +740,7 @@ export function TaskDetailClient({
                                             <TaskChatMessageBody
                                                 message={m}
                                                 meId={meId}
-                                                onEdited={handleMessageEdited}
+                                                onEdited={chat.replaceEdited}
                                             />
                                             <TaskChatFiles files={m.attachments ?? []} />
                                             {(m.mentions ?? []).length > 0 && (
@@ -699,11 +763,14 @@ export function TaskDetailClient({
                             </ul>
                         )}
 
-                        <TaskChatComposer
-                            taskId={task.id}
-                            workId={workId}
-                            onSent={handleMessageSent}
-                        />
+                        <p className="sr-only" aria-live="polite" data-testid="task-chat-arrived">
+                            {chat.arrived &&
+                                tChatThread('newMessage', {
+                                    name: taskChatAuthorLabel(chat.arrived, authorWords),
+                                })}
+                        </p>
+
+                        <TaskChatComposer taskId={task.id} workId={workId} onSent={chat.addSent} />
                     </section>
 
                     {/* APW-08 T27 — Cost, last: the Task's runs, their receipts and the total

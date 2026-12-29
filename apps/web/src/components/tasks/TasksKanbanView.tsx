@@ -17,6 +17,7 @@ import { Link, useRouter } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import type { Task, TaskStatus, TaskPriority } from '@/lib/api/tasks';
 import {
+    cancelTaskAction,
     listTaskRunCandidatesAction,
     runTasksBatchAction,
     transitionTaskBoardAction,
@@ -33,7 +34,12 @@ import {
 import { TaskBranchChip } from './TaskBranchChip';
 import { TaskRunChip } from './TaskRunChip';
 import { isTaskCardStalled, TaskStallFlag, TaskWaitingChip } from './TaskAttentionChips';
-import { TaskParentChip, TaskRecurringChip, TaskSubtasksChip } from './TaskFamilyChips';
+import {
+    TaskHiddenChip,
+    TaskParentChip,
+    TaskRecurringChip,
+    TaskSubtasksChip,
+} from './TaskFamilyChips';
 import { GateChip } from './GateChip';
 import { TaskDeliveryChips } from './TaskDeliveryChips';
 import { TaskPrPill } from './TaskPrPill';
@@ -43,6 +49,7 @@ import { MoveTaskMenu } from './MoveTaskMenu';
 import { RunWithAgentMenu } from './RunWithAgentMenu';
 import { isRunRefused } from './run-refusal';
 import { withMovedTask } from '@/lib/tasks/task-board-family';
+import { useCancelledTaskRuns } from './use-cancelled-task-runs';
 import { taskRefusalText } from '@/lib/tasks/task-refusal-text.shared';
 import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { useLostStartToast } from '@/lib/hooks/use-lost-start-toast';
@@ -248,6 +255,8 @@ function TaskKanbanCard({
     const [runMessageSlot, setRunMessageSlot] = useState<HTMLDivElement | null>(null);
     const changedFiles = task.run?.changedFilesCount ?? null;
     const stalled = isTaskCardStalled(task, now);
+    const isFamilyMember = Boolean(task.parent || task.subtasks);
+    const hasOriginChips = isFamilyMember || task.isRecurring || task.hiddenFromBoard === true;
     // FL-15 P1 (T-06): "Fix with an agent on this computer" beside Run, when the server allows it.
     const fleetHandoff = useFleetTaskHandoffEnabled();
 
@@ -331,11 +340,12 @@ function TaskKanbanCard({
                 {task.title}
             </Link>
 
-            {(task.parent || task.subtasks || task.isRecurring) && (
+            {hasOriginChips && (
                 <div className="flex flex-wrap gap-1">
                     <TaskParentChip task={task} />
                     <TaskSubtasksChip task={task} />
                     {task.isRecurring && <TaskRecurringChip />}
+                    <TaskHiddenChip task={task} />
                 </div>
             )}
 
@@ -957,6 +967,14 @@ export function TasksKanbanView({
         });
     };
 
+    const cancelledRuns = useCancelledTaskRuns();
+
+    /** A card moved to Cancelled takes its waiting runs out of the queue. A working one goes on. */
+    const sendMove = (taskId: string, to: TaskStatus) => {
+        if (to === 'cancelled') return cancelTaskAction(taskId, 'waiting');
+        return transitionTaskBoardAction(taskId, to);
+    };
+
     const handleMove = (taskId: string, to: TaskStatus) => {
         const before = tasks.find((t) => t.id === taskId);
         if (!before) return;
@@ -974,7 +992,7 @@ export function TasksKanbanView({
                 // that already reflects the move, so it is recorded only on
                 // the ledger it was made against.
                 const paging = currentPaging();
-                const settled = await transitionTaskBoardAction(taskId, to).catch(() => null);
+                const settled = await sendMove(taskId, to).catch(() => null);
                 if (settled?.ok) {
                     recordTaskBoardMove(
                         paging,
@@ -1012,6 +1030,7 @@ export function TasksKanbanView({
                     updatedAt: result.task.updatedAt ?? before.updatedAt,
                 }),
             );
+            cancelledRuns.tell(result.runs);
             // Board dispatch (kanban M3) — a drag into In Progress
             // fans out to the Task's AGENT ASSIGNEES. With none, the
             // move used to be a silent no-op: the card changes column

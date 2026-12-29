@@ -145,7 +145,7 @@ Two behaviours worth knowing:
 
 Trigger-spawned Tasks are **hidden from the task board and the default task list** unless the trigger has **Show on task board** switched on. That is deliberate: a webhook firing a hundred times a day should not bury your human backlog.
 
-To reach a hidden Task, use **View task** on the matching row of the trigger's recent-fires log, or ask the API for it explicitly with `GET /api/tasks?includeHidden=true`. Once open it is an ordinary Task in every respect — transition it, chat on it, re-run it with an agent.
+To reach a hidden Task, use **View task** on the matching row of the trigger's recent-fires log, or switch on **Show trigger Tasks** on the Tasks page: the board, the list and the search then have it, marked **Hidden**. The API has it with `GET /api/tasks?includeHidden=true`. Once open it is an ordinary Task in every respect — transition it, chat on it, re-run it with an agent.
 
 ## Declaring a payload contract
 

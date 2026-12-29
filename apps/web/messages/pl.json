@@ -3826,6 +3826,18 @@
                 "add": "Dodaj",
                 "saveFailed": "Nie udało się i nic się nie zmieniło. Spróbuj ponownie."
             },
+            "cancelRuns": {
+                "title": "Zatrzymać też uruchomienie?",
+                "working": "{count, plural, one {{agents} pracuje nad tym zadaniem.} other {{agents} pracują nad tym zadaniem.}}",
+                "stopToo": "Anuluj zadanie i zatrzymaj uruchomienie",
+                "taskOnly": "Anuluj tylko zadanie",
+                "stillWorking": "{count, plural, one {{agents} nadal nad nim pracuje.} other {{agents} nadal nad nim pracują.}}",
+                "stopRun": "Zatrzymaj uruchomienie",
+                "stopped": "{count, plural, one {Uruchomienie zostało zatrzymane.} other {Uruchomienia zostały zatrzymane.}}",
+                "stopFailed": "Nie udało się zatrzymać uruchomienia. Spróbuj ponownie.",
+                "takenOut": "{count, plural, one {Oczekujące uruchomienie zostało usunięte z kolejki.} other {Oczekujące uruchomienia zostały usunięte z kolejki.}}",
+                "someAgent": "Agent"
+            },
             "sendBack": {
                 "action": "Zwróć do poprawy",
                 "title": "Zwróć to zadanie do poprawy",
@@ -3845,6 +3857,11 @@
                 "unnamed": "Plik bez nazwy",
                 "unavailable": "Już niedostępny",
                 "dropHere": "Upuść pliki tutaj"
+            },
+            "chatThread": {
+                "showEarlier": "Pokaż wcześniejsze wiadomości ({count})",
+                "earlierFailed": "Nie udało się wczytać wcześniejszych wiadomości.",
+                "newMessage": "Nowa wiadomość od: {name}"
             },
             "chatEdit": {
                 "field": "Twoja wiadomość",
@@ -4003,6 +4020,12 @@
                 "linkedPrRefusedDoNotMerge": "Ten pull request zawiera teraz zmianę, którą te reguły odrzucają. Nie scalaj go w obecnej postaci.",
                 "linkedPrNeedsAttention": "wymaga uwagi",
                 "guardRefusalTitle": "Ochrona zmian w App Work zablokowała tę gałąź"
+            },
+            "boardHidden": {
+                "show": "Pokaż zadania z wyzwalaczy",
+                "showTitle": "Pokazuje też zadania, których wyzwalacz nie umieszcza na tablicy.",
+                "chip": "Ukryte",
+                "chipTitle": "Wyzwalacz nie umieszcza tego zadania na tablicy."
             },
             "boardSubtasks": {
                 "show": "Pokaż podzadania",
@@ -17784,6 +17807,7 @@
                 "manual": "Zostaw w backlogu"
             },
             "detail": {
+                "olderTasks": "Starsze zadania są na stronie Zadania, gdy włączysz „{name}”.",
                 "title": "Wyzwalacz",
                 "fireNow": "Uruchom teraz",
                 "pause": "Wstrzymaj",

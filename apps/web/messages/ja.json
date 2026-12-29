@@ -3826,6 +3826,18 @@
                 "add": "追加",
                 "saveFailed": "うまくいかず、何も変更されていません。もう一度お試しください。"
             },
+            "cancelRuns": {
+                "title": "実行も停止しますか？",
+                "working": "{count, plural, one {{agents}がこのタスクに取り組んでいます。} other {{agents}がこのタスクに取り組んでいます。}}",
+                "stopToo": "タスクをキャンセルして実行を停止",
+                "taskOnly": "タスクだけをキャンセル",
+                "stillWorking": "{count, plural, one {{agents}がまだ作業中です。} other {{agents}がまだ作業中です。}}",
+                "stopRun": "実行を停止",
+                "stopped": "{count, plural, one {実行を停止しました。} other {すべての実行を停止しました。}}",
+                "stopFailed": "実行を停止できませんでした。もう一度お試しください。",
+                "takenOut": "{count, plural, one {待機中の実行をキューから外しました。} other {待機中の実行をすべてキューから外しました。}}",
+                "someAgent": "エージェント"
+            },
             "sendBack": {
                 "action": "差し戻す",
                 "title": "このタスクを差し戻す",
@@ -3845,6 +3857,11 @@
                 "unnamed": "名前のないファイル",
                 "unavailable": "現在は利用できません",
                 "dropHere": "ここにファイルをドロップ"
+            },
+            "chatThread": {
+                "showEarlier": "以前のメッセージを表示 ({count})",
+                "earlierFailed": "以前のメッセージを読み込めませんでした。",
+                "newMessage": "{name}からの新しいメッセージ"
             },
             "chatEdit": {
                 "field": "あなたのメッセージ",
@@ -4003,6 +4020,12 @@
                 "linkedPrRefusedDoNotMerge": "このプルリクエストには、そのルールで拒否される変更が含まれています。このままの状態でマージしないでください。",
                 "linkedPrNeedsAttention": "要対応",
                 "guardRefusalTitle": "App Work の変更ガードがこのブランチをブロックしました"
+            },
+            "boardHidden": {
+                "show": "トリガーのタスクを表示",
+                "showTitle": "トリガーがボードに載せていないタスクも表示します。",
+                "chip": "非表示",
+                "chipTitle": "トリガーがこのタスクをボードに載せていません。"
             },
             "boardSubtasks": {
                 "show": "サブタスクを表示",
@@ -17784,6 +17807,7 @@
                 "manual": "バックログに残す"
             },
             "detail": {
+                "olderTasks": "古いタスクは、タスクページで「{name}」をオンにすると表示されます。",
                 "title": "トリガー",
                 "fireNow": "今すぐ発火",
                 "pause": "一時停止",

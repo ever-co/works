@@ -172,6 +172,7 @@ Columns read **Backlog · To do · In progress · In review · Blocked · Done �
 - **N waiting on you** above the `/tasks` board counts the Tasks with such an open decision, across all columns and under your filters. The number follows the cards: it goes down when you answered. Click it to see only those, and again to see all of them. Only your own decisions count, on the Shared and Organization tabs too.
 - **2 of 6 done** on a card counts its direct sub-tasks and opens their list. A sub-task has no card of its own while its parent is on the board. It gets one when your filters leave the parent out, and when it waits for you and you show only those.
 - **Show sub-tasks** gives every sub-task a card, with a chip that names its parent and opens it. The choice is part of the page address (`?subtasks=1`), so a link keeps it.
+- **Show trigger Tasks** shows the Tasks a [trigger](./inbound-triggers.md) keeps off the board, each marked **Hidden**. It works in every view and for the search (`?hidden=1`).
 - **Recurring Tasks** stand in one line above the columns: how many there are and when the next one runs. **Show** lists each with its rhythm and its next run, or says that it is paused or has ended. **Show as cards** puts them into the columns too (`?templates=1`), where they move from their **Move →** menu and cannot be dragged.
 - **No movement for N days** marks a Task that is In progress while nothing is running for it and nothing about it changed for two days. The owner, the people assigned to it and its watchers also get one notification for each standstill.
 - Cards carrying a branch, a pull request or a change count show a **± diff** affordance that opens a preview of the branch's changes.
@@ -211,6 +212,7 @@ On the Task detail page every status is rendered as a button: the current one is
 Side effects worth knowing:
 
 - Moving to **In progress** stamps the start time the first time it happens, and dispatches an Agent run (see [Running a Task](#running-a-task-with-an-agent)).
+- Cancelling a Task in the app takes its waiting run out of the queue. When an Agent is working on the Task, the Task page asks whether to stop that run too, and the board offers **Stop the run**. An answer in the Task chat is still written.
 - Moving to **Blocked** stashes the status the Task came from. When the last blocking Task reaches Done or Cancelled, the platform moves the blocked Task back to that stashed status — or to **To do** if nothing was stashed.
 - Moving to **Done** stamps a completion time.
 
@@ -324,8 +326,10 @@ The same report is available at `GET /api/tasks/:id/decision-conflicts`, which a
 Type `@` in the chat of a Task and pick a name: people who can already read this Task and, on your own Tasks, your Agents. Go through the list with the arrow keys, pick with Enter or Tab, close it with Escape. The message then carries the short name, such as `@paul-martin`.
 
 - A **person** you mention gets a notification that links to the Task. You get none for mentioning yourself, and correcting a message only tells the people you add.
-- An **Agent** you mention answers in the chat.
+- An **Agent** you mention answers in the chat. The answer appears by itself while the page is open.
 - A name of somebody who cannot read the Task stays plain text, and that person is not told. Share the Task with them first.
+
+The page opens with the newest 50 messages. **Show earlier messages** above them brings the ones before.
 
 ### Sending files in the chat {#files-in-the-chat}
 
@@ -388,7 +392,7 @@ A time that is not in the future is refused twice over — _"Pick a time in the 
 
 A dispatcher runs every minute, scans the Tasks whose `scheduledAt` is due, claims each slot exactly once — so two workers can never double-fire it — and dispatches the Task through the same gated path a board **Run** uses. Agent resolution matches the move-to-In-progress fan-out: the Task's **Agent assignee** rows when it has any, otherwise the Task's own **Agent**. With neither, nothing runs and you get a `task_run_no_agent` notification instead of a silent skip.
 
-A **Cancelled** or **Done** Task is never dispatched: its slot is ignored when it comes due, so cancelling a scheduled Task really stops the run. The slot itself is left in place, so a Task you reopen after its time has passed is picked up on the next tick; use **Remove schedule** first if you do not want that.
+A **Cancelled** or **Done** Task is never dispatched: its slot is ignored when it comes due, so cancelling a scheduled Task means its run never starts. The slot itself is left in place, so a Task you reopen after its time has passed is picked up on the next tick; use **Remove schedule** first if you do not want that.
 
 :::caution One-shot and recurring are mutually exclusive
 Scheduling a one-shot run on a recurring template is refused — _"This Task is a recurring template — stop the recurrence before scheduling a one-shot run."_ The panel says so before you try. Demote the recurrence first.

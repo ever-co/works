@@ -3826,6 +3826,18 @@
                 "add": "Toevoegen",
                 "saveFailed": "Dat is niet gelukt en er is niets veranderd. Probeer het opnieuw."
             },
+            "cancelRuns": {
+                "title": "De run ook stoppen?",
+                "working": "{count, plural, one {{agents} werkt aan deze taak.} other {{agents} werken aan deze taak.}}",
+                "stopToo": "Taak annuleren en de run stoppen",
+                "taskOnly": "Alleen de taak annuleren",
+                "stillWorking": "{count, plural, one {{agents} werkt er nog aan.} other {{agents} werken er nog aan.}}",
+                "stopRun": "De run stoppen",
+                "stopped": "{count, plural, one {De run is gestopt.} other {De runs zijn gestopt.}}",
+                "stopFailed": "De run kon niet worden gestopt. Probeer het opnieuw.",
+                "takenOut": "{count, plural, one {De wachtende run is uit de wachtrij gehaald.} other {De wachtende runs zijn uit de wachtrij gehaald.}}",
+                "someAgent": "Een Agent"
+            },
             "sendBack": {
                 "action": "Terugsturen",
                 "title": "Deze Taak terugsturen",
@@ -3845,6 +3857,11 @@
                 "unnamed": "Bestand zonder naam",
                 "unavailable": "Niet meer beschikbaar",
                 "dropHere": "Zet de bestanden hier neer"
+            },
+            "chatThread": {
+                "showEarlier": "Eerdere berichten tonen ({count})",
+                "earlierFailed": "Eerdere berichten konden niet worden geladen.",
+                "newMessage": "Nieuw bericht van {name}"
             },
             "chatEdit": {
                 "field": "Je bericht",
@@ -4003,6 +4020,12 @@
                 "linkedPrRefusedDoNotMerge": "Deze pull request bevat nu een wijziging die door die regels wordt geweigerd. Voeg hem zo niet samen.",
                 "linkedPrNeedsAttention": "vraagt aandacht",
                 "guardRefusalTitle": "De wijzigingsbewaking van een App Work heeft deze branch geblokkeerd"
+            },
+            "boardHidden": {
+                "show": "Taken van triggers tonen",
+                "showTitle": "Toont ook de taken die een trigger van het bord houdt.",
+                "chip": "Verborgen",
+                "chipTitle": "Een trigger houdt deze taak van het bord."
             },
             "boardSubtasks": {
                 "show": "Subtaken tonen",
@@ -17784,6 +17807,7 @@
                 "manual": "In de backlog laten"
             },
             "detail": {
+                "olderTasks": "Oudere taken staan op de pagina Taken als “{name}” aan staat.",
                 "title": "Trigger",
                 "fireNow": "Nu activeren",
                 "pause": "Pauzeren",

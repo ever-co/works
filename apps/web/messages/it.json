@@ -3826,6 +3826,18 @@
                 "add": "Aggiungi",
                 "saveFailed": "Non ha funzionato e non è cambiato nulla. Riprova."
             },
+            "cancelRuns": {
+                "title": "Fermare anche l’esecuzione?",
+                "working": "{count, plural, one {{agents} sta lavorando a questo Task.} other {{agents} stanno lavorando a questo Task.}}",
+                "stopToo": "Annulla il Task e ferma l’esecuzione",
+                "taskOnly": "Annulla solo il Task",
+                "stillWorking": "{count, plural, one {{agents} ci sta ancora lavorando.} other {{agents} ci stanno ancora lavorando.}}",
+                "stopRun": "Ferma l’esecuzione",
+                "stopped": "{count, plural, one {L’esecuzione è stata fermata.} other {Le esecuzioni sono state fermate.}}",
+                "stopFailed": "Impossibile fermare l’esecuzione. Riprova.",
+                "takenOut": "{count, plural, one {L’esecuzione in attesa è stata tolta dalla coda.} other {Le esecuzioni in attesa sono state tolte dalla coda.}}",
+                "someAgent": "Un Agente"
+            },
             "sendBack": {
                 "action": "Rimanda indietro",
                 "title": "Rimanda indietro questo Task",
@@ -3845,6 +3857,11 @@
                 "unnamed": "File senza nome",
                 "unavailable": "Non più disponibile",
                 "dropHere": "Rilascia qui i file"
+            },
+            "chatThread": {
+                "showEarlier": "Mostra i messaggi precedenti ({count})",
+                "earlierFailed": "Impossibile caricare i messaggi precedenti.",
+                "newMessage": "Nuovo messaggio da {name}"
             },
             "chatEdit": {
                 "field": "Il tuo messaggio",
@@ -4003,6 +4020,12 @@
                 "linkedPrRefusedDoNotMerge": "Questa pull request contiene ora una modifica che quelle regole rifiutano. Non unirla così com’è.",
                 "linkedPrNeedsAttention": "richiede attenzione",
                 "guardRefusalTitle": "La protezione delle modifiche di un App Work ha bloccato questo branch"
+            },
+            "boardHidden": {
+                "show": "Mostra i Task dei trigger",
+                "showTitle": "Mostra anche i Task che un trigger tiene fuori dalla bacheca.",
+                "chip": "Nascosto",
+                "chipTitle": "Un trigger tiene questo Task fuori dalla bacheca."
             },
             "boardSubtasks": {
                 "show": "Mostra i sotto-task",
@@ -17784,6 +17807,7 @@
                 "manual": "Lascia nel backlog"
             },
             "detail": {
+                "olderTasks": "I Task più vecchi sono nella pagina Task con «{name}» attivo.",
                 "title": "Trigger",
                 "fireNow": "Attiva ora",
                 "pause": "Metti in pausa",

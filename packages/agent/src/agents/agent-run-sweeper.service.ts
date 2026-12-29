@@ -14,6 +14,8 @@ import {
 } from './run-dispatch-gate.service';
 import {
     QUEUED_REASON_APP_CHANGES_PAUSED,
+    QUEUED_REASON_CONCURRENCY,
+    QUEUED_REASON_INSUFFICIENT_CREDITS,
     QUEUED_REASON_WORK_BUDGET,
     QUEUED_REASON_WORK_PAUSED,
 } from './run-admission-chain';
@@ -33,6 +35,31 @@ import type { AgentRun } from '../entities/agent-run.entity';
  * `summary`, so this string is what the user reads.
  */
 export const STUCK_SWEEP_PREFIX = 'stuck-timeout';
+
+/**
+ * A run parked for one of these waits for something that can still happen, so
+ * it is never ended for its age. The stuck scan leaves them out in its query,
+ * and the sweeper checks the rows it gets back once more.
+ */
+const NEVER_ENDED_PARK_REASONS: readonly string[] = [
+    // Panic controls (EW-778): an operator clears the global stop flag.
+    QUEUED_REASON_KILL_SWITCH,
+    // AW-23: a paused Agent can be paused over a weekend, and Pause promises
+    // that nothing is lost.
+    QUEUED_REASON_AGENT_PAUSED,
+    // Fleet usage limits: the node's model CLI resets, possibly after days.
+    FLEET_JOB_MODEL_USAGE_LIMIT_QUEUED_REASON,
+    // APW-08 T56 (FR-66, FR-73): a new budget period, or a raised cap.
+    QUEUED_REASON_WORK_BUDGET,
+    // APW-08 T49: the operator switches App changes on again.
+    QUEUED_REASON_APP_CHANGES_PAUSED,
+    // A person resumes the Work.
+    QUEUED_REASON_WORK_PAUSED,
+    // Another run ends and frees a place.
+    QUEUED_REASON_CONCURRENCY,
+    // Its person gets credits.
+    QUEUED_REASON_INSUFFICIENT_CREDITS,
+];
 
 export interface AgentRunSweepSummary {
     enabled: boolean;
@@ -104,6 +131,8 @@ export interface QueuedTooLongSweepSummary {
  * | `queued` + stale          | hard-fail (unchanged): a queued row never      |
  * |                           | started, so there is nothing to checkpoint.    |
  * | `queued` + over the bound | **surface**: flag + notify, never reap.        |
+ * | `queued` + parked         | **never reaped**: it waits for a place,        |
+ * |                           | credits, a budget or a Resume, however long.   |
  *
  * Every threshold is env-configurable (`AGENT_RUN_STUCK_SWEEP_MINUTES`,
  * `AGENT_RUN_QUEUED_TOO_LONG_MINUTES`, `AGENT_RUN_STALE_PARK_ENABLED`,
@@ -163,6 +192,8 @@ export class AgentRunSweeperService {
             await this.releaseWorkPauseWaits();
             // Runs still held for an Agent that has since been resumed.
             await this.releaseAgentPauseWaits();
+            // Runs that wait for a free place or for credits, in every account.
+            await this.releasePlaceAndCreditWaits();
         }
     }
 
@@ -175,30 +206,8 @@ export class AgentRunSweeperService {
         const now = Date.now();
         const cutoff = new Date(now - cutoffMinutes * 60_000);
 
-        // Panic controls (EW-778) — a run the global stop flag parked is
-        // waiting for an operator, not stuck. Excluded in the SQL AND
-        // re-asserted below, exactly like `awaitingInput`.
-        //
-        // AW-23 — the same is true, and matters more, of a run held
-        // because its Agent is paused. Pause promises "nothing is lost";
-        // an agent paused over a weekend outlives any TTL, so reaping its
-        // held work would turn that promise into a lie. Both halves are
-        // required: the SQL predicate below AND the service-layer filter
-        // further down.
-        // Fleet usage limits — a fleet run parked until its node's model CLI
-        // resets (possibly days: a weekly limit) is waiting, not stuck.
-        // APW-08 T56 (FR-66, FR-73) — and so is an App Work run parked because
-        // its Work's budget is spent: it waits for a new period or a person's
-        // raised cap, and reaping it would turn a wait into a failure.
         const scanned = await this.runs.findStuckNonTerminal(cutoff, limit, [
-            QUEUED_REASON_KILL_SWITCH,
-            QUEUED_REASON_AGENT_PAUSED,
-            FLEET_JOB_MODEL_USAGE_LIMIT_QUEUED_REASON,
-            QUEUED_REASON_WORK_BUDGET,
-            // APW-08 T49 — an App Work run parked by the operator's change switch waits for it.
-            QUEUED_REASON_APP_CHANGES_PAUSED,
-            // Work pause — a run held because its Work is paused waits for a person's Resume.
-            QUEUED_REASON_WORK_PAUSED,
+            ...NEVER_ENDED_PARK_REASONS,
         ]);
         // Run steering (Wave 4 M5) — THE hard rule of this plan: a run parked
         // on a human question must NEVER be reaped by a TTL sweep. It is not
@@ -216,22 +225,14 @@ export class AgentRunSweeperService {
             );
         }
         const outOfTime = notAwaiting.filter((row) => !isWithinTimeLimit(row, now));
-        const stuck = outOfTime.filter(
-            (row) =>
-                !(
-                    row.status === 'queued' &&
-                    (row.queuedReason === QUEUED_REASON_KILL_SWITCH ||
-                        row.queuedReason === QUEUED_REASON_AGENT_PAUSED ||
-                        row.queuedReason === FLEET_JOB_MODEL_USAGE_LIMIT_QUEUED_REASON ||
-                        row.queuedReason === QUEUED_REASON_WORK_BUDGET ||
-                        row.queuedReason === QUEUED_REASON_APP_CHANGES_PAUSED ||
-                        row.queuedReason === QUEUED_REASON_WORK_PAUSED)
-                ),
-        );
+        const stuck = outOfTime.filter((row) => {
+            const isParked = row.status === 'queued' && Boolean(row.queuedReason);
+            return !isParked || !NEVER_ENDED_PARK_REASONS.includes(row.queuedReason as string);
+        });
         const skippedHeld = outOfTime.length - stuck.length;
         if (skippedHeld > 0) {
             this.logger.log(
-                `AgentRun sweep: skipped ${skippedHeld} run(s) held by a stop — the global flag or a paused agent (never reaped).`,
+                `AgentRun sweep: skipped ${skippedHeld} run(s) that wait for something: a pause, a free place, a budget or credits (never reaped).`,
             );
         }
         if (stuck.length === 0) {
@@ -428,6 +429,27 @@ export class AgentRunSweeperService {
         } catch (error) {
             this.logger.warn(
                 `AgentRun sweep: releasing runs held for resumed Agents failed: ${
+                    error instanceof Error ? error.message : String(error)
+                }`,
+            );
+        }
+    }
+
+    /**
+     * The backstop for runs that wait for a free place or for credits. The end
+     * of a run and new credits start the next ones; this looks for the runs whose
+     * event was missed (a restart, credits that came while nobody listened).
+     *
+     * Best-effort like every sweeper step: never throws, never fails the tick.
+     */
+    async releasePlaceAndCreditWaits(): Promise<void> {
+        const gate = this.dispatchGate;
+        if (!gate || typeof gate.promoteParkedForAllAccounts !== 'function') return;
+        try {
+            await gate.promoteParkedForAllAccounts();
+        } catch (error) {
+            this.logger.warn(
+                `AgentRun sweep: releasing runs that wait for a place or credits failed: ${
                     error instanceof Error ? error.message : String(error)
                 }`,
             );

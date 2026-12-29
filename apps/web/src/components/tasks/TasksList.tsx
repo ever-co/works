@@ -26,7 +26,9 @@ import {
     parseTasksBoardDoneWindow,
     resolveTasksBoardDoneWindow,
     resolveTasksBoardSort,
+    isTasksBoardSwitchOn,
     setTasksBoardSwitch,
+    TASKS_BOARD_HIDDEN_PARAM,
     TASKS_BOARD_SUBTASKS_PARAM,
     TASKS_BOARD_TEMPLATES_PARAM,
     TASKS_BOARD_WAITING_PARAM,
@@ -51,7 +53,8 @@ import { RecurringStrip, RecurringStripError } from './RecurringStrip';
 import { TaskBoardWaitingCounter } from './TaskBoardWaitingCounter';
 import { TaskScopeRowMenu } from './TaskScopeRowMenu';
 import { TaskDeliveryChips } from './TaskDeliveryChips';
-import { LayoutGrid, ListTree, Table2, Kanban, type LucideIcon } from 'lucide-react';
+import { TaskHiddenChip } from './TaskFamilyChips';
+import { EyeOff, LayoutGrid, ListTree, Table2, Kanban, type LucideIcon } from 'lucide-react';
 import { markdownExcerpt } from '@/lib/markdown/markdown-excerpt';
 
 const STATUS_TONES: Record<TaskStatus, string> = {
@@ -127,7 +130,10 @@ export interface TasksListBoardData {
     tableHref: string;
 }
 
-/** Everything somebody can choose about the `/tasks` board; all of it is in the address. */
+/**
+ * Everything somebody can choose about the `/tasks` board; all of it is in the
+ * address. `hidden` works in the Cards and Table views too.
+ */
 interface BoardOptions {
     sort: TaskBoardSort;
     done: TasksBoardDoneWindow;
@@ -137,11 +143,23 @@ interface BoardOptions {
     subtasks: boolean;
     /** The recurring Tasks stand in the columns too. */
     templates: boolean;
+    /** The Tasks a trigger keeps off the board are shown too. */
+    hidden: boolean;
 }
 
 function boardOptionsKey(options: BoardOptions): string {
-    const { sort, done, waiting, subtasks, templates } = options;
-    return [sort, done, waiting, subtasks, templates].join('|');
+    const { sort, done, waiting, subtasks, templates, hidden } = options;
+    return [sort, done, waiting, subtasks, templates, hidden].join('|');
+}
+
+function rememberView(view: ViewKey) {
+    try {
+        document.cookie = tasksViewCookie(view, {
+            secure: window.location.protocol === 'https:',
+        });
+    } catch {
+        // Cookies unavailable — the URL still carries the view.
+    }
 }
 
 export function TasksList({
@@ -200,22 +218,28 @@ export function TasksList({
             ? (parseTasksBoardDoneWindow(board.query.terminalWindowDays) ??
               DEFAULT_TASKS_BOARD_DONE_WINDOW)
             : resolveTasksBoardDoneWindow(searchParams?.get(TASKS_BOARD_DONE_PARAM));
+    // Cards and Table have no board read to carry it, and the search is used there too.
+    const isHiddenInAddress = isTasksBoardSwitchOn(searchParams?.get(TASKS_BOARD_HIDDEN_PARAM));
     const urlOptions: BoardOptions = {
         sort: urlSort,
         done: urlDone,
         waiting: board?.query.waitingOnYou === true,
         subtasks: board?.query.includeSubtasks === true,
         templates: board?.query.includeTemplates === true,
+        hidden: board ? board.query.includeHidden === true : isHiddenInAddress,
     };
     const optionsKey = boardOptionsKey(urlOptions);
+    const pageKey = `${serverView}|${optionsKey}`;
     const [pendingOptions, setPendingOptions] = useState<{
         from: string;
         options: BoardOptions;
     } | null>(null);
     const livePendingOptions =
-        urlDriven && pendingOptions && pendingOptions.from === optionsKey
+        urlDriven && pendingOptions && pendingOptions.from === pageKey
             ? pendingOptions.options
             : null;
+    // Reset leads back to the address of the choice, where it must not wait once more.
+    if (pendingOptions && !livePendingOptions) setPendingOptions(null);
     const boardOptions = livePendingOptions ?? urlOptions;
     const sort: TaskBoardSort = urlDriven ? boardOptions.sort : localSort;
     const doneWindow = boardOptions.done;
@@ -227,8 +251,29 @@ export function TasksList({
     // new view, or the board read again under a new order or window.
     const awaitingData =
         urlDriven &&
-        ((pendingView !== null && pendingView !== serverView) ||
-            (view === 'board' && livePendingOptions !== null));
+        ((pendingView !== null && pendingView !== serverView) || livePendingOptions !== null);
+
+    /**
+     * The option just chosen, and any earlier choice whose navigation has not
+     * landed yet, so a quick second click never drops the first from the URL.
+     */
+    const writeOptions = (
+        params: URLSearchParams,
+        next: Partial<BoardOptions>,
+        chosen: BoardOptions,
+    ) => {
+        setTasksBoardSwitch(params, TASKS_BOARD_HIDDEN_PARAM, chosen.hidden);
+        if (view !== 'board') return;
+        if (next.sort || chosen.sort !== urlSort) {
+            params.set(TASKS_BOARD_SORT_PARAM, chosen.sort);
+        }
+        if (next.done !== undefined || chosen.done !== urlDone) {
+            params.set(TASKS_BOARD_DONE_PARAM, String(chosen.done));
+        }
+        setTasksBoardSwitch(params, TASKS_BOARD_WAITING_PARAM, chosen.waiting);
+        setTasksBoardSwitch(params, TASKS_BOARD_SUBTASKS_PARAM, chosen.subtasks);
+        setTasksBoardSwitch(params, TASKS_BOARD_TEMPLATES_PARAM, chosen.templates);
+    };
 
     const selectBoardOptions = (next: Partial<BoardOptions>) => {
         if (!urlDriven) {
@@ -239,57 +284,39 @@ export function TasksList({
         const chosenKey = boardOptionsKey(chosen);
         if (chosenKey === boardOptionsKey(boardOptions)) return;
         const isBackToUrl = chosenKey === optionsKey;
-        setPendingOptions(isBackToUrl ? null : { from: optionsKey, options: chosen });
+        setPendingOptions(isBackToUrl ? null : { from: pageKey, options: chosen });
         const params = new URLSearchParams(searchParams?.toString() ?? '');
-        // The options belong to the board, so the link names the board too.
-        params.set('view', 'board');
-        // Write the option just chosen, and any earlier choice whose
-        // navigation has not landed yet, so a quick second click never
-        // drops the first from the URL.
-        if (next.sort || chosen.sort !== urlSort) {
-            params.set(TASKS_BOARD_SORT_PARAM, chosen.sort);
-        }
-        if (next.done !== undefined || chosen.done !== urlDone) {
-            params.set(TASKS_BOARD_DONE_PARAM, String(chosen.done));
-        }
-        setTasksBoardSwitch(params, TASKS_BOARD_WAITING_PARAM, chosen.waiting);
-        setTasksBoardSwitch(params, TASKS_BOARD_SUBTASKS_PARAM, chosen.subtasks);
-        setTasksBoardSwitch(params, TASKS_BOARD_TEMPLATES_PARAM, chosen.templates);
+        params.set('view', view);
+        writeOptions(params, next, chosen);
+        // The list is another one now, so its third page would be a different third page.
+        if (view !== 'board') params.delete('offset');
         startViewTransition(() => {
             router.replace(`${pathname}?${params.toString()}`, { scroll: false });
         });
     };
 
-    const selectView = useCallback(
-        (next: ViewKey) => {
-            if (!urlDriven) {
-                setLocalView(next);
-                return;
-            }
-            try {
-                document.cookie = tasksViewCookie(next, {
-                    secure: window.location.protocol === 'https:',
-                });
-            } catch {
-                // Cookies unavailable — the URL still carries the view.
-            }
-            if (next === serverView) {
-                setPending(null);
-                return;
-            }
-            setPending({ from: serverView, to: next });
-            const params = new URLSearchParams(searchParams?.toString() ?? '');
-            params.set('view', next);
-            // Offset paging belongs to the list views; the board pages per column.
-            params.delete('offset');
-            // Cards and Table cannot apply it, so the link must not claim it.
-            if (next !== 'board') params.delete(TASKS_BOARD_WAITING_PARAM);
-            startViewTransition(() => {
-                router.replace(`${pathname}?${params.toString()}`, { scroll: false });
-            });
-        },
-        [urlDriven, serverView, searchParams, pathname, router],
-    );
+    const selectView = (next: ViewKey) => {
+        if (!urlDriven) {
+            setLocalView(next);
+            return;
+        }
+        rememberView(next);
+        if (next === serverView) {
+            setPending(null);
+            return;
+        }
+        setPending({ from: serverView, to: next });
+        const params = new URLSearchParams(searchParams?.toString() ?? '');
+        params.set('view', next);
+        if (livePendingOptions) writeOptions(params, {}, livePendingOptions);
+        // Offset paging belongs to the list views; the board pages per column.
+        params.delete('offset');
+        // Cards and Table cannot apply it, so the link must not claim it.
+        if (next !== 'board') params.delete(TASKS_BOARD_WAITING_PARAM);
+        startViewTransition(() => {
+            router.replace(`${pathname}?${params.toString()}`, { scroll: false });
+        });
+    };
 
     const serverBoard = urlDriven && serverView === 'board' && board !== undefined;
     const boardResult = board?.result ?? null;
@@ -391,6 +418,17 @@ export function TasksList({
             ? { loaded: filtered.length, total: statusAnswer.total }
             : { loaded: tasks.length, total };
     const hasListEnd = scope !== undefined && listEnd.loaded < listEnd.total && !statusFailed;
+
+    const hiddenSwitch = urlDriven && (
+        <BoardSwitch
+            icon={EyeOff}
+            name={t('boardHidden.show')}
+            title={t('boardHidden.showTitle')}
+            testId="task-board-hidden"
+            isOn={boardOptions.hidden}
+            onToggle={() => selectBoardOptions({ hidden: !boardOptions.hidden })}
+        />
+    );
 
     return (
         <div className="space-y-4">
@@ -508,15 +546,21 @@ export function TasksList({
                         />
                     )}
                     {urlDriven && (
-                        <BoardSubtasksSwitch
+                        <BoardSwitch
+                            icon={ListTree}
+                            name={t('boardSubtasks.show')}
+                            title={t('boardSubtasks.showTitle')}
+                            testId="task-board-subtasks"
                             isOn={boardOptions.subtasks}
                             onToggle={() =>
                                 selectBoardOptions({ subtasks: !boardOptions.subtasks })
                             }
                         />
                     )}
+                    {hiddenSwitch}
                 </div>
             )}
+            {view !== 'board' && hiddenSwitch}
             {view === 'board' && recurring && (
                 <RecurringStrip
                     recurring={recurring}
@@ -613,16 +657,29 @@ export function TasksList({
     );
 }
 
-/** "Show sub-tasks": pressed, every sub-task has a card; otherwise its parent's card counts it. */
-function BoardSubtasksSwitch({ isOn, onToggle }: { isOn: boolean; onToggle: () => void }) {
-    const t = useTranslations('dashboard.tasksPage.boardSubtasks');
+/** One choice about what the list shows, on or off. */
+function BoardSwitch({
+    icon: Icon,
+    name,
+    title,
+    testId,
+    isOn,
+    onToggle,
+}: {
+    icon: LucideIcon;
+    name: string;
+    title: string;
+    testId: string;
+    isOn: boolean;
+    onToggle: () => void;
+}) {
     return (
         <button
             type="button"
             onClick={onToggle}
             aria-pressed={isOn}
-            title={t('showTitle')}
-            data-testid="task-board-subtasks"
+            title={title}
+            data-testid={testId}
             className={cn(
                 'inline-flex items-center gap-1.5 rounded-lg border border-border px-2.5 py-1.5 text-xs font-medium transition-colors dark:border-border-dark',
                 isOn
@@ -630,8 +687,8 @@ function BoardSubtasksSwitch({ isOn, onToggle }: { isOn: boolean; onToggle: () =
                     : 'bg-surface text-text-muted hover:text-text-secondary dark:bg-surface-dark dark:text-text-muted-dark dark:hover:text-text-secondary-dark',
             )}
         >
-            <ListTree className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            {t('show')}
+            <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            {name}
         </button>
     );
 }
@@ -730,6 +787,7 @@ function TaskCard({ task, scope }: { task: Task; scope?: TaskScopeRef }) {
                 </span>
                 {/* APW-08 T27 — the delivery chip (the card is one link, so no nested link). */}
                 {task.delivery && <TaskDeliveryChips delivery={task.delivery} linkLive={false} />}
+                <TaskHiddenChip task={task} />
                 {(task.labels ?? []).slice(0, 3).map((label) => (
                     <span
                         key={label}
@@ -823,6 +881,11 @@ function TaskTable({ tasks, scope }: { tasks: Task[]; scope?: TaskScopeRef }) {
                                 </span>
                                 {t.delivery && (
                                     <TaskDeliveryChips delivery={t.delivery} className="ms-1.5" />
+                                )}
+                                {t.hiddenFromBoard && (
+                                    <span className="ms-1.5">
+                                        <TaskHiddenChip task={t} />
+                                    </span>
                                 )}
                             </td>
                             <td className="px-4 py-2.5">

@@ -428,7 +428,7 @@ export function buildGeneratedTools(
 
                 // 3. Route the call as the logged-in user.
                 const pathParams: Record<string, string | number> = {};
-                const query: Record<string, string | number | boolean> = {};
+                const query: Record<string, string | number | boolean> = { ...spec.fixedQuery };
                 for (const [key, value] of Object.entries(args)) {
                     if (key === CONFIRM_FIELD || key === BODY_FIELD) continue;
                     if (value === undefined || value === null) continue;

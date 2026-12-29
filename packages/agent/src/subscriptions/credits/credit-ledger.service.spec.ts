@@ -52,13 +52,16 @@ function makeService(
     const ledgerRepository = makeLedgerRepository(ledger);
     const entitlementsService = makeEntitlements(entitlements);
     const userRepository = makeUserRepository(users);
+    const eventEmitter = { emit: jest.fn() };
     const service = new CreditLedgerService(
         ledgerRepository as any,
         entitlementsService as any,
         userRepository as any,
+        eventEmitter as any,
     );
     return {
         service,
+        eventEmitter,
         ledgerRepository,
         entitlementsService,
         userRepository,
@@ -78,6 +81,42 @@ describe('CreditLedgerService', () => {
 
     afterAll(() => {
         process.env = originalEnv;
+    });
+
+    describe('telling that credits came in', () => {
+        const entry = { userId: 'user-1', idempotencyKey: 'purchase:1' };
+
+        it('raises the event for a purchase', async () => {
+            const { service, eventEmitter } = makeService({
+                recordAtomic: jest.fn().mockResolvedValue({ status: 'created', entry }),
+            });
+            await service.record({
+                userId: 'user-1',
+                kind: CreditLedgerKind.PURCHASE,
+                amountCredits: 500,
+            });
+            expect(eventEmitter.emit).toHaveBeenCalledWith('credits.added', { userId: 'user-1' });
+        });
+
+        it('stays silent for a debit and for a write that was made before', async () => {
+            const recordAtomic = jest
+                .fn()
+                .mockResolvedValueOnce({ status: 'created', entry })
+                .mockResolvedValueOnce({ status: 'idempotent', entry });
+            const { service, eventEmitter } = makeService({ recordAtomic });
+            await service.record({
+                userId: 'user-1',
+                kind: CreditLedgerKind.CONSUMPTION,
+                amountCredits: -5,
+            });
+            await service.record({
+                userId: 'user-1',
+                kind: CreditLedgerKind.PURCHASE,
+                amountCredits: 500,
+                idempotencyKey: 'purchase:1',
+            });
+            expect(eventEmitter.emit).not.toHaveBeenCalled();
+        });
     });
 
     describe('record — validation + guards', () => {

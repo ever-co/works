@@ -30,6 +30,27 @@ describe('TaskChatService', () => {
         svc = new TaskChatService(tasks, messages, kbMentions, activity);
     });
 
+    describe('listNewest', () => {
+        it('reads the end of the thread and counts all of it, for a reader of the Task', async () => {
+            tasks.findByIdAndUser.mockResolvedValue({ id: 't-1', userId: 'u-1' });
+            messages.findNewestByTaskId = jest.fn().mockResolvedValue([]);
+            messages.countByTaskId = jest.fn().mockResolvedValue(63);
+
+            const page = await svc.listNewest('u-1', 't-1', 50);
+
+            expect(messages.findNewestByTaskId).toHaveBeenCalledWith('t-1', 50);
+            expect(page).toEqual({ messages: [], total: 63 });
+        });
+
+        it('counts nothing for somebody who can not read the Task', async () => {
+            tasks.findByIdAndUser.mockResolvedValue(null);
+            messages.countByTaskId = jest.fn();
+
+            await expect(svc.listNewest('u-2', 't-1', 50)).rejects.toThrow();
+            expect(messages.countByTaskId).not.toHaveBeenCalled();
+        });
+    });
+
     describe('post', () => {
         it('requires the parent Task through the exact active scope for list, post, and edit', async () => {
             tasks.findByIdAndUser.mockResolvedValue({ id: 't1', userId: 'u1', ...everScope });

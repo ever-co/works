@@ -3857,6 +3857,18 @@
                 "add": "Hinzufügen",
                 "saveFailed": "Das hat nicht geklappt, und es wurde nichts geändert. Versuchen Sie es noch einmal."
             },
+            "cancelRuns": {
+                "title": "Auch die Ausführung stoppen?",
+                "working": "{count, plural, one {{agents} arbeitet an dieser Aufgabe.} other {{agents} arbeiten an dieser Aufgabe.}}",
+                "stopToo": "Aufgabe abbrechen und Ausführung stoppen",
+                "taskOnly": "Nur die Aufgabe abbrechen",
+                "stillWorking": "{count, plural, one {{agents} arbeitet noch daran.} other {{agents} arbeiten noch daran.}}",
+                "stopRun": "Ausführung stoppen",
+                "stopped": "{count, plural, one {Die Ausführung wurde gestoppt.} other {Die Ausführungen wurden gestoppt.}}",
+                "stopFailed": "Die Ausführung konnte nicht gestoppt werden. Versuchen Sie es noch einmal.",
+                "takenOut": "{count, plural, one {Die wartende Ausführung wurde aus der Warteschlange genommen.} other {Die wartenden Ausführungen wurden aus der Warteschlange genommen.}}",
+                "someAgent": "Ein Agent"
+            },
             "sendBack": {
                 "action": "Zurückgeben",
                 "title": "Diese Aufgabe zurückgeben",
@@ -3876,6 +3888,11 @@
                 "unnamed": "Datei ohne Namen",
                 "unavailable": "Nicht mehr verfügbar",
                 "dropHere": "Dateien hier ablegen"
+            },
+            "chatThread": {
+                "showEarlier": "Frühere Nachrichten anzeigen ({count})",
+                "earlierFailed": "Frühere Nachrichten konnten nicht geladen werden.",
+                "newMessage": "Neue Nachricht von {name}"
             },
             "chatEdit": {
                 "field": "Ihre Nachricht",
@@ -4034,6 +4051,12 @@
                 "linkedPrRefusedDoNotMerge": "Dieser Pull Request enthält jetzt eine Änderung, die diese Regeln ablehnen. Führen Sie ihn in diesem Zustand nicht zusammen.",
                 "linkedPrNeedsAttention": "braucht Aufmerksamkeit",
                 "guardRefusalTitle": "Der Änderungsschutz eines App Works hat diesen Branch blockiert"
+            },
+            "boardHidden": {
+                "show": "Trigger-Aufgaben anzeigen",
+                "showTitle": "Zeigt auch die Aufgaben, die ein Trigger vom Board fernhält.",
+                "chip": "Ausgeblendet",
+                "chipTitle": "Ein Trigger hält diese Aufgabe vom Board fern."
             },
             "boardSubtasks": {
                 "show": "Unteraufgaben anzeigen",
@@ -17814,6 +17837,7 @@
                 "manual": "Im Backlog lassen"
             },
             "detail": {
+                "olderTasks": "Ältere Aufgaben stehen auf der Aufgabenseite, wenn „{name}“ eingeschaltet ist.",
                 "title": "Trigger",
                 "fireNow": "Jetzt auslösen",
                 "pause": "Pausieren",

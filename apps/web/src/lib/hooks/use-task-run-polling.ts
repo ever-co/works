@@ -37,6 +37,9 @@ export function useTaskRunPolling(
         (task) => task.run && (task.run.status === 'queued' || task.run.status === 'running'),
     );
 
+    // A plain read leaves them out, and their run would stand still on the board.
+    const hasHidden = tasks.some((task) => task.hiddenFromBoard === true);
+
     useEffect(() => {
         if (!hasActiveRun) return;
         let cancelled = false;
@@ -46,7 +49,11 @@ export function useTaskRunPolling(
             if (inFlight) return; // never stack slow polls
             inFlight = true;
             try {
-                const rows = await listTasksWithRunsAction(view === 'mine' ? {} : { view });
+                const query = {
+                    ...(view !== 'mine' && { view }),
+                    ...(hasHidden && { includeHidden: true }),
+                };
+                const rows = await listTasksWithRunsAction(query);
                 if (!cancelled) onFreshRowsRef.current(rows);
             } catch {
                 // Poll is best-effort — keep last-known chips.
@@ -60,5 +67,5 @@ export function useTaskRunPolling(
             cancelled = true;
             clearInterval(interval);
         };
-    }, [hasActiveRun, view]);
+    }, [hasActiveRun, hasHidden, view]);
 }

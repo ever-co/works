@@ -3826,6 +3826,18 @@
                 "add": "Ekle",
                 "saveFailed": "İşlem başarısız oldu ve hiçbir şey değişmedi. Yeniden deneyin."
             },
+            "cancelRuns": {
+                "title": "Çalıştırma da durdurulsun mu?",
+                "working": "{count, plural, one {{agents} bu görev üzerinde çalışıyor.} other {{agents} bu görev üzerinde çalışıyor.}}",
+                "stopToo": "Görevi iptal et ve çalıştırmayı durdur",
+                "taskOnly": "Yalnızca görevi iptal et",
+                "stillWorking": "{count, plural, one {{agents} hâlâ üzerinde çalışıyor.} other {{agents} hâlâ üzerinde çalışıyor.}}",
+                "stopRun": "Çalıştırmayı durdur",
+                "stopped": "{count, plural, one {Çalıştırma durduruldu.} other {Çalıştırmalar durduruldu.}}",
+                "stopFailed": "Çalıştırma durdurulamadı. Tekrar deneyin.",
+                "takenOut": "{count, plural, one {Bekleyen çalıştırma kuyruktan çıkarıldı.} other {Bekleyen çalıştırmalar kuyruktan çıkarıldı.}}",
+                "someAgent": "Bir Ajan"
+            },
             "sendBack": {
                 "action": "Geri gönder",
                 "title": "Bu Görevi geri gönder",
@@ -3845,6 +3857,11 @@
                 "unnamed": "Adsız dosya",
                 "unavailable": "Artık erişilemiyor",
                 "dropHere": "Dosyaları buraya bırakın"
+            },
+            "chatThread": {
+                "showEarlier": "Önceki mesajları göster ({count})",
+                "earlierFailed": "Önceki mesajlar yüklenemedi.",
+                "newMessage": "{name} yeni bir mesaj gönderdi"
             },
             "chatEdit": {
                 "field": "Mesajınız",
@@ -4003,6 +4020,12 @@
                 "linkedPrRefusedDoNotMerge": "Bu pull request artık o kuralların reddettiği bir değişiklik içeriyor. Bu hâliyle birleştirmeyin.",
                 "linkedPrNeedsAttention": "ilgi gerekiyor",
                 "guardRefusalTitle": "Bir App Work’ün değişiklik koruması bu dalı engelledi"
+            },
+            "boardHidden": {
+                "show": "Tetikleyici görevlerini göster",
+                "showTitle": "Bir tetikleyicinin panoya koymadığı görevleri de gösterir.",
+                "chip": "Gizli",
+                "chipTitle": "Bir tetikleyici bu görevi panoya koymuyor."
             },
             "boardSubtasks": {
                 "show": "Alt görevleri göster",
@@ -17784,6 +17807,7 @@
                 "manual": "Bekleyenler’de bırak"
             },
             "detail": {
+                "olderTasks": "Daha eski görevler, “{name}” açıkken Görevler sayfasındadır.",
                 "title": "Tetikleyici",
                 "fireNow": "Şimdi tetikle",
                 "pause": "Duraklat",
