@@ -291,7 +291,7 @@ export function ComputerActionsMenu({
         return (
             <form
                 onSubmit={submitRename}
-                className="flex items-center gap-2"
+                className="flex flex-wrap items-center gap-2"
                 data-testid="fleet-computer-rename-form"
             >
                 <input
