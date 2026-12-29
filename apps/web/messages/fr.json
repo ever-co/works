@@ -17624,7 +17624,8 @@
             "integrationKeys": "Impossible de charger les clés d’intégration.",
             "organizations": "Impossible de charger vos organisations.",
             "hint": "Rien n'est perdu. Réessayez dans un instant.",
-            "tasks": "Impossible de charger vos Tâches."
+            "tasks": "Impossible de charger vos Tâches.",
+            "memoryDocuments": "Impossible de charger ces documents."
         },
         "orgChartPage": {
             "title": "Organigramme",

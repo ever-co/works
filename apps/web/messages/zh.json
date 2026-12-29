@@ -17246,7 +17246,8 @@
             "integrationKeys": "无法加载集成密钥。",
             "organizations": "无法加载您的组织。",
             "hint": "没有任何内容丢失。请稍后重试。",
-            "tasks": "无法加载您的任务。"
+            "tasks": "无法加载您的任务。",
+            "memoryDocuments": "无法加载这些文档。"
         },
         "orgChartPage": {
             "title": "组织架构图",

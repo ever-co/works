@@ -17246,7 +17246,8 @@
             "integrationKeys": "Entegrasyon anahtarları yüklenemedi.",
             "organizations": "Kuruluşlarınız yüklenemedi.",
             "hint": "Hiçbir şey kaybolmadı. Biraz sonra tekrar deneyin.",
-            "tasks": "Görevleriniz yüklenemedi."
+            "tasks": "Görevleriniz yüklenemedi.",
+            "memoryDocuments": "Bu belgeler yüklenemedi."
         },
         "orgChartPage": {
             "title": "Organizasyon Şeması",
