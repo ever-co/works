@@ -463,7 +463,7 @@ told once: again after you dismissed the notification, or after a run that worke
 problem names its cause, and comes through even while a notification without a cause is still open.
 
 What can happen again is told again after you dismissed the notification: `budget_threshold_warning` and
-`budget_threshold_reached` once in each month (for the cap of your account also when you changed it),
+`budget_threshold_reached` once in each month and for each new amount of the cap,
 `schedule_paused` for each new pause, and
 `ai_provider_error` and `ai_credits_depleted` at the earliest a day after the last one, so that a provider that fails on every call
 does not send an e-mail each time. While the notification is still open, the same thing is not told twice.

@@ -124,7 +124,7 @@ An Agent's own cap refuses its run before any AI call. The Agent keeps its sched
 
 An alert without refusal (overage allowed):
 
-- Each threshold alerts once per budget period.
+- Each threshold alerts once per budget period, and again after you raise the cap. The notifications about the old cap then go away.
 - The call proceeds and the actual spend lands on the usage row.
 
 ## Where the numbers come from

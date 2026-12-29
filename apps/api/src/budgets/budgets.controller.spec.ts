@@ -1,4 +1,6 @@
 jest.mock('@ever-works/agent/database', () => ({}));
+jest.mock('@ever-works/agent/budgets', () => ({}));
+jest.mock('@ever-works/agent/notifications', () => ({}));
 jest.mock('@ever-works/agent/entities', () => ({
     WorkBudgetScope: { GLOBAL: 'global', PLUGIN: 'plugin' },
     WorkMemberRole: { VIEWER: 'viewer', MANAGER: 'manager', OWNER: 'owner' },
@@ -10,8 +12,11 @@ import {
     ForbiddenException,
     NotFoundException,
 } from '@nestjs/common';
+import { BudgetAlertRestartService } from './budget-alert-restart.service';
 import { BudgetsController } from './budgets.controller';
 import { WorkBudgetScope, WorkMemberRole } from '@ever-works/agent/entities';
+import type { BudgetGuardService } from '@ever-works/agent/budgets';
+import type { NotificationService } from '@ever-works/agent/notifications';
 import type {
     WorkBudgetRepository,
     WorkRepository,
@@ -56,12 +61,30 @@ function makeDeps(overrides: Partial<Record<string, any>> = {}) {
         ...(overrides.workMemberRepository ?? {}),
     } as unknown as jest.Mocked<WorkMemberRepository>;
 
+    const budgetGuard = {
+        forgetUnreachedThresholds: jest.fn().mockResolvedValue([]),
+        ...(overrides.budgetGuard ?? {}),
+    } as unknown as jest.Mocked<BudgetGuardService>;
+
+    const notificationService = {
+        settleWorkBudgetThresholds: jest.fn().mockResolvedValue(undefined),
+        settleWorkBudget: jest.fn().mockResolvedValue(undefined),
+    } as unknown as jest.Mocked<NotificationService>;
+
     const controller = new BudgetsController(
         budgetRepository,
         workRepository,
         workMemberRepository,
+        new BudgetAlertRestartService(budgetGuard, notificationService),
     );
-    return { controller, budgetRepository, workRepository, workMemberRepository };
+    return {
+        controller,
+        budgetRepository,
+        workRepository,
+        workMemberRepository,
+        budgetGuard,
+        notificationService,
+    };
 }
 
 describe('BudgetsController.list', () => {
@@ -259,6 +282,41 @@ describe('BudgetsController.update', () => {
             allowOverage: true,
             currency: 'eur',
         });
+    });
+
+    it('lets the new cap tell about its thresholds again', async () => {
+        const raised = { id: 'b1', workId: 'work-1', monthlyCapCents: 10_000 };
+        const { controller, budgetGuard, notificationService } = makeDeps({
+            budgetRepository: {
+                findById: jest.fn().mockResolvedValue({ ...raised, monthlyCapCents: 5000 }),
+                update: jest.fn().mockResolvedValue(raised),
+            },
+            budgetGuard: { forgetUnreachedThresholds: jest.fn().mockResolvedValue(['100']) },
+        });
+
+        await controller.update(makeAuth(), 'work-1', 'b1', { monthlyCapCents: 10_000 } as any);
+
+        expect(budgetGuard.forgetUnreachedThresholds).toHaveBeenCalledWith(raised);
+        expect(notificationService.settleWorkBudgetThresholds).toHaveBeenCalledWith('b1', ['100']);
+    });
+
+    it('saves the cap even when what was told cannot be forgotten', async () => {
+        const raised = { id: 'b1', workId: 'work-1', monthlyCapCents: 10_000 };
+        const { controller } = makeDeps({
+            budgetRepository: {
+                findById: jest.fn().mockResolvedValue({ ...raised, monthlyCapCents: 5000 }),
+                update: jest.fn().mockResolvedValue(raised),
+            },
+            budgetGuard: {
+                forgetUnreachedThresholds: jest.fn().mockRejectedValue(new Error('no database')),
+            },
+        });
+
+        const answer = await controller.update(makeAuth(), 'work-1', 'b1', {
+            monthlyCapCents: 10_000,
+        } as any);
+
+        expect(answer).toEqual({ budget: raised });
     });
 
     it('returns the existing budget unchanged for an empty patch (no DB write)', async () => {
