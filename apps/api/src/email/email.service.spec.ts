@@ -629,6 +629,12 @@ describe('EmailService.sendMessage pinned sending address (AW-05)', () => {
             await build(false).sendMessage('user-1', answer);
             expect(emailFacade.send.mock.calls[0][0].from).toBe('primary@x.com');
         });
+
+        it('leaves from the primary address while the other one waits for its confirmation', async () => {
+            owned['addr-explicit'] = { ...EXPLICIT, verified: false };
+            await build(false).sendMessage('user-1', answer);
+            expect(emailFacade.send.mock.calls[0][0].from).toBe('primary@x.com');
+        });
     });
 
     it('resolves exactly as before when the inbox settings are not wired', async () => {
