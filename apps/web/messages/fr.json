@@ -11318,7 +11318,8 @@
                         "execute": "Impossible d’exécuter l’importation",
                         "sample": "Échec du téléchargement de l’exemple",
                         "sampleReason": "Échec du téléchargement de l’exemple : {reason}",
-                        "request": "Échec de la requête ({status})"
+                        "request": "Échec de la requête ({status})",
+                        "unavailable": "Impossible de lire les éléments. Rien n'a été importé. Réessayez ou vérifiez la connexion Git de ce Work."
                     },
                     "upload": {
                         "checking": "Lecture et vérification du fichier…",
@@ -11393,7 +11394,8 @@
                     "downloadingCsv": "Téléchargement du CSV…",
                     "downloadingExcel": "Téléchargement du fichier Excel…",
                     "failed": "Échec de l’exportation",
-                    "failedWith": "Échec de l’exportation : {reason}"
+                    "failedWith": "Échec de l’exportation : {reason}",
+                    "unavailable": "Impossible de lire les éléments. Rien n'a été exporté. Réessayez ou vérifiez la connexion Git de ce Work."
                 }
             },
             "generator": {

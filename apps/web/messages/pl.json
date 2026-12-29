@@ -10935,7 +10935,8 @@
                         "execute": "Nie udało się wykonać importu",
                         "sample": "Nie udało się pobrać przykładu",
                         "sampleReason": "Nie udało się pobrać przykładu: {reason}",
-                        "request": "Żądanie nie powiodło się ({status})"
+                        "request": "Żądanie nie powiodło się ({status})",
+                        "unavailable": "Nie udało się odczytać elementów. Nic nie zostało zaimportowane. Spróbuj ponownie lub sprawdź połączenie Git tego Work."
                     },
                     "upload": {
                         "checking": "Odczytywanie i sprawdzanie pliku…",
@@ -11010,7 +11011,8 @@
                     "downloadingCsv": "Pobieranie CSV…",
                     "downloadingExcel": "Pobieranie pliku Excel…",
                     "failed": "Eksport nie powiódł się",
-                    "failedWith": "Eksport nie powiódł się: {reason}"
+                    "failedWith": "Eksport nie powiódł się: {reason}",
+                    "unavailable": "Nie udało się odczytać elementów. Nic nie zostało wyeksportowane. Spróbuj ponownie lub sprawdź połączenie Git tego Work."
                 }
             },
             "generator": {

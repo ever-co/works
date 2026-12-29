@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Download, FileText, FileSpreadsheet, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
@@ -13,7 +13,9 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { readableErrorMessage } from '@/lib/readable-error-message';
 import { cn } from '@/lib/utils/cn';
+import { isItemsUnavailable } from '@/lib/works/items-unavailable.shared';
 import { downloadFromUrl } from './downloadFromUrl';
+import { useItemFileSwitch } from './use-item-file-switch';
 
 interface ItemsExportButtonProps {
     workId: string;
@@ -22,9 +24,10 @@ interface ItemsExportButtonProps {
 type DownloadFormat = 'csv' | 'xlsx';
 
 /**
- * Export dropdown for the items page (EW-533 Phase 1). Renders when the
- * directory has `settings.export_enabled === true` in its `.works/works.yml`;
- * otherwise renders nothing so the gate is invisible.
+ * Export dropdown for the items page (EW-533 Phase 1). Renders nothing when
+ * the export is switched off in the Work's `.works/works.yml`, so the gate is
+ * invisible. It stays when the settings could not be read: the server checks
+ * the switch again, and answers a sentence instead of an empty file.
  *
  * The actual download is run as `fetch` + Blob (not `window.location.href`)
  * so we can show a spinner while the server clones/serialises, disable the
@@ -32,34 +35,15 @@ type DownloadFormat = 'csv' | 'xlsx';
  */
 export function ItemsExportButton({ workId }: ItemsExportButtonProps) {
     const t = useTranslations('dashboard.workDetail.items.export');
-    const [enabled, setEnabled] = useState<boolean | null>(null);
+    const { state, askAgain } = useItemFileSwitch(workId, 'export');
     const [downloading, setDownloading] = useState<DownloadFormat | null>(null);
 
-    useEffect(() => {
-        let cancelled = false;
-        // eslint-disable-next-line no-restricted-syntax -- EW-790 ok
-        fetch(`/api/works/${workId}/export-items/settings`, { credentials: 'include' })
-            .then((response) => response.json())
-            .then((data: { export_enabled?: boolean } | null) => {
-                if (!cancelled) {
-                    setEnabled(!!data?.export_enabled);
-                }
-            })
-            .catch(() => {
-                if (!cancelled) {
-                    setEnabled(false);
-                }
-            });
-        return () => {
-            cancelled = true;
-        };
-    }, [workId]);
-
-    if (enabled !== true) {
+    if (state === null || state === 'off') {
         return null;
     }
 
     function exportFailure(error: unknown): string {
+        if (isItemsUnavailable(error)) return t('unavailable');
         const reason = readableErrorMessage(error, '');
         if (!reason) return t('failed');
         return t('failedWith', { reason });
@@ -74,6 +58,9 @@ export function ItemsExportButton({ workId }: ItemsExportButtonProps) {
             await downloadFromUrl(`/api/works/${workId}/export-items?format=${format}`);
         } catch (error) {
             toast.error(exportFailure(error));
+            if (state === 'unknown') {
+                void askAgain();
+            }
         } finally {
             setDownloading(null);
         }

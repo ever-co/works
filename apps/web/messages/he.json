@@ -11318,7 +11318,8 @@
                         "execute": "לא ניתן היה לבצע את הייבוא",
                         "sample": "הורדת קובץ הדוגמה נכשלה",
                         "sampleReason": "הורדת קובץ הדוגמה נכשלה: {reason}",
-                        "request": "הבקשה נכשלה ({status})"
+                        "request": "הבקשה נכשלה ({status})",
+                        "unavailable": "לא ניתן היה לקרוא את הפריטים. שום דבר לא יובא. נסה שוב, או בדוק את חיבור ה-Git של ה-Work הזה."
                     },
                     "upload": {
                         "checking": "קורא ובודק את הקובץ…",
@@ -11393,7 +11394,8 @@
                     "downloadingCsv": "מוריד CSV…",
                     "downloadingExcel": "מוריד Excel…",
                     "failed": "הייצוא נכשל",
-                    "failedWith": "הייצוא נכשל: {reason}"
+                    "failedWith": "הייצוא נכשל: {reason}",
+                    "unavailable": "לא ניתן היה לקרוא את הפריטים. שום דבר לא יוצא. נסה שוב, או בדוק את חיבור ה-Git של ה-Work הזה."
                 }
             },
             "generator": {

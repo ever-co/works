@@ -10935,7 +10935,8 @@
                         "execute": "가져오기를 실행할 수 없습니다",
                         "sample": "샘플을 다운로드하지 못했습니다",
                         "sampleReason": "샘플을 다운로드하지 못했습니다: {reason}",
-                        "request": "요청에 실패했습니다({status})"
+                        "request": "요청에 실패했습니다({status})",
+                        "unavailable": "항목을 읽지 못했습니다. 가져온 항목은 없습니다. 다시 시도하거나 이 Work의 Git 연결을 확인하세요."
                     },
                     "upload": {
                         "checking": "파일을 읽고 확인하는 중…",
@@ -11010,7 +11011,8 @@
                     "downloadingCsv": "CSV 다운로드 중…",
                     "downloadingExcel": "Excel 다운로드 중…",
                     "failed": "내보내기 실패",
-                    "failedWith": "내보내기 실패: {reason}"
+                    "failedWith": "내보내기 실패: {reason}",
+                    "unavailable": "항목을 읽지 못했습니다. 내보낸 항목은 없습니다. 다시 시도하거나 이 Work의 Git 연결을 확인하세요."
                 }
             },
             "generator": {

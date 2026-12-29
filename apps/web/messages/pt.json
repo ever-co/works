@@ -10935,7 +10935,8 @@
                         "execute": "Não foi possível executar a importação",
                         "sample": "Falha ao baixar o exemplo",
                         "sampleReason": "Falha ao baixar o exemplo: {reason}",
-                        "request": "A solicitação falhou ({status})"
+                        "request": "A solicitação falhou ({status})",
+                        "unavailable": "Não foi possível ler os itens. Nada foi importado. Tente novamente ou verifique a conexão Git deste Work."
                     },
                     "upload": {
                         "checking": "Lendo e verificando o arquivo…",
@@ -11010,7 +11011,8 @@
                     "downloadingCsv": "Baixando CSV…",
                     "downloadingExcel": "Baixando Excel…",
                     "failed": "Falha na exportação",
-                    "failedWith": "Falha na exportação: {reason}"
+                    "failedWith": "Falha na exportação: {reason}",
+                    "unavailable": "Não foi possível ler os itens. Nada foi exportado. Tente novamente ou verifique a conexão Git deste Work."
                 }
             },
             "generator": {

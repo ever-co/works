@@ -10935,7 +10935,8 @@
                         "execute": "Impossibile eseguire l’importazione",
                         "sample": "Download dell’esempio non riuscito",
                         "sampleReason": "Download dell’esempio non riuscito: {reason}",
-                        "request": "Richiesta non riuscita ({status})"
+                        "request": "Richiesta non riuscita ({status})",
+                        "unavailable": "Impossibile leggere gli elementi. Non è stato importato nulla. Riprova oppure controlla la connessione Git di questo Work."
                     },
                     "upload": {
                         "checking": "Lettura e controllo del file…",
@@ -11010,7 +11011,8 @@
                     "downloadingCsv": "Download del CSV…",
                     "downloadingExcel": "Download del file Excel…",
                     "failed": "Esportazione non riuscita",
-                    "failedWith": "Esportazione non riuscita: {reason}"
+                    "failedWith": "Esportazione non riuscita: {reason}",
+                    "unavailable": "Impossibile leggere gli elementi. Non è stato esportato nulla. Riprova oppure controlla la connessione Git di questo Work."
                 }
             },
             "generator": {

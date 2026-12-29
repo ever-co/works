@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { API_URL } from '@/lib/constants';
 import { getAuthAccessCookie } from '@/lib/auth/cookies';
+import { ITEMS_UNAVAILABLE, readItemFileRefusal } from '@/lib/works/items-unavailable.shared';
 
 type RouteContext = { params: Promise<{ id: string }> };
 
@@ -29,9 +30,16 @@ export async function GET(request: NextRequest, { params }: RouteContext) {
         const detail = await upstream.text().catch(() => '');
         // Security: suppress raw upstream error body for 5xx responses to avoid leaking stack traces,
         // internal service names, or DB error messages; only forward sanitized detail for 4xx.
-        const safeDetail = upstream.status >= 500 ? undefined : detail;
+        const isServerFailure = upstream.status >= 500;
+        const safeDetail = isServerFailure ? undefined : detail;
+        const { message, code } = readItemFileRefusal(detail);
         return NextResponse.json(
-            { error: 'Item export failed', detail: safeDetail },
+            {
+                error: 'Item export failed',
+                detail: safeDetail,
+                message: isServerFailure ? undefined : message,
+                code: code === ITEMS_UNAVAILABLE ? code : undefined,
+            },
             { status: upstream.status || 500 },
         );
     }

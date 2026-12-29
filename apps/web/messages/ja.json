@@ -10935,7 +10935,8 @@
                         "execute": "インポートを実行できませんでした",
                         "sample": "サンプルをダウンロードできませんでした",
                         "sampleReason": "サンプルをダウンロードできませんでした: {reason}",
-                        "request": "リクエストに失敗しました（{status}）"
+                        "request": "リクエストに失敗しました（{status}）",
+                        "unavailable": "項目を読み取れませんでした。何もインポートされていません。もう一度試すか、この Work の Git 接続を確認してください。"
                     },
                     "upload": {
                         "checking": "ファイルを読み込んで確認しています…",
@@ -11010,7 +11011,8 @@
                     "downloadingCsv": "CSV をダウンロード中…",
                     "downloadingExcel": "Excel をダウンロード中…",
                     "failed": "エクスポートに失敗しました",
-                    "failedWith": "エクスポートに失敗しました: {reason}"
+                    "failedWith": "エクスポートに失敗しました: {reason}",
+                    "unavailable": "項目を読み取れませんでした。何もエクスポートされていません。もう一度試すか、この Work の Git 接続を確認してください。"
                 }
             },
             "generator": {

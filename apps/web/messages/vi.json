@@ -10935,7 +10935,8 @@
                         "execute": "Không thể thực hiện việc nhập",
                         "sample": "Không tải được tệp mẫu",
                         "sampleReason": "Không tải được tệp mẫu: {reason}",
-                        "request": "Yêu cầu không thành công ({status})"
+                        "request": "Yêu cầu không thành công ({status})",
+                        "unavailable": "Không thể đọc các mục. Không có gì được nhập. Hãy thử lại hoặc kiểm tra kết nối Git của Work này."
                     },
                     "upload": {
                         "checking": "Đang đọc và kiểm tra tệp…",
@@ -11010,7 +11011,8 @@
                     "downloadingCsv": "Đang tải CSV…",
                     "downloadingExcel": "Đang tải Excel…",
                     "failed": "Xuất thất bại",
-                    "failedWith": "Xuất thất bại: {reason}"
+                    "failedWith": "Xuất thất bại: {reason}",
+                    "unavailable": "Không thể đọc các mục. Không có gì được xuất. Hãy thử lại hoặc kiểm tra kết nối Git của Work này."
                 }
             },
             "generator": {

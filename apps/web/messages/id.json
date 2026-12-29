@@ -10935,7 +10935,8 @@
                         "execute": "Impor tidak dapat dijalankan",
                         "sample": "Contoh gagal diunduh",
                         "sampleReason": "Contoh gagal diunduh: {reason}",
-                        "request": "Permintaan gagal ({status})"
+                        "request": "Permintaan gagal ({status})",
+                        "unavailable": "Item tidak dapat dibaca. Tidak ada yang diimpor. Coba lagi, atau periksa koneksi Git dari Work ini."
                     },
                     "upload": {
                         "checking": "Membaca dan memeriksa file…",
@@ -11010,7 +11011,8 @@
                     "downloadingCsv": "Mengunduh CSV…",
                     "downloadingExcel": "Mengunduh Excel…",
                     "failed": "Ekspor gagal",
-                    "failedWith": "Ekspor gagal: {reason}"
+                    "failedWith": "Ekspor gagal: {reason}",
+                    "unavailable": "Item tidak dapat dibaca. Tidak ada yang diekspor. Coba lagi, atau periksa koneksi Git dari Work ini."
                 }
             },
             "generator": {

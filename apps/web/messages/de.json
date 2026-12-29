@@ -11318,7 +11318,8 @@
                         "execute": "Der Import konnte nicht ausgeführt werden",
                         "sample": "Die Beispieldatei konnte nicht heruntergeladen werden",
                         "sampleReason": "Die Beispieldatei konnte nicht heruntergeladen werden: {reason}",
-                        "request": "Anfrage fehlgeschlagen ({status})"
+                        "request": "Anfrage fehlgeschlagen ({status})",
+                        "unavailable": "Die Einträge konnten nicht gelesen werden. Es wurde nichts importiert. Versuchen Sie es noch einmal oder prüfen Sie die Git-Verbindung dieses Works."
                     },
                     "upload": {
                         "checking": "Datei wird gelesen und geprüft…",
@@ -11393,7 +11394,8 @@
                     "downloadingCsv": "CSV wird heruntergeladen…",
                     "downloadingExcel": "Excel wird heruntergeladen…",
                     "failed": "Export fehlgeschlagen",
-                    "failedWith": "Export fehlgeschlagen: {reason}"
+                    "failedWith": "Export fehlgeschlagen: {reason}",
+                    "unavailable": "Die Einträge konnten nicht gelesen werden. Es wurde nichts exportiert. Versuchen Sie es noch einmal oder prüfen Sie die Git-Verbindung dieses Works."
                 }
             },
             "generator": {
