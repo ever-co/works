@@ -8,7 +8,12 @@ import { runAgentNowAction } from '@/app/actions/agents';
 import { Button } from '@/components/ui/button';
 import { Tooltip } from '@/components/ui/tooltip';
 import type { AgentStatus } from '@/lib/api/agents.shared';
+import { ROUTES } from '@/lib/constants';
 import { useAgentRunEnd } from '@/lib/hooks/use-agent-run-end';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { useLostStartToast } from '@/lib/hooks/use-lost-start-toast';
+import { isLostAnswer } from '@/lib/lost-answer';
+import { openInNewTab } from '@/lib/open-in-new-tab';
 import { runNowBlockReason, runNowSkipMessageKey } from './agent-run-now';
 
 interface Props {
@@ -24,6 +29,8 @@ interface Props {
  */
 export function RunAgentNowButton({ agentId, status }: Props) {
     const t = useTranslations('dashboard.agentsPage.settings.identity');
+    const answerOf = useAnswerOf();
+    const tellLostStart = useLostStartToast();
     const [isStarting, startStarting] = useTransition();
     const [startedRunId, setStartedRunId] = useState<string | null>(null);
     const reasonId = useId();
@@ -37,7 +44,13 @@ export function RunAgentNowButton({ agentId, status }: Props) {
     const runNow = () => {
         startStarting(async () => {
             try {
-                const result = await runAgentNowAction(agentId);
+                const result = await answerOf(runAgentNowAction(agentId));
+                if (isLostAnswer(result)) {
+                    tellLostStart(result.error, () =>
+                        openInNewTab(ROUTES.DASHBOARD_AGENT_ACTIVITY(agentId)),
+                    );
+                    return;
+                }
                 if (!result.ok) {
                     // The API's refusal text is English and written for operators,
                     // so the page shows its own translated line instead.

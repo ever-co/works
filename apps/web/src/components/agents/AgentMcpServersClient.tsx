@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
+import { toast } from 'sonner';
 import { Plug, RotateCcw } from 'lucide-react';
 import {
     clearAgentMcpBindingAction,
@@ -11,6 +12,8 @@ import {
 import type { AgentMcpServerState } from '@/lib/api/mcp-connections';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 
 interface Props {
     agentId: string;
@@ -24,6 +27,7 @@ interface Props {
  */
 export function AgentMcpServersClient({ agentId, initial }: Props) {
     const t = useTranslations('dashboard.agentsPage.mcpServers');
+    const answerOf = useAnswerOf();
     const [rows, setRows] = useState(initial.data);
     const [pending, startTransition] = useTransition();
     const [busyId, setBusyId] = useState<string | null>(null);
@@ -33,8 +37,18 @@ export function AgentMcpServersClient({ agentId, initial }: Props) {
         startTransition(() => {
             void (async () => {
                 try {
-                    await fn();
-                    const next = await listAgentMcpServersAction(agentId);
+                    const change = await answerOf(fn(), { canRepeat: true });
+                    if (isLostAnswer(change)) {
+                        toast.error(change.error);
+                        return;
+                    }
+                    const next = await answerOf(listAgentMcpServersAction(agentId), {
+                        canRepeat: true,
+                    });
+                    if (isLostAnswer(next)) {
+                        toast.error(next.error);
+                        return;
+                    }
                     setRows(next.data);
                 } finally {
                     setBusyId(null);

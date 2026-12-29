@@ -102,9 +102,20 @@ describe('ItemSubmissionService, the details of an item', () => {
             health: { status: 'healthy' },
             images: ['https://example.com/a.png', 'https://example.com/b.png'],
             subtitle: 'A key of the template',
+            edited_fields: ['name'],
             updated_at: expect.anything(),
         });
         expect(commits).toEqual(['Update Corner Cafe details']);
+    });
+
+    it('lists the fields somebody changed by hand, once each and only the changed ones', async () => {
+        await storedItem(CORNER_CAFE);
+
+        await change({ collection: '', name: 'Cornre Cafe' });
+        const result = await change({ collection: '', featured: true, price: null });
+
+        expect(result.edited_fields).toEqual(['collection', 'featured', 'price']);
+        expect((await itemNow())?.edited_fields).toEqual(['collection', 'featured', 'price']);
     });
 
     it('moves an item to another category in the form the item stores it', async () => {
@@ -220,6 +231,33 @@ describe('ItemSubmissionService, the details of an item', () => {
                 item: { slug: 'lighthouse', collection: 'By-The-Sea' },
             });
         });
+    });
+
+    it('answers a refused price with a code, for a new item and for one that is there', async () => {
+        const store = { ...work, kind: 'store' };
+        const user = { id: 'user-1' };
+        await storedItem(CORNER_CAFE);
+
+        const changed = await service.updateItem(store as never, user as never, {
+            item_slug: 'cornre-cafe',
+            price: 'cheap',
+        });
+        const added = await service.submitItem(store as never, user as never, {
+            name: 'Mug',
+            description: 'A mug',
+            source_url: 'https://example.com/mug',
+            category: 'cafes',
+            price: 'cheap',
+        });
+
+        const refusal = {
+            status: 'error',
+            message: expect.stringContaining('needs a number or a currency sign'),
+            refusal_code: 'price_not_valid',
+        };
+        expect(changed).toMatchObject(refusal);
+        expect(added).toMatchObject(refusal);
+        expect(commits).toEqual([]);
     });
 
     it('never touches a page text somebody wrote', async () => {

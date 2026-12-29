@@ -59,6 +59,9 @@ describe('attachedFilesBlock', () => {
         expect(attachedFilesBlock(files, 'mission')).toContain('the Mission of this Task');
         expect(attachedFilesBlock(files, 'idea')).toContain('the Idea of this Task');
         expect(attachedFilesBlock(files, 'agent')).toContain('on your own page');
+        expect(attachedFilesBlock(files, 'taskAbove')).toContain('from the Task above');
+        expect(attachedFilesBlock(files, 'agentMission')).toContain('the Mission you work for');
+        expect(attachedFilesBlock(files, 'agentIdea')).toContain('the Idea you work for');
     });
 
     it('offers no tool to a run that has none', () => {

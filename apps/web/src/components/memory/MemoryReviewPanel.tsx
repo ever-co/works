@@ -3,9 +3,11 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Check, Loader2, ShieldQuestion, X } from 'lucide-react';
+import { noteLibraryChange } from '@/components/knowledge/reader-state-signal';
 import { cn } from '@/lib/utils/cn';
 import { LoadFailedNotice } from '@/components/common/LoadFailedNotice';
 import { browserApiFetch } from '@/lib/api/browser-api';
+import { MemoryDocumentTitle } from './MemoryDocumentTitle';
 
 /**
  * The Memory review queue.
@@ -36,6 +38,7 @@ interface ReviewDocument {
     readonly id: string;
     readonly title: string;
     readonly path: string;
+    readonly workId?: string | null;
     readonly description?: string | null;
     readonly class?: string;
     readonly updatedAt?: string;
@@ -106,6 +109,7 @@ export function MemoryReviewPanel() {
                 // gone from the queue by definition once acted on, and
                 // a refetch would make the whole list flicker.
                 setItems((prev) => prev.filter((d) => d.id !== docId));
+                noteLibraryChange();
                 return;
             }
             setFailed((prev) => new Map(prev).set(docId, action));
@@ -156,22 +160,23 @@ export function MemoryReviewPanel() {
                     <li
                         key={doc.id}
                         data-testid="memory-review-row"
-                        className="flex items-center justify-between gap-3 py-2"
+                        className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 py-2"
                     >
-                        <div className="min-w-0">
-                            <p
-                                dir="auto"
-                                className="truncate text-sm text-text dark:text-text-dark"
-                            >
-                                {doc.title}
-                            </p>
+                        <div className="min-w-0 flex-1 basis-60">
+                            <MemoryDocumentTitle
+                                // Only documents of the organization itself wait here,
+                                // and every member may open those.
+                                document={{ ...doc, workId: doc.workId ?? null }}
+                                isOpenable
+                                className="block wrap-break-word text-sm text-text dark:text-text-dark"
+                            />
                             <p
                                 dir="auto"
                                 className={cn(
-                                    'truncate text-xs',
+                                    'text-xs',
                                     failed.has(doc.id)
-                                        ? 'text-danger'
-                                        : 'text-text-muted dark:text-text-muted-dark',
+                                        ? 'wrap-break-word text-danger'
+                                        : 'truncate text-text-muted dark:text-text-muted-dark',
                                 )}
                                 data-testid={failed.has(doc.id) ? 'memory-review-error' : undefined}
                             >

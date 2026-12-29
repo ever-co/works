@@ -313,6 +313,7 @@ export const STATIC_TOOL_DOMAINS: Record<string, string> = {
     addItem: 'works',
     removeItem: 'works',
     updateItem: 'works',
+    putItemInCollection: 'works',
     generateItems: 'works',
     checkItemHealth: 'works',
     regenerateMarkdown: 'works',

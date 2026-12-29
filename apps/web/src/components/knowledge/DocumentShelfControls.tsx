@@ -13,7 +13,7 @@ import { DocumentFilePicker } from './DocumentFilePicker';
 import { MarkIcon, PinIcon } from './LibraryDocumentRow';
 import { ReadStateBadge } from './ReadStateBadge';
 import { knowledgeLibraryClient, pinErrorKey } from './library-client';
-import { noteReaderStateChange } from './reader-state-signal';
+import { noteLibraryChange, noteReaderStateChange } from './reader-state-signal';
 import { shelfBlockReason, type ShelfBlockKey } from './shelf-block-reason';
 import { useLibraryDocument } from './use-library-document';
 import { useReadDwell, type ReadDwellVersion } from './use-read-dwell';
@@ -76,14 +76,15 @@ export function DocumentShelfControls({ workId, document }: DocumentShelfControl
                 const next = await knowledgeLibraryClient
                     .getDocument(document.id)
                     .catch(() => null);
-                toast.success(
-                    result.data.restoredToUnfiled
-                        ? t('restoredToUnfiledToast', { title: document.title })
-                        : t('restoredToast', {
-                              title: document.title,
-                              folder: formatFolderPath(next?.folderPath) ?? t('unfiled'),
-                          }),
-                );
+                let message = result.data.restoredToUnfiled
+                    ? t('restoredToUnfiledToast', { title: document.title })
+                    : t('restoredToast', {
+                          title: document.title,
+                          folder: formatFolderPath(next?.folderPath) ?? t('unfiled'),
+                      });
+                const isDraft = result.data.document.status === 'draft';
+                if (isDraft) message = `${message} ${t('restoredAsDraft')}`;
+                toast.success(message);
             } else {
                 const result = await archiveKbDocumentAction({
                     workId,
@@ -97,6 +98,7 @@ export function DocumentShelfControls({ workId, document }: DocumentShelfControl
                 setStatus(result.data.status);
                 toast.success(t('archivedToast', { title: document.title }));
             }
+            noteLibraryChange();
             await refresh();
             router.refresh();
         } catch {

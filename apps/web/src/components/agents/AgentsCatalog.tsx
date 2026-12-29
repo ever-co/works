@@ -45,6 +45,8 @@ export interface AgentsCatalogProps {
 export function AgentsCatalog(props: AgentsCatalogProps) {
     const hasSomething = props.agents.length > 0 || hasAgentsListFilters(props.filters);
     if (hasSomething || props.failed) return <SearchableAgents {...props} />;
+    const isNothingShared = props.view === 'shared' && !props.emptyFilterText;
+    if (isNothingShared) return <NothingSharedNote />;
     return <NoAgentsYet title={props.emptyFilterText} />;
 }
 
@@ -110,6 +112,19 @@ function NoAgentsYet({ title }: { title?: string }) {
                 {t('subtitle')}
             </p>
             <HelpLink target="agents#creating-an-agent" variant="emptyState" className="mt-3" />
+        </div>
+    );
+}
+
+function NothingSharedNote() {
+    const t = useTranslations('dashboard.agentsPage');
+    const tTabs = useTranslations('recordVisibility.tabs');
+    return (
+        <div className={PANEL_CLASSES}>
+            <p className="text-sm text-text dark:text-text-dark">{t('emptyShared.title')}</p>
+            <p className="text-xs text-text-muted dark:text-text-muted-dark mt-1 max-w-2xl">
+                {t('emptyShared.subtitle', { tab: tTabs('mine') })}
+            </p>
         </div>
     );
 }

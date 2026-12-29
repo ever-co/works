@@ -191,6 +191,11 @@ another one if you like: it is checked while you type, and when it is taken you 
 one. **Apply Import** waits until every new slug is free and used only once in the import. When the
 check does not answer, you can still import, and a Work whose slug turns out to be taken is left out.
 
+The import finds a Work by its owner and its slug. A Work that stores no owner of its own, such as one
+built from an Idea, counts as yours. When your Work has the same slug but another owner than the one
+in the file, it is another Work: **Overwrite** is not offered, and you either skip the incoming Work or
+import it with a new slug.
+
 ### Step 3: Apply
 
 Once conflicts are resolved, the import creates/updates:

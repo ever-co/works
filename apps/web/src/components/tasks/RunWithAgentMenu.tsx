@@ -16,6 +16,9 @@ import {
     RUN_NO_AGENT,
     type RunCandidateAgent,
 } from '@/lib/api/tasks.shared';
+import { QueuedReason } from '@/components/runs/QueuedReason';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 import { isRunRefused, runRefusalKey, runRefusalText } from './run-refusal';
 
 /**
@@ -51,6 +54,8 @@ export interface RunWithAgentMenuProps {
     /** Fired after a run is accepted (dispatched or parked) — never for a refused one. */
     onRunStarted?: (result: Extract<RunTaskActionResult, { ok: true }>) => void;
     className?: string;
+    /** Reads the Task again after a start without an answer, to see whether a run is there. */
+    onLookForRun?: () => void;
     /** Where the answer of a start is written; without it, on its own line in the row of buttons. */
     messageSlot?: HTMLElement | null;
 }
@@ -61,18 +66,22 @@ export function RunWithAgentMenu({
     open,
     onOpenChange,
     onRunStarted,
+    onLookForRun,
     className,
     messageSlot,
 }: RunWithAgentMenuProps) {
     const t = useTranslations('dashboard.tasksPage.runMenu');
+    const tLost = useTranslations('common.lostStart');
+    const answerOf = useAnswerOf();
     const [uncontrolledOpen, setUncontrolledOpen] = useState(false);
     const isControlled = open !== undefined;
     const pickerOpen = isControlled ? open : uncontrolledOpen;
 
     const [candidates, setCandidates] = useState<RunCandidateAgent[] | null>(null);
     const [busy, setBusy] = useState(false);
-    const [message, setMessage] = useState<string | null>(null);
+    const [message, setMessage] = useState<ReactNode>(null);
     const [tone, setTone] = useState<'ok' | 'error'>('ok');
+    const [isStartUnknown, setIsStartUnknown] = useState(false);
     const containerRef = useRef<HTMLDivElement | null>(null);
 
     const setOpen = useCallback(
@@ -124,8 +133,16 @@ export function RunWithAgentMenu({
         async (agentId?: string | null) => {
             setBusy(true);
             setMessage(null);
+            setIsStartUnknown(false);
             try {
-                const result = await runTaskAction(taskId, agentId ?? null);
+                const result = await answerOf(runTaskAction(taskId, agentId ?? null));
+                if (isLostAnswer(result)) {
+                    setOpen(false);
+                    setTone('error');
+                    setIsStartUnknown(true);
+                    setMessage(`${result.error} ${tLost('mayHaveStarted')}`);
+                    return;
+                }
                 if (result.ok && isRunRefused(result.run)) {
                     // APW-08 T12 — refused before any run row (no isolated runtime, no commit
                     // permission, App changes paused): say why, never "Run started".
@@ -143,11 +160,16 @@ export function RunWithAgentMenu({
                     setOpen(false);
                     setTone('ok');
                     setMessage(
-                        result.run.parked
-                            ? t('queued', {
-                                  reason: result.run.queuedReason ?? t('queuedDefaultReason'),
-                              })
-                            : t('runStarted'),
+                        result.run.parked ? (
+                            <QueuedReason
+                                code={result.run.queuedReason}
+                                agentId={result.run.agentId}
+                                workId={result.work?.id}
+                                workRole={result.work?.role}
+                            />
+                        ) : (
+                            t('runStarted')
+                        ),
                     );
                     onRunStarted?.(result);
                     return;
@@ -172,7 +194,7 @@ export function RunWithAgentMenu({
                 setBusy(false);
             }
         },
-        [taskId, setOpen, onRunStarted, t],
+        [answerOf, taskId, setOpen, onRunStarted, t, tLost],
     );
 
     // A line of its own below the buttons of the row this menu stands in. `w-0 min-w-full` gives it
@@ -188,6 +210,11 @@ export function RunWithAgentMenu({
             data-tone={tone}
         >
             {message}
+            {isStartUnknown && onLookForRun && (
+                <button type="button" onClick={onLookForRun} className="ms-1 underline">
+                    {tLost('look')}
+                </button>
+            )}
         </p>
     );
     let messagePlace: ReactNode = messageLine;

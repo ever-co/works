@@ -603,7 +603,7 @@ function normalizeRepoPath(tool: string, raw: unknown): string {
             provide: AGENT_RUN_TASK_FINISHER,
             inject: [TasksService],
             useFactory: (tasks: TasksService): AgentRunTaskFinisher => ({
-                async finishTask({ userId, taskId, to, force }) {
+                async finishTask({ userId, taskId, agentId, to, force }) {
                     const row = await tasks.transition(userId, taskId, to as TaskStatus, {
                         force: force ?? false,
                         // Quality gates (Wave 3 M8): the run finalizer flips
@@ -612,6 +612,7 @@ function normalizeRepoPath(tool: string, raw: unknown): string {
                         // under a 'required' checks policy. Human transitions
                         // (API/UI) never pass actorType and are unaffected.
                         actorType: 'agent',
+                        actorAgentId: agentId,
                         // Works-security: the finisher moves the run's OWN Task
                         // (`ownRunTask`), so a `→ done` still releases dependents;
                         // the agent `transitionTask` tool never sets it.

@@ -148,7 +148,7 @@ test.describe('Agent lifecycle — status state machine', () => {
         expect((await getAgent(request, token, agent.id)).status).toBe('paused');
 
         // --- The /agents catalog card also carries the live status badge. ---
-        // AgentCard renders an i18n status label ("Draft"/"Active"/"Paused").
+        // AgentCard renders one i18n status label, with its reason ("Paused by you").
         await page.goto('/agents', { waitUntil: 'domcontentloaded' });
 
         // The card's <Link> is a full-bleed OVERLAY anchor — `absolute inset-0`
@@ -171,7 +171,7 @@ test.describe('Agent lifecycle — status state machine', () => {
         // anchor and the content.
         const card = page.locator(`a[href$="/agents/${agent.id}"]`).locator('xpath=..');
         await expect(card).toBeVisible({ timeout: 30_000 });
-        // The paused card shows the "Paused" badge (i18n label) and not "Draft".
-        await expect(card.getByText(/^Paused$/i)).toBeVisible({ timeout: 30_000 });
+        // The paused card says who paused it (i18n label) and not "Draft".
+        await expect(card.getByText(/^Paused( by you)?$/i)).toBeVisible({ timeout: 30_000 });
     });
 });

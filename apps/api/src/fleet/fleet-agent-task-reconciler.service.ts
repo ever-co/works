@@ -9,7 +9,7 @@ import {
     AgentRunRepository,
 } from '@ever-works/agent/database';
 import type { AgentRun, FleetNode, Task } from '@ever-works/agent/entities';
-import { Goal, Mission, PluginUsageCapability } from '@ever-works/agent/entities';
+import { Goal, Mission, PluginUsageCapability, WorkProposal } from '@ever-works/agent/entities';
 import {
     FleetJobCompletedEvent,
     FleetJobLeasedEvent,
@@ -191,6 +191,10 @@ export class FleetAgentTaskReconcilerService {
         @Optional()
         @InjectRepository(Goal)
         private readonly goals?: Repository<Goal>,
+        // The Task's Idea, for the same check. Same arity rule.
+        @Optional()
+        @InjectRepository(WorkProposal)
+        private readonly ideas?: Repository<WorkProposal>,
     ) {}
 
     /**
@@ -205,20 +209,28 @@ export class FleetAgentTaskReconcilerService {
      *     `redactSecrets` the Task-chat copy uses, plus credentials in URLs,
      *     `Authorization` values and credential-named values).
      *  3. Private planning text dropped (`dropQuotedPrivateText`): a sentence
-     *     quoting eight or more consecutive words of the Task's Mission or Goal
-     *     description, or of a Goal Definition-of-Done criterion — text the
-     *     planner showed the model as `# RUN CONTEXT` — is not posted.
+     *     quoting eight or more consecutive words of the Task's Mission, Idea or
+     *     Goal description, of a Goal Definition-of-Done criterion — text the
+     *     planner showed the model as `# RUN CONTEXT` — or of a saved fact the
+     *     job's instructions carry is not posted.
      *
-     * FAILS CLOSED: when the Mission or Goal cannot be read (a throw), nothing
+     * FAILS CLOSED: when the Mission, Idea or Goal cannot be read (a throw), nothing
      * of the summary is used and the pull request keeps today's text. `null`
      * when there is no summary or nothing is left.
      */
-    private async pullRequestSummaryOf(task: Task | null, raw: unknown): Promise<string | null> {
+    private async pullRequestSummaryOf(
+        task: Task | null,
+        raw: unknown,
+        job: FleetJobView,
+    ): Promise<string | null> {
         if (typeof raw !== 'string' || !raw.trim()) return null;
         const redacted = redactRunSummarySecrets(boundRunPullRequestSummary(raw));
         const privateTexts = task ? await this.privatePlanningTexts(task) : [];
         if (privateTexts === null) return null;
-        const { text, dropped } = dropQuotedPrivateText(redacted, privateTexts);
+        const { text, dropped } = dropQuotedPrivateText(redacted, [
+            ...privateTexts,
+            ...memoryFactsGivenTo(job),
+        ]);
         if (dropped > 0) {
             this.logger.warn(
                 `Task ${task?.id}: ${dropped} sentence(s) of the run summary quoted the Task's private planning context and were left out of the pull request`,
@@ -228,9 +240,9 @@ export class FleetAgentTaskReconcilerService {
     }
 
     /**
-     * The private planning text of a Task: its Mission's and Goal's titles
+     * The private planning text of a Task: its Mission's, Idea's and Goal's titles
      * and descriptions and every Definition-of-Done criterion of the Goal.
-     * `[]` when the Task has neither (or the row is gone or another owner's);
+     * `[]` when the Task has none (or the row is gone or another owner's);
      * `null` when a read THREW, so the caller fails closed.
      */
     private async privatePlanningTexts(task: Task): Promise<string[] | null> {
@@ -242,6 +254,13 @@ export class FleetAgentTaskReconcilerService {
                     select: { id: true, title: true, description: true },
                 });
                 if (mission) texts.push(mission.title, mission.description);
+            }
+            if (task.ideaId && this.ideas) {
+                const idea = await this.ideas.findOne({
+                    where: { id: task.ideaId, userId: task.userId },
+                    select: { id: true, title: true, description: true },
+                });
+                if (idea) texts.push(idea.title, idea.description);
             }
             if (task.goalId && this.goals) {
                 const goal = await this.goals.findOne({
@@ -260,7 +279,7 @@ export class FleetAgentTaskReconcilerService {
             }
         } catch (error) {
             this.logger.warn(
-                `Task ${task.id}: the Mission or Goal could not be read, so the run summary is not used for the pull request: ${describeError(error)}`,
+                `Task ${task.id}: the Mission, Idea or Goal could not be read, so the run summary is not used for the pull request: ${describeError(error)}`,
             );
             return null;
         }
@@ -641,7 +660,11 @@ export class FleetAgentTaskReconcilerService {
         // redacted and private planning text dropped ONCE here, before either
         // pull request path sees it (see `pullRequestSummaryOf`). `null` keeps
         // today's title and body.
-        const pullRequestSummary = await this.pullRequestSummaryOf(task, result.model?.summary);
+        const pullRequestSummary = await this.pullRequestSummaryOf(
+            task,
+            result.model?.summary,
+            event.job,
+        );
         let finalizeNote = '';
         const agent = agentId ? await this.agents.findById(agentId).catch(() => null) : null;
         let primaryPrUrl: string | null = null;
@@ -1851,6 +1874,31 @@ function plannedNotAdmitted(job: FleetJobView): Array<{ id: string; required: bo
         const { id, required } = entry as { id?: unknown; required?: unknown };
         return typeof id === 'string' ? [{ id, required: required !== false }] : [];
     });
+}
+
+/**
+ * The fence `MemoryFactRecallService` puts around the facts; its first line stands alone.
+ * Looked for as plain text: the Task's own text is in the instructions too, and a pattern would
+ * search it from every opening tag somebody wrote there.
+ */
+const MEMORY_FACTS_START = '<memory_facts>\n';
+const MEMORY_FACTS_END = '\n</memory_facts>';
+
+/** The saved facts the job's instructions carry, a line each. */
+function memoryFactsGivenTo(job: FleetJobView): string[] {
+    const payload = job.payload as Partial<FleetAgentTaskPayload> | null | undefined;
+    const instructions: unknown = payload?.execution?.instructions;
+    if (typeof instructions !== 'string') return [];
+    const blocks: string[] = [];
+    let start = instructions.indexOf(MEMORY_FACTS_START);
+    while (start !== -1) {
+        const from = start + MEMORY_FACTS_START.length;
+        const end = instructions.indexOf(MEMORY_FACTS_END, from);
+        if (end === -1) break;
+        blocks.push(instructions.slice(from, end));
+        start = instructions.indexOf(MEMORY_FACTS_START, end);
+    }
+    return blocks.flatMap((block) => block.split('\n'));
 }
 
 /**

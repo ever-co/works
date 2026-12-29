@@ -7,6 +7,8 @@ jest.mock('@ever-works/agent/facades', () => ({
     NotificationChannelFacadeService: class {},
 }));
 
+jest.mock('@ever-works/agent/database', () => ({ UserRepository: class {} }));
+
 import { NotificationFanoutListener, shouldSkipBuiltInEmail } from './notification-fanout.listener';
 
 /**
@@ -64,6 +66,27 @@ describe('NotificationFanoutListener', () => {
                 actionUrl: '/tasks/t-1',
                 actionLabel: 'Review',
             },
+        });
+    });
+
+    it('hands the words in the language of the profile to email and chat alike', async () => {
+        const german = {
+            title: 'Agent braucht eine Entscheidung',
+            message: 'Die Prüfungen blieben rot.',
+            actionLabel: 'Prüfen',
+        };
+        const language = { wordsFor: jest.fn().mockResolvedValue(german) };
+        listener = new NotificationFanoutListener(
+            { send } as never,
+            { resolvePlan } as never,
+            language as never,
+        );
+
+        await listener.handleFanout(payload);
+
+        expect(send.mock.calls[0][2]).toMatchObject({
+            text: 'Agent braucht eine Entscheidung: Die Prüfungen blieben rot.',
+            content: { ...german, actionUrl: '/tasks/t-1' },
         });
     });
 

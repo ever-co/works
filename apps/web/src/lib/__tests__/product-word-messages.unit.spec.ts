@@ -4,6 +4,7 @@ import { isOnlyTheProductWord, namesTheProduct } from './product-word';
 
 /** English texts where the word is the verb, or work in its ordinary sense. */
 const NOT_THE_PRODUCT = new Set([
+    'dashboard.agentsPage.readyMade.agents.starter-planner.description',
     'dashboard.appLauncher.lineTeams',
     'dashboard.missionDetail.team.viaWork',
     'dashboard.settings.admin.everId.checkOk',

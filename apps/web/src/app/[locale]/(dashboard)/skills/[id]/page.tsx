@@ -10,7 +10,7 @@ export async function generateMetadata({
     params: Promise<{ id: string }>;
 }): Promise<Metadata> {
     const { id } = await params;
-    const skill = await skillsAPI.get(id);
+    const skill = await skillsAPI.get(id).catch(() => null);
     if (skill) return { title: skill.title };
 
     const t = await getTranslations('dashboard.skillsPage');

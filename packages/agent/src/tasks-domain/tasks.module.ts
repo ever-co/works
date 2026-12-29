@@ -81,6 +81,7 @@ import { TaskWorkspaceService } from './task-workspace.service';
 import { TaskPrStatusService } from './task-pr-status.service';
 import { TaskCiAutoResumeService } from './task-ci-auto-resume.service';
 import { TaskAgentReviewService } from './task-agent-review.service';
+import { AgentReviewNotRunNotice } from './agent-review-not-run.notice';
 import { FacadesModule } from '../facades/facades.module';
 import { PolicyModule } from '../policy/policy.module';
 import { MergeApprovalModule } from '../agent-approvals/merge-approval.module';
@@ -317,6 +318,7 @@ import { RecordVisibilityModule } from '../record-visibility/record-visibility.m
         // injection site, and the service refuses to review rather than
         // half-reviewing when one is missing.
         TaskAgentReviewService,
+        AgentReviewNotRunNotice,
         // Wave 3 M2 — acceptance-check runner (quality gates). Needs only
         // AgentRunRepository (exported by AgentsModule above) to persist
         // per-run gate results.

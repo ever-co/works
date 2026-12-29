@@ -70,6 +70,7 @@ import {
     runScheduleNow,
 } from '@/app/actions/dashboard/schedules';
 import type { ScheduleControls, ScheduleEntry } from '@/lib/api/schedules';
+import { lostConnection } from '@/lib/__tests__/lost-connection';
 
 const T = 'dashboard.schedules';
 
@@ -294,6 +295,30 @@ describe('ScheduleRowMenu', () => {
             expect(push).toHaveBeenCalledWith('/works/work-1');
         });
 
+        it('says why an update did not start, and where to go on', async () => {
+            vi.mocked(runScheduleNow).mockResolvedValue({
+                ok: true,
+                result: {
+                    kind: 'work-update',
+                    scheduleId: 'work_schedule:work-1',
+                    workId: 'work-1',
+                    ownerLink: '/works/work-1/generator/schedule',
+                    nextRunAt: null,
+                    skipped: 'plan',
+                },
+            });
+            render(<ScheduleRowMenu schedule={update({ runNow: true, disabledReasons: {} })} />);
+            await openMenu('Garden guide');
+            fireEvent.click(screen.getByTestId('schedule-control-runNow'));
+
+            await waitFor(() => expect(toastError).toHaveBeenCalled());
+            expect(toastSuccess).not.toHaveBeenCalled();
+            const [message, options] = toastError.mock.calls[0];
+            expect(message).toBe('dashboard.workDetail.schedule.notStarted.plan');
+            options.action.onClick();
+            expect(push).toHaveBeenCalledWith('/works/work-1/generator/schedule');
+        });
+
         it('says what is missing when a Work cannot be resumed', async () => {
             const refusal = { ok: false as const, reasonKey: null, status: 400, runId: null };
             vi.mocked(resumeSchedule)
@@ -407,6 +432,63 @@ describe('ScheduleRowMenu', () => {
         // FL-13 (12bf1cc10): run-now now says whether the member confirmed a run on a computer.
         expect(runScheduleNow).toHaveBeenCalledWith('recurring_task:t-1', { confirm: false });
         expect(onChanged).toHaveBeenCalled();
+    });
+
+    it.each([
+        ['a paused Agent', 'agent-paused', 'dashboard.queuedReason.agentPaused'],
+        ['other runs', 'concurrency-limit', `${T}.runNow.parkedToast`],
+        ['a reason without words', 'some-new-reason', `${T}.runNow.parkedToast`],
+    ])('says that a run waits for %s', async (_what, queuedReason, sentence) => {
+        const result = {
+            kind: 'run' as const,
+            scheduleId: 'recurring_task:t-1',
+            runIds: ['run-1'],
+            parked: true,
+            queuedReason,
+            taskId: 'i-1',
+            nextRunAt: null,
+        };
+        vi.mocked(runScheduleNow).mockResolvedValue({ ok: true, result });
+        render(<ScheduleRowMenu schedule={overLimitTask()} />);
+        await openMenu('Quality loop');
+        fireEvent.click(screen.getByTestId('schedule-control-runNow'));
+
+        await waitFor(() => expect(toastSuccess).toHaveBeenCalledWith(sentence));
+    });
+
+    const morningScan = () =>
+        schedule(
+            {
+                id: 'recurring_task:t-1',
+                sourceType: 'recurring_task',
+                ownerId: 't-1',
+                ownerName: 'Morning scan',
+            },
+            { runNow: true, pause: true, disabledReasons: { resume: 'notPaused' } },
+        );
+
+    it('says a run may have started when no answer came, and offers to look for it', async () => {
+        vi.mocked(runScheduleNow).mockRejectedValue(lostConnection());
+        render(<ScheduleRowMenu schedule={morningScan()} />);
+        await openMenu('Morning scan');
+        fireEvent.click(screen.getByTestId('schedule-control-runNow'));
+
+        await waitFor(() => expect(toastError).toHaveBeenCalled());
+        const [text, options] = toastError.mock.calls[0];
+        expect(text).toBe(`${T}.noAnswer`);
+        expect(options.description).toBe('common.lostStart.mayHaveStarted');
+        options.action.onClick();
+        expect(push).toHaveBeenCalledWith('/tasks/t-1');
+        expect(runScheduleNow).toHaveBeenCalledTimes(1);
+    });
+
+    it('does not claim that nothing was changed when a pause got no answer', async () => {
+        vi.mocked(pauseSchedule).mockRejectedValue(lostConnection());
+        render(<ScheduleRowMenu schedule={morningScan()} />);
+        await openMenu('Morning scan');
+        fireEvent.click(screen.getByTestId('schedule-control-pause'));
+
+        await waitFor(() => expect(toastError).toHaveBeenCalledWith(`${T}.noAnswer`));
     });
 
     /** FL-13 (12bf1cc10, FR-25) — a Command schedule on a computer, which runs on a real machine. */
@@ -638,6 +720,40 @@ describe('ScheduleRowMenu', () => {
         );
         await waitFor(() => expect(toastSuccess).toHaveBeenCalledWith(`${T}.pauseToast`));
     });
+
+    it.each([
+        [
+            'pause',
+            () => vi.mocked(pauseSchedule).mockRejectedValueOnce(new TypeError('Failed to fetch')),
+        ],
+        [
+            'runNow',
+            () => vi.mocked(runScheduleNow).mockRejectedValueOnce(new TypeError('Failed to fetch')),
+        ],
+    ])(
+        'keeps the page and says so when the server does not answer %s',
+        async (control, loseAnswer) => {
+            loseAnswer();
+            render(
+                <ScheduleRowMenu
+                    schedule={schedule(
+                        { ownerName: 'Morning scan' },
+                        { runNow: true, pause: true, disabledReasons: {} },
+                    )}
+                />,
+            );
+            await openMenu('Morning scan');
+            fireEvent.click(screen.getByTestId(`schedule-control-${control}`));
+            await waitFor(() => expect(toastError).toHaveBeenCalledTimes(1));
+            // A lost start also offers to look for the run, so only the text is the same.
+            expect(toastError.mock.calls[0][0]).toBe(`${T}.noAnswer`);
+            expect(
+                screen.getByRole('button', {
+                    name: `${T}.actions.menuLabel({"name":"Morning scan"})`,
+                }),
+            ).toBeInTheDocument();
+        },
+    );
 
     it('pauses and resumes a recurring Task directly', async () => {
         vi.mocked(pauseSchedule).mockResolvedValue({ ok: true, schedule: schedule() });

@@ -1,4 +1,5 @@
 import type { ItemData } from '@ever-works/contracts';
+import { editedFieldsAfter } from '../generators/data-generator/edited-item-fields';
 import { itemAfterImport } from './item-import-update';
 import { ItemImportService } from './item-import.service';
 
@@ -73,6 +74,13 @@ describe('an item that an import updates', () => {
         expect(item.order).toBeUndefined();
         expect(item.brand).toBeUndefined();
         expect(item.brand_logo_url ?? null).toBeNull();
+        expect(editedFieldsAfter(TEAPOT, item)).toEqual([
+            'brand',
+            'images',
+            'tags',
+            'featured',
+            'order',
+        ]);
     });
 
     it('keeps the other categories when the file has only the column for one', () => {

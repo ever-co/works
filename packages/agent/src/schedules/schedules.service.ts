@@ -41,6 +41,7 @@ import {
 } from './schedule-health.service';
 import { buildScheduleControls } from './schedule-controls';
 import { scheduleFailuresOf } from './recurring-task-failures';
+import { stopOfNodeSchedule, stopOfRecurringTask, stopOfWorkSchedule } from './schedule-stop';
 import { NODE_SCHEDULE_PORT, type NodeScheduleSource } from './node-schedule.port';
 import { fireOfCommandRun, fireOfSourceCheck, fireOfUpstreamSync } from './schedule-last-fire';
 import type { ScheduleTiming, TimedSchedule } from './schedule-timing';
@@ -157,6 +158,8 @@ function withWorkPause(
             nextRunAt: null,
             pausedAt: toIso(work?.pausedAt ? new Date(work.pausedAt) : null),
             nextRunReasonKey: 'paused',
+            // Somebody paused the whole Work, so nothing of it stopped by itself.
+            stopped: null,
         },
         facts: { ...row.facts, paused: true },
         timing: row.timing,
@@ -485,6 +488,7 @@ export class SchedulesService {
                 return false;
             }
             if (filters.status && view.status !== filters.status) return false;
+            if (filters.stoppedOnly && !view.stopped) return false;
             if (filters.health === 'ok' && view.health?.ok === false) return false;
             if (filters.health === 'never-runs' && view.health?.ok !== false) return false;
             if (q) {
@@ -772,6 +776,7 @@ export class SchedulesService {
                     pausedAt: toIso(task.recurrencePausedAt),
                     nextRunReasonKey: ended ? 'ended' : paused ? 'paused' : null,
                     failures: scheduleFailuresOf(task),
+                    stopped: ended ? null : stopOfRecurringTask(task),
                 };
                 return {
                     view,
@@ -841,7 +846,7 @@ export class SchedulesService {
                     cadenceHuman: describeCron(agent.heartbeatCadence),
                     nextRunAt: heartbeatPaused ? null : toIso(agent.nextHeartbeatAt),
                     lastRunAt: toIso(agent.lastRunAt),
-                    lastRunStatus: agent.lastRunStatus ?? null,
+                    lastRunStatus: this.agentLastRunStatus(agent),
                     status,
                     // A RUNNING agent is mid-run but still an active schedule
                     // (it normalizes to the 'active' pill), so treat it as
@@ -929,6 +934,7 @@ export class SchedulesService {
                     lastRunStatus: ws.lastRunStatus ?? null,
                     status,
                     enabled: ws.status === WorkScheduleStatus.ACTIVE,
+                    stopped: stopOfWorkSchedule(ws),
                     agentId: null,
                     agentName: null,
                     pausedAt: null,
@@ -1343,6 +1349,7 @@ export class SchedulesService {
                     nodeName: schedule.nodeName,
                     nodeTimeZone: schedule.nodeTimeZone,
                     nodeSchedule: schedule,
+                    stopped: stopOfNodeSchedule(schedule),
                 };
                 return {
                     view,
@@ -1455,6 +1462,16 @@ export class SchedulesService {
             this.warn('app_upstream_sync', error, degraded);
             return [];
         }
+    }
+
+    /**
+     * How the run of `lastRunAt` ended. A run moves `lastRunAt` when it starts and
+     * `lastRunStatus` only when it ends, so while it is going the stored word is the one of
+     * the run before.
+     */
+    private agentLastRunStatus(agent: Agent): string | null {
+        if (agent.status === AgentStatus.RUNNING) return 'running';
+        return agent.lastRunStatus ?? null;
     }
 
     private mapAgentStatus(status: AgentStatus): ScheduleStatus {

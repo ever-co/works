@@ -125,6 +125,16 @@
             "reviewedAt": "2026-09-14"
         },
         {
+            "source": "docs/features/task-runs.md",
+            "section": "running-the-loop",
+            "order": 41,
+            "summary": "How an Agent gets a Task to do: which Agent takes it, what starts a run, and how rejected work is fixed.",
+            "keywords": ["run", "agent", "default agent", "in progress", "reviewer", "rejected"],
+            "documents": ["DASHBOARD_TASK"],
+            "related": ["tasks", "agents", "sessions-and-steering", "approvals-and-escalations"],
+            "reviewedAt": "2026-12-29"
+        },
+        {
             "source": "docs/features/task-templates.md",
             "section": "running-the-loop",
             "order": 42,

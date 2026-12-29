@@ -21,6 +21,11 @@ vi.mock('@/i18n/navigation', () => ({
     ),
 }));
 
+const pageTimeZone = vi.hoisted(() => ({ saved: undefined as string | undefined }));
+vi.mock('@/components/time-zone/PageTimeZone', () => ({
+    usePageTimeZone: () => pageTimeZone.saved,
+}));
+
 vi.mock('@/app/actions/tasks', () => ({
     clearTaskRecurringAction: vi.fn(),
     setTaskRecurringAction: vi.fn(),
@@ -169,6 +174,25 @@ describe('TaskRecurringSection', () => {
 
         expect(setTaskRecurringAction).not.toHaveBeenCalled();
         expect(screen.getByRole('alert')).toHaveTextContent('wholeNumbersNeeded');
+    });
+
+    it('repeats in the time zone saved in Settings, or in the one typed over it', async () => {
+        const user = userEvent.setup();
+        pageTimeZone.saved = 'Asia/Tokyo';
+        vi.mocked(setTaskRecurringAction).mockClear();
+        render(<TaskRecurringSection task={makeTask()} />);
+        await user.click(screen.getByTestId('task-recurring-promote'));
+        const field = document.getElementById('task-recurring-timezone') as HTMLInputElement;
+        expect(field).toHaveDisplayValue('Asia/Tokyo');
+
+        await user.clear(field);
+        await user.type(field, 'Europe/Berlin');
+        await user.click(screen.getByTestId('task-recurring-save'));
+        expect(setTaskRecurringAction).toHaveBeenCalledWith(
+            't-1',
+            expect.objectContaining({ recurrenceTimezone: 'Europe/Berlin' }),
+        );
+        pageTimeZone.saved = undefined;
     });
 
     it('does not hold a Custom rule hostage to the hidden time field', async () => {

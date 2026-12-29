@@ -197,7 +197,7 @@ export function InboxDecisionDetail({
                             className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
                             data-testid="decision-task-link"
                         >
-                            <ExternalLink className="w-3.5 h-3.5" />
+                            <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                             {context.taskTitle
                                 ? `${tDecisions('detail.openTask')}: ${context.taskTitle}`
                                 : tDecisions('detail.openTask')}
@@ -209,7 +209,7 @@ export function InboxDecisionDetail({
                             className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
                             data-testid="decision-mission-link"
                         >
-                            <ExternalLink className="w-3.5 h-3.5" />
+                            <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                             {tDecisions('detail.openMission')}
                         </Link>
                     )}

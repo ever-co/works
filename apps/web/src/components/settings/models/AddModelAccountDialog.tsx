@@ -15,7 +15,12 @@ import type { ModelAccountPosition } from '@/lib/api/model-accounts';
 import { readableErrorMessage } from '@/lib/readable-error-message';
 import { CredentialFields, filledCredentials } from './CredentialFields';
 import { ModelAccountDialog } from './ModelAccountDialog';
-import { limitCount, reachedLimit } from './model-accounts.shared';
+import {
+    isUnchecked,
+    limitCount,
+    mayBeSavedUnchecked,
+    reachedLimit,
+} from './model-accounts.shared';
 import { useRefusalMessage } from './use-refusal-message';
 
 const POSITIONS: readonly ModelAccountPosition[] = ['first', 'last'];
@@ -45,6 +50,7 @@ export function AddModelAccountDialog({
     const [credentials, setCredentials] = useState<Record<string, string>>({});
     const [position, setPosition] = useState<ModelAccountPosition>('last');
     const [error, setError] = useState<string | null>(null);
+    const [couldNotCheck, setCouldNotCheck] = useState(false);
     const [pending, startTransition] = useTransition();
 
     const provider = providers.find((one) => one.providerPluginId === selectedId) ?? providers[0];
@@ -59,9 +65,10 @@ export function AddModelAccountDialog({
         // A key typed for one provider must never be sent to another one.
         setCredentials({});
         setError(null);
+        setCouldNotCheck(false);
     };
 
-    const submit = () => {
+    const add = (saveUnchecked: boolean) => {
         const name = label.trim();
         const filled = filledCredentials(credentials);
         if (!name) {
@@ -73,6 +80,7 @@ export function AddModelAccountDialog({
             return;
         }
         setError(null);
+        setCouldNotCheck(false);
         startTransition(async () => {
             try {
                 const result = await addModelAccountAction({
@@ -80,12 +88,17 @@ export function AddModelAccountDialog({
                     label: name,
                     credentials: filled,
                     position,
+                    ...(saveUnchecked ? { saveUnchecked } : {}),
                 });
                 if (!result.success) {
+                    setCouldNotCheck(mayBeSavedUnchecked(result.refusal));
                     setError(refusalMessage(result.refusal, { providerName, accountName: name }));
                     return;
                 }
-                toast.success(t('messages.added', { name, provider: providerName }));
+                const message = isUnchecked(result.data)
+                    ? 'messages.addedUnchecked'
+                    : 'messages.added';
+                toast.success(t(message, { name, provider: providerName }));
                 onAdded(result.data);
             } catch (failure) {
                 setError(readableErrorMessage(failure, t('errors.generic')));
@@ -94,7 +107,9 @@ export function AddModelAccountDialog({
     };
 
     const title = providerPluginId ? t('add.titleFor', { provider: providerName }) : t('add.title');
-    const submitLabel = pending ? t('add.checking', { provider: providerName }) : t('add.submit');
+    const idleLabel = couldNotCheck ? t('actions.tryAgain') : t('add.submit');
+    const submitLabel = pending ? t('add.checking', { provider: providerName }) : idleLabel;
+    const saveAnyway = { label: t('actions.saveUnchecked'), onClick: () => add(true) };
 
     return (
         <ModelAccountDialog
@@ -103,7 +118,8 @@ export function AddModelAccountDialog({
             submitDisabled={limit !== null}
             pending={pending}
             error={error}
-            onSubmit={submit}
+            alternative={couldNotCheck ? saveAnyway : null}
+            onSubmit={() => add(false)}
             onClose={onClose}
         >
             {providerPluginId === null && (

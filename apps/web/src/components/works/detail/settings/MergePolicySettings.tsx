@@ -5,6 +5,7 @@ import type { MergePolicyOverride } from '@ever-works/contracts';
 import { MergePolicyCard } from '@/components/policy/MergePolicyCard';
 import { updateWorkMergePolicy } from '@/app/actions/dashboard/works';
 import { useSettings } from './SettingsContext';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 
 /**
  * Merge-policy matrix (Wave 3, founder decision D4) — the Work mount.
@@ -17,10 +18,12 @@ import { useSettings } from './SettingsContext';
  */
 export function MergePolicySettings() {
     const t = useTranslations('dashboard.mergePolicyCard');
+    const answerOf = useAnswerOf();
     const { context } = useSettings();
     const { work } = context;
 
-    const save = (next: MergePolicyOverride | null) => updateWorkMergePolicy(work.id, next);
+    const save = (next: MergePolicyOverride | null) =>
+        answerOf(updateWorkMergePolicy(work.id, next), { canRepeat: true });
 
     return (
         <MergePolicyCard

@@ -3,7 +3,6 @@
 import { Fragment, useEffect, useState, useTransition } from 'react';
 import Image from 'next/image';
 import { AuthUser } from '@/lib/auth';
-import { logout } from '@/app/actions/auth';
 import { cn } from '@/lib/utils/cn';
 import { ROUTES, getSiteConfig } from '@/lib/constants';
 import { withoutWorkspacePrefix } from '@/lib/workspace-scope';
@@ -77,6 +76,7 @@ import { SidebarInboxBadge } from './SidebarInboxBadge';
 import { RunnerStatusPill } from './RunnerStatusPill';
 import { useFleetHubEnabled } from '@/components/fleet/FleetHubFlagProvider';
 import { useMounted } from '@/lib/hooks/use-mounted';
+import { useSignOut } from '@/lib/hooks/use-sign-out';
 import type { HelpDrawerTab } from './HelpDrawer';
 
 interface DashboardSidebarProps {
@@ -146,6 +146,7 @@ export function DashboardSidebar({
 }: DashboardSidebarProps) {
     const pathname = withoutWorkspacePrefix(usePathname());
     const router = useRouter();
+    const signOut = useSignOut();
     const [isPending, startTransition] = useTransition();
     const [avatarError, setAvatarError] = useState(false);
     const mounted = useMounted();
@@ -174,7 +175,7 @@ export function DashboardSidebar({
         startTransition(() => {
             void (async () => {
                 if (await offerEverIdSignOut()) return;
-                await logout();
+                await signOut();
             })();
         });
     };

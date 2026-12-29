@@ -5,6 +5,8 @@ import type {
     TaskApprovalDecision,
     TaskApprovingPerson,
     TaskPeople,
+    TaskReviewAnswer,
+    TaskReviewingPerson,
     TaskRole,
 } from './task-people.shared';
 import type { OrgUser } from './teams';
@@ -48,6 +50,26 @@ export const taskPeopleAPI = {
         return serverMutation<TaskApprovingPerson>({
             endpoint: `/tasks/${taskId}/approval`,
             data: { decision },
+            method: 'POST',
+            wrapInData: false,
+        });
+    },
+
+    /** The signed-in person's own answer to the review they were asked for. */
+    async answerReview(taskId: string, answer: TaskReviewAnswer) {
+        return serverMutation<TaskReviewingPerson>({
+            endpoint: `/tasks/${taskId}/review`,
+            data: answer,
+            method: 'POST',
+            wrapInData: false,
+        });
+    },
+
+    /** The owner asks an Agent once more for a review that gave no answer. */
+    async retryAgentReview(taskId: string, reviewId: string) {
+        return serverMutation<TaskApprovingPerson>({
+            endpoint: `/tasks/${taskId}/agent-reviews/${reviewId}/retry`,
+            data: {},
             method: 'POST',
             wrapInData: false,
         });

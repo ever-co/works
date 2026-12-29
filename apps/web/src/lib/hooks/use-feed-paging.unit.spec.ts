@@ -46,6 +46,13 @@ describe('feed entry merging', () => {
         expect(prependFeedEntries([a, b], [newest, a]).map((e) => e.id)).toEqual(['n', 'a', 'b']);
     });
 
+    it('shows an entry that was written again once, as it is now and at its new place', () => {
+        const again = { ...entry('b', '2026-09-13T11:30:00.000Z'), actionType: 'agent_run_failed' };
+        expect(prependFeedEntries([a, b, c], [again, a])).toEqual([again, a, c]);
+        const current = [a, b];
+        expect(prependFeedEntries(current, [a, b])).toBe(current);
+    });
+
     it('tells whether a head page joins up with the entries on screen', () => {
         const newer = entry('n1', '2026-09-13T11:30:00.000Z');
         const newest = entry('n2', '2026-09-13T11:45:00.000Z');
@@ -53,6 +60,8 @@ describe('feed entry merging', () => {
         expect(feedHeadJoins([a, b], [newest, newer], false)).toBe(true);
         // Shares an entry with the screen.
         expect(feedHeadJoins([a, b], [newest, a], true)).toBe(true);
+        // An entry that moved to the top says nothing about what lies between.
+        expect(feedHeadJoins([a, b], [newest, entry('b', newer.createdAt)], true)).toBe(false);
         // Ends strictly older than the newest entry on screen.
         expect(feedHeadJoins([a, b], [newest, c], true)).toBe(true);
         // Ends newer than the screen with more behind it: a gap.

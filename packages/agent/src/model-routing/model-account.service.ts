@@ -1,18 +1,22 @@
 import { Injectable, Logger, Optional } from '@nestjs/common';
 import type { Repository } from 'typeorm';
-import { MODEL_ROUTING_LIMITS } from '@ever-works/contracts';
+import { MODEL_ROUTING_LIMITS, isModelAccountUsable } from '@ever-works/contracts';
 import type { ModelAccountView, ModelProviderView } from '@ever-works/contracts';
 import { ActivityLogService } from '../activity-log/activity-log.service';
 import { ModelAccountRepository } from '../database/repositories/model-account.repository';
 import { ActivityActionType, ActivityStatus } from '../entities/activity-log.types';
 import { ModelAccount } from '../entities/model-account.entity';
-import { ModelAccountHealthService } from './model-account-health.service';
+import {
+    ModelAccountHealthService,
+    type ModelCredentialCheck,
+} from './model-account-health.service';
 import { toModelAccountView } from './model-account.view';
 import {
     ModelProviderCatalogService,
     type ModelProviderDescriptor,
 } from './model-provider-catalog.service';
 import {
+    modelAccountCredentialNotChecked,
     modelAccountCredentialRejected,
     modelAccountDuplicateLabel,
     modelAccountInvalidCredentials,
@@ -35,6 +39,13 @@ export interface CreateModelAccountInput {
     credentials: Record<string, unknown>;
     /** Where the new account goes in its provider's order. Default `last`. */
     position?: 'first' | 'last';
+    /** Save the key even when the provider cannot check it now. A refused key is never saved. */
+    saveUnchecked?: boolean;
+}
+
+export interface ReplaceModelCredentialsOptions {
+    /** As in {@link CreateModelAccountInput}. */
+    saveUnchecked?: boolean;
 }
 
 export interface UpdateModelAccountInput {
@@ -61,7 +72,9 @@ export interface ReorderModelAccountsInput {
  *   - at most 8 accounts per provider and 32 per workspace;
  *   - names are unique within a provider (case-insensitively);
  *   - positions are contiguous 1..N within a provider and are the only order;
- *   - a credential is saved only after the provider accepted it;
+ *   - a credential is saved only after the provider accepted it, or when the
+ *     provider could not check it and the person saves it all the same: it is
+ *     `unknown` then, and the periodic check asks again;
  *   - pausing, renaming or replacing a credential keeps the row, its position
  *     and its history.
  *
@@ -96,14 +109,37 @@ export class ModelAccountService {
             this.providers.listProviders(),
             this.accounts.listInWorkspace(modelWorkspaceKey(scope)),
         ]);
-        return providers.map((provider) => ({
-            providerPluginId: provider.providerPluginId,
-            providerName: provider.providerName,
-            credentialFields: provider.credentialFields,
-            acceptsAccounts: provider.credentialFields.length > 0,
-            accountCount: rows.filter((row) => row.providerPluginId === provider.providerPluginId)
-                .length,
-        }));
+        return Promise.all(
+            providers.map(async (provider) => {
+                const accounts = rows.filter(
+                    (row) => row.providerPluginId === provider.providerPluginId,
+                );
+                return {
+                    providerPluginId: provider.providerPluginId,
+                    providerName: provider.providerName,
+                    credentialFields: provider.credentialFields,
+                    acceptsAccounts: provider.credentialFields.length > 0,
+                    accountCount: accounts.length,
+                    isUsable: await this.isProviderUsable(provider, accounts, scope.userId),
+                };
+            }),
+        );
+    }
+
+    /** As a call finds its key: the first working account, then the provider's own settings. */
+    private async isProviderUsable(
+        provider: ModelProviderDescriptor,
+        accounts: readonly ModelAccount[],
+        userId: string,
+    ): Promise<boolean | null> {
+        const now = new Date();
+        const hasWorkingAccount = accounts.some((account) => {
+            const credentialExpiresAt = account.credentialExpiresAt ?? null;
+            const { health, enabled } = account;
+            return isModelAccountUsable({ health, enabled, credentialExpiresAt }, now);
+        });
+        if (hasWorkingAccount) return true;
+        return this.health.hasConfiguredCredential(provider, userId);
     }
 
     async create(
@@ -123,9 +159,7 @@ export class ModelAccountService {
         this.assertCanAdd(await this.accounts.listInWorkspace(workspaceKey), provider, label);
 
         const check = await this.health.checkCredentials(provider, credentials, scope.userId);
-        if (!check.ok) {
-            throw modelAccountCredentialRejected(provider.providerName);
-        }
+        assertMaySave(check, provider, input.saveUnchecked);
 
         const now = new Date();
         const saved = await this.accounts.inTransaction(
@@ -158,12 +192,11 @@ export class ModelAccountService {
                         providerPluginId: provider.providerPluginId,
                         label,
                         position,
-                        health: 'working',
                         enabled: true,
                         credentials,
                         credentialVersion: 1,
                         credentialExpiresAt: check.expiresAt,
-                        lastCheckedAt: now,
+                        ...healthAfter(check, now),
                     }),
                 );
             },
@@ -241,20 +274,20 @@ export class ModelAccountService {
     /**
      * Replace an account's credential in place (reconnect). Same row, same
      * position, same name, same history; the new credential is checked first
-     * and nothing is written if the provider refuses it.
+     * and nothing is written if the provider refuses it, so the old one stays
+     * in use until the new one is saved.
      */
     async replaceCredentials(
         scope: ModelWorkspaceScope,
         id: string,
         credentials: Record<string, unknown>,
+        options: ReplaceModelCredentialsOptions = {},
     ): Promise<ModelAccountView> {
         const account = await this.requireAccount(id, modelWorkspaceKey(scope));
         const provider = await this.requireProvider(account.providerPluginId);
         const next = pickCredentials(provider, credentials, true);
         const check = await this.health.checkCredentials(provider, next, scope.userId);
-        if (!check.ok) {
-            throw modelAccountCredentialRejected(provider.providerName);
-        }
+        assertMaySave(check, provider, options.saveUnchecked);
         const now = new Date();
         // Written on the row re-read under the provider lock, so a reorder or
         // rename that landed while the provider was checking the key is kept.
@@ -269,8 +302,7 @@ export class ModelAccountService {
                 current.credentials = next;
                 current.credentialVersion = (current.credentialVersion ?? 1) + 1;
                 current.credentialExpiresAt = check.expiresAt;
-                current.health = 'working';
-                current.lastCheckedAt = now;
+                Object.assign(current, healthAfter(check, now));
                 current.cooldownReason = null;
                 current.cooldownUntil = null;
                 current.consecutiveFailures = 0;
@@ -447,6 +479,25 @@ export class ModelAccountService {
             this.logger.warn(`Failed to log activity ${actionType}: ${error}`);
         }
     }
+}
+
+function assertMaySave(
+    check: ModelCredentialCheck,
+    provider: ModelProviderDescriptor,
+    saveUnchecked: boolean | undefined,
+): void {
+    if (check.ok) return;
+    if (check.rejected) throw modelAccountCredentialRejected(provider.providerName);
+    if (!saveUnchecked) throw modelAccountCredentialNotChecked(provider.providerName);
+}
+
+/** Without a time of its last check an account is the first one the periodic check asks about. */
+function healthAfter(
+    check: ModelCredentialCheck,
+    now: Date,
+): Pick<ModelAccount, 'health' | 'lastCheckedAt'> {
+    if (check.ok) return { health: 'working', lastCheckedAt: now };
+    return { health: 'unknown', lastCheckedAt: null };
 }
 
 function normalizeLabel(value: string): string {

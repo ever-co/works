@@ -2,8 +2,6 @@
 
 import { AuthUser } from '@/lib/auth';
 import React, { Suspense, useState, useCallback, useRef, useEffect, useMemo } from 'react';
-import { ChevronRight } from 'lucide-react';
-import { useTranslations } from 'next-intl';
 import DashboardToasts from './toasts';
 import { DashboardSidebar } from '@/components/dashboard/DashboardSidebar';
 import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
@@ -77,7 +75,18 @@ import { ModelAccountHealthBanner } from '@/components/dashboard/ModelAccountHea
 import { connectSuggestionOf } from '@/lib/ever-platform/licence-suggestions';
 import type { EverLicenceSummaryView } from '@ever-works/contracts';
 import { ScrollTopOnNavigate } from '@/components/dashboard/ScrollTopOnNavigate';
+import {
+    offersSetupWizard,
+    opensSetupWizard,
+} from '@/components/onboarding/setup-wizard-visibility';
 import { FleetHubFlagProvider } from '@/components/fleet/FleetHubFlagProvider';
+
+/** Where the setup wizard starts when it is opened by hand and its state could not be read. */
+const UNREAD_ONBOARDING_STATE: OnboardingStateResponse = {
+    completedAt: null,
+    dismissedAt: null,
+    state: ONBOARDING_DEFAULT_STATE,
+};
 
 interface DashboardLayoutClientProps {
     user: AuthUser;
@@ -91,14 +100,16 @@ interface DashboardLayoutClientProps {
     initialChatOpen?: boolean | null;
     initialSidebarCollapsed?: boolean;
     hasGithubConnected?: boolean;
-    onboardingTotalWorks: number;
+    /** How many Works the person has; `null` when they could not be counted. */
+    onboardingTotalWorks: number | null;
     onboardingPlugins: UserPlugin[];
     initialOnboardingConnections: Record<
         string,
         OAuthConnectionInfo | GitProviderConnectionInfo | null
     >;
     initialOnboardingDeviceAuthStatuses: Record<string, PluginDeviceAuthStatus | null>;
-    initialOnboardingState: OnboardingStateResponse;
+    /** What the person did with the setup wizard before; `null` when that could not be read. */
+    initialOnboardingState: OnboardingStateResponse | null;
     initialOnboardingCatalog: OnboardingCatalogResponse;
     /** Build/release identity of the API, fetched once in the server layout. */
     apiVersion?: ApiVersion | null;
@@ -196,7 +207,6 @@ export function DashboardLayoutClient({
     fleetUsageEnabled = false,
     fleetActionsRunnersEnabled = false,
 }: DashboardLayoutClientProps) {
-    const tChat = useTranslations('dashboard.aiChat');
     // Platform demo mode: the sign-up host the chat panel's demo error messages name.
     const demoSignUpUrl = demoStrip?.signUpUrl ?? null;
     // Ever SI's disclosure line (A7): a temporary account or a demo workspace
@@ -244,7 +254,12 @@ export function DashboardLayoutClient({
 
     // Server-authoritative onboarding state; mutated optimistically by the
     // wizard's own server-action calls and by close/dismiss handlers below.
-    const [onboardingState, setOnboardingState] = useState(initialOnboardingState);
+    const [onboardingState, setOnboardingState] = useState(
+        initialOnboardingState ?? UNREAD_ONBOARDING_STATE,
+    );
+    // Fixed for as long as the shell stays mounted, like the state above: a later read of the
+    // page does not fill it in.
+    const [isOnboardingStateRead] = useState(initialOnboardingState !== null);
 
     const [isMobile, setIsMobile] = useState<boolean>(false);
 
@@ -265,10 +280,13 @@ export function DashboardLayoutClient({
         onboardingTotalSteps,
     );
 
-    const isOnboardingDismissed = Boolean(onboardingState.dismissedAt);
-    const isOnboardingCompleted = Boolean(onboardingState.completedAt);
-    const shouldAutoOpenOnboarding =
-        onboardingTotalWorks === 0 && !isOnboardingDismissed && !isOnboardingCompleted;
+    const setupWizardFacts = {
+        totalWorks: onboardingTotalWorks,
+        isOnboardingRead: isOnboardingStateRead,
+        onboarding: onboardingState,
+    };
+    const shouldAutoOpenOnboarding = opensSetupWizard(setupWizardFacts);
+    const isSetupWizardOffered = offersSetupWizard(setupWizardFacts);
     const isOnboardingOpen = onboardingOpenManually || shouldAutoOpenOnboarding;
     // Track header-badge dismissal separately from wizard dismissal — both share
     // `dismissedAt` on the server, but dismissing the badge X must not require
@@ -292,12 +310,7 @@ export function DashboardLayoutClient({
         }
         setHeaderHydrated(true);
     }, [headerDismissedKey]);
-    const showOnboardingBadge =
-        headerHydrated &&
-        onboardingTotalWorks === 0 &&
-        isOnboardingDismissed &&
-        !isOnboardingCompleted &&
-        !headerDismissed;
+    const showOnboardingBadge = headerHydrated && isSetupWizardOffered && !headerDismissed;
 
     /**
      * Opens or closes Ever SI. Either way it leaves the full page: the panel
@@ -696,36 +709,19 @@ export function DashboardLayoutClient({
                                             />
                                             <div className="relative w-full h-full bg-transparent">
                                                 <div className="h-full bg-white dark:bg-surface-dark shadow-lg">
-                                                    <div className="flex items-center justify-between px-4 py-2 border-b border-border">
-                                                        <div className="text-sm font-medium">
-                                                            {tChat('panelTitle')}
-                                                        </div>
-                                                        <div className="flex items-center gap-2">
-                                                            <button
-                                                                aria-label={tChat('closeChat')}
-                                                                onClick={() => setChatOpen(false)}
-                                                                className="w-8 h-8 flex items-center justify-center rounded-md hover:bg-surface-secondary"
-                                                            >
-                                                                <ChevronRight className="w-4 h-4 rotate-180 rtl:rotate-0" />
-                                                            </button>
-                                                        </div>
-                                                    </div>
-                                                    <div className="h-[calc(100%-48px)]">
-                                                        <ChatRetentionContext value={chatRetention}>
-                                                            <DemoSignUpUrlContext
-                                                                value={demoSignUpUrl}
-                                                            >
-                                                                <ChatPanel
-                                                                    open={chatOpen}
-                                                                    onClose={toggleChat}
-                                                                    style={{
-                                                                        width: '100%',
-                                                                        height: '100%',
-                                                                    }}
-                                                                />
-                                                            </DemoSignUpUrlContext>
-                                                        </ChatRetentionContext>
-                                                    </div>
+                                                    {/* The panel's own header names Ever SI and closes it. */}
+                                                    <ChatRetentionContext value={chatRetention}>
+                                                        <DemoSignUpUrlContext value={demoSignUpUrl}>
+                                                            <ChatPanel
+                                                                open={chatOpen}
+                                                                onClose={toggleChat}
+                                                                style={{
+                                                                    width: '100%',
+                                                                    height: '100%',
+                                                                }}
+                                                            />
+                                                        </DemoSignUpUrlContext>
+                                                    </ChatRetentionContext>
                                                 </div>
                                             </div>
                                         </div>
@@ -735,11 +731,14 @@ export function DashboardLayoutClient({
                                 {/* Main content — uses @container so children respond to available space, not viewport */}
                                 {/* On Ever SI's full page the page steps aside (kept
                                     mounted, so it is as it was when the panel docks). */}
+                                {/* `overflow-clip`, because a hidden overflow can still be
+                                    scrolled by a focus or a scroll into view, and no person
+                                    could bring the page back. It needs `min-w-0` to shrink. */}
                                 <div
                                     className={
                                         isChatExpanded
                                             ? 'hidden'
-                                            : 'flex-1 flex flex-col overflow-hidden @container/main'
+                                            : 'flex-1 min-w-0 flex flex-col overflow-clip @container/main'
                                     }
                                     aria-hidden={isChatExpanded || undefined}
                                 >

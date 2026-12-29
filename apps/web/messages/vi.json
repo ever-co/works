@@ -1439,6 +1439,15 @@
             "sessionSource": {
                 "badge": "Từ một phiên",
                 "open": "Mở phiên"
+            },
+            "linked": {
+                "mark": "Mở từ liên kết của bạn",
+                "answered": "Quyết định này đã được trả lời vào {date}.",
+                "decisionGone": "Quyết định này không còn ở đây nữa.",
+                "decisionFailed": "Không thể tải quyết định này.",
+                "messageGone": "Tin nhắn này không còn ở đây nữa.",
+                "messageFailed": "Không thể tải tin nhắn này.",
+                "show": "Hiển thị"
             }
         },
         "title": "Bảng điều khiển",
@@ -1763,6 +1772,8 @@
                 "open": "Đang mở",
                 "subtitle": "Những gì Agent ghi nhớ từ các lần chạy — tách biệt với tài liệu đã tải lên.",
                 "title": "Bộ nhớ Agent",
+                "notSetUp": "Chưa thiết lập plugin bộ nhớ Agent nào. Để sử dụng, hãy nhập cài đặt của plugin trên trang {plugins}.",
+                "cannotList": "{provider} lưu những gì Agent của bạn ghi nhớ, nhưng không có danh sách phiên của chúng.",
                 "unavailable": "Chưa bật nhà cung cấp bộ nhớ Agent.",
                 "unavailableHint": "Để sử dụng, hãy bật một plugin bộ nhớ Agent trên trang {plugins}."
             },
@@ -1952,6 +1963,7 @@
                 "archiveFailed": "Không thể lưu trữ tài liệu. Hãy thử lại.",
                 "restoredToast": "Đã khôi phục \"{title}\" vào {folder}.",
                 "restoredToUnfiledToast": "Đã khôi phục \"{title}\" vào Chưa xếp thư mục vì thư mục cũ không còn tồn tại.",
+                "restoredAsDraft": "Đã khôi phục dưới dạng bản nháp.",
                 "restoreFailed": "Không thể khôi phục tài liệu. Hãy thử lại.",
                 "archivedTitle": "Đã lưu trữ",
                 "archivedSubtitle": "Tài liệu đã lưu trữ vẫn giữ lịch sử và không làm vướng mắt bạn. Khôi phục bất cứ lúc nào: cho đến khi đó, các Agent sẽ không đọc chúng.",
@@ -2054,8 +2066,12 @@
                 "errorMissing": "Tài liệu này không còn tồn tại. Hãy sao chép văn bản của bạn và tạo tài liệu mới.",
                 "errorInvalid": "Chưa lưu được. Kiểm tra tiêu đề và văn bản, rồi thử lại.",
                 "errorFailed": "Không thành công. Hãy thử lại sau giây lát.",
-                "typeInherited": "Mọi Work của công ty đều kế thừa tài liệu thuộc loại này ngay khi được xuất bản."
-            }
+                "typeInherited": "Mọi Work của công ty đều kế thừa tài liệu thuộc loại này ngay khi được xuất bản.",
+                "restoredAsDraft": "Đã khôi phục dưới dạng bản nháp.",
+                "restoredPublished": "Đã khôi phục và xuất bản.",
+                "errorSignedOut": "Chưa lưu vì bạn đã đăng xuất. Hãy đăng nhập lại trong thẻ mới rồi lưu. Văn bản của bạn vẫn ở đây."
+            },
+            "openDocument": "Mở {title}"
         },
         "agentsPage": {
             "title": "Agent",
@@ -2064,6 +2080,10 @@
             "empty": {
                 "title": "Chưa có Agent nào.",
                 "subtitle": "Hãy tạo Agent đầu tiên để giao những công việc lặp lại. Agent có phạm vi Không gian làm việc hoạt động trên toàn bộ tài khoản của bạn; Agent có phạm vi sứ mệnh hoặc Work chỉ tập trung vào một mục tiêu duy nhất."
+            },
+            "emptyShared": {
+                "title": "Chưa có ai chia sẻ Agent nào với bạn.",
+                "subtitle": "Agent xuất hiện ở đây khi đồng nghiệp chia sẻ với bạn. Agent của riêng bạn nằm trong “{tab}”."
             },
             "card": {
                 "scopeTenant": "Không gian làm việc",
@@ -2454,7 +2474,6 @@
                     "cancelled": "Đã hủy"
                 },
                 "awaitingInput": "Đang chờ phản hồi",
-                "queuedConcurrency": "Đang chờ chỗ trống để chạy đồng thời",
                 "tokens": "{count} token",
                 "attach": "Tham gia dòng lệnh",
                 "notStarted": "Chưa bắt đầu",
@@ -2698,7 +2717,7 @@
                 "failing": "Các lượt chạy gần đây đang thất bại",
                 "errorCount": "{count, plural, other {# lỗi}}",
                 "pausesAfter": "{count, plural, other {tạm dừng sau # lần thất bại liên tiếp}}",
-                "lastRunStatus": "lượt chạy cuối: {status}",
+                "lastRunStatus": "lượt chạy cuối theo nhịp đập: {status}",
                 "capabilities": "Khả năng",
                 "capabilitiesEmpty": "Chưa đặt khả năng nào."
             },
@@ -2771,11 +2790,13 @@
                 "waitingOnYou": "Đang chờ bạn",
                 "pausedByYou": "Bạn đã tạm dừng",
                 "blockedOnCredential": "Bị chặn vì thông tin đăng nhập",
+                "aiKeyRefused": "Khóa AI của Agent bị từ chối",
                 "stoppedByFailures": "Gặp lỗi",
                 "stoppedAtACap": "Dừng ở giới hạn chi tiêu",
                 "stoppedByThePlatform": "Bị nền tảng dừng",
                 "blockedOnSchedule": "Dừng vì lịch chạy của nó",
                 "notStarted": "Chưa bắt đầu",
+                "draft": "Bản nháp",
                 "archived": "Lưu trữ",
                 "workingSince": "Bắt đầu {time}.",
                 "workingNow": "Đang có một lượt chạy.",
@@ -2787,8 +2808,10 @@
                 "pausedHint": "Agent không nhận việc mới cho đến khi bạn cho tiếp tục.",
                 "blockedOnCredentialBy": "{subject} đã từ chối tài khoản của Agent này.",
                 "blockedOnCredentialHint": "Một dịch vụ đã từ chối tài khoản của Agent này.",
+                "aiKeyRefusedHint": "Tài khoản “{subject}” không còn hoạt động: nhà cung cấp từ chối khóa của tài khoản này, hoặc khóa đã hết hạn. Agent tiếp tục ngay khi khóa hoạt động trở lại.",
                 "stoppedByFailuresHint": "{count, plural, =1 {# lượt chạy thất bại.} other {# lượt chạy thất bại liên tiếp.}}",
                 "stoppedAtACapHint": "Agent đã dùng hết ngân sách.",
+                "stoppedAtTheAccountCapHint": "Tài khoản của bạn đã chạm hạn mức chi tiêu hằng tháng. Không Agent nào bắt đầu cho đến tháng sau, hoặc đến khi bạn tăng hạn mức.",
                 "stoppedByThePlatformHint": "Người vận hành nền tảng này đã dừng tất cả Agent.",
                 "blockedOnScheduleHint": "Lịch chạy không có thời điểm sắp tới.",
                 "notStartedHint": "Agent này chưa từng chạy.",
@@ -2800,7 +2823,9 @@
                 "seeTheFailingRun": "Xem lượt chạy thất bại",
                 "openTheDecisions": "Mở các quyết định của bạn",
                 "fixTheConnection": "Sửa kết nối",
+                "checkTheKey": "Kiểm tra khóa",
                 "openTheBudget": "Mở ngân sách",
+                "changeTheCap": "Đổi hạn mức",
                 "changeTheSchedule": "Đổi lịch chạy",
                 "paused": "Tạm dừng"
             },
@@ -2824,7 +2849,7 @@
                 "explainer": "Khi bạn cho tiếp tục, các mục này bắt đầu theo thứ tự này. Không mất gì cả.",
                 "limit": "Mỗi lần tiếp tục bắt đầu {count} mục cũ nhất. Phần còn lại chờ lần sau.",
                 "leftTitle": "Vẫn đang chờ sau lần tiếp tục gần nhất",
-                "leftExplainer": "Mỗi lần tiếp tục chỉ bắt đầu số mục có thể chạy cùng lúc. Hãy tạm dừng {name} rồi cho tiếp tục để bắt đầu các mục kế tiếp.",
+                "leftExplainer": "Mỗi lần tiếp tục chỉ bắt đầu số mục có thể chạy cùng lúc. Các mục còn lại tự bắt đầu trong vài giờ. Để bắt đầu chúng ngay, hãy tạm dừng {name} rồi cho tiếp tục.",
                 "kindTask": "Tác vụ",
                 "kindChat": "Trả lời trò chuyện",
                 "kindEmail": "Email",
@@ -3121,7 +3146,7 @@
                     "provider": "Nhà cung cấp",
                     "model": "Mô hình",
                     "providerDefault": "mặc định của nhà cung cấp",
-                    "cost": "Lần gọi đầu tiên, chỉ đầu vào",
+                    "cost": "Chi phí lần gọi đầu tiên, chỉ đầu vào",
                     "costAbout": "khoảng {cost}",
                     "costUnknown": "không xác định",
                     "none": "Chưa thiết lập nhà cung cấp AI nào nên lượt chạy sẽ thất bại.",
@@ -3222,6 +3247,8 @@
                 "replaced": "{name} đã được thay bằng nội dung tệp.",
                 "scheduleLeftOut": "Lịch của Agent không dùng được nên đã bị bỏ qua. Hãy đặt lịch mới trong cài đặt.",
                 "scheduleKept": "Lịch trong tệp không dùng được nên lịch của Agent vẫn giữ nguyên.",
+                "teamsNotUpdated": "Các nhóm mà Agent này thuộc về chưa được cập nhật. Hãy nhập lại tệp và chọn thay thế Agent.",
+                "teamsNotUpdatedCopy": "Các nhóm mà Agent này thuộc về chưa được cập nhật. Hãy xóa Agent này rồi nhập lại tệp.",
                 "refusal": {
                     "nameTaken": "Đã có Agent trùng tên nên không có gì được nhập. Hãy chọn cách xử lý khi tên đã được dùng.",
                     "placeMissing": "Không tìm thấy Sứ mệnh, Ý tưởng hoặc Work này, hoặc nó không phải của bạn. Hãy chọn nơi khác.",
@@ -3240,6 +3267,9 @@
                 "nameTaken": "Bạn đã có một Agent tên {name}. Hãy đổi tên Agent đó trước để tạo thêm một Agent nữa. Nếu không có trong danh sách, Agent đó đã được lưu trữ hoặc ở một không gian làm việc khác.",
                 "seeYourAgents": "Xem các Agent của bạn",
                 "createFailed": "Không thể tạo {name}. Hãy thử lại.",
+                "setupFailed": "Không thể thiết lập {name}. Chưa có gì được tạo. Hãy thử lại.",
+                "setupLeft": "{name} chưa được thiết lập xong và không thể gỡ bỏ. Hãy xóa Agent đó rồi thử lại.",
+                "openLeft": "Mở {name}",
                 "loadFailed": "Không tải được các Agent dựng sẵn.",
                 "retry": "Thử lại",
                 "empty": "Ở đây chưa có Agent dựng sẵn nào.",
@@ -3272,6 +3302,30 @@
                     "workspace-coordinator": {
                         "title": "Chuyển việc đến đúng nơi",
                         "description": "Nhận bất cứ việc gì bạn giao, tìm xem phần nào của nhóm phụ trách và chuyển tiếp. Khi không rõ, Agent hỏi bạn trước."
+                    },
+                    "starter-spec-writer": {
+                        "title": "Bản đặc tả để bắt tay vào làm",
+                        "description": "Biến ý tưởng thành bản đặc tả gồm mục tiêu, giới hạn, câu chuyện người dùng, dữ liệu và điều kiện cho biết khi nào là xong. Hỏi lại ở những chỗ ý tưởng còn bỏ ngỏ."
+                    },
+                    "starter-planner": {
+                        "title": "Kế hoạch theo từng bước có thể kiểm tra",
+                        "description": "Biến bản đặc tả đã duyệt thành kế hoạch: tệp nào thay đổi, theo thứ tự nào, với kiểm thử và rủi ro nào. Đưa các nhận xét khi rà soát vào kế hoạch."
+                    },
+                    "starter-review-coordinator": {
+                        "title": "Rà soát kế hoạch và thay đổi",
+                        "description": "Kiểm tra kế hoạch hoặc thay đổi để tìm lỗi, thiếu sót, vấn đề bảo mật và kiểm thử còn thiếu, rồi liệt kê những gì phải sửa, nghiêm trọng nhất trước. Tự nó không thay đổi gì."
+                    },
+                    "starter-plan-executor": {
+                        "title": "Làm đúng theo kế hoạch đã duyệt",
+                        "description": "Làm theo kế hoạch đã duyệt từ bước đầu đến bước cuối trên nhánh của Task, có kiểm thử và các commit nhỏ. Dừng lại và hỏi khi kế hoạch không khớp với mã."
+                    },
+                    "starter-senior-dev": {
+                        "title": "Sửa những vấn đề đã được xác nhận",
+                        "description": "Kiểm tra các nhận xét khi rà soát, sửa những điểm đúng kèm một kiểm thử cho mỗi điểm, và nói vì sao những điểm khác không đổi."
+                    },
+                    "starter-librarian": {
+                        "title": "Giữ cho kiến thức luôn cập nhật",
+                        "description": "Ghi lại những gì đã làm, các quyết định và việc còn lại để người sau tìm thấy. Sửa những trang không còn đúng."
                     }
                 }
             },
@@ -3298,6 +3352,9 @@
                 "notice": "Agent của {work}",
                 "empty": "Không có Agent nào của {work} ở đây. Hãy thử tab khác.",
                 "showAll": "Hiển thị tất cả Agent"
+            },
+            "readOnly": {
+                "notice": "Agent này thuộc về một đồng nghiệp. Chỉ chủ sở hữu mới có thể thay đổi."
             }
         },
         "runsPage": {
@@ -3391,7 +3448,9 @@
                 "clear": "Xóa bộ lọc",
                 "activeCount": "{count} đang áp dụng",
                 "archivedSuffix": "{name} (đã lưu trữ)",
-                "searchTooShort": "Nhập ít nhất 2 ký tự"
+                "searchTooShort": "Nhập ít nhất 2 ký tự",
+                "toolAll": "Tất cả công cụ",
+                "tool": "Công cụ"
             },
             "empty": {
                 "neverTitle": "Chưa có lượt chạy nào",
@@ -3402,7 +3461,9 @@
                 "weekTitle": "Không có gì chạy trong tuần này",
                 "monthTitle": "Không có gì chạy trong tháng này",
                 "windowBody": "Các Agent của bạn không hoạt động trong suốt khoảng thời gian này. Lùi lại hoặc tiến tới để xem các lượt chạy khác.",
-                "filtersTitle": "Không có lượt chạy nào khớp với các bộ lọc này trong khoảng thời gian này"
+                "filtersTitle": "Không có lượt chạy nào khớp với các bộ lọc này trong khoảng thời gian này",
+                "lastDaysTitle": "Không có gì chạy trong {days} ngày qua",
+                "lastDaysBody": "Các Agent của bạn không hoạt động suốt thời gian này. Chọn “Tháng” rồi lùi lại để xem các lượt chạy cũ hơn."
             },
             "errors": {
                 "loadWindow": "Chúng tôi không thể tải các lượt chạy trong khoảng thời gian này.",
@@ -3414,7 +3475,8 @@
             "loading": {
                 "day": "Đang tải các lượt chạy trong ngày này…",
                 "week": "Đang tải các lượt chạy trong tuần này…",
-                "month": "Đang tải các lượt chạy trong tháng này…"
+                "month": "Đang tải các lượt chạy trong tháng này…",
+                "lastDays": "Đang tải các lượt chạy trong {days} ngày qua…"
             },
             "table": {
                 "caption": "Lượt chạy, {window}",
@@ -3514,7 +3576,9 @@
                 "close": "Đóng biên nhận",
                 "search": "Tìm kiếm",
                 "help": "Danh sách này"
-            }
+            },
+            "lastDaysLabel": "Những ngày gần đây đến hiện tại",
+            "lastDays": "{days} ngày qua"
         },
         "shownRows": {
             "tasks": "{shown, number} trong số {total, number} Task",
@@ -3527,7 +3591,8 @@
             "empty": {
                 "title": "Chưa có Task nào.",
                 "noneLoaded": "{status}: không có trong {count, number} Task đã tải.",
-                "subtitle": "Task sẽ được phát hành trong giai đoạn sau của việc triển khai Agents/Skills/Tasks. Trang này được giữ lại để định tuyến điều hướng thanh bên được giải quyết."
+                "subtitle": "Task sẽ được phát hành trong giai đoạn sau của việc triển khai Agents/Skills/Tasks. Trang này được giữ lại để định tuyến điều hướng thanh bên được giải quyết.",
+                "noneWithStatus": "Không có Task nào ở trạng thái {status}."
             },
             "scopedSection": {
                 "addExisting": "Thêm Task có sẵn",
@@ -3826,7 +3891,10 @@
                 "lastSkipped": "Lần bỏ qua gần nhất",
                 "stopConfirm": "Dừng lịch định kỳ? Các phiên bản hiện có vẫn giữ nguyên; sẽ không tạo phiên bản mới.",
                 "stopError": "Không thể dừng lịch định kỳ",
-                "saveError": "Không thể lưu lịch"
+                "saveError": "Không thể lưu lịch",
+                "pausedSince": "Tạm dừng từ {date}.",
+                "pausedAfterFailures": "{count, plural, other {Tạm dừng sau # lần thất bại liên tiếp, từ {date}.}}",
+                "runningAgain": "Đang chạy lại. Kế tiếp: {date}"
             },
             "status": {
                 "backlog": "Hàng đợi",
@@ -4140,7 +4208,7 @@
                 },
                 "hints": {
                     "assignees": "Người bạn thêm sẽ nhận thông báo và có thể mở, di chuyển Task này, kể cả khi Task ở chế độ riêng tư.",
-                    "reviewers": "Người bạn thêm có thể mở và di chuyển Task này, kể cả khi Task ở chế độ riêng tư.",
+                    "reviewers": "Người bạn thêm có thể mở và di chuyển Task này, kể cả khi Task ở chế độ riêng tư. Họ được hỏi khi Task vào giai đoạn xem xét.",
                     "approvers": "Task này chờ họ phê duyệt rồi mới chuyển sang Hoàn thành được. Người bạn thêm có thể mở Task, kể cả khi Task ở chế độ riêng tư.",
                     "agentApprovers": "Agent chỉ có thể phê duyệt Task có pull request, và không bao giờ phê duyệt công việc của chính mình."
                 },
@@ -4164,6 +4232,30 @@
                     "none": "Không còn ai khác để thêm.",
                     "noMatch": "Không có ai khớp với tìm kiếm đó.",
                     "cancel": "Hủy"
+                },
+                "review": {
+                    "waiting": "Bạn được nhờ xem xét Task này.",
+                    "approved": "Bạn đã nói rằng kết quả ổn.",
+                    "changesRequested": "Bạn đã yêu cầu thay đổi.",
+                    "looksGood": "Ổn",
+                    "askForChanges": "Yêu cầu thay đổi",
+                    "hint": "Hãy viết điều gì chưa đúng. Chủ sở hữu sẽ được thông báo, và lượt chạy tiếp theo của Task này sẽ nhận góp ý của bạn.",
+                    "send": "Gửi",
+                    "advice": "Câu trả lời của bạn là lời khuyên. Chỉ người phê duyệt mới có thể giữ Task lại."
+                },
+                "agentReview": {
+                    "running": "Đang xem xét.",
+                    "agentGone": "Lượt xem xét không chạy: Agent này không còn tồn tại. Hãy chọn người khác.",
+                    "ownWork": "Lượt xem xét không chạy: chính Agent này đã làm Task. Hãy chọn người khác.",
+                    "noRuntime": "Lượt xem xét không chạy: ở đây chưa thiết lập gì để chạy Agent.",
+                    "ownComputer": "Lượt xem xét không chạy: Agent này làm việc trên máy tính cá nhân, và không thể chạy xem xét ở đó.",
+                    "notStarted": "Lượt xem xét không chạy: không thể bắt đầu.",
+                    "runFailed": "Lượt xem xét dừng vì lỗi trước khi có câu trả lời.",
+                    "stopped": "Có người đã dừng lượt xem xét trước khi có câu trả lời.",
+                    "noAnswer": "Lượt xem xét kết thúc mà không có câu trả lời.",
+                    "newCommit": "Có commit mới trong lúc xem xét nên câu trả lời không được tính.",
+                    "limitReached": "Task này đã dùng hết các lượt xem xét tự động.",
+                    "askAgain": "Yêu cầu lại"
                 }
             },
             "activity": {
@@ -4195,16 +4287,27 @@
                     "runNotStarted": "Không bắt đầu chạy với một Agent",
                     "assigneeAdded": "Đã thêm người phụ trách",
                     "assigneeRemoved": "Đã gỡ người phụ trách",
+                    "askedToReview": "Đã nhờ {name} xem xét",
+                    "askedToApprove": "Đã nhờ {name} phê duyệt",
+                    "reviewAsked": "Đã nhờ xem xét",
+                    "approvalAsked": "Đã nhờ phê duyệt",
                     "blockerAdded": "Bị chặn bởi một Task khác",
                     "blockerRemoved": "Không còn bị chặn bởi Task khác",
                     "reviewerRemoved": "Đã gỡ người xem xét",
                     "approverRemoved": "Đã gỡ người phê duyệt",
                     "approved": "Đã phê duyệt Task",
                     "rejected": "Đã từ chối Task",
+                    "reviewApproved": "Đã nói rằng kết quả ổn",
+                    "changesRequested": "Đã yêu cầu thay đổi",
                     "instanceCreated": "Đã bắt đầu lần lặp ngay bây giờ",
                     "commented": "Đã thêm bình luận",
                     "line": "<task>{name}</task>: {what}",
                     "unnamedTask": "Một Task"
+                },
+                "actor": {
+                    "agent": "Một Agent",
+                    "unnamed": "Ai đó",
+                    "platform": "Tự động"
                 }
             },
             "templates": {
@@ -4360,8 +4463,6 @@
                 "sourceTask": "Agent của Task",
                 "sourceWorkDefault": "Mặc định của Work",
                 "runStarted": "Đã bắt đầu lượt chạy.",
-                "queued": "Đã xếp lượt chờ, sẽ chạy khi có chỗ trống ({reason}).",
-                "queuedDefaultReason": "trong hàng đợi",
                 "noAgentAssigned": "Task này chưa được gán Agent nào và Work của nó không có Agent mặc định.",
                 "pickAgent": "Hãy chọn Agent sẽ chạy Task này.",
                 "alreadyInFlight": "Agent này đang có một lượt chạy diễn ra.",
@@ -4409,6 +4510,9 @@
                 "runBudgetReachedSaved": "Đã dừng ở hạn mức {cap} cho một lượt chạy. Các thay đổi đến lúc này đã được lưu trên nhánh của Task này. Hãy tiếp tục lượt chạy để làm tiếp với cùng hạn mức.",
                 "runBudgetReached": "Đã dừng ở hạn mức {cap} cho một lượt chạy. Hãy tiếp tục lượt chạy để làm tiếp với cùng hạn mức.",
                 "runBudgetReachedNotSaved": "Đã dừng ở hạn mức {cap} cho một lượt chạy. Không thể lưu các thay đổi của lượt chạy này trên nhánh của Task này. Hãy tiếp tục lượt chạy để làm tiếp với cùng hạn mức.",
+                "runInterruptedSaved": "Lượt chạy đã bị gián đoạn. Những gì đã thay đổi đến lúc này được lưu trong nhánh {branch}. Lượt chạy tiếp theo của Tác vụ này sẽ tiếp tục từ đó.",
+                "runFailedSaved": "Lượt chạy đã thất bại. Những gì đã thay đổi đến lúc này được lưu trong nhánh {branch}. Lượt chạy tiếp theo của Tác vụ này sẽ tiếp tục từ đó.",
+                "runEndedNotSaved": "Lượt chạy kết thúc sớm và không thể lưu các thay đổi của nó.",
                 "answerRoutingFailed": "Đã lưu, nhưng không thể gửi đến lượt chạy làm câu trả lời cho câu hỏi. Hãy xem câu hỏi trong Hộp thư đến và trả lời ở đó nếu câu hỏi vẫn còn mở.",
                 "answerTooLong": "Đã lưu, nhưng không gửi làm câu trả lời cho câu hỏi: nội dung dài hơn {limit} ký tự. Hãy rút ngắn rồi gửi lại, hoặc trả lời trong Hộp thư đến.",
                 "answerWithdrawn": "Câu trả lời trước cho \"{question}\" đã được rút lại. Đang chờ câu trả lời mới."
@@ -4464,7 +4568,25 @@
                 "moveNotAllowed": "Task này đã thay đổi kể từ khi trang được tải. Hãy tải lại trang, rồi di chuyển lại.",
                 "notPermitted": "Chỉ chủ sở hữu, người được giao, người phê duyệt và người xem xét của Task này mới có thể di chuyển nó. Hãy nhờ một người trong số họ.",
                 "approvalNotAsked": "Chỉ người được yêu cầu phê duyệt mới có thể phê duyệt hoặc từ chối Task này. Hãy nhờ chủ sở hữu thêm bạn làm người phê duyệt.",
-                "notInReview": "Task này không ở trạng thái xem xét. Hãy chuyển nó sang Đang xem xét, rồi phê duyệt hoặc từ chối."
+                "reviewNotAsked": "Chỉ người được nhờ xem xét Task này mới có thể trả lời. Hãy nhờ chủ sở hữu thêm bạn làm người xem xét.",
+                "notInReview": "Task này không ở trạng thái xem xét. Hãy chuyển nó sang Đang xem xét, rồi phê duyệt hoặc từ chối.",
+                "reviewLimitReached": "Task này đã dùng hết các lượt xem xét tự động. Hãy nhờ một người phê duyệt.",
+                "reviewNotPossible": "Agent không thể xem xét Task này như hiện tại. Hãy kiểm tra xem pull request có đang mở và không quá lớn, hoặc chọn người khác.",
+                "reviewTryLater": "Hiện không thể bắt đầu xem xét. Hãy thử lại sau vài phút."
+            },
+            "stepAgents": {
+                "title": "Ai làm việc gì",
+                "nobody": "Chưa có ai",
+                "add": "Thêm {name}",
+                "loadFailed": "Không tải được ai làm bước nào. Khi bạn bắt đầu, mỗi bước vẫn nhận được Agent của mình.",
+                "agentGone": "Agent đã chọn cho bước “{step}” không còn dùng được nữa. Hãy chọn Agent khác."
+            },
+            "partAccess": {
+                "changes": "Chỉ thành viên Work của Task này mới xem được các thay đổi mã.",
+                "repository": "Bạn xem các thay đổi mã bằng tài khoản của chính mình tại nhà cung cấp Git. Hãy kết nối một tài khoản mở được kho lưu trữ này, hoặc hỏi chủ sở hữu của Task.",
+                "delivery": "Chỉ thành viên Work của Task này mới xem được thay đổi này đang ở bước nào.",
+                "fileNames": "Bạn thấy tên của các tệp này. Chỉ thành viên Work của Task này mới mở được tệp.",
+                "noFiles": "Chưa có tệp nào."
             }
         },
         "workflowEditor": {
@@ -4855,6 +4977,42 @@
                 "discardFailed": "Không thể bỏ bản nháp. Hãy thử lại.",
                 "cancel": "Hủy"
             },
+            "repair": {
+                "fixHere": "Sửa ngay tại đây",
+                "ask": "Nhờ một Agent sửa",
+                "askNamed": "Nhờ {agentName} sửa",
+                "dialogTitle": "Sửa “{title}”",
+                "missingCount": "{count, plural, =1 {Đang thiếu một mục.} other {Đang thiếu # mục.}}",
+                "unmute": "Bật lại chúng",
+                "attachOpen": "Gắn vào…",
+                "attachTitle": "Gắn “{title}”",
+                "attachBody": "Từ đó, các lượt chạy ở đó có thể dùng Skill này.",
+                "attached": "Đã gắn “{title}”.",
+                "setIt": "Thiết lập",
+                "noPage": "Không có trang nào để thiết lập mục này. Một Agent có thể tìm ra điều cần thiết.",
+                "orHand": "Hoặc giao cho người khác",
+                "chooseAgent": "Chọn một Agent",
+                "handBody": "Agent nhận một Task liệt kê chính xác những gì đang thiếu. Bạn sẽ thấy Task đó trong danh sách của mình như mọi công việc khác.",
+                "noAgents": "Bạn chưa có Agent nào.",
+                "createAgent": "Tạo Agent",
+                "handedOver": "{agentName} đang xử lý.",
+                "queued": "{agentName} đã nhận Task và sẽ bắt đầu sớm nhất có thể.",
+                "notStarted": "{agentName} đã nhận Task nhưng lượt chạy chưa bắt đầu. Hãy mở Task để chạy.",
+                "inProgress": "Đang sửa",
+                "fixing": "{agentName} đang sửa.",
+                "fixingUnnamed": "Một Agent đang sửa.",
+                "openedAgo": "Đã mở {ago}.",
+                "openTask": "Mở Task",
+                "alreadyOpen": "Skill này đang được sửa. Tải lại trang để xem Task.",
+                "startOver": "Hủy và làm lại từ đầu",
+                "startOverNote": "Task đang mở sẽ bị hủy và {agentName} nhận một Task mới.",
+                "failed": "Không thực hiện được. Hãy thử lại hoặc nhờ một Agent.",
+                "notAllowed": "Bạn không được phép thay đổi mục này. Hãy nhờ một Agent hoặc người được phép.",
+                "notFound": "Skill này, hoặc mục bạn chọn cho nó, không còn nữa. Hãy tải lại trang.",
+                "alreadyAttached": "Skill này đã được gắn ở đó.",
+                "nothingToRepair": "Hiện không có gì ở đây để Agent sửa. Hãy kiểm tra lại Skill.",
+                "tooMany": "Có quá nhiều lần sửa trong một phút. Hãy đợi một chút rồi thử lại."
+            },
             "update": {
                 "badge": "Có bản cập nhật",
                 "badgeHint": "Danh mục có phiên bản {version}",
@@ -5123,6 +5281,20 @@
                     "ended": "Lượt chạy này đã kết thúc nên không còn gì để dừng.",
                     "gone": "Lượt chạy này không còn tồn tại. Tải lại trang để xem các lượt chạy hiện tại.",
                     "failed": "Không thể dừng lượt chạy. Hãy thử lại sau giây lát. Lý do: {reason}"
+                },
+                "stepAgents": {
+                    "title": "Agent của các bước",
+                    "hint": "Mỗi bước này do Agent bạn chọn ở đây thực hiện, trong phạm vi Agent đó được phép.",
+                    "choose": "Chọn một Agent",
+                    "save": "Lưu",
+                    "saving": "Đang lưu…",
+                    "saved": "Đã lưu. Lần chạy tiếp theo sẽ dùng các Agent này.",
+                    "saveFailed": "Không thể lưu: {reason}",
+                    "notChosen": "Bước “{step}” giao việc cho một Agent. Hãy chọn Agent nào.",
+                    "notFound": "Agent của bước “{step}” không còn nữa.",
+                    "paused": "Agent của bước “{step}” đang tạm dừng. Hãy để Agent làm việc lại rồi chạy quy trình làm việc.",
+                    "archived": "Agent của bước “{step}” đã được lưu trữ. Hãy chọn Agent khác.",
+                    "otherWork": "Agent của bước “{step}” thuộc về một Work khác. Hãy chọn Agent khác."
                 }
             }
         },
@@ -5647,7 +5819,8 @@
                     "actionError": "Không thực hiện được. Vui lòng thử lại."
                 }
             },
-            "loadFailed": "Không tải được các Ý tưởng."
+            "loadFailed": "Không tải được các Ý tưởng.",
+            "addedByHand": "Được thêm thủ công"
         },
         "header": {
             "welcome": "Chào mừng trở lại, {username}!",
@@ -6353,6 +6526,7 @@
                 "gitMerged": "<b>{actor}</b> đã hợp nhất một pull request trong {hasSubject, select, yes {{subject}} other {một kho mã}}",
                 "externalEventIngested": "<b>{actor}</b> đã gửi {hasSubject, select, yes {một sự kiện “{subject}”} other {một sự kiện}}",
                 "scheduleExecuted": "<b>{actor}</b> đã chạy một bản cập nhật theo lịch{hasWork, select, yes { cho “{work}”} other {}}",
+                "scheduleNotStarted": "<b>{actor}</b> đã yêu cầu bản cập nhật theo lịch{hasWork, select, yes { cho “{work}”} other {}}, nhưng nó không bắt đầu",
                 "deploymentCompleted": "<b>{actor}</b> {status, select, pending {đã xếp hàng đợi triển khai} in_progress {đã bắt đầu triển khai} failed {không thể triển khai} cancelled {đã dừng triển khai} other {đã triển khai}} {hasWork, select, yes {“{work}”} other {một Work}}",
                 "generationCompleted": "<b>{actor}</b> {status, select, pending {đã xếp hàng đợi tạo} in_progress {đã bắt đầu tạo} failed {không thể tạo} cancelled {đã dừng tạo} other {đã tạo xong}} {hasWork, select, yes {“{work}”} other {một Work}}",
                 "memoryFolderSynced": "<b>{actor}</b> đã đồng bộ {hasSubject, select, yes {thư mục Memory “{subject}”} other {một thư mục Memory}}",
@@ -6713,6 +6887,10 @@
                     "strategySkip": "Bỏ qua (giữ hiện có)",
                     "strategyOverwrite": "Ghi đè hiện có",
                     "strategyRename": "Nhập với slug mới",
+                    "notOverwritable": {
+                        "otherOwner": "Đây là một Work khác: chủ sở hữu không phải là chủ sở hữu của Work trong tệp, nên lần nhập này không thể ghi đè. Hãy bỏ qua, hoặc nhập Work trong tệp với slug mới.",
+                        "severalWorks": "Một lần nhập trước đã tạo nhiều Work của bạn từ mục này, nên không rõ cần ghi đè Work nào. Hãy bỏ qua, hoặc nhập với slug mới."
+                    },
                     "secretsIncluded": "Xuất này bao gồm cài đặt bí mật sẽ được nhập.",
                     "maskedSecretsWarning": "Tệp này chứa giá trị bí mật bị che (MASKED:***). Vui lòng mở tệp JSON và thay thế tất cả giá trị bị che bằng khóa API và thông tin xác thực thực của bạn trước khi nhập. Giá trị bị che sẽ bị bỏ qua trong quá trình nhập.",
                     "repositoriesWillBeCreated": "{count} kho lưu trữ riêng tư sẽ được tạo trong tài khoản Git {account}.",
@@ -7209,7 +7387,7 @@
                             "ever-gauzy": "Ever Gauzy",
                             "custom": "Tùy chỉnh"
                         },
-                        "presetHint": "Cấu hình sẵn Ever Gauzy cấp mọi phạm vi, trừ tạo tổ chức (org:write) và gửi email (email:write). Chỉ đánh dấu hai phạm vi này nếu bạn cần.",
+                        "presetHint": "Cấu hình sẵn Ever Gauzy cấp mọi phạm vi, trừ {scopes}. Chỉ đánh dấu phạm vi nào trong số này nếu bạn cần.",
                         "organizationsLabel": "Tổ chức",
                         "organizationsHint": "Khóa chỉ hoạt động trong các tổ chức bạn chọn.",
                         "noOrganizations": "Hãy tạo một tổ chức trước: khóa tích hợp được gắn với tổ chức.",
@@ -8316,7 +8494,9 @@
                     "pause": "Tạm dừng",
                     "resume": "Tiếp tục",
                     "remove": "Gỡ bỏ",
-                    "cancel": "Hủy"
+                    "cancel": "Hủy",
+                    "saveUnchecked": "Vẫn lưu",
+                    "tryAgain": "Thử lại"
                 },
                 "empty": {
                     "title": "Chưa có tài khoản nhà cung cấp nào",
@@ -8393,17 +8573,20 @@
                     "checkWorking": "{name} hoạt động.",
                     "checkRefused": "{provider} đã từ chối khóa của {name}. Hãy thay khóa để dùng lại tài khoản này.",
                     "checkExpired": "Khóa của {name} đã hết hạn. Hãy thay khóa để dùng lại tài khoản này.",
-                    "checkUnknown": "Hiện không kiểm tra được {provider}. Hãy thử lại sau vài phút."
+                    "checkUnknown": "Hiện không kiểm tra được {provider}. Hãy thử lại sau vài phút.",
+                    "addedUnchecked": "Đã thêm {name}. Khóa chưa được kiểm tra: hệ thống sẽ hỏi lại {provider} sau.",
+                    "replacedUnchecked": "Đã thay khóa. Khóa chưa được kiểm tra: hệ thống sẽ hỏi lại {provider} sau."
                 },
                 "errors": {
-                    "keyRefused": "{provider} không chấp nhận khóa này hoặc không phản hồi. Chưa lưu gì. Hãy kiểm tra khóa rồi thử lại.",
+                    "keyRefused": "{provider} không chấp nhận khóa này. Chưa lưu gì. Hãy kiểm tra khóa rồi thử lại.",
                     "duplicateName": "Bạn đã có tài khoản tên {name}. Hãy chọn tên khác.",
                     "staleOrder": "Có người đã đổi thứ tự trong lúc đó. Danh sách đã được cập nhật, hãy thực hiện lại thay đổi của bạn.",
                     "accountGone": "Tài khoản này đã bị gỡ trong lúc đó.",
                     "missingKey": "Hãy nhập khóa.",
                     "missingName": "Hãy đặt tên cho tài khoản.",
                     "providerGone": "Nhà cung cấp này không còn được cài đặt.",
-                    "generic": "Không thực hiện được. Hãy thử lại."
+                    "generic": "Không thực hiện được. Hãy thử lại.",
+                    "keyNotChecked": "{provider} hiện không thể kiểm tra khóa này. Chưa lưu gì. Hãy thử lại, hoặc vẫn lưu khóa: khóa sẽ được kiểm tra lại sau."
                 }
             },
             "modelDefaults": {
@@ -8434,6 +8617,12 @@
                     "notAllowed": "Chưa lưu gì cả: chỉ quản trị viên không gian làm việc mới có thể thay đổi mô hình mặc định.",
                     "providerGone": "Chưa lưu gì cả: nhà cung cấp AI này không còn được cài đặt. Hãy chọn nhà cung cấp khác.",
                     "generic": "Không lưu được thay đổi. Lựa chọn của bạn vẫn còn ở đây, hãy thử lại."
+                },
+                "keyNotice": {
+                    "missing": "Chưa có khóa cho {provider}. Các lần chạy với mô hình này sẽ thất bại cho đến khi có khóa được thêm.",
+                    "notWorking": "Hiện không có khóa nào của {provider} hoạt động. Các lần chạy với mô hình này sẽ thất bại cho đến khi có khóa hoạt động.",
+                    "add": "Thêm khóa",
+                    "open": "Xem các khóa"
                 }
             },
             "repositories": {
@@ -8632,7 +8821,8 @@
                     "notMeasured": "Chưa đo: không có lệnh gọi nào trong kỳ này.",
                     "free": "Từ bộ nhớ đệm: {cached, number}. Thất bại: {failed, number}. Cả hai đều không dùng tín dụng.",
                     "unconfirmed": "Lệnh gọi chưa rõ ai đã trả: {count, number}."
-                }
+                },
+                "toolRuns": "Mở các lượt chạy đã dùng mục này"
             },
             "agentPlugins": {
                 "title": "Plugin Agent",
@@ -9305,6 +9495,7 @@
                     "refused": "Bị từ chối",
                     "openRun": "Mở lượt chạy",
                     "openAgent": "Mở Agent",
+                    "deletedAgent": "Agent đã bị xóa",
                     "many": "Đã dừng {count} lần vào {day}",
                     "manyHint": "Có vẻ là cài đặt hoặc hướng dẫn sai.",
                     "showStops": "Hiện",
@@ -9387,7 +9578,13 @@
                     "subtitle": "Chi tiêu tài khoản đã đạt giới hạn"
                 }
             },
-            "alsoBroken": "Các sự cố khác"
+            "alsoBroken": "Các sự cố khác",
+            "stopped": {
+                "failures": "“{name}” đã dừng sau {count, plural, other {# lần thất bại liên tiếp}}",
+                "plan": "“{name}” đã dừng: gói của bạn không bao gồm lịch này",
+                "source": "“{name}” đã dừng: không thể đọc cài đặt của lịch"
+            },
+            "allPaused": "Hiển thị tất cả lịch đang tạm dừng"
         },
         "soon": {
             "title": "Sắp tới",
@@ -9412,6 +9609,9 @@
             "nothingElse": "Hôm nay không còn gì khác được lên lịch.",
             "statusPaused": "tạm dừng",
             "statusError": "lỗi",
+            "outcomeFailed": "thất bại",
+            "outcomeSkipped": "đã bỏ qua",
+            "outcomeCancelled": "đã hủy",
             "ranLabel": "Đã chạy hôm nay"
         },
         "adminUsage": {
@@ -9436,7 +9636,8 @@
             "topPluginsEmpty": "Chưa có mức sử dụng nào được ghi nhận trong kỳ này.",
             "trendTitle": "Chi tiêu hằng ngày: {period}",
             "trendEmpty": "Chưa có mức sử dụng nào được ghi nhận trong kỳ này.",
-            "trendDayLabel": "Ngày {day}"
+            "trendDayLabel": "Ngày {day}",
+            "spend": "Chi tiêu"
         },
         "workCard": {
             "status": {
@@ -9901,6 +10102,11 @@
                         "disabled": "Cập nhật theo lịch hiện đang tắt.",
                         "setupRequired": "Hãy hoàn tất thiết lập ban đầu của Work trước khi bật cập nhật theo lịch.",
                         "checkFailed": "Hiện chưa kiểm tra được có thể đặt lịch hay không. Hãy thử lại sau giây lát."
+                    },
+                    "stopped": {
+                        "failures": "Đã dừng sau {count, plural, other {# lần thất bại liên tiếp}}. Hãy xem các lần chạy gần nhất rồi bắt đầu lại.",
+                        "plan": "Đã dừng: gói của bạn không bao gồm lịch này. Hãy chọn chu kỳ khác hoặc thanh toán theo sử dụng rồi bắt đầu lại.",
+                        "source": "Đã dừng: không thể đọc cài đặt của Work này. Hãy chạy một lần cập nhật thủ công rồi bắt đầu lại."
                     }
                 },
                 "actions": {
@@ -9911,6 +10117,12 @@
                     "runFailed": "Không thể kích hoạt chạy.",
                     "cancelled": "Đã hủy lịch trình.",
                     "cancelFailed": "Không thể hủy lịch trình."
+                },
+                "notStarted": {
+                    "workPaused": "Chưa bắt đầu: Work này đang tạm dừng. Hãy tiếp tục Work trước.",
+                    "plan": "Chưa bắt đầu: gói không bao gồm lịch trình này nên lịch trình hiện đã tạm dừng. Hãy đổi lịch trình hoặc gói để tiếp tục.",
+                    "accountCap": "Chưa bắt đầu: tài khoản đã chạm hạn mức chi tiêu của tháng này. Có thể tăng hạn mức trong Cài đặt.",
+                    "other": "Bản cập nhật chưa được bắt đầu."
                 }
             },
             "statusCard": {
@@ -10355,10 +10567,12 @@
                 "editDetails": {
                     "title": "Sửa chi tiết",
                     "description": "Sửa tên, nội dung, danh mục, liên kết, thương hiệu hoặc hình ảnh. Địa chỉ của trang giữ nguyên nên các liên kết đến trang vẫn hoạt động.",
+                    "descriptionWithCollection": "Sửa tên, nội dung, danh mục, bộ sưu tập, liên kết, thương hiệu hoặc hình ảnh. Địa chỉ của trang giữ nguyên nên các liên kết đến trang vẫn hoạt động.",
                     "required": "Hãy điền vào ô này.",
                     "addImage": "Thêm hình ảnh",
                     "removeImage": "Xóa hình ảnh {url}"
                 },
+                "changedByHand": "Đã sửa bằng tay. Các bản cập nhật giữ nguyên mục này.",
                 "collectionField": {
                     "label": "Bộ sưu tập",
                     "none": "Không có bộ sưu tập"
@@ -10447,6 +10661,34 @@
                         "title": "Thêm bài viết mới",
                         "submit": "Thêm bài viết",
                         "titlePlaceholder": "Nhập tiêu đề bài viết"
+                    },
+                    "products": {
+                        "title": "Thêm sản phẩm mới",
+                        "submit": "Thêm sản phẩm",
+                        "titlePlaceholder": "Nhập tên sản phẩm"
+                    }
+                },
+                "byKind": {
+                    "subtitle": "Thêm, sửa và sắp xếp những gì Work này hiển thị trên trang web của nó.",
+                    "showing": "Hiển thị {current} trên {total}",
+                    "noMatch": "Không có gì khớp với tìm kiếm của bạn.",
+                    "emptyDescription": "Work này chưa có nội dung. Hãy tự viết hoặc để hệ thống tạo.",
+                    "generate": "Tạo nội dung",
+                    "posts": {
+                        "search": "Tìm bài viết...",
+                        "emptyTitle": "Chưa có bài viết nào"
+                    },
+                    "pages": {
+                        "search": "Tìm trang...",
+                        "emptyTitle": "Chưa có trang nào"
+                    },
+                    "articles": {
+                        "search": "Tìm bài viết...",
+                        "emptyTitle": "Chưa có bài viết nào"
+                    },
+                    "products": {
+                        "search": "Tìm sản phẩm...",
+                        "emptyTitle": "Chưa có sản phẩm nào"
                     }
                 },
                 "price": {
@@ -10454,7 +10696,11 @@
                     "placeholder": "{amount}",
                     "help": "Hiển thị đúng như bạn viết, ví dụ {amount}. Cũng có thể ghi “Price on request”. Tối đa 40 ký tự.",
                     "edit": "Sửa giá",
-                    "editDescription": "Cửa hàng hiển thị giá này ở sản phẩm. Để trống để bỏ giá."
+                    "editDescription": "Cửa hàng hiển thị giá này ở sản phẩm. Để trống để bỏ giá.",
+                    "refused": {
+                        "notValid": "Đây không phải là giá. Hãy viết một số hoặc ký hiệu tiền tệ, không kèm liên kết, ví dụ {amount}. Cũng có thể ghi “Price on request”.",
+                        "onlyInStore": "Chỉ sản phẩm của cửa hàng mới có thể có giá. Hãy để trống giá ở đây."
+                    }
                 },
                 "editDisplay": "Chỉnh Sửa Hiển Thị",
                 "editDisplayDescription": "Chuyển đổi trạng thái nổi bật và đặt thứ tự hiển thị.",
@@ -10476,6 +10722,8 @@
                 "screenshot": {
                     "noSourceUrl": "Không có URL nguồn cho mục này",
                     "success": "Đã chụp ảnh màn hình thành công",
+                    "notSaved": "Đã chụp ảnh nhưng chưa lưu được.",
+                    "saveAgain": "Lưu lại lần nữa",
                     "failed": "Không thể chụp ảnh màn hình",
                     "error": "Đã xảy ra lỗi khi chụp ảnh màn hình",
                     "notConfigured": "Dịch vụ chụp ảnh màn hình chưa được cấu hình",
@@ -10729,7 +10977,7 @@
                         "skip": "Bỏ qua mục trùng lặp (khuyên dùng)",
                         "update": "Cập nhật các mục đã có",
                         "skipHint": "Số hàng trùng lặp sẽ bỏ qua: {count}",
-                        "updateHint": "Số mục đã có sẽ bị ghi đè: {count}",
+                        "updateHint": "Số mục đã có sẽ được cập nhật: {count}",
                         "updateKeeps": "Những gì không có cột trong tệp sẽ giữ nguyên. Ô trống sẽ xóa giá trị.",
                         "status": "Trạng thái mặc định cho mục mới",
                         "pending": "Đang chờ",
@@ -10751,6 +10999,7 @@
                         "prOpened": "Đã mở Pull Request #{number}",
                         "prNote": "Các mục sẽ xuất hiện sau khi Pull Request được hợp nhất.",
                         "directCommit": "Các mục đã được commit trực tiếp vào nhánh chính (phê duyệt tự động đang bật).",
+                        "pagesNotRenewed": "{count, plural, other {Không thể làm mới # trang}}.",
                         "rowErrors": "Lỗi theo từng hàng",
                         "rowError": "<strong>Hàng {row}:</strong> {message}"
                     }
@@ -12136,7 +12385,8 @@
                             "placeholder": "Chọn một nhóm",
                             "confirmButton": "Triển khai đến nhóm",
                             "cancelButton": "Hủy"
-                        }
+                        },
+                        "teamsNotLoaded": "Không thể tải các nhóm của {provider}, vì vậy bạn sẽ không được hỏi triển khai ở đâu."
                     },
                     "updateRepository": {
                         "title": "Cập nhật Kho lưu trữ Work",
@@ -12352,7 +12602,8 @@
                     "overrideErrorFallback": "Không thể sao chép tài liệu vào Work này. Hãy thử lại hoặc tải lại trang.",
                     "viewerDescription": "Tài liệu này thuộc về tổ chức của bạn và ở đây chỉ có thể đọc.",
                     "badge": "Kế thừa",
-                    "loadFailed": "Không thể tải tài liệu của tổ chức bạn. Hãy tải lại trang để thử lại."
+                    "loadFailed": "Không thể tải tài liệu của tổ chức bạn. Hãy tải lại trang để thử lại.",
+                    "titlesOnly": "Tài liệu công ty: chỉ tìm trong tiêu đề."
                 },
                 "status": {
                     "draft": "Bản nháp",
@@ -12578,7 +12829,15 @@
                 "workbench": {
                     "title": "Bàn làm việc Cơ sở tri thức",
                     "metaTitle": "Bàn làm việc Cơ sở tri thức",
+                    "backToList": "Tất cả tài liệu",
                     "empty": "Chọn một tài liệu trong cây, hoặc kéo tệp vào cây để tải lên.",
+                    "forViewers": {
+                        "select": "Chọn một tài liệu trong cây để đọc. Để thêm hoặc thay đổi tài liệu, hãy xin vai trò Biên tập từ người quản lý của Work này.",
+                        "empty": "Work này chưa có tài liệu riêng. Khi một Biên tập thêm tài liệu, bạn có thể đọc tại đây. Để tự thêm tài liệu, hãy xin vai trò Biên tập từ người quản lý của Work này.",
+                        "tree": "Chưa có tài liệu nào. Những gì Biên tập thêm sẽ xuất hiện ở đây.",
+                        "originals": "Chưa có tệp gốc nào. Những gì Biên tập tải lên sẽ xuất hiện ở đây.",
+                        "drop": "Bạn có thể đọc ở đây nhưng không thể thêm tệp. Hãy xin vai trò Biên tập từ người quản lý của Work này."
+                    },
                     "tab": {
                         "kb": "Cơ sở tri thức",
                         "originals": "Bản gốc",
@@ -12747,6 +13006,14 @@
                         "failed": "Khôi phục thất bại",
                         "loadFailed": "Không thể tải lịch sử. Hãy đóng cửa sổ này rồi mở lại để thử lại.",
                         "close": "Đóng"
+                    },
+                    "notSaved": {
+                        "message": "Chưa lưu. Nội dung bạn đã nhập vẫn còn ở đây.",
+                        "forbidden": "Chưa lưu. Bạn có thể đọc tài liệu này nhưng không thể thay đổi.",
+                        "signedOut": "Chưa lưu vì bạn đã đăng xuất. Nội dung bạn đã nhập vẫn còn ở đây.",
+                        "signIn": "Đăng nhập lại",
+                        "retry": "Thử lại",
+                        "leaveBody": "Nội dung bạn đã nhập trong tài liệu này chưa được lưu."
                     }
                 },
                 "facets": {
@@ -15067,6 +15334,171 @@
                 "unexpectedError": "Đã xảy ra lỗi không mong muốn"
             }
         },
+        "notificationTexts": {
+            "titles": {
+                "aiCreditsDepleted": "Đã hết tín dụng AI",
+                "aiProviderError": "Lỗi nhà cung cấp AI",
+                "gitAuthExpired": "Đăng nhập Git đã hết hạn",
+                "generationFailed": "Tạo thất bại",
+                "importFailed": "Nhập thất bại",
+                "updateFailed": "Cập nhật thất bại",
+                "schedulePaused": "Lịch đã tạm dừng",
+                "budgetNear": "Ngân sách đã dùng {percent}",
+                "budgetReached": "Đã chạm hạn mức ngân sách",
+                "budgetOverage": "Đang vượt ngân sách",
+                "accountBudgetNear": "Hạn mức chi tiêu hằng tháng đã dùng {percent}",
+                "accountBudgetReached": "Đã chạm hạn mức chi tiêu hằng tháng",
+                "agentTaskCompleted": "Agent đã hoàn thành Task",
+                "agentTaskFailed": "Task của Agent thất bại",
+                "workPublished": "Work đã được xuất bản",
+                "missionBlocked": "Sứ mệnh bị dừng",
+                "creditsBalanceExhausted": "Đã hết số dư tín dụng",
+                "paygNear": "Trả theo mức dùng đạt {percent} hạn mức",
+                "paygReached": "Đã đạt hạn mức trả theo mức dùng",
+                "paygPastDue": "Thanh toán theo mức dùng thất bại",
+                "trialEnding": "Bản dùng thử miễn phí của bạn sắp kết thúc",
+                "generationFinished": "Đã tạo xong",
+                "importFinished": "Đã nhập xong",
+                "updateFinished": "Đã cập nhật xong",
+                "runQueuedTooLong": "Lượt chạy của Agent chờ quá lâu",
+                "agentRunFinished": "Lượt chạy của Agent đã xong",
+                "missionCompleted": "Sứ mệnh đã hoàn thành",
+                "agentEmail": "Agent đã nhận email",
+                "sessionNeedsYou": "{who} cần bạn trên {node}",
+                "sessionFinished": "{who} đã xong trên {node}",
+                "sessionFailed": "{who} thất bại trên {node}",
+                "agentNeedsDecision": "Agent cần một quyết định",
+                "sharedViewOpened": "Chế độ xem chia sẻ đã được mở",
+                "taskAssigned": "Được giao: {slug}",
+                "taskMentioned": "Được nhắc đến trong {slug}",
+                "taskMoved": "{slug} → {status}",
+                "taskApproval": "{slug} chờ bạn phê duyệt",
+                "taskBlocked": "{slug} bị chặn",
+                "taskDueSoon": "{slug} sắp đến hạn",
+                "taskRecurrence": "Lần lặp lại mới: {slug}",
+                "taskNeedsAgent": "{slug} cần một Agent",
+                "taskStalled": "{slug} không thay đổi trong {days} ngày",
+                "repeatFailing": "Một lịch trình liên tục thất bại",
+                "repeatPaused": "Một lịch trình đã bị tạm dừng"
+            },
+            "messages": {
+                "aiCreditsDepleted": "Tín dụng {provider} của bạn đã hết. Hãy thêm tín dụng để tiếp tục.",
+                "aiProviderError": "Lỗi với {provider}: {error}",
+                "gitAuthExpired": "Phiên đăng nhập của bạn đã hết hạn: {provider}. Vui lòng kết nối lại.",
+                "generationFailedCause": "Tạo nội dung cho “{work}” thất bại: {error}",
+                "generationFailed": "Quá trình tạo nội dung cho “{work}” đã dừng do lỗi. Mở Work để xem chuyện gì đã xảy ra và thử lại.",
+                "importFailed": "Quá trình nhập vào “{work}” đã dừng do lỗi. Mở Work để xem chuyện gì đã xảy ra và thử lại.",
+                "updateFailed": "Lần cập nhật theo lịch của “{work}” từ kho nguồn đã dừng do lỗi. Mở Work để xem chuyện gì đã xảy ra và thử lại.",
+                "schedulePaused": "Các lần cập nhật theo lịch của “{work}” đã tạm dừng: {reason}",
+                "budgetWork": "Work này đã dùng {spent} trong ngân sách {cap} của tháng này.",
+                "budgetPlugin": "Plugin “{plugin}” đã dùng {spent} trong ngân sách {cap} của tháng này.",
+                "accountBudgetNear": "Tài khoản của bạn đã chi {spent} trong hạn mức hằng tháng {cap}. Khi chạm hạn mức, các lệnh gọi AI mới và lượt chạy Agent trên đám mây sẽ dừng cho đến tháng sau hoặc cho đến khi bạn tăng hạn mức.",
+                "accountBudgetReached": "Tài khoản của bạn đã chi {spent} trong hạn mức hằng tháng {cap}. Các lệnh gọi AI mới và lượt chạy Agent trên đám mây đã dừng cho đến tháng sau. Hãy tăng hạn mức hoặc cho phép vượt hạn mức để tiếp tục ngay.",
+                "accountBudgetOverage": "Tài khoản của bạn đã chi {spent} trong hạn mức hằng tháng {cap}. Được phép vượt hạn mức nên không có gì dừng lại.",
+                "agentTaskCompleted": "Một Agent đã hoàn thành Task “{task}”.",
+                "agentTaskForReview": "Một Agent đã làm xong phần việc của mình trong Task “{task}”. Task đang chờ bạn xem xét.",
+                "agentTaskFailed": "{agent} không thể hoàn thành Task “{task}”: {reason}.",
+                "workPublished": "“{work}” đã hoạt động.",
+                "workPublishedAt": "“{work}” đã hoạt động: {url}",
+                "missionBlocked": "Sứ mệnh “{mission}” đã dừng: {cause}. Sẽ không có gì tiếp diễn cho đến khi bạn tiếp tục.",
+                "creditsBalanceExhausted": "Mức sử dụng đo được của một lượt chạy cần {needed} tín dụng nhưng số dư của bạn là {balance}. Lượt chạy đã kết thúc bình thường; phần còn thiếu không bị trừ. Hãy nạp thêm tín dụng để việc tính phí diễn ra bình thường.",
+                "paygNear": "Mức trả theo mức dùng của bạn đang ở {used} trên {cap} tín dụng trong chu kỳ này ({percent}). Hãy tăng hạn mức trong Thanh toán nếu bạn muốn tiếp tục vượt qua hạn mức đó.",
+                "paygNearUntil": "Mức trả theo mức dùng của bạn đang ở {used} trên {cap} tín dụng trong chu kỳ này ({percent}). Hãy tăng hạn mức trong Thanh toán nếu bạn muốn tiếp tục vượt qua hạn mức đó. Chu kỳ bắt đầu lại vào {date}.",
+                "paygReached": "Mức trả theo mức dùng của bạn đã đạt hạn mức hằng tháng ({used} trên {cap} tín dụng). Các lượt chạy mới cần tín dụng sẽ tạm dừng cho đến khi bạn tăng hạn mức, mua gói tín dụng hoặc chu kỳ bắt đầu lại.",
+                "paygReachedUntil": "Mức trả theo mức dùng của bạn đã đạt hạn mức hằng tháng ({used} trên {cap} tín dụng). Các lượt chạy mới cần tín dụng sẽ tạm dừng cho đến khi bạn tăng hạn mức, mua gói tín dụng hoặc chu kỳ bắt đầu lại. Chu kỳ bắt đầu lại vào {date}.",
+                "paygPastDue": "Chúng tôi không thể thu hóa đơn theo mức dùng gần nhất của bạn. Trả theo mức dùng tạm dừng cho đến khi hóa đơn được thanh toán; tín dụng trả trước vẫn dùng được. Hãy cập nhật thẻ hoặc thử thanh toán lại trong Thanh toán.",
+                "paygPastDueAmount": "Chúng tôi không thể thu hóa đơn theo mức dùng gần nhất của bạn ({amount}). Trả theo mức dùng tạm dừng cho đến khi hóa đơn được thanh toán; tín dụng trả trước vẫn dùng được. Hãy cập nhật thẻ hoặc thử thanh toán lại trong Thanh toán.",
+                "trialEnding": "Bản dùng thử miễn phí {plan} của bạn kết thúc vào {date}. Thẻ của bạn sẽ bị tính phí vào lúc đó, trừ khi bạn hủy trong Thanh toán trước ngày này.",
+                "generationFinished": "Đã tạo xong cho “{work}”.",
+                "importFinished": "Đã nhập xong vào “{work}”.",
+                "updateFinished": "Bản cập nhật theo lịch của “{work}” từ kho nguồn đã xong.",
+                "runQueuedTooLong": "Một lượt chạy của Agent đã chờ {minutes} phút mà chưa bắt đầu. Lượt chạy này CHƯA bị hủy.",
+                "runQueuedFor": "Một lượt chạy của Agent đã chờ {minutes} phút mà chưa bắt đầu (đang chờ: {reason}). Lượt chạy này CHƯA bị hủy.",
+                "agentRunFinished": "{agent} đã hoàn tất một lượt chạy. Hãy mở để xem những gì đã được thực hiện.",
+                "missionCompleted": "{by} đã hoàn thành sứ mệnh “{mission}”.",
+                "agentEmail": "Có email từ {sender} gửi đến {agent}.",
+                "sharedViewOpened": "Chế độ xem chia sẻ của bạn đã được mở lần đầu tiên.",
+                "taskAssigned": "{actor} đã giao “{task}” cho bạn.",
+                "taskMentioned": "{actor} đã nhắc đến bạn trong “{task}”.",
+                "taskMoved": "{actor} đã chuyển “{task}” từ {from} sang {to}.",
+                "taskApproval": "“{task}” đang được xem xét và chờ bạn phê duyệt hoặc từ chối.",
+                "taskBlocked": "“{task}” bị chặn.",
+                "taskMovedByYou": "Bạn đã chuyển “{task}” từ {from} sang {to}.",
+                "taskMovedAutomatically": "“{task}” được tự động chuyển từ {from} sang {to}.",
+                "taskBlockedBy": "{actor} đã chuyển “{task}” sang Bị chặn.",
+                "taskBlockedByYou": "Bạn đã chuyển “{task}” sang Bị chặn.",
+                "taskApprovalBy": "{actor} đã chuyển “{task}” sang xem xét. Nhiệm vụ chờ bạn phê duyệt hoặc từ chối.",
+                "taskApprovalByYou": "Bạn đã chuyển “{task}” sang xem xét. Nhiệm vụ chờ bạn phê duyệt hoặc từ chối.",
+                "taskDueSoon": "“{task}” sắp đến hạn.",
+                "taskRecurrence": "Đã tạo một lần lặp lại mới của Task định kỳ “{task}”.",
+                "taskNeedsAgent": "Task theo lịch “{task}” đã đến giờ nhưng không có Agent nào để chạy. Hãy giao một Agent để bắt đầu.",
+                "taskStalled": "“{task}” đang được thực hiện nhưng không có gì đang chạy cho nó. Hãy mở để xem nó dừng ở đâu.",
+                "sessionNeedsYou": "{who} cần bạn trên {node}",
+                "sessionNeedsYouText": "{who} cần bạn trên {node}: {text}",
+                "sessionFinished": "{who} đã xong trên {node}",
+                "sessionFinishedText": "{who} đã xong trên {node}: {text}",
+                "sessionFailed": "{who} thất bại trên {node}",
+                "sessionFailedText": "{who} thất bại trên {node}: {text}",
+                "repeatFailing": "“{schedule}” đã thất bại {failures} lần liên tiếp. Lịch này tự tạm dừng sau {limit} lần thất bại liên tiếp.",
+                "repeatFailingError": "“{schedule}” đã thất bại {failures} lần liên tiếp. Lỗi gần nhất: {error} Lịch này tự tạm dừng sau {limit} lần thất bại liên tiếp.",
+                "repeatPaused": "“{schedule}” đã thất bại {failures} lần liên tiếp và đang tạm dừng. Hãy khắc phục nguyên nhân rồi tiếp tục lịch này trong Lịch trình.",
+                "repeatPausedError": "“{schedule}” đã thất bại {failures} lần liên tiếp và đang tạm dừng. Lỗi gần nhất: {error} Hãy khắc phục nguyên nhân rồi tiếp tục lịch này trong Lịch trình."
+            },
+            "actions": {
+                "addCredits": "Thêm tín dụng",
+                "checkSettings": "Kiểm tra cài đặt",
+                "reconnect": "Kết nối lại",
+                "viewWork": "Xem Work",
+                "viewSchedule": "Xem lịch",
+                "manageBudgets": "Quản lý ngân sách",
+                "openAccountBudgets": "Mở ngân sách tài khoản",
+                "openTask": "Mở Task",
+                "viewDeployment": "Xem bản triển khai",
+                "viewMission": "Xem Sứ mệnh",
+                "topUpCredits": "Nạp tín dụng",
+                "managePayg": "Quản lý trả theo mức dùng",
+                "fixPayment": "Xử lý thanh toán",
+                "manageBilling": "Quản lý thanh toán",
+                "viewSessions": "Xem các phiên",
+                "viewRun": "Xem lượt chạy",
+                "readEmail": "Đọc email",
+                "openSession": "Mở phiên",
+                "review": "Xem xét",
+                "openSharing": "Mở phần chia sẻ",
+                "seeFailedRun": "Xem lượt chạy thất bại",
+                "openSchedules": "Mở Lịch trình"
+            },
+            "phrases": {
+                "anAgent": "Một Agent",
+                "aiProvider": "Nhà cung cấp AI",
+                "gitProvider": "Nhà cung cấp Git",
+                "noAiCredits": "nhà cung cấp AI đã hết tín dụng",
+                "aiProviderFailed": "nhà cung cấp AI trả về lỗi",
+                "gitSignInExpired": "đăng nhập Git không còn hợp lệ",
+                "budgetUsedUp": "ngân sách đã hết",
+                "noSignOfLife": "lượt chạy không có dấu hiệu hoạt động quá lâu",
+                "notStarted": "không thể bắt đầu lượt chạy",
+                "stepsUsedUp": "đã dùng hết số bước trước khi xong việc",
+                "noRepositoryCopy": "không thể chuẩn bị bản sao của kho mã",
+                "checksNotRun": "không thể chạy các bước kiểm tra",
+                "changesNotSaved": "không thể lưu các thay đổi",
+                "runFailed": "lượt chạy kết thúc với lỗi",
+                "lastRunFailed": "lượt chạy gần nhất thất bại",
+                "anIntegration": "Một tích hợp",
+                "oneOfYourAgents": "một trong các Agent của bạn",
+                "unknownSender": "người gửi không xác định",
+                "aSession": "Một phiên",
+                "aComputer": "một máy tính",
+                "statusBacklog": "Hàng đợi",
+                "statusTodo": "Cần làm",
+                "statusInProgress": "Đang tiến hành",
+                "statusInReview": "Đang xem xét",
+                "statusBlocked": "Bị chặn",
+                "statusDone": "Hoàn thành",
+                "statusCancelled": "Đã hủy",
+                "someone": "Ai đó"
+            }
+        },
         "goalsPage": {
             "title": "Mục tiêu",
             "subtitle": "Các mục tiêu đo được, được tự động đánh giá theo số liệu từ nhà cung cấp chỉ số của bạn. Mỗi Mục tiêu theo dõi một chỉ số trực tiếp hướng tới giá trị đích. Mở một Mục tiêu để xem tiến độ, chạy kiểm tra hoặc đặt kết quả.",
@@ -15665,6 +16097,7 @@
                 "addItem": "Đang thêm mục",
                 "removeItem": "Đang gỡ mục",
                 "updateItem": "Đang cập nhật mục",
+                "putItemInCollection": "Đang đưa mục vào bộ sưu tập",
                 "generateItems": "Đang bắt đầu tạo nội dung",
                 "checkItemHealth": "Đang kiểm tra tình trạng mục",
                 "regenerateMarkdown": "Đang tạo lại Markdown",
@@ -15687,6 +16120,7 @@
                 "title": "Xác nhận thao tác này",
                 "destructive": "Không thể hoàn tác thao tác này.",
                 "privileged": "Thao tác này thay đổi những gì Agent của bạn có thể làm, biết hoặc được chỉ dẫn.",
+                "change": "Bạn có thể thay đổi lại bất cứ lúc nào.",
                 "confirm": "Xác nhận",
                 "cancel": "Hủy",
                 "confirming": "Đang xác nhận…",
@@ -16031,6 +16465,14 @@
             "olderChats": {
                 "show": "Hiển thị các cuộc trò chuyện cũ hơn",
                 "failed": "Không thể tải các cuộc trò chuyện cũ hơn."
+            },
+            "workBudget": {
+                "stopped": "Work “{work}” đã chạm hạn mức {cap} của tháng này, nên các lệnh gọi AI trong đó đã dừng.",
+                "stoppedPlugin": "Work “{work}” đã chạm hạn mức {cap} cho {plugin} trong tháng này, nên các lệnh gọi đó đã dừng.",
+                "general": "Một hạn mức chi tiêu đã bị chạm, nên các lệnh gọi AI đã dừng.",
+                "resets": "Chúng bắt đầu lại vào {date}.",
+                "raise": "Tăng hạn mức",
+                "noReply": "{agent} không trả lời: Work của nó đã chạm hạn mức chi tiêu hằng tháng. Có thể tăng hạn mức trong phần cài đặt của Work, tại “{page}”."
             }
         },
         "plugins": {
@@ -16798,7 +17240,14 @@
             "teams": "Không thể tải các nhóm của bạn.",
             "orgChart": "Không thể tải sơ đồ tổ chức.",
             "templates": "Không thể tải các mẫu.",
-            "hint": "Không có gì bị mất. Hãy thử lại sau giây lát."
+            "channels": "Không thể tải các kênh thông báo của bạn.",
+            "emailAddresses": "Không thể tải các địa chỉ email của bạn.",
+            "connections": "Không thể tải các kết nối của bạn.",
+            "apiKeys": "Không thể tải các khóa API của bạn.",
+            "integrationKeys": "Không thể tải các khóa tích hợp.",
+            "organizations": "Không thể tải các tổ chức của bạn.",
+            "hint": "Không có gì bị mất. Hãy thử lại sau giây lát.",
+            "tasks": "Không thể tải các Task của bạn."
         },
         "orgChartPage": {
             "title": "Sơ đồ tổ chức",
@@ -18640,6 +19089,22 @@
                 "preview": "Không thể tải bản xem trước.",
                 "outOfDate": "Liên kết đã được thay ở một cửa sổ khác. Đây là liên kết hiện tại."
             }
+        },
+        "queuedReason": {
+            "concurrency": "Đang chờ chỗ trống: các lượt chạy khác vẫn đang diễn ra.",
+            "credits": "Đang chờ: không còn tín dụng.",
+            "allStopped": "Đang chờ: hiện tại tất cả Agent đều đang dừng.",
+            "agentPaused": "Đang chờ: Agent này đang tạm dừng.",
+            "workPaused": "Đang chờ: Work này đang tạm dừng.",
+            "workBudget": "Đang chờ: Work này đã chạm giới hạn chi tiêu.",
+            "appChangesPaused": "Đang chờ: các thay đổi đối với ứng dụng này đang tạm dừng.",
+            "other": "Bắt đầu ngay khi có thể.",
+            "links": {
+                "buyCredits": "Mua tín dụng",
+                "openTheAgent": "Mở Agent",
+                "openTheWork": "Mở Work",
+                "changeTheCap": "Đổi hạn mức"
+            }
         }
     },
     "layout": {
@@ -19126,6 +19591,10 @@
             "pick": "Chọn loại",
             "previous": "Hiện các lựa chọn trước",
             "next": "Hiện các lựa chọn tiếp theo"
+        },
+        "lostStart": {
+            "mayHaveStarted": "Có thể việc khởi chạy vẫn đã bắt đầu.",
+            "look": "Kiểm tra ngay"
         }
     },
     "organizations": {
@@ -19251,7 +19720,7 @@
                 "inviteSent": "Đã gửi lời mời đến {email}.",
                 "addedDirectly": "{email} đã có tài khoản tại đây nên được thêm ngay.",
                 "tenantWideNote": "Những người bạn mời có thể thấy mọi tổ chức trong không gian làm việc này, không chỉ tổ chức này.",
-                "membersHeading": "Thành viên",
+                "membersHeading": "Thành viên hiện tại",
                 "pendingHeading": "Lời mời đang chờ",
                 "loading": "Đang tải…",
                 "noMembers": "Chưa có thành viên nào.",
@@ -19466,7 +19935,9 @@
                 "verified": "Đã xác minh"
             },
             "paused": "Đã tạm dừng",
+            "lastMessage": "Tin nhắn gần nhất: {when}",
             "lastFailed": "Tin nhắn gần nhất gửi thất bại",
+            "verifiedHint": "Tin nhắn thử đã được chấp nhận.",
             "actions": {
                 "test": "Gửi thử",
                 "testing": "Đang gửi thử…",

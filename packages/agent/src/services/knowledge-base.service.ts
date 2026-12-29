@@ -324,6 +324,8 @@ export interface OrgMemoryAggregateQuery {
     workIds?: string[];
     /** Missions and Teams this person may narrow the feed to, with their Works. */
     groups?: OrgMemoryGroups;
+    /** Whose access decides `canOpen` on the documents of a Work. */
+    readerId?: string;
     /** Narrows to the Works of these Missions. An id that is not in `groups` matches nothing. */
     missionIds?: string[];
     /** Narrows to the Works of these Teams. An id that is not in `groups` matches nothing. */
@@ -348,6 +350,12 @@ export interface OrgMemoryDocumentItem {
     workId: string | null;
     /** Display name of the source Work; null for org-scoped documents. */
     workName: string | null;
+    /**
+     * Whether the reader may open the source Work. The feed lists the
+     * documents of every Work of the org, also of those they are no member of.
+     * Absent for org-scoped documents and when no reader was given.
+     */
+    canOpen?: boolean;
     class: KbDocumentClass;
     status: KbDocumentStatus;
     source: KbDocumentSource;
@@ -2336,7 +2344,7 @@ export class KnowledgeBaseService {
         if (!this.isLockedForAdditions(row)) return;
         const existingText = this.bodyOf(row).trimEnd();
         if (nextBody.startsWith(existingText)) return;
-        throw new ForbiddenException(
+        throw lockedException(
             `KB document is locked (mode=additions-only): its existing text cannot change. Keep it as it is and add new text after it, or unlock the document first: ${row.path}`,
         );
     }
@@ -2344,7 +2352,7 @@ export class KnowledgeBaseService {
     /** 403 for a write an additions-only lock refuses whatever the text: `consequence` says why. */
     private refuseUnderAdditionsLock(doc: WorkKnowledgeDocument, consequence: string): void {
         if (!this.isLockedForAdditions(doc)) return;
-        throw new ForbiddenException(
+        throw lockedException(
             `KB document is locked (mode=additions-only): ${consequence}. Unlock it first: ${doc.path}`,
         );
     }
@@ -2619,7 +2627,8 @@ export class KnowledgeBaseService {
      *
      * The inverse of {@link archiveDocument}. NOT `restoreDocumentFromHistory`
      * (that one restores a body from an old commit). Flips `status` back to
-     * `active`, clears the archive bookkeeping, and leaves the folder, the
+     * what it was (`active` when nothing is noted), clears the archive
+     * bookkeeping, and leaves the folder, the
      * version history and everyone's read state exactly as they were. The
      * document returns to the folder it was archived from; when that folder
      * was deleted meanwhile the folder column is already `NULL`, so it lands
@@ -3391,10 +3400,11 @@ export class KnowledgeBaseService {
             await this.updateOrgDocument(organizationId, docId, userId, edit, options);
         }
         if (restores) {
-            await this.unarchiveOrgDocument(organizationId, docId, userId);
-        }
-        if (restores && status === KbDocumentStatus.DRAFT) {
-            await this.updateOrgDocument(organizationId, docId, userId, { status });
+            const restored = await this.unarchiveOrgDocument(organizationId, docId, userId);
+            const isAsAsked = restored?.document.status === status;
+            if (!isAsAsked) {
+                await this.updateOrgDocument(organizationId, docId, userId, { status });
+            }
         }
         return this.getOrgDocument(organizationId, docId);
     }
@@ -3621,10 +3631,14 @@ export class KnowledgeBaseService {
             KB_ORG_INHERITABLE_CLASSES as ReadonlyArray<KbDocumentClass>
         ).includes(existing.kbDocumentClass);
 
-        const updated = await this.documentRepository.update(docId, {
+        const patch: Partial<WorkKnowledgeDocument> = {
             status: KbDocumentStatus.ARCHIVED,
             updatedById: userId,
-        });
+        };
+        if (this.needsArchiveNote(existing, KbDocumentStatus.ARCHIVED)) {
+            patch.metadata = this.withArchivedFrom(existing, KbDocumentStatus.ARCHIVED);
+        }
+        const updated = await this.documentRepository.update(docId, patch);
         if (!updated) return null;
 
         // Retract the overlay for every inheritable document, whatever
@@ -3757,7 +3771,8 @@ export class KnowledgeBaseService {
     /**
      * Knowledge library — restore an archived organization document.
      *
-     * Flips `status` back to `active`, clears the archive bookkeeping, and
+     * Flips `status` back to what it was (`active` when nothing is noted),
+     * clears the archive bookkeeping, and
      * re-runs the overlay fanout for an inheritable class (the counterpart
      * of the retraction archive performed). `reviewState` is untouched, so a
      * still-`proposed` document stays withheld from context injection.
@@ -3781,11 +3796,11 @@ export class KnowledgeBaseService {
         });
         if (!updated) return null;
 
-        if (
-            (KB_ORG_INHERITABLE_CLASSES as ReadonlyArray<KbDocumentClass>).includes(
-                updated.kbDocumentClass,
-            )
-        ) {
+        const isInheritable = (
+            KB_ORG_INHERITABLE_CLASSES as ReadonlyArray<KbDocumentClass>
+        ).includes(updated.kbDocumentClass);
+        // A draft goes into no Work's repository, restored or new.
+        if (isInheritable && updated.status !== KbDocumentStatus.DRAFT) {
             await this.enqueueOrgOverlayFanout(
                 organizationId,
                 updated.id,
@@ -3910,10 +3925,15 @@ export class KnowledgeBaseService {
               })
             : Promise.resolve({ items: [], total: 0 });
 
-        const [{ items, total }, facets, indexedTotal] = await Promise.all([
+        const openableWorksPromise = query.readerId
+            ? this.ownershipService.viewableWorkIds(scopedWorkIds, query.readerId)
+            : null;
+
+        const [{ items, total }, facets, indexedTotal, openableWorks] = await Promise.all([
             listPromise,
             facetsPromise,
             indexedTotalPromise,
+            openableWorksPromise,
         ]);
 
         const documents: OrgMemoryDocumentItem[] = items.map((d) => ({
@@ -3923,6 +3943,7 @@ export class KnowledgeBaseService {
             path: d.path,
             workId: d.workId ?? null,
             workName: d.workId ? (workNameById.get(d.workId) ?? null) : null,
+            canOpen: d.workId ? openableWorks?.has(d.workId) : undefined,
             class: d.kbDocumentClass,
             status: d.status,
             source: d.source,
@@ -4114,6 +4135,26 @@ export class KnowledgeBaseService {
                 `Failed to record the company documents choice of work ${workId}: ${(error as Error).message}`,
             );
         }
+    }
+
+    /**
+     * The inheritable documents of a Work that contain the words. What applies to
+     * the Work is settled first: a document the Work replaced with its own version
+     * is not found by the text of the Organization's one.
+     */
+    async searchInheritableDocuments(
+        workId: string,
+        organizationId: string | null,
+        search: { q: string; searchBody?: boolean },
+    ): Promise<KbDocumentDto[]> {
+        const documents = await this.resolveInheritableDocuments(workId, organizationId);
+        const ids = documents.map((doc) => doc.id);
+        const found = await this.documentRepository.findIdsContaining(
+            ids,
+            search.q,
+            search.searchBody,
+        );
+        return documents.filter((doc) => found.has(doc.id));
     }
 
     // ─── TAGS ────────────────────────────────────────────────────────────────
@@ -5353,7 +5394,7 @@ export class KnowledgeBaseService {
 
     private assertNotLockedFull(doc: WorkKnowledgeDocument): void {
         if (doc.locked && doc.lockMode === ('full' as KbLockMode)) {
-            throw new ForbiddenException(
+            throw lockedException(
                 `KB document is locked (mode=full); unlock before editing: ${doc.path}`,
             );
         }
@@ -5507,12 +5548,15 @@ export class KnowledgeBaseService {
         if (input.status !== undefined) patch.status = input.status;
         if (input.class !== undefined) patch.kbDocumentClass = input.class;
         if (input.reviewState !== undefined) patch.reviewState = input.reviewState;
+        if (this.movesArchiveNote(row, input.status)) {
+            patch.metadata = this.withArchivedFrom(row, input.status);
+        }
 
         if (input.body !== undefined) {
             patch.wordCount = this.countWords(input.body);
             patch.tokenCount = this.estimateTokens(input.body);
             patch.metadata = {
-                ...(row.metadata ?? {}),
+                ...(patch.metadata ?? row.metadata ?? {}),
                 body: input.body,
             } as Record<string, unknown>;
         }
@@ -5662,7 +5706,7 @@ export class KnowledgeBaseService {
     /**
      * Archive bookkeeping: who and when, plus the folder the document sat in
      * (kept in `metadata` so a later restore can tell "was never filed" from
-     * "its folder was deleted meanwhile").
+     * "its folder was deleted meanwhile") and the state it had.
      */
     private archiveBookkeeping(
         existing: WorkKnowledgeDocument,
@@ -5672,18 +5716,60 @@ export class KnowledgeBaseService {
             archivedAt: new Date(),
             archivedById: userId,
             metadata: {
-                ...(existing.metadata ?? {}),
+                ...this.withArchivedFrom(existing, KbDocumentStatus.ARCHIVED),
                 archivedFromFolderId: existing.folderId ?? null,
-            } as Record<string, unknown>,
+            },
         };
     }
 
+    /** An edit of the status that sets the note of {@link withArchivedFrom} or makes it stale. */
+    private movesArchiveNote(
+        row: WorkKnowledgeDocument,
+        next: KbDocumentStatus | undefined,
+    ): boolean {
+        if (next === undefined || next === row.status) return false;
+        const isNoted = (row.metadata ?? {}).archivedFromStatus !== undefined;
+        return isNoted || this.needsArchiveNote(row, next);
+    }
+
+    private needsArchiveNote(
+        row: WorkKnowledgeDocument,
+        next: KbDocumentStatus | undefined,
+    ): boolean {
+        return next === KbDocumentStatus.ARCHIVED && row.status === KbDocumentStatus.DRAFT;
+    }
+
+    /**
+     * The metadata of `row` once it moves to `next`: an archived draft keeps a
+     * note of what it was, or a restore would publish it. No note means
+     * published, which is also what a document archived before the note existed
+     * comes back as.
+     */
+    private withArchivedFrom(
+        row: WorkKnowledgeDocument,
+        next: KbDocumentStatus | undefined,
+    ): Record<string, unknown> {
+        const metadata = { ...(row.metadata ?? {}) } as Record<string, unknown>;
+        delete metadata.archivedFromStatus;
+        if (this.needsArchiveNote(row, next)) metadata.archivedFromStatus = row.status;
+        return metadata;
+    }
+
+    /** The noted state of an archived document, when it is one a document can come back in. */
+    private archivedFromStatus(doc: WorkKnowledgeDocument): KbDocumentStatus | undefined {
+        if (doc.status !== KbDocumentStatus.ARCHIVED) return undefined;
+        const isDraft = (doc.metadata ?? {}).archivedFromStatus === KbDocumentStatus.DRAFT;
+        if (!isDraft) return undefined;
+        return KbDocumentStatus.DRAFT;
+    }
+
     private unarchivePatch(existing: WorkKnowledgeDocument): Partial<WorkKnowledgeDocument> {
-        const metadata = { ...(existing.metadata ?? {}) } as Record<string, unknown>;
+        const status = this.archivedFromStatus(existing) ?? KbDocumentStatus.ACTIVE;
+        const metadata = this.withArchivedFrom(existing, status);
         delete metadata.archivedFromFolderId;
         delete metadata.archivedFromDecisionStatus;
         return {
-            status: KbDocumentStatus.ACTIVE,
+            status,
             archivedAt: null,
             archivedById: null,
             metadata,
@@ -5786,6 +5872,7 @@ export class KnowledgeBaseService {
             lastIndexedAt: doc.lastIndexedAt ? doc.lastIndexedAt.toISOString() : null,
             decision: doc.decision ?? null,
             reviewState: doc.reviewState ?? null,
+            archivedFromStatus: this.archivedFromStatus(doc),
             revision: doc.revision ?? 1,
             contentHash: this.contentHashOf(doc),
         };
@@ -5799,6 +5886,16 @@ export class KnowledgeBaseService {
             assets: [],
         };
     }
+}
+
+/** 403 with a code, so a screen can tell a lock from a missing permission. */
+function lockedException(message: string): ForbiddenException {
+    return new ForbiddenException({
+        statusCode: 403,
+        error: 'Forbidden',
+        code: 'KbDocumentLocked',
+        message,
+    });
 }
 
 /**

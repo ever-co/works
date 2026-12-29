@@ -53,10 +53,16 @@ interface HomeProps {
     hiddenBlocks: readonly HomeHideableBlockId[] | null;
     summary?: HomeSummaryDto;
     attentionItems?: Parameters<typeof HomeMorningStack>[0]['attentionItems'];
+    stoppedSchedules?: number;
 }
 
 /** The page as the server renders it: a saved choice comes back as its next props. */
-function Home({ hiddenBlocks, summary = SUMMARY, attentionItems = [] }: HomeProps) {
+function Home({
+    hiddenBlocks,
+    summary = SUMMARY,
+    attentionItems = [],
+    stoppedSchedules,
+}: HomeProps) {
     const [stored, setStored] = useState(hiddenBlocks);
     updateHomePreferencesAction.mockImplementation(async (change: HiddenHomeBlocksChange) => {
         const { hide = [], show = [] } = change;
@@ -68,6 +74,7 @@ function Home({ hiddenBlocks, summary = SUMMARY, attentionItems = [] }: HomeProp
             <HomeMorningStack
                 summary={summary}
                 attentionItems={attentionItems}
+                stoppedSchedules={stoppedSchedules}
                 jobRuntimeConfigured
                 workspaceStats={<div data-testid="home-workspace-stats" />}
             />
@@ -178,6 +185,12 @@ describe('hiding blocks of Home', () => {
         expect(page.getByTestId('home-workspace-stats')).toBeInTheDocument();
         expect(page.getByTestId('dashboard-attention')).toBeInTheDocument();
         expect(block('needsYou')).toBeNull();
+    });
+
+    it('still leads to all stopped schedules when "Needs you" is hidden', () => {
+        renderHome({ hiddenBlocks: ['needsYou'], attentionItems: BROKEN, stoppedSchedules: 4 });
+
+        expect(screen.getByTestId('attention-all-paused')).toBeInTheDocument();
     });
 
     it('offers to hide a block that failed to load', () => {

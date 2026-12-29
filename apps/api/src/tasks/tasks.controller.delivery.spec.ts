@@ -31,9 +31,10 @@ import { TasksController } from './tasks.controller';
  * APW-08 T24 (ACC-08-19, 22, 28, 29) — `GET /api/tasks/:id/delivery`,
  * `POST …/delivery/close`, `POST …/delivery/follow-up`.
  *
- * The API boundary only: every route resolves the Task through `TasksService.getOne` with the
- * AUTHENTICATED user and the request scope first (another account's Task is a 404 before the
- * chain is touched), then hands the LOADED Task to the delivery service. The service's own
+ * The API boundary only: every route resolves the Task with the AUTHENTICATED user and the
+ * request scope first (another account's Task is a 404 before the chain is touched), the read
+ * through `TasksService.getReadableWithWork` and the actions through `getOne`, then hands the
+ * LOADED Task to the delivery service. The service's own
  * rules are pinned in `packages/agent/src/app-works/__tests__/task-delivery.service.spec.ts`.
  */
 describe('TasksController — App Works delivery routes (APW-08 T24)', () => {
@@ -43,11 +44,17 @@ describe('TasksController — App Works delivery routes (APW-08 T24)', () => {
         tenantId: '11111111-1111-4111-8111-111111111111',
         organizationId: '22222222-2222-4222-8222-222222222222',
     };
-    const TASK = { id: 'task-1', deliveryState: 'deploy_failed', ...scope };
-    const VIEW = { taskId: 'task-1', state: 'deploy_failed' };
+    const TASK = { id: 'task-1', userId: 'user-1', deliveryState: 'deploy_failed', ...scope };
+    const VIEW = {
+        taskId: 'task-1',
+        state: 'deploy_failed',
+        followUps: [{ taskId: 'fix-1' }, { taskId: 'fix-secret' }],
+    };
 
     function make(withDelivery = true) {
         const getOne = jest.fn().mockResolvedValue(TASK);
+        const getReadableWithWork = jest.fn().mockResolvedValue(TASK);
+        const readableIds = jest.fn().mockResolvedValue(new Set(['fix-1']));
         const delivery = {
             getView: jest.fn().mockResolvedValue(VIEW),
             closeWithoutDeploy: jest
@@ -59,7 +66,7 @@ describe('TasksController — App Works delivery routes (APW-08 T24)', () => {
                 .mockResolvedValue({ taskId: 'fix-1', slug: 'T-9', created: true }),
         };
         const controller = new TasksController(
-            { getOne } as never,
+            { getOne, getReadableWithWork, readableIds } as never,
             {} as never,
             {} as never,
             {} as never,
@@ -74,20 +81,30 @@ describe('TasksController — App Works delivery routes (APW-08 T24)', () => {
             undefined,
             withDelivery ? (delivery as never) : undefined,
         );
-        return { controller, getOne, delivery };
+        return { controller, getOne, getReadableWithWork, readableIds, delivery };
     }
 
     describe('GET /tasks/:id/delivery', () => {
-        it('loads the Task owner-scoped, then answers the chain for THAT Task', async () => {
-            const { controller, getOne, delivery } = make();
+        it('checks who reads the Task, then answers the chain for THAT Task', async () => {
+            const { controller, getReadableWithWork, delivery } = make();
             await expect(controller.getDelivery(auth, 'task-1')).resolves.toBe(VIEW);
-            expect(getOne).toHaveBeenCalledWith('user-1', 'task-1', scope);
+            expect(getReadableWithWork).toHaveBeenCalledWith('user-1', 'task-1', scope);
             expect(delivery.getView).toHaveBeenCalledWith(TASK);
         });
 
+        it('leaves out the follow-ups a colleague may not open', async () => {
+            const { controller, getReadableWithWork, readableIds } = make();
+            getReadableWithWork.mockResolvedValue({ ...TASK, userId: 'ben' });
+
+            const view = await controller.getDelivery(auth, 'task-1');
+
+            expect(readableIds).toHaveBeenCalledWith('user-1', ['fix-1', 'fix-secret'], scope);
+            expect(view.followUps).toEqual([{ taskId: 'fix-1' }]);
+        });
+
         it("another account's Task is a 404 and the chain is never read", async () => {
-            const { controller, getOne, delivery } = make();
-            getOne.mockRejectedValue(new NotFoundException('Task task-1 not found.'));
+            const { controller, getReadableWithWork, delivery } = make();
+            getReadableWithWork.mockRejectedValue(new NotFoundException('Task task-1 not found.'));
             await expect(controller.getDelivery(auth, 'task-1')).rejects.toBeInstanceOf(
                 NotFoundException,
             );

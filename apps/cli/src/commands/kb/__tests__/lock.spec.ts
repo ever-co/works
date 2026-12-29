@@ -58,6 +58,17 @@ describe('kb lock --mode', () => {
         expect(exit).not.toHaveBeenCalled();
     });
 
+    it('finds a document by a path with folders', async () => {
+        http.get.mockResolvedValue({ data: { id: DOCUMENT_ID } });
+        http.post.mockResolvedValue({ data: { id: DOCUMENT_ID, locked: true, lockMode: 'full' } });
+
+        await lockCommand.parseAsync([WORK_ID, 'legal/terms.md', '--mode', 'full'], {
+            from: 'user',
+        });
+
+        expect(http.get).toHaveBeenCalledWith(`/works/${WORK_ID}/kb/documents/legal%2Fterms.md`);
+    });
+
     it('refuses content before sending, since the API has no such mode', async () => {
         await expect(
             lockCommand.parseAsync([WORK_ID, DOCUMENT_ID, '--mode', 'content'], { from: 'user' }),

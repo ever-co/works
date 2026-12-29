@@ -16,6 +16,8 @@ import {
 } from '@/app/actions/settings/ever-platform-install-requests';
 import { Button } from '@/components/ui/button';
 import { EverHostLink } from './EverHostLink';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 
 /** The public page about install requests: what they are, the allow-list, `PLUGIN_DISTRIBUTION_MODE`. */
 export const INSTALL_REQUESTS_DOCS_URL = 'https://docs.ever.works/ever-platform/install-requests';
@@ -179,6 +181,7 @@ function RequestRow({
     onAnswered: (next: EverInstallRequestView) => void;
 }) {
     const t = useTranslations('dashboard.settings.everPlatform.installRequests');
+    const answerOf = useAnswerOf();
     const format = useFormatter();
     const checkboxId = useId();
     const [addToAllowlist, setAddToAllowlist] = useState(false);
@@ -199,8 +202,12 @@ function RequestRow({
             setError(null);
             const result =
                 kind === 'approve'
-                    ? await approveInstallRequestAction(request.installId, addToAllowlist)
-                    : await declineInstallRequestAction(request.installId);
+                    ? await answerOf(approveInstallRequestAction(request.installId, addToAllowlist))
+                    : await answerOf(declineInstallRequestAction(request.installId));
+            if (isLostAnswer(result)) {
+                toast.error(result.error);
+                return;
+            }
             if (!result.success) {
                 setError(result.code);
                 return;

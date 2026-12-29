@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { CalendarRange, ListChecks } from 'lucide-react';
 import type { AgentRunSession } from '@/lib/api/agents.shared';
+import type { WorkMemberRole } from '@/lib/api/enums';
 import { AgentSessionsClient } from '@/components/agents/AgentSessionsClient';
 import { RunsClient } from '@/components/runs/RunsClient';
 import {
@@ -58,13 +59,19 @@ function isView(value: string | null): value is AgentsActivityView {
 export function AgentsActivityClient({
     initialSessions,
     agentNames,
+    pausedAgents,
     workNames,
+    workRoles,
     runs,
 }: {
     initialSessions: AgentRunSession[];
     /** id → display name maps, server-resolved once. */
     agentNames: Record<string, string>;
+    /** Whether each Agent is paused, as far as this page knows it. */
+    pausedAgents?: Record<string, boolean>;
     workNames: Record<string, string>;
+    /** The person's own role per Work, for what they may change there. */
+    workRoles?: Record<string, WorkMemberRole | undefined>;
     runs: AgentsActivityRunsPayload;
 }) {
     const t = useTranslations('dashboard.agentsPage.sessions');
@@ -149,7 +156,9 @@ export function AgentsActivityClient({
                 <AgentSessionsClient
                     initialSessions={initialSessions}
                     agentNames={agentNames}
+                    pausedAgents={pausedAgents}
                     workNames={workNames}
+                    workRoles={workRoles}
                 />
             ) : (
                 <RunsClient

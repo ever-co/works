@@ -136,6 +136,30 @@ describe('Home Today panel', () => {
         expect(today.dueTotal).toBe(8);
     });
 
+    it('says on a run that already happened when it did not work, and on no other row', () => {
+        const today = toHomeToday(
+            [
+                view({
+                    id: 'broke',
+                    lastRunAt: kyiv('06:15'),
+                    lastRunStatus: 'failed',
+                    nextRunAt: kyiv('18:15'),
+                }),
+                view({ id: 'worked', lastRunAt: kyiv('07:00'), lastRunStatus: 'completed' }),
+                view({ id: 'refused', lastRunAt: kyiv('08:00'), lastRunStatus: 'budget-blocked' }),
+            ],
+            DAY,
+            NOW,
+        );
+
+        expect(today.ran.map((row) => [row.id, row.outcome])).toEqual([
+            ['broke', 'failed'],
+            ['worked', undefined],
+            ['refused', 'skipped'],
+        ]);
+        expect(today.due[0]).not.toHaveProperty('outcome');
+    });
+
     it('treats a past next run and a future last run as neither due nor ran', () => {
         const today = toHomeToday(
             [view({ nextRunAt: kyiv('09:00') }), view({ id: 'future', lastRunAt: kyiv('20:00') })],

@@ -7,6 +7,7 @@ import StarterKit from '@tiptap/starter-kit';
 import Link from '@tiptap/extension-link';
 import { Markdown } from 'tiptap-markdown';
 import { cn } from '@/lib/utils/cn';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { Button } from '@/components/ui/button';
 import { updateKbDocumentAction } from '@/app/actions/works/kb-document';
 import {
@@ -76,6 +77,7 @@ export function KbEditor({
     autosaveDebounceMs = DEFAULT_AUTOSAVE_DEBOUNCE_MS,
 }: KbEditorProps) {
     const t = useTranslations('dashboard.workDetail.kb');
+    const answerOf = useAnswerOf();
     const [status, setStatus] = useState<SaveStatus>('idle');
     const [error, setError] = useState<string | null>(null);
     const [, startTransition] = useTransition();
@@ -191,11 +193,14 @@ export function KbEditor({
         setStatus('saving');
 
         startTransition(async () => {
-            const result = await updateKbDocumentAction({
-                workId,
-                docId: doc.id,
-                body: { body },
-            });
+            const result = await answerOf(
+                updateKbDocumentAction({
+                    workId,
+                    docId: doc.id,
+                    body: { body },
+                }),
+                { canRepeat: true },
+            );
             savingRef.current = false;
             if (result.success) {
                 lastSavedBodyRef.current = result.data?.body ?? body;
@@ -205,7 +210,7 @@ export function KbEditor({
                 setError(result.error ?? t('workbench.contextMenu.updateFailed'));
             }
         });
-    }, [editor, doc.id, workId, t]);
+    }, [answerOf, editor, doc.id, workId, t]);
 
     // Subscribe to editor updates → arm the autosave debounce.
     useEffect(() => {

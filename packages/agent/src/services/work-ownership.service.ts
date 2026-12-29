@@ -170,6 +170,20 @@ export class WorkOwnershipService {
     }
 
     /**
+     * Those of `workIds` the user may view, in two lookups however many Works
+     * there are: the rule of {@link ensureCanView} for a list.
+     */
+    async viewableWorkIds(workIds: string[], userId: string): Promise<Set<string>> {
+        if (workIds.length === 0) return new Set();
+        const [createdIds, memberIds] = await Promise.all([
+            this.workRepository.findIdsCreatedBy(userId, workIds),
+            this.workMemberRepository.getAccessibleWorkIds(userId),
+        ]);
+        const memberOf = new Set(memberIds);
+        return new Set([...createdIds, ...workIds.filter((id) => memberOf.has(id))]);
+    }
+
+    /**
      * Get the user's role in a work, or null if no access.
      */
     async getUserRole(workId: string, userId: string): Promise<WorkMemberRole | null> {

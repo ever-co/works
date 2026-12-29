@@ -100,35 +100,38 @@ A heartbeat is optional. Many Agents have none on purpose — for example Agents
 - **Runs on schedule · next `<time>`** — no heartbeat, and at least one of your **active** recurring Tasks is assigned to it (as an agent assignee, or as the Task's own Agent when the Task has no agent assignee). The time is the soonest next fire among those Tasks. Paused, ended and exhausted schedules do not count, and only your own Tasks are counted, so a shared Agent never reveals someone else's schedule.
 - **Runs when assigned** — one of **your** Agents with no heartbeat and none of your active recurring Tasks: it runs when work is assigned to it, or when you start it. A teammate's Agent that none of your Tasks drive shows nothing here — its owner's Tasks may drive it, and you cannot count those.
 
-Under that, every card shows **Last run `<time ago>` · `<status>`**: the Agent's most recent run that has **ended**, of any kind — a cloud Task run, a fleet run, a heartbeat, a chat reply, a cancel, or a run the stuck-run sweeper reaped or parked. The time is when it finished; the status is how (`completed`, `failed`, `cancelled`). It is read from the Agent's runs, for the whole list page at once. A run still in progress is not a finished run: the status pill already says **Running** for a heartbeat in flight.
+Under that, every card shows **Last run `<time ago>` · `<status>`**: the Agent's most recent run that has **ended**, of any kind — a cloud Task run, a fleet run, a heartbeat, a chat reply, a cancel, or a run the stuck-run sweeper reaped or parked. The time is when it finished; the status is how (`completed`, `failed`, `cancelled`). It is read from the Agent's runs, for the whole list page at once. A run still in progress is not a finished run: the status already says **Working**. The tile **Last run** on the Agent's **Dashboard** tab shows the same run, which `GET /api/agents/:id` also sends as `latestRun`; the line below the tiles says how the last heartbeat run ended.
 
 :::note `lastRunAt` is the heartbeat's
-The Agent's own `lastRunAt` / `lastRunStatus` fields (on `GET /api/agents/:id`, and on the Schedules page's heartbeat rows and Home's Today) keep meaning the **heartbeat's** last run — only the heartbeat claim and release write them. The card's "Last run" is a separate value, `latestRun`, on the Agents list response. The Agent's **Dashboard** tab shows the heartbeat's result, which can also be **could not start**, **recovered after getting stuck**, **stopped by the budget** or **interrupted**.
+The Agent's own `lastRunAt` / `lastRunStatus` fields (on `GET /api/agents/:id`, and on the Schedules page's heartbeat rows and Home's Today) keep meaning the **heartbeat's** last run — only the heartbeat claim and release write them. While a run is going, those two pages read `running` instead of the result of the run before it. The card's "Last run" is a separate value, `latestRun`, on the Agents list response. The Agent's **Dashboard** tab shows the heartbeat's result, which can also be **could not start**, **recovered after getting stuck**, **stopped by the budget** or **interrupted**.
 :::
 
 ### Why an Agent is not working {#agent-status}
 
 The **Dashboard** tab opens with the Agent's card: its name, what it is working on, and one status with the reason in a sentence. It refreshes by itself every few seconds while the page is on screen.
 
-| Status                        | What it means                                                        | Where it leads       |
-| ----------------------------- | -------------------------------------------------------------------- | -------------------- |
-| **Working**                   | A run is in progress.                                                | The run              |
-| **Idle**                      | Nothing to do. It says when the next run starts, if one is planned.  |                      |
-| **Waiting on you**            | One or more decisions wait for your answer.                          | Your decisions       |
-| **Paused by you**             | Somebody pressed **Pause**. The card shows since when, and the note. |                      |
-| **Hit an error**              | Too many runs failed in a row.                                       | The run that failed  |
-| **Stopped by its schedule**   | The heartbeat schedule has no upcoming time.                         | The Agent's settings |
-| **Blocked on a credential**   | A service refused the Agent's account.                               | Your AI providers    |
-| **Stopped at a spending cap** | The Agent used up its budget.                                        | The Agent's budget   |
-| **Stopped by the platform**   | The operator of the platform stopped all Agents.                     |                      |
-| **Not started**               | The Agent has never run.                                             |                      |
-| **Archived**                  | Restore the Agent to use it again.                                   |                      |
+| Status                        | What it means                                                                     | Where it leads       |
+| ----------------------------- | --------------------------------------------------------------------------------- | -------------------- |
+| **Working**                   | A run is in progress.                                                             | The run              |
+| **Idle**                      | Nothing to do. It says when the next run starts, if one is planned.               |                      |
+| **Waiting on you**            | One or more decisions wait for your answer.                                       | Your decisions       |
+| **Paused by you**             | Somebody pressed **Pause**. The card shows since when, and the note.              |                      |
+| **Hit an error**              | Too many runs failed in a row.                                                    | The run that failed  |
+| **Stopped by its schedule**   | The heartbeat schedule has no upcoming time.                                      | The Agent's settings |
+| **Blocked on a credential**   | A service refused the Agent's account.                                            | Your AI providers    |
+| **Its AI key was refused**    | The last run failed, and the AI account the Agent uses is refused or has expired. | Your AI accounts     |
+| **Stopped at a spending cap** | The Agent used up its budget, or your account reached its monthly cap.            | The cap              |
+| **Stopped by the platform**   | The operator of the platform stopped all Agents.                                  |                      |
+| **Not started**               | The Agent has never run.                                                          |                      |
+| **Archived**                  | Restore the Agent to use it again.                                                |                      |
+
+A spending cap and a refused AI key stop an Agent although nobody paused it: every run it starts fails at once. The status says so only while it is true. It goes away by itself when the next period of the budget begins, when you raise the cap, or when the key works again. An Agent that you paused keeps saying **Paused by you**.
 
 **Pause** on the card asks for an optional note of up to 200 characters, so that a teammate or you next week can read why. A run in progress finishes, unless you tick **Also stop what is running**; you can also stop it later with **Stop now** on the card. A note that looks like a password or a key is refused.
 
-While an Agent is stopped, Tasks and replies that arrive for it wait. The card lists them, oldest first, each with a link to its Task. **Resume** starts them in that order, up to 50 at a time, and says how many it started. What a resume leaves behind stays listed on the card: pause the Agent and resume it to start the next ones.
+While an Agent is stopped, Tasks and replies that arrive for it wait. The card lists them, oldest first, each with a link to its Task. **Resume** starts them in that order, up to 50 at a time, and says how many it started. One that can't start yet, for example because its Work has used up its budget, doesn't hold back the others. What a resume leaves behind stays listed on the card and starts by itself: the platform tries again every two hours. A Task that was deleted in the meantime is not started any more.
 
-The cards on the **Agents** tab show the same status beside its badge, for every Agent of yours on the page, and refresh by themselves too. An Agent that somebody shares with you keeps its badge only: the reason belongs to its owner.
+The cards on the **Agents** tab show the same status, for every Agent of yours on the page, and refresh by themselves too. A draft that never ran reads **Draft**. An Agent that somebody shares with you shows a plain badge such as **Active** or **Paused** instead: the reason belongs to its owner.
 
 ### Give an Agent a Task {#assign-task}
 
@@ -185,7 +188,7 @@ Agents live under **Sidebar → Teams**, which is the hub for your people _and_ 
 
 - **Sidebar → Teams → Agents tab** lists your Agents as cards, under a **Show** strip: **Mine**, **Shared with me**, **Organization**. Above the cards, type in **Describe the Agent you want**, or pick a template chip. When the list cannot be loaded, the tab says so and offers **Try again** in place of "No Agents yet".
 - **Find an Agent.** The bar above the cards narrows them: **All**, **Active** (running ones too), **Paused** or **Error**, one scope, and a search in names and titles. The choices are in the address of the page, so a reload or a shared link keeps them. The tab shows 50 Agents at a time and says how many match; **Load more** adds the next 50. The template row above keeps showing all your Agents. The API takes the same choices: `GET /api/agents?statuses=active,running&scope=work&search=press&limit=50&offset=50`.
-- Each **Agent detail page** has these tabs: **Dashboard**, **Activity**, **Terminal**, **Computer** (while the fleet is on, which is the default), **Instructions**, **Skills**, **Capabilities**, **MCP Servers**, **Collaborators**, **Budgets**, **Safety**, **Inbox**, **Settings**. They are listed in full below.
+- Each **Agent detail page** has these tabs: **Dashboard**, **Activity**, **Terminal**, **Computer** (while the fleet is on, which is the default), **Instructions**, **Skills**, **Capabilities**, **MCP Servers**, **Collaborators**, **Budgets**, **Safety**, **Inbox**, **Settings**. They are listed in full below. Of an Agent a colleague shares with you, you see the **Dashboard** tab only, without the buttons and forms that are for its owner, and a line that says whose it is. An address of another tab shows the same line. `GET /api/agents/:id` tells the two apart with `viewerCanManage`.
 - **Pause**, **Resume**, **Activate** and **Restore** are on the Agent's card on the **Dashboard** tab, where a pause can carry a note ([why an Agent is not working](#agent-status)). All lifecycle actions sit on the **Settings** tab: **Run now**, [**Preview prompt**](#preview-prompt), **Pause** / **Resume** (**Activate** for a draft), **Archive** (**Restore** once archived) and **Delete**. **Run now** starts one run whatever the heartbeat cadence, so it is how a manual Agent runs; it is unavailable while the Agent is paused, a draft, archived or already running, and says which. **Pause** also works while a run is going: the run finishes and the Agent stays paused. Resumed before that run ends, the Agent shows as running again, and no second run starts beside it. A heartbeat run can also start from **Run now** on the Agent's row on the **Schedules** page.
 - The **Archived** tab starts with 50 archived Agents; **Show more** adds the next 50.
 - A Mission's detail page has an **Agents** tab, a Work's header has an **Agents** menu, and an Idea's detail page lists its Agents, so each one shows the Agents that can act on it.
@@ -238,7 +241,7 @@ To rehearse what an Agent does, and not only what it reads: leave its [guardrail
 
 - **Import under a new name** (the default) adds "(imported)" to the name.
 - **Import nothing** leaves everything as it is.
-- **Replace that Agent** overwrites its name, title, instructions and settings. It keeps its assignments and its budget.
+- **Replace that Agent** overwrites its name, title, instructions and settings. It keeps its assignments and its budget. A full envelope from the API that names assignments sets them, and the teams of those Missions, Ideas and Works follow.
 
 A new Agent starts as a draft and does nothing until you activate it. Its permissions start switched off, whatever they were before, and the preview lists the ones it had. A spending cap, skills and assignments do not come along.
 
@@ -272,7 +275,7 @@ The [Ever Works MCP server](./mcp-server.md) has nine Agent tools: `list_agents`
 
 ### Ready-made Agents {#ready-made-agents}
 
-**Agents → Templates** (`/agents/templates`) opens with seven Agents that need no setup: Content Marketer, SEO Auditor, Lead Researcher, Outreach Drafter, Social Scheduler, Competitive Analyst and Ada, who hands work to the right part of the team. Each card says what the Agent does. **Create** makes your own copy and opens it: a draft for your whole Workspace, with its instructions written and set to ask for your approval before it acts. Change what you like, then activate it.
+**Agents → Templates** (`/agents/templates`) opens with Agents that need no setup: Content Marketer, SEO Auditor, Lead Researcher, Outreach Drafter, Social Scheduler, Competitive Analyst and Ada, who hands work to the right part of the team, and the six the ready-made [Task workflow](./task-templates.md) is written for: Spec Writer, Planner, Reviewer, Implementer, Senior Developer and Librarian. The Implementer and the Senior Developer may commit and open pull requests, the others only write and review. Each card says what the Agent does. **Create** makes your own copy and opens it: a draft for your whole Workspace, with its instructions written and set to ask for your approval before it acts. Change what you like, then activate it. If its instructions or its limits cannot be saved, nothing is created, and the card says so.
 
 You can have one Agent of a name. If you already have a Content Marketer, rename it before you create another one. An archived Agent and one in another workspace count too.
 

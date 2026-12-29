@@ -25,7 +25,7 @@ export function requireUserConfirmation(input: {
     args: Record<string, unknown>;
     confirmed: unknown;
     userConfirmed?: UserConfirmationCheck;
-    kind?: 'destructive' | 'privileged';
+    kind?: ConfirmationRequired['confirmationKind'];
     /** Plain-text preview of what the call will do (a generation prompt …), shown on the card. */
     preview?: string;
 }): ConfirmationRequired | null {

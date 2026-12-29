@@ -22,6 +22,30 @@ export interface SubAgentDelegationRunner {
 
 export const SUB_AGENT_DELEGATION_RUNNER = 'SUB_AGENT_DELEGATION_RUNNER' as const;
 
+/** A child run that was started. Its end is still to come. */
+export interface StartedSubAgentRun {
+    readonly runId: string;
+    readonly taskId: string;
+    readonly childAgentId: string;
+}
+
+/** `ended`: nothing was started, and this is the answer. */
+export type SubAgentDelegationStart =
+    { readonly started: StartedSubAgentRun } | { readonly ended: SubAgentDelegationResult };
+
+/**
+ * The first half of {@link SubAgentDelegationRunner}: it makes the child run and
+ * answers at once. A worker calls it over the internal API and waits for the end of
+ * the run itself, because one call may not stay open for the minutes a run needs.
+ *
+ * The same contract holds: the request is validated and narrowed already.
+ */
+export interface SubAgentDelegationStarter {
+    start(request: SubAgentDelegationRequest): Promise<SubAgentDelegationStart>;
+}
+
+export const SUB_AGENT_DELEGATION_STARTER = 'SUB_AGENT_DELEGATION_STARTER' as const;
+
 /**
  * Resolves the TRUE delegation depth of a request from server-side state
  * (judgment layer G9).

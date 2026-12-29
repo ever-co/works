@@ -122,7 +122,24 @@ describe('ItemImportWizard', () => {
         expect(await screen.findByText('Import abgeschlossen.')).toBeInTheDocument();
         expect(screen.getByText('Pull Request #7 geöffnet')).toBeInTheDocument();
         expect(screen.getByText('Zeile 3:').parentElement).toHaveTextContent('Zeile 3: name fehlt');
+        expect(screen.queryByText(/erneuert/)).toBeNull();
         expect(document.body).not.toHaveTextContent(ENGLISH);
+    });
+
+    it('says how many pages still show the old text', async () => {
+        answers['/import-items'] = answer({ ...result, pages_not_renewed: 2 });
+        open('de');
+
+        chooseFile('rezepte.csv');
+        await screen.findByText('Spalte der Datei');
+        press('Weiter');
+        await screen.findByText('Zeilen gesamt');
+        press('Weiter');
+        press('Import bestätigen');
+
+        expect(
+            await screen.findByText('2 Seiten konnten nicht erneuert werden.'),
+        ).toBeInTheDocument();
     });
 
     it.each([
@@ -186,6 +203,6 @@ describe('ItemImportWizard', () => {
         expect(screen.getByText(/^Items to create or update:/)).toHaveTextContent(
             'Items to create or update: 2',
         );
-        expect(screen.getByText('Existing items to overwrite: 1')).toBeInTheDocument();
+        expect(screen.getByText('Existing items to update: 1')).toBeInTheDocument();
     });
 });

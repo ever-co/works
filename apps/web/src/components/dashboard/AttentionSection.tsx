@@ -12,7 +12,10 @@ import {
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
+import type { ScheduleStopReason } from '@/lib/api/schedules';
+import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
+import { TextArrow } from '@/components/ui/text-arrow';
 import type { AttentionItem, AttentionKind } from './dashboard-signals.types';
 import { HelpLink } from '@/components/help/HelpLink';
 import type { HelpTarget } from '@/lib/help/help-target';
@@ -62,6 +65,25 @@ const KIND_COPY: Record<AttentionKind, { titleKey: string; subtitleKey: string }
     },
 };
 
+/** What the card of a stopped schedule says; a stop without a known reason keeps the copy above. */
+const STOP_COPY: Partial<Record<ScheduleStopReason, string>> = {
+    failures: 'stopped.failures',
+    plan: 'stopped.plan',
+    source: 'stopped.source',
+};
+
+const PAUSED_SCHEDULES_HREF = `${ROUTES.DASHBOARD_ACTIVITY_SCHEDULES}&status=paused`;
+
+function subtitleKeyOf(item: AttentionItem): string {
+    const kindKey = KIND_COPY[item.kind].subtitleKey;
+    const stop = item.stop;
+    if (!stop) return kindKey;
+    // The count can be cleared while the pause stays, and "0 failures" is no reason.
+    const lacksCount = stop.reason === 'failures' && !stop.failures;
+    if (lacksCount) return kindKey;
+    return STOP_COPY[stop.reason] ?? kindKey;
+}
+
 /** Help centre (AW-25) — the manual article that explains each kind of attention item. */
 const KIND_HELP: Record<AttentionKind, HelpTarget> = {
     'agent-error': 'approvals-and-escalations#auto-pause-after-n-failures',
@@ -75,6 +97,7 @@ const KIND_HELP: Record<AttentionKind, HelpTarget> = {
 export function AttentionSection({
     items,
     title,
+    stoppedSchedules = 0,
 }: {
     items: AttentionItem[];
     /**
@@ -82,17 +105,25 @@ export function AttentionSection({
      * the `Also broken` sub-list; every other caller keeps `Needs attention`.
      */
     title?: string;
+    /**
+     * Every schedule that stopped without a person. When some of them have no
+     * card here, the block links to the list of paused schedules.
+     */
+    stoppedSchedules?: number;
 }) {
     const t = useTranslations('dashboard.attention');
     // The per-kind copy keys are resolved dynamically, so bypass
     // next-intl's literal-key typing with a loose translator. The runtime
     // call is unchanged; only the compile-time key check is relaxed.
-    const tx = t as unknown as (key: string, values?: Record<string, string>) => string;
+    const tx = t as unknown as (key: string, values?: Record<string, string | number>) => string;
 
     // Non-empty guard — a quiet dashboard for a healthy account.
     if (items.length === 0) {
         return null;
     }
+
+    const shownStopped = items.filter((item) => item.kind === 'schedule-paused').length;
+    const hasMoreStopped = stoppedSchedules > shownStopped;
 
     return (
         <section aria-labelledby="dashboard-attention-heading" data-testid="dashboard-attention">
@@ -120,7 +151,10 @@ export function AttentionSection({
                             <AttentionCard
                                 item={item}
                                 title={tx(copy.titleKey, { name })}
-                                subtitle={tx(copy.subtitleKey, { name })}
+                                subtitle={tx(subtitleKeyOf(item), {
+                                    name,
+                                    count: item.stop?.failures ?? 0,
+                                })}
                             />
                             <HelpLink
                                 target={KIND_HELP[item.kind]}
@@ -132,6 +166,15 @@ export function AttentionSection({
                     );
                 })}
             </div>
+            {hasMoreStopped ? (
+                <Link
+                    href={PAUSED_SCHEDULES_HREF}
+                    data-testid="attention-all-paused"
+                    className="mt-3 inline-block text-sm font-medium text-primary hover:underline"
+                >
+                    {t('allPaused')} <TextArrow />
+                </Link>
+            ) : null}
         </section>
     );
 }

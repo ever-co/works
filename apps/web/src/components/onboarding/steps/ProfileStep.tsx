@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { Check, Loader2, Plus, Sparkles } from 'lucide-react';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils/cn';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { Button } from '@/components/ui/button';
 import { ROLE_OPTIONS, TEAM_SIZE_OPTIONS } from '@ever-works/contracts/api';
 import type { OnboardingSeedSuggestionsResponse } from '@ever-works/contracts/api';
@@ -148,6 +149,7 @@ export function ProfileStep({ roles, teamSize, onToggleRole, onSelectTeamSize }:
  */
 function SuggestedAgents({ roles }: { readonly roles: readonly string[] }) {
     const t = useTranslations('onboarding.profileStep.suggestions');
+    const answerOf = useAnswerOf();
     const roleKey = [...roles].sort().join(',');
 
     const [kit, setKit] = useState<OnboardingSeedSuggestionsResponse | null>(null);
@@ -164,25 +166,27 @@ function SuggestedAgents({ roles }: { readonly roles: readonly string[] }) {
             return;
         }
         let cancelled = false;
-        void getRoleSeedSuggestions(roleKey.split(',')).then((result) => {
-            if (cancelled) return;
-            if (result.success && result.data) {
-                setKit(result.data);
-            } else {
-                setFailed(true);
-            }
-        });
+        void answerOf(getRoleSeedSuggestions(roleKey.split(',')), { canRepeat: true }).then(
+            (result) => {
+                if (cancelled) return;
+                if (result.success && result.data) {
+                    setKit(result.data);
+                } else {
+                    setFailed(true);
+                }
+            },
+        );
         return () => {
             cancelled = true;
         };
-    }, [roleKey, failed]);
+    }, [answerOf, roleKey, failed]);
 
     if (failed || kit === null || kit.agents.length === 0) return null;
 
     const handleCreate = async (slug: string) => {
         setCreating(slug);
         try {
-            const result = await createAgentFromTemplateForOnboarding(slug);
+            const result = await answerOf(createAgentFromTemplateForOnboarding(slug));
             if (result.success) {
                 setCreated((prev) => (prev.includes(slug) ? prev : [...prev, slug]));
                 toast.success(t('createdToast'));
@@ -199,7 +203,7 @@ function SuggestedAgents({ roles }: { readonly roles: readonly string[] }) {
     const handleSeedAll = async () => {
         setSeeding(true);
         try {
-            const result = await seedRoleStarterAgents(kit.roles);
+            const result = await answerOf(seedRoleStarterAgents(kit.roles), { canRepeat: true });
             if (!result.success || !result.data) {
                 toast.error(result.error ?? t('seedFailed'));
                 return;

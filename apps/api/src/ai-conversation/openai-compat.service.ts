@@ -4,11 +4,12 @@ import {
     requireOrdinaryChat,
 } from './ordinary-chat.guard';
 import { HttpStatus, Injectable, Logger } from '@nestjs/common';
-import { accountBudgetRefusal } from './account-budget-refusal';
+import { budgetRefusal, type WorkBudgetReader } from './budget-refusal';
 import { config } from '@ever-works/agent/config';
 import { DemoError } from '@ever-works/agent/demo';
 import { AiFacadeService, type FacadeOptions } from '@ever-works/agent/facades';
-import { WorkRepository } from '@ever-works/agent/database';
+import { WorkMemberRepository, WorkRepository } from '@ever-works/agent/database';
+import { WorkMemberRole } from '@ever-works/agent/entities';
 import {
     KbMentionResolverService,
     formatKbContext,
@@ -108,6 +109,7 @@ export class OpenAiCompatService {
         private readonly aiFacade: AiFacadeService,
         private readonly workRepository: WorkRepository,
         private readonly kbMentionResolver: KbMentionResolverService,
+        private readonly workMembers: WorkMemberRepository,
     ) {}
 
     /**
@@ -186,11 +188,13 @@ export class OpenAiCompatService {
                 return;
             }
 
-            const accountStop = accountBudgetRefusal(error);
-            if (accountStop && !res.headersSent) {
+            const refusal = await budgetRefusal(error, (id) =>
+                this.workBudgetReader(id, resolved.userId),
+            );
+            if (refusal && !res.headersSent) {
                 res.status(HttpStatus.PAYMENT_REQUIRED);
                 res.setHeader('Content-Type', 'application/json');
-                res.end(JSON.stringify({ error: accountStop }));
+                res.end(JSON.stringify({ error: refusal }));
                 return;
             }
 
@@ -219,6 +223,26 @@ export class OpenAiCompatService {
             if (!demoRefusal && !res.destroyed && !res.writableEnded) {
                 res.end();
             }
+        }
+    }
+
+    /**
+     * Who reads and who raises the caps of a Work, as on its page Budgets &
+     * Usage: its members read, its owner and managers raise. `null` for
+     * everybody else, and when it can't be found out.
+     */
+    async workBudgetReader(workId: string, userId: string): Promise<WorkBudgetReader | null> {
+        try {
+            const work = await this.workRepository.findById(workId);
+            if (!work) return null;
+            const isOwner = work.userId === userId;
+            if (!isOwner && !(await this.workMembers.isMember(workId, userId))) return null;
+            const canRaiseCap =
+                isOwner || (await this.workMembers.hasRole(workId, userId, WorkMemberRole.MANAGER));
+            return { workName: work.name, canRaiseCap };
+        } catch (error) {
+            this.logger.warn(`Could not read who may see the caps of Work ${workId}: ${error}`);
+            return null;
         }
     }
 

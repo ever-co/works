@@ -61,8 +61,8 @@ export const TASK_PRIORITY_PRESENTATION: Record<TaskPriority, TaskPriorityPresen
     p3: {
         dot: 'bg-text-secondary',
         tone: 'text-text-secondary',
-        chip: 'bg-surface-secondary border-border',
-        pill: 'bg-surface-secondary text-text-secondary',
+        chip: 'bg-surface-secondary border-border dark:bg-white/6 dark:border-border-dark',
+        pill: 'bg-surface-secondary text-text-secondary dark:bg-white/6',
     },
     p4: {
         dot: 'bg-text-muted',

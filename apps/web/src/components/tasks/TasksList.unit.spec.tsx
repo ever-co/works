@@ -1,6 +1,7 @@
 import React from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { listTasksWithRunsAction } from '@/app/actions/tasks';
 import { NextIntlClientProvider } from 'next-intl';
 import messages from '../../../messages/en.json';
 import { localeMessages } from '@/lib/__tests__/locale-messages';
@@ -379,6 +380,25 @@ describe('TasksList — what waits for the person looking at the board', () => {
         expect(screen.queryByText('No Task is waiting for your decision.')).toBeNull();
     });
 
+    it('counts down when the cards say that both questions are answered', async () => {
+        vi.useFakeTimers();
+        const asked = { openDecisions: { count: 1, firstId: 'item-1' } };
+        const run = { id: 'run-1', status: 'running' };
+        const cards = [task({ ...asked, run } as Partial<Task>), task(asked)];
+        render(wrap(board({}, 3, cards)));
+
+        const answered = cards.map((card) => ({ ...card, openDecisions: null }));
+        vi.mocked(listTasksWithRunsAction).mockResolvedValueOnce(answered);
+        await act(() => vi.advanceTimersByTimeAsync(10_000));
+        expect(counter()).toHaveTextContent('1 waiting on you');
+
+        const asksAgain = [{ ...answered[1], ...asked }];
+        vi.mocked(listTasksWithRunsAction).mockResolvedValueOnce(asksAgain);
+        await act(() => vi.advanceTimersByTimeAsync(10_000));
+        expect(counter()).toHaveTextContent('2 waiting on you');
+        vi.useRealTimers();
+    });
+
     it('shows no counter for an API that does not count yet', () => {
         render(wrap(<TasksList tasks={[]} view="board" board={boardData({})} />));
         expect(screen.queryByTestId('task-board-waiting')).toBeNull();
@@ -535,6 +555,92 @@ describe('TasksList — filtered count', () => {
         fireEvent.click(screen.getByRole('button', { name: 'Done' }));
 
         expect(screen.getByText('No Tasks yet. (Done)')).toBeInTheDocument();
+    });
+});
+
+describe('TasksList: the status filter of a long tab', () => {
+    const WORK = { key: 'workId', id: 'work-1' } as const;
+    const loaded = [task({ title: 'Loaded one' }), task({ title: 'Loaded two' })];
+    const blocked = ['A', 'B', 'C', 'D'].map((title) => task({ title, status: 'blocked' }));
+    const page = (props: Partial<React.ComponentProps<typeof TasksList>> = {}) =>
+        wrap(<TasksList tasks={loaded} total={180} scope={WORK} {...props} />);
+    const pick = (status: string) => fireEvent.click(screen.getByRole('button', { name: status }));
+    const titles = () => screen.queryAllByRole('heading').map((title) => title.textContent);
+
+    beforeEach(() => {
+        replace.mockReset();
+        search = '';
+        window.history.replaceState(null, '', '/works/work-1/tasks');
+    });
+
+    it('asks the server and shows the Tasks that were not loaded', () => {
+        const { rerender } = render(page());
+        pick('Blocked');
+        expect(lastReplaceUrl().searchParams.get('status')).toBe('blocked');
+
+        const withStatus = { status: 'blocked', tasks: blocked, total: 4 } as const;
+        rerender(page({ withStatus }));
+        expect(titles()).toEqual(['A', 'B', 'C', 'D']);
+        expect(screen.queryByTestId('show-more-rows')).toBeNull();
+
+        pick('All');
+        expect(titles()).toEqual(['Loaded one', 'Loaded two']);
+        expect(screen.getByTestId('show-more-rows')).toHaveTextContent('2 of 180 Tasks');
+    });
+
+    it('never shows the answer to an earlier click', () => {
+        const { rerender } = render(page());
+        pick('Blocked');
+        pick('Done');
+        rerender(page({ withStatus: { status: 'blocked', tasks: blocked, total: 4 } }));
+        expect(titles()).toEqual([]);
+    });
+
+    it('opens with the status of the address, and tells none from not loaded', () => {
+        search = 'status=blocked';
+        const { rerender } = render(
+            page({ withStatus: { status: 'blocked', tasks: [], total: 0 } }),
+        );
+        expect(screen.getByText('No Tasks with the status Blocked.')).toBeInTheDocument();
+
+        rerender(page({ withStatus: { status: 'blocked', tasks: null, total: 0 } }));
+        expect(screen.getByText('We could not load your Tasks.')).toBeInTheDocument();
+        expect(screen.queryByText(/No Tasks/)).toBeNull();
+        expect(screen.getByText(/– \/ 180/)).toBeInTheDocument();
+    });
+
+    it('shows the loaded Tasks of the next status while the server answers', async () => {
+        let answer = () => {};
+        replace.mockReturnValue(
+            new Promise<void>((resolve) => {
+                answer = resolve;
+            }),
+        );
+        search = 'status=blocked';
+        render(page({ withStatus: { status: 'blocked', tasks: [], total: 0 } }));
+
+        pick('To do');
+        expect(titles()).toEqual(['Loaded one', 'Loaded two']);
+        await act(async () => answer());
+    });
+
+    it('lets the router see the address that it writes itself', () => {
+        window.history.replaceState({ __NA: true }, '', '/works/work-1/tasks');
+        const write = vi.spyOn(window.history, 'replaceState');
+        render(page({ tasks: [...loaded, blocked[0]], total: 3 }));
+        pick('Blocked');
+        expect(write).toHaveBeenCalledTimes(1);
+        expect(write.mock.calls[0][0]).toBeNull();
+        write.mockRestore();
+    });
+
+    it('answers without the server once every Task is loaded, and still writes the address', () => {
+        render(page({ tasks: [...loaded, blocked[0]], total: 3 }));
+        expect(screen.queryByTestId('show-more-rows')).toBeNull();
+        pick('Blocked');
+        expect(titles()).toEqual(['A']);
+        expect(replace).not.toHaveBeenCalled();
+        expect(window.location.search).toBe('?status=blocked');
     });
 });
 

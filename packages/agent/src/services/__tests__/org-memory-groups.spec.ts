@@ -198,6 +198,7 @@ describe('KnowledgeBaseService.aggregateOrgMemory by Mission and Team', () => {
         facetsForOrgAggregate: jest.fn(),
         countForOrgScope: jest.fn(),
     };
+    const ownership = { viewableWorkIds: jest.fn(async () => new Set([SITE])) };
     let kb: KnowledgeBaseService;
 
     beforeEach(async () => {
@@ -221,7 +222,7 @@ describe('KnowledgeBaseService.aggregateOrgMemory by Mission and Team', () => {
                 { provide: WorkKnowledgeUploadRepository, useValue: {} },
                 { provide: WorkKnowledgeTagRepository, useValue: {} },
                 { provide: WorkKnowledgeCitationRepository, useValue: {} },
-                { provide: WorkOwnershipService, useValue: {} },
+                { provide: WorkOwnershipService, useValue: ownership },
                 {
                     provide: WorkRepository,
                     useValue: { findIdNamesByOrganization: async () => works },
@@ -252,6 +253,25 @@ describe('KnowledgeBaseService.aggregateOrgMemory by Mission and Team', () => {
 
         expect(result.documents).toEqual([]);
         expect(documents.listForOrgAggregate).not.toHaveBeenCalled();
+    });
+
+    it('says which documents of a Work the reader may open', async () => {
+        const row = { status: 'active', source: 'user', updatedAt: new Date() };
+        const items = [
+            { ...row, id: 'open', workId: SITE },
+            { ...row, id: 'closed', workId: BLOG },
+            { ...row, id: 'company', workId: null },
+        ];
+        documents.listForOrgAggregate.mockResolvedValue({ items, total: 3 });
+
+        const forReader = await kb.aggregateOrgMemory(ORG, { readerId: 'user-1' });
+        expect(forReader.documents.map((doc) => doc.canOpen)).toEqual([true, false, undefined]);
+        expect(ownership.viewableWorkIds).toHaveBeenCalledWith([SITE, BLOG, SHOP], 'user-1');
+
+        ownership.viewableWorkIds.mockClear();
+        const forNobody = await kb.aggregateOrgMemory(ORG);
+        expect(forNobody.documents.map((doc) => doc.canOpen)).toEqual(Array(3).fill(undefined));
+        expect(ownership.viewableWorkIds).not.toHaveBeenCalled();
     });
 
     it('keeps the whole feed when nothing is chosen', async () => {

@@ -10,6 +10,7 @@ import {
     type CompanyDocumentResult,
 } from '@/app/actions/company-documents';
 import type { CompanyDocumentProblem } from '@/app/actions/company-document-problem';
+import { noteLibraryChange } from '@/components/knowledge/reader-state-signal';
 import { MarkdownField } from '@/components/markdown/MarkdownField';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -27,27 +28,42 @@ import {
 } from '@/lib/kb/company-document';
 import { useKeptText, type KeptText } from '@/lib/kb/use-kept-text';
 import { CompanyDocumentNotice } from './CompanyDocumentNotice';
+import { CompanyDocumentReadMark } from './CompanyDocumentReadMark';
 import { CompanyDocumentTypeField } from './CompanyDocumentTypeField';
 import { ConfirmDialog } from './ConfirmDialog';
 
 interface CompanyDocumentEditorProps {
     organizationId: string;
     document: KbDocumentBodyDto;
+    /** The newest version the person has read, 0 for none. Without it nothing is marked. */
+    readRevision?: number;
 }
 
 type Step = 'save' | 'publish' | 'archive' | 'restore' | 'delete';
+type DoneText = 'saved' | 'restoredAsDraft' | 'restoredPublished';
 
 const TEXT_ROWS = 16;
 
 /** Beside the one filled button of the form: visible as a button, but second to it. */
 const QUIET = 'border border-border dark:border-border-dark';
 
+function doneText(step: Step, document: KbDocumentBodyDto): DoneText {
+    if (step !== 'restore') return 'saved';
+    if (document.status === 'draft') return 'restoredAsDraft';
+    const isReadByWorks = companyDocumentState(document) === 'stateActive';
+    return isReadByWorks ? 'restoredPublished' : 'saved';
+}
+
 /**
  * Edits one company document. A save hands the text to every Work of the
  * company, so it happens when the person says so, never while they type; what
  * is not saved yet stays in the tab (`useKeptText`).
  */
-export function CompanyDocumentEditor({ organizationId, document }: CompanyDocumentEditorProps) {
+export function CompanyDocumentEditor({
+    organizationId,
+    document,
+    readRevision,
+}: CompanyDocumentEditorProps) {
     const t = useTranslations('dashboard.memoryPage.companyDocument');
     const router = useRouter();
     const textId = useId();
@@ -59,7 +75,7 @@ export function CompanyDocumentEditor({ organizationId, document }: CompanyDocum
     const [problem, setProblem] = useState<CompanyDocumentProblem | null>(null);
     const [theirs, setTheirs] = useState<KbDocumentBodyDto | null>(null);
     const [isFromEarlier, setIsFromEarlier] = useState(false);
-    const [isJustSaved, setIsJustSaved] = useState(false);
+    const [done, setDone] = useState<DoneText | null>(null);
     const [isDeleted, setIsDeleted] = useState(false);
 
     const changed = useMemo(() => changedFields(fields, saved), [fields, saved]);
@@ -81,13 +97,14 @@ export function CompanyDocumentEditor({ organizationId, document }: CompanyDocum
     const isBusy = step !== null;
     const isArchived = saved.status === 'archived';
     const isDraft = saved.status === 'draft';
+    const statusToRestore = saved.archivedFromStatus ?? 'active';
     const hasTitle = fields.title.trim().length > 0;
     const canSave = isDirty && hasTitle && !isBusy;
     const canPublish = hasTitle && !isBusy;
 
     const edit = (next: Partial<CompanyDocumentFields>) => {
         setFields((current) => ({ ...current, ...next }));
-        setIsJustSaved(false);
+        setDone(null);
     };
 
     const save = async (
@@ -97,7 +114,7 @@ export function CompanyDocumentEditor({ organizationId, document }: CompanyDocum
     ) => {
         setStep(nextStep);
         setProblem(null);
-        setIsJustSaved(false);
+        setDone(null);
         const carriesText = sent.body !== undefined;
         const carriesFields = nextStep === 'save' || nextStep === 'publish';
         const failure: CompanyDocumentResult = { ok: false, problem: 'errorFailed' };
@@ -114,9 +131,10 @@ export function CompanyDocumentEditor({ organizationId, document }: CompanyDocum
             setTheirs(result.current ?? null);
             return;
         }
+        noteLibraryChange();
         setSaved(result.document);
         setTheirs(null);
-        setIsJustSaved(true);
+        setDone(doneText(nextStep, result.document));
         // Archived or restored with a text still unsaved: it stays, and so does
         // the version it was written on.
         if (isDirty && !carriesFields) return;
@@ -141,6 +159,7 @@ export function CompanyDocumentEditor({ organizationId, document }: CompanyDocum
             setProblem(result.problem);
             return;
         }
+        noteLibraryChange();
         // Stays busy: the Memory page replaces this one.
         setIsDeleted(true);
         router.push(ROUTES.DASHBOARD_MEMORY);
@@ -177,6 +196,13 @@ export function CompanyDocumentEditor({ organizationId, document }: CompanyDocum
                 if (canSave) void save('save', changes);
             }}
         >
+            {readRevision === undefined ? null : (
+                <CompanyDocumentReadMark
+                    documentId={saved.id}
+                    revision={saved.revision ?? 1}
+                    readRevision={readRevision}
+                />
+            )}
             <CompanyDocumentNotice testId="company-document-state">
                 {t(companyDocumentState(saved))}
             </CompanyDocumentNotice>
@@ -298,13 +324,13 @@ export function CompanyDocumentEditor({ organizationId, document }: CompanyDocum
                         {t('publish')}
                     </Button>
                 ) : null}
-                {isJustSaved ? (
+                {done ? (
                     <span
                         role="status"
                         data-testid="company-document-saved"
                         className="text-sm text-emerald-700 dark:text-emerald-300"
                     >
-                        {t('saved')}
+                        {t(done)}
                     </span>
                 ) : null}
                 <div className="ms-auto flex flex-wrap items-center gap-2">
@@ -316,7 +342,7 @@ export function CompanyDocumentEditor({ organizationId, document }: CompanyDocum
                             loading={step === 'restore'}
                             disabled={isBusy}
                             data-testid="company-document-restore"
-                            onClick={() => void save('restore', { status: 'active' })}
+                            onClick={() => void save('restore', { status: statusToRestore })}
                         >
                             <ArchiveRestore
                                 className="h-4 w-4"

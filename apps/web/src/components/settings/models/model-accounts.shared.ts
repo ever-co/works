@@ -5,8 +5,18 @@ import {
     type ModelProviderView,
 } from '@ever-works/contracts';
 import type { ModelAccountRefusal } from '@/app/actions/settings/model-accounts';
+import { ROUTES } from '@/lib/constants';
 
 /** Settings → Models: the rules of the screen, without the screen. */
+
+/** The part of the page with the accounts, for links from elsewhere. */
+export const MODEL_ACCOUNTS_ANCHOR = 'model-accounts';
+
+/** Opens the page with the dialog that adds a key for one AI provider. */
+export function addModelAccountHref(providerPluginId: string): string {
+    const provider = encodeURIComponent(providerPluginId);
+    return `${ROUTES.DASHBOARD_SETTINGS_MODELS}?add=${provider}`;
+}
 
 export interface ProviderAccounts {
     providerPluginId: string;
@@ -48,13 +58,18 @@ export function groupAccountsByProvider(
     return list;
 }
 
-/** The account the next call uses: the first one, by position, that is not out of service. */
+/**
+ * The account the next call uses: the first one, by position, that is not out
+ * of service. When the provider asked every one of them to wait, the first is
+ * tried all the same, as the API does.
+ */
 export function accountInUse(
     accounts: readonly ModelAccountView[],
     now: Date = new Date(),
 ): ModelAccountView | null {
-    const usable = accounts.find((account) => isUsableNow(account, now));
-    return usable ?? null;
+    const ready = accounts.find((account) => isUsableNow(account, now));
+    const waiting = accounts.find((account) => isModelAccountUsable(account, now));
+    return ready ?? waiting ?? null;
 }
 
 function isUsableNow(account: ModelAccountView, now: Date): boolean {
@@ -116,6 +131,7 @@ export function limitCount(limit: AccountLimit): number {
 
 export type RefusalText =
     | 'keyRefused'
+    | 'keyNotChecked'
     | 'duplicateName'
     | 'staleOrder'
     | 'accountGone'
@@ -126,6 +142,7 @@ export type RefusalText =
 
 const TEXT_OF_CODE: Record<string, RefusalText> = {
     credential_rejected: 'keyRefused',
+    credential_not_checked: 'keyNotChecked',
     duplicate_label: 'duplicateName',
     stale_order: 'staleOrder',
     not_found: 'accountGone',
@@ -142,6 +159,16 @@ export function refusalText(refusal: ModelAccountRefusal): RefusalText | null {
         return 'limitProvider';
     }
     return TEXT_OF_CODE[refusal.code] ?? null;
+}
+
+/** True when the provider gave no answer about the key, so the person may save it all the same. */
+export function mayBeSavedUnchecked(refusal: ModelAccountRefusal): boolean {
+    return refusal.code === 'credential_not_checked';
+}
+
+/** True for a key that was saved although the provider could not check it. */
+export function isUnchecked(account: ModelAccountView): boolean {
+    return account.health === 'unknown';
 }
 
 /** Says on a button that is switched off why it is. */

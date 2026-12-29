@@ -47,6 +47,9 @@ import {
 import { unassignAgentFromIdeaAction } from '@/app/actions/agents';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { useLostStartToast } from '@/lib/hooks/use-lost-start-toast';
+import { isLostAnswer } from '@/lib/lost-answer';
 import { readableErrorMessage } from '@/lib/readable-error-message';
 import { EntityAttachmentsSection } from '@/components/common/EntityAttachmentsSection';
 import { Button } from '@/components/ui/button';
@@ -62,6 +65,7 @@ import {
 import { SHORT_DATE, ShowDateTime, useDateTimeText } from '@/components/ui/show-datetime';
 import { BUILT_BADGE_STYLE, STATUS_STYLES, deriveIdeaBadge } from './idea-status';
 import { deriveIdeaBuiltState } from './idea-built';
+import { isAddedByHand } from './idea-origin';
 import { AssignIdeaAgentDialog } from './AssignIdeaAgentDialog';
 import { BuildIdeaDialog } from './BuildIdeaDialog';
 import { CollapsibleMarkdown } from '@/components/markdown/CollapsibleMarkdown';
@@ -354,6 +358,8 @@ export function IdeaDetailClient({
     const tAgent = useTranslations('dashboard.agentsPage.card');
     const dateTimeText = useDateTimeText();
     const router = useRouter();
+    const answerOf = useAnswerOf();
+    const tellLostStart = useLostStartToast();
 
     const [idea, setIdea] = useState<WorkProposal>(initialIdea);
     // Links are NOT client state: the only thing that appends an
@@ -515,13 +521,28 @@ export function IdeaDetailClient({
         router.refresh();
     };
 
+    /** Reads the Idea again: a build that started after all shows here then. */
+    const lookForBuild = async () => {
+        const found = await answerOf(getProposalAction(idea.id), { canRepeat: true });
+        if (isLostAnswer(found)) {
+            toast.error(found.error);
+            return;
+        }
+        if (found) setIdea(found);
+        router.refresh();
+    };
+
     const runBuildAction = (
         action: () => Promise<{ idea: WorkProposal }>,
         successKey: 'retryQueued' | 'rebuildQueued',
     ) => {
         startBuild(async () => {
             try {
-                const result = await action();
+                const result = await answerOf(action());
+                if (isLostAnswer(result)) {
+                    tellLostStart(result.error, () => void lookForBuild());
+                    return;
+                }
                 setIdea(result.idea);
                 toast.success(tDetail(`toasts.${successKey}`));
                 router.refresh();
@@ -809,6 +830,11 @@ export function IdeaDetailClient({
                         {idea.reasoning && (
                             <p className="mt-5 border-s-2 border-border/60 dark:border-border-dark/60 ps-3 text-xs italic text-text-secondary dark:text-text-secondary-dark">
                                 &quot;{idea.reasoning}&quot;
+                            </p>
+                        )}
+                        {isAddedByHand(idea) && (
+                            <p className="mt-5 text-xs text-text-secondary dark:text-text-secondary-dark">
+                                {tPage('addedByHand')}
                             </p>
                         )}
                     </section>

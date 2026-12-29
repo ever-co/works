@@ -32,6 +32,7 @@ describe('ModelRoutePlannerService', () => {
     let works: Record<string, Partial<Work>>;
     let runUpdate: jest.Mock;
     let applyLiveRejection: jest.Mock;
+    let applyCooldown: jest.Mock;
     let planner: ModelRoutePlannerService;
 
     beforeEach(() => {
@@ -44,6 +45,7 @@ describe('ModelRoutePlannerService', () => {
             Object.assign(runs[where.id] ?? {}, patch);
         });
         applyLiveRejection = jest.fn().mockResolvedValue(undefined);
+        applyCooldown = jest.fn().mockResolvedValue(undefined);
         const policyRepository = {
             anyExist: async () => policies.length > 0,
             findByScopes: async (workspaceKey: string, keys: string[]) =>
@@ -66,7 +68,7 @@ describe('ModelRoutePlannerService', () => {
             byId<AgentRun>(() => runs),
             byId<Agent>(() => agents),
             byId<Work>(() => works),
-            { applyLiveRejection } as unknown as ModelAccountHealthService,
+            { applyLiveRejection, applyCooldown } as unknown as ModelAccountHealthService,
         );
     });
 
@@ -223,6 +225,28 @@ describe('ModelRoutePlannerService', () => {
             });
         });
 
+        it('leaves out the accounts a call already tried, and those that cool down', async () => {
+            const cooldownUntil = new Date(Date.now() + 60_000);
+            const first = accounts.seed({ label: 'first', position: 1 });
+            accounts.seed({ label: 'cooling', position: 2, cooldownUntil });
+            const third = accounts.seed({ label: 'third', position: 3 });
+
+            await expect(
+                planner.selectAccount(plan, 'provider-a', [first.id]),
+            ).resolves.toMatchObject({ label: 'third' });
+            await expect(
+                planner.selectAccount(plan, 'provider-a', [first.id, third.id]),
+            ).resolves.toBeNull();
+        });
+
+        it('goes on using the first account when every account cools down', async () => {
+            const cooldownUntil = new Date(Date.now() + 60_000);
+            accounts.seed({ label: 'only', position: 1, cooldownUntil });
+            await expect(planner.selectAccount(plan, 'provider-a')).resolves.toMatchObject({
+                label: 'only',
+            });
+        });
+
         it('never reaches into another workspace or provider', async () => {
             accounts.seed({ workspaceKey: 'org:other', label: 'foreign' });
             accounts.seed({ providerPluginId: 'provider-b', label: 'other provider' });
@@ -325,6 +349,10 @@ describe('ModelRoutePlannerService', () => {
     it('marks an account invalid only for a credential rejection', async () => {
         await planner.reportFailure('acc-1', { status: 429 });
         expect(applyLiveRejection).not.toHaveBeenCalled();
+        expect(applyCooldown).toHaveBeenCalledWith('acc-1', {
+            reason: 'rate_limited',
+            retryAfterMs: null,
+        });
         await planner.reportFailure('acc-1', { status: 401 });
         expect(applyLiveRejection).toHaveBeenCalledWith('acc-1');
     });

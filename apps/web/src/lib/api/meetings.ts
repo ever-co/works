@@ -1,5 +1,6 @@
 import 'server-only';
 import { serverFetch, serverMutation } from './server-api';
+import { nullIfNotThere } from './not-found-or-throw';
 
 /**
  * Meetings — server-only client for the owner-scoped meetings surface
@@ -133,11 +134,7 @@ export const meetingsAPI = {
      * page turns that into `notFound()`.
      */
     async get(id: string): Promise<Meeting | null> {
-        try {
-            return await serverFetch<Meeting>(`/meetings/${id}`, { method: 'GET' });
-        } catch {
-            return null;
-        }
+        return nullIfNotThere(serverFetch<Meeting>(`/meetings/${id}`, { method: 'GET' }));
     },
 
     async create(input: CreateMeetingInput): Promise<Meeting> {

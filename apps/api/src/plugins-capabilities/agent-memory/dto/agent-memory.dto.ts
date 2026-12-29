@@ -68,6 +68,17 @@ class WorkScopedDto {
     projectId?: string;
 }
 
+export class MemoryAvailabilityQueryDto {
+    @ApiPropertyOptional({
+        description:
+            'Asks which provider serves this Work, which may have one of its own. Needs view access.',
+        example: 'a0499a65-9b8c-4bf7-857e-895f52da30b3',
+    })
+    @IsOptional()
+    @IsUUID()
+    workId?: string;
+}
+
 export class SaveMemoryDto extends WorkScopedDto {
     @ApiProperty({
         description: 'The observation text to persist.',

@@ -13,6 +13,7 @@ import {
     DialogTitle,
 } from '@/components/ui/dialog';
 import type { NotificationChannel } from '@/lib/api/notification-channels';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { NotificationChannelFields } from './NotificationChannelFields';
 import { isNameTaken } from './notification-channel-names';
 import { findProvider, providerLabel, type ProviderField } from './notification-channel-providers';
@@ -55,6 +56,7 @@ function savedSecretKeys(
 
 export function EditNotificationChannelDialog({ channel, channels, onClose, onSaved }: Props) {
     const t = useTranslations('notifications-v2.channels');
+    const answerOf = useAnswerOf();
     const fields = findProvider(channel.pluginId)?.fields ?? [];
     const savedKeys = savedSecretKeys(channel, fields);
     const [name, setName] = useState(channel.name);
@@ -118,16 +120,13 @@ export function EditNotificationChannelDialog({ channel, channels, onClose, onSa
             return;
         }
         startSaving(async () => {
-            try {
-                const result = await editNotificationChannel(channel.id, changes());
-                if (result.success && result.channel) {
-                    onSaved(result.channel);
-                    return;
-                }
-                setError(result.error || t('errors.updateFailed'));
-            } catch {
-                setError(t('errors.updateFailed'));
+            const edit = editNotificationChannel(channel.id, changes());
+            const result = await answerOf(edit, { canRepeat: true });
+            if (result.success && result.channel) {
+                onSaved(result.channel);
+                return;
             }
+            setError(result.error || t('errors.updateFailed'));
         });
     }
 

@@ -10,6 +10,7 @@ import {
     modelAccountsAPI,
     type CreateModelAccountPayload,
     type ReorderModelAccountsPayload,
+    type ReplaceModelAccountKeyPayload,
     type UpdateModelAccountPayload,
 } from '@/lib/api/model-accounts';
 
@@ -48,9 +49,9 @@ export async function updateModelAccountAction(
 
 export async function replaceModelAccountKeyAction(
     id: string,
-    credentials: Record<string, string>,
+    payload: ReplaceModelAccountKeyPayload,
 ): Promise<ModelAccountActionResult<ModelAccountView>> {
-    return change(() => modelAccountsAPI.replaceCredentials(id, credentials));
+    return change(() => modelAccountsAPI.replaceCredentials(id, payload));
 }
 
 export async function checkModelAccountAction(

@@ -9,20 +9,14 @@ import { Link } from '@/i18n/navigation';
 import { buildDecisionsHref } from '@/lib/api/inbox.shared';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
-import { reasonDetail, requestedTool, waitsInDecisions } from './refusals.shared';
+import { reasonDetail, requestedTool, waitsInDecisions, type AgentOfLine } from './refusals.shared';
 import { useSafetyNames } from './use-safety-names';
 
 const LINK_STYLE = 'underline underline-offset-2 hover:text-text dark:hover:text-text-dark';
 const QUIET_TEXT = 'text-xs text-text-muted dark:text-text-muted-dark';
 
 /** One stop: which kind of work, what happened to it, why, and where to look further. */
-export function RefusalRow({
-    stop,
-    agentName,
-}: {
-    stop: RailRefusalDto;
-    agentName: string | null;
-}) {
+export function RefusalRow({ stop, agent }: { stop: RailRefusalDto; agent: AgentOfLine }) {
     const t = useTranslations('dashboard.settings.safety');
     const tDecisions = useTranslations('dashboard.inbox.tabs');
     const names = useSafetyNames();
@@ -47,16 +41,11 @@ export function RefusalRow({
                     {relativeTime(stop.createdAt)}
                 </time>
                 <span>{names.rail(stop.railId)}</span>
-                {agentName && <bdi>{agentName}</bdi>}
+                <AgentOfStop agent={agent} />
                 {tool && (
                     <span className="break-all">
                         <bdi>{tool}</bdi>
                     </span>
-                )}
-                {stop.agentId && !agentName && (
-                    <Link href={ROUTES.DASHBOARD_AGENT(stop.agentId)} className={LINK_STYLE}>
-                        {t('refusals.openAgent')}
-                    </Link>
                 )}
                 {stop.runId && (
                     <Link href={ROUTES.DASHBOARD_AGENT_SESSION(stop.runId)} className={LINK_STYLE}>
@@ -79,10 +68,10 @@ export function RefusalRow({
 /** A day of the same stop over and over: one line with its number, opened on request. */
 export function RefusalGroupRow({
     group,
-    agentName,
+    agent,
 }: {
     group: RailRefusalGroupDto;
-    agentName: string | null;
+    agent: AgentOfLine;
 }) {
     const t = useTranslations('dashboard.settings.safety');
     const names = useSafetyNames();
@@ -131,7 +120,7 @@ export function RefusalGroupRow({
             <p className={QUIET_TEXT}>{t('refusals.manyHint')}</p>
             <p className={cn(QUIET_TEXT, 'mt-1 flex flex-wrap gap-x-3 gap-y-1')}>
                 <span>{names.rail(group.railId)}</span>
-                {agentName && <bdi>{agentName}</bdi>}
+                <AgentOfStop agent={agent} />
                 <button
                     type="button"
                     onClick={toggle}
@@ -141,11 +130,6 @@ export function RefusalGroupRow({
                 >
                     {isOpen ? t('refusals.hideStops') : t('refusals.showStops')}
                 </button>
-                {group.agentId && (
-                    <Link href={ROUTES.DASHBOARD_AGENT(group.agentId)} className={LINK_STYLE}>
-                        {t('refusals.openAgent')}
-                    </Link>
-                )}
             </p>
             {error && (
                 <p role="alert" className="mt-2 text-sm text-danger">
@@ -155,7 +139,7 @@ export function RefusalGroupRow({
             {isOpen && stops && (
                 <ul className="mt-2 divide-y divide-border rounded-md border border-border dark:divide-border-dark dark:border-border-dark">
                     {stops.map((stop) => (
-                        <RefusalRow key={stop.id} stop={stop} agentName={agentName} />
+                        <RefusalRow key={stop.id} stop={stop} agent={agent} />
                     ))}
                 </ul>
             )}
@@ -165,6 +149,20 @@ export function RefusalGroupRow({
                 </p>
             )}
         </li>
+    );
+}
+
+/** The Agent by its name, which leads to it for a person who may open it. */
+function AgentOfStop({ agent }: { agent: AgentOfLine }) {
+    const t = useTranslations('dashboard.settings.safety.refusals');
+    if (agent.kind === 'none') return null;
+    if (agent.kind === 'deleted') return <span>{t('deletedAgent')}</span>;
+    if (agent.kind === 'named' && !agent.canOpen) return <bdi>{agent.name}</bdi>;
+    const label = agent.kind === 'named' ? <bdi>{agent.name}</bdi> : t('openAgent');
+    return (
+        <Link href={ROUTES.DASHBOARD_AGENT(agent.id)} className={LINK_STYLE}>
+            {label}
+        </Link>
     );
 }
 

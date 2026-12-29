@@ -165,7 +165,11 @@ export class IntegrationTaskSetsController {
 
     @Put('watchers')
     @RequireScopes('tasks:write')
-    @ApiOperation({ summary: "Set the task's watchers (the full set of user ids)" })
+    @ApiOperation({
+        summary: "Set the task's watchers (the full set of user ids)",
+        description:
+            'People who watch by their own choice are kept, and the answer lists them too. Everybody else who is not in the set stops watching.',
+    })
     async watchers(
         @CurrentUser() user: AuthenticatedUser,
         @Param('id', ParseUUIDPipe) id: string,
@@ -180,7 +184,9 @@ export class IntegrationTaskSetsController {
                 (row) => row.userId,
             );
             const wanted = [...new Set(dto.userIds)];
-            for (const userId of current.filter((existing) => !wanted.includes(existing))) {
+            const byChoice = await this.tasks.listWatchersByChoice(user.userId, id, scope);
+            const kept = new Set([...wanted, ...byChoice]);
+            for (const userId of current.filter((existing) => !kept.has(existing))) {
                 await this.tasks.removeWatcher(user.userId, id, userId, scope);
             }
             for (const userId of wanted.filter((next) => !current.includes(next))) {

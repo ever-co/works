@@ -6,6 +6,8 @@ import { FileDiff, Loader2, X } from 'lucide-react';
 import { cn } from '@/lib/utils/cn';
 import { getTaskDiffAction } from '@/app/actions/tasks';
 import type { TaskDiff, TaskDiffFile } from '@/lib/api/tasks';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 import { safePrUrl } from './TaskPrPill';
 
 /**
@@ -28,6 +30,9 @@ import { safePrUrl } from './TaskPrPill';
  *  - failures are keyed off the action's stable `code`, never a message
  *    (production redacts Server-Action messages).
  */
+
+const NEEDS_WORK = 'NEEDS_WORK';
+const REPOSITORY_CLOSED = 'REPOSITORY_CLOSED';
 
 const FAILURE_COPY: Record<string, 'notFound' | 'providerUnavailable' | 'failed'> = {
     NOT_FOUND: 'notFound',
@@ -122,7 +127,9 @@ export function TaskDiffSheet({
     onClose: () => void;
 }) {
     const t = useTranslations('dashboard.tasksPage.changesSheet');
+    const tAccess = useTranslations('dashboard.tasksPage.partAccess');
     const tCommon = useTranslations('common.ui');
+    const answerOf = useAnswerOf();
     const [loading, setLoading] = useState(false);
     const [data, setData] = useState<TaskDiff | null>(null);
     const [errorCode, setErrorCode] = useState<string | null>(null);
@@ -130,19 +137,25 @@ export function TaskDiffSheet({
     const load = useCallback(async () => {
         setLoading(true);
         setErrorCode(null);
-        const result = await getTaskDiffAction(taskId);
-        if (result.ok) {
+        const result = await answerOf(getTaskDiffAction(taskId), { canRepeat: true });
+        if (!isLostAnswer(result) && result.ok) {
             setData(result.data);
         } else {
             setData(null);
-            setErrorCode(result.code);
+            setErrorCode(isLostAnswer(result) ? 'DIFF_FAILED' : result.code);
         }
         setLoading(false);
-    }, [taskId]);
+    }, [answerOf, taskId]);
 
     useEffect(() => {
         if (open) void load();
     }, [open, load]);
+
+    const failureText = (code: string): string => {
+        if (code === NEEDS_WORK) return tAccess('changes');
+        if (code === REPOSITORY_CLOSED) return tAccess('repository');
+        return t(`errors.${FAILURE_COPY[code] ?? 'failed'}`);
+    };
 
     // Escape closes the sheet. Registered only while open so the board
     // keeps its own key handling (the `r` run shortcut) when it is not.
@@ -201,7 +214,7 @@ export function TaskDiffSheet({
 
                 {!loading && errorCode && (
                     <p className="text-xs text-danger" role="alert" data-testid="task-diff-error">
-                        {t(`errors.${FAILURE_COPY[errorCode] ?? 'failed'}`)}
+                        {failureText(errorCode)}
                     </p>
                 )}
 

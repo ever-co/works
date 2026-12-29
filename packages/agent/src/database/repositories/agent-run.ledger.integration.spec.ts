@@ -1,10 +1,13 @@
 import { DataSource } from 'typeorm';
+import { UsageMeter } from '@src/entities/_types';
 import { Agent, AgentStatus } from '@src/entities/agent.entity';
 import { AgentRun } from '@src/entities/agent-run.entity';
 import { Mission } from '@src/entities/mission.entity';
+import { PluginUsageCapability, PluginUsageEvent } from '@src/entities/plugin-usage-event.entity';
 import { Task } from '@src/entities/task.entity';
 import { ENTITIES } from '../_entities-inventory';
 import { AgentRunRepository, type RunLedgerQueryFilters } from './agent-run.repository';
+import { PluginUsageRepository } from './plugin-usage.repository';
 
 /**
  * Runs ledger (AW-09) — the window-shaped reads, executed against a real
@@ -69,7 +72,7 @@ describe('AgentRunRepository — runs ledger reads (integration)', () => {
     });
 
     beforeEach(async () => {
-        for (const entity of [AgentRun, Agent, Task, Mission]) {
+        for (const entity of [AgentRun, Agent, Task, Mission, PluginUsageEvent]) {
             await dataSource.getRepository(entity).clear();
         }
     });
@@ -360,6 +363,53 @@ describe('AgentRunRepository — runs ledger reads (integration)', () => {
         });
     });
 
+    describe('the runs behind a row of the spending by tool', () => {
+        const TOOL = 'search.query';
+
+        function seedCall(overrides: Partial<PluginUsageEvent>) {
+            const repository = dataSource.getRepository(PluginUsageEvent);
+            return repository.save(
+                repository.create({
+                    userId: USER,
+                    workId: WORK,
+                    pluginId: 'provider-a',
+                    capability: PluginUsageCapability.SEARCH,
+                    meter: UsageMeter.CREDITS,
+                    priceKey: TOOL,
+                    units: 1,
+                    costCents: 1,
+                    currency: 'usd',
+                    occurredAt: at('09:30'),
+                    ...overrides,
+                } as Partial<PluginUsageEvent>),
+            );
+        }
+
+        it('lists as many runs as the row counts, and those only', async () => {
+            const searched = await seedRun({ startedAt: at('09:00') });
+            const searchedToo = await seedRun({ startedAt: at('08:00') });
+            const readPages = await seedRun({ startedAt: at('07:00') });
+            const beforeMeters = await seedRun({ startedAt: at('06:00') });
+            await seedCall({ runId: searched.id });
+            await seedCall({ runId: searched.id });
+            await seedCall({ runId: searchedToo.id });
+            await seedCall({ runId: readPages.id, priceKey: 'extractor.page' });
+            await seedCall({ runId: beforeMeters.id, meter: null });
+            await seedCall({ runId: null });
+            await seedCall({ runId: readPages.id, userId: OTHER_USER });
+
+            const usage = new PluginUsageRepository(dataSource.getRepository(PluginUsageEvent));
+            const spend = await usage.getSpendByPriceKeyForUser(USER, WINDOW.from, WINDOW.to);
+            const listed = await page({ tool: TOOL });
+            const total = await runs.countLedger(USER, WINDOW, { tool: TOOL });
+
+            const row = spend.find((entry) => entry.key === TOOL);
+            expect(row).toMatchObject({ calls: 4, runs: 2 });
+            expect(listed.map((run) => run.id)).toEqual([searched.id, searchedToo.id]);
+            expect(total).toBe(row?.runs);
+        });
+    });
+
     describe('listOpenLedgerRuns', () => {
         it('lists queued, running and waiting runs whatever day they began, newest first', async () => {
             const sinceMonths = await seedRun({
@@ -565,6 +615,7 @@ describe('AgentRunRepository — runs ledger reads (integration)', () => {
                 triggerKinds: ['heartbeat'],
                 workId: WORK,
                 missionId: MISSION,
+                tool: 'search.query',
                 search: 'x',
             };
             const scope = { tenantId: null, organizationId: ORG };
@@ -587,7 +638,7 @@ describe('AgentRunRepository — runs ledger reads (integration)', () => {
             for (const sql of ledgerSql) {
                 // An unquoted `run.startedAt` / `ledgerTask.missionId` would
                 // be a lower-cased, non-existent column on Postgres.
-                expect(sql).not.toMatch(/(^|[^"])\b(run|ledgerTask)\.[a-zA-Z]+/);
+                expect(sql).not.toMatch(/(^|[^"])\b(run|ledgerTask|ledgerUsage)\.[a-zA-Z]+/);
             }
         });
     });

@@ -92,6 +92,8 @@ export function MessageRetryBar({
 }: MessageRetryBarProps) {
     const t = useTranslations('dashboard.aiChat.sendFailure');
     const tAccountBudget = useTranslations('dashboard.aiChat.accountBudget');
+    const tWorkBudget = useTranslations('dashboard.aiChat.workBudget');
+    const tWorkBudgetPage = useTranslations('dashboard.workDetail.settings.budgets');
     const locale = useLocale();
 
     if (sending) {
@@ -111,6 +113,9 @@ export function MessageRetryBar({
     const isAccountStop = failureCode === 'account_budget_exceeded';
     const failureLine = (): string => {
         if (isAccountStop) return tAccountBudget('noReply', { agent: agentName });
+        if (failureCode === 'work_budget_exceeded') {
+            return tWorkBudget('noReply', { agent: agentName, page: tWorkBudgetPage('title') });
+        }
         if (key === 'budgetRefused') return t('budgetRefused', { agent: agentName });
         if (key !== 'tooLong') return t(key);
         return t('tooLong', {

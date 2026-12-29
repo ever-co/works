@@ -19,6 +19,7 @@ import { DomainEventsModule } from '@ever-works/agent/domain-events';
 import {
     AgentsModule,
     SUB_AGENT_DELEGATION_RUNNER,
+    SUB_AGENT_DELEGATION_STARTER,
     SUB_AGENT_DELEGATION_DEPTH_RESOLVER,
     WORKFLOW_NODE_RUNNER,
     // Moved out of apps/api so the `workflow-run` Trigger.dev task can
@@ -37,6 +38,8 @@ import { SubAgentDelegationDepthResolverService } from '../agents/sub-agent-dele
 // `UnknownDependenciesException: TasksController (..., ?)`.
 import {
     KnowledgeBaseModule,
+    MemoryFactRecallService,
+    MemoryFactsModule,
     WorkSourceRepositoryRefreshService,
 } from '@ever-works/agent/services';
 // Agent execution v2 — the ONLY module that provides + exports
@@ -78,6 +81,7 @@ import { FleetRunRouterService } from '../fleet/fleet-run-router.service';
 import { createFleetAwareAgentTaskExecuteDispatcher } from '../fleet/fleet-agent-task.dispatcher';
 import {
     FLEET_GITHUB_INSTALLATION_RESYNC,
+    FLEET_MEMORY_FACTS,
     FLEET_WORK_SOURCE_REFRESH,
     FleetAgentTaskPlannerService,
 } from '../fleet/fleet-agent-task-planner.service';
@@ -150,6 +154,8 @@ function tasksControllers(): Type<unknown>[] {
         // ACTIVE SKILLS.
         AgentSkillsModule,
         KnowledgeBaseModule,
+        // `MemoryFactRecallService`, for the facts in a Task done on a person's own computer.
+        MemoryFactsModule,
         FleetApiModule,
         AgentActivityLogModule,
         // `work.updated` for a followed repository move (`WorkSourceRepositoryRefreshService`).
@@ -182,6 +188,7 @@ function tasksControllers(): Type<unknown>[] {
         // DatabaseModule / FacadesModule / AgentActivityLogModule imported above.
         WorkSourceRepositoryRefreshService,
         { provide: FLEET_WORK_SOURCE_REFRESH, useExisting: WorkSourceRepositoryRefreshService },
+        { provide: FLEET_MEMORY_FACTS, useExisting: MemoryFactRecallService },
         // The planner's "re-sync the GitHub App installations" step for a stale snapshot
         // (renamed repository). `GitHubAppInstallationRepository` comes from DatabaseModule;
         // `GitHubAppSyncService` is resolved lazily so this module does not import GitHubAppModule.
@@ -256,6 +263,8 @@ function tasksControllers(): Type<unknown>[] {
         // child run, and only this module has it.
         SubAgentDelegationRunnerService,
         { provide: SUB_AGENT_DELEGATION_RUNNER, useExisting: SubAgentDelegationRunnerService },
+        // The first half of the same runner, for the worker that walks a saved workflow.
+        { provide: SUB_AGENT_DELEGATION_STARTER, useExisting: SubAgentDelegationRunnerService },
         WorkflowNodeRunnerService,
         { provide: WORKFLOW_NODE_RUNNER, useExisting: WorkflowNodeRunnerService },
         // Judgment layer G9 — the depth seam. Without it the delegation
@@ -281,6 +290,7 @@ function tasksControllers(): Type<unknown>[] {
         AGENT_CHAT_REPLY_DISPATCHER,
         AGENT_CONVERSATION_REPLY_DISPATCHER,
         SUB_AGENT_DELEGATION_RUNNER,
+        SUB_AGENT_DELEGATION_STARTER,
         SUB_AGENT_DELEGATION_DEPTH_RESOLVER,
         WORKFLOW_NODE_RUNNER,
         ...ISOLATED_RUN_ADMISSION_TOKENS,

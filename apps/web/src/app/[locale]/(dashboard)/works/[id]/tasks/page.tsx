@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { TASK_DELIVERY_FILTER_GROUPS } from '@ever-works/contracts';
-import { readScopedTasks } from '@/lib/api/scoped-tasks';
+import { readScopedTasks, type ScopedTasksAddress } from '@/lib/api/scoped-tasks';
 import { workAPI } from '@/lib/api';
 import { Button } from '@/components/ui/button';
 import { TasksScopedSection } from '@/components/tasks/TasksScopedSection';
@@ -38,7 +38,7 @@ export default async function WorkTasksTabPage({
     searchParams,
 }: {
     params: Promise<{ id: string }>;
-    searchParams?: Promise<{ delivery?: string | string[]; shown?: string | string[] }>;
+    searchParams?: Promise<ScopedTasksAddress & { delivery?: string | string[] }>;
 }) {
     const { id } = await params;
     const query = (await searchParams) ?? {};
@@ -56,7 +56,7 @@ export default async function WorkTasksTabPage({
                 ...(delivery ? { deliveryState: TASK_DELIVERY_FILTER_GROUPS[delivery] } : {}),
             },
             { includeRun: true, includeDecisions: true, includeDelivery: true },
-            query.shown,
+            query,
         ),
         workAPI.getRunsSummary(id).catch(() => null),
         workAPI

@@ -8,7 +8,10 @@ import { AGENT_PERMISSIONS_DEFAULT } from '../entities/agent.entity';
 import { AgentsService } from './agents.service';
 import { AgentFileService } from './agent-file.service';
 import type { AgentDto } from './types';
-import { getAgentTemplate, listAgentTemplates, type AgentTemplate } from './agent-templates';
+import type { AgentGuardrails } from './guardrails';
+import { AgentTemplateSetupFailedError, type AgentLeftBySetup } from './agent-template-setup-error';
+import type { AgentTemplate } from './agent-templates';
+import { getReadyMadeAgent, listReadyMadeAgents } from './ready-made-agents';
 import type { OwnershipScope } from '../database/ownership-scope';
 // APW-04 T2 — the repo-template reader and its catalog rules (plan §7.1).
 import {
@@ -46,15 +49,28 @@ export interface CreateAgentFromTemplateInput {
     activate?: boolean;
 }
 
+/** What a new Agent still needs before it is the one its template describes. */
+interface AgentTemplateSetup {
+    templateSlug: string;
+    instructions: string;
+    guardrails: AgentGuardrails;
+    activate: boolean;
+}
+
+function describeError(error: unknown): string {
+    return error instanceof Error ? error.message : String(error);
+}
+
 /**
  * Wave 10 — prebuilt agent-template activation.
  *
  * Thin orchestration over the existing Agent surfaces: `AgentsService.create`
  * creates the row (owner-scoped, DRAFT status, same validation as manual
- * creation), `AgentFileService.write` persists the template's system
- * prompt as SOUL.md, and `AgentsService.setGuardrails` seeds the
- * review-before-act guardrails. No new persistence concepts — templates
- * are catalog data and the result is an ordinary Agent row.
+ * creation), `AgentsService.setGuardrails` seeds the review-before-act
+ * guardrails, and `AgentFileService.write` persists the template's system
+ * prompt as SOUL.md. An Agent that misses one of them is taken away again.
+ * No new persistence concepts — templates are catalog data and the result
+ * is an ordinary Agent row.
  */
 @Injectable()
 export class AgentTemplatesService {
@@ -93,12 +109,12 @@ export class AgentTemplatesService {
 
     /** The full prebuilt-template catalog. */
     list(): readonly AgentTemplate[] {
-        return listAgentTemplates();
+        return listReadyMadeAgents();
     }
 
     /** One template by slug — 404 when unknown. */
     get(slug: string): AgentTemplate {
-        const template = getAgentTemplate(slug);
+        const template = getReadyMadeAgent(slug);
         if (!template) {
             throw new NotFoundException(`Agent template "${slug}" not found.`);
         }
@@ -144,43 +160,24 @@ export class AgentTemplatesService {
             title: template.title,
             capabilities: template.capabilities,
             lane: input.lane ?? null,
+            templateSlug: slug,
             permissions: template.defaultPermissions,
         };
         const created = ownershipScope
             ? await this.agents.create(userId, createInput, ownershipScope)
             : await this.agents.create(userId, createInput);
 
-        // Persist the template's system prompt as the Agent's SOUL.md.
-        // Best-effort ordering: the Agent row exists first, so a failed
-        // file write surfaces loudly instead of leaving no Agent at all.
-        if (this.files) {
-            await this.files.write({
-                userId,
-                agentId: created.id,
-                name: 'SOUL.md',
-                body: template.systemPrompt,
-            });
-        } else {
-            this.logger.warn(
-                `AgentFileService unavailable — created "${created.id}" from template "${slug}" without SOUL.md.`,
-            );
-        }
-
-        // Seed the review-before-act guardrails and return the fresh DTO.
-        const guarded = ownershipScope
-            ? await this.agents.setGuardrails(
-                  userId,
-                  created.id,
-                  template.defaultGuardrails,
-                  ownershipScope,
-              )
-            : await this.agents.setGuardrails(userId, created.id, template.defaultGuardrails);
-        if (input.activate !== true) {
-            return guarded;
-        }
-        return ownershipScope
-            ? this.agents.resume(userId, created.id, ownershipScope)
-            : this.agents.resume(userId, created.id);
+        return this.setUpOrRemove(
+            userId,
+            created,
+            {
+                templateSlug: slug,
+                instructions: template.systemPrompt,
+                guardrails: template.defaultGuardrails,
+                activate: input.activate === true,
+            },
+            ownershipScope,
+        );
     }
 
     /**
@@ -233,6 +230,7 @@ export class AgentTemplatesService {
             title: template.title,
             capabilities: template.capabilities,
             lane: input.lane ?? null,
+            templateSlug: slug,
             // All false, taken from the entity's own default. The manifest's
             // `permissions` mapping was validated for SHAPE only and is never
             // applied (FR-10: the Provisioner's tools are granted separately,
@@ -243,29 +241,93 @@ export class AgentTemplatesService {
             ? await this.agents.create(userId, createInput, ownershipScope)
             : await this.agents.create(userId, createInput);
 
-        // Same ordering as the preset path: the Agent row exists first, so a
-        // failed file write surfaces loudly instead of leaving no Agent.
+        return this.setUpOrRemove(
+            userId,
+            created,
+            {
+                templateSlug: slug,
+                instructions: template.soul,
+                guardrails: REPO_TEMPLATE_GUARDRAILS,
+                activate: false,
+            },
+            ownershipScope,
+        );
+    }
+
+    /**
+     * Give a new Agent its limits and its instructions, or take it away again:
+     * without them it is a draft its owner could activate by mistake.
+     */
+    private async setUpOrRemove(
+        userId: string,
+        created: AgentDto,
+        setup: AgentTemplateSetup,
+        ownershipScope?: OwnershipScope,
+    ): Promise<AgentDto> {
+        try {
+            return await this.setUp(userId, created, setup, ownershipScope);
+        } catch (error) {
+            this.logger.error(
+                `Setting up "${created.id}" from template "${setup.templateSlug}" failed: ${describeError(error)}`,
+            );
+            const agentLeft = await this.removeUnfinished(userId, created, ownershipScope);
+            throw new AgentTemplateSetupFailedError(agentLeft, error);
+        }
+    }
+
+    /** The limits come first: whatever stops the set-up, no Agent stays behind without them. */
+    private async setUp(
+        userId: string,
+        created: AgentDto,
+        setup: AgentTemplateSetup,
+        ownershipScope?: OwnershipScope,
+    ): Promise<AgentDto> {
+        const guarded = ownershipScope
+            ? await this.agents.setGuardrails(userId, created.id, setup.guardrails, ownershipScope)
+            : await this.agents.setGuardrails(userId, created.id, setup.guardrails);
         if (this.files) {
-            await this.files.write({
+            const { newHash } = await this.files.write({
                 userId,
                 agentId: created.id,
                 name: 'SOUL.md',
-                body: template.soul,
+                body: setup.instructions,
             });
+            guarded.contentHash = newHash;
         } else {
             this.logger.warn(
-                `AgentFileService unavailable — created "${created.id}" from repo template "${slug}" without SOUL.md.`,
+                `AgentFileService unavailable — created "${created.id}" from template "${setup.templateSlug}" without SOUL.md.`,
             );
         }
-
+        if (!setup.activate) return guarded;
         return ownershipScope
-            ? this.agents.setGuardrails(
-                  userId,
-                  created.id,
-                  REPO_TEMPLATE_GUARDRAILS,
-                  ownershipScope,
-              )
-            : this.agents.setGuardrails(userId, created.id, REPO_TEMPLATE_GUARDRAILS);
+            ? this.agents.resume(userId, created.id, ownershipScope)
+            : this.agents.resume(userId, created.id);
+    }
+
+    /** Deletes the unfinished Agent, else archives it. Answers the Agent that is still there. */
+    private async removeUnfinished(
+        userId: string,
+        created: AgentDto,
+        ownershipScope?: OwnershipScope,
+    ): Promise<AgentLeftBySetup | null> {
+        try {
+            await this.agents.deleteHard(userId, created.id, ownershipScope);
+            return null;
+        } catch (error) {
+            this.logger.error(
+                `Could not delete the unfinished Agent "${created.id}": ${describeError(error)}`,
+            );
+        }
+        const left = { id: created.id, name: created.name };
+        try {
+            await this.agents.archive(userId, created.id, ownershipScope);
+            return { ...left, archived: true };
+        } catch (error) {
+            this.logger.error(
+                `Could not archive the unfinished Agent "${created.id}": ${describeError(error)}`,
+            );
+            return { ...left, archived: false };
+        }
     }
 
     /**

@@ -38,6 +38,8 @@ import { AppDeployTargetPicker } from './AppDeployTargetPicker';
 import { AppBlueprintPrompts, hasMissingRequiredPrompt } from './AppBlueprintPrompts';
 import { AppsCatalogBrowser } from './AppsCatalogBrowser';
 import type { AppBlueprintHandoff } from '@/lib/works/blueprint-handoff.shared';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 
 export interface AppWorkFormProps {
     /** Git provider plugin id selected in the sidebar (inspect + connection gate). */
@@ -107,6 +109,7 @@ export function AppWorkForm({
     handoff = null,
 }: AppWorkFormProps) {
     const t = useTranslations('dashboard.workCreation.app');
+    const answerOf = useAnswerOf();
     const locale = useLocale();
     const dateTimeText = useDateTimeText();
     const tReason = useTranslations('dashboard.workCreation.app.reasons');
@@ -242,14 +245,22 @@ export function AppWorkForm({
         setInspectRefusal(null);
         setCreateRefusal(null);
         startInspect(async () => {
-            const result = await inspectAppSourceAction({
-                repositoryUrl: canonicalRepositoryUrl(target) ?? target.trim(),
-                ...(gitProvider ? { gitProvider } : {}),
-                ...((blueprintOverride ?? chosenBlueprintId)
-                    ? { blueprintId: blueprintOverride ?? chosenBlueprintId }
-                    : {}),
-            });
+            const result = await answerOf(
+                inspectAppSourceAction({
+                    repositoryUrl: canonicalRepositoryUrl(target) ?? target.trim(),
+                    ...(gitProvider ? { gitProvider } : {}),
+                    ...((blueprintOverride ?? chosenBlueprintId)
+                        ? { blueprintId: blueprintOverride ?? chosenBlueprintId }
+                        : {}),
+                }),
+                { canRepeat: true },
+            );
             if (ticket !== inspectTicket.current) return;
+            if (isLostAnswer(result)) {
+                setPreview(null);
+                setInspectRefusal({ message: result.error });
+                return;
+            }
             if (!result.success) {
                 setPreview(null);
                 setInspectRefusal({
@@ -320,30 +331,37 @@ export function AppWorkForm({
                 deployTarget === 'none'
                     ? undefined
                     : preview.deployTargets[deployTarget]?.providerId;
-            const result = await createWork({
-                name: name.trim(),
-                slug: slug.trim(),
-                description: description.trim() || preview.repository.fullName,
-                organization: false,
-                gitProvider,
-                kind: 'app',
-                repositoryUrl: preview.repository.url,
-                repositoryMode: mode,
-                ...(ownerNeeded ? { targetOwner: owner } : {}),
-                ...(blueprintId ? { blueprintId } : {}),
-                // The install the App is for, with the Ever organization it belongs
-                // to: only with the Blueprint it was for, and never one without the
-                // other (the API checks the Organization against the Ever organization).
-                ...(handoffInstall && blueprintId === handoff?.blueprintId
-                    ? { installId: handoffInstall.installId, everOrg: handoffInstall.everOrg }
-                    : {}),
-                ...(providerId ? { deployProvider: providerId } : {}),
-                ...(showAutoProvision && !autoProvision ? { autoProvision: false } : {}),
-                ...(prompts.length > 0 ? { appEnv } : {}),
-            });
+            const result = await answerOf(
+                createWork({
+                    name: name.trim(),
+                    slug: slug.trim(),
+                    description: description.trim() || preview.repository.fullName,
+                    organization: false,
+                    gitProvider,
+                    kind: 'app',
+                    repositoryUrl: preview.repository.url,
+                    repositoryMode: mode,
+                    ...(ownerNeeded ? { targetOwner: owner } : {}),
+                    ...(blueprintId ? { blueprintId } : {}),
+                    // The install the App is for, with the Ever organization it belongs
+                    // to: only with the Blueprint it was for, and never one without the
+                    // other (the API checks the Organization against the Ever organization).
+                    ...(handoffInstall && blueprintId === handoff?.blueprintId
+                        ? { installId: handoffInstall.installId, everOrg: handoffInstall.everOrg }
+                        : {}),
+                    ...(providerId ? { deployProvider: providerId } : {}),
+                    ...(showAutoProvision && !autoProvision ? { autoProvision: false } : {}),
+                    ...(prompts.length > 0 ? { appEnv } : {}),
+                }),
+            );
             if (result.success && result.work) {
                 toast.success(t(`success.${mode}`));
                 router.push(ROUTES.DASHBOARD_WORK(result.work.id));
+                return;
+            }
+            if (isLostAnswer(result)) {
+                setCreateRefusal({ message: result.error });
+                toast.error(result.error);
                 return;
             }
             const refusal: FormRefusal = {

@@ -4,6 +4,7 @@ import {
 	HOME_SCHEDULE_KINDS,
 	homeCapTone,
 	homeRunChip,
+	homeScheduleOutcome,
 	homeWaitingTone,
 	isHomeBlockId,
 	isHomeDecisionOverdue,
@@ -30,6 +31,23 @@ describe('home contract', () => {
 		expect(HOME_SCHEDULE_KINDS).toHaveLength(9);
 		expect(new Set(HOME_SCHEDULE_KINDS).size).toBe(9);
 		expect(HOME_SCHEDULE_KINDS).toContain('app_upstream_sync');
+	});
+
+	it('tells a run that failed, was skipped or was stopped from one that worked', () => {
+		expect(['error', 'timeout', 'dispatch-failed'].map(homeScheduleOutcome)).toEqual([
+			'failed',
+			'failed',
+			'failed'
+		]);
+		expect(['budget-blocked', 'skipped', 'skipped-offline'].map(homeScheduleOutcome)).toEqual([
+			'skipped',
+			'skipped',
+			'skipped'
+		]);
+		expect(homeScheduleOutcome('interrupted')).toBe('cancelled');
+		for (const fine of ['completed', 'generated', 'generating', 'done', 'up_to_date', null]) {
+			expect(homeScheduleOutcome(fine)).toBeNull();
+		}
 	});
 
 	describe('parseHomeBlockIds', () => {

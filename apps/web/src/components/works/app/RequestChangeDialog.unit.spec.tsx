@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import messages from '../../../../messages/en.json';
+import { lostConnection, noAnswerToChange } from '@/lib/__tests__/lost-connection';
 
 /**
  * APW-08 T27 — **Request a change** on the App Work overview. Before this lane the web reached
@@ -50,21 +51,6 @@ async function openAndSubmit(text: string) {
 }
 
 describe('RequestChangeDialog (APW-08 T27)', () => {
-    it('keeps the text and asks to check first when no answer arrives', async () => {
-        requestMock.mockRejectedValue(new TypeError('Failed to fetch'));
-        renderWithIntl(<RequestChangeDialog workId="w-1" />);
-
-        await openAndSubmit('Add a dark mode toggle.');
-
-        const answer = await screen.findByTestId('app-change-lost');
-        expect(answer.textContent).toMatch(/check/i);
-        const field = screen.getByTestId('app-change-text') as HTMLTextAreaElement;
-        expect(field.value).toBe('Add a dark mode toggle.');
-        await waitFor(() =>
-            expect(screen.getByTestId('app-change-submit').hasAttribute('disabled')).toBe(false),
-        );
-    });
-
     it('files the change and links its Task', async () => {
         requestMock.mockResolvedValue({
             success: true,
@@ -113,6 +99,16 @@ describe('RequestChangeDialog (APW-08 T27)', () => {
         expect(screen.getByRole('alert').textContent).toBe(
             messages.dashboard.workDetail.appChange.errors.switchOff,
         );
+    });
+
+    it('keeps the request and says it may have been filed when no answer came', async () => {
+        requestMock.mockRejectedValue(lostConnection());
+        renderWithIntl(<RequestChangeDialog workId="w1" />);
+        await openAndSubmit('Add a dark mode toggle.');
+
+        expect(await screen.findByRole('alert')).toHaveTextContent(noAnswerToChange);
+        expect(screen.getByRole('link', { name: 'Check now' })).toHaveAttribute('href', '/tasks');
+        expect(screen.getByTestId('app-change-text')).toHaveValue('Add a dark mode toggle.');
     });
 
     it('cannot submit an empty request', () => {

@@ -62,6 +62,7 @@ export {
     followUpKeyOf,
 } from '../app-works/delivery-follow-up.service';
 export { decideDelivery } from '../app-works/task-delivery.rules';
+export { chatAuthorNamesFrom } from './task-chat-author-names';
 // APW-08 T11 / T50 (provided by TasksDomainModule) — the App Work Task columns kept in step with
 // the App spec, and the one-off backfill behind the `app-work-isolation-backfill` task.
 export {
@@ -102,11 +103,13 @@ export * from './task-extra-repos';
 // Repository-declared commands (EW-807) — the strict reader for
 // `.works/works.yml` `spec.tasks`, and the owner allow-list that admits it.
 export * from './repo-declared-commands';
+export * from './task-history';
 export * from './task-links';
 export * from './task-notification.service';
 export * from './task-people';
 export * from './task-mention-people.service';
 export * from './task-templates.service';
+export * from './task-template-agents';
 export {
     Task,
     TaskPriority,
@@ -172,6 +175,8 @@ export {
 // that plans reviews + records verdicts, and the review ledger.
 export * from './task-agent-review';
 export * from './task-agent-review.service';
+export * from './task-agent-last-review';
+export * from './agent-review-not-run.notice';
 export * from './task-dispatch-agents';
 export {
     TaskAgentReview,

@@ -91,6 +91,7 @@ import {
     WorkLifecycleService,
     WorkQueryService,
     WorkScheduleService,
+    type ScheduledRunSkip,
     WorkImportService,
     RepositoryManagementService,
     RepositoryStatus,
@@ -1752,14 +1753,20 @@ export class WorksController {
         const user = await this.authService.getUser(auth.userId);
         const schedule = await this.workScheduleService.updateSchedule(id, updateScheduleDto, user);
 
+        let skippedRun: ScheduledRunSkip | null = null;
         if (updateScheduleDto.runImmediately && schedule.status === WorkScheduleStatus.ACTIVE) {
             const scheduleEntity = await this.workScheduleService.getScheduleEntity(id, user);
-            void this.workGenerationService.runScheduledUpdate(scheduleEntity).catch((error) => {
-                this.logger.error(
-                    `Failed to start immediate scheduled update for work ${id}`,
-                    error instanceof Error ? error.stack : String(error),
-                );
-            });
+            skippedRun = await this.workGenerationService.skipOfManualRun(scheduleEntity);
+            if (!skippedRun) {
+                void this.workGenerationService
+                    .runScheduledUpdate(scheduleEntity)
+                    .catch((error) => {
+                        this.logger.error(
+                            `Failed to start immediate scheduled update for work ${id}`,
+                            error instanceof Error ? error.stack : String(error),
+                        );
+                    });
+            }
         }
 
         this.activityLogService
@@ -1772,6 +1779,23 @@ export class WorksController {
                 summary: `Updated schedule`,
             })
             .catch(() => {});
+
+        if (skippedRun) {
+            // The plan paused it after it was saved, so what was saved is no longer true.
+            const isPausedNow = skippedRun.reason === 'plan';
+            const current = isPausedNow
+                ? await this.workScheduleService.getSchedule(id, user)
+                : { schedule };
+            return {
+                status: 'success',
+                schedule: current.schedule,
+                run: {
+                    status: 'skipped',
+                    reason: skippedRun.reason,
+                    message: skippedRun.message,
+                },
+            };
+        }
 
         return {
             status: 'success',
@@ -1812,10 +1836,11 @@ export class WorksController {
     @HttpCode(HttpStatus.ACCEPTED)
     @ApiOperation({
         summary: 'Run scheduled update',
-        description: 'Manually trigger a scheduled update now',
+        description:
+            'Manually trigger a scheduled update now. `status` is `pending` when the update starts. It is `skipped` when nothing starts, with a `reason`: `work_paused`, `plan` (the plan no longer covers the schedule, which is paused now) or `account_cap`.',
     })
     @ApiParam({ name: 'id', description: 'Work ID' })
-    @ApiResponse({ status: 202, description: 'Scheduled update triggered' })
+    @ApiResponse({ status: 202, description: 'Scheduled update triggered, or skipped' })
     @ApiResponse({ status: 400, description: 'Schedule must be active to run' })
     async runScheduledUpdate(@CurrentUser() auth: AuthenticatedUser, @Param('id') id: string) {
         const user = await this.authService.getUser(auth.userId);
@@ -1826,6 +1851,29 @@ export class WorksController {
                 status: 'error',
                 message: 'Schedule must be active to run',
             });
+        }
+
+        const slug = schedule.work?.slug ?? id;
+        const skippedRun = await this.workGenerationService.skipOfManualRun(schedule);
+        if (skippedRun) {
+            this.activityLogService
+                .log({
+                    userId: auth.userId,
+                    workId: id,
+                    actionType: ActivityActionType.SCHEDULE_EXECUTED,
+                    action: 'schedule.not_started',
+                    status: ActivityStatus.CANCELLED,
+                    summary: `Scheduled update: ${skippedRun.message}`,
+                    details: { reason: skippedRun.reason },
+                })
+                .catch(() => {});
+
+            return {
+                status: 'skipped',
+                reason: skippedRun.reason,
+                slug,
+                message: skippedRun.message,
+            };
         }
 
         this.activityLogService
@@ -1848,7 +1896,7 @@ export class WorksController {
 
         return {
             status: 'pending',
-            slug: schedule.work?.slug ?? id,
+            slug,
             message: 'Scheduled update started',
         };
     }

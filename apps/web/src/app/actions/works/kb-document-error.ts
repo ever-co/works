@@ -6,7 +6,46 @@
 // module to be an async server action, so a synchronous, unit-testable
 // mapper cannot be exported from there. Keeping it here gives the action a
 // clean import and gives tests a direct unit seam.
+import type { ActionResult } from '@/app/actions/plugins';
 import { ApiResponseError } from '@/lib/api/server-api';
+import type { KbSaveProblem } from '@/lib/kb/save-problem';
+
+/** The answer of a document action; `problem` lets the screen say why in the page language. */
+export interface KbActionResult<T> extends ActionResult<T> {
+    problem?: KbSaveProblem;
+}
+
+const PROBLEM_BY_CODE: Partial<Record<string, KbSaveProblem>> = {
+    KbContentConflict: 'conflict',
+    KbDocumentLocked: 'locked',
+    KbPathTaken: 'pathTaken',
+};
+
+const PROBLEM_BY_STATUS: Partial<Record<number, KbSaveProblem>> = {
+    401: 'signedOut',
+    403: 'forbidden',
+    423: 'locked',
+};
+
+const TEXT_BY_PROBLEM: Partial<Record<KbSaveProblem, string>> = {
+    conflict: 'The text of this document changed in the meantime.',
+    locked: 'This document is locked.',
+};
+
+/** `undefined`: nothing more is known than that it failed. */
+export function kbSaveProblem(error: unknown): KbSaveProblem | undefined {
+    if (!(error instanceof ApiResponseError)) return undefined;
+    const named = error.code ? PROBLEM_BY_CODE[error.code] : undefined;
+    return named ?? PROBLEM_BY_STATUS[error.statusCode];
+}
+
+export function kbActionFailure(error: unknown, fallback: string): KbActionResult<never> {
+    return {
+        success: false,
+        error: toSafeActionError(error, fallback),
+        problem: kbSaveProblem(error),
+    };
+}
 
 /**
  * Map a caught error to a SAFE, user-facing string so raw API error messages
@@ -28,6 +67,9 @@ import { ApiResponseError } from '@/lib/api/server-api';
  */
 export function toSafeActionError(error: unknown, fallback: string): string {
     if (error instanceof ApiResponseError) {
+        const problem = kbSaveProblem(error);
+        const text = problem ? TEXT_BY_PROBLEM[problem] : undefined;
+        if (text) return text;
         const status = error.statusCode;
         // Client errors (4xx): surface a curated, business-safe message for
         // the codes the KB flows actually produce; never echo the raw string.

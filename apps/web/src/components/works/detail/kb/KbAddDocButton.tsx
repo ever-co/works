@@ -8,6 +8,7 @@ import { useRouter } from '@/i18n/navigation';
 import { cn } from '@/lib/utils/cn';
 import { ROUTES } from '@/lib/constants';
 import { encodeAddressPath } from '@/lib/utils/address-part';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { Button, type ButtonProps } from '@/components/ui/button';
 import { createKbDocumentAction } from '@/app/actions/works/kb-document';
 import { KbAddDocModal, type KbAddDocResult } from './KbAddDocModal';
@@ -66,6 +67,7 @@ export function KbAddDocButton({
     children,
 }: KbAddDocButtonProps) {
     const t = useTranslations('dashboard.workDetail.kb.addDoc');
+    const answerOf = useAnswerOf();
     const router = useRouter();
     const [open, setOpen] = useState(false);
     const [error, setError] = useState<string | null>(null);
@@ -75,19 +77,16 @@ export function KbAddDocButton({
         (result: KbAddDocResult) => {
             setError(null);
             startTransition(async () => {
-                // Without the catch a lost connection takes the whole page away,
-                // and with it what the person typed.
-                const unanswered: Awaited<ReturnType<typeof createKbDocumentAction>> = {
-                    success: false,
-                };
-                const outcome = await createKbDocumentAction({
-                    workId,
-                    class: result.targetClass,
-                    title: result.title,
-                    description: result.description.length > 0 ? result.description : null,
-                    tags: result.tags,
-                    body: starterBodyFor(starter, result.targetClass),
-                }).catch(() => unanswered);
+                const outcome = await answerOf(
+                    createKbDocumentAction({
+                        workId,
+                        class: result.targetClass,
+                        title: result.title,
+                        description: result.description.length > 0 ? result.description : null,
+                        tags: result.tags,
+                        body: starterBodyFor(starter, result.targetClass),
+                    }),
+                );
                 if (outcome.success && outcome.data) {
                     setOpen(false);
                     onCreated?.();
@@ -102,7 +101,7 @@ export function KbAddDocButton({
                 }
             });
         },
-        [onCreated, router, starter, t, workId],
+        [answerOf, onCreated, router, starter, t, workId],
     );
 
     const onCancel = useCallback(() => {

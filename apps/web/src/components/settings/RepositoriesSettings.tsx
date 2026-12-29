@@ -15,6 +15,7 @@ import type {
     SaveRepoConnectionInput,
 } from '@/lib/api/repo-connections';
 import type { GitHubAppInstallationDto } from '@/lib/api/github-app';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import {
     createRepoConnection,
     deleteRepoConnection,
@@ -92,6 +93,7 @@ export function RepositoriesSettings({
     installations,
 }: RepositoriesSettingsProps) {
     const t = useTranslations('dashboard.settings.repositories');
+    const answerOf = useAnswerOf();
     const dateTimeText = useDateTimeText();
     const [repos, setRepos] = useState(initialRepos);
     const [editing, setEditing] = useState<'new' | RepoConnectionDto | null>(null);
@@ -159,7 +161,7 @@ export function RepositoriesSettings({
                 if (envFiles.length > 0) {
                     payload.envFiles = envFiles.filter((file) => file.path.trim());
                 }
-                const result = await createRepoConnection(payload);
+                const result = await answerOf(createRepoConnection(payload));
                 if (!result.success || !result.data) {
                     toast.error(result.error || t('saveError'));
                     return;
@@ -168,7 +170,9 @@ export function RepositoriesSettings({
                 toast.success(t('created'));
                 closeForm();
             } else if (editing) {
-                const result = await updateRepoConnection(editing.id, buildPayload());
+                const result = await answerOf(updateRepoConnection(editing.id, buildPayload()), {
+                    canRepeat: true,
+                });
                 if (!result.success || !result.data) {
                     toast.error(result.error || t('saveError'));
                     return;
@@ -187,7 +191,7 @@ export function RepositoriesSettings({
     const handleDelete = async (repo: RepoConnectionDto) => {
         setPending(true);
         try {
-            const result = await deleteRepoConnection(repo.id);
+            const result = await answerOf(deleteRepoConnection(repo.id));
             if (!result.success) {
                 toast.error(result.error || t('deleteError'));
                 return;
@@ -204,7 +208,9 @@ export function RepositoriesSettings({
         if (editing === 'new' || !editing) return;
         setPending(true);
         try {
-            const result = await revealRepoConnectionEnvFiles(editing.id);
+            const result = await answerOf(revealRepoConnectionEnvFiles(editing.id), {
+                canRepeat: true,
+            });
             if (!result.success || !result.data) {
                 toast.error(result.error || t('envFiles.revealError'));
                 return;
@@ -221,7 +227,9 @@ export function RepositoriesSettings({
         setPending(true);
         try {
             const files = envFiles.filter((file) => file.path.trim());
-            const result = await saveRepoConnectionEnvFiles(editing.id, files);
+            const result = await answerOf(saveRepoConnectionEnvFiles(editing.id, files), {
+                canRepeat: true,
+            });
             if (!result.success || !result.data) {
                 toast.error(result.error || t('envFiles.saveError'));
                 return;
@@ -240,7 +248,7 @@ export function RepositoriesSettings({
     const handleImport = async (installationRepoId: string) => {
         setPendingImportId(installationRepoId);
         try {
-            const result = await importRepoConnectionFromGithubApp(installationRepoId);
+            const result = await answerOf(importRepoConnectionFromGithubApp(installationRepoId));
             if (!result.success || !result.data) {
                 toast.error(result.error || t('importError'));
                 return;

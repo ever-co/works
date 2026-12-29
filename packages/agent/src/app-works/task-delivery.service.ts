@@ -645,7 +645,10 @@ export class TaskDeliveryService implements TaskDeliveryTracker {
         }
         if (needsTransition && this.transitions) {
             try {
-                await this.transitions.transition(task, TaskStatus.DONE, { actorType: 'user' });
+                await this.transitions.transition(task, TaskStatus.DONE, {
+                    actorType: 'user',
+                    actorUserId: userId,
+                });
             } catch (error) {
                 await this.compareAndSet(task.id, 'closed_without_deploy', {
                     deliveryState: from,

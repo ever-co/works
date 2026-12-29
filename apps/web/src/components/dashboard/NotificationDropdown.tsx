@@ -14,8 +14,10 @@ import {
 } from '@/app/actions/notifications';
 import { toast } from 'sonner';
 import { Bell, BellOff } from 'lucide-react';
+import { LoadFailedNotice } from '@/components/common/LoadFailedNotice';
 import { Tooltip } from '@/components/ui/tooltip';
 import { NotificationItem } from '@/components/notifications/NotificationItem';
+import { useNotificationWords } from '@/components/notifications/notification-words';
 import { countsAsUnread } from '@/components/notifications/counts-as-unread';
 import { isSafeNavTarget } from '@/components/notifications/safe-nav-target';
 import {
@@ -25,6 +27,7 @@ import {
 import { notificationsHref } from '@/components/notifications/notifications-view';
 import { HeaderCountBadge } from './HeaderCountBadge';
 import { ROUTES } from '@/lib/constants';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 
 interface NotificationDropdownProps {
     className?: string;
@@ -39,6 +42,8 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
     const tPage = useTranslations('dashboard.notificationsPage');
     const tMuted = useTranslations('dashboard.mutedNotifications');
     const tCommon = useTranslations('common.ui');
+    const wordsOf = useNotificationWords();
+    const answerOf = useAnswerOf();
     const router = useRouter();
     const [isOpen, setIsOpen] = useState(false);
     const [notifications, setNotifications] = useState<Notification[]>([]);
@@ -73,9 +78,8 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
             console.error('Failed to fetch notifications:', error);
             if (showsMutedRef.current !== showsMuted) return;
             setHasReadFailed(true);
-            toast.error(t('notifications.fetchFailed'));
         }
-    }, [t, showsMuted]);
+    }, [showsMuted]);
 
     // Returns the freshly-fetched count so the polling effect can compare
     // previous-vs-current without racing the React commit (the
@@ -121,12 +125,13 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
             for (const n of newOnes.reverse()) {
                 if (n.category !== 'ai_credits' || n.isRead) continue;
                 const fire = n.type === 'error' ? toast.error : toast.warning;
-                fire(n.title, { description: n.message });
+                const words = wordsOf(n);
+                fire(words.title, { description: words.message });
             }
         } catch (error) {
             console.error('Failed to fetch notifications for toast surfacing:', error);
         }
-    }, []);
+    }, [wordsOf]);
 
     // Initial load and polling
     useEffect(() => {
@@ -153,27 +158,26 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
         [fetchUnreadCount],
     );
 
+    const loadNotifications = useCallback(async () => {
+        setIsLoading(true);
+        try {
+            await fetchNotifications();
+        } finally {
+            if (showsMutedRef.current === showsMuted) setIsLoading(false);
+        }
+    }, [fetchNotifications, showsMuted]);
+
     // Fetch notifications when dropdown opens
     useEffect(() => {
-        if (isOpen) {
-            const loadNotifications = async () => {
-                setIsLoading(true);
-                try {
-                    await fetchNotifications();
-                } finally {
-                    if (showsMutedRef.current === showsMuted) setIsLoading(false);
-                }
-            };
-
-            void loadNotifications();
-        }
-    }, [isOpen, fetchNotifications, showsMuted]);
+        if (isOpen) void loadNotifications();
+    }, [isOpen, loadNotifications]);
 
     const showMuted = (muted: boolean) => {
         if (muted === showsMutedRef.current) return;
         showsMutedRef.current = muted;
         setShowsMuted(muted);
         setNotifications([]);
+        setHasReadFailed(false);
     };
 
     const toggleOpen = () => {
@@ -199,7 +203,7 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
     }, [isOpen]);
 
     const handleMarkAsRead = async (notificationId: string) => {
-        const result = await markNotificationAsRead(notificationId);
+        const result = await answerOf(markNotificationAsRead(notificationId), { canRepeat: true });
         if (result.success) {
             setNotifications((prev) =>
                 prev.map((n) => (n.id === notificationId ? { ...n, isRead: true } : n)),
@@ -213,16 +217,18 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
     };
 
     const handleMarkAllAsRead = async () => {
-        const result = await markAllNotificationsAsRead();
+        const result = await answerOf(markAllNotificationsAsRead(), { canRepeat: true });
         if (result.success) {
             setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })));
             setUnreadCount(0);
             announceNotificationsChange('bell', { kind: 'allRead' });
+        } else if (result.error) {
+            toast.error(result.error);
         }
     };
 
     const handleDismiss = async (notificationId: string) => {
-        const result = await dismissNotification(notificationId);
+        const result = await answerOf(dismissNotification(notificationId), { canRepeat: true });
         if (result.success) {
             setNotifications((prev) => prev.filter((n) => n.id !== notificationId));
             const notification = notifications.find((n) => n.id === notificationId);
@@ -241,8 +247,12 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
         mutedOnly: showsMuted,
     });
 
+    // After a failure the line about it stays while the list is read again.
+    const showsSpinner = isLoading && !hasReadFailed;
+    const isEmpty = !isLoading && !hasReadFailed && notifications.length === 0;
+    const showsRows = !showsSpinner && notifications.length > 0;
+
     const emptyText = (): string => {
-        if (hasReadFailed) return t('notifications.fetchFailed');
         if (showsMuted) return tMuted('empty');
         return t('notifications.empty');
     };
@@ -321,11 +331,20 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
                     </div>
 
                     <div className="max-h-96 overflow-y-auto">
-                        {isLoading ? (
+                        {hasReadFailed && (
+                            <LoadFailedNotice
+                                text={t('notifications.fetchFailed')}
+                                onRetry={() => void loadNotifications()}
+                                isRetrying={isLoading}
+                                className="rounded-none border-x-0 border-t-0"
+                            />
+                        )}
+                        {showsSpinner && (
                             <div className="p-8 flex items-center justify-center">
                                 <div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin" />
                             </div>
-                        ) : notifications.length === 0 ? (
+                        )}
+                        {isEmpty && (
                             <div className="p-8 text-center">
                                 <Bell
                                     className="w-12 h-12 mx-auto text-text-muted dark:text-text-muted-dark mb-3"
@@ -335,7 +354,8 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
                                     {emptyText()}
                                 </p>
                             </div>
-                        ) : (
+                        )}
+                        {showsRows && (
                             <div className="divide-y divide-border dark:divide-border-dark">
                                 {notifications.map((notification) => (
                                     <NotificationItem

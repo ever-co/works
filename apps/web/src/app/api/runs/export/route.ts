@@ -16,12 +16,15 @@ import { applyBffWorkspaceScope } from '@/lib/api/bff-scope';
 const ALLOWED_PARAMS = new Set([
     'granularity',
     'date',
+    'windowDays',
     'timezone',
     'agentId',
     'kind',
     'status',
+    'failureCode',
     'workId',
     'missionId',
+    'tool',
     'q',
     'format',
 ]);

@@ -236,6 +236,11 @@ export const FEED_ACTION_NARRATORS: Readonly<Record<string, NarratorEntry>> = {
         key: 'appSpecNewerAccepted',
         params: { version: detailsCount('appSpecVersion'), work: WORK_NAME },
     },
+    // "Run now" that started nothing has the type of a run, and did not run.
+    'schedule.not_started': {
+        key: 'scheduleNotStarted',
+        params: { work: WORK_NAME },
+    },
 };
 
 /** The fallback message key for an action type with no bespoke narration. */

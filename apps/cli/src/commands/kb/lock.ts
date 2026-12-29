@@ -6,6 +6,7 @@ import { requireAuth } from '../auth';
 import { getHttpClient } from '../../services/http-client';
 import { failCommand } from '../../utils/script-command';
 import { resolveWorkId } from '../work/works';
+import { documentAddress } from './documents';
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const VALID_LOCK_MODES = new Set<string>(KB_LOCK_MODES);
@@ -25,13 +26,7 @@ async function resolveDocId(
 ): Promise<string> {
     if (UUID_RE.test(idOrPath)) return idOrPath;
 
-    const safe = idOrPath
-        .split('/')
-        .map((segment) => encodeURIComponent(segment))
-        .join('/');
-    const { data } = await http.get<{ id: string }>(
-        `/works/${encodeURIComponent(workId)}/kb/documents/${safe}`,
-    );
+    const { data } = await http.get<{ id: string }>(documentAddress(workId, idOrPath));
     return data.id;
 }
 

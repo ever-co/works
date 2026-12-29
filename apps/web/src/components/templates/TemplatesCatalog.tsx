@@ -68,6 +68,7 @@ import {
     updateCustomTemplate,
 } from '@/app/actions/dashboard/templates';
 import { cn } from '@/lib/utils/cn';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import {
     CreateCustomTemplateDialog,
     type CustomizationStartedArgs,
@@ -518,6 +519,7 @@ export function TemplatesCatalog({
     customizationAiProviders,
 }: TemplatesCatalogProps) {
     const t = useTranslations('dashboard.templates');
+    const answerOf = useAnswerOf();
     const [templates, setTemplates] = useState(initialTemplates);
     const [loadFailed, setLoadFailed] = useState(initialLoadFailed);
     const [currentDefaultTemplateId, setCurrentDefaultTemplateId] = useState(defaultTemplateId);
@@ -637,7 +639,7 @@ export function TemplatesCatalog({
             if (transitions.length > 0) {
                 // Pick up the new `lastCustomizedAt` and any template fields
                 // refreshed by the agent run.
-                const refreshed = await refreshTemplates({ kind });
+                const refreshed = await answerOf(refreshTemplates({ kind }), { canRepeat: true });
                 if (!cancelled && refreshed.success) {
                     setTemplates(refreshed.templates.sort(compareTemplates));
                     setCurrentDefaultTemplateId(refreshed.defaultTemplateId);
@@ -651,7 +653,7 @@ export function TemplatesCatalog({
             cancelled = true;
             window.clearInterval(interval);
         };
-    }, [inFlightIdsKey, kind, t]);
+    }, [answerOf, inFlightIdsKey, kind, t]);
 
     const handleCustomizationStarted = ({ customization, template }: CustomizationStartedArgs) => {
         const summary = toCustomizationSummary(customization);
@@ -662,7 +664,7 @@ export function TemplatesCatalog({
             // takes over.
             setCustomizeTargetId(template.id);
             void (async () => {
-                const refreshed = await refreshTemplates({ kind });
+                const refreshed = await answerOf(refreshTemplates({ kind }), { canRepeat: true });
                 if (refreshed.success) {
                     setTemplates(
                         refreshed.templates
@@ -753,7 +755,9 @@ export function TemplatesCatalog({
     const handleSetDefault = (templateId: string) => {
         startSavingDefault(() => {
             void (async () => {
-                const result = await setDefaultTemplate({ kind, templateId });
+                const result = await answerOf(setDefaultTemplate({ kind, templateId }), {
+                    canRepeat: true,
+                });
 
                 if (!result.success || !result.defaultTemplateId) {
                     toast.error(result.error || t('messages.defaultFailed'));
@@ -787,25 +791,30 @@ export function TemplatesCatalog({
         startAddingTemplate(() => {
             void (async () => {
                 const result = editingTemplate
-                    ? await updateCustomTemplate(editingTemplate.id, {
-                          kind,
-                          name: formState.name.trim() || undefined,
-                          description: formState.description.trim() || undefined,
-                          framework: formState.framework.trim() || undefined,
-                          previewImageUrl: formState.previewImageUrl.trim() || null,
-                          branch: formState.branch.trim() || undefined,
-                          betaBranch: formState.betaBranch.trim() || null,
-                      })
-                    : await addCustomTemplate({
-                          kind,
-                          repositoryUrl,
-                          name: formState.name.trim() || undefined,
-                          description: formState.description.trim() || undefined,
-                          framework: formState.framework.trim() || undefined,
-                          previewImageUrl: formState.previewImageUrl.trim() || undefined,
-                          branch: formState.branch.trim() || undefined,
-                          betaBranch: formState.betaBranch.trim() || undefined,
-                      });
+                    ? await answerOf(
+                          updateCustomTemplate(editingTemplate.id, {
+                              kind,
+                              name: formState.name.trim() || undefined,
+                              description: formState.description.trim() || undefined,
+                              framework: formState.framework.trim() || undefined,
+                              previewImageUrl: formState.previewImageUrl.trim() || null,
+                              branch: formState.branch.trim() || undefined,
+                              betaBranch: formState.betaBranch.trim() || null,
+                          }),
+                          { canRepeat: true },
+                      )
+                    : await answerOf(
+                          addCustomTemplate({
+                              kind,
+                              repositoryUrl,
+                              name: formState.name.trim() || undefined,
+                              description: formState.description.trim() || undefined,
+                              framework: formState.framework.trim() || undefined,
+                              previewImageUrl: formState.previewImageUrl.trim() || undefined,
+                              branch: formState.branch.trim() || undefined,
+                              betaBranch: formState.betaBranch.trim() || undefined,
+                          }),
+                      );
 
                 if (!result.success || !result.template) {
                     toast.error(
@@ -843,11 +852,13 @@ export function TemplatesCatalog({
 
         startForkingTemplate(() => {
             void (async () => {
-                const result = await forkTemplate({
-                    kind,
-                    templateId: forkDialogTemplate.id,
-                    targetOwner: forkTargetOwner,
-                });
+                const result = await answerOf(
+                    forkTemplate({
+                        kind,
+                        templateId: forkDialogTemplate.id,
+                        targetOwner: forkTargetOwner,
+                    }),
+                );
 
                 if (!result.success || !result.template || !result.defaultTemplateId) {
                     toast.error(result.error || t('messages.forkFailed'));
@@ -888,14 +899,16 @@ export function TemplatesCatalog({
 
         startArchivingTemplate(() => {
             void (async () => {
-                const result = await archiveCustomTemplate(archiveDialogTemplate.id, { kind });
+                const result = await answerOf(
+                    archiveCustomTemplate(archiveDialogTemplate.id, { kind }),
+                );
 
                 if (!result.success || !result.templateId) {
                     toast.error(result.error || t('messages.archiveFailed'));
                     return;
                 }
 
-                const refreshed = await refreshTemplates({ kind });
+                const refreshed = await answerOf(refreshTemplates({ kind }), { canRepeat: true });
                 if (refreshed.success) {
                     setTemplates(refreshed.templates.sort(compareTemplates));
                     setCurrentDefaultTemplateId(refreshed.defaultTemplateId);
@@ -915,7 +928,7 @@ export function TemplatesCatalog({
 
         startSyncingTemplate(() => {
             void (async () => {
-                const result = await syncCustomTemplateWithBase(syncDialogTemplate.id);
+                const result = await answerOf(syncCustomTemplateWithBase(syncDialogTemplate.id));
 
                 if (!result.success || !result.template) {
                     toast.error(result.error || t('messages.syncBaseFailed'));
@@ -939,7 +952,7 @@ export function TemplatesCatalog({
     const handleRefreshTemplates = () => {
         startRefreshingTemplates(() => {
             void (async () => {
-                const result = await refreshTemplates({ kind });
+                const result = await answerOf(refreshTemplates({ kind }), { canRepeat: true });
 
                 if (!result.success) {
                     toast.error(result.error || t('messages.refreshFailed'));

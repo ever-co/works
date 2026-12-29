@@ -15,9 +15,11 @@ import type {
     AgentRunSessionStatus,
     ListRunSessionsQuery,
 } from '@/lib/api/agents.shared';
+import type { WorkMemberRole } from '@/lib/api/enums';
 import { listRunSessionsAction } from '@/app/actions/agents';
 import { useSessionPolling } from '@/lib/hooks/use-session-polling';
 import { formatCompactTokens } from '@/components/tasks/TaskRunChip';
+import { QueuedReason } from '@/components/runs/QueuedReason';
 import { GateChip } from '@/components/tasks/GateChip';
 import { countFailedRequired } from '@/components/tasks/TaskChecksSection';
 import { useRunDurationText } from './use-run-duration-text';
@@ -71,11 +73,15 @@ function sessionDurationMs(session: AgentRunSession): number | null {
 function SessionRow({
     session,
     agentName,
+    isAgentPaused,
     workName,
+    workRole,
 }: {
     session: AgentRunSession;
     agentName: string;
+    isAgentPaused: boolean | undefined;
     workName: string | null;
+    workRole: WorkMemberRole | undefined;
 }) {
     const t = useTranslations('dashboard.agentsPage.sessions');
     const locale = useLocale();
@@ -87,14 +93,7 @@ function SessionRow({
         ? t(`status.${session.status}`)
         : session.status;
     const durationMs = sessionDurationMs(session);
-    // "Waiting for a concurrency slot" for the gate's concurrency parks;
-    // any other reason renders as plain text.
-    const queuedReason =
-        session.status === 'queued' && session.queuedReason
-            ? session.queuedReason.startsWith('concurrency')
-                ? t('queuedConcurrency')
-                : session.queuedReason
-            : null;
+    const isHeld = session.status === 'queued' && Boolean(session.queuedReason);
 
     return (
         <li
@@ -108,7 +107,7 @@ function SessionRow({
                     this Link) so the two targets never nest. */}
                 <Link
                     href={ROUTES.DASHBOARD_AGENT_SESSION(session.id)}
-                    className="flex items-center gap-3 min-w-0 flex-1"
+                    className="flex flex-wrap items-center gap-x-3 gap-y-1.5 min-w-0 flex-1"
                     data-testid="agent-session-detail-link"
                 >
                     {/* Status pill */}
@@ -165,7 +164,7 @@ function SessionRow({
                     {/* Current activity — plain text by contract, never markup. */}
                     <span
                         dir="auto"
-                        className="text-xs text-text-secondary dark:text-text-secondary-dark truncate flex-1 min-w-0"
+                        className="text-xs text-text-secondary dark:text-text-secondary-dark truncate flex-1 min-w-0 basis-full empty:hidden @3xl/main:basis-0 @3xl/main:empty:block"
                         title={session.currentActivity ?? undefined}
                     >
                         {session.currentActivity ?? session.summary ?? ''}
@@ -234,27 +233,42 @@ function SessionRow({
                     </Link>
                 )}
             </div>
-            {queuedReason && (
+            {isHeld && (
                 <p
                     className="mt-1.5 text-[11px] text-text-muted dark:text-text-muted-dark"
                     data-testid="agent-session-queued-reason"
                 >
-                    {queuedReason}
+                    <QueuedReason
+                        code={session.queuedReason}
+                        agentId={session.agentId}
+                        isAgentPaused={isAgentPaused}
+                        workId={session.workId}
+                        workRole={workRole}
+                    />
                 </p>
             )}
         </li>
     );
 }
 
+const NO_ROLES: Record<string, WorkMemberRole | undefined> = {};
+const NOTHING_KNOWN: Record<string, boolean | undefined> = {};
+
 export function AgentSessionsClient({
     initialSessions,
     agentNames,
+    pausedAgents = NOTHING_KNOWN,
     workNames,
+    workRoles = NO_ROLES,
 }: {
     initialSessions: AgentRunSession[];
     /** id → display name maps, server-resolved once. */
     agentNames: Record<string, string>;
+    /** Whether each Agent is paused. A run can stay held a while after its Agent runs again. */
+    pausedAgents?: Record<string, boolean | undefined>;
     workNames: Record<string, string>;
+    /** The person's own role per Work, for what they may change there. */
+    workRoles?: Record<string, WorkMemberRole | undefined>;
 }) {
     const t = useTranslations('dashboard.agentsPage.sessions');
     const [sessions, setSessions] = useState(initialSessions);
@@ -321,6 +335,9 @@ export function AgentSessionsClient({
         agentNames[session.agentId] ?? `${session.agentId.slice(0, 8)}…`;
     const workNameOf = (session: AgentRunSession) =>
         session.workId ? (workNames[session.workId] ?? `${session.workId.slice(0, 8)}…`) : null;
+
+    const workRoleOf = (session: AgentRunSession) =>
+        session.workId ? workRoles[session.workId] : undefined;
 
     return (
         <div data-testid="agent-sessions">
@@ -397,7 +414,9 @@ export function AgentSessionsClient({
                                         key={session.id}
                                         session={session}
                                         agentName={agentNameOf(session)}
+                                        isAgentPaused={pausedAgents[session.agentId]}
                                         workName={null}
+                                        workRole={workRoleOf(session)}
                                     />
                                 ))}
                             </ul>
@@ -411,7 +430,9 @@ export function AgentSessionsClient({
                             key={session.id}
                             session={session}
                             agentName={agentNameOf(session)}
+                            isAgentPaused={pausedAgents[session.agentId]}
                             workName={workNameOf(session)}
+                            workRole={workRoleOf(session)}
                         />
                     ))}
                 </ul>

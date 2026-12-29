@@ -134,6 +134,7 @@ export function WhatsNewClient({
                     value={view.category}
                     onChange={showInAddress}
                     categoriesWithEntries={feed.categoriesWithEntries}
+                    hasRoomToWrap
                 />
                 <div className="mt-6">
                     <ChangelogList

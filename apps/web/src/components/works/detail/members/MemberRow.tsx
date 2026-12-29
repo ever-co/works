@@ -91,27 +91,28 @@ export function MemberRow({
 
     return (
         <>
-            <div className="px-4 py-3 flex items-center gap-4">
-                <div className="w-10 h-10 rounded-full bg-surface-tertiary dark:bg-surface-tertiary-dark flex items-center justify-center text-text-secondary dark:text-text-secondary-dark font-medium">
+            <div className="px-4 py-3 flex flex-wrap items-center gap-x-4 gap-y-2 @lg/main:flex-nowrap">
+                <div className="w-10 h-10 shrink-0 rounded-full bg-surface-tertiary dark:bg-surface-tertiary-dark flex items-center justify-center text-text-secondary dark:text-text-secondary-dark font-medium">
                     {member.username.charAt(0).toUpperCase()}
                 </div>
                 <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
                         <span
                             dir="auto"
-                            className="font-medium text-text dark:text-text-dark truncate"
+                            className="min-w-0 font-medium text-text dark:text-text-dark [overflow-wrap:anywhere]"
                         >
                             {member.username}
                         </span>
                     </div>
                     <p
                         dir="auto"
-                        className="text-sm text-text-secondary dark:text-text-secondary-dark truncate"
+                        className="text-sm text-text-secondary dark:text-text-secondary-dark [overflow-wrap:anywhere]"
                     >
                         {member.email}
                     </p>
                 </div>
-                <div className="flex items-center gap-2">
+                {/* On a phone the controls take a line of their own, below the name and as far in. */}
+                <div className="flex basis-full items-center gap-2 ps-14 @lg/main:basis-auto @lg/main:ps-0">
                     {canManage ? (
                         <Select
                             value={member.role}
