@@ -12,10 +12,12 @@ import { MarkdownText } from '@/components/markdown/markdown-text';
 import { RepresentableEmphasis } from '@/components/markdown/representable-emphasis';
 import { cn } from '@/lib/utils/cn';
 import { updateKbDocumentAction } from '@/app/actions/works/kb-document';
+import { KeptTextNotice } from '@/components/common/KeptTextNotice';
 import { LeaveDialog } from '@/components/works/detail/home-page/HomePageDialogs';
 import { useLeaveGuard } from '@/components/works/detail/home-page/use-leave-guard';
 import { useAutosaveStatus, type SaveStatus } from '@/lib/kb/use-autosave-status';
 import { mergeLineChanges } from '@/lib/kb/merge-line-changes';
+import { readKeptText, writeKeptText } from '@/lib/kb/use-kept-text';
 import {
     WorkbenchWikilinkExtension,
     type WikilinkSuggestionItem,
@@ -77,6 +79,17 @@ export interface TiptapEditorProps {
 
 const DEFAULT_AUTOSAVE_DEBOUNCE_MS = 800;
 
+/** A typed text and the server's text it was typed on, so a later visit can still compare the two. */
+interface KeptBody {
+    body: string;
+    baseBody: string;
+    baseRevision?: number;
+}
+
+function keptBodyKey(documentId: string): string {
+    return `work-document:${documentId}`;
+}
+
 export function TiptapEditor({
     workId,
     document,
@@ -108,6 +121,30 @@ export function TiptapEditor({
     // confirmed saved (`null`: none), and whether a save is in flight.
     const unsavedRef = useRef<string | null>(null);
     const inFlightRef = useRef(false);
+    // The document whose text from an earlier visit was already looked for.
+    const lookedForKeptRef = useRef<string | null>(null);
+    const [isFromEarlier, setIsFromEarlier] = useState(false);
+
+    // Written straight to the tab, not by an effect: a save that was on its way
+    // when the person left still answers here, with no component to render.
+    const noteUnsaved = useCallback(
+        (text: string | null) => {
+            unsavedRef.current = text;
+            const isUnsaved = text !== null && text !== baseBodyRef.current;
+            const kept = isUnsaved
+                ? {
+                      fields: {
+                          body: text,
+                          baseBody: baseBodyRef.current,
+                          baseRevision: baseRevisionRef.current,
+                      },
+                      baseContentHash: baseHashRef.current,
+                  }
+                : null;
+            writeKeptText<KeptBody>(keptBodyKey(document.id), kept);
+        },
+        [document.id],
+    );
 
     const save = useCallback(
         async ({ candidate }: { candidate: string }) => {
@@ -130,12 +167,17 @@ export function TiptapEditor({
                 inFlightRef.current = false;
             }
             if (result.success) {
-                // Typed nothing more while it saved: nothing is unsaved now.
-                if (unsavedRef.current === candidate) unsavedRef.current = null;
                 const confirmedBody = result.data?.body ?? candidate;
-                baseHashRef.current = result.data?.contentHash ?? baseHashRef.current;
-                baseRevisionRef.current = result.data?.revision ?? baseRevisionRef.current;
-                baseBodyRef.current = confirmedBody;
+                const isStillOpen = docIdRef.current === document.id;
+                if (isStillOpen) {
+                    baseHashRef.current = result.data?.contentHash ?? baseHashRef.current;
+                    baseRevisionRef.current = result.data?.revision ?? baseRevisionRef.current;
+                    baseBodyRef.current = confirmedBody;
+                    // Typed nothing more while it saved: nothing is unsaved now.
+                    const isAllSaved = unsavedRef.current === candidate;
+                    noteUnsaved(isAllSaved ? null : unsavedRef.current);
+                    setIsFromEarlier(false);
+                }
                 if (result.data) onSaved?.(result.data);
                 return { success: true, confirmedBody };
             }
@@ -143,7 +185,7 @@ export function TiptapEditor({
             if (isKeepingMine) keepMineRef.current = true;
             return { success: false, error: result.error, problem: result.problem };
         },
-        [workId, document.id, onSaved],
+        [workId, document.id, onSaved, noteUnsaved],
     );
 
     const autosave = useAutosaveStatus({
@@ -157,7 +199,7 @@ export function TiptapEditor({
     const hasTyped = autosave.status !== 'idle';
     const isWatchingTab = hasTyped && !isRefused;
     // A save on its way needs no question inside the app: it lands on the next
-    // page too. A refused one would be lost, so its links wait for an answer.
+    // page too. A refused one is in this tab only, so its links wait for an answer.
     const guard = useLeaveGuard(isRefused);
 
     useEffect(() => {
@@ -234,6 +276,21 @@ export function TiptapEditor({
         },
     });
 
+    const showServerBody = useCallback(() => {
+        const next = initialBody ?? (isBodyDto(document) ? document.body : '');
+        baseHashRef.current = document.contentHash;
+        baseRevisionRef.current = document.revision;
+        propHashRef.current = document.contentHash;
+        baseBodyRef.current = next;
+        unsavedRef.current = null;
+        keepMineRef.current = false;
+        autosave.reset(next);
+        // `emitUpdate: false` so the new text doesn't fire the autosave
+        // listener we just reset above (Tiptap 3 takes an options object; v2
+        // took a bare boolean).
+        editor?.commands.setContent(next, { emitUpdate: false });
+    }, [document, initialBody, editor, autosave]);
+
     // Reset the autosave machine + editor content whenever the parent
     // swaps to a different document.
     useEffect(() => {
@@ -281,26 +338,40 @@ export function TiptapEditor({
             baseBodyRef.current = serverBody;
             autosave.reset(serverBody);
             editor?.commands.setContent(merged, { emitUpdate: false });
-            unsavedRef.current = merged === serverBody ? null : merged;
+            noteUnsaved(merged === serverBody ? null : merged);
             if (merged !== serverBody) autosave.schedule(merged);
             return;
         }
         docIdRef.current = document.id;
-        const next = initialBody ?? (isBodyDto(document) ? document.body : '');
-        baseHashRef.current = document.contentHash;
-        baseRevisionRef.current = document.revision;
-        propHashRef.current = document.contentHash;
-        baseBodyRef.current = next;
-        unsavedRef.current = null;
-        keepMineRef.current = false;
-        autosave.reset(next);
-        if (editor) {
-            // `emitUpdate: false` so the document swap doesn't fire the
-            // autosave listener we just reset above (Tiptap 3 takes an
-            // options object; v2 took a bare boolean).
-            editor.commands.setContent(next, { emitUpdate: false });
+        showServerBody();
+    }, [document, initialBody, editor, autosave, noteUnsaved, showServerBody]);
+
+    // A text an earlier visit left unsaved comes back as if it was typed now, on
+    // the body it was typed on: when the server's is newer, the effect above
+    // takes that in, and a clash ends in the conflict banner.
+    useEffect(() => {
+        if (!editor || lookedForKeptRef.current === document.id) return;
+        lookedForKeptRef.current = document.id;
+        const kept = readKeptText<KeptBody>(keptBodyKey(document.id));
+        setIsFromEarlier(false);
+        if (!kept) return;
+        const { body, baseBody, baseRevision } = kept.fields;
+        const isOlderRead = (document.revision ?? 0) < (baseRevision ?? 0);
+        const isSavedMeanwhile = body === baseBodyRef.current && !isOlderRead;
+        if (isSavedMeanwhile) {
+            noteUnsaved(null);
+            return;
         }
-    }, [document, initialBody, editor, autosave]);
+        baseHashRef.current = kept.baseContentHash;
+        baseRevisionRef.current = baseRevision;
+        propHashRef.current = kept.baseContentHash;
+        baseBodyRef.current = baseBody;
+        noteUnsaved(body);
+        autosave.reset(baseBody);
+        editor.commands.setContent(body, { emitUpdate: false });
+        autosave.schedule(body);
+        setIsFromEarlier(true);
+    }, [document, editor, autosave, noteUnsaved]);
 
     // Wire the editor's `update` event into the autosave scheduler.
     useEffect(() => {
@@ -308,14 +379,14 @@ export function TiptapEditor({
         const onUpdate = () => {
             const md = readMarkdown(editor);
             if (typeof md !== 'string') return;
-            unsavedRef.current = md;
+            noteUnsaved(md);
             autosave.schedule(md);
         };
         editor.on('update', onUpdate);
         return () => {
             editor.off('update', onUpdate);
         };
-    }, [editor, autosave]);
+    }, [editor, autosave, noteUnsaved]);
 
     // Save the text as it is over the newer body (whose change — say, a
     // renamed document's links — is then lost in this document).
@@ -327,7 +398,15 @@ export function TiptapEditor({
         autosave.schedule(md);
     };
 
+    const discardKept = () => {
+        noteUnsaved(null);
+        showServerBody();
+        setIsFromEarlier(false);
+    };
+
     const reload = () => {
+        // The person asks for the server's text: a kept one would come back over it.
+        writeKeptText(keptBodyKey(document.id), null);
         if (onReload) {
             onReload();
             return;
@@ -376,6 +455,16 @@ export function TiptapEditor({
             ) : null}
 
             <KbNotSavedBanner kind={autosave.errorKind} onRetry={autosave.retry} />
+
+            {isFromEarlier ? (
+                <div className="mx-4 mt-1">
+                    <KeptTextNotice
+                        testId="kb-workbench-kept"
+                        disabled={autosave.status === 'saving'}
+                        onDiscard={discardKept}
+                    />
+                </div>
+            ) : null}
 
             <LeaveDialog
                 isOpen={guard.isAsking}
