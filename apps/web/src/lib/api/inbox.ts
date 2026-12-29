@@ -86,6 +86,8 @@ export interface ReplyInboxInput {
      * option other than the recommended one, must carry `text` saying why.
      */
     requireReason?: boolean;
+    /** Approving a stopped action that changed since: the change the person has seen. */
+    confirmedChange?: string;
 }
 
 export interface InboxDecisionListResult {
