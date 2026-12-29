@@ -79,6 +79,8 @@ The bell sits in the dashboard header on every page.
   the critical ones, such as an exhausted credit balance — deliberately have no dismiss button and
   stay until the underlying condition is fixed.
 - **Empty state** reads _"No new notifications"_.
+- **When the list could not be loaded**, a line in the dropdown says so and offers **Try again**. What
+  was loaded before stays below it.
 - **Credit alerts also toast.** When a new `ai_credits` notification arrives between polls, it
   surfaces as a toast even if you never open the dropdown, so a depleted provider is hard to miss.
 
