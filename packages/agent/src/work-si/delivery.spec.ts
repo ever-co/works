@@ -9,9 +9,9 @@ import { HostedModelGateway } from './gateway';
 import { ReleaseStore } from './store';
 import { WorkSiService } from './work-si.service';
 
-jest.mock('../services/work-ownership.service', () => ({ WorkOwnershipService: class {} }));
+jest.mock('../services/work-ownership.service', () => ({ WorkOwnershipService: jest.fn() }));
 jest.mock('../generators/data-generator/data-generator.service', () => ({
-    DataGeneratorService: class {},
+    DataGeneratorService: jest.fn(),
 }));
 
 const workId = 'c125d079-80d4-400a-a99d-9b99d41c2b72';
@@ -97,7 +97,9 @@ async function fixture() {
     await db.getRepository('Work').insert(work);
     const registry = new SiteRegistry();
     const store = new ReleaseStore(db);
-    const binding = registry.resolve(work)!;
+    const binding = registry.resolve(work);
+    const key = registry.signingKey;
+    if (!binding || !key) throw new Error('Missing fixture publication settings');
     const release = {
         id: '6850f76c-bfcd-4ce2-b03f-6f7dfa1c8668',
         scope: binding.scope,
@@ -108,14 +110,14 @@ async function fixture() {
         activatedAt: new Date().toISOString(),
         sources: [{ slug: 'clock', title: 'Clock', description: 'Tracks time' }],
     };
-    await store.publish(binding, registry.signingKey!, 0, release);
+    await store.publish(binding, key, 0, release);
     const works = new WorkRepository(rows);
     const service = new WorkSiService(works, {} as never, {} as never, store, { planWorkSi });
     const answer = jest
         .spyOn(HostedModelGateway.prototype, 'complete')
         .mockResolvedValue(JSON.stringify({ answer: 'It tracks time.', sources: ['clock'] }));
     const visit = () => service.visitor(origin, { question: 'How does Clock work?' });
-    return { answer, binding, registry, release, service, store, visit, work, works };
+    return { answer, binding, key, release, service, store, visit, work, works };
 }
 
 it.each([
@@ -123,13 +125,13 @@ it.each([
     { step: 'admission', reads: 2, calls: 0 },
     { step: 'reply', reads: 3, calls: 1 },
 ])('withholds $step on a withdrawal at the final Work lookup', async ({ step, reads, calls }) => {
-    const { answer, binding, registry, service, store, visit, works } = await fixture();
+    const { answer, binding, key, service, store, visit, works } = await fixture();
     const read = jest.spyOn(store, 'read');
     const load = works.findByIdForAccess.bind(works);
     let withdrawn = false;
     jest.spyOn(works, 'findByIdForAccess').mockImplementation(async (...args) => {
         if (!withdrawn && read.mock.calls.length === reads) {
-            await store.publish(binding, registry.signingKey!, 1);
+            await store.publish(binding, key, 1);
             withdrawn = true;
         }
         return load(...args);
@@ -141,7 +143,7 @@ it.each([
 });
 
 it('keeps the active publication through a reservation and refuses a changed revision', async () => {
-    const { answer, binding, registry, release, service, store, visit, works } = await fixture();
+    const { answer, binding, key, release, service, store, visit, works } = await fixture();
     await expect(service.manifest(origin)).resolves.toMatchObject({ work_si_release: release.id });
     await expect(visit()).resolves.toMatchObject({ work_si_release: release.id });
     expect(answer).toHaveBeenCalledTimes(1);
@@ -150,7 +152,7 @@ it('keeps the active publication through a reservation and refuses a changed rev
     jest.spyOn(store, 'read').mockImplementation(async (...args) => {
         const head = await read(...args);
         if (++reads === 2)
-            await store.publish(binding, registry.signingKey!, 1, {
+            await store.publish(binding, key, 1, {
                 ...release,
                 id: 'b6f3a5a9-4269-40d3-bc42-715b2cfd115f',
             });
