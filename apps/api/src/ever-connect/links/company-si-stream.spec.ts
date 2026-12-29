@@ -117,15 +117,16 @@ describe('Company SI server events', () => {
         const { post, client } = setup(events(progress));
         const disconnect = new AbortController();
         let refreshed = false;
-        post.mockImplementationOnce(async () => {
+        post.mockImplementationOnce(() => {
             refreshed = true;
-            return Response.json(grant);
+            return Promise.resolve(Response.json(grant));
         }).mockResolvedValueOnce(events(answer));
         await expect(
             client.consult(
                 query,
-                async () => {
+                () => {
                     if (refreshed) disconnect.abort();
+                    return Promise.resolve();
                 },
                 disconnect.signal,
             ),

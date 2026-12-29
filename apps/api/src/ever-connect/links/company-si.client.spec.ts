@@ -228,11 +228,12 @@ describe('Company SI client', () => {
             const check = jest
                 .fn(valid)
                 .mockResolvedValueOnce(undefined)
-                .mockImplementationOnce(async () => {
-                    if (cause === 'removed') throw new Error('Membership changed');
+                .mockImplementationOnce(() => {
+                    if (cause === 'removed') return Promise.reject(new Error('Membership changed'));
                     if (cause === 'cancelled') disconnect.abort();
                     if (cause === 'expired')
                         jest.spyOn(Date, 'now').mockReturnValue(signed.expires_at * 1000);
+                    return Promise.resolve();
                 });
             post.mockResolvedValueOnce(Response.json(signed))
                 .mockResolvedValueOnce(Response.json({ run: result.run }))
@@ -258,14 +259,14 @@ describe('Company SI client', () => {
         'rechecks before each poll when membership withdrawal is %s',
         async (withdraw) => {
             let permitted = true;
-            const check = jest.fn(async () => {
-                if (!permitted) throw new Error('Membership changed');
-            });
+            const check = jest.fn(() =>
+                permitted ? Promise.resolve() : Promise.reject(new Error('Membership changed')),
+            );
             post.mockResolvedValueOnce(Response.json(signed))
                 .mockResolvedValueOnce(Response.json({ run: result.run }))
-                .mockImplementationOnce(async () => {
+                .mockImplementationOnce(() => {
                     permitted = !withdraw;
-                    return Response.json({ run: result.run, status: 'running' });
+                    return Promise.resolve(Response.json({ run: result.run, status: 'running' }));
                 })
                 .mockResolvedValueOnce(Response.json(result));
             const answer = client.consult(query, check);
