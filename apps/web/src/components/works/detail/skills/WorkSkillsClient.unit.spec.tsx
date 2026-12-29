@@ -11,7 +11,9 @@ const actions = vi.hoisted(() => ({
     loadWorkSkillsAction: vi.fn(),
     updateBindingAction: vi.fn(),
 }));
+const toastError = vi.hoisted(() => vi.fn());
 vi.mock('@/app/actions/skills', () => actions);
+vi.mock('sonner', () => ({ toast: { error: toastError } }));
 vi.mock('@/i18n/navigation', () => ({
     Link: ({ href, children }: { href: string; children: React.ReactNode }) => (
         <a href={href}>{children}</a>
@@ -90,7 +92,10 @@ describe('Skills tab of a Work', () => {
 
         fireEvent.click(screen.getByRole('switch', { name: 'Generation: House style' }));
 
-        expect(await screen.findByRole('alert')).toBeInTheDocument();
+        await waitFor(() =>
+            expect(toastError).toHaveBeenCalledWith('The change was not saved. Try again.'),
+        );
+        expect(screen.queryByRole('alert')).not.toBeInTheDocument();
         expect(actions.updateBindingAction).toHaveBeenCalledWith('binding-style', {
             injectIntoGenerator: true,
         });
@@ -156,5 +161,15 @@ describe('Skills tab of a Work', () => {
         fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
 
         expect(await screen.findByText('House style')).toBeInTheDocument();
+    });
+
+    it('says on the page why the list could not be loaded again', async () => {
+        actions.loadWorkSkillsAction.mockRejectedValue(new Error(''));
+        renderTab(null);
+
+        fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+
+        expect(await screen.findByRole('alert')).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'Try again' })).toBeEnabled();
     });
 });

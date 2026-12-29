@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
+import { toast } from 'sonner';
 import {
     createBindingAction,
     deleteBindingAction,
@@ -65,7 +66,10 @@ export function WorkSkillsClient({ workId, hasGeneration, initialSkills, initial
             await task();
             return true;
         } catch (failure) {
-            setError(readableErrorMessage(failure, failedText));
+            const reason = readableErrorMessage(failure, failedText);
+            // A line above a long list would go unseen and move the row from under the pointer.
+            if (skills) toast.error(reason);
+            else setError(reason);
             return false;
         } finally {
             setBusyIds((ids) => withoutId(ids, id));
