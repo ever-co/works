@@ -7,7 +7,10 @@ import { WorkInfo } from '@/components/works/detail/overview/WorkInfo';
 import { WorkStats } from '@/components/works/detail/overview/WorkStats';
 import { WorkConfig } from '@/components/works/detail/overview/WorkConfig';
 import { WorkMissions } from '@/components/works/detail/overview/WorkMissions';
-import { AppHealthSection } from '@/components/works/detail/overview/AppHealthSection';
+import {
+    AppHealthSection,
+    readAppRuntimeState,
+} from '@/components/works/detail/overview/AppHealthSection';
 import { AppLauncherExposureCard } from '@/components/works/detail/overview/AppLauncherExposureCard';
 import { AppUpstreamCard } from '@/components/works/app/AppUpstreamCard';
 import { AppSourceStatusCard } from '@/components/works/app/AppSourceStatusCard';
@@ -189,6 +192,7 @@ export default async function WorkOverviewPage({ params }: Params) {
                 comparisonsCount={work.comparisonsCount ?? 0}
                 work={work}
                 serverMetrics={serverMetrics}
+                appState={isApp ? readAppRuntimeState(id) : undefined}
             />
 
             {/* EW-602: per-Work budget overview + top plugins + spend trend */}

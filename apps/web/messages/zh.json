@@ -13394,6 +13394,7 @@
                         "title": "内存不足",
                         "suggestion": "请提高 build.resources.memory（当前为 {memory}）或减小构建的堆大小。在此运行器上，构建最多可使用 {max}。"
                     },
+                    "outOfMemoryWithoutSizes": "请提高 build.resources.memory 或减小构建的堆大小。",
                     "diskFull": {
                         "title": "磁盘空间不足",
                         "suggestion": "在构建设置中开启“构建前回收运行器磁盘”，或使用 .dockerignore 文件缩小构建上下文。"
@@ -23213,6 +23214,7 @@
                     "d90": "90 天"
                 },
                 "totals": "按标价 {cost} · {tokens} 个 token · {requests} 次请求",
+                "totalsWithoutPrice": "{tokens} 个 token · {requests} 次请求",
                 "topModel": "使用最多的模型 {model}",
                 "tokensOnly": "仅 token",
                 "unknownModels": "不含未知模型（{models}）的 {count} 次请求：仅 token",

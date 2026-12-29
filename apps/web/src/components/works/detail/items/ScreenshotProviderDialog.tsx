@@ -56,7 +56,7 @@ export function ScreenshotProviderDialog({
 
                 <DialogFooter>
                     <Button
-                        variant="secondary"
+                        variant="ghost"
                         onClick={() => onOpenChange(false)}
                         disabled={isSubmitting}
                     >

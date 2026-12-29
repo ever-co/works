@@ -113,7 +113,7 @@ export function PolicyFamiliesEditor({ node }: { node: FleetNodeView }) {
                     return (
                         <div
                             key={family}
-                            className="flex flex-wrap items-center justify-between gap-3 px-4 py-3"
+                            className="flex flex-col items-start gap-3 px-4 py-3 @md/main:flex-row @md/main:items-center @md/main:justify-between"
                         >
                             <div className="min-w-0">
                                 <label

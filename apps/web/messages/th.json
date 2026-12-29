@@ -13394,6 +13394,7 @@
                         "title": "หน่วยความจำไม่พอ",
                         "suggestion": "เพิ่ม build.resources.memory (ตอนนี้ {memory}) หรือลดขนาด heap ของบิลด์ บนรันเนอร์นี้บิลด์ใช้ได้สูงสุด {max}"
                     },
+                    "outOfMemoryWithoutSizes": "เพิ่ม build.resources.memory หรือลดขนาด heap ของบิลด์",
                     "diskFull": {
                         "title": "พื้นที่ดิสก์ไม่พอ",
                         "suggestion": "เปิด “คืนพื้นที่ดิสก์ของรันเนอร์ก่อนบิลด์” ในการตั้งค่าบิลด์ หรือลดขนาด build context ด้วยไฟล์ .dockerignore"
@@ -23213,6 +23214,7 @@
                     "d90": "90 วัน"
                 },
                 "totals": "{cost} ตามราคาประกาศ · {tokens} โทเค็น · {requests} คำขอ",
+                "totalsWithoutPrice": "{tokens} โทเค็น · {requests} คำขอ",
                 "topModel": "โมเดลหลัก: {model}",
                 "tokensOnly": "เฉพาะโทเค็น",
                 "unknownModels": "ไม่รวม {count} คำขอบนโมเดลที่ไม่รู้จัก ({models}): เฉพาะโทเค็น",

@@ -13777,6 +13777,7 @@
                         "title": "Паметта свърши",
                         "suggestion": "Увеличете build.resources.memory (в момента {memory}) или намалете размера на heap-а на билда. На този runner билдът може да използва най-много {max}."
                     },
+                    "outOfMemoryWithoutSizes": "Увеличете build.resources.memory или намалете размера на heap-а на билда.",
                     "diskFull": {
                         "title": "Дисковото пространство свърши",
                         "suggestion": "Включете „Освобождаване на диска на runner-а преди билда“ в настройките на билда или намалете контекста на билда с файл .dockerignore."
@@ -23212,6 +23213,7 @@
                     "d90": "90 дни"
                 },
                 "totals": "по ценова листа: {cost} · токени: {tokens} · заявки: {requests}",
+                "totalsWithoutPrice": "токени: {tokens} · заявки: {requests}",
                 "topModel": "основен модел: {model}",
                 "tokensOnly": "само токени",
                 "unknownModels": "без заявките към неизвестни модели: {count} ({models}), само токени",

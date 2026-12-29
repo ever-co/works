@@ -1,5 +1,6 @@
 'use client';
 
+import { Suspense, use } from 'react';
 import { Work } from '@/lib/api/types-only';
 import { cn } from '@/lib/utils/cn';
 import { getGenerationStatusConfig } from '@/lib/utils/generation-status';
@@ -10,6 +11,7 @@ import { useWorkDetail } from '../WorkDetailContext';
 import {
     getWorkCapabilities,
     WORK_METRIC_DEFINITIONS,
+    type AppRuntimeState,
     type WorkMetricId,
     type WorkMetricState,
     type WorkMetricUnavailableReason,
@@ -18,7 +20,8 @@ import {
 } from '@ever-works/contracts';
 import { WORK_METRIC_PRESENTATION } from './work-metric-presentation';
 import { resolveWorkMetrics } from './resolve-work-metrics';
-import { workMetricHref } from './work-metric-links';
+import { workMetricHref, type WorkMetricLinkContext } from './work-metric-links';
+import { appRuntimeStateLabel } from './AppHealthCard';
 
 interface WorkStatsProps {
     work: Work;
@@ -28,6 +31,11 @@ interface WorkStatsProps {
     comparisonsCount: number;
     /** The numbers the server counts; `null` when they could not be read. */
     serverMetrics?: WorkMetricsResponse | null;
+    /**
+     * The state of an App, `null` when it could not be read. An App has no address on its Work, so
+     * without it the tile would call a live App "not deployed". Its tile alone waits for the answer.
+     */
+    appState?: Promise<AppRuntimeState | null>;
 }
 
 const NUMBER_SIZE = 'text-xl sm:text-2xl';
@@ -146,6 +154,11 @@ function StatCard({
     );
 }
 
+/** The size of a value that is a word, see `LONG_STATUS_SIZE`. */
+function lettersStyle(label: string) {
+    return { '--letters': countLettersOfLongestWord(label) } as React.CSSProperties;
+}
+
 function getGenerationStatusStat(
     work: Work,
     t: ReturnType<typeof useTranslations>,
@@ -162,8 +175,76 @@ function getGenerationStatusStat(
         icon: <Icon className={cn('w-3 h-3 sm:w-4 sm:h-4', config.animate && 'animate-spin')} />,
         iconColor: config.stat.iconColor,
         valueSize: config.labelKey === 'generatedWithWarnings' ? LONG_STATUS_SIZE : STATUS_SIZE,
-        valueStyle: { '--letters': countLettersOfLongestWord(label) } as React.CSSProperties,
+        valueStyle: lettersStyle(label),
     };
+}
+
+interface MetricTileProps extends Pick<StatCardProps, 'valueSize' | 'valueStyle'> {
+    metric: WorkMetricValue;
+    linkContext: WorkMetricLinkContext;
+}
+
+function MetricTile({ metric, linkContext, valueSize, valueStyle }: MetricTileProps) {
+    const t = useTranslations('dashboard.workDetail.stats');
+    const definition = WORK_METRIC_DEFINITIONS[metric.id];
+    const presentation = WORK_METRIC_PRESENTATION[metric.id];
+    const Icon = presentation.icon;
+    const unavailable = metric.state !== 'ok';
+
+    return (
+        <StatCard
+            metricId={metric.id}
+            title={t(definition.labelKey)}
+            // An unresolved metric shows an em-dash, never a fabricated 0:
+            // "no data yet" and "zero" are different claims.
+            value={unavailable ? '—' : (metric.value ?? '—')}
+            hint={unavailable ? t(hintKeyOf(metric)) : undefined}
+            href={workMetricHref(metric, linkContext)}
+            icon={<Icon className="w-3 h-3 sm:w-4 sm:h-4" />}
+            iconColor={unavailable ? 'text-text-muted' : presentation.iconColor}
+            className={unavailable ? 'text-text-muted dark:text-text-muted-dark' : undefined}
+            valueSize={valueSize}
+            valueStyle={valueStyle}
+        />
+    );
+}
+
+interface AppDeployStatusTileProps {
+    appState: Promise<AppRuntimeState | null>;
+    linkContext: WorkMetricLinkContext;
+}
+
+function AppDeployStatusTile({ appState, linkContext }: AppDeployStatusTileProps) {
+    const t = useTranslations('dashboard.workDetail.appDeploy.status');
+    const state = use(appState);
+    if (state === null) {
+        return (
+            <MetricTile
+                metric={{ id: 'deploy-status', state: 'error' }}
+                linkContext={linkContext}
+            />
+        );
+    }
+
+    const labelKey = appRuntimeStateLabel(state);
+    if (labelKey === 'notDeployed') {
+        return (
+            <MetricTile
+                metric={{ id: 'deploy-status', state: 'not_deployed' }}
+                linkContext={linkContext}
+            />
+        );
+    }
+
+    const label = t(labelKey);
+    return (
+        <MetricTile
+            metric={{ id: 'deploy-status', state: 'ok', value: label }}
+            linkContext={linkContext}
+            valueSize={STATUS_SIZE}
+            valueStyle={lettersStyle(label)}
+        />
+    );
 }
 
 /**
@@ -185,6 +266,7 @@ export function WorkStats({
     comparisonsCount,
     work,
     serverMetrics = null,
+    appState,
 }: WorkStatsProps) {
     const t = useTranslations('dashboard.workDetail.stats');
     const tStatus = useTranslations('dashboard.workDetail.status');
@@ -215,9 +297,6 @@ export function WorkStats({
     return (
         <div className="grid grid-cols-[repeat(auto-fit,minmax(170px,1fr))] gap-4 w-full h-auto">
             {values.map((metric) => {
-                const definition = WORK_METRIC_DEFINITIONS[metric.id];
-                const presentation = WORK_METRIC_PRESENTATION[metric.id];
-
                 // The generation-status tile keeps its bespoke status icon,
                 // colour and small-text treatment.
                 if (metric.id === 'generation-status') {
@@ -235,27 +314,19 @@ export function WorkStats({
                     );
                 }
 
-                const Icon = presentation.icon;
-                const unavailable = metric.state !== 'ok';
+                if (metric.id === 'deploy-status' && appState) {
+                    const waiting: WorkMetricValue = { id: metric.id, state: 'ok' };
+                    return (
+                        <Suspense
+                            key={metric.id}
+                            fallback={<MetricTile metric={waiting} linkContext={linkContext} />}
+                        >
+                            <AppDeployStatusTile appState={appState} linkContext={linkContext} />
+                        </Suspense>
+                    );
+                }
 
-                return (
-                    <StatCard
-                        key={metric.id}
-                        metricId={metric.id}
-                        title={t(definition.labelKey)}
-                        // An unresolved metric shows an em-dash, never a
-                        // fabricated 0 — "no data yet" and "zero" are
-                        // different claims.
-                        value={unavailable ? '—' : (metric.value ?? '—')}
-                        hint={unavailable ? t(hintKeyOf(metric)) : undefined}
-                        href={workMetricHref(metric, linkContext)}
-                        icon={<Icon className="w-3 h-3 sm:w-4 sm:h-4" />}
-                        iconColor={unavailable ? 'text-text-muted' : presentation.iconColor}
-                        className={
-                            unavailable ? 'text-text-muted dark:text-text-muted-dark' : undefined
-                        }
-                    />
-                );
+                return <MetricTile key={metric.id} metric={metric} linkContext={linkContext} />;
             })}
         </div>
     );

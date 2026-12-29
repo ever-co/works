@@ -151,7 +151,7 @@ export function IdlePolicyEditor({
                 {onDone ? (
                     <Button
                         size="sm"
-                        variant="secondary"
+                        variant="ghost"
                         onClick={onDone}
                         data-testid="fleet-cloud-idle-cancel"
                     >

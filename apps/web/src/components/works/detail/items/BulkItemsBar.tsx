@@ -217,7 +217,7 @@ export function BulkItemsBar({
                         ))}
                     </ul>
                     <DialogFooter>
-                        <Button variant="secondary" onClick={() => setAsksToDelete(false)}>
+                        <Button variant="ghost" onClick={() => setAsksToDelete(false)}>
                             {tItems('addModal.cancel')}
                         </Button>
                         <Button variant="danger" onClick={handleDelete}>

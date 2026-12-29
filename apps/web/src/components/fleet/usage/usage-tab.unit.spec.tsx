@@ -162,6 +162,15 @@ describe('the Usage tab blocks', () => {
         );
     });
 
+    it('names no list price when nothing in the period has a price', () => {
+        const unpriced = view();
+        unpriced.totals = { ...unpriced.totals, costCents: null, requests: 0 };
+        render(<UsageTotals view={unpriced} />);
+        const line = screen.getByTestId('fleet-usage-totals').firstElementChild?.textContent;
+        expect(line).toMatch(/^\S+( \S+)? tokens · 0 requests/);
+        expect(line).not.toContain('list price');
+    });
+
     it('keeps an offline computer with its scan age and shows the opt-in hint for one with the scan off (FR-13, U1, U2)', () => {
         const onNode = vi.fn();
         render(<UsageByComputer view={view()} nodes={[]} onNode={onNode} now={NOW} />);

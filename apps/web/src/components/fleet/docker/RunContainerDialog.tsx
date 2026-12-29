@@ -373,7 +373,7 @@ export function RunContainerDialog({
                     ) : null}
 
                     <DialogFooter>
-                        <Button type="button" variant="secondary" onClick={onClose}>
+                        <Button type="button" variant="ghost" onClick={onClose}>
                             {t('cancel')}
                         </Button>
                         <Button

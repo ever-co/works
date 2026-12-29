@@ -525,7 +525,7 @@ export function SessionStartDialog({
                     <DialogFooter>
                         <Button
                             type="button"
-                            variant="secondary"
+                            variant="ghost"
                             onClick={() => onOpenChange(false)}
                             disabled={pending}
                         >

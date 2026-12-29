@@ -291,7 +291,7 @@ export function ComputerActionsMenu({
         return (
             <form
                 onSubmit={submitRename}
-                className="flex items-center gap-2"
+                className="flex flex-wrap items-center gap-2"
                 data-testid="fleet-computer-rename-form"
             >
                 <input
@@ -463,7 +463,7 @@ export function ComputerActionsMenu({
                             </DialogDescription>
                         </DialogHeader>
                         <DialogFooter>
-                            <Button variant="secondary" onClick={() => setDrainOpen(false)}>
+                            <Button variant="ghost" onClick={() => setDrainOpen(false)}>
                                 {t('cancel')}
                             </Button>
                             <Button
@@ -518,7 +518,7 @@ export function ComputerActionsMenu({
                         <DialogFooter>
                             <Button
                                 type="button"
-                                variant="secondary"
+                                variant="ghost"
                                 onClick={() => setRemoveOpen(false)}
                             >
                                 {t('cancel')}

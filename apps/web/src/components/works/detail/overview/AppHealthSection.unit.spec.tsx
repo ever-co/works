@@ -15,7 +15,7 @@ vi.mock('@/i18n/navigation', () => ({
     ),
 }));
 
-import { AppHealthRead, AppHealthSection } from './AppHealthSection';
+import { AppHealthRead, AppHealthSection, readAppRuntimeState } from './AppHealthSection';
 
 function withIntl(node: ReactNode) {
     return (
@@ -47,5 +47,13 @@ describe('AppHealthSection', () => {
         expect(screen.getByTestId('app-health-card').textContent).toContain(
             "The app's status couldn't be read.",
         );
+    });
+
+    it('gives the tile of the Overview the same state', async () => {
+        getAppStatus.mockResolvedValue({ state: 'live' });
+        await expect(readAppRuntimeState('w1')).resolves.toBe('live');
+
+        getAppStatus.mockRejectedValue(new Error('down'));
+        await expect(readAppRuntimeState('w1')).resolves.toBeNull();
     });
 });

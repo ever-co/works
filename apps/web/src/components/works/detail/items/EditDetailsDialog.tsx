@@ -273,7 +273,7 @@ export function EditDetailsDialog({ onClose, item, onUpdate }: EditDetailsDialog
                 </div>
 
                 <DialogFooter>
-                    <Button variant="secondary" onClick={onClose} disabled={isSubmitting}>
+                    <Button variant="ghost" onClick={onClose} disabled={isSubmitting}>
                         {t('addModal.cancel')}
                     </Button>
                     <Button onClick={handleSubmit} disabled={isSubmitting} loading={isSubmitting}>

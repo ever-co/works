@@ -42,14 +42,14 @@ export function ProviderChoiceButton({
                 disabled && 'opacity-50 cursor-not-allowed',
             )}
         >
-            {icon && <PluginIcon icon={icon} name={name} size={14} plain />}
+            {icon && <PluginIcon icon={icon} name={name} size={14} plain className="shrink-0" />}
             <span className="min-w-0 text-start">
                 <span className="flex items-center gap-1.5">
                     <span dir="auto" className={cn(nameClassName)}>
                         {name}
                         {notConfigured && notConfiguredLabel ? ` (${notConfiguredLabel})` : ''}
                     </span>
-                    {isActive && <Check className="w-3 h-3" />}
+                    {isActive && <Check className="w-3 h-3 shrink-0" />}
                 </span>
             </span>
         </button>

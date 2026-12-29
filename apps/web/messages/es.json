@@ -13777,6 +13777,7 @@
                         "title": "Se quedó sin memoria",
                         "suggestion": "Aumenta build.resources.memory (ahora {memory}) o reduce el tamaño del heap de la compilación. En este runner, una compilación puede usar como máximo {max}."
                     },
+                    "outOfMemoryWithoutSizes": "Aumenta build.resources.memory o reduce el tamaño del heap de la compilación.",
                     "diskFull": {
                         "title": "Se quedó sin espacio en disco",
                         "suggestion": "Activa «Recuperar disco del runner antes de compilar» en la configuración de compilación, o reduce el contexto de compilación con un archivo .dockerignore."
@@ -23212,6 +23213,7 @@
                     "d90": "90 días"
                 },
                 "totals": "{cost} a precio de lista · {tokens} tokens · {requests} solicitudes",
+                "totalsWithoutPrice": "{tokens} tokens · {requests} solicitudes",
                 "topModel": "modelo principal {model}",
                 "tokensOnly": "solo tokens",
                 "unknownModels": "sin contar {count} solicitudes a modelos desconocidos ({models}): solo tokens",

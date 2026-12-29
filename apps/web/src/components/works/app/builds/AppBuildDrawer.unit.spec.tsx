@@ -246,6 +246,21 @@ describe('AppBuildFailurePanel', () => {
         ).toBeInTheDocument();
     });
 
+    it.each([
+        ['nothing', null],
+        ['only one of the two sizes', { memory: '7 GB' }],
+    ])('names no size when the Build brings %s', (_, failureDetail) => {
+        render(
+            withIntl(
+                <AppBuildFailurePanel failureClass="outOfMemory" failureDetail={failureDetail} />,
+            ),
+        );
+        expect(
+            screen.getByText("Raise build.resources.memory or lower the build's heap size."),
+        ).toBeInTheDocument();
+        expect(screen.queryByText(/—/)).not.toBeInTheDocument();
+    });
+
     it('renders every failure class without a raw key, even with no detail', () => {
         for (const failureClass of APP_BUILD_FAILURE_CLASSES) {
             const view = render(

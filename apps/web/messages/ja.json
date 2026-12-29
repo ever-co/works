@@ -13394,6 +13394,7 @@
                         "title": "メモリ不足",
                         "suggestion": "build.resources.memory (現在 {memory}) を増やすか、ビルドのヒープサイズを減らしてください。このランナーでは、ビルドが使用できるのは最大 {max} です。"
                     },
+                    "outOfMemoryWithoutSizes": "build.resources.memory を増やすか、ビルドのヒープサイズを減らしてください。",
                     "diskFull": {
                         "title": "ディスク容量不足",
                         "suggestion": "ビルド設定で「ビルド前にランナーのディスクを解放」をオンにするか、.dockerignore ファイルでビルドコンテキストを小さくしてください。"
@@ -23213,6 +23214,7 @@
                     "d90": "90 日間"
                 },
                 "totals": "定価で {cost} · {tokens} トークン · {requests} リクエスト",
+                "totalsWithoutPrice": "{tokens} トークン · {requests} リクエスト",
                 "topModel": "最多使用モデル {model}",
                 "tokensOnly": "トークンのみ",
                 "unknownModels": "不明なモデル（{models}）の {count} リクエストを除く: トークンのみ",

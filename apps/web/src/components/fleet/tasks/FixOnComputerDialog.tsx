@@ -278,6 +278,9 @@ export function FixOnComputerDialog({
         return agent.modelId ? t('cost', values) : t('costNoModel', values);
     }, [agent, computer, taskSlug, t]);
 
+    const isHandedOver = phase.kind === 'started' || phase.kind === 'waiting';
+    const leaveVariant = isHandedOver ? 'secondary' : 'ghost';
+
     return (
         <Dialog open={open} onOpenChange={(next) => !busy && onOpenChange(next)}>
             <DialogContent className="max-w-2xl">
@@ -526,15 +529,13 @@ export function FixOnComputerDialog({
                     <DialogFooter>
                         <Button
                             type="button"
-                            variant="secondary"
+                            variant={leaveVariant}
                             onClick={() => onOpenChange(false)}
                             disabled={busy}
                         >
-                            {phase.kind === 'started' || phase.kind === 'waiting'
-                                ? t('dialog.close')
-                                : t('dialog.cancel')}
+                            {isHandedOver ? t('dialog.close') : t('dialog.cancel')}
                         </Button>
-                        {phase.kind !== 'started' && phase.kind !== 'waiting' && (
+                        {!isHandedOver && (
                             <Button
                                 type="submit"
                                 disabled={!canStart}

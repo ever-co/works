@@ -549,7 +549,7 @@ export function FleetNodeDrawer({
                                     </span>
                                 ) : null}
                                 <span
-                                    className="block text-xs text-text-muted dark:text-text-muted-dark break-all"
+                                    className="block text-xs text-text-muted dark:text-text-muted-dark break-words"
                                     data-testid="fleet-node-drawer-cli-versions"
                                 >
                                     {!Array.isArray(node.cliVersions)

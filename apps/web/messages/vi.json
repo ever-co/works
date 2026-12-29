@@ -13394,6 +13394,7 @@
                         "title": "Hết bộ nhớ",
                         "suggestion": "Tăng build.resources.memory (hiện là {memory}) hoặc giảm kích thước heap của bản dựng. Trên runner này, một bản dựng có thể dùng tối đa {max}."
                     },
+                    "outOfMemoryWithoutSizes": "Tăng build.resources.memory hoặc giảm kích thước heap của bản dựng.",
                     "diskFull": {
                         "title": "Hết dung lượng đĩa",
                         "suggestion": "Bật “Giải phóng đĩa runner trước khi build” trong cài đặt build, hoặc thu nhỏ build context bằng tệp .dockerignore."
@@ -23213,6 +23214,7 @@
                     "d90": "90 ngày"
                 },
                 "totals": "{cost} theo giá niêm yết · {tokens} token · {requests} yêu cầu",
+                "totalsWithoutPrice": "{tokens} token · {requests} yêu cầu",
                 "topModel": "mô hình dùng nhiều nhất {model}",
                 "tokensOnly": "chỉ token",
                 "unknownModels": "không gồm {count} yêu cầu trên các mô hình không xác định ({models}): chỉ token",

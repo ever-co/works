@@ -326,7 +326,7 @@ export function AppBuildsList({
                                             <span className="text-xs text-red-700 dark:text-red-300">
                                                 {t(
                                                     `failure.${build.failureClass}.title`,
-                                                    appBuildMessageParams(),
+                                                    appBuildMessageParams(build.failureDetail),
                                                 )}
                                             </span>
                                         )}

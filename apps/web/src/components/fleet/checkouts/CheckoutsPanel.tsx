@@ -391,7 +391,7 @@ export function CheckoutsPanel({ mode, nodes, initial }: CheckoutsPanelProps) {
                     title={canScan ? undefined : t('disabled.scan')}
                     data-testid="fleet-checkouts-scan"
                 >
-                    <ScanSearch className="me-1 h-4 w-4" aria-hidden />
+                    <ScanSearch className="h-4 w-4" aria-hidden />
                     {scanning
                         ? t('actions.scanning')
                         : t(mode === 'hub' ? 'actions.scanAll' : 'actions.scan')}
@@ -409,7 +409,7 @@ export function CheckoutsPanel({ mode, nodes, initial }: CheckoutsPanelProps) {
                     title={t('disabled.scan')}
                     data-testid="fleet-checkouts-new"
                 >
-                    <Plus className="me-1 h-4 w-4" aria-hidden />
+                    <Plus className="h-4 w-4" aria-hidden />
                     {t('actions.new')}
                 </Button>
                 <Button
@@ -419,7 +419,7 @@ export function CheckoutsPanel({ mode, nodes, initial }: CheckoutsPanelProps) {
                     aria-pressed={showBin}
                     data-testid="fleet-checkouts-bin-toggle"
                 >
-                    <Archive className="me-1 h-4 w-4" aria-hidden />
+                    <Archive className="h-4 w-4" aria-hidden />
                     {t('bin.toggle', { count: bin })}
                 </Button>
             </header>
@@ -932,7 +932,7 @@ function CheckoutRow({
                                 onClick={() => onAction(action)}
                                 data-testid={`fleet-checkout-${action}`}
                             >
-                                <Icon className="me-1 h-3.5 w-3.5" aria-hidden />
+                                <Icon className="h-3.5 w-3.5" aria-hidden />
                                 {t(`actions.${action}`)}
                             </Button>
                         );

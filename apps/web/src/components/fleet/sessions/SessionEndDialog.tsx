@@ -84,11 +84,7 @@ export function SessionEndDialog({
                     </p>
                 )}
                 <DialogFooter>
-                    <Button
-                        variant="secondary"
-                        onClick={() => onOpenChange(false)}
-                        disabled={pending}
-                    >
+                    <Button variant="ghost" onClick={() => onOpenChange(false)} disabled={pending}>
                         {t('confirm.cancel')}
                     </Button>
                     <Button

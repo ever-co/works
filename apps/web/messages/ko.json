@@ -13394,6 +13394,7 @@
                         "title": "메모리 부족",
                         "suggestion": "build.resources.memory(현재 {memory})를 늘리거나 빌드의 힙 크기를 줄이세요. 이 러너에서 빌드는 최대 {max}까지 사용할 수 있습니다."
                     },
+                    "outOfMemoryWithoutSizes": "build.resources.memory를 늘리거나 빌드의 힙 크기를 줄이세요.",
                     "diskFull": {
                         "title": "디스크 공간 부족",
                         "suggestion": "빌드 설정에서 \"빌드 전에 러너 디스크 회수\"를 켜거나 .dockerignore 파일로 빌드 컨텍스트를 줄이세요."
@@ -23213,6 +23214,7 @@
                     "d90": "90일"
                 },
                 "totals": "정가 {cost} · 토큰 {tokens}개 · 요청 {requests}개",
+                "totalsWithoutPrice": "토큰 {tokens}개 · 요청 {requests}개",
                 "topModel": "최다 사용 모델 {model}",
                 "tokensOnly": "토큰만",
                 "unknownModels": "알 수 없는 모델({models})의 요청 {count}개 제외: 토큰만",

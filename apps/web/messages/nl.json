@@ -13394,6 +13394,7 @@
                         "title": "Geheugen vol",
                         "suggestion": "Verhoog build.resources.memory (nu {memory}) of verklein de heapgrootte van de build. Op deze runner kan een build maximaal {max} gebruiken."
                     },
+                    "outOfMemoryWithoutSizes": "Verhoog build.resources.memory of verklein de heapgrootte van de build.",
                     "diskFull": {
                         "title": "Schijfruimte vol",
                         "suggestion": "Schakel \"Runnerschijf vrijmaken vóór het bouwen\" in bij de buildinstellingen, of verklein de buildcontext met een .dockerignore-bestand."
@@ -23213,6 +23214,7 @@
                     "d90": "90 dagen"
                 },
                 "totals": "{cost} tegen lijstprijs · {tokens} tokens · {requests} verzoeken",
+                "totalsWithoutPrice": "{tokens} tokens · {requests} verzoeken",
                 "topModel": "belangrijkste model {model}",
                 "tokensOnly": "alleen tokens",
                 "unknownModels": "zonder {count} verzoeken aan onbekende modellen ({models}): alleen tokens",

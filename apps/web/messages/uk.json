@@ -13394,6 +13394,7 @@
                         "title": "Закінчилася пам’ять",
                         "suggestion": "Збільште build.resources.memory (зараз {memory}) або зменште розмір heap збірки. На цьому раннері збірка може використовувати щонайбільше {max}."
                     },
+                    "outOfMemoryWithoutSizes": "Збільште build.resources.memory або зменште розмір heap збірки.",
                     "diskFull": {
                         "title": "Закінчилося місце на диску",
                         "suggestion": "Увімкніть «Звільнити диск раннера перед збіркою» в налаштуваннях збірки або зменште контекст збірки за допомогою файлу .dockerignore."
@@ -23213,6 +23214,7 @@
                     "d90": "90 днів"
                 },
                 "totals": "за прайс-листом: {cost} · токени: {tokens} · запити: {requests}",
+                "totalsWithoutPrice": "токени: {tokens} · запити: {requests}",
                 "topModel": "основна модель: {model}",
                 "tokensOnly": "лише токени",
                 "unknownModels": "без запитів до невідомих моделей: {count} ({models}), лише токени",

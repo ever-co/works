@@ -589,7 +589,7 @@ export function NewNodeScheduleDialog({
                         </p>
                     ) : null}
                     <div className="flex justify-end gap-2">
-                        <Button variant="secondary" size="sm" onClick={onClose} disabled={busy}>
+                        <Button variant="ghost" size="sm" onClick={onClose} disabled={busy}>
                             {t('cancel')}
                         </Button>
                         <Button

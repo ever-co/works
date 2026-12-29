@@ -13394,6 +13394,7 @@
                         "title": "Memória esgotada",
                         "suggestion": "Aumente build.resources.memory (atualmente {memory}) ou reduza o tamanho do heap do build. Neste runner, um build pode usar no máximo {max}."
                     },
+                    "outOfMemoryWithoutSizes": "Aumente build.resources.memory ou reduza o tamanho do heap do build.",
                     "diskFull": {
                         "title": "Espaço em disco esgotado",
                         "suggestion": "Ative “Liberar o disco do runner antes do build” nas configurações de build ou reduza o contexto do build com um arquivo .dockerignore."
@@ -23213,6 +23214,7 @@
                     "d90": "90 dias"
                 },
                 "totals": "{cost} a preço de tabela · {tokens} tokens · {requests} requisições",
+                "totalsWithoutPrice": "{tokens} tokens · {requests} requisições",
                 "topModel": "modelo principal: {model}",
                 "tokensOnly": "só tokens",
                 "unknownModels": "não inclui {count} requisições em modelos desconhecidos ({models}): só tokens",

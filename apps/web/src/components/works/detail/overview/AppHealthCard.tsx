@@ -267,6 +267,11 @@ function presentationOf(state: AppRuntimeState): StatePresentation {
     return PRESENTATION[state] ?? PRESENTATION['not-deployed'];
 }
 
+/** The leaf under `appDeploy.status` that names a state. */
+export function appRuntimeStateLabel(state: AppRuntimeState): StatePresentation['label'] {
+    return presentationOf(state).label;
+}
+
 function withoutScheme(url: string): string {
     return url.replace(/^https?:\/\//, '').replace(/\/$/, '');
 }

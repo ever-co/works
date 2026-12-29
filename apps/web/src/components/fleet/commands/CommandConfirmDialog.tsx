@@ -108,7 +108,7 @@ export function CommandConfirmDialog({
                     )}
                 </div>
                 <DialogFooter>
-                    <Button variant="secondary" onClick={onCancel} disabled={pending}>
+                    <Button variant="ghost" onClick={onCancel} disabled={pending}>
                         {t('cancel')}
                     </Button>
                     <Button

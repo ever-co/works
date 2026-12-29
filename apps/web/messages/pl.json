@@ -13394,6 +13394,7 @@
                         "title": "Zabrakło pamięci",
                         "suggestion": "Zwiększ build.resources.memory (obecnie {memory}) lub zmniejsz rozmiar sterty kompilacji. Na tym runnerze kompilacja może użyć najwyżej {max}."
                     },
+                    "outOfMemoryWithoutSizes": "Zwiększ build.resources.memory lub zmniejsz rozmiar sterty kompilacji.",
                     "diskFull": {
                         "title": "Zabrakło miejsca na dysku",
                         "suggestion": "Włącz „Zwolnij miejsce na dysku runnera przed kompilacją” w ustawieniach kompilacji albo zmniejsz kontekst kompilacji za pomocą pliku .dockerignore."
@@ -23213,6 +23214,7 @@
                     "d90": "90 dni"
                 },
                 "totals": "według cennika: {cost} · tokeny: {tokens} · żądania: {requests}",
+                "totalsWithoutPrice": "tokeny: {tokens} · żądania: {requests}",
                 "topModel": "główny model: {model}",
                 "tokensOnly": "tylko tokeny",
                 "unknownModels": "bez żądań do nieznanych modeli: {count} ({models}), tylko tokeny",
