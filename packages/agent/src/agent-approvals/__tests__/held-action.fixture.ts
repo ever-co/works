@@ -135,6 +135,7 @@ export function heldActionBench() {
         table,
         agent,
         inbox,
+        ladder,
         git,
         events,
         approvals,
