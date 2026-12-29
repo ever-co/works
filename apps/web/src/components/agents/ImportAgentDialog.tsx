@@ -160,7 +160,7 @@ export function ImportAgentDialog({ onClose }: { onClose: () => void }) {
                 </div>
 
                 <DialogFooter>
-                    <Button variant="secondary" size="sm" onClick={close} disabled={isImporting}>
+                    <Button variant="ghost" size="sm" onClick={close} disabled={isImporting}>
                         {t('cancel')}
                     </Button>
                     <Button
@@ -209,9 +209,9 @@ function FileChoice({
                 data-testid="agent-import-file"
             />
             <Button
-                variant="secondary"
+                variant="ghost"
                 size="sm"
-                className="gap-1.5"
+                className="gap-1.5 border border-border dark:border-border-dark"
                 onClick={() => inputRef.current?.click()}
                 disabled={disabled}
             >

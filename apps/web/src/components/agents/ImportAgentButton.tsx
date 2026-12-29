@@ -14,9 +14,9 @@ export function ImportAgentButton() {
     return (
         <>
             <Button
-                variant="secondary"
+                variant="ghost"
                 size="sm"
-                className="gap-1.5"
+                className="gap-1.5 border border-border dark:border-border-dark"
                 onClick={() => setIsOpen(true)}
                 data-testid="agents-import"
             >
