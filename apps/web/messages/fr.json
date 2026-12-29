@@ -3309,15 +3309,15 @@
                     },
                     "starter-spec-writer": {
                         "title": "Des spécifications prêtes à être réalisées",
-                        "description": "Transforme une idée en spécification : objectifs, limites, récits utilisateur, données et conditions qui disent quand c'est terminé. Pose une question là où l'idée reste floue."
+                        "description": "Transforme une idée en spécification : objectifs, limites, récits utilisateur, données et conditions qui disent quand c'est terminé. Pose une question là où l'idée reste floue."
                     },
                     "starter-planner": {
                         "title": "Des plans en étapes vérifiables",
-                        "description": "Transforme une spécification approuvée en plan : quels fichiers changent, dans quel ordre, avec quels tests et quels risques. Y intègre les remarques d'une revue."
+                        "description": "Transforme une spécification approuvée en plan : quels fichiers changent, dans quel ordre, avec quels tests et quels risques. Y intègre les remarques d'une revue."
                     },
                     "starter-review-coordinator": {
                         "title": "Revues de plans et de modifications",
-                        "description": "Vérifie un plan ou une modification : erreurs, oublis, sécurité et tests manquants. Liste ce qui doit changer, le plus grave d'abord. Ne modifie rien lui-même."
+                        "description": "Vérifie un plan ou une modification : erreurs, oublis, sécurité et tests manquants. Liste ce qui doit changer, le plus grave d'abord. Ne modifie rien lui-même."
                     },
                     "starter-plan-executor": {
                         "title": "Réalise ce que dit un plan approuvé",
@@ -4529,7 +4529,7 @@
                 "nobody": "Personne pour l'instant",
                 "add": "Ajouter {name}",
                 "loadFailed": "Impossible de charger qui fait quelle étape. Chaque étape reçoit quand même son Agent au démarrage.",
-                "agentGone": "L’Agent choisi pour l’étape « {step} » ne peut plus être utilisé. Choisissez-en un autre."
+                "agentGone": "L’Agent choisi pour l’étape « {step} » ne peut plus être utilisé. Choisissez-en un autre."
             }
         },
         "workflowEditor": {
