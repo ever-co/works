@@ -75,7 +75,7 @@ import {
 } from './agent-run-post-processor';
 import { AgentToolService, type AgentToolDescriptor } from './agent-tool.service';
 // Safety rails (AW-24) — the leaf port, so this file gains no runtime graph.
-import { SAFETY_GATE, type SafetyGate } from '../safety/safety-gate.port';
+import { SAFETY_GATE, type SafetyGate, type SafetyGateVerdict } from '../safety/safety-gate.port';
 // A leaf (contracts only): which tools an observe-only heartbeat keeps.
 import { classifyAction } from '../safety/action-category';
 import {
@@ -104,6 +104,7 @@ import { isGenerationCancelledError } from '../utils/generation-cancellation.uti
 import { redactSecrets } from '../utils/secret-scan';
 // FL-19 P2 — a held fleet act files a Decision. A LEAF module (contracts only), so the
 // run loop does not gain the fleet module's runtime graph.
+import { HeldActionService, type HeldAction } from '../agent-approvals/held-action.service';
 import { FLEET_HELD_CALL_FILER, type FleetHeldCallFiler } from '../fleet/fleet-held-call';
 import { fenceUntrusted, neutralizeUntrustedLine } from '../utils/untrusted-content';
 // Session detail (Feature K) — timeline capture: redacted, size-capped
@@ -254,6 +255,8 @@ export interface AgentRunSafetySubject {
     organizationId: string | null;
     /** FL-19 — the Agent's display name, for the Decision a held fleet act files. */
     agentName?: string | null;
+    /** The run's Task, for a stopped action that is done later on. */
+    taskId?: string | null;
 }
 
 export interface AgentRunBudgetCheck {
@@ -454,6 +457,8 @@ export class AgentRunService {
         @Optional()
         @Inject(ATTACHED_FILE_READER)
         private readonly attachedFiles?: AttachedFileReader,
+        // AW-24: keeps what the trust ladder stopped. Unbound: it is stopped and nothing is kept.
+        @Optional() private readonly heldActions?: HeldActionService,
     ) {}
 
     /** APW-08 T43 — the evolve-loop events over the App Works sanitizer (built on first use). */
@@ -1569,6 +1574,7 @@ export class AgentRunService {
                             tenantId: agent.tenantId ?? null,
                             organizationId: agent.organizationId ?? null,
                             agentName: agent.name ?? null,
+                            taskId: context.taskId ?? null,
                         },
                     );
                     // Security (prompt-injection): tool results frequently
@@ -2099,11 +2105,20 @@ export class AgentRunService {
                     );
                 }
             }
+            const kept = decisionId
+                ? null
+                : await this.keepHeldAction(runId, call, subject, verdict);
             return {
                 held: true,
                 reason: verdict.summary,
                 category: verdict.category,
                 rung: verdict.rung,
+                ...(kept
+                    ? {
+                          decisionId: kept.decisionId,
+                          hint: 'kept for the owner in My Decisions with exactly this content; once they approve it, the platform does it. Do not call it again and do not work around it: go on with the rest of the work',
+                      }
+                    : {}),
                 ...(decisionId
                     ? {
                           decisionId,
@@ -2123,6 +2138,36 @@ export class AgentRunService {
             rung: verdict.rung,
             retryable: false,
         };
+    }
+
+    /**
+     * AW-24 FR-21: a stopped message, commit or pull request waits with its content for the owner.
+     * Anything that can't be kept stays stopped as before.
+     */
+    private async keepHeldAction(
+        runId: string,
+        call: AgentAiToolCall,
+        subject: AgentRunSafetySubject,
+        verdict: SafetyGateVerdict,
+    ): Promise<HeldAction | null> {
+        if (!this.heldActions) return null;
+        try {
+            return await this.heldActions.hold({
+                userId: subject.userId,
+                agentId: subject.agentId,
+                runId,
+                taskId: subject.taskId ?? null,
+                tool: call.name,
+                args: call.args,
+                category: verdict.category,
+                railId: verdict.railId,
+                rung: verdict.rung,
+            });
+        } catch (err) {
+            const reason = err instanceof Error ? err.message : String(err);
+            this.logger.warn(`Stopped "${call.name}" of run ${runId} was not kept: ${reason}`);
+            return null;
+        }
     }
 
     // ── Session detail (Feature K) — timeline capture helpers ─────────

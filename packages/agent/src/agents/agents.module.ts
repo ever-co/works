@@ -57,6 +57,8 @@ import { AgentToolService } from './agent-tool.service';
 import { AgentEscalationService } from './agent-escalation.service';
 import { AgentProposalExecutionListener } from './agent-proposal-execution.listener';
 import { FleetHeldCallListener } from './fleet-held-call.listener';
+import { HeldActionExecutor } from './held-action.executor';
+import { AgentApprovalsModule } from '../agent-approvals/agent-approvals.module';
 import { AgentRunFinishedListener } from './agent-run-finished.listener';
 import { AgentRunTerminalEscalationListener } from './agent-run-terminal-escalation.listener';
 import { EscalationConfidenceService } from './escalation-confidence';
@@ -167,6 +169,9 @@ import {
         BudgetsModule,
         // The files of a Mission, an Idea and an Agent. A leaf: it imports only DatabaseModule.
         PersonFilesModule,
+        // Safety rails (AW-24): what the trust ladder stopped is kept as a decision and done after
+        // the approval. A leaf: it imports only SafetyModule.
+        AgentApprovalsModule,
     ],
     providers: [
         AgentRepository,
@@ -246,6 +251,8 @@ import {
         // FL-19 P2 - runs a held fleet act (`fleet-tool-call` Decision) once a person
         // approves it, through the Agent's own assembled tools. Nothing else runs them.
         FleetHeldCallListener,
+        // AW-24: the same for a stopped message, commit or pull request.
+        HeldActionExecutor,
         // A `queued-too-long` escalation closes itself when its run ends
         // (the AgentRunRepository terminal event). Nothing else closes them
         // without a person, except the sweeper's backstop pass.
@@ -311,6 +318,7 @@ import {
         WorkflowAiDecisionAdapter,
         WORKFLOW_DECISION_PORT,
         SubAgentDelegationService,
+        HeldActionExecutor,
     ],
 })
 export class AgentsModule {}
