@@ -77,6 +77,7 @@
 					"backfillDays": {
 						"type": "number",
 						"title": "Historical backfill window in days on first pull (0 = off, max 90)",
+						"description": "The first read brings at most the 500 pages that changed last, of each database when databases are set. \"Bring in older items\" gets the rest.",
 						"default": 0,
 						"minimum": 0,
 						"maximum": 90

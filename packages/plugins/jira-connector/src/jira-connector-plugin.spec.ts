@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import {
 	JiraConnectorPlugin,
@@ -8,6 +9,7 @@ import {
 	resolveProjectKeys,
 	toJqlDateTime,
 	JIRA_BACKFILL_MAX_PAGES,
+	JIRA_PULL_PAGE_SIZE,
 	JIRA_EVENT_TEXT_MAX_CHARS
 } from './jira-connector-plugin.js';
 import { supportsEventSourceBackfill } from '@ever-works/plugin';
@@ -81,6 +83,10 @@ describe('JiraConnectorPlugin', () => {
 		expect(props.backfillDays.default).toBe(0);
 		expect(props.backfillDays.minimum).toBe(0);
 		expect(props.backfillDays.maximum).toBe(90);
+		const limit = String(JIRA_PULL_PAGE_SIZE * JIRA_BACKFILL_MAX_PAGES);
+		expect(props.backfillDays.description).toContain(`at most the ${limit} `);
+		const manifest = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+		expect(manifest.everworks.plugin.settings.properties.backfillDays).toEqual(props.backfillDays);
 	});
 
 	it('declares the inbound webhookSecret as a user-scoped secret (never required — inbound is opt-in)', () => {
@@ -271,6 +277,34 @@ describe('JiraConnectorPlugin', () => {
 				settings: { ...SETTINGS, backfillDays: 500 }
 			});
 			expect(searchIssuesMock.mock.calls[1][0].jql).toContain('updated >= "2026-04-26 12:00"');
+		});
+
+		it('reads the days before the connection newest change first, page after page', async () => {
+			searchIssuesMock.mockResolvedValueOnce({ issues: [], nextPageToken: 'page-2' });
+			searchIssuesMock.mockResolvedValueOnce({ issues: [], nextPageToken: 'page-3' });
+			const settings = { ...SETTINGS, backfillDays: 30 };
+			const since = new Date(0).toISOString();
+
+			const first = await plugin.pullEvents({ since, settings });
+			await plugin.pullEvents({ since, settings, cursor: first.nextCursor });
+
+			const queries = searchIssuesMock.mock.calls.map(([params]) => params.jql);
+			expect(queries).toEqual([
+				expect.stringMatching(/ORDER BY updated DESC$/),
+				expect.stringMatching(/ORDER BY updated DESC$/)
+			]);
+		});
+
+		it('goes on oldest first in a read that began that way, and in every later pull', async () => {
+			searchIssuesMock.mockResolvedValue(emptyPage());
+			const settings = { ...SETTINGS, backfillDays: 30 };
+			const begunBefore = JSON.stringify({ n: 'page-2', s: '2026-07-01T00:00:00.000Z', f: 1, b: 1 });
+
+			await plugin.pullEvents({ since: new Date(0).toISOString(), settings, cursor: begunBefore });
+			await plugin.pullEvents({ since: '2026-07-20T00:00:00.000Z', settings });
+
+			expect(searchIssuesMock.mock.calls[0][0].jql).toMatch(/ORDER BY updated ASC$/);
+			expect(searchIssuesMock.mock.calls[1][0].jql).toMatch(/ORDER BY updated ASC$/);
 		});
 
 		it('a non-first pull keeps the platform watermark as the window', async () => {

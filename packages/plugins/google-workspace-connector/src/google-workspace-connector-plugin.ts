@@ -189,6 +189,8 @@ interface GooglePullCursor {
 	s: string;
 	f?: 1;
 	b?: number;
+	/** `n` is a place in a Drive read with the newest change first. */
+	o?: 1;
 }
 
 function parsePullCursor(cursor: string | undefined): GooglePullCursor | undefined {
@@ -245,7 +247,13 @@ export interface CalendarEventsPage {
 
 /** The subset of the Google API surface this plugin calls (testable seam). */
 export interface GoogleWorkspaceClientLike {
-	listDriveFiles(params: { q: string; pageSize: number; pageToken?: string }): Promise<DriveFilesPage>;
+	listDriveFiles(params: {
+		q: string;
+		pageSize: number;
+		pageToken?: string;
+		/** Oldest change first when it is left out. */
+		newestFirst?: boolean;
+	}): Promise<DriveFilesPage>;
 	/** Export a Google Doc as plain text (used for Meet transcripts). */
 	exportDoc(fileId: string): Promise<string>;
 	listCalendarEvents(params: {
@@ -401,6 +409,7 @@ export class GoogleWorkspaceConnectorPlugin implements IConnectorPlugin, IEventS
 			backfillDays: {
 				type: 'number',
 				title: 'Historical backfill window in days on first pull (0 = off, max 90)',
+				description: `The first read brings at most the ${GOOGLE_PULL_PAGE_SIZE * GOOGLE_BACKFILL_MAX_PAGES} Drive files that changed last and ${GOOGLE_PULL_PAGE_SIZE * GOOGLE_BACKFILL_MAX_PAGES} events of each calendar. "Bring in older items" gets the rest.`,
 				default: 0,
 				minimum: 0,
 				maximum: 90
@@ -427,10 +436,11 @@ export class GoogleWorkspaceConnectorPlugin implements IConnectorPlugin, IEventS
 		const calendar = calendarApi({ version: 'v3', auth: oauth2 });
 		return {
 			listDriveFiles: async (params) => {
+				const orderBy = params.newestFirst ? 'modifiedTime desc' : 'modifiedTime';
 				const res = await drive.files.list({
 					q: params.q,
 					pageSize: params.pageSize,
-					orderBy: 'modifiedTime',
+					orderBy,
 					fields: 'nextPageToken, files(id,name,mimeType,createdTime,modifiedTime,webViewLink,parents,lastModifyingUser(displayName,permissionId))',
 					...(params.pageToken ? { pageToken: params.pageToken } : {})
 				});
@@ -493,7 +503,8 @@ export class GoogleWorkspaceConnectorPlugin implements IConnectorPlugin, IEventS
 	 *
 	 * First pull (epoch/absent watermark, no cursor): the window is
 	 * `now - backfillDays` when the opt-in backfill is on, otherwise
-	 * `now` — history stays untouched unless the user asked for it.
+	 * `now` — history stays untouched unless the user asked for it. Drive
+	 * is read newest change first then; Calendar offers no such order.
 	 */
 	async pullEvents(input: EventSourcePullInput): Promise<EventSourcePullResult> {
 		const credentials = resolveCredentials(input.settings);
@@ -552,12 +563,17 @@ export class GoogleWorkspaceConnectorPlugin implements IConnectorPlugin, IEventS
 		const start = eventSourcePartStart(input, part, { since, backfill });
 		const events: IngestedEventEnvelope[] = [];
 		let nextPageToken: string | undefined;
+		let newestFirst = false;
 
 		try {
 			if (phase === 'drive') {
+				// Drive answers a page token only for the order it came from. From the start, the newest
+				// change comes first when the page bound of a first pull may cut the end off.
+				newestFirst = pageToken ? cursor?.o === 1 : start.backfill;
 				const page = await client.listDriveFiles({
 					q: buildDriveQuery(start.since, resolveDriveFolderIds(input.settings)),
 					pageSize: GOOGLE_PULL_PAGE_SIZE,
+					...(newestFirst ? { newestFirst } : {}),
 					...(pageToken ? { pageToken } : {})
 				});
 				const wantTranscripts = input.settings?.meetTranscripts !== false;
@@ -595,7 +611,8 @@ export class GoogleWorkspaceConnectorPlugin implements IConnectorPlugin, IEventS
 				n: nextPageToken,
 				s: since,
 				...(backfill ? { f: 1 as const } : {}),
-				b: pagesUsed
+				b: pagesUsed,
+				...(newestFirst ? { o: 1 as const } : {})
 			};
 		} else {
 			next = this.advancePhase({ phase, calendarIndex, since, backfill, surfaces, calendarIds });

@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import {
 	GoogleWorkspaceConnectorPlugin,
@@ -8,6 +9,7 @@ import {
 	resolveDriveFolderIds,
 	resolveSurfaces,
 	GOOGLE_BACKFILL_MAX_PAGES,
+	GOOGLE_PULL_PAGE_SIZE,
 	GOOGLE_DOC_MIME_TYPE,
 	GOOGLE_EVENT_TEXT_MAX_CHARS,
 	GOOGLE_TRANSCRIPT_MAX_CHARS
@@ -80,6 +82,10 @@ describe('GoogleWorkspaceConnectorPlugin', () => {
 		expect(props.backfillDays.default).toBe(0);
 		expect(props.backfillDays.minimum).toBe(0);
 		expect(props.backfillDays.maximum).toBe(90);
+		const limit = String(GOOGLE_PULL_PAGE_SIZE * GOOGLE_BACKFILL_MAX_PAGES);
+		expect(props.backfillDays.description).toContain(`at most the ${limit} `);
+		const manifest = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+		expect(manifest.everworks.plugin.settings.properties.backfillDays).toEqual(props.backfillDays);
 	});
 
 	it('clampBackfillDays clamps to the 0–90 range and treats garbage as off', () => {

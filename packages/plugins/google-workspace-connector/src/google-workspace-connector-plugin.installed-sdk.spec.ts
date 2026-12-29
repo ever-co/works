@@ -142,6 +142,25 @@ describe('GoogleWorkspaceConnectorPlugin through the installed Google API client
 		expect(events?.query.get('singleEvents')).toBe('true');
 	});
 
+	it('asks Drive for the newest change first for the days before the connection only', async () => {
+		const settings = { ...SETTINGS, surfaces: 'drive', backfillDays: 30 };
+		const epoch = new Date(0).toISOString();
+		const place = { p: 'drive', n: 'page-2', s: SINCE, f: 1, b: 1 };
+
+		await plugin.pullEvents({ since: epoch, settings });
+		await plugin.pullEvents({ since: epoch, settings, cursor: JSON.stringify({ ...place, o: 1 }) });
+		await plugin.pullEvents({ since: epoch, settings, cursor: JSON.stringify(place) });
+		await plugin.pullEvents({ since: SINCE, settings });
+
+		const lists = api.requests.filter((request) => request.path === '/drive/v3/files');
+		expect(lists.map((request) => request.query.get('orderBy'))).toEqual([
+			'modifiedTime desc',
+			'modifiedTime desc',
+			'modifiedTime',
+			'modifiedTime'
+		]);
+	});
+
 	it('reports the reason Google gives when it refuses the refresh token', async () => {
 		const verification = await plugin.verifyConnection(
 			{},

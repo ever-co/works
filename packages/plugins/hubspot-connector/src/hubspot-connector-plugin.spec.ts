@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import {
 	HubSpotConnectorPlugin,
@@ -7,6 +8,7 @@ import {
 	resolveObjectTypes,
 	HUBSPOT_EVENT_TEXT_MAX_CHARS,
 	HUBSPOT_BACKFILL_MAX_PAGES,
+	HUBSPOT_PULL_PAGE_SIZE,
 	HUBSPOT_DEFAULT_OBJECT_TYPES
 } from './hubspot-connector-plugin.js';
 
@@ -73,6 +75,10 @@ describe('HubSpotConnectorPlugin', () => {
 		expect(props.backfillDays.default).toBe(0);
 		expect(props.backfillDays.minimum).toBe(0);
 		expect(props.backfillDays.maximum).toBe(90);
+		const limit = String(HUBSPOT_PULL_PAGE_SIZE * HUBSPOT_BACKFILL_MAX_PAGES);
+		expect(props.backfillDays.description).toContain(`at most the ${limit} `);
+		const manifest = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+		expect(manifest.everworks.plugin.settings.properties.backfillDays).toEqual(props.backfillDays);
 	});
 
 	it('clampBackfillDays clamps to the 0–90 range and treats garbage as off', () => {
@@ -277,6 +283,22 @@ describe('HubSpotConnectorPlugin', () => {
 			expect(doSearchMock.mock.calls[1][1].filterGroups[0].filters[0].value).toBe(
 				String(Date.parse('2026-04-26T12:00:00.000Z'))
 			);
+		});
+
+		it('reads the days before the connection newest change first, every other read as before', async () => {
+			doSearchMock.mockResolvedValue({ results: [], paging: { next: { after: '50' } } });
+			const settings = { ...SETTINGS, backfillDays: 30 };
+			const epoch = new Date(0).toISOString();
+			const begunBefore = JSON.stringify({ t: 'contacts', n: '50', s: '2026-07-01T00:00:00.000Z', f: 1, b: 1 });
+
+			const first = await plugin.pullEvents({ since: epoch, settings });
+			await plugin.pullEvents({ since: epoch, settings, cursor: first.nextCursor });
+			await plugin.pullEvents({ since: epoch, settings, cursor: begunBefore });
+			await plugin.pullEvents({ since: '2026-07-20T00:00:00.000Z', settings });
+
+			const newestFirst = [{ propertyName: 'lastmodifieddate', direction: 'DESCENDING' }];
+			const orders = doSearchMock.mock.calls.map(([, request]) => request.sorts);
+			expect(orders).toEqual([newestFirst, newestFirst, undefined, undefined]);
 		});
 
 		it('a non-first pull keeps the platform watermark as the window', async () => {

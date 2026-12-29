@@ -103,7 +103,8 @@ function isCommentCapabilityError(err: unknown): boolean {
  * since-watermark the sweep was started with (later pages of the same
  * sweep keep the SAME window), `f` flags a first-pull backfill sweep
  * and `b` counts result pages used in the current phase (backfill
- * bound). Malformed input restarts the sweep — safe, the ingest
+ * bound). `o` flags that `n` is a place in a database read newest
+ * change first. Malformed input restarts the sweep — safe, the ingest
  * pipeline dedupes on `(source, sourceEventId)`.
  */
 interface NotionPullCursor {
@@ -114,6 +115,7 @@ interface NotionPullCursor {
 	s: string;
 	f?: 1;
 	b?: number;
+	o?: 1;
 }
 
 function parsePullCursor(cursor: string | undefined): NotionPullCursor | undefined {
@@ -179,14 +181,16 @@ function queryDataSource(
 	client: NotionClientLike,
 	dataSourceId: string,
 	since: string,
-	after: string | undefined
+	after: string | undefined,
+	newestFirst: boolean
 ): Promise<NotionResultPage> {
+	const direction = newestFirst ? 'descending' : 'ascending';
 	return client.dataSources.query({
 		data_source_id: dataSourceId,
 		page_size: NOTION_PULL_PAGE_SIZE,
 		...(after ? { start_cursor: after } : {}),
 		filter: { timestamp: 'last_edited_time', last_edited_time: { on_or_after: since } },
-		sorts: [{ timestamp: 'last_edited_time', direction: 'ascending' }]
+		sorts: [{ timestamp: 'last_edited_time', direction }]
 	});
 }
 
@@ -195,6 +199,7 @@ interface DatabaseResume {
 	dataSourceId: string | undefined;
 	after: string | undefined;
 	pagesUsed: number;
+	newestFirst: boolean;
 }
 
 /** The page Notion answered for one data source of a database. */
@@ -203,6 +208,7 @@ interface DatabaseRead {
 	sourceIndex: number;
 	page: NotionResultPage;
 	pagesUsed: number;
+	newestFirst: boolean;
 }
 
 /** A configured database, or one of its data sources, this connection cannot read. */
@@ -374,6 +380,7 @@ export class NotionConnectorPlugin implements IConnectorPlugin, IEventSourcePlug
 			backfillDays: {
 				type: 'number',
 				title: 'Historical backfill window in days on first pull (0 = off, max 90)',
+				description: `The first read brings at most the ${NOTION_PULL_PAGE_SIZE * NOTION_BACKFILL_MAX_PAGES} pages that changed last, of each database when databases are set. "Bring in older items" gets the rest.`,
 				default: 0,
 				minimum: 0,
 				maximum: 90
@@ -484,7 +491,8 @@ export class NotionConnectorPlugin implements IConnectorPlugin, IEventSourcePlug
 	 *
 	 * First pull (epoch/absent watermark, no cursor): the window is
 	 * `now - backfillDays` when the opt-in backfill is on, otherwise
-	 * `now` — history stays untouched unless the user asked for it.
+	 * `now` — history stays untouched unless the user asked for it. It is
+	 * read newest change first, also in a database.
 	 */
 	async pullEvents(input: EventSourcePullInput): Promise<EventSourcePullResult> {
 		const apiKey = input.settings?.apiKey;
@@ -650,7 +658,8 @@ export class NotionConnectorPlugin implements IConnectorPlugin, IEventSourcePlug
 		let resume: DatabaseResume = {
 			dataSourceId: cursor?.ds,
 			after: sweep.after,
-			pagesUsed: sweep.pagesUsed
+			pagesUsed: sweep.pagesUsed,
+			newestFirst: cursor?.o === 1
 		};
 		for (; dbIndex < databaseIds.length; dbIndex += 1) {
 			const databaseId = databaseIds[dbIndex];
@@ -661,7 +670,7 @@ export class NotionConnectorPlugin implements IConnectorPlugin, IEventSourcePlug
 				const page = this.databasePageResult(read, databaseId, databaseIds[dbIndex + 1], sweep, start);
 				return { ...page, ...failedPartsOf(skipped) };
 			}
-			resume = { dataSourceId: undefined, after: undefined, pagesUsed: 0 };
+			resume = { dataSourceId: undefined, after: undefined, pagesUsed: 0, newestFirst: false };
 		}
 		if (!alreadyRead) {
 			throw noReadableDatabaseError(skipped);
@@ -709,9 +718,12 @@ export class NotionConnectorPlugin implements IConnectorPlugin, IEventSourcePlug
 		}
 		for (; sourceIndex < dataSourceIds.length; sourceIndex += 1) {
 			const dataSourceId = dataSourceIds[sourceIndex];
+			// Notion answers a page cursor only for the order it came from. From the start, the newest
+			// change comes first when the page bound of a first pull may cut the end off.
+			const newestFirst = after ? resume.newestFirst : start.backfill;
 			try {
-				const page = await queryDataSource(client, dataSourceId, start.since, after);
-				return { dataSourceIds, sourceIndex, page, pagesUsed };
+				const page = await queryDataSource(client, dataSourceId, start.since, after, newestFirst);
+				return { dataSourceIds, sourceIndex, page, pagesUsed, newestFirst };
 			} catch (err) {
 				if (!isUnreadableDatabaseError(err)) throw err;
 				skipped.push({ databaseId, dataSourceId, reason: notionErrorMessage(err), error: err, start });
@@ -748,6 +760,9 @@ export class NotionConnectorPlugin implements IConnectorPlugin, IEventSourcePlug
 			next = { m: 'db', d: databaseId, ds: dataSourceId, n: nextNotionCursor, s: since, b: pagesUsed };
 			if (backfill) {
 				next.f = 1;
+			}
+			if (read.newestFirst) {
+				next.o = 1;
 			}
 		} else if (nextDataSourceId) {
 			// Advance to the database's next data source (page counter resets per phase).
