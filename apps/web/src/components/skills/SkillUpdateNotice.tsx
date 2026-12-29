@@ -105,7 +105,7 @@ export function SkillUpdateNotice({ skill }: { skill: Skill }) {
                     )}
                     <DialogFooter>
                         <Button
-                            variant="secondary"
+                            variant="ghost"
                             size="sm"
                             onClick={() => requestClose(false)}
                             disabled={isUpdating}

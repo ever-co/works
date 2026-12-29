@@ -703,9 +703,11 @@ export function LibraryPanel({ initial, works = [], onUnreadChange }: LibraryPan
                                             {t('unreadCount', { count: unreadCount })}
                                         </span>
                                     ) : null}
-                                    <span data-testid="library-total">
-                                        {t('documentCount', { count: total })}
-                                    </span>
+                                    {listState !== 'error' ? (
+                                        <span data-testid="library-total">
+                                            {t('documentCount', { count: total })}
+                                        </span>
+                                    ) : null}
                                 </div>
                             </div>
                             <div className="flex flex-wrap items-center gap-2">

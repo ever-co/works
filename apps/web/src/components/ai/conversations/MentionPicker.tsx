@@ -236,7 +236,7 @@ export function MentionPicker({
                 <div
                     role="listbox"
                     aria-label={t('pickerLabel')}
-                    className="max-h-56 overflow-auto p-1"
+                    className="@container max-h-56 overflow-auto p-1"
                 >
                     {state.candidates.map((candidate, index) => (
                         <button
@@ -256,14 +256,16 @@ export function MentionPicker({
                             )}
                         >
                             <CandidateMark candidate={candidate} />
-                            <span dir="auto" className="truncate font-medium">
-                                {candidate.name}
-                            </span>
-                            {/* The short name takes what the name leaves, so the name stays whole on a
-                                phone. A few letters of it always show: two people may share a name. */}
-                            <span className="ms-auto flex min-w-14 max-w-max flex-1 justify-end font-mono text-[11px] text-text-muted dark:text-text-muted-dark">
-                                <span dir="auto" className="truncate">
-                                    @{candidate.slug}
+                            {/* In a narrow list the short name stands below the name: side by side both
+                                would be cut, and two people may share a name. */}
+                            <span className="flex min-w-0 flex-1 flex-col items-start @sm:flex-row @sm:items-center @sm:gap-2">
+                                <span dir="auto" className="max-w-full truncate font-medium">
+                                    {candidate.name}
+                                </span>
+                                <span className="flex max-w-full font-mono text-[11px] text-text-muted @sm:ms-auto @sm:min-w-14 @sm:max-w-max @sm:flex-1 @sm:justify-end dark:text-text-muted-dark">
+                                    <span dir="auto" className="truncate">
+                                        @{candidate.slug}
+                                    </span>
                                 </span>
                             </span>
                         </button>

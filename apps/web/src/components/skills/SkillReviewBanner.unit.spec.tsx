@@ -59,6 +59,8 @@ it('accepts a Skill that is attached already with one click', async () => {
 
     await waitFor(() => expect(router.refresh).toHaveBeenCalled());
     expect(acceptSkillDraftAction).toHaveBeenCalledWith('s1');
+    // Accepted: the block does not wait for the page to be read again.
+    expect(screen.queryByTestId('skill-review-banner')).toBeNull();
 });
 
 it('offers to attach a Skill nothing uses yet, and attaches it only once', async () => {

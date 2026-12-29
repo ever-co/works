@@ -110,6 +110,17 @@ describe('LibraryPanel', () => {
         expect(await screen.findByTestId('library-doc-doc-1')).toBeTruthy();
     });
 
+    it('shows no total of the shelf before when the next one could not be loaded', async () => {
+        render(<LibraryPanel initial={{ list: page(), tree: libraryTree(), loadFailed: false }} />);
+        expect(screen.getByTestId('library-total')).toBeTruthy();
+        client.list.mockRejectedValueOnce(new Error('offline'));
+
+        fireEvent.click(screen.getByTestId('library-rail-unfiled'));
+
+        await screen.findByText('loadFailed');
+        expect(screen.queryByTestId('library-total')).toBeNull();
+    });
+
     it('searches with the list q filter and offers to search archived documents too', async () => {
         render(<LibraryPanel />);
         await screen.findByTestId('library-doc-doc-1');
