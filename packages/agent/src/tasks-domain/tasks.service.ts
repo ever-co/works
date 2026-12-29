@@ -3493,6 +3493,33 @@ export class TasksService {
     }
 
     /**
+     * The people who watch by their own choice and are still in the Task's workspace. A sync that
+     * sets the list keeps them.
+     */
+    async listWatchersByChoice(
+        userId: string,
+        taskId: string,
+        ownershipScope?: OwnershipScope,
+    ): Promise<string[]> {
+        const task = await this.getOne(userId, taskId, ownershipScope);
+        const rows = await this.requireWatchers().findByTaskId(taskId);
+        const staying: string[] = [];
+        for (const row of rows) {
+            if (!row.selfAdded) continue;
+            const isInWorkspace = await this.isActiveInTenantOf(task, row.userId);
+            if (isInWorkspace) staying.push(row.userId);
+        }
+        return staying;
+    }
+
+    private async isActiveInTenantOf(task: Task, userId: string): Promise<boolean> {
+        if (!this.users) return true;
+        const person = await this.users.findById(userId);
+        const isInTenant = person?.tenantId === task.tenantId;
+        return isInTenant && person?.isActive === true;
+    }
+
+    /**
      * Add a watcher (records `task.watcher.added`). The watcher must be an
      * active user of the task's tenant — the same rule as a user assignee.
      */
