@@ -32,6 +32,11 @@ export async function generateMetadata(): Promise<Metadata> {
 
 const WORK_OPTIONS_LIMIT = 100;
 
+interface InitialMemory {
+    memory: MemoryResponse;
+    loadFailed: boolean;
+}
+
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /** The fact a `?fact=` link names, or undefined for anything that is no fact id. */
@@ -44,11 +49,11 @@ function linkedFactId(value: string | string[] | undefined): string | undefined 
  * Org-wide Memory (Cortex P1) — `/memory` catalog page.
  *
  * Server-fetches the initial aggregation once (documents + facets +
- * counts for the active Organization). The fetch is defensive
- * (`.catch`) so a flaky API / no-active-org renders the empty-state
- * surface instead of a 500 — the API itself already returns an empty
- * payload when there is no resolvable Organization, so the shell reads
- * `documents.length === 0` and shows the appropriate empty state.
+ * counts for the active Organization). The fetch is defensive,
+ * so a flaky API never takes the page down: the shell then says that the
+ * documents could not be loaded and offers Try again. With no resolvable
+ * Organization the API itself returns an empty payload, so the shell reads
+ * `documents.length === 0` and shows the empty state.
  *
  * The page also owns the **Meetings block** (`#meetings`), which used to
  * be the standalone `/meetings` catalog — meetings are a memory source,
@@ -91,9 +96,10 @@ export default async function MemoryPage({
     const initialView = rawSearchParams.view === 'library' ? 'library' : undefined;
     const factId = linkedFactId(rawSearchParams.fact);
 
-    const initialPromise: Promise<MemoryResponse> = memoryAPI
-        .get({ limit: 200 })
-        .catch(() => EMPTY_MEMORY_RESPONSE);
+    const initialPromise: Promise<InitialMemory> = memoryAPI.get({ limit: 200 }).then(
+        (memory) => ({ memory, loadFailed: false }),
+        () => ({ memory: EMPTY_MEMORY_RESPONSE, loadFailed: true }),
+    );
 
     const worksPromise = workAPI
         .getAll({ limit: WORK_OPTIONS_LIMIT })
@@ -180,7 +186,8 @@ export default async function MemoryPage({
 
     return (
         <MemoryShell
-            initial={initial}
+            initial={initial.memory}
+            initialLoadFailed={initial.loadFailed}
             meetings={meetings}
             facts={facts.facts}
             factsLoadFailed={facts.loadFailed}

@@ -48,6 +48,11 @@ import { TextArrow } from '@/components/ui/text-arrow';
 interface MemoryShellProps {
     initial: MemoryResponse;
     /**
+     * `true` when the page's server fetch of `initial` failed. The list then
+     * shows its load error with Try again instead of an empty Memory.
+     */
+    initialLoadFailed?: boolean;
+    /**
      * Meetings catalog for the `#meetings` block, server-fetched by the
      * page. Optional so the shell still renders standalone (and in specs)
      * without it — the block is simply absent.
@@ -117,6 +122,7 @@ const DEFAULT_LIMIT = 200;
  */
 export function MemoryShell({
     initial,
+    initialLoadFailed = false,
     meetings,
     facts,
     factsLoadFailed,
@@ -181,8 +187,9 @@ export function MemoryShell({
     const [query, setQuery] = useState('');
     const [filters, setFilters] = useState<FacetSelection>(NOTHING_SELECTED);
     const [isLoading, setIsLoading] = useState(false);
-    // The last search or filter got no list, so `data` answers an earlier one.
-    const [isLoadFailed, setIsLoadFailed] = useState(false);
+    // The first read, or the last search or filter, got no list. `data` is then empty or answers
+    // an earlier question.
+    const [isLoadFailed, setIsLoadFailed] = useState(initialLoadFailed);
 
     // Memory Consolidation — the dry-run report shown in the confirm
     // surface (null = closed), the applied-run summary, an explicit
