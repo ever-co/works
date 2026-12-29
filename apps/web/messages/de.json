@@ -20241,6 +20241,148 @@
                     "refused": "Senden nicht möglich: Der Maildienst hat die Nachricht nicht angenommen. Versuchen Sie es in einigen Minuten erneut.",
                     "serverProblem": "Senden nicht möglich: Auf dem Server ist ein Problem aufgetreten. Versuchen Sie es erneut."
                 }
+            },
+            "events": {
+                "ai_credits_depleted": {
+                    "title": "KI-Guthaben aufgebraucht",
+                    "description": "Das Guthaben bei Ihrem eingerichteten KI-Anbieter ist aufgebraucht. Laden Sie es auf, damit die Generierung weitergeht."
+                },
+                "ai_provider_error": {
+                    "title": "Fehler beim KI-Anbieter",
+                    "description": "Wiederkehrender Fehler bei einem Ihrer aktivierten KI-Anbieter."
+                },
+                "generation_error": {
+                    "title": "Generierung fehlgeschlagen",
+                    "description": "Eine geplante oder manuelle Generierung von Inhalten für eines Ihrer Works ist fehlgeschlagen."
+                },
+                "schedule_paused": {
+                    "title": "Zeitplan pausiert",
+                    "description": "Die geplanten Aktualisierungen eines Works wurden pausiert, vermutlich wegen wiederholter Fehler oder aufgebrauchten Guthabens."
+                },
+                "git_auth_expired": {
+                    "title": "Git-Anmeldung abgelaufen",
+                    "description": "Ihre Anmeldung beim Git-Anbieter ist abgelaufen und muss erneuert werden."
+                },
+                "work_generation_finished": {
+                    "title": "Generierung abgeschlossen",
+                    "description": "Eine geplante oder manuelle Generierung von Inhalten für ein Work ist abgeschlossen."
+                },
+                "work_published": {
+                    "title": "Work veröffentlicht",
+                    "description": "Die Website eines Works ist nach einer Bereitstellung online. Eine automatische erneute Bereitstellung einer laufenden Website wird nicht gemeldet."
+                },
+                "agent_task_completed": {
+                    "title": "Aufgabe von einem Agenten erledigt",
+                    "description": "Ein Agent hat seine Arbeit an einer Aufgabe abgeschlossen: Sie ist bereit zur Prüfung oder erledigt."
+                },
+                "agent_task_failed": {
+                    "title": "Aufgabe eines Agenten fehlgeschlagen",
+                    "description": "Der letzte Versuch eines Agenten an einer Aufgabe endete mit einem Fehler."
+                },
+                "agent_inbound_email_received": {
+                    "title": "Agent hat eine E-Mail erhalten",
+                    "description": "Für einen Ihrer Agenten ist eine E-Mail eingegangen."
+                },
+                "agent_run_finished": {
+                    "title": "Agentenlauf abgeschlossen",
+                    "description": "Ein selbstständiger Agentenlauf ist abgeschlossen."
+                },
+                "mission_completed": {
+                    "title": "Mission abgeschlossen",
+                    "description": "Eine Integration hat eine Ihrer Missionen abgeschlossen."
+                },
+                "mission_blocked": {
+                    "title": "Mission blockiert",
+                    "description": "Eine Mission wurde nach einem fehlgeschlagenen Lauf gestoppt. Bis Sie sie fortsetzen, passiert nichts weiter."
+                },
+                "agent_run_queued_too_long": {
+                    "title": "Agentenlauf wartet zu lange",
+                    "description": "Ein Agentenlauf wartet länger als vorgesehen auf freie Kapazität. Es wurde nichts abgebrochen."
+                },
+                "task_schedule_failing": {
+                    "title": "Wiederkehrende Aufgabe schlägt immer wieder fehl",
+                    "description": "Eine wiederkehrende Aufgabe ist zweimal in Folge fehlgeschlagen oder wurde nach fünf Fehlschlägen in Folge pausiert."
+                },
+                "goal_check_failing": {
+                    "title": "Die Zahl eines Ziels kann nicht gelesen werden",
+                    "description": "Drei Prüfungen eines Ziels in Folge sind fehlgeschlagen, die angezeigte Zahl kann also veraltet sein. Es wurde nichts gestoppt."
+                },
+                "agent_run_escalated": {
+                    "title": "Agent braucht eine Entscheidung",
+                    "description": "Ein Agent hat aufgehört, ohne fertig zu werden (Prüfungen ausgeschöpft, von den Guardrails abgelehnt, vom Budget gestoppt oder Zusammenführung abgelehnt). Ein Mensch muss entscheiden."
+                },
+                "inbox_question": {
+                    "title": "Agent hat eine Frage gestellt",
+                    "description": "Ein Agent hat seinen Lauf wegen einer Frage angehalten, ohne deren Antwort er nicht weiterkommt, und wartet im Posteingang auf Sie."
+                },
+                "inbox_approval_requested": {
+                    "title": "Freigabe angefragt",
+                    "description": "Ein Agent hat eine Aktion mit Auswirkungen nach außen vorgeschlagen und wartet im Posteingang auf Ihre Freigabe."
+                },
+                "inbox_escalation": {
+                    "title": "Eskalation eines Agenten im Posteingang",
+                    "description": "Ein Agent hat aufgehört, ohne fertig zu werden. Die Eskalation wartet in Ihrem Posteingang."
+                },
+                "inbox_notice": {
+                    "title": "Hinweis im Posteingang",
+                    "description": "Die Plattform hat einen Hinweis in Ihren Posteingang gelegt."
+                },
+                "fleet_runner_fallback": {
+                    "title": "Cloud statt lokalem Runner",
+                    "description": "Ein Lauf, der Ihren lokalen Runner bevorzugt, wurde in der Cloud ausgeführt, weil kein Runner ihn übernehmen konnte."
+                },
+                "fleet_session_needs_you": {
+                    "title": "Eine Sitzung braucht Sie",
+                    "description": "Eine Sitzung auf einem Ihrer Computer hat angehalten, um zu fragen: nach der Erlaubnis für ein Werkzeug oder nach einer Antwort. Oder sie ist blockiert."
+                },
+                "fleet_session_finished": {
+                    "title": "Eine Sitzung ist fertig",
+                    "description": "Eine Agentensitzung auf einem Ihrer Computer ist fertig geworden, während Sie sie nicht angesehen haben."
+                },
+                "fleet_session_failed": {
+                    "title": "Eine Sitzung ist fehlgeschlagen",
+                    "description": "Eine Agentensitzung auf einem Ihrer Computer endete mit einem Fehler."
+                },
+                "credits_balance_exhausted": {
+                    "title": "Guthaben aufgebraucht",
+                    "description": "Ihr Guthaben reichte für die gemessene Nutzung eines Laufs nicht aus. Laden Sie Credits auf, damit die Nutzung weiter normal abgerechnet wird."
+                },
+                "payg_cap_80": {
+                    "title": "Nutzungsabhängige Abrechnung bei 80 % des Limits",
+                    "description": "Ihre nutzungsabhängige Abrechnung hat 80 % des monatlichen Limits erreicht."
+                },
+                "payg_cap_100": {
+                    "title": "Limit der nutzungsabhängigen Abrechnung erreicht",
+                    "description": "Ihre nutzungsabhängige Abrechnung hat das monatliche Limit erreicht. Neue Läufe, die Credits brauchen, sind pausiert, bis Sie das Limit erhöhen, ein Credit-Paket kaufen oder der Zyklus neu beginnt."
+                },
+                "payg_past_due": {
+                    "title": "Zahlung der nutzungsabhängigen Abrechnung fehlgeschlagen",
+                    "description": "Eine nutzungsabhängige Rechnung konnte nicht eingezogen werden. Die nutzungsabhängige Abrechnung ist pausiert, bis sie beglichen ist."
+                },
+                "budget_threshold_warning": {
+                    "title": "Budgetlimit bald erreicht",
+                    "description": "Das Budget eines Works hat 75 % oder 90 % seines Limits für diesen Zeitraum überschritten, oder Ihr kontoweites Limit hat 80 % überschritten."
+                },
+                "budget_threshold_reached": {
+                    "title": "Budgetlimit erreicht",
+                    "description": "Das Budget eines Works oder Ihr kontoweites Limit ist für diesen Zeitraum erreicht oder wird gerade überzogen."
+                },
+                "ever_platform_install_request": {
+                    "title": "Installationsanfrage von apps.ever.co",
+                    "description": "Ein Besitzer einer Organisation hat auf apps.ever.co angefragt, ein Plugin in dieser Installation zu installieren (oder daraus zu entfernen). Es ändert sich nichts, bis ein Plattformadministrator antwortet."
+                },
+                "memory_consolidation_ready": {
+                    "title": "Memory bereit zur Prüfung",
+                    "description": "Eine geplante Konsolidierung von Memory hat Änderungen ergeben, die auf Ihre Prüfung warten."
+                },
+                "digest_ready": {
+                    "title": "Aktivitätsübersicht bereit",
+                    "description": "Ihre geplante Aktivitätsübersicht ist bereit."
+                },
+                "shared_view_first_view": {
+                    "title": "Geteilte Ansicht geöffnet",
+                    "description": "Ein von Ihnen veröffentlichter Freigabelink wurde zum ersten Mal geöffnet."
+                }
             }
         },
         "inbox": {

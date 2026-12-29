@@ -20242,6 +20242,148 @@
                     "refused": "Không gửi được: dịch vụ thư không nhận thư này. Thử lại sau vài phút.",
                     "serverProblem": "Không gửi được: máy chủ gặp sự cố. Hãy thử lại."
                 }
+            },
+            "events": {
+                "ai_credits_depleted": {
+                    "title": "Đã hết tín dụng AI",
+                    "description": "Nhà cung cấp AI bạn đã thiết lập đã hết tín dụng. Hãy nạp thêm để tiếp tục tạo nội dung."
+                },
+                "ai_provider_error": {
+                    "title": "Lỗi nhà cung cấp AI",
+                    "description": "Lỗi lặp lại từ một trong các nhà cung cấp AI bạn đã bật."
+                },
+                "generation_error": {
+                    "title": "Tạo thất bại",
+                    "description": "Một lượt tạo nội dung theo lịch hoặc thủ công của một trong các Work của bạn đã thất bại."
+                },
+                "schedule_paused": {
+                    "title": "Lịch đã tạm dừng",
+                    "description": "Các bản cập nhật theo lịch của một Work đã tạm dừng, có thể do lỗi lặp lại hoặc hết tín dụng."
+                },
+                "git_auth_expired": {
+                    "title": "Đăng nhập Git đã hết hạn",
+                    "description": "Đăng nhập của bạn với nhà cung cấp Git đã hết hạn và cần được làm mới."
+                },
+                "work_generation_finished": {
+                    "title": "Đã tạo xong",
+                    "description": "Một lượt tạo nội dung theo lịch hoặc thủ công của một Work đã xong."
+                },
+                "work_published": {
+                    "title": "Work đã được xuất bản",
+                    "description": "Trang web của một Work đã hoạt động sau khi triển khai. Việc tự động triển khai lại một trang đang hoạt động sẽ không được thông báo."
+                },
+                "agent_task_completed": {
+                    "title": "Agent đã hoàn thành Task",
+                    "description": "Một Agent đã làm xong phần việc của mình trong một Task: Task sẵn sàng để xem xét hoặc đã hoàn thành."
+                },
+                "agent_task_failed": {
+                    "title": "Task của Agent thất bại",
+                    "description": "Lần thử cuối cùng của một Agent với một Task đã kết thúc bằng lỗi."
+                },
+                "agent_inbound_email_received": {
+                    "title": "Agent đã nhận email",
+                    "description": "Có email gửi đến một trong các Agent của bạn."
+                },
+                "agent_run_finished": {
+                    "title": "Lượt chạy của Agent đã xong",
+                    "description": "Một lượt chạy tự động của Agent đã xong."
+                },
+                "mission_completed": {
+                    "title": "Sứ mệnh đã hoàn thành",
+                    "description": "Một tích hợp đã hoàn thành một trong các Sứ mệnh của bạn."
+                },
+                "mission_blocked": {
+                    "title": "Sứ mệnh bị dừng",
+                    "description": "Một Sứ mệnh đã dừng sau một lượt chạy thất bại. Sẽ không có gì tiếp diễn cho đến khi bạn tiếp tục."
+                },
+                "agent_run_queued_too_long": {
+                    "title": "Lượt chạy của Agent chờ quá lâu",
+                    "description": "Một lượt chạy của Agent đã chờ tài nguyên lâu hơn giới hạn đã đặt. Không có gì bị hủy."
+                },
+                "task_schedule_failing": {
+                    "title": "Task định kỳ liên tục thất bại",
+                    "description": "Một Task định kỳ đã thất bại hai lần liên tiếp, hoặc đã tạm dừng sau năm lần thất bại liên tiếp."
+                },
+                "goal_check_failing": {
+                    "title": "Không đọc được con số của một mục tiêu",
+                    "description": "Ba lần kiểm tra liên tiếp của một mục tiêu đều thất bại, nên con số hiển thị có thể đã cũ. Không có gì bị dừng."
+                },
+                "agent_run_escalated": {
+                    "title": "Agent cần một quyết định",
+                    "description": "Một Agent đã dừng khi chưa xong (hết lượt kiểm tra, bị rào chắn an toàn từ chối, bị ngân sách chặn hoặc việc hợp nhất bị từ chối) và cần con người quyết định."
+                },
+                "inbox_question": {
+                    "title": "Agent đã đặt câu hỏi",
+                    "description": "Một Agent đã tạm dừng lượt chạy vì một câu hỏi cần được trả lời mới tiếp tục được, và đang chờ câu trả lời của bạn trong Hộp thư đến."
+                },
+                "inbox_approval_requested": {
+                    "title": "Yêu cầu phê duyệt",
+                    "description": "Một Agent đã đề xuất một hành động có tác động ra bên ngoài và đang chờ bạn phê duyệt trong Hộp thư đến."
+                },
+                "inbox_escalation": {
+                    "title": "Yêu cầu chuyển cấp của Agent trong Hộp thư đến",
+                    "description": "Một Agent đã dừng khi chưa xong và yêu cầu chuyển cấp đang chờ trong Hộp thư đến của bạn."
+                },
+                "inbox_notice": {
+                    "title": "Thông báo trong Hộp thư đến",
+                    "description": "Nền tảng đã đặt một thông báo vào Hộp thư đến của bạn."
+                },
+                "fleet_runner_fallback": {
+                    "title": "Đám mây thay cho runner cục bộ",
+                    "description": "Một lượt chạy ưu tiên runner cục bộ của bạn đã được thực hiện trên đám mây, vì không runner nào nhận được."
+                },
+                "fleet_session_needs_you": {
+                    "title": "Một phiên cần bạn",
+                    "description": "Một phiên trên một trong các máy tính của bạn đã dừng để hỏi (quyền chạy một công cụ hoặc câu trả lời cho một câu hỏi), hoặc đang bị kẹt."
+                },
+                "fleet_session_finished": {
+                    "title": "Một phiên đã xong",
+                    "description": "Một phiên Agent trên một trong các máy tính của bạn đã xong lượt của mình trong khi bạn không xem."
+                },
+                "fleet_session_failed": {
+                    "title": "Một phiên thất bại",
+                    "description": "Một phiên Agent trên một trong các máy tính của bạn đã kết thúc bằng lỗi."
+                },
+                "credits_balance_exhausted": {
+                    "title": "Đã hết số dư tín dụng",
+                    "description": "Số dư tín dụng của bạn không đủ cho mức sử dụng đo được của một lượt chạy. Hãy nạp thêm tín dụng để việc tính phí tiếp tục bình thường."
+                },
+                "payg_cap_80": {
+                    "title": "Trả theo mức dùng đạt 80% hạn mức",
+                    "description": "Mức trả theo mức dùng của bạn đã đạt 80% hạn mức hằng tháng."
+                },
+                "payg_cap_100": {
+                    "title": "Đã đạt hạn mức trả theo mức dùng",
+                    "description": "Mức trả theo mức dùng của bạn đã đạt hạn mức hằng tháng. Các lượt chạy mới cần tín dụng sẽ tạm dừng cho đến khi bạn tăng hạn mức, mua gói tín dụng hoặc chu kỳ bắt đầu lại."
+                },
+                "payg_past_due": {
+                    "title": "Thanh toán theo mức dùng thất bại",
+                    "description": "Không thể thu một hóa đơn theo mức dùng. Trả theo mức dùng tạm dừng cho đến khi hóa đơn được thanh toán."
+                },
+                "budget_threshold_warning": {
+                    "title": "Sắp chạm hạn mức ngân sách",
+                    "description": "Ngân sách của một Work đã vượt 75% hoặc 90% hạn mức trong kỳ này, hoặc hạn mức của toàn bộ tài khoản đã vượt 80%."
+                },
+                "budget_threshold_reached": {
+                    "title": "Đã chạm hạn mức ngân sách",
+                    "description": "Ngân sách của một Work hoặc hạn mức của toàn bộ tài khoản đã chạm mức trong kỳ này, hoặc đang bị vượt."
+                },
+                "ever_platform_install_request": {
+                    "title": "Yêu cầu cài đặt từ apps.ever.co",
+                    "description": "Một chủ sở hữu tổ chức đã yêu cầu trên apps.ever.co cài một plugin vào bản cài đặt này (hoặc gỡ khỏi đây). Không có gì thay đổi cho đến khi quản trị viên nền tảng trả lời."
+                },
+                "memory_consolidation_ready": {
+                    "title": "Memory sẵn sàng để xem xét",
+                    "description": "Một lần hợp nhất Memory theo lịch đã tạo ra các thay đổi đang chờ xem xét."
+                },
+                "digest_ready": {
+                    "title": "Bản tin tổng hợp đã sẵn sàng",
+                    "description": "Bản tin tổng hợp hoạt động theo lịch của bạn đã sẵn sàng."
+                },
+                "shared_view_first_view": {
+                    "title": "Chế độ xem chia sẻ đã được mở",
+                    "description": "Một liên kết chia sẻ bạn đã xuất bản được mở lần đầu tiên."
+                }
             }
         },
         "inbox": {

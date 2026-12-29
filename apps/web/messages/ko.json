@@ -20242,6 +20242,148 @@
                     "refused": "보내지 못했습니다. 메일 서비스가 메시지를 받지 않았습니다. 몇 분 후에 다시 시도하세요.",
                     "serverProblem": "보내지 못했습니다. 서버에 문제가 발생했습니다. 다시 시도하세요."
                 }
+            },
+            "events": {
+                "ai_credits_depleted": {
+                    "title": "AI 크레딧 소진",
+                    "description": "설정한 AI 제공자의 크레딧이 모두 소진되었습니다. 생성을 다시 시작하려면 충전하세요."
+                },
+                "ai_provider_error": {
+                    "title": "AI 제공자 오류",
+                    "description": "사용 중인 AI 제공자 중 하나에서 오류가 반복되고 있습니다."
+                },
+                "generation_error": {
+                    "title": "생성 실패",
+                    "description": "Work 중 하나에서 예약되었거나 직접 시작한 콘텐츠 생성이 실패했습니다."
+                },
+                "schedule_paused": {
+                    "title": "예약이 일시중지됨",
+                    "description": "Work의 예약 업데이트가 일시중지되었습니다. 반복된 오류나 크레딧 소진이 원인일 수 있습니다."
+                },
+                "git_auth_expired": {
+                    "title": "Git 로그인 만료",
+                    "description": "Git 제공자 로그인이 만료되어 갱신해야 합니다."
+                },
+                "work_generation_finished": {
+                    "title": "생성 완료",
+                    "description": "Work의 예약되었거나 직접 시작한 콘텐츠 생성이 완료되었습니다."
+                },
+                "work_published": {
+                    "title": "Work 게시됨",
+                    "description": "배포 후 Work의 사이트가 공개되었습니다. 이미 공개된 사이트의 자동 재배포는 알리지 않습니다."
+                },
+                "agent_task_completed": {
+                    "title": "에이전트가 작업을 완료함",
+                    "description": "에이전트가 작업에 대한 일을 마쳤습니다. 검토할 준비가 되었거나 완료되었습니다."
+                },
+                "agent_task_failed": {
+                    "title": "에이전트 작업 실패",
+                    "description": "작업에 대한 에이전트의 마지막 시도가 오류로 끝났습니다."
+                },
+                "agent_inbound_email_received": {
+                    "title": "에이전트가 이메일을 받음",
+                    "description": "에이전트 중 하나에게 이메일이 도착했습니다."
+                },
+                "agent_run_finished": {
+                    "title": "에이전트 실행 완료",
+                    "description": "에이전트의 자율 실행이 완료되었습니다."
+                },
+                "mission_completed": {
+                    "title": "미션 완료",
+                    "description": "통합 앱이 미션 중 하나를 완료했습니다."
+                },
+                "mission_blocked": {
+                    "title": "미션 중단됨",
+                    "description": "실행이 실패한 후 미션이 중단되었습니다. 다시 시작할 때까지 더 이상 아무 일도 일어나지 않습니다."
+                },
+                "agent_run_queued_too_long": {
+                    "title": "에이전트 실행이 너무 오래 대기 중",
+                    "description": "에이전트 실행이 설정된 한도보다 오래 여유 용량을 기다리고 있습니다. 취소된 것은 없습니다."
+                },
+                "task_schedule_failing": {
+                    "title": "반복 작업이 계속 실패함",
+                    "description": "반복 작업이 2회 연속 실패했거나, 5회 연속 실패한 후 일시중지되었습니다."
+                },
+                "goal_check_failing": {
+                    "title": "목표의 수치를 읽을 수 없습니다",
+                    "description": "목표 확인이 3회 연속 실패하여 표시된 수치가 오래되었을 수 있습니다. 중단된 것은 없습니다."
+                },
+                "agent_run_escalated": {
+                    "title": "에이전트에 결정이 필요합니다",
+                    "description": "에이전트가 끝내지 못하고 멈췄습니다(확인 횟수 소진, 가드레일 거부, 예산으로 인한 중단 또는 병합 거부). 사람의 결정이 필요합니다."
+                },
+                "inbox_question": {
+                    "title": "에이전트가 질문함",
+                    "description": "에이전트가 답변 없이는 진행할 수 없는 질문 때문에 실행을 일시중지하고 받은편지함에서 답변을 기다리고 있습니다."
+                },
+                "inbox_approval_requested": {
+                    "title": "승인 요청됨",
+                    "description": "에이전트가 외부에 영향을 주는 동작을 제안하고 받은편지함에서 승인을 기다리고 있습니다."
+                },
+                "inbox_escalation": {
+                    "title": "받은편지함의 에이전트 에스컬레이션",
+                    "description": "에이전트가 끝내지 못하고 멈췄으며, 에스컬레이션이 받은편지함에서 기다리고 있습니다."
+                },
+                "inbox_notice": {
+                    "title": "받은편지함 알림",
+                    "description": "플랫폼이 받은편지함에 알림을 남겼습니다."
+                },
+                "fleet_runner_fallback": {
+                    "title": "로컬 러너 대신 클라우드 사용",
+                    "description": "맡을 수 있는 러너가 없어서 로컬 러너를 우선하는 실행이 클라우드에서 수행되었습니다."
+                },
+                "fleet_session_needs_you": {
+                    "title": "세션에 조치가 필요함",
+                    "description": "컴퓨터 중 하나의 세션이 도구 실행 권한이나 질문에 대한 답변을 요청하며 멈췄거나, 진행이 막혔습니다."
+                },
+                "fleet_session_finished": {
+                    "title": "세션 완료",
+                    "description": "보고 있지 않은 동안 컴퓨터 중 하나의 에이전트 세션이 차례를 마쳤습니다."
+                },
+                "fleet_session_failed": {
+                    "title": "세션 실패",
+                    "description": "컴퓨터 중 하나의 에이전트 세션이 오류로 끝났습니다."
+                },
+                "credits_balance_exhausted": {
+                    "title": "크레딧 잔액 소진",
+                    "description": "크레딧 잔액이 실행의 측정된 사용량을 충당하지 못했습니다. 사용량이 정상적으로 청구되도록 크레딧을 충전하세요."
+                },
+                "payg_cap_80": {
+                    "title": "종량제 한도 80% 도달",
+                    "description": "종량제 사용량이 월간 한도의 80%에 도달했습니다."
+                },
+                "payg_cap_100": {
+                    "title": "종량제 한도 도달",
+                    "description": "종량제 사용량이 월간 한도에 도달했습니다. 크레딧이 필요한 새 실행은 한도를 올리거나 크레딧 팩을 구매하거나 주기가 다시 시작될 때까지 일시중지됩니다."
+                },
+                "payg_past_due": {
+                    "title": "종량제 결제 실패",
+                    "description": "종량제 청구 금액을 결제하지 못했습니다. 정산될 때까지 종량제가 일시중지됩니다."
+                },
+                "budget_threshold_warning": {
+                    "title": "예산 한도 임박",
+                    "description": "Work의 예산이 이번 기간 한도의 75% 또는 90%를 넘었거나, 계정 전체 한도가 80%를 넘었습니다."
+                },
+                "budget_threshold_reached": {
+                    "title": "예산 한도 도달",
+                    "description": "Work의 예산 또는 계정 전체 한도가 이번 기간에 도달했거나, 한도를 초과하여 사용 중입니다."
+                },
+                "ever_platform_install_request": {
+                    "title": "apps.ever.co의 설치 요청",
+                    "description": "조직 소유자가 apps.ever.co에서 이 설치에 플러그인을 설치하거나 제거해 달라고 요청했습니다. 플랫폼 관리자가 답할 때까지 아무것도 변경되지 않습니다."
+                },
+                "memory_consolidation_ready": {
+                    "title": "Memory 검토 준비 완료",
+                    "description": "예약된 Memory 통합으로 검토를 기다리는 변경 사항이 만들어졌습니다."
+                },
+                "digest_ready": {
+                    "title": "다이제스트 준비 완료",
+                    "description": "예약된 활동 다이제스트가 준비되었습니다."
+                },
+                "shared_view_first_view": {
+                    "title": "공유 보기가 열림",
+                    "description": "게시한 공유 링크가 처음으로 열렸습니다."
+                }
             }
         },
         "inbox": {

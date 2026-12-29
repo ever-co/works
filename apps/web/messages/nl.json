@@ -20242,6 +20242,148 @@
                     "refused": "Verzenden is niet gelukt: de maildienst heeft het bericht niet aangenomen. Probeer het over een paar minuten opnieuw.",
                     "serverProblem": "Verzenden is niet gelukt: er was een probleem op de server. Probeer het opnieuw."
                 }
+            },
+            "events": {
+                "ai_credits_depleted": {
+                    "title": "AI-tegoed op",
+                    "description": "Het tegoed bij je ingestelde AI-provider is op. Vul het aan om de generatie te hervatten."
+                },
+                "ai_provider_error": {
+                    "title": "Fout bij de AI-provider",
+                    "description": "Terugkerende fout van een van je ingeschakelde AI-providers."
+                },
+                "generation_error": {
+                    "title": "Generatie mislukt",
+                    "description": "Een geplande of handmatige generatie van inhoud voor een van je Works is mislukt."
+                },
+                "schedule_paused": {
+                    "title": "Planning gepauzeerd",
+                    "description": "Geplande updates voor een Work zijn gepauzeerd, waarschijnlijk door herhaalde fouten of een opgebruikt tegoed."
+                },
+                "git_auth_expired": {
+                    "title": "Git-aanmelding verlopen",
+                    "description": "Je aanmelding bij de Git-provider is verlopen en moet worden vernieuwd."
+                },
+                "work_generation_finished": {
+                    "title": "Generatie voltooid",
+                    "description": "Een geplande of handmatige generatie van inhoud voor een Work is voltooid."
+                },
+                "work_published": {
+                    "title": "Work gepubliceerd",
+                    "description": "De site van een Work is live na een deployment. Een automatische herhaling voor een site die al live is, melden we niet."
+                },
+                "agent_task_completed": {
+                    "title": "Taak voltooid door een agent",
+                    "description": "Een agent is klaar met zijn werk aan een taak: die is klaar voor beoordeling of voltooid."
+                },
+                "agent_task_failed": {
+                    "title": "Taak van een agent mislukt",
+                    "description": "De laatste poging van een agent aan een taak eindigde met een fout."
+                },
+                "agent_inbound_email_received": {
+                    "title": "Agent heeft een e-mail ontvangen",
+                    "description": "Er is een e-mail binnengekomen voor een van je agents."
+                },
+                "agent_run_finished": {
+                    "title": "Agent-run voltooid",
+                    "description": "Een zelfstandige agent-run is voltooid."
+                },
+                "mission_completed": {
+                    "title": "Missie voltooid",
+                    "description": "Een integratie heeft een van je Missies voltooid."
+                },
+                "mission_blocked": {
+                    "title": "Missie geblokkeerd",
+                    "description": "Een Missie is gestopt na een mislukte run. Er gebeurt niets meer tot je haar hervat."
+                },
+                "agent_run_queued_too_long": {
+                    "title": "Agent-run wacht te lang",
+                    "description": "Een agent-run wacht langer op capaciteit dan de ingestelde grens. Er is niets geannuleerd."
+                },
+                "task_schedule_failing": {
+                    "title": "Terugkerende taak blijft mislukken",
+                    "description": "Een terugkerende taak is twee keer op rij mislukt, of is gepauzeerd na vijf mislukkingen op rij."
+                },
+                "goal_check_failing": {
+                    "title": "Het cijfer van een doel kan niet worden gelezen",
+                    "description": "Drie controles van een doel op rij zijn mislukt, dus het getoonde cijfer kan verouderd zijn. Er is niets gestopt."
+                },
+                "agent_run_escalated": {
+                    "title": "Agent heeft een beslissing nodig",
+                    "description": "Een agent is gestopt zonder klaar te zijn (controles opgebruikt, geweigerd door de vangrails, gestopt door het budget of samenvoegen geweigerd) en iemand moet beslissen."
+                },
+                "inbox_question": {
+                    "title": "Agent heeft een vraag gesteld",
+                    "description": "Een agent heeft zijn run gepauzeerd bij een vraag waarop hij het antwoord nodig heeft om verder te gaan, en wacht in de Inbox op je reactie."
+                },
+                "inbox_approval_requested": {
+                    "title": "Goedkeuring gevraagd",
+                    "description": "Een agent heeft een actie met gevolgen naar buiten voorgesteld en wacht in de Inbox op je goedkeuring."
+                },
+                "inbox_escalation": {
+                    "title": "Escalatie van een agent in je Inbox",
+                    "description": "Een agent is gestopt zonder klaar te zijn en de escalatie wacht in je Inbox."
+                },
+                "inbox_notice": {
+                    "title": "Melding in de Inbox",
+                    "description": "Het platform heeft een melding in je Inbox gezet."
+                },
+                "fleet_runner_fallback": {
+                    "title": "Cloud in plaats van lokale runner",
+                    "description": "Een run met voorkeur voor je lokale runner is in de cloud uitgevoerd, omdat geen runner hem kon overnemen."
+                },
+                "fleet_session_needs_you": {
+                    "title": "Een sessie heeft je nodig",
+                    "description": "Een sessie op een van je computers is gestopt om iets te vragen (toestemming om een tool te gebruiken of een antwoord op een vraag), of zit vast."
+                },
+                "fleet_session_finished": {
+                    "title": "Een sessie is klaar",
+                    "description": "Een agentsessie op een van je computers was klaar met haar beurt terwijl je er niet naar keek."
+                },
+                "fleet_session_failed": {
+                    "title": "Een sessie is mislukt",
+                    "description": "Een agentsessie op een van je computers eindigde met een fout."
+                },
+                "credits_balance_exhausted": {
+                    "title": "Tegoed opgebruikt",
+                    "description": "Je tegoed was niet genoeg voor het gemeten gebruik van een run. Vul je credits aan zodat het gebruik normaal wordt gefactureerd."
+                },
+                "payg_cap_80": {
+                    "title": "Betalen naar gebruik op 80% van de limiet",
+                    "description": "Je betaling naar gebruik heeft 80% van de maandlimiet bereikt."
+                },
+                "payg_cap_100": {
+                    "title": "Limiet van betalen naar gebruik bereikt",
+                    "description": "Je betaling naar gebruik heeft de maandlimiet bereikt. Nieuwe runs die credits nodig hebben, zijn gepauzeerd tot je de limiet verhoogt, een creditpakket koopt of de cyclus opnieuw begint."
+                },
+                "payg_past_due": {
+                    "title": "Betaling naar gebruik mislukt",
+                    "description": "Een factuur naar gebruik kon niet worden geïnd. Betalen naar gebruik is gepauzeerd tot die is voldaan."
+                },
+                "budget_threshold_warning": {
+                    "title": "Budgetlimiet komt dichtbij",
+                    "description": "Het budget van een Work heeft 75% of 90% van de limiet voor deze periode overschreden, of de limiet voor je hele account is over de 80%."
+                },
+                "budget_threshold_reached": {
+                    "title": "Budgetlimiet bereikt",
+                    "description": "Het budget van een Work of de limiet voor je hele account is bereikt voor deze periode, of wordt nu overschreden."
+                },
+                "ever_platform_install_request": {
+                    "title": "Installatieverzoek van apps.ever.co",
+                    "description": "Een eigenaar van een organisatie heeft op apps.ever.co gevraagd een plug-in in deze installatie te installeren (of eruit te verwijderen). Er verandert niets tot een platformbeheerder antwoordt."
+                },
+                "memory_consolidation_ready": {
+                    "title": "Memory klaar voor beoordeling",
+                    "description": "Een geplande consolidatie van Memory heeft wijzigingen opgeleverd die op beoordeling wachten."
+                },
+                "digest_ready": {
+                    "title": "Activiteitenoverzicht klaar",
+                    "description": "Je geplande activiteitenoverzicht is klaar."
+                },
+                "shared_view_first_view": {
+                    "title": "Gedeelde weergave geopend",
+                    "description": "Een deellink die je hebt gepubliceerd, is voor het eerst geopend."
+                }
             }
         },
         "inbox": {

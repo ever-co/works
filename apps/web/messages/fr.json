@@ -20241,6 +20241,148 @@
                     "refused": "Envoi impossible : le service de messagerie n'a pas accepté le message. Réessayez dans quelques minutes.",
                     "serverProblem": "Envoi impossible : le serveur a rencontré un problème. Réessayez."
                 }
+            },
+            "events": {
+                "ai_credits_depleted": {
+                    "title": "Crédits IA épuisés",
+                    "description": "Votre fournisseur d’IA configuré n’a plus de crédits. Rechargez-les pour reprendre la génération."
+                },
+                "ai_provider_error": {
+                    "title": "Erreur du fournisseur d’IA",
+                    "description": "Erreur récurrente d’un de vos fournisseurs d’IA activés."
+                },
+                "generation_error": {
+                    "title": "Échec de la génération",
+                    "description": "Une génération de contenu planifiée ou manuelle a échoué pour l’un de vos Works."
+                },
+                "schedule_paused": {
+                    "title": "Planification en pause",
+                    "description": "Les mises à jour planifiées d’un Work ont été mises en pause, sans doute à cause d’erreurs répétées ou de crédits épuisés."
+                },
+                "git_auth_expired": {
+                    "title": "Connexion Git expirée",
+                    "description": "Votre connexion au fournisseur Git a expiré et doit être renouvelée."
+                },
+                "work_generation_finished": {
+                    "title": "Génération terminée",
+                    "description": "Une génération de contenu planifiée ou manuelle d’un Work est terminée."
+                },
+                "work_published": {
+                    "title": "Work publié",
+                    "description": "Le site d’un Work est en ligne après un déploiement. Le redéploiement automatique d’un site déjà en ligne n’est pas signalé."
+                },
+                "agent_task_completed": {
+                    "title": "Tâche terminée par un agent",
+                    "description": "Un agent a terminé son travail sur une tâche : elle est prête à être relue, ou terminée."
+                },
+                "agent_task_failed": {
+                    "title": "Échec d’une tâche confiée à un agent",
+                    "description": "La dernière tentative d’un agent sur une tâche s’est soldée par une erreur."
+                },
+                "agent_inbound_email_received": {
+                    "title": "Un agent a reçu un e-mail",
+                    "description": "Un e-mail est arrivé pour l’un de vos agents."
+                },
+                "agent_run_finished": {
+                    "title": "Exécution d’agent terminée",
+                    "description": "Une exécution autonome d’un agent est terminée."
+                },
+                "mission_completed": {
+                    "title": "Mission accomplie",
+                    "description": "Une intégration a accompli l’une de vos missions."
+                },
+                "mission_blocked": {
+                    "title": "Mission bloquée",
+                    "description": "Une Mission s’est arrêtée après une exécution échouée. Plus rien ne se passe tant que vous ne la reprenez pas."
+                },
+                "agent_run_queued_too_long": {
+                    "title": "Exécution d’agent en attente depuis trop longtemps",
+                    "description": "Une exécution d’agent attend de la capacité depuis plus longtemps que la limite configurée. Rien n’a été annulé."
+                },
+                "task_schedule_failing": {
+                    "title": "Une tâche récurrente échoue sans cesse",
+                    "description": "Une tâche récurrente a échoué deux fois de suite, ou a été mise en pause après cinq échecs de suite."
+                },
+                "goal_check_failing": {
+                    "title": "Le chiffre d’un objectif ne peut pas être lu",
+                    "description": "Trois vérifications de suite d’un objectif ont échoué, le chiffre affiché est donc peut-être ancien. Rien n’a été arrêté."
+                },
+                "agent_run_escalated": {
+                    "title": "Un agent a besoin d’une décision",
+                    "description": "Un agent s’est arrêté sans avoir terminé (vérifications épuisées, refus des garde-fous, arrêt par le budget ou fusion refusée) et une personne doit décider."
+                },
+                "inbox_question": {
+                    "title": "Un agent a posé une question",
+                    "description": "Un agent a mis son exécution en pause sur une question sans réponse de laquelle il ne peut pas continuer, et attend votre réponse dans la Boîte de réception."
+                },
+                "inbox_approval_requested": {
+                    "title": "Approbation demandée",
+                    "description": "Un agent a proposé une action qui a des effets à l’extérieur et attend votre approbation dans la Boîte de réception."
+                },
+                "inbox_escalation": {
+                    "title": "Escalade d’un agent dans votre Boîte de réception",
+                    "description": "Un agent s’est arrêté sans avoir terminé et l’escalade vous attend dans la Boîte de réception."
+                },
+                "inbox_notice": {
+                    "title": "Avis dans la Boîte de réception",
+                    "description": "La plateforme a déposé un avis dans votre Boîte de réception."
+                },
+                "fleet_runner_fallback": {
+                    "title": "Cloud à la place du runner local",
+                    "description": "Une exécution qui préférait votre runner local s’est faite dans le cloud, car aucun runner ne pouvait la prendre."
+                },
+                "fleet_session_needs_you": {
+                    "title": "Une session a besoin de vous",
+                    "description": "Une session sur l’un de vos ordinateurs s’est arrêtée pour demander quelque chose (l’autorisation d’utiliser un outil, une réponse à une question), ou elle est bloquée."
+                },
+                "fleet_session_finished": {
+                    "title": "Une session est terminée",
+                    "description": "Une session d’agent sur l’un de vos ordinateurs a terminé son tour pendant que vous ne la regardiez pas."
+                },
+                "fleet_session_failed": {
+                    "title": "Une session a échoué",
+                    "description": "Une session d’agent sur l’un de vos ordinateurs s’est terminée par une erreur."
+                },
+                "credits_balance_exhausted": {
+                    "title": "Solde de crédits épuisé",
+                    "description": "Votre solde de crédits n’a pas suffi pour la consommation mesurée d’une exécution. Rechargez des crédits pour que la facturation continue normalement."
+                },
+                "payg_cap_80": {
+                    "title": "Facturation à l’usage à 80 % du plafond",
+                    "description": "Votre facturation à l’usage a atteint 80 % de votre plafond mensuel."
+                },
+                "payg_cap_100": {
+                    "title": "Plafond de la facturation à l’usage atteint",
+                    "description": "Votre facturation à l’usage a atteint votre plafond mensuel. Les nouvelles exécutions qui demandent des crédits sont suspendues jusqu’à ce que vous releviez le plafond, achetiez un pack de crédits ou que le cycle recommence."
+                },
+                "payg_past_due": {
+                    "title": "Échec du paiement de la facturation à l’usage",
+                    "description": "Une facture à l’usage n’a pas pu être encaissée. La facturation à l’usage est suspendue jusqu’à son règlement."
+                },
+                "budget_threshold_warning": {
+                    "title": "Plafond du budget bientôt atteint",
+                    "description": "Le budget d’un Work a dépassé 75 % ou 90 % de son plafond pour cette période, ou le plafond de tout votre compte a dépassé 80 %."
+                },
+                "budget_threshold_reached": {
+                    "title": "Plafond du budget atteint",
+                    "description": "Le budget d’un Work ou le plafond de tout votre compte est atteint pour cette période, ou un dépassement est en cours."
+                },
+                "ever_platform_install_request": {
+                    "title": "Demande d’installation depuis apps.ever.co",
+                    "description": "Le propriétaire d’une organisation a demandé sur apps.ever.co qu’un plugin soit installé dans cette installation (ou en soit retiré). Rien ne change tant qu’un administrateur de la plateforme n’a pas répondu."
+                },
+                "memory_consolidation_ready": {
+                    "title": "Memory prête à être relue",
+                    "description": "Une consolidation planifiée de Memory a produit des modifications qui attendent votre relecture."
+                },
+                "digest_ready": {
+                    "title": "Résumé prêt",
+                    "description": "Votre résumé d’activité planifié est prêt."
+                },
+                "shared_view_first_view": {
+                    "title": "Vue partagée ouverte",
+                    "description": "Un lien de partage que vous avez publié a été ouvert pour la première fois."
+                }
             }
         },
         "inbox": {
