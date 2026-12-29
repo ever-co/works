@@ -19,6 +19,7 @@ vi.mock('@/i18n/navigation', () => ({
 }));
 vi.mock('@/app/actions/dashboard/agent-approvals', () => ({
     approveAllProposalsAction: approveAllMock,
+    approveHeldActionAction: vi.fn(),
     approveProposalAction: vi.fn(),
     rejectProposalAction: vi.fn(),
 }));
