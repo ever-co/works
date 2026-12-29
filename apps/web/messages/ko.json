@@ -16904,6 +16904,12 @@
             "teams": "팀을 불러오지 못했습니다.",
             "orgChart": "조직도를 불러오지 못했습니다.",
             "templates": "템플릿을 불러오지 못했습니다.",
+            "channels": "알림 채널을 불러오지 못했습니다.",
+            "emailAddresses": "이메일 주소를 불러오지 못했습니다.",
+            "connections": "연결을 불러오지 못했습니다.",
+            "apiKeys": "API 키를 불러오지 못했습니다.",
+            "integrationKeys": "통합 키를 불러오지 못했습니다.",
+            "organizations": "조직을 불러오지 못했습니다.",
             "hint": "사라진 데이터는 없습니다. 잠시 후 다시 시도하세요."
         },
         "orgChartPage": {

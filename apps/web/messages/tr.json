@@ -16904,6 +16904,12 @@
             "teams": "Ekipleriniz yüklenemedi.",
             "orgChart": "Organizasyon şeması yüklenemedi.",
             "templates": "Şablonlar yüklenemedi.",
+            "channels": "Bildirim kanallarınız yüklenemedi.",
+            "emailAddresses": "E-posta adresleriniz yüklenemedi.",
+            "connections": "Bağlantılarınız yüklenemedi.",
+            "apiKeys": "API anahtarlarınız yüklenemedi.",
+            "integrationKeys": "Entegrasyon anahtarları yüklenemedi.",
+            "organizations": "Kuruluşlarınız yüklenemedi.",
             "hint": "Hiçbir şey kaybolmadı. Biraz sonra tekrar deneyin."
         },
         "orgChartPage": {

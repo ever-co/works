@@ -16904,6 +16904,12 @@
             "teams": "Nie udało się wczytać Twoich zespołów.",
             "orgChart": "Nie udało się wczytać schematu organizacyjnego.",
             "templates": "Nie udało się wczytać szablonów.",
+            "channels": "Nie udało się wczytać Twoich kanałów powiadomień.",
+            "emailAddresses": "Nie udało się wczytać Twoich adresów e-mail.",
+            "connections": "Nie udało się wczytać Twoich połączeń.",
+            "apiKeys": "Nie udało się wczytać Twoich kluczy API.",
+            "integrationKeys": "Nie udało się wczytać kluczy integracji.",
+            "organizations": "Nie udało się wczytać Twoich organizacji.",
             "hint": "Nic nie zostało utracone. Spróbuj ponownie za chwilę."
         },
         "orgChartPage": {

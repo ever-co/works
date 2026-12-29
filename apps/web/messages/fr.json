@@ -17282,6 +17282,12 @@
             "teams": "Impossible de charger vos équipes.",
             "orgChart": "Impossible de charger l'organigramme.",
             "templates": "Impossible de charger les modèles.",
+            "channels": "Impossible de charger vos canaux de notification.",
+            "emailAddresses": "Impossible de charger vos adresses e-mail.",
+            "connections": "Impossible de charger vos connexions.",
+            "apiKeys": "Impossible de charger vos clés API.",
+            "integrationKeys": "Impossible de charger les clés d’intégration.",
+            "organizations": "Impossible de charger vos organisations.",
             "hint": "Rien n'est perdu. Réessayez dans un instant."
         },
         "orgChartPage": {

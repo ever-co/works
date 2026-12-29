@@ -16904,6 +16904,12 @@
             "teams": "Je teams konden niet worden geladen.",
             "orgChart": "Het organogram kon niet worden geladen.",
             "templates": "De sjablonen konden niet worden geladen.",
+            "channels": "Je meldingskanalen konden niet worden geladen.",
+            "emailAddresses": "Je e-mailadressen konden niet worden geladen.",
+            "connections": "Je verbindingen konden niet worden geladen.",
+            "apiKeys": "Je API-sleutels konden niet worden geladen.",
+            "integrationKeys": "De integratiesleutels konden niet worden geladen.",
+            "organizations": "Je organisaties konden niet worden geladen.",
             "hint": "Er is niets verloren gegaan. Probeer het over een ogenblik opnieuw."
         },
         "orgChartPage": {

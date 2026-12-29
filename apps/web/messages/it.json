@@ -16904,6 +16904,12 @@
             "teams": "Impossibile caricare i tuoi team.",
             "orgChart": "Impossibile caricare l'organigramma.",
             "templates": "Impossibile caricare i modelli.",
+            "channels": "Impossibile caricare i tuoi canali di notifica.",
+            "emailAddresses": "Impossibile caricare i tuoi indirizzi email.",
+            "connections": "Impossibile caricare le tue connessioni.",
+            "apiKeys": "Impossibile caricare le tue chiavi API.",
+            "integrationKeys": "Impossibile caricare le chiavi di integrazione.",
+            "organizations": "Impossibile caricare le tue organizzazioni.",
             "hint": "Non è andato perso nulla. Riprova tra un momento."
         },
         "orgChartPage": {

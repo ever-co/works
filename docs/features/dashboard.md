@@ -295,6 +295,7 @@ The drawer's footer shows the running version (_Ever Works v…_).
 
 - **Page not found** means that there is nothing at this address for you: the record does not exist, was deleted, or belongs to somebody else. The page never says which of these it is.
 - **Something went wrong**, with **Try again**, means that the server failed or did not answer. Your work is still there: the same page opens as soon as the server answers again. When only one tab of a Work fails, its header and its other tabs stay.
+- **We could not load your API keys** (or your Works, your teams, your email addresses), in the place of a list, means that this one list could not be read. The list is not empty: **Try again** reads it once more. In **Settings** you can still add a key, an email address or a connection meanwhile.
 
 ## Keyboard shortcuts
 

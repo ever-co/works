@@ -16904,6 +16904,12 @@
             "teams": "Không thể tải các nhóm của bạn.",
             "orgChart": "Không thể tải sơ đồ tổ chức.",
             "templates": "Không thể tải các mẫu.",
+            "channels": "Không thể tải các kênh thông báo của bạn.",
+            "emailAddresses": "Không thể tải các địa chỉ email của bạn.",
+            "connections": "Không thể tải các kết nối của bạn.",
+            "apiKeys": "Không thể tải các khóa API của bạn.",
+            "integrationKeys": "Không thể tải các khóa tích hợp.",
+            "organizations": "Không thể tải các tổ chức của bạn.",
             "hint": "Không có gì bị mất. Hãy thử lại sau giây lát."
         },
         "orgChartPage": {

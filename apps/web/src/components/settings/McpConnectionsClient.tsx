@@ -31,6 +31,8 @@ import {
     sendsCredentialsUnencrypted,
     type HealthTone,
 } from './mcp-connection-health.shared';
+import { usePageRows } from '@/lib/hooks/use-page-rows';
+import { PageListLoadFailed } from '@/components/common/ListLoadFailed';
 import { useDateTimeText } from '@/components/ui/show-datetime';
 
 /** Pill colours per health tone — the palette the row's other status text already uses. */
@@ -42,7 +44,8 @@ const HEALTH_TONE_CLASS: Record<HealthTone, string> = {
 };
 
 interface Props {
-    initial: McpConnection[];
+    /** `null` when the list could not be read. */
+    initial: McpConnection[] | null;
 }
 
 interface TestState {
@@ -67,7 +70,8 @@ interface TestState {
 export function McpConnectionsClient({ initial }: Props) {
     const t = useTranslations('dashboard.settings.connections');
     const dateTimeText = useDateTimeText();
-    const [rows, setRows] = useState(initial);
+    const { rows, setRows, replaceRows, isMissing } = usePageRows(initial);
+    const hasNoRows = !isMissing && rows.length === 0;
     const [showForm, setShowForm] = useState(false);
     const [pending, startTransition] = useTransition();
     const [busyId, setBusyId] = useState<string | null>(null);
@@ -85,7 +89,7 @@ export function McpConnectionsClient({ initial }: Props) {
 
     const refresh = async () => {
         const next = await listMcpConnectionsAction();
-        setRows(next.data);
+        replaceRows(next.data);
     };
 
     /** The connection exists by now, so a list that can't be read again must not look like a failed add. */
@@ -331,11 +335,13 @@ export function McpConnectionsClient({ initial }: Props) {
             )}
 
             <section className="rounded-xl border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark divide-y divide-border/40 dark:divide-border-dark/40">
-                {rows.length === 0 ? (
+                {isMissing && <PageListLoadFailed list="connections" className="m-4" />}
+                {hasNoRows && (
                     <div className="p-6 text-center text-xs text-text-muted dark:text-text-muted-dark">
                         {t('empty')}
                     </div>
-                ) : (
+                )}
+                {rows.length > 0 &&
                     rows.map((row) => {
                         const test = testResults[row.id];
                         const health = rowHealth(row);
@@ -455,8 +461,7 @@ export function McpConnectionsClient({ initial }: Props) {
                                 </div>
                             </article>
                         );
-                    })
-                )}
+                    })}
             </section>
         </div>
     );

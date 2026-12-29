@@ -17888,6 +17888,12 @@
             "teams": "We could not load your teams.",
             "orgChart": "We could not load the org chart.",
             "templates": "We could not load the templates.",
+            "channels": "We could not load your notification channels.",
+            "emailAddresses": "We could not load your email addresses.",
+            "connections": "We could not load your connections.",
+            "apiKeys": "We could not load your API keys.",
+            "integrationKeys": "We could not load the integration keys.",
+            "organizations": "We could not load your Organizations.",
             "hint": "Nothing is lost. Try again in a moment."
         },
         "orgChartPage": {

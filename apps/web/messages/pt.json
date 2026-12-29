@@ -16904,6 +16904,12 @@
             "teams": "Não foi possível carregar suas equipes.",
             "orgChart": "Não foi possível carregar o organograma.",
             "templates": "Não foi possível carregar os modelos.",
+            "channels": "Não foi possível carregar seus canais de notificação.",
+            "emailAddresses": "Não foi possível carregar seus endereços de e-mail.",
+            "connections": "Não foi possível carregar suas conexões.",
+            "apiKeys": "Não foi possível carregar suas chaves de API.",
+            "integrationKeys": "Não foi possível carregar as chaves de integração.",
+            "organizations": "Não foi possível carregar suas organizações.",
             "hint": "Nada foi perdido. Tente novamente em instantes."
         },
         "orgChartPage": {
