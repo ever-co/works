@@ -12,6 +12,11 @@ export interface TimedExecution {
     limitSeconds: number;
     /** The signal says that the limit is reached and nobody waits for the answer any more. */
     execute: (signal: AbortSignal) => Promise<AgentRunExecuteResult>;
+    /**
+     * How long a run that reached its limit may take to finish the step it is at, in
+     * milliseconds. For a caller that then looks at what the run left. Not waited for without it.
+     */
+    lastStepMs?: number;
 }
 
 /** The span a run may take, from the moment its job claimed it. */
@@ -29,6 +34,9 @@ export interface TimedExecutionResult {
  *
  * A run that had already ended when the limit came keeps its end, and its job
  * goes on. So does the job of a run whose end could not be written.
+ *
+ * The loop of the Agent runs in the API and ends by itself before its next step,
+ * because its run has ended. It may still be writing a file when the limit comes.
  */
 export async function executeWithinTimeLimit(
     execution: TimedExecution,
@@ -37,25 +45,39 @@ export async function executeWithinTimeLimit(
     const remainingMs = remainingTimeMs(execution);
     const waiting = new AbortController();
     let timer: NodeJS.Timeout | undefined;
+    let ending: Promise<boolean> | undefined;
     const stopped = new Promise<TimedExecutionResult>((resolve) => {
-        timer = setTimeout(async () => {
-            const ended = await endAtTimeLimit(execution);
-            if (!ended) return;
+        const stopWaiting = () => {
             resolve(stoppedResult(execution.runId));
             waiting.abort();
+        };
+        timer = setTimeout(async () => {
+            ending = endAtTimeLimit(execution);
+            const isEnded = await ending;
+            if (!isEnded) return;
+            if (execution.lastStepMs) timer = setTimeout(stopWaiting, execution.lastStepMs);
+            else stopWaiting();
         }, remainingMs);
     });
+    /** Whatever the call answers after the limit ended the run, the run stays stopped. */
+    const finished = async (): Promise<TimedExecutionResult> => {
+        try {
+            const result = await execution.execute(waiting.signal);
+            if (await ending) return stoppedResult(execution.runId);
+            return { result, reachedLimit: false };
+        } catch (error) {
+            if (await ending) return stoppedResult(execution.runId);
+            throw error;
+        }
+    };
     try {
-        return await Promise.race([finished(execution, waiting.signal), stopped]);
+        return await Promise.race([finished(), stopped]);
     } finally {
         clearTimeout(timer);
     }
 }
 
-/**
- * Whether a run has no time left to work on the Task again. Its row has already
- * ended by then, so nothing else stops it.
- */
+/** Whether a run has no time left to work on the Task again. */
 export function hasUsedUpTimeLimit(span: RunTimeSpan): boolean {
     return remainingTimeMs(span) === 0;
 }
@@ -63,14 +85,6 @@ export function hasUsedUpTimeLimit(span: RunTimeSpan): boolean {
 function remainingTimeMs({ claimedAt, limitSeconds }: RunTimeSpan): number {
     const usedMs = Date.now() - claimedAt;
     return Math.max(0, limitSeconds * 1000 - usedMs);
-}
-
-async function finished(
-    { execute }: TimedExecution,
-    signal: AbortSignal,
-): Promise<TimedExecutionResult> {
-    const result = await execute(signal);
-    return { result, reachedLimit: false };
 }
 
 function stoppedResult(runId: string): TimedExecutionResult {

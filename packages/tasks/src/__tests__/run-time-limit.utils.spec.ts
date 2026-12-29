@@ -80,6 +80,34 @@ describe('executeWithinTimeLimit', () => {
         expect(signal.aborted).toBe(true);
     });
 
+    describe('for a caller that looks at what the run left', () => {
+        const startWithLastStep = (runsForMs: number) =>
+            executeWithinTimeLimit({
+                runs,
+                runId: RUN_ID,
+                claimedAt: Date.now(),
+                limitSeconds: 3600,
+                lastStepMs: 10_000,
+                execute: finishesAfter(runsForMs),
+            });
+
+        it.each([
+            ['the step ends', HOUR_MS + 4000, 4000],
+            ['ten seconds have passed', 3 * HOUR_MS, 10_000],
+        ])('waits after the limit until %s', async (_case, runsForMs, waitedMs) => {
+            const settled = vi.fn();
+            const execution = startWithLastStep(runsForMs);
+            void execution.then(settled);
+
+            await vi.advanceTimersByTimeAsync(HOUR_MS + waitedMs - 1);
+            expect(runs.failAtTimeLimit).toHaveBeenCalledTimes(1);
+            expect(settled).not.toHaveBeenCalled();
+
+            await vi.advanceTimersByTimeAsync(1);
+            await expect(execution).resolves.toMatchObject({ reachedLimit: true });
+        });
+    });
+
     it.each([
         ['had already ended', () => Promise.resolve(false)],
         ['could not be ended', () => Promise.reject(new Error('unknown method'))],
