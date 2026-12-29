@@ -6292,7 +6292,9 @@
                     "integrationKeyCreated": "Chiave di Integrazione Creata",
                     "integrationKeyRotated": "Chiave di Integrazione Ruotata",
                     "integrationKeyRevoked": "Chiave di Integrazione Revocata",
-                    "safetyRungChanged": "Livello di Sicurezza Modificato"
+                    "safetyRungChanged": "Livello di Sicurezza Modificato",
+                    "safetyHeldActionExecuted": "Azione approvata eseguita",
+                    "safetyHeldActionFailed": "Azione approvata non riuscita"
                 },
                 "statuses": {
                     "allStatuses": "Tutti gli Stati",
@@ -6545,6 +6547,8 @@
                 "generationCompleted": "<b>{actor}</b>: generazione di {hasWork, select, yes {«{work}»} other {un Work}} {status, select, pending {messa in coda} in_progress {avviata} failed {non riuscita} cancelled {interrotta} other {completata}}",
                 "memoryFolderSynced": "<b>{actor}</b>: {hasSubject, select, yes {cartella Memory «{subject}»} other {cartella Memory}} sincronizzata",
                 "safetyRungChanged": "<b>{actor}</b>: «{category, select, read_external {Navigare sul web} write_internal {Scrivere nel workspace} write_destructive {Eliminare senza copia} message_internal {Scrivere al mio team} message_external {Inviare email a persone esterne} publish_external {Pubblicare o unire} spend_metered {Spendere crediti} spend_commitment {Comprare, rimborsare, spostare denaro} access_grant {Ampliare il proprio accesso} machine_run {Eseguire comandi su un computer} machine_admin {Modificare un computer} agent_fanout {Assumere agenti, impostare programmazioni} other {tipo di lavoro}}» cambiato da «{before, select, off {Disattivato} draft {Bozza} ask {Chiedi} auto {Automatico} start {Impostazione iniziale} other {altro livello}}» a «{after, select, off {Disattivato} draft {Bozza} ask {Chiedi} auto {Automatico} start {Impostazione iniziale} other {altro livello}}»{scope, select, agent {{hasAgent, select, yes { per {agent}} other { per un agente}}} other {}}{hasNote, select, yes {: «{note}»} other {}}",
+                "safetyHeldActionExecuted": "<b>{actor}</b> ha eseguito ciò che è stato approvato{hasSubject, select, yes {: “{subject}”} other {}}",
+                "safetyHeldActionFailed": "<b>{actor}</b> non ha potuto eseguire ciò che è stato approvato{hasSubject, select, yes {: “{subject}”} other {}}",
                 "memberLeft": "<b>{actor}</b>: {hasWork, select, yes {«{work}»} other {un Work}} lasciato",
                 "appSpecNewerAccepted": "<b>{actor}</b>: {hasVersion, select, yes {file App spec della versione {version}} other {file App spec più recente}} accettato così come viene letto{hasWork, select, yes { per «{work}»} other {}}"
             },

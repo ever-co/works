@@ -6675,7 +6675,9 @@
                     "integrationKeyCreated": "Ключ за интеграция създаден",
                     "integrationKeyRotated": "Ключ за интеграция сменен",
                     "integrationKeyRevoked": "Ключ за интеграция отменен",
-                    "safetyRungChanged": "Нивото на безопасност е променено"
+                    "safetyRungChanged": "Нивото на безопасност е променено",
+                    "safetyHeldActionExecuted": "Одобрено действие е изпълнено",
+                    "safetyHeldActionFailed": "Одобрено действие не е изпълнено"
                 },
                 "statuses": {
                     "allStatuses": "Всички статуси",
@@ -6928,6 +6930,8 @@
                 "generationCompleted": "<b>{actor}</b>: {status, select, pending {в опашката е добавено генерирането на} in_progress {започнато е генерирането на} failed {не успя генерирането на} cancelled {спряно е генерирането на} other {завършено е генерирането на}} {hasWork, select, yes {„{work}“} other {Work}}",
                 "memoryFolderSynced": "<b>{actor}</b>: синхронизирана е {hasSubject, select, yes {папката „{subject}“ в Memory} other {папка в Memory}}",
                 "safetyRungChanged": "<b>{actor}</b>: „{category, select, read_external {Сърфиране в мрежата} write_internal {Писане в работното пространство} write_destructive {Изтриване без копие} message_internal {Съобщения до моя екип} message_external {Имейли до хора отвън} publish_external {Публикуване или сливане} spend_metered {Харчене на кредити} spend_commitment {Покупки, възстановявания, движение на пари} access_grant {Разширяване на собствения достъп} machine_run {Изпълняване на команди на компютър} machine_admin {Промяна на компютър} agent_fanout {Наемане на агенти, задаване на графици} other {вид работа}}“ е променено от „{before, select, off {Изключено} draft {Чернова} ask {С питане} auto {Автоматично} start {Начална настройка} other {друго ниво}}“ на „{after, select, off {Изключено} draft {Чернова} ask {С питане} auto {Автоматично} start {Начална настройка} other {друго ниво}}“{scope, select, agent {{hasAgent, select, yes { за {agent}} other { за един агент}}} other {}}{hasNote, select, yes {: „{note}“} other {}}",
+                "safetyHeldActionExecuted": "<b>{actor}</b>: {hasSubject, select, yes {одобреното е изпълнено: „{subject}“} other {одобрено действие е изпълнено}}",
+                "safetyHeldActionFailed": "<b>{actor}</b>: {hasSubject, select, yes {одобреното не можа да се изпълни: „{subject}“} other {одобрено действие не можа да се изпълни}}",
                 "memberLeft": "<b>{actor}</b>: напуснат е {hasWork, select, yes {„{work}“} other {Work}}",
                 "appSpecNewerAccepted": "<b>{actor}</b>: приет е {hasVersion, select, yes {файл App spec версия {version}} other {по-нов файл App spec}} така, както се чете{hasWork, select, yes { за „{work}“} other {}}"
             },

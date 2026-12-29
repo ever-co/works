@@ -458,6 +458,8 @@ export const FEED_KIND_RULES: Readonly<Record<string, FeedKindRule>> = {
 
     // Safety (AW-24) — who may do what changed, like a member's role.
     [ActivityActionType.SAFETY_RUNG_CHANGED]: 'system',
+    [ActivityActionType.SAFETY_HELD_ACTION_EXECUTED]: 'work',
+    [ActivityActionType.SAFETY_HELD_ACTION_FAILED]: 'problem',
 };
 
 /** The rule for an action type: the explicit decision, else the suffix rule, else `work`. */

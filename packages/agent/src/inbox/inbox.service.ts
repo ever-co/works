@@ -1126,6 +1126,16 @@ export class InboxService implements InboxProducer {
         }
     }
 
+    /** {@link InboxProducer.proposalDropped} */
+    async proposalDropped(proposalId: string): Promise<void> {
+        const row = await this.items.findByProposalId(proposalId);
+        if (!row || row.status !== 'open') return;
+        await this.items.setArchived(row.id, row.userId, true, 'source-gone');
+        await this.recordChanged(row.id, 'inbox.item.state_changed', ['status'], {
+            status: 'open',
+        });
+    }
+
     // ── domain events (EW-P3-1) ───────────────────────────────────
 
     /** `inbox.item.created` at version 1, right after the row is filed. */

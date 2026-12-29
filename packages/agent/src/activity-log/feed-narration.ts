@@ -248,6 +248,14 @@ export const FEED_NARRATORS: Readonly<Record<string, NarratorEntry>> = {
             note: detailsText('note'),
         },
     },
+    [ActivityActionType.SAFETY_HELD_ACTION_EXECUTED]: {
+        key: 'safetyHeldActionExecuted',
+        params: { subject: detailsText('title') },
+    },
+    [ActivityActionType.SAFETY_HELD_ACTION_FAILED]: {
+        key: 'safetyHeldActionFailed',
+        params: { subject: detailsText('title') },
+    },
 };
 
 /**

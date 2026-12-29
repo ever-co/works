@@ -6292,7 +6292,9 @@
                     "integrationKeyCreated": "連携キー作成",
                     "integrationKeyRotated": "連携キーのローテーション",
                     "integrationKeyRevoked": "連携キーの取り消し",
-                    "safetyRungChanged": "安全レベル変更"
+                    "safetyRungChanged": "安全レベル変更",
+                    "safetyHeldActionExecuted": "承認された操作の実行",
+                    "safetyHeldActionFailed": "承認された操作の失敗"
                 },
                 "statuses": {
                     "allStatuses": "すべてのステータス",
@@ -6545,6 +6547,8 @@
                 "generationCompleted": "<b>{actor}</b> が{hasWork, select, yes {「{work}」} other { Work }}{status, select, pending {の生成をキューに追加しました} in_progress {の生成を開始しました} failed {を生成できませんでした} cancelled {の生成を中止しました} other {の生成を完了しました}}",
                 "memoryFolderSynced": "<b>{actor}</b> が{hasSubject, select, yes { Memory フォルダー「{subject}」} other { Memory フォルダー}}を同期しました",
                 "safetyRungChanged": "<b>{actor}</b> が{scope, select, agent {{hasAgent, select, yes { {agent} の} other { 1 つのエージェントの}}} other {}}「{category, select, read_external {ウェブを閲覧} write_internal {ワークスペース内に書き込む} write_destructive {コピーを残さず削除} message_internal {チームにメッセージを送る} message_external {外部の人にメールを送る} publish_external {公開またはマージ} spend_metered {クレジットを消費} spend_commitment {購入、返金、送金} access_grant {自分のアクセス権を広げる} machine_run {コンピューターでコマンドを実行} machine_admin {コンピューターを変更} agent_fanout {エージェントの雇用とスケジュールの設定} other {作業の種類}}」を「{before, select, off {オフ} draft {ドラフト} ask {確認} auto {自動} start {初期設定} other {別のレベル}}」から「{after, select, off {オフ} draft {ドラフト} ask {確認} auto {自動} start {初期設定} other {別のレベル}}」に変更しました{hasNote, select, yes {（「{note}」）} other {}}",
+                "safetyHeldActionExecuted": "<b>{actor}</b> が承認された操作を実行しました{hasSubject, select, yes {：「{subject}」} other {}}",
+                "safetyHeldActionFailed": "<b>{actor}</b> は承認された操作を実行できませんでした{hasSubject, select, yes {：「{subject}」} other {}}",
                 "memberLeft": "<b>{actor}</b> が{hasWork, select, yes {「{work}」} other { Work }}から退出しました",
                 "appSpecNewerAccepted": "<b>{actor}</b> が{hasVersion, select, yes {バージョン {version} のアプリスペックファイル} other {より新しいアプリスペックファイル}}を読み取られたとおりに承認しました{hasWork, select, yes {（「{work}」）} other {}}"
             },

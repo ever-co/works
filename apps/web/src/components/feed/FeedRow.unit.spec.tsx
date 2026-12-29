@@ -197,6 +197,12 @@ describe('FeedRow', () => {
             'Ivy accepted a newer App spec file as it is read',
         ],
         [
+            'safetyHeldActionExecuted',
+            { hasSubject: 'yes', subject: 'Send "Offer for March" to ann@example.com' },
+            'Ivy did what was approved: “Send "Offer for March" to ann@example.com”',
+        ],
+        ['safetyHeldActionFailed', { hasSubject: 'no' }, 'Ivy could not do what was approved'],
+        [
             'safetyRungChanged',
             {
                 category: 'message_external',

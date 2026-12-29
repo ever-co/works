@@ -1,3 +1,4 @@
+import type { ActionCategory, ProposalExecutionState } from '@ever-works/contracts';
 import { Column, Entity, Index, PrimaryGeneratedColumn } from 'typeorm';
 import { PortableDateColumn } from './_types';
 
@@ -9,9 +10,9 @@ import { PortableDateColumn } from './_types';
  * spawning a sub-agent, scheduling a task, sending a connector
  * message, overriding a budget — and it lands here as a PENDING row.
  * A human approves or rejects it; the decision (who + when) is
- * recorded on the same row. Actually executing / resuming the
- * approved action is a follow-up increment — this entity is the
- * durable queue + decision record only.
+ * recorded on the same row. An action the
+ * trust ladder stopped (`executionState`) is carried out once after
+ * its approval; every other row is a durable decision record only.
  *
  * Tier A entity (Tenants & Organizations spec §2.3): carries BOTH
  * `tenantId` and `organizationId` as nullable uuid columns. Auto-
@@ -35,6 +36,8 @@ export type AgentActionProposalActionType =
     // facade refuses the merge without it. Every other type is still a
     // durable decision record only.
     | 'merge_pull_request'
+    // A stopped commit or pull request, kept with its content (AW-24 T24).
+    | 'publish'
     | 'other';
 
 export const AGENT_ACTION_PROPOSAL_ACTION_TYPES: readonly AgentActionProposalActionType[] = [
@@ -43,6 +46,7 @@ export const AGENT_ACTION_PROPOSAL_ACTION_TYPES: readonly AgentActionProposalAct
     'send_message',
     'budget_override',
     'merge_pull_request',
+    'publish',
     'other',
 ] as const;
 
@@ -126,6 +130,7 @@ export interface AgentActionProposalPayload {
 // DISTINCT in a unique index on both Postgres and SQLite, so the rest of
 // the queue is unconstrained exactly as before.
 @Index('idx_agent_action_proposals_subject', ['actionType', 'subjectKey'], { unique: true })
+@Index('idx_agent_action_proposals_execution', ['executionState', 'expiresAt'])
 export class AgentActionProposal {
     @PrimaryGeneratedColumn('uuid')
     id: string;
@@ -191,6 +196,46 @@ export class AgentActionProposal {
      */
     @Column({ type: 'varchar', length: 16, nullable: true })
     decidedVia?: AgentActionProposalDecidedVia | null;
+
+    // An action the trust ladder stopped (AW-24 FR-21 to FR-29): the decision keeps its exact
+    // content in `payload` and carries it out once when it is approved. Every other decision
+    // stays at `not_required` and the rest of these columns NULL.
+
+    /** The kind of work the ladder stopped. */
+    @Column({ type: 'varchar', length: 24, nullable: true })
+    category?: ActionCategory | null;
+
+    @Column({ type: 'varchar', length: 24, nullable: true })
+    railId?: string | null;
+
+    /** The level in force when the action was stopped: `draft` or `ask`. */
+    @Column({ type: 'varchar', length: 8, nullable: true })
+    rung?: string | null;
+
+    /** Fingerprint of `payload`; content that no longer fits it is never carried out. */
+    @Column({ type: 'varchar', length: 64, nullable: true })
+    payloadDigest?: string | null;
+
+    @Column({ type: 'varchar', length: 16, default: 'not_required' })
+    executionState: ProposalExecutionState;
+
+    @PortableDateColumn({ nullable: true })
+    executedAt?: Date | null;
+
+    /** A `HeldActionProblem`, or the refusal of the receiving service with secrets removed. */
+    @Column({ type: 'text', nullable: true })
+    executionError?: string | null;
+
+    @PortableDateColumn({ nullable: true })
+    expiresAt?: Date | null;
+
+    /** When its person was reminded, which happens once. */
+    @PortableDateColumn({ nullable: true })
+    remindedAt?: Date | null;
+
+    /** What changed since the action was stopped, as the person was last told. */
+    @Column({ type: 'varchar', length: 120, nullable: true })
+    staleReason?: string | null;
 
     // Tier A scope FKs (EW-655). Both NULL until the owning user
     // creates their first Organization. No `@ManyToOne` to avoid the
