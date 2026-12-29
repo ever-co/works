@@ -256,8 +256,9 @@ vi.mock('../trigger/worker/trigger-logger', () => ({
 type TaskConfig = {
     id: string;
     maxDuration: number;
-    run: (payload: any) => Promise<any>;
+    run: (payload: any, params?: { ctx: { run: { id: string } } }) => Promise<any>;
     onFailure: (args: { payload: any; error: unknown }) => Promise<void>;
+    onCancel: (args: { ctx: { run: { id: string } } }) => Promise<void>;
 };
 
 // Security (UUID boundary guard): `run()`/`onFailure()` now call `assertUuid`
@@ -1754,6 +1755,105 @@ describe('agentTaskExecuteTask — Task ownership IDOR guard', () => {
                         body: expect.stringContaining(WORKSPACE.branch),
                     }),
                 );
+            });
+
+            describe('when somebody cancels the run', () => {
+                const JOB = { ctx: { run: { id: 'job-1' } } };
+                let answerOfAgent: (result: { status: string }) => void;
+
+                const startRun = () => registeredConfig.run(basePayload(OWNED_TASK_ID), JOB);
+                const cancel = () => {
+                    runs.findById.mockResolvedValue({ id: 'run-1', status: 'cancelled' });
+                    return registeredConfig.onCancel(JOB);
+                };
+
+                beforeEach(() => {
+                    runner.execute.mockImplementation(
+                        () => new Promise((resolve) => (answerOfAgent = resolve)),
+                    );
+                });
+
+                it('the board says so, then they are saved, then the thread names the branch', async () => {
+                    const run = startRun();
+                    await vi.waitFor(() => expect(runner.execute).toHaveBeenCalled());
+
+                    await cancel();
+
+                    expect(runDenorm.recordTerminal.mock.calls).toEqual([
+                        [OWNED_TASK_ID, 'run-1', 'cancelled'],
+                    ]);
+                    expect(runDenorm.recordTerminal.mock.invocationCallOrder[0]).toBeLessThan(
+                        taskWorkspace.keepUnfinishedRun.mock.invocationCallOrder[0],
+                    );
+                    expect(taskChat.post.mock.calls[0][1]).toMatchObject({
+                        messageKey: 'deliveryPosts.runInterruptedSaved',
+                        messageParams: { branch: WORKSPACE.branch },
+                    });
+
+                    answerOfAgent({ status: 'cancelled' });
+                    await expect(run).resolves.toMatchObject({ status: 'cancelled' });
+                    expect(taskWorkspace.keepUnfinishedRun).toHaveBeenCalledTimes(1);
+                    expect(runDenorm.recordTerminal).toHaveBeenCalledTimes(1);
+                    expect(taskChat.post).toHaveBeenCalledTimes(1);
+                });
+
+                it('during its checks: no pull request is opened', async () => {
+                    useRequiredGate();
+                    gateRunner.runChecks.mockImplementation(async () => {
+                        await cancel();
+                        return { gateStatus: 'green', results: [] };
+                    });
+                    runner.execute.mockResolvedValue({ status: 'dispatched' });
+
+                    await expect(startRun()).resolves.toMatchObject({ status: 'cancelled' });
+
+                    expect(taskWorkspace.finalizeRun).not.toHaveBeenCalled();
+                    expect(taskWorkspace.keepUnfinishedRun).toHaveBeenCalledTimes(1);
+                    expect(taskChat.post).toHaveBeenCalledTimes(1);
+                });
+
+                it('while its pull request is opened: they are not saved a second way', async () => {
+                    runner.execute.mockResolvedValue({ status: 'dispatched' });
+                    taskWorkspace.finalizeRun.mockImplementation(async () => {
+                        await cancel();
+                        return { outcome: 'pr-opened', prNumber: 7 };
+                    });
+
+                    await startRun();
+
+                    expect(taskWorkspace.keepUnfinishedRun).not.toHaveBeenCalled();
+                    expect(runDenorm.recordTerminal.mock.calls).toEqual([
+                        [OWNED_TASK_ID, 'run-1', 'cancelled'],
+                    ]);
+                });
+
+                it('it waits 25 seconds at most for a save that does not answer', async () => {
+                    taskWorkspace.keepUnfinishedRun.mockReturnValue(new Promise(() => undefined));
+                    void startRun();
+                    await vi.waitFor(() => expect(runner.execute).toHaveBeenCalled());
+                    vi.useFakeTimers();
+                    const done = vi.fn();
+                    void cancel().then(done);
+
+                    await vi.advanceTimersByTimeAsync(24_999);
+                    expect(done).not.toHaveBeenCalled();
+                    await vi.advanceTimersByTimeAsync(1);
+                    vi.useRealTimers();
+
+                    expect(done).toHaveBeenCalledTimes(1);
+                    expect(taskChat.post).not.toHaveBeenCalled();
+                });
+
+                it('a run that is over owes nothing any more', async () => {
+                    runner.execute.mockResolvedValue({ status: 'dispatched' });
+                    taskWorkspace.finalizeRun.mockResolvedValue({ outcome: 'no-changes' });
+                    await startRun();
+                    runDenorm.recordTerminal.mockClear();
+
+                    await cancel();
+
+                    expect(runDenorm.recordTerminal).not.toHaveBeenCalled();
+                });
             });
 
             describe('at the time limit of the run', () => {

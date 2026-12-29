@@ -68,7 +68,7 @@ export function describeUnfinishedWork(work: UnfinishedRunWork): string | null {
 }
 
 /** The answer of `work`, or an error once `limitMs` have passed. */
-async function withinLimit<T>(work: Promise<T>, limitMs: number): Promise<T> {
+export async function withinLimit<T>(work: Promise<T>, limitMs: number): Promise<T> {
     let timer: ReturnType<typeof setTimeout> | undefined;
     const limit = new Promise<never>((_resolve, reject) => {
         timer = setTimeout(() => {

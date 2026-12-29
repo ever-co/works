@@ -72,6 +72,7 @@ import {
     type EarlyRunEnd,
     type RunBudgetStop,
 } from './run-budget-stop';
+import { endCancelledRun, whenCancelled } from './cancelled-run';
 
 /**
  * Security (prompt-injection hardening): chat-template control markers that
@@ -373,6 +374,9 @@ export const agentTaskExecuteTask = task<'agent-task-execute', AgentTaskExecuteP
             // Best-effort — stuck-row sweep will recover.
         }
     },
+    // Somebody cancelled the run. Without this hook the process ends at once, and what the
+    // Agent had changed goes with it.
+    onCancel: async ({ ctx }) => endCancelledRun(ctx.run.id),
     run: async (
         payload: AgentTaskExecutePayload,
         // NOTE: this annotation replaces the SDK RunFnParams, so anything omitted
@@ -530,15 +534,23 @@ export const agentTaskExecuteTask = task<'agent-task-execute', AgentTaskExecuteP
             // `running` and seed the live-activity line so the card shows
             // what the run is doing from its very first seconds.
             const claimedRunId = run.id;
-            // The last step of every way this run can end: its end is written on the Task, then
-            // the next waiting run of the Work starts. `end` is the status the run row ended in.
-            const finishRun = async (end: TaskRunTerminalStatus): Promise<void> => {
+            let isEndOnTask = false;
+            /** Once per run: a cancelled run is told to its Task before its work is saved. */
+            const recordEnd = async (end: TaskRunTerminalStatus): Promise<void> => {
+                if (isEndOnTask) return;
+                isEndOnTask = true;
                 const taskEnd = await endForTask(runs, claimedRunId, end);
                 await bestEffort(() =>
                     runDenorm.recordTerminal(payload.taskId, claimedRunId, taskEnd),
                 );
+            };
+            // The last step of every way this run can end: its end is written on the Task, then
+            // the next waiting run of the Work starts. `end` is the status the run row ended in.
+            const finishRun = async (end: TaskRunTerminalStatus): Promise<void> => {
+                await recordEnd(end);
                 await drainWork(taskRow.workId);
             };
+            whenCancelled(ctx?.run?.id, () => finishRun('cancelled'));
             const showActivity = (currentActivity: string): Promise<void> =>
                 bestEffort(() => runs.updateTelemetry(claimedRunId, { currentActivity }));
             await bestEffort(() => runDenorm.recordStarted(payload.taskId, claimedRunId));
@@ -839,8 +851,14 @@ export const agentTaskExecuteTask = task<'agent-task-execute', AgentTaskExecuteP
             };
             // What a run changed outlives it only on the Task's branch: saved before the run is
             // recorded as ended, so the run that starts next already finds it there.
-            const keepWork = () =>
-                keepWorkOfRun(appContext, runBudgetStop, (message) => triggerLogger.warn(message));
+            let keptWork: ReturnType<typeof keepWorkOfRun> | null = null;
+            /** Once per run: a cancelled run is ended by the cancel hook and by its own loop. */
+            const keepWork = () => {
+                keptWork ??= keepWorkOfRun(appContext, runBudgetStop, (message) =>
+                    triggerLogger.warn(message),
+                );
+                return keptWork;
+            };
             const finishEarly = async (
                 end: TaskRunTerminalStatus,
                 reason: EarlyRunEnd,
@@ -848,6 +866,32 @@ export const agentTaskExecuteTask = task<'agent-task-execute', AgentTaskExecuteP
                 const work = await keepWork();
                 await finishRun(end);
                 await bestEffort(() => postEarlyRunEnd(appContext, runBudgetStop, reason, work));
+            };
+            let cancelledEnd: Promise<void> | null = null;
+            const finishCancelled = () => {
+                cancelledEnd ??= finishEarly('cancelled', 'interrupted');
+                return cancelledEnd;
+            };
+            whenCancelled(ctx?.run?.id, async () => {
+                await recordEnd('cancelled');
+                await finishCancelled();
+            });
+            /**
+             * The answer of the job when somebody cancelled the run after the Agent was done.
+             * The process goes on while its cancel hook runs, and a cancelled run opens no pull
+             * request.
+             */
+            const endIfCancelled = async () => {
+                const state = await endForTask(runs, claimedRunId, 'completed');
+                if (state !== 'cancelled') return null;
+                await finishCancelled();
+                return {
+                    status: 'cancelled',
+                    agentId: agent.id,
+                    taskId: payload.taskId,
+                    runId: claimedRunId,
+                    dedupKey: payload.dedupKey,
+                };
             };
 
             const endAtTimeLimit = async () => {
@@ -1207,8 +1251,8 @@ export const agentTaskExecuteTask = task<'agent-task-execute', AgentTaskExecuteP
                 if (stoppedRetry === 'time-limit') return endAtTimeLimit();
                 if (stoppedRetry) {
                     // The row says so already. The person knows why no pull request comes.
-                    const end = stoppedRetry === 'cancelled' ? 'cancelled' : 'completed';
-                    await finishEarly(end, 'interrupted');
+                    if (stoppedRetry === 'cancelled') await finishCancelled();
+                    else await finishEarly('completed', 'interrupted');
                     return {
                         status: stoppedRetry,
                         agentId: agent.id,
@@ -1217,6 +1261,8 @@ export const agentTaskExecuteTask = task<'agent-task-execute', AgentTaskExecuteP
                         dedupKey: payload.dedupKey,
                     };
                 }
+                const cancelledAtChecks = await endIfCancelled();
+                if (cancelledAtChecks) return cancelledAtChecks;
 
                 // The loop can also exit through a `break` (budget cap, or an
                 // iterate attempt whose agent loop never completed), which
@@ -1463,7 +1509,7 @@ export const agentTaskExecuteTask = task<'agent-task-execute', AgentTaskExecuteP
                 case 'cancelled':
                     // The row already says `cancelled`: a person stopped the run. The work is
                     // kept all the same, they can discard the branch.
-                    await finishEarly('cancelled', 'interrupted');
+                    await finishCancelled();
                     break;
                 case 'interrupted':
                     // Run steering (Wave 4 M5) — a human stopped the loop between
@@ -1511,6 +1557,10 @@ export const agentTaskExecuteTask = task<'agent-task-execute', AgentTaskExecuteP
                     gateOutcome.results.every((checkResult) => checkResult.status === 'green')
                         ? { checksPassed: gateOutcome.results.length }
                         : undefined;
+                const cancelledBeforeEnd = await endIfCancelled();
+                if (cancelledBeforeEnd) return cancelledBeforeEnd;
+                // From here on the work is on its way to its pull request: nothing else saves it.
+                whenCancelled(ctx?.run?.id, () => finishRun('cancelled'));
                 let finalize: Awaited<ReturnType<TaskWorkspaceService['finalizeRun']>>;
                 try {
                     await showActivity('Opening the pull request');
@@ -1592,6 +1642,7 @@ export const agentTaskExecuteTask = task<'agent-task-execute', AgentTaskExecuteP
                 dedupKey: payload.dedupKey,
             };
         } finally {
+            whenCancelled(ctx?.run?.id, null);
             await appContext.close();
         }
     },
