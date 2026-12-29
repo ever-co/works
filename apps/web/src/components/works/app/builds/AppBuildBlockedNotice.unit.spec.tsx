@@ -16,10 +16,10 @@ import { AppBuildBlockedNotice } from './AppBuildBlockedNotice';
 
 type Build = ComponentProps<typeof AppBuildBlockedNotice>['build'];
 
-function renderNotice(build: Build) {
+function renderNotice(build: Build, canEdit = true) {
     render(
         <NextIntlClientProvider locale="en" messages={messages}>
-            <AppBuildBlockedNotice workId="w1" build={build} canEdit />
+            <AppBuildBlockedNotice workId="w1" build={build} canEdit={canEdit} />
         </NextIntlClientProvider>,
     );
 }
@@ -50,6 +50,20 @@ describe('AppBuildBlockedNotice', () => {
             '/works/w1/deploy#environment',
         );
     });
+
+    it.each([
+        ['Set it', { blockedReason: 'missingBuildValues', blockedDetail: { names: ['A'] } }],
+        ['Open Environment', { blockedReason: 'tooManyBuildValues', blockedDetail: { count: 51 } }],
+    ] satisfies [string, Build][])(
+        'says who can go on instead of leading a Viewer to a page that does not open (%s)',
+        (label, build) => {
+            renderNotice(build, false);
+
+            expect(screen.queryByRole('link')).toBeNull();
+            expect(screen.getByRole('button', { name: label })).toBeDisabled();
+            expect(screen.getByText('You need edit access to do this.')).toBeInTheDocument();
+        },
+    );
 
     it.each(['DATABASE URL', 'A&next=/evil', '<b>', ''])(
         'puts nothing but a name into the address (%s)',
