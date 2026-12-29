@@ -9,13 +9,11 @@ import { movedRepositoryMessage } from '../../utils/git-repository.utils';
 /**
  * `error-classification.utils.ts` is a substring-pattern dispatcher used by
  * `WorkGenerationService.handleErrorNotification` to map raw provider/git
- * errors into one of five user-facing notification flavours. The classification
- * rules are documented order-sensitive (ai_credits → ai_provider → git_auth →
- * account_level → unknown) AND substring-overlap-sensitive — for example,
- * `'authentication'` matches BOTH `isAiProviderError` AND `isGitAuthError`,
- * so a git authentication failure is only classified as `git_auth` when the
- * message also contains `'git'`/`'github'`/`'gitlab'`. This suite pins both
- * the dispatch order AND every documented substring.
+ * errors into one of six user-facing notification flavours. The classification
+ * rules are order-sensitive (a refused Git sign-in → used-up quota → short limit →
+ * ai_credits → a text that names only Git → ai_provider → account_level → unknown) AND
+ * substring-overlap-sensitive: `'authentication'` is a word of an AI provider and of a Git
+ * host, so the name in the text decides. This suite pins the order and the substrings.
  */
 describe('classifyGenerationError', () => {
     describe('input shape coercion', () => {
@@ -92,7 +90,6 @@ describe('classifyGenerationError', () => {
     describe('ai_credits classification (highest priority)', () => {
         it.each([
             'insufficient_quota',
-            'API rate_limit hit',
             'quota exceeded for the month',
             'credits ran out',
             'billing problem on account',
@@ -117,6 +114,25 @@ describe('classifyGenerationError', () => {
         it('beats account_level when both substrings are present (priority pin)', () => {
             const result = classifyGenerationError('billing rejected for this account');
             expect(result.type).toBe('ai_credits');
+        });
+    });
+
+    describe('ai_busy classification', () => {
+        it.each([
+            'API rate_limit hit',
+            '429 This request would exceed your rate limit. (type: rate_limit_error)',
+            'Rate limit reached. Visit https://example.com/account/billing to see your plan.',
+            '429 Too Many Requests',
+            'Overloaded (type: overloaded_error)',
+        ])('flags %p as ai_busy', (input) => {
+            expect(classifyGenerationError(input).type).toBe('ai_busy');
+        });
+
+        it.each([
+            '429 insufficient_quota (type: rate_limit_error)',
+            'Rate limit: you exceeded your current quota, please check your plan',
+        ])('leaves a used-up quota with ai_credits: %p', (input) => {
+            expect(classifyGenerationError(input).type).toBe('ai_credits');
         });
     });
 
@@ -147,11 +163,6 @@ describe('classifyGenerationError', () => {
 
     describe('git_auth classification', () => {
         it.each([
-            // The git_auth path is ONLY reachable via the second-leg keywords that
-            // do NOT also appear in ai_provider's pattern: token / expired /
-            // permission denied. A bare "authentication"/"unauthorized" message
-            // (even with a github prefix) is caught by the earlier ai_provider
-            // check — pinned in a separate test below.
             'git token expired',
             'GitHub token has expired',
             'git permission denied',
@@ -162,15 +173,57 @@ describe('classifyGenerationError', () => {
             expect(result.type).toBe('git_auth');
         });
 
-        it('a "github authentication" message is intercepted by ai_provider first (priority pin)', () => {
-            // Documented behaviour: ai_provider's `authentication`/`unauthorized`
-            // substrings ALWAYS short-circuit before git_auth runs, even when
-            // git/github/gitlab is also present. Pinned so a future "git_auth
-            // priority bump" change is a deliberate behavioural shift.
-            expect(classifyGenerationError('github authentication failed').type).toBe(
-                'ai_provider',
-            );
-            expect(classifyGenerationError('gitlab unauthorized').type).toBe('ai_provider');
+        it.each([
+            ['github authentication failed', 'GitHub'],
+            ['gitlab unauthorized', 'GitLab'],
+            ['git unauthorized', 'Git Provider'],
+            [
+                'remote: Invalid username or token. Password authentication is not supported for Git operations.',
+                'Git Provider',
+            ],
+            ['Bad credentials - https://docs.github.com/rest', 'GitHub'],
+        ])('%p is a refused sign-in at %s', (input, provider) => {
+            expect(classifyGenerationError(input)).toMatchObject({ type: 'git_auth', provider });
+        });
+
+        it('reads a refused sign-in from the error of the Git library, at any depth', () => {
+            const refused = Object.assign(new Error('HTTP Error: 401 Unauthorized'), {
+                code: 'HttpError',
+                data: { statusCode: 401 },
+            });
+            const wrapped = new Error('The clone failed', { cause: refused });
+
+            expect(classifyGenerationError(refused).type).toBe('git_auth');
+            expect(classifyGenerationError(wrapped).type).toBe('git_auth');
+            expect(classifyGenerationError(refused.message).type).toBe('git_auth');
+        });
+
+        it.each([
+            ['', 'git_auth'],
+            ['The organization has enforced SAML SSO.', 'git_auth'],
+            ['remote: Write access to repository not granted.', 'unknown'],
+            ['remote: Permission to acme/tools.git denied to mira.', 'unknown'],
+            ['You have exceeded a secondary rate limit.', 'unknown'],
+        ])('a 403 of the Git library that answers %p is %s', (response, type) => {
+            const refused = Object.assign(new Error('HTTP Error: 403 Forbidden'), {
+                code: 'HttpError',
+                data: { statusCode: 403, response },
+            });
+            expect(classifyGenerationError(refused).type).toBe(type);
+        });
+
+        it('stays an AI provider error when the text names both', () => {
+            const text = 'OpenAI: authentication failed for https://github.com/acme/tools';
+            expect(classifyGenerationError(text).type).toBe('ai_provider');
+        });
+
+        it('does not read "git" out of another word', () => {
+            expect(classifyGenerationError('digital token expired').type).toBe('unknown');
+        });
+
+        it('does not take the hourly limit of GitHub for an expired sign-in', () => {
+            const text = 'API rate limit exceeded for user ID 7. - https://docs.github.com/rest';
+            expect(classifyGenerationError(text).type).toBe('unknown');
         });
 
         it('requires BOTH legs of the AND (`git`/`github`/`gitlab` AND auth-flavoured substring)', () => {
@@ -184,17 +237,7 @@ describe('classifyGenerationError', () => {
             expect(result.type).toBe('ai_provider');
         });
 
-        it('routes to git_auth even when ai_provider keywords appear, because ai_provider is checked first BUT the ai_provider check would NOT match', () => {
-            // Edge case: 'git unauthorized' — both ai_provider's 'unauthorized' AND
-            // git_auth's 'git'+'unauthorized' apply. ai_provider's check fires FIRST
-            // because of dispatch order, so this is actually classified as ai_provider.
-            // PINNED so a future "git_auth wins for git-prefixed messages" change is
-            // a deliberate behavioural shift.
-            const result = classifyGenerationError('git unauthorized');
-            expect(result.type).toBe('ai_provider');
-        });
-
-        it('the git_auth path is reachable via a token/expired/permission-denied keyword (none of which appear in ai_provider)', () => {
+        it('the git_auth path is reachable via a token/expired/permission-denied keyword', () => {
             for (const message of [
                 'github token expired',
                 'github permission denied',
@@ -316,9 +359,10 @@ describe('classifyGenerationError', () => {
             expect(Object.keys(result).sort()).toEqual(['message', 'provider', 'type']);
         });
 
-        it('the `type` is always one of the five documented literals', () => {
+        it('the `type` is always one of the six documented literals', () => {
             const documented: ErrorClassificationType[] = [
                 'ai_credits',
+                'ai_busy',
                 'ai_provider',
                 'git_auth',
                 'account_level',
@@ -326,6 +370,7 @@ describe('classifyGenerationError', () => {
             ];
             const tries = [
                 'insufficient_quota',
+                'rate_limit',
                 'invalid_api_key',
                 'github token expired',
                 'subscription cancelled',
@@ -341,6 +386,7 @@ describe('classifyGenerationError', () => {
 describe('notifyForClassifiedError', () => {
     type FakeNotificationService = {
         notifyAiCreditsDepleted: jest.Mock;
+        notifyAiProviderBusy: jest.Mock;
         notifyAiProviderError: jest.Mock;
         notifyGitAuthExpired: jest.Mock;
         notifyGenerationAccountError: jest.Mock;
@@ -349,6 +395,7 @@ describe('notifyForClassifiedError', () => {
 
     const buildService = (): FakeNotificationService => ({
         notifyAiCreditsDepleted: jest.fn().mockResolvedValue(undefined),
+        notifyAiProviderBusy: jest.fn().mockResolvedValue(undefined),
         notifyAiProviderError: jest.fn().mockResolvedValue(undefined),
         notifyGitAuthExpired: jest.fn().mockResolvedValue(undefined),
         notifyGenerationAccountError: jest.fn().mockResolvedValue(undefined),
@@ -365,6 +412,16 @@ describe('notifyForClassifiedError', () => {
     });
 
     describe('dispatch routing', () => {
+        it('tells about a short limit without asking the person to buy anything', async () => {
+            const service = buildService();
+            const busy = buildClassification({ type: 'ai_busy', provider: 'Anthropic' });
+
+            await notifyForClassifiedError(service as never, 'user-1', 'work-1', 'My Work', busy);
+
+            expect(service.notifyAiProviderBusy).toHaveBeenCalledWith('user-1', 'Anthropic');
+            expect(service.notifyAiCreditsDepleted).not.toHaveBeenCalled();
+        });
+
         it('routes ai_credits to notifyAiCreditsDepleted with positional (userId, provider, message)', async () => {
             const service = buildService();
             await notifyForClassifiedError(

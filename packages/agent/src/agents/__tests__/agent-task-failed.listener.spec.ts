@@ -113,6 +113,7 @@ describe('agentTaskFailureReason', () => {
             'Workspace provisioning failed: disk is full',
             'its copy of the repository could not be prepared',
         ],
+        ['429 rate_limit_error: slow down', 'the AI provider limits how often it can be asked'],
         ['Something odd at /srv/app/index.ts', 'the run ended with an error'],
         [null, 'the run ended with an error'],
     ])('answers a sentence of its own for %s', (errorMessage, reason) => {

@@ -274,6 +274,7 @@
     "notification-messages": {
         "aiCreditsDepleted": "Ваши средства закончились: {provider}. Пополните баланс, чтобы продолжить.",
         "aiProviderError": "Ошибка ({provider}): {error}",
+        "aiProviderBusy": "{provider} ограничивает частоту запросов. Попробуйте снова через несколько минут.",
         "gitAuthExpired": "Срок действия входа истёк: {provider}. Подключитесь снова.",
         "generationFailedCause": "Не удалось выполнить генерацию для «{work}»: {error}",
         "generationFailed": "Генерация для «{work}» остановилась из-за ошибки. Откройте Work, чтобы узнать, что произошло, и попробовать снова.",
@@ -364,6 +365,7 @@
         "gitProvider": "Провайдер Git",
         "noAiCredits": "у провайдера ИИ закончились средства",
         "aiProviderFailed": "провайдер ИИ вернул ошибку",
+        "aiProviderBusy": "провайдер ИИ ограничивает частоту запросов",
         "gitSignInExpired": "вход в Git больше не действителен",
         "budgetUsedUp": "бюджет израсходован",
         "noSignOfLife": "запуск слишком долго не подавал признаков жизни",

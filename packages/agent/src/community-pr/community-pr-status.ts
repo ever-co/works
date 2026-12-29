@@ -38,6 +38,8 @@ function reasonOf(message: string): CommunityPrProblemReason {
         case 'git_auth':
             return 'git_connection';
         case 'ai_credits':
+        // The sentence for used-up credits also says "or takes no more requests for now".
+        case 'ai_busy':
             return 'ai_credits';
         case 'ai_provider':
             return 'ai_provider';

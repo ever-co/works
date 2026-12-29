@@ -81,7 +81,11 @@ The bell sits in the dashboard header on every page.
   While it is on, **All notifications** opens the page with the same filter.
 - **Dismiss** is the `×` on each row, which hides it from the list. **Persistent** notifications —
   the critical ones, such as an exhausted credit balance — deliberately have no dismiss button and
-  stay until the underlying condition is fixed.
+  stay until the underlying condition is fixed. They go away by themselves, and the next case is told
+  as new: an expired Git sign-in when you connect that provider again or save a token for it, a failed
+  pay-as-you-go payment when the invoice is paid, used-up platform credits when your balance is above
+  zero again. A paused schedule goes away when somebody resumes or cancels it. Used-up credits at an AI
+  provider have the `×`, because nobody tells Ever Works that you paid there.
 - **Empty state** reads _"No new notifications"_.
 - **When the list could not be loaded**, a line in the dropdown says so and offers **Try again**. What
   was loaded before stays below it.
@@ -453,14 +457,15 @@ These are the core event types seeded into the registry. `Urgent` events bypass 
 `generation_error` covers every generation, import and scheduled source update that stops on an error,
 also when the background worker died and the run was closed later. It names the Work and links to it;
 the error itself is on the Work. Used-up AI credits, an AI provider error and an expired Git sign-in keep
-their own notifications. A run you cancelled says nothing. While the same Work keeps failing you are
+their own notifications. When the AI provider only limits how often it can be asked, the notification says
+so: try again in a few minutes, nothing has to be bought. A run you cancelled says nothing. While the same Work keeps failing you are
 told once: again after you dismissed the notification, or after a run that worked in between. An account
 problem names its cause, and comes through even while a notification without a cause is still open.
 
 What can happen again is told again after you dismissed the notification: `budget_threshold_warning` and
 `budget_threshold_reached` once in each month (for the cap of your account also when you changed it),
 `schedule_paused` for each new pause, and
-`ai_provider_error` at the earliest a day after the last one, so that a provider that fails on every call
+`ai_provider_error` and `ai_credits_depleted` at the earliest a day after the last one, so that a provider that fails on every call
 does not send an e-mail each time. While the notification is still open, the same thing is not told twice.
 
 `work_generation_finished` and `agent_run_finished` are **off** until you switch on In-app, Email or one

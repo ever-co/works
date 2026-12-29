@@ -578,6 +578,11 @@
 			"source": "router"
 		},
 		{
+			"path": "/:locale/settings/oauth",
+			"file": "apps/web/src/app/[locale]/(dashboard)/settings/oauth/page.tsx",
+			"source": "router"
+		},
+		{
 			"path": "/:locale/settings/organization",
 			"file": "apps/web/src/app/[locale]/(dashboard)/settings/organization/page.tsx",
 			"source": "router"

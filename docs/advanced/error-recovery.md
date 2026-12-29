@@ -282,13 +282,19 @@ The `classifyGenerationError()` function categorizes errors to determine the app
 
 ```mermaid
 graph TD
-    A[Error Message] --> B{Pattern Matching}
-    B -->|"insufficient_quota, rate_limit,<br/>credits, billing"| C["ai_credits"]
+    A[Error] --> S{"Refused by the<br/>Git library?"}
+    S -->|"HTTP 401, or 403<br/>about the sign-in"| E["git_auth"]
+    S -->|No| B{"Words of the message,<br/>asked in this order"}
+    B -->|"insufficient_quota, quota exceeded,<br/>exceeded your current quota"| C["ai_credits"]
+    B -->|"rate limit, too many requests,<br/>overloaded"| H["ai_busy"]
+    B -->|"credits, billing"| C
+    B -->|"git/github/gitlab/bitbucket + auth/token/<br/>expired, and no AI provider"| E
     B -->|"invalid_api_key,<br/>authentication, unauthorized"| D["ai_provider"]
-    B -->|"git/github/gitlab +<br/>token/expired/auth"| E["git_auth"]
     B -->|"account, subscription,<br/>plan limit"| F["account_level"]
     B -->|No match| G["unknown"]
 ```
+
+`ai_busy` is a short limit: the provider answers again in a few minutes and nothing has to be bought. The hourly limit of a Git host is neither of the two and stays `unknown`. When a refused Git sign-in names no host, the notification names the Git provider of the Work. A Work whose repository the platform keeps itself gets the ordinary "Generation Failed" instead, because there is nothing to reconnect.
 
 ### Provider Auto-Detection
 
@@ -315,6 +321,9 @@ switch (classification.type) {
 	case 'ai_credits':
 		await notificationService.notifyAiCreditsDepleted(userId, provider, message);
 		break;
+	case 'ai_busy':
+		await notificationService.notifyAiProviderBusy(userId, provider);
+		break;
 	case 'ai_provider':
 		await notificationService.notifyAiProviderError(userId, provider, message);
 		break;
@@ -324,7 +333,9 @@ switch (classification.type) {
 	case 'account_level':
 		await notificationService.notifyGenerationAccountError(userId, workId, workName, message);
 		break;
-	// 'unknown': no notification sent
+	case 'unknown':
+		await notificationService.notifyGenerationFailed({ userId, workId, workName, operation });
+		break;
 }
 ```
 
