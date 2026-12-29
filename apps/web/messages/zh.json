@@ -6360,6 +6360,25 @@
                     "pausedTogether": "{count, plural, other {已暂停工作区的 # 个计划任务}}",
                     "pausedTogetherOfAgent": "{count, plural, other {已暂停 {agent} 的 # 个计划任务}}",
                     "resumedTogether": "已恢复一起暂停的 {total} 个计划任务中的 {restored} 个"
+                },
+                "agents": {
+                    "deleted": "已删除",
+                    "runStarted": "运行已开始",
+                    "runFinished": "运行已完成",
+                    "runFailed": "运行失败",
+                    "scheduledRunFinished": "计划运行已完成",
+                    "scheduledRunFailed": "计划运行失败",
+                    "schedulePaused": "计划已暂停",
+                    "scheduleResumed": "计划已恢复",
+                    "fileEdited": "已编辑 {file}",
+                    "fileNotSaved": "{file} 未保存，因为它已在别处被更改",
+                    "skillUsed": "已使用技能 {skill}"
+                },
+                "records": {
+                    "line": "{name}：{what}",
+                    "unnamedAgent": "一个智能体",
+                    "fileAdded": "已添加文件 {file}",
+                    "fileRemoved": "已移除文件 {file}"
                 }
             },
             "pagination": {

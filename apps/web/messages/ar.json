@@ -6743,6 +6743,25 @@
                     "pausedTogether": "{count, plural, zero {لم يُوقف أي جدول زمني في مساحة العمل} one {أُوقف جدول زمني واحد في مساحة العمل مؤقتًا} two {أُوقف جدولان زمنيان في مساحة العمل مؤقتًا} few {أُوقفت # جداول زمنية في مساحة العمل مؤقتًا} many {أُوقف # جدولًا زمنيًا في مساحة العمل مؤقتًا} other {أُوقف # جدول زمني في مساحة العمل مؤقتًا}}",
                     "pausedTogetherOfAgent": "{count, plural, zero {لم يُوقف أي جدول زمني لـ {agent}} one {أُوقف جدول زمني واحد لـ {agent} مؤقتًا} two {أُوقف جدولان زمنيان لـ {agent} مؤقتًا} few {أُوقفت # جداول زمنية لـ {agent} مؤقتًا} many {أُوقف # جدولًا زمنيًا لـ {agent} مؤقتًا} other {أُوقف # جدول زمني لـ {agent} مؤقتًا}}",
                     "resumedTogether": "استُؤنف {restored} من {total} جداول زمنية أُوقفت معًا"
+                },
+                "agents": {
+                    "deleted": "تم الحذف",
+                    "runStarted": "بدأ التشغيل",
+                    "runFinished": "اكتمل التشغيل",
+                    "runFailed": "فشل التشغيل",
+                    "scheduledRunFinished": "اكتمل التشغيل المجدول",
+                    "scheduledRunFailed": "فشل التشغيل المجدول",
+                    "schedulePaused": "تم إيقاف الجدولة مؤقتًا",
+                    "scheduleResumed": "تم استئناف الجدولة",
+                    "fileEdited": "تم تعديل {file}",
+                    "fileNotSaved": "لم يُحفظ {file} لأنه عُدّل في مكان آخر",
+                    "skillUsed": "تم استخدام المهارة {skill}"
+                },
+                "records": {
+                    "line": "{name}: {what}",
+                    "unnamedAgent": "وكيل",
+                    "fileAdded": "تمت إضافة الملف {file}",
+                    "fileRemoved": "تمت إزالة الملف {file}"
                 }
             },
             "pagination": {

@@ -6743,6 +6743,25 @@
                     "pausedTogether": "{count, plural, one {תזמון אחד של סביבת העבודה הושהה} two {# תזמונים של סביבת העבודה הושהו} other {# תזמונים של סביבת העבודה הושהו}}",
                     "pausedTogetherOfAgent": "{count, plural, one {תזמון אחד של {agent} הושהה} two {# תזמונים של {agent} הושהו} other {# תזמונים של {agent} הושהו}}",
                     "resumedTogether": "חודשו {restored} מתוך {total} תזמונים שהושהו יחד"
+                },
+                "agents": {
+                    "deleted": "נמחק",
+                    "runStarted": "ההרצה התחילה",
+                    "runFinished": "ההרצה הושלמה",
+                    "runFailed": "ההרצה נכשלה",
+                    "scheduledRunFinished": "ההרצה המתוזמנת הושלמה",
+                    "scheduledRunFailed": "ההרצה המתוזמנת נכשלה",
+                    "schedulePaused": "לוח הזמנים הושהה",
+                    "scheduleResumed": "לוח הזמנים חודש",
+                    "fileEdited": "הקובץ {file} נערך",
+                    "fileNotSaved": "הקובץ {file} לא נשמר כי הוא שונה במקום אחר",
+                    "skillUsed": "נעשה שימוש במיומנות {skill}"
+                },
+                "records": {
+                    "line": "{name}: {what}",
+                    "unnamedAgent": "סוכן",
+                    "fileAdded": "הקובץ {file} נוסף",
+                    "fileRemoved": "הקובץ {file} הוסר"
                 }
             },
             "pagination": {

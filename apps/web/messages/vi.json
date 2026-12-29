@@ -6360,6 +6360,25 @@
                     "pausedTogether": "{count, plural, other {Đã tạm dừng # lịch trình của không gian làm việc}}",
                     "pausedTogetherOfAgent": "{count, plural, other {Đã tạm dừng # lịch trình của {agent}}}",
                     "resumedTogether": "Đã tiếp tục {restored} trên {total} lịch trình được tạm dừng cùng lúc"
+                },
+                "agents": {
+                    "deleted": "Đã xóa",
+                    "runStarted": "Lượt chạy đã bắt đầu",
+                    "runFinished": "Lượt chạy đã hoàn tất",
+                    "runFailed": "Lượt chạy thất bại",
+                    "scheduledRunFinished": "Lượt chạy theo lịch đã hoàn tất",
+                    "scheduledRunFailed": "Lượt chạy theo lịch thất bại",
+                    "schedulePaused": "Đã tạm dừng lịch",
+                    "scheduleResumed": "Đã tiếp tục lịch",
+                    "fileEdited": "Đã chỉnh sửa {file}",
+                    "fileNotSaved": "Chưa lưu {file} vì tệp đã được thay đổi ở nơi khác",
+                    "skillUsed": "Đã dùng Skill {skill}"
+                },
+                "records": {
+                    "line": "{name}: {what}",
+                    "unnamedAgent": "Một Agent",
+                    "fileAdded": "Đã thêm tệp {file}",
+                    "fileRemoved": "Đã gỡ tệp {file}"
                 }
             },
             "pagination": {

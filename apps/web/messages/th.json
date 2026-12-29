@@ -6360,6 +6360,25 @@
                     "pausedTogether": "{count, plural, other {หยุดกำหนดการ # รายการของพื้นที่ทำงานชั่วคราว}}",
                     "pausedTogetherOfAgent": "{count, plural, other {หยุดกำหนดการ # รายการของ {agent} ชั่วคราว}}",
                     "resumedTogether": "ให้กำหนดการที่หยุดพร้อมกันทำงานต่อ {restored} จาก {total} รายการ"
+                },
+                "agents": {
+                    "deleted": "ลบแล้ว",
+                    "runStarted": "เริ่มรันแล้ว",
+                    "runFinished": "รันเสร็จแล้ว",
+                    "runFailed": "รันไม่สำเร็จ",
+                    "scheduledRunFinished": "การรันตามตารางเวลาเสร็จแล้ว",
+                    "scheduledRunFailed": "การรันตามตารางเวลาไม่สำเร็จ",
+                    "schedulePaused": "หยุดตารางเวลาชั่วคราวแล้ว",
+                    "scheduleResumed": "เริ่มตารางเวลาต่อแล้ว",
+                    "fileEdited": "แก้ไข {file} แล้ว",
+                    "fileNotSaved": "ไม่ได้บันทึก {file} เพราะถูกแก้ไขจากที่อื่น",
+                    "skillUsed": "ใช้ทักษะ {skill} แล้ว"
+                },
+                "records": {
+                    "line": "{name}: {what}",
+                    "unnamedAgent": "เอเจนต์หนึ่ง",
+                    "fileAdded": "เพิ่มไฟล์ {file} แล้ว",
+                    "fileRemoved": "นำไฟล์ {file} ออกแล้ว"
                 }
             },
             "pagination": {

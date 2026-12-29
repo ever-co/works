@@ -6743,6 +6743,25 @@
                     "pausedTogether": "{count, plural, one {Поставен на пауза # график на работното пространство} other {Поставени на пауза # графика на работното пространство}}",
                     "pausedTogetherOfAgent": "{count, plural, one {Поставен на пауза # график на {agent}} other {Поставени на пауза # графика на {agent}}}",
                     "resumedTogether": "Възобновени са {restored} от {total} графика, поставени на пауза заедно"
+                },
+                "agents": {
+                    "deleted": "Изтрит",
+                    "runStarted": "Изпълнението е стартирано",
+                    "runFinished": "Изпълнението е завършено",
+                    "runFailed": "Неуспешно изпълнение",
+                    "scheduledRunFinished": "Планираното изпълнение е завършено",
+                    "scheduledRunFailed": "Неуспешно планирано изпълнение",
+                    "schedulePaused": "Графикът е на пауза",
+                    "scheduleResumed": "Графикът е възобновен",
+                    "fileEdited": "Редактиран файл {file}",
+                    "fileNotSaved": "Файлът {file} не е запазен, защото е променен другаде",
+                    "skillUsed": "Използвано умение {skill}"
+                },
+                "records": {
+                    "line": "{name}: {what}",
+                    "unnamedAgent": "Агент",
+                    "fileAdded": "Добавен файл {file}",
+                    "fileRemoved": "Премахнат файл {file}"
                 }
             },
             "pagination": {

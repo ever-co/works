@@ -6360,6 +6360,25 @@
                     "pausedTogether": "{count, plural, one {वर्कस्पेस का # शेड्यूल रोका गया} other {वर्कस्पेस के # शेड्यूल रोके गए}}",
                     "pausedTogetherOfAgent": "{count, plural, one {{agent} का # शेड्यूल रोका गया} other {{agent} के # शेड्यूल रोके गए}}",
                     "resumedTogether": "साथ रोके गए {total} शेड्यूल में से {restored} फिर शुरू किए गए"
+                },
+                "agents": {
+                    "deleted": "हटाया गया",
+                    "runStarted": "रन शुरू हुआ",
+                    "runFinished": "रन पूरा हुआ",
+                    "runFailed": "रन विफल हुआ",
+                    "scheduledRunFinished": "शेड्यूल किया गया रन पूरा हुआ",
+                    "scheduledRunFailed": "शेड्यूल किया गया रन विफल हुआ",
+                    "schedulePaused": "शेड्यूल रोका गया",
+                    "scheduleResumed": "शेड्यूल फिर शुरू किया गया",
+                    "fileEdited": "{file} संपादित की गई",
+                    "fileNotSaved": "{file} सहेजी नहीं गई, क्योंकि इसे कहीं और बदला गया था",
+                    "skillUsed": "कौशल {skill} का उपयोग किया गया"
+                },
+                "records": {
+                    "line": "{name}: {what}",
+                    "unnamedAgent": "एक एजेंट",
+                    "fileAdded": "फ़ाइल {file} जोड़ी गई",
+                    "fileRemoved": "फ़ाइल {file} निकाली गई"
                 }
             },
             "pagination": {

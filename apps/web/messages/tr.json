@@ -6360,6 +6360,25 @@
                     "pausedTogether": "{count, plural, one {Çalışma alanının # zamanlaması duraklatıldı} other {Çalışma alanının # zamanlaması duraklatıldı}}",
                     "pausedTogetherOfAgent": "{count, plural, one {{agent} ajanının # zamanlaması duraklatıldı} other {{agent} ajanının # zamanlaması duraklatıldı}}",
                     "resumedTogether": "Birlikte duraklatılan {total} zamanlamadan {restored} tanesi sürdürüldü"
+                },
+                "agents": {
+                    "deleted": "Silindi",
+                    "runStarted": "Çalıştırma başladı",
+                    "runFinished": "Çalıştırma tamamlandı",
+                    "runFailed": "Çalıştırma başarısız oldu",
+                    "scheduledRunFinished": "Zamanlanmış çalıştırma tamamlandı",
+                    "scheduledRunFailed": "Zamanlanmış çalıştırma başarısız oldu",
+                    "schedulePaused": "Zamanlama duraklatıldı",
+                    "scheduleResumed": "Zamanlama sürdürüldü",
+                    "fileEdited": "{file} düzenlendi",
+                    "fileNotSaved": "{file} başka bir yerde değiştirildiği için kaydedilmedi",
+                    "skillUsed": "{skill} yeteneği kullanıldı"
+                },
+                "records": {
+                    "line": "{name}: {what}",
+                    "unnamedAgent": "Bir ajan",
+                    "fileAdded": "{file} dosyası eklendi",
+                    "fileRemoved": "{file} dosyası kaldırıldı"
                 }
             },
             "pagination": {

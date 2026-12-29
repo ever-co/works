@@ -6360,6 +6360,25 @@
                     "pausedTogether": "{count, plural, one {Призупинено # розклад робочого простору} few {Призупинено # розклади робочого простору} many {Призупинено # розкладів робочого простору} other {Призупинено # розкладу робочого простору}}",
                     "pausedTogetherOfAgent": "{count, plural, one {Призупинено # розклад агента {agent}} few {Призупинено # розклади агента {agent}} many {Призупинено # розкладів агента {agent}} other {Призупинено # розкладу агента {agent}}}",
                     "resumedTogether": "Відновлено {restored} із {total} розкладів, призупинених разом"
+                },
+                "agents": {
+                    "deleted": "Видалено",
+                    "runStarted": "Запуск розпочато",
+                    "runFinished": "Запуск завершено",
+                    "runFailed": "Запуск не вдався",
+                    "scheduledRunFinished": "Запуск за розкладом завершено",
+                    "scheduledRunFailed": "Запуск за розкладом не вдався",
+                    "schedulePaused": "Розклад призупинено",
+                    "scheduleResumed": "Розклад відновлено",
+                    "fileEdited": "Файл {file} змінено",
+                    "fileNotSaved": "Файл {file} не збережено, бо його змінили в іншому місці",
+                    "skillUsed": "Використано навичку {skill}"
+                },
+                "records": {
+                    "line": "{name}: {what}",
+                    "unnamedAgent": "Агент",
+                    "fileAdded": "Файл {file} додано",
+                    "fileRemoved": "Файл {file} вилучено"
                 }
             },
             "pagination": {

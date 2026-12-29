@@ -6360,6 +6360,25 @@
                     "pausedTogether": "{count, plural, one {Приостановлено # расписание рабочего пространства} few {Приостановлены # расписания рабочего пространства} many {Приостановлено # расписаний рабочего пространства} other {Приостановлено # расписания рабочего пространства}}",
                     "pausedTogetherOfAgent": "{count, plural, one {Приостановлено # расписание агента {agent}} few {Приостановлены # расписания агента {agent}} many {Приостановлено # расписаний агента {agent}} other {Приостановлено # расписания агента {agent}}}",
                     "resumedTogether": "Возобновлено {restored} из {total} расписаний, приостановленных вместе"
+                },
+                "agents": {
+                    "deleted": "Удалён",
+                    "runStarted": "Запуск начат",
+                    "runFinished": "Запуск завершён",
+                    "runFailed": "Сбой запуска",
+                    "scheduledRunFinished": "Запуск по расписанию завершён",
+                    "scheduledRunFailed": "Сбой запуска по расписанию",
+                    "schedulePaused": "Расписание приостановлено",
+                    "scheduleResumed": "Расписание возобновлено",
+                    "fileEdited": "Файл {file} изменён",
+                    "fileNotSaved": "Файл {file} не сохранён, потому что его изменили в другом месте",
+                    "skillUsed": "Использован навык {skill}"
+                },
+                "records": {
+                    "line": "{name}: {what}",
+                    "unnamedAgent": "Агент",
+                    "fileAdded": "Файл {file} добавлен",
+                    "fileRemoved": "Файл {file} убран"
                 }
             },
             "pagination": {

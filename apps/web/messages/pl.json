@@ -6360,6 +6360,25 @@
                     "pausedTogether": "{count, plural, one {Wstrzymano # harmonogram obszaru roboczego} few {Wstrzymano # harmonogramy obszaru roboczego} many {Wstrzymano # harmonogramów obszaru roboczego} other {Wstrzymano # harmonogramu obszaru roboczego}}",
                     "pausedTogetherOfAgent": "{count, plural, one {Wstrzymano # harmonogram agenta {agent}} few {Wstrzymano # harmonogramy agenta {agent}} many {Wstrzymano # harmonogramów agenta {agent}} other {Wstrzymano # harmonogramu agenta {agent}}}",
                     "resumedTogether": "Wznowiono {restored} z {total} harmonogramów wstrzymanych razem"
+                },
+                "agents": {
+                    "deleted": "Usunięty",
+                    "runStarted": "Uruchomienie rozpoczęte",
+                    "runFinished": "Uruchomienie zakończone",
+                    "runFailed": "Uruchomienie nie powiodło się",
+                    "scheduledRunFinished": "Zaplanowane uruchomienie zakończone",
+                    "scheduledRunFailed": "Zaplanowane uruchomienie nie powiodło się",
+                    "schedulePaused": "Harmonogram wstrzymany",
+                    "scheduleResumed": "Harmonogram wznowiony",
+                    "fileEdited": "Edytowano plik {file}",
+                    "fileNotSaved": "Nie zapisano pliku {file}, ponieważ zmieniono go gdzie indziej",
+                    "skillUsed": "Użyto umiejętności {skill}"
+                },
+                "records": {
+                    "line": "{name}: {what}",
+                    "unnamedAgent": "Agent",
+                    "fileAdded": "Dodano plik {file}",
+                    "fileRemoved": "Usunięto plik {file}"
                 }
             },
             "pagination": {

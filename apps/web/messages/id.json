@@ -6360,6 +6360,25 @@
                     "pausedTogether": "{count, plural, other {# jadwal ruang kerja dijeda}}",
                     "pausedTogetherOfAgent": "{count, plural, other {# jadwal {agent} dijeda}}",
                     "resumedTogether": "{restored} dari {total} jadwal yang dijeda bersama dilanjutkan"
+                },
+                "agents": {
+                    "deleted": "Dihapus",
+                    "runStarted": "Eksekusi dimulai",
+                    "runFinished": "Eksekusi selesai",
+                    "runFailed": "Eksekusi gagal",
+                    "scheduledRunFinished": "Eksekusi terjadwal selesai",
+                    "scheduledRunFailed": "Eksekusi terjadwal gagal",
+                    "schedulePaused": "Jadwal dijeda",
+                    "scheduleResumed": "Jadwal dilanjutkan",
+                    "fileEdited": "{file} diedit",
+                    "fileNotSaved": "{file} tidak disimpan karena telah diubah di tempat lain",
+                    "skillUsed": "Keterampilan {skill} digunakan"
+                },
+                "records": {
+                    "line": "{name}: {what}",
+                    "unnamedAgent": "Sebuah agen",
+                    "fileAdded": "File {file} ditambahkan",
+                    "fileRemoved": "File {file} dilepas"
                 }
             },
             "pagination": {

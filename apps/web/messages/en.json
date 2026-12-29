@@ -7146,6 +7146,25 @@
                     "pausedTogether": "{count, plural, one {Paused # schedule of the workspace} other {Paused # schedules of the workspace}}",
                     "pausedTogetherOfAgent": "{count, plural, one {Paused # schedule of {agent}} other {Paused # schedules of {agent}}}",
                     "resumedTogether": "Resumed {restored} of {total} schedules that were paused together"
+                },
+                "agents": {
+                    "deleted": "Deleted",
+                    "runStarted": "Run started",
+                    "runFinished": "Run finished",
+                    "runFailed": "Run failed",
+                    "scheduledRunFinished": "Scheduled run finished",
+                    "scheduledRunFailed": "Scheduled run failed",
+                    "schedulePaused": "Schedule paused",
+                    "scheduleResumed": "Schedule resumed",
+                    "fileEdited": "{file} edited",
+                    "fileNotSaved": "{file} not saved, because it was changed elsewhere",
+                    "skillUsed": "Used the skill {skill}"
+                },
+                "records": {
+                    "line": "{name}: {what}",
+                    "unnamedAgent": "An Agent",
+                    "fileAdded": "File {file} added",
+                    "fileRemoved": "File {file} removed"
                 }
             },
             "pagination": {

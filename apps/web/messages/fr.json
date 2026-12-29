@@ -6743,6 +6743,25 @@
                     "pausedTogether": "{count, plural, one {# planification de l’espace de travail mise en pause} other {# planifications de l’espace de travail mises en pause}}",
                     "pausedTogetherOfAgent": "{count, plural, one {# planification de {agent} mise en pause} other {# planifications de {agent} mises en pause}}",
                     "resumedTogether": "{restored} planifications reprises sur {total} mises en pause ensemble"
+                },
+                "agents": {
+                    "deleted": "Supprimé",
+                    "runStarted": "Exécution lancée",
+                    "runFinished": "Exécution terminée",
+                    "runFailed": "Échec de l’exécution",
+                    "scheduledRunFinished": "Exécution planifiée terminée",
+                    "scheduledRunFailed": "Échec de l’exécution planifiée",
+                    "schedulePaused": "Planning mis en pause",
+                    "scheduleResumed": "Planning réactivé",
+                    "fileEdited": "{file} modifié",
+                    "fileNotSaved": "{file} non enregistré, car le fichier a été modifié ailleurs",
+                    "skillUsed": "Compétence {skill} utilisée"
+                },
+                "records": {
+                    "line": "{name} : {what}",
+                    "unnamedAgent": "Un agent",
+                    "fileAdded": "Fichier {file} ajouté",
+                    "fileRemoved": "Fichier {file} retiré"
                 }
             },
             "pagination": {

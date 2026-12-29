@@ -8,7 +8,7 @@ import type { ActivityLogEntry } from '@/lib/api/activity-log';
 import type { GenerationStepLog } from '@/lib/api/types-only';
 import { ActivityStatusBadge } from './ActivityStatusBadge';
 import { ActivityTypeBadge } from './ActivityTypeBadge';
-import { formatActivitySummary } from './activity-summary';
+import { useActivitySummary } from './use-activity-summary';
 import { ActivitySummaryText } from './ActivitySummaryText';
 import { TerminalLogViewer } from '@/components/works/detail/shared/TerminalLogViewer';
 import { CancelGenerationButton } from '@/components/works/detail/generator/CancelGenerationButton';
@@ -136,7 +136,7 @@ interface ActivityDetailModalProps {
 
 export function ActivityDetailModal({ entry, onClose, onStopRequested }: ActivityDetailModalProps) {
     const t = useTranslations('dashboard.activity');
-    const tSummary = useTranslations('dashboard.activity.summary');
+    const summaryOf = useActivitySummary();
 
     const [hydrated, setHydrated] = useState<ActivityLogEntry | null>(null);
 
@@ -183,7 +183,7 @@ export function ActivityDetailModal({ entry, onClose, onStopRequested }: Activit
     const detailsWithoutLiveLogs = activity?.details
         ? Object.fromEntries(Object.entries(activity.details).filter(([key]) => key !== 'liveLogs'))
         : undefined;
-    const resolvedSummary = activity ? formatActivitySummary(activity, tSummary) : '';
+    const resolvedSummary = activity ? summaryOf(activity) : '';
 
     return (
         <Dialog open={entry !== null} onOpenChange={(open) => !open && onClose()}>

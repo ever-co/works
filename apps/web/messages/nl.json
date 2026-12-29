@@ -6360,6 +6360,25 @@
                     "pausedTogether": "{count, plural, one {# planning van de werkruimte gepauzeerd} other {# planningen van de werkruimte gepauzeerd}}",
                     "pausedTogetherOfAgent": "{count, plural, one {# planning van {agent} gepauzeerd} other {# planningen van {agent} gepauzeerd}}",
                     "resumedTogether": "{restored} van {total} samen gepauzeerde planningen hervat"
+                },
+                "agents": {
+                    "deleted": "Verwijderd",
+                    "runStarted": "Run gestart",
+                    "runFinished": "Run voltooid",
+                    "runFailed": "Run mislukt",
+                    "scheduledRunFinished": "Geplande run voltooid",
+                    "scheduledRunFailed": "Geplande run mislukt",
+                    "schedulePaused": "Schema gepauzeerd",
+                    "scheduleResumed": "Schema hervat",
+                    "fileEdited": "{file} bewerkt",
+                    "fileNotSaved": "{file} niet opgeslagen, omdat het elders is gewijzigd",
+                    "skillUsed": "Vaardigheid {skill} gebruikt"
+                },
+                "records": {
+                    "line": "{name}: {what}",
+                    "unnamedAgent": "Een agent",
+                    "fileAdded": "Bestand {file} toegevoegd",
+                    "fileRemoved": "Bestand {file} verwijderd"
                 }
             },
             "pagination": {

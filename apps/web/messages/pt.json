@@ -6360,6 +6360,25 @@
                     "pausedTogether": "{count, plural, one {# agendamento do espaço de trabalho pausado} other {# agendamentos do espaço de trabalho pausados}}",
                     "pausedTogetherOfAgent": "{count, plural, one {# agendamento de {agent} pausado} other {# agendamentos de {agent} pausados}}",
                     "resumedTogether": "{restored} de {total} agendamentos pausados juntos foram retomados"
+                },
+                "agents": {
+                    "deleted": "Excluído",
+                    "runStarted": "Execução iniciada",
+                    "runFinished": "Execução concluída",
+                    "runFailed": "Falha na execução",
+                    "scheduledRunFinished": "Execução agendada concluída",
+                    "scheduledRunFailed": "Falha na execução agendada",
+                    "schedulePaused": "Agendamento pausado",
+                    "scheduleResumed": "Agendamento retomado",
+                    "fileEdited": "{file} editado",
+                    "fileNotSaved": "{file} não foi salvo porque foi alterado em outro lugar",
+                    "skillUsed": "Habilidade {skill} usada"
+                },
+                "records": {
+                    "line": "{name}: {what}",
+                    "unnamedAgent": "Um agente",
+                    "fileAdded": "Arquivo {file} adicionado",
+                    "fileRemoved": "Arquivo {file} removido"
                 }
             },
             "pagination": {
