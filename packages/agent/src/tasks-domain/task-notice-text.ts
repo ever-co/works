@@ -23,6 +23,16 @@ const SENTENCES: Readonly<Partial<Record<TaskNotificationEvent, TaskSentence>>> 
     task_stalled: 'taskStalled',
 };
 
+type MessageKey = NonNullable<NotificationSentences['message']>;
+
+/** The words of the same event when the message says who did it, or that nobody did. */
+const MESSAGES_WITH_ACTOR: Readonly<Partial<Record<TaskNotificationEvent, readonly MessageKey[]>>> =
+    {
+        task_status_changed: ['taskMovedByYou', 'taskMovedAutomatically'],
+        task_approval_requested: ['taskApprovalBy', 'taskApprovalByYou'],
+        task_blocked: ['taskBlockedBy', 'taskBlockedByYou'],
+    };
+
 const STATUSES: Readonly<Record<string, NotificationPhrase>> = {
     backlog: 'statusBacklog',
     todo: 'statusTodo',
@@ -61,17 +71,6 @@ function valuesOf(
     };
 }
 
-function keyWhenSame(
-    sentence: TaskSentence,
-    english: string,
-    stored: string,
-): TaskSentence | undefined {
-    if (english === stored) {
-        return sentence;
-    }
-    return undefined;
-}
-
 /**
  * Names a sentence only when it says what is stored in English, so that a case with words of its
  * own is shown in English instead of with the wrong sentence. `actor` is null for somebody
@@ -80,7 +79,7 @@ function keyWhenSame(
 export function taskNoticeText(
     event: TaskNotificationEvent,
     context: TaskNotificationContext,
-    actor: string | null,
+    actor: NotificationTextValue | null,
     stored: { title: string; message: string },
 ): NotificationText | undefined {
     const sentence = SENTENCES[event];
@@ -88,15 +87,14 @@ export function taskNoticeText(
         return undefined;
     }
     const shownActor = actor ?? phrase('someone');
-    const english = writeNotification({
-        title: sentence,
-        message: sentence,
-        action: 'openTask',
-        values: valuesOf(context, shownActor, rawStatus),
-    });
+    const englishValues = valuesOf(context, shownActor, rawStatus);
+    const inEnglish = (message: MessageKey) =>
+        writeNotification({ title: sentence, message, action: 'openTask', values: englishValues });
+    const messages: readonly MessageKey[] = [sentence, ...(MESSAGES_WITH_ACTOR[event] ?? [])];
+    const isTitleStored = inEnglish(sentence).title === stored.title;
     return {
-        title: keyWhenSame(sentence, english.title, stored.title),
-        message: keyWhenSame(sentence, english.message, stored.message),
+        title: isTitleStored ? sentence : undefined,
+        message: messages.find((key) => inEnglish(key).message === stored.message),
         action: 'openTask',
         values: valuesOf(context, shownActor, statusValue),
     };

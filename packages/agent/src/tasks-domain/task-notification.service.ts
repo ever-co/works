@@ -10,6 +10,8 @@ import { RecordAccessPolicy } from '../record-visibility/record-access-policy.se
 import { AgentRepository } from '../database/repositories/agent.repository';
 import { UserRepository } from '../database/repositories/user.repository';
 import type { AgentReviewProblem } from './task-agent-last-review';
+import type { NotificationTextValue } from '@ever-works/contracts';
+import { phrase } from '../notifications/notification-texts';
 import { chatAuthorNamesFrom } from './task-chat-author-names';
 import { taskNoticeText } from './task-notice-text';
 
@@ -93,6 +95,13 @@ function isAskedToReview(ctx: TaskNotificationContext): boolean {
 
 const UNKNOWN_ACTOR = 'Someone';
 const UNKNOWN_AGENT = 'An Agent';
+
+/** Somebody without a name is a phrase the reader sees in their own language. */
+function actorValue(actor: string): NotificationTextValue | null {
+    if (actor === UNKNOWN_ACTOR) return null;
+    if (actor === UNKNOWN_AGENT) return phrase('anAgent');
+    return actor;
+}
 
 /** What a Task in review waits for, to the person it waits for. */
 function askMessage(ctx: TaskNotificationContext, actor: string): string {
@@ -208,8 +217,6 @@ export class TaskNotificationService {
 
         const actor = await this.actorName(context);
         const title = this.formatTitle(event, context);
-        const namedActor = actor === UNKNOWN_ACTOR ? null : actor;
-        const text = taskNoticeText(event, context, namedActor, { title, message });
         const type = TYPE_BY_EVENT[event];
         // Review-fix C7: the dedup key must be unique per FIRING of an
         // event, not per event-type. With the old `task:<id>:<event>`
@@ -265,6 +272,7 @@ export class TaskNotificationService {
             let reads = actor;
             if (isOwnMove) reads = 'You';
             const message = this.formatMessage(event, context, reads);
+            const text = taskNoticeText(event, context, actorValue(actor), { title, message });
             const dto: CreateNotificationDto = {
                 userId,
                 type,

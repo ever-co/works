@@ -119,6 +119,14 @@ export const NOTIFICATION_TEXTS = {
         taskMoved: '{actor} moved "{task}" from {from} to {to}.',
         taskApproval: '"{task}" is in review and waits for you to approve or reject it.',
         taskBlocked: '"{task}" is blocked.',
+        taskMovedByYou: 'You moved "{task}" from {from} to {to}.',
+        taskMovedAutomatically: '"{task}" was moved from {from} to {to} automatically.',
+        taskBlockedBy: '{actor} moved "{task}" to blocked.',
+        taskBlockedByYou: 'You moved "{task}" to blocked.',
+        taskApprovalBy:
+            '{actor} moved "{task}" to review. It waits for you to approve or reject it.',
+        taskApprovalByYou:
+            'You moved "{task}" to review. It waits for you to approve or reject it.',
         taskDueSoon: '"{task}" is due soon.',
         taskRecurrence: 'A new instance of recurring Task "{task}" was created.',
         taskNeedsAgent:

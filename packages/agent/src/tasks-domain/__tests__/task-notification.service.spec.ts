@@ -126,6 +126,37 @@ describe('TaskNotificationService', () => {
             ]);
         });
 
+        it('has a sentence to translate for the others and one for the person themselves', async () => {
+            await messagesOf('task_status_changed', { actorUserId: 'greta' });
+
+            const [toEmil, toGreta] = notifications.create.mock.calls.map(
+                ([sent]: any[]) => sent.metadata.text,
+            );
+            expect(toEmil).toMatchObject({ message: 'taskMoved', values: { actor: 'greta' } });
+            expect(toGreta).toMatchObject({ title: 'taskMoved', message: 'taskMovedByYou' });
+        });
+
+        it.each([
+            ['task_status_changed', { isAutomatic: true }, 'taskMovedAutomatically'],
+            ['task_blocked', { actorUserId: 'emil' }, 'taskBlockedByYou'],
+            ['task_blocked', { actorUserId: 'greta' }, 'taskBlockedBy'],
+            ['task_approval_requested', { actorUserId: 'emil' }, 'taskApprovalByYou'],
+            ['task_approval_requested', { actorUserId: 'greta' }, 'taskApprovalBy'],
+        ] as const)('can be translated for %s with %j', async (event, context, message) => {
+            await messagesOf(event, context);
+
+            expect(notifications.create.mock.calls[0][0].metadata.text.message).toBe(message);
+        });
+
+        it('has "An Agent" translated with its sentence', async () => {
+            await messagesOf('task_status_changed', { isByAgent: true });
+
+            expect(notifications.create.mock.calls[0][0].metadata.text).toMatchObject({
+                message: 'taskMoved',
+                values: { actor: { phrase: 'anAgent' } },
+            });
+        });
+
         it.each([
             ['an Agent', { actorAgentId: 'a1' }, 'Critic moved "Price list" from todo to done.'],
             [
