@@ -50,6 +50,21 @@ async function openAndSubmit(text: string) {
 }
 
 describe('RequestChangeDialog (APW-08 T27)', () => {
+    it('keeps the text and asks to check first when no answer arrives', async () => {
+        requestMock.mockRejectedValue(new TypeError('Failed to fetch'));
+        renderWithIntl(<RequestChangeDialog workId="w-1" />);
+
+        await openAndSubmit('Add a dark mode toggle.');
+
+        const answer = await screen.findByTestId('app-change-lost');
+        expect(answer.textContent).toMatch(/check/i);
+        const field = screen.getByTestId('app-change-text') as HTMLTextAreaElement;
+        expect(field.value).toBe('Add a dark mode toggle.');
+        await waitFor(() =>
+            expect(screen.getByTestId('app-change-submit').hasAttribute('disabled')).toBe(false),
+        );
+    });
+
     it('files the change and links its Task', async () => {
         requestMock.mockResolvedValue({
             success: true,
