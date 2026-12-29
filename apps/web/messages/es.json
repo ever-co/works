@@ -4528,7 +4528,8 @@
                 "title": "Quién hace qué",
                 "nobody": "Nadie todavía",
                 "add": "Añadir {name}",
-                "loadFailed": "No se pudo cargar quién hace cada paso. Al empezar, cada paso recibe igualmente su Agente."
+                "loadFailed": "No se pudo cargar quién hace cada paso. Al empezar, cada paso recibe igualmente su Agente.",
+                "agentGone": "El Agente elegido para el paso «{step}» ya no se puede usar. Elige otro."
             }
         },
         "workflowEditor": {

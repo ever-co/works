@@ -4497,7 +4497,8 @@
                 "title": "Siapa mengerjakan apa",
                 "nobody": "Belum ada",
                 "add": "Tambahkan {name}",
-                "loadFailed": "Siapa yang mengerjakan setiap langkah tidak dapat dimuat. Setiap langkah tetap mendapat Agennya saat Anda memulai."
+                "loadFailed": "Siapa yang mengerjakan setiap langkah tidak dapat dimuat. Setiap langkah tetap mendapat Agennya saat Anda memulai.",
+                "agentGone": "Agen yang dipilih untuk langkah “{step}” tidak dapat digunakan lagi. Pilih yang lain."
             }
         },
         "workflowEditor": {

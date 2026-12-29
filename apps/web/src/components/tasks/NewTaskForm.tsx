@@ -160,6 +160,7 @@ export function planningPayload(
 export function NewTaskForm({ createTask }: { createTask: CreateTaskFn }) {
     const t = useTranslations('dashboard.tasksPage.newDialog');
     const tChecks = useTranslations('dashboard.tasksPage.checksEditor');
+    const tStepAgents = useTranslations('dashboard.tasksPage.stepAgents');
     const tNumbers = useTranslations('dashboard.plugins');
     const timeZone = usePageTimeZone();
     const router = useRouter();
@@ -341,19 +342,25 @@ export function NewTaskForm({ createTask }: { createTask: CreateTaskFn }) {
             startTransition(() => {
                 void (async () => {
                     try {
-                        const { parentTask } = await instantiateTaskTemplateAction(
-                            selectedTemplate.id,
-                            {
-                                title: title.trim(),
-                                description: description.trim() || null,
-                                workId: workChoice || null,
-                                missionId: scopeCount === 1 ? missionId : null,
-                                ideaId: scopeCount === 1 ? ideaId : null,
-                                branchName: branchName.trim() || null,
-                                agents: chosenStepAgents(stepChoices),
-                            },
-                        );
-                        router.push(ROUTES.DASHBOARD_TASK(parentTask.id));
+                        const started = await instantiateTaskTemplateAction(selectedTemplate.id, {
+                            title: title.trim(),
+                            description: description.trim() || null,
+                            workId: workChoice || null,
+                            missionId: scopeCount === 1 ? missionId : null,
+                            ideaId: scopeCount === 1 ? ideaId : null,
+                            branchName: branchName.trim() || null,
+                            agents: chosenStepAgents(stepChoices),
+                        });
+                        if ('refusedStep' in started) {
+                            const { refusedStep } = started;
+                            const step = selectedTemplate.steps.find(
+                                ({ position }) => position === refusedStep,
+                            );
+                            const name = step?.title ?? String(refusedStep + 1);
+                            setError(tStepAgents('agentGone', { step: name }));
+                            return;
+                        }
+                        router.push(ROUTES.DASHBOARD_TASK(started.parentTask.id));
                     } catch (err) {
                         setError(readableErrorMessage(err, t('createError')));
                     }

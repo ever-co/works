@@ -4497,7 +4497,8 @@
                 "title": "Quem faz o quê",
                 "nobody": "Ninguém ainda",
                 "add": "Adicionar {name}",
-                "loadFailed": "Não foi possível carregar quem faz cada etapa. Ao começar, cada etapa recebe mesmo assim o seu Agente."
+                "loadFailed": "Não foi possível carregar quem faz cada etapa. Ao começar, cada etapa recebe mesmo assim o seu Agente.",
+                "agentGone": "O Agente escolhido para a etapa “{step}” já não pode ser usado. Escolha outro."
             }
         },
         "workflowEditor": {

@@ -4528,7 +4528,8 @@
                 "title": "Wer macht was",
                 "nobody": "Noch niemand",
                 "add": "{name} hinzufügen",
-                "loadFailed": "Wer welchen Schritt macht, konnte nicht geladen werden. Beim Start bekommt trotzdem jeder Schritt seinen Agenten."
+                "loadFailed": "Wer welchen Schritt macht, konnte nicht geladen werden. Beim Start bekommt trotzdem jeder Schritt seinen Agenten.",
+                "agentGone": "Der für den Schritt „{step}“ gewählte Agent kann nicht mehr verwendet werden. Wählen Sie einen anderen."
             }
         },
         "workflowEditor": {

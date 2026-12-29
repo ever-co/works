@@ -4497,7 +4497,8 @@
                 "title": "Wie doet wat",
                 "nobody": "Nog niemand",
                 "add": "{name} toevoegen",
-                "loadFailed": "Wie welke stap doet, kon niet worden geladen. Bij het starten krijgt elke stap toch zijn agent."
+                "loadFailed": "Wie welke stap doet, kon niet worden geladen. Bij het starten krijgt elke stap toch zijn agent.",
+                "agentGone": "De agent die voor stap “{step}” is gekozen, kan niet meer worden gebruikt. Kies een andere."
             }
         },
         "workflowEditor": {
