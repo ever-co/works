@@ -6,6 +6,7 @@ import { useRouter } from '@/i18n/navigation';
 import { Archive, Check, Loader2, ShieldQuestion } from 'lucide-react';
 import type { KbDocumentDto } from '@ever-works/contracts';
 import { acceptKbDocumentAction, archiveKbDocumentAction } from '@/app/actions/works/kb-review';
+import { noteLibraryChange } from '@/components/knowledge/reader-state-signal';
 
 /**
  * Memory upgrades M8 — the "edit then accept" half of the review queue.
@@ -44,6 +45,7 @@ export function KbReviewBanner({ workId, document: doc }: KbReviewBannerProps) {
                         ? await acceptKbDocumentAction(args)
                         : await archiveKbDocumentAction(args);
                 if (result.success) {
+                    noteLibraryChange();
                     setResolved(true);
                     try {
                         router.refresh();

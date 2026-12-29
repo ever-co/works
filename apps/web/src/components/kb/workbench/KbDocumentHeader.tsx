@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { Lock } from 'lucide-react';
 import { cn } from '@/lib/utils/cn';
 import type { KbDocumentDto } from '@ever-works/contracts';
+import { noteLibraryChange } from '@/components/knowledge/reader-state-signal';
 import { DocumentShelfControls } from '@/components/knowledge/DocumentShelfControls';
 import { useNotSavedText, useSaveDocument } from './use-save-document';
 
@@ -70,6 +71,7 @@ export function KbDocumentHeader({ workId, document }: KbDocumentHeaderProps) {
                 const next = result.data?.title ?? trimmed;
                 setTitle(next);
                 setSavedTitle(next);
+                noteLibraryChange();
             } else {
                 setError(notSavedText(result, t('workbench.contextMenu.updateFailed')));
             }

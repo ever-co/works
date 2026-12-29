@@ -6,6 +6,7 @@ import { FilePlus2 } from 'lucide-react';
 import type { KbDocumentClass } from '@ever-works/contracts';
 import { createCompanyDocumentAction } from '@/app/actions/company-documents';
 import type { CompanyDocumentProblem } from '@/app/actions/company-document-problem';
+import { noteLibraryChange } from '@/components/knowledge/reader-state-signal';
 import { Button } from '@/components/ui/button';
 import {
     Dialog,
@@ -84,6 +85,7 @@ function NewCompanyDocumentDialog({
             description,
         }).catch(() => ({ ok: false as const, problem: 'errorFailed' as const }));
         if (result.ok) {
+            noteLibraryChange();
             // Stays busy: the editor of the new document replaces this page.
             router.push(ROUTES.DASHBOARD_MEMORY_DOCUMENT(result.document.id));
             return;

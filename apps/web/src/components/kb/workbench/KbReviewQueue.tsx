@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
 import { Link, useRouter } from '@/i18n/navigation';
+import { noteLibraryChange } from '@/components/knowledge/reader-state-signal';
 import { useDateTimeText } from '@/components/ui/show-datetime';
 import { ROUTES } from '@/lib/constants';
 import { encodeAddressPath } from '@/lib/utils/address-part';
@@ -240,6 +241,7 @@ function KbReviewRow({ workId, document: doc, onResolved }: KbReviewRowProps) {
                 void (async () => {
                     const result = await fn();
                     if (result.success) {
+                        noteLibraryChange();
                         onResolved();
                         return;
                     }

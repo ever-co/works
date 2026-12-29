@@ -10,6 +10,7 @@ import {
     type CompanyDocumentResult,
 } from '@/app/actions/company-documents';
 import type { CompanyDocumentProblem } from '@/app/actions/company-document-problem';
+import { noteLibraryChange } from '@/components/knowledge/reader-state-signal';
 import { MarkdownField } from '@/components/markdown/MarkdownField';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -130,6 +131,7 @@ export function CompanyDocumentEditor({
             setTheirs(result.current ?? null);
             return;
         }
+        noteLibraryChange();
         setSaved(result.document);
         setTheirs(null);
         setDone(doneText(nextStep, result.document));
@@ -157,6 +159,7 @@ export function CompanyDocumentEditor({
             setProblem(result.problem);
             return;
         }
+        noteLibraryChange();
         // Stays busy: the Memory page replaces this one.
         setIsDeleted(true);
         router.push(ROUTES.DASHBOARD_MEMORY);

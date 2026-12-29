@@ -6,6 +6,7 @@ import { useRouter } from '@/i18n/navigation';
 import { cn } from '@/lib/utils/cn';
 import { ROUTES } from '@/lib/constants';
 import { deleteKbDocumentAction } from '@/app/actions/works/kb-document';
+import { noteLibraryChange } from '@/components/knowledge/reader-state-signal';
 import { KbDeleteConfirmDialog } from './KbDeleteConfirmDialog';
 
 interface KbDeleteDocButtonProps {
@@ -45,6 +46,7 @@ export function KbDeleteDocButton({ workId, docId, path, title }: KbDeleteDocBut
                 path,
             });
             if (result.success) {
+                noteLibraryChange();
                 setConfirmOpen(false);
                 router.push(ROUTES.DASHBOARD_WORK_KB(workId));
             } else {

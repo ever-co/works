@@ -1,6 +1,7 @@
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { takeReaderStateChange } from '@/components/knowledge/reader-state-signal';
 import { BROWSER_WORKSPACE_SCOPE_HEADER } from '@/lib/workspace-scope';
 
 vi.mock('next-intl', () => ({
@@ -83,6 +84,7 @@ describe('MemoryReviewPanel workspace scope', () => {
         ['memory-review-reject', 'reject'],
     ])('sends %s with the same selector the queue was read under', async (testId, verb) => {
         window.history.replaceState({}, '', '/org/ever/memory');
+        takeReaderStateChange();
 
         render(<MemoryReviewPanel />);
         await waitFor(() => expect(screen.getByTestId('memory-review-row')).toBeTruthy());
@@ -95,6 +97,8 @@ describe('MemoryReviewPanel workspace scope', () => {
         // The row leaves the queue, which is the whole point of the verb
         // working — an unscoped write left it in place with an error.
         await waitFor(() => expect(screen.queryByTestId('memory-review-row')).toBeNull());
+        // The Library beside this view loads itself again.
+        expect(takeReaderStateChange()).toBe(true);
     });
 });
 

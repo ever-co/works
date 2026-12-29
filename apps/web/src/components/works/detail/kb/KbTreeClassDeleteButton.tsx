@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { useRouter } from '@/i18n/navigation';
 import { cn } from '@/lib/utils/cn';
 import { deleteKbDocumentAction } from '@/app/actions/works/kb-document';
+import { noteLibraryChange } from '@/components/knowledge/reader-state-signal';
 import { KbDeleteConfirmDialog } from './KbDeleteConfirmDialog';
 
 interface KbTreeClassDeleteButtonProps {
@@ -53,6 +54,7 @@ export function KbTreeClassDeleteButton({
             );
             const failures = results.filter((r) => !r.success).length;
             const successes = results.length - failures;
+            if (successes > 0) noteLibraryChange();
             if (failures === 0) {
                 setConfirmOpen(false);
                 router.refresh();

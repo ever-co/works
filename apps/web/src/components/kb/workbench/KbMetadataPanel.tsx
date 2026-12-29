@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { Lock } from 'lucide-react';
 import { cn } from '@/lib/utils/cn';
 import { lockKbDocumentAction, unlockKbDocumentAction } from '@/app/actions/works/kb-lock';
+import { noteLibraryChange } from '@/components/knowledge/reader-state-signal';
 import { KbGitHistoryModal } from './KbGitHistoryModal';
 import { KbAskWhyPanel } from './KbAskWhyPanel';
 import { KbSourceBadge } from './KbSourceBadge';
@@ -89,6 +90,7 @@ export function KbMetadataPanel({
             setCurrent(next);
             if (!next.locked) setPanelLocked(false);
             onPatched?.(next);
+            noteLibraryChange();
         },
         [onPatched],
     );
