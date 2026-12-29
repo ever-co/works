@@ -82,6 +82,12 @@ function awaitedAgentReview(person: AnyPerson, inReview: boolean): TaskAgentLast
     return isAwaited ? (review ?? null) : null;
 }
 
+/** A Task starts its assignees and asks its approvers. Nothing starts an Agent asked to review. */
+function isNeverStarted(role: TaskRole, person: AnyPerson): boolean {
+    const isAgentReviewer = role === 'reviewers' && person.type === 'agent';
+    return isAgentReviewer && 'state' in person && person.state === 'pending';
+}
+
 export function TaskPeopleLoading() {
     const t = useTranslations('dashboard.tasksPage.people');
     return (
@@ -225,6 +231,7 @@ export function TaskPeoplePanel({
                                         role={role}
                                         state={stateToShow(role, person, inReview)}
                                         agentReview={awaitedAgentReview(person, inReview)}
+                                        approvalRequired={approvalRequired}
                                         busy={busy}
                                         isMe={isMe(person)}
                                         removing={busy === person.id}
@@ -315,6 +322,7 @@ function PersonRow({
     role,
     state,
     agentReview,
+    approvalRequired,
     isMe,
     busy,
     removing,
@@ -326,6 +334,7 @@ function PersonRow({
     role: TaskRole;
     state: PersonState | null;
     agentReview: TaskAgentLastReview | null;
+    approvalRequired: boolean;
     isMe: boolean;
     busy: string | null;
     removing: boolean;
@@ -374,9 +383,15 @@ function PersonRow({
                 )}
             </div>
             {role === 'reviewers' && <ReviewAnswer person={person} />}
+            {isNeverStarted(role, person) && (
+                <p className="ms-5.5 mt-0.5 text-[11px] text-text-muted">
+                    {t('agentReview.reviewerNotStarted')}
+                </p>
+            )}
             {agentReview && (
                 <TaskAgentReview
                     review={agentReview}
+                    approvalRequired={approvalRequired}
                     sending={busy === agentReview.id}
                     locked={locked}
                     onAskAgain={onAskAgain && (() => onAskAgain(agentReview))}

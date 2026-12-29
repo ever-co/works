@@ -4455,7 +4455,8 @@
                     "assignees": "A person you add gets a notice and can open and move this Task, even when it is private.",
                     "reviewers": "A person you add can open and move this Task, even when it is private. They are asked once it is in review.",
                     "approvers": "This Task waits for their approval before it can move to Done. A person you add can open it, even when it is private.",
-                    "agentApprovers": "An Agent can approve only a Task that has a pull request, and never its own work."
+                    "agentApprovers": "An Agent can approve only a Task that has a pull request, and never its own work.",
+                    "agentReviewers": "An Agent in this list isn't started. Add it as an approver to get a review of a pull request."
                 },
                 "states": {
                     "waiting": "Waiting",
@@ -4500,7 +4501,16 @@
                     "noAnswer": "The review ended without an answer.",
                     "newCommit": "A new commit came during the review, so its answer did not count.",
                     "limitReached": "This Task has used all its automatic reviews.",
-                    "askAgain": "Ask again"
+                    "askAgain": "Ask again",
+                    "tooLarge": "Can't review this: more than 60 changed files or too much text.",
+                    "unreadableFile": "Can't review this: a changed file has no readable text, for example a picture.",
+                    "noChanges": "Can't review this: the pull request has no changes.",
+                    "noPullRequest": "Can't review this: there is no pull request.",
+                    "pullRequestClosed": "Can't review this: the pull request is closed.",
+                    "switchedOff": "Reviews by Agents are switched off here.",
+                    "notReadable": "The review did not run: the pull request could not be read.",
+                    "askAPerson": "Ask a person to approve.",
+                    "reviewerNotStarted": "Isn't started from here"
                 }
             },
             "activity": {
