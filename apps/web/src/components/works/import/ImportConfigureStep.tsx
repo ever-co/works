@@ -496,7 +496,7 @@ export function ImportConfigureStep({
 
             {/* Sync Toggle — only relevant for awesome_readme imports */}
             {isAwesomeReadme && (
-                <div className="flex items-center justify-between p-4 rounded-lg bg-surface dark:bg-surface-dark border border-border dark:border-border-dark">
+                <div className="flex items-center justify-between gap-4 p-4 rounded-lg bg-surface dark:bg-surface-dark border border-border dark:border-border-dark">
                     <div>
                         <h3 className="font-medium text-text dark:text-text-dark">
                             {t('sync.title')}
