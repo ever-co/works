@@ -801,7 +801,8 @@ export const agentTaskExecuteTask = task<'agent-task-execute', AgentTaskExecuteP
                 runId: run.id,
                 claimedAt,
                 limitSeconds,
-                execute: () => runner.execute(context),
+                // Ends the asking at the time limit. It never reaches the loop in the API.
+                execute: (signal) => runner.execute({ ...context, signal }),
             });
             if (reachedLimit) {
                 await bestEffort(() =>

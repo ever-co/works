@@ -10,7 +10,8 @@ export interface TimedExecution {
     /** When this job claimed the run, in milliseconds since 1970. */
     claimedAt: number;
     limitSeconds: number;
-    execute: () => Promise<AgentRunExecuteResult>;
+    /** The signal says that the limit is reached and nobody waits for the answer any more. */
+    execute: (signal: AbortSignal) => Promise<AgentRunExecuteResult>;
 }
 
 /** The span a run may take, from the moment its job claimed it. */
@@ -34,15 +35,18 @@ export async function executeWithinTimeLimit(
 ): Promise<TimedExecutionResult> {
     await keepTimeLimit(execution);
     const remainingMs = remainingTimeMs(execution);
+    const waiting = new AbortController();
     let timer: NodeJS.Timeout | undefined;
     const stopped = new Promise<TimedExecutionResult>((resolve) => {
         timer = setTimeout(async () => {
             const ended = await endAtTimeLimit(execution);
-            if (ended) resolve(stoppedResult(execution.runId));
+            if (!ended) return;
+            resolve(stoppedResult(execution.runId));
+            waiting.abort();
         }, remainingMs);
     });
     try {
-        return await Promise.race([finished(execution), stopped]);
+        return await Promise.race([finished(execution, waiting.signal), stopped]);
     } finally {
         clearTimeout(timer);
     }
@@ -61,8 +65,11 @@ function remainingTimeMs({ claimedAt, limitSeconds }: RunTimeSpan): number {
     return Math.max(0, limitSeconds * 1000 - usedMs);
 }
 
-async function finished({ execute }: TimedExecution): Promise<TimedExecutionResult> {
-    const result = await execute();
+async function finished(
+    { execute }: TimedExecution,
+    signal: AbortSignal,
+): Promise<TimedExecutionResult> {
+    const result = await execute(signal);
     return { result, reachedLimit: false };
 }
 

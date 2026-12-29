@@ -2462,6 +2462,95 @@ describe('TriggerInternalController', () => {
         });
     });
 
+    describe('remote/start-or-ask (a step that may outlast its request)', () => {
+        const CALL_ID = '6f0a2f3e-6a1f-4e55-9a51-0f1d1f6f4c11';
+        const RUN_ID = 'b1f3f0c2-0a3c-4f5a-8c77-2d8f0c3f9a10';
+        const echo = {
+            name: 'PluginRepository',
+            method: 'echo',
+            args: superjson.serialize(['hello']) as any,
+            callId: CALL_ID,
+        };
+        let ask: jest.Mock;
+
+        beforeEach(() => {
+            ask = jest.fn(async (call: { run: () => Promise<unknown> }) => ({
+                status: 'done',
+                result: await call.run(),
+            }));
+            (controller as any).backgroundCalls = { ask };
+        });
+
+        it('hands the checked call over, to be started once, and answers how it stands', async () => {
+            const state = await controller.startOrAskRemote(VALID_SECRET, echo);
+
+            expect(ask).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    callId: CALL_ID,
+                    lockKey: `PluginRepository.echo:${CALL_ID}`,
+                    startsAgain: false,
+                }),
+            );
+            const { result } = state as { result: any };
+            expect(superjson.deserialize(result)).toBe('echo:hello');
+        });
+
+        it('allows one loop at a time for an Agent run, and leaves its prompt out of the answer', async () => {
+            agentRunService.execute = jest.fn().mockResolvedValue({
+                runId: RUN_ID,
+                status: 'dispatched',
+                prompt: { systemPrompt: 'long' },
+            });
+            controller.onModuleInit();
+
+            const state = await controller.startOrAskRemote(VALID_SECRET, {
+                name: 'AgentRunService',
+                method: 'execute',
+                args: superjson.serialize([{ runId: RUN_ID }]) as any,
+                callId: CALL_ID,
+            });
+
+            expect(ask.mock.calls[0][0].lockKey).toBe(`agent-run:${RUN_ID}`);
+            const { result } = state as { result: any };
+            const answer = superjson.deserialize<{ status: string; prompt?: unknown }>(result);
+            expect(answer.status).toBe('dispatched');
+            expect(answer.prompt).toBeUndefined();
+        });
+
+        it.each([
+            ['a wrong secret', 'nope', echo, 'Invalid trigger secret'],
+            [
+                'an unknown target',
+                VALID_SECRET,
+                { ...echo, name: 'Nobody' },
+                'Unknown remote target',
+            ],
+            [
+                'a method that is not allowed',
+                VALID_SECRET,
+                { ...echo, method: 'nope' },
+                'allow-list',
+            ],
+            ['a crafted envelope', VALID_SECRET, { ...echo, args: { json: [], x: 1 } }, 'envelope'],
+            ['an id that is none', VALID_SECRET, { ...echo, callId: 'call-1' }, 'Invalid callId'],
+        ])('refuses %s, as remote/call does', async (_case, secret, body, reason) => {
+            const refusal = controller.startOrAskRemote(secret, body as typeof echo);
+
+            await expect(refusal).rejects.toThrow(reason);
+            expect(ask).not.toHaveBeenCalled();
+        });
+
+        it('refuses a worker that is not the demo one on a demo API', async () => {
+            demoEnabledMock.mockReturnValue(true);
+            jest.spyOn(Logger.prototype, 'error').mockImplementation(() => undefined);
+
+            const refusal = controller.startOrAskRemote(VALID_SECRET, echo);
+
+            await expect(refusal).rejects.toBeInstanceOf(ConflictException);
+            expect(ask).not.toHaveBeenCalled();
+        });
+    });
+
     /**
      * A Work generation the Trigger.dev worker runs reads the Work's Knowledge Base from the
      * API, which holds the tables. The service also writes, locks and deletes documents and the

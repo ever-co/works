@@ -54,6 +54,13 @@ function stripAbortSignals(value: unknown, depth = 0): unknown {
     return out;
 }
 
+/** The signal of a call, itself an argument or in one: it tells the client when to stop asking. */
+function abortSignalOf(args: unknown[]): AbortSignal | undefined {
+    const options = args.filter(isPlainContainer) as Record<string, unknown>[];
+    const candidates = [...args, ...options.flatMap((option) => Object.values(option))];
+    return candidates.find((value): value is AbortSignal => value instanceof AbortSignal);
+}
+
 /**
  * Creates a Proxy that forwards method calls to the API via the internal client.
  * Methods in `localMethods` run locally instead of being forwarded.
@@ -92,7 +99,9 @@ export function createRemoteProxy(
             // Forward to API with SuperJSON-serialized args
             return (...args: unknown[]) => {
                 const serialized = superjson.serialize(stripAbortSignals(args));
-                return apiClient.callRemote(providerName, prop, serialized);
+                const signal = abortSignalOf(args);
+                if (!signal) return apiClient.callRemote(providerName, prop, serialized);
+                return apiClient.callRemote(providerName, prop, serialized, { signal });
             };
         },
     });
