@@ -6964,7 +6964,7 @@
                     },
                     "accountBudgets": {
                         "title": "Presupuestos de toda la cuenta",
-                        "description": "Límite opcional del gasto total de todos los Works, Ideas y Misiones de tu cuenta en cada mes natural. Recibes un aviso al 80 % y al 100 %. Si no permites superar el límite, al alcanzarlo se detienen las llamadas de IA, la generación de Ideas, la construcción automática y las ejecuciones de agentes en la nube hasta el mes siguiente o hasta que lo aumentes."
+                        "description": "Límite opcional del gasto total de todos los Works, Ideas y Misiones de tu cuenta en cada mes natural. Recibes un aviso al 80 % y al 100 %. Si no permites superar el límite, al alcanzarlo se detienen las llamadas de IA, la generación de Ideas, la construcción automática y las ejecuciones de agentes en la nube hasta el mes siguiente o hasta que lo aumentes."
                     }
                 },
                 "fields": {
@@ -7952,7 +7952,7 @@
                 "reference": "Los precios fijos de abajo son una referencia, no el cobro. Cada ejecución se cobra por lo que costó realmente al proveedor, convertido en créditos.",
                 "charged": "Los precios fijos de abajo son los que se te cobran. Un resultado en caché o una llamada fallida no cuestan nada.",
                 "conversion": "Cuando un proveedor cobra {amount} por una llamada, se descuentan {credits}.",
-                "conversionWithMargin": "Cuando un proveedor cobra {amount} por una llamada, se descuentan {credits}, incluido un margen de servicio del {margin} %.",
+                "conversionWithMargin": "Cuando un proveedor cobra {amount} por una llamada, se descuentan {credits}, incluido un margen de servicio del {margin} %.",
                 "providerCost": "Lo que cobra el proveedor",
                 "ownAccounts": "Las llamadas con tus propias claves o en tus propios equipos nunca gastan créditos.",
                 "earlierVersions": "Las llamadas hechas con una versión anterior conservan el precio que tenían entonces.",
@@ -10816,22 +10816,22 @@
                     "shortDescription": "Descripción breve",
                     "shortDescriptionPlaceholder": "Una o dos frases para las listas y los resultados de búsqueda",
                     "link": "Enlace de la fuente (opcional)",
-                    "linkHelp": "Déjelo vacío para usar la dirección de la página en su propio sitio. Con un enlace también puede obtener los detalles y hacer una captura de pantalla.",
+                    "linkHelp": "Déjalo vacío para usar la dirección de la página en tu propio sitio. Con un enlace también puedes obtener los detalles y hacer una captura de pantalla.",
                     "bodyHelp": "Si está vacío, la página muestra el título y la descripción breve. Admite GitHub-Flavoured Markdown.",
                     "posts": {
                         "title": "Agregar nueva publicación",
                         "submit": "Agregar publicación",
-                        "titlePlaceholder": "Introduzca el título de la publicación"
+                        "titlePlaceholder": "Introduce el título de la publicación"
                     },
                     "pages": {
                         "title": "Agregar nueva página",
                         "submit": "Agregar página",
-                        "titlePlaceholder": "Introduzca el título de la página"
+                        "titlePlaceholder": "Introduce el título de la página"
                     },
                     "articles": {
                         "title": "Agregar nuevo artículo",
                         "submit": "Agregar artículo",
-                        "titlePlaceholder": "Introduzca el título del artículo"
+                        "titlePlaceholder": "Introduce el título del artículo"
                     }
                 },
                 "price": {

@@ -2040,7 +2040,7 @@
                 "stateDraft": "Szkic. Żaden Work go nie czyta, dopóki nie zostanie opublikowany.",
                 "stateArchived": "Zarchiwizowany. Żaden Work go nie czyta, dopóki nie zostanie przywrócony.",
                 "stateProposed": "Ten dokument czeka na sprawdzenie. Żaden Work go nie czyta, dopóki ktoś nie zaakceptuje go w Memory.",
-                "stateMemoryOnly": "Worki nie dziedziczą tego dokumentu. Pozostaje w Memory.",
+                "stateMemoryOnly": "Works nie dziedziczą tego dokumentu. Pozostaje w Memory.",
                 "archiveTitle": "Zarchiwizować ten dokument?",
                 "archiveBody": "Żaden Work nie czyta już dokumentu {title}. Możesz go później przywrócić.",
                 "deleteTitle": "Usunąć ten dokument?",
@@ -3141,7 +3141,7 @@
                         "operating-loop": "Pętla pracy (HEARTBEAT.md)",
                         "tools": "Uwagi o narzędziach i uprawnienia (TOOLS.md)",
                         "skills": "Umiejętności",
-                        "scope-advanced-prompts": "Prompty Worka",
+                        "scope-advanced-prompts": "Prompty Work",
                         "scope-context": "Misja, pomysł lub Work agenta",
                         "recent-activity": "Ostatnia aktywność",
                         "recent-runs": "Ostatnie uruchomienia",
@@ -3887,7 +3887,7 @@
                 "columnErrorTitle": "Nie udało się wczytać tej kolumny.",
                 "transitionFailed": "Nie udało się przenieść tego zadania.",
                 "dropRefusedCancelled": "Anulowane zadanie można otworzyć ponownie tylko w kolumnie „Backlog” lub „Do zrobienia”.",
-                "waitingForYou": "{count, plural, =1 {Czeka na Ciebie} other {Czeka na Ciebie (#)}}",
+                "waitingForYou": "{count, plural, =1 {Czeka na Ciebie} one {Czeka na Ciebie (#)} few {Czeka na Ciebie (#)} many {Czeka na Ciebie (#)} other {Czeka na Ciebie (#)}}",
                 "waitingForYouTitle": "Otwórz w skrzynce odbiorczej decyzję, która czeka najdłużej",
                 "stalled": "Bez ruchu od {days, plural, one {# dnia} few {# dni} many {# dni} other {# dnia}}",
                 "stalledTitle": "W toku, ale nic nie jest uruchomione. Ostatnia zmiana: {date}.",
@@ -11573,7 +11573,7 @@
                     "noAnswer": "Sprawdzanie jeszcze nie odpowiedziało. Być może nadal trwa, więc zajrzyj tu ponownie za kilka minut.",
                     "problem": {
                         "title": "Podczas ostatniego sprawdzania wystąpił problem",
-                        "gitConnection": "Brakuje połączenia Git właściciela tego Worka albo ono wygasło. Właściciel łączy je ponownie w ustawieniach konta, a potem możesz sprawdzić jeszcze raz.",
+                        "gitConnection": "Brakuje połączenia Git właściciela tego Work albo ono wygasło. Właściciel łączy je ponownie w ustawieniach konta, a potem możesz sprawdzić jeszcze raz.",
                         "repositoryAccess": "Nie znaleziono repozytorium albo połączone konto Git nie może w nim zapisywać. Sprawdź jego nazwę i uprawnienia konta, a potem uruchom sprawdzanie ponownie.",
                         "aiCredits": "Dostawca AI nie ma już środków albo na razie nie przyjmuje kolejnych żądań. Dodaj środki lub wybierz innego dostawcę, a potem uruchom sprawdzanie ponownie.",
                         "aiProvider": "Dostawca AI nie przyjął swojego klucza. Sprawdź klucz w ustawieniach wtyczki, a potem uruchom sprawdzanie ponownie.",
@@ -18365,7 +18365,7 @@
                     "runAgent": "Uruchom agenta teraz",
                     "pauseMission": "Wstrzymaj misję",
                     "resumeMission": "Wznów misję",
-                    "runWorkSchedule": "Uruchom teraz harmonogram Worka",
+                    "runWorkSchedule": "Uruchom teraz harmonogram Work",
                     "runTask": "Uruchom zadanie"
                 },
                 "aliases": {
@@ -18408,9 +18408,9 @@
                     "pauseAgent": "Trwające uruchomienie najpierw się zakończy. Potem agent nie zacznie niczego nowego, dopóki go nie wznowisz.",
                     "resumeAgent": "Agent znów przyjmuje pracę. To, co czekało podczas pauzy, zaczyna się teraz, od najstarszego.",
                     "runAgent": "Agent od razu zaczyna jedno uruchomienie, niezależnie od harmonogramu. Uruchomienie może kosztować.",
-                    "pauseMission": "Misja nie zacznie niczego nowego, dopóki jej nie wznowisz. Jej pomysły i Worki pozostają bez zmian.",
+                    "pauseMission": "Misja nie zacznie niczego nowego, dopóki jej nie wznowisz. Jej pomysły i Works pozostają bez zmian.",
                     "resumeMission": "Misja znów jest aktywna i działa dalej od miejsca, w którym się zatrzymała.",
-                    "runWorkSchedule": "Zaplanowana aktualizacja tego Worka zaczyna się od razu. Może kosztować.",
+                    "runWorkSchedule": "Zaplanowana aktualizacja tego Work zaczyna się od razu. Może kosztować.",
                     "runTask": "Agent tego zadania od razu zaczyna nad nim pracę. Uruchomienie może kosztować."
                 },
                 "actions": {

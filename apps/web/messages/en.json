@@ -12878,7 +12878,7 @@
                         "noReason": "The deployment ended with an error, and no reason was reported. The build log is under Actions in the website repository on GitHub.",
                         "timedOut": "The platform stopped waiting before the website answered. It may have gone online later: open it to check, or deploy again.",
                         "canceled": "Stopped, or replaced by a newer deployment.",
-                        "unknown": "How this deployment ended was not recorded. Open the website to check it, or deploy again."
+                        "unknown": "How it ended was not recorded. Open the website to check it, or deploy again."
                     }
                 },
                 "noProviderAlert": {

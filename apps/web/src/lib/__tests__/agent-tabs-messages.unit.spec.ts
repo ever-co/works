@@ -17,7 +17,7 @@ describeAreaStrings({
         instructions: ['fr'],
         terminal: ['de', 'es', 'fr', 'id', 'it', 'nl', 'pl', 'pt', 'tr'],
     },
-    leafCount: 12,
+    leafCount: 13,
     /** No tab label takes a number. */
     numericValues: {},
 });

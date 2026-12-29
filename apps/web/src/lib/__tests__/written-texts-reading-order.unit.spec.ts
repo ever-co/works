@@ -10,6 +10,7 @@ const WRITTEN_TEXT =
 
 /** Texts under the same names that the app translates, or whose paragraph chooses for them. */
 const OTHER_TEXTS = new Set([
+    'components/command-palette/PaletteConfirm.tsx: confirmation.body',
     'components/fleet/git/UseMyIdentityButton.tsx: proposal?.summary',
     'components/fleet/machine/ConfirmActionDialog.tsx: model.body',
     'components/fleet/sessions/CleanUpButton.tsx: confirm.summary',

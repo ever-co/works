@@ -1,7 +1,10 @@
 /** How many decimals an amount shows. Left out, the currency decides: two for dollars. */
 export type MoneyDigits = Pick<
     Intl.NumberFormatOptions,
-    'minimumFractionDigits' | 'maximumFractionDigits'
+    | 'minimumFractionDigits'
+    | 'maximumFractionDigits'
+    | 'minimumSignificantDigits'
+    | 'maximumSignificantDigits'
 >;
 
 /** For the axis of a chart, which has room for whole amounts only. */
@@ -9,6 +12,12 @@ export const WHOLE_AMOUNT: MoneyDigits = { maximumFractionDigits: 0 };
 
 /** For a price inside a sentence: `$5`, and `$5.5` when it has cents. */
 export const WITHOUT_EMPTY_CENTS: MoneyDigits = { minimumFractionDigits: 0 };
+
+/** Two digits that say something, however small the amount: a real cost never reads as 0. */
+export const SMALL_AMOUNT: MoneyDigits = {
+    minimumSignificantDigits: 1,
+    maximumSignificantDigits: 2,
+};
 
 /**
  * An amount of money, written the way the language of the page writes it. The currency is the one

@@ -47,7 +47,10 @@ export function OccurrenceChip({ chip }: { chip: CalendarChip }) {
                         </span>
                         <OccurrenceOutcomeLabel outcome={chip.outcome} />
                     </span>
-                    <bdi className="block truncate text-text-secondary dark:text-text-secondary-dark">
+                    <bdi
+                        dir="auto"
+                        className="block truncate text-text-secondary dark:text-text-secondary-dark"
+                    >
                         {chip.schedule.name}
                     </bdi>
                 </button>
