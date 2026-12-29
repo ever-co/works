@@ -4201,6 +4201,10 @@
                     "runNotStarted": "การรันกับเอเจนต์ไม่ได้เริ่ม",
                     "assigneeAdded": "เพิ่มผู้รับผิดชอบแล้ว",
                     "assigneeRemoved": "นำผู้รับผิดชอบออกแล้ว",
+                    "askedToReview": "ขอให้ {name} ตรวจทานแล้ว",
+                    "askedToApprove": "ขอให้ {name} อนุมัติแล้ว",
+                    "reviewAsked": "ขอให้ตรวจทานแล้ว",
+                    "approvalAsked": "ขออนุมัติแล้ว",
                     "blockerAdded": "ถูกบล็อกโดยงานอื่น",
                     "blockerRemoved": "ไม่ถูกบล็อกโดยงานอื่นอีกต่อไป",
                     "reviewerRemoved": "นำผู้ตรวจทานออกแล้ว",
@@ -4211,6 +4215,11 @@
                     "commented": "เพิ่มความคิดเห็นแล้ว",
                     "line": "<task>{name}</task>: {what}",
                     "unnamedTask": "งานหนึ่ง"
+                },
+                "actor": {
+                    "agent": "เอเจนต์",
+                    "unnamed": "ใครบางคน",
+                    "platform": "อัตโนมัติ"
                 }
             },
             "templates": {

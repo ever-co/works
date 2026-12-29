@@ -4446,6 +4446,10 @@
                     "runNotStarted": "Run with an Agent did not start",
                     "assigneeAdded": "Assignee added",
                     "assigneeRemoved": "Assignee removed",
+                    "askedToReview": "Asked {name} to review",
+                    "askedToApprove": "Asked {name} to approve",
+                    "reviewAsked": "Review asked for",
+                    "approvalAsked": "Approval asked for",
                     "blockerAdded": "Blocked by another Task",
                     "blockerRemoved": "No longer blocked by another Task",
                     "reviewerRemoved": "Reviewer removed",
@@ -4456,6 +4460,11 @@
                     "commented": "Comment added",
                     "line": "<task>{name}</task>: {what}",
                     "unnamedTask": "A Task"
+                },
+                "actor": {
+                    "agent": "An Agent",
+                    "unnamed": "Somebody",
+                    "platform": "Automatic"
                 }
             },
             "templates": {

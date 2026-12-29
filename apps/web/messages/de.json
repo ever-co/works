@@ -4232,6 +4232,10 @@
                     "runNotStarted": "Lauf mit einem Agenten nicht gestartet",
                     "assigneeAdded": "Bearbeiter hinzugefügt",
                     "assigneeRemoved": "Bearbeiter entfernt",
+                    "askedToReview": "{name} um Prüfung gebeten",
+                    "askedToApprove": "{name} um Freigabe gebeten",
+                    "reviewAsked": "Um Prüfung gebeten",
+                    "approvalAsked": "Um Freigabe gebeten",
                     "blockerAdded": "Durch eine andere Aufgabe blockiert",
                     "blockerRemoved": "Nicht mehr durch eine andere Aufgabe blockiert",
                     "reviewerRemoved": "Prüfer entfernt",
@@ -4242,6 +4246,11 @@
                     "commented": "Kommentar hinzugefügt",
                     "line": "<task>{name}</task>: {what}",
                     "unnamedTask": "Eine Aufgabe"
+                },
+                "actor": {
+                    "agent": "Ein Agent",
+                    "unnamed": "Jemand",
+                    "platform": "Automatisch"
                 }
             },
             "templates": {

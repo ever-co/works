@@ -4201,6 +4201,10 @@
                     "runNotStarted": "未能用智能体开始运行",
                     "assigneeAdded": "已添加负责人",
                     "assigneeRemoved": "已移除负责人",
+                    "askedToReview": "已请{name}审阅",
+                    "askedToApprove": "已请{name}审批",
+                    "reviewAsked": "已请求审阅",
+                    "approvalAsked": "已请求审批",
                     "blockerAdded": "被另一个任务阻塞",
                     "blockerRemoved": "不再被另一个任务阻塞",
                     "reviewerRemoved": "已移除审阅人",
@@ -4211,6 +4215,11 @@
                     "commented": "已添加评论",
                     "line": "<task>{name}</task>：{what}",
                     "unnamedTask": "一个任务"
+                },
+                "actor": {
+                    "agent": "某个智能体",
+                    "unnamed": "某人",
+                    "platform": "自动"
                 }
             },
             "templates": {

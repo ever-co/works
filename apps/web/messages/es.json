@@ -4232,6 +4232,10 @@
                     "runNotStarted": "La ejecución con un agente no se inició",
                     "assigneeAdded": "Responsable agregado",
                     "assigneeRemoved": "Responsable quitado",
+                    "askedToReview": "Se pidió a {name} que revise",
+                    "askedToApprove": "Se pidió a {name} que apruebe",
+                    "reviewAsked": "Se pidió una revisión",
+                    "approvalAsked": "Se pidió una aprobación",
                     "blockerAdded": "Bloqueada por otra tarea",
                     "blockerRemoved": "Ya no está bloqueada por otra tarea",
                     "reviewerRemoved": "Revisor quitado",
@@ -4242,6 +4246,11 @@
                     "commented": "Comentario agregado",
                     "line": "<task>{name}</task>: {what}",
                     "unnamedTask": "Una tarea"
+                },
+                "actor": {
+                    "agent": "Un agente",
+                    "unnamed": "Alguien",
+                    "platform": "Automático"
                 }
             },
             "templates": {

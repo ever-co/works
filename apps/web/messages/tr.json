@@ -4201,6 +4201,10 @@
                     "runNotStarted": "Bir ajanla çalıştırma başlatılmadı",
                     "assigneeAdded": "Sorumlu eklendi",
                     "assigneeRemoved": "Sorumlu kaldırıldı",
+                    "askedToReview": "Gözden geçirme istendi: {name}",
+                    "askedToApprove": "Onay istendi: {name}",
+                    "reviewAsked": "Gözden geçirme istendi",
+                    "approvalAsked": "Onay istendi",
                     "blockerAdded": "Başka bir görev tarafından engellendi",
                     "blockerRemoved": "Artık başka bir görev tarafından engellenmiyor",
                     "reviewerRemoved": "Gözden geçiren kaldırıldı",
@@ -4211,6 +4215,11 @@
                     "commented": "Yorum eklendi",
                     "line": "<task>{name}</task>: {what}",
                     "unnamedTask": "Bir görev"
+                },
+                "actor": {
+                    "agent": "Bir ajan",
+                    "unnamed": "Birisi",
+                    "platform": "Otomatik"
                 }
             },
             "templates": {

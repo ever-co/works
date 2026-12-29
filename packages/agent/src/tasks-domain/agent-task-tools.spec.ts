@@ -75,6 +75,7 @@ describe('buildAgentTaskTools transitionTask (prompt-injection hardening)', () =
         expect(tasksService.transition).toHaveBeenCalledWith('user-1', 'task-1', 'done', {
             force: false,
             actorType: 'agent',
+            actorAgentId: 'agent-1',
         });
     });
 });

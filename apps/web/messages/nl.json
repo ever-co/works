@@ -4201,6 +4201,10 @@
                     "runNotStarted": "Run met een agent niet gestart",
                     "assigneeAdded": "Verantwoordelijke toegevoegd",
                     "assigneeRemoved": "Verantwoordelijke verwijderd",
+                    "askedToReview": "{name} gevraagd om te reviewen",
+                    "askedToApprove": "{name} gevraagd om goed te keuren",
+                    "reviewAsked": "Review gevraagd",
+                    "approvalAsked": "Goedkeuring gevraagd",
                     "blockerAdded": "Geblokkeerd door een andere taak",
                     "blockerRemoved": "Niet meer geblokkeerd door een andere taak",
                     "reviewerRemoved": "Reviewer verwijderd",
@@ -4211,6 +4215,11 @@
                     "commented": "Reactie toegevoegd",
                     "line": "<task>{name}</task>: {what}",
                     "unnamedTask": "Een taak"
+                },
+                "actor": {
+                    "agent": "Een agent",
+                    "unnamed": "Iemand",
+                    "platform": "Automatisch"
                 }
             },
             "templates": {

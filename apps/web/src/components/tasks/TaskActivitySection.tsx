@@ -7,7 +7,7 @@ import { useDateTimeText } from '@/components/ui/show-datetime';
 import { useActivityTypeLabel } from '@/components/activity-log/ActivityTypeBadge';
 import { useTaskActivityText } from '@/components/activity-log/use-task-activity-text';
 import { ROUTES } from '@/lib/constants';
-import type { TaskActivityRow } from '@/lib/api/tasks';
+import type { TaskActivityActor, TaskActivityRow } from '@/lib/api/tasks';
 
 /**
  * Tasks upgrades — the per-Task activity feed.
@@ -18,6 +18,7 @@ import type { TaskActivityRow } from '@/lib/api/tasks';
  * is the audit trail (created / updated / transitioned / scheduled /
  * instantiated-from-template), NOT the chat thread and NOT the run
  * history — the runs get their own section, linked from the header.
+ * Everybody who may open the Task sees what everybody did, by name.
  *
  * Read-only and server-hydrated: no client fetch, no polling.
  */
@@ -33,7 +34,6 @@ export function TaskActivitySection({
     const t = useTranslations('dashboard.tasksPage.activity');
     const dateTimeText = useDateTimeText();
     const rowText = useTaskActivityText();
-    const typeLabel = useActivityTypeLabel();
 
     return (
         <section
@@ -74,9 +74,7 @@ export function TaskActivitySection({
                                 <p className="text-xs text-text dark:text-text-dark break-words">
                                     {rowText(row) ?? row.summary}
                                 </p>
-                                <span className="text-[10px] font-mono uppercase tracking-wide text-text-muted">
-                                    {typeLabel(row.actionType)}
-                                </span>
+                                <RowOrigin actor={row.actor} actionType={row.actionType} />
                             </div>
                             <time
                                 className="shrink-0 text-[10px] text-text-muted"
@@ -96,4 +94,51 @@ export function TaskActivitySection({
             )}
         </section>
     );
+}
+
+/** Who did it, and what kind of row it is. */
+function RowOrigin({
+    actor,
+    actionType,
+}: {
+    actor?: TaskActivityActor | null;
+    actionType: string;
+}) {
+    const typeLabel = useActivityTypeLabel();
+    const actorText = useActorText();
+    const who = actorText(actor);
+
+    return (
+        <p className="flex flex-wrap items-baseline gap-x-1.5 text-[10px] text-text-muted">
+            {who && (
+                <span className="min-w-0 break-words font-medium" data-testid="task-activity-actor">
+                    {who}
+                </span>
+            )}
+            <span className="font-mono uppercase tracking-wide">{typeLabel(actionType)}</span>
+        </p>
+    );
+}
+
+function useActorText(): (actor: TaskActivityActor | null | undefined) => string | null {
+    const t = useTranslations('dashboard.tasksPage.activity.actor');
+
+    return (actor) => {
+        if (!actor) {
+            return null;
+        }
+        if (actor.name) {
+            return actor.name;
+        }
+        if (actor.kind === 'agent') {
+            return t('agent');
+        }
+        if (actor.kind === 'user') {
+            return t('unnamed');
+        }
+        if (actor.kind === 'system') {
+            return t('platform');
+        }
+        return null;
+    };
 }

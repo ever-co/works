@@ -102,6 +102,7 @@ export * from './task-extra-repos';
 // Repository-declared commands (EW-807) — the strict reader for
 // `.works/works.yml` `spec.tasks`, and the owner allow-list that admits it.
 export * from './repo-declared-commands';
+export * from './task-history';
 export * from './task-links';
 export * from './task-notification.service';
 export * from './task-people';

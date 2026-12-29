@@ -4201,6 +4201,10 @@
                     "runNotStarted": "Eksekusi dengan agen tidak dimulai",
                     "assigneeAdded": "Penerima tugas ditambahkan",
                     "assigneeRemoved": "Penerima tugas dihapus",
+                    "askedToReview": "Meminta {name} meninjau",
+                    "askedToApprove": "Meminta {name} menyetujui",
+                    "reviewAsked": "Peninjauan diminta",
+                    "approvalAsked": "Persetujuan diminta",
                     "blockerAdded": "Diblokir oleh tugas lain",
                     "blockerRemoved": "Tidak lagi diblokir oleh tugas lain",
                     "reviewerRemoved": "Peninjau dihapus",
@@ -4211,6 +4215,11 @@
                     "commented": "Komentar ditambahkan",
                     "line": "<task>{name}</task>: {what}",
                     "unnamedTask": "Sebuah tugas"
+                },
+                "actor": {
+                    "agent": "Agen",
+                    "unnamed": "Seseorang",
+                    "platform": "Otomatis"
                 }
             },
             "templates": {
