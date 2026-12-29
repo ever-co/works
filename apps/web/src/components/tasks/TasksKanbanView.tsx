@@ -204,7 +204,7 @@ const PRIORITY_TONES: Record<TaskPriority, string> = {
     p0: 'bg-danger/20 text-danger',
     p1: 'bg-danger/10 text-danger',
     p2: 'bg-warning/10 text-warning',
-    p3: 'bg-surface-secondary text-text-secondary',
+    p3: 'bg-surface-secondary text-text-secondary dark:bg-white/6',
     p4: 'bg-text-muted/10 text-text-muted',
 };
 
