@@ -10541,6 +10541,8 @@
                 "screenshot": {
                     "noSourceUrl": "Tidak ada URL sumber yang tersedia untuk item ini",
                     "success": "Screenshot berhasil ditangkap",
+                    "notSaved": "Gambar sudah diambil tetapi belum disimpan.",
+                    "saveAgain": "Simpan lagi",
                     "failed": "Gagal menangkap screenshot",
                     "error": "Terjadi kesalahan saat menangkap screenshot",
                     "notConfigured": "Layanan screenshot belum dikonfigurasi",

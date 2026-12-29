@@ -10541,6 +10541,8 @@
                 "screenshot": {
                     "noSourceUrl": "Geen bron-URL beschikbaar voor dit item",
                     "success": "Screenshot succesvol vastgelegd",
+                    "notSaved": "De afbeelding is gemaakt, maar niet opgeslagen.",
+                    "saveAgain": "Opnieuw opslaan",
                     "failed": "Kon screenshot niet vastleggen",
                     "error": "Er is een fout opgetreden bij het vastleggen van de screenshot",
                     "notConfigured": "Screenshot-service is niet geconfigureerd",

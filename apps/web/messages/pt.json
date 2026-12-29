@@ -10541,6 +10541,8 @@
                 "screenshot": {
                     "noSourceUrl": "Nenhuma URL de fonte disponível para este item",
                     "success": "Screenshot capturado com sucesso",
+                    "notSaved": "A imagem foi capturada, mas não foi salva.",
+                    "saveAgain": "Salvar novamente",
                     "failed": "Falha ao capturar screenshot",
                     "error": "Ocorreu um erro ao capturar screenshot",
                     "notConfigured": "Serviço de screenshot não configurado",

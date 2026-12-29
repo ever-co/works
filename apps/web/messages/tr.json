@@ -10541,6 +10541,8 @@
                 "screenshot": {
                     "noSourceUrl": "Bu öğe için kaynak URL yok",
                     "success": "Ekran görüntüsü başarıyla alındı",
+                    "notSaved": "Görüntü alındı ama kaydedilmedi.",
+                    "saveAgain": "Tekrar kaydet",
                     "failed": "Ekran görüntüsü alma başarısız",
                     "error": "Ekran görüntüsü alınırken hata oluştu",
                     "notConfigured": "Ekran görüntüsü servisi yapılandırılmamış",

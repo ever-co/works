@@ -11253,6 +11253,8 @@
                 "screenshot": {
                     "noSourceUrl": "No source URL available for this item",
                     "success": "Screenshot captured successfully",
+                    "notSaved": "The picture was taken but not saved.",
+                    "saveAgain": "Save again",
                     "failed": "Failed to capture screenshot",
                     "error": "An error occurred while capturing screenshot",
                     "notConfigured": "Screenshot service is not configured",

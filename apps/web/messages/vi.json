@@ -10541,6 +10541,8 @@
                 "screenshot": {
                     "noSourceUrl": "Không có URL nguồn cho mục này",
                     "success": "Đã chụp ảnh màn hình thành công",
+                    "notSaved": "Đã chụp ảnh nhưng chưa lưu được.",
+                    "saveAgain": "Lưu lại lần nữa",
                     "failed": "Không thể chụp ảnh màn hình",
                     "error": "Đã xảy ra lỗi khi chụp ảnh màn hình",
                     "notConfigured": "Dịch vụ chụp ảnh màn hình chưa được cấu hình",

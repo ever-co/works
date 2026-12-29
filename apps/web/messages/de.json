@@ -10924,6 +10924,8 @@
                 "screenshot": {
                     "noSourceUrl": "Keine Quell-URL für diesen Eintrag verfügbar",
                     "success": "Screenshot erfolgreich aufgenommen",
+                    "notSaved": "Das Bild wurde aufgenommen, aber nicht gespeichert.",
+                    "saveAgain": "Erneut speichern",
                     "failed": "Screenshot konnte nicht aufgenommen werden",
                     "error": "Beim Aufnehmen des Screenshots ist ein Fehler aufgetreten",
                     "notConfigured": "Screenshot-Dienst ist nicht konfiguriert",
