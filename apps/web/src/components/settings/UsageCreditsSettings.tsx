@@ -238,7 +238,7 @@ export function UsageCreditsSettings({
                                 void handlePeriodChange(next);
                             }
                         }}
-                        className="rounded-md border border-border dark:border-border-dark bg-transparent px-2 py-1 text-xs text-text dark:text-text-dark"
+                        className="h-9 rounded-md border border-border dark:border-border-dark bg-transparent px-2 text-xs text-text dark:text-text-dark"
                     >
                         <option value="">{t('period.monthPlaceholder')}</option>
                         {monthOptions.map((month) => (
@@ -252,7 +252,7 @@ export function UsageCreditsSettings({
                         download
                         data-testid="usage-export-csv"
                         title={t('export.csvHint', { period: periodLabel })}
-                        className="inline-flex items-center gap-1.5 rounded-md border border-border dark:border-border-dark px-3 py-1.5 text-xs font-medium text-text dark:text-text-dark hover:bg-surface-hover dark:hover:bg-surface-hover-dark"
+                        className="inline-flex h-9 items-center gap-1.5 rounded-md border border-border dark:border-border-dark px-3 text-xs font-medium text-text dark:text-text-dark hover:bg-surface-hover dark:hover:bg-surface-hover-dark"
                     >
                         <Download className="w-3.5 h-3.5" aria-hidden="true" />
                         {t('export.csv')}
