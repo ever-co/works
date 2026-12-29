@@ -70,6 +70,10 @@ The bell sits in the dashboard header on every page.
   the title, a two-line message, a relative timestamp, and an action link when the producer set one.
 - **Clicking a row** marks it read and follows its action link. Navigation is restricted to
   same-origin paths, so a notification can never bounce you to an external site.
+- **Your language.** Notifications about AI credits and providers, the Git sign-in, failed
+  generations, paused schedules, budgets, Tasks an Agent finished or failed, published Works and
+  blocked Missions are written in the language you use the app in, amounts included. Other ones, the
+  error text of a provider, and notifications from before this existed are in English.
 - **All notifications**, at the foot of the dropdown, opens the page with every one of them (below).
 - **Mark all as read** appears in the dropdown header while anything is unread.
 - **Muted**, in the dropdown header, shows the 20 most recent notifications of events whose
@@ -141,6 +145,9 @@ Every route is under `/api/notifications` and authenticates with a session token
 curl "http://localhost:3100/api/notifications?unreadOnly=true&limit=5&category=generation" \
   -H "x-api-key: ew_live_your_key_here"
 ```
+
+`title`, `message` and `actionLabel` are always in English. `metadata.text` names the sentences they are
+and the values in them, for a program that writes them in another language.
 
 Full request and response shapes live in the [Notifications API reference](../api/notifications.md).
 

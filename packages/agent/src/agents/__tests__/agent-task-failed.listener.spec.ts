@@ -4,6 +4,7 @@ import type { AgentRepository } from '../../database/repositories/agent.reposito
 import type { TaskRepository } from '../../database/repositories/task.repository';
 import type { NotificationService } from '../../notifications/notification.service';
 import { TaskStatus } from '../../entities/task.entity';
+import { NOTIFICATION_TEXTS } from '../../notifications/notification-texts';
 import { agentTaskFailureReason } from '../agent-task-failure-reason';
 import { AgentTaskFailedListener } from '../agent-task-failed.listener';
 
@@ -56,7 +57,7 @@ describe('AgentTaskFailedListener', () => {
                     taskTitle: 'Fix login',
                     runId: 'run-1',
                     agentName: 'Nova',
-                    reason: 'its budget is used up',
+                    reason: 'budgetUsedUp',
                 },
             ],
         ]);
@@ -115,6 +116,6 @@ describe('agentTaskFailureReason', () => {
         ['Something odd at /srv/app/index.ts', 'the run ended with an error'],
         [null, 'the run ended with an error'],
     ])('answers a sentence of its own for %s', (errorMessage, reason) => {
-        expect(agentTaskFailureReason(errorMessage)).toBe(reason);
+        expect(NOTIFICATION_TEXTS.phrases[agentTaskFailureReason(errorMessage)]).toBe(reason);
     });
 });

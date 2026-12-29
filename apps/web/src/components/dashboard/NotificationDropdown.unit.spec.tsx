@@ -4,7 +4,7 @@ import { act, fireEvent, render, waitFor } from '@testing-library/react';
 vi.mock('next-intl', () => {
     // One function for every render, as next-intl gives: the list is read again when it changes.
     const translate = (key: string) => key;
-    return { useTranslations: () => translate };
+    return { useTranslations: () => translate, useLocale: () => 'en' };
 });
 
 vi.mock('@/i18n/navigation', () => ({
