@@ -34,7 +34,7 @@ Some search plugins also implement `IContentExtractorPlugin` to provide URL cont
 
 ## Prerequisites
 
-- Node.js >= 20
+- Node.js >= 26
 - pnpm (never npm or yarn)
 - A working Ever Works development environment (`pnpm install` from repo root)
 - An API key for the search service you are integrating

@@ -18,7 +18,7 @@ Built with [NestJS](https://nestjs.com/) and [@rekog/mcp-nest](https://github.co
 
 ## Prerequisites
 
-- Node.js >= 20
+- Node.js >= 26
 - An Ever Works API key (generate one at **Settings > API Keys** in the dashboard)
 - The Ever Works API running and accessible
 
