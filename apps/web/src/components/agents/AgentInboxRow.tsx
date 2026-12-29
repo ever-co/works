@@ -38,7 +38,7 @@ export function AgentInboxRow({ agentId, message: m, onDecided }: Props) {
                 )}
             </td>
             {/* Security: m.from is untrusted external content; safe here as a React text child */}
-            <td className="py-2 pe-3 [overflow-wrap:anywhere] max-md:order-1 max-md:p-0">
+            <td className="py-2 pe-3 [overflow-wrap:anywhere] xl:min-w-48 max-md:order-1 max-md:p-0">
                 {m.from}
                 {!isInbound && (
                     <span className="block text-xs text-muted-foreground">
@@ -46,13 +46,13 @@ export function AgentInboxRow({ agentId, message: m, onDecided }: Props) {
                     </span>
                 )}
             </td>
-            <td className="py-2 pe-3 font-medium [overflow-wrap:anywhere] max-md:order-3 max-md:col-span-2 max-md:p-0">
+            <td className="py-2 pe-3 font-medium [overflow-wrap:anywhere] xl:w-1/2 max-md:order-3 max-md:col-span-2 max-md:p-0">
                 <Link href={`/agents/${agentId}/inbox/${m.id}`} className="hover:underline">
                     {/* Security: m.subject is untrusted external content; safe here as a React text child */}
                     {m.subject}
                 </Link>
             </td>
-            <td className="py-2 pe-3 text-xs text-muted-foreground max-md:order-2 max-md:p-0 max-md:text-end">
+            <td className="py-2 pe-3 text-xs text-muted-foreground md:min-w-24 max-md:order-2 max-md:p-0 max-md:text-end">
                 {dateTimeText(when)}
             </td>
             <td className="py-2 pe-3 max-md:order-5 max-md:p-0 max-md:text-end">
