@@ -137,6 +137,9 @@ const DEFAULT_WORKFLOW_FILES: readonly string[] = ['deploy_prod.yaml'];
 /** The pauses before a refused start is tried again: GitHub lists a new workflow a moment after its push. */
 const START_RETRY_PAUSES_MS: readonly number[] = [3000, 7000];
 
+/** A deployment does not wait longer than this to learn which commit it puts online. */
+const NEWEST_COMMIT_LIMIT_MS = 5000;
+
 /**
  * Actions VARIABLE carrying the data repository's https clone URL, for the
  * sites whose BUILD reads the data repository (the `web` and `web-minimal`
@@ -629,21 +632,19 @@ export class DeployService {
         }
 
         const start: WorkflowStart = serverSide
-            ? {
-                  started: await this.deployServerSideManaged({
-                      work,
-                      userId,
-                      plugin,
-                      kubeconfig: effectiveDeployToken,
-                      gitToken,
-                      revision: env.commitSha,
-                      deploySettings: deploySettings ?? {},
-                      kubeContextOverride:
-                          effectiveContext.lookupContext?.kubeContextOverride ?? null,
-                      deploymentId: deployment.id,
-                      targetBranch,
-                  }),
-              }
+            ? await this.deployServerSideManaged({
+                  work,
+                  userId,
+                  plugin,
+                  kubeconfig: effectiveDeployToken,
+                  gitToken,
+                  revision: env.commitSha,
+                  template,
+                  deploySettings: deploySettings ?? {},
+                  kubeContextOverride: effectiveContext.lookupContext?.kubeContextOverride ?? null,
+                  deploymentId: deployment.id,
+                  targetBranch,
+              })
             : await this.dispatchWithRetry(
                   work,
                   user,
@@ -675,6 +676,15 @@ export class DeployService {
             });
         }
 
+        const isCommitToLearn =
+            dispatched && !env.commitSha && env.environment === DeploymentEnvironment.PRODUCTION;
+        if (isCommitToLearn) {
+            const commitSha = serverSide
+                ? start.commitSha
+                : await this.readNewestCommit(work, targetBranch);
+            await this.recordCommit(deployment.id, commitSha);
+        }
+
         if (dispatched) {
             this.eventEmitter.emit(
                 DeploymentDispatchedEvent.EVENT_NAME,
@@ -693,6 +703,46 @@ export class DeployService {
             result.refusal = refusal;
         }
         return result;
+    }
+
+    /**
+     * The commit at the head of the website's branch; nothing when it cannot be read in time. Read
+     * after the start: starting can add a commit of its own (a renewed deploy workflow).
+     */
+    private async readNewestCommit(work: Work, branch: string): Promise<string | undefined> {
+        let timer: NodeJS.Timeout | undefined;
+        const limit = new Promise<null>((resolve) => {
+            timer = setTimeout(() => resolve(null), NEWEST_COMMIT_LIMIT_MS);
+        });
+        try {
+            const commit = this.gitFacade.getLatestCommit(
+                work.getRepoOwner('website'),
+                work.getWebsiteRepo(),
+                branch,
+                { userId: work.user.id, providerId: work.gitProvider, workId: work.id },
+            );
+            const newest = await Promise.race([commit, limit]);
+            return newest?.sha;
+        } catch (error: unknown) {
+            const reason = error instanceof Error ? error.message : String(error);
+            this.logger.warn(`Work ${work.id}: the newest website commit is unknown: ${reason}`);
+            return undefined;
+        } finally {
+            clearTimeout(timer);
+        }
+    }
+
+    /** Without its commit a deployment is only not offered to go back to, so a failure is logged. */
+    private async recordCommit(deploymentId: string, commitSha: string | undefined): Promise<void> {
+        if (!commitSha) {
+            return;
+        }
+        try {
+            await this.deploymentRepository.update(deploymentId, { commitSha });
+        } catch (error: unknown) {
+            const reason = error instanceof Error ? error.message : String(error);
+            this.logger.warn(`Deployment ${deploymentId}: its commit was not recorded: ${reason}`);
+        }
     }
 
     /**
@@ -2226,8 +2276,10 @@ export class DeployService {
         kubeContextOverride: string | null;
         deploymentId: string;
         targetBranch: string;
+        template: { id: string; repo: string };
+        /** The commit to deploy; without it, the newest image of the branch. */
         revision?: string;
-    }): Promise<boolean> {
+    }): Promise<WorkflowStart> {
         const {
             work,
             userId,
@@ -2238,10 +2290,24 @@ export class DeployService {
             kubeContextOverride,
             deploymentId,
             targetBranch,
+            template,
             revision,
         } = args;
+        // The image of such a website holds its texts as well, so a commit does not name its version.
+        const isNamedByCommit = !buildReadsDataRepository(template);
+        const isBranchCommitUseful = isNamedByCommit && !revision;
+        const branchCommit = isBranchCommitUseful
+            ? await this.readNewestCommit(work, targetBranch)
+            : undefined;
         try {
-            // ALWAYS the branch alias — never a commit SHA. `k8s-build.yml`
+            // A provider that builds with today's texts may have recorded the commit before the move.
+            if (revision && !isNamedByCommit) {
+                throw new Error(
+                    'The image of this version holds the texts of that day as well, so the website was left as it is.',
+                );
+            }
+            // ALWAYS the branch alias here — never a commit SHA; going back to an
+            // earlier commit is `imageCommit` below. `k8s-build.yml`
             // (the workflow that actually publishes these images) pushes exactly
             // two tag shapes:
             //     :<alias>          dev | stage | prod
@@ -2313,6 +2379,8 @@ export class DeployService {
                         // chars, so a SHA can't address the image; it can still
                         // make the pod template differ between deploys.
                         revision: revision,
+                        imageCommit: revision,
+                        branchCommit,
                         // Per-Work settings (replicas, registry, kubeContext, ...)
                         // never reach the plugin otherwise: its context is built
                         // unscoped, so getSettings() resolves admin -> env ->
@@ -2338,7 +2406,7 @@ export class DeployService {
                 this.logger.error(
                     `Server-side deploy failed for work ${work.id}: ${result.error ?? 'unknown error'}`,
                 );
-                return false;
+                return { started: false };
             }
             this.logger.log(
                 `Server-side deploy applied for work ${work.id} (image tag ${gitSha}${
@@ -2346,14 +2414,14 @@ export class DeployService {
                 })`,
             );
             await this.refreshDeployTarget(work, result?.id);
-            return true;
+            return { started: true, commitSha: result?.commitSha };
         } catch (error: unknown) {
             const message = error instanceof Error ? error.message : String(error);
             await this.deploymentRepository.markTerminal(deploymentId, 'ERROR', {
                 lastError: message,
             });
             this.logger.error(`Server-side deploy threw for work ${work.id}: ${message}`);
-            return false;
+            return { started: false };
         }
     }
 

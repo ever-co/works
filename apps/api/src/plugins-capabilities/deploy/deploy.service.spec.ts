@@ -820,6 +820,38 @@ describe('DeployService — plugin-driven dispatch + secrets', () => {
         );
     });
 
+    it('records the newest commit of the branch, without sending it with the start', async () => {
+        const { service, githubPlugin, gitFacade, deploymentRepository } = buildService({
+            plugin: { id: 'legacy' },
+        });
+        const newest = 'c'.repeat(40);
+        Object.assign(gitFacade, { getLatestCommit: jest.fn().mockResolvedValue({ sha: newest }) });
+        Object.assign(deploymentRepository, { update: jest.fn().mockResolvedValue(undefined) });
+
+        await service.deploy('work-1', 'user-1');
+
+        expect((deploymentRepository as any).update).toHaveBeenCalledWith('deployment-1', {
+            commitSha: newest,
+        });
+        const { dispatches } = captureCalls(githubPlugin);
+        expect(dispatches[0].inputs).not.toHaveProperty('commit_sha');
+    });
+
+    it('starts as before when the newest commit cannot be read', async () => {
+        const { service, gitFacade, deploymentRepository } = buildService({
+            plugin: { id: 'legacy' },
+        });
+        Object.assign(gitFacade, {
+            getLatestCommit: jest.fn().mockRejectedValue(new Error('no answer')),
+        });
+        Object.assign(deploymentRepository, { update: jest.fn() });
+
+        const result = await service.deploy('work-1', 'user-1');
+
+        expect(result.dispatched).toBe(true);
+        expect((deploymentRepository as any).update).not.toHaveBeenCalled();
+    });
+
     it('pushes plugin.getDeploymentSecrets() entries as GitHub Actions secrets', async () => {
         const { service, githubPlugin } = buildService({
             plugin: {

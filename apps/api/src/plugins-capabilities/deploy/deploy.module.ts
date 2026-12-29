@@ -23,6 +23,7 @@ import { SiteGitTokenService } from './site-git-token.service';
 import { SiteRebuildService } from './site-rebuild.service';
 import { SiteImageWaitService } from './site-image-wait.service';
 import { SiteBuildPushService } from './site-build-push.service';
+import { WebsiteRollbackService } from './website-rollback.service';
 import { ReadPackagesTokenScopeModule } from '../oauth/read-packages-token-scope.module';
 
 @Module({
@@ -52,6 +53,7 @@ import { ReadPackagesTokenScopeModule } from '../oauth/read-packages-token-scope
         // ones GitHub already holds.
         SiteBuildPushService,
         DeploymentVerifierService,
+        WebsiteRollbackService,
         // Redeploys a live site that builds from its data repository when the
         // data changes (a generation, a merged data pull request).
         SiteRebuildService,

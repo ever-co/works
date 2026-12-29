@@ -11,6 +11,7 @@ import {
     HelpCircle,
     History,
     Loader2,
+    RotateCcw,
     type LucideIcon,
 } from 'lucide-react';
 import { useRouter } from '@/i18n/navigation';
@@ -23,6 +24,7 @@ import type {
     WebsiteDeploymentResult,
     WebsiteDeploymentView,
 } from '@/lib/works/website-deployments';
+import { GoBackToDeploymentDialog } from './GoBackToDeploymentDialog';
 
 const ROWS_PER_STEP = 10;
 const OPEN_DEPLOYMENT_REFRESH_MS = 30_000;
@@ -135,7 +137,13 @@ function useStartText() {
     };
 }
 
-function DeploymentRow({ deployment }: { deployment: WebsiteDeploymentView }) {
+interface DeploymentRowProps {
+    deployment: WebsiteDeploymentView;
+    /** Missing while the website cannot go back to a version. */
+    onGoBack?: (deployment: WebsiteDeploymentView) => void;
+}
+
+function DeploymentRow({ deployment, onGoBack }: DeploymentRowProps) {
     const t = useHistoryTexts();
     const dateTimeText = useDateTimeText();
     const placeText = usePlaceText();
@@ -145,6 +153,7 @@ function DeploymentRow({ deployment }: { deployment: WebsiteDeploymentView }) {
     const { icon: ResultIcon, color } = RESULT_LOOKS[result];
     const isRunning = result === 'inProgress';
     const facts = [placeText(deployment), startText(deployment)].filter(Boolean);
+    const canGoBack = Boolean(onGoBack && deployment.earlierVersion);
 
     return (
         <li className="flex items-start gap-3 py-3" data-testid="deployment-history-row">
@@ -188,12 +197,30 @@ function DeploymentRow({ deployment }: { deployment: WebsiteDeploymentView }) {
                         <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     </a>
                 )}
+                {canGoBack && (
+                    <div>
+                        <Button
+                            size="sm"
+                            variant="ghost"
+                            className={cn('mt-1', OUTLINED_BUTTON)}
+                            onClick={() => onGoBack?.(deployment)}
+                        >
+                            <RotateCcw className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                            {t('goBack.action')}
+                        </Button>
+                    </div>
+                )}
             </div>
         </li>
     );
 }
 
-function DeploymentRows({ deployments }: { deployments: readonly WebsiteDeploymentView[] }) {
+interface DeploymentRowsProps {
+    deployments: readonly WebsiteDeploymentView[];
+    onGoBack?: (deployment: WebsiteDeploymentView) => void;
+}
+
+function DeploymentRows({ deployments, onGoBack }: DeploymentRowsProps) {
     const t = useHistoryTexts();
     const [shownCount, setShownCount] = useState(ROWS_PER_STEP);
     const hasMore = deployments.length > shownCount;
@@ -202,7 +229,11 @@ function DeploymentRows({ deployments }: { deployments: readonly WebsiteDeployme
         <>
             <ol className="divide-y divide-border dark:divide-border-dark">
                 {deployments.slice(0, shownCount).map((deployment) => (
-                    <DeploymentRow key={deployment.id} deployment={deployment} />
+                    <DeploymentRow
+                        key={deployment.id}
+                        deployment={deployment}
+                        onGoBack={onGoBack}
+                    />
                 ))}
             </ol>
             {hasMore && (
@@ -230,15 +261,29 @@ function useFollowedDeployment(isFollowed: boolean) {
 }
 
 interface DeploymentHistoryCardProps {
+    workId: string;
     /** Newest first. `null` when they could not be read. */
     deployments: readonly WebsiteDeploymentView[] | null;
     isDeploying: boolean;
+    /** Whether the website can be deployed at all, so also go back to an earlier version. */
+    canDeploy: boolean;
 }
 
-export function DeploymentHistoryCard({ deployments, isDeploying }: DeploymentHistoryCardProps) {
+export function DeploymentHistoryCard({
+    workId,
+    deployments,
+    isDeploying,
+    canDeploy,
+}: DeploymentHistoryCardProps) {
     const t = useHistoryTexts();
+    const dateTimeText = useDateTimeText();
+    const [chosen, setChosen] = useState<WebsiteDeploymentView | null>(null);
     const hasOpenDeployment = Boolean(deployments?.some(({ result }) => result === 'inProgress'));
     useFollowedDeployment(hasOpenDeployment && !isDeploying);
+
+    const isFree = !isDeploying && !hasOpenDeployment;
+    const canGoBack = canDeploy && isFree;
+    const onGoBack = canGoBack ? setChosen : undefined;
 
     if (!deployments) {
         return (
@@ -260,7 +305,16 @@ export function DeploymentHistoryCard({ deployments, isDeploying }: DeploymentHi
 
     return (
         <HistoryFrame>
-            <DeploymentRows deployments={deployments} />
+            <DeploymentRows deployments={deployments} onGoBack={onGoBack} />
+            {chosen?.earlierVersion && (
+                <GoBackToDeploymentDialog
+                    workId={workId}
+                    deploymentId={chosen.id}
+                    dateText={dateTimeText(chosen.createdAt)}
+                    version={chosen.earlierVersion}
+                    onClose={() => setChosen(null)}
+                />
+            )}
         </HistoryFrame>
     );
 }

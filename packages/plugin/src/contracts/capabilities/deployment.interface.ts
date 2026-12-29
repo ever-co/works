@@ -60,6 +60,8 @@ export interface DeploymentResult {
 	readonly error?: string;
 	/** Build logs URL */
 	readonly logsUrl?: string;
+	/** Commit of the website repository the deployed version was built from, when the provider knows it */
+	readonly commitSha?: string;
 	/** When deployment started */
 	readonly createdAt: string;
 	/** When deployment completed */

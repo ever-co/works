@@ -681,6 +681,63 @@ describe('KubernetesPlugin.deploy (mocked api)', () => {
 		});
 	});
 
+	describe('the version of a website', () => {
+		const NEWEST = 'c'.repeat(40);
+		const EARLIER = 'd'.repeat(40);
+		const digestOf = (letter: string) => `sha256:${letter.repeat(64)}`;
+
+		async function deployWith(images: Record<string, string>, options: Record<string, unknown>) {
+			const pinned = new KubernetesPlugin({ api, imageDigestResolver: async (image) => images[image] ?? null });
+			await pinned.onLoad(ctx);
+			return pinned.deploy(
+				{
+					projectName: 'work-1',
+					sourceDir: '.',
+					options: {
+						gitSha: 'prod',
+						githubOwner: 'acme',
+						websiteRepoIsPrivate: false,
+						pinImageDigest: true,
+						...options
+					}
+				},
+				VALID
+			);
+		}
+
+		it('names the newest commit only when its image is the deployed one', async () => {
+			const built = {
+				'ghcr.io/acme/work-1:prod': digestOf('a'),
+				[`ghcr.io/acme/work-1:sha-${NEWEST}`]: digestOf('a')
+			};
+			expect(await deployWith(built, { branchCommit: NEWEST })).toMatchObject({ commitSha: NEWEST });
+
+			const stillBuilding = { 'ghcr.io/acme/work-1:prod': digestOf('a') };
+			const result = await deployWith(stillBuilding, { branchCommit: NEWEST });
+			expect(result.status).toBe('deploying');
+			expect(result.commitSha).toBeUndefined();
+		});
+
+		it('deploys the image of an earlier commit', async () => {
+			const images = {
+				'ghcr.io/acme/work-1:prod': digestOf('a'),
+				[`ghcr.io/acme/work-1:sha-${EARLIER}`]: digestOf('b')
+			};
+			const result = await deployWith(images, { imageCommit: EARLIER });
+
+			expect(result).toMatchObject({ status: 'deploying', commitSha: EARLIER });
+			const manifest = vi.mocked(api.applyDeployment).mock.calls[0][1] as Record<string, any>;
+			expect(manifest.spec.template.spec.containers[0].image).toBe(`ghcr.io/acme/work-1@${digestOf('b')}`);
+		});
+
+		it('changes nothing when the image of the earlier commit is gone', async () => {
+			const result = await deployWith({ 'ghcr.io/acme/work-1:prod': digestOf('a') }, { imageCommit: EARLIER });
+
+			expect(result.status).toBe('error');
+			expect(api.applyDeployment).not.toHaveBeenCalled();
+		});
+	});
+
 	it('uses the managed kubeconfig current context instead of a stale singleton context', async () => {
 		await plugin.onLoad(
 			createMockContext({

@@ -12333,7 +12333,8 @@
                         "byHand": "Dimulai secara manual",
                         "schedule": "Dimulai oleh jadwal",
                         "contentChange": "Dimulai setelah perubahan konten",
-                        "templateUpdate": "Dimulai setelah pembaruan templat"
+                        "templateUpdate": "Dimulai setelah pembaruan templat",
+                        "formerMember": "Dimulai oleh mantan anggota"
                     },
                     "notes": {
                         "buildNotStarted": "GitHub tidak memulai build situs web. Periksa koneksi GitHub Anda, lalu sebarkan lagi.",
@@ -12342,6 +12343,16 @@
                         "timedOut": "Platform berhenti menunggu sebelum situs web menjawab. Situs mungkin daring setelahnya: buka untuk memeriksa, atau sebarkan lagi.",
                         "canceled": "Dihentikan, atau digantikan oleh penyebaran yang lebih baru.",
                         "unknown": "Akhir penyebaran ini tidak tercatat. Buka situs web untuk memeriksanya, atau sebarkan lagi."
+                    },
+                    "goBack": {
+                        "action": "Kembali ke versi ini",
+                        "title": "Kembali ke versi sebelumnya?",
+                        "what": "Situs web dari {date} kembali online. Item dan teks tetap seperti sekarang.",
+                        "next": "Penyebaran berikutnya akan kembali menayangkan versi terbaru.",
+                        "version": "Versi {version}",
+                        "confirm": "Kembali",
+                        "cancel": "Batal",
+                        "noAnswer": "Tidak ada jawaban. Situs web mungkin sudah dalam proses kembali: lihat riwayatnya sebelum mencoba lagi."
                     }
                 },
                 "noProviderAlert": {
@@ -19358,7 +19369,14 @@
                 "workflowRejected": "GitHub tidak menerima workflow penyebaran repositori ini. Buka tab Actions untuk melihat alasannya, lalu coba lagi. Halaman Anda tidak berubah."
             },
             "updateRepositoryFailed": "Gagal memperbarui repositori",
-            "updateSettingsFailed": "Gagal memperbarui pengaturan template Work"
+            "updateSettingsFailed": "Gagal memperbarui pengaturan template Work",
+            "goBack": {
+                "versionUnknown": "Penyebaran ini tidak menyebutkan versinya, jadi tidak bisa digunakan.",
+                "inProgress": "Penyebaran situs web ini masih berjalan. Tunggu sampai selesai, lalu coba lagi.",
+                "startFileTooOld": "Berkas awal situs web ini terlalu lama untuk ini: berkas itu hanya bisa menyebarkan versi terbaru. Situs web Anda tidak berubah.",
+                "notStarted": "Situs web tidak kembali ke versi ini. Riwayat penyebaran menjelaskan alasannya. Versi yang sedang online tetap online.",
+                "failed": "Situs web tidak kembali ke versi ini. Coba lagi dalam beberapa menit."
+            }
         }
     },
     "validation": {

@@ -156,6 +156,7 @@ export default async function DeployPage({ params }: DeployPageParams) {
                 workId={work.id}
                 providers={providers}
                 isDeploying={isDeploying(work)}
+                canDeploy={deploymentCapability.canDeploy}
             />
         </Suspense>
     );

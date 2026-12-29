@@ -12333,7 +12333,8 @@
                         "byHand": "手动启动",
                         "schedule": "按计划启动",
                         "contentChange": "内容更改后启动",
-                        "templateUpdate": "模板更新后启动"
+                        "templateUpdate": "模板更新后启动",
+                        "formerMember": "由前成员启动"
                     },
                     "notes": {
                         "buildNotStarted": "GitHub 没有开始构建网站。请检查您的 GitHub 连接，然后重新部署。",
@@ -12342,6 +12343,16 @@
                         "timedOut": "网站响应之前，平台停止了等待。网站可能在之后上线：请打开网站查看，或重新部署。",
                         "canceled": "已停止，或被更新的部署取代。",
                         "unknown": "没有记录此次部署的结果。请打开网站查看，或重新部署。"
+                    },
+                    "goBack": {
+                        "action": "恢复到此版本",
+                        "title": "恢复到较早的版本？",
+                        "what": "{date} 的网站将重新上线。项目和文本保持现在的样子。",
+                        "next": "下一次部署会重新上线最新版本。",
+                        "version": "版本 {version}",
+                        "confirm": "恢复",
+                        "cancel": "取消",
+                        "noAnswer": "没有收到答复。网站可能已经在恢复中：请先查看历史记录，再重试。"
                     }
                 },
                 "noProviderAlert": {
@@ -19358,7 +19369,14 @@
                 "workflowRejected": "GitHub 不接受此仓库的部署工作流。请打开仓库的 Actions 选项卡查看原因，然后重试。您的页面没有任何更改。"
             },
             "updateRepositoryFailed": "更新仓库失败",
-            "updateSettingsFailed": "更新 Work 模板设置失败"
+            "updateSettingsFailed": "更新 Work 模板设置失败",
+            "goBack": {
+                "versionUnknown": "此部署没有说明是哪个版本，因此无法使用。",
+                "inProgress": "此网站的一次部署仍在进行。请等它结束后再试。",
+                "startFileTooOld": "此网站的启动文件太旧，无法这样做：它只能部署最新版本。您的网站没有更改。",
+                "notStarted": "网站没有恢复到此版本。部署历史记录中写有原因。之前在线的版本仍然在线。",
+                "failed": "网站没有恢复到此版本。请过几分钟再试。"
+            }
         }
     },
     "validation": {

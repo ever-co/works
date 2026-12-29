@@ -180,7 +180,16 @@ The CLI walks the same states interactively — it selects the Work, checks your
 
 The **Deployment history** card at the end of the Deploy tab lists the last 50 deployments of a website, newest first, ten at a time. Each one shows when it started, how it ended, where it went and how it was started: by a person, by a schedule, or by the platform after a content change or a template update. A deployment that failed says why, and one that went online links to the site.
 
-The name of the person is known for deployments started since this card exists. An older one reads **Started by hand**. A deployment without an ending after one hour reads **Result unknown**.
+The name of the person is known for deployments started since this card exists. An older one reads **Started by hand**, and one by somebody who has left the team reads **Started by a former member**. A deployment without an ending after one hour reads **Result unknown**.
+
+#### Go back to an earlier version
+
+A deployment that went online and knows its version has the button **Go back to this version**, except for the version that is online now. After your confirmation the website of that day is deployed again, as a new deployment in the history. Only the website's code goes back: items and texts stay as they are. The next normal deployment puts the newest version online again.
+
+- The version (the commit of the website's repository) is recorded since this button exists. An older deployment has no button, and the API answers `deployment_version_unknown`.
+- While a deployment is running, nothing else is started (`deployment_in_progress`).
+- On Kubernetes clusters run by Ever Works, the image of that version has to be in the registry still. When it is gone, the history says so and the website stays as it is. Websites from the `web` and `web-minimal` templates have no button there, because their image holds the texts too.
+- A website whose deploy workflow does not know the input `commit_sha`, also after it was brought up to date from its template, can only deploy the newest version (`website_start_file_too_old`).
 
 ### Deploy states
 
@@ -334,7 +343,7 @@ Being precise about the edges saves you an afternoon:
 
 - **Only four targets exist.** Vercel, Cloudflare Workers, Kubernetes and the managed Ever Works provider. There is no Docker deploy target and no generic cloud (AWS / GCP / Azure) deploy target. Adding one means adding a plugin in the `deployment` category.
 - **No preview or per-branch deployments.** Every deploy replaces the Work's live site; there is no preview URL to promote from.
-- **No rollback from the Deploy tab.** The **Deployment history** card lists the last deployments, and the API has `POST /api/deploy/works/:id/rollback` (which takes a `deploymentId` UUID), but the tab has no button for it yet.
+- **No way back for the content.** Going back to an earlier version changes the website's code, never its items and texts.
 - **Domains are managed, not bought.** The platform writes records in zones that already exist. It does not register or transfer domains, does not add `www` redirects for you, does not route several Works under paths of one hostname, and does not merge their sitemaps.
 - **Kubernetes is one cluster per user in v1.** Every Work of yours that targets Kubernetes deploys to the cluster in your plugin settings; there are no per-Work cluster overrides, no Helm or Kustomize input, no GitOps mode, and no cluster provisioning.
 - **`k8s-works-shared` may still be provisioning** in a given environment; a deploy to it fails loudly rather than silently landing somewhere else.
@@ -355,7 +364,7 @@ Every endpoint requires a session token or an API key. Per-Work endpoints requir
 | `POST`   | `/api/deploy/works/:id/teams`                  | Provider teams available for this Work.                             |
 | `POST`   | `/api/deploy/batch`                            | Deploy several Works at once.                                       |
 | `GET`    | `/api/deploy/works/:id/deployments`            | Deployment history.                                                 |
-| `POST`   | `/api/deploy/works/:id/rollback`               | Roll back to a previous `deploymentId`.                             |
+| `POST`   | `/api/deploy/works/:id/rollback`               | Go back to the version of a previous `deploymentId` (a UUID).       |
 | `GET`    | `/api/deploy/works/:id/domains`                | List the Work's custom domains.                                     |
 | `POST`   | `/api/deploy/works/:id/domains`                | Add a domain; the response carries the DNS records to create.       |
 | `DELETE` | `/api/deploy/works/:id/domains/:domain`        | Remove a domain from the database and the provider.                 |

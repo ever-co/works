@@ -12333,7 +12333,8 @@
                         "byHand": "Uruchomione ręcznie",
                         "schedule": "Uruchomione przez harmonogram",
                         "contentChange": "Uruchomione po zmianie treści",
-                        "templateUpdate": "Uruchomione po aktualizacji szablonu"
+                        "templateUpdate": "Uruchomione po aktualizacji szablonu",
+                        "formerMember": "Uruchomione przez byłego członka zespołu"
                     },
                     "notes": {
                         "buildNotStarted": "GitHub nie rozpoczął budowania strony. Sprawdź połączenie z GitHubem, a potem wdróż ponownie.",
@@ -12342,6 +12343,16 @@
                         "timedOut": "Platforma przestała czekać, zanim strona odpowiedziała. Mogła zostać opublikowana później: otwórz ją, aby sprawdzić, albo wdróż ponownie.",
                         "canceled": "Zatrzymane albo zastąpione nowszym wdrożeniem.",
                         "unknown": "Nie zapisano, jak zakończyło się to wdrożenie. Otwórz stronę, aby ją sprawdzić, albo wdróż ponownie."
+                    },
+                    "goBack": {
+                        "action": "Wróć do tej wersji",
+                        "title": "Wrócić do wcześniejszej wersji?",
+                        "what": "Strona z {date} znów będzie online. Elementy i teksty pozostaną takie, jakie są teraz.",
+                        "next": "Następne wdrożenie znów opublikuje najnowszą wersję.",
+                        "version": "Wersja {version}",
+                        "confirm": "Wróć",
+                        "cancel": "Anuluj",
+                        "noAnswer": "Brak odpowiedzi. Powrót mógł się już rozpocząć: sprawdź historię, zanim spróbujesz ponownie."
                     }
                 },
                 "noProviderAlert": {
@@ -19358,7 +19369,14 @@
                 "workflowRejected": "GitHub nie przyjmuje workflow wdrożenia z tego repozytorium. Otwórz kartę Actions, aby zobaczyć przyczynę, a potem spróbuj ponownie. Twoje strony nie zostały zmienione."
             },
             "updateRepositoryFailed": "Nie udało się zaktualizować repozytorium",
-            "updateSettingsFailed": "Nie udało się zaktualizować ustawień szablonu Work"
+            "updateSettingsFailed": "Nie udało się zaktualizować ustawień szablonu Work",
+            "goBack": {
+                "versionUnknown": "To wdrożenie nie podaje, którą wersją było, więc nie można go użyć.",
+                "inProgress": "Wdrożenie tej strony jeszcze trwa. Poczekaj, aż się zakończy, i spróbuj ponownie.",
+                "startFileTooOld": "Plik startowy tej strony jest na to za stary: potrafi wdrożyć tylko najnowszą wersję. Twoja strona nie została zmieniona.",
+                "notStarted": "Strona nie wróciła do tej wersji. Powód podaje historia wdrożeń. Wersja, która była online, pozostaje online.",
+                "failed": "Strona nie wróciła do tej wersji. Spróbuj ponownie za kilka minut."
+            }
         }
     },
     "validation": {
