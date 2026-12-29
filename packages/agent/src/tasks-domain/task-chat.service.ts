@@ -241,6 +241,19 @@ export class TaskChatService {
         return describeChatFiles(named, task, this.workUploads);
     }
 
+    /** The end of a thread, in the order it was written, and how many messages the whole thread has. */
+    async listNewest(
+        userId: string,
+        taskId: string,
+        limit: number,
+        ownershipScope?: OwnershipScope,
+    ): Promise<{ messages: NamedTaskChatMessage[]; total: number }> {
+        const opts = { limit, newest: true };
+        const messages = await this.list(userId, taskId, opts, ownershipScope);
+        const total = await this.messages.countByTaskId(taskId);
+        return { messages, total };
+    }
+
     /** The files people sent in the chat of a Task the person may read, newest first. */
     async listChatUploads(
         userId: string,

@@ -2031,18 +2031,35 @@ export class TasksController {
     @ApiOperation({ summary: 'Paginated chat thread for a Task.' })
     @ApiQuery({ name: 'limit', required: false, description: 'Page size (default 50, max 200)' })
     @ApiQuery({ name: 'offset', required: false, description: 'Pagination offset (default 0)' })
+    @ApiQuery({
+        name: 'newest',
+        required: false,
+        description:
+            "'true' answers with the last `limit` messages, still in the order they were written, and with meta.total. `offset` is then ignored.",
+    })
     @HttpCode(HttpStatus.OK)
     async listChat(
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id', ParseUUIDPipe) id: string,
         @Query('limit') limit?: string,
         @Query('offset') offset?: string,
+        @Query('newest') newest?: string,
     ) {
+        const pageSize = limit ? Math.min(200, Math.max(1, parseInt(limit, 10) || 50)) : 50;
+        if (newest === 'true') {
+            const { messages, total } = await this.chat.listNewest(
+                auth.userId,
+                id,
+                pageSize,
+                this.scopeContext.getScope(),
+            );
+            return { data: messages, meta: { total } };
+        }
         const messages = await this.chat.list(
             auth.userId,
             id,
             {
-                limit: limit ? Math.min(200, Math.max(1, parseInt(limit, 10) || 50)) : 50,
+                limit: pageSize,
                 offset: offset ? Math.max(0, parseInt(offset, 10) || 0) : 0,
             },
             this.scopeContext.getScope(),
