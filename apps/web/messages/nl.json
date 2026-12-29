@@ -8610,6 +8610,12 @@
                     "notAllowed": "Er is niets opgeslagen: alleen beheerders van de werkruimte kunnen het standaardmodel wijzigen.",
                     "providerGone": "Er is niets opgeslagen: deze AI-provider is niet meer geïnstalleerd. Kies een andere.",
                     "generic": "De wijziging kon niet worden opgeslagen. Je keuze staat er nog, dus probeer het opnieuw."
+                },
+                "keyNotice": {
+                    "missing": "Er is geen sleutel voor {provider}. Runs met dit model mislukken totdat er een is toegevoegd.",
+                    "notWorking": "Op dit moment werkt geen enkele sleutel voor {provider}. Runs met dit model mislukken totdat er een werkt.",
+                    "add": "Sleutel toevoegen",
+                    "open": "Sleutels tonen"
                 }
             },
             "repositories": {

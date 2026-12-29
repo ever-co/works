@@ -3,7 +3,8 @@ import { agentsAPI } from '@/lib/api/agents';
 import { teamsAPI } from '@/lib/api/teams';
 import { pluginsAPI } from '@/lib/api/plugins';
 import { environmentsAPI } from '@/lib/api/environments';
-import { modelPoliciesAPI } from '@/lib/api/model-policies';
+import { modelAccountsAPI } from '@/lib/api/model-accounts';
+import { modelPoliciesAPI, type WorkspaceModelPolicy } from '@/lib/api/model-policies';
 import {
     AgentSettingsClient,
     type AgentSettingsOrganization,
@@ -13,16 +14,20 @@ import { repoConnectionsAPI } from '@/lib/api/repo-connections';
 import { requestBrowserTimezone } from '@/lib/request-browser-timezone';
 import type { Agent } from '@/lib/api/agents';
 import type { Team } from '@/lib/api/teams';
-import type { ModelSelection } from '@ever-works/contracts';
+import type { ModelProviderView, ModelSelection } from '@ever-works/contracts';
 
 /** Null when the workspace has no default model, undefined when it could not be read. */
-async function readWorkspaceModel(): Promise<ModelSelection | null | undefined> {
-    try {
-        const { policy } = await modelPoliciesAPI.workspace();
-        return policy?.primaryModel ?? null;
-    } catch {
-        return undefined;
-    }
+function workspaceModelOf(
+    defaults: WorkspaceModelPolicy | null,
+): ModelSelection | null | undefined {
+    if (defaults === null) return undefined;
+    return defaults.policy?.primaryModel ?? null;
+}
+
+/** Nothing for an Agent of a Work: the Work can hold a key of its own, which this list leaves out. */
+async function readModelProviders(agent: Agent): Promise<ModelProviderView[]> {
+    if (agent.workId) return [];
+    return modelAccountsAPI.providers().catch(() => []);
 }
 
 export default async function AgentSettingsPage({ params }: { params: Promise<{ id: string }> }) {
@@ -38,9 +43,10 @@ export default async function AgentSettingsPage({ params }: { params: Promise<{ 
     // Runtime picker options. A failed read degrades to an empty list: the
     // picker still accepts a typed provider id, so a flaky plugins API never
     // blocks the settings page.
-    const [aiPlugins, workspaceModel] = await Promise.all([
+    const [aiPlugins, modelDefaults, modelProviders] = await Promise.all([
         pluginsAPI.listByCategory('ai-provider').catch(() => []),
-        readWorkspaceModel(),
+        modelPoliciesAPI.workspace().catch(() => null),
+        readModelProviders(agent),
     ]);
     const aiProviders = aiPlugins
         .map((plugin) => ({ id: plugin.id, name: plugin.name ?? plugin.id }))
@@ -86,7 +92,9 @@ export default async function AgentSettingsPage({ params }: { params: Promise<{ 
                 agent={agent}
                 organization={organization}
                 aiProviders={aiProviders}
-                workspaceModel={workspaceModel}
+                workspaceModel={workspaceModelOf(modelDefaults)}
+                modelProviders={modelProviders}
+                canManageModels={modelDefaults?.canManage ?? false}
                 environments={environments}
             />
             <AgentReposCard agentId={id} repos={agentRepos} />

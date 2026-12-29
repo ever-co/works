@@ -8610,6 +8610,12 @@
                     "notAllowed": "Hiçbir şey kaydedilmedi: varsayılan modeli yalnızca çalışma alanı yöneticileri değiştirebilir.",
                     "providerGone": "Hiçbir şey kaydedilmedi: bu yapay zekâ sağlayıcısı artık yüklü değil. Başka birini seçin.",
                     "generic": "Değişiklik kaydedilemedi. Seçiminiz hâlâ burada, tekrar deneyin."
+                },
+                "keyNotice": {
+                    "missing": "{provider} için anahtar yok. Bir anahtar eklenene kadar bu modeli kullanan çalıştırmalar başarısız olur.",
+                    "notWorking": "Şu anda {provider} için çalışan bir anahtar yok. Çalışan bir anahtar olana kadar bu modeli kullanan çalıştırmalar başarısız olur.",
+                    "add": "Anahtar ekle",
+                    "open": "Anahtarları göster"
                 }
             },
             "repositories": {
