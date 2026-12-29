@@ -97,7 +97,7 @@ export function KbMemoryHealthPanel({
                 data-testid="kb-memory-health-loading"
                 className={cn(
                     'rounded-lg border border-border p-4 text-sm text-text-muted',
-                    'dark:border-border-dark dark:text-text-muted-dark/70',
+                    'dark:border-border-dark dark:text-text-secondary-dark',
                     className,
                 )}
             >
@@ -121,7 +121,7 @@ export function KbMemoryHealthPanel({
                     type="button"
                     onClick={retry}
                     data-testid="kb-memory-health-retry"
-                    className="rounded-md border border-border px-2 py-1 text-xs font-medium text-text-secondary hover:bg-card-hover dark:border-border-dark dark:text-text-secondary-dark/80"
+                    className="rounded-md border border-border px-2 py-1 text-xs font-medium text-text-secondary hover:bg-card-hover dark:border-border-dark dark:text-text-secondary-dark"
                 >
                     {t('retry')}
                 </button>
@@ -143,12 +143,12 @@ export function KbMemoryHealthPanel({
                     <Activity className="h-4 w-4" aria-hidden="true" />
                     {t('title')}
                 </h2>
-                <p className="text-xs text-text-muted dark:text-text-muted-dark/70">
+                <p className="text-xs text-text-muted dark:text-text-secondary-dark">
                     {t('subtitle')}
                 </p>
                 <span
                     data-testid="kb-memory-health-window"
-                    className="ms-auto text-[11px] uppercase tracking-wide text-text-muted dark:text-text-muted-dark/60"
+                    className="ms-auto text-[11px] uppercase tracking-wide text-text-muted dark:text-text-secondary-dark"
                 >
                     {t('window', { days: health.windowDays })}
                 </span>
@@ -210,17 +210,17 @@ export function KbMemoryHealthPanel({
 
             <div className="grid gap-4 border-t border-border p-4 sm:grid-cols-2 dark:border-border-dark">
                 <div data-testid="kb-memory-health-gaps">
-                    <h3 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-text-secondary dark:text-text-secondary-dark/80">
+                    <h3 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-text-secondary dark:text-text-secondary-dark">
                         <HelpCircle className="h-3.5 w-3.5" aria-hidden="true" />
                         {t('gaps.label')}
                     </h3>
-                    <p className="mt-1 text-xs text-text-muted dark:text-text-muted-dark/70">
+                    <p className="mt-1 text-xs text-text-muted dark:text-text-secondary-dark">
                         {t('gaps.explainer')}
                     </p>
                     {health.gapTopics.length === 0 ? (
                         <p
                             data-testid="kb-memory-health-gaps-empty"
-                            className="mt-2 text-xs text-text-muted dark:text-text-muted-dark/60"
+                            className="mt-2 text-xs text-text-muted dark:text-text-secondary-dark"
                         >
                             {t('gaps.none')}
                         </p>
@@ -229,12 +229,12 @@ export function KbMemoryHealthPanel({
                             {health.gapTopics.map((topic) => (
                                 <li
                                     key={topic.query}
-                                    className="flex items-baseline gap-2 text-xs text-text-secondary dark:text-text-secondary-dark/80"
+                                    className="flex items-baseline gap-2 text-xs text-text-secondary dark:text-text-secondary-dark"
                                 >
                                     <span dir="auto" className="truncate">
                                         {topic.query}
                                     </span>
-                                    <span className="ms-auto shrink-0 text-text-muted dark:text-text-muted-dark/60">
+                                    <span className="ms-auto shrink-0 text-text-muted dark:text-text-secondary-dark">
                                         {t('gaps.occurrences', { count: topic.occurrences })}
                                     </span>
                                 </li>
@@ -244,13 +244,13 @@ export function KbMemoryHealthPanel({
                 </div>
 
                 <div data-testid="kb-memory-health-uncited">
-                    <h3 className="text-xs font-semibold uppercase tracking-wide text-text-secondary dark:text-text-secondary-dark/80">
+                    <h3 className="text-xs font-semibold uppercase tracking-wide text-text-secondary dark:text-text-secondary-dark">
                         {t('uncited.label')}
                     </h3>
                     {health.uncitedDocs.length === 0 ? (
                         <p
                             data-testid="kb-memory-health-uncited-empty"
-                            className="mt-2 text-xs text-text-muted dark:text-text-muted-dark/60"
+                            className="mt-2 text-xs text-text-muted dark:text-text-secondary-dark"
                         >
                             {t('uncited.none')}
                         </p>
@@ -259,12 +259,12 @@ export function KbMemoryHealthPanel({
                             {health.uncitedDocs.map((doc) => (
                                 <li
                                     key={doc.documentId}
-                                    className="flex items-baseline gap-2 text-xs text-text-secondary dark:text-text-secondary-dark/80"
+                                    className="flex items-baseline gap-2 text-xs text-text-secondary dark:text-text-secondary-dark"
                                 >
                                     <span dir="auto" className="truncate">
                                         {doc.title}
                                     </span>
-                                    <span className="ms-auto shrink-0 text-text-muted dark:text-text-muted-dark/60">
+                                    <span className="ms-auto shrink-0 text-text-muted dark:text-text-secondary-dark">
                                         {t('uncited.retrievals', { count: doc.retrievals })}
                                     </span>
                                 </li>
@@ -304,7 +304,7 @@ function Metric({
             data-unmeasured={unmeasured ? 'true' : 'false'}
             className="bg-card-primary p-4 dark:bg-card-primary-dark"
         >
-            <h3 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-text-secondary dark:text-text-secondary-dark/80">
+            <h3 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-text-secondary dark:text-text-secondary-dark">
                 {icon}
                 {label}
             </h3>
@@ -313,16 +313,18 @@ function Metric({
                 className={cn(
                     'mt-1 font-semibold',
                     unmeasured
-                        ? 'text-sm text-text-muted dark:text-text-muted-dark/70'
+                        ? 'text-sm text-text-muted dark:text-text-secondary-dark'
                         : 'text-2xl text-text dark:text-text-dark',
                 )}
             >
                 {unmeasured ? unmeasuredLabel : value}
             </p>
-            <p className="mt-1 text-xs text-text-muted dark:text-text-muted-dark/70">{explainer}</p>
+            <p className="mt-1 text-xs text-text-muted dark:text-text-secondary-dark">
+                {explainer}
+            </p>
             <p
                 data-testid={`${testId}-detail`}
-                className="mt-1 text-xs text-text-secondary dark:text-text-secondary-dark/70"
+                className="mt-1 text-xs text-text-secondary dark:text-text-secondary-dark"
             >
                 {detail}
             </p>

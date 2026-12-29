@@ -201,7 +201,7 @@ export function KbInheritedGroup({
         <p
             data-testid="kb-tree-inherited-titles-only"
             role="status"
-            className="px-2 py-1 text-xs text-text-muted dark:text-text-muted-dark/70"
+            className="px-2 py-1 text-xs text-text-muted dark:text-text-secondary-dark/80"
         >
             {t('inherited.titlesOnly')}
         </p>

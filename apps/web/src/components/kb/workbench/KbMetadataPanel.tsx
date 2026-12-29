@@ -113,7 +113,7 @@ export function KbMetadataPanel({
             )}
         >
             <header className="flex flex-col gap-1">
-                <h2 className="text-sm font-semibold uppercase tracking-wide text-text-muted dark:text-text-muted-dark/70">
+                <h2 className="text-sm font-semibold uppercase tracking-wide text-text-muted dark:text-text-secondary-dark">
                     {tMeta('title')}
                 </h2>
             </header>
@@ -950,7 +950,7 @@ function SourceField({ document, labels }: { document: KbDocumentDto; labels: { 
                 className={cn(
                     'rounded-md border border-border dark:border-border-dark',
                     'bg-card/50 dark:bg-card-primary-dark/30 px-2 py-1.5 text-sm capitalize',
-                    'text-text-muted dark:text-text-muted-dark/80',
+                    'text-text-muted dark:text-text-secondary-dark',
                 )}
             >
                 {document.source}
@@ -1002,7 +1002,7 @@ function HistoryField({
 // ---------------------------------------------------------------------------
 function FieldLabel({ children }: { children: React.ReactNode }) {
     return (
-        <label className="text-[11px] font-semibold uppercase tracking-wide text-text-muted dark:text-text-muted-dark/70">
+        <label className="text-[11px] font-semibold uppercase tracking-wide text-text-muted dark:text-text-secondary-dark">
             {children}
         </label>
     );

@@ -118,7 +118,7 @@ export function UploadProgress({ uploads, onAutoDismiss, dismissMs = 3000 }: Upl
                         >
                             {entry.filename}
                         </span>
-                        <span className="ms-auto text-[10px] uppercase tracking-wider text-text-muted dark:text-text-muted-dark/70">
+                        <span className="ms-auto text-[10px] uppercase tracking-wider text-text-muted dark:text-text-secondary-dark">
                             {entry.status === 'uploading'
                                 ? t('progress.uploading')
                                 : entry.status === 'done'

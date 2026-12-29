@@ -91,7 +91,7 @@ export async function EmbeddedKbViewer({ workId, idOrPath, className }: Embedded
                             🔒 {t(`lock.${doc.lockMode ?? 'full'}`)}
                         </span>
                     ) : null}
-                    <span className="ms-auto min-w-0 font-mono text-[11px] text-text-muted dark:text-text-muted-dark/60 max-w-[60%]">
+                    <span className="ms-auto min-w-0 font-mono text-[11px] text-text-muted dark:text-text-secondary-dark max-w-[60%]">
                         <span dir="auto" className="block truncate">
                             {doc.path}
                         </span>
@@ -106,7 +106,7 @@ export async function EmbeddedKbViewer({ workId, idOrPath, className }: Embedded
                 {doc.description ? (
                     <p
                         dir="auto"
-                        className="text-xs text-text-secondary dark:text-text-secondary-dark/80"
+                        className="text-xs text-text-secondary dark:text-text-secondary-dark"
                     >
                         {doc.description}
                     </p>
@@ -124,7 +124,7 @@ export async function EmbeddedKbViewer({ workId, idOrPath, className }: Embedded
                 {rewrittenBody.trim().length > 0 ? (
                     <MarkdownPreview content={rewrittenBody} />
                 ) : (
-                    <p className="text-xs italic text-text-muted dark:text-text-muted-dark/60">
+                    <p className="text-xs italic text-text-muted dark:text-text-secondary-dark">
                         {t('document.emptyBody')}
                     </p>
                 )}
@@ -143,7 +143,7 @@ export async function EmbeddedKbViewer({ workId, idOrPath, className }: Embedded
                                 className={cn(
                                     'inline-block px-2 py-0.5 rounded-full text-[10px]',
                                     'bg-card-hover dark:bg-card-primary-dark/40',
-                                    'text-text-muted dark:text-text-muted-dark/70',
+                                    'text-text-muted dark:text-text-secondary-dark',
                                     'hover:text-primary dark:hover:text-primary',
                                     'transition-colors',
                                 )}

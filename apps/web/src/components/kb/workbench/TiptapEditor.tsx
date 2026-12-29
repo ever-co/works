@@ -396,7 +396,7 @@ export function TiptapEditor({
                     ) : (
                         <div
                             data-testid="kb-tiptap-editor-body"
-                            className="min-h-[20rem] px-4 py-3 text-sm italic text-text-muted dark:text-text-muted-dark/60"
+                            className="min-h-[20rem] px-4 py-3 text-sm italic text-text-muted dark:text-text-secondary-dark"
                         >
                             {t('workbench.editor.placeholder')}
                         </div>
@@ -437,7 +437,7 @@ function StatusIndicator({ status, savedAt, labels }: StatusIndicatorProps) {
             <span
                 data-testid="kb-workbench-status"
                 data-status="saving"
-                className="text-xs text-text-muted dark:text-text-muted-dark/70"
+                className="text-xs text-text-muted dark:text-text-secondary-dark"
             >
                 {labels.saving}
             </span>

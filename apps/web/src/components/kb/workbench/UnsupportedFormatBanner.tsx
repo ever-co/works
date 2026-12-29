@@ -39,7 +39,7 @@ export function UnsupportedFormatBanner({
             )}
         >
             <p className="text-sm font-medium text-text dark:text-text-dark">{t('title')}</p>
-            <p className="text-xs text-text-muted dark:text-text-muted-dark/70">
+            <p className="text-xs text-text-muted dark:text-text-secondary-dark">
                 {t('description', { mime: mimeType ?? '' })}
             </p>
             {downloadUrl ? (
