@@ -17509,7 +17509,8 @@
                 "permissionMissing": "The key works, but it may not read these events. Give it the missing permission at the service, or enter another key below.",
                 "rateLimited": "The service limits how often it can be asked. Reading goes on by itself, you don't have to do anything.",
                 "unreachable": "The service can't be reached. Reading goes on by itself as soon as it answers. If this lasts, check the settings below.",
-                "failed": "Something went wrong while reading. Check the settings below and save them. If that doesn't help, tell the person who runs this installation."
+                "failed": "Something went wrong while reading. Check the settings below and save them. If that doesn't help, tell the person who runs this installation.",
+                "notAMember": "The app is not in the channel any more, or the channel is gone. Invite the app again and it reads what it missed, or take the channel out of the settings below."
             },
             "olderItems": {
                 "title": "Older items",
@@ -17537,7 +17538,8 @@
                     "rateLimited": "The service limits how often it can be asked. Wait a few minutes, then try again.",
                     "unreachable": "The service can't be reached. Try again in a few minutes.",
                     "failed": "Something went wrong while reading. Check these settings, then try again. If that doesn't help, tell the person who runs this installation.",
-                    "notConfigured": "A setting is missing. Fill in the settings of {name}, save them, then try again."
+                    "notConfigured": "A setting is missing. Fill in the settings of {name}, save them, then try again.",
+                    "notAMember": "The app is not in the channel any more, or the channel is gone. Invite the app again, then try again."
                 }
             },
             "builtIn": "Built-in",

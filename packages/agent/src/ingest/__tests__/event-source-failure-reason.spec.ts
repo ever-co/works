@@ -37,7 +37,6 @@ describe('eventSourceFailureReason', () => {
 
     it.each([
         ['a 403', errorWith({ status: 403 })],
-        ['a Slack channel without the bot', errorWith({ data: { error: 'not_in_channel' } })],
         ['a workspace not opened to it', errorWith({ data: { error: 'team_access_not_granted' } })],
         ['a rule of the workspace', errorWith({ data: { error: 'restricted_action' } })],
         ['a missing scope of Slack', errorWith({ data: { error: 'missing_scope' } })],
@@ -46,6 +45,13 @@ describe('eventSourceFailureReason', () => {
     ])('reads a missing right from %s', (_name, error) => {
         expect(eventSourceFailureReason(error)).toBe('permission_missing');
     });
+
+    it.each(['not_in_channel', 'channel_not_found'])(
+        'reads from %s that the app is not in the channel, or that the channel is gone',
+        (error) => {
+            expect(eventSourceFailureReason(errorWith({ data: { error } }))).toBe('not_a_member');
+        },
+    );
 
     it.each([
         ['a 429', errorWith({ response: { status: 429 } })],
@@ -94,7 +100,7 @@ describe('eventSourceFailureReason', () => {
     it.each([
         ['a request the service does not accept', errorWith({ status: 400 })],
         ['a missing page', errorWith({ status: 404 })],
-        ['a channel Slack does not find', errorWith({ data: { error: 'channel_not_found' } })],
+
         ['a text that only sounds like it', errorWith({}, 'unauthorized (401)')],
         ['an exit code', errorWith({ code: 1 })],
         ['no error at all', undefined],

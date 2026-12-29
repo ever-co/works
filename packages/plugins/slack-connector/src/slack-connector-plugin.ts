@@ -1,6 +1,11 @@
 import { randomUUID } from 'node:crypto';
-import { ErrorCode, WebClient } from '@slack/web-api';
-import type { ChatPostMessageArguments, ChatPostMessageResponse, WebClientOptions } from '@slack/web-api';
+import { ErrorCode, WebClient, WebClientEvent } from '@slack/web-api';
+import type {
+	ChatPostMessageArguments,
+	ChatPostMessageResponse,
+	ConversationsHistoryResponse,
+	WebClientOptions
+} from '@slack/web-api';
 import type {
 	IConnectorPlugin,
 	IEventSourcePlugin,
@@ -15,13 +20,14 @@ import type {
 	ChannelSendResult,
 	ChannelTargetConfig,
 	ChannelVerification,
+	EventSourceFailedPart,
 	EventSourcePullInput,
 	EventSourcePullResult,
 	PluginCategory,
 	PluginSettings,
 	JsonSchema
 } from '@ever-works/plugin';
-import { PLUGIN_CAPABILITIES, EventSourceNotConfiguredError } from '@ever-works/plugin';
+import { PLUGIN_CAPABILITIES, EventSourceNotConfiguredError, eventSourcePartStart } from '@ever-works/plugin';
 import type { IngestedEventEnvelope } from '@ever-works/contracts';
 import { verifySlackSignature } from './slack-signature.js';
 
@@ -146,6 +152,12 @@ const PULL_CLIENT_OPTIONS: WebClientOptions = {
  */
 function isRefusalBySlack(err: unknown): boolean {
 	return (err as { code?: string } | null)?.code === ErrorCode.PlatformError;
+}
+
+/** After its last try at a limit the client throws an error without a code. This one can be told apart. */
+function rateLimitError(cause: unknown): Error {
+	const error = new Error('Slack limits how often this app may ask', { cause });
+	return Object.assign(error, { code: ErrorCode.RateLimitedError });
 }
 
 /**
@@ -405,6 +417,8 @@ export class SlackConnectorPlugin implements IConnectorPlugin, IEventSourcePlugi
 	 * in the configured channel list, normalized to envelopes. The
 	 * returned cursor resumes the same channel (Slack page cursor) or
 	 * advances to the next channel; no cursor means the sweep is done.
+	 * A channel Slack refuses is named in `failedParts`, and the next one
+	 * is read; a source with one channel throws, as the contract asks.
 	 * Re-delivery across overlapping windows is fine — the ingest
 	 * pipeline dedupes on `(source, sourceEventId)`.
 	 */
@@ -423,14 +437,35 @@ export class SlackConnectorPlugin implements IConnectorPlugin, IEventSourcePlugi
 		let channelIndex = cursor ? channels.indexOf(cursor.c) : 0;
 		if (channelIndex === -1) channelIndex = 0;
 		const channel = channels[channelIndex];
+		const nextChannel = channels[channelIndex + 1];
+		const start = eventSourcePartStart(input, channel, { since: input.since, backfill: false });
 
 		const client = new WebClient(token, PULL_CLIENT_OPTIONS);
-		const history = await client.conversations.history({
-			channel,
-			oldest: isoToSlackTs(input.since),
-			limit: 100,
-			...(cursor?.n ? { cursor: cursor.n } : {})
+		let isLimited = false;
+		client.on(WebClientEvent.RATE_LIMITED, () => {
+			isLimited = true;
 		});
+		let history: ConversationsHistoryResponse;
+		try {
+			history = await client.conversations.history({
+				channel,
+				oldest: isoToSlackTs(start.since),
+				limit: 100,
+				...(cursor?.n ? { cursor: cursor.n } : {})
+			});
+		} catch (error) {
+			const isRefused = isRefusalBySlack(error);
+			if (isLimited && !isRefused) throw rateLimitError(error);
+			const isOnlyChannel = channels.length === 1;
+			if (isOnlyChannel || !isRefused) throw error;
+
+			const failedPart: EventSourceFailedPart = { part: channel, start, error };
+			const name = await this.tryGetChannelName(client, channel);
+			if (name) failedPart.name = `#${name}`;
+			const failed: EventSourcePullResult = { events: [], failedParts: [failedPart] };
+			if (nextChannel) failed.nextCursor = JSON.stringify({ c: nextChannel } satisfies SlackPullCursor);
+			return failed;
+		}
 
 		const botUserId = await this.getBotUserId(client, token);
 		const messages = (history.messages ?? []) as SlackHistoryMessage[];
@@ -446,8 +481,8 @@ export class SlackConnectorPlugin implements IConnectorPlugin, IEventSourcePlugi
 		let nextCursor: string | undefined;
 		if (typeof nextSlackCursor === 'string' && nextSlackCursor.length > 0) {
 			nextCursor = JSON.stringify({ c: channel, n: nextSlackCursor } satisfies SlackPullCursor);
-		} else if (channelIndex + 1 < channels.length) {
-			nextCursor = JSON.stringify({ c: channels[channelIndex + 1] } satisfies SlackPullCursor);
+		} else if (nextChannel) {
+			nextCursor = JSON.stringify({ c: nextChannel } satisfies SlackPullCursor);
 		}
 
 		return nextCursor ? { events, nextCursor } : { events };
@@ -497,6 +532,16 @@ export class SlackConnectorPlugin implements IConnectorPlugin, IEventSourcePlugi
 				text: truncateText(text)
 			}
 		};
+	}
+
+	/** The settings hold the id. Slack tells the name of a public channel to an app that may list channels. */
+	private async tryGetChannelName(client: WebClient, channel: string): Promise<string | undefined> {
+		try {
+			const res = await client.conversations.info({ channel });
+			return res.channel?.name;
+		} catch {
+			return undefined;
+		}
 	}
 
 	/** A message Slack gives no link for is kept without `sourceUrl`. */

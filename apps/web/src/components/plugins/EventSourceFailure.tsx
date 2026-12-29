@@ -20,6 +20,7 @@ import { cn } from '@/lib/utils/cn';
 const WHAT_TO_DO = {
     credential_rejected: 'credentialRejected',
     permission_missing: 'permissionMissing',
+    not_a_member: 'notAMember',
     rate_limited: 'rateLimited',
     unreachable: 'unreachable',
     failed: 'failed',
@@ -155,14 +156,15 @@ function UnreadPartsNotice({ plugin }: { plugin: UserPlugin }) {
 
 interface NamedPart {
     part: string;
+    name?: string;
     reason: EventSourceFailureReason;
 }
 
 /** What to do is the same for every part with the same reason. */
 export function namesByReason(parts: NamedPart[]): [EventSourceFailureReason, string[]][] {
     const names = new Map<EventSourceFailureReason, string[]>();
-    for (const { part, reason } of parts) {
-        names.set(reason, [...(names.get(reason) ?? []), part]);
+    for (const { part, name = part, reason } of parts) {
+        names.set(reason, [...(names.get(reason) ?? []), name]);
     }
     return [...names];
 }
@@ -172,7 +174,7 @@ export function NotRead({ names }: { names: string[] }) {
     return t.rich('notRead', { parts: () => <PartNames names={names} /> });
 }
 
-/** The names come from the settings of the source, so each one keeps its own writing direction. */
+/** The names come from the settings or the service, so each one keeps its own writing direction. */
 function PartNames({ names }: { names: string[] }) {
     const list = new Intl.ListFormat(useLocale(), { type: 'conjunction' });
 

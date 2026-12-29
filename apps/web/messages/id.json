@@ -16521,7 +16521,8 @@
                 "permissionMissing": "Kunci berfungsi, tetapi tidak boleh membaca peristiwa ini. Berikan izin yang kurang di layanan tersebut, atau masukkan kunci lain di bawah.",
                 "rateLimited": "Layanan membatasi seberapa sering dapat dihubungi. Pembacaan berlanjut dengan sendirinya, Anda tidak perlu melakukan apa pun.",
                 "unreachable": "Layanan tidak dapat dijangkau. Pembacaan berlanjut dengan sendirinya begitu layanan menjawab. Jika ini berlangsung lama, periksa pengaturan di bawah.",
-                "failed": "Terjadi kesalahan saat membaca. Periksa pengaturan di bawah, lalu simpan. Jika itu tidak membantu, beri tahu operator instalasi ini."
+                "failed": "Terjadi kesalahan saat membaca. Periksa pengaturan di bawah, lalu simpan. Jika itu tidak membantu, beri tahu operator instalasi ini.",
+                "notAMember": "Aplikasi tidak lagi ada di saluran, atau salurannya sudah tidak ada. Undang lagi aplikasinya dan ia akan membaca yang terlewat, atau hapus saluran itu dari pengaturan di bawah."
             },
             "olderItems": {
                 "title": "Item lama",
@@ -16549,7 +16550,8 @@
                     "rateLimited": "Layanan membatasi seberapa sering dapat dihubungi. Tunggu beberapa menit, lalu coba lagi.",
                     "unreachable": "Layanan tidak dapat dijangkau. Coba lagi dalam beberapa menit.",
                     "failed": "Terjadi kesalahan saat membaca. Periksa pengaturan ini, lalu coba lagi. Jika itu tidak membantu, beri tahu operator instalasi ini.",
-                    "notConfigured": "Ada pengaturan yang belum diisi. Isi pengaturan {name}, simpan, lalu coba lagi."
+                    "notConfigured": "Ada pengaturan yang belum diisi. Isi pengaturan {name}, simpan, lalu coba lagi.",
+                    "notAMember": "Aplikasi tidak lagi ada di saluran, atau salurannya sudah tidak ada. Undang lagi aplikasinya, lalu coba lagi."
                 }
             },
             "builtIn": "Bawaan",

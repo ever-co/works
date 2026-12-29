@@ -16521,7 +16521,8 @@
                 "permissionMissing": "Klucz działa, ale nie może odczytywać tych zdarzeń. Nadaj mu brakujące uprawnienie w usłudze lub wpisz poniżej inny klucz.",
                 "rateLimited": "Usługa ogranicza częstotliwość zapytań. Odczyt będzie kontynuowany samoczynnie, nie trzeba nic robić.",
                 "unreachable": "Usługa jest nieosiągalna. Odczyt ruszy samoczynnie, gdy tylko odpowie. Jeśli to potrwa, sprawdź ustawienia poniżej.",
-                "failed": "Coś poszło nie tak podczas odczytu. Sprawdź ustawienia poniżej i zapisz je. Jeśli to nie pomoże, powiadom operatora tej instalacji."
+                "failed": "Coś poszło nie tak podczas odczytu. Sprawdź ustawienia poniżej i zapisz je. Jeśli to nie pomoże, powiadom operatora tej instalacji.",
+                "notAMember": "Aplikacji nie ma już na kanale albo kanał już nie istnieje. Zaproś ją ponownie, a odczyta to, co przegapiła, albo usuń kanał z ustawień poniżej."
             },
             "olderItems": {
                 "title": "Starsze elementy",
@@ -16549,7 +16550,8 @@
                     "rateLimited": "Usługa ogranicza częstotliwość zapytań. Odczekaj kilka minut i spróbuj ponownie.",
                     "unreachable": "Nie można połączyć się z usługą. Spróbuj ponownie za kilka minut.",
                     "failed": "Coś poszło nie tak podczas odczytu. Sprawdź te ustawienia i spróbuj ponownie. Jeśli to nie pomoże, powiadom operatora tej instalacji.",
-                    "notConfigured": "Brakuje ustawienia. Uzupełnij ustawienia {name}, zapisz je i spróbuj ponownie."
+                    "notConfigured": "Brakuje ustawienia. Uzupełnij ustawienia {name}, zapisz je i spróbuj ponownie.",
+                    "notAMember": "Aplikacji nie ma już na kanale albo kanał już nie istnieje. Zaproś ją ponownie i spróbuj jeszcze raz."
                 }
             },
             "builtIn": "Wbudowane",
