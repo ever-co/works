@@ -152,6 +152,16 @@ function boardOptionsKey(options: BoardOptions): string {
     return [sort, done, waiting, subtasks, templates, hidden].join('|');
 }
 
+function rememberView(view: ViewKey) {
+    try {
+        document.cookie = tasksViewCookie(view, {
+            secure: window.location.protocol === 'https:',
+        });
+    } catch {
+        // Cookies unavailable — the URL still carries the view.
+    }
+}
+
 export function TasksList({
     tasks,
     total = tasks.length,
@@ -290,13 +300,7 @@ export function TasksList({
             setLocalView(next);
             return;
         }
-        try {
-            document.cookie = tasksViewCookie(next, {
-                secure: window.location.protocol === 'https:',
-            });
-        } catch {
-            // Cookies unavailable — the URL still carries the view.
-        }
+        rememberView(next);
         if (next === serverView) {
             setPending(null);
             return;
