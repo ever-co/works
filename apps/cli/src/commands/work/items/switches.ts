@@ -13,8 +13,8 @@ export function unreadableRepository(unknown: 'items' | 'settings'): CommandRefu
 const SWITCHES = { export: 'export_enabled', import: 'import_enabled' } as const;
 
 /**
- * Both are off in a new Work, so the refusal says where to switch them on. The API answers "off"
- * for a repository it cannot read as well. The settings of the Work tell the two apart: they say
+ * Both are off in a new Work, so the refusal says where to switch them on. An older API answers
+ * "off" for a repository it cannot read as well. The settings of the Work tell the two apart: they say
  * that they could not be read, or are the ones of the last time, with the switch on.
  */
 export async function refuseSwitchedOff(

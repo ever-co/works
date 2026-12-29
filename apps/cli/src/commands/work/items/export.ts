@@ -12,7 +12,7 @@ import {
     type ScriptOptions,
 } from '../../../utils/script-command';
 import { addWorkArgument, loadStep, runOnWork } from '../open-work';
-import { refuseSwitchedOff } from './switches';
+import { refuseSwitchedOff, unreadableRepository } from './switches';
 
 interface ExportOptions extends ScriptOptions {
     output?: string;
@@ -107,6 +107,9 @@ async function download(workId: string, format: ItemFileFormat): Promise<Buffer>
         failed: 'Failed to export the items',
     };
     const settings = await getApiService().getItemExportSettings(workId);
+    if (settings.unavailable) {
+        throw unreadableRepository('settings');
+    }
     if (!settings.export_enabled) {
         await refuseSwitchedOff('export', workId);
     }

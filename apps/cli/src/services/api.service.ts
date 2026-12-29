@@ -106,9 +106,17 @@ export type WorkConfigResponse = ApiResponse<{
 
 export type ItemFileFormat = 'csv' | 'xlsx';
 
+export interface ItemExportSettings {
+    export_enabled: boolean;
+    /** The settings could not be read, so the switch is not known. */
+    unavailable?: boolean;
+}
+
 export interface ItemImportSettings {
     import_enabled: boolean;
     import_max_rows: number;
+    /** The settings could not be read, so the switch is not known. */
+    unavailable?: boolean;
 }
 
 /** One row of an import file after the check. It goes back to the API as it came. */
@@ -430,8 +438,8 @@ export class ApiService {
         return response.data;
     }
 
-    async getItemExportSettings(workId: string): Promise<{ export_enabled: boolean }> {
-        const response = await this.httpClient.get<{ export_enabled: boolean }>(
+    async getItemExportSettings(workId: string): Promise<ItemExportSettings> {
+        const response = await this.httpClient.get<ItemExportSettings>(
             `/works/${workId}/export-items/settings`,
             { timeout: REPOSITORY_TIMEOUT_MS },
         );
