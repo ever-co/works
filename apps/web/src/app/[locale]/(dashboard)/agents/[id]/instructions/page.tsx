@@ -23,19 +23,12 @@ export default async function AgentInstructionsPage({
     const agent = await agentsAPI.get(id);
     if (!agent) notFound();
 
-    const files: AgentFileBody[] = await Promise.all(
-        FILES.map((name) =>
-            agentsAPI.readFile(id, name).catch(
-                () =>
-                    ({
-                        name,
-                        body: '',
-                        hash: '',
-                        storage: 'db' as const,
-                    }) satisfies AgentFileBody,
-            ),
-        ),
+    // A file that could not be read is left out, so the editor offers to read it again. An empty
+    // text in its place would look like the person's own one is gone.
+    const answers = await Promise.all(
+        FILES.map((name) => agentsAPI.readFile(id, name).catch(() => null)),
     );
+    const files = answers.filter((file): file is AgentFileBody => file !== null);
 
     // FL-06 P3 (spec FR-27): the Fleet actions section, while sessions on computers are on.
     const fleetActions =

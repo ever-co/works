@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
     keepAgentFileVersionAction,
+    readAgentFileAction,
     restoreAgentFileVersionAction,
 } from '@/app/actions/agent-file-versions';
 import type { AgentFileBody, AgentFileName } from '@/lib/api/agents';
@@ -27,6 +28,7 @@ export interface AgentFileDraft {
 
 export type RestoreOutcome = 'restored' | 'conflict' | 'failed';
 
+/** A file without a draft could not be read, so the page doesn't know its text. */
 export type AgentFileDrafts = Partial<Record<AgentFileName, AgentFileDraft>>;
 
 const NO_DRAFT: AgentFileDraft = {
@@ -38,15 +40,14 @@ const NO_DRAFT: AgentFileDraft = {
     keepReplaced: false,
 };
 
+function draftAsRead(file: AgentFileBody): AgentFileDraft {
+    return { ...NO_DRAFT, text: file.body, savedText: file.body, hash: file.hash };
+}
+
 function draftsOf(files: AgentFileBody[]): AgentFileDrafts {
     const drafts: AgentFileDrafts = {};
     for (const file of files) {
-        drafts[file.name] = {
-            ...NO_DRAFT,
-            text: file.body,
-            savedText: file.body,
-            hash: file.hash,
-        };
+        drafts[file.name] = draftAsRead(file);
     }
     return drafts;
 }
@@ -89,6 +90,15 @@ export function useAgentFileDrafts(agentId: string, files: AgentFileBody[]) {
             }
         },
         [change, draftOf],
+    );
+
+    /** Read a file that could not be read when the page opened. When it fails again, nothing changes. */
+    const readAgain = useCallback(
+        async (name: AgentFileName) => {
+            const answer = await readAgentFileAction(agentId, name).catch(() => null);
+            if (answer?.ok) change(name, draftAsRead(answer.data));
+        },
+        [agentId, change],
     );
 
     const inTurn = useCallback(<T>(work: () => Promise<T>): Promise<T> => {
@@ -278,5 +288,5 @@ export function useAgentFileDrafts(agentId: string, files: AgentFileBody[]) {
         };
     }, [agentId, saveAll]);
 
-    return { drafts, edit, save, savedElsewhere, keepMine, takeOther, restore };
+    return { drafts, readAgain, edit, save, savedElsewhere, keepMine, takeOther, restore };
 }
