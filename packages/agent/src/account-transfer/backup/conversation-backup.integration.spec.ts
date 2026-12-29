@@ -9,7 +9,7 @@ import { TypeOrmBackupRowSource } from './backup-row-source';
 import { BACKUP_COLLECTORS } from './collectors';
 import type { BackupCollectContext, BackupEntityQuery } from './collectors/collector.types';
 
-async function withConversations(test: (...args: [DataSource]) => Promise<void>): Promise<void> {
+async function withConversations(test: ReturnType<typeof archiveCheck>): Promise<void> {
     const dataSource = new DataSource({
         type: 'better-sqlite3',
         database: ':memory:',
@@ -57,8 +57,8 @@ function contextFor(
     };
 }
 
-async function checkArchive(organizationId: string | null, fullHistory: boolean) {
-    await withConversations(async (dataSource) => {
+function archiveCheck(organizationId: string | null, fullHistory: boolean) {
+    return async (dataSource: DataSource) => {
         const source = new TypeOrmBackupRowSource(dataSource);
         const clean = randomUUID();
         const labelled = randomUUID();
@@ -160,7 +160,7 @@ async function checkArchive(organizationId: string | null, fullHistory: boolean)
             metadata: { wasSet: true },
         });
         expect(await repository.findOneBy({ id: historical })).toMatchObject({ title: marked });
-    });
+    };
 }
 
 it.each([
@@ -170,9 +170,8 @@ it.each([
     { scope: 'personal', fullHistory: true },
 ])(
     'keeps only safe conversation history in the downloaded workspace archive ($scope, full history $fullHistory)',
-    async ({ scope, fullHistory }) => {
-        await checkArchive(scope === 'personal' ? null : randomUUID(), fullHistory);
-    },
+    ({ scope, fullHistory }) =>
+        withConversations(archiveCheck(scope === 'personal' ? null : randomUUID(), fullHistory)),
 );
 
 it('matches personal and organization tenant ownership before conversation paging', async () => {
