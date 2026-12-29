@@ -34,13 +34,15 @@ const ACCOUNT_BUDGET = {
 
 type Tell = (service: NotificationService) => Promise<unknown>;
 
-/** What a call writes into the table. */
+/** What a call writes into the table, and what it hands on for e-mail and chat. */
 async function stored(tell: Tell) {
     const create = jest.fn(async (dto) => ({ id: 'n', ...dto }));
     const repository = { create, findByDeduplicationKey: jest.fn().mockResolvedValue(null) };
-    await tell(new NotificationService(repository as never));
+    const emit = jest.fn();
+    await tell(new NotificationService(repository as never, { emit } as never));
     const row = create.mock.calls[0][0];
-    return { row, text: row.metadata.text as NotificationText };
+    const [, handedOn] = emit.mock.calls[0];
+    return { row, text: row.metadata.text as NotificationText, handedOn };
 }
 
 function placeholders(sentence: string): string[] {
@@ -100,8 +102,9 @@ describe('the sentences of the notifications', () => {
             (s) => s.notifyMissionBlocked({ userId: 'u', missionId: 'm', missionTitle: 'Tea' }),
         ],
     ])('are stored with every value they need, for %s', async (_name, tell) => {
-        const { text } = await stored(tell);
+        const { text, handedOn } = await stored(tell);
 
+        expect(handedOn.text).toEqual(text);
         const { titles, messages, actions } = NOTIFICATION_TEXTS;
         const sentences = [
             titles[text.title as keyof typeof titles],
