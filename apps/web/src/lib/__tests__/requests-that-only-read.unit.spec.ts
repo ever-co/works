@@ -20,6 +20,7 @@ const CHANGES_ALTHOUGH_ITS_NAME_READS: Record<string, string> = {
     '/organizations/:x/teams': 'creates a team',
     '/works/:x/app-target/check': 'saves the access to the cluster',
     '/works/:x/check-item-health': 'stores the state of the item',
+    '/works/:x/source/refresh': 'follows a repository that was renamed or moved',
 };
 
 const READING_WORDS =
