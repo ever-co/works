@@ -3109,7 +3109,8 @@
             },
             "instructions": {
                 "conflict": "Diese Datei wurde geändert, während Sie geschrieben haben. Ihr Text ist noch hier, aber noch nicht gespeichert.",
-                "saveFailed": "Speichern fehlgeschlagen. Prüfen Sie den Text auf Geheimnisse (Passwörter, Schlüssel), seine Größe (höchstens 64 KB) und Ihre Netzwerkverbindung und versuchen Sie es dann erneut."
+                "saveFailed": "Speichern fehlgeschlagen. Prüfen Sie den Text auf Geheimnisse (Passwörter, Schlüssel), seine Größe (höchstens 64 KB) und Ihre Netzwerkverbindung und versuchen Sie es dann erneut.",
+                "loadFailed": "{file} konnte nicht geladen werden."
             },
             "instructionVersions": {
                 "open": "Frühere Versionen",

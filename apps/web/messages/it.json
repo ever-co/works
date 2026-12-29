@@ -3078,7 +3078,8 @@
             },
             "instructions": {
                 "conflict": "Questo file è cambiato mentre scrivevi. Il tuo testo è ancora qui, ma non è ancora salvato.",
-                "saveFailed": "Salvataggio non riuscito. Verifica che il testo non contenga segreti (password, chiavi) e non superi i 64 KB, controlla la connessione di rete e riprova."
+                "saveFailed": "Salvataggio non riuscito. Verifica che il testo non contenga segreti (password, chiavi) e non superi i 64 KB, controlla la connessione di rete e riprova.",
+                "loadFailed": "Impossibile caricare {file}."
             },
             "instructionVersions": {
                 "open": "Versioni precedenti",

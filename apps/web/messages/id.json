@@ -3078,7 +3078,8 @@
             },
             "instructions": {
                 "conflict": "Berkas ini berubah saat Anda menulis. Teks Anda masih ada di sini, tetapi belum disimpan.",
-                "saveFailed": "Gagal menyimpan. Pastikan teks tidak memuat kata sandi atau kunci, ukurannya tidak melebihi 64 KB, dan jaringan Anda tersambung, lalu coba lagi."
+                "saveFailed": "Gagal menyimpan. Pastikan teks tidak memuat kata sandi atau kunci, ukurannya tidak melebihi 64 KB, dan jaringan Anda tersambung, lalu coba lagi.",
+                "loadFailed": "{file} tidak dapat dimuat."
             },
             "instructionVersions": {
                 "open": "Versi sebelumnya",

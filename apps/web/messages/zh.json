@@ -3078,7 +3078,8 @@
             },
             "instructions": {
                 "conflict": "您编写时，此文件已被更改。您的文本仍在这里，但尚未保存。",
-                "saveFailed": "保存失败。请检查密钥扫描结果、大小上限（64 KB）或网络，然后重试。"
+                "saveFailed": "保存失败。请检查密钥扫描结果、大小上限（64 KB）或网络，然后重试。",
+                "loadFailed": "无法加载 {file}。"
             },
             "instructionVersions": {
                 "open": "早期版本",

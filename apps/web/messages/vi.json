@@ -3078,7 +3078,8 @@
             },
             "instructions": {
                 "conflict": "Tệp này đã thay đổi trong lúc bạn viết. Văn bản của bạn vẫn còn ở đây nhưng chưa được lưu.",
-                "saveFailed": "Lưu thất bại. Hãy kiểm tra kết quả quét thông tin bí mật, giới hạn kích thước (64 KB) hoặc mạng rồi thử lại."
+                "saveFailed": "Lưu thất bại. Hãy kiểm tra kết quả quét thông tin bí mật, giới hạn kích thước (64 KB) hoặc mạng rồi thử lại.",
+                "loadFailed": "Không thể tải {file}."
             },
             "instructionVersions": {
                 "open": "Các phiên bản trước",

@@ -3109,7 +3109,8 @@
             },
             "instructions": {
                 "conflict": "Este archivo cambió mientras escribías. Tu texto sigue aquí, pero todavía no está guardado.",
-                "saveFailed": "No se pudo guardar. Comprueba que el texto no contenga secretos (contraseñas, claves) ni supere los 64 KB, revisa tu conexión de red e inténtalo de nuevo."
+                "saveFailed": "No se pudo guardar. Comprueba que el texto no contenga secretos (contraseñas, claves) ni supere los 64 KB, revisa tu conexión de red e inténtalo de nuevo.",
+                "loadFailed": "No se pudo cargar {file}."
             },
             "instructionVersions": {
                 "open": "Versiones anteriores",

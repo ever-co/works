@@ -3109,7 +3109,8 @@
             },
             "instructions": {
                 "conflict": "Ce fichier a changé pendant que vous écriviez. Votre texte est toujours là, mais il n'est pas encore enregistré.",
-                "saveFailed": "L'enregistrement a échoué. Vérifiez que le texte ne contient aucun secret (mot de passe, clé) et ne dépasse pas 64 Ko, vérifiez votre connexion réseau, puis réessayez."
+                "saveFailed": "L'enregistrement a échoué. Vérifiez que le texte ne contient aucun secret (mot de passe, clé) et ne dépasse pas 64 Ko, vérifiez votre connexion réseau, puis réessayez.",
+                "loadFailed": "Impossible de charger {file}."
             },
             "instructionVersions": {
                 "open": "Versions précédentes",

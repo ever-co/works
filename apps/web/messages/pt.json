@@ -3078,7 +3078,8 @@
             },
             "instructions": {
                 "conflict": "Este arquivo mudou enquanto você escrevia. O seu texto continua aqui, mas ainda não foi salvo.",
-                "saveFailed": "Não foi possível salvar. Verifique se o texto não contém senhas nem chaves (verificação de segredos), se não passa do limite de 64 KB e se a rede está funcionando, e tente novamente."
+                "saveFailed": "Não foi possível salvar. Verifique se o texto não contém senhas nem chaves (verificação de segredos), se não passa do limite de 64 KB e se a rede está funcionando, e tente novamente.",
+                "loadFailed": "Não foi possível carregar {file}."
             },
             "instructionVersions": {
                 "open": "Versões anteriores",
