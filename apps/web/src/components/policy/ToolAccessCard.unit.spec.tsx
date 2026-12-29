@@ -10,12 +10,14 @@ const getToolAccess = vi.fn();
 const changeToolAccess = vi.fn();
 const clearToolAccess = vi.fn();
 const setToolAccessLevel = vi.fn();
+const toastError = vi.hoisted(() => vi.fn());
 
 vi.mock('@/i18n/navigation', () => ({
     Link: ({ children, href }: { children: React.ReactNode; href: string }) => (
         <a href={href}>{children}</a>
     ),
 }));
+vi.mock('sonner', () => ({ toast: { error: toastError } }));
 vi.mock('@/app/actions/tool-access', () => ({
     getToolAccessAction: (...args: unknown[]) => getToolAccess(...args),
     changeToolAccessAction: (...args: unknown[]) => changeToolAccess(...args),
@@ -129,7 +131,9 @@ describe('ToolAccessCard', () => {
 
         fireEvent.click(screen.getByTestId('tools-tool-searchWeb'));
 
-        await screen.findByTestId('tools-save-error');
+        await waitFor(() =>
+            expect(toastError).toHaveBeenCalledWith('The change was not saved. Try again.'),
+        );
         expect(screen.getByTestId('tools-tool-searchWeb')).toBeChecked();
     });
 
@@ -178,6 +182,17 @@ describe('ToolAccessCard', () => {
 
         await waitFor(() => expect(screen.queryByTestId('tools-clear')).not.toBeInTheDocument());
         expect(clearToolAccess).toHaveBeenCalledWith(WORK);
+    });
+
+    it('keeps the question open when the rules could not be removed', async () => {
+        await showCard(['searchWeb']);
+        clearToolAccess.mockResolvedValue({ success: false, reason: 'failed' });
+
+        fireEvent.click(screen.getByTestId('tools-clear'));
+        fireEvent.click(screen.getByTestId('tools-clear-confirm'));
+
+        await waitFor(() => expect(toastError).toHaveBeenCalledOnce());
+        expect(screen.getByTestId('tools-clear-confirm')).toBeEnabled();
     });
 
     it('chooses an access level for the whole Work and says when a rule holds it back', async () => {
