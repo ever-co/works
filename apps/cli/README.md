@@ -108,6 +108,15 @@ Use `--json` for machine-readable output. A Works command exits 3 when a person
 must act and 124 after a wait expires. The release installer prints One's own
 output and maps its person-action exit to 3.
 
+## Test from the source checkout
+
+After building the CLI, run `node --test apps/cli/test/apps-smoke.mjs` from the
+repository root to check both starters. On POSIX (including WSL), with a build
+of `ever-one` that supports `app pack` and `install` on PATH, run
+`node --test apps/cli/test/apps-release-smoke.mjs` to sign a temporary App,
+verify it offline, reject a different digest and compare the loopback response
+with the signed file. The test uses an isolated home directory.
+
 Documentation: [docs.ever.works/cli](https://docs.ever.works/cli/)
 
 Website: [ever.works](https://ever.works)
