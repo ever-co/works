@@ -29,6 +29,7 @@ vi.mock('../constants', () => ({
 import { NoAnswerError } from '../no-answer-error';
 import { BROWSER_WORKSPACE_SCOPE_HEADER } from '../workspace-scope';
 import { ApiResponseError, serverFetch, serverMutation } from './server-api';
+import { upstreamPullRequestsAPI } from './upstream-pull-requests';
 
 const TRY_AGAIN = rawText('pl', 'api.errors.noAnswer');
 const LOOK_FIRST = rawText('pl', 'api.errors.noAnswerToChange');
@@ -193,6 +194,41 @@ describe('serverFetch with an answer that gives no reason', () => {
             'API Error:',
             expect.objectContaining({ statusCode: 502, message: expect.stringContaining('502') }),
         );
+    });
+});
+
+describe('serverFetch with a refusal the caller expects', () => {
+    const noAppWork = {
+        status: 'error',
+        code: 'notAppWork',
+        message: 'Work 1 is not an App Work.',
+    };
+
+    it('hands it over without an error in the log', async () => {
+        fetchMock.mockResolvedValue(Response.json(noAppWork, { status: 422 }));
+
+        const error = await errorOf(upstreamPullRequestsAPI.eligibility('work-1', 'task-1'));
+
+        expect(error).toMatchObject({ statusCode: 422, code: 'notAppWork' });
+        expect(logged).not.toHaveBeenCalled();
+        expect(fetchMock.mock.calls[0][1]).not.toHaveProperty('expectedCodes');
+    });
+
+    it('still writes every other refusal of the same question to the log', async () => {
+        const answer = { ...noAppWork, code: 'upstreamUnreadable' };
+        fetchMock.mockResolvedValue(Response.json(answer, { status: 422 }));
+
+        await errorOf(upstreamPullRequestsAPI.eligibility('work-1', 'task-1'));
+
+        expect(logged).toHaveBeenCalledWith('API Error:', answer);
+    });
+
+    it('writes it to the log for a question that does not expect it', async () => {
+        fetchMock.mockResolvedValue(Response.json(noAppWork, { status: 422 }));
+
+        await errorOf(serverFetch('/works/work-1/app/builds'));
+
+        expect(logged).toHaveBeenCalledWith('API Error:', noAppWork);
     });
 });
 

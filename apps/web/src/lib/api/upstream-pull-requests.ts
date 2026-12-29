@@ -31,7 +31,10 @@ export const upstreamPullRequestsAPI = {
         );
     },
 
-    /** Whether the caller may propose `taskId` upstream (needs edit access; `404` otherwise). */
+    /**
+     * Whether the caller may propose `taskId` upstream (needs edit access; `404` otherwise). A
+     * Task does not say what kind its Work is, so `422 notAppWork` is the usual answer.
+     */
     eligibility: async (
         workId: string,
         taskId?: string | null,
@@ -39,6 +42,7 @@ export const upstreamPullRequestsAPI = {
         const suffix = taskId ? `?taskId=${encodeURIComponent(taskId)}` : '';
         return serverFetch<UpstreamEligibilityAnswer>(
             `/works/${encodeURIComponent(workId)}/upstream-pull-requests/eligibility${suffix}`,
+            { expectedCodes: ['notAppWork'] },
         );
     },
 
