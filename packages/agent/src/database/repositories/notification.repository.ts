@@ -210,6 +210,14 @@ export class NotificationRepository {
         );
     }
 
+    /** {@link settleDeduplicationKeysFrom} for a problem several people were told about. */
+    async settleDeduplicationKeysOfEverybodyFrom(keyStart: string): Promise<void> {
+        await this.repository.update(
+            { deduplicationKey: startsWith(keyStart) },
+            { isDismissed: true, deduplicationKey: null },
+        );
+    }
+
     /**
      * The notification stays as it is; the next one with this key is written as a new row.
      *

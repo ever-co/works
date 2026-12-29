@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { QueryFailedError, Repository } from 'typeorm';
+import { In, QueryFailedError, Repository } from 'typeorm';
 import {
     WorkBudgetAlertState,
     WorkBudgetAlertThreshold,
@@ -52,6 +52,15 @@ export class WorkBudgetAlertStateRepository {
             }
             throw error;
         }
+    }
+
+    /** The next time one of these thresholds is reached in the period, it is told again. */
+    async forget(
+        budgetId: string,
+        periodStart: Date,
+        thresholds: readonly WorkBudgetAlertThreshold[],
+    ): Promise<void> {
+        await this.repository.delete({ budgetId, periodStart, threshold: In([...thresholds]) });
     }
 
     async listForBudget(budgetId: string): Promise<WorkBudgetAlertState[]> {

@@ -125,6 +125,23 @@ export class BudgetGuardService {
         }
     }
 
+    /**
+     * The cap of a budget was changed. A threshold the spend no longer reaches is told again once
+     * it does. Answers those thresholds: what was told about them is out of date.
+     */
+    async forgetUnreachedThresholds(
+        budget: WorkBudget,
+        now: Date = new Date(),
+    ): Promise<WorkBudgetAlertThreshold[]> {
+        const { crossedThresholds } = await this.budgetService.evaluateBudget(budget, now);
+        const unreached = Object.values(WorkBudgetAlertThreshold).filter(
+            (threshold) => !crossedThresholds.includes(threshold),
+        );
+        const periodStart = this.budgetService.getCurrentPeriodStart(now);
+        await this.alertStateRepository.forget(budget.id, periodStart, unreached);
+        return unreached;
+    }
+
     private async dispatchAlertsForCrossedThresholds(
         evaluation: BudgetEvaluation,
         userId: string,

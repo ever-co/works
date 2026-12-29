@@ -144,6 +144,17 @@ function schedulePausedKey(workId: string): string {
     return `schedule_paused_${workId}`;
 }
 
+type WorkBudgetThreshold = '75' | '90' | '100' | 'overage';
+
+function workBudgetKeys(budgetId: string): string {
+    return `budget_${budgetId}_`;
+}
+
+/** The month and the amount of the cap follow. */
+function workBudgetThresholdKeys(budgetId: string, threshold: WorkBudgetThreshold): string {
+    return `${workBudgetKeys(budgetId)}${threshold}_`;
+}
+
 /** `provider`: its name for people, as {@link detectGitProvider} answers it. */
 function gitAuthExpiredKey(provider: string): string {
     return `git_auth_expired_${provider.toLowerCase()}`;
@@ -508,6 +519,27 @@ export class NotificationService {
     /** A person resumed or cancelled the schedule. */
     async settleSchedulePaused(userId: string, workId: string): Promise<void> {
         await this.settle(userId, schedulePausedKey(workId));
+    }
+
+    /** Under the new cap of a Work these thresholds are no longer reached, whoever was told. */
+    async settleWorkBudgetThresholds(
+        budgetId: string,
+        thresholds: readonly WorkBudgetThreshold[],
+    ): Promise<void> {
+        for (const threshold of thresholds) {
+            await this.settleForEverybody(workBudgetThresholdKeys(budgetId, threshold));
+        }
+    }
+
+    /** The budget was deleted. */
+    async settleWorkBudget(budgetId: string): Promise<void> {
+        await this.settleForEverybody(workBudgetKeys(budgetId));
+    }
+
+    private async settleForEverybody(keyStart: string): Promise<void> {
+        await this.settleQuietly(keyStart, () =>
+            this.repository.settleDeduplicationKeysOfEverybodyFrom(keyStart),
+        );
     }
 
     /** The problem is solved: its notification leaves the bell, and the next case is told as new. */
@@ -1054,7 +1086,7 @@ export class NotificationService {
         userId: string;
         workId: string;
         budgetId: string;
-        threshold: '75' | '90' | '100' | 'overage';
+        threshold: WorkBudgetThreshold;
         scope: 'global' | 'plugin';
         pluginId?: string | null;
         currentSpendCents: number;
@@ -1112,7 +1144,7 @@ export class NotificationService {
                 pluginId: args.pluginId,
                 text: words.text,
             },
-            deduplicationKey: `budget_${args.budgetId}_${args.threshold}_${month}`,
+            deduplicationKey: `${workBudgetThresholdKeys(args.budgetId, args.threshold)}${month}_${args.capCents}`,
         });
         await this.dispatchFanout({
             userId: args.userId,

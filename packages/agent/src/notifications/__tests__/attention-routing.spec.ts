@@ -460,7 +460,7 @@ describe('NotificationService — silent records and budget alert routing', () =
                 eventKey,
                 category: NotificationCategory.AI_CREDITS,
                 actionUrl: '/works/w1/settings/budgets-usage',
-                deduplicationKey: `budget_b1_${threshold}_2026-10`,
+                deduplicationKey: `budget_b1_${threshold}_2026-10_1000`,
             });
             const [name, payload] = emitter.emit.mock.calls[0];
             expect(name).toBe(NOTIFICATION_FANOUT_EVENT);
