@@ -189,6 +189,8 @@ POST /api/agents/:id/runs/:runId/interrupt
 
 asks for a **cooperative stop**. The tool loop honours it at its next per-iteration checkpoint, so the run halts _between_ iterations and completes with a summary instead of being killed mid-call. If the run is already terminal you get a `409` — unlike steering, there is no meaningful fallback.
 
+A Task run can also be interrupted once its Agent is done, while its checks run: it then ends without a pull request, and what it changed is [saved on the Task's branch](./task-isolation.md#when-a-run-does-not-end-well).
+
 To kill a run outright, use the existing `POST /api/agents/:id/runs/:runId/cancel`.
 
 ## Awaiting input — the amber badge, and where you answer it
