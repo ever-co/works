@@ -560,6 +560,7 @@ export const HELP_ARTICLES = [
                 level: 3,
             },
             { id: 'the-people-on-a-task', text: 'The people on a Task', level: 2 },
+            { id: 'the-history-of-a-task', text: 'The history of a Task', level: 2 },
             { id: 'watching-a-task', text: 'Watching a Task', level: 2 },
             {
                 id: 'linking-a-pull-request-you-opened-yourself',
@@ -581,6 +582,7 @@ export const HELP_ARTICLES = [
                 text: 'Mentioning somebody in the chat',
                 level: 2,
             },
+            { id: 'files-in-the-chat', text: 'Sending files in the chat', level: 3 },
             { id: 'correcting-your-message', text: 'Correcting your message', level: 3 },
             {
                 id: 'editing-a-task-afterwards',
@@ -671,6 +673,7 @@ export const HELP_ARTICLES = [
             },
             { id: 'at-most-n-open-at-a-time', text: 'At most N open at a time', level: 2 },
             { id: 'when-it-keeps-failing', text: 'When it keeps failing', level: 2 },
+            { id: 'pausing-it-yourself', text: 'Pausing it yourself', level: 2 },
             {
                 id: 'copying-it-or-giving-it-to-another-agent',
                 text: 'Copying it or giving it to another Agent',
@@ -1064,6 +1067,11 @@ export const HELP_ARTICLES = [
             {
                 id: 'attaching-skills-to-agents',
                 text: 'Attaching Skills to Agents',
+                level: 2,
+            },
+            {
+                id: 'repairing-a-skill-that-is-not-ready',
+                text: 'Repairing a Skill that is not ready',
                 level: 2,
             },
             {
