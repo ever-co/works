@@ -4442,7 +4442,9 @@
                 "runBudgetReachedNotSaved": "Arrêtée au plafond de {cap} pour une exécution. Les modifications de cette exécution n’ont pas pu être enregistrées sur la branche de cette Tâche. Reprenez l’exécution pour continuer avec le même plafond.",
                 "answerRoutingFailed": "Enregistré, mais impossible de l’envoyer à l’exécution comme réponse à la question. Consultez la question dans la Boîte de réception et répondez-y si elle est encore ouverte.",
                 "answerTooLong": "Enregistré, mais pas envoyé comme réponse à la question : le texte dépasse {limit} caractères. Raccourcissez-le et renvoyez-le, ou répondez dans la Boîte de réception.",
-                "answerWithdrawn": "La réponse précédente à « {question} » a été retirée. Une nouvelle réponse est attendue."
+                "answerWithdrawn": "La réponse précédente à « {question} » a été retirée. Une nouvelle réponse est attendue.",
+                "approvedActionDone": "Ce qui a été approuvé est fait : {action}",
+                "approvedActionFailed": "Ce qui a été approuvé n’a pas pu être fait : {action}. La raison figure dans la décision, dans « Mes décisions »."
             },
             "changesSheet": {
                 "title": "Modifications",

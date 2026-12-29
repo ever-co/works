@@ -4442,7 +4442,9 @@
                 "runBudgetReachedNotSaved": "An der Obergrenze von {cap} für eine Ausführung gestoppt. Die Änderungen dieser Ausführung konnten nicht im Branch dieser Aufgabe gespeichert werden. Setzen Sie die Ausführung fort, um mit derselben Obergrenze weiterzumachen.",
                 "answerRoutingFailed": "Gespeichert, konnte aber nicht als Antwort auf die Frage an die Ausführung gesendet werden. Sehen Sie sich die Frage im Posteingang an und antworten Sie dort, falls sie noch offen ist.",
                 "answerTooLong": "Gespeichert, aber nicht als Antwort auf die Frage gesendet: Der Text ist länger als {limit} Zeichen. Kürzen Sie ihn und senden Sie ihn erneut, oder antworten Sie im Posteingang.",
-                "answerWithdrawn": "Die frühere Antwort auf „{question}“ wurde zurückgenommen. Eine neue steht noch aus."
+                "answerWithdrawn": "Die frühere Antwort auf „{question}“ wurde zurückgenommen. Eine neue steht noch aus.",
+                "approvedActionDone": "Das Freigegebene ist erledigt: {action}",
+                "approvedActionFailed": "Das Freigegebene konnte nicht ausgeführt werden: {action}. Den Grund nennt die Entscheidung in „Meine Entscheidungen“."
             },
             "changesSheet": {
                 "title": "Änderungen",

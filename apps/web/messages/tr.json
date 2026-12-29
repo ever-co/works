@@ -4411,7 +4411,9 @@
                 "runBudgetReachedNotSaved": "Tek çalıştırma için {cap} limitinde durduruldu. Bu çalıştırmanın değişiklikleri bu Görevin dalına kaydedilemedi. Aynı limitle devam etmek için çalıştırmayı sürdürün.",
                 "answerRoutingFailed": "Kaydedildi, ancak sorunun yanıtı olarak çalıştırmaya gönderilemedi. Soruyu gelen kutusunda kontrol edin ve hâlâ açıksa orada yanıtlayın.",
                 "answerTooLong": "Kaydedildi, ancak sorunun yanıtı olarak gönderilmedi: {limit} karakterden uzun. Kısaltıp yeniden gönderin veya gelen kutusunda yanıtlayın.",
-                "answerWithdrawn": "\"{question}\" için verilen önceki yanıt geri çekildi. Yeni bir yanıt bekleniyor."
+                "answerWithdrawn": "\"{question}\" için verilen önceki yanıt geri çekildi. Yeni bir yanıt bekleniyor.",
+                "approvedActionDone": "Onaylanan iş yapıldı: {action}",
+                "approvedActionFailed": "Onaylanan iş yapılamadı: {action}. Nedeni “Kararlarım” içindeki kararda yazıyor."
             },
             "changesSheet": {
                 "title": "Değişiklikler",

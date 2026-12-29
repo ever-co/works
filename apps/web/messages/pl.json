@@ -4411,7 +4411,9 @@
                 "runBudgetReachedNotSaved": "Zatrzymano na limicie {cap} dla jednego uruchomienia. Nie udało się zapisać zmian z tego uruchomienia w gałęzi tego Zadania. Wznów uruchomienie, aby kontynuować z tym samym limitem.",
                 "answerRoutingFailed": "Zapisano, ale nie udało się wysłać tego do uruchomienia jako odpowiedzi na pytanie. Sprawdź pytanie w Skrzynce odbiorczej i odpowiedz tam, jeśli nadal jest otwarte.",
                 "answerTooLong": "Zapisano, ale nie wysłano jako odpowiedzi na pytanie: tekst ma więcej niż {limit} znaków. Skróć go i wyślij ponownie albo odpowiedz w Skrzynce odbiorczej.",
-                "answerWithdrawn": "Wcześniejsza odpowiedź na „{question}” została wycofana. Czeka na nową."
+                "answerWithdrawn": "Wcześniejsza odpowiedź na „{question}” została wycofana. Czeka na nową.",
+                "approvedActionDone": "Zatwierdzone działanie wykonano: {action}",
+                "approvedActionFailed": "Nie udało się wykonać zatwierdzonego działania: {action}. Powód jest w decyzji, w sekcji „Moje decyzje”."
             },
             "changesSheet": {
                 "title": "Zmiany",

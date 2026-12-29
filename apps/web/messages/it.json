@@ -4411,7 +4411,9 @@
                 "runBudgetReachedNotSaved": "Fermata al limite di {cap} per una singola esecuzione. Non è stato possibile salvare le modifiche di questa esecuzione nel branch di questo Task. Riprendi l’esecuzione per continuare con lo stesso limite.",
                 "answerRoutingFailed": "Salvato, ma non è stato possibile inviarlo all’esecuzione come risposta alla domanda. Controlla la domanda nella Inbox e rispondi lì se è ancora aperta.",
                 "answerTooLong": "Salvato, ma non inviato come risposta alla domanda: il testo supera i {limit} caratteri. Accorcialo e invialo di nuovo, oppure rispondi nella Inbox.",
-                "answerWithdrawn": "La risposta precedente a «{question}» è stata ritirata. Se ne attende una nuova."
+                "answerWithdrawn": "La risposta precedente a «{question}» è stata ritirata. Se ne attende una nuova.",
+                "approvedActionDone": "Ciò che è stato approvato è fatto: {action}",
+                "approvedActionFailed": "Non è stato possibile fare ciò che è stato approvato: {action}. Il motivo è nella decisione, in “Le mie decisioni”."
             },
             "changesSheet": {
                 "title": "Modifiche",

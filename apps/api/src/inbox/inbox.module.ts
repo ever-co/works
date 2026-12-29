@@ -81,6 +81,7 @@ import { InboxDecisionSweepCronService } from './inbox-decision-sweep-cron.servi
                     // endpoints) closes its Inbox mirror too.
                     escalationResolved: (input) => inbox().escalationResolved(input),
                     proposalDecided: (input) => inbox().proposalDecided(input),
+                    proposalDropped: (proposalId) => inbox().proposalDropped(proposalId),
                 };
             },
         },
@@ -104,6 +105,19 @@ import { InboxDecisionSweepCronService } from './inbox-decision-sweep-cron.servi
                 answerWithdrawn: async ({ userId, taskId, question }) => {
                     const chat = moduleRef.get(TaskChatService, { strict: false });
                     const line = taskThreadPost('answerWithdrawn', { question });
+                    await chat.post(userId, {
+                        taskId,
+                        authorType: 'system',
+                        authorId: null,
+                        body: renderTaskThreadPost(line),
+                        messageKey: line.key,
+                        messageParams: line.params ?? null,
+                    });
+                },
+                approvedActionFinished: async ({ userId, taskId, action, done }) => {
+                    const chat = moduleRef.get(TaskChatService, { strict: false });
+                    const leaf = done ? 'approvedActionDone' : 'approvedActionFailed';
+                    const line = taskThreadPost(leaf, { action });
                     await chat.post(userId, {
                         taskId,
                         authorType: 'system',

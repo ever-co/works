@@ -4411,7 +4411,9 @@
                 "runBudgetReachedNotSaved": "Parada no limite de {cap} para uma execução. Não foi possível salvar as alterações desta execução no branch desta Tarefa. Retome a execução para continuar com o mesmo limite.",
                 "answerRoutingFailed": "Salvo, mas não foi possível enviá-lo à execução como resposta à pergunta. Confira a pergunta na Caixa de entrada e responda lá se ela ainda estiver aberta.",
                 "answerTooLong": "Salvo, mas não enviado como resposta à pergunta: tem mais de {limit} caracteres. Encurte o texto e envie de novo, ou responda na Caixa de entrada.",
-                "answerWithdrawn": "A resposta anterior a \"{question}\" foi retirada. Falta uma nova."
+                "answerWithdrawn": "A resposta anterior a \"{question}\" foi retirada. Falta uma nova.",
+                "approvedActionDone": "O que foi aprovado está feito: {action}",
+                "approvedActionFailed": "Não foi possível fazer o que foi aprovado: {action}. O motivo está na decisão, em “Minhas decisões”."
             },
             "changesSheet": {
                 "title": "Alterações",
