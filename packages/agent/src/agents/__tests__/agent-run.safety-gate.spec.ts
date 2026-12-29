@@ -187,6 +187,41 @@ describe('AgentRunService — the safety gate at the tool choke point', () => {
         expect(appendedRows().some((row) => row.step === 'safety-gate')).toBe(false);
     });
 
+    it('keeps a stopped call with its content and tells the Agent to go on', async () => {
+        const evaluate = jest.fn().mockResolvedValue({
+            decision: 'held',
+            railId: 'ladder',
+            category: 'message.external',
+            rung: 'ask',
+            reasonCode: 'rung-held',
+            summary: 'It waits for your approval.',
+        });
+        const hold = jest.fn().mockResolvedValue({ decisionId: 'p1', expiresAt: new Date() });
+        const service = makeSvc({ evaluate } as never);
+        Object.assign(service, { heldActions: { hold } });
+        callTransitionTask();
+
+        await service.execute(ctx);
+
+        expect(hold).toHaveBeenCalledWith({
+            userId: 'u1',
+            agentId: 'a1',
+            runId: 'r1',
+            taskId: 't1',
+            tool: 'transitionTask',
+            args: { to: 'done' },
+            category: 'message.external',
+            railId: 'ladder',
+            rung: 'ask',
+        });
+        expect(toolResultMessage()).toMatchObject({
+            held: true,
+            decisionId: 'p1',
+            retryable: false,
+            hint: expect.stringContaining('Do not call it again'),
+        });
+    });
+
     it('asks the gate with the platform entry point, never the arguments', async () => {
         // FR-4 / FR-15 — classification comes from the descriptor the platform
         // resolved, and nothing the model produced is passed along.
