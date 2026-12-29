@@ -11048,7 +11048,7 @@
                     "products": {
                         "title": "Agregar nuevo producto",
                         "submit": "Agregar producto",
-                        "titlePlaceholder": "Introduzca el nombre del producto"
+                        "titlePlaceholder": "Introduce el nombre del producto"
                     }
                 },
                 "byKind": {

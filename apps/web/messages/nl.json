@@ -12832,11 +12832,11 @@
                     "backToList": "Alle documenten",
                     "empty": "Selecteer een document in de structuur, of sleep een bestand naar de structuur om het te uploaden.",
                     "forViewers": {
-                        "select": "Selecteer een document in de structuur om het te lezen. Vraag een beheerder van dit Work om de rol Redacteur als u documenten wilt toevoegen of wijzigen.",
-                        "empty": "Dit Work heeft nog geen eigen documenten. Zodra een Redacteur er een toevoegt, kunt u het hier lezen. Vraag een beheerder van dit Work om de rol Redacteur als u zelf documenten wilt toevoegen.",
+                        "select": "Selecteer een document in de structuur om het te lezen. Vraag een beheerder van dit Work om de rol Redacteur als je documenten wilt toevoegen of wijzigen.",
+                        "empty": "Dit Work heeft nog geen eigen documenten. Zodra een Redacteur er een toevoegt, kun je het hier lezen. Vraag een beheerder van dit Work om de rol Redacteur als je zelf documenten wilt toevoegen.",
                         "tree": "Nog geen documenten. Wat een Redacteur toevoegt, verschijnt hier.",
                         "originals": "Nog geen originele bestanden. Wat een Redacteur uploadt, verschijnt hier.",
-                        "drop": "U kunt hier lezen, maar geen bestanden toevoegen. Vraag een beheerder van dit Work om de rol Redacteur."
+                        "drop": "Je kunt hier lezen, maar geen bestanden toevoegen. Vraag een beheerder van dit Work om de rol Redacteur."
                     },
                     "tab": {
                         "kb": "Kennisbank",
