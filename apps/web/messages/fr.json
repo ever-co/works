@@ -19657,6 +19657,7 @@
             },
             "paused": "En pause",
             "lastFailed": "Échec du dernier message",
+            "verifiedHint": "Le message de test a été accepté.",
             "actions": {
                 "test": "Tester",
                 "testing": "Test en cours…",

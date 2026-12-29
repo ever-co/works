@@ -35,6 +35,14 @@ export interface CreateChannelDto {
 
 export type UpdateChannelDto = Partial<CreateChannelDto> & { disabled?: boolean };
 
+export interface NotificationChannelTestAnswer {
+    status: string;
+    error?: string;
+    providerMessageId?: string;
+    /** Whether the channel carries the "Verified" mark after the test. */
+    verified?: boolean;
+}
+
 export const notificationChannelsAPI = {
     /** Active channels. `includeDisabled` adds the paused ones and the last delivery of each. */
     list: async (options: { includeDisabled?: boolean } = {}) => {
@@ -76,7 +84,7 @@ export const notificationChannelsAPI = {
         });
     },
     sendTest: async (id: string) => {
-        return serverMutation<{ status: string; error?: string; providerMessageId?: string }>({
+        return serverMutation<NotificationChannelTestAnswer>({
             method: 'POST',
             endpoint: `/notification-channels/${id}/test`,
             data: {},

@@ -226,6 +226,57 @@ describe('what can be done with a channel after it was added', () => {
         expect(screen.queryByText('Last message failed')).toBeNull();
     });
 
+    it('shows that a test message was accepted, and that a later one was not', async () => {
+        const hint = 'The test message was accepted.';
+        actions.sendNotificationChannelTest.mockResolvedValueOnce({
+            success: true,
+            status: 'delivered',
+            verified: true,
+        });
+        actions.sendNotificationChannelTest.mockResolvedValueOnce({
+            success: false,
+            error: 'Webhook failed (404): no_service',
+            verified: false,
+        });
+        renderPage([TEAM_CHANNEL]);
+        expect(screen.queryByText(hint)).toBeNull();
+
+        press('Test');
+        expect(await screen.findByText(hint)).toBeInTheDocument();
+
+        press('Test');
+        expect(await screen.findByText('✗ Webhook failed (404): no_service')).toBeVisible();
+        expect(screen.queryByText(hint)).toBeNull();
+    });
+
+    it('keeps the mark and the page when the answer of a test got lost', async () => {
+        actions.sendNotificationChannelTest.mockRejectedValue(new Error('offline'));
+        renderPage([{ ...TEAM_CHANNEL, verified: true }]);
+
+        press('Test');
+
+        expect(await screen.findByText(/^✗ /)).toBeVisible();
+        expect(screen.getByRole('button', { name: 'Test' })).toBeEnabled();
+        expect(screen.getByText('The test message was accepted.')).toBeInTheDocument();
+    });
+
+    it('keeps what was typed for a new channel when the connection drops', async () => {
+        actions.createNotificationChannel.mockRejectedValue(new Error('offline'));
+        renderPage([]);
+
+        press('Add channel');
+        fireEvent.change(screen.getByRole('combobox'), { target: { value: 'slack-channel' } });
+        type('Name', 'Shop alerts');
+        type('Incoming Webhook URL', NEW_ADDRESS);
+        press('Create channel');
+
+        await waitFor(() =>
+            expect(screen.getByRole('button', { name: 'Create channel' })).toBeEnabled(),
+        );
+        expect(screen.getByLabelText('Name')).toHaveValue('Shop alerts');
+        expect(screen.getByLabelText('Incoming Webhook URL')).toHaveValue(NEW_ADDRESS);
+    });
+
     it('gives the actions a line of their own below the name where the table is narrow', async () => {
         actions.sendNotificationChannelTest.mockResolvedValue({
             success: false,

@@ -1,3 +1,4 @@
+import { isDeepStrictEqual } from 'node:util';
 import {
     BadRequestException,
     ConflictException,
@@ -9,7 +10,10 @@ import {
     NotificationChannelRepository,
 } from '@ever-works/agent/database';
 import type { NotificationChannel } from '@ever-works/agent/entities';
-import { NotificationChannelFacadeService } from '@ever-works/agent/facades';
+import {
+    NotificationChannelFacadeService,
+    type NotificationChannelFanoutResult,
+} from '@ever-works/agent/facades';
 import {
     toDeliveryView,
     type ChannelDeliveryView,
@@ -26,6 +30,14 @@ export interface UpdateChannelInput {
     readonly name?: string;
     readonly targetConfig?: Record<string, unknown>;
     readonly disabled?: boolean;
+}
+
+export interface ChannelTestAnswer {
+    readonly status: string;
+    readonly error?: string;
+    readonly providerMessageId?: string;
+    /** Whether the channel carries the "Verified" mark after this test. */
+    readonly verified: boolean;
 }
 
 // Security: hard cap on the number of channels a single user can own.
@@ -121,7 +133,11 @@ export class NotificationChannelsService {
         }
         const patch: Partial<NotificationChannel> = {};
         if (input.name) patch.name = input.name;
-        if (input.targetConfig) patch.targetConfig = input.targetConfig;
+        if (input.targetConfig) {
+            patch.targetConfig = input.targetConfig;
+            const isSameTarget = isDeepStrictEqual(input.targetConfig, channel.targetConfig);
+            if (!isSameTarget) patch.verified = false;
+        }
         if (typeof input.disabled === 'boolean')
             patch.disabledAt = input.disabled ? new Date() : null;
         await this.channels.update(id, patch);
@@ -135,12 +151,9 @@ export class NotificationChannelsService {
 
     /**
      * Send a test message via the channel. Surfaces the result to the
-     * UI "Test" button.
+     * UI "Test" button, and sets or takes away the "Verified" mark.
      */
-    async sendTest(
-        userId: string,
-        id: string,
-    ): Promise<{ status: string; error?: string; providerMessageId?: string }> {
+    async sendTest(userId: string, id: string): Promise<ChannelTestAnswer> {
         const row = await this.findOwnedOrThrow(userId, id);
         const result = await this.facade.sendDirect(
             row.id,
@@ -150,11 +163,34 @@ export class NotificationChannelsService {
             },
             { userId },
         );
+        const verified = await this.rememberTest(userId, row, result);
         return {
             status: result.status,
             error: result.error,
             providerMessageId: result.providerMessageId,
+            verified,
         };
+    }
+
+    /** Answers whether the channel carries the mark afterwards. */
+    private async rememberTest(
+        userId: string,
+        tested: NotificationChannel,
+        result: NotificationChannelFanoutResult,
+    ): Promise<boolean> {
+        const current = await this.channels.findByIdForUser(tested.id, userId);
+        if (!current) return false;
+        // Nothing is sent through a paused channel, so its test says nothing.
+        if (current.disabledAt) return current.verified;
+        // The details were replaced while the message was on its way.
+        const isSameTarget = isDeepStrictEqual(current.targetConfig, tested.targetConfig);
+        if (!isSameTarget) return current.verified;
+
+        const wasAccepted = result.status !== 'failed' && !result.error;
+        if (current.verified !== wasAccepted) {
+            await this.channels.update(current.id, { verified: wasAccepted });
+        }
+        return wasAccepted;
     }
 
     private async findOwnedOrThrow(userId: string, id: string): Promise<NotificationChannel> {

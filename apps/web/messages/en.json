@@ -19835,6 +19835,7 @@
             },
             "paused": "Paused",
             "lastFailed": "Last message failed",
+            "verifiedHint": "The test message was accepted.",
             "actions": {
                 "test": "Test",
                 "testing": "Testing…",

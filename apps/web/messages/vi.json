@@ -19658,6 +19658,7 @@
             },
             "paused": "Đã tạm dừng",
             "lastFailed": "Tin nhắn gần nhất gửi thất bại",
+            "verifiedHint": "Tin nhắn thử đã được chấp nhận.",
             "actions": {
                 "test": "Gửi thử",
                 "testing": "Đang gửi thử…",

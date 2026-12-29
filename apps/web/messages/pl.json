@@ -19658,6 +19658,7 @@
             },
             "paused": "Wstrzymany",
             "lastFailed": "Ostatnia wiadomość nie dotarła",
+            "verifiedHint": "Wiadomość testowa została przyjęta.",
             "actions": {
                 "test": "Testuj",
                 "testing": "Testowanie…",

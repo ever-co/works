@@ -19658,6 +19658,7 @@
             },
             "paused": "Dijeda",
             "lastFailed": "Pesan terakhir gagal",
+            "verifiedHint": "Pesan uji coba telah diterima.",
             "actions": {
                 "test": "Uji",
                 "testing": "Menguji…",
