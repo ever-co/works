@@ -151,4 +151,6 @@ export interface ExportPayload {
  */
 export interface ExportSettingsResponse {
     export_enabled: boolean;
+    /** The settings could not be read, so `false` above does not mean "switched off". */
+    unavailable?: true;
 }

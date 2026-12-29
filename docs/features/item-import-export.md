@@ -81,6 +81,8 @@ The download is named `items-export-<YYYY-MM-DD>.csv` (or `.xlsx`). It contains 
 
 Export is available to anyone who can view the Work's items; **Import** additionally requires edit permission on the Work (see [Work Members](./work-members.md)). Every export is written to the [Activity log](./activity.md) as an `EXPORT` / `items.exported` entry carrying the row count and format.
 
+When the repository of the Work cannot be read, for example because its Git account has to be connected again, there is no file at all: the page says that the items could not be read, and nothing is written to the Activity log. The Export and Import buttons stay on the page in that case. They are hidden only while the feature is switched off.
+
 ### The column contract
 
 One list of columns drives export, the import template, and the import validator.
@@ -176,7 +178,7 @@ flowchart LR
 | **4. Confirm** | Pick **Duplicate handling** (`Skip duplicates` — recommended — or `Update existing items`) and **Default status for new items** (`Pending` or `Published`), then read the live summary of how many rows will be created, updated or skipped.                                            |
 | **5. Results** | Created / Updated / Skipped / Errors counts, the pull-request link when one was opened, a direct-commit note when it was not, and a per-row error list when the executor hit problems.                                                                                                  |
 
-Steps 1&ndash;3 are a **dry run**: the file is parsed and validated server-side, existing items are re-read for duplicate detection, and nothing at all is written. The first write happens when you press **Confirm Import**.
+Steps 1&ndash;3 are a **dry run**: the file is parsed and validated server-side, existing items are re-read for duplicate detection, and nothing at all is written. The first write happens when you press **Confirm Import**. When the existing items cannot be read, the wizard says so and checks nothing, because every row would look new.
 
 ### What Confirm Import actually does
 
@@ -242,6 +244,8 @@ Every route sits on the Works API, requires a session or API key, and is gated b
 | `POST` | `/api/works/:id/import-items/validate`                | `multipart/form-data`: `file` plus an optional JSON `mapping`. Returns headers, a suggested mapping, per-row validation and a summary. Writes nothing.                                                                   |
 | `POST` | `/api/works/:id/import-items`                         | Executes an import from `{ rows, duplicate_strategy?, default_status? }`. Returns the counts plus `pr_url` / `pr_number`, or `direct_commit`, and `pages_not_renewed` when the page of a changed item could not be read. |
 
+While the repository of the Work cannot be read, the export and every import route answer `503` with `code: items_unavailable` and change nothing. The two `settings` routes then carry `"unavailable": true`: the `false` beside it means "not known", not "switched off".
+
 Export a directory to CSV:
 
 ```bash
@@ -278,6 +282,7 @@ Use Work Import to bring an existing directory or awesome-list repository onto t
 | ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
 | No **Export** or **Import** button on the Items tab        | The matching toggle is off, or you lack edit permission (Import only). Re-check Settings → Item Import & Export.                          |
 | `404 Item export/import is not enabled for this directory` | The same cause, seen from the API side.                                                                                                   |
+| `503 code: items_unavailable`                              | The repository of the Work could not be read. Try again, or connect the Git account of its owner again.                                   |
 | `400 code: RowCountExceeded`                               | The file has more rows than `import_max_rows`. Raise the cap (up to 2000) or split the file.                                              |
 | `400 code: ParseError` on an Excel file                    | Legacy `.xls` binary or a password-protected workbook. Re-save as `.xlsx`.                                                                |
 | `400 code: ParseError` on a CSV                            | Not well-formed UTF-8. Re-export from your spreadsheet as UTF-8 CSV.                                                                      |

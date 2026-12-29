@@ -245,6 +245,37 @@ interface ExecuteImportRequestBody {
     default_status?: string;
 }
 
+interface ImportSettingsResponse {
+    import_enabled: boolean;
+    import_max_rows: number;
+    /** The settings could not be read, so `false` above does not mean "switched off". */
+    unavailable?: true;
+}
+
+/** True when the repository behind the answer could not be read: its empty values say nothing. */
+function isUnavailable(answer: object | null | undefined): boolean {
+    if (!answer || !('unavailable' in answer)) return false;
+    return answer.unavailable === true;
+}
+
+/**
+ * Items, or the switches for them, that could not be read are neither "no items" nor "switched
+ * off": an empty export looks like a backup, and an import would call every row new.
+ */
+function refuseUnavailable(
+    answer: object | null | undefined,
+    whatDidNotHappen: 'exported' | 'imported',
+): void {
+    if (!isUnavailable(answer)) return;
+    throw new ServiceUnavailableException({
+        status: 'error',
+        code: 'items_unavailable',
+        message:
+            `The items could not be read right now. Nothing was ${whatDidNotHappen}. ` +
+            'Try again, or check the Git connection of this Work.',
+    });
+}
+
 function buildImportActivitySummary(result: ImportResult): string {
     const parts: string[] = [`Imported ${result.created} items`];
     if (result.updated > 0) parts.push(`${result.updated} updated`);
@@ -1158,7 +1189,7 @@ export class WorksController {
     @ApiOperation({
         summary: 'Get export-items feature flag',
         description:
-            'Returns whether CSV/Excel item export is enabled for this directory. The UI uses this to hide the export button when the feature is off.',
+            'Returns whether CSV/Excel item export is enabled for this directory. The UI uses this to hide the export button when the feature is off. `unavailable: true` says that the settings could not be read, so the flag is not known.',
     })
     @ApiParam({ name: 'id', description: 'Work ID' })
     @ApiResponse({ status: 200, description: 'Export feature flag' })
@@ -1168,7 +1199,13 @@ export class WorksController {
     ): Promise<ExportSettingsResponse> {
         const user = await this.authService.getUser(auth.userId);
         const result = await this.workQueryService.workConfig(id, user);
-        return { export_enabled: !!result.config?.settings?.export_enabled };
+        const settings: ExportSettingsResponse = {
+            export_enabled: !!result.config?.settings?.export_enabled,
+        };
+        if (isUnavailable(result)) {
+            settings.unavailable = true;
+        }
+        return settings;
     }
 
     @Get('works/:id/export-items')
@@ -1181,6 +1218,7 @@ export class WorksController {
     @ApiQuery({ name: 'format', enum: EXPORT_FORMATS, description: 'csv or xlsx' })
     @ApiResponse({ status: 200, description: 'Item export download' })
     @ApiResponse({ status: 404, description: 'Export is not enabled for this directory' })
+    @ApiResponse({ status: 503, description: 'The items or the settings could not be read' })
     async exportWorkItems(
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id') id: string,
@@ -1196,6 +1234,7 @@ export class WorksController {
         }
         const user = await this.authService.getUser(auth.userId);
         const configResult = await this.workQueryService.workConfig(id, user);
+        refuseUnavailable(configResult, 'exported');
         if (!configResult.config?.settings?.export_enabled) {
             throw new NotFoundException({
                 status: 'error',
@@ -1203,6 +1242,7 @@ export class WorksController {
             });
         }
         const itemsResult = await this.workQueryService.workItems(id, user);
+        refuseUnavailable(itemsResult, 'exported');
         const items = itemsResult.items ?? [];
         const { work } = await this.workOwnershipService.ensureCanView(id, user.id);
         const payload = await this.itemExportService.exportItems(
@@ -1230,21 +1270,25 @@ export class WorksController {
     @ApiOperation({
         summary: 'Get import-items feature flag',
         description:
-            'Returns whether CSV/Excel item import is enabled for this directory, plus the per-directory max-rows cap. The UI uses this to hide the import button and to validate file size client-side.',
+            'Returns whether CSV/Excel item import is enabled for this directory, plus the per-directory max-rows cap. The UI uses this to hide the import button and to validate file size client-side. `unavailable: true` says that the settings could not be read, so the flag is not known.',
     })
     @ApiParam({ name: 'id', description: 'Work ID' })
     @ApiResponse({ status: 200, description: 'Import feature flag + max rows' })
     async getImportItemsSettings(
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id') id: string,
-    ): Promise<{ import_enabled: boolean; import_max_rows: number }> {
+    ): Promise<ImportSettingsResponse> {
         const user = await this.authService.getUser(auth.userId);
         const result = await this.workQueryService.workConfig(id, user);
-        const settings = result.config?.settings;
-        return {
-            import_enabled: !!settings?.import_enabled,
-            import_max_rows: effectiveImportMaxRows(settings?.import_max_rows),
+        const stored = result.config?.settings;
+        const settings: ImportSettingsResponse = {
+            import_enabled: !!stored?.import_enabled,
+            import_max_rows: effectiveImportMaxRows(stored?.import_max_rows),
         };
+        if (isUnavailable(result)) {
+            settings.unavailable = true;
+        }
+        return settings;
     }
 
     @Get('works/:id/import-items/sample')
@@ -1257,6 +1301,7 @@ export class WorksController {
     @ApiQuery({ name: 'format', enum: EXPORT_FORMATS, description: 'csv or xlsx' })
     @ApiResponse({ status: 200, description: 'Sample template download' })
     @ApiResponse({ status: 404, description: 'Import is not enabled for this directory' })
+    @ApiResponse({ status: 503, description: 'The settings could not be read' })
     async getImportItemsSample(
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id') id: string,
@@ -1272,6 +1317,7 @@ export class WorksController {
         }
         const user = await this.authService.getUser(auth.userId);
         const configResult = await this.workQueryService.workConfig(id, user);
+        refuseUnavailable(configResult, 'imported');
         if (!configResult.config?.settings?.import_enabled) {
             throw new NotFoundException({
                 status: 'error',
@@ -1302,6 +1348,7 @@ export class WorksController {
     @ApiParam({ name: 'id', description: 'Work ID' })
     @ApiResponse({ status: 200, description: 'Per-row validation result + summary' })
     @ApiResponse({ status: 404, description: 'Import is not enabled for this directory' })
+    @ApiResponse({ status: 503, description: 'The items or the settings could not be read' })
     @ApiResponse({ status: 413, description: 'File exceeds per-directory row cap' })
     async validateImportItems(
         @CurrentUser() auth: AuthenticatedUser,
@@ -1317,6 +1364,7 @@ export class WorksController {
         }
         const user = await this.authService.getUser(auth.userId);
         const configResult = await this.workQueryService.workConfig(id, user);
+        refuseUnavailable(configResult, 'imported');
         const settings = configResult.config?.settings;
         if (!settings?.import_enabled) {
             throw new NotFoundException({
@@ -1366,6 +1414,7 @@ export class WorksController {
 
         const mapping = parseMappingField(mappingJson);
         const itemsResult = await this.workQueryService.workItems(id, user);
+        refuseUnavailable(itemsResult, 'imported');
         const existingItems = (itemsResult.items ?? []).map((item) => ({
             slug: item.slug,
             name: item.name,
@@ -1390,6 +1439,7 @@ export class WorksController {
     @ApiParam({ name: 'id', description: 'Work ID' })
     @ApiResponse({ status: 200, description: 'Import result + optional PR details' })
     @ApiResponse({ status: 404, description: 'Import is not enabled for this directory' })
+    @ApiResponse({ status: 503, description: 'The settings could not be read' })
     async executeImportItems(
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id') id: string,
@@ -1412,6 +1462,7 @@ export class WorksController {
         const defaultStatus =
             typeof body.default_status === 'string' ? body.default_status : 'pending';
 
+        refuseUnavailable(configResult, 'imported');
         const settings = configResult.config?.settings;
         if (!settings?.import_enabled) {
             throw new NotFoundException({
