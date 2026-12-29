@@ -2,8 +2,6 @@
 
 import { AuthUser } from '@/lib/auth';
 import React, { Suspense, useState, useCallback, useRef, useEffect, useMemo } from 'react';
-import { ChevronRight } from 'lucide-react';
-import { useTranslations } from 'next-intl';
 import DashboardToasts from './toasts';
 import { DashboardSidebar } from '@/components/dashboard/DashboardSidebar';
 import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
@@ -196,7 +194,6 @@ export function DashboardLayoutClient({
     fleetUsageEnabled = false,
     fleetActionsRunnersEnabled = false,
 }: DashboardLayoutClientProps) {
-    const tChat = useTranslations('dashboard.aiChat');
     // Platform demo mode: the sign-up host the chat panel's demo error messages name.
     const demoSignUpUrl = demoStrip?.signUpUrl ?? null;
     // Ever SI's disclosure line (A7): a temporary account or a demo workspace
@@ -696,36 +693,19 @@ export function DashboardLayoutClient({
                                             />
                                             <div className="relative w-full h-full bg-transparent">
                                                 <div className="h-full bg-white dark:bg-surface-dark shadow-lg">
-                                                    <div className="flex items-center justify-between px-4 py-2 border-b border-border">
-                                                        <div className="text-sm font-medium">
-                                                            {tChat('panelTitle')}
-                                                        </div>
-                                                        <div className="flex items-center gap-2">
-                                                            <button
-                                                                aria-label={tChat('closeChat')}
-                                                                onClick={() => setChatOpen(false)}
-                                                                className="w-8 h-8 flex items-center justify-center rounded-md hover:bg-surface-secondary"
-                                                            >
-                                                                <ChevronRight className="w-4 h-4 rotate-180 rtl:rotate-0" />
-                                                            </button>
-                                                        </div>
-                                                    </div>
-                                                    <div className="h-[calc(100%-48px)]">
-                                                        <ChatRetentionContext value={chatRetention}>
-                                                            <DemoSignUpUrlContext
-                                                                value={demoSignUpUrl}
-                                                            >
-                                                                <ChatPanel
-                                                                    open={chatOpen}
-                                                                    onClose={toggleChat}
-                                                                    style={{
-                                                                        width: '100%',
-                                                                        height: '100%',
-                                                                    }}
-                                                                />
-                                                            </DemoSignUpUrlContext>
-                                                        </ChatRetentionContext>
-                                                    </div>
+                                                    {/* The panel's own header names Ever SI and closes it. */}
+                                                    <ChatRetentionContext value={chatRetention}>
+                                                        <DemoSignUpUrlContext value={demoSignUpUrl}>
+                                                            <ChatPanel
+                                                                open={chatOpen}
+                                                                onClose={toggleChat}
+                                                                style={{
+                                                                    width: '100%',
+                                                                    height: '100%',
+                                                                }}
+                                                            />
+                                                        </DemoSignUpUrlContext>
+                                                    </ChatRetentionContext>
                                                 </div>
                                             </div>
                                         </div>

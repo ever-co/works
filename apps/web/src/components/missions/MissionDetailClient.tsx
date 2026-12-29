@@ -129,7 +129,8 @@ const OUTCOME_STYLES: Record<MissionOutcome, string> = {
     succeeded: 'bg-success/10 text-success border-success/20',
     partially_succeeded: 'bg-warning/10 text-warning border-warning/20',
     failed: 'bg-danger/10 text-danger border-danger/20',
-    cancelled: 'bg-surface-secondary text-text-muted border-border/70',
+    cancelled:
+        'bg-surface-secondary text-text-muted border-border/70 dark:bg-surface-secondary-dark',
     superseded: 'bg-info/10 text-info border-info/20',
 };
 
