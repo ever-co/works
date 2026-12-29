@@ -32,6 +32,7 @@ vi.mock('@/i18n/navigation', () => ({
 vi.mock('@/components/ui/show-datetime', () => ({
     ShowDateTime: ({ value }: { value?: string | null }) => <span>{value}</span>,
 }));
+vi.mock('@/app/actions/dashboard/agent-approvals', () => ({ getApprovalAction: vi.fn() }));
 vi.mock('@/app/actions/dashboard/inbox', () => ({
     undoInboxAnswerAction: actions.undo,
     replyToInboxItemAction: vi.fn(),
