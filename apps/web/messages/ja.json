@@ -5450,7 +5450,12 @@
                 "tasksFiled": "タスク {count, plural, other {# 件}}を登録",
                 "ideasAdded": "新しいアイデア {count, plural, other {# 件}}",
                 "capped": "新しいアイデアなし: 未処理アイデアの上限に達しています（{cap} 件中 {outstanding} 件）",
-                "nothingToFile": "タスクは登録されませんでした"
+                "nothingToFile": "タスクは登録されませんでした",
+                "otherRun": {
+                    "ran": "実行済み",
+                    "noIdeas": "実行済み、新しいアイデアなし",
+                    "noTasks": "実行済み、新しいタスクなし"
+                }
             },
             "clone": {
                 "title": "このミッションを複製",

@@ -226,7 +226,7 @@ The runs come from `GET /api/runs/open?missionId=&limit=` (50 by default, 200 at
 The **Activity** box in the right-hand rail of `/missions/:id` lists what happened on the Mission, newest first, ten entries at a time with **Show more**:
 
 - the Mission was created, paused, resumed or completed (with its outcome);
-- it ran on its schedule, with the Tasks it filed and the Ideas it sent to build, or with the note that nothing new came out;
+- it ran on its schedule, with the Tasks it filed and the Ideas it sent to build, or with the note that nothing new came out. A run keeps how it was started, also after you change the Mission's type;
 - new Ideas, one entry per batch, from a scheduled run or from **Run now**;
 - a run was held back because the [limit of open Ideas](#outstanding-ideas-cap) is reached;
 - a run filed no Tasks, with the reason;

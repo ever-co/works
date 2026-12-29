@@ -40,6 +40,7 @@ export function MissionActivityPanel({
 }: {
     missionId: string;
     isOwner: boolean;
+    /** The type the Mission has today, for the runs that do not store what started them. */
     isScheduled: boolean;
     /** Changes when the page did something that writes an event; the box then reads again. */
     version?: number;

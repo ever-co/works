@@ -5450,7 +5450,12 @@
                 "tasksFiled": "已录入 {count, plural, other {# 个任务}}",
                 "ideasAdded": "{count, plural, other {# 个新想法}}",
                 "capped": "没有新想法：已达到未处理想法上限（{outstanding}/{cap}）",
-                "nothingToFile": "未录入任务"
+                "nothingToFile": "未录入任务",
+                "otherRun": {
+                    "ran": "已运行",
+                    "noIdeas": "已运行，没有新想法",
+                    "noTasks": "已运行，没有新任务"
+                }
             },
             "clone": {
                 "title": "复制此使命",

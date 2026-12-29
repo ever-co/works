@@ -34,6 +34,7 @@ import {
     recordAfterWrite,
 } from '../domain-events/domain-event-publisher.service';
 import { isRepositoryWorkKind } from '@ever-works/contracts';
+import type { MissionRunTrigger } from './mission-activity';
 import { Task, TaskStatus } from '../entities/task.entity';
 import { TasksService, type CreateTaskInput } from '../tasks-domain/tasks.service';
 import { MISSION_TASK_LABEL, type MissionRepoRunRefusal } from '../tasks-domain/mission-repo-run';
@@ -561,6 +562,7 @@ export class MissionTickService {
      */
     private async emitMissionTick(mission: Mission, outcome: MissionTickOutcome): Promise<void> {
         if (!this.activityLog) return;
+        const trigger: MissionRunTrigger = 'schedule';
         try {
             await this.activityLog.log({
                 userId: mission.userId,
@@ -572,6 +574,7 @@ export class MissionTickService {
                 details: {
                     missionId: mission.id,
                     outcome: outcome.outcome,
+                    trigger,
                     ideasCreated: outcome.ideasCreated ?? 0,
                     ideasQueued: outcome.ideasQueued ?? 0,
                     tasksFiled: outcome.tasksFiled ?? 0,

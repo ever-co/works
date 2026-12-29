@@ -797,6 +797,7 @@ class RecordedExamplesWriter {
                     details: {
                         missionId: mission.id,
                         outcome: 'tasks-filed',
+                        trigger: 'manual',
                         ideasCreated: 0,
                         ideasQueued: 0,
                         tasksFiled: this.fixture.mission.plan.length,

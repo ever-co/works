@@ -5450,7 +5450,12 @@
                 "tasksFiled": "{count, plural, one {Zapisano # zadanie} few {Zapisano # zadania} many {Zapisano # zadań} other {Zapisano # zadania}}",
                 "ideasAdded": "{count, plural, one {# nowy Pomysł} few {# nowe Pomysły} many {# nowych Pomysłów} other {# nowego Pomysłu}}",
                 "capped": "Brak nowych Pomysłów: osiągnięto limit oczekujących Pomysłów ({outstanding} z {cap})",
-                "nothingToFile": "Nie zapisano żadnych zadań"
+                "nothingToFile": "Nie zapisano żadnych zadań",
+                "otherRun": {
+                    "ran": "Wykonano",
+                    "noIdeas": "Wykonano, brak nowych Pomysłów",
+                    "noTasks": "Wykonano, brak nowych zadań"
+                }
             },
             "clone": {
                 "title": "Sklonuj tę Misję",

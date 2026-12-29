@@ -87,6 +87,48 @@ describe('MissionActivityPanel', () => {
         expect(screen.queryByText('Ran on its schedule')).toBeNull();
     });
 
+    describe('after the type of the Mission was changed', () => {
+        async function titlesOf(
+            events: MissionActivityEntry[],
+            isScheduled: boolean,
+        ): Promise<(string | null | undefined)[]> {
+            getMissionActivityAction.mockResolvedValue({
+                data: events,
+                meta: { total: events.length },
+            });
+            render(draw({ isScheduled }));
+            const rows = await screen.findAllByTestId('mission-activity-row');
+            return rows.map((row) => row.querySelector('p')?.textContent);
+        }
+
+        it('keeps the runs of a one-time Mission that has a schedule now', async () => {
+            const titles = await titlesOf(
+                [
+                    event('3', 'mission_tick', { outcome: 'tasks-filed', trigger: 'schedule' }),
+                    event('2', 'mission_tick', { outcome: 'no-ideas', trigger: 'manual' }),
+                    event('1', 'mission_tick', {
+                        outcome: 'tasks-filed',
+                        tasksFiled: 3,
+                        trigger: 'manual',
+                    }),
+                ],
+                true,
+            );
+            expect(titles).toEqual(['Ran on its schedule', 'Ran, no new Ideas', '3 Tasks filed']);
+        });
+
+        it('keeps the runs of a scheduled Mission that is one-time now', async () => {
+            const titles = await titlesOf(
+                [
+                    event('2', 'mission_tick', { outcome: 'no-tasks', trigger: 'schedule' }),
+                    event('1', 'mission_tick', { outcome: 'no-tasks' }),
+                ],
+                false,
+            );
+            expect(titles).toEqual(['Ran on its schedule, no new Tasks', 'Ran, no new Tasks']);
+        });
+    });
+
     it('adds the next page under the first and shows no event twice', async () => {
         getMissionActivityAction
             .mockResolvedValueOnce({

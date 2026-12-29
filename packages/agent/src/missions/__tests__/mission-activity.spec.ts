@@ -24,6 +24,7 @@ describe('MissionsService.listActivity', () => {
                         details: {
                             missionId: MISSION,
                             outcome: 'spawned',
+                            trigger: 'schedule',
                             ideasCreated: 3,
                             cap: null,
                             internal: 'not for the page',
@@ -50,7 +51,7 @@ describe('MissionsService.listActivity', () => {
                     actionType: ActivityActionType.MISSION_TICK,
                     status: ActivityStatus.COMPLETED,
                     createdAt: AT,
-                    details: { outcome: 'spawned', ideasCreated: 3 },
+                    details: { outcome: 'spawned', trigger: 'schedule', ideasCreated: 3 },
                 },
             ],
             meta: { total: 40 },
