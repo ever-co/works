@@ -88,8 +88,13 @@ which kind of work, from which rung to which, and the note when there is one. Ch
 nothing.
 
 **What was stopped** lists the last 7, 30 or 90 days, with filters by rule, kind of work and Agent. A day with many
-identical stops is one line you can open. A held action on one of your computers waits in **My Decisions** and runs once
-you approve it. Any other held action does not run later by itself: move the rung, then let the Agent do it again.
+identical stops is one line you can open.
+
+A stopped e-mail or channel message, a commit and a pull request wait in **My Decisions** for 14 days with their exact
+content. Approve one and exactly that is done, once ([how it works](./inbox.md#a-stopped-action)). A stopped action on
+one of your computers waits there too. Any other stopped action, such as deleting something or spending credits, does
+not run later by itself: move the rung, then let the Agent do it again. Moving a rung to **Off** also drops what was
+waiting for that kind of work, and nothing of it happens.
 
 To make one Agent more careful than the rest, open its **Safety** tab (`/agents/:id/safety`). It shows the same rows,
 starting from the workspace ladder, and only goes down: choose a lower rung and it holds that Agent alone, at once.
