@@ -95,10 +95,10 @@ export function useTaskChat(
         if (added) setArrived(added);
     }, [taskId, latestThread]);
 
-    const readUnlessIdle = useCallback(async () => {
+    const readUnlessIdle = async () => {
         if (Date.now() - lastUse.current >= TASK_CHAT_IDLE_MS) return;
         await readNewest();
-    }, [lastUse, readNewest]);
+    };
 
     // An API that does not tell the total does not know how to give the newest messages either.
     const canFollow = initialTotal !== null;
