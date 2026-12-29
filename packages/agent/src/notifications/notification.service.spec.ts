@@ -1061,7 +1061,9 @@ describe('NotificationService', () => {
 
             await service.notifyGoalCheckFailing(FAILING);
 
-            expect(releaseDeduplicationKey).toHaveBeenCalledWith('u', 'goal_check_failing_g7');
+            expect(releaseDeduplicationKey).toHaveBeenCalledWith('u', 'goal_check_failing_g7', {
+                onlyDismissed: true,
+            });
             expect(repository.create).toHaveBeenCalledTimes(1);
         });
     });
