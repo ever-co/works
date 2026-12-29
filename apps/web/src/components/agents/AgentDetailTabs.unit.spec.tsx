@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
+import { STRIP_FADE_CLASSES } from '@/components/works/detail/shared/strip-fade';
 import { AgentDetailTabs } from './AgentDetailTabs';
 
 const place = vi.hoisted(() => ({ pathname: '/en/agents/agent-1/inbox' }));
@@ -81,6 +82,18 @@ describe('AgentDetailTabs keeps the open tab in sight', () => {
 
     afterEach(() => {
         vi.restoreAllMocks();
+    });
+
+    it('fades the side of the bar where more tabs are hidden', () => {
+        vi.spyOn(Element.prototype, 'clientWidth', 'get').mockReturnValue(300);
+        vi.spyOn(Element.prototype, 'scrollWidth', 'get').mockReturnValue(900);
+
+        render(<AgentDetailTabs agentId="agent-1" />);
+
+        const bar = screen.getByRole('list');
+        expect(bar).toHaveClass(...STRIP_FADE_CLASSES.split(' '));
+        expect(bar).toHaveAttribute('data-more-right');
+        expect(bar).not.toHaveAttribute('data-more-left');
     });
 
     it('scrolls the bar to an open tab behind its end', () => {
