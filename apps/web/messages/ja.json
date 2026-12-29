@@ -11792,7 +11792,8 @@
                             "description": "比較生成プロンプトに追加される追加指示。",
                             "placeholder": "例: 「価格差に焦点を当てる」、「カジュアルなトーンで書く」"
                         }
-                    }
+                    },
+                    "loadFailed": "プロンプトを読み込めませんでした。何も変更されていません。"
                 },
                 "communityPrProcessing": "コミュニティ PR",
                 "communityPrEnableLabel": "コミュニティ PR を有効化",

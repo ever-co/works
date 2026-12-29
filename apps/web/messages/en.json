@@ -12576,7 +12576,8 @@
                             "description": "Additional instructions appended to comparison generation prompts.",
                             "placeholder": "e.g., \"Focus on pricing differences\", \"Write in a casual tone\""
                         }
-                    }
+                    },
+                    "loadFailed": "Your prompts could not be loaded. Nothing is changed."
                 },
                 "communityPrProcessing": "Community PR",
                 "communityPrEnableLabel": "Enable Community PR",

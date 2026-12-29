@@ -11792,7 +11792,8 @@
                             "description": "Hướng dẫn bổ sung được nối vào lời nhắc tạo so sánh.",
                             "placeholder": "ví dụ, \"Tập trung vào sự khác biệt giá cả\", \"Viết theo giọng điệu thân mật\""
                         }
-                    }
+                    },
+                    "loadFailed": "Không thể tải các lời nhắc của bạn. Không có gì bị thay đổi."
                 },
                 "communityPrProcessing": "PR Cộng đồng",
                 "communityPrEnableLabel": "Bật PR Cộng đồng",

@@ -11792,7 +11792,8 @@
                             "description": "Instruksi tambahan yang ditambahkan ke prompt pembuatan perbandingan.",
                             "placeholder": "mis., \"Fokus pada perbedaan harga\", \"Tulis dengan nada santai\""
                         }
-                    }
+                    },
+                    "loadFailed": "Prompt Anda tidak dapat dimuat. Tidak ada yang berubah."
                 },
                 "communityPrProcessing": "PR Komunitas",
                 "communityPrEnableLabel": "Aktifkan PR Komunitas",

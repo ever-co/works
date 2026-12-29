@@ -11792,7 +11792,8 @@
                             "description": "Istruzioni aggiuntive aggiunte ai prompt di generazione del confronto.",
                             "placeholder": "ad es., \"Concentrati sulle differenze di prezzo\", \"Scrivi in tono casual\""
                         }
-                    }
+                    },
+                    "loadFailed": "Impossibile caricare i tuoi prompt. Non è stato modificato nulla."
                 },
                 "communityPrProcessing": "PR Community",
                 "communityPrEnableLabel": "Abilita PR Community",

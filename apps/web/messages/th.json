@@ -11792,7 +11792,8 @@
                             "description": "คำแนะนำเพิ่มเติมที่ต่อท้ายพรอมต์การสร้างการเปรียบเทียบ",
                             "placeholder": "เช่น \"Focus on pricing differences\", \"Write in a casual tone\""
                         }
-                    }
+                    },
+                    "loadFailed": "โหลดพรอมต์ของคุณไม่สำเร็จ ไม่มีการเปลี่ยนแปลงใดๆ"
                 },
                 "communityPrProcessing": "PR จากชุมชน",
                 "communityPrEnableLabel": "เปิดใช้งาน PR จากชุมชน",

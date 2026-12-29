@@ -11792,7 +11792,8 @@
                             "description": "Karşılaştırma oluşturma prompt'larına eklenen ek talimatlar.",
                             "placeholder": "ör., \"Fiyat farklarına odaklanın\", \"Gündelik bir tonda yazın\""
                         }
-                    }
+                    },
+                    "loadFailed": "Prompt'larınız yüklenemedi. Hiçbir şey değiştirilmedi."
                 },
                 "communityPrProcessing": "Topluluk PR",
                 "communityPrEnableLabel": "Topluluk PR'yi Etkinleştir",

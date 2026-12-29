@@ -12175,7 +12175,8 @@
                             "description": "הנחיות נוספות שמצורפות להנחיות יצירת השוואה.",
                             "placeholder": "למשל, \"התמקד בהבדלי תמחור\", \"כתוב בטון קליל\""
                         }
-                    }
+                    },
+                    "loadFailed": "לא ניתן היה לטעון את ההנחיות שלך. שום דבר לא השתנה."
                 },
                 "communityPrProcessing": "טיפול ב-Pull Request קהילתי",
                 "communityPrEnableLabel": "הפעל Pull Request קהילתי",

@@ -12175,7 +12175,8 @@
                             "description": "Instrucciones adicionales agregadas a los prompts de generación de comparación.",
                             "placeholder": "p. ej., \"Enfocarse en diferencias de precios\", \"Escribir en un tono casual\""
                         }
-                    }
+                    },
+                    "loadFailed": "No se pudieron cargar tus prompts. No se ha cambiado nada."
                 },
                 "communityPrProcessing": "PR de la comunidad",
                 "communityPrEnableLabel": "Habilitar PR de la comunidad",

@@ -11792,7 +11792,8 @@
                             "description": "Dodatkowe instrukcje dołączane do promptów generowania porównań.",
                             "placeholder": "np. \"Skup się na różnicach cenowych\", \"Pisz w swobodnym tonie\""
                         }
-                    }
+                    },
+                    "loadFailed": "Nie udało się wczytać Twoich promptów. Nic nie zostało zmienione."
                 },
                 "communityPrProcessing": "PR społeczności",
                 "communityPrEnableLabel": "Włącz PR społeczności",
