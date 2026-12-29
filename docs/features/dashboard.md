@@ -102,7 +102,7 @@ Each tile is two lines — the icon and count, then the label with an optional q
 | **Tasks in flight** | Tasks in `todo`, `in progress` or `in review`; **(n blocked)** appears only when something is blocked | `/tasks`                                                 |
 | **Teams**           | Teams across your Organizations                                                                       | `/teams`                                                 |
 
-The **Teams** tile only appears once you belong to at least one Organization; with none, the grid stays at eight tiles. The Works, Items and Active Websites numbers come from `GET /api/works/stats`, the same endpoint the `/works` page uses for its summary. Month Spend is the number [Budgets & Usage](./budgets-and-usage.md) caps; the tile is a shortcut to that cap.
+The **Teams** tile only appears once you belong to at least one Organization; with none, the grid stays at eight tiles. The Works, Items and Active Websites numbers come from `GET /api/works/stats`, the same endpoint the `/works` page uses for its summary. A total that could not be read shows a dash, never a 0. Month Spend is the number [Budgets & Usage](./budgets-and-usage.md) caps; the tile is a shortcut to that cap.
 
 ### Answering a decision
 
@@ -174,7 +174,7 @@ Arriving at the Dashboard with `?newUser=true` and an empty Idea queue **starts 
 
 ### Works
 
-**Works** lists your six most recent Works as cards, with **+ Add** opening the picker at `/new?type=website`. Once you have more than five Works, **View all (N)** opens the `/works` catalog. When the catalog cannot be loaded, it says so and offers **Try again**, keeps the Works it already shows, and puts a dash in place of each number it does not know. An account with no Works sees _"No Works yet"_ with a **Create Your First Work** button that opens the same picker. See [Creating a Work](./creating-a-work.md).
+**Works** lists your six most recent Works as cards, with **+ Add** opening the picker at `/new?type=website`. Once you have more than five Works, **View all (N)** opens the `/works` catalog. When the catalog cannot be loaded, it says so and offers **Try again**, keeps the Works it already shows, and puts a dash in place of each number it does not know. When Home itself cannot read your Works, the section says so in the same way and offers **Try again**. An account with no Works sees _"No Works yet"_ with a **Create Your First Work** button that opens the same picker. See [Creating a Work](./creating-a-work.md).
 
 ### Tasks
 

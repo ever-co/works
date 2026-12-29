@@ -21,3 +21,22 @@ describe('StatsOverview: a long amount in a narrow tile', () => {
         expect(amount).not.toHaveClass('truncate');
     });
 });
+
+describe('StatsOverview: a total that could not be read', () => {
+    it('is shown as not known, and a counted 0 stays 0', () => {
+        const { container } = render(
+            <StatsOverview
+                totalWorks={null}
+                totalItems={0}
+                activeWebsites={3}
+                totalMissions={null}
+                totalIdeas={null}
+            />,
+        );
+
+        const values = [...container.querySelectorAll('.tabular-nums')].map(
+            (value) => value.textContent,
+        );
+        expect(values.slice(0, 5)).toEqual(['–', '–', '–', '0', '3']);
+    });
+});

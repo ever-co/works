@@ -7,6 +7,7 @@ import { HiddenHomeBlocks } from '@/components/home/HiddenHomeBlocks';
 import { HomeBlocksProvider } from '@/components/home/HomeBlocksProvider';
 import DashboardClient from './dashboard-client';
 import { getSetupChecklist } from './setup-checklist-data';
+import { workspaceTotals } from './workspace-totals';
 import { getWorks, getWorkStats } from '@/app/actions/dashboard/works';
 import { workProposalsAPI, type WorkProposalsRefreshStatus } from '@/lib/api/work-proposals';
 import { matchIdeasToWorks } from '@/components/ideas/idea-work-match';
@@ -210,7 +211,7 @@ export default async function Dashboard({ searchParams }: DashboardPageProps) {
         redirect(ROUTES.AUTH_LOGIN);
     }
 
-    const totalWorks = statsResponse.success ? statsResponse.totalWorks : worksResponse.total;
+    const totals = workspaceTotals(statsResponse, worksResponse);
 
     // Dashboard blocks (spec §3.2) — compose the Attention list from
     // signals the page already has: errored agents, failed or stopped
@@ -237,11 +238,12 @@ export default async function Dashboard({ searchParams }: DashboardPageProps) {
         <DashboardClient
             user={user!}
             initialWorks={worksResponse.works}
-            totalWorks={totalWorks}
-            totalItems={statsResponse.totalItems}
-            activeWebsites={statsResponse.activeWebsites}
-            totalMissions={statsResponse.totalMissions ?? 0}
-            totalIdeas={statsResponse.totalIdeas ?? 0}
+            isWorksLoadFailed={!worksResponse.success}
+            totalWorks={totals.totalWorks}
+            totalItems={totals.totalItems}
+            activeWebsites={totals.activeWebsites}
+            totalMissions={totals.totalMissions}
+            totalIdeas={totals.totalIdeas}
             initialProposals={allIdeas}
             initiallyResearching={proposalsStatus.researching}
             initiallyCanRefresh={proposalsStatus.canRefresh}
