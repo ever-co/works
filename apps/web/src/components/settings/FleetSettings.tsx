@@ -39,6 +39,7 @@ import type {
     FleetNodeKind,
     FleetNodeView,
 } from '@/lib/api/fleet';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import {
     createFleetEnrollmentTokenAction,
     deleteFleetNodeAction,
@@ -152,6 +153,7 @@ export function FleetSettings({
     const showMachines = view !== 'policies';
     const showPolicies = view !== 'computers';
     const t = useTranslations('dashboard.settings.fleet');
+    const answerOf = useAnswerOf();
     const [nodes, setNodes] = useState<FleetNodeView[]>(initialNodes);
     const [isPending, startTransition] = useTransition();
 
@@ -227,7 +229,7 @@ export function FleetSettings({
     const refreshTokens = useCallback(() => {
         setTokensLoading(true);
         startTransition(async () => {
-            const result = await listFleetEnrollmentTokensAction();
+            const result = await answerOf(listFleetEnrollmentTokensAction(), { canRepeat: true });
             setTokensLoading(false);
             if (result.success) {
                 setTokens(result.data);
@@ -236,7 +238,7 @@ export function FleetSettings({
                 setTokensLoadError(result.error);
             }
         });
-    }, []);
+    }, [answerOf]);
 
     const closeAddDialog = () => {
         setAddOpen(false);
@@ -253,10 +255,12 @@ export function FleetSettings({
             return;
         }
         startTransition(async () => {
-            const result = await createFleetEnrollmentTokenAction({
-                name: addName.trim(),
-                kind: addKind,
-            });
+            const result = await answerOf(
+                createFleetEnrollmentTokenAction({
+                    name: addName.trim(),
+                    kind: addKind,
+                }),
+            );
             if (result.success) {
                 setIssued(result.data);
                 setIssuedFromRotation(false);
@@ -273,7 +277,10 @@ export function FleetSettings({
         if (!renameTarget || !renameValue.trim()) return;
         const target = renameTarget;
         startTransition(async () => {
-            const result = await updateFleetNodeAction(target.id, { name: renameValue.trim() });
+            const result = await answerOf(
+                updateFleetNodeAction(target.id, { name: renameValue.trim() }),
+                { canRepeat: true },
+            );
             if (result.success) {
                 setNodes((prev) =>
                     prev.map((node) => (node.id === target.id ? result.data : node)),
@@ -289,7 +296,9 @@ export function FleetSettings({
     const handleToggleDisabled = (node: FleetNodeView) => {
         const disabled = node.status !== 'disabled';
         startTransition(async () => {
-            const result = await updateFleetNodeAction(node.id, { disabled });
+            const result = await answerOf(updateFleetNodeAction(node.id, { disabled }), {
+                canRepeat: true,
+            });
             if (result.success) {
                 setNodes((prev) =>
                     prev.map((entry) => (entry.id === node.id ? result.data : entry)),
@@ -305,7 +314,7 @@ export function FleetSettings({
         if (!removeTarget) return;
         const target = removeTarget;
         startTransition(async () => {
-            const result = await deleteFleetNodeAction(target.id);
+            const result = await answerOf(deleteFleetNodeAction(target.id));
             if (result.success) {
                 setNodes((prev) => prev.filter((node) => node.id !== target.id));
                 setRemoveTarget(null);
@@ -323,7 +332,7 @@ export function FleetSettings({
         setDrawerError(null);
         setDrawerLoading(true);
         startTransition(async () => {
-            const result = await getFleetNodeDetailAction(node.id);
+            const result = await answerOf(getFleetNodeDetailAction(node.id), { canRepeat: true });
             setDrawerLoading(false);
             if (result.success) {
                 setDrawerDetail(result.data);
@@ -341,10 +350,13 @@ export function FleetSettings({
         const target = drawerNode;
         if (!target) return;
         startTransition(async () => {
-            const result = await updateFleetNodeAction(target.id, {
-                capabilities,
-                capabilitiesPinned: pinned,
-            });
+            const result = await answerOf(
+                updateFleetNodeAction(target.id, {
+                    capabilities,
+                    capabilitiesPinned: pinned,
+                }),
+                { canRepeat: true },
+            );
             if (result.success) {
                 setNodes((prev) =>
                     prev.map((entry) => (entry.id === target.id ? result.data : entry)),
@@ -362,7 +374,7 @@ export function FleetSettings({
         const target = drawerNode;
         if (!target) return;
         startTransition(async () => {
-            const result = await rotateFleetNodeCredentialAction(target.id);
+            const result = await answerOf(rotateFleetNodeCredentialAction(target.id));
             if (result.success) {
                 setNodes((prev) =>
                     prev.map((entry) => (entry.id === target.id ? result.data.node : entry)),
@@ -388,7 +400,10 @@ export function FleetSettings({
         const target = drawerNode;
         if (!target) return;
         startTransition(async () => {
-            const result = await updateFleetNodeAction(target.id, { dailyCostCeilingCents });
+            const result = await answerOf(
+                updateFleetNodeAction(target.id, { dailyCostCeilingCents }),
+                { canRepeat: true },
+            );
             if (result.success) {
                 setNodes((prev) =>
                     prev.map((entry) => (entry.id === target.id ? result.data : entry)),
@@ -411,7 +426,9 @@ export function FleetSettings({
         const target = drawerNode;
         if (!target) return;
         startTransition(async () => {
-            const result = await setFleetNodeLimitCeilingAction(target.id, ceiling);
+            const result = await answerOf(setFleetNodeLimitCeilingAction(target.id, ceiling), {
+                canRepeat: true,
+            });
             if (result.success) {
                 setNodes((prev) =>
                     prev.map((entry) => (entry.id === target.id ? result.data : entry)),
@@ -436,7 +453,9 @@ export function FleetSettings({
         const target = drawerNode;
         if (!target) return;
         startTransition(async () => {
-            const result = await clearFleetNodeModelThrottleAction(target.id, provider);
+            const result = await answerOf(clearFleetNodeModelThrottleAction(target.id, provider), {
+                canRepeat: true,
+            });
             if (result.success) {
                 setNodes((prev) =>
                     prev.map((entry) => (entry.id === target.id ? result.data : entry)),
@@ -456,7 +475,9 @@ export function FleetSettings({
         const target = drawerNode;
         if (!target) return;
         startTransition(async () => {
-            const result = await drainFleetNodeAction(target.id, drain);
+            const result = await answerOf(drainFleetNodeAction(target.id, drain), {
+                canRepeat: true,
+            });
             if (result.success) {
                 setNodes((prev) =>
                     prev.map((entry) => (entry.id === target.id ? result.data.node : entry)),
@@ -478,7 +499,7 @@ export function FleetSettings({
         if (!revokeTarget) return;
         const target = revokeTarget;
         startTransition(async () => {
-            const result = await revokeFleetEnrollmentTokenAction(target.nodeId);
+            const result = await answerOf(revokeFleetEnrollmentTokenAction(target.nodeId));
             if (result.success) {
                 setTokens((prev) => prev.filter((token) => token.nodeId !== target.nodeId));
                 setNodes((prev) => prev.filter((node) => node.id !== target.nodeId));

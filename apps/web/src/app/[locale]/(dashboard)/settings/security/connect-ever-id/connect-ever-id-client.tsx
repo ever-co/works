@@ -6,6 +6,8 @@ import { AlertTriangle, Diamond } from 'lucide-react';
 import { cancelEverIdConnect, confirmEverIdConnect } from '@/app/actions/ever-id';
 import { Button } from '@/components/ui/button';
 import { ROUTES } from '@/lib/constants';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 
 interface ConnectEverIdClientProps {
     /** The Ever ID address, from the pending cookie; `null` when it expired. */
@@ -28,6 +30,7 @@ function sameAddress(left: string, right: string): boolean {
 export function ConnectEverIdClient({ everIdEmail, accountEmail }: ConnectEverIdClientProps) {
     const t = useTranslations('dashboard.settings.security.connectedIdentities');
     const tEverId = useTranslations('auth.everId');
+    const answerOf = useAnswerOf();
     const headingId = useId();
     const [error, setError] = useState<string | null>(null);
     const [expired, setExpired] = useState(!everIdEmail || !accountEmail);
@@ -62,7 +65,11 @@ export function ConnectEverIdClient({ everIdEmail, accountEmail }: ConnectEverId
         setError(null);
         startConfirm(async () => {
             // Success redirects back to Settings with the "connected" toast.
-            const result = await confirmEverIdConnect();
+            const result = await answerOf(confirmEverIdConnect());
+            if (isLostAnswer(result)) {
+                setError(result.error);
+                return;
+            }
             if (result && !result.success) {
                 if (result.code === 'pending_expired') {
                     setExpired(true);
@@ -75,8 +82,10 @@ export function ConnectEverIdClient({ everIdEmail, accountEmail }: ConnectEverId
 
     const cancel = () => {
         if (busy) return;
+        setError(null);
         startCancel(async () => {
-            await cancelEverIdConnect();
+            const result = await answerOf(cancelEverIdConnect(), { canRepeat: true });
+            if (isLostAnswer(result)) setError(result.error);
         });
     };
 

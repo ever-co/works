@@ -38,6 +38,7 @@ import { usePluginSettings } from '@/lib/hooks/use-plugin-settings';
 import { usePluginToggle } from '@/lib/hooks/use-plugin-toggle';
 import type { PluginDeviceAuthStatus } from '@/lib/api/plugins-capabilities/device-auth';
 import { PluginSaveError } from '@/lib/plugin-save-error';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 
 interface PluginSettingsProps {
     plugin: UserPlugin;
@@ -77,6 +78,7 @@ export function PluginSettings({
 }: PluginSettingsProps) {
     const t = useTranslations('dashboard.plugins');
     const tOnboarding = useTranslations('onboarding.plugins');
+    const answerOf = useAnswerOf();
     const { categoryName, capabilityName } = usePluginNames();
     const byokTrigger = plugin.uiHints?.byok?.triggerField;
     const displaySettings = plugin.resolvedSettings || plugin.settings || {};
@@ -92,7 +94,9 @@ export function PluginSettings({
             settings?: Record<string, unknown>;
             secretSettings?: Record<string, unknown>;
         }) => {
-            const result = await updatePluginSettings(plugin.pluginId, data);
+            const result = await answerOf(updatePluginSettings(plugin.pluginId, data), {
+                canRepeat: true,
+            });
             if (!result.success) {
                 const errorMessage = result.error || t('saveError');
                 if (errorMessage.includes('not installed for this user')) {
@@ -111,7 +115,7 @@ export function PluginSettings({
                 return { validationSuccess: validation.message };
             }
         },
-        [plugin.pluginId, t],
+        [answerOf, plugin.pluginId, t],
     );
 
     const {

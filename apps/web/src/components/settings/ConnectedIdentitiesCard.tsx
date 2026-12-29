@@ -105,6 +105,7 @@ export function ConnectedIdentitiesCard({
     const t = useTranslations('dashboard.settings.security.connectedIdentities');
     const tEverId = useTranslations('auth.everId');
     const tError = useTranslations('auth.error.everId');
+    const answerOf = useAnswerOf();
     const format = useFormatter();
     const relativeTimeText = useRelativeTimeText();
     const router = useRouter();

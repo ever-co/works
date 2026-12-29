@@ -88,6 +88,7 @@ import {
     type SubscriptionState,
 } from '@/lib/api/billing.shared';
 import { safeHttpsUrl } from '@/lib/utils/safe-link';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { AccountRequiredNote } from '@/components/anonymous/AccountRequiredNote';
 import { PaygTierList } from '@/components/settings/billing/PaygTierList';
 import { PriceListLink } from '@/components/settings/billing/PriceListLink';
@@ -273,6 +274,7 @@ export function BillingSettings({
     initialSeats = null,
 }: BillingSettingsProps) {
     const t = useTranslations('dashboard.settings.billing');
+    const answerOf = useAnswerOf();
     const dateTimeText = useDateTimeText();
     const locale = useLocale();
     const countText = useCallback((count: number) => count.toLocaleString(locale), [locale]);
@@ -369,6 +371,7 @@ export function BillingSettings({
                           }
                         : { enabled: false },
                 ),
+                { canRepeat: true },
             );
             if (result.success && result.payg) {
                 setPayg(result.payg);
@@ -601,6 +604,7 @@ export function BillingSettings({
                     thresholdCredits: numbers.threshold ?? undefined,
                     packId: autoRechargePackId || undefined,
                 }),
+                { canRepeat: true },
             );
             if (result.success) {
                 toast.success(t('autoRecharge.saved'));

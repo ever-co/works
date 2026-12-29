@@ -32,6 +32,7 @@ import type {
     TenantJobRuntimeProviderId,
     UpsertTenantJobRuntimeConfigPayload,
 } from '@/lib/api/tenant-job-runtime';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import {
     forceInvalidateJobRuntimeAction,
     revertJobRuntimeToInheritAction,
@@ -86,6 +87,7 @@ export function JobRuntimeSettings({
     loadError,
 }: JobRuntimeSettingsProps) {
     const t = useTranslations('dashboard.settings.jobRuntime');
+    const answerOf = useAnswerOf();
     const dateTimeText = useDateTimeText();
     const [config, setConfig] = useState<TenantJobRuntimeConfigResponse>(initialConfig);
 

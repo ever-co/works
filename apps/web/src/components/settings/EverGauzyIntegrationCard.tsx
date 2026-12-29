@@ -11,6 +11,7 @@ import { revokeApiKey } from '@/app/actions/api-keys';
 import type { WebhookSubscription } from '@/lib/api/webhooks';
 import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
 import { ROUTES } from '@/lib/constants';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 
 const WEBHOOK_STATUS_STYLE: Record<WebhookSubscription['status'], string> = {
     active: 'text-green-600',
@@ -50,6 +51,7 @@ export function EverGauzyIntegrationCard({
     webhooks = [],
 }: EverGauzyIntegrationCardProps) {
     const t = useTranslations('dashboard.settings.everGauzy');
+    const answerOf = useAnswerOf();
     const dateTimeText = useDateTimeText();
     const [keys, setKeys] = useState(initialKeys);
     const [isPending, startTransition] = useTransition();
@@ -71,7 +73,7 @@ export function EverGauzyIntegrationCard({
         if (typeof window !== 'undefined' && !window.confirm(question)) return;
         setRevoking(id);
         startTransition(async () => {
-            const result = await revokeApiKey(id);
+            const result = await answerOf(revokeApiKey(id));
             if (result.success) {
                 setKeys((prev) => prev.filter((key) => key.id !== id));
                 toast.success(

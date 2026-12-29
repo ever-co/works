@@ -3,6 +3,7 @@
 import { useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
 import type { UserPlugin } from '@/lib/api/plugins';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { PluginIcon } from '@/components/plugins/PluginIcon';
 import { setGlobalPipelineDefault } from '@/app/actions/plugins';
 import { toast } from 'sonner';
@@ -14,6 +15,7 @@ interface PipelineDefaultSelectorProps {
 
 export function PipelineDefaultSelector({ plugins }: PipelineDefaultSelectorProps) {
     const t = useTranslations('dashboard.settings.plugins.pipelineDefault');
+    const answerOf = useAnswerOf();
     const [isPending, startTransition] = useTransition();
 
     // Determine current state from plugin metadata
@@ -45,7 +47,9 @@ export function PipelineDefaultSelector({ plugins }: PipelineDefaultSelectorProp
         prevEnforce: boolean,
     ) => {
         startTransition(async () => {
-            const result = await setGlobalPipelineDefault(pluginId, enforceValue);
+            const result = await answerOf(setGlobalPipelineDefault(pluginId, enforceValue), {
+                canRepeat: true,
+            });
             if (!result.success) {
                 setSelectedId(prevId);
                 setEnforce(prevEnforce);
