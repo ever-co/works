@@ -10864,6 +10864,7 @@
                 "editDetails": {
                     "title": "Angaben bearbeiten",
                     "description": "Korrigieren Sie Name, Text, Kategorien, Link, Marke oder Bilder. Die Adresse der Seite bleibt gleich, Links dorthin funktionieren also weiter.",
+                    "descriptionWithCollection": "Korrigieren Sie Name, Text, Kategorien, Sammlung, Link, Marke oder Bilder. Die Adresse der Seite bleibt gleich, Links dorthin funktionieren also weiter.",
                     "required": "Füllen Sie dieses Feld aus.",
                     "addImage": "Bild hinzufügen",
                     "removeImage": "Bild {url} entfernen"
@@ -10992,7 +10993,11 @@
                     "placeholder": "{amount}",
                     "help": "Wird so angezeigt, wie Sie ihn schreiben, zum Beispiel {amount}. Auch „Price on request“ ist möglich. Höchstens 40 Zeichen.",
                     "edit": "Preis bearbeiten",
-                    "editDescription": "Der Shop zeigt diesen Preis beim Produkt an. Lassen Sie das Feld leer, um den Preis zu entfernen."
+                    "editDescription": "Der Shop zeigt diesen Preis beim Produkt an. Lassen Sie das Feld leer, um den Preis zu entfernen.",
+                    "refused": {
+                        "notValid": "Das ist kein Preis. Schreiben Sie eine Zahl oder ein Währungszeichen, ohne Link, zum Beispiel {amount}. Auch „Price on request“ ist möglich.",
+                        "onlyInStore": "Einen Preis kann nur ein Produkt eines Shops haben. Lassen Sie den Preis hier leer."
+                    }
                 },
                 "editDisplay": "Anzeige bearbeiten",
                 "editDisplayDescription": "Empfohlener Status umschalten und Anzeigereihenfolge festlegen.",
@@ -11269,7 +11274,7 @@
                         "skip": "Duplikate überspringen (empfohlen)",
                         "update": "Vorhandene Einträge aktualisieren",
                         "skipHint": "Zu überspringende doppelte Zeilen: {count}",
-                        "updateHint": "Zu überschreibende Einträge: {count}",
+                        "updateHint": "Zu aktualisierende Einträge: {count}",
                         "updateKeeps": "Wofür die Datei keine Spalte hat, bleibt unverändert. Eine leere Zelle entfernt den Wert.",
                         "status": "Standardstatus für neue Einträge",
                         "pending": "Ausstehend",

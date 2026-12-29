@@ -10481,6 +10481,7 @@
                 "editDetails": {
                     "title": "Modifica dettagli",
                     "description": "Correggi il nome, il testo, le categorie, il link, il marchio o le immagini. L’indirizzo della pagina resta lo stesso, quindi i link che vi portano continuano a funzionare.",
+                    "descriptionWithCollection": "Correggi il nome, il testo, le categorie, la collezione, il link, il marchio o le immagini. L’indirizzo della pagina resta lo stesso, quindi i link che vi portano continuano a funzionare.",
                     "required": "Compila questo campo.",
                     "addImage": "Aggiungi immagine",
                     "removeImage": "Rimuovi l’immagine {url}"
@@ -10609,7 +10610,11 @@
                     "placeholder": "{amount}",
                     "help": "Viene mostrato come lo scrivi, ad esempio {amount}. Va bene anche «Price on request». Massimo 40 caratteri.",
                     "edit": "Modifica prezzo",
-                    "editDescription": "Il negozio mostra questo prezzo sul prodotto. Lascia vuoto per togliere il prezzo."
+                    "editDescription": "Il negozio mostra questo prezzo sul prodotto. Lascia vuoto per togliere il prezzo.",
+                    "refused": {
+                        "notValid": "Questo non è un prezzo. Scrivi un numero o un simbolo di valuta, senza link, ad esempio {amount}. Va bene anche «Price on request».",
+                        "onlyInStore": "Solo un prodotto di un negozio può avere un prezzo. Qui lascia il prezzo vuoto."
+                    }
                 },
                 "editDisplay": "Modifica visualizzazione",
                 "editDisplayDescription": "Attiva/disattiva stato in evidenza e imposta ordine di visualizzazione.",
@@ -10886,7 +10891,7 @@
                         "skip": "Salta i duplicati (consigliato)",
                         "update": "Aggiorna gli elementi esistenti",
                         "skipHint": "Righe duplicate da saltare: {count}",
-                        "updateHint": "Elementi esistenti da sovrascrivere: {count}",
+                        "updateHint": "Elementi esistenti da aggiornare: {count}",
                         "updateKeeps": "Ciò che non ha una colonna nel file resta com’è. Una cella vuota toglie il valore.",
                         "status": "Stato predefinito dei nuovi elementi",
                         "pending": "In sospeso",

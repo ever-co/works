@@ -27,7 +27,7 @@ import {
 import { dataCheckoutOf, inTurnOnSharedCheckout } from '../utils/shared-checkout.utils';
 import { isPublishedOnOwnSite, sitePathOf } from '../generators/site-content/site-path';
 import { defaultArticle, isDefaultArticle, renewDefaultArticle } from './default-article';
-import { priceOf, priceProblem } from './item-price';
+import { priceOf, priceRefusal, type ItemRefusal } from './item-price';
 import { collectionToStore } from './item-collection';
 import { type ItemDetails, detailsAfterEdit } from './item-details';
 import { tagsAfterEdit } from './item-tags';
@@ -309,12 +309,12 @@ const LINK_REQUIRED =
     'source_url is required for an item of this Work. Only a post of a blog, a page of a website and an article of a knowledge base can leave it out.';
 
 /** Why the item cannot be added to this kind of Work as it was sent. */
-function submissionProblem(work: Work, submitItemDto: SubmitItemDto): string | undefined {
+function submissionRefusal(work: Work, submitItemDto: SubmitItemDto): ItemRefusal | undefined {
     const isLinkMissing = isLinkLeftOut(submitItemDto) && !isPublishedOnOwnSite(work.kind);
     if (isLinkMissing) {
-        return LINK_REQUIRED;
+        return { message: LINK_REQUIRED };
     }
-    return priceProblem(work.kind, submitItemDto.price);
+    return priceRefusal(work.kind, submitItemDto.price);
 }
 
 /** The line of a pull request that says where the item leads. */
@@ -583,13 +583,13 @@ export class ItemSubmissionService {
     ): Promise<SubmitItemResponseDto> {
         this.logger.debug(`Submitting item for work: ${work.slug}, item: ${submitItemDto.name}`);
 
-        const problem = submissionProblem(work, submitItemDto);
-        if (problem) {
+        const refusal = submissionRefusal(work, submitItemDto);
+        if (refusal) {
             return {
                 status: 'error',
                 slug: work.slug,
                 item_name: submitItemDto.name,
-                message: problem,
+                ...refusal,
             };
         }
 
@@ -1104,14 +1104,14 @@ export class ItemSubmissionService {
         user: User,
         updateItemDto: UpdateItemDto,
     ): Promise<SubmitItemResponseDto> {
-        const problem = priceProblem(work.kind, updateItemDto.price);
-        if (problem) {
+        const refusal = priceRefusal(work.kind, updateItemDto.price);
+        if (refusal) {
             return {
                 status: 'error',
                 slug: work.slug,
                 item_name: 'Unknown',
                 item_slug: updateItemDto.item_slug,
-                message: problem,
+                ...refusal,
             };
         }
         return inTurnOnSharedCheckout(dataCheckoutOf(work), () =>

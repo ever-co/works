@@ -10481,6 +10481,7 @@
                 "editDetails": {
                     "title": "Edytuj szczegóły",
                     "description": "Popraw nazwę, tekst, kategorie, link, markę lub obrazy. Adres strony się nie zmienia, więc linki do niej nadal działają.",
+                    "descriptionWithCollection": "Popraw nazwę, tekst, kategorie, kolekcję, link, markę lub obrazy. Adres strony się nie zmienia, więc linki do niej nadal działają.",
                     "required": "Wypełnij to pole.",
                     "addImage": "Dodaj obraz",
                     "removeImage": "Usuń obraz {url}"
@@ -10609,7 +10610,11 @@
                     "placeholder": "{amount}",
                     "help": "Wyświetlana tak, jak ją wpiszesz, na przykład {amount}. Można też wpisać „Price on request”. Do 40 znaków.",
                     "edit": "Edytuj cenę",
-                    "editDescription": "Sklep pokazuje tę cenę przy produkcie. Zostaw puste, aby usunąć cenę."
+                    "editDescription": "Sklep pokazuje tę cenę przy produkcie. Zostaw puste, aby usunąć cenę.",
+                    "refused": {
+                        "notValid": "To nie jest cena. Wpisz liczbę lub znak waluty, bez linku, na przykład {amount}. Można też wpisać „Price on request”.",
+                        "onlyInStore": "Cenę może mieć tylko produkt sklepu. Tutaj zostaw cenę pustą."
+                    }
                 },
                 "editDisplay": "Edytuj wyświetlanie",
                 "editDisplayDescription": "Przełącz status polecanego i ustaw kolejność wyświetlania.",
@@ -10886,7 +10891,7 @@
                         "skip": "Pomiń duplikaty (zalecane)",
                         "update": "Zaktualizuj istniejące elementy",
                         "skipHint": "Zduplikowane wiersze do pominięcia: {count}",
-                        "updateHint": "Istniejące elementy do nadpisania: {count}",
+                        "updateHint": "Istniejące elementy do zaktualizowania: {count}",
                         "updateKeeps": "To, co nie ma kolumny w pliku, pozostaje bez zmian. Pusta komórka usuwa wartość.",
                         "status": "Domyślny status nowych elementów",
                         "pending": "Oczekujący",

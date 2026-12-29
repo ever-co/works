@@ -10481,6 +10481,7 @@
                 "editDetails": {
                     "title": "Sửa chi tiết",
                     "description": "Sửa tên, nội dung, danh mục, liên kết, thương hiệu hoặc hình ảnh. Địa chỉ của trang giữ nguyên nên các liên kết đến trang vẫn hoạt động.",
+                    "descriptionWithCollection": "Sửa tên, nội dung, danh mục, bộ sưu tập, liên kết, thương hiệu hoặc hình ảnh. Địa chỉ của trang giữ nguyên nên các liên kết đến trang vẫn hoạt động.",
                     "required": "Hãy điền vào ô này.",
                     "addImage": "Thêm hình ảnh",
                     "removeImage": "Xóa hình ảnh {url}"
@@ -10609,7 +10610,11 @@
                     "placeholder": "{amount}",
                     "help": "Hiển thị đúng như bạn viết, ví dụ {amount}. Cũng có thể ghi “Price on request”. Tối đa 40 ký tự.",
                     "edit": "Sửa giá",
-                    "editDescription": "Cửa hàng hiển thị giá này ở sản phẩm. Để trống để bỏ giá."
+                    "editDescription": "Cửa hàng hiển thị giá này ở sản phẩm. Để trống để bỏ giá.",
+                    "refused": {
+                        "notValid": "Đây không phải là giá. Hãy viết một số hoặc ký hiệu tiền tệ, không kèm liên kết, ví dụ {amount}. Cũng có thể ghi “Price on request”.",
+                        "onlyInStore": "Chỉ sản phẩm của cửa hàng mới có thể có giá. Hãy để trống giá ở đây."
+                    }
                 },
                 "editDisplay": "Chỉnh Sửa Hiển Thị",
                 "editDisplayDescription": "Chuyển đổi trạng thái nổi bật và đặt thứ tự hiển thị.",
@@ -10886,7 +10891,7 @@
                         "skip": "Bỏ qua mục trùng lặp (khuyên dùng)",
                         "update": "Cập nhật các mục đã có",
                         "skipHint": "Số hàng trùng lặp sẽ bỏ qua: {count}",
-                        "updateHint": "Số mục đã có sẽ bị ghi đè: {count}",
+                        "updateHint": "Số mục đã có sẽ được cập nhật: {count}",
                         "updateKeeps": "Những gì không có cột trong tệp sẽ giữ nguyên. Ô trống sẽ xóa giá trị.",
                         "status": "Trạng thái mặc định cho mục mới",
                         "pending": "Đang chờ",

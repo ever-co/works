@@ -10481,6 +10481,7 @@
                 "editDetails": {
                     "title": "编辑详情",
                     "description": "更正名称、描述、分类、链接、品牌或图片。页面地址保持不变，因此指向它的链接仍然有效。",
+                    "descriptionWithCollection": "更正名称、描述、分类、合集、链接、品牌或图片。页面地址保持不变，因此指向它的链接仍然有效。",
                     "required": "请填写此字段。",
                     "addImage": "添加图片",
                     "removeImage": "移除图片 {url}"
@@ -10609,7 +10610,11 @@
                     "placeholder": "{amount}",
                     "help": "按您填写的内容显示，例如 {amount}。也可以填写“Price on request”。最多 40 个字符。",
                     "edit": "编辑价格",
-                    "editDescription": "商店会在产品上显示此价格。留空则移除价格。"
+                    "editDescription": "商店会在产品上显示此价格。留空则移除价格。",
+                    "refused": {
+                        "notValid": "这不是价格。请填写数字或货币符号，不要带链接，例如 {amount}。也可以填写“Price on request”。",
+                        "onlyInStore": "只有商店的产品才能有价格。请在此处将价格留空。"
+                    }
                 },
                 "editDisplay": "编辑显示",
                 "editDisplayDescription": "切换精选状态并设置显示顺序。",
@@ -10886,7 +10891,7 @@
                         "skip": "跳过重复项（推荐）",
                         "update": "更新现有项目",
                         "skipHint": "将跳过的重复行：{count}",
-                        "updateHint": "将覆盖的现有项目：{count}",
+                        "updateHint": "将更新的现有项目：{count}",
                         "updateKeeps": "文件中没有对应列的内容保持不变。空单元格会清除该值。",
                         "status": "新项目的默认状态",
                         "pending": "待定",

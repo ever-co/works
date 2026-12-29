@@ -10481,6 +10481,7 @@
                 "editDetails": {
                     "title": "세부 정보 편집",
                     "description": "이름, 설명, 카테고리, 링크, 브랜드, 이미지를 고칠 수 있습니다. 페이지 주소는 그대로이므로 기존 링크는 계속 작동합니다.",
+                    "descriptionWithCollection": "이름, 설명, 카테고리, 컬렉션, 링크, 브랜드, 이미지를 고칠 수 있습니다. 페이지 주소는 그대로이므로 기존 링크는 계속 작동합니다.",
                     "required": "이 항목을 입력하세요.",
                     "addImage": "이미지 추가",
                     "removeImage": "이미지 {url} 제거"
@@ -10609,7 +10610,11 @@
                     "placeholder": "{amount}",
                     "help": "입력한 그대로 표시됩니다. 예: {amount}. “Price on request”도 사용할 수 있습니다. 최대 40자.",
                     "edit": "가격 편집",
-                    "editDescription": "스토어가 상품에 이 가격을 표시합니다. 가격을 없애려면 비워 두세요."
+                    "editDescription": "스토어가 상품에 이 가격을 표시합니다. 가격을 없애려면 비워 두세요.",
+                    "refused": {
+                        "notValid": "가격이 아닙니다. 링크 없이 숫자나 통화 기호를 입력하세요. 예: {amount}. “Price on request”도 사용할 수 있습니다.",
+                        "onlyInStore": "스토어의 상품에만 가격을 지정할 수 있습니다. 여기서는 가격을 비워 두세요."
+                    }
                 },
                 "editDisplay": "표시 편집",
                 "editDisplayDescription": "추천 상태를 토글하고 표시 순서를 설정하세요.",
@@ -10886,7 +10891,7 @@
                         "skip": "중복 건너뛰기(권장)",
                         "update": "기존 항목 업데이트",
                         "skipHint": "건너뛸 중복 행: {count}",
-                        "updateHint": "덮어쓸 기존 항목: {count}",
+                        "updateHint": "업데이트할 기존 항목: {count}",
                         "updateKeeps": "파일에 열이 없는 항목은 그대로 유지됩니다. 빈 셀은 값을 지웁니다.",
                         "status": "새 항목의 기본 상태",
                         "pending": "대기 중",

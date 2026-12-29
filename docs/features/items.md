@@ -353,6 +353,8 @@ Both refuse to continue unless your role on the selected Work is editor or highe
 
 Every route is authenticated and scoped to the Work: it answers `401` without credentials and `403` for someone else's Work. The two routes that address an existing item by slug — update-item and remove-item — restrict `item_slug` to lowercase letters, digits, hyphens and underscores at the DTO boundary; submit-item takes the slug as a free string and normalises it server-side to that same character set, so the value stored is always one the other two routes can address. Every write records an entry in the Work's [activity feed](./activity.md).
 
+A price that cannot be stored is answered with `status: "error"`, an English `message` and a `refusal_code`: `price_not_valid` for a text that is no price, `price_only_in_store` for a price in a Work that is not a store.
+
 ## Related
 
 - [Taxonomy System](./taxonomy-system.md) — how categories and tags are stored and merged

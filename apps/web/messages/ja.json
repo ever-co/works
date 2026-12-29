@@ -10481,6 +10481,7 @@
                 "editDetails": {
                     "title": "詳細を編集",
                     "description": "名前、説明、カテゴリ、リンク、ブランド、画像を修正できます。ページのアドレスは変わらないため、既存のリンクはそのまま使えます。",
+                    "descriptionWithCollection": "名前、説明、カテゴリ、コレクション、リンク、ブランド、画像を修正できます。ページのアドレスは変わらないため、既存のリンクはそのまま使えます。",
                     "required": "この項目を入力してください。",
                     "addImage": "画像を追加",
                     "removeImage": "画像 {url} を削除"
@@ -10609,7 +10610,11 @@
                     "placeholder": "{amount}",
                     "help": "入力したとおりに表示されます（例：{amount}）。「Price on request」も使えます。40文字まで。",
                     "edit": "価格を編集",
-                    "editDescription": "ストアは商品にこの価格を表示します。空にすると価格が削除されます。"
+                    "editDescription": "ストアは商品にこの価格を表示します。空にすると価格が削除されます。",
+                    "refused": {
+                        "notValid": "価格として読み取れません。リンクを含めずに、数字か通貨記号を入力してください（例：{amount}）。「Price on request」も使えます。",
+                        "onlyInStore": "価格を設定できるのはストアの商品だけです。ここでは価格を空のままにしてください。"
+                    }
                 },
                 "editDisplay": "表示を編集",
                 "editDisplayDescription": "注目ステータスを切り替え、表示順序を設定。",
@@ -10886,7 +10891,7 @@
                         "skip": "重複をスキップ（推奨）",
                         "update": "既存の項目を更新",
                         "skipHint": "スキップする重複行: {count}",
-                        "updateHint": "上書きする既存の項目: {count}",
+                        "updateHint": "更新する既存の項目: {count}",
                         "updateKeeps": "ファイルに列がない項目はそのまま残ります。空のセルは値を消します。",
                         "status": "新しい項目の既定ステータス",
                         "pending": "保留中",

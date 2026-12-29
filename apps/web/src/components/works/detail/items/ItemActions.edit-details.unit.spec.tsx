@@ -174,6 +174,14 @@ describe('the details of an item that is there already', () => {
         it('is not asked for in a Work without collections', () => {
             const dialog = openDetails();
             expect(dialog.queryByText(field.label)).toBeNull();
+            expect(dialog.getByText(texts.editDetails.description)).toBeInTheDocument();
+        });
+
+        it('is named among the things to correct', () => {
+            const dialog = openDetails(post, [picks]);
+            const sentence = texts.editDetails.descriptionWithCollection;
+            expect(sentence).toContain('the collection');
+            expect(dialog.getByText(sentence)).toBeInTheDocument();
         });
 
         it('is set to one of the Work', async () => {

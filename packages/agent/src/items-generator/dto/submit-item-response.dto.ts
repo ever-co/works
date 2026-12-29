@@ -1,4 +1,5 @@
 import type { ItemData } from '@ever-works/contracts';
+import type { ItemRefusalCode } from '@ever-works/contracts/api';
 
 export interface SubmitItemResponseDto {
     status: 'success' | 'error' | 'pending';
@@ -8,6 +9,8 @@ export interface SubmitItemResponseDto {
     /** On success: `true` when an item that had this slug was written over, `false` for a new item. */
     replaced?: boolean;
     message: string;
+    /** On a refusal the screens have a text for. `message` says the same in English. */
+    refusal_code?: ItemRefusalCode;
     pr_number?: number;
     pr_url?: string;
     pr_title?: string;

@@ -10481,6 +10481,7 @@
                 "editDetails": {
                     "title": "Editar detalhes",
                     "description": "Corrija o nome, o texto, as categorias, o link, a marca ou as imagens. O endereço da página continua o mesmo, por isso os links para ela continuam a funcionar.",
+                    "descriptionWithCollection": "Corrija o nome, o texto, as categorias, a coleção, o link, a marca ou as imagens. O endereço da página continua o mesmo, por isso os links para ela continuam a funcionar.",
                     "required": "Preencha este campo.",
                     "addImage": "Adicionar imagem",
                     "removeImage": "Remover a imagem {url}"
@@ -10609,7 +10610,11 @@
                     "placeholder": "{amount}",
                     "help": "Exibido como você o escreve, por exemplo {amount}. “Price on request” também funciona. Até 40 caracteres.",
                     "edit": "Editar preço",
-                    "editDescription": "A loja mostra este preço no produto. Deixe em branco para remover o preço."
+                    "editDescription": "A loja mostra este preço no produto. Deixe em branco para remover o preço.",
+                    "refused": {
+                        "notValid": "Isto não é um preço. Escreva um número ou um símbolo de moeda, sem link, por exemplo {amount}. “Price on request” também funciona.",
+                        "onlyInStore": "Só um produto de uma loja pode ter preço. Deixe aqui o preço vazio."
+                    }
                 },
                 "editDisplay": "Editar exibição",
                 "editDisplayDescription": "Altere o status em destaque e defina a ordem de exibição.",
@@ -10886,7 +10891,7 @@
                         "skip": "Ignorar duplicados (recomendado)",
                         "update": "Atualizar itens existentes",
                         "skipHint": "Linhas duplicadas a ignorar: {count}",
-                        "updateHint": "Itens existentes a sobrescrever: {count}",
+                        "updateHint": "Itens existentes a atualizar: {count}",
                         "updateKeeps": "O que não tem coluna no ficheiro fica como está. Uma célula vazia retira o valor.",
                         "status": "Status padrão dos novos itens",
                         "pending": "Pendente",

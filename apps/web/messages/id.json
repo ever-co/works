@@ -10481,6 +10481,7 @@
                 "editDetails": {
                     "title": "Edit detail",
                     "description": "Perbaiki nama, teks, kategori, tautan, merek, atau gambar. Alamat halaman tetap sama, sehingga tautan ke halaman itu tetap berfungsi.",
+                    "descriptionWithCollection": "Perbaiki nama, teks, kategori, koleksi, tautan, merek, atau gambar. Alamat halaman tetap sama, sehingga tautan ke halaman itu tetap berfungsi.",
                     "required": "Isi kolom ini.",
                     "addImage": "Tambahkan gambar",
                     "removeImage": "Hapus gambar {url}"
@@ -10609,7 +10610,11 @@
                     "placeholder": "{amount}",
                     "help": "Ditampilkan seperti yang Anda tulis, misalnya {amount}. “Price on request” juga bisa. Maksimal 40 karakter.",
                     "edit": "Edit harga",
-                    "editDescription": "Toko menampilkan harga ini pada produk. Kosongkan untuk menghapus harga."
+                    "editDescription": "Toko menampilkan harga ini pada produk. Kosongkan untuk menghapus harga.",
+                    "refused": {
+                        "notValid": "Ini bukan harga. Tulis angka atau simbol mata uang, tanpa tautan, misalnya {amount}. “Price on request” juga bisa.",
+                        "onlyInStore": "Hanya produk toko yang bisa punya harga. Kosongkan harga di sini."
+                    }
                 },
                 "editDisplay": "Edit Tampilan",
                 "editDisplayDescription": "Toggle status unggulan dan atur urutan tampilan.",
@@ -10886,7 +10891,7 @@
                         "skip": "Lewati duplikat (disarankan)",
                         "update": "Perbarui item yang sudah ada",
                         "skipHint": "Baris duplikat yang dilewati: {count}",
-                        "updateHint": "Item yang akan ditimpa: {count}",
+                        "updateHint": "Item yang akan diperbarui: {count}",
                         "updateKeeps": "Yang tidak punya kolom di file tetap seperti semula. Sel kosong menghapus nilainya.",
                         "status": "Status bawaan untuk item baru",
                         "pending": "Menunggu",

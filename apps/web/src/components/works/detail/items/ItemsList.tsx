@@ -30,7 +30,7 @@ interface ItemsListProps {
     addItemRef?: React.RefObject<((item: ItemData) => void) | null>;
 }
 
-// Estimated heights for virtualization
+// Heights of rows that are not drawn yet. A drawn row counts with its own height.
 const GRID_ROW_HEIGHT = 200; // Approximate height for grid cards
 const LIST_ITEM_HEIGHT = 80; // Approximate height for list items
 const GAP = 16; // Gap between items (gap-4 = 16px)
@@ -369,7 +369,8 @@ function VirtualizedItemsList({
     const rowVirtualizer = useVirtualizer({
         count: rows.length,
         getScrollElement: () => scrollContainer,
-        estimateSize: () => (viewMode === 'list' ? LIST_ITEM_HEIGHT + GAP : GRID_ROW_HEIGHT + GAP),
+        estimateSize: () => (viewMode === 'list' ? LIST_ITEM_HEIGHT : GRID_ROW_HEIGHT),
+        gap: GAP,
         overscan: 5, // Render 5 extra rows above/below viewport
         scrollMargin,
     });
@@ -384,6 +385,7 @@ function VirtualizedItemsList({
                 return (
                     <div
                         key={virtualRow.key}
+                        ref={rowVirtualizer.measureElement}
                         data-index={virtualRow.index}
                         className={cn(
                             'absolute top-0 start-0 w-full',

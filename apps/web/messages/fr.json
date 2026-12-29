@@ -10864,6 +10864,7 @@
                 "editDetails": {
                     "title": "Modifier les informations",
                     "description": "Corrigez le nom, le texte, les catégories, le lien, la marque ou les images. L’adresse de la page reste la même, les liens vers elle continuent donc de fonctionner.",
+                    "descriptionWithCollection": "Corrigez le nom, le texte, les catégories, la collection, le lien, la marque ou les images. L’adresse de la page reste la même, les liens vers elle continuent donc de fonctionner.",
                     "required": "Remplissez ce champ.",
                     "addImage": "Ajouter une image",
                     "removeImage": "Retirer l’image {url}"
@@ -10992,7 +10993,11 @@
                     "placeholder": "{amount}",
                     "help": "Affiché tel que vous l’écrivez, par exemple {amount}. « Price on request » est aussi accepté. 40 caractères au maximum.",
                     "edit": "Modifier le prix",
-                    "editDescription": "La boutique affiche ce prix sur le produit. Laissez le champ vide pour retirer le prix."
+                    "editDescription": "La boutique affiche ce prix sur le produit. Laissez le champ vide pour retirer le prix.",
+                    "refused": {
+                        "notValid": "Ce n’est pas un prix. Écrivez un nombre ou un symbole monétaire, sans lien, par exemple {amount}. « Price on request » est aussi accepté.",
+                        "onlyInStore": "Seul un produit d’une boutique peut avoir un prix. Laissez le prix vide ici."
+                    }
                 },
                 "editDisplay": "Modifier l’affichage",
                 "editDisplayDescription": "Basculer le statut mis en avant et définir l’ordre d’affichage.",
@@ -11269,7 +11274,7 @@
                         "skip": "Ignorer les doublons (recommandé)",
                         "update": "Mettre à jour les éléments existants",
                         "skipHint": "Lignes en double à ignorer : {count}",
-                        "updateHint": "Éléments existants à remplacer : {count}",
+                        "updateHint": "Éléments existants à mettre à jour : {count}",
                         "updateKeeps": "Ce qui n’a pas de colonne dans le fichier reste tel quel. Une cellule vide retire la valeur.",
                         "status": "Statut par défaut des nouveaux éléments",
                         "pending": "En attente",

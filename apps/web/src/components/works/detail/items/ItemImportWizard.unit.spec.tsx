@@ -203,6 +203,6 @@ describe('ItemImportWizard', () => {
         expect(screen.getByText(/^Items to create or update:/)).toHaveTextContent(
             'Items to create or update: 2',
         );
-        expect(screen.getByText('Existing items to overwrite: 1')).toBeInTheDocument();
+        expect(screen.getByText('Existing items to update: 1')).toBeInTheDocument();
     });
 });
