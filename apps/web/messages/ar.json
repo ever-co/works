@@ -4873,7 +4873,13 @@
                 "saveFailed": "تعذّر الحفظ",
                 "targetRequired": "اختر وجهة أولًا.",
                 "bindFailed": "تعذّر الربط",
-                "unbindFailed": "تعذّر إلغاء الربط"
+                "unbindFailed": "تعذّر إلغاء الربط",
+                "alreadyAttached": "هذه المهارة مرفقة هناك بالفعل.",
+                "contentUse": "استخدامها أيضًا عند كتابة المحتوى",
+                "contentUseTooLong": "أطول من أن تتسع لها عمليات كتابة المحتوى: ستُترك جانبًا.",
+                "attachedTimes": "{count, plural, =2 {مرفقة مرتين} few {مرفقة # مرات} many {مرفقة # مرة} other {مرفقة # مرة}}",
+                "removeOne": "إزالة واحدة",
+                "bindingChangeFailed": "لم يُحفظ التغيير. حاول مرة أخرى."
             },
             "newPage": {
                 "title": "مهارة جديدة",

@@ -4795,7 +4795,13 @@
                 "saveFailed": "Gagal menyimpan",
                 "targetRequired": "Pilih tujuan terlebih dahulu.",
                 "bindFailed": "Gagal menyambungkan",
-                "unbindFailed": "Gagal melepas sambungan"
+                "unbindFailed": "Gagal melepas sambungan",
+                "alreadyAttached": "Keterampilan ini sudah terlampir di sana.",
+                "contentUse": "Gunakan juga saat konten ditulis",
+                "contentUseTooLong": "Terlalu panjang untuk eksekusi penulisan konten: akan dilewati.",
+                "attachedTimes": "{count, plural, =2 {Terlampir dua kali} other {Terlampir # kali}}",
+                "removeOne": "Hapus satu",
+                "bindingChangeFailed": "Perubahan tidak tersimpan. Coba lagi."
             },
             "tabs": {
                 "label": "Bagian Keterampilan",

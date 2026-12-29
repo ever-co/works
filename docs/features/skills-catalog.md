@@ -318,6 +318,14 @@ A Skill that is switched off or waits for your review stays in the list with a
 note, because no run uses it. Skills attached to your whole account reach the
 Work too and are listed below; open one to detach it.
 
+A Skill's own page has the same choice in its **Bindings** section. For a Work
+and for the whole workspace, the box **Also use it when content is written**
+switches the Skill on for generation, while you attach it or later. A Skill
+whose text is longer than about 16,000 characters does not fit into a
+generation run and is left out; the box says so. A Skill can be attached to the
+same place only once. Where an older account has it twice, **Remove one** takes
+the second one away.
+
 ## Related pages
 
 - [Skills API](/api/skills) — catalog reads and per-user install endpoints.

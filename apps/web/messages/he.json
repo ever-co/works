@@ -4873,7 +4873,13 @@
                 "saveFailed": "השמירה נכשלה",
                 "targetRequired": "יש לבחור קודם יעד.",
                 "bindFailed": "הקישור נכשל",
-                "unbindFailed": "ביטול הקישור נכשל"
+                "unbindFailed": "ביטול הקישור נכשל",
+                "alreadyAttached": "המיומנות הזו כבר מצורפת שם.",
+                "contentUse": "להשתמש בה גם כשנכתב תוכן",
+                "contentUseTooLong": "ארוכה מדי להרצות של כתיבת תוכן: היא תושמט.",
+                "attachedTimes": "{count, plural, =2 {צורפה פעמיים} other {צורפה # פעמים}}",
+                "removeOne": "הסרת אחת",
+                "bindingChangeFailed": "השינוי לא נשמר. נסו שוב."
             },
             "newPage": {
                 "title": "מיומנות חדשה",

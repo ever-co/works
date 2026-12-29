@@ -4795,7 +4795,13 @@
                 "saveFailed": "保存失败",
                 "targetRequired": "请先选择目标对象。",
                 "bindFailed": "绑定失败",
-                "unbindFailed": "解除绑定失败"
+                "unbindFailed": "解除绑定失败",
+                "alreadyAttached": "此技能已附加在那里。",
+                "contentUse": "编写内容时也使用",
+                "contentUseTooLong": "对编写内容的运行来说过长：将被略过。",
+                "attachedTimes": "{count, plural, =2 {已附加两次} other {已附加 # 次}}",
+                "removeOne": "移除一个",
+                "bindingChangeFailed": "更改未能保存。请重试。"
             },
             "tabs": {
                 "label": "技能分区",

@@ -4795,7 +4795,13 @@
                 "saveFailed": "Salvataggio non riuscito",
                 "targetRequired": "Scegli prima una destinazione.",
                 "bindFailed": "Collegamento non riuscito",
-                "unbindFailed": "Rimozione del collegamento non riuscita"
+                "unbindFailed": "Rimozione del collegamento non riuscita",
+                "alreadyAttached": "Questa competenza è già collegata lì.",
+                "contentUse": "Usala anche quando si scrivono i contenuti",
+                "contentUseTooLong": "Troppo lunga per la scrittura dei contenuti: verrebbe tralasciata.",
+                "attachedTimes": "{count, plural, =2 {Collegata due volte} other {Collegata # volte}}",
+                "removeOne": "Rimuovine una",
+                "bindingChangeFailed": "La modifica non è stata salvata. Riprova."
             },
             "tabs": {
                 "label": "Sezioni delle competenze",

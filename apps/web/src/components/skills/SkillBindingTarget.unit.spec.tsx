@@ -4,14 +4,14 @@ import userEvent from '@testing-library/user-event';
 import { NextIntlClientProvider } from 'next-intl';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { localeMessages, rawText } from '@/lib/__tests__/locale-messages';
-import type { Skill } from '@/lib/api/skills';
+import type { Skill, SkillBinding } from '@/lib/api/skills';
 import { SkillDetailClient } from './SkillDetailClient';
 
 const loadOptions = vi.hoisted(() => vi.fn());
-const createBinding = vi.hoisted(() => vi.fn());
+const attachSkill = vi.hoisted(() => vi.fn());
 
 vi.mock('@/app/actions/skills', () => ({
-    createBindingAction: createBinding,
+    attachSkillAction: attachSkill,
     deleteBindingAction: vi.fn(),
     deleteSkillAction: vi.fn(),
     deleteSkillFileAction: vi.fn(),
@@ -101,16 +101,20 @@ describe('target list of a Skill', () => {
     });
 });
 
+function attached(binding: Partial<SkillBinding>) {
+    return { success: true, binding: { id: 'binding-1', targetType: 'tenant', ...binding } };
+}
+
 describe('priority of a Skill on a German page', () => {
     const text = (key: string) => rawText('de', `dashboard.skillsPage.detail.${key}`);
 
     afterEach(() => {
         cleanup();
-        createBinding.mockReset();
+        attachSkill.mockReset();
     });
 
     function addWithPriority(typed: string) {
-        createBinding.mockResolvedValue({ id: 'binding-1', targetType: 'tenant', priority: 1 });
+        attachSkill.mockResolvedValue(attached({ priority: 1 }));
         render(page());
         const field = screen.getByLabelText(text('priority'));
         fireEvent.change(field, { target: { value: typed } });
@@ -127,7 +131,7 @@ describe('priority of a Skill on a German page', () => {
         addWithPriority(typed);
 
         await waitFor(() =>
-            expect(createBinding).toHaveBeenCalledWith('skill-1', {
+            expect(attachSkill).toHaveBeenCalledWith('skill-1', {
                 targetType: 'tenant',
                 targetId: null,
                 priority,
@@ -141,7 +145,7 @@ describe('priority of a Skill on a German page', () => {
     ])('shows %s as %s before the Skill is added', async (typed, shown, priority) => {
         expect(addWithPriority(typed)).toHaveDisplayValue(shown);
         await waitFor(() =>
-            expect(createBinding).toHaveBeenCalledWith(
+            expect(attachSkill).toHaveBeenCalledWith(
                 'skill-1',
                 expect.objectContaining({ priority }),
             ),
@@ -149,13 +153,13 @@ describe('priority of a Skill on a German page', () => {
     });
 
     it('takes the largest priority when Enter is pressed in the field', async () => {
-        createBinding.mockResolvedValue({ id: 'binding-1', targetType: 'tenant', priority: 1000 });
+        attachSkill.mockResolvedValue(attached({ priority: 1000 }));
         render(page());
 
         await userEvent.type(screen.getByLabelText(text('priority')), '00{Enter}');
 
         await waitFor(() =>
-            expect(createBinding).toHaveBeenCalledWith(
+            expect(attachSkill).toHaveBeenCalledWith(
                 'skill-1',
                 expect.objectContaining({ priority: 1000 }),
             ),
@@ -168,12 +172,12 @@ describe('priority of a Skill on a German page', () => {
         const refusal = rawText('de', 'dashboard.plugins.wholeNumbersNeeded');
         const message = refusal.replace('{fields}', text('priority'));
         expect(screen.getByRole('alert')).toHaveTextContent(message);
-        expect(createBinding).not.toHaveBeenCalled();
+        expect(attachSkill).not.toHaveBeenCalled();
     });
 
     it('says that the Skill could not be added when the answer gives no reason', async () => {
         render(page());
-        createBinding.mockRejectedValue(
+        attachSkill.mockRejectedValue(
             new Error('Minified React error #418; visit https://react.dev'),
         );
 

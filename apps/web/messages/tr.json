@@ -4795,7 +4795,13 @@
                 "saveFailed": "Kaydedilemedi",
                 "targetRequired": "Önce bir hedef seçin.",
                 "bindFailed": "Bağlanamadı",
-                "unbindFailed": "Bağlantı kaldırılamadı"
+                "unbindFailed": "Bağlantı kaldırılamadı",
+                "alreadyAttached": "Bu yetenek oraya zaten eklenmiş.",
+                "contentUse": "İçerik yazılırken de kullan",
+                "contentUseTooLong": "İçerik yazan çalıştırmalar için çok uzun: dışarıda bırakılır.",
+                "attachedTimes": "{count, plural, =2 {İki kez eklendi} other {# kez eklendi}}",
+                "removeOne": "Birini kaldır",
+                "bindingChangeFailed": "Değişiklik kaydedilmedi. Yeniden deneyin."
             },
             "tabs": {
                 "label": "Yetenek bölümleri",

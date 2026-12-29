@@ -36,8 +36,8 @@ import { createAgentViaAPI } from './helpers/agents-tasks';
  *   bind/rebind/unbind across EACH target type (agent/work/mission/idea), the
  *   list filtered-by-skillId (two same-user skills stay disjoint), the binding
  *   DTO shape + defaults + bounds (priority 1..1000, boolean flags), the
- *   tenant-target targetId-nulling, the tenant-duplicate-ALLOWED vs
- *   work/agent-duplicate-500 unique-index asymmetry, the foreign-SKILL vs
+ *   tenant-target targetId-nulling, the refusal of a second binding on the
+ *   same target (409), the foreign-SKILL vs
  *   foreign-TARGET 404 message boundary, and the FK-cascade list teardown.
  *
  * PROBED CONTRACTS (live sqlite stack, 2026-06-11 — every assertion below was
@@ -55,10 +55,8 @@ import { createAgentViaAPI } from './helpers/agents-tasks';
  *     (service forces it null) — injectIntoGenerator/priority still persist.
  *   - DELETE /api/skill-bindings/:id → 200 { deleted:true }; the row then
  *     disappears from GET :id/bindings.
- *   - tenant duplicate (targetId NULL) → 201 BOTH times (NULL≠NULL in the
- *     unique index) → the list holds two rows. work/agent duplicate (non-null
- *     targetId) → 500 { statusCode:500, message:"Internal server error" }
- *     (uq_skill_binding fires).
+ *   - a second binding on the same target, tenant included → 409
+ *     { code:"skill_already_attached" }; the first row stays.
  *   - priority bounds (DTO @Min 1 @Max 1000 @IsInt): 0 → 400 "priority must not
  *     be less than 1"; 1001 → 400 "priority must not be greater than 1000";
  *     3.5 → 400 "priority must be an integer number".
@@ -481,7 +479,7 @@ test.describe('Skill bindings — deep per-skill list lifecycle + filtering + DT
         expect(await unbind(request, a.access_token, first.id)).toBe(404);
     });
 
-    // ── tenant targetId nulling + duplicate-allowance asymmetry ──────────
+    // ── tenant targetId nulling + refused duplicates ─────────────────────
 
     test('a tenant binding forces targetId to null even when an explicit targetId is supplied, but keeps priority + generator flag', async ({
         request,
@@ -508,7 +506,7 @@ test.describe('Skill bindings — deep per-skill list lifecycle + filtering + DT
         expect(listed[0].priority).toBe(50);
     });
 
-    test('duplicate tenant bindings are ALLOWED (null targetId ≠ null in the unique index) — both 201, list holds two rows', async ({
+    test('a second tenant binding is refused with a code, and the first one stays as it is', async ({
         request,
     }) => {
         const a = await registerUserViaAPI(request);
@@ -518,22 +516,19 @@ test.describe('Skill bindings — deep per-skill list lifecycle + filtering + DT
             targetType: 'tenant',
             priority: 10,
         });
-        const second = await bind(request, a.access_token, skill.id, {
+        const second = await bindRaw(request, a.access_token, skill.id, {
             targetType: 'tenant',
             priority: 20,
         });
-        expect(second.id).not.toBe(first.id);
+        expect(second.status()).toBe(409);
+        expect(await second.json()).toMatchObject({ code: 'skill_already_attached' });
 
         const listed = await listBindings(request, a.access_token, skill.id);
-        expect(listed).toHaveLength(2);
-        expect(listed.map((r) => r.id).sort()).toEqual([first.id, second.id].sort());
-        // Both are tenant rows with a null targetId — the unique index does not
-        // collapse them because NULL is never equal to NULL in SQL.
-        expect(listed.every((r) => r.targetType === 'tenant' && r.targetId === null)).toBe(true);
-        expect(listed.map((r) => r.priority).sort((x, y) => x - y)).toEqual([10, 20]);
+        expect(listed.map((r) => r.id)).toEqual([first.id]);
+        expect(listed[0].priority).toBe(10);
     });
 
-    test('duplicate non-tenant bindings hit the unique index: an identical work/agent binding 500s while the first survives', async ({
+    test('a second identical work or agent binding is refused with 409 while the first survives', async ({
         request,
     }) => {
         const a = await registerUserViaAPI(request);
@@ -551,14 +546,13 @@ test.describe('Skill bindings — deep per-skill list lifecycle + filtering + DT
             targetType: 'work',
             targetId: work.id,
         });
-        // An IDENTICAL (skill+work+targetId) binding hits uq_skill_binding → raw 500.
         const dupWork = await bindRaw(request, a.access_token, skill.id, {
             targetType: 'work',
             targetId: work.id,
         });
-        expect(dupWork.status()).toBe(500);
+        expect(dupWork.status()).toBe(409);
 
-        // Same asymmetry for an agent target.
+        // The same for an agent target.
         const agentBinding = await bind(request, a.access_token, skill.id, {
             targetType: 'agent',
             targetId: agent.id,
@@ -567,7 +561,7 @@ test.describe('Skill bindings — deep per-skill list lifecycle + filtering + DT
             targetType: 'agent',
             targetId: agent.id,
         });
-        expect(dupAgent.status()).toBe(500);
+        expect(dupAgent.status()).toBe(409);
 
         // The failed dup writes persisted nothing extra: exactly the two
         // originals remain.

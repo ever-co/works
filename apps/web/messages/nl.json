@@ -4795,7 +4795,13 @@
                 "saveFailed": "Opslaan mislukt",
                 "targetRequired": "Kies eerst een doel.",
                 "bindFailed": "Koppelen mislukt",
-                "unbindFailed": "Ontkoppelen mislukt"
+                "unbindFailed": "Ontkoppelen mislukt",
+                "alreadyAttached": "Deze vaardigheid is daar al gekoppeld.",
+                "contentUse": "Ook gebruiken wanneer content wordt geschreven",
+                "contentUseTooLong": "Te lang voor runs die content schrijven: ze zou worden weggelaten.",
+                "attachedTimes": "{count, plural, =2 {Twee keer gekoppeld} other {# keer gekoppeld}}",
+                "removeOne": "Eén verwijderen",
+                "bindingChangeFailed": "De wijziging is niet opgeslagen. Probeer het opnieuw."
             },
             "tabs": {
                 "label": "Onderdelen van vaardigheden",

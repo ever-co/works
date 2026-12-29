@@ -4,6 +4,7 @@ import {
     InternalServerErrorException,
     NotFoundException,
 } from '@nestjs/common';
+import { QueryFailedError } from 'typeorm';
 import { SkillsService } from '../skills.service';
 import { ActivityActionType } from '../../entities/activity-log.types';
 
@@ -418,6 +419,57 @@ describe('SkillsService', () => {
             expect(activity.log).toHaveBeenCalledWith(
                 expect.objectContaining({ actionType: ActivityActionType.SKILL_ATTACHED_TO_AGENT }),
             );
+        });
+
+        it('refuses to attach a Skill to the whole account a second time', async () => {
+            const row = { id: 'b1', skillId: 'sk1', targetType: 'tenant', targetId: null };
+            const attach = () => svc.createBinding('u1', { skillId: 'sk1', targetType: 'tenant' });
+            skills.findByIdAndUser.mockResolvedValue(makeSkill());
+            bindings.create.mockResolvedValue(row);
+            bindings.findBySkillId.mockResolvedValueOnce([]).mockResolvedValue([row]);
+
+            await attach();
+            const refusal = await attach().catch((error: unknown) => error);
+
+            expect(refusal).toBeInstanceOf(ConflictException);
+            expect((refusal as ConflictException).getResponse()).toMatchObject({
+                code: 'skill_already_attached',
+            });
+            expect(bindings.create).toHaveBeenCalledTimes(1);
+        });
+
+        it('attaches a Skill of the whole account to a Work as well', async () => {
+            const works = { findById: jest.fn().mockResolvedValue({ id: 'w1', userId: 'u1' }) };
+            const service = new SkillsService(
+                skills,
+                bindings,
+                activity,
+                undefined,
+                undefined,
+                works as any,
+            );
+            skills.findByIdAndUser.mockResolvedValueOnce(makeSkill());
+            bindings.findBySkillId.mockResolvedValueOnce([
+                { id: 'b1', targetType: 'tenant', targetId: null },
+            ]);
+            bindings.create.mockResolvedValueOnce({ id: 'b2' });
+
+            const input = { skillId: 'sk1', targetType: 'work', targetId: 'w1' } as const;
+            await expect(service.createBinding('u1', input)).resolves.toEqual({ id: 'b2' });
+        });
+
+        it('gives the same refusal to the second of two clicks at once', async () => {
+            const lostRace = new QueryFailedError(
+                'INSERT',
+                [],
+                Object.assign(new Error('duplicate key value'), { code: '23505' }),
+            );
+            skills.findByIdAndUser.mockResolvedValueOnce(makeSkill());
+            bindings.create.mockRejectedValueOnce(lostRace);
+
+            await expect(
+                svc.createBinding('u1', { skillId: 'sk1', targetType: 'tenant' }),
+            ).rejects.toMatchObject({ response: { code: 'skill_already_attached' } });
         });
 
         it('rejects binding to another tenant id', async () => {

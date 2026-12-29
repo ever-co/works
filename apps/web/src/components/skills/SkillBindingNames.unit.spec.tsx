@@ -9,7 +9,7 @@ import { SkillDetailClient } from './SkillDetailClient';
 const loadOptions = vi.hoisted(() => vi.fn());
 
 vi.mock('@/app/actions/skills', () => ({
-    createBindingAction: vi.fn(),
+    attachSkillAction: vi.fn(),
     deleteBindingAction: vi.fn(),
     deleteSkillAction: vi.fn(),
     deleteSkillFileAction: vi.fn(),

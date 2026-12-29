@@ -4795,7 +4795,13 @@
                 "saveFailed": "Falha ao salvar",
                 "targetRequired": "Escolha um destino primeiro.",
                 "bindFailed": "Falha ao vincular",
-                "unbindFailed": "Falha ao desvincular"
+                "unbindFailed": "Falha ao desvincular",
+                "alreadyAttached": "Esta habilidade já está vinculada ali.",
+                "contentUse": "Usar também quando o conteúdo é escrito",
+                "contentUseTooLong": "Longa demais para escrever conteúdo: ela ficaria de fora.",
+                "attachedTimes": "{count, plural, =2 {Vinculada duas vezes} other {Vinculada # vezes}}",
+                "removeOne": "Remover uma",
+                "bindingChangeFailed": "A alteração não foi salva. Tente novamente."
             },
             "tabs": {
                 "label": "Seções de habilidades",

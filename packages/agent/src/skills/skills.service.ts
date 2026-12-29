@@ -29,6 +29,7 @@ import { ActivityLogService } from '../activity-log/activity-log.service';
 import { ActivityActionType, ActivityStatus } from '../entities/activity-log.types';
 import { assertNoSecrets } from '../utils/secret-scan';
 import { assertNoInjectionTokens } from '../utils/content-policy';
+import { isUniqueConstraintError } from '../utils/db-error.utils';
 import { findFreeSlug } from '../utils/free-slug';
 import { hasLetterOrDigit, slugifyOrHash, slugifyText } from '../utils/text.utils';
 import { newDraftMark } from './skill-capture-mark';
@@ -135,6 +136,16 @@ const MAX_BODY_BYTES = 64 * 1024;
 
 /** What the slug starts with when the title has no Latin letter or digit. */
 const SKILL_SLUG_PREFIX = 'skill';
+
+/** The account itself has no id in a binding. */
+function bindingTargetId(input: CreateBindingInput): string | null {
+    if (input.targetType === 'tenant') return null;
+    return input.targetId ?? null;
+}
+
+function alreadyAttached(): ConflictException {
+    return skillConflict('skill_already_attached', 'This Skill is attached there already.');
+}
 
 /** The slug a new Skill takes: the one it asks for, else the one its title gives. */
 function skillSlugOf(input: { slug?: string; title: string }): string {
@@ -591,10 +602,16 @@ export class SkillsService {
             );
         }
         await this.assertOwnedScope(userId, input.targetType, input.targetId ?? userId);
-        const binding = await this.bindings.create({
+        const targetId = bindingTargetId(input);
+        const existing = await this.bindings.findBySkillId(input.skillId, userId);
+        const isAttached = existing.some(
+            (row) => row.targetType === input.targetType && (row.targetId ?? null) === targetId,
+        );
+        if (isAttached) throw alreadyAttached();
+        const binding = await this.insertBinding({
             skillId: input.skillId,
             targetType: input.targetType,
-            targetId: input.targetType === 'tenant' ? null : input.targetId,
+            targetId,
             userId,
             priority: input.priority ?? 100,
             injectIntoAgent: input.injectIntoAgent ?? true,
@@ -609,6 +626,16 @@ export class SkillsService {
         });
         await this.refreshReadiness(userId, input.skillId);
         return binding;
+    }
+
+    /** Two clicks at once both pass the look before; the unique index then stops the second one. */
+    private async insertBinding(row: Partial<SkillBinding>): Promise<SkillBinding> {
+        try {
+            return await this.bindings.create(row);
+        } catch (error) {
+            if (isUniqueConstraintError(error)) throw alreadyAttached();
+            throw error;
+        }
     }
 
     async updateBinding(

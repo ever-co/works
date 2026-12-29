@@ -4795,7 +4795,13 @@
                 "saveFailed": "Nie udało się zapisać",
                 "targetRequired": "Najpierw wybierz obiekt docelowy.",
                 "bindFailed": "Nie udało się powiązać",
-                "unbindFailed": "Nie udało się usunąć powiązania"
+                "unbindFailed": "Nie udało się usunąć powiązania",
+                "alreadyAttached": "Ta umiejętność jest już tam dołączona.",
+                "contentUse": "Używaj też przy pisaniu treści",
+                "contentUseTooLong": "Za długa dla uruchomień piszących treści: zostałaby pominięta.",
+                "attachedTimes": "{count, plural, =2 {Dołączona dwa razy} few {Dołączona # razy} many {Dołączona # razy} other {Dołączona # razy}}",
+                "removeOne": "Usuń jedną",
+                "bindingChangeFailed": "Zmiana nie została zapisana. Spróbuj ponownie."
             },
             "tabs": {
                 "label": "Sekcje umiejętności",
