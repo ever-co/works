@@ -17,5 +17,7 @@ export interface SubmitItemResponseDto {
     direct_commit?: boolean;
     /** The created item data (available on success) for immediate client-side list update */
     item?: ItemData;
+    /** After an update: the fields of the item somebody changed by hand. Runs leave them alone. */
+    edited_fields?: string[];
     error_details?: string;
 }

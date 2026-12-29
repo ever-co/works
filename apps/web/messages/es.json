@@ -10806,6 +10806,7 @@
                     "addImage": "Añadir imagen",
                     "removeImage": "Quitar la imagen {url}"
                 },
+                "changedByHand": "Cambiado a mano. Las actualizaciones lo dejan como está.",
                 "collectionField": {
                     "label": "Colección",
                     "none": "Sin colección"

@@ -10423,6 +10423,7 @@
                     "addImage": "Afbeelding toevoegen",
                     "removeImage": "Afbeelding {url} verwijderen"
                 },
+                "changedByHand": "Met de hand gewijzigd. Updates laten het zoals het is.",
                 "collectionField": {
                     "label": "Verzameling",
                     "none": "Geen verzameling"

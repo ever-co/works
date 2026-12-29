@@ -98,6 +98,23 @@ describe('the details of an item that is there already', () => {
         await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
     });
 
+    it('says which fields a run leaves alone, and hands on what the server answers', async () => {
+        const answer = { edited_fields: ['name', 'description'] };
+        mocks.updateItem.mockResolvedValue({ status: 'success', message: 'ok', item: answer });
+        const dialog = openDetails({ ...post, edited_fields: ['name'] });
+        expect(dialog.getAllByText(texts.changedByHand)).toHaveLength(1);
+
+        type(dialog, `${texts.addModal.description} *`, 'Coffee, cake and tea');
+        save(dialog);
+
+        await waitFor(() =>
+            expect(onUpdate).toHaveBeenCalledWith({
+                description: 'Coffee, cake and tea',
+                edited_fields: ['name', 'description'],
+            }),
+        );
+    });
+
     it('says what is missing instead of sending it', () => {
         const dialog = openDetails();
         type(dialog, `${texts.addModal.name} *`, '  ');

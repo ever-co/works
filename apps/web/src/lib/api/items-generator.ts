@@ -65,6 +65,8 @@ export interface ItemResponse {
     auto_merged?: boolean;
     /** The created/updated item data (available on success) */
     item?: ItemData;
+    /** After an update: the fields of the item that were changed by hand and that runs leave alone. */
+    edited_fields?: string[];
 }
 
 /** What can be done with several items together. */

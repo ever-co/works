@@ -129,6 +129,7 @@ A row is an item you already have when it has that item's `slug`, its `source_ur
 - The `category` column **alone** changes the first category of an item, and its other categories stay. With a `categories` column whose cell is empty, the item is only in the one that `category` names.
 - A row that says what the item already says changes nothing, so a commit holds only the items you really edited.
 - A new `source_url` sets the item's health to _unchecked_; with the same one the last check stays.
+- A field that gets another value counts as changed by hand, so a later update run [leaves it as it is](./items.md#what-a-generation-run-may-overwrite).
 
 Different names can lead to the same slug: "C", "C++" and "C#" all give `c`. The first one gets `c` and the next ones `c-2` and `c-3`, so none of them takes the place of another. Two rows with one name and two source URLs are two items as well. A name without Latin letters gets a slug such as `item-3f9a1c07be`. Importing the same file again finds the same items by their source URL.
 

@@ -10423,6 +10423,7 @@
                     "addImage": "이미지 추가",
                     "removeImage": "이미지 {url} 제거"
                 },
+                "changedByHand": "직접 변경한 값입니다. 업데이트해도 그대로 유지됩니다.",
                 "collectionField": {
                     "label": "컬렉션",
                     "none": "컬렉션 없음"

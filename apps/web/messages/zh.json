@@ -10423,6 +10423,7 @@
                     "addImage": "添加图片",
                     "removeImage": "移除图片 {url}"
                 },
+                "changedByHand": "已手动更改。更新会保持原样。",
                 "collectionField": {
                     "label": "合集",
                     "none": "无合集"

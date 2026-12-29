@@ -10806,6 +10806,7 @@
                     "addImage": "إضافة صورة",
                     "removeImage": "إزالة الصورة {url}"
                 },
+                "changedByHand": "تم تغييره يدويًا. تتركه التحديثات كما هو.",
                 "collectionField": {
                     "label": "المجموعة",
                     "none": "بلا مجموعة"

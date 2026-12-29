@@ -10423,6 +10423,7 @@
                     "addImage": "Adicionar imagem",
                     "removeImage": "Remover a imagem {url}"
                 },
+                "changedByHand": "Alterado à mão. As atualizações deixam como está.",
                 "collectionField": {
                     "label": "Coleção",
                     "none": "Sem coleção"

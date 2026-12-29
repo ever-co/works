@@ -102,9 +102,20 @@ describe('ItemSubmissionService, the details of an item', () => {
             health: { status: 'healthy' },
             images: ['https://example.com/a.png', 'https://example.com/b.png'],
             subtitle: 'A key of the template',
+            edited_fields: ['name'],
             updated_at: expect.anything(),
         });
         expect(commits).toEqual(['Update Corner Cafe details']);
+    });
+
+    it('lists the fields somebody changed by hand, once each and only the changed ones', async () => {
+        await storedItem(CORNER_CAFE);
+
+        await change({ collection: '', name: 'Cornre Cafe' });
+        const result = await change({ collection: '', featured: true, price: null });
+
+        expect(result.edited_fields).toEqual(['collection', 'featured', 'price']);
+        expect((await itemNow())?.edited_fields).toEqual(['collection', 'featured', 'price']);
     });
 
     it('moves an item to another category in the form the item stores it', async () => {

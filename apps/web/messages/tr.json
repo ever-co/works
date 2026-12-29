@@ -10423,6 +10423,7 @@
                     "addImage": "Görsel ekle",
                     "removeImage": "{url} görselini kaldır"
                 },
+                "changedByHand": "Elle değiştirildi. Güncellemeler olduğu gibi bırakır.",
                 "collectionField": {
                     "label": "Koleksiyon",
                     "none": "Koleksiyon yok"

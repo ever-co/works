@@ -18,6 +18,7 @@ import { Textarea } from '@/components/ui/textarea';
 import type { ItemData } from '@/lib/api/types-only';
 import { CategoriesField } from './CategoriesField';
 import { CollectionField } from './CollectionField';
+import { FieldSetByHand, fieldsSetByHandIn } from './FieldSetByHand';
 import { ImagesField } from './ImagesField';
 import {
     changedItemDetails,
@@ -105,7 +106,7 @@ export function EditDetailsDialog({ onClose, item, onUpdate }: EditDetailsDialog
                 toast.success(result.message || t('updateSuccess'));
             } else {
                 toast.success(t('updateSuccess'));
-                onUpdate?.(itemWithDetails(item, changed));
+                onUpdate?.({ ...itemWithDetails(item, changed), ...fieldsSetByHandIn(result) });
             }
             onClose();
         } catch (error) {
@@ -141,31 +142,35 @@ export function EditDetailsDialog({ onClose, item, onUpdate }: EditDetailsDialog
                 </DialogHeader>
 
                 <div className="space-y-4 py-2">
-                    <Input
-                        label={`${t('addModal.name')} *`}
-                        type="text"
-                        value={form.name}
-                        onChange={(event) => changeForm({ name: event.target.value })}
-                        placeholder={t('addModal.namePlaceholder')}
-                        maxLength={NAME_LENGTH}
-                        error={problemOf('name')}
-                        variant="form"
-                        disabled={isSubmitting}
-                    />
+                    <FieldSetByHand item={item} field="name">
+                        <Input
+                            label={`${t('addModal.name')} *`}
+                            type="text"
+                            value={form.name}
+                            onChange={(event) => changeForm({ name: event.target.value })}
+                            placeholder={t('addModal.namePlaceholder')}
+                            maxLength={NAME_LENGTH}
+                            error={problemOf('name')}
+                            variant="form"
+                            disabled={isSubmitting}
+                        />
+                    </FieldSetByHand>
 
-                    <Textarea
-                        label={`${t('addModal.description')} *`}
-                        value={form.description}
-                        onChange={(event) => changeForm({ description: event.target.value })}
-                        placeholder={t('addModal.descriptionPlaceholder')}
-                        rows={4}
-                        maxLength={DESCRIPTION_LENGTH}
-                        error={problemOf('description')}
-                        variant="form"
-                        disabled={isSubmitting}
-                    />
+                    <FieldSetByHand item={item} field="description">
+                        <Textarea
+                            label={`${t('addModal.description')} *`}
+                            value={form.description}
+                            onChange={(event) => changeForm({ description: event.target.value })}
+                            placeholder={t('addModal.descriptionPlaceholder')}
+                            rows={4}
+                            maxLength={DESCRIPTION_LENGTH}
+                            error={problemOf('description')}
+                            variant="form"
+                            disabled={isSubmitting}
+                        />
+                    </FieldSetByHand>
 
-                    <div>
+                    <FieldSetByHand item={item} field="category">
                         <CategoriesField
                             existingCategories={categoryChoices ?? saved.categories}
                             selectedCategories={form.categories}
@@ -184,57 +189,67 @@ export function EditDetailsDialog({ onClose, item, onUpdate }: EditDetailsDialog
                         {categoriesProblem && (
                             <p className="mt-1.5 text-sm text-danger">{categoriesProblem}</p>
                         )}
-                    </div>
+                    </FieldSetByHand>
 
-                    <CollectionField
-                        value={form.collection}
-                        onChange={(collection) => changeForm({ collection })}
-                        isPending={isSubmitting}
-                    />
+                    <FieldSetByHand item={item} field="collection">
+                        <CollectionField
+                            value={form.collection}
+                            onChange={(collection) => changeForm({ collection })}
+                            isPending={isSubmitting}
+                        />
+                    </FieldSetByHand>
 
-                    <Input
-                        label={t('addModal.sourceUrl')}
-                        type="url"
-                        value={form.source_url}
-                        onChange={(event) => changeForm({ source_url: event.target.value })}
-                        placeholder={t('addModal.sourceUrlPlaceholder')}
-                        error={problemOf('source_url')}
-                        variant="form"
-                        disabled={isSubmitting}
-                    />
+                    <FieldSetByHand item={item} field="source_url">
+                        <Input
+                            label={t('addModal.sourceUrl')}
+                            type="url"
+                            value={form.source_url}
+                            onChange={(event) => changeForm({ source_url: event.target.value })}
+                            placeholder={t('addModal.sourceUrlPlaceholder')}
+                            error={problemOf('source_url')}
+                            variant="form"
+                            disabled={isSubmitting}
+                        />
+                    </FieldSetByHand>
 
-                    <Input
-                        label={t('addModal.brand')}
-                        type="text"
-                        value={form.brand}
-                        onChange={(event) => changeForm({ brand: event.target.value })}
-                        placeholder={t('addModal.brandPlaceholder')}
-                        maxLength={NAME_LENGTH}
-                        variant="form"
-                        disabled={isSubmitting}
-                    />
+                    <FieldSetByHand item={item} field="brand">
+                        <Input
+                            label={t('addModal.brand')}
+                            type="text"
+                            value={form.brand}
+                            onChange={(event) => changeForm({ brand: event.target.value })}
+                            placeholder={t('addModal.brandPlaceholder')}
+                            maxLength={NAME_LENGTH}
+                            variant="form"
+                            disabled={isSubmitting}
+                        />
+                    </FieldSetByHand>
 
-                    <Input
-                        label={t('addModal.brandLogoUrl')}
-                        type="url"
-                        value={form.brand_logo_url}
-                        onChange={(event) => changeForm({ brand_logo_url: event.target.value })}
-                        placeholder={t('addModal.brandLogoUrlPlaceholder')}
-                        error={problemOf('brand_logo_url')}
-                        variant="form"
-                        disabled={isSubmitting}
-                    />
+                    <FieldSetByHand item={item} field="brand_logo_url">
+                        <Input
+                            label={t('addModal.brandLogoUrl')}
+                            type="url"
+                            value={form.brand_logo_url}
+                            onChange={(event) => changeForm({ brand_logo_url: event.target.value })}
+                            placeholder={t('addModal.brandLogoUrlPlaceholder')}
+                            error={problemOf('brand_logo_url')}
+                            variant="form"
+                            disabled={isSubmitting}
+                        />
+                    </FieldSetByHand>
 
-                    <ImagesField
-                        images={form.images}
-                        imageInput={imageInput}
-                        setImageInput={setImageInput}
-                        onAddImage={handleAddImage}
-                        onRemoveImage={(url) =>
-                            changeForm({ images: form.images.filter((other) => other !== url) })
-                        }
-                        isPending={isSubmitting}
-                    />
+                    <FieldSetByHand item={item} field="images">
+                        <ImagesField
+                            images={form.images}
+                            imageInput={imageInput}
+                            setImageInput={setImageInput}
+                            onAddImage={handleAddImage}
+                            onRemoveImage={(url) =>
+                                changeForm({ images: form.images.filter((other) => other !== url) })
+                            }
+                            isPending={isSubmitting}
+                        />
+                    </FieldSetByHand>
 
                     <ToggleRow
                         label={t('createPRLabel')}

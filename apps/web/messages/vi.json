@@ -10423,6 +10423,7 @@
                     "addImage": "Thêm hình ảnh",
                     "removeImage": "Xóa hình ảnh {url}"
                 },
+                "changedByHand": "Đã sửa bằng tay. Các bản cập nhật giữ nguyên mục này.",
                 "collectionField": {
                     "label": "Bộ sưu tập",
                     "none": "Không có bộ sưu tập"

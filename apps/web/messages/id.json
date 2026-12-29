@@ -10423,6 +10423,7 @@
                     "addImage": "Tambahkan gambar",
                     "removeImage": "Hapus gambar {url}"
                 },
+                "changedByHand": "Diubah secara manual. Pembaruan membiarkannya apa adanya.",
                 "collectionField": {
                     "label": "Koleksi",
                     "none": "Tanpa koleksi"

@@ -10423,6 +10423,7 @@
                     "addImage": "画像を追加",
                     "removeImage": "画像 {url} を削除"
                 },
+                "changedByHand": "手動で変更されています。更新してもそのまま残ります。",
                 "collectionField": {
                     "label": "コレクション",
                     "none": "コレクションなし"
