@@ -37,6 +37,10 @@ export const HELD_ACTION_PROBLEMS = [
 	'contentChanged',
 	/** This kind of work was switched off after the action was stopped. */
 	'switchedOff',
+	/** The workspace, the Agent or its Work is paused. */
+	'paused',
+	/** The Agent's inbox checks every message, so this one waits there as a decision of its own. */
+	'checkedByInbox',
 	/** The Agent was deleted. */
 	'agentGone',
 	/** The Agent may not use this tool any more. */
@@ -49,6 +53,27 @@ export type HeldActionProblem = (typeof HELD_ACTION_PROBLEMS)[number];
 
 export function isHeldActionProblem(code: unknown): code is HeldActionProblem {
 	return (HELD_ACTION_PROBLEMS as readonly unknown[]).includes(code);
+}
+
+/** The `code` of the 409 an approval gets when something changed since the action was stopped. */
+export const HELD_ACTION_CHANGED_CODE = 'held_action_changed' as const;
+
+/** `branchMoved`: the branch has other commits than when the Agent wrote this. */
+export const HELD_ACTION_CHANGES = ['branchMoved'] as const;
+
+export type HeldActionChange = (typeof HELD_ACTION_CHANGES)[number];
+
+/**
+ * A change with its new state. The approval sends it back to confirm exactly that state, so a
+ * second change in the meantime is asked about again.
+ */
+export function heldActionChange(change: HeldActionChange, state: string): string {
+	return `${change}:${state}`;
+}
+
+export function heldActionChangeKind(staleReason: string | null | undefined): HeldActionChange | null {
+	const kind = staleReason?.split(':')[0];
+	return HELD_ACTION_CHANGES.find((change) => change === kind) ?? null;
 }
 
 /** Nobody answered for this long: the action is dropped. */
