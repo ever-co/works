@@ -3358,7 +3358,7 @@ export class TasksService {
         const asked = approvers.find((row) => row.id === review.approverId);
         if (!asked) throw new NotFoundException(`Approver ${review.approverId} not found.`);
         const names = chatAuthorNamesFrom(this.users, this.agents);
-        const lastReviews = await this.agentReviews?.lastReviews(task, [asked]);
+        const lastReviews = await this.agentReviews?.lastReviews(task, approvers);
         return approverPerson(asked, names, lastReviews?.get(asked.id));
     }
 

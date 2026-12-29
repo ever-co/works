@@ -37,6 +37,13 @@ function hintOf(role: TaskRole, approvalRequired: boolean): TaskRole {
     return role;
 }
 
+/** What an Agent does in the role. An assignee needs no words: it starts to work. */
+const AGENT_HINT_KEYS = {
+    assignees: null,
+    reviewers: 'hints.agentReviewers',
+    approvers: 'hints.agentApprovers',
+} as const satisfies Record<TaskRole, string | null>;
+
 /** Pick a person or an Agent for one role. Rendered while it is open, so it always starts afresh. */
 export function TaskPersonDialog({
     taskId,
@@ -100,6 +107,7 @@ export function TaskPersonDialog({
         onAdded();
     };
 
+    const agentHint = AGENT_HINT_KEYS[role];
     const taken = new Set(present.map((person) => keyOf(person.type, person.actorId)));
     const people = found?.ok
         ? found.people.filter((person) => !taken.has(keyOf(person.type, person.id)))
@@ -116,9 +124,9 @@ export function TaskPersonDialog({
                     <DialogDescription className="text-xs">
                         {t(`hints.${hintOf(role, approvalRequired)}`)}
                     </DialogDescription>
-                    {role === 'approvers' && (
+                    {agentHint && (
                         <p className="mt-1 text-xs text-text-secondary dark:text-text-secondary-dark">
-                            {t('hints.agentApprovers')}
+                            {t(agentHint)}
                         </p>
                     )}
                 </DialogHeader>

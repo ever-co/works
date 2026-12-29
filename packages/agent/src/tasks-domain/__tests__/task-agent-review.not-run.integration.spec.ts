@@ -31,6 +31,12 @@ const DIFF = {
     patchBytes: 12,
 };
 
+/** A picture has no text a reviewer could read. */
+const PICTURE_DIFF = {
+    ...DIFF,
+    files: [{ path: 'hero.png', status: 'added', additions: 0, deletions: 0 }],
+};
+
 type RunRow = { id: string; status: string; errorMessage: string | null };
 
 /** Greta owns the Task and asked the Agent Critic to approve it. */
@@ -41,7 +47,10 @@ describe('a review by an Agent that did not run', () => {
     let transitions: TaskTransitionService;
     let reviews: TaskAgentReviewRepository;
     let notice: AgentReviewNotRunNotice;
+    let approvers: TaskApproverRepository;
     let liveCommit: string;
+    let diff: typeof DIFF | typeof PICTURE_DIFF;
+    let isPullRequestReadable: boolean;
     let agentIds: string[];
     let runs: Map<string, RunRow>;
     const enqueue = jest.fn();
@@ -54,6 +63,9 @@ describe('a review by an Agent that did not run', () => {
         return rows.sort((a, b) => Number(a.slot) - Number(b.slot));
     };
     const critic = async () => (await tasks.listPeople(GRETA, task.id)).approvers[0];
+    const changeTask = (change: Partial<Task>) =>
+        dataSource.getRepository(Task).update(task.id, change);
+    const currentTask = () => dataSource.getRepository(Task).findOneByOrFail({ id: task.id });
     const askAgain = (reviewId: string) => tasks.retryAgentReview(GRETA, task.id, reviewId);
     const endRun = async (status: string, errorMessage: string | null = null) => {
         const run = [...runs.values()].at(-1)!;
@@ -94,17 +106,20 @@ describe('a review by an Agent that did not run', () => {
         findManyByIdsForUser: async () => agentIds.map((id) => ({ id })),
     };
     const git = {
-        getPullRequestStatus: async () => ({
-            number: 42,
-            state: 'open',
-            merged: false,
-            headSha: liveCommit,
-            baseRef: 'main',
-            ciState: 'passing',
-            checks: [],
-            checksComplete: true,
-        }),
-        getCompareDiff: async () => DIFF,
+        getPullRequestStatus: async () => {
+            if (!isPullRequestReadable) throw new Error('the provider is down');
+            return {
+                number: 42,
+                state: 'open',
+                merged: false,
+                headSha: liveCommit,
+                baseRef: 'main',
+                ciState: 'passing',
+                checks: [],
+                checksComplete: true,
+            };
+        },
+        getCompareDiff: async () => diff,
     };
     const works = {
         findById: async () => ({
@@ -121,6 +136,8 @@ describe('a review by an Agent that did not run', () => {
         enqueue.mockReset().mockResolvedValue({ runId: 'job' });
         create.mockReset().mockResolvedValue({ id: 'notice' });
         liveCommit = FIRST_COMMIT;
+        diff = DIFF;
+        isPullRequestReadable = true;
         agentIds = [CRITIC];
         runs = new Map();
         dataSource = new DataSource({
@@ -132,7 +149,7 @@ describe('a review by an Agent that did not run', () => {
         await dataSource.initialize();
         await dataSource.query('PRAGMA foreign_keys = OFF');
         const rows = new TaskRepository(dataSource.getRepository(Task));
-        const approvers = new TaskApproverRepository(dataSource.getRepository(TaskApprover));
+        approvers = new TaskApproverRepository(dataSource.getRepository(TaskApprover));
         reviews = new TaskAgentReviewRepository(dataSource.getRepository(TaskAgentReview));
         task = await dataSource.getRepository(Task).save({
             userId: GRETA,
@@ -288,5 +305,113 @@ describe('a review by an Agent that did not run', () => {
 
         expect(create).not.toHaveBeenCalled();
         expect((await critic()).lastReview).toMatchObject({ reason: 'stopped', askAgain: 'yes' });
+    });
+
+    describe('because none was started', () => {
+        it('says what rules it out, tells the owner once, and forgets it with the next commit', async () => {
+            diff = PICTURE_DIFF;
+
+            await transitions.requestAgentReviews(task);
+            await transitions.requestAgentReviews(task);
+
+            const entry = await critic();
+            expect(entry.lastReview).toEqual({
+                id: entry.id,
+                status: 'not-run',
+                reason: 'unreadable-file',
+                at: null,
+                askAgain: 'no',
+            });
+            const keys = create.mock.calls.map(([sent]) => sent.deduplicationKey as string);
+            expect(new Set(keys).size).toBe(1);
+            expect(create).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    userId: GRETA,
+                    message:
+                        'The review of "Price list" by Critic did not run: a changed file has no readable text, for example a picture. Open the Task to choose somebody else.',
+                }),
+            );
+
+            await changeTask({ prHeadSha: SECOND_COMMIT });
+            expect((await critic()).lastReview).toBeNull();
+        });
+
+        it('waits while a new attempt is planned, and lets the owner ask again after the last one', async () => {
+            isPullRequestReadable = false;
+            await transitions.requestAgentReviews(task);
+            expect((await critic()).lastReview).toBeNull();
+            expect(create).not.toHaveBeenCalled();
+
+            await changeTask({ agentReviewPlanState: 'exhausted' });
+            const { lastReview } = await critic();
+            expect(lastReview).toMatchObject({ reason: 'not-readable', askAgain: 'yes' });
+
+            isPullRequestReadable = true;
+            const asked = await askAgain(lastReview!.id);
+            expect(asked.lastReview).toMatchObject({ status: 'running' });
+            expect(await ledger()).toHaveLength(1);
+        });
+
+        it('gives each Agent its own reason', async () => {
+            agentIds = [CRITIC, WRITER];
+            await approvers.add(task.id, 'agent', WRITER);
+            diff = PICTURE_DIFF;
+
+            await transitions.requestAgentReviews(task);
+
+            const people = await tasks.listPeople(GRETA, task.id);
+            const reasons = people.approvers.map((row) => [row.actorId, row.lastReview?.reason]);
+            expect(new Map(reasons as [string, string][])).toEqual(
+                new Map([
+                    [CRITIC, 'unreadable-file'],
+                    [WRITER, 'own-work'],
+                ]),
+            );
+        });
+
+        it('says that there is no pull request, only while the Task is in review', async () => {
+            await changeTask({ prNumber: null, prHeadSha: null });
+            expect((await critic()).lastReview).toMatchObject({
+                reason: 'no-pull-request',
+                askAgain: 'no',
+            });
+
+            await changeTask({ status: TaskStatus.IN_PROGRESS });
+            expect((await critic()).lastReview).toBeNull();
+        });
+
+        it('says it when the reviews ran out before the newest commit', async () => {
+            process.env.TASK_AGENT_REVIEW_MAX_RUNS = '1';
+            await transitions.requestAgentReviews(task);
+            const [first] = await ledger();
+            await reviews.recordVerdict({
+                reviewId: first.id,
+                state: 'changes-requested',
+                approver: {
+                    id: first.approverId,
+                    taskId: task.id,
+                    reviewerAgentId: CRITIC,
+                    approvalState: 'rejected',
+                    decidedByRunId: first.runId,
+                    decidedHeadSha: FIRST_COMMIT,
+                },
+            });
+            expect((await critic()).lastReview).toMatchObject({ status: 'answered' });
+            expect(create).not.toHaveBeenCalled();
+
+            liveCommit = SECOND_COMMIT;
+            await changeTask({ prHeadSha: SECOND_COMMIT });
+            await transitions.requestAgentReviews(await currentTask());
+
+            const { state, lastReview } = await critic();
+            expect(state).toBe('rejected');
+            expect(lastReview).toMatchObject({
+                status: 'not-run',
+                reason: 'reviews-used-up',
+                at: null,
+                askAgain: 'no',
+            });
+            expect(create).toHaveBeenCalledTimes(1);
+        });
     });
 });

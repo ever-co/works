@@ -4,7 +4,7 @@ import type { GitDiffResult, GitPullRequestStatus } from '@ever-works/plugin';
 import { capChecks } from '@ever-works/plugin';
 import { TaskStatus, type Task } from '../entities/task.entity';
 import type { TaskApprover } from '../entities/task-approver.entity';
-import type { TaskAgentReview } from '../entities/task-agent-review.entity';
+import { TaskAgentReview } from '../entities/task-agent-review.entity';
 import type { Agent } from '../entities/agent.entity';
 import { TaskRepository } from '../database/repositories/task.repository';
 import { WorkRepository } from '../database/repositories/work.repository';
@@ -45,10 +45,16 @@ import {
 import {
     agentReviewProblem,
     describeLastReview,
+    type AgentReviewProblem,
     type AgentReviewRun,
     newestReview,
     type TaskAgentLastReview,
 } from './task-agent-last-review';
+import {
+    coversPresentCommit,
+    describeNotStarted,
+    whyNoReviewStarted,
+} from './task-agent-review-not-started';
 import { AgentReviewNotRunNotice } from './agent-review-not-run.notice';
 import { pickOwnerRepo, requireTaskRepository } from './task-repository';
 
@@ -845,11 +851,13 @@ export class TaskAgentReviewService {
     }
 
     /**
-     * The newest review of each Agent asked to approve, by the approver's entry. Never throws:
-     * who reviews a Task is shown also when the ledger cannot be read.
+     * The newest review of each Agent asked to approve, by the approver's entry, or why it gets
+     * none of the commit the Task is on now. `approvers` are all of the Task: the planner's memory
+     * is about all its Agents. Never throws: who reviews a Task is shown also when the ledger
+     * cannot be read.
      */
     async lastReviews(
-        task: Pick<Task, 'id' | 'userId'>,
+        task: Task,
         approvers: readonly TaskApprover[],
     ): Promise<Map<string, TaskAgentLastReview>> {
         const byAgent = approvers.filter((row) => row.approverType === 'agent');
@@ -863,14 +871,20 @@ export class TaskAgentReviewService {
     }
 
     private async readLastReviews(
-        task: Pick<Task, 'id' | 'userId'>,
+        task: Task,
         approvers: readonly TaskApprover[],
     ): Promise<Map<string, TaskAgentLastReview>> {
         const all = await this.reviews.listForTask(task.id);
+        const notStarted = await this.whyNotStarted(task, approvers, all);
+        const described = new Map<string, TaskAgentLastReview>();
+        for (const [approverId, problem] of notStarted) {
+            described.set(approverId, describeNotStarted(approverId, problem));
+        }
         const newest = approvers
+            .filter((row) => !notStarted.has(row.id))
             .map((row) => newestReview(all.filter((review) => review.approverId === row.id)))
             .filter((review): review is TaskAgentReview => review !== null);
-        if (newest.length === 0) return new Map();
+        if (newest.length === 0) return described;
 
         const runIds = newest.map((review) => review.runId).filter((id): id is string => !!id);
         const agentIds = newest.map((review) => review.reviewerAgentId);
@@ -882,23 +896,102 @@ export class TaskAgentReviewService {
         const existing = new Set(agents.map((agent) => agent.id));
         const canTellAgents = this.agents !== undefined;
         const limitReached = all.length >= config.agents.getAgentReviewMaxRunsPerTask();
-        return new Map(
-            newest.map((review) => [
-                review.approverId,
-                describeLastReview({
-                    review,
-                    run: runById.get(review.runId ?? '') ?? null,
-                    agentExists: !canTellAgents || existing.has(review.reviewerAgentId),
-                    limitReached,
-                }),
-            ]),
-        );
+        for (const review of newest) {
+            const last = describeLastReview({
+                review,
+                run: runById.get(review.runId ?? '') ?? null,
+                agentExists: !canTellAgents || existing.has(review.reviewerAgentId),
+                limitReached,
+            });
+            described.set(review.approverId, last);
+        }
+        return described;
     }
 
-    /** One review of a Task, for a person who asks for it again. */
+    /**
+     * Why the Agents that still have to answer get no review of the commit the Task is on now, by
+     * the approver's entry. An Agent whose review ran, runs or can still start is not in it.
+     */
+    private async whyNotStarted(
+        task: Task,
+        approvers: readonly TaskApprover[],
+        made: readonly TaskAgentReview[],
+    ): Promise<Map<string, AgentReviewProblem>> {
+        const problems = new Map<string, AgentReviewProblem>();
+        if (task.status !== TaskStatus.IN_REVIEW) return problems;
+        const headSha = normalizeCommitSha(resolveReviewHead(task));
+        const madeBy = (row: TaskApprover) => made.filter((review) => review.approverId === row.id);
+        const waiting = approvers.filter((row) => {
+            // Reviews that are used up leave an answer about an older commit where it is.
+            const isOutdated = headSha !== null && agentApproverNeedsReview(row, headSha);
+            const isAwaited = row.approvalState === 'pending' || isOutdated;
+            return isAwaited && !coversPresentCommit(madeBy(row), headSha);
+        });
+        if (waiting.length === 0) return problems;
+
+        const agentIds = waiting.map((row) => row.approverId);
+        const [authors, agents] = await Promise.all([
+            this.buildDisqualificationSet(task),
+            this.agents?.findManyByIdsForUser(task.userId, agentIds),
+        ]);
+        const fingerprint = agentReviewApproverFingerprint(approvers.map((row) => row.id));
+        const planKey = headSha ? agentReviewPlanKey(headSha, fingerprint) : null;
+        const maxRuns = config.agents.getAgentReviewMaxRunsPerTask();
+        const isSwitchedOff =
+            maxRuns <= 0 || config.agents.getAgentReviewMaxApproversPerEntry() <= 0;
+        for (const row of waiting) {
+            const refusal = authors && (await this.disqualifiedReviewer(row.approverId, authors));
+            // The Task can lag behind the pull request: the last review allowed may run right now.
+            const mayRunNow = newestReview(madeBy(row))?.state === 'dispatched';
+            const problem = whyNoReviewStarted({
+                task,
+                planKey,
+                agentExists: !agents || agents.some((agent) => agent.id === row.approverId),
+                hasWorkedOnTask: refusal === 'self-review',
+                isSwitchedOff,
+                limitReached: made.length >= maxRuns && !mayRunNow,
+            });
+            if (problem) problems.set(row.id, problem);
+        }
+        return problems;
+    }
+
+    /**
+     * Tells the Task's owner which Agents will not review the commit it is on, once a plan has
+     * ended without a review. Never throws: the plan is settled, whatever becomes of the notice.
+     */
+    async tellNotStarted(task: Task): Promise<void> {
+        if (!this.notRunNotice) return;
+        try {
+            const rows = await this.approvers.findByTaskId(task.id);
+            const approvers = rows.filter((row) => row.approverType === 'agent');
+            const made = await this.reviews.listForTask(task.id);
+            const problems = await this.whyNotStarted(task, approvers, made);
+            const refused = approvers.flatMap((row) => {
+                const problem = problems.get(row.id);
+                return problem ? [{ reviewerAgentId: row.approverId, problem }] : [];
+            });
+            await this.notRunNotice.tellNotStarted(task, refused);
+        } catch (error) {
+            this.logger.warn(`No notice about the reviews of task ${task.id}: ${error}`);
+        }
+    }
+
+    /**
+     * One review of a Task, for a person who asks for it again. The entry of an approver whose
+     * Agent was never started stands for its first review, which is in no ledger yet.
+     */
     async findReviewOfTask(taskId: string, reviewId: string): Promise<TaskAgentReview | null> {
         const review = await this.reviews.findById(reviewId);
-        return review?.taskId === taskId ? review : null;
+        if (review) return review.taskId === taskId ? review : null;
+        const rows = await this.approvers.findByTaskId(taskId);
+        const asked = rows.find((row) => row.id === reviewId && row.approverType === 'agent');
+        if (!asked) return null;
+        const first = new TaskAgentReview();
+        first.taskId = taskId;
+        first.approverId = asked.id;
+        first.reviewerAgentId = asked.approverId;
+        return first;
     }
 
     /**

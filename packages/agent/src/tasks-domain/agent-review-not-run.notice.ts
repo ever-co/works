@@ -9,12 +9,25 @@ import { AgentRunRepository } from '../database/repositories/agent-run.repositor
 import { TaskAgentReviewRepository } from '../database/repositories/task-agent-review.repository';
 import { TaskRepository } from '../database/repositories/task.repository';
 import type { TaskAgentReview } from '../entities/task-agent-review.entity';
-import { TaskStatus } from '../entities/task.entity';
+import { TaskStatus, type Task } from '../entities/task.entity';
 import { agentReviewProblem, type AgentReviewProblem } from './task-agent-last-review';
 import { TaskNotificationService } from './task-notification.service';
 
 /** Somebody did this on purpose, or the platform reviews the new commit by itself. */
 const NO_NEWS: ReadonlySet<AgentReviewProblem> = new Set(['stopped', 'new-commit']);
+
+/** A new commit does not change these, so they are told once for the Task. */
+const FOR_THE_WHOLE_TASK: ReadonlySet<AgentReviewProblem> = new Set([
+    'agent-gone',
+    'own-work',
+    'reviews-used-up',
+]);
+
+/** An Agent that was asked to approve and gets no review. */
+export interface AgentReviewNotStarted {
+    reviewerAgentId: string;
+    problem: AgentReviewProblem;
+}
 
 /**
  * Tells the owner of a Task in review that the Agent asked to approve it gave no answer, because
@@ -22,7 +35,8 @@ const NO_NEWS: ReadonlySet<AgentReviewProblem> = new Set(['stopped', 'new-commit
  *
  * Asked by the review service when a run could not be started, and by the event of an ended run
  * for a review that started and stopped. Both can happen to one review: the notice carries its id,
- * so its owner gets it once.
+ * so its owner gets it once. A review that was never started has no id, and is told once for each
+ * plan.
  */
 @Injectable()
 export class AgentReviewNotRunNotice {
@@ -54,6 +68,22 @@ export class AgentReviewNotRunNotice {
         });
     }
 
+    /** One notice for each reason. It names the Agent when the reason concerns only one. */
+    async tellNotStarted(task: Task, reviews: readonly AgentReviewNotStarted[]): Promise<void> {
+        if (!this.notifications) return;
+        await this.safely(task.id, async () => {
+            for (const problem of new Set(reviews.map((review) => review.problem))) {
+                const concerned = reviews.filter((review) => review.problem === problem);
+                const only = concerned.length === 1 ? concerned[0].reviewerAgentId : null;
+                const isForTheTask = FOR_THE_WHOLE_TASK.has(problem);
+                await this.send(task, only, {
+                    problem,
+                    planKey: isForTheTask ? null : (task.agentReviewPlanKey ?? null),
+                });
+            }
+        });
+    }
+
     private async safely(what: string, act: () => Promise<void>): Promise<void> {
         try {
             await act();
@@ -68,14 +98,22 @@ export class AgentReviewNotRunNotice {
         if (!problem || NO_NEWS.has(problem)) return;
         const task = await this.tasks.findById(review.taskId);
         if (task?.status !== TaskStatus.IN_REVIEW) return;
-        const agent = await this.agents?.findById(review.reviewerAgentId);
+        await this.send(task, review.reviewerAgentId, { reviewId: review.id, problem });
+    }
+
+    private async send(
+        task: Task,
+        agentId: string | null,
+        about: { problem: AgentReviewProblem; reviewId?: string; planKey?: string | null },
+    ): Promise<void> {
+        const agent = agentId ? await this.agents?.findById(agentId) : null;
         await this.notifications?.emit(
             'task_agent_review_not_run',
             {
                 taskId: task.id,
                 taskSlug: task.slug,
                 taskTitle: task.title,
-                extra: { reviewId: review.id, problem, agentName: agent?.name ?? null },
+                extra: { ...about, agentName: agent?.name ?? null },
             },
             [task.userId],
         );

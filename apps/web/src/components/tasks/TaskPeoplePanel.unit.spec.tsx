@@ -134,6 +134,50 @@ describe('TaskPeoplePanel', () => {
         expect(screen.queryByRole('button', { name: 'Ask again' })).not.toBeInTheDocument();
     });
 
+    it('says that a person has to approve what no Agent can review', () => {
+        const review = { reason: 'unreadable-file', askAgain: 'no', at: null } as const;
+        const sentence = /a changed file has no readable text/;
+        show({ people: waitingForCritic(review) });
+
+        expect(screen.getByText(sentence)).toBeInTheDocument();
+        expect(screen.getByText('Ask a person to approve.')).toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: 'Ask again' })).not.toBeInTheDocument();
+    });
+
+    it('says beside an answer about an older commit that no review of the newest one comes', () => {
+        const people = waitingForCritic({ reason: 'reviews-used-up', askAgain: 'no', at: null });
+        const [critic] = people.approvers;
+        show({ people: { ...people, approvers: [{ ...critic, state: 'rejected' }] } });
+
+        const sentence = 'This Task has used all its automatic reviews.';
+        expect(screen.getByText(sentence)).toBeInTheDocument();
+        expect(screen.getByText('Ask a person to approve.')).toBeInTheDocument();
+    });
+
+    it('says nothing about a failed review once the Agent has answered', () => {
+        const people = waitingForCritic({ reason: 'run-failed' });
+        const [critic] = people.approvers;
+        show({ people: { ...people, approvers: [{ ...critic, state: 'approved' }] } });
+
+        expect(screen.queryByTestId('task-agent-review')).not.toBeInTheDocument();
+    });
+
+    it('asks for no person when the Task needs no approval', () => {
+        const review = { reason: 'no-pull-request', askAgain: 'no', at: null } as const;
+        show({ people: waitingForCritic(review), approvalRequired: false });
+
+        expect(screen.getByText(/there is no pull request/)).toBeInTheDocument();
+        expect(screen.queryByText('Ask a person to approve.')).not.toBeInTheDocument();
+    });
+
+    it('says that an Agent among the reviewers is not started', () => {
+        const vera = { id: 'row-6', type: 'agent', actorId: 'agent-3', name: 'Vera' } as const;
+        show({ people: { ...PEOPLE, reviewers: [{ ...vera, state: 'pending' }] } });
+
+        expect(list('reviewers').getByText("Isn't started from here")).toBeInTheDocument();
+        expect(list('approvers').queryByText("Isn't started from here")).not.toBeInTheDocument();
+    });
+
     it('offers the other answer to a person who already gave one', () => {
         const approver = { ...PEOPLE.approvers[0], state: 'approved' as const };
         show({ people: { ...PEOPLE, approvers: [approver] } });

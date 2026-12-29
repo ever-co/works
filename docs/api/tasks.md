@@ -131,6 +131,9 @@ entry. The answers of people go back to `pending` when the Task enters `in_revie
 An approver that is an Agent has a `lastReview` there, `{id, status, reason, at, askAgain}`, or `null` before its
 first review. `status` is `running`, `answered` or `not-run`, and `reason` says why it did not run: `agent-gone`,
 `own-work`, `no-runtime`, `own-computer`, `not-started`, `run-failed`, `stopped`, `no-answer` or `new-commit`.
+While the Task is `in_review` it also says why no review of the present commit is started: `too-large`,
+`unreadable-file`, `no-changes`, `no-pull-request`, `pull-request-closed`, `reviews-used-up`, `switched-off` or
+`not-readable`. `at` is `null` then.
 With `askAgain: 'yes'` the owner can send its `id` to `POST /api/tasks/:id/agent-reviews/:reviewId/retry`. That
 starts one review of the newest commit, which counts among the automatic reviews of the Task, and answers with the
 approver. A second request while that review runs starts nothing. Like an approval, it needs a person's session.

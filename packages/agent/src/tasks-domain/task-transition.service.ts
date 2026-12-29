@@ -1461,6 +1461,7 @@ export class TaskTransitionService {
                     `Agent review for task ${task.id}: ${state} (${outcome.reason}) — not planned again ` +
                         `until the head, the agent approvers or the review entry change.`,
                 );
+                await this.agentReviews?.tellNotStarted(task);
             }
         } catch (err) {
             // The lease simply expires; the attempt counts as a failed one.

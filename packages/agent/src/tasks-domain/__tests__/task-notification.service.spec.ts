@@ -349,6 +349,20 @@ describe('TaskNotificationService', () => {
         expect(sent).toBe(1);
     });
 
+    it('keeps the key of a notice about another record within its column', async () => {
+        const about = (messageId: string) => ({
+            taskId: '5a4b3c2d-1e0f-4a9b-8c7d-6e5f4a3b2c10',
+            taskSlug: 'T-1',
+            taskTitle: 'Hi',
+            extra: { messageId },
+        });
+        await svc.emit('task_mentioned', about('7b1e0f7a-5d0c-4c5a-8f2e-3a9d6c4b2e11'), ['u']);
+        await svc.emit('task_mentioned', about('c3f0b1d2-8e7a-4b6c-9d5e-1f2a3b4c5d60'), ['u']);
+        const keys = notifications.create.mock.calls.map((c: any) => c[0]?.deduplicationKey);
+        expect(new Set(keys).size).toBe(2);
+        expect(Math.max(...keys.map((key: string) => key.length))).toBeLessThanOrEqual(100);
+    });
+
     // EW-P2-3 — one due-soon notice per DEADLINE, not per day.
     it('keys task_due_soon by the due date, so a moved deadline is a new notice', async () => {
         const ctx = (dueAt: string) => ({

@@ -4210,7 +4210,8 @@
                     "assignees": "Dodana osoba dostaje powiadomienie i może otwierać oraz przenosić to zadanie, nawet gdy jest prywatne.",
                     "reviewers": "Dodana osoba może otwierać i przenosić to zadanie, nawet gdy jest prywatne. Otrzyma pytanie, gdy zadanie trafi do recenzji.",
                     "approvers": "To zadanie czeka na ich zatwierdzenie, zanim będzie mogło przejść do kolumny Zrobione. Dodana osoba może je otwierać, nawet gdy jest prywatne.",
-                    "agentApprovers": "Agent może zatwierdzić tylko zadanie, które ma pull request, i nigdy własnej pracy."
+                    "agentApprovers": "Agent może zatwierdzić tylko zadanie, które ma pull request, i nigdy własnej pracy.",
+                    "agentReviewers": "Agent z tej listy nie jest uruchamiany. Dodaj go jako zatwierdzającego, aby zrecenzował pull request."
                 },
                 "states": {
                     "waiting": "Oczekuje",
@@ -4255,7 +4256,16 @@
                     "noAnswer": "Recenzja zakończyła się bez odpowiedzi.",
                     "newCommit": "W trakcie recenzji pojawił się nowy commit, więc jej odpowiedź się nie liczyła.",
                     "limitReached": "To zadanie wykorzystało wszystkie automatyczne recenzje.",
-                    "askAgain": "Poproś ponownie"
+                    "askAgain": "Poproś ponownie",
+                    "tooLarge": "Nie może tego zrecenzować: ponad 60 zmienionych plików lub za dużo tekstu.",
+                    "unreadableFile": "Nie może tego zrecenzować: zmieniony plik nie ma czytelnego tekstu, na przykład obraz.",
+                    "noChanges": "Nie może tego zrecenzować: pull request nie zawiera zmian.",
+                    "noPullRequest": "Nie może tego zrecenzować: nie ma pull requesta.",
+                    "pullRequestClosed": "Nie może tego zrecenzować: pull request jest zamknięty.",
+                    "switchedOff": "Recenzje wykonywane przez Agentów są tu wyłączone.",
+                    "notReadable": "Recenzja się nie odbyła: nie udało się odczytać pull requesta.",
+                    "askAPerson": "Poproś kogoś o zatwierdzenie.",
+                    "reviewerNotStarted": "Nie jest stąd uruchamiany"
                 }
             },
             "activity": {

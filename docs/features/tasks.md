@@ -255,10 +255,11 @@ The Task's owner adds somebody with the **+** next to a list and takes them off 
 - **A person** can open the Task from then on, also when it is private, and can [move it](#who-can-move-a-task). Removing them ends that, unless its visibility still lets them in. An assignee is notified at once, a reviewer and an approver when the Task moves to **In review**. Somebody who is both gets one notice.
 - **An Agent assignee** starts when the Task [moves to In progress](./task-runs.md#moving-to-in-progress), in place of the Task's own **Agent** in the Details panel.
 - **An approver** holds the Task: it cannot move to **Done** until every approver has approved. An Agent approves only a Task that has a pull request, and never its own work, so choose a person for any other Task.
+- **An Agent reviewer** isn't started. Make it an approver to get its review.
 
 When you are asked for your approval and the Task is **In review**, the panel opens with **Approve** and **Reject**. You can change your answer for as long as the Task stays in review. Nobody sees these buttons for somebody else.
 
-An Agent asked to approve reviews each new commit of the pull request by itself. When it gives no answer, for example because it could not be started, the Task's owner gets a notice, and the panel says beside its name why. **Ask again** starts one new review of the newest commit. It counts among the automatic reviews of the Task, and once those are used up, the panel says so: ask a person to approve then.
+An Agent asked to approve reviews each new commit of the pull request by itself. When it gives no answer, for example because it could not be started, the Task's owner gets a notice, and the panel says beside its name why. **Ask again** starts one new review of the newest commit. It counts among the automatic reviews of the Task, and once those are used up, the panel says so: ask a person to approve then. No Agent can review more than 60 changed files, more than 80,000 bytes of changes, or a file without text, such as a picture or a file that was only renamed.
 
 When you are asked for a review, the panel opens with **Looks good** and **Ask for changes** in the same way. Asking for changes needs a text: the Task's owner is notified, and the next run of the Task gets it. It starts no run and moves nothing. A review is advice, so a Task moves to **Done** with or without it. Saying **Looks good** later takes your request back, unless a run already works on it. When the Task goes back to work and returns to review, you are asked again.
 

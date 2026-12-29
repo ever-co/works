@@ -75,11 +75,22 @@ function reviewOf(person: AnyPerson): { answeredAt: string | null; feedback: str
     return { answeredAt: answeredAt ?? null, feedback: feedback ?? null };
 }
 
-/** The review by an Agent the Task waits for. An answered one says it in the Agent's state. */
+/**
+ * The review by an Agent the Task waits for. An answered one says it in the Agent's state, unless
+ * that answer is about an older commit and no review of the newest one was started.
+ */
 function awaitedAgentReview(person: AnyPerson, inReview: boolean): TaskAgentLastReview | null {
     const review = 'lastReview' in person ? person.lastReview : null;
-    const isAwaited = inReview && 'state' in person && person.state === 'pending';
-    return isAwaited ? (review ?? null) : null;
+    if (!inReview || !review || !('state' in person)) return null;
+    const wasNeverStarted = review.status === 'not-run' && review.at === null;
+    const isAwaited = person.state === 'pending' || wasNeverStarted;
+    return isAwaited ? review : null;
+}
+
+/** A Task starts its assignees and asks its approvers. Nothing starts an Agent asked to review. */
+function isNeverStarted(role: TaskRole, person: AnyPerson): boolean {
+    const isAgentReviewer = role === 'reviewers' && person.type === 'agent';
+    return isAgentReviewer && 'state' in person && person.state === 'pending';
 }
 
 export function TaskPeopleLoading() {
@@ -225,6 +236,7 @@ export function TaskPeoplePanel({
                                         role={role}
                                         state={stateToShow(role, person, inReview)}
                                         agentReview={awaitedAgentReview(person, inReview)}
+                                        approvalRequired={approvalRequired}
                                         busy={busy}
                                         isMe={isMe(person)}
                                         removing={busy === person.id}
@@ -315,6 +327,7 @@ function PersonRow({
     role,
     state,
     agentReview,
+    approvalRequired,
     isMe,
     busy,
     removing,
@@ -326,6 +339,7 @@ function PersonRow({
     role: TaskRole;
     state: PersonState | null;
     agentReview: TaskAgentLastReview | null;
+    approvalRequired: boolean;
     isMe: boolean;
     busy: string | null;
     removing: boolean;
@@ -374,9 +388,15 @@ function PersonRow({
                 )}
             </div>
             {role === 'reviewers' && <ReviewAnswer person={person} />}
+            {isNeverStarted(role, person) && (
+                <p className="ms-5.5 mt-0.5 text-[11px] text-text-muted">
+                    {t('agentReview.reviewerNotStarted')}
+                </p>
+            )}
             {agentReview && (
                 <TaskAgentReview
                     review={agentReview}
+                    approvalRequired={approvalRequired}
                     sending={busy === agentReview.id}
                     locked={locked}
                     onAskAgain={onAskAgain && (() => onAskAgain(agentReview))}

@@ -34,14 +34,23 @@ export type AgentReviewProblem =
     | 'run-failed'
     | 'stopped'
     | 'no-answer'
-    | 'new-commit';
+    | 'new-commit'
+    | 'too-large'
+    | 'unreadable-file'
+    | 'no-changes'
+    | 'no-pull-request'
+    | 'pull-request-closed'
+    | 'reviews-used-up'
+    | 'switched-off'
+    | 'not-readable';
 
-/** The newest review of a Task by one Agent. */
+/** The newest review of a Task by one Agent, or why it gets none. */
 export interface TaskAgentLastReview {
     id: string;
     status: 'running' | 'answered' | 'not-run';
     reason: AgentReviewProblem | null;
-    at: string;
+    /** `null` when no review was started. */
+    at: string | null;
     /** `limit` = the Task has used all its automatic reviews. */
     askAgain: 'yes' | 'limit' | 'no';
 }
