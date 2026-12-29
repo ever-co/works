@@ -79,15 +79,22 @@ function grantEpochs(input: unknown) {
     return grants;
 }
 
+function requireSameMember(member: ChatMember, value: object): void {
+    if (
+        field(value, 'tenantId') !== member.tenantId ||
+        field(value, 'organizationId') !== member.organizationId ||
+        field(value, 'userId') !== member.userId
+    )
+        throw denied();
+}
+
 export function authority(member: ChatMember, value: unknown): ChatAuthority {
     if (value === null || typeof value !== 'object' || Array.isArray(value)) throw denied();
     const tieEpoch = field(value, 'tieEpoch');
     const membershipEpoch = field(value, 'membershipEpoch');
     const sendChoicesVersion = field(value, 'sendChoicesVersion');
+    requireSameMember(member, value);
     if (
-        field(value, 'tenantId') !== member.tenantId ||
-        field(value, 'organizationId') !== member.organizationId ||
-        field(value, 'userId') !== member.userId ||
         !epoch(tieEpoch) ||
         !epoch(membershipEpoch) ||
         !identifier(sendChoicesVersion) ||
