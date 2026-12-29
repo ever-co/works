@@ -72,6 +72,8 @@ import { AgentTaskFailedListener } from '../agents/agent-task-failed.listener';
 import { AgentTaskNoticeService } from './agent-task-notice.service';
 import { TaskNotificationService } from './task-notification.service';
 import { TaskRunDenormService } from './task-run-denorm.service';
+import { TaskRunCancelledListener } from './task-run-cancelled.listener';
+import { TaskRunStopService } from './task-run-stop.service';
 import { TaskReviewRejectionService } from './task-review-rejection.service';
 import { TaskReviewApprovalService } from './task-review-approval.service';
 import { TaskMergeGateService } from './task-merge-gate.service';
@@ -272,6 +274,10 @@ import { RecordVisibilityModule } from '../record-visibility/record-visibility.m
         // Here and not in AgentsModule, which has no Tasks to read.
         AgentTaskFailedListener,
         TaskRunDenormService,
+        // Puts the end of a cancelled run on its Task.
+        TaskRunCancelledListener,
+        // Ends the runs of a Task that was cancelled, when the caller asks for it.
+        TaskRunStopService,
         TaskWorkspaceService,
         // Orchestration M9 - the write half of the rejection loop. Reads
         // TaskReviewRejectionRepository, which AgentsModule (imported

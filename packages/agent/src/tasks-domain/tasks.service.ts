@@ -63,6 +63,11 @@ import {
     type TransitionOptions,
     type SyncTransitionResult,
 } from './task-transition.service';
+import {
+    TaskRunStopService,
+    type StoppedTaskRuns,
+    type TaskStopRuns,
+} from './task-run-stop.service';
 import { approverDecisionCountsTowardDone, resolveCompletionGateHead } from './task-agent-review';
 import { ActivityLogService } from '../activity-log/activity-log.service';
 import {
@@ -505,6 +510,10 @@ export interface RunTaskResult {
  * `nextOccurrenceAt` is the template's UNCHANGED next scheduled fire, echoed
  * so the caller can state that run-now did not move the cadence.
  */
+export interface CancelledTaskWithRuns extends StoppedTaskRuns {
+    task: Task;
+}
+
 export interface RecurringRunNowResult {
     templateId: string;
     instanceId: string;
@@ -630,6 +639,9 @@ export class TasksService {
         // The newest review of each Agent asked to approve, and a further one. Appended LAST +
         // @Optional per the positional-spec arity rule; absent, none is shown or asked for.
         @Optional() private readonly agentReviews?: TaskAgentReviewService,
+        // Ends the runs of a cancelled Task. Appended LAST + @Optional()
+        // (positional-spec arity rule); absent, the runs go on.
+        @Optional() private readonly runStops?: TaskRunStopService,
     ) {}
 
     /** Per-process run-now claims, used only when `runNowLock` is unbound. */
@@ -2828,6 +2840,23 @@ export class TasksService {
             actor: moveActor(opts),
         });
         return result;
+    }
+
+    /**
+     * Cancel a Task and end its runs: those that wait for their turn, or also
+     * those that work on it. Only for a caller that asks for it; a plain
+     * {@link transition} to cancelled leaves every run alone.
+     */
+    async cancelWithRuns(
+        userId: string,
+        id: string,
+        stopRuns: TaskStopRuns,
+        opts: TransitionOptions = {},
+        ownershipScope?: OwnershipScope,
+    ): Promise<CancelledTaskWithRuns> {
+        const task = await this.transition(userId, id, TaskStatus.CANCELLED, opts, ownershipScope);
+        const stopped = await this.runStops?.stopRunsOf(id, userId, stopRuns, ownershipScope);
+        return { task, stoppedRuns: stopped?.stoppedRuns ?? 0, liveRuns: stopped?.liveRuns ?? [] };
     }
 
     /**

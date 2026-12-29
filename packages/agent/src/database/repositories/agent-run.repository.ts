@@ -1599,6 +1599,22 @@ export class AgentRunRepository {
     }
 
     /**
+     * The runs of this Task that are this person's and still open: waiting,
+     * handed to a worker or working. The oldest comes first.
+     */
+    async findOpenForTask(taskId: string, userId: string): Promise<AgentRun[]> {
+        return addInsertionOrderTieBreak(
+            this.repository
+                .createQueryBuilder('run')
+                .where('run.taskId = :taskId', { taskId })
+                .andWhere('run.userId = :userId', { userId })
+                .andWhere('run.status IN (:...statuses)', { statuses: NON_TERMINAL })
+                .orderBy('run.createdAt', 'ASC'),
+            'ASC',
+        ).getMany();
+    }
+
+    /**
      * One page of this Task's runs, newest first — any agent, any status.
      *
      * The paged sibling of {@link findLatestForTask}, for a caller that has
