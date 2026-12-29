@@ -19,15 +19,12 @@ function revealOffset(strip: HorizontalBounds, item: HorizontalBounds): number {
 
 /**
  * Scrolls a strip that overflows sideways just far enough to show `item` whole.
- * `covered` is the part of each side that something lies on.
+ * `margin` is the room it keeps to both sides; at an end of the strip the
+ * browser stops the scroll by itself.
  */
-export function revealInStrip(
-    strip: HTMLElement,
-    item: Element,
-    covered: HorizontalBounds = { left: 0, right: 0 },
-) {
+export function revealInStrip(strip: HTMLElement, item: Element, margin = 0) {
     const box = strip.getBoundingClientRect();
-    const clear = { left: box.left + covered.left, right: box.right - covered.right };
+    const clear = { left: box.left + margin, right: box.right - margin };
     const offset = revealOffset(clear, item.getBoundingClientRect());
     if (offset === 0) {
         return;

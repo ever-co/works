@@ -1,23 +1,12 @@
 import { useEffect, useRef } from 'react';
 import { revealInStrip } from './reveal-in-strip';
-import { hiddenSides, markHiddenSides, STRIP_FADE_WIDTH } from './strip-fade';
-
-function fadeWidth(isFaded: boolean): number {
-    if (isFaded) return STRIP_FADE_WIDTH;
-    return 0;
-}
+import { fadeWidth, markHiddenSides } from './strip-fade';
 
 function revealActiveTab(strip: HTMLElement) {
     const activeTab = strip.querySelector('[aria-current="page"]');
-    if (!activeTab) {
-        return;
+    if (activeTab) {
+        revealInStrip(strip, activeTab, fadeWidth(strip));
     }
-    revealInStrip(strip, activeTab);
-    const hidden = hiddenSides(strip);
-    revealInStrip(strip, activeTab, {
-        left: fadeWidth(hidden.left),
-        right: fadeWidth(hidden.right),
-    });
 }
 
 /**
