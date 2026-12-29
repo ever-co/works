@@ -15383,6 +15383,7 @@
             "messages": {
                 "aiCreditsDepleted": "Twoje środki u dostawcy {provider} się skończyły. Doładuj je, aby kontynuować.",
                 "aiProviderError": "Błąd ({provider}): {error}",
+                "aiProviderBusy": "{provider} ogranicza częstotliwość zapytań. Spróbuj ponownie za kilka minut.",
                 "gitAuthExpired": "Twoje logowanie wygasło: {provider}. Połącz się ponownie.",
                 "generationFailedCause": "Generowanie dla „{work}” nie powiodło się: {error}",
                 "generationFailed": "Generowanie dla „{work}” zatrzymało się z powodu błędu. Otwórz Work, aby zobaczyć, co się stało, i spróbować ponownie.",
@@ -15473,6 +15474,7 @@
                 "gitProvider": "Dostawca Git",
                 "noAiCredits": "u dostawcy AI skończyły się środki",
                 "aiProviderFailed": "dostawca AI zwrócił błąd",
+                "aiProviderBusy": "dostawca AI ogranicza częstotliwość zapytań",
                 "gitSignInExpired": "logowanie do Git nie jest już ważne",
                 "budgetUsedUp": "budżet się skończył",
                 "noSignOfLife": "uruchomienie zbyt długo nie dawało oznak życia",

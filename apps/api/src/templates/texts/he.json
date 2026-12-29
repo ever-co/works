@@ -274,6 +274,7 @@
     "notification-messages": {
         "aiCreditsDepleted": "הקרדיט שלך אצל ⁨{provider}⁩ נגמר. יש להוסיף קרדיט כדי להמשיך.",
         "aiProviderError": "שגיאה אצל ⁨{provider}⁩: ⁨{error}⁩",
+        "aiProviderBusy": "⁨{provider}⁩ מגביל את תדירות הפניות אליו. אפשר לנסות שוב בעוד כמה דקות.",
         "gitAuthExpired": "תוקף ההתחברות שלך פג: ⁨{provider}⁩. יש להתחבר מחדש.",
         "generationFailedCause": "היצירה עבור \"⁨{work}⁩\" נכשלה: ⁨{error}⁩",
         "generationFailed": "היצירה עבור \"⁨{work}⁩\" נעצרה בגלל שגיאה. אפשר לפתוח את ה-Work כדי לראות מה קרה ולנסות שוב.",
@@ -364,6 +365,7 @@
         "gitProvider": "ספק Git",
         "noAiCredits": "לספק ה-AI לא נשאר קרדיט",
         "aiProviderFailed": "ספק ה-AI החזיר שגיאה",
+        "aiProviderBusy": "ספק ה-AI מגביל את תדירות הפניות אליו",
         "gitSignInExpired": "ההתחברות ל-Git כבר לא בתוקף",
         "budgetUsedUp": "התקציב נוצל עד תומו",
         "noSignOfLife": "ההרצה לא הראתה סימן חיים זמן רב מדי",

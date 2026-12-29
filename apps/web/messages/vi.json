@@ -15383,6 +15383,7 @@
             "messages": {
                 "aiCreditsDepleted": "Tín dụng {provider} của bạn đã hết. Hãy thêm tín dụng để tiếp tục.",
                 "aiProviderError": "Lỗi với {provider}: {error}",
+                "aiProviderBusy": "{provider} giới hạn tần suất truy vấn. Hãy thử lại sau vài phút.",
                 "gitAuthExpired": "Phiên đăng nhập của bạn đã hết hạn: {provider}. Vui lòng kết nối lại.",
                 "generationFailedCause": "Tạo nội dung cho “{work}” thất bại: {error}",
                 "generationFailed": "Quá trình tạo nội dung cho “{work}” đã dừng do lỗi. Mở Work để xem chuyện gì đã xảy ra và thử lại.",
@@ -15473,6 +15474,7 @@
                 "gitProvider": "Nhà cung cấp Git",
                 "noAiCredits": "nhà cung cấp AI đã hết tín dụng",
                 "aiProviderFailed": "nhà cung cấp AI trả về lỗi",
+                "aiProviderBusy": "nhà cung cấp AI giới hạn tần suất truy vấn",
                 "gitSignInExpired": "đăng nhập Git không còn hợp lệ",
                 "budgetUsedUp": "ngân sách đã hết",
                 "noSignOfLife": "lượt chạy không có dấu hiệu hoạt động quá lâu",

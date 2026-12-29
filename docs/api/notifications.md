@@ -96,7 +96,7 @@ await notificationService.create({
 	category: NotificationCategory.AI_CREDITS,
 	title: 'AI Credits Depleted',
 	message: 'Your OpenAI credits have been exhausted.',
-	actionUrl: '/settings',
+	actionUrl: '/settings/plugins/ai-provider',
 	actionLabel: 'Add Credits',
 	isPersistent: true,
 	deduplicationKey: 'ai_credits_depleted_openai'

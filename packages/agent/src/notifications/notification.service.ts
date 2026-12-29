@@ -16,6 +16,7 @@ import {
 } from '@src/entities/notification.types';
 import { sanitizeName, sanitizeDescription } from '@src/utils/sanitize.util';
 import { redactSecrets } from '@src/utils/secret-scan';
+import { AI_SETTINGS_PATH, BILLING_SETTINGS_PATH, GIT_SETTINGS_PATH } from './notification-paths';
 import {
     NOTIFICATION_TEXTS,
     phrase,
@@ -92,6 +93,7 @@ const GENERATION_FINISHED_SENTENCES: Record<
 /** The causes a person can act on. Any other one is told without its raw text. */
 const MISSION_BLOCKED_CAUSES: Readonly<Record<string, NotificationPhrase>> = {
     ai_credits: 'noAiCredits',
+    ai_busy: 'aiProviderBusy',
     ai_provider: 'aiProviderFailed',
     git_auth: 'gitSignInExpired',
 };
@@ -488,7 +490,7 @@ export class NotificationService {
             category: NotificationCategory.AI_CREDITS,
             title: words.title,
             message: words.message,
-            actionUrl: '/settings',
+            actionUrl: AI_SETTINGS_PATH,
             actionLabel: words.actionLabel,
             isPersistent: true,
             metadata: { text: words.text },
@@ -500,7 +502,7 @@ export class NotificationService {
             deduplicated: !inApp.created,
             title: words.title,
             message: words.message,
-            actionUrl: '/settings',
+            actionUrl: AI_SETTINGS_PATH,
             actionLabel: words.actionLabel,
             text: words.text,
             urgent: true,
@@ -538,7 +540,7 @@ export class NotificationService {
             category: NotificationCategory.AI_CREDITS,
             title: words.title,
             message: words.message,
-            actionUrl: '/settings',
+            actionUrl: BILLING_SETTINGS_PATH,
             actionLabel: words.actionLabel,
             isPersistent: true,
             metadata: {
@@ -555,7 +557,7 @@ export class NotificationService {
             deduplicated: !inApp.created,
             title: words.title,
             message: words.message,
-            actionUrl: '/settings',
+            actionUrl: BILLING_SETTINGS_PATH,
             actionLabel: words.actionLabel,
             text: words.text,
             urgent: true,
@@ -751,6 +753,32 @@ export class NotificationService {
                 error: this.sanitizeErrorMessage(errorMessage),
             },
         });
+        await this.tellAiProviderError(
+            userId,
+            words,
+            `ai_provider_error_${provider.toLowerCase()}`,
+        );
+    }
+
+    /**
+     * The provider answers again by itself, so there is nothing to buy or to mend. A key of its own:
+     * an open one never hides that the provider refuses the person's key later on.
+     */
+    async notifyAiProviderBusy(userId: string, provider: string): Promise<void> {
+        const words = writeNotification({
+            title: 'aiProviderError',
+            message: 'aiProviderBusy',
+            action: 'checkSettings',
+            values: { provider: providerValue(provider, 'aiProvider') },
+        });
+        await this.tellAiProviderError(userId, words, `ai_provider_busy_${provider.toLowerCase()}`);
+    }
+
+    private async tellAiProviderError(
+        userId: string,
+        words: WrittenNotification,
+        deduplicationKey: string,
+    ): Promise<void> {
         const inApp = await this.writeInApp(
             {
                 eventKey: 'ai_provider_error',
@@ -759,10 +787,10 @@ export class NotificationService {
                 category: NotificationCategory.AI_CREDITS,
                 title: words.title,
                 message: words.message,
-                actionUrl: '/settings',
+                actionUrl: AI_SETTINGS_PATH,
                 actionLabel: words.actionLabel,
                 metadata: { text: words.text },
-                deduplicationKey: `ai_provider_error_${provider.toLowerCase()}`,
+                deduplicationKey,
             },
             { renewWhenDismissed: true, restMs: PROVIDER_ERROR_REST_MS },
         );
@@ -772,7 +800,7 @@ export class NotificationService {
             deduplicated: !inApp.created,
             title: words.title,
             message: words.message,
-            actionUrl: '/settings',
+            actionUrl: AI_SETTINGS_PATH,
             actionLabel: words.actionLabel,
             text: words.text,
             urgent: false,
@@ -1820,7 +1848,7 @@ export class NotificationService {
             category: NotificationCategory.SECURITY,
             title: words.title,
             message: words.message,
-            actionUrl: '/settings/oauth',
+            actionUrl: GIT_SETTINGS_PATH,
             actionLabel: words.actionLabel,
             isPersistent: true,
             metadata: { text: words.text },
@@ -1832,7 +1860,7 @@ export class NotificationService {
             deduplicated: !inApp.created,
             title: words.title,
             message: words.message,
-            actionUrl: '/settings/oauth',
+            actionUrl: GIT_SETTINGS_PATH,
             actionLabel: words.actionLabel,
             text: words.text,
             urgent: true,
