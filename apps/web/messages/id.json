@@ -13127,6 +13127,7 @@
                         "title": "Kehabisan memori",
                         "suggestion": "Naikkan build.resources.memory (saat ini {memory}) atau kurangi ukuran heap build. Di runner ini, build dapat menggunakan maksimal {max}."
                     },
+                    "outOfMemoryWithoutSizes": "Naikkan build.resources.memory atau kurangi ukuran heap build.",
                     "diskFull": {
                         "title": "Kehabisan ruang disk",
                         "suggestion": "Aktifkan “Kosongkan disk runner sebelum build” di pengaturan build, atau perkecil konteks build dengan file .dockerignore."

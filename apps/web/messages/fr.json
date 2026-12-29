@@ -13510,6 +13510,7 @@
                         "title": "Mémoire insuffisante",
                         "suggestion": "Augmentez build.resources.memory (actuellement {memory}) ou réduisez la taille du tas du build. Sur ce runner, un build peut utiliser au maximum {max}."
                     },
+                    "outOfMemoryWithoutSizes": "Augmentez build.resources.memory ou réduisez la taille du tas du build.",
                     "diskFull": {
                         "title": "Espace disque insuffisant",
                         "suggestion": "Activez « Libérer le disque du runner avant le build » dans les paramètres de build, ou réduisez le contexte de build avec un fichier .dockerignore."

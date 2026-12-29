@@ -13127,6 +13127,7 @@
                         "title": "मेमोरी समाप्त हो गई",
                         "suggestion": "build.resources.memory (अभी {memory}) बढ़ाएँ या बिल्ड का हीप आकार घटाएँ। इस रनर पर एक बिल्ड अधिकतम {max} का उपयोग कर सकता है।"
                     },
+                    "outOfMemoryWithoutSizes": "build.resources.memory बढ़ाएँ या बिल्ड का हीप आकार घटाएँ।",
                     "diskFull": {
                         "title": "डिस्क स्थान समाप्त हो गया",
                         "suggestion": "बिल्ड सेटिंग्स में “बिल्ड से पहले रनर की डिस्क खाली करें” चालू करें, या .dockerignore फ़ाइल से बिल्ड संदर्भ छोटा करें।"

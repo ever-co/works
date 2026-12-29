@@ -13510,6 +13510,7 @@
                         "title": "Arbeitsspeicher erschöpft",
                         "suggestion": "Erhöhen Sie build.resources.memory (derzeit {memory}) oder verringern Sie die Heap-Größe des Builds. Auf diesem Runner kann ein Build höchstens {max} verwenden."
                     },
+                    "outOfMemoryWithoutSizes": "Erhöhen Sie build.resources.memory oder verringern Sie die Heap-Größe des Builds.",
                     "diskFull": {
                         "title": "Speicherplatz erschöpft",
                         "suggestion": "Aktivieren Sie „Runner-Speicher vor dem Build freigeben“ in den Build-Einstellungen oder verkleinern Sie den Build-Kontext mit einer .dockerignore-Datei."

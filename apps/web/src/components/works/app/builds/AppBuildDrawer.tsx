@@ -62,6 +62,16 @@ function isFailureClass(value: unknown): value is AppBuildFailureClass {
     );
 }
 
+/** The sizes of a Build that ran out of memory are often not known. */
+function suggestionKeyOf(
+    failureClass: AppBuildFailureClass,
+    failureDetail: Record<string, unknown> | null | undefined,
+) {
+    const hasSizes = Boolean(failureDetail?.memory && failureDetail.max);
+    if (failureClass === 'outOfMemory' && !hasSizes) return 'outOfMemoryWithoutSizes' as const;
+    return `${failureClass}.suggestion` as const;
+}
+
 /**
  * The failure panel: the class's title and suggestion with the Build's
  * `failureDetail` values, and the redacted excerpt in a `<pre>`.
@@ -88,7 +98,7 @@ export function AppBuildFailurePanel({
                 {t(`${failureClass}.title`, params)}
             </h3>
             <p className="mt-1 text-sm text-red-800/90 dark:text-red-200/90">
-                {t(`${failureClass}.suggestion`, params)}
+                {t(suggestionKeyOf(failureClass, failureDetail), params)}
             </p>
             {excerpt && excerpt.length > 0 && (
                 <div className="mt-3">
@@ -131,7 +141,7 @@ export function AppBuildFixRequest({
         t('fixRequest.intro', { number: build.number }),
         t('fixRequest.problem', { title: t(`failure.${failureClass}.title`, params) }),
         t('fixRequest.suggestion', {
-            suggestion: t(`failure.${failureClass}.suggestion`, params),
+            suggestion: t(`failure.${suggestionKeyOf(failureClass, build.failureDetail)}`, params),
         }),
         t('fixRequest.commit', { sha: build.commitSha, branch: build.branch }),
     ];

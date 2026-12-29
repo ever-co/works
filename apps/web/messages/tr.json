@@ -13127,6 +13127,7 @@
                         "title": "Bellek tükendi",
                         "suggestion": "build.resources.memory değerini artırın (şu an {memory}) veya derlemenin heap boyutunu düşürün. Bu runner'da bir derleme en fazla {max} kullanabilir."
                     },
+                    "outOfMemoryWithoutSizes": "build.resources.memory değerini artırın veya derlemenin heap boyutunu düşürün.",
                     "diskFull": {
                         "title": "Disk alanı tükendi",
                         "suggestion": "Derleme ayarlarında “Derlemeden önce runner diskini geri kazan” seçeneğini açın veya bir .dockerignore dosyasıyla derleme bağlamını küçültün."

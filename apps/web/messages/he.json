@@ -13510,6 +13510,7 @@
                         "title": "נגמר הזיכרון",
                         "suggestion": "הגדל את build.resources.memory (כעת {memory}) או הקטן את גודל ה-heap של הבנייה. ב-runner זה בנייה יכולה להשתמש לכל היותר ב-{max}."
                     },
+                    "outOfMemoryWithoutSizes": "הגדל את build.resources.memory או הקטן את גודל ה-heap של הבנייה.",
                     "diskFull": {
                         "title": "נגמר שטח הדיסק",
                         "suggestion": "הפעל את \"פנה את הדיסק של ה-runner לפני הבנייה\" בהגדרות הבנייה, או צמצם את הקשר הבנייה באמצעות קובץ ‎.dockerignore‎."

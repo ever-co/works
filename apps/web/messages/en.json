@@ -14007,6 +14007,7 @@
                         "title": "Ran out of memory",
                         "suggestion": "Raise build.resources.memory (now {memory}) or lower the build's heap size. On this runner a build can use at most {max}."
                     },
+                    "outOfMemoryWithoutSizes": "Raise build.resources.memory or lower the build's heap size.",
                     "diskFull": {
                         "title": "Ran out of disk space",
                         "suggestion": "Turn on \"Reclaim runner disk\" in build settings, or shrink the build context with a .dockerignore file."

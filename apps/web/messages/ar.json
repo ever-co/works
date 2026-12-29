@@ -13510,6 +13510,7 @@
                         "title": "نفدت الذاكرة",
                         "suggestion": "ارفع build.resources.memory (حاليًا {memory}) أو قلّل حجم الـheap الخاص بالبناء. على هذا المشغّل يمكن للبناء استخدام {max} كحد أقصى."
                     },
+                    "outOfMemoryWithoutSizes": "ارفع build.resources.memory أو قلّل حجم الـheap الخاص بالبناء.",
                     "diskFull": {
                         "title": "نفدت مساحة القرص",
                         "suggestion": "فعّل «استعادة قرص المشغّل قبل البناء» في إعدادات البناء، أو صغّر سياق البناء باستخدام ملف ‎.dockerignore‎."
