@@ -20,6 +20,7 @@ flowchart TD
     B -->|No| D[classifyGenerationError]
     D --> E{Classification Type}
     E -->|ai_credits| F[Notify: AI Credits Depleted]
+    E -->|ai_busy| R[Notify: AI provider limits requests]
     E -->|ai_provider| G[Notify: AI Provider Error]
     E -->|git_auth| H[Notify: Git Auth Expired]
     E -->|account_level| I[Notify: Account Error]
@@ -147,7 +148,8 @@ a partial debit plus an `AI_CREDITS` notification instead of failing the run).
 The classifier examines error messages using keyword matching and returns a typed classification:
 
 ```typescript
-export type ErrorClassificationType = 'ai_credits' | 'ai_provider' | 'git_auth' | 'account_level' | 'unknown';
+export type ErrorClassificationType =
+	'ai_credits' | 'ai_busy' | 'ai_provider' | 'git_auth' | 'account_level' | 'unknown';
 
 export type ErrorClassification = {
 	type: ErrorClassificationType;
@@ -159,9 +161,17 @@ export function classifyGenerationError(error: unknown): ErrorClassification {
 	const message = error instanceof Error ? error.message : String(error);
 	const errorLower = message.toLowerCase();
 
-	if (isAiCreditsError(errorLower)) {
+	// The error of the Git library comes first: its text names neither Git nor the host.
+	if (isGitSignInError(error)) {
+		return { type: 'git_auth', provider: detectGitProvider(errorLower), message };
+	}
+	if (isUsedUpQuotaError(errorLower)) {
 		return { type: 'ai_credits', provider: detectAiProvider(errorLower), message };
 	}
+	if (isBusyError(errorLower)) {
+		return { type: 'ai_busy', provider: detectAiProvider(errorLower), message };
+	}
+	// ... the looser words follow, see docs/advanced/error-recovery.md for the whole order
 	if (isAiProviderError(errorLower)) {
 		return { type: 'ai_provider', provider: detectAiProvider(errorLower), message };
 	}

@@ -586,6 +586,25 @@ describe('NotificationService', () => {
         });
     });
 
+    describe('notifyAiProviderBusy', () => {
+        it('writes a notice that can be put away, with a key of its own', async () => {
+            const { service, repository } = makeService({
+                findByDeduplicationKey: jest.fn().mockResolvedValue(null),
+                create: jest.fn().mockResolvedValue({ id: 'c' }),
+            });
+
+            await service.notifyAiProviderBusy('u', 'Anthropic');
+
+            const args = (repository.create as jest.Mock).mock.calls[0][0];
+            expect(args.message).toBe(
+                'Anthropic limits how often it can be asked. Try again in a few minutes.',
+            );
+            expect(args.eventKey).toBe('ai_provider_error');
+            expect(args.deduplicationKey).toBe('ai_provider_busy_anthropic');
+            expect(args.isPersistent).toBeUndefined();
+        });
+    });
+
     describe('notifyAiProviderError', () => {
         it('emits a NON-persistent ERROR notification with provider+error in message', async () => {
             const { service, repository } = makeService({

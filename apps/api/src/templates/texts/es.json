@@ -274,6 +274,7 @@
     "notification-messages": {
         "aiCreditsDepleted": "Tus créditos de {provider} se han agotado. Añade más créditos para continuar.",
         "aiProviderError": "Error con {provider}: {error}",
+        "aiProviderBusy": "{provider} limita la frecuencia de las consultas. Vuelve a intentarlo en unos minutos.",
         "gitAuthExpired": "Tu sesión ha caducado: {provider}. Vuelve a conectarte.",
         "generationFailedCause": "La generación de «{work}» falló: {error}",
         "generationFailed": "La generación de «{work}» se detuvo por un error. Abre el Work para ver qué pasó e intentarlo de nuevo.",
@@ -364,6 +365,7 @@
         "gitProvider": "Proveedor de Git",
         "noAiCredits": "el proveedor de IA no tiene créditos",
         "aiProviderFailed": "el proveedor de IA devolvió un error",
+        "aiProviderBusy": "el proveedor de IA limita la frecuencia de las consultas",
         "gitSignInExpired": "la sesión de Git ya no es válida",
         "budgetUsedUp": "su presupuesto está agotado",
         "noSignOfLife": "la ejecución no dio señales de vida durante demasiado tiempo",

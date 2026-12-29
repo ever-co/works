@@ -453,7 +453,8 @@ These are the core event types seeded into the registry. `Urgent` events bypass 
 `generation_error` covers every generation, import and scheduled source update that stops on an error,
 also when the background worker died and the run was closed later. It names the Work and links to it;
 the error itself is on the Work. Used-up AI credits, an AI provider error and an expired Git sign-in keep
-their own notifications. A run you cancelled says nothing. While the same Work keeps failing you are
+their own notifications. When the AI provider only limits how often it can be asked, the notification says
+so: try again in a few minutes, nothing has to be bought. A run you cancelled says nothing. While the same Work keeps failing you are
 told once: again after you dismissed the notification, or after a run that worked in between. An account
 problem names its cause, and comes through even while a notification without a cause is still open.
 

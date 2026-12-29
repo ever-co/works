@@ -244,7 +244,8 @@ The platform classifies generation errors and sends targeted notifications:
 ```mermaid
 graph TD
     A[Generation Error] --> B{classifyGenerationError}
-    B -->|"insufficient_quota<br/>rate_limit"| C["ai_credits<br/>notifyAiCreditsDepleted()"]
+    B -->|"insufficient_quota<br/>credits"| C["ai_credits<br/>notifyAiCreditsDepleted()"]
+    B -->|"rate limit<br/>overloaded"| H["ai_busy<br/>notifyAiProviderBusy()"]
     B -->|"invalid_api_key<br/>unauthorized"| D["ai_provider<br/>notifyAiProviderError()"]
     B -->|"git + auth/token"| E["git_auth<br/>notifyGitAuthExpired()"]
     B -->|"account/subscription"| F["account_level<br/>notifyGenerationAccountError()"]
@@ -253,12 +254,13 @@ graph TD
 
 Error classification checks error messages against known patterns:
 
-| Classification  | Pattern Keywords                                                           |
-| --------------- | -------------------------------------------------------------------------- |
-| `ai_credits`    | `insufficient_quota`, `rate_limit`, `quota exceeded`, `credits`, `billing` |
-| `ai_provider`   | `invalid_api_key`, `authentication`, `unauthorized`, `api key`             |
-| `git_auth`      | `git`/`github`/`gitlab` + `authentication`/`token`/`expired`               |
-| `account_level` | `account`, `subscription`, `plan limit`, `not configured`                  |
+| Classification  | Pattern Keywords                                               |
+| --------------- | -------------------------------------------------------------- |
+| `ai_credits`    | `insufficient_quota`, `quota exceeded`, `credits`, `billing`   |
+| `ai_busy`       | `rate limit`, `too many requests`, `overloaded`                |
+| `ai_provider`   | `invalid_api_key`, `authentication`, `unauthorized`, `api key` |
+| `git_auth`      | `git`/`github`/`gitlab` + `authentication`/`token`/`expired`   |
+| `account_level` | `account`, `subscription`, `plan limit`, `not configured`      |
 
 The provider is auto-detected from the error message (OpenAI, Anthropic, Google, Groq, Ollama, OpenRouter).
 

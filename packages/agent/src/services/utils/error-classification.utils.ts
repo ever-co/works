@@ -3,7 +3,7 @@ import type {
     NotificationService,
 } from '@src/notifications/notification.service';
 import { redactErrorText } from '../../utils/error-text-redaction';
-import { isMovedRepositoryMessage } from '../../utils/git-repository.utils';
+import { isGitSignInError, isMovedRepositoryMessage } from '../../utils/git-repository.utils';
 import { sanitizeDescription } from '../../utils/sanitize.util';
 
 // Security: the raw `error.message` captured here originates from external,
@@ -29,7 +29,7 @@ function sanitizeErrorMessage(message: string): string {
 }
 
 export type ErrorClassificationType =
-    'ai_credits' | 'ai_provider' | 'git_auth' | 'account_level' | 'unknown';
+    'ai_credits' | 'ai_busy' | 'ai_provider' | 'git_auth' | 'account_level' | 'unknown';
 
 export type ErrorClassification = {
     type: ErrorClassificationType;
@@ -39,6 +39,7 @@ export type ErrorClassification = {
 
 /** What a provider is called when the error names none. */
 export const UNNAMED_AI_PROVIDER = 'AI Provider';
+export const UNNAMED_GIT_PROVIDER = 'Git Provider';
 
 export function classifyGenerationError(error: unknown): ErrorClassification {
     const rawMessage = error instanceof Error ? error.message : String(error);
@@ -55,12 +56,38 @@ export function classifyGenerationError(error: unknown): ErrorClassification {
         return { type: 'account_level', provider: '', message };
     }
 
+    if (isGitSignInError(error)) {
+        return { type: 'git_auth', provider: detectGitProvider(errorLower), message };
+    }
+
+    const aiProvider = detectAiProvider(errorLower);
+    const namesOnlyGit = namesGit(errorLower) && aiProvider === UNNAMED_AI_PROVIDER;
+
+    // The hourly limit of a Git host: no sign-in helps, and no AI provider is involved.
+    if (namesOnlyGit && isBusyError(errorLower)) {
+        return { type: 'unknown', provider: '', message };
+    }
+
+    // Some providers write both of the next two, and only the used-up quota lasts.
+    if (isUsedUpQuotaError(errorLower)) {
+        return { type: 'ai_credits', provider: aiProvider, message };
+    }
+
+    // Before the loose words: a sentence about a short limit often links to the billing page.
+    if (isBusyError(errorLower)) {
+        return { type: 'ai_busy', provider: aiProvider, message };
+    }
+
     if (isAiCreditsError(errorLower)) {
-        return { type: 'ai_credits', provider: detectAiProvider(errorLower), message };
+        return { type: 'ai_credits', provider: aiProvider, message };
+    }
+
+    if (namesOnlyGit && isGitAuthError(errorLower)) {
+        return { type: 'git_auth', provider: detectGitProvider(errorLower), message };
     }
 
     if (isAiProviderError(errorLower)) {
-        return { type: 'ai_provider', provider: detectAiProvider(errorLower), message };
+        return { type: 'ai_provider', provider: aiProvider, message };
     }
 
     if (isGitAuthError(errorLower)) {
@@ -89,6 +116,10 @@ export async function notifyForClassifiedError(
                 classification.provider,
                 classification.message,
             );
+            break;
+
+        case 'ai_busy':
+            await notificationService.notifyAiProviderBusy(userId, classification.provider);
             break;
 
         case 'ai_provider':
@@ -123,15 +154,21 @@ export async function notifyForClassifiedError(
     }
 }
 
-function isAiCreditsError(error: string): boolean {
+function isUsedUpQuotaError(error: string): boolean {
     return (
         error.includes('insufficient_quota') ||
-        error.includes('rate_limit') ||
         error.includes('quota exceeded') ||
-        error.includes('credits') ||
-        error.includes('billing') ||
         error.includes('exceeded your current quota')
     );
+}
+
+/** The provider answers again in a few minutes, without anybody paying or changing anything. */
+function isBusyError(error: string): boolean {
+    return /rate[ _-]?limit|too many requests|overloaded/.test(error);
+}
+
+function isAiCreditsError(error: string): boolean {
+    return error.includes('credits') || error.includes('billing');
 }
 
 function isAiProviderError(error: string): boolean {
@@ -143,9 +180,14 @@ function isAiProviderError(error: string): boolean {
     );
 }
 
+/** "git" only as a word of its own, so that "digital" names nobody. */
+function namesGit(error: string): boolean {
+    return /github|gitlab|bitbucket|(^|[^a-z])git([^a-z]|$)/.test(error);
+}
+
 function isGitAuthError(error: string): boolean {
     return (
-        (error.includes('git') || error.includes('github') || error.includes('gitlab')) &&
+        namesGit(error) &&
         (error.includes('authentication') ||
             error.includes('unauthorized') ||
             error.includes('token') ||
@@ -176,9 +218,10 @@ function detectAiProvider(error: string): string {
     return UNNAMED_AI_PROVIDER;
 }
 
-function detectGitProvider(error: string): string {
+/** The name of a Git provider for people, from an error text or from its id. */
+export function detectGitProvider(error: string): string {
     if (error.includes('github')) return 'GitHub';
     if (error.includes('gitlab')) return 'GitLab';
     if (error.includes('bitbucket')) return 'Bitbucket';
-    return 'Git Provider';
+    return UNNAMED_GIT_PROVIDER;
 }

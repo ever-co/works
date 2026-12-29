@@ -15383,6 +15383,7 @@
             "messages": {
                 "aiCreditsDepleted": "I tuoi crediti {provider} sono esauriti. Aggiungi altri crediti per continuare.",
                 "aiProviderError": "Errore con {provider}: {error}",
+                "aiProviderBusy": "{provider} limita la frequenza delle richieste. Riprova tra qualche minuto.",
                 "gitAuthExpired": "Il tuo accesso è scaduto: {provider}. Connettiti di nuovo.",
                 "generationFailedCause": "La generazione di «{work}» non è riuscita: {error}",
                 "generationFailed": "La generazione di «{work}» si è interrotta a causa di un errore. Apri il Work per vedere cosa è successo e riprovare.",
@@ -15473,6 +15474,7 @@
                 "gitProvider": "Provider Git",
                 "noAiCredits": "il provider di IA non ha più crediti",
                 "aiProviderFailed": "il provider di IA ha restituito un errore",
+                "aiProviderBusy": "il provider di IA limita la frequenza delle richieste",
                 "gitSignInExpired": "l’accesso a Git non è più valido",
                 "budgetUsedUp": "il suo budget è esaurito",
                 "noSignOfLife": "l’esecuzione non ha dato segni di vita per troppo tempo",
