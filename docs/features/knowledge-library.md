@@ -54,7 +54,7 @@ The Library remembers what you have read. Nina's agents rewrite four playbooks a
 - **Updated**: it had a substantive change (see above) since you last read it.
 - A **dot** on a folder, on **Unfiled**, on **All documents** and on the **Library** button at the top of the page means that something in there is new or changed for you. A folder's dot also covers its subfolders. The exact number of unread documents is next to the document count.
 
-Opening a document from a Work's workbench and staying on it for two seconds marks the version you see as read. Time in a background tab does not count. If an agent writes a newer version while you read, the document says **Updated** again the next time you look at the shelf.
+Opening a document, in a Work's workbench or on its own page in Memory, and staying on it for two seconds marks the version you see as read. Time in a background tab does not count. If an agent writes a newer version while you read, the document says **Updated** again the next time you look at the shelf.
 
 You can also set the mark yourself:
 

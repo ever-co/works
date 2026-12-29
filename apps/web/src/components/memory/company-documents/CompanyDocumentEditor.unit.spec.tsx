@@ -3,7 +3,8 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { KbDocumentBodyDto } from '@ever-works/contracts';
 
-const { save, remove, push } = vi.hoisted(() => ({
+const { save, remove, push, markRead } = vi.hoisted(() => ({
+    markRead: vi.fn(async () => undefined),
     save: vi.fn(),
     remove: vi.fn(),
     push: vi.fn(),
@@ -17,6 +18,7 @@ vi.mock('@/app/actions/company-documents', () => ({
     saveCompanyDocumentAction: save,
     deleteCompanyDocumentAction: remove,
 }));
+vi.mock('@/components/knowledge/library-client', () => ({ knowledgeLibraryClient: { markRead } }));
 vi.mock('@/components/markdown/MarkdownField', () => ({
     MarkdownField: ({ value, onChange }: { value: string; onChange: (value: string) => void }) => (
         <textarea
@@ -172,6 +174,23 @@ describe('CompanyDocumentEditor', () => {
         expect(title()).toBe('A newer title');
         fireEvent.click(screen.getByText('discardKept'));
         expect(text()).toBe('Our old address.');
+    });
+
+    it('counts the own save as read', async () => {
+        save.mockResolvedValueOnce({
+            ok: true,
+            document: { ...DOCUMENT, body: 'Our new address.', revision: 5 },
+        });
+        render(
+            <CompanyDocumentEditor
+                organizationId="org-1"
+                document={{ ...DOCUMENT, revision: 4 }}
+                readRevision={4}
+            />,
+        );
+        type('Our new address.');
+        click('company-document-save');
+        await waitFor(() => expect(markRead.mock.calls).toEqual([['doc-1', 5]]));
     });
 
     it('says what to do when the save is refused', async () => {
