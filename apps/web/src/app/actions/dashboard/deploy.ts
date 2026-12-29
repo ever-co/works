@@ -98,6 +98,10 @@ export async function goBackToDeployment(workId: string, deploymentId: string) {
         if (startKey) {
             return { success: false as const, error: t(`startRefused.${startKey}`) };
         }
+        // Without a refusal the website may be going back already. The error says to look first.
+        if (!isRefusal && error instanceof Error) {
+            return { success: false as const, error: error.message };
+        }
         return { success: false as const, error: t('goBack.failed') };
     }
 }
