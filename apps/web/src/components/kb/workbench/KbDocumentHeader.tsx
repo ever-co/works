@@ -85,7 +85,7 @@ export function KbDocumentHeader({ workId, document }: KbDocumentHeaderProps) {
             data-doc-id={document.id}
             data-doc-path={document.path}
             className={cn(
-                'flex flex-wrap items-center gap-2 border-b border-border px-4 py-2',
+                '@container flex flex-wrap items-center gap-2 border-b border-border px-4 py-2',
                 'dark:border-border-dark',
             )}
         >
@@ -104,7 +104,7 @@ export function KbDocumentHeader({ workId, document }: KbDocumentHeaderProps) {
                 }}
                 aria-label={t('panes.editor.title')}
                 className={cn(
-                    'min-w-0 flex-1 bg-transparent text-base font-semibold outline-none rtl:text-right',
+                    'min-w-0 grow basis-full bg-transparent text-base font-semibold outline-none @lg:basis-0 rtl:text-right',
                     'text-text dark:text-text-dark',
                     'focus:ring-2 focus:ring-primary/40 focus:rounded',
                     'px-1 py-0.5',
