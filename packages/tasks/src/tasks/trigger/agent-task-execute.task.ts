@@ -1131,10 +1131,10 @@ export const agentTaskExecuteTask = task<'agent-task-execute', AgentTaskExecuteP
                                 ...runBudgetCap,
                                 ...turnOfRun(nextAttempt),
                             });
-                            const isStoppedByPerson =
-                                iterateResult.status === 'cancelled' ||
-                                iterateResult.status === 'interrupted';
-                            if (isStoppedByPerson) stoppedRetry = iterateResult.status;
+                            const retryEnd = iterateResult.status;
+                            if (retryEnd === 'cancelled' || retryEnd === 'interrupted') {
+                                stoppedRetry = retryEnd;
+                            }
                             stoppedAtRunBudget = iterateResult.status === 'run-budget-reached';
                             iterateSucceeded =
                                 iterateResult.status === 'assembled' ||
