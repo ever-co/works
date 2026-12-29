@@ -1,7 +1,9 @@
+import { getMetadataArgsStorage } from 'typeorm';
 import type { IngestedEventEnvelope } from '@ever-works/contracts';
 import { EventIngestService } from '../event-ingest.service';
+import { computeDedupeKey, IngestedEventRepository } from '../ingested-event.repository';
 import { ActivityActionType, ActivityStatus } from '../../entities/activity-log.types';
-import type { IngestedEvent } from '../../entities/ingested-event.entity';
+import { IngestedEvent } from '../../entities/ingested-event.entity';
 
 const envelope = (overrides: Partial<IngestedEventEnvelope> = {}): IngestedEventEnvelope => ({
     id: 'env-1',
@@ -140,6 +142,137 @@ describe('EventIngestService', () => {
 
             expect(result).toEqual({ inserted: 0, duplicates: 0, rejected: 3, filtered: 0 });
             expect(repository.createIfNew).not.toHaveBeenCalled();
+        });
+
+        describe('a text longer than its column', () => {
+            const widthOf = (column: keyof IngestedEvent): number => {
+                const found = getMetadataArgsStorage().columns.find(
+                    ({ target, propertyName }) =>
+                        target === IngestedEvent && propertyName === column,
+                );
+                return Number(found?.options.length);
+            };
+
+            /** The real repository over rows in memory, so that the key against doubles is real too. */
+            const buildWithRows = () => {
+                const rows: IngestedEvent[] = [];
+                const table = {
+                    findOne: jest.fn(
+                        async ({ where }: { where: { dedupeKey: string } }) =>
+                            rows.find((row) => row.dedupeKey === where.dedupeKey) ?? null,
+                    ),
+                    create: jest.fn((row: IngestedEvent) => row),
+                    save: jest.fn(async (row: IngestedEvent) => {
+                        rows.push(row);
+                        return row;
+                    }),
+                };
+                const service = new EventIngestService(
+                    new IngestedEventRepository(table as never),
+                    activityLog as never,
+                );
+                return { rows, service };
+            };
+
+            it('is stored within the width of the column', async () => {
+                const { rows, service } = buildWithRows();
+                const long = '\u{1F389}'.repeat(900);
+
+                const result = await service.ingest('user-1', [
+                    envelope({
+                        sourceEventId: 'e'.repeat(260),
+                        actor: { name: long },
+                        subject: { type: 'post', externalId: 's'.repeat(260), title: long },
+                        sourceUrl: `https://example.com/${'p'.repeat(2100)}`,
+                    }),
+                ]);
+
+                expect(result.inserted).toBe(1);
+                const [row] = rows;
+                expect(Array.from(row.title ?? '')).toHaveLength(widthOf('title'));
+                expect(row.title?.endsWith('\u{1F389}…')).toBe(true);
+                expect(Array.from(row.actorName ?? '')).toHaveLength(widthOf('actorName'));
+                expect(row.sourceEventId.length).toBeLessThanOrEqual(widthOf('sourceEventId'));
+                expect(row.subjectExternalId?.length).toBeLessThanOrEqual(
+                    widthOf('subjectExternalId'),
+                );
+                expect(row.sourceUrl).toBeNull();
+            });
+
+            it('keeps an address and texts that just fit, and takes out the NUL character', async () => {
+                const { rows, service } = buildWithRows();
+                const address = `https://example.com/${'p'.repeat(2048)}`.slice(
+                    0,
+                    widthOf('sourceUrl'),
+                );
+                const title = 't'.repeat(widthOf('title'));
+
+                await service.ingest('user-1', [
+                    envelope({
+                        sourceEventId: 'one',
+                        sourceUrl: address,
+                        subject: { type: 'post', title },
+                    }),
+                    envelope({
+                        sourceEventId: 'two',
+                        subject: { type: 'post', title: 'be\u0000fore' },
+                    }),
+                ]);
+
+                expect(rows[0]).toMatchObject({ sourceUrl: address, title });
+                expect(rows[1].title).toBe('before');
+            });
+
+            it('keeps two long ids apart that differ only at the end', async () => {
+                const { rows, service } = buildWithRows();
+                const begin = 'calendar/'.repeat(29);
+
+                const result = await service.ingest('user-1', [
+                    envelope({ sourceEventId: `${begin}1` }),
+                    envelope({ sourceEventId: `${begin}2` }),
+                    envelope({ sourceEventId: `${begin}2` }),
+                ]);
+
+                expect(result).toEqual({ inserted: 2, duplicates: 1, rejected: 0, filtered: 0 });
+                expect(rows[0].sourceEventId).not.toBe(rows[1].sourceEventId);
+            });
+
+            it('knows an entry again that was stored with its whole long id', async () => {
+                const { rows, service } = buildWithRows();
+                const sourceEventId = 'e'.repeat(260);
+                const dedupeKey = computeDedupeKey('user-1', 'slack-connector', sourceEventId);
+                rows.push(storedEvent({ sourceEventId, dedupeKey }));
+
+                const result = await service.ingest('user-1', [envelope({ sourceEventId })]);
+
+                expect(result.duplicates).toBe(1);
+                expect(rows).toHaveLength(1);
+            });
+        });
+
+        it.each([
+            ['PostgreSQL', { code: '22001' }],
+            ['MySQL', { driverError: { code: 'ER_DATA_TOO_LONG' } }],
+        ])('leaves out one entry that %s refuses and stores the others', async (_name, refusal) => {
+            const stored = { event: storedEvent(), created: true };
+            repository.createIfNew
+                .mockResolvedValueOnce(stored)
+                .mockRejectedValueOnce(Object.assign(new Error('value too long'), refusal))
+                .mockResolvedValueOnce(stored);
+
+            const result = await build().ingest('user-1', [envelope(), envelope(), envelope()]);
+
+            expect(result).toEqual({ inserted: 2, duplicates: 0, rejected: 1, filtered: 0 });
+        });
+
+        it('ends with the error when the database itself is the trouble', async () => {
+            const noConnection = Object.assign(new Error('refused'), { code: 'ECONNREFUSED' });
+            repository.createIfNew.mockRejectedValueOnce(noConnection);
+
+            await expect(build().ingest('user-1', [envelope(), envelope()])).rejects.toBe(
+                noConnection,
+            );
+            expect(repository.createIfNew).toHaveBeenCalledTimes(1);
         });
     });
 

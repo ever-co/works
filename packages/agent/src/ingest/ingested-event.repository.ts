@@ -48,6 +48,8 @@ export interface CreateIngestedEventData {
     sourceUrl?: string | null;
     payload: Record<string, unknown>;
     isHistory?: boolean;
+    /** The key against doubles, when it can't be made from `sourceEventId` because that was shortened. */
+    dedupeKey?: string;
 }
 
 /** Oldest first, and what a person brought in later after everything that is new. */
@@ -89,7 +91,8 @@ export class IngestedEventRepository {
     async createIfNew(
         data: CreateIngestedEventData,
     ): Promise<{ event: IngestedEvent; created: boolean }> {
-        const dedupeKey = computeDedupeKey(data.userId, data.source, data.sourceEventId);
+        const dedupeKey =
+            data.dedupeKey ?? computeDedupeKey(data.userId, data.source, data.sourceEventId);
 
         const existing = await this.repository.findOne({ where: { dedupeKey } });
         if (existing) {
