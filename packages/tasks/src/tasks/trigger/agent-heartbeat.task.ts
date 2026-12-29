@@ -420,7 +420,8 @@ export const agentHeartbeatTask = task<'agent-heartbeat', AgentHeartbeatPayload>
                 agentId: agent.id,
                 userId: payload.userId,
                 kind: 'heartbeat',
-                // No `signal` — see the note on the `run` params above.
+                // The time limit's `signal` below ends the asking only: see the note on
+                // the `run` params above.
                 //
                 // The row's OWN admission scope, whenever it has one
                 // (reviewer agent stage, slice AD). The legacy fallback
@@ -443,7 +444,7 @@ export const agentHeartbeatTask = task<'agent-heartbeat', AgentHeartbeatPayload>
                     agent.maxRunDurationSeconds,
                     config.agents.getMaxRunDurationSeconds(),
                 ),
-                execute: () => runner.execute(context),
+                execute: (signal) => runner.execute({ ...context, signal }),
             });
 
             if (result.status === 'assembled') {

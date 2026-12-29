@@ -71,6 +71,14 @@ export const TASK_THREAD_POST_ENGLISH = Object.freeze({
     runFailedSaved:
         'The run failed. What was changed so far is saved in the branch {branch}. The next run of this Task goes on from there.',
     runEndedNotSaved: 'The run ended early and its changes could not be saved.',
+    // The run reached its time limit. The last one is for a run without a workspace of its own.
+    runTimeLimitSaved:
+        'The run reached its time limit of {minutes} min. What was changed so far is saved in the branch {branch}. The next run of this Task goes on from there.',
+    runTimeLimitNotSaved:
+        'The run reached its time limit of {minutes} min. Its changes could not be saved.',
+    runTimeLimitNoChanges:
+        'The run reached its time limit of {minutes} min. It had not changed any files.',
+    runTimeLimit: 'The run reached its time limit of {minutes} min.',
 } as const);
 
 export type TaskThreadPostLeaf = keyof typeof TASK_THREAD_POST_ENGLISH;

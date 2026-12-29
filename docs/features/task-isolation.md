@@ -55,11 +55,17 @@ Once a Task has a branch, the panel replaces the selector with the branch cockpi
 
 The same branch state appears as a chip on the Task's card on the [board](../api/tasks.md).
 
+## When a run is finished
+
+A run is _Running_ until its checks are done and its pull request is open, not only while the Agent works. Its second line says which step it is at. When the pull request cannot be opened, for example because the access to the repository has run out, the run is _Failed_ and names the reason.
+
+While the checks run and the pull request is opened, the Agent itself is done. It reads what you write to it by then, or your answer to its question, when it tries again after red checks. Otherwise its next run starts with it, as soon as this one is over.
+
 ## When a run does not end well
 
-A cloud run can end before its work is done: the acceptance checks stay red, somebody stops or cancels it, an AI call fails, or it reaches its [cap for one run](./budgets-and-usage.md#the-cap-for-one-run). What it had changed is then saved on the Task's branch, and the Task's thread names the branch. No pull request is opened and the Task does not move to _In review_. The next run of the Task goes on from there; **Discard branch** throws the work away.
+A cloud run can end before its work is done: the acceptance checks stay red, somebody stops or cancels it, an AI call fails, or it reaches its [time limit](./agents.md#budgets--guardrails) or its [cap for one run](./budgets-and-usage.md#the-cap-for-one-run). What it had changed is then saved on the Task's branch, and the Task's thread names the branch. No pull request is opened and the Task does not move to _In review_. The next run of the Task goes on from there; **Discard branch** throws the work away.
 
-- A run that changed nothing saves nothing and says nothing.
+- A run that changed nothing saves nothing and says nothing. One that reached its time limit says so all the same, with the limit it had.
 - A branch you discard while the run is still ending stays discarded. The last changes of that run are not saved.
 - The saved work passes the same checks as finished work, such as the one for GitHub workflow files. Work that is refused, or that cannot be pushed within five minutes, is not saved, and the thread says so.
 - A Task whose pull request is already open gets the work added to it, except where the merge policy lets agents merge it.

@@ -4544,6 +4544,10 @@
                 "runInterruptedSaved": "La ejecución se interrumpió. Lo que se había cambiado hasta ahora está guardado en la rama {branch}. La próxima ejecución de esta Tarea continúa desde ahí.",
                 "runFailedSaved": "La ejecución falló. Lo que se había cambiado hasta ahora está guardado en la rama {branch}. La próxima ejecución de esta Tarea continúa desde ahí.",
                 "runEndedNotSaved": "La ejecución terminó antes de tiempo y no se pudieron guardar sus cambios.",
+                "runTimeLimitSaved": "La ejecución alcanzó su límite de tiempo de {minutes} min. Lo que se había cambiado hasta ahora está guardado en la rama {branch}. La próxima ejecución de esta Tarea continúa desde ahí.",
+                "runTimeLimitNotSaved": "La ejecución alcanzó su límite de tiempo de {minutes} min. No se pudieron guardar sus cambios.",
+                "runTimeLimitNoChanges": "La ejecución alcanzó su límite de tiempo de {minutes} min. No había cambiado ningún archivo.",
+                "runTimeLimit": "La ejecución alcanzó su límite de tiempo de {minutes} min.",
                 "answerRoutingFailed": "Guardado, pero no se pudo enviar a la ejecución como respuesta a la pregunta. Revisa la pregunta en la Bandeja de entrada y responde allí si sigue abierta.",
                 "answerTooLong": "Guardado, pero no enviado como respuesta a la pregunta: el texto supera los {limit} caracteres. Acórtalo y envíalo de nuevo, o responde en la Bandeja de entrada.",
                 "answerWithdrawn": "La respuesta anterior a «{question}» se retiró. Falta una nueva."

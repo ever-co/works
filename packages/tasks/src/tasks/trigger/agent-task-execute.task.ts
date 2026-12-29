@@ -245,6 +245,26 @@ async function bestEffort(write: () => Promise<unknown>): Promise<void> {
 }
 
 /**
+ * How a run ended, for its Task. The job says "completed" when its own steps went well, but a
+ * person may have stopped the run meanwhile, or a try after red checks may have failed: the row
+ * says so then.
+ */
+async function endForTask(
+    runs: AgentRunRepository,
+    runId: string,
+    end: TaskRunTerminalStatus,
+): Promise<TaskRunTerminalStatus> {
+    if (end !== 'completed') return end;
+    try {
+        const row = await runs.findById(runId);
+        if (row?.status === 'cancelled' || row?.status === 'failed') return row.status;
+    } catch {
+        // The row cannot be read: what the job saw is the best there is.
+    }
+    return end;
+}
+
+/**
  * Has the run spent its own cap? Asked only for a run that has one. A check the
  * worker cannot reach does not stop the run: the loop asks again before its
  * next model call.
@@ -260,6 +280,9 @@ async function runBudgetReached(
         return false;
     }
 }
+
+/** The step a run is at when its time limit comes, such as one file it is writing. */
+const LAST_STEP_MS = 10_000;
 
 export interface AgentTaskExecutePayload {
     agentId: string;
@@ -510,9 +533,14 @@ export const agentTaskExecuteTask = task<'agent-task-execute', AgentTaskExecuteP
             // The last step of every way this run can end: its end is written on the Task, then
             // the next waiting run of the Work starts. `end` is the status the run row ended in.
             const finishRun = async (end: TaskRunTerminalStatus): Promise<void> => {
-                await bestEffort(() => runDenorm.recordTerminal(payload.taskId, claimedRunId, end));
+                const taskEnd = await endForTask(runs, claimedRunId, end);
+                await bestEffort(() =>
+                    runDenorm.recordTerminal(payload.taskId, claimedRunId, taskEnd),
+                );
                 await drainWork(taskRow.workId);
             };
+            const showActivity = (currentActivity: string): Promise<void> =>
+                bestEffort(() => runs.updateTelemetry(claimedRunId, { currentActivity }));
             await bestEffort(() => runDenorm.recordStarted(payload.taskId, claimedRunId));
             await bestEffort(() =>
                 runs.updateTelemetry(claimedRunId, {
@@ -771,6 +799,9 @@ export const agentTaskExecuteTask = task<'agent-task-execute', AgentTaskExecuteP
                 typeof run.budgetCapCents === 'number'
                     ? { budgetCapCents: run.budgetCapCents }
                     : {};
+            // With a workspace the run goes on after the Agent's part: checks, then the pull request.
+            // Its end is written here, once those are done.
+            const turnOfRun = (turn: number) => (provisioned ? { hostEndsRun: true, turn } : {});
             const context: AgentRunContext = {
                 runId: run.id,
                 agentId: agent.id,
@@ -791,32 +822,12 @@ export const agentTaskExecuteTask = task<'agent-task-execute', AgentTaskExecuteP
                 // re-delivering an old payload could not carry it).
                 delegationScope: run.delegationScope ?? null,
                 ...runBudgetCap,
+                ...turnOfRun(1),
             };
             const limitSeconds = effectiveRunTimeLimitSeconds(
                 agent.maxRunDurationSeconds,
                 TASK_RUN_TIME_LIMIT_SECONDS,
             );
-            const { result, reachedLimit } = await executeWithinTimeLimit({
-                runs,
-                runId: run.id,
-                claimedAt,
-                limitSeconds,
-                execute: () => runner.execute(context),
-            });
-            if (reachedLimit) {
-                await bestEffort(() =>
-                    runDenorm.recordTerminal(payload.taskId, claimedRunId, 'failed'),
-                );
-                await drainWork(taskRow.workId);
-                return {
-                    status: 'failed',
-                    reason: 'time-limit',
-                    agentId: agent.id,
-                    taskId: payload.taskId,
-                    runId: run.id,
-                };
-            }
-
             const runBudgetStop: RunBudgetStop = {
                 runId: claimedRunId,
                 agentId: agent.id,
@@ -824,6 +835,7 @@ export const agentTaskExecuteTask = task<'agent-task-execute', AgentTaskExecuteP
                 capCents: run.budgetCapCents ?? 0,
                 task: taskRow,
                 workspace: provisioned,
+                limitSeconds,
             };
             // What a run changed outlives it only on the Task's branch: saved before the run is
             // recorded as ended, so the run that starts next already finds it there.
@@ -837,6 +849,32 @@ export const agentTaskExecuteTask = task<'agent-task-execute', AgentTaskExecuteP
                 await finishRun(end);
                 await bestEffort(() => postEarlyRunEnd(appContext, runBudgetStop, reason, work));
             };
+
+            const endAtTimeLimit = async () => {
+                // The owner of a Task in review gets a notice about a review that did not come.
+                if (reviewRun) await finishRun('failed');
+                else await finishEarly('failed', 'time-limit');
+                return {
+                    status: 'failed',
+                    reason: 'time-limit',
+                    agentId: agent.id,
+                    taskId: payload.taskId,
+                    runId: claimedRunId,
+                };
+            };
+            /** One turn of the Agent, for as long as the run still may take. */
+            const executeTurn = (turn: AgentRunContext) =>
+                executeWithinTimeLimit({
+                    runs,
+                    runId: claimedRunId,
+                    claimedAt,
+                    limitSeconds,
+                    lastStepMs: LAST_STEP_MS,
+                    // Ends the asking at the time limit. It never reaches the loop in the API.
+                    execute: (signal) => runner.execute({ ...turn, signal }),
+                });
+            const { result, reachedLimit } = await executeTurn(context);
+            if (reachedLimit) return endAtTimeLimit();
 
             // Wave 3 M3 — the PR gate: "a red check opens no PR". After the
             // agent loop succeeds and BEFORE any terminal bookkeeping or the
@@ -862,6 +900,8 @@ export const agentTaskExecuteTask = task<'agent-task-execute', AgentTaskExecuteP
                 'budget' | 'run-budget' | 'agent-loop' | 'loop-detected' | 'time-limit' | null =
                 null;
             let budgetRefusal: AgentRunBudgetCheck | null = null;
+            // A person, or the time limit, stopped the run during a try after red checks.
+            let stoppedRetry: 'cancelled' | 'interrupted' | 'time-limit' | null = null;
             // Judgment layer G2 — the acceptance-criteria judge's latest
             // opinion, and the verdict it collapses to together with the
             // check results. `null` judgement = no judge ran (the default),
@@ -957,8 +997,13 @@ export const agentTaskExecuteTask = task<'agent-task-execute', AgentTaskExecuteP
                         return null;
                     }
                 };
+                const showChecks = async (): Promise<void> => {
+                    if (resolvedChecks.length === 0) return;
+                    await showActivity(`Running ${resolvedChecks.length} check(s)`);
+                };
                 try {
                     gateAttempts = 1;
+                    await showChecks();
                     gateOutcome = await gateRunner.runChecks({
                         checks: resolvedChecks,
                         setup: resolvedSetup,
@@ -1074,7 +1119,7 @@ export const agentTaskExecuteTask = task<'agent-task-execute', AgentTaskExecuteP
                         let iterateSucceeded = false;
                         let stoppedAtRunBudget = false;
                         try {
-                            const iterateResult = await runner.execute({
+                            const { result: iterateResult, ...retry } = await executeTurn({
                                 runId: run.id,
                                 agentId: agent.id,
                                 userId: payload.userId,
@@ -1092,7 +1137,13 @@ export const agentTaskExecuteTask = task<'agent-task-execute', AgentTaskExecuteP
                                 // first failed quality gate.
                                 delegationScope: run.delegationScope ?? null,
                                 ...runBudgetCap,
+                                ...turnOfRun(nextAttempt),
                             });
+                            const retryEnd = iterateResult.status;
+                            if (retryEnd === 'cancelled' || retryEnd === 'interrupted') {
+                                stoppedRetry = retryEnd;
+                            }
+                            if (retry.reachedLimit) stoppedRetry = 'time-limit';
                             stoppedAtRunBudget = iterateResult.status === 'run-budget-reached';
                             iterateSucceeded =
                                 iterateResult.status === 'assembled' ||
@@ -1121,6 +1172,7 @@ export const agentTaskExecuteTask = task<'agent-task-execute', AgentTaskExecuteP
                         // counter always matches the persisted
                         // `agent_runs.gateAttempts` the runner writes.
                         gateAttempts = nextAttempt;
+                        await showChecks();
                         gateOutcome = await gateRunner.runChecks({
                             checks: resolvedChecks,
                             setup: resolvedSetup,
@@ -1149,6 +1201,20 @@ export const agentTaskExecuteTask = task<'agent-task-execute', AgentTaskExecuteP
                         reason: 'gate-execution-failed',
                         runId: run.id,
                         taskId: payload.taskId,
+                    };
+                }
+
+                if (stoppedRetry === 'time-limit') return endAtTimeLimit();
+                if (stoppedRetry) {
+                    // The row says so already. The person knows why no pull request comes.
+                    const end = stoppedRetry === 'cancelled' ? 'cancelled' : 'completed';
+                    await finishEarly(end, 'interrupted');
+                    return {
+                        status: stoppedRetry,
+                        agentId: agent.id,
+                        taskId: payload.taskId,
+                        runId: run.id,
+                        dedupKey: payload.dedupKey,
                     };
                 }
 
@@ -1445,8 +1511,10 @@ export const agentTaskExecuteTask = task<'agent-task-execute', AgentTaskExecuteP
                     gateOutcome.results.every((checkResult) => checkResult.status === 'green')
                         ? { checksPassed: gateOutcome.results.length }
                         : undefined;
+                let finalize: Awaited<ReturnType<TaskWorkspaceService['finalizeRun']>>;
                 try {
-                    const finalize = await taskWorkspace.finalizeRun({
+                    await showActivity('Opening the pull request');
+                    finalize = await taskWorkspace.finalizeRun({
                         task: taskRow,
                         userId: payload.userId,
                         agentId: agent.id,
@@ -1469,25 +1537,6 @@ export const agentTaskExecuteTask = task<'agent-task-execute', AgentTaskExecuteP
                         // never ran, which a requireGreenGate policy refuses.
                         gateStatus: gateOutcome?.gateStatus ?? null,
                     });
-                    // Review of #3050 (APW-08 T46) — a `dispatched` run ends HERE, after its
-                    // pull request: mirror the end like every other terminal path (`assembled`
-                    // already did, above). That write is also what asks T46's stop handler
-                    // about the run's rail refusals, so an App Work Task whose run a rail
-                    // refused is blocked even with its pull request open.
-                    if (result.status === 'dispatched') {
-                        await finishRun('completed');
-                    }
-                    return {
-                        status: 'completed',
-                        agentId: agent.id,
-                        taskId: payload.taskId,
-                        runId: run.id,
-                        dedupKey: payload.dedupKey,
-                        workspaceOutcome: finalize.outcome,
-                        // Additive: absent unless an operator opted into
-                        // agent merges for this scope.
-                        ...(finalize.merge ? { mergeOutcome: finalize.merge } : {}),
-                    };
                 } catch (error) {
                     // The run executed but its output never landed on the
                     // branch — that IS a failure of the Task's promise.
@@ -1506,6 +1555,26 @@ export const agentTaskExecuteTask = task<'agent-task-execute', AgentTaskExecuteP
                         taskId: payload.taskId,
                     };
                 }
+                // Review of #3050 (APW-08 T46) — a `dispatched` run ends HERE, after its
+                // pull request: mirror the end like every other terminal path (`assembled`
+                // already did, above). That write is also what asks T46's stop handler
+                // about the run's rail refusals, so an App Work Task whose run a rail
+                // refused is blocked even with its pull request open.
+                if (result.status === 'dispatched') {
+                    await runs.markCompleted(run.id, runSummary || null);
+                    await finishRun('completed');
+                }
+                return {
+                    status: 'completed',
+                    agentId: agent.id,
+                    taskId: payload.taskId,
+                    runId: run.id,
+                    dedupKey: payload.dedupKey,
+                    workspaceOutcome: finalize.outcome,
+                    // Additive: absent unless an operator opted into
+                    // agent merges for this scope.
+                    ...(finalize.merge ? { mergeOutcome: finalize.merge } : {}),
+                };
             }
 
             // Review of #3050 — the same end for a `dispatched` run with no workspace to finalize.

@@ -1,9 +1,70 @@
-import { Injectable } from '@nestjs/common';
+import { randomUUID } from 'node:crypto';
+import { Injectable, Logger } from '@nestjs/common';
 import superjson from 'superjson';
 import { config } from '@ever-works/agent/config';
-import { WorkContextResponse } from '@ever-works/agent/tasks';
-import { DEMO_WORKER_HEADER, DEMO_WORKER_HEADER_VALUE } from '@ever-works/agent/demo';
+import {
+    WorkContextResponse,
+    type BackgroundCallFailure,
+    type BackgroundCallState,
+} from '@ever-works/agent/tasks';
+import { DEMO_WORKER_HEADER, DEMO_WORKER_HEADER_VALUE, DemoError } from '@ever-works/agent/demo';
 import { demoErrorFromResponseBody } from '../demo-remote-error';
+
+type SuperJsonEnvelope = { json: unknown; meta?: unknown };
+
+type LongCallState = BackgroundCallState<SuperJsonEnvelope>;
+
+interface RemoteCall {
+    name: string;
+    method: string;
+    args: SuperJsonEnvelope;
+}
+
+/** What the worker remembers while it asks for one long step. */
+interface AskedCall {
+    callId: string;
+    times: number;
+    lastAnswerAt: number;
+}
+
+/** The API answered with an error. No answer at all (a timeout, no connection) is a plain `Error`. */
+export class TriggerInternalApiError extends Error {
+    constructor(
+        readonly status: number,
+        body: string,
+    ) {
+        super(`Trigger internal API request failed (${status}): ${body}`);
+        this.name = 'TriggerInternalApiError';
+    }
+}
+
+/**
+ * Steps of an Agent's run that may take longer than one request (45 seconds). The API
+ * starts them and answers at once when it can; else the worker asks again until they end.
+ * Asking twice is harmless here: the API knows the call by its id and starts it once.
+ */
+const LONG_REMOTE_METHODS: ReadonlySet<string> = new Set<string>([
+    'AgentRunService.execute',
+    'TaskGateJudgeService.judge',
+    'TaskGateRunnerService.runChecks',
+    'TaskGateRunnerService.runPreChecks',
+    'TaskWorkspaceService.finalizeRun',
+    'TaskWorkspaceService.keepUnfinishedRun',
+    'TaskWorkspaceService.provisionForRun',
+]);
+
+/** Between two asks. The first ask is held open for up to 20 seconds by the API itself. */
+const ASK_AGAIN_AFTER_MS = 5_000;
+
+/** A restart or an update of the API is over long before this. The work goes on meanwhile. */
+const GIVE_UP_WITHOUT_ANSWER_MS = 5 * 60_000;
+
+const SERVER_RESTARTED = 'The server restarted while the Agent was working.';
+
+export interface RemoteCallOptions {
+    /** Ends the asking for a long step. The step itself goes on in the API. */
+    signal?: AbortSignal;
+}
 
 /**
  * Remote calls that are safe to re-issue after a transport failure.
@@ -18,14 +79,15 @@ import { demoErrorFromResponseBody } from '../demo-remote-error';
  * and neither does an nginx 504 or a Cloudflare 524 — the request keeps
  * executing on the other side while the worker gives up on it. Re-issuing the
  * call therefore starts a SECOND execution of work that is very likely already
- * running or already committed. For a pure read that is harmless; for
- * `AgentRunService.execute` it is a second billed agent loop with real tool
- * side effects, which is exactly the case this list exists to prevent.
+ * running or already committed. For a pure read that is harmless; for a chat
+ * post or a queued run it is a second one of them, which is exactly the case
+ * this list exists to prevent.
  *
- * Retries are not the last line of defence: a call that is refused a retry
- * here surfaces as a task failure, and Trigger.dev retries the whole task —
- * where `dedupKey` and the `markStarted` CAS make re-execution safe. That is
- * the right layer for a retry, because it is the layer that has deduplication.
+ * A call that is refused a retry here surfaces as a task failure, and
+ * Trigger.dev may retry the whole task. That does not make a second execution
+ * safe by itself: `markStarted` lets a run that is still `running` pass, so a
+ * second attempt of the task meets the first one's work. For the long steps of
+ * an Agent's run the API keeps the two apart, see `LONG_REMOTE_METHODS`.
  *
  * A method qualifies only if calling it twice is indistinguishable from
  * calling it once, and that property is STRUCTURAL (a CAS, a dedup key, or an
@@ -109,6 +171,7 @@ const RETRY_SAFE_REMOTE_METHODS: ReadonlySet<string> = new Set<string>([
 
 @Injectable()
 export class TriggerInternalApiClient {
+    private readonly logger = new Logger(TriggerInternalApiClient.name);
     private readonly baseUrl: string;
     private readonly secret: string;
     private readonly requestTimeoutMs: number;
@@ -200,9 +263,63 @@ export class TriggerInternalApiClient {
     async callRemote(
         name: string,
         method: string,
-        args: { json: unknown; meta?: unknown },
+        args: SuperJsonEnvelope,
+        options: RemoteCallOptions = {},
     ): Promise<unknown> {
-        const response = await this.request<{ result: { json: unknown; meta?: unknown } }>({
+        const call: RemoteCall = { name, method, args };
+        const isLong = LONG_REMOTE_METHODS.has(`${name}.${method}`);
+        if (!isLong) return this.callOnce(call);
+        return this.callUntilItEnds(call, options.signal);
+    }
+
+    /** Start a long step in the API and ask for it until it ends, however long that takes. */
+    private async callUntilItEnds(call: RemoteCall, signal?: AbortSignal): Promise<unknown> {
+        const asked: AskedCall = { callId: randomUUID(), times: 0, lastAnswerAt: Date.now() };
+        for (;;) {
+            const state = await this.startOrAsk(call, asked);
+            // Nothing ran: the API is older than this worker and does not know the route.
+            if (!state) return this.callOnce(call);
+            if (state.status === 'done') return superjson.deserialize(state.result as any);
+            if (state.status === 'failed') throw errorOfFailure(state);
+            if (state.status === 'lost') throw new Error(SERVER_RESTARTED);
+
+            asked.callId = state.callId ?? asked.callId;
+            await pause(ASK_AGAIN_AFTER_MS, signal);
+            if (signal?.aborted) throw new Error('This step is no longer waited for');
+        }
+    }
+
+    /**
+     * One ask. An answer that got lost on the way costs one more ask and nothing else. Null
+     * when the first ask finds no such route: later on that means an API in the middle of its
+     * update, where the step may be at work on another server.
+     */
+    private async startOrAsk(call: RemoteCall, asked: AskedCall): Promise<LongCallState | null> {
+        asked.times += 1;
+        try {
+            const state = await this.request<LongCallState>({
+                method: 'POST',
+                path: '/remote/start-or-ask',
+                body: { ...call, callId: asked.callId },
+                retryable: false,
+            });
+            asked.lastAnswerAt = Date.now();
+            return state;
+        } catch (error) {
+            const isUnknownRoute = error instanceof TriggerInternalApiError && error.status === 404;
+            if (isUnknownRoute && asked.times === 1) return null;
+
+            const isRefused = !isUnknownRoute && isRefusal(error);
+            const waitedMs = Date.now() - asked.lastAnswerAt;
+            if (isRefused || waitedMs >= GIVE_UP_WITHOUT_ANSWER_MS) throw error;
+            const reason = error instanceof Error ? error.message : String(error);
+            this.logger.warn(`No answer for ${call.name}.${call.method}, asking again: ${reason}`);
+            return { status: 'running' };
+        }
+    }
+
+    private async callOnce({ name, method, args }: RemoteCall): Promise<unknown> {
+        const response = await this.request<{ result: SuperJsonEnvelope }>({
             method: 'POST',
             path: '/remote/call',
             body: { name, method, args },
@@ -305,9 +422,7 @@ export class TriggerInternalApiClient {
                     throw demoError;
                 }
 
-                lastError = new Error(
-                    `Trigger internal API request failed (${response.status}): ${text}`,
-                );
+                lastError = new TriggerInternalApiError(response.status, text);
 
                 // Only retry on 5xx server errors. Note this branch is what
                 // makes a proxy timeout retryable at all: nginx answers 504 and
@@ -348,4 +463,29 @@ export class TriggerInternalApiClient {
 
         return `${trimmedBase}/${trimmedPath}`;
     }
+}
+
+/** The API said no. It would say so again. */
+function isRefusal(error: unknown): boolean {
+    if (error instanceof DemoError) return true;
+    return error instanceof TriggerInternalApiError && error.status < 500;
+}
+
+/** The error an ordinary call of the same method would have thrown here. */
+function errorOfFailure(failure: BackgroundCallFailure): Error {
+    const demoError = demoErrorFromResponseBody(JSON.stringify(failure));
+    return demoError ?? new TriggerInternalApiError(failure.httpStatus ?? 500, failure.message);
+}
+
+/** Wait, but not for a caller that is gone. */
+function pause(ms: number, signal?: AbortSignal): Promise<void> {
+    return new Promise((resolve) => {
+        const end = () => {
+            clearTimeout(timer);
+            signal?.removeEventListener('abort', end);
+            resolve();
+        };
+        const timer = setTimeout(end, ms);
+        signal?.addEventListener('abort', end);
+    });
 }

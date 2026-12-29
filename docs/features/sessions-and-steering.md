@@ -62,6 +62,8 @@ GET /api/works/:id/runs-summary
 | **Attach**                       | Opens this run's live terminal — see below.                                                                                                                                                        |
 | Queued reason                    | A second line under a `queued` row saying why it is waiting.                                                                                                                                       |
 
+A run of a Task with a [branch of its own](./task-isolation.md) stays `Running` while its checks run and while its pull request is opened. It keeps its place in the queue until then.
+
 Clicking the row body opens the **session detail** at `/agents/activity/:runId`: the same header plus a **runner** chip naming the pipeline plugin hosting the run, message / tool-call / file counts, the touched-file list, and the captured **Timeline** — message bubbles and expandable tool-call rows with redacted argument and result previews, paged by **Load more entries**. While the run is live, or awaiting input, the page follows it every **5 seconds** and appends only entries it does not already have; the steering box described below sits at the foot of the page, and the footer prints the run id (plus the chat-message and memory-session ids when the run has them) for support.
 
 ### Attach a terminal to a live run
@@ -176,6 +178,8 @@ The response tells you which of two things happened:
 `new-run` is deliberately **not** an error: "the run ended while a human was typing" is a normal race with a defined next step.
 
 In Task chat, posting a message while a run is live steers that run rather than dispatching a second one.
+
+A message queued into a Task run whose Agent is done already, while its checks run or its pull request is opened, is not lost: the Agent's [next run starts with it](./task-isolation.md#when-a-run-is-finished).
 
 On the session detail the message box appears whenever the run is live **or** awaiting input, with **Interrupt** beside it while the run is `running` and **Cancel** while it is open at all. The two outcomes read back as _"Message queued — it will be injected into the live run."_ and _"This run already finished — start a new run to continue."_ Every steer, interrupt and resume is stamped into the run's own log under the `steering` step, carrying the acting user — best-effort, so an audit-row failure never fails the control action it describes.
 

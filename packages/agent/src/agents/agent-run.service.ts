@@ -243,6 +243,17 @@ export interface AgentRunContext {
      * Absent for non-isolated runs.
      */
     workspaceCwd?: string | null;
+    /**
+     * The caller has steps of its own after the Agent's part, such as the checks and the pull
+     * request, and writes the end of the run when they are done. Only an Agent's part that went
+     * well is left open: a failure, a cancel, a cap and a stop by a person still end the run here.
+     */
+    hostEndsRun?: boolean;
+    /**
+     * Which turn of the run this is, from 1: one more for every try after red checks. A job that
+     * began again names the same turn and gets its result, see `BackgroundCallService`.
+     */
+    turn?: number;
 }
 
 /**
@@ -1088,7 +1099,7 @@ export class AgentRunService {
 
         const finalizeResult = await this.finalize(
             context,
-            dispatchResult.outcome,
+            { ...dispatchResult.outcome, isEndedByHost: context.hostEndsRun === true },
             memorySessionId,
             agent,
         );
@@ -2310,13 +2321,13 @@ export class AgentRunService {
      *    on the file-edit path.
      *
      * The AgentRun row itself is always marked completed (or failed
-     * when `outcome.errored`). Side-effect failures are logged as WARN
+     * when `outcome.errored`), unless the host ends the run. Side-effect failures are logged as WARN
      * `AgentRunLog` rows but do NOT mark the run failed — the LLM
      * already did its work, the auto-followup is best-effort.
      */
     async finalize(
         context: AgentRunContext,
-        outcome: AgentRunOutcome & { cancelled?: boolean },
+        outcome: AgentRunOutcome & { cancelled?: boolean; isEndedByHost?: boolean },
         memorySessionId?: string | null,
         agent?: Agent | null,
     ): Promise<{
@@ -2393,7 +2404,11 @@ export class AgentRunService {
             }
         }
 
-        await this.runs.markCompleted(context.runId, summary ?? undefined).catch(() => undefined);
+        if (!outcome.isEndedByHost) {
+            await this.runs
+                .markCompleted(context.runId, summary ?? undefined)
+                .catch(() => undefined);
+        }
         // Run steering (Wave 4 M5) — a run that finished WITHOUT a definitive
         // outcome because it needs a human is parked here, at the one place
         // every completion path funnels through. Signal-driven only: the

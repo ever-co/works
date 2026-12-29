@@ -13,6 +13,7 @@
  */
 export * from './work-generation.types';
 export * from './work-generation-dispatcher';
+export * from './background-call.types';
 export * from './work-import.types';
 export * from './work-import-dispatcher';
 // AW-20 P1 — roster provisioning. Creating four agents is ~30 writes

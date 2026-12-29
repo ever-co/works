@@ -4513,6 +4513,10 @@
                 "runInterruptedSaved": "Eksekusi terhenti di tengah jalan. Yang sudah diubah sejauh ini tersimpan di branch {branch}. Eksekusi berikutnya dari Tugas ini melanjutkan dari sana.",
                 "runFailedSaved": "Eksekusi gagal. Yang sudah diubah sejauh ini tersimpan di branch {branch}. Eksekusi berikutnya dari Tugas ini melanjutkan dari sana.",
                 "runEndedNotSaved": "Eksekusi berakhir lebih awal dan perubahannya tidak dapat disimpan.",
+                "runTimeLimitSaved": "Eksekusi mencapai batas waktunya, yaitu {minutes} menit. Yang sudah diubah sejauh ini tersimpan di branch {branch}. Eksekusi berikutnya dari Tugas ini melanjutkan dari sana.",
+                "runTimeLimitNotSaved": "Eksekusi mencapai batas waktunya, yaitu {minutes} menit. Perubahannya tidak dapat disimpan.",
+                "runTimeLimitNoChanges": "Eksekusi mencapai batas waktunya, yaitu {minutes} menit. Belum ada file yang diubah.",
+                "runTimeLimit": "Eksekusi mencapai batas waktunya, yaitu {minutes} menit.",
                 "answerRoutingFailed": "Disimpan, tetapi tidak dapat dikirim ke eksekusi sebagai jawaban atas pertanyaan itu. Periksa pertanyaannya di kotak masuk dan jawab di sana jika masih terbuka.",
                 "answerTooLong": "Disimpan, tetapi tidak dikirim sebagai jawaban atas pertanyaan itu: panjangnya lebih dari {limit} karakter. Persingkat lalu kirim lagi, atau jawab di kotak masuk.",
                 "answerWithdrawn": "Jawaban sebelumnya untuk \"{question}\" ditarik. Menunggu jawaban baru."

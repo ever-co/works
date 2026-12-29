@@ -4513,6 +4513,10 @@
                 "runInterruptedSaved": "L'esecuzione è stata interrotta. Quanto modificato finora è salvato nel branch {branch}. La prossima esecuzione di questo Task riparte da lì.",
                 "runFailedSaved": "L'esecuzione non è riuscita. Quanto modificato finora è salvato nel branch {branch}. La prossima esecuzione di questo Task riparte da lì.",
                 "runEndedNotSaved": "L'esecuzione è terminata prima del previsto e non è stato possibile salvare le sue modifiche.",
+                "runTimeLimitSaved": "L'esecuzione ha raggiunto il suo limite di tempo di {minutes} min. Quanto modificato finora è salvato nel branch {branch}. La prossima esecuzione di questo Task riparte da lì.",
+                "runTimeLimitNotSaved": "L'esecuzione ha raggiunto il suo limite di tempo di {minutes} min. Non è stato possibile salvare le sue modifiche.",
+                "runTimeLimitNoChanges": "L'esecuzione ha raggiunto il suo limite di tempo di {minutes} min. Non aveva modificato alcun file.",
+                "runTimeLimit": "L'esecuzione ha raggiunto il suo limite di tempo di {minutes} min.",
                 "answerRoutingFailed": "Salvato, ma non è stato possibile inviarlo all’esecuzione come risposta alla domanda. Controlla la domanda nella Inbox e rispondi lì se è ancora aperta.",
                 "answerTooLong": "Salvato, ma non inviato come risposta alla domanda: il testo supera i {limit} caratteri. Accorcialo e invialo di nuovo, oppure rispondi nella Inbox.",
                 "answerWithdrawn": "La risposta precedente a «{question}» è stata ritirata. Se ne attende una nuova."

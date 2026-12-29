@@ -4758,6 +4758,10 @@
                 "runInterruptedSaved": "The run was interrupted. What was changed so far is saved in the branch {branch}. The next run of this Task goes on from there.",
                 "runFailedSaved": "The run failed. What was changed so far is saved in the branch {branch}. The next run of this Task goes on from there.",
                 "runEndedNotSaved": "The run ended early and its changes could not be saved.",
+                "runTimeLimitSaved": "The run reached its time limit of {minutes} min. What was changed so far is saved in the branch {branch}. The next run of this Task goes on from there.",
+                "runTimeLimitNotSaved": "The run reached its time limit of {minutes} min. Its changes could not be saved.",
+                "runTimeLimitNoChanges": "The run reached its time limit of {minutes} min. It had not changed any files.",
+                "runTimeLimit": "The run reached its time limit of {minutes} min.",
                 "answerRoutingFailed": "Saved, but it could not be sent to the run as the answer to the question. Check the question in the Inbox and answer there if it is still open.",
                 "answerTooLong": "Saved, but not sent as the answer to the question: it is longer than {limit} characters. Shorten it and send it again, or answer in the Inbox.",
                 "answerWithdrawn": "The earlier answer to \"{question}\" was withdrawn. It waits for a new one."

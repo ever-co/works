@@ -4513,6 +4513,10 @@
                 "runInterruptedSaved": "运行已中断。目前的更改已保存在分支 {branch} 中。此任务的下一次运行会从那里继续。",
                 "runFailedSaved": "运行失败。目前的更改已保存在分支 {branch} 中。此任务的下一次运行会从那里继续。",
                 "runEndedNotSaved": "运行提前结束，其更改未能保存。",
+                "runTimeLimitSaved": "运行已达到 {minutes} 分钟的时间限制。目前的更改已保存在分支 {branch} 中。此任务的下一次运行会从那里继续。",
+                "runTimeLimitNotSaved": "运行已达到 {minutes} 分钟的时间限制。其更改未能保存。",
+                "runTimeLimitNoChanges": "运行已达到 {minutes} 分钟的时间限制。它没有更改任何文件。",
+                "runTimeLimit": "运行已达到 {minutes} 分钟的时间限制。",
                 "answerRoutingFailed": "已保存，但无法作为问题的回答发送给运行。请在收件箱中查看该问题，如果仍未解决，请在那里回答。",
                 "answerTooLong": "已保存，但未作为问题的回答发送：内容超过 {limit} 个字符。请缩短后重新发送，或在收件箱中回答。",
                 "answerWithdrawn": "对“{question}”的先前回答已撤回，正在等待新的回答。"
