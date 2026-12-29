@@ -2079,6 +2079,10 @@
                 "title": "Nenhum Agente ainda.",
                 "subtitle": "Crie seu primeiro agente para delegar trabalho recorrente. Agentes com escopo de espaço de trabalho atuam em toda a sua conta; os limitados a uma missão ou a um Work ficam focados em um único alvo."
             },
+            "emptyShared": {
+                "title": "Ainda ninguém compartilhou um Agente com você.",
+                "subtitle": "Um Agente aparece aqui quando um colega o compartilha com você. Os seus próprios Agentes estão em “{tab}”."
+            },
             "card": {
                 "scopeTenant": "Espaço de trabalho",
                 "scopeMission": "Missão",
@@ -2711,7 +2715,7 @@
                 "failing": "As execuções recentes estão falhando",
                 "errorCount": "{count, plural, one {# erro} other {# erros}}",
                 "pausesAfter": "{count, plural, one {pausa após # falha consecutiva} other {pausa após # falhas consecutivas}}",
-                "lastRunStatus": "última execução: {status}",
+                "lastRunStatus": "última execução por heartbeat: {status}",
                 "capabilities": "Capacidades",
                 "capabilitiesEmpty": "Nenhuma capacidade definida ainda."
             },

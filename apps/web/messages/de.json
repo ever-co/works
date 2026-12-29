@@ -2110,6 +2110,10 @@
                 "title": "Noch keine Agenten.",
                 "subtitle": "Erstellen Sie Ihren ersten Agenten, um wiederkehrende Arbeit zu delegieren. Agenten mit dem Bereich „Arbeitsbereich“ handeln in Ihrem gesamten Konto; Agenten mit dem Bereich „Mission“ oder „Work“ konzentrieren sich auf ein einziges Ziel."
             },
+            "emptyShared": {
+                "title": "Noch hat niemand einen Agenten mit Ihnen geteilt.",
+                "subtitle": "Teilt jemand aus Ihrer Organisation einen Agenten mit Ihnen, erscheint er hier. Ihre eigenen Agenten finden Sie unter „{tab}“."
+            },
             "card": {
                 "scopeTenant": "Arbeitsbereich",
                 "scopeMission": "Mission",
@@ -2742,7 +2746,7 @@
                 "failing": "Die letzten Ausführungen schlagen fehl",
                 "errorCount": "{count, plural, one {# Fehler} other {# Fehler}}",
                 "pausesAfter": "{count, plural, one {pausiert nach # Fehlschlag} other {pausiert nach # Fehlschlägen in Folge}}",
-                "lastRunStatus": "letzte Ausführung: {status}",
+                "lastRunStatus": "letzte Ausführung per Herzschlag: {status}",
                 "capabilities": "Funktionen",
                 "capabilitiesEmpty": "Noch keine Funktionen festgelegt."
             },

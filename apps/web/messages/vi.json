@@ -2079,6 +2079,10 @@
                 "title": "Chưa có Agent nào.",
                 "subtitle": "Hãy tạo Agent đầu tiên để giao những công việc lặp lại. Agent có phạm vi Không gian làm việc hoạt động trên toàn bộ tài khoản của bạn; Agent có phạm vi sứ mệnh hoặc Work chỉ tập trung vào một mục tiêu duy nhất."
             },
+            "emptyShared": {
+                "title": "Chưa có ai chia sẻ Agent nào với bạn.",
+                "subtitle": "Agent xuất hiện ở đây khi đồng nghiệp chia sẻ với bạn. Agent của riêng bạn nằm trong “{tab}”."
+            },
             "card": {
                 "scopeTenant": "Không gian làm việc",
                 "scopeMission": "Sứ mệnh",
@@ -2711,7 +2715,7 @@
                 "failing": "Các lượt chạy gần đây đang thất bại",
                 "errorCount": "{count, plural, other {# lỗi}}",
                 "pausesAfter": "{count, plural, other {tạm dừng sau # lần thất bại liên tiếp}}",
-                "lastRunStatus": "lượt chạy cuối: {status}",
+                "lastRunStatus": "lượt chạy cuối theo nhịp đập: {status}",
                 "capabilities": "Khả năng",
                 "capabilitiesEmpty": "Chưa đặt khả năng nào."
             },

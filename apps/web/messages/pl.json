@@ -2079,6 +2079,10 @@
                 "title": "Brak Agentów.",
                 "subtitle": "Utwórz pierwszego agenta, aby delegować powtarzającą się pracę. Agenci o zasięgu obszaru roboczego działają na całym koncie, a agenci ograniczeni do misji lub Work skupiają się na jednym obiekcie."
             },
+            "emptyShared": {
+                "title": "Nikt jeszcze nie udostępnił Ci Agenta.",
+                "subtitle": "Agent pojawi się tutaj, gdy ktoś z zespołu Ci go udostępni. Twoi Agenci są w zakładce „{tab}”."
+            },
             "card": {
                 "scopeTenant": "Obszar roboczy",
                 "scopeMission": "Misja",
@@ -2711,7 +2715,7 @@
                 "failing": "Ostatnie uruchomienia kończą się niepowodzeniem",
                 "errorCount": "{count, plural, one {# błąd} few {# błędy} many {# błędów} other {# błędu}}",
                 "pausesAfter": "{count, plural, one {wstrzymuje się po # niepowodzeniu} few {wstrzymuje się po # niepowodzeniach z rzędu} many {wstrzymuje się po # niepowodzeniach z rzędu} other {wstrzymuje się po # niepowodzenia z rzędu}}",
-                "lastRunStatus": "ostatnie uruchomienie: {status}",
+                "lastRunStatus": "ostatnie uruchomienie przez puls: {status}",
                 "capabilities": "Możliwości",
                 "capabilitiesEmpty": "Nie określono jeszcze możliwości."
             },

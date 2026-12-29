@@ -1,7 +1,16 @@
 import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
-import { Bot, CalendarClock, Clock, HeartPulse, Monitor, Moon, TriangleAlert } from 'lucide-react';
+import {
+    Bot,
+    CalendarClock,
+    CheckCircle2,
+    Clock,
+    HeartPulse,
+    Monitor,
+    Moon,
+    TriangleAlert,
+} from 'lucide-react';
 import { agentsAPI } from '@/lib/api/agents';
 import { isAgentIdleBehavior } from '@/lib/api/agents.shared';
 import { AgentAttachmentsPanel } from '@/components/agents/AgentAttachmentsPanel';
@@ -92,9 +101,13 @@ export default async function AgentDashboardPage({ params }: { params: Promise<{
     const tCard = await getTranslations('dashboard.agentsPage.card');
     const runFailing = agent.errorCount > 0;
     let healthTitle = t('healthy');
+    let HealthIcon = CheckCircle2;
     if (runFailing) {
         healthTitle = t('failing');
+        HealthIcon = TriangleAlert;
     }
+    // The run its card in the list shows. The heartbeat's own stands in where that was not read.
+    const lastRunAt = agent.latestRun?.finishedAt ?? agent.lastRunAt;
     const healthFacts = [
         t('errorCount', { count: agent.errorCount }),
         t('pausesAfter', { count: agent.pauseAfterFailures }),
@@ -225,7 +238,7 @@ export default async function AgentDashboardPage({ params }: { params: Promise<{
                     {idleBehaviorLabel}
                 </StatTile>
                 <StatTile icon={Clock} label={t('lastRun')}>
-                    {agent.lastRunAt ? <ShowDateTime value={agent.lastRunAt} /> : '—'}
+                    {lastRunAt ? <ShowDateTime value={lastRunAt} /> : '—'}
                 </StatTile>
                 <StatTile icon={CalendarClock} label={t('nextHeartbeat')}>
                     {agent.nextHeartbeatAt ? <ShowDateTime value={agent.nextHeartbeatAt} /> : '—'}
@@ -247,7 +260,7 @@ export default async function AgentDashboardPage({ params }: { params: Promise<{
                             : 'bg-success/10 border border-success/20'
                     }`}
                 >
-                    <TriangleAlert
+                    <HealthIcon
                         className={`w-4 h-4 ${runFailing ? 'text-danger' : 'text-success'}`}
                     />
                 </div>

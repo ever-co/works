@@ -2079,6 +2079,10 @@
                 "title": "Henüz hiç Ajan yok.",
                 "subtitle": "Tekrarlayan işleri devretmek için ilk ajanınızı oluşturun. Çalışma alanı kapsamındaki ajanlar tüm hesabınızda çalışır; misyon veya Work kapsamındakiler tek bir hedefe odaklanır."
             },
+            "emptyShared": {
+                "title": "Henüz kimse sizinle bir Ajan paylaşmadı.",
+                "subtitle": "Bir iş arkadaşınız sizinle Ajan paylaştığında burada görünür. Kendi Ajanlarınız “{tab}” altındadır."
+            },
             "card": {
                 "scopeTenant": "Çalışma alanı",
                 "scopeMission": "Misyon",
@@ -2711,7 +2715,7 @@
                 "failing": "Son çalıştırmalar başarısız oluyor",
                 "errorCount": "{count, plural, one {# hata} other {# hata}}",
                 "pausesAfter": "{count, plural, one {# başarısızlıktan sonra duraklatılır} other {art arda # başarısızlıktan sonra duraklatılır}}",
-                "lastRunStatus": "son çalıştırma: {status}",
+                "lastRunStatus": "kalp atışıyla son çalıştırma: {status}",
                 "capabilities": "Yetkinlikler",
                 "capabilitiesEmpty": "Henüz yetkinlik belirlenmedi."
             },

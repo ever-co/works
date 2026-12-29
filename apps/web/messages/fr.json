@@ -2110,6 +2110,10 @@
                 "title": "Aucun Agent pour l'instant.",
                 "subtitle": "Créez votre premier agent pour déléguer le travail récurrent. Les agents d'étendue Espace de travail agissent sur l'ensemble de votre compte ; ceux d'étendue Mission ou Work restent concentrés sur une seule cible."
             },
+            "emptyShared": {
+                "title": "Personne n’a encore partagé d’Agent avec vous.",
+                "subtitle": "Un Agent apparaît ici quand un collègue le partage avec vous. Vos propres Agents se trouvent sous « {tab} »."
+            },
             "card": {
                 "scopeTenant": "Espace de travail",
                 "scopeMission": "Mission",
@@ -2742,7 +2746,7 @@
                 "failing": "Les dernières exécutions échouent",
                 "errorCount": "{count, plural, one {# erreur} other {# erreurs}}",
                 "pausesAfter": "{count, plural, one {se met en pause après # échec} other {se met en pause après # échecs consécutifs}}",
-                "lastRunStatus": "dernière exécution : {status}",
+                "lastRunStatus": "dernière exécution par battement : {status}",
                 "capabilities": "Capacités",
                 "capabilitiesEmpty": "Aucune capacité définie pour l'instant."
             },

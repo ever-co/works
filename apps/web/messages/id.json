@@ -2079,6 +2079,10 @@
                 "title": "Belum ada Agen.",
                 "subtitle": "Buat agen pertama Anda untuk mendelegasikan pekerjaan berulang. Agen dengan cakupan ruang kerja bertindak di seluruh akun Anda; agen dengan cakupan misi atau Work tetap fokus pada satu target."
             },
+            "emptyShared": {
+                "title": "Belum ada yang membagikan Agen kepada Anda.",
+                "subtitle": "Agen muncul di sini saat rekan membagikannya kepada Anda. Agen Anda sendiri ada di “{tab}”."
+            },
             "card": {
                 "scopeTenant": "Ruang kerja",
                 "scopeMission": "Misi",
@@ -2711,7 +2715,7 @@
                 "failing": "Eksekusi terbaru gagal",
                 "errorCount": "{count, plural, other {# kesalahan}}",
                 "pausesAfter": "{count, plural, other {dijeda setelah # kegagalan berturut-turut}}",
-                "lastRunStatus": "eksekusi terakhir: {status}",
+                "lastRunStatus": "eksekusi terakhir oleh detak jantung: {status}",
                 "capabilities": "Kemampuan",
                 "capabilitiesEmpty": "Belum ada kemampuan yang ditetapkan."
             },

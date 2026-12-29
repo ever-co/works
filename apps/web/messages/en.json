@@ -2361,6 +2361,10 @@
                 "title": "No Agents yet.",
                 "subtitle": "Create your first Agent to delegate recurring work. Workspace-scope Agents act across your whole account; Mission- or Work-scoped ones stay focused on a single target."
             },
+            "emptyShared": {
+                "title": "Nobody has shared an Agent with you yet.",
+                "subtitle": "An Agent appears here when a colleague shares it with you. Your own Agents are under “{tab}”."
+            },
             "card": {
                 "scopeTenant": "Workspace",
                 "scopeMission": "Mission",
@@ -2955,7 +2959,7 @@
                 "failing": "Recent runs are failing",
                 "errorCount": "{count, plural, one {# error} other {# errors}}",
                 "pausesAfter": "{count, plural, one {pauses after # consecutive failure} other {pauses after # consecutive failures}}",
-                "lastRunStatus": "last run {status}",
+                "lastRunStatus": "last heartbeat run {status}",
                 "capabilities": "Capabilities",
                 "capabilitiesEmpty": "No capabilities set yet."
             },

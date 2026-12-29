@@ -150,8 +150,8 @@ export interface Agent {
     lastRunStatus: string | null;
     /**
      * The most recent ENDED run of any kind (Task, fleet, heartbeat, chat):
-     * when it finished and how. Present on the Agents LIST only; `null` = it
-     * never ran to an end; absent = not computed.
+     * when it finished and how. Present on the Agents LIST and on the read of
+     * one Agent; `null` = it never ran to an end; absent = not computed.
      */
     latestRun?: { status: string; finishedAt: string } | null;
     /**
