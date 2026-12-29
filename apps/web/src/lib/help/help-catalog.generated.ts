@@ -750,6 +750,7 @@ export const HELP_ARTICLES = [
             { id: 'putting-decisions-aside', text: 'Putting decisions aside', level: 3 },
             { id: 'filtering-and-linking', text: 'Filtering and linking', level: 3 },
             { id: 'answering-with-a-reason', text: 'Answering, with a reason', level: 3 },
+            { id: 'a-stopped-action', text: 'A stopped action', level: 3 },
             { id: 'what-happens-to-the-work', text: 'What happens to the work', level: 3 },
             { id: 'taking-back-an-answer', text: 'Taking back an answer', level: 3 },
             {
@@ -851,6 +852,11 @@ export const HELP_ARTICLES = [
             },
             { id: 'concurrent-iterations', text: 'Concurrent iterations', level: 2 },
             { id: 'the-metric-source', text: 'The metric source', level: 2 },
+            {
+                id: 'when-the-number-cant-be-read',
+                text: 'When the number can\'t be read',
+                level: 3,
+            },
             { id: 'lifecycle', text: 'Lifecycle', level: 2 },
             { id: 'evaluate-now', text: 'Evaluate now', level: 3 },
             { id: 'what-a-goal-does-not-do', text: 'What a Goal does not do', level: 2 },
