@@ -11382,7 +11382,7 @@
                         "prOpened": "נפתחה בקשת משיכה מספר {number}",
                         "prNote": "הפריטים יופיעו לאחר מיזוג בקשת המשיכה.",
                         "directCommit": "הפריטים נשמרו ישירות בענף הראשי (האישור האוטומטי פועל).",
-                        "pagesNotRenewed": "{count, plural, one {לא ניתן היה לחדש דף אחד} other {לא ניתן היה לחדש # דפים}}.",
+                        "pagesNotRenewed": "{count, plural, one {לא ניתן היה לחדש דף אחד} two {לא ניתן היה לחדש שני דפים} other {לא ניתן היה לחדש # דפים}}.",
                         "rowErrors": "שגיאות לפי שורה",
                         "rowError": "<strong>שורה {row}:</strong> {message}"
                     }
@@ -18952,7 +18952,7 @@
             "hidden": "הוסתר. אפשר להחזיר דרך העזרה.",
             "actionFailed": "זה לא הצליח. נסו שוב.",
             "counter": "{done} מתוך {total}",
-            "counterSkipped": "{done} מתוך {total} · {skipped, plural, one {# דולג} other {# דולגו}}",
+            "counterSkipped": "{done} מתוך {total} · {skipped, plural, one {# דולג} two {# דולגו} other {# דולגו}}",
             "allDone": "הכול בוצע",
             "completedLine": "יפה, הכול מוכן.",
             "dismiss": "סגירה",
