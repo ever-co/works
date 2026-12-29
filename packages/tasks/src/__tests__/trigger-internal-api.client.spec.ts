@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { Logger } from '@nestjs/common';
 import superjson from 'superjson';
 
 const { triggerConfig } = vi.hoisted(() => ({
@@ -494,7 +495,7 @@ describe('TriggerInternalApiClient', () => {
             );
 
             // A non-retry-safe method, so this is a single attempt.
-            const promise = client.callRemote('AgentRunService', 'execute', { json: [] });
+            const promise = client.callRemote('TaskChatService', 'post', { json: [] });
             promise.catch(() => undefined);
 
             await vi.advanceTimersByTimeAsync(44999);
@@ -516,7 +517,7 @@ describe('TriggerInternalApiClient', () => {
                 hangUntilAborted(init),
             );
 
-            const promise = client.callRemote('AgentRunService', 'execute', { json: [] });
+            const promise = client.callRemote('TaskChatService', 'post', { json: [] });
             promise.catch(() => undefined);
             await vi.advanceTimersByTimeAsync(1000);
 
@@ -544,7 +545,7 @@ describe('TriggerInternalApiClient', () => {
             fetchSpy.mockRejectedValueOnce(new Error('ECONNREFUSED'));
 
             await expect(
-                client.callRemote('AgentRunService', 'execute', { json: [] }),
+                client.callRemote('TaskChatService', 'post', { json: [] }),
             ).rejects.toThrow('ECONNREFUSED');
         });
     });
@@ -560,60 +561,13 @@ describe('TriggerInternalApiClient', () => {
             }
         };
 
-        // The dangerous case: an entire billed agent loop with real tool side
-        // effects. Re-issuing it starts a SECOND run of work the API is very
-        // likely still executing.
-        it('does NOT retry AgentRunService.execute on a 5xx', async () => {
-            const client = new TriggerInternalApiClient();
-            fetchSpy.mockResolvedValue(errorResponse(503, 'unavailable'));
-
-            const promise = client.callRemote('AgentRunService', 'execute', { json: [] });
-            promise.catch(() => undefined);
-            await flushAll();
-
-            await expect(promise).rejects.toThrow(
-                'Trigger internal API request failed (503): unavailable',
-            );
-            expect(fetchSpy).toHaveBeenCalledTimes(1);
-        });
-
-        // A proxy timeout is the exact signature this guard exists for: nginx
-        // answers 504 (and Cloudflare 524) while the work keeps running on the
-        // API pod, so the status code alone must not authorise a retry.
-        it('does NOT retry AgentRunService.execute on a 504 gateway timeout', async () => {
-            const client = new TriggerInternalApiClient();
-            fetchSpy.mockResolvedValue(errorResponse(504, 'gateway timeout'));
-
-            const promise = client.callRemote('AgentRunService', 'execute', { json: [] });
-            promise.catch(() => undefined);
-            await flushAll();
-
-            await expect(promise).rejects.toThrow('(504)');
-            expect(fetchSpy).toHaveBeenCalledTimes(1);
-        });
-
-        it('does NOT retry AgentRunService.execute on a network error', async () => {
-            const client = new TriggerInternalApiClient();
-            fetchSpy.mockRejectedValue(new Error('ECONNRESET'));
-
-            const promise = client.callRemote('AgentRunService', 'execute', { json: [] });
-            promise.catch(() => undefined);
-            await flushAll();
-
-            await expect(promise).rejects.toThrow('ECONNRESET');
-            expect(fetchSpy).toHaveBeenCalledTimes(1);
-        });
-
         it.each([
-            ['TaskWorkspaceService', 'finalizeRun'],
             ['TaskChatService', 'post'],
             // Named Conversations — a retried append would store the reply twice.
             ['ConversationMessageService', 'appendAgentMessage'],
             ['RunDispatchGateService', 'drainForWork'],
             ['AgentRunRepository', 'createQueued'],
             ['AgentRepository', 'incrementErrorCount'],
-            ['TaskGateRunnerService', 'runChecks'],
-            ['TaskGateJudgeService', 'judge'],
             ['NotificationChannelFacadeService', 'deliverToChannelOrThrow'],
             // Sibling of the allow-listed `updateTelemetry`, but it accumulates.
             ['AgentRunRepository', 'addTokens'],
@@ -680,6 +634,163 @@ describe('TriggerInternalApiClient', () => {
 
             await expect(promise).rejects.toThrow('(400)');
             expect(fetchSpy).toHaveBeenCalledTimes(1);
+        });
+    });
+
+    /**
+     * An Agent works for minutes, one request is given up after 45 seconds. The API is asked
+     * again under the same call id, so a loop that was started is never started a second time.
+     */
+    describe('steps that outlast one request', () => {
+        const state = (body: unknown) => okJsonResponse(201, body);
+        const done = (value: unknown) =>
+            state({ status: 'done', result: superjson.serialize(value) });
+        const running = (callId?: string) => state({ status: 'running', callId });
+        const execute = (signal?: AbortSignal) => {
+            const client = new TriggerInternalApiClient();
+            const answer = client.callRemote(
+                'AgentRunService',
+                'execute',
+                { json: [] },
+                { signal },
+            );
+            answer.catch(() => undefined);
+            return answer;
+        };
+        const askedIds = () =>
+            fetchSpy.mock.calls.map(([, init]) => JSON.parse(init.body as string).callId);
+        const paths = () => fetchSpy.mock.calls.map(([url]) => new URL(url as string).pathname);
+
+        beforeEach(() => {
+            vi.useFakeTimers();
+            vi.spyOn(Logger.prototype, 'warn').mockImplementation(() => undefined);
+        });
+
+        it('answers after one request when the step is short', async () => {
+            fetchSpy.mockResolvedValueOnce(done({ status: 'dispatched' }));
+
+            await expect(execute()).resolves.toEqual({ status: 'dispatched' });
+            expect(paths()).toEqual(['/remote/start-or-ask']);
+        });
+
+        it('waits for an Agent that works for a minute', async () => {
+            const startedAt = Date.now();
+            fetchSpy.mockImplementation(async () => {
+                const isOver = Date.now() - startedAt >= 60_000;
+                return isOver ? done({ status: 'dispatched' }) : running();
+            });
+
+            const answer = execute();
+            await vi.advanceTimersByTimeAsync(65_000);
+
+            await expect(answer).resolves.toEqual({ status: 'dispatched' });
+            expect(new Set(askedIds()).size).toBe(1);
+        });
+
+        it('goes on asking for the call that is at work already', async () => {
+            fetchSpy
+                .mockResolvedValueOnce(running('first-call'))
+                .mockResolvedValueOnce(done('the answer of the first call'));
+
+            const answer = execute();
+            await vi.advanceTimersByTimeAsync(5_000);
+
+            await expect(answer).resolves.toBe('the answer of the first call');
+            expect(askedIds()[1]).toBe('first-call');
+        });
+
+        it.each([
+            ['a network error', () => Promise.reject(new Error('ECONNRESET'))],
+            ['a gateway timeout', () => Promise.resolve(errorResponse(504, 'gateway timeout'))],
+        ])('asks again under the same id after %s', async (_case, lost) => {
+            fetchSpy.mockImplementationOnce(lost).mockResolvedValueOnce(done('written'));
+
+            const answer = execute();
+            await vi.advanceTimersByTimeAsync(5_000);
+
+            await expect(answer).resolves.toBe('written');
+            expect(new Set(askedIds()).size).toBe(1);
+            expect(paths()).not.toContain('/remote/call');
+        });
+
+        it('gives up with the last error when the API stays away for five minutes', async () => {
+            fetchSpy.mockImplementation(async () => errorResponse(503, 'unavailable'));
+
+            const answer = execute();
+            await vi.advanceTimersByTimeAsync(5 * 60_000);
+
+            await expect(answer).rejects.toThrow('(503): unavailable');
+        });
+
+        it('calls an older API the way it knows', async () => {
+            fetchSpy
+                .mockResolvedValueOnce(errorResponse(404, 'Cannot POST'))
+                .mockResolvedValueOnce(
+                    okJsonResponse(201, { result: superjson.serialize('from an older API') }),
+                );
+
+            await expect(execute()).resolves.toBe('from an older API');
+            expect(paths()).toEqual(['/remote/start-or-ask', '/remote/call']);
+        });
+
+        it('never calls the old way once the step may be at work', async () => {
+            fetchSpy
+                .mockResolvedValueOnce(running())
+                .mockResolvedValueOnce(errorResponse(404, 'Cannot POST'))
+                .mockResolvedValueOnce(done('written'));
+
+            const answer = execute();
+            await vi.advanceTimersByTimeAsync(10_000);
+
+            await expect(answer).resolves.toBe('written');
+            expect(paths()).not.toContain('/remote/call');
+        });
+
+        it('throws what an ordinary call would have thrown', async () => {
+            fetchSpy.mockResolvedValueOnce(
+                state({ status: 'failed', message: 'the branch moved', httpStatus: 409 }),
+            );
+
+            await expect(execute()).rejects.toThrow(
+                'Trigger internal API request failed (409): the branch moved',
+            );
+        });
+
+        it('says that the server restarted when the step was lost', async () => {
+            fetchSpy.mockResolvedValueOnce(state({ status: 'lost' }));
+
+            await expect(execute()).rejects.toThrow(
+                'The server restarted while the Agent was working.',
+            );
+        });
+
+        it('stops asking when nobody waits any more', async () => {
+            const waiting = new AbortController();
+            fetchSpy.mockImplementation(async () => running());
+
+            const answer = execute(waiting.signal);
+            await vi.advanceTimersByTimeAsync(6_000);
+            waiting.abort();
+            await vi.advanceTimersByTimeAsync(60_000);
+
+            await expect(answer).rejects.toThrow('no longer waited for');
+            expect(fetchSpy).toHaveBeenCalledTimes(2);
+        });
+
+        it.each([
+            ['TaskGateRunnerService', 'runChecks'],
+            ['TaskGateRunnerService', 'runPreChecks'],
+            ['TaskGateJudgeService', 'judge'],
+            ['TaskWorkspaceService', 'provisionForRun'],
+            ['TaskWorkspaceService', 'finalizeRun'],
+            ['TaskWorkspaceService', 'keepUnfinishedRun'],
+        ])('waits for %s.%s too', async (name, method) => {
+            fetchSpy.mockResolvedValueOnce(running()).mockResolvedValueOnce(done('over'));
+
+            const answer = new TriggerInternalApiClient().callRemote(name, method, { json: [] });
+            await vi.advanceTimersByTimeAsync(5_000);
+
+            await expect(answer).resolves.toBe('over');
         });
     });
 });

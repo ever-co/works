@@ -8,6 +8,7 @@ import {
     Get,
     Headers,
     Logger,
+    NotFoundException,
     OnModuleInit,
     Optional,
     Param,
@@ -38,7 +39,7 @@ import {
 import { Work, User } from '@ever-works/agent/entities';
 import { CACHE_MANAGER, Cache, DistributedTaskLockService } from '@ever-works/agent/cache';
 import { WorkOperationsService } from '@ever-works/agent/work-operations';
-import { WorkContextResponse } from '@ever-works/agent/tasks';
+import { WorkContextResponse, type BackgroundCallState } from '@ever-works/agent/tasks';
 import { SkipThrottle } from '@nestjs/throttler';
 import {
     AnonymousUserCleanupService,
@@ -99,6 +100,8 @@ import { ConversationMessageService } from '@ever-works/agent/conversations';
 import { DataSyncDispatcherService } from '../data-sync/data-sync-dispatcher.service';
 import { NotificationService } from '@ever-works/agent/notifications';
 import { GitFacadeService, NotificationChannelFacadeService } from '@ever-works/agent/facades';
+import { BackgroundCallService } from './background-call.service';
+import { RemoteBackgroundCallDto } from './dto/remote-background-call.dto';
 import { RemoteCallDto } from './dto/remote-call.dto';
 import {
     PluginAllowlistRepository,
@@ -218,6 +221,8 @@ const DANGEROUS_METHOD_NAMES = new Set<string>([
 
 const METHOD_NAME_RE = /^[a-zA-Z][a-zA-Z0-9_]*$/;
 
+const CALL_ID_RE = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+
 /** How often one DEMO handshake mismatch is logged again for the same target. */
 const DEMO_DRIFT_LOG_INTERVAL_MS = 60 * 60 * 1000;
 
@@ -271,6 +276,40 @@ function assertSuperJsonEnvelope(
     if (meta !== undefined && (typeof meta !== 'object' || meta === null || Array.isArray(meta))) {
         throw new BadRequestException('Invalid args envelope');
     }
+}
+
+function isAgentRunExecute(body: RemoteCallDto): boolean {
+    return body.name === 'AgentRunService' && body.method === 'execute';
+}
+
+/** What the worker says about the run it asks for. Read from the wire, so nothing is certain. */
+function agentRunContextOf(body: RemoteCallDto): { runId?: unknown; turn?: unknown } {
+    if (!isAgentRunExecute(body)) return {};
+    const [context] = Array.isArray(body.args.json) ? body.args.json : [];
+    const isContext = typeof context === 'object' && context !== null;
+    return isContext ? context : {};
+}
+
+/** One loop at a time for a run, whichever job asks for it. Any other call is on its own. */
+function backgroundLockKey(body: RemoteBackgroundCallDto): string {
+    const { runId } = agentRunContextOf(body);
+    const isRunId = typeof runId === 'string' && CALL_ID_RE.test(runId);
+    if (isRunId) return `agent-run:${runId}`;
+    return `${body.name}.${body.method}:${body.callId}`;
+}
+
+/** A job that began again asks for the same turn of its run, and must not pay for it twice. */
+function backgroundResultKey(body: RemoteBackgroundCallDto): string | undefined {
+    const { turn } = agentRunContextOf(body);
+    const isTurn = typeof turn === 'number' && Number.isInteger(turn) && turn > 0;
+    return isTurn ? `turn-${turn}` : undefined;
+}
+
+/** The assembled prompt can be very long, no job reads it, and the outcome is stored. */
+function withoutPrompt(body: RemoteCallDto, result: unknown): unknown {
+    const hasPrompt = isAgentRunExecute(body) && typeof result === 'object' && result !== null;
+    if (!hasPrompt) return result;
+    return { ...result, prompt: undefined };
 }
 
 /**
@@ -892,6 +931,11 @@ export class TriggerInternalController implements OnModuleInit {
         @Optional()
         @Inject(SUB_AGENT_DELEGATION_STARTER)
         private readonly delegationStarter?: SubAgentDelegationStarter,
+        // Long steps of an Agent's run (`remote/start-or-ask`): keeps the work and its
+        // outcome apart from the request that asked for it. Provided by
+        // `TriggerInternalModule`. Appended LAST + `@Optional()` per the arity rule above.
+        @Optional()
+        private readonly backgroundCalls?: BackgroundCallService,
     ) {}
 
     onModuleInit() {
@@ -1423,6 +1467,51 @@ export class TriggerInternalController implements OnModuleInit {
         // Platform demo mode — appended LAST so every positional call keeps its meaning.
         @Headers(DEMO_WORKER_HEADER) demoHeader?: string,
     ) {
+        const invoke = this.checkedRemoteCall(secret, body, demoHeader);
+        const result = await invoke();
+
+        // Serialize result with SuperJSON so the caller can restore rich types
+        return { result: superjson.serialize(result) };
+    }
+
+    /**
+     * `remote/call` for work that may outlast a request, such as the whole loop of an Agent.
+     * The first ask starts it, and every ask with the same `callId` answers how it stands
+     * within 20 seconds. What was lost to a restart of this server is never started again: it
+     * may have acted and spent money already.
+     */
+    @Post('remote/start-or-ask')
+    @Public()
+    async startOrAskRemote(
+        @Headers('x-trigger-secret') secret: string,
+        @Body() body: RemoteBackgroundCallDto,
+        @Headers(DEMO_WORKER_HEADER) demoHeader?: string,
+    ): Promise<BackgroundCallState<ReturnType<typeof superjson.serialize>>> {
+        const invoke = this.checkedRemoteCall(secret, body, demoHeader);
+        if (typeof body.callId !== 'string' || !CALL_ID_RE.test(body.callId)) {
+            throw new BadRequestException('Invalid callId');
+        }
+        // What a worker hears from an API without this route: it then calls `remote/call`.
+        if (!this.backgroundCalls) throw new NotFoundException();
+
+        return this.backgroundCalls.ask({
+            callId: body.callId,
+            lockKey: backgroundLockKey(body),
+            resultKey: backgroundResultKey(body),
+            startsAgain: false,
+            run: async () => {
+                const result = await invoke();
+                return superjson.serialize(withoutPrompt(body, result));
+            },
+        });
+    }
+
+    /** Every check of a remote call. Nothing has run yet when the call comes back. */
+    private checkedRemoteCall(
+        secret: string,
+        body: RemoteCallDto,
+        demoHeader: string | undefined,
+    ): () => Promise<unknown> {
         this.ensureSecret(secret);
         // Before anything is resolved or run: a refused worker reaches no target at all.
         this.ensureDemoHandshake(demoHeader, this.remoteTargetLabel(body?.name));
@@ -1474,10 +1563,7 @@ export class TriggerInternalController implements OnModuleInit {
         // Deserialize args with SuperJSON (supports Date, Map, Set, etc.)
         const args = superjson.deserialize(body.args as any) as unknown[];
 
-        const result = await (fn as (...a: unknown[]) => unknown).call(instance, ...args);
-
-        // Serialize result with SuperJSON so the caller can restore rich types
-        return { result: superjson.serialize(result) };
+        return async () => (fn as (...a: unknown[]) => unknown).call(instance, ...args);
     }
 
     private ensureSecret(secret?: string) {

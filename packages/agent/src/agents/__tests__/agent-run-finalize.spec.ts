@@ -108,6 +108,30 @@ describe('AgentRunService.finalize()', () => {
         );
     });
 
+    describe('a run that was stopped just before its end is written', () => {
+        beforeEach(() => {
+            runs.findById = jest.fn().mockResolvedValue({ id: 'r1', status: 'cancelled' });
+        });
+
+        it.each([false, true])(
+            'posts no answer and does not move the Task (ended by the host: %s)',
+            async (isEndedByHost) => {
+                const chat = await svc.finalize(baseContext(), {
+                    replyBody: 'Done.',
+                    isEndedByHost,
+                });
+                const task = await svc.finalize(baseContext({ kind: 'task' }), {
+                    taskFinishStatus: 'done',
+                    isEndedByHost,
+                });
+
+                expect([chat.status, task.status]).toEqual(['cancelled', 'cancelled']);
+                expect(chatBackPoster.postReply).not.toHaveBeenCalled();
+                expect(taskFinisher.finishTask).not.toHaveBeenCalled();
+            },
+        );
+    });
+
     it('chat kind started from a Conversation → completes without a Task post or a missing-Task warning', async () => {
         // The conversation reply job records the reply in the Conversation
         // itself; finalize must neither post it to a Task nor log that no

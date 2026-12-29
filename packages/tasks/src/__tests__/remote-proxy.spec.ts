@@ -57,6 +57,18 @@ describe('createRemoteProxy', () => {
             expect('signal' in options).toBe(false);
         });
 
+        it('hands the signal to the client, which stops asking for the answer', async () => {
+            const { client, callRemote } = makeClient();
+            const { signal } = new AbortController();
+            const runner = createRemoteProxy(client, 'AgentRunService');
+
+            await runner.execute({ runId: 'r1', signal });
+            await runner.execute({ runId: 'r1' });
+
+            expect(callRemote.mock.calls[0][3]).toEqual({ signal });
+            expect(callRemote.mock.calls[1]).toHaveLength(3);
+        });
+
         it('drops a signal passed as a bare positional argument', async () => {
             const { client, received } = makeClient();
             const controller = new AbortController();

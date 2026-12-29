@@ -24,6 +24,8 @@ export interface UnfinishedRun {
     task: Task;
     /** Null when the run had no workspace of its own. */
     workspace: ProvisionedTaskWorkspace | null;
+    /** The time limit the run had. */
+    limitSeconds: number;
 }
 
 /** A Task run that reached its own spend cap. */
@@ -32,7 +34,7 @@ export interface RunBudgetStop extends UnfinishedRun {
 }
 
 /** Why a run ended early, as its Task's thread says it. */
-export type EarlyRunEnd = 'interrupted' | 'failed';
+export type EarlyRunEnd = 'interrupted' | 'failed' | 'time-limit';
 
 /** A push that never answers must not keep the run from being recorded as ended. */
 const SAVE_LIMIT_MS = 5 * 60_000;
@@ -43,9 +45,15 @@ const THREAD_POSTS: Record<UnfinishedRunWork, TaskThreadPostLeaf> = {
     'not-saved': 'runBudgetReachedNotSaved',
 };
 
-const EARLY_END_POSTS: Record<EarlyRunEnd, TaskThreadPostLeaf> = {
+const EARLY_END_POSTS: Record<Exclude<EarlyRunEnd, 'time-limit'>, TaskThreadPostLeaf> = {
     interrupted: 'runInterruptedSaved',
     failed: 'runFailedSaved',
+};
+
+const TIME_LIMIT_POSTS: Record<UnfinishedRunWork, TaskThreadPostLeaf> = {
+    saved: 'runTimeLimitSaved',
+    'no-changes': 'runTimeLimitNoChanges',
+    'not-saved': 'runTimeLimitNotSaved',
 };
 
 const WORK_NOTES: Record<UnfinishedRunWork, string | null> = {
@@ -60,7 +68,7 @@ export function describeUnfinishedWork(work: UnfinishedRunWork): string | null {
 }
 
 /** The answer of `work`, or an error once `limitMs` have passed. */
-async function withinLimit<T>(work: Promise<T>, limitMs: number): Promise<T> {
+export async function withinLimit<T>(work: Promise<T>, limitMs: number): Promise<T> {
     let timer: ReturnType<typeof setTimeout> | undefined;
     const limit = new Promise<never>((_resolve, reject) => {
         timer = setTimeout(() => {
@@ -107,10 +115,22 @@ export async function postEarlyRunEnd(
     end: EarlyRunEnd,
     work: UnfinishedRunWork,
 ): Promise<void> {
+    if (end === 'time-limit') {
+        await postAsAgent(appContext, run, timeLimitPost(run, work));
+        return;
+    }
     if (work === 'no-changes') return;
     const savedPost = taskThreadPost(EARLY_END_POSTS[end], { branch: run.workspace?.branch });
     const post = work === 'saved' ? savedPost : taskThreadPost('runEndedNotSaved');
     await postAsAgent(appContext, run, post);
+}
+
+/** Said for a run without changes as well: nothing else in the thread tells why it ended. */
+function timeLimitPost(run: UnfinishedRun, work: UnfinishedRunWork): TaskThreadPost {
+    const minutes = Math.round(run.limitSeconds / 6) / 10;
+    if (!run.workspace) return taskThreadPost('runTimeLimit', { minutes });
+    const branch = work === 'saved' ? run.workspace.branch : null;
+    return taskThreadPost(TIME_LIMIT_POSTS[work], { minutes, branch });
 }
 
 /** Tell the Task's thread that the run stopped at its cap, and what became of its changes. */

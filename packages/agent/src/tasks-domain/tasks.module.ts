@@ -80,6 +80,7 @@ import { TaskPullRequestReferenceService } from './task-pr-reference-link.servic
 import { TaskWorkspaceService } from './task-workspace.service';
 import { TaskPrStatusService } from './task-pr-status.service';
 import { TaskCiAutoResumeService } from './task-ci-auto-resume.service';
+import { UnreadRunMessagesService } from './unread-run-messages.service';
 import { TaskAgentReviewService } from './task-agent-review.service';
 import { AgentReviewNotRunNotice } from './agent-review-not-run.notice';
 import { FacadesModule } from '../facades/facades.module';
@@ -268,6 +269,8 @@ import { RecordVisibilityModule } from '../record-visibility/record-visibility.m
         TaskGraphFanoutService,
         TaskNotificationService,
         AgentTaskNoticeService,
+        // A message written to a run whose Agent was done starts the next run.
+        UnreadRunMessagesService,
         // Tells the owner of a Task that the run of an Agent on it failed.
         // Here and not in AgentsModule, which has no Tasks to read.
         AgentTaskFailedListener,

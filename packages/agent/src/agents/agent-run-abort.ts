@@ -31,6 +31,13 @@ export interface AgentRunAbortSource {
     throwIfAborted(): void;
     /** Signal plus a throttled status read. Throws the canonical AbortError. */
     checkpoint(): Promise<void>;
+    /** The last look, before a run answers: like `checkpoint()`, but it always reads the status. */
+    finalCheckpoint(): Promise<void>;
+}
+
+/** Whether the status of a run says that somebody, or its time limit, stopped it. */
+export function isStoppedRunStatus(status: string | null | undefined): boolean {
+    return status === 'cancelled' || status === 'failed';
 }
 
 export interface CreateAgentRunAbortSourceOptions {
@@ -93,6 +100,32 @@ export function createAgentRunAbortSource(
 
     const isAborted = () => latched || Boolean(signal?.aborted);
 
+    /** Throws when the row says that the run is over. */
+    const stopIfRowEnded = async (): Promise<void> => {
+        // A failing status read must not fail an otherwise-healthy run —
+        // the signal remains the primary path. try/catch rather than
+        // `.catch()`: readStatus can throw SYNCHRONOUSLY (a repository
+        // stub without the method, a null deref building the query), and a
+        // `.catch()` never attaches in that case, so the throw would escape
+        // and be misreported as a dispatch failure.
+        let status: string | null = null;
+        try {
+            status = (await readStatus?.(runId)) ?? null;
+        } catch {
+            return;
+        }
+        // `failed` counts as a stop signal too, not just `cancelled`: the
+        // stuck-run sweeper reaps abandoned rows to `failed`, and if it
+        // ever lands on a worker that is somehow still alive, that worker
+        // must bail here rather than run to completion and then discover
+        // its terminal write no-ops against the CAS — having already
+        // applied the side effects.
+        if (isStoppedRunStatus(status)) {
+            latched = true;
+            throw createGenerationCancelledError();
+        }
+    };
+
     return {
         get aborted() {
             return isAborted();
@@ -113,29 +146,12 @@ export function createAgentRunAbortSource(
             const at = now();
             if (lastReadAt !== null && at - lastReadAt < minDbIntervalMs) return;
             lastReadAt = at;
-
-            // A failing status read must not fail an otherwise-healthy run —
-            // the signal remains the primary path. try/catch rather than
-            // `.catch()`: readStatus can throw SYNCHRONOUSLY (a repository
-            // stub without the method, a null deref building the query), and a
-            // `.catch()` never attaches in that case, so the throw would escape
-            // and be misreported as a dispatch failure.
-            let status: string | null = null;
-            try {
-                status = await readStatus(runId);
-            } catch {
-                return;
-            }
-            // `failed` counts as a stop signal too, not just `cancelled`: the
-            // stuck-run sweeper reaps abandoned rows to `failed`, and if it
-            // ever lands on a worker that is somehow still alive, that worker
-            // must bail here rather than run to completion and then discover
-            // its terminal write no-ops against the CAS — having already
-            // applied the side effects.
-            if (status === 'cancelled' || status === 'failed') {
-                latched = true;
-                throw createGenerationCancelledError();
-            }
+            await stopIfRowEnded();
+        },
+        async finalCheckpoint() {
+            if (latched) throw createGenerationCancelledError();
+            throwIfGenerationCancelled(signal);
+            await stopIfRowEnded();
         },
     };
 }
