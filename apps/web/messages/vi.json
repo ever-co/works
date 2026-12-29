@@ -2824,7 +2824,7 @@
                 "explainer": "Khi bạn cho tiếp tục, các mục này bắt đầu theo thứ tự này. Không mất gì cả.",
                 "limit": "Mỗi lần tiếp tục bắt đầu {count} mục cũ nhất. Phần còn lại chờ lần sau.",
                 "leftTitle": "Vẫn đang chờ sau lần tiếp tục gần nhất",
-                "leftExplainer": "Mỗi lần tiếp tục chỉ bắt đầu số mục có thể chạy cùng lúc. Hãy tạm dừng {name} rồi cho tiếp tục để bắt đầu các mục kế tiếp.",
+                "leftExplainer": "Mỗi lần tiếp tục chỉ bắt đầu số mục có thể chạy cùng lúc. Các mục còn lại tự bắt đầu trong vài giờ. Để bắt đầu chúng ngay, hãy tạm dừng {name} rồi cho tiếp tục.",
                 "kindTask": "Tác vụ",
                 "kindChat": "Trả lời trò chuyện",
                 "kindEmail": "Email",

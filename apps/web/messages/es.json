@@ -2855,7 +2855,7 @@
                 "explainer": "Al reanudar, empiezan en este orden. No se pierde nada.",
                 "limit": "Una reanudación inicia los {count} más antiguos. El resto espera a la siguiente.",
                 "leftTitle": "Aún en espera tras la última reanudación",
-                "leftExplainer": "Una reanudación inicia solo los que pueden ejecutarse a la vez. Pausa {name} y reanúdalo para iniciar los siguientes.",
+                "leftExplainer": "Una reanudación inicia solo los que pueden ejecutarse a la vez. Los demás empiezan solos en unas horas. Para iniciarlos ahora, pausa {name} y reanúdalo.",
                 "kindTask": "Tarea",
                 "kindChat": "Respuesta de chat",
                 "kindEmail": "Correo",

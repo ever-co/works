@@ -126,7 +126,7 @@ The **Dashboard** tab opens with the Agent's card: its name, what it is working 
 
 **Pause** on the card asks for an optional note of up to 200 characters, so that a teammate or you next week can read why. A run in progress finishes, unless you tick **Also stop what is running**; you can also stop it later with **Stop now** on the card. A note that looks like a password or a key is refused.
 
-While an Agent is stopped, Tasks and replies that arrive for it wait. The card lists them, oldest first, each with a link to its Task. **Resume** starts them in that order, up to 50 at a time, and says how many it started. What a resume leaves behind stays listed on the card: pause the Agent and resume it to start the next ones.
+While an Agent is stopped, Tasks and replies that arrive for it wait. The card lists them, oldest first, each with a link to its Task. **Resume** starts them in that order, up to 50 at a time, and says how many it started. One that can't start yet, for example because its Work has used up its budget, doesn't hold back the others. What a resume leaves behind stays listed on the card and starts by itself: the platform tries again every two hours. A Task that was deleted in the meantime is not started any more.
 
 The cards on the **Agents** tab show the same status beside its badge, for every Agent of yours on the page, and refresh by themselves too. An Agent that somebody shares with you keeps its badge only: the reason belongs to its owner.
 

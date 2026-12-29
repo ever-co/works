@@ -35,6 +35,14 @@ import { runFailureCodeOf, timeLimitReachedMessage } from '../../agents/run-fail
 import { isAgentReviewRunScope } from '../../tasks-domain/task-agent-review';
 import { optionalTextWithoutNul, withoutNulCharacters } from '../../utils/sanitize.util';
 
+/** What a release of held runs already looked at without starting it. */
+export interface PassedOverRuns {
+    runIds?: readonly string[];
+    workIds?: readonly string[];
+    /** People whose account can't start a run now: no credits, or no free place. */
+    userIds?: readonly string[];
+}
+
 /**
  * Statuses a run may be transitioned OUT OF by a normal terminal write.
  * Anything already terminal (`completed` / `failed` / `cancelled`) is left
@@ -1936,20 +1944,96 @@ export class AgentRunRepository {
      * Same predicate and same insertion-order tie-break as the Work-keyed
      * query, so two runs created in the same millisecond still release in
      * the order they arrived.
+     *
+     * `passedOver` names the runs, the Works and the people a release already
+     * looked at without starting them, so it can ask for the next one behind.
      */
     async findOldestQueuedForAgent(
         agentId: string,
         queuedReason: string,
+        passedOver: PassedOverRuns = {},
     ): Promise<AgentRun | null> {
-        return addInsertionOrderTieBreak(
-            this.repository
-                .createQueryBuilder('run')
-                .where('run.agentId = :agentId', { agentId })
-                .andWhere('run.status = :status', { status: 'queued' satisfies AgentRunStatus })
-                .andWhere('run.queuedReason = :queuedReason', { queuedReason })
-                .orderBy('run.createdAt', 'ASC'),
-            'ASC',
-        ).getOne();
+        const query = this.repository
+            .createQueryBuilder('run')
+            .where('run.agentId = :agentId', { agentId })
+            .andWhere('run.status = :status', { status: 'queued' satisfies AgentRunStatus })
+            .andWhere('run.queuedReason = :queuedReason', { queuedReason });
+        const runIds = passedOver.runIds ?? [];
+        if (runIds.length > 0) {
+            query.andWhere('run.id NOT IN (:...passedOverRunIds)', {
+                passedOverRunIds: [...runIds],
+            });
+        }
+        const workIds = passedOver.workIds ?? [];
+        if (workIds.length > 0) {
+            query.andWhere('(run.workId IS NULL OR run.workId NOT IN (:...passedOverWorkIds))', {
+                passedOverWorkIds: [...workIds],
+            });
+        }
+        const userIds = passedOver.userIds ?? [];
+        if (userIds.length > 0) {
+            query.andWhere('run.userId NOT IN (:...passedOverUserIds)', {
+                passedOverUserIds: [...userIds],
+            });
+        }
+        return addInsertionOrderTieBreak(query.orderBy('run.createdAt', 'ASC'), 'ASC').getOne();
+    }
+
+    /**
+     * The Agents that run again but still have runs held by their pause, the
+     * one with the oldest run first. A Resume releases a bounded number, and
+     * no event comes back for the rest.
+     */
+    async findRunningAgentIdsWithHeldRuns(queuedReason: string, limit: number): Promise<string[]> {
+        const rows: Array<{ agentId: string | null }> = await this.repository
+            .createQueryBuilder('run')
+            .innerJoin(Agent, 'agent', 'agent.id = run.agentId')
+            .select('run.agentId', 'agentId')
+            .where('run.status = :status', { status: 'queued' satisfies AgentRunStatus })
+            .andWhere('run.queuedReason = :queuedReason', { queuedReason })
+            .andWhere('agent.status NOT IN (:...stoppedStatuses)', {
+                stoppedStatuses: [AgentStatus.PAUSED, AgentStatus.ARCHIVED],
+            })
+            .groupBy('run.agentId')
+            .orderBy('MIN(run.createdAt)', 'ASC')
+            .limit(Math.max(1, Math.trunc(limit)))
+            .getRawMany();
+        return rows.map((row) => row.agentId).filter((agentId): agentId is string => !!agentId);
+    }
+
+    /**
+     * Whether this Task is gone. `agent_runs.taskId` has no foreign key, so
+     * a held run outlives the Task it was for.
+     */
+    async isTaskDeleted(taskId: string): Promise<boolean> {
+        const task = await this.repository.manager.findOne(Task, {
+            where: { id: taskId },
+            select: ['id'],
+        });
+        return task === null;
+    }
+
+    /**
+     * End a parked run that has nothing left to do. Only a still-`queued`
+     * row that still carries `queuedReason` is touched, so a run another
+     * server just started keeps going.
+     */
+    async cancelParked(runId: string, queuedReason: string, note: string): Promise<boolean> {
+        const result = await this.repository
+            .createQueryBuilder()
+            .update(AgentRun)
+            .set({
+                status: 'cancelled',
+                finishedAt: new Date(),
+                errorMessage: withoutNulCharacters(note),
+            })
+            .where('id = :id', { id: runId })
+            .andWhere('status = :status', { status: 'queued' satisfies AgentRunStatus })
+            .andWhere('queuedReason = :queuedReason', { queuedReason })
+            .execute();
+        const ended = (result.affected ?? 0) > 0;
+        if (ended) await this.afterTerminal([runId]);
+        return ended;
     }
 
     /**

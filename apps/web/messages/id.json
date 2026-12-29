@@ -2824,7 +2824,7 @@
                 "explainer": "Saat Anda melanjutkan, semuanya dimulai dalam urutan ini. Tidak ada yang hilang.",
                 "limit": "Satu kali melanjutkan memulai {count} yang terlama. Sisanya menunggu yang berikutnya.",
                 "leftTitle": "Masih menunggu setelah terakhir dilanjutkan",
-                "leftExplainer": "Melanjutkan hanya memulai sebanyak yang boleh berjalan bersamaan. Jeda {name} lalu lanjutkan untuk memulai yang berikutnya.",
+                "leftExplainer": "Melanjutkan hanya memulai sebanyak yang boleh berjalan bersamaan. Sisanya dimulai sendiri dalam beberapa jam. Untuk memulainya sekarang, jeda {name} lalu lanjutkan.",
                 "kindTask": "Tugas",
                 "kindChat": "Balasan obrolan",
                 "kindEmail": "Email",
