@@ -177,6 +177,27 @@ describe('ImportAgentDialog', () => {
         });
     });
 
+    it('never tells to replace the Agent whose name a renamed copy could not have', async () => {
+        mocks.importAgent.mockResolvedValue({
+            ok: true,
+            agentId: 'a-2',
+            name: 'Press contact (imported)',
+            replaced: false,
+            scheduleLeftOut: false,
+            teamsNotUpdated: true,
+            renamed: true,
+        });
+        render(inEnglish(<ImportAgentDialog onClose={onClose} />));
+        await choose(JSON.stringify(AGENT_FILE));
+
+        await press('Import Agent');
+
+        expect(mocks.success).toHaveBeenCalledWith(expect.any(String), {
+            description:
+                'The teams it belongs to were not updated. Delete this Agent, then import the file again.',
+        });
+    });
+
     it('needs a Mission before an Agent can go into one', async () => {
         render(inEnglish(<ImportAgentDialog onClose={onClose} />));
         await choose(JSON.stringify(AGENT_FILE));

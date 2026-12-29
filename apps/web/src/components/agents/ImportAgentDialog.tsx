@@ -106,7 +106,9 @@ export function ImportAgentDialog({ onClose }: { onClose: () => void }) {
                 notes.push(result.replaced ? t('scheduleKept') : t('scheduleLeftOut'));
             }
             if (result.teamsNotUpdated) {
-                notes.push(t('teamsNotUpdated'));
+                // For a renamed copy, replacing would overwrite the Agent that has the name.
+                const teamsNote = result.renamed ? 'teamsNotUpdatedCopy' : 'teamsNotUpdated';
+                notes.push(t(teamsNote));
             }
             const description = notes.length > 0 ? notes.join(' ') : undefined;
             toast.success(message, { description });

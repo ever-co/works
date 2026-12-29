@@ -1,6 +1,7 @@
 import { BadRequestException, ConflictException, NotFoundException } from '@nestjs/common';
 import {
     AgentExportService,
+    COPY_MEMBERSHIPS_NOT_SAVED_WARNING,
     MEMBERSHIPS_NOT_SAVED_WARNING,
     SCHEDULE_KEPT_WARNING,
     SCHEDULE_NOT_IMPORTED_WARNING,
@@ -391,6 +392,22 @@ describe('AgentExportService', () => {
                 expect(res.warnings).toEqual([MEMBERSHIPS_NOT_SAVED_WARNING]);
                 expect(res.leftOut).toEqual(['memberships']);
             });
+        });
+
+        it('does not tell to replace the Agent a renamed copy was kept apart from', async () => {
+            agents.findByUserIdAndSlug
+                .mockResolvedValueOnce(makeAgent({ id: 'existing-ceo' }))
+                .mockResolvedValueOnce(null);
+            agents.create.mockResolvedValueOnce(makeAgent({ id: 'new-a', slug: 'ceo-2' }));
+            memberships.replaceForAgent.mockRejectedValueOnce(new Error('timeout'));
+            const env = baseEnvelope();
+            env.runtime.targets = [{ type: 'mission', id: 'mission-spring' }];
+
+            const res = await svc.importOne('u1', env, { onConflict: 'rename' });
+
+            expect(res.conflictResolution).toBe('renamed');
+            expect(res.warnings).toEqual([COPY_MEMBERSHIPS_NOT_SAVED_WARNING]);
+            expect(res.leftOut).toEqual(['memberships']);
         });
 
         it('creates an Agent without assignments from a file that carries none', async () => {
