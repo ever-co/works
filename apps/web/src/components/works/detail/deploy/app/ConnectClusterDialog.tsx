@@ -30,6 +30,8 @@ import {
     type AppTargetTlsMode,
     type AppTargetView,
 } from '@/lib/api/app-runtime.types';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 import { ClusterCheckResult } from './ClusterCheckResult';
 
 /** How often the dialog re-reads the target while the worker checks the cluster. */
@@ -91,6 +93,7 @@ export function ConnectClusterDialog({
 }: ConnectClusterDialogProps) {
     const t = useTranslations('dashboard.workDetail.appDeploy.connect');
     const tApp = useTranslations('dashboard.workDetail.appDeploy');
+    const answerOf = useAnswerOf();
     const ids = useId();
     // Only a definite "not the owner" locks the credential fields — never an unknown role.
     const credentialLocked = isOwner === false;
@@ -148,10 +151,17 @@ export function ConnectClusterDialog({
         setChecking(true);
         const previousCheckedAt = lastCheckedAt.current;
         try {
-            const sent = await checkAppTargetAction(workId, {
-                ...(pasted ? { kubeconfig: pasted } : {}),
-                ...(kubeContext.trim() ? { kubeContext: kubeContext.trim() } : {}),
-            });
+            const sent = await answerOf(
+                checkAppTargetAction(workId, {
+                    ...(pasted ? { kubeconfig: pasted } : {}),
+                    ...(kubeContext.trim() ? { kubeContext: kubeContext.trim() } : {}),
+                }),
+                { canRepeat: true },
+            );
+            if (isLostAnswer(sent)) {
+                setNotice(sent.error);
+                return;
+            }
             if (!sent.success) {
                 if (sent.code === APP_RUNTIME_ROUTE_UNAVAILABLE) setUnavailable(true);
                 else if (isAppOwnerRequired(sent)) setNotice(tApp('ownerRequired'));
@@ -166,7 +176,7 @@ export function ConnectClusterDialog({
             for (let attempt = 0; attempt < pollMax; attempt += 1) {
                 await new Promise((resolve) => setTimeout(resolve, pollIntervalMs));
                 if (!alive.current) return;
-                const read = await getAppTargetAction(workId);
+                const read = await answerOf(getAppTargetAction(workId), { canRepeat: true });
                 if (!alive.current) return;
                 if (
                     read.success &&
@@ -190,15 +200,22 @@ export function ConnectClusterDialog({
         if (!canSave) return;
         setSaving(true);
         try {
-            const result = await saveAppTargetAction(workId, {
-                target: 'your-cluster',
-                settings: {
-                    ...(ingressClass ? { ingressClass } : {}),
-                    tls,
-                    ...(tls === 'cert-manager' && issuer ? { issuer } : {}),
-                    networkIsolation,
-                },
-            });
+            const result = await answerOf(
+                saveAppTargetAction(workId, {
+                    target: 'your-cluster',
+                    settings: {
+                        ...(ingressClass ? { ingressClass } : {}),
+                        tls,
+                        ...(tls === 'cert-manager' && issuer ? { issuer } : {}),
+                        networkIsolation,
+                    },
+                }),
+                { canRepeat: true },
+            );
+            if (isLostAnswer(result)) {
+                setNotice(result.error);
+                return;
+            }
             if (!result.success || !result.data) {
                 if (result.code === APP_RUNTIME_ROUTE_UNAVAILABLE) setUnavailable(true);
                 else if (isAppOwnerRequired(result)) setNotice(tApp('ownerRequired'));

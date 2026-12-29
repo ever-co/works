@@ -5,8 +5,10 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { NextIntlClientProvider } from 'next-intl';
 import { localeMessages } from '@/lib/__tests__/locale-messages';
+import { lostConnection, noAnswerToChange } from '@/lib/__tests__/lost-connection';
 
 const generateNextComparison = vi.hoisted(() => vi.fn());
+const listComparisons = vi.hoisted(() => vi.fn());
 const toast = vi.hoisted(() => ({ success: vi.fn(), error: vi.fn(), info: vi.fn() }));
 
 vi.mock('@/app/actions/dashboard/comparisons', () => ({
@@ -16,7 +18,7 @@ vi.mock('@/app/actions/dashboard/comparisons', () => ({
     getRemainingComparisonCount: vi.fn().mockResolvedValue({ count: 3 }),
     saveComparisonAiConfig: vi.fn(),
     getAiProviderModels: vi.fn().mockResolvedValue([]),
-    listComparisons: vi.fn().mockResolvedValue([]),
+    listComparisons,
     loadComparisonItems: vi.fn().mockResolvedValue([
         { slug: 'watering-can', name: 'Watering Can', category: 'tools' },
         { slug: 'garden-hose', name: 'Garden Hose', category: 'tools' },
@@ -41,6 +43,7 @@ const NOTHING_LEFT = { status: 'skipped', message: 'No more pairs available for 
 
 beforeEach(() => {
     vi.clearAllMocks();
+    listComparisons.mockResolvedValue([]);
 });
 afterEach(cleanup);
 
@@ -116,27 +119,41 @@ describe('ComparisonsPageClient while another comparison is running', () => {
 });
 
 describe('ComparisonsPageClient when the connection is lost', () => {
-    const NO_ANSWER =
-        'The server did not answer. Check whether your change is there before you try again.';
+    const MAY_HAVE_STARTED = expect.objectContaining({
+        description: 'It may have started all the same.',
+    });
 
     it('says so for one comparison, and the button works again', async () => {
-        generateNextComparison.mockRejectedValue(new TypeError('Failed to fetch'));
+        generateNextComparison.mockRejectedValue(lostConnection());
         renderPage('en');
 
         await pressWhenReady('Generate Next');
 
-        await waitFor(() => expect(toast.error).toHaveBeenCalledWith(NO_ANSWER));
+        await waitFor(() =>
+            expect(toast.error).toHaveBeenCalledWith(noAnswerToChange, MAY_HAVE_STARTED),
+        );
         expect(screen.getByRole('button', { name: 'Generate Next' })).toBeEnabled();
     });
 
     it('stops Generate All after one try and never says "Done"', async () => {
-        generateNextComparison.mockRejectedValue(new TypeError('Failed to fetch'));
+        generateNextComparison.mockRejectedValue(lostConnection());
         renderPage('en');
 
         await generateAll();
 
-        await waitFor(() => expect(toast.error).toHaveBeenCalledWith(NO_ANSWER));
+        await waitFor(() =>
+            expect(toast.error).toHaveBeenCalledWith(noAnswerToChange, MAY_HAVE_STARTED),
+        );
         expect(generateNextComparison).toHaveBeenCalledTimes(1);
         expect(toast.success).not.toHaveBeenCalled();
+    });
+
+    it('shows the comparisons that were ready before the connection was lost', async () => {
+        generateNextComparison.mockRejectedValue(lostConnection());
+        renderPage('en');
+
+        await generateAll();
+
+        await waitFor(() => expect(listComparisons).toHaveBeenCalledWith('work-1'));
     });
 });

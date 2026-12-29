@@ -17,12 +17,14 @@ import {
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
-import { Link } from '@/i18n/navigation';
+import { Link, useRouter } from '@/i18n/navigation';
 import { queuedReasonKey } from '@/lib/runs/queued-reason';
+import { useLostStartToast } from '@/lib/hooks/use-lost-start-toast';
 import { cn } from '@/lib/utils/cn';
 import { pauseSchedule } from '@/app/actions/dashboard/schedules';
 import { runScheduleNowAskingPastLimit } from './run-schedule-now';
 import { ReassignScheduleDialog } from './ReassignScheduleDialog';
+import { answerOrNone, NO_ANSWER_CODE } from './schedule-answer';
 import { useDuplicateSchedule } from './use-duplicate-schedule';
 import { useResumeSchedule } from './use-resume-schedule';
 import { useWorkScheduleMessages } from './use-work-schedule-messages';
@@ -126,6 +128,8 @@ export function ScheduleRowMenu({
 }) {
     const t = useTranslations('dashboard.schedules');
     const tQueued = useTranslations('dashboard.queuedReason');
+    const router = useRouter();
+    const tellLostStart = useLostStartToast();
     const { announceWorkRun, explainResumeRefusal } = useWorkScheduleMessages(schedule);
     const isWorkUpdate = schedule.sourceType === 'work_schedule';
     const resumeThisSchedule = useResumeSchedule(
@@ -138,6 +142,7 @@ export function ScheduleRowMenu({
     const [reassignOpen, setReassignOpen] = useState(false);
     const duplicateThisSchedule = useDuplicateSchedule(schedule.id, onChanged);
     const controls = schedule.controls;
+    const history = historyLink(schedule);
 
     const reasonFor = (control: ScheduleControlName): string | null => {
         const key: ScheduleControlReasonKey | undefined = controls?.disabledReasons[control];
@@ -167,6 +172,11 @@ export function ScheduleRowMenu({
         toast.success(result.parked ? t('runNow.parkedToast') : t('runNow.queuedToast'));
     };
 
+    const lookForRun = () => {
+        if (history) router.push(history.href);
+        else onChanged?.();
+    };
+
     const runNow = () =>
         startTransition(async () => {
             // FL-13 (FR-25): a Command schedule runs on a real machine — ask first.
@@ -179,10 +189,10 @@ export function ScheduleRowMenu({
             }
             // Recurring Tasks overlap limit — too many earlier runs of this schedule are still
             // open. Running anyway is the owner's call: asked, then sent with `force`.
-            const response = await runScheduleNowAskingPastLimit(
-                schedule.id,
-                { confirm: isNodeSchedule },
-                () => window.confirm(t('runNow.tooManyOpenConfirm', { name: schedule.ownerName })),
+            const response = await answerOrNone(
+                runScheduleNowAskingPastLimit(schedule.id, { confirm: isNodeSchedule }, () =>
+                    window.confirm(t('runNow.tooManyOpenConfirm', { name: schedule.ownerName })),
+                ),
             );
             if (!response) return;
             if (response.ok) {
@@ -190,9 +200,14 @@ export function ScheduleRowMenu({
                 onChanged?.();
                 return;
             }
+            if (response.code === NO_ANSWER_CODE) {
+                tellLostStart(t('noAnswer'), lookForRun);
+                return;
+            }
             const refusal = REFUSAL_KEYS[response.code];
             if (refusal) toast.error(t(`runNow.refused.${refusal}`));
-            else if (response.status === 503) toast.error(t('runNow.refused.noRuntime'));
+            else if ('status' in response && response.status === 503)
+                toast.error(t('runNow.refused.noRuntime'));
             else if (response.code === 'SCHEDULE_CONTROL_UNAVAILABLE')
                 toast.error(t('runNow.refused.unavailable'));
             else toast.error(t('runNow.refused.failed'));
@@ -200,9 +215,12 @@ export function ScheduleRowMenu({
 
     const pause = (acknowledgeMissionPause = false) =>
         startTransition(async () => {
-            const response = await pauseSchedule(schedule.id, { acknowledgeMissionPause });
+            const response = await answerOrNone(
+                pauseSchedule(schedule.id, { acknowledgeMissionPause }),
+            );
             if (!response.ok) {
-                toast.error(t('pauseFailed'));
+                const isLost = response.code === NO_ANSWER_CODE;
+                toast.error(isLost ? t('noAnswer') : t('pauseFailed'));
                 return;
             }
             setMissionConfirmOpen(false);
@@ -221,7 +239,6 @@ export function ScheduleRowMenu({
         pause(false);
     };
 
-    const history = historyLink(schedule);
     const isOnComputer = schedule.sourceType === 'node_schedule';
 
     const item = (

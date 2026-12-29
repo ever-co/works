@@ -112,7 +112,6 @@ export function ConnectedIdentitiesCard({
     const headingId = useId();
     const blockedId = useId();
 
-    const answerOf = useAnswerOf();
     const [isConnecting, startConnect] = useTransition();
     const [isSigningInAgain, startSignInAgain] = useTransition();
     const [isDisconnecting, startDisconnect] = useTransition();

@@ -88,7 +88,6 @@ import {
     type SubscriptionState,
 } from '@/lib/api/billing.shared';
 import { safeHttpsUrl } from '@/lib/utils/safe-link';
-import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { AccountRequiredNote } from '@/components/anonymous/AccountRequiredNote';
 import { PaygTierList } from '@/components/settings/billing/PaygTierList';
 import { PriceListLink } from '@/components/settings/billing/PriceListLink';
@@ -280,7 +279,6 @@ export function BillingSettings({
     const countText = useCallback((count: number) => count.toLocaleString(locale), [locale]);
     const numbersToSave = useNumbersToSave();
     const [isPending, startTransition] = useTransition();
-    const answerOf = useAnswerOf();
 
     const subscriptionsEnabled = initialPlans?.enabled ?? initialPlan?.enabled ?? false;
     const currentPlanCode = initialPlans?.currentPlanCode ?? initialPlan?.plan?.code ?? 'free';

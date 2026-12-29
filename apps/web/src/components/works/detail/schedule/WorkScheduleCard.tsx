@@ -22,6 +22,7 @@ import { ROUTES } from '@/lib/constants';
 import type { FieldNumber } from '@/lib/hooks/use-number-value';
 import { useNumbersToSave } from '@/lib/hooks/use-numbers-to-save';
 import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { useLostStartToast } from '@/lib/hooks/use-lost-start-toast';
 import { isLostAnswer } from '@/lib/lost-answer';
 import { useRouter } from '@/i18n/navigation';
 import { AccountRequiredNote } from '@/components/anonymous/AccountRequiredNote';
@@ -273,10 +274,11 @@ function ScheduleFormContent({
     t: ReturnType<typeof useTranslations<'dashboard.workDetail.schedule.card'>>;
     router: ReturnType<typeof useRouter>;
 }) {
+    const answerOf = useAnswerOf();
+    const tellLostStart = useLostStartToast();
     const [form, setForm] = useState<ScheduleValues>(initialForm);
     const [dirty, setDirty] = useState(false);
     const numbersToSave = useNumbersToSave();
-    const answerOf = useAnswerOf();
 
     const [isSaving, startSaving] = useTransition();
     const [isRunning, startRunning] = useTransition();
@@ -336,6 +338,10 @@ function ScheduleFormContent({
                 // Revert on failure without marking dirty
                 setForm((prev) => ({ ...prev, enable: form.enable }));
                 setDirty(false);
+                if (isStarting && isLostAnswer(result)) {
+                    tellLostStart(result.error, () => router.refresh());
+                    return;
+                }
                 toast.error(result.error || t('errors.updateFailed'));
                 return;
             }
@@ -429,6 +435,10 @@ function ScheduleFormContent({
         startRunning(async () => {
             const result = await answerOf(runWorkSchedule(workId));
 
+            if (isLostAnswer(result)) {
+                tellLostStart(result.error, () => router.refresh());
+                return;
+            }
             if (!result.success) {
                 toast.error(result.error || t('errors.runFailed'));
                 const hasPlanStoppedIt =

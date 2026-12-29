@@ -28,6 +28,8 @@ import {
     type AppBuildSettings,
     type AppBuildSettingsError,
 } from '@/lib/works/app-build-settings.shared';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 
 /**
  * APW-05 T28 / T46 (lane aw-builds-bindings, 2026-10-27) — **Build settings** (spec §6.1's
@@ -73,6 +75,7 @@ export function AppBuildSettingsDialog({
     canEdit,
 }: AppBuildSettingsDialogProps) {
     const t = useTranslations('dashboard.workDetail.builds.settings');
+    const answerOf = useAnswerOf();
     const [load, setLoad] = useState<LoadState>({ kind: 'loading' });
     const [values, setValues] = useState<AppBuildSettings>(APP_BUILD_SETTINGS_DEFAULTS);
     const [memory, setMemory] = useState<FieldNumber>(null);
@@ -85,22 +88,24 @@ export function AppBuildSettingsDialog({
         let cancelled = false;
         setLoad({ kind: 'loading' });
         setError(null);
-        void getAppBuildSettingsAction(workId, pluginId).then((result) => {
-            if (cancelled) return;
-            if (!result.success || !result.data) {
-                setLoad({ kind: 'error' });
-                return;
-            }
-            const settings = result.data.settings;
-            setValues(settings);
-            setMemory(settings.largerRunnerMemoryGiB);
-            setVcpu(settings.largerRunnerVcpu);
-            setLoad({ kind: 'ready' });
-        });
+        void answerOf(getAppBuildSettingsAction(workId, pluginId), { canRepeat: true }).then(
+            (result) => {
+                if (cancelled) return;
+                if (!result.success || !result.data) {
+                    setLoad({ kind: 'error' });
+                    return;
+                }
+                const settings = result.data.settings;
+                setValues(settings);
+                setMemory(settings.largerRunnerMemoryGiB);
+                setVcpu(settings.largerRunnerVcpu);
+                setLoad({ kind: 'ready' });
+            },
+        );
         return () => {
             cancelled = true;
         };
-    }, [open, workId, pluginId]);
+    }, [answerOf, open, workId, pluginId]);
 
     const set = <K extends keyof AppBuildSettings>(key: K, value: AppBuildSettings[K]) =>
         setValues((current) => ({ ...current, [key]: value }));
@@ -123,10 +128,17 @@ export function AppBuildSettingsDialog({
         setError(null);
         setSaving(true);
         try {
-            const result = await saveAppBuildSettingsAction(workId, pluginId, patch.settings);
+            const result = await answerOf(
+                saveAppBuildSettingsAction(workId, pluginId, patch.settings),
+                { canRepeat: true },
+            );
             if (result.success) {
                 toast.success(t('saved'));
                 onOpenChange(false);
+                return;
+            }
+            if (isLostAnswer(result)) {
+                toast.error(result.error);
                 return;
             }
             toast.error(result.statusCode === 403 ? t('viewerDisabled') : t('saveFailed'));

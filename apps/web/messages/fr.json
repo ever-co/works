@@ -12682,7 +12682,8 @@
                             "placeholder": "Sélectionner une équipe",
                             "confirmButton": "Déployer vers l'équipe",
                             "cancelButton": "Annuler"
-                        }
+                        },
+                        "teamsNotLoaded": "Les équipes de {provider} n'ont pas pu être chargées, le lieu de déploiement ne vous sera donc pas demandé."
                     },
                     "updateRepository": {
                         "title": "Mettre à jour le dépôt du Work",
@@ -19480,6 +19481,10 @@
             "pick": "Choisir un type",
             "previous": "Afficher les choix précédents",
             "next": "Afficher les choix suivants"
+        },
+        "lostStart": {
+            "mayHaveStarted": "Le lancement a peut-être eu lieu malgré tout.",
+            "look": "Vérifier maintenant"
         }
     },
     "organizations": {

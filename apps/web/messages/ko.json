@@ -12299,7 +12299,8 @@
                             "placeholder": "팀 선택",
                             "confirmButton": "팀으로 배포",
                             "cancelButton": "취소"
-                        }
+                        },
+                        "teamsNotLoaded": "{provider}의 팀을 불러오지 못해 배포할 위치를 묻지 않습니다."
                     },
                     "updateRepository": {
                         "title": "Work 저장소 업데이트",
@@ -19481,6 +19482,10 @@
             "pick": "종류 선택",
             "previous": "이전 항목 보기",
             "next": "다음 항목 보기"
+        },
+        "lostStart": {
+            "mayHaveStarted": "그래도 시작되었을 수 있습니다.",
+            "look": "지금 확인"
         }
     },
     "organizations": {

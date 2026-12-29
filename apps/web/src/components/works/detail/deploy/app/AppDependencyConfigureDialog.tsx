@@ -18,6 +18,8 @@ import { configureAppDependencyAction } from '@/app/actions/dashboard/app-depend
 import type { AppDependencyEntry } from '@/lib/api/app-dependencies.types';
 import type { FieldNumber } from '@/lib/hooks/use-number-value';
 import { UnreadableNumber } from '@/lib/utils/unreadable-number';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 
 export interface AppDependencyConfigureDialogProps {
     workId: string;
@@ -70,6 +72,7 @@ export function AppDependencyConfigureDialog({
     onConfigured,
 }: AppDependencyConfigureDialogProps) {
     const t = useTranslations('dashboard.workDetail.appDeploy.dependencies.configure');
+    const answerOf = useAnswerOf();
     const providerId = useId();
     const sizeId = useId();
     const providers = entry.availableProviders ?? [];
@@ -100,16 +103,22 @@ export function AppDependencyConfigureDialog({
                 const value = values[field.key];
                 if (typeof value === 'string' && value.length > 0) config[field.key] = value;
             }
-            const result = await configureAppDependencyAction(workId, entry.kind, {
-                ...(provider !== entry.provider.providerId ? { providerId: provider } : {}),
-                ...(Object.keys(config).length > 0 ? { config } : {}),
-                ...(newSize !== undefined && { sizeGiB: newSize }),
-            });
+            const result = await answerOf(
+                configureAppDependencyAction(workId, entry.kind, {
+                    ...(provider !== entry.provider.providerId ? { providerId: provider } : {}),
+                    ...(Object.keys(config).length > 0 ? { config } : {}),
+                    ...(newSize !== undefined && { sizeGiB: newSize }),
+                }),
+            );
             if (result.success) {
                 toast.success(t('saved', { kind: kindLabel }));
                 // Drop what was typed at once: a secret must not linger in component state.
                 setValues({});
                 onConfigured();
+                return;
+            }
+            if (isLostAnswer(result)) {
+                setMessage(result.error);
                 return;
             }
             const leaf = result.code

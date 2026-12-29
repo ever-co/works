@@ -12,7 +12,6 @@ import {
     type ChannelTestResult,
 } from '@/app/actions/notification-channels';
 import { Tooltip } from '@/components/ui/tooltip';
-import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import type { LostAnswer } from '@/lib/lost-answer';
 import { EditNotificationChannelDialog } from './EditNotificationChannelDialog';
 import { ChannelLastMessage } from './ChannelLastMessage';

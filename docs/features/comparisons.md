@@ -105,7 +105,7 @@ The dashboard provides a **Generate All** button that batch-generates every rema
 
 If the connection is lost on the way, Generate All stops and says that no answer came. The comparison it was on may still be finished by the server, so look at the list before you start again.
 
-The UI shows a real-time progress bar with the number of completed comparisons out of the total remaining. You can stop generation at any time — the process also stops automatically if there are no more pairs or after 3 consecutive errors.
+The UI shows a real-time progress bar with the number of completed comparisons out of the total remaining. You can stop generation at any time — the process also stops automatically if there are no more pairs or after 3 consecutive errors. When the connection drops it stops too: the comparison in work may still be finished, so look at the list before you start again.
 
 Before starting, a confirmation dialog shows the number of remaining pairs and warns that the process may take several minutes for works with many items.
 

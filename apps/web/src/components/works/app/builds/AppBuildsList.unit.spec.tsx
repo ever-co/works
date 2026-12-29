@@ -3,6 +3,7 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { NextIntlClientProvider } from 'next-intl';
 import type { AppBuildStatus, AppBuildSummary } from '@ever-works/contracts';
 import messages from '../../../../../messages/en.json';
+import { lostConnection, noAnswerToChange } from '@/lib/__tests__/lost-connection';
 import {
     APP_BUILDS_POLL_ACTIVE_MS,
     APP_BUILDS_POLL_IDLE_MS,
@@ -250,6 +251,22 @@ describe('AppBuildsList', () => {
         expect(toastMock.error).toHaveBeenCalledWith(
             "You've started too many builds this hour. Try again in 12 minutes.",
         );
+    });
+
+    it('says a build may have started when no answer came, and offers to look', async () => {
+        startMock.mockRejectedValue(lostConnection());
+        listMock.mockResolvedValue({ success: true, data: listOf([]) });
+        renderList({ kind: 'ok', list: listOf([]) });
+        await act(async () => {
+            fireEvent.click(screen.getByTestId('app-build-start'));
+        });
+
+        const [text, options] = toastMock.error.mock.calls[0];
+        expect(text).toBe(noAnswerToChange);
+        expect(options.description).toBe('It may have started all the same.');
+        await act(async () => options.action.onClick());
+        expect(listMock).toHaveBeenCalled();
+        expect(startMock).toHaveBeenCalledTimes(1);
     });
 
     it('renders a calm empty state when the Builds route is not deployed (404)', () => {

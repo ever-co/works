@@ -12299,7 +12299,8 @@
                             "placeholder": "チームを選択",
                             "confirmButton": "チームにデプロイ",
                             "cancelButton": "キャンセル"
-                        }
+                        },
+                        "teamsNotLoaded": "{provider} のチームを読み込めなかったため、デプロイ先は確認されません。"
                     },
                     "updateRepository": {
                         "title": "Work リポジトリを更新",
@@ -19481,6 +19482,10 @@
             "pick": "種類を選択",
             "previous": "前の候補を表示",
             "next": "次の候補を表示"
+        },
+        "lostStart": {
+            "mayHaveStarted": "それでも開始されている可能性があります。",
+            "look": "今すぐ確認"
         }
     },
     "organizations": {

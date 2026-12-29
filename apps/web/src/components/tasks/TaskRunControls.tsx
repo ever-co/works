@@ -20,6 +20,8 @@ import {
     resumeAgentRunAction,
     steerAgentRunAction,
 } from '@/app/actions/agents';
+import { lostAnswerTextKey } from '@/lib/lost-answer';
+import { isLostConnection } from '@/lib/no-answer-error';
 import { readableErrorMessage } from '@/lib/readable-error-message';
 
 /**
@@ -82,6 +84,7 @@ export function TaskRunControls({
     openQuestion?: TaskRunOpenQuestion | null;
 }) {
     const t = useTranslations('dashboard.tasksPage.detail.runControls');
+    const tErrors = useTranslations('api.errors');
     const [draft, setDraft] = useState('');
     const [notice, setNotice] = useState<string | null>(null);
     const [error, setError] = useState<string | null>(null);
@@ -101,6 +104,11 @@ export function TaskRunControls({
     // Slice AU — a live fleet run cannot take a mid-run message.
     const canSteer = isLive && !isFleetRun(run);
 
+    const errorText = (err: unknown) => {
+        if (isLostConnection(err)) return tErrors(lostAnswerTextKey(err, false));
+        return readableErrorMessage(err, t('genericError'));
+    };
+
     const act = (fn: () => Promise<string | null>) => {
         setError(null);
         setNotice(null);
@@ -109,7 +117,7 @@ export function TaskRunControls({
                 try {
                     setNotice(await fn());
                 } catch (err) {
-                    setError(readableErrorMessage(err, t('genericError')));
+                    setError(errorText(err));
                 }
             })();
         });

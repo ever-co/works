@@ -32,7 +32,6 @@ import type {
     TenantJobRuntimeProviderId,
     UpsertTenantJobRuntimeConfigPayload,
 } from '@/lib/api/tenant-job-runtime';
-import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import {
     forceInvalidateJobRuntimeAction,
     revertJobRuntimeToInheritAction,
@@ -136,7 +135,6 @@ export function JobRuntimeSettings({
     const [confirmInvalidate, setConfirmInvalidate] = useState(false);
     const [confirmRevert, setConfirmRevert] = useState(false);
     const [isPending, startTransition] = useTransition();
-    const answerOf = useAnswerOf();
 
     const needsCredentials = mode !== 'inherit';
     const providerHasCredentials = !PROVIDERS_WITHOUT_CREDENTIALS.has(providerId);

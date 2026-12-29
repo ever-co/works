@@ -12299,7 +12299,8 @@
                             "placeholder": "Seleziona un team",
                             "confirmButton": "Distribuisci sul team",
                             "cancelButton": "Annulla"
-                        }
+                        },
+                        "teamsNotLoaded": "Non è stato possibile caricare i team di {provider}, quindi non ti verrà chiesto dove distribuire."
                     },
                     "updateRepository": {
                         "title": "Aggiorna Repository del Work",
@@ -19481,6 +19482,10 @@
             "pick": "Scegli un tipo",
             "previous": "Mostra le opzioni precedenti",
             "next": "Mostra le opzioni successive"
+        },
+        "lostStart": {
+            "mayHaveStarted": "L'avvio potrebbe essere riuscito comunque.",
+            "look": "Controlla ora"
         }
     },
     "organizations": {
