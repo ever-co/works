@@ -12175,7 +12175,8 @@
                             "description": "Zusätzliche Anweisungen, die an Vergleichs-Generierungs-Prompts angehängt werden.",
                             "placeholder": "z. B. \"Sich auf Preisunterschiede konzentrieren\", \"In einem lockeren Ton schreiben\""
                         }
-                    }
+                    },
+                    "loadFailed": "Ihre Prompts konnten nicht geladen werden. Es wurde nichts geändert."
                 },
                 "communityPrProcessing": "Community-PR",
                 "communityPrEnableLabel": "Community PR aktivieren",

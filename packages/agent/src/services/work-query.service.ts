@@ -40,6 +40,7 @@ import {
     WorkGenerationHistoryDto,
     WorkGenerationHistoryListDto,
 } from '@src/dto/work-generation-history.dto';
+import type { WebsiteSettingsResponseDto } from '@src/dto/website-settings.dto';
 import { WorkGenerationHistory } from '@src/entities/work-generation-history.entity';
 import { WorkHistoryActivityType } from '@ever-works/contracts/api';
 import { WorkWebsiteRepositoryStateService } from './work-website-repository-state.service';
@@ -797,6 +798,16 @@ export class WorkQueryService {
         return publicWorkSiEndpoint(work) ?? (await this.hostedSi?.availableEndpoint(work));
     }
 
+    private blankWebsiteSettings(companyName: string): WebsiteSettingsResponseDto {
+        return {
+            status: 'success',
+            company_name: companyName,
+            company_website: '',
+            settings: {},
+            custom_menu: { header: [], footer: [] },
+        };
+    }
+
     async getWebsiteSettings(workId: string, user: User) {
         // Any access level can view settings
         const { work } = await this.ownershipService.ensureCanView(workId, user.id);
@@ -804,13 +815,7 @@ export class WorkQueryService {
 
         // EW-P2-4: no repository → the defaults, without a clone.
         if (!workKindHasRepository(work.kind)) {
-            return {
-                status: 'success',
-                company_name: defaultCompanyName,
-                company_website: '',
-                settings: {},
-                custom_menu: { header: [], footer: [] },
-            };
+            return this.blankWebsiteSettings(defaultCompanyName);
         }
 
         try {
@@ -840,13 +845,7 @@ export class WorkQueryService {
 
             const errMessage = normalizeGeneratorError(error);
             if (this.isReadOnlyRepoUnavailable(errMessage)) {
-                return {
-                    status: 'success',
-                    company_name: defaultCompanyName,
-                    company_website: '',
-                    settings: {},
-                    custom_menu: { header: [], footer: [] },
-                };
+                return this.emptyAnswer(this.blankWebsiteSettings(defaultCompanyName), work, error);
             }
 
             this.logger.error('Failed to get website settings:', error);

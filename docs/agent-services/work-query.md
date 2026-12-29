@@ -118,6 +118,8 @@ Returns:
 | `settings`        | `object` | `{}`                         | Feature toggles and defaults        |
 | `custom_menu`     | `object` | `{ header: [], footer: [] }` | Custom navigation links             |
 
+The answer also has `unavailable: true` when the data repository exists and could not be read. The fields above are then the defaults and not the settings of the work.
+
 ### Updating Settings
 
 ```typescript

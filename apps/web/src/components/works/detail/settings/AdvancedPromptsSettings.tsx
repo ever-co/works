@@ -14,6 +14,7 @@ import {
 import { toast } from 'sonner';
 import { getAdvancedPrompts, updateAdvancedPrompts } from '@/app/actions/dashboard/works';
 import { WorkAdvancedPrompts } from '@/lib/api/work';
+import { LoadFailedNotice } from '@/components/common/LoadFailedNotice';
 import {
     getComparisonAiConfig,
     saveComparisonCustomPrompt,
@@ -47,6 +48,7 @@ export function AdvancedPromptsSettings({ workId }: AdvancedPromptsSettingsProps
     const [isStandardExpanded, setIsStandardExpanded] = useState(false);
     const [isStandardLoading, setIsStandardLoading] = useState(false);
     const [isStandardLoaded, setIsStandardLoaded] = useState(false);
+    const [standardLoadFailed, setStandardLoadFailed] = useState(false);
     const [isSaving, setIsSaving] = useState(false);
     const [formData, setFormData] = useState<FormData>({
         relevanceAssessment: '',
@@ -62,15 +64,22 @@ export function AdvancedPromptsSettings({ workId }: AdvancedPromptsSettingsProps
     const [isComparisonExpanded, setIsComparisonExpanded] = useState(false);
     const [isComparisonLoading, setIsComparisonLoading] = useState(false);
     const [isComparisonLoaded, setIsComparisonLoaded] = useState(false);
+    const [comparisonLoadFailed, setComparisonLoadFailed] = useState(false);
     const [isSavingComparison, setIsSavingComparison] = useState(false);
     const [comparisonPrompt, setComparisonPrompt] = useState('');
 
     const loadStandardPrompts = async () => {
         setIsStandardLoading(true);
+        setStandardLoadFailed(false);
         try {
             const result = await getAdvancedPrompts(workId);
 
-            if (result.success && result.data) {
+            if (!result.success) {
+                setStandardLoadFailed(true);
+                return;
+            }
+
+            if (result.data) {
                 const data = result.data as WorkAdvancedPrompts;
                 setFormData({
                     relevanceAssessment: data.relevanceAssessment || '',
@@ -86,6 +95,7 @@ export function AdvancedPromptsSettings({ workId }: AdvancedPromptsSettingsProps
             setIsStandardLoaded(true);
         } catch (error) {
             console.error('Failed to load advanced prompts:', error);
+            setStandardLoadFailed(true);
         } finally {
             setIsStandardLoading(false);
         }
@@ -93,12 +103,18 @@ export function AdvancedPromptsSettings({ workId }: AdvancedPromptsSettingsProps
 
     const loadComparisonPrompt = async () => {
         setIsComparisonLoading(true);
+        setComparisonLoadFailed(false);
         try {
             const comparisonConfig = await getComparisonAiConfig(workId);
+            if (comparisonConfig.unavailable) {
+                setComparisonLoadFailed(true);
+                return;
+            }
             setComparisonPrompt(comparisonConfig.currentConfig.customPrompt || '');
             setIsComparisonLoaded(true);
         } catch (error) {
             console.error('Failed to load comparison prompt:', error);
+            setComparisonLoadFailed(true);
         } finally {
             setIsComparisonLoading(false);
         }
@@ -201,11 +217,18 @@ export function AdvancedPromptsSettings({ workId }: AdvancedPromptsSettingsProps
                 </AccordionTrigger>
                 <AccordionContent className="px-5 pb-4 pt-2">
                     <div className="space-y-4">
-                        {isStandardLoading ? (
+                        {isStandardLoading && (
                             <div className="flex justify-center py-8">
                                 <div className="animate-spin h-6 w-6 border-2 border-primary border-t-transparent rounded-full" />
                             </div>
-                        ) : (
+                        )}
+                        {standardLoadFailed && (
+                            <LoadFailedNotice
+                                text={t('loadFailed')}
+                                onRetry={loadStandardPrompts}
+                            />
+                        )}
+                        {isStandardLoaded && !isStandardLoading && (
                             <>
                                 {PROMPT_FIELDS.map((field) => (
                                     <div key={field} className="space-y-2">
@@ -264,11 +287,18 @@ export function AdvancedPromptsSettings({ workId }: AdvancedPromptsSettingsProps
                 </AccordionTrigger>
                 <AccordionContent className="px-5 pb-4 pt-2">
                     <div className="space-y-4">
-                        {isComparisonLoading ? (
+                        {isComparisonLoading && (
                             <div className="flex justify-center py-8">
                                 <div className="animate-spin h-6 w-6 border-2 border-primary border-t-transparent rounded-full" />
                             </div>
-                        ) : (
+                        )}
+                        {comparisonLoadFailed && (
+                            <LoadFailedNotice
+                                text={t('loadFailed')}
+                                onRetry={loadComparisonPrompt}
+                            />
+                        )}
+                        {isComparisonLoaded && !isComparisonLoading && (
                             <>
                                 <div className="space-y-2">
                                     <AutoResizeTextarea

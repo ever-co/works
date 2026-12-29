@@ -11792,7 +11792,8 @@
                             "description": "Instruções adicionais anexadas aos prompts de geração de comparação.",
                             "placeholder": "p. ex., \"Focar em diferenças de preços\", \"Escrever em tom casual\""
                         }
-                    }
+                    },
+                    "loadFailed": "Não foi possível carregar seus prompts. Nada foi alterado."
                 },
                 "communityPrProcessing": "PR da Comunidade",
                 "communityPrEnableLabel": "Habilitar PR da Comunidade",

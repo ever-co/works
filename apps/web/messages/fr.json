@@ -12175,7 +12175,8 @@
                             "description": "Instructions supplémentaires ajoutées aux invites de génération de comparaison.",
                             "placeholder": "p. ex., \"Se concentrer sur les différences de prix\", \"Écrire dans un ton décontracté\""
                         }
-                    }
+                    },
+                    "loadFailed": "Impossible de charger vos invites. Rien n'a été modifié."
                 },
                 "communityPrProcessing": "PR communautaire",
                 "communityPrEnableLabel": "Activer les PR communautaires",

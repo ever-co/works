@@ -11792,7 +11792,8 @@
                             "description": "附加到比较生成提示的说明。",
                             "placeholder": "例如，\"关注定价差异\"，\"以随意语气写作\""
                         }
-                    }
+                    },
+                    "loadFailed": "无法加载您的提示。没有任何更改。"
                 },
                 "communityPrProcessing": "社区 PR",
                 "communityPrEnableLabel": "启用社区 PR",

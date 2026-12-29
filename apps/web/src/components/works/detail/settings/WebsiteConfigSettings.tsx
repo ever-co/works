@@ -13,6 +13,7 @@ import {
 } from '@/components/ui/accordion';
 import { toast } from 'sonner';
 import { updateWebsiteSettings } from '@/app/actions/dashboard/works';
+import { LoadFailedNotice } from '@/components/common/LoadFailedNotice';
 import { useWebsiteSettingsForm, WebsiteSettingsFormContent } from '../shared/WebsiteSettingsForm';
 
 interface WebsiteConfigSettingsProps {
@@ -21,6 +22,7 @@ interface WebsiteConfigSettingsProps {
 
 export function WebsiteConfigSettings({ workId }: WebsiteConfigSettingsProps) {
     const t = useTranslations('dashboard.workDetail.settings.websiteConfig');
+    const tLoadFailed = useTranslations('dashboard.listLoadFailed');
 
     const [isExpanded, setIsExpanded] = useState(false);
     const [isSaving, setIsSaving] = useState(false);
@@ -28,6 +30,7 @@ export function WebsiteConfigSettings({ workId }: WebsiteConfigSettingsProps) {
     const {
         isLoading,
         hasLoaded,
+        loadFailed,
         formData,
         setFormData,
         loadSettings,
@@ -95,11 +98,19 @@ export function WebsiteConfigSettings({ workId }: WebsiteConfigSettingsProps) {
                     </div>
                 </AccordionTrigger>
                 <AccordionContent className="px-5 pb-4 pt-2">
-                    {isLoading ? (
+                    {isLoading && (
                         <div className="flex justify-center py-12">
                             <Loader2 className="animate-spin h-8 w-8 text-primary" />
                         </div>
-                    ) : (
+                    )}
+                    {!isLoading && loadFailed && (
+                        <LoadFailedNotice
+                            text={t('loadFailed')}
+                            hint={tLoadFailed('hint')}
+                            onRetry={loadSettings}
+                        />
+                    )}
+                    {!isLoading && hasLoaded && (
                         <>
                             <WebsiteSettingsFormContent
                                 formData={formData}

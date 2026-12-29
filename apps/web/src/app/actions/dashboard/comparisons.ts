@@ -197,6 +197,7 @@ export async function getComparisonAiConfig(workId: string) {
                 extendedAnalysis: false,
             },
             availableProviders: [],
+            unavailable: true,
         };
     }
 }

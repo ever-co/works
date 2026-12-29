@@ -11792,7 +11792,8 @@
                             "description": "Aanvullende instructies die worden toegevoegd aan vergelijking-generatieprompts.",
                             "placeholder": "bijv. \"Focus op prijsverschillen\", \"Schrijf in een informele toon\""
                         }
-                    }
+                    },
+                    "loadFailed": "Je prompts konden niet worden geladen. Er is niets gewijzigd."
                 },
                 "communityPrProcessing": "Community PR-verwerking",
                 "communityPrEnableLabel": "Community PR inschakelen",
