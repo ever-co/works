@@ -823,6 +823,32 @@ export async function discardTaskBranchAction(id: string): Promise<{ ok: true }>
     return res;
 }
 
+/** The end of the chat, or the part of it that begins at `offset`. */
+export type TaskChatPart = { newest: true; limit: number } | { offset: number; limit: number };
+
+export interface TaskChatPage {
+    messages: TaskChatMessage[];
+    /** How many messages the whole chat has. Null when the API does not tell. */
+    total: number | null;
+}
+
+/** Reads a part of a Task's chat. Null when it can not be read. */
+export async function readTaskChatAction(
+    taskId: string,
+    part: TaskChatPart,
+): Promise<TaskChatPage | null> {
+    // Security: verify session server-side before reading data
+    const user = await getAuthFromCookie();
+    if (!user) redirect(ROUTES.AUTH_LOGIN);
+
+    try {
+        const { data, meta } = await tasksAPI.listChat(taskId, part);
+        return { messages: data, total: meta?.total ?? null };
+    } catch {
+        return null;
+    }
+}
+
 export async function postTaskChatAction(
     taskId: string,
     body: string,

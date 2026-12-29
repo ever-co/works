@@ -3858,6 +3858,11 @@
                 "unavailable": "Artık erişilemiyor",
                 "dropHere": "Dosyaları buraya bırakın"
             },
+            "chatThread": {
+                "showEarlier": "Önceki mesajları göster ({count})",
+                "earlierFailed": "Önceki mesajlar yüklenemedi.",
+                "newMessage": "{name} yeni bir mesaj gönderdi"
+            },
             "chatEdit": {
                 "field": "Mesajınız",
                 "hint": "Bir mesajı gönderdikten sonra 5 dakika boyunca değiştirebilirsiniz.",

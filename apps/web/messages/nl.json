@@ -3858,6 +3858,11 @@
                 "unavailable": "Niet meer beschikbaar",
                 "dropHere": "Zet de bestanden hier neer"
             },
+            "chatThread": {
+                "showEarlier": "Eerdere berichten tonen ({count})",
+                "earlierFailed": "Eerdere berichten konden niet worden geladen.",
+                "newMessage": "Nieuw bericht van {name}"
+            },
             "chatEdit": {
                 "field": "Je bericht",
                 "hint": "Je kunt een bericht tot 5 minuten na het versturen wijzigen.",

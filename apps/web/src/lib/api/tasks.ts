@@ -817,14 +817,17 @@ export const tasksAPI = {
         }
     },
 
-    async listChat(id: string, opts: { limit?: number; offset?: number } = {}) {
+    /** `meta` comes with `newest` only, and never from an API that does not know `newest`. */
+    async listChat(id: string, opts: { limit?: number; offset?: number; newest?: boolean } = {}) {
         const params = new URLSearchParams();
+        if (opts.newest) params.set('newest', 'true');
         if (opts.limit !== undefined) params.set('limit', String(opts.limit));
         if (opts.offset !== undefined) params.set('offset', String(opts.offset));
         const qs = params.toString();
-        return serverFetch<{ data: TaskChatMessage[] }>(`/tasks/${id}/chat${qs ? `?${qs}` : ''}`, {
-            method: 'GET',
-        });
+        return serverFetch<{ data: TaskChatMessage[]; meta?: { total: number } }>(
+            `/tasks/${id}/chat${qs ? `?${qs}` : ''}`,
+            { method: 'GET' },
+        );
     },
 
     async postChat(id: string, body: string, attachments?: SentTaskChatFile[]) {

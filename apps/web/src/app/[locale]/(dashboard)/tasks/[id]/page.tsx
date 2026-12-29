@@ -1,17 +1,13 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
-import {
-    tasksAPI,
-    type TaskActivityRow,
-    type TaskChatMessage,
-    type TaskSubtaskRow,
-} from '@/lib/api/tasks';
+import { tasksAPI, type TaskActivityRow, type TaskSubtaskRow } from '@/lib/api/tasks';
 import { agentsAPI } from '@/lib/api/agents';
 import { inboxAPI } from '@/lib/api/inbox';
 import { settledLoadErrorText } from '@/lib/api/load-error-text';
 import { getTaskDeliveryAction } from '@/app/actions/tasks';
 import { TaskDetailClient } from '@/components/tasks/TaskDetailClient';
+import { TASK_CHAT_PART_SIZE } from '@/components/tasks/task-chat-thread.shared';
 import { FixOnComputerSlot } from '@/components/fleet/tasks/FixOnComputerSlot';
 import { TaskFleetSection } from '@/components/fleet/tasks/TaskFleetSection';
 import { ProposeUpstreamSlot } from '@/components/tasks/ProposeUpstreamSlot';
@@ -58,7 +54,7 @@ export default async function TaskDetailPage({ params }: { params: Promise<{ id:
         openQuestionResult,
         deliveryResult,
     ] = await Promise.allSettled([
-        tasksAPI.listChat(id, { limit: 50 }),
+        tasksAPI.listChat(id, { limit: TASK_CHAT_PART_SIZE, newest: true }),
         // FU-5 — list initial attachments alongside the chat thread so
         // the detail page hydrates in one round-trip and the panel
         // renders without a client-side flash of "no attachments".
@@ -96,8 +92,7 @@ export default async function TaskDetailPage({ params }: { params: Promise<{ id:
         task.deliveryState ? getTaskDeliveryAction(id) : Promise.resolve(null),
     ]);
 
-    const chat =
-        chatResult.status === 'fulfilled' ? chatResult.value : { data: [] as TaskChatMessage[] };
+    const chat = chatResult.status === 'fulfilled' ? chatResult.value : null;
     const attachments = attachmentResult.status === 'fulfilled' ? attachmentResult.value : [];
     const runs = gateRunResult.status === 'fulfilled' ? (gateRunResult.value.data ?? []) : [];
     const gateRun = runs[0] ?? null;
@@ -141,7 +136,8 @@ export default async function TaskDetailPage({ params }: { params: Promise<{ id:
             watchAction={<TaskWatchSlot taskId={task.id} taskSlug={task.slug} />}
             linksSection={<TaskLinksSlot taskId={task.id} taskSlug={task.slug} />}
             peopleSection={<TaskPeopleSlot task={task} />}
-            initialChat={chat.data ?? []}
+            initialChat={chat?.data ?? []}
+            initialChatTotal={chat?.meta?.total ?? null}
             initialAttachments={attachments}
             initialGateRun={gateRun}
             initialOpenQuestion={

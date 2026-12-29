@@ -3858,6 +3858,11 @@
                 "unavailable": "現在は利用できません",
                 "dropHere": "ここにファイルをドロップ"
             },
+            "chatThread": {
+                "showEarlier": "以前のメッセージを表示 ({count})",
+                "earlierFailed": "以前のメッセージを読み込めませんでした。",
+                "newMessage": "{name}からの新しいメッセージ"
+            },
             "chatEdit": {
                 "field": "あなたのメッセージ",
                 "hint": "メッセージは送信後 5 分間変更できます。",

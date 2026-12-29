@@ -3889,6 +3889,11 @@
                 "unavailable": "Ya no está disponible",
                 "dropHere": "Suelta los archivos aquí"
             },
+            "chatThread": {
+                "showEarlier": "Mostrar mensajes anteriores ({count})",
+                "earlierFailed": "No se pudieron cargar los mensajes anteriores.",
+                "newMessage": "Mensaje nuevo de {name}"
+            },
             "chatEdit": {
                 "field": "Tu mensaje",
                 "hint": "Puedes cambiar un mensaje durante los 5 minutos siguientes a su envío.",

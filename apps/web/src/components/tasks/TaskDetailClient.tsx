@@ -34,7 +34,9 @@ import { TaskScheduleSection } from './TaskScheduleSection';
 import { TaskTitleEditor } from './TaskTitleEditor';
 import { TaskLabelsField, TaskPriorityField } from './TaskPriorityLabelsEditor';
 import { TaskChatMessageBody } from './TaskChatMessageBody';
-import type { TaskChatAuthorWords } from './task-chat-author';
+import { taskChatAuthorLabel, type TaskChatAuthorWords } from './task-chat-author';
+import { TaskChatEarlier } from './TaskChatEarlier';
+import { useTaskChat } from './use-task-chat';
 import { TaskChatAuthorName } from './TaskChatAuthorName';
 import { TaskChatComposer } from './TaskChatComposer';
 import { TaskChatFiles } from './TaskChatFiles';
@@ -123,6 +125,7 @@ export function TaskDetailClient({
     canEdit = false,
     meId = null,
     initialChat,
+    initialChatTotal = null,
     initialAttachments = [],
     initialChatError = null,
     initialAttachmentsError = null,
@@ -167,7 +170,10 @@ export function TaskDetailClient({
     linksSection?: ReactNode;
     /** Assignees, reviewers and approvers (spec FR-21), read by the page (`TaskPeopleSlot`). */
     peopleSection?: ReactNode;
+    /** The newest messages of the chat, in the order they were written. */
     initialChat: TaskChatMessage[];
+    /** How many messages the chat has. Null when the API does not tell. */
+    initialChatTotal?: number | null;
     initialAttachments?: TaskAttachmentRow[];
     initialChatError?: string | null;
     initialAttachmentsError?: string | null;
@@ -215,11 +221,12 @@ export function TaskDetailClient({
         deletedPerson: t('deletedPersonAuthor'),
         deletedAgent: t('deletedAgentAuthor'),
     };
+    const tChatThread = useTranslations('dashboard.tasksPage.chatThread');
     const tRefusal = useTranslations('dashboard.tasksPage.refusal');
     const dateTimeText = useDateTimeText();
     const tTasks = useTranslations('dashboard.tasksPage');
     const tStatus = useTranslations('dashboard.tasksPage.status');
-    const [messages, setMessages] = useState(initialChat);
+    const chat = useTaskChat(task.id, initialChat, initialChatTotal);
     const [currentStatus, setCurrentStatus] = useState<TaskStatus>(task.status);
     const [pendingTransition, startTransition] = useTransition();
     const [transitionError, setTransitionError] = useState<string | null>(null);
@@ -249,17 +256,6 @@ export function TaskDetailClient({
     // description save so the conflict check re-runs against the new
     // intent — "created OR its description is edited".
     const [conflictKey, setConflictKey] = useState(0);
-
-    const handleMessageSent = (sent: TaskChatMessage) => setMessages((prev) => [...prev, sent]);
-
-    const handleMessageEdited = (edited: TaskChatMessage) => {
-        setMessages((prev) =>
-            prev.map((message) => {
-                if (message.id === edited.id) return edited;
-                return message;
-            }),
-        );
-    };
 
     // The runs that work on the Task while the person is asked what to do with them.
     const [runsToAskAbout, setRunsToAskAbout] = useState<WorkingTaskRun[]>([]);
@@ -706,11 +702,17 @@ export function TaskDetailClient({
                                 {initialChatError}
                             </p>
                         )}
-                        {messages.length === 0 ? (
+                        <TaskChatEarlier
+                            count={chat.earlierCount}
+                            isLoading={chat.isLoadingEarlier}
+                            hasFailed={chat.hasEarlierFailed}
+                            onLoad={() => void chat.loadEarlier()}
+                        />
+                        {chat.messages.length === 0 ? (
                             <p className="text-xs text-text-muted">{t('noMessages')}</p>
                         ) : (
-                            <ul className="space-y-4">
-                                {messages.map((m) => (
+                            <ul ref={chat.listRef} tabIndex={-1} className="space-y-4 outline-none">
+                                {chat.messages.map((m) => (
                                     <li key={m.id} className="flex gap-3">
                                         <div
                                             className="shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-sm bg-surface-secondary dark:bg-surface-secondary-dark"
@@ -738,7 +740,7 @@ export function TaskDetailClient({
                                             <TaskChatMessageBody
                                                 message={m}
                                                 meId={meId}
-                                                onEdited={handleMessageEdited}
+                                                onEdited={chat.replaceEdited}
                                             />
                                             <TaskChatFiles files={m.attachments ?? []} />
                                             {(m.mentions ?? []).length > 0 && (
@@ -761,11 +763,14 @@ export function TaskDetailClient({
                             </ul>
                         )}
 
-                        <TaskChatComposer
-                            taskId={task.id}
-                            workId={workId}
-                            onSent={handleMessageSent}
-                        />
+                        <p className="sr-only" aria-live="polite" data-testid="task-chat-arrived">
+                            {chat.arrived &&
+                                tChatThread('newMessage', {
+                                    name: taskChatAuthorLabel(chat.arrived, authorWords),
+                                })}
+                        </p>
+
+                        <TaskChatComposer taskId={task.id} workId={workId} onSent={chat.addSent} />
                     </section>
 
                     {/* APW-08 T27 — Cost, last: the Task's runs, their receipts and the total

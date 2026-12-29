@@ -3858,6 +3858,11 @@
                 "unavailable": "Không còn khả dụng",
                 "dropHere": "Thả tệp vào đây"
             },
+            "chatThread": {
+                "showEarlier": "Hiện các tin nhắn trước đó ({count})",
+                "earlierFailed": "Không thể tải các tin nhắn trước đó.",
+                "newMessage": "Tin nhắn mới từ {name}"
+            },
             "chatEdit": {
                 "field": "Tin nhắn của bạn",
                 "hint": "Bạn có thể sửa tin nhắn trong 5 phút sau khi gửi.",

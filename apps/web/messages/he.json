@@ -3889,6 +3889,11 @@
                 "unavailable": "כבר לא זמין",
                 "dropHere": "שחרר את הקבצים כאן"
             },
+            "chatThread": {
+                "showEarlier": "הצגת הודעות קודמות ({count})",
+                "earlierFailed": "לא ניתן היה לטעון הודעות קודמות.",
+                "newMessage": "הודעה חדשה מאת {name}"
+            },
             "chatEdit": {
                 "field": "ההודעה שלך",
                 "hint": "אפשר לשנות הודעה במשך 5 דקות אחרי השליחה.",
