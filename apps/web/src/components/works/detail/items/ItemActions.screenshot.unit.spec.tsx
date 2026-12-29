@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -58,11 +58,11 @@ const atlas = {
     source_url: 'https://example.com',
     images: [OLD],
 } as unknown as ItemData;
-let shown: ItemData;
+const onShown = vi.fn<(item: ItemData) => void>();
 
 function Row() {
     const [item, setItem] = useState(atlas);
-    shown = item;
+    useEffect(() => onShown(item), [item]);
     return <ItemActions item={item} onUpdate={(update) => setItem({ ...item, ...update })} />;
 }
 
@@ -104,7 +104,7 @@ describe('a screenshot of one item', () => {
         const [savedAt] = mocks.updateItem.mock.invocationCallOrder;
         const [toldAt] = mocks.success.mock.invocationCallOrder;
         expect(savedAt).toBeLessThan(toldAt);
-        expect(shown.images).toEqual([NEW, OLD]);
+        expect(onShown.mock.lastCall?.[0].images).toEqual([NEW, OLD]);
     });
 
     it('that the item has already is not sent again', async () => {
@@ -126,7 +126,7 @@ describe('a screenshot of one item', () => {
         expect(message).toBe(texts.notSaved);
         expect(options.description).toBe(NOT_FOUND);
         expect(options.action.label).toBe(texts.saveAgain);
-        expect(shown.images).toEqual([NEW, OLD]);
+        expect(onShown.mock.lastCall?.[0].images).toEqual([NEW, OLD]);
         expect(mocks.success).not.toHaveBeenCalled();
 
         await act(async () => options.action.onClick());

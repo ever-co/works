@@ -391,9 +391,10 @@ describe('workbench TiptapEditor', () => {
 
     it('asks before a link leaves a text that was refused', async () => {
         updateActionMock.mockResolvedValue({ success: false, problem: 'conflict' });
+        const PageLink = 'a';
         render(
             <>
-                <a href="/works/work-1">Overview</a>
+                <PageLink href="/works/work-1">Overview</PageLink>
                 <TiptapEditor workId="work-1" document={doc()} autosaveDebounceMs={0} />
             </>,
         );
