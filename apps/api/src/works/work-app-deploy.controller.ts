@@ -176,7 +176,46 @@ export class WorkAppDeployController {
         await this.authorize(id, auth.userId);
         await this.requireOwnerForClusterDecisions(id, auth, body?.confirmClusterChange === true);
         await this.retryTransientDependencies(id, auth.userId);
+        return this.dispatch(id, auth, body, response, isHumanSession(auth));
+    }
 
+    /**
+     * A script can deploy a selected Build to an already approved target. A separate path
+     * ensures older servers cannot silently interpret this as an owner's first confirmation.
+     * Always leave both confirmation and transient dependency retries to the interactive route.
+     */
+    @Post(':id/deploy/builds/:buildId')
+    @ApiOperation({ summary: 'Deploy an App Build without approving cluster changes' })
+    @ApiResponse({ status: 202, type: AppDeployResponseDto })
+    async deployBuild(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', ParseUUIDPipe) id: string,
+        @Param('buildId', ParseUUIDPipe) buildId: string,
+        @Res({ passthrough: true }) response: StatusOnlyResponse,
+    ): Promise<AppDeployResponseDto> {
+        await this.authorize(id, auth.userId);
+        if (
+            appTargetChangeRequiresOwner() &&
+            (await this.targets?.clusterCredentialNeedsOwnerConfirmation(id))
+        ) {
+            throw new HttpException(
+                {
+                    code: 'cluster_changed_unconfirmed',
+                    message: 'The Work owner must review the cluster credential in Ever Works.',
+                },
+                HttpStatus.UNPROCESSABLE_ENTITY,
+            );
+        }
+        return this.dispatch(id, auth, { buildId }, response, false);
+    }
+
+    private async dispatch(
+        id: string,
+        auth: AuthenticatedUser,
+        body: AppDeployRequestDto,
+        response: StatusOnlyResponse,
+        interactive: boolean,
+    ): Promise<AppDeployResponseDto> {
         const result: AppDeployRequestResult = await this.deployRequest.request({
             workId: id,
             // The caller, not the owner — see the class docstring.
@@ -184,7 +223,7 @@ export class WorkAppDeployController {
             trigger: 'manual',
             ...(body?.buildId ? { buildId: String(body.buildId) } : {}),
             ...(body?.confirmClusterChange === true ? { confirmClusterChange: true } : {}),
-            ...(isHumanSession(auth) ? { requestedByHumanSession: true } : {}),
+            ...(interactive ? { requestedByHumanSession: true } : {}),
         });
 
         // The service's own status, verbatim. Re-deriving one from `code` here is

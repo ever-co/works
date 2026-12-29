@@ -350,6 +350,26 @@ describe('POST deploy — confirming a cluster change, or first use of a non-own
         expect(request).toHaveBeenCalledTimes(expected === 'allowed' ? 1 : 0);
     });
 
+    it('a scripted Build cannot approve a pending credential, even using an owner session', async () => {
+        const { controller, svc, request } = build(true);
+        await expect(
+            controller.deployBuild(ownerSession, WORK_ID, 'build-1', response()),
+        ).rejects.toMatchObject({ response: { code: 'cluster_changed_unconfirmed' } });
+        expect(svc.confirmClusterCredential).not.toHaveBeenCalled();
+        expect(request).not.toHaveBeenCalled();
+    });
+
+    it('a scripted Build stays pinned to its id and conveys no interactive approval', async () => {
+        const { controller, request } = build();
+        await controller.deployBuild(editorSession, WORK_ID, 'build-1', response());
+        expect(request).toHaveBeenCalledWith({
+            workId: WORK_ID,
+            userId: EDITOR,
+            trigger: 'manual',
+            buildId: 'build-1',
+        });
+    });
+
     it('an ordinary deploy stays an editor action and says whether a person asked', async () => {
         const { controller, request } = build();
         expect(

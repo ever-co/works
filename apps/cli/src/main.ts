@@ -6,6 +6,7 @@ import { authCommand } from './commands/auth';
 import { orgCommand } from './commands/org';
 import { addOrganizationOption } from './commands/org/organization-option';
 import { workCommand } from './commands/work';
+import { apps } from './commands/apps';
 import { registerCommand } from './commands/work/register';
 import { pluginsCommand } from './commands/plugins';
 import { registerKbCommands } from './commands/kb';
@@ -33,6 +34,7 @@ program
 program.addCommand(authCommand);
 program.addCommand(orgCommand);
 program.addCommand(workCommand);
+program.addCommand(apps);
 program.addCommand(pluginsCommand);
 // `ever-works fleet …`: sessions (FL-04), commands (FL-12, `fleet commands run --on a,b -- <cmd>`) and
 // checkouts (FL-14, `fleet checkouts list|get|create|sync|archive|delete`); FL-19 adds status, nodes,

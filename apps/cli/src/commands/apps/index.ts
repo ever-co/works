@@ -1,0 +1,111 @@
+import { Command } from 'commander';
+import { installRelease } from './install';
+import { preview } from './preview';
+import { checkApp, initApp, newApp, portNumber } from './project';
+import { build, deploy, inspect, link, status } from './remote';
+import { runApp, usage } from './output';
+
+export const apps = new Command('apps').description(
+    'Create and preview Apps, deploy trusted source or install signed releases',
+);
+
+function command(name: string, description: string) {
+    return apps
+        .command(name)
+        .description(description)
+        .option('--json', 'Write compact machine-readable output');
+}
+
+command('new <name>', 'Create a new App directory without a login or agent')
+    .option('--starter <id>', 'small (container) or static', 'small')
+    .option('--public', 'Propose public access for a static App')
+    .action((name, options) => runApp(options.json, () => newApp(name, options)));
+
+command('init [name]', 'Add .works/works.yml to an existing project without replacing files')
+    .option('--starter <id>', 'small (existing Dockerfile) or static (public/index.html)', 'small')
+    .option('--port <port>', 'Existing Dockerfile application port')
+    .option('--public', 'Propose public access for a static App')
+    .action((name, options) => runApp(options.json, () => initApp(name, options)));
+
+command('check', 'Validate .works/works.yml with the shared App rules').action((options) =>
+    runApp(options.json, () => checkApp()),
+);
+
+command('dev', 'Serve public/ on loopback without executing project scripts')
+    .option('--port <number>', 'Listen on this port instead of a free port')
+    .action((options) =>
+        runApp(options.json, async () => {
+            const server = await preview(
+                process.cwd(),
+                options.port ? portNumber(options.port) : 0,
+            );
+            const address = server.address();
+            if (!address || typeof address === 'string') {
+                server.close();
+                usage('Could not bind a local address.');
+            }
+            const url = 'http://127.0.0.1:' + address.port + '/';
+            console.log(
+                options.json
+                    ? JSON.stringify({ event: 'preview_ready', url })
+                    : 'Local files: ' + url + ' (Ctrl+C to stop)',
+            );
+            const stop = () => {
+                server.close();
+                server.closeAllConnections();
+            };
+            process.once('SIGINT', stop);
+            process.once('SIGTERM', stop);
+        }),
+    );
+
+command(
+    'install <github-url>',
+    'Install a signed GitHub release with Ever One. Never builds source.',
+)
+    .option('--via <product>', 'Explicit installer: one')
+    .option('--publisher-key <file>', 'Public key from a trusted source')
+    .option('--release-file <file>', 'Use a downloaded release for offline verification')
+    .option('--digest <sha256>', 'Require this reviewed package digest')
+    .option('--target <name>', 'Ever One deployment target')
+    .option('--local', 'Run on loopback in the foreground')
+    .option('--dry-run', 'Verify and plan without deploying')
+    .action((url, options) => runApp(options.json, () => installRelease(url, options)));
+
+command(
+    'inspect <github-url>',
+    'Inspect trusted source with the connected Git account without creating a Work',
+).action((url, options) => runApp(options.json, () => inspect(url)));
+
+command(
+    'link <github-url>',
+    'Create an App Work from trusted source without starting an AI provisioner',
+)
+    .requiredOption('--name <slug>', 'New Work name and slug')
+    .requiredOption('--confirm <owner/repo>', 'Confirm the exact repository after inspection')
+    .option('--mode <mode>', 'link, fork or private-copy', 'link')
+    .option('--owner <login>', 'Destination for a fork or private copy')
+    .option('--target <choice>', 'none, your-cluster or ever-works-apps', 'none')
+    .action((url, options) => runApp(options.json, () => link(url, options)));
+
+command('status <app-id>', 'Read target, runtime and tracked source state').action((id, options) =>
+    runApp(options.json, () => status(id)),
+);
+
+command('build <app-id>', 'Request a Build of an exact trusted source revision')
+    .requiredOption('--commit <sha>', 'Reviewed commit on the tracked branch')
+    .option('--wait', 'Wait for the requested Build to succeed')
+    .action((id, options) => runApp(options.json, () => build(id, options.commit, options.wait)));
+
+command('deploy <app-id>', 'Deploy one reviewed Build to the already configured Works target')
+    .option('--build-id <uuid>', 'Exact deployable Build')
+    .option('--commit <sha>', 'Build this reviewed commit, wait and deploy it')
+    .option('--wait', 'Wait up to 30 minutes for this Deployment to go live')
+    .action((id, options) =>
+        runApp(options.json, async () => {
+            if (Boolean(options.buildId) === Boolean(options.commit))
+                usage('Choose exactly one of --commit or --build-id.');
+            const buildId = options.buildId ?? (await build(id, options.commit, true)).data.buildId;
+            return deploy(id, buildId, options.wait);
+        }),
+    );
