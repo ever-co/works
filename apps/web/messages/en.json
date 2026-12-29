@@ -4146,7 +4146,8 @@
                 "sentSaved": "Sent back. The next run of this Task gets your feedback.",
                 "sentNotStarted": "Sent back, but the Agent did not start. {reason} The next run of this Task gets your feedback.",
                 "failed": "The Task could not be sent back. Your text is still here. Try again.",
-                "cancel": "Cancel"
+                "cancel": "Cancel",
+                "sentWithReason": "Sent back. {reason} The next run of this Task gets your feedback."
             },
             "chatFiles": {
                 "list": "Files of this message",

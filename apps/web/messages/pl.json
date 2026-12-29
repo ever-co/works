@@ -3891,7 +3891,8 @@
                 "sentSaved": "Zwrócono. Następne uruchomienie tego zadania dostanie Twoje uwagi.",
                 "sentNotStarted": "Zwrócono, ale agent nie zaczął. {reason} Następne uruchomienie tego zadania dostanie Twoje uwagi.",
                 "failed": "Nie udało się zwrócić zadania. Twój tekst nadal tu jest. Spróbuj ponownie.",
-                "cancel": "Anuluj"
+                "cancel": "Anuluj",
+                "sentWithReason": "Zwrócono. {reason} Następne uruchomienie tego zadania dostanie Twoje uwagi."
             },
             "chatFiles": {
                 "list": "Pliki tej wiadomości",

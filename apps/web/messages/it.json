@@ -3891,7 +3891,8 @@
                 "sentSaved": "Rimandato indietro. La prossima esecuzione di questo Task riceve il tuo feedback.",
                 "sentNotStarted": "Rimandato indietro, ma l’Agente non è partito. {reason} La prossima esecuzione di questo Task riceve il tuo feedback.",
                 "failed": "Non è stato possibile rimandare indietro il Task. Il tuo testo è ancora qui. Riprova.",
-                "cancel": "Annulla"
+                "cancel": "Annulla",
+                "sentWithReason": "Rimandato indietro. {reason} La prossima esecuzione di questo Task riceve il tuo feedback."
             },
             "chatFiles": {
                 "list": "File di questo messaggio",

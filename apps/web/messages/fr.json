@@ -3922,7 +3922,8 @@
                 "sentSaved": "Tâche renvoyée. La prochaine exécution reçoit vos remarques.",
                 "sentNotStarted": "Tâche renvoyée, mais l’Agent n’a pas démarré. {reason} La prochaine exécution de cette Tâche reçoit vos remarques.",
                 "failed": "La Tâche n’a pas pu être renvoyée. Votre texte est toujours là. Réessayez.",
-                "cancel": "Annuler"
+                "cancel": "Annuler",
+                "sentWithReason": "Tâche renvoyée. {reason} La prochaine exécution de cette Tâche reçoit vos remarques."
             },
             "chatFiles": {
                 "list": "Fichiers de ce message",

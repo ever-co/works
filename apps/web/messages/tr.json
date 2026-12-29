@@ -3891,7 +3891,8 @@
                 "sentSaved": "Geri gönderildi. Bu Görevin sonraki çalıştırması geri bildiriminizi alır.",
                 "sentNotStarted": "Geri gönderildi, ancak Ajan başlamadı. {reason} Bu Görevin sonraki çalıştırması geri bildiriminizi alır.",
                 "failed": "Görev geri gönderilemedi. Metniniz hâlâ burada. Yeniden deneyin.",
-                "cancel": "İptal"
+                "cancel": "İptal",
+                "sentWithReason": "Geri gönderildi. {reason} Bu Görevin sonraki çalıştırması geri bildiriminizi alır."
             },
             "chatFiles": {
                 "list": "Bu mesajın dosyaları",

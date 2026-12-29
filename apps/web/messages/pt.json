@@ -3891,7 +3891,8 @@
                 "sentSaved": "Devolvida. A próxima execução desta tarefa recebe seu feedback.",
                 "sentNotStarted": "Devolvida, mas o agente não começou. {reason} A próxima execução desta tarefa recebe seu feedback.",
                 "failed": "Não foi possível devolver a tarefa. Seu texto continua aqui. Tente de novo.",
-                "cancel": "Cancelar"
+                "cancel": "Cancelar",
+                "sentWithReason": "Devolvida. {reason} A próxima execução desta tarefa recebe seu feedback."
             },
             "chatFiles": {
                 "list": "Arquivos desta mensagem",

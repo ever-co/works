@@ -3922,7 +3922,8 @@
                 "sentSaved": "Zurückgegeben. Die nächste Ausführung dieser Aufgabe bekommt Ihr Feedback.",
                 "sentNotStarted": "Zurückgegeben, aber der Agent ist nicht gestartet. {reason} Die nächste Ausführung dieser Aufgabe bekommt Ihr Feedback.",
                 "failed": "Die Aufgabe konnte nicht zurückgegeben werden. Ihr Text ist noch da. Versuchen Sie es noch einmal.",
-                "cancel": "Abbrechen"
+                "cancel": "Abbrechen",
+                "sentWithReason": "Zurückgegeben. {reason} Die nächste Ausführung dieser Aufgabe bekommt Ihr Feedback."
             },
             "chatFiles": {
                 "list": "Dateien dieser Nachricht",

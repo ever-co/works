@@ -3891,7 +3891,8 @@
                 "sentSaved": "Teruggestuurd. De volgende uitvoering van deze Taak krijgt je feedback.",
                 "sentNotStarted": "Teruggestuurd, maar de Agent is niet gestart. {reason} De volgende uitvoering van deze Taak krijgt je feedback.",
                 "failed": "De Taak kon niet worden teruggestuurd. Je tekst staat er nog. Probeer het opnieuw.",
-                "cancel": "Annuleren"
+                "cancel": "Annuleren",
+                "sentWithReason": "Teruggestuurd. {reason} De volgende uitvoering van deze Taak krijgt je feedback."
             },
             "chatFiles": {
                 "list": "Bestanden van dit bericht",
