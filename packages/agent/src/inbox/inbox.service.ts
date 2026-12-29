@@ -935,7 +935,8 @@ export class InboxService implements InboxProducer {
      *
      *  - the poster is not the question's owner (`reply` and this lookup are both
      *    owner-scoped — a reader of someone else's Task answers nothing);
-     *  - the latest run is live (the chat steers it), a review run, or not parked;
+     *  - the latest run is a review run, or asked nothing that is still open;
+     *  - the latest run is live on a person's own computer, which reads no message;
      *  - the question is not an agent / fleet run's, or is no longer open;
      *  - the message @mentions agents but not the one that asked.
      *
@@ -956,13 +957,14 @@ export class InboxService implements InboxProducer {
 
         const latest = await this.latestRunToAnswer(input.taskId);
         if (!latest || latest.userId !== input.userId) return none;
-        if (RunSteeringService.isLive(latest) || latest.awaitingInput !== true) return none;
+        if (latest.awaitingInput !== true) return none;
         if (isAgentReviewRunScope(latest.delegationScope)) return none;
 
         const item = await this.items.findOpenQuestionByRunId(latest.id);
         if (!item || item.userId !== input.userId || item.status !== 'open') return none;
         if (item.kind !== 'question') return none;
         if (item.sourceType !== 'fleet-run' && item.sourceType !== 'agent-run') return none;
+        if (item.sourceType === 'fleet-run' && RunSteeringService.isLive(latest)) return none;
         if (isIntegrationItem(item)) return none;
 
         const askedBy = item.agentId ?? latest.agentId ?? null;
