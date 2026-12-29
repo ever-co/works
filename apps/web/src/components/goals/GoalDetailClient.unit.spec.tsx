@@ -240,7 +240,10 @@ describe('GoalDetailClient — a check that failed', () => {
             'check.reasons.keyRefused',
         );
 
-        vi.mocked(evaluateGoalNowAction).mockResolvedValue({ goal: measured });
+        vi.mocked(evaluateGoalNowAction).mockResolvedValue({
+            entry: { goalId: measured.id, outcome: 'evaluated', value: 42 },
+            goal: measured,
+        });
         fireEvent.click(screen.getByText('actions.evaluateNow'));
         await waitFor(() => expect(screen.queryByTestId('goal-check-notice')).toBeNull());
     });
