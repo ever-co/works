@@ -5162,12 +5162,12 @@
                     "save": "Enregistrer",
                     "saving": "Enregistrement…",
                     "saved": "Enregistré. La prochaine exécution travaille avec ces agents.",
-                    "saveFailed": "Impossible d’enregistrer : {reason}",
-                    "notChosen": "L’étape « {step} » confie du travail à un agent. Choisissez lequel.",
-                    "notFound": "L’agent de l’étape « {step} » n’existe plus.",
-                    "paused": "L’agent de l’étape « {step} » est en pause. Laissez-le reprendre, puis exécutez le workflow.",
-                    "archived": "L’agent de l’étape « {step} » est archivé. Choisissez-en un autre.",
-                    "otherWork": "L’agent de l’étape « {step} » appartient à un autre Work. Choisissez-en un autre."
+                    "saveFailed": "Impossible d’enregistrer : {reason}",
+                    "notChosen": "L’étape « {step} » confie du travail à un agent. Choisissez lequel.",
+                    "notFound": "L’agent de l’étape « {step} » n’existe plus.",
+                    "paused": "L’agent de l’étape « {step} » est en pause. Laissez-le reprendre, puis exécutez le workflow.",
+                    "archived": "L’agent de l’étape « {step} » est archivé. Choisissez-en un autre.",
+                    "otherWork": "L’agent de l’étape « {step} » appartient à un autre Work. Choisissez-en un autre."
                 }
             }
         },
