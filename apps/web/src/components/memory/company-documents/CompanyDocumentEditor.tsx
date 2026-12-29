@@ -10,6 +10,7 @@ import {
     type CompanyDocumentResult,
 } from '@/app/actions/company-documents';
 import type { CompanyDocumentProblem } from '@/app/actions/company-document-problem';
+import { KeptTextNotice } from '@/components/common/KeptTextNotice';
 import { noteLibraryChange } from '@/components/knowledge/reader-state-signal';
 import { MarkdownField } from '@/components/markdown/MarkdownField';
 import { Button } from '@/components/ui/button';
@@ -208,23 +209,7 @@ export function CompanyDocumentEditor({
             </CompanyDocumentNotice>
 
             {isKeptShown ? (
-                <CompanyDocumentNotice
-                    testId="company-document-kept"
-                    tone="warning"
-                    actions={
-                        <Button
-                            type="button"
-                            variant="ghost"
-                            size="sm"
-                            className={QUIET}
-                            onClick={discardKept}
-                        >
-                            {t('discardKept')}
-                        </Button>
-                    }
-                >
-                    {t('kept')}
-                </CompanyDocumentNotice>
+                <KeptTextNotice testId="company-document-kept" onDiscard={discardKept} />
             ) : null}
 
             <div className="grid gap-4 md:grid-cols-2">
