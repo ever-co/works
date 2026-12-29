@@ -1,4 +1,5 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger, Optional } from '@nestjs/common';
+import { EventEmitter2 } from '@nestjs/event-emitter';
 import {
     CreditLedgerQuery,
     CreditLedgerRepository,
@@ -10,6 +11,7 @@ import type { SubscriptionPlan } from '@src/entities/subscription-plan.entity';
 import type { ClassToObject } from '@src/entities/types';
 import { config } from '@src/config';
 import { creditsForProviderCostCents } from '../billing/credit-pricebook';
+import { CREDITS_ADDED_EVENT, type CreditsAddedEvent } from './credits-added.event';
 import { ENTITLEMENT_KEYS, EntitlementsService } from './entitlements.service';
 
 /**
@@ -141,6 +143,7 @@ export class CreditLedgerService {
         private readonly creditLedgerRepository: CreditLedgerRepository,
         private readonly entitlementsService: EntitlementsService,
         private readonly userRepository: UserRepository,
+        @Optional() private readonly eventEmitter?: EventEmitter2,
     ) {}
 
     /**
@@ -196,6 +199,8 @@ export class CreditLedgerService {
 
         switch (result.status) {
             case 'created':
+                if (options.amountCredits > 0) this.announceNewCredits(options.userId);
+                return result.entry;
             case 'idempotent':
                 return result.entry;
             case 'skipped':
@@ -207,6 +212,11 @@ export class CreditLedgerService {
                     result.balance,
                 );
         }
+    }
+
+    private announceNewCredits(userId: string): void {
+        const event: CreditsAddedEvent = { userId };
+        this.eventEmitter?.emit(CREDITS_ADDED_EVENT, event);
     }
 
     /** True when a movement with this idempotency key was already written. */

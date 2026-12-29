@@ -18,8 +18,13 @@ const transitionTaskBoardAction = vi.fn();
 const listTaskRunCandidatesAction = vi.fn();
 const runTasksBatchAction = vi.fn();
 const toastError = vi.fn();
+const toastInfo = vi.fn();
+const cancelTaskAction = vi.fn();
+const stopTaskRunsAction = vi.fn();
 
 vi.mock('@/app/actions/tasks', () => ({
+    cancelTaskAction: (...args: unknown[]) => cancelTaskAction(...args),
+    stopTaskRunsAction: (...args: unknown[]) => stopTaskRunsAction(...args),
     transitionTaskBoardAction: (...args: unknown[]) => transitionTaskBoardAction(...args),
     listTaskRunCandidatesAction: (...args: unknown[]) => listTaskRunCandidatesAction(...args),
     runTasksBatchAction: (...args: unknown[]) => runTasksBatchAction(...args),
@@ -28,7 +33,13 @@ vi.mock('@/app/actions/tasks', () => ({
     getTaskDiffAction: vi.fn(),
 }));
 
-vi.mock('sonner', () => ({ toast: { error: (...args: unknown[]) => toastError(...args) } }));
+vi.mock('sonner', () => ({
+    toast: {
+        error: (...args: unknown[]) => toastError(...args),
+        info: (...args: unknown[]) => toastInfo(...args),
+        success: vi.fn(),
+    },
+}));
 
 vi.mock('@/i18n/navigation', () => ({
     Link: ({ children, href, ...rest }: { children: React.ReactNode; href: string }) =>
@@ -78,6 +89,9 @@ const openMoveMenu = (card: HTMLElement) =>
 describe('TasksKanbanView', () => {
     beforeEach(() => {
         transitionTaskBoardAction.mockReset();
+        cancelTaskAction.mockReset();
+        stopTaskRunsAction.mockReset();
+        toastInfo.mockReset();
         listTaskRunCandidatesAction.mockReset().mockResolvedValue([{ source: 'task' }]);
         runTasksBatchAction.mockReset();
         toastError.mockReset();
@@ -96,6 +110,31 @@ describe('TasksKanbanView', () => {
             ),
         );
         expect(runTasksBatchAction).toHaveBeenCalledTimes(1);
+    });
+
+    it('offers to stop the run that goes on when a card is moved to Cancelled', async () => {
+        const moved = task();
+        const nora = { id: 'run-1', agentId: 'agent-1', agentName: 'Nora' };
+        cancelTaskAction.mockResolvedValue({
+            ok: true,
+            task: { ...moved, status: 'cancelled' },
+            runs: { stopped: 0, working: [nora] },
+        });
+        stopTaskRunsAction.mockResolvedValue([]);
+        renderBoard({ tasks: [moved] });
+        openMoveMenu(cardsIn('todo')[0]);
+        fireEvent.click(screen.getByRole('menuitem', { name: 'Cancelled' }));
+
+        await waitFor(() =>
+            expect(toastInfo).toHaveBeenCalledWith('Nora is still working on it.', {
+                action: { label: 'Stop the run', onClick: expect.any(Function) },
+            }),
+        );
+        expect(cancelTaskAction).toHaveBeenCalledWith(moved.id, 'waiting');
+        expect(transitionTaskBoardAction).not.toHaveBeenCalled();
+
+        toastInfo.mock.calls[0][1].action.onClick();
+        expect(stopTaskRunsAction).toHaveBeenCalledWith([nora]);
     });
 
     describe('with server totals', () => {
@@ -574,7 +613,7 @@ describe('TasksKanbanView', () => {
     });
 
     it('shows the server’s reason when a move is refused, and a plain fallback when it gave none', async () => {
-        transitionTaskBoardAction.mockResolvedValueOnce({
+        cancelTaskAction.mockResolvedValueOnce({
             ok: false,
             code: 'BAD_REQUEST',
             message: '',

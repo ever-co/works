@@ -261,6 +261,25 @@ function refuseRunTokenSchedule(
 }
 
 /**
+ * `stopRuns` belongs to a person's cancellation. A run may not end the runs of
+ * other Agents by moving its Task, nor itself.
+ */
+function refuseStopRunsWhereItCannotBe(
+    body: TransitionTaskDto,
+    req: MachinePrincipalRequest | undefined,
+): void {
+    if (isFleetRunRequest(req)) {
+        throw new ForbiddenException('A fleet-run credential cannot stop the runs of a Task.');
+    }
+    if (body.to !== TaskStatus.CANCELLED) {
+        throw new BadRequestException("stopRuns is only allowed with to: 'cancelled'.");
+    }
+    if (body.mode === 'sync') {
+        throw new BadRequestException("stopRuns cannot be combined with mode 'sync'.");
+    }
+}
+
+/**
  * EW-P1-2 — what an integration key may NOT ask for when it creates a Task.
  *
  * Spend safety (plan decision D9): an integration write never starts Ever
@@ -1186,6 +1205,9 @@ export class TasksController {
             }
             await this.refuseIntegrationPrivateTask(auth, id);
         }
+        if (body.stopRuns !== undefined) {
+            refuseStopRunsWhereItCannotBe(body, req);
+        }
         // Works-security lane 3a — a fleet run's `→ in_progress` never fans out
         // to another Agent's run (`suppressAgentFanOut`). Everything else a move
         // triggers stays: the `→ in_review` reviewer stage (a review must still
@@ -1210,6 +1232,16 @@ export class TasksController {
                 this.scopeContext.getScope(),
             );
             return result.task;
+        }
+        if (body.stopRuns) {
+            const { task, stoppedRuns, liveRuns } = await this.service.cancelWithRuns(
+                auth.userId,
+                id,
+                body.stopRuns,
+                { force: body.force === true },
+                this.scopeContext.getScope(),
+            );
+            return Object.assign(task, { stoppedRuns, liveRuns });
         }
         return this.service.transition(
             auth.userId,
@@ -1999,18 +2031,35 @@ export class TasksController {
     @ApiOperation({ summary: 'Paginated chat thread for a Task.' })
     @ApiQuery({ name: 'limit', required: false, description: 'Page size (default 50, max 200)' })
     @ApiQuery({ name: 'offset', required: false, description: 'Pagination offset (default 0)' })
+    @ApiQuery({
+        name: 'newest',
+        required: false,
+        description:
+            "'true' answers with the last `limit` messages, still in the order they were written, and with meta.total. `offset` is then ignored.",
+    })
     @HttpCode(HttpStatus.OK)
     async listChat(
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id', ParseUUIDPipe) id: string,
         @Query('limit') limit?: string,
         @Query('offset') offset?: string,
+        @Query('newest') newest?: string,
     ) {
+        const pageSize = limit ? Math.min(200, Math.max(1, parseInt(limit, 10) || 50)) : 50;
+        if (newest === 'true') {
+            const { messages, total } = await this.chat.listNewest(
+                auth.userId,
+                id,
+                pageSize,
+                this.scopeContext.getScope(),
+            );
+            return { data: messages, meta: { total } };
+        }
         const messages = await this.chat.list(
             auth.userId,
             id,
             {
-                limit: limit ? Math.min(200, Math.max(1, parseInt(limit, 10) || 50)) : 50,
+                limit: pageSize,
                 offset: offset ? Math.max(0, parseInt(offset, 10) || 0) : 0,
             },
             this.scopeContext.getScope(),

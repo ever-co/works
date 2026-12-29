@@ -3857,6 +3857,18 @@
                 "add": "إضافة",
                 "saveFailed": "لم ينجح ذلك ولم يتغير شيء. حاول مرة أخرى."
             },
+            "cancelRuns": {
+                "title": "هل تريد إيقاف التشغيل أيضًا؟",
+                "working": "{count, plural, one {يعمل {agents} على هذه المهمة.} other {يعمل {agents} على هذه المهمة.}}",
+                "stopToo": "إلغاء المهمة وإيقاف التشغيل",
+                "taskOnly": "إلغاء المهمة فقط",
+                "stillWorking": "{count, plural, one {لا يزال {agents} يعمل عليها.} other {لا يزال {agents} يعملون عليها.}}",
+                "stopRun": "إيقاف التشغيل",
+                "stopped": "{count, plural, one {تم إيقاف التشغيل.} other {تم إيقاف عمليات التشغيل.}}",
+                "stopFailed": "تعذّر إيقاف التشغيل. حاول مرة أخرى.",
+                "takenOut": "{count, plural, one {أُزيل التشغيل المنتظر من قائمة الانتظار.} other {أُزيلت عمليات التشغيل المنتظرة من قائمة الانتظار.}}",
+                "someAgent": "وكيل"
+            },
             "sendBack": {
                 "action": "إعادة للتعديل",
                 "title": "إعادة هذه المهمة للتعديل",
@@ -3876,6 +3888,11 @@
                 "unnamed": "ملف بلا اسم",
                 "unavailable": "لم يعد متاحًا",
                 "dropHere": "أفلت الملفات هنا"
+            },
+            "chatThread": {
+                "showEarlier": "عرض الرسائل السابقة ({count})",
+                "earlierFailed": "تعذّر تحميل الرسائل السابقة.",
+                "newMessage": "رسالة جديدة من {name}"
             },
             "chatEdit": {
                 "field": "رسالتك",

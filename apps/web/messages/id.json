@@ -3826,6 +3826,18 @@
                 "add": "Tambah",
                 "saveFailed": "Itu tidak berhasil dan tidak ada yang berubah. Coba lagi."
             },
+            "cancelRuns": {
+                "title": "Hentikan eksekusinya juga?",
+                "working": "{count, plural, one {{agents} sedang mengerjakan tugas ini.} other {{agents} sedang mengerjakan tugas ini.}}",
+                "stopToo": "Batalkan tugas dan hentikan eksekusi",
+                "taskOnly": "Batalkan tugas saja",
+                "stillWorking": "{count, plural, one {{agents} masih mengerjakannya.} other {{agents} masih mengerjakannya.}}",
+                "stopRun": "Hentikan eksekusi",
+                "stopped": "{count, plural, one {Eksekusi dihentikan.} other {Semua eksekusi dihentikan.}}",
+                "stopFailed": "Eksekusi tidak dapat dihentikan. Coba lagi.",
+                "takenOut": "{count, plural, one {Eksekusi yang menunggu dikeluarkan dari antrean.} other {Semua eksekusi yang menunggu dikeluarkan dari antrean.}}",
+                "someAgent": "Sebuah Agen"
+            },
             "sendBack": {
                 "action": "Kembalikan",
                 "title": "Kembalikan Tugas ini",
@@ -3845,6 +3857,11 @@
                 "unnamed": "Berkas tanpa nama",
                 "unavailable": "Tidak tersedia lagi",
                 "dropHere": "Lepaskan berkas di sini"
+            },
+            "chatThread": {
+                "showEarlier": "Tampilkan pesan sebelumnya ({count})",
+                "earlierFailed": "Pesan sebelumnya tidak dapat dimuat.",
+                "newMessage": "Pesan baru dari {name}"
             },
             "chatEdit": {
                 "field": "Pesan Anda",

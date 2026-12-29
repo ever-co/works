@@ -282,7 +282,7 @@ export class SkillRepairService {
         scope?: OwnershipScope,
     ): Promise<void> {
         for (const task of await this.findOpenTasks(userId, skillId, scope)) {
-            await this.tasks.transition(userId, task.id, TaskStatus.CANCELLED, {}, scope);
+            await this.tasks.cancelWithRuns(userId, task.id, 'all', {}, scope);
         }
     }
 

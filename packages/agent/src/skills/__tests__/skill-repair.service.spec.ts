@@ -92,9 +92,9 @@ function bench(over: { readiness?: string; detail?: SkillReadinessDetail } = {})
         }),
         addAssignee: jest.fn(async () => undefined),
         runTask: jest.fn(async () => ({ runId: 'run-1', dispatched: true, parked: false })),
-        transition: jest.fn(async (_userId: string, id: string, to: TaskStatus) => {
+        cancelWithRuns: jest.fn(async (_userId: string, id: string, _stopRuns: string) => {
             const task = tasks.find((candidate) => candidate.id === id);
-            if (task) task.status = to;
+            if (task) task.status = TaskStatus.CANCELLED;
         }),
     };
     const taskRows = {
@@ -245,11 +245,12 @@ describe('asking an Agent to repair a Skill', () => {
     });
 
     it('cancels the open Task when the person starts over', async () => {
-        const { repairs, tasks } = bench();
+        const { repairs, tasks, taskService } = bench();
         await askWren(repairs);
 
         const outcome = await askWren(repairs, true);
 
+        expect(taskService.cancelWithRuns).toHaveBeenCalledWith(BEN, 'task-1', 'all', {}, SCOPE);
         expect(tasks.map((task) => task.status)).toEqual([TaskStatus.TODO, TaskStatus.CANCELLED]);
         expect(outcome.openRepair?.taskId).toBe('task-2');
     });

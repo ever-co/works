@@ -3826,6 +3826,18 @@
                 "add": "添加",
                 "saveFailed": "操作未成功，没有任何更改。请重试。"
             },
+            "cancelRuns": {
+                "title": "同时停止运行？",
+                "working": "{count, plural, one {{agents} 正在处理此任务。} other {{agents} 正在处理此任务。}}",
+                "stopToo": "取消任务并停止运行",
+                "taskOnly": "仅取消任务",
+                "stillWorking": "{count, plural, one {{agents} 仍在处理该任务。} other {{agents} 仍在处理该任务。}}",
+                "stopRun": "停止运行",
+                "stopped": "{count, plural, one {运行已停止。} other {所有运行已停止。}}",
+                "stopFailed": "无法停止运行。请重试。",
+                "takenOut": "{count, plural, one {等待中的运行已移出队列。} other {等待中的运行已全部移出队列。}}",
+                "someAgent": "一个智能体"
+            },
             "sendBack": {
                 "action": "退回修改",
                 "title": "退回此任务",
@@ -3845,6 +3857,11 @@
                 "unnamed": "未命名的文件",
                 "unavailable": "已不可用",
                 "dropHere": "将文件拖放到此处"
+            },
+            "chatThread": {
+                "showEarlier": "显示更早的消息 ({count})",
+                "earlierFailed": "无法加载更早的消息。",
+                "newMessage": "{name} 发来新消息"
             },
             "chatEdit": {
                 "field": "您的消息",

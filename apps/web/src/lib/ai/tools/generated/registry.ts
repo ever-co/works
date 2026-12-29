@@ -68,6 +68,8 @@ export interface OperationSpec {
     kind: OperationKind;
     /** Path + query parameters. Body is handled generically via a `body` object. */
     params?: OperationParam[];
+    /** Query values every call sends. The model neither sees nor sets them. */
+    fixedQuery?: Readonly<Record<string, string>>;
     /** Whether the operation accepts a JSON request body. */
     body?: boolean;
     /** Human hint listing the expected body fields (helps the model fill `body`). */
@@ -561,9 +563,19 @@ export const OPERATION_REGISTRY: OperationSpec[] = [
         toolName: 'get_task_chat',
         method: 'GET',
         path: '/api/tasks/{id}/chat',
-        summary: 'Get a task’s chat messages.',
+        summary:
+            'Get the newest messages of a task’s chat (50, or `limit`), the oldest of them first. meta.total says how many the chat has.',
         kind: 'read',
-        params: [id('Task id')],
+        params: [
+            id('Task id'),
+            {
+                name: 'limit',
+                in: 'query',
+                type: 'number',
+                description: 'How many of the newest messages to read (default 50, at most 200).',
+            },
+        ],
+        fixedQuery: { newest: 'true' },
     },
     {
         toolName: 'post_task_chat',

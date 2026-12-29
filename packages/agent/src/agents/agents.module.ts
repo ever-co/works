@@ -59,6 +59,7 @@ import { AgentEscalationService } from './agent-escalation.service';
 import { AgentProposalExecutionListener } from './agent-proposal-execution.listener';
 import { FleetHeldCallListener } from './fleet-held-call.listener';
 import { AgentRunFinishedListener } from './agent-run-finished.listener';
+import { WaitingRunsListener } from './waiting-runs.listener';
 import { AgentRunTerminalEscalationListener } from './agent-run-terminal-escalation.listener';
 import { EscalationConfidenceService } from './escalation-confidence';
 import { WorkflowGraphExecutorService } from './workflow-graph-executor.service';
@@ -258,6 +259,8 @@ import {
         AgentRunTerminalEscalationListener,
         // Tells a person that an Agent finished a run, when they switched that on.
         AgentRunFinishedListener,
+        // Starts the next waiting run when a run ends or its person gets credits.
+        WaitingRunsListener,
         // Judgment layer G3 - scores the confidence column on every
         // escalation (AI judge through the AI facade, deterministic
         // table otherwise). FacadesModule is already imported above, so

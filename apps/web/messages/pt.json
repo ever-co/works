@@ -3826,6 +3826,18 @@
                 "add": "Adicionar",
                 "saveFailed": "Isso não funcionou e nada mudou. Tente novamente."
             },
+            "cancelRuns": {
+                "title": "Parar também a execução?",
+                "working": "{count, plural, one {{agents} está trabalhando nesta tarefa.} other {{agents} estão trabalhando nesta tarefa.}}",
+                "stopToo": "Cancelar a tarefa e parar a execução",
+                "taskOnly": "Cancelar só a tarefa",
+                "stillWorking": "{count, plural, one {{agents} ainda está trabalhando nela.} other {{agents} ainda estão trabalhando nela.}}",
+                "stopRun": "Parar a execução",
+                "stopped": "{count, plural, one {A execução foi parada.} other {As execuções foram paradas.}}",
+                "stopFailed": "Não foi possível parar a execução. Tente novamente.",
+                "takenOut": "{count, plural, one {A execução que esperava saiu da fila.} other {As execuções que esperavam saíram da fila.}}",
+                "someAgent": "Um Agente"
+            },
             "sendBack": {
                 "action": "Devolver",
                 "title": "Devolver esta tarefa",
@@ -3845,6 +3857,11 @@
                 "unnamed": "Arquivo sem nome",
                 "unavailable": "Já não está disponível",
                 "dropHere": "Solte os arquivos aqui"
+            },
+            "chatThread": {
+                "showEarlier": "Mostrar mensagens anteriores ({count})",
+                "earlierFailed": "Não foi possível carregar as mensagens anteriores.",
+                "newMessage": "Nova mensagem de {name}"
             },
             "chatEdit": {
                 "field": "Sua mensagem",
