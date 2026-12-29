@@ -23,6 +23,11 @@ function ownText(t: Translate, group: string, key: string | undefined): string |
     return String(t.raw(path));
 }
 
+function dayText(locale: string, day: string): string {
+    const format = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' });
+    return format.format(new Date(day));
+}
+
 function valueText(
     t: Translate,
     locale: string,
@@ -35,6 +40,8 @@ function valueText(
         const share = new Intl.NumberFormat(locale, { style: 'percent' });
         return share.format(value.percent / 100);
     }
+    if ('number' in value) return new Intl.NumberFormat(locale).format(value.number);
+    if ('date' in value) return dayText(locale, value.date);
     return formatMoneyCents(value.cents, value.currency, locale);
 }
 

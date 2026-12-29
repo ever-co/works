@@ -11,6 +11,7 @@ import { AgentRepository } from '../database/repositories/agent.repository';
 import { UserRepository } from '../database/repositories/user.repository';
 import type { AgentReviewProblem } from './task-agent-last-review';
 import { chatAuthorNamesFrom } from './task-chat-author-names';
+import { taskNoticeText } from './task-notice-text';
 
 export type TaskNotificationEvent =
     | 'task_assigned'
@@ -207,6 +208,8 @@ export class TaskNotificationService {
 
         const actor = await this.actorName(context);
         const title = this.formatTitle(event, context);
+        const namedActor = actor === UNKNOWN_ACTOR ? null : actor;
+        const text = taskNoticeText(event, context, namedActor, { title, message });
         const type = TYPE_BY_EVENT[event];
         // Review-fix C7: the dedup key must be unique per FIRING of an
         // event, not per event-type. With the old `task:<id>:<event>`
@@ -280,6 +283,7 @@ export class TaskNotificationService {
                     fromStatus: context.fromStatus,
                     toStatus: context.toStatus,
                     ...(context.extra ?? {}),
+                    text,
                 },
                 deduplicationKey: dedupKey,
                 isPersistent: false,

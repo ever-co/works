@@ -22,6 +22,7 @@ import {
     writeNotification,
     type NotificationPhrase,
     type NotificationSentences,
+    type WrittenNotification,
 } from './notification-texts';
 import { UserNotificationSubscriptionService } from './user-notification-subscription.service';
 
@@ -79,23 +80,13 @@ const GENERATION_FAILURE_SENTENCES: Record<
     'source-sync': { title: 'updateFailed', message: 'updateFailed' },
 };
 
-const GENERATION_FINISHED_TEXTS: Record<
+const GENERATION_FINISHED_SENTENCES: Record<
     GenerationOperation,
-    { readonly title: string; readonly message: (workName: string) => string }
+    Pick<NotificationSentences, 'title' | 'message'>
 > = {
-    generation: {
-        title: 'Generation Finished',
-        message: (workName) => `The generation for "${workName}" finished.`,
-    },
-    import: {
-        title: 'Import Finished',
-        message: (workName) => `The import into "${workName}" finished.`,
-    },
-    'source-sync': {
-        title: 'Update Finished',
-        message: (workName) =>
-            `The scheduled update of "${workName}" from its source repository finished.`,
-    },
+    generation: { title: 'generationFinished', message: 'generationFinished' },
+    import: { title: 'importFinished', message: 'importFinished' },
+    'source-sync': { title: 'updateFinished', message: 'updateFinished' },
 };
 
 /** The causes a person can act on. Any other one is told without its raw text. */
@@ -104,6 +95,12 @@ const MISSION_BLOCKED_CAUSES: Readonly<Record<string, NotificationPhrase>> = {
     ai_provider: 'aiProviderFailed',
     git_auth: 'gitSignInExpired',
 };
+
+const SESSION_SENTENCES = {
+    'needs-you': { title: 'sessionNeedsYou', withText: 'sessionNeedsYouText' },
+    finished: { title: 'sessionFinished', withText: 'sessionFinishedText' },
+    failed: { title: 'sessionFailed', withText: 'sessionFailedText' },
+} as const;
 
 const BUDGET_TITLES = {
     '75': 'budgetNear',
@@ -525,24 +522,30 @@ export class NotificationService {
         balanceCredits: number;
     }): Promise<void> {
         const balance = Math.max(0, Math.trunc(args.balanceCredits));
-        const message =
-            `A run's metered usage needed ${Math.trunc(args.requiredCredits)} credits but your ` +
-            `balance is ${balance}. The run finished normally; the uncovered remainder was not ` +
-            `debited. Top up credits to keep usage billing normally.`;
+        const words = writeNotification({
+            title: 'creditsBalanceExhausted',
+            message: 'creditsBalanceExhausted',
+            action: 'topUpCredits',
+            values: {
+                needed: { number: Math.trunc(args.requiredCredits) },
+                balance: { number: balance },
+            },
+        });
         const inApp = await this.writeInApp({
             eventKey: 'credits_balance_exhausted',
             userId: args.userId,
             type: NotificationType.ERROR,
             category: NotificationCategory.AI_CREDITS,
-            title: 'Credits Balance Exhausted',
-            message,
+            title: words.title,
+            message: words.message,
             actionUrl: '/settings',
-            actionLabel: 'Top Up Credits',
+            actionLabel: words.actionLabel,
             isPersistent: true,
             metadata: {
                 runId: args.runId,
                 requiredCredits: Math.trunc(args.requiredCredits),
                 balanceCredits: balance,
+                text: words.text,
             },
             deduplicationKey: 'credits_balance_exhausted',
         });
@@ -550,10 +553,11 @@ export class NotificationService {
             userId: args.userId,
             eventKey: 'credits_balance_exhausted',
             deduplicated: !inApp.created,
-            title: 'Credits Balance Exhausted',
-            message,
+            title: words.title,
+            message: words.message,
             actionUrl: '/settings',
-            actionLabel: 'Top Up Credits',
+            actionLabel: words.actionLabel,
+            text: words.text,
             urgent: true,
         });
     }
@@ -573,39 +577,59 @@ export class NotificationService {
     }): Promise<void> {
         const used = Math.max(0, Math.trunc(args.usedCredits));
         const cap = Math.max(0, Math.trunc(args.capCredits));
-        const resets = args.periodEnd
-            ? ` The cycle resets on ${args.periodEnd.toISOString().slice(0, 10)}.`
-            : '';
         const reached = args.percent >= 100;
         const cycleKey = args.periodEnd?.toISOString().slice(0, 10) ?? 'unknown-period';
-        const title = reached ? 'Pay-as-you-go cap reached' : 'Pay-as-you-go at 80% of cap';
-        const message = reached
-            ? `Your pay-as-you-go usage reached your monthly cap (${used} of ${cap} credits). New runs ` +
-              `that need credits are paused until you raise the cap, buy a credit pack, or the cycle ` +
-              `resets.${resets}`
-            : `Your pay-as-you-go usage is at ${used} of ${cap} credits this cycle (80%). Raise the cap ` +
-              `in Billing if you want to keep going past it.${resets}`;
+        let headline: NotificationSentences['title'] = 'paygNear';
+        let sentence: NotificationSentences['message'] = 'paygNear';
+        const values: Record<string, NotificationTextValue> = {
+            percent: { percent: args.percent },
+            used: { number: used },
+            cap: { number: cap },
+        };
+        if (args.periodEnd) {
+            sentence = 'paygNearUntil';
+            values.date = { date: cycleKey };
+        }
+        if (reached) {
+            headline = 'paygReached';
+            sentence = 'paygReached';
+        }
+        if (reached && args.periodEnd) {
+            sentence = 'paygReachedUntil';
+        }
+        const words = writeNotification({
+            title: headline,
+            message: sentence,
+            action: 'managePayg',
+            values,
+        });
         const inApp = await this.writeInApp({
             eventKey: `payg_cap_${args.percent}`,
             userId: args.userId,
             type: reached ? NotificationType.WARNING : NotificationType.INFO,
             category: NotificationCategory.AI_CREDITS,
-            title,
-            message,
+            title: words.title,
+            message: words.message,
             actionUrl: '/settings/billing',
-            actionLabel: 'Manage pay-as-you-go',
+            actionLabel: words.actionLabel,
             isPersistent: reached,
-            metadata: { percent: args.percent, usedCredits: used, capCredits: cap },
+            metadata: {
+                percent: args.percent,
+                usedCredits: used,
+                capCredits: cap,
+                text: words.text,
+            },
             deduplicationKey: `payg_cap_${args.percent}_${cycleKey}`,
         });
         await this.dispatchFanout({
             userId: args.userId,
             eventKey: `payg_cap_${args.percent}`,
             deduplicated: !inApp.created,
-            title,
-            message,
+            title: words.title,
+            message: words.message,
             actionUrl: '/settings/billing',
-            actionLabel: 'Manage pay-as-you-go',
+            actionLabel: words.actionLabel,
+            text: words.text,
             urgent: reached,
         });
     }
@@ -627,25 +651,27 @@ export class NotificationService {
          */
         periodEnd?: Date | null;
     }): Promise<void> {
-        const amount =
-            typeof args.amountCents === 'number'
-                ? ` ($${(args.amountCents / 100).toFixed(2)})`
-                : '';
-        const message =
-            `We could not collect your latest pay-as-you-go invoice${amount}. Pay-as-you-go is paused ` +
-            `until it is settled; prepaid credits keep working. Update your card or retry the payment ` +
-            `from Billing.`;
+        let sentence: NotificationSentences['message'] = 'paygPastDue';
+        if (typeof args.amountCents === 'number') {
+            sentence = 'paygPastDueAmount';
+        }
+        const words = writeNotification({
+            title: 'paygPastDue',
+            message: sentence,
+            action: 'fixPayment',
+            values: { amount: { cents: args.amountCents ?? 0, currency: 'usd' } },
+        });
         const inApp = await this.writeInApp({
             eventKey: 'payg_past_due',
             userId: args.userId,
             type: NotificationType.ERROR,
             category: NotificationCategory.AI_CREDITS,
-            title: 'Pay-as-you-go payment failed',
-            message,
+            title: words.title,
+            message: words.message,
             actionUrl: '/settings/billing',
-            actionLabel: 'Fix payment',
+            actionLabel: words.actionLabel,
             isPersistent: true,
-            metadata: { amountCents: args.amountCents },
+            metadata: { amountCents: args.amountCents, text: words.text },
             deduplicationKey: `payg_past_due_${
                 args.periodEnd?.toISOString().slice(0, 10) ?? 'unknown-period'
             }`,
@@ -654,10 +680,11 @@ export class NotificationService {
             userId: args.userId,
             eventKey: 'payg_past_due',
             deduplicated: !inApp.created,
-            title: 'Pay-as-you-go payment failed',
-            message,
+            title: words.title,
+            message: words.message,
             actionUrl: '/settings/billing',
-            actionLabel: 'Fix payment',
+            actionLabel: words.actionLabel,
+            text: words.text,
             urgent: true,
         });
     }
@@ -683,17 +710,26 @@ export class NotificationService {
         if (await this.repository.findByDeduplicationKey(args.userId, deduplicationKey)) {
             return false;
         }
+        const words = writeNotification({
+            title: 'trialEnding',
+            message: 'trialEnding',
+            action: 'manageBilling',
+            values: { plan: this.sanitizeLabel(args.planName), date: { date: dateLabel } },
+        });
         const inApp = await this.writeInApp({
             userId: args.userId,
             type: NotificationType.WARNING,
             category: NotificationCategory.SUBSCRIPTION,
-            title: 'Your free trial ends soon',
-            message:
-                `Your ${this.sanitizeLabel(args.planName)} free trial ends on ${dateLabel}. ` +
-                `Your card will be charged then unless you cancel from Billing before that date.`,
+            title: words.title,
+            message: words.message,
             actionUrl: '/settings/billing',
-            actionLabel: 'Manage billing',
-            metadata: { subscriptionId: args.subscriptionId, lead: args.lead, trialEnd: dateLabel },
+            actionLabel: words.actionLabel,
+            metadata: {
+                subscriptionId: args.subscriptionId,
+                lead: args.lead,
+                trialEnd: dateLabel,
+                text: words.text,
+            },
             deduplicationKey,
         });
         return inApp.created;
@@ -864,18 +900,22 @@ export class NotificationService {
     }): Promise<void> {
         const isOn = await this.isSwitchedOn(args.userId, 'work_generation_finished');
         if (!isOn) return;
-        const texts = GENERATION_FINISHED_TEXTS[args.operation ?? 'generation'];
+        const words = writeNotification({
+            ...GENERATION_FINISHED_SENTENCES[args.operation ?? 'generation'],
+            action: 'viewWork',
+            values: { work: this.sanitizeLabel(args.workName) },
+        });
         await this.tell(
             {
                 eventKey: 'work_generation_finished',
                 userId: args.userId,
                 type: NotificationType.SUCCESS,
                 category: NotificationCategory.GENERATION,
-                title: texts.title,
-                message: texts.message(this.sanitizeLabel(args.workName)),
+                title: words.title,
+                message: words.message,
                 actionUrl: `/works/${args.workId}`,
-                actionLabel: 'View Work',
-                metadata: { workId: args.workId, workName: args.workName },
+                actionLabel: words.actionLabel,
+                metadata: { workId: args.workId, workName: args.workName, text: words.text },
             },
             false,
         );
@@ -1086,27 +1126,33 @@ export class NotificationService {
         // `queuedReason` is a machine token written by the platform, but
         // it is rendered inside the message, so it goes through the same
         // label sanitizer as every other interpolated value.
-        const reasonSuffix = args.queuedReason
-            ? ` (waiting on: ${this.sanitizeLabel(args.queuedReason)})`
-            : '';
-        const message =
-            `An agent run has been queued for ${args.waitedMinutes} minutes without ` +
-            `starting${reasonSuffix}. It has NOT been cancelled.`;
+        const reason = this.sanitizeLabel(args.queuedReason ?? '');
+        let sentence: NotificationSentences['message'] = 'runQueuedTooLong';
+        if (reason) {
+            sentence = 'runQueuedFor';
+        }
+        const words = writeNotification({
+            title: 'runQueuedTooLong',
+            message: sentence,
+            action: 'viewSessions',
+            values: { minutes: { number: args.waitedMinutes }, reason },
+        });
         const actionUrl = '/agents/sessions?attention=1';
         const inApp = await this.writeInApp({
             eventKey: 'agent_run_queued_too_long',
             userId: args.userId,
             type: NotificationType.WARNING,
             category: NotificationCategory.AGENT,
-            title: 'Agent run queued too long',
-            message,
+            title: words.title,
+            message: words.message,
             actionUrl,
-            actionLabel: 'View sessions',
+            actionLabel: words.actionLabel,
             metadata: {
                 runId: args.runId,
                 taskId: args.taskId ?? null,
                 waitedMinutes: args.waitedMinutes,
                 queuedReason: args.queuedReason ?? null,
+                text: words.text,
             },
             deduplicationKey: `agent_run_queued_too_long_${args.runId}`,
         });
@@ -1114,10 +1160,11 @@ export class NotificationService {
             userId: args.userId,
             eventKey: 'agent_run_queued_too_long',
             deduplicated: !inApp.created,
-            title: 'Agent run queued too long',
-            message,
+            title: words.title,
+            message: words.message,
             actionUrl,
-            actionLabel: 'View sessions',
+            actionLabel: words.actionLabel,
+            text: words.text,
             urgent: false,
         });
     }
@@ -1127,62 +1174,70 @@ export class NotificationService {
      * per series of failures, and it opens the Task of the latest failed fire.
      */
     async notifyTaskScheduleFailing(args: TaskScheduleFailureNotice): Promise<void> {
-        const name = this.sanitizeLabel(args.scheduleName);
-        const lastError = this.lastErrorSentence(args.error);
+        let sentence: NotificationSentences['message'] = 'repeatFailing';
+        if (args.error) {
+            sentence = 'repeatFailingError';
+        }
+        const words = writeNotification({
+            title: 'repeatFailing',
+            message: sentence,
+            action: 'seeFailedRun',
+            values: this.taskScheduleValues(args),
+        });
         await this.sendTaskScheduleNotice(args, {
-            title: 'A schedule keeps failing',
-            message:
-                `"${name}" failed ${args.failures} times in a row.${lastError} ` +
-                `It pauses itself after ${args.pausesAfter} failures in a row.`,
+            words,
             actionUrl: `/tasks/${args.failedTaskId}`,
-            actionLabel: 'See the failed run',
             deduplicationKey: `task_schedule_failing_${args.templateId}_${args.failedTaskId}`,
         });
     }
 
     /** Failing schedules (AW-10 FR-71) — the platform paused a recurring Task that kept failing. */
     async notifyTaskSchedulePaused(args: TaskScheduleFailureNotice): Promise<void> {
-        const name = this.sanitizeLabel(args.scheduleName);
-        const lastError = this.lastErrorSentence(args.error);
+        let sentence: NotificationSentences['message'] = 'repeatPaused';
+        if (args.error) {
+            sentence = 'repeatPausedError';
+        }
+        const words = writeNotification({
+            title: 'repeatPaused',
+            message: sentence,
+            action: 'openSchedules',
+            values: this.taskScheduleValues(args),
+        });
         await this.sendTaskScheduleNotice(args, {
-            title: 'A schedule was paused',
-            message:
-                `"${name}" failed ${args.failures} times in a row and is paused.${lastError} ` +
-                'Fix the cause, then resume it in Schedules.',
+            words,
             actionUrl: '/activity?view=schedules',
-            actionLabel: 'Open Schedules',
             deduplicationKey: `task_schedule_paused_${args.templateId}_${args.failedTaskId}`,
         });
     }
 
-    private lastErrorSentence(error: string | null): string {
-        if (!error) return '';
-        return ` Last error: ${this.sanitizeErrorMessage(error)}`;
+    private taskScheduleValues(args: TaskScheduleFailureNotice): NotificationSentences['values'] {
+        return {
+            schedule: this.sanitizeLabel(args.scheduleName),
+            failures: { number: args.failures },
+            limit: { number: args.pausesAfter },
+            error: this.sanitizeErrorMessage(args.error ?? ''),
+        };
     }
 
     private async sendTaskScheduleNotice(
         args: TaskScheduleFailureNotice,
-        notice: {
-            title: string;
-            message: string;
-            actionUrl: string;
-            actionLabel: string;
-            deduplicationKey: string;
-        },
+        notice: { words: WrittenNotification; actionUrl: string; deduplicationKey: string },
     ): Promise<void> {
+        const { words } = notice;
         const inApp = await this.writeInApp({
             eventKey: 'task_schedule_failing',
             userId: args.userId,
             type: NotificationType.WARNING,
             category: NotificationCategory.AGENT,
-            title: notice.title,
-            message: notice.message,
+            title: words.title,
+            message: words.message,
             actionUrl: notice.actionUrl,
-            actionLabel: notice.actionLabel,
+            actionLabel: words.actionLabel,
             metadata: {
                 taskId: args.templateId,
                 failedTaskId: args.failedTaskId,
                 failures: args.failures,
+                text: words.text,
             },
             deduplicationKey: notice.deduplicationKey,
         });
@@ -1190,10 +1245,11 @@ export class NotificationService {
             userId: args.userId,
             eventKey: 'task_schedule_failing',
             deduplicated: !inApp.created,
-            title: notice.title,
-            message: notice.message,
+            title: words.title,
+            message: words.message,
             actionUrl: notice.actionUrl,
-            actionLabel: notice.actionLabel,
+            actionLabel: words.actionLabel,
+            text: words.text,
             urgent: false,
         });
     }
@@ -1217,18 +1273,23 @@ export class NotificationService {
             agentTaskCompletedKey(args.runId),
         );
         if (aboutItsTask && !aboutItsTask.isSilent) return;
-        const agentName = this.sanitizeLabel(args.agentName) || 'An Agent';
+        const words = writeNotification({
+            title: 'agentRunFinished',
+            message: 'agentRunFinished',
+            action: 'viewRun',
+            values: { agent: this.sanitizeLabel(args.agentName) || phrase('anAgent') },
+        });
         await this.tell(
             {
                 eventKey: 'agent_run_finished',
                 userId: args.userId,
                 type: NotificationType.SUCCESS,
                 category: NotificationCategory.AGENT,
-                title: 'Agent Run Finished',
-                message: `${agentName} finished a run. Open it to see what was done.`,
+                title: words.title,
+                message: words.message,
                 actionUrl: `/agents/activity/${args.runId}`,
-                actionLabel: 'View run',
-                metadata: { runId: args.runId },
+                actionLabel: words.actionLabel,
+                metadata: { runId: args.runId, text: words.text },
                 deduplicationKey: `agent_run_finished_${args.runId}`,
             },
             false,
@@ -1284,19 +1345,30 @@ export class NotificationService {
         missionTitle: string;
         completedBy: string;
     }): Promise<void> {
-        const title = this.sanitizeLabel(args.missionTitle);
-        const completedBy = this.sanitizeLabel(args.completedBy) || 'An integration';
+        const words = writeNotification({
+            title: 'missionCompleted',
+            message: 'missionCompleted',
+            action: 'viewMission',
+            values: {
+                by: this.sanitizeLabel(args.completedBy) || phrase('anIntegration'),
+                mission: this.sanitizeLabel(args.missionTitle),
+            },
+        });
         await this.tell(
             {
                 eventKey: 'mission_completed',
                 userId: args.userId,
                 type: NotificationType.SUCCESS,
                 category: NotificationCategory.SYSTEM,
-                title: 'Mission Completed',
-                message: `${completedBy} completed the Mission "${title}".`,
+                title: words.title,
+                message: words.message,
                 actionUrl: `/missions/${args.missionId}`,
-                actionLabel: 'View Mission',
-                metadata: { missionId: args.missionId, missionTitle: args.missionTitle },
+                actionLabel: words.actionLabel,
+                metadata: {
+                    missionId: args.missionId,
+                    missionTitle: args.missionTitle,
+                    text: words.text,
+                },
             },
             false,
         );
@@ -1439,22 +1511,34 @@ export class NotificationService {
         emailMessageId: string;
         from: string;
     }): Promise<void> {
-        const agentName = this.sanitizeLabel(args.agentName) || 'one of your Agents';
-        let sender = 'an unknown sender';
+        let sender = phrase('unknownSender');
         if (EMAIL_ADDRESS.test(args.from)) {
             sender = this.sanitizeLabel(args.from);
         }
+        const words = writeNotification({
+            title: 'agentEmail',
+            message: 'agentEmail',
+            action: 'readEmail',
+            values: {
+                sender,
+                agent: this.sanitizeLabel(args.agentName) || phrase('oneOfYourAgents'),
+            },
+        });
         await this.tell(
             {
                 eventKey: 'agent_inbound_email_received',
                 userId: args.userId,
                 type: NotificationType.INFO,
                 category: NotificationCategory.AGENT,
-                title: 'Agent Received an Email',
-                message: `An email from ${sender} arrived for ${agentName}.`,
+                title: words.title,
+                message: words.message,
                 actionUrl: `/agents/${args.agentId}/inbox/${args.emailMessageId}`,
-                actionLabel: 'Read email',
-                metadata: { agentId: args.agentId, emailMessageId: args.emailMessageId },
+                actionLabel: words.actionLabel,
+                metadata: {
+                    agentId: args.agentId,
+                    emailMessageId: args.emailMessageId,
+                    text: words.text,
+                },
                 deduplicationKey: `agent_inbound_email_${args.emailMessageId}`,
             },
             false,
@@ -1475,22 +1559,26 @@ export class NotificationService {
         summary: string;
         taskId?: string | null;
     }): Promise<void> {
-        const safeSummary = sanitizeDescription(args.summary, 300);
+        const words = writeNotification(
+            { title: 'agentNeedsDecision', action: 'review' },
+            sanitizeDescription(args.summary, 300),
+        );
         const actionUrl = args.taskId ? `/tasks/${args.taskId}` : '/agents/sessions?attention=1';
         const inApp = await this.writeInApp({
             eventKey: 'agent_run_escalated',
             userId: args.userId,
             type: NotificationType.WARNING,
             category: NotificationCategory.AGENT,
-            title: 'Agent needs a decision',
-            message: safeSummary,
+            title: words.title,
+            message: words.message,
             actionUrl,
-            actionLabel: 'Review',
+            actionLabel: words.actionLabel,
             isPersistent: true,
             metadata: {
                 escalationId: args.escalationId,
                 reasonCode: args.reasonCode,
                 taskId: args.taskId ?? null,
+                text: words.text,
             },
             deduplicationKey: `agent_escalation_${args.escalationId}`,
         });
@@ -1498,10 +1586,11 @@ export class NotificationService {
             userId: args.userId,
             eventKey: 'agent_run_escalated',
             deduplicated: !inApp.created,
-            title: 'Agent needs a decision',
-            message: safeSummary,
+            title: words.title,
+            message: words.message,
             actionUrl,
-            actionLabel: 'Review',
+            actionLabel: words.actionLabel,
+            text: words.text,
             urgent: false,
         });
     }
@@ -1621,8 +1710,6 @@ export class NotificationService {
         /** The prompt (needs-you), the title (finished) or the reason (failed). */
         text: string;
     }): Promise<void> {
-        const who = this.sanitizeLabel(args.who) || 'A session';
-        const node = this.sanitizeLabel(args.nodeName) || 'a computer';
         const text = sanitizeDescription(redactSecrets(args.text).cleaned, 300);
         const eventKey =
             args.event === 'needs-you'
@@ -1630,15 +1717,18 @@ export class NotificationService {
                 : args.event === 'finished'
                   ? 'fleet_session_finished'
                   : 'fleet_session_failed';
-        const title =
-            args.event === 'needs-you'
-                ? `${who} needs you on ${node}`
-                : args.event === 'finished'
-                  ? `${who} finished on ${node}`
-                  : `${who} failed on ${node}`;
-        const message = text ? `${title} — ${text}` : title;
+        const sentences = SESSION_SENTENCES[args.event];
+        const words = writeNotification({
+            title: sentences.title,
+            message: text ? sentences.withText : sentences.title,
+            action: 'openSession',
+            values: {
+                who: this.sanitizeLabel(args.who) || phrase('aSession'),
+                node: this.sanitizeLabel(args.nodeName) || phrase('aComputer'),
+                text,
+            },
+        });
         const actionUrl = `/fleet/sessions/${encodeURIComponent(args.sessionId)}`;
-        const actionLabel = 'Open session';
         const type =
             args.event === 'failed'
                 ? NotificationType.ERROR
@@ -1652,11 +1742,15 @@ export class NotificationService {
                 userId: args.userId,
                 type,
                 category: NotificationCategory.AGENT,
-                title,
-                message,
+                title: words.title,
+                message: words.message,
                 actionUrl,
-                actionLabel,
-                metadata: { sessionId: args.sessionId, attentionKey: args.attentionKey },
+                actionLabel: words.actionLabel,
+                metadata: {
+                    sessionId: args.sessionId,
+                    attentionKey: args.attentionKey,
+                    text: words.text,
+                },
                 deduplicationKey: `fleet_session:${args.attentionKey}`,
             });
         } else if (args.event === 'finished') {
@@ -1665,11 +1759,15 @@ export class NotificationService {
                 userId: args.userId,
                 type,
                 category: NotificationCategory.AGENT,
-                title,
-                message,
+                title: words.title,
+                message: words.message,
                 actionUrl,
-                actionLabel,
-                metadata: { sessionId: args.sessionId, attentionKey: args.attentionKey },
+                actionLabel: words.actionLabel,
+                metadata: {
+                    sessionId: args.sessionId,
+                    attentionKey: args.attentionKey,
+                    text: words.text,
+                },
                 deduplicationKey: `fleet_session:${args.attentionKey}`,
             });
         } else {
@@ -1678,11 +1776,15 @@ export class NotificationService {
                 userId: args.userId,
                 type,
                 category: NotificationCategory.AGENT,
-                title,
-                message,
+                title: words.title,
+                message: words.message,
                 actionUrl,
-                actionLabel,
-                metadata: { sessionId: args.sessionId, attentionKey: args.attentionKey },
+                actionLabel: words.actionLabel,
+                metadata: {
+                    sessionId: args.sessionId,
+                    attentionKey: args.attentionKey,
+                    text: words.text,
+                },
                 deduplicationKey: `fleet_session:${args.attentionKey}`,
             });
         }
@@ -1690,10 +1792,11 @@ export class NotificationService {
             userId: args.userId,
             eventKey,
             deduplicated: !inApp.created,
-            title,
-            message,
+            title: words.title,
+            message: words.message,
             actionUrl,
-            actionLabel,
+            actionLabel: words.actionLabel,
+            text: words.text,
             urgent: args.event === 'needs-you',
         });
     }
@@ -1980,18 +2083,21 @@ export class NotificationService {
         sharedViewId: string;
         rotationCount: number;
     }): Promise<void> {
-        const title = 'Shared view opened';
-        const message = 'Your shared view was opened for the first time.';
+        const words = writeNotification({
+            title: 'sharedViewOpened',
+            message: 'sharedViewOpened',
+            action: 'openSharing',
+        });
         const actionUrl = '/settings/sharing';
         const { created } = await this.writeInApp({
             userId: args.userId,
             type: NotificationType.INFO,
             category: NotificationCategory.SYSTEM,
-            title,
-            message,
+            title: words.title,
+            message: words.message,
             actionUrl,
-            actionLabel: 'Open sharing',
-            metadata: { sharedViewId: args.sharedViewId },
+            actionLabel: words.actionLabel,
+            metadata: { sharedViewId: args.sharedViewId, text: words.text },
             deduplicationKey: `shared_view_first_view_${args.sharedViewId}_${args.rotationCount}`,
         });
         // The row was already filed by an earlier call for this link and
@@ -2000,10 +2106,11 @@ export class NotificationService {
         await this.dispatchFanout({
             userId: args.userId,
             eventKey: 'shared_view_first_view',
-            title,
-            message,
+            title: words.title,
+            message: words.message,
             actionUrl,
-            actionLabel: 'Open sharing',
+            actionLabel: words.actionLabel,
+            text: words.text,
             urgent: false,
         });
     }

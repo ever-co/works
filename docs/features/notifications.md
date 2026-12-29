@@ -70,10 +70,10 @@ The bell sits in the dashboard header on every page.
   the title, a two-line message, a relative timestamp, and an action link when the producer set one.
 - **Clicking a row** marks it read and follows its action link. Navigation is restricted to
   same-origin paths, so a notification can never bounce you to an external site.
-- **Your language.** Notifications about AI credits and providers, the Git sign-in, failed
-  generations, paused schedules, budgets, Tasks an Agent finished or failed, published Works and
-  blocked Missions are written in the language you use the app in, amounts included. Other ones, the
-  error text of a provider, and notifications from before this existed are in English.
+- **Your language.** Notifications are written in the language you use the app in, with amounts,
+  numbers and dates the way that language writes them. In English stay: what an Agent asks you,
+  digests, entries of your Inbox, the reasons of a Goal, the notices of App Works, the error text of a
+  provider, and notifications from before this existed.
 - **All notifications**, at the foot of the dropdown, opens the page with every one of them (below).
 - **Mark all as read** appears in the dropdown header while anything is unread.
 - **Muted**, in the dropdown header, shows the 20 most recent notifications of events whose
