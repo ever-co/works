@@ -111,6 +111,7 @@ function setup() {
     return {
         table,
         inbox,
+        ladder,
         approvals,
         service,
         hold,
@@ -247,5 +248,16 @@ describe('HeldActionService', () => {
             'u1',
             expect.objectContaining({ body: expect.stringContaining('switched off') }),
         );
+    });
+
+    it('reads the levels of an Agent once for all that waits', async () => {
+        const { hold, ladder, service, switchOff } = setup();
+        await hold();
+        await hold({ ...EMAIL, subject: 'Offer for April' });
+        switchOff();
+        ladder.resolve.mockClear();
+
+        expect(await service.discardSwitchedOff('u1')).toBe(2);
+        expect(ladder.resolve).toHaveBeenCalledTimes(1);
     });
 });
