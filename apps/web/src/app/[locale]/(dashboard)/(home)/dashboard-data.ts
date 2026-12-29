@@ -246,7 +246,7 @@ type ScheduleSignal = Pick<AttentionItem, 'kind' | 'severity' | 'stop'>;
  */
 function stopOf(schedule: ScheduleEntry): ScheduleStop | null {
     if (schedule.stopped !== undefined) return schedule.stopped;
-    const didLastRunFail = FAILED_RUN_STATUSES.has(schedule.lastRunStatus ?? '');
+    const didLastRunFail = homeScheduleOutcome(schedule.lastRunStatus) === 'failed';
     const isPausedAfterFailure = didLastRunFail && PAUSED_BY_FAILURES.has(schedule.sourceType);
     return isPausedAfterFailure ? { reason: 'unknown', at: null, failures: null } : null;
 }
