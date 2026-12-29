@@ -2,6 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
+import { getTranslations } from 'next-intl/server';
 import { workAPI } from '@/lib/api';
 import { ApiResponseError } from '@/lib/api/server-api';
 import { getAuthFromCookie } from '@/lib/auth';
@@ -26,6 +27,13 @@ async function freeProjectSlug(name: string): Promise<string | undefined> {
 function isWithoutClearAnswer(error: unknown): error is Error {
     if (error instanceof NoAnswerError) return true;
     return error instanceof ApiResponseError && error.statusCode >= 500;
+}
+
+/** The text of a server fault is for the console: it can name a table or a query. */
+async function lostAnswerText(error: Error): Promise<string> {
+    if (error instanceof NoAnswerError) return error.message;
+    const t = await getTranslations('api.errors');
+    return t('serverFailedToChange');
 }
 
 /**
@@ -54,7 +62,7 @@ export async function createProjectWork(input: {
     } catch (error) {
         console.error('Failed to create project:', error);
         if (isWithoutClearAnswer(error)) {
-            return { success: false, error: error.message, isLostAnswer: true };
+            return { success: false, error: await lostAnswerText(error), isLostAnswer: true };
         }
         if (!(error instanceof ApiResponseError)) {
             return { success: false, isDisabled: false };

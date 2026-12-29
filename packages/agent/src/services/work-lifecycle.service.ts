@@ -53,6 +53,7 @@ import {
 import { canonicalJson } from '@src/safety/payload-digest';
 import { User } from '@src/entities/user.entity';
 import { WorkOwnershipService } from './work-ownership.service';
+import { storableWorkDescription } from './work-description';
 import { rethrowAsNormalized } from './utils/error.utils';
 import { GenerateStatusType } from '@src/entities/types';
 import {
@@ -2263,12 +2264,13 @@ export class WorkLifecycleService {
         // Resolved (and refused when the repositories already exist) before
         // anything is written; see `resolveOwnershipUpdate`.
         const ownership = await this.resolveOwnershipUpdate(work, updateDto, user);
+        const description = storableWorkDescription(work.kind, updateDto.description);
 
         try {
             // Build update data object
             const updateData: Record<string, any> = {
                 name: updateDto.name || work.name,
-                description: updateDto.description || work.description,
+                description: description || work.description,
                 owner: ownership.owner,
                 organization: ownership.organization,
                 readmeConfig: updateDto.readmeConfig ?? work.readmeConfig,

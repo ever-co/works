@@ -6604,7 +6604,8 @@
                     "generating": "進行中",
                     "completed": "完了",
                     "failed": "失敗",
-                    "cancelled": "キャンセル"
+                    "cancelled": "キャンセル",
+                    "projects": "プロジェクト"
                 },
                 "status": {
                     "notStarted": "未開始",

@@ -6604,7 +6604,8 @@
                     "generating": "Bezig",
                     "completed": "Voltooid",
                     "failed": "Mislukt",
-                    "cancelled": "Geannuleerd"
+                    "cancelled": "Geannuleerd",
+                    "projects": "Projecten"
                 },
                 "status": {
                     "notStarted": "Niet gestart",

@@ -885,11 +885,11 @@ export async function updateWork(workId: string, data: UpdateWorkDto) {
             .min(1, t('name.required'))
             .transform((val) => sanitizeName(val, 100))
             .pipe(z.string().max(100, t('name.maxLength'))),
+        // The API keeps what the kind of the Work allows: a Project has more room.
         description: z
             .string()
             .min(1, t('description.required'))
-            .transform((val) => sanitizeDescription(val, 500))
-            .pipe(z.string().max(500, t('description.maxLength'))),
+            .transform((val) => val.trim()),
         owner: z
             .string()
             .optional()
