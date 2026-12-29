@@ -224,7 +224,7 @@ export default async function AgentDashboardPage({ params }: { params: Promise<{
                                     </p>
                                 </div>
                                 {/* Opens a Conversation with this Agent in the docked panel, in place. */}
-                                <div className="flex flex-wrap items-center gap-2">
+                                <div className="flex min-w-0 flex-wrap items-center gap-2">
                                     {heroActions}
                                 </div>
                             </div>
