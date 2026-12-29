@@ -45,6 +45,7 @@ import {
 import {
     agentReviewProblem,
     describeLastReview,
+    type AgentReviewRun,
     newestReview,
     type TaskAgentLastReview,
 } from './task-agent-last-review';
@@ -877,7 +878,7 @@ export class TaskAgentReviewService {
             this.runs?.findByIds(runIds) ?? [],
             this.agents?.findManyByIdsForUser(task.userId, agentIds) ?? [],
         ]);
-        const runById = new Map(runs.map((run) => [run.id, run]));
+        const runById = new Map(runs.map((run): [string, AgentReviewRun] => [run.id, run]));
         const existing = new Set(agents.map((agent) => agent.id));
         const canTellAgents = this.agents !== undefined;
         const limitReached = all.length >= config.agents.getAgentReviewMaxRunsPerTask();
