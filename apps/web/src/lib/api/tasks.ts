@@ -235,6 +235,8 @@ export interface Task {
     startedAt: string | null;
     completedAt: string | null;
     isRecurring: boolean;
+    /** A trigger made this Task and keeps it off the board. */
+    hiddenFromBoard?: boolean;
     recurrenceRule: string | null;
     /** Alternative recurring cadence — 5-field cron (XOR with recurrenceRule). */
     recurrenceCron?: string | null;
@@ -351,6 +353,8 @@ export interface ListTasksQuery {
     offset?: number;
     /** Kanban run cockpit (Wave 2) — embed each row's latest AgentRun. */
     includeRun?: boolean;
+    /** Also the Tasks a trigger keeps off the board. */
+    includeHidden?: boolean;
     /**
      * APW-08 T24 — the App Work Tasks tab's Delivery filter: delivery states and/or `waiting`
      * (not merged yet), OR-ed.
@@ -380,6 +384,7 @@ function buildQuery(q: ListTasksQuery = {}): string {
     if (q.limit !== undefined) params.set('limit', String(q.limit));
     if (q.offset !== undefined) params.set('offset', String(q.offset));
     if (q.includeRun) params.set('includeRun', 'true');
+    if (q.includeHidden) params.set('includeHidden', 'true');
     if (q.deliveryState) {
         const tokens = typeof q.deliveryState === 'string' ? [q.deliveryState] : q.deliveryState;
         if (tokens.length > 0) params.set('deliveryState', tokens.join(','));
