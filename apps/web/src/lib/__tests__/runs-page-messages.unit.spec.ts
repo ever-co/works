@@ -13,6 +13,7 @@ describeAreaStrings({
         'columns.agent': ['de', 'fr', 'nl', 'pl', 'vi'],
         'filters.agent': ['de', 'fr', 'nl', 'pl', 'vi'],
         'filters.label': ['nl'],
+        'filters.tool': ['de', 'nl'],
         'granularity.week': ['nl'],
         'rail.runs': ['nl'],
         'rail.tokens': ['es', 'nl', 'pt'],
@@ -28,5 +29,5 @@ describeAreaStrings({
         'trigger.task': ['it', 'vi'],
     },
     notRendered: ['refresh'],
-    numericValues: { count: 3, messages: 3, toolCalls: 2 },
+    numericValues: { count: 3, days: 3, messages: 3, toolCalls: 2 },
 });
