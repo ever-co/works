@@ -19836,7 +19836,8 @@
                     "followsRules": "Folgt diesen Regeln",
                     "ownMode": "Eigene Freigabeeinstellung: {mode}",
                     "ownModeAndLimits": "Eigene Freigabeeinstellung: {mode}. Eigene Limits."
-                }
+                },
+                "autoSendConfirmPlatform": "Freigabepflicht ausschalten? Die Plattform steht auf „Automatischer Versand“: Jeder Agent ohne eigene Einstellungen sendet dann E-Mails, die vorher niemand gelesen hat. Die Versandlimits gelten weiterhin."
             },
             "members": {
                 "title": "Mitglieder",

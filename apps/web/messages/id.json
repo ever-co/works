@@ -19837,7 +19837,8 @@
                     "followsRules": "Mengikuti aturan ini",
                     "ownMode": "Pengaturan persetujuan sendiri: {mode}",
                     "ownModeAndLimits": "Pengaturan persetujuan sendiri: {mode}. Batas sendiri."
-                }
+                },
+                "autoSendConfirmPlatform": "Matikan langkah persetujuan? Platform disetel ke “Kirim otomatis”: setiap agen tanpa pengaturan sendiri akan mengirim email yang belum dibaca siapa pun. Batas pengiriman tetap berlaku."
             },
             "members": {
                 "title": "Anggota",
