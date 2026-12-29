@@ -23214,6 +23214,7 @@
                     "d90": "90일"
                 },
                 "totals": "정가 {cost} · 토큰 {tokens}개 · 요청 {requests}개",
+                "totalsWithoutPrice": "토큰 {tokens}개 · 요청 {requests}개",
                 "topModel": "최다 사용 모델 {model}",
                 "tokensOnly": "토큰만",
                 "unknownModels": "알 수 없는 모델({models})의 요청 {count}개 제외: 토큰만",

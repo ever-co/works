@@ -23214,6 +23214,7 @@
                     "d90": "90 天"
                 },
                 "totals": "按标价 {cost} · {tokens} 个 token · {requests} 次请求",
+                "totalsWithoutPrice": "{tokens} 个 token · {requests} 次请求",
                 "topModel": "使用最多的模型 {model}",
                 "tokensOnly": "仅 token",
                 "unknownModels": "不含未知模型（{models}）的 {count} 次请求：仅 token",

@@ -23214,6 +23214,7 @@
                     "d90": "90 dagen"
                 },
                 "totals": "{cost} tegen lijstprijs · {tokens} tokens · {requests} verzoeken",
+                "totalsWithoutPrice": "{tokens} tokens · {requests} verzoeken",
                 "topModel": "belangrijkste model {model}",
                 "tokensOnly": "alleen tokens",
                 "unknownModels": "zonder {count} verzoeken aan onbekende modellen ({models}): alleen tokens",

@@ -23214,6 +23214,7 @@
                     "d90": "90 dni"
                 },
                 "totals": "według cennika: {cost} · tokeny: {tokens} · żądania: {requests}",
+                "totalsWithoutPrice": "tokeny: {tokens} · żądania: {requests}",
                 "topModel": "główny model: {model}",
                 "tokensOnly": "tylko tokeny",
                 "unknownModels": "bez żądań do nieznanych modeli: {count} ({models}), tylko tokeny",

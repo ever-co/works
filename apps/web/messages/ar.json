@@ -23213,6 +23213,7 @@
                     "d90": "90 يومًا"
                 },
                 "totals": "{cost} بسعر القائمة · الرموز: {tokens} · الطلبات: {requests}",
+                "totalsWithoutPrice": "الرموز: {tokens} · الطلبات: {requests}",
                 "topModel": "النموذج الرئيسي: {model}",
                 "tokensOnly": "الرموز فقط",
                 "unknownModels": "لا يشمل الطلبات على نماذج غير معروفة ({models})، وعددها {count}: الرموز فقط",

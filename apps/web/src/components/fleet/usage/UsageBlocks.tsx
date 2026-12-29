@@ -70,14 +70,18 @@ export function UsageTotals({ view }: { view: FleetUsageView }) {
     const locale = useLocale();
     const cost = usageMoney(view.totals.costCents, locale);
     const price = usagePriceListLine(view);
+    const counts = {
+        tokens: usageTokens(usageTotalTokens(view.totals.tokens), locale),
+        requests: usageCount(view.totals.requests, locale),
+    };
+    let totals = t('totalsWithoutPrice', counts);
+    if (cost !== null) {
+        totals = t('totals', { ...counts, cost });
+    }
     return (
         <section className="space-y-1" data-testid="fleet-usage-totals">
             <p className="text-base font-medium text-text dark:text-text-dark tabular-nums">
-                {t('totals', {
-                    cost: cost ?? t('tokensOnly'),
-                    tokens: usageTokens(usageTotalTokens(view.totals.tokens), locale),
-                    requests: usageCount(view.totals.requests, locale),
-                })}
+                {totals}
                 {view.totals.topModel ? ` · ${t('topModel', { model: view.totals.topModel })}` : ''}
             </p>
             <UsagePayerNote />

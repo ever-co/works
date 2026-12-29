@@ -23214,6 +23214,7 @@
                     "d90": "90 hari"
                 },
                 "totals": "{cost} dengan harga resmi · {tokens} token · {requests} permintaan",
+                "totalsWithoutPrice": "{tokens} token · {requests} permintaan",
                 "topModel": "model teratas {model}",
                 "tokensOnly": "hanya token",
                 "unknownModels": "tidak termasuk {count} permintaan pada model yang tidak diketahui ({models}): hanya token",

@@ -23213,6 +23213,7 @@
                     "d90": "90 дни"
                 },
                 "totals": "по ценова листа: {cost} · токени: {tokens} · заявки: {requests}",
+                "totalsWithoutPrice": "токени: {tokens} · заявки: {requests}",
                 "topModel": "основен модел: {model}",
                 "tokensOnly": "само токени",
                 "unknownModels": "без заявките към неизвестни модели: {count} ({models}), само токени",

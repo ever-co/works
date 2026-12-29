@@ -23214,6 +23214,7 @@
                     "d90": "90 днів"
                 },
                 "totals": "за прайс-листом: {cost} · токени: {tokens} · запити: {requests}",
+                "totalsWithoutPrice": "токени: {tokens} · запити: {requests}",
                 "topModel": "основна модель: {model}",
                 "tokensOnly": "лише токени",
                 "unknownModels": "без запитів до невідомих моделей: {count} ({models}), лише токени",

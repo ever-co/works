@@ -23454,6 +23454,7 @@
                     "d90": "90 days"
                 },
                 "totals": "{cost} at list price · {tokens} tokens · {requests} requests",
+                "totalsWithoutPrice": "{tokens} tokens · {requests} requests",
                 "topModel": "top model {model}",
                 "tokensOnly": "tokens only",
                 "unknownModels": "excludes {count} requests on unknown models ({models}) — tokens only",

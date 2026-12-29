@@ -23214,6 +23214,7 @@
                     "d90": "90 日間"
                 },
                 "totals": "定価で {cost} · {tokens} トークン · {requests} リクエスト",
+                "totalsWithoutPrice": "{tokens} トークン · {requests} リクエスト",
                 "topModel": "最多使用モデル {model}",
                 "tokensOnly": "トークンのみ",
                 "unknownModels": "不明なモデル（{models}）の {count} リクエストを除く: トークンのみ",

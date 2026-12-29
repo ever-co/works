@@ -23213,6 +23213,7 @@
                     "d90": "90 Tage"
                 },
                 "totals": "{cost} zum Listenpreis · {tokens} Tokens · {requests} Anfragen",
+                "totalsWithoutPrice": "{tokens} Tokens · {requests} Anfragen",
                 "topModel": "Hauptmodell {model}",
                 "tokensOnly": "nur Tokens",
                 "unknownModels": "ohne {count} Anfragen an unbekannte Modelle ({models}): nur Tokens",

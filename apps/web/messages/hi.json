@@ -23214,6 +23214,7 @@
                     "d90": "90 दिन"
                 },
                 "totals": "सूची मूल्य पर {cost} · {tokens} टोकन · {requests} अनुरोध",
+                "totalsWithoutPrice": "{tokens} टोकन · {requests} अनुरोध",
                 "topModel": "मुख्य मॉडल: {model}",
                 "tokensOnly": "केवल टोकन",
                 "unknownModels": "अज्ञात मॉडल ({models}) के {count} अनुरोध शामिल नहीं हैं: केवल टोकन",

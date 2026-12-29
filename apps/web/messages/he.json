@@ -23213,6 +23213,7 @@
                     "d90": "90 ימים"
                 },
                 "totals": "{cost} לפי מחירון · {tokens} אסימונים · {requests} בקשות",
+                "totalsWithoutPrice": "{tokens} אסימונים · {requests} בקשות",
                 "topModel": "המודל העיקרי: {model}",
                 "tokensOnly": "אסימונים בלבד",
                 "unknownModels": "לא כולל {count} בקשות למודלים לא מוכרים ({models}): אסימונים בלבד",

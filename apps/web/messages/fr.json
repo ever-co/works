@@ -23213,6 +23213,7 @@
                     "d90": "90 jours"
                 },
                 "totals": "{cost} au prix catalogue · {tokens} jetons · {requests} requêtes",
+                "totalsWithoutPrice": "{tokens} jetons · {requests} requêtes",
                 "topModel": "modèle principal {model}",
                 "tokensOnly": "jetons uniquement",
                 "unknownModels": "hors {count} requêtes sur des modèles inconnus ({models}) : jetons uniquement",

@@ -23214,6 +23214,7 @@
                     "d90": "90 gün"
                 },
                 "totals": "liste fiyatıyla {cost} · {tokens} jeton · {requests} istek",
+                "totalsWithoutPrice": "{tokens} jeton · {requests} istek",
                 "topModel": "ana model: {model}",
                 "tokensOnly": "yalnızca jeton",
                 "unknownModels": "bilinmeyen modellerdeki {count} istek hariç ({models}): yalnızca jeton",

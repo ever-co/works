@@ -23214,6 +23214,7 @@
                     "d90": "90 ngày"
                 },
                 "totals": "{cost} theo giá niêm yết · {tokens} token · {requests} yêu cầu",
+                "totalsWithoutPrice": "{tokens} token · {requests} yêu cầu",
                 "topModel": "mô hình dùng nhiều nhất {model}",
                 "tokensOnly": "chỉ token",
                 "unknownModels": "không gồm {count} yêu cầu trên các mô hình không xác định ({models}): chỉ token",

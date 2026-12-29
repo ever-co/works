@@ -23214,6 +23214,7 @@
                     "d90": "90 วัน"
                 },
                 "totals": "{cost} ตามราคาประกาศ · {tokens} โทเค็น · {requests} คำขอ",
+                "totalsWithoutPrice": "{tokens} โทเค็น · {requests} คำขอ",
                 "topModel": "โมเดลหลัก: {model}",
                 "tokensOnly": "เฉพาะโทเค็น",
                 "unknownModels": "ไม่รวม {count} คำขอบนโมเดลที่ไม่รู้จัก ({models}): เฉพาะโทเค็น",
