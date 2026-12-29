@@ -53,9 +53,9 @@ cancelled → backlog / todo  (reopen)
 2. When `requireAllApprovers=true`, all approvers must be approved
    (policy — `force=true` DOES override).
 
-| Method | Path                        | Description                    |
-| ------ | --------------------------- | ------------------------------ |
-| POST   | `/api/tasks/:id/transition` | Body: `{to, force?}`. (60/min) |
+| Method | Path                        | Description                               |
+| ------ | --------------------------- | ----------------------------------------- |
+| POST   | `/api/tasks/:id/transition` | Body: `{to, force?, stopRuns?}`. (60/min) |
 
 ### Refusal codes
 
