@@ -446,6 +446,37 @@ export class TaskRepository {
     }
 
     /**
+     * The caller's unfinished Tasks with a label that starts with `prefix`,
+     * newest first. The label is matched inside the stored list, so the caller
+     * reads the exact one from `labels`.
+     */
+    async findOpenByLabelPrefix(
+        userId: string,
+        prefix: string,
+        scope?: OwnershipScope,
+        limit = 500,
+    ): Promise<Task[]> {
+        const qb = this.repository
+            .createQueryBuilder('task')
+            .where('task.userId = :userId', { userId })
+            .andWhere('task.status NOT IN (:...terminalStatuses)', {
+                terminalStatuses: TERMINAL_TASK_STATUSES,
+            })
+            .andWhere(buildCaseInsensitiveLikeClause('task.labels', 'labelPrefix'), {
+                labelPrefix: `%"${sanitizeLikePattern(prefix).toLowerCase()}%`,
+            });
+        const scopePredicate = ownershipSqlPredicate('task', scope, 'taskScope');
+        if (scopePredicate) {
+            qb.andWhere(scopePredicate.clause, scopePredicate.parameters);
+        }
+        return qb
+            .orderBy('task.createdAt', 'DESC')
+            .addOrderBy('task.id', 'ASC')
+            .take(limit)
+            .getMany();
+    }
+
+    /**
      * Record visibility (EW-P1-3) — the list through `visibleTo(principal)` instead of
      * `userId = caller`: own rows, rows the caller takes part in, rows on their Teams /
      * Works (`team` + `organization`) and, for an Organization member, every
