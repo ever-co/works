@@ -28,10 +28,12 @@ export function MessageAgentButton({
     const chat = useChatContextOptional();
     const panel = useChatPanel();
     if (!chat || !panel) return null;
+    const label = t('messageAgent', { agent: agent.name });
 
     return (
         <button
             type="button"
+            title={label}
             data-testid="message-agent-button"
             onClick={() => {
                 chat.openAgentConversation({
@@ -41,12 +43,10 @@ export function MessageAgentButton({
                 });
                 panel.setOpen(true);
             }}
-            className={cn(entryButtonClass, className)}
+            className={cn(entryButtonClass, 'max-w-full', className)}
         >
             <MessageSquare className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span className="line-clamp-2 text-start">
-                {t('messageAgent', { agent: agent.name })}
-            </span>
+            <span className="min-w-0 truncate">{label}</span>
         </button>
     );
 }
