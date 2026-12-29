@@ -118,6 +118,12 @@ routing rules, per-Agent assignment — is described in
 numbered in the order they are used. Agents use the first account that works. When it is paused, has expired or its
 key was refused, the next calls use the one below it; the row marked **Used for the next call** is the one that answers now.
 
+A call doesn't have to fail for that. When the provider refuses the account in the middle of a run, because of its key,
+because no money is left on it or because it got too many requests, the same call is sent again with the next account of
+that provider, up to three accounts in all. An account without money is passed over for half an hour, one with too many
+requests for as long as the provider asks (a minute if it doesn't say), and then it is used first again. If no account
+answers, the run shows the first refusal.
+
 - **Add account** asks for a name and the provider's own secret fields, and checks the key with the provider before
   anything is saved. A stored key is never shown again, to anyone.
 - The menu of a row has **Move up**, **Move down**, **Check now**, **Rename**, **Replace key**, **Pause** and
