@@ -49,6 +49,38 @@ export interface PassedOverRuns {
 }
 
 /**
+ * Whose waiting runs a release goes through. A run in an Organization takes a
+ * place of the Organization, a run outside of one takes a place of its person.
+ * `userId` stands for all runs of a person, because credits belong to a person.
+ */
+export type WaitingRunsAccount =
+    | { readonly organizationId: string }
+    | { readonly personalUserId: string }
+    | { readonly userId: string };
+
+/** Ask only for runs behind the ones a release already looked at. */
+function leaveOutPassedOver(query: SelectQueryBuilder<AgentRun>, passedOver: PassedOverRuns): void {
+    const runIds = passedOver.runIds ?? [];
+    if (runIds.length > 0) {
+        query.andWhere('run.id NOT IN (:...passedOverRunIds)', {
+            passedOverRunIds: [...runIds],
+        });
+    }
+    const workIds = passedOver.workIds ?? [];
+    if (workIds.length > 0) {
+        query.andWhere('(run.workId IS NULL OR run.workId NOT IN (:...passedOverWorkIds))', {
+            passedOverWorkIds: [...workIds],
+        });
+    }
+    const userIds = passedOver.userIds ?? [];
+    if (userIds.length > 0) {
+        query.andWhere('run.userId NOT IN (:...passedOverUserIds)', {
+            passedOverUserIds: [...userIds],
+        });
+    }
+}
+
+/**
  * Statuses a run may be transitioned OUT OF by a normal terminal write.
  * Anything already terminal (`completed` / `failed` / `cancelled`) is left
  * alone — see {@link AgentRunRepository.casTerminal}.
@@ -1963,25 +1995,83 @@ export class AgentRunRepository {
             .where('run.agentId = :agentId', { agentId })
             .andWhere('run.status = :status', { status: 'queued' satisfies AgentRunStatus })
             .andWhere('run.queuedReason = :queuedReason', { queuedReason });
-        const runIds = passedOver.runIds ?? [];
-        if (runIds.length > 0) {
-            query.andWhere('run.id NOT IN (:...passedOverRunIds)', {
-                passedOverRunIds: [...runIds],
-            });
-        }
-        const workIds = passedOver.workIds ?? [];
-        if (workIds.length > 0) {
-            query.andWhere('(run.workId IS NULL OR run.workId NOT IN (:...passedOverWorkIds))', {
-                passedOverWorkIds: [...workIds],
-            });
-        }
-        const userIds = passedOver.userIds ?? [];
-        if (userIds.length > 0) {
-            query.andWhere('run.userId NOT IN (:...passedOverUserIds)', {
-                passedOverUserIds: [...userIds],
-            });
-        }
+        leaveOutPassedOver(query, passedOver);
         return addInsertionOrderTieBreak(query.orderBy('run.createdAt', 'ASC'), 'ASC').getOne();
+    }
+
+    /**
+     * The oldest run of an account that waits with `queuedReason`, whatever Work
+     * it is for. A run parked because the whole account was full is invisible to
+     * {@link findOldestQueuedForConcurrency} when its own Work has no run that
+     * could end, and so is a run without a Work.
+     */
+    async findOldestQueuedForAccount(
+        account: WaitingRunsAccount,
+        queuedReason: string,
+        passedOver: PassedOverRuns = {},
+    ): Promise<AgentRun | null> {
+        const query = this.repository
+            .createQueryBuilder('run')
+            .where('run.status = :status', { status: 'queued' satisfies AgentRunStatus })
+            .andWhere('run.queuedReason = :queuedReason', { queuedReason });
+        if ('organizationId' in account) {
+            query.andWhere('run.organizationId = :organizationId', {
+                organizationId: account.organizationId,
+            });
+        } else if ('personalUserId' in account) {
+            query
+                .andWhere('run.userId = :userId', { userId: account.personalUserId })
+                .andWhere('run.organizationId IS NULL');
+        } else {
+            query.andWhere('run.userId = :userId', { userId: account.userId });
+        }
+        leaveOutPassedOver(query, passedOver);
+        return addInsertionOrderTieBreak(query.orderBy('run.createdAt', 'ASC'), 'ASC').getOne();
+    }
+
+    /**
+     * The accounts that have a run waiting with `queuedReason`: every
+     * Organization, and every person with a run outside of one. The account with
+     * the oldest waiting run comes first.
+     */
+    async findAccountsWithQueuedRuns(
+        queuedReason: string,
+        limit: number,
+    ): Promise<WaitingRunsAccount[]> {
+        const personOutsideAnOrganization =
+            'CASE WHEN run.organizationId IS NULL THEN run.userId END';
+        const rows: Array<{ organizationId: string | null; userId: string | null }> =
+            await this.repository
+                .createQueryBuilder('run')
+                .select('run.organizationId', 'organizationId')
+                .addSelect(personOutsideAnOrganization, 'userId')
+                .where('run.status = :status', { status: 'queued' satisfies AgentRunStatus })
+                .andWhere('run.queuedReason = :queuedReason', { queuedReason })
+                .groupBy('run.organizationId')
+                .addGroupBy(personOutsideAnOrganization)
+                .orderBy('MIN(run.createdAt)', 'ASC')
+                .limit(Math.max(1, Math.trunc(limit)))
+                .getRawMany();
+        const accounts: WaitingRunsAccount[] = [];
+        for (const row of rows) {
+            if (row.organizationId) accounts.push({ organizationId: row.organizationId });
+            else if (row.userId) accounts.push({ personalUserId: row.userId });
+        }
+        return accounts;
+    }
+
+    /** The people who have a run waiting with `queuedReason`, the oldest run first. */
+    async findUserIdsWithQueuedRuns(queuedReason: string, limit: number): Promise<string[]> {
+        const rows: Array<{ userId: string | null }> = await this.repository
+            .createQueryBuilder('run')
+            .select('run.userId', 'userId')
+            .where('run.status = :status', { status: 'queued' satisfies AgentRunStatus })
+            .andWhere('run.queuedReason = :queuedReason', { queuedReason })
+            .groupBy('run.userId')
+            .orderBy('MIN(run.createdAt)', 'ASC')
+            .limit(Math.max(1, Math.trunc(limit)))
+            .getRawMany();
+        return rows.map((row) => row.userId).filter((userId): userId is string => !!userId);
     }
 
     /**

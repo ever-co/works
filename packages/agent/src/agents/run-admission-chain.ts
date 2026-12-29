@@ -308,25 +308,18 @@ export const workConcurrencyAdmission: RunAdmissionMiddleware = async (context, 
  * RAISE-ONLY adjustment — `max(envLimit, planLimit)`, and a plan whose
  * value is `<= 0` (the "unlimited" sentinel) switches the valve off.
  *
- * 🛑 Raise-only is not a style choice, it is what makes this safe. Three
+ * 🛑 Raise-only is not a style choice, it is what makes this safe. Two
  * things break if a plan may LOWER the ceiling:
  *
- *  1. **Parked runs would be unrecoverable.** The drain is Work-keyed:
- *     `findOldestQueuedForConcurrency` filters `run.workId`, and every
- *     caller passes the workId of a run that just went terminal. A valve
- *     scoped to the USER can park a run in a Work that then has no
- *     terminal transition to fire a drain — precisely the cross-Work case
- *     the valve exists for. The run sits `queued` until the sweeper
- *     mislabels it `stuck-timeout`.
- *  2. **It would be a cut for every existing user.** Nothing read this
+ *  1. **It would be a cut for every existing user.** Nothing read this
  *     entitlement before, so the ENFORCED status quo is this valve's env
  *     default (25). The `free` row seeded at 3 would take everyone from
  *     25 to 3 on the first deploy.
- *  3. **The plan can be resolved wrongly.** A seat-holder on someone
+ *  2. **The plan can be resolved wrongly.** A seat-holder on someone
  *     else's Enterprise org, and anyone whose plan row exists while
  *     `defaultPlanId` still says free, both resolve to `free`.
  *
- * Raise-only makes all three moot: this can never park a run that would
+ * Raise-only makes both moot: this can never park a run that would
  * not already have parked, so a wrong answer can only over-deliver.
  *
  * The per-Work valve bounds everything above it — but only on runs that

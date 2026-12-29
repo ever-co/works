@@ -1,6 +1,7 @@
 import {
     QUEUED_REASON_AGENT_PAUSED,
     QUEUED_REASON_CONCURRENCY,
+    QUEUED_REASON_INSUFFICIENT_CREDITS,
     QUEUED_REASON_KILL_SWITCH,
     QUEUED_REASON_WORK_PAUSED,
     RunDispatchGateService,
@@ -407,7 +408,8 @@ describe('AgentRunSweeperService — kill-switch-parked runs are never reaped (E
         // not stuck. Appended, so `kill-switch` still leads. APW-08 T56 then
         // APPENDED `work-budget` (an App Work run waiting for a new budget
         // period) and T49 `app-changes-paused` (waiting for the operator).
-        // Work pause then APPENDED `work-paused` (waiting for a Resume).
+        // Work pause then APPENDED `work-paused` (waiting for a Resume), and
+        // after it the runs that wait for a free place or for credits.
         expect(runs.findStuckNonTerminal).toHaveBeenCalledWith(
             expect.any(Date),
             expect.any(Number),
@@ -418,6 +420,8 @@ describe('AgentRunSweeperService — kill-switch-parked runs are never reaped (E
                 QUEUED_REASON_WORK_BUDGET,
                 QUEUED_REASON_APP_CHANGES_PAUSED,
                 QUEUED_REASON_WORK_PAUSED,
+                QUEUED_REASON_CONCURRENCY,
+                QUEUED_REASON_INSUFFICIENT_CREDITS,
             ],
         );
     });
