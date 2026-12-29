@@ -82,6 +82,7 @@
 					"backfillDays": {
 						"type": "number",
 						"title": "Historical backfill window in days on first pull (0 = off, max 90)",
+						"description": "The first read brings at most the 500 records of each object type that changed last.",
 						"default": 0,
 						"minimum": 0,
 						"maximum": 90

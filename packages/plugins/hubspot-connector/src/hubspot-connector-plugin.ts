@@ -154,6 +154,8 @@ interface HubSpotPullCursor {
 	s: string;
 	f?: 1;
 	b?: number;
+	/** `n` is a place in a read with the newest change first. */
+	o?: 1;
 }
 
 function parsePullCursor(cursor: string | undefined): HubSpotPullCursor | undefined {
@@ -328,6 +330,7 @@ export class HubSpotConnectorPlugin implements IConnectorPlugin, IEventSourcePlu
 			backfillDays: {
 				type: 'number',
 				title: 'Historical backfill window in days on first pull (0 = off, max 90)',
+				description: `The first read brings at most the ${HUBSPOT_PULL_PAGE_SIZE * HUBSPOT_BACKFILL_MAX_PAGES} records of each object type that changed last.`,
 				default: 0,
 				minimum: 0,
 				maximum: 90
@@ -498,7 +501,8 @@ export class HubSpotConnectorPlugin implements IConnectorPlugin, IEventSourcePlu
 	 *
 	 * First pull (epoch/absent watermark, no cursor): the window is
 	 * `now - backfillDays` when the opt-in backfill is on, otherwise
-	 * `now` — history stays untouched unless the user asked for it.
+	 * `now` — history stays untouched unless the user asked for it. It is
+	 * read newest change first.
 	 */
 	async pullEvents(input: EventSourcePullInput): Promise<EventSourcePullResult> {
 		const accessToken = input.settings?.accessToken;
@@ -560,7 +564,13 @@ export class HubSpotConnectorPlugin implements IConnectorPlugin, IEventSourcePlu
 			advanced = { t: nextType, s: since, ...(backfill ? { f: 1 as const } : {}), b: 0 };
 		}
 
+		// `after` is a place in one order, so later pages keep it. From the start, the newest change comes
+		// first when the page bound of a first pull may cut the end off. Every other read visits every
+		// matching record, whatever the order. The SDK types `sorts` as `string[]` and sends the objects
+		// the API expects unchanged.
+		const newestFirst = after ? cursor?.o === 1 : start.backfill;
 		const search = client.crm.objects.searchApi.doSearch(objectType, {
+			...(newestFirst ? { sorts: [{ propertyName: meta.lastModifiedProperty, direction: 'DESCENDING' }] } : {}),
 			filterGroups: [
 				{
 					filters: [
@@ -572,11 +582,6 @@ export class HubSpotConnectorPlugin implements IConnectorPlugin, IEventSourcePlu
 					]
 				}
 			],
-			// No `sorts`: the SDK types it as `string[]` while the API expects
-			// sort objects, and ordering is not load-bearing here — the
-			// server-side filter guarantees every matching record is visited
-			// across the `after` pages, and the ingest pipeline dedupes on
-			// `(source, sourceEventId)`.
 			properties: [...meta.properties],
 			limit: HUBSPOT_PULL_PAGE_SIZE,
 			...(after ? { after } : {})
@@ -605,6 +610,7 @@ export class HubSpotConnectorPlugin implements IConnectorPlugin, IEventSourcePlu
 		let next = advanced;
 		if (nextAfter && !pageBudgetExhausted) {
 			next = { t: objectType, n: nextAfter, s: since, ...(backfill ? { f: 1 as const } : {}), b: pagesUsed };
+			if (newestFirst) next.o = 1;
 		}
 
 		return next ? { events, nextCursor: JSON.stringify(next) } : { events };
