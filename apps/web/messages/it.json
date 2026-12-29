@@ -4210,7 +4210,8 @@
                     "assignees": "La persona che aggiungi riceve un avviso e può aprire e spostare questo Task, anche se è privato.",
                     "reviewers": "La persona che aggiungi può aprire e spostare questo Task, anche se è privato. Le viene chiesto quando il Task è in revisione.",
                     "approvers": "Questo Task aspetta la loro approvazione prima di poter passare a Completato. La persona che aggiungi può aprirlo, anche se è privato.",
-                    "agentApprovers": "Un Agente può approvare solo un Task che ha una pull request, e mai il proprio lavoro."
+                    "agentApprovers": "Un Agente può approvare solo un Task che ha una pull request, e mai il proprio lavoro.",
+                    "agentReviewers": "Un Agente in questo elenco non viene avviato. Aggiungilo come approvatore per far revisionare una pull request."
                 },
                 "states": {
                     "waiting": "In attesa",
@@ -4255,7 +4256,16 @@
                     "noAnswer": "La revisione è finita senza una risposta.",
                     "newCommit": "Durante la revisione è arrivato un nuovo commit, quindi la sua risposta non è stata contata.",
                     "limitReached": "Questo Task ha usato tutte le sue revisioni automatiche.",
-                    "askAgain": "Chiedi di nuovo"
+                    "askAgain": "Chiedi di nuovo",
+                    "tooLarge": "Non può revisionare: più di 60 file modificati o troppo testo.",
+                    "unreadableFile": "Non può revisionare: un file modificato non ha testo leggibile, per esempio un'immagine.",
+                    "noChanges": "Non può revisionare: la pull request non contiene modifiche.",
+                    "noPullRequest": "Non può revisionare: non c'è nessuna pull request.",
+                    "pullRequestClosed": "Non può revisionare: la pull request è chiusa.",
+                    "switchedOff": "Le revisioni degli Agenti sono disattivate qui.",
+                    "notReadable": "La revisione non è stata fatta: non è stato possibile leggere la pull request.",
+                    "askAPerson": "Chiedi l'approvazione a una persona.",
+                    "reviewerNotStarted": "Non si avvia da qui"
                 }
             },
             "activity": {

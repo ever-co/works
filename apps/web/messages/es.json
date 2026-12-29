@@ -4241,7 +4241,8 @@
                     "assignees": "La persona que añadas recibe un aviso y puede abrir y mover esta Tarea, aunque sea privada.",
                     "reviewers": "La persona que añadas puede abrir y mover esta Tarea, aunque sea privada. Se le pregunta cuando la Tarea pasa a revisión.",
                     "approvers": "Esta Tarea espera su aprobación antes de poder pasar a Hecho. La persona que añadas puede abrirla, aunque sea privada.",
-                    "agentApprovers": "Un Agente solo puede aprobar una Tarea que tenga una pull request, y nunca su propio trabajo."
+                    "agentApprovers": "Un Agente solo puede aprobar una Tarea que tenga una pull request, y nunca su propio trabajo.",
+                    "agentReviewers": "Un Agente de esta lista no se inicia. Añádelo como aprobador para que revise una pull request."
                 },
                 "states": {
                     "waiting": "En espera",
@@ -4286,7 +4287,16 @@
                     "noAnswer": "La revisión terminó sin respuesta.",
                     "newCommit": "Llegó un commit nuevo durante la revisión, así que su respuesta no contó.",
                     "limitReached": "Esta Tarea ha usado todas sus revisiones automáticas.",
-                    "askAgain": "Pedir de nuevo"
+                    "askAgain": "Pedir de nuevo",
+                    "tooLarge": "No puede revisar esto: más de 60 archivos cambiados o demasiado texto.",
+                    "unreadableFile": "No puede revisar esto: un archivo cambiado no tiene texto legible, por ejemplo una imagen.",
+                    "noChanges": "No puede revisar esto: la pull request no tiene cambios.",
+                    "noPullRequest": "No puede revisar esto: no hay ninguna pull request.",
+                    "pullRequestClosed": "No puede revisar esto: la pull request está cerrada.",
+                    "switchedOff": "Las revisiones por Agentes están desactivadas aquí.",
+                    "notReadable": "La revisión no se hizo: no se pudo leer la pull request.",
+                    "askAPerson": "Pide la aprobación a una persona.",
+                    "reviewerNotStarted": "No se inicia desde aquí"
                 }
             },
             "activity": {

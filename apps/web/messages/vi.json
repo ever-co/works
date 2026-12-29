@@ -4210,7 +4210,8 @@
                     "assignees": "Người bạn thêm sẽ nhận thông báo và có thể mở, di chuyển Task này, kể cả khi Task ở chế độ riêng tư.",
                     "reviewers": "Người bạn thêm có thể mở và di chuyển Task này, kể cả khi Task ở chế độ riêng tư. Họ được hỏi khi Task vào giai đoạn xem xét.",
                     "approvers": "Task này chờ họ phê duyệt rồi mới chuyển sang Hoàn thành được. Người bạn thêm có thể mở Task, kể cả khi Task ở chế độ riêng tư.",
-                    "agentApprovers": "Agent chỉ có thể phê duyệt Task có pull request, và không bao giờ phê duyệt công việc của chính mình."
+                    "agentApprovers": "Agent chỉ có thể phê duyệt Task có pull request, và không bao giờ phê duyệt công việc của chính mình.",
+                    "agentReviewers": "Agent trong danh sách này không được bắt đầu. Hãy thêm Agent làm người phê duyệt để được xem xét pull request."
                 },
                 "states": {
                     "waiting": "Đang chờ",
@@ -4255,7 +4256,16 @@
                     "noAnswer": "Lượt xem xét kết thúc mà không có câu trả lời.",
                     "newCommit": "Có commit mới trong lúc xem xét nên câu trả lời không được tính.",
                     "limitReached": "Task này đã dùng hết các lượt xem xét tự động.",
-                    "askAgain": "Yêu cầu lại"
+                    "askAgain": "Yêu cầu lại",
+                    "tooLarge": "Không thể xem xét: hơn 60 tệp thay đổi hoặc quá nhiều văn bản.",
+                    "unreadableFile": "Không thể xem xét: một tệp thay đổi không có văn bản đọc được, ví dụ như hình ảnh.",
+                    "noChanges": "Không thể xem xét: pull request không có thay đổi nào.",
+                    "noPullRequest": "Không thể xem xét: không có pull request.",
+                    "pullRequestClosed": "Không thể xem xét: pull request đã đóng.",
+                    "switchedOff": "Việc xem xét bởi Agent đang tắt ở đây.",
+                    "notReadable": "Lượt xem xét không chạy: không đọc được pull request.",
+                    "askAPerson": "Hãy nhờ một người phê duyệt.",
+                    "reviewerNotStarted": "Không được bắt đầu từ đây"
                 }
             },
             "activity": {

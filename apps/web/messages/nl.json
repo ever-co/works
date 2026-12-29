@@ -4210,7 +4210,8 @@
                     "assignees": "Wie je toevoegt, krijgt een melding en kan deze Taak openen en verplaatsen, ook als deze privé is.",
                     "reviewers": "Wie je toevoegt, kan deze Taak openen en verplaatsen, ook als deze privé is. Die krijgt de vraag zodra de Taak in review is.",
                     "approvers": "Deze Taak wacht op hun goedkeuring voordat deze naar Klaar kan. Wie je toevoegt, kan de Taak openen, ook als deze privé is.",
-                    "agentApprovers": "Een Agent kan alleen een Taak met een pull request goedkeuren, en nooit het eigen werk."
+                    "agentApprovers": "Een Agent kan alleen een Taak met een pull request goedkeuren, en nooit het eigen werk.",
+                    "agentReviewers": "Een Agent in deze lijst wordt niet gestart. Voeg hem toe als goedkeurder om een pull request te laten reviewen."
                 },
                 "states": {
                     "waiting": "Wacht",
@@ -4255,7 +4256,16 @@
                     "noAnswer": "De review eindigde zonder antwoord.",
                     "newCommit": "Tijdens de review kwam er een nieuwe commit, dus het antwoord telde niet.",
                     "limitReached": "Deze Taak heeft al zijn automatische reviews gebruikt.",
-                    "askAgain": "Opnieuw vragen"
+                    "askAgain": "Opnieuw vragen",
+                    "tooLarge": "Kan dit niet reviewen: meer dan 60 gewijzigde bestanden of te veel tekst.",
+                    "unreadableFile": "Kan dit niet reviewen: een gewijzigd bestand heeft geen leesbare tekst, bijvoorbeeld een afbeelding.",
+                    "noChanges": "Kan dit niet reviewen: de pull request bevat geen wijzigingen.",
+                    "noPullRequest": "Kan dit niet reviewen: er is geen pull request.",
+                    "pullRequestClosed": "Kan dit niet reviewen: de pull request is gesloten.",
+                    "switchedOff": "Reviews door Agents staan hier uit.",
+                    "notReadable": "De review is niet uitgevoerd: de pull request kon niet worden gelezen.",
+                    "askAPerson": "Vraag een persoon om goedkeuring.",
+                    "reviewerNotStarted": "Wordt hier niet gestart"
                 }
             },
             "activity": {

@@ -4210,7 +4210,8 @@
                     "assignees": "Orang yang Anda tambahkan mendapat pemberitahuan serta dapat membuka dan memindahkan Tugas ini, meskipun bersifat pribadi.",
                     "reviewers": "Orang yang Anda tambahkan dapat membuka dan memindahkan Tugas ini, meskipun bersifat pribadi. Orang itu ditanya saat Tugas masuk peninjauan.",
                     "approvers": "Tugas ini menunggu persetujuan mereka sebelum dapat dipindahkan ke Selesai. Orang yang Anda tambahkan dapat membukanya, meskipun bersifat pribadi.",
-                    "agentApprovers": "Agen hanya dapat menyetujui Tugas yang memiliki pull request, dan tidak pernah pekerjaannya sendiri."
+                    "agentApprovers": "Agen hanya dapat menyetujui Tugas yang memiliki pull request, dan tidak pernah pekerjaannya sendiri.",
+                    "agentReviewers": "Agen dalam daftar ini tidak dimulai. Tambahkan sebagai pemberi persetujuan agar ia meninjau pull request."
                 },
                 "states": {
                     "waiting": "Menunggu",
@@ -4255,7 +4256,16 @@
                     "noAnswer": "Peninjauan berakhir tanpa jawaban.",
                     "newCommit": "Ada commit baru selama peninjauan, jadi jawabannya tidak dihitung.",
                     "limitReached": "Tugas ini sudah memakai semua peninjauan otomatisnya.",
-                    "askAgain": "Minta lagi"
+                    "askAgain": "Minta lagi",
+                    "tooLarge": "Tidak dapat meninjau ini: lebih dari 60 file berubah atau teksnya terlalu banyak.",
+                    "unreadableFile": "Tidak dapat meninjau ini: sebuah file yang berubah tidak memiliki teks yang dapat dibaca, misalnya gambar.",
+                    "noChanges": "Tidak dapat meninjau ini: pull request tidak berisi perubahan.",
+                    "noPullRequest": "Tidak dapat meninjau ini: tidak ada pull request.",
+                    "pullRequestClosed": "Tidak dapat meninjau ini: pull request sudah ditutup.",
+                    "switchedOff": "Peninjauan oleh Agen dimatikan di sini.",
+                    "notReadable": "Peninjauan tidak berjalan: pull request tidak dapat dibaca.",
+                    "askAPerson": "Minta persetujuan seseorang.",
+                    "reviewerNotStarted": "Tidak dimulai dari sini"
                 }
             },
             "activity": {

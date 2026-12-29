@@ -4241,7 +4241,8 @@
                     "assignees": "Eine Person, die Sie hinzufügen, wird benachrichtigt und kann diese Aufgabe öffnen und verschieben, auch wenn sie privat ist.",
                     "reviewers": "Eine Person, die Sie hinzufügen, kann diese Aufgabe öffnen und verschieben, auch wenn sie privat ist. Sie wird gefragt, sobald die Aufgabe geprüft werden kann.",
                     "approvers": "Diese Aufgabe wartet auf ihre Freigabe, bevor sie auf Erledigt gesetzt werden kann. Eine Person, die Sie hinzufügen, kann sie öffnen, auch wenn sie privat ist.",
-                    "agentApprovers": "Ein Agent kann nur eine Aufgabe mit Pull Request freigeben und nie die eigene Arbeit."
+                    "agentApprovers": "Ein Agent kann nur eine Aufgabe mit Pull Request freigeben und nie die eigene Arbeit.",
+                    "agentReviewers": "Ein Agent in dieser Liste wird nicht gestartet. Fügen Sie ihn als Freigebenden hinzu, damit er einen Pull Request prüft."
                 },
                 "states": {
                     "waiting": "Ausstehend",
@@ -4286,7 +4287,16 @@
                     "noAnswer": "Die Prüfung endete ohne Antwort.",
                     "newCommit": "Während der Prüfung kam ein neuer Commit, deshalb zählte die Antwort nicht.",
                     "limitReached": "Diese Aufgabe hat alle automatischen Prüfungen aufgebraucht.",
-                    "askAgain": "Erneut fragen"
+                    "askAgain": "Erneut fragen",
+                    "tooLarge": "Kann das nicht prüfen: mehr als 60 geänderte Dateien oder zu viel Text.",
+                    "unreadableFile": "Kann das nicht prüfen: Eine geänderte Datei hat keinen lesbaren Text, zum Beispiel ein Bild.",
+                    "noChanges": "Kann das nicht prüfen: Der Pull Request enthält keine Änderungen.",
+                    "noPullRequest": "Kann das nicht prüfen: Es gibt keinen Pull Request.",
+                    "pullRequestClosed": "Kann das nicht prüfen: Der Pull Request ist geschlossen.",
+                    "switchedOff": "Prüfungen durch Agenten sind hier ausgeschaltet.",
+                    "notReadable": "Die Prüfung lief nicht: Der Pull Request konnte nicht gelesen werden.",
+                    "askAPerson": "Bitten Sie eine Person um die Freigabe.",
+                    "reviewerNotStarted": "Wird von hier nicht gestartet"
                 }
             },
             "activity": {

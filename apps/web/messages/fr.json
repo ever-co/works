@@ -4241,7 +4241,8 @@
                     "assignees": "La personne que vous ajoutez reçoit une notification et peut ouvrir et déplacer cette Tâche, même si elle est privée.",
                     "reviewers": "La personne que vous ajoutez peut ouvrir et déplacer cette Tâche, même si elle est privée. Elle est sollicitée dès que la Tâche est en relecture.",
                     "approvers": "Cette Tâche attend leur approbation avant de pouvoir passer à Terminé. La personne que vous ajoutez peut l'ouvrir, même si elle est privée.",
-                    "agentApprovers": "Un Agent ne peut approuver qu'une Tâche qui a une pull request, et jamais son propre travail."
+                    "agentApprovers": "Un Agent ne peut approuver qu'une Tâche qui a une pull request, et jamais son propre travail.",
+                    "agentReviewers": "Un Agent de cette liste ne démarre pas. Ajoutez-le comme approbateur pour qu'il relise une pull request."
                 },
                 "states": {
                     "waiting": "En attente",
@@ -4286,7 +4287,16 @@
                     "noAnswer": "La relecture s'est terminée sans réponse.",
                     "newCommit": "Un nouveau commit est arrivé pendant la relecture, sa réponse n'a donc pas compté.",
                     "limitReached": "Cette Tâche a utilisé toutes ses relectures automatiques.",
-                    "askAgain": "Redemander"
+                    "askAgain": "Redemander",
+                    "tooLarge": "Relecture impossible : plus de 60 fichiers modifiés ou trop de texte.",
+                    "unreadableFile": "Relecture impossible : un fichier modifié n'a pas de texte lisible, par exemple une image.",
+                    "noChanges": "Relecture impossible : la pull request ne contient aucune modification.",
+                    "noPullRequest": "Relecture impossible : il n'y a pas de pull request.",
+                    "pullRequestClosed": "Relecture impossible : la pull request est fermée.",
+                    "switchedOff": "Les relectures par des Agents sont désactivées ici.",
+                    "notReadable": "La relecture n'a pas eu lieu : la pull request n'a pas pu être lue.",
+                    "askAPerson": "Demandez l'approbation à une personne.",
+                    "reviewerNotStarted": "Ne démarre pas d'ici"
                 }
             },
             "activity": {

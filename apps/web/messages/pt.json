@@ -4210,7 +4210,8 @@
                     "assignees": "A pessoa que você adiciona recebe um aviso e pode abrir e mover esta tarefa, mesmo que seja privada.",
                     "reviewers": "A pessoa que você adiciona pode abrir e mover esta tarefa, mesmo que seja privada. A pergunta chega quando a tarefa entra em revisão.",
                     "approvers": "Esta tarefa espera pela aprovação deles antes de poder ir para Concluído. A pessoa que você adiciona pode abri-la, mesmo que seja privada.",
-                    "agentApprovers": "Um Agente só pode aprovar uma tarefa que tenha um pull request, e nunca o próprio trabalho."
+                    "agentApprovers": "Um Agente só pode aprovar uma tarefa que tenha um pull request, e nunca o próprio trabalho.",
+                    "agentReviewers": "Um Agente desta lista não é iniciado. Adicione-o como aprovador para que ele revise um pull request."
                 },
                 "states": {
                     "waiting": "Aguardando",
@@ -4255,7 +4256,16 @@
                     "noAnswer": "A revisão terminou sem resposta.",
                     "newCommit": "Um novo commit chegou durante a revisão, então a resposta dela não contou.",
                     "limitReached": "Esta tarefa já usou todas as revisões automáticas.",
-                    "askAgain": "Pedir de novo"
+                    "askAgain": "Pedir de novo",
+                    "tooLarge": "Não pode revisar isto: mais de 60 arquivos alterados ou texto demais.",
+                    "unreadableFile": "Não pode revisar isto: um arquivo alterado não tem texto legível, por exemplo uma imagem.",
+                    "noChanges": "Não pode revisar isto: o pull request não tem alterações.",
+                    "noPullRequest": "Não pode revisar isto: não há pull request.",
+                    "pullRequestClosed": "Não pode revisar isto: o pull request está fechado.",
+                    "switchedOff": "As revisões por Agentes estão desativadas aqui.",
+                    "notReadable": "A revisão não foi feita: não foi possível ler o pull request.",
+                    "askAPerson": "Peça a aprovação de uma pessoa.",
+                    "reviewerNotStarted": "Não é iniciado daqui"
                 }
             },
             "activity": {

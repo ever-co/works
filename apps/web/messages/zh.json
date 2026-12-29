@@ -4210,7 +4210,8 @@
                     "assignees": "你添加的人会收到通知，并且即使此任务是私有的，也可以打开和移动它。",
                     "reviewers": "你添加的人即使在此任务为私有时，也可以打开和移动它。任务进入审阅后会询问此人。",
                     "approvers": "此任务需要他们批准后才能移至“完成”。你添加的人即使在任务为私有时也可以打开它。",
-                    "agentApprovers": "智能体只能批准有拉取请求的任务，且不能批准自己的工作。"
+                    "agentApprovers": "智能体只能批准有拉取请求的任务，且不能批准自己的工作。",
+                    "agentReviewers": "此列表中的智能体不会启动。要让它审阅拉取请求，请将其添加为审批人。"
                 },
                 "states": {
                     "waiting": "等待中",
@@ -4255,7 +4256,16 @@
                     "noAnswer": "审阅结束但没有答复。",
                     "newCommit": "审阅期间出现了新的提交，因此其答复未被计入。",
                     "limitReached": "此任务已用完所有自动审阅次数。",
-                    "askAgain": "再次请求"
+                    "askAgain": "再次请求",
+                    "tooLarge": "无法审阅：更改的文件超过 60 个，或文本过多。",
+                    "unreadableFile": "无法审阅：有更改的文件没有可读文本，例如图片。",
+                    "noChanges": "无法审阅：拉取请求没有更改。",
+                    "noPullRequest": "无法审阅：没有拉取请求。",
+                    "pullRequestClosed": "无法审阅：拉取请求已关闭。",
+                    "switchedOff": "此处已关闭智能体审阅。",
+                    "notReadable": "审阅未进行：无法读取拉取请求。",
+                    "askAPerson": "请让真人批准。",
+                    "reviewerNotStarted": "不会从这里启动"
                 }
             },
             "activity": {

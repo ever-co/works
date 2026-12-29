@@ -4210,7 +4210,8 @@
                     "assignees": "Eklediğiniz kişi bildirim alır ve özel olsa bile bu Görevi açıp taşıyabilir.",
                     "reviewers": "Eklediğiniz kişi, özel olsa bile bu Görevi açıp taşıyabilir. Görev incelemeye geçince kendisine sorulur.",
                     "approvers": "Bu Görev, Tamamlandı durumuna geçmeden önce onların onayını bekler. Eklediğiniz kişi, özel olsa bile Görevi açabilir.",
-                    "agentApprovers": "Bir Ajan yalnızca pull request'i olan bir Görevi onaylayabilir, kendi işini asla onaylayamaz."
+                    "agentApprovers": "Bir Ajan yalnızca pull request'i olan bir Görevi onaylayabilir, kendi işini asla onaylayamaz.",
+                    "agentReviewers": "Bu listedeki bir Ajan başlatılmaz. Bir pull request'i gözden geçirmesi için onu onaylayan olarak ekleyin."
                 },
                 "states": {
                     "waiting": "Bekliyor",
@@ -4255,7 +4256,16 @@
                     "noAnswer": "Gözden geçirme yanıtsız sona erdi.",
                     "newCommit": "Gözden geçirme sırasında yeni bir commit geldi, bu yüzden yanıtı sayılmadı.",
                     "limitReached": "Bu Görev tüm otomatik gözden geçirmelerini kullandı.",
-                    "askAgain": "Tekrar iste"
+                    "askAgain": "Tekrar iste",
+                    "tooLarge": "Bunu gözden geçiremez: 60'tan fazla değişen dosya veya çok fazla metin var.",
+                    "unreadableFile": "Bunu gözden geçiremez: değişen bir dosyada okunabilir metin yok, örneğin bir resim.",
+                    "noChanges": "Bunu gözden geçiremez: pull request'te değişiklik yok.",
+                    "noPullRequest": "Bunu gözden geçiremez: pull request yok.",
+                    "pullRequestClosed": "Bunu gözden geçiremez: pull request kapalı.",
+                    "switchedOff": "Ajanların gözden geçirmeleri burada kapalı.",
+                    "notReadable": "Gözden geçirme yapılmadı: pull request okunamadı.",
+                    "askAPerson": "Bir kişiden onay isteyin.",
+                    "reviewerNotStarted": "Buradan başlatılmaz"
                 }
             },
             "activity": {
