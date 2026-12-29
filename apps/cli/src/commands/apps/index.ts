@@ -79,14 +79,19 @@ command(
     )
     .option(
         '--project <slug>',
-        'Create a public static App in an existing One development environment with --target',
+        'Use an existing One development project with --target or --server-group',
+    )
+    .option(
+        '--server-group <name>',
+        'Select a healthy node in a One server group. Add --target if several match',
     )
     .option('--resource <id>', 'Existing One static resource (res_…, uses ONE_URL and ONE_API_KEY)')
     .option(
         '--approve-plan <sha256>',
         'Approve exactly the planHash from a static deployment dry run',
     )
-    .option('--local', 'Run on loopback in the foreground')
+    .option('--local', 'Use the local One gateway (the default)')
+    .option('--no-run', 'Install locally without starting the gateway')
     .option('--dry-run', 'Verify and plan without deploying')
     .action((url, options) => runApp(options.json, () => installRelease(url, options)));
 

@@ -80,6 +80,18 @@ checks the latest signed release against the saved key. Without a trusted key th
 installer requests approval. An absolute path in the shell's `ONE_APP_PUBLISHER_KEY`
 can also supply a trusted PEM when no repository key has been saved.
 
+To save the verified App for offline use and leave its local gateway stopped,
+run the following commands. The first command installs the release and remembers
+the publisher for this repository. The second starts the saved copy.
+
+```bash
+works apps install "$repo" --via one --publisher-sha256 "$key" --remember-publisher --no-run
+ever one app run one-app-example
+```
+
+Use `--dry-run` for verification alone. You cannot combine it or a remote
+destination with `--no-run`.
+
 For offline verification, supply a trusted PEM or a previously saved key and
 add `--release-file /path/to/ever-app-release.json`.
 For online verification, `--require-asset-digest` additionally checks the GitHub
@@ -114,7 +126,7 @@ The signature covers the package. The publisher supplies the commit identifier.
 
 ## Deploy a signed release with One
 
-Only `--resource` and `--target` pass the caller's `ONE_URL` and `ONE_API_KEY` to
+Only `--resource`, `--target` and `--server-group` pass the caller's `ONE_URL` and `ONE_API_KEY` to
 One. Set them in your shell. Works excludes its own tokens and ignores project
 `.env` values when launching One. Use `--target tgt_…` for a public digest-pinned
 container and review its plan with `--dry-run`.
@@ -125,9 +137,9 @@ Use your own signed public release and trusted key for either static deployment 
 ### Create a static App in an existing One project
 
 Select an App project with an unprotected development environment and a healthy
-workspace target (node, Kubernetes or GitOps). Use `--project` with `--target`.
-One prepares a **public HTTP route on port 8080** and a static build of `public/`.
-This command does not create projects or provision capacity.
+workspace target (node, Kubernetes or GitOps). One builds `public/` for port 8080.
+A node gets a public HTTP route. Kubernetes and GitOps get a cluster-internal
+Service without ingress. The project and capacity must already exist.
 
 ```bash
 repo=https://github.com/OWNER/paper/releases/tag/v1.0.0
@@ -137,8 +149,8 @@ works apps install "$repo" --via one --publisher-key publisher.pem \
   --project "$project" --target "$target" --dry-run --json
 ```
 
-Review the publisher, package, project, development environment, target and public
-route. Set `planHash` to the exact hash returned in this plan. A plan for a
+Review the publisher, package, project, development environment, target and
+network exposure. Set `planHash` to the exact hash returned in this plan. A plan for a
 different destination cannot approve this deployment.
 
 ```bash
@@ -149,6 +161,21 @@ works apps install "$repo" --via one --publisher-key publisher.pem \
 Repeating a successful install reuses the matching resource. If the name is
 already taken by a different App or the resource has custom settings, One
 stops for review. Inspect that resource before considering an explicit update.
+
+### Choose one node from a server group
+
+For a signed public static App, use an existing One server group to narrow placement.
+
+```bash
+ever one app targets --server-group west
+works apps install "$repo" --via one --publisher-key publisher.pem \
+  --project "$project" --server-group west --dry-run --json
+```
+
+If several healthy nodes match, add `--target tgt_ID` to select one.
+Keep the same group and target options when replacing `--dry-run` with
+`--approve-plan "$planHash"`. One checks membership and the approved group settings
+again. The App runs on a single node.
 
 ### Update an existing static App
 
@@ -221,18 +248,20 @@ output and maps its person-action exit to 3.
 
 After building the CLI, run `node --test apps/cli/test/apps-smoke.mjs` from the
 repository root to check both starters. On POSIX (including WSL), with a build
-of `ever-one` that supports `app pack` and `install` on PATH, run
+of `ever-one` that supports `app pack` and `install --no-run` on PATH, run
 `node --test apps/cli/test/apps-release-smoke.mjs` to sign a temporary App,
-verify it offline, reject a project-supplied key and a different digest, compare
-the loopback response with the signed file and check saved publisher trust.
+verify it offline, reject a project-supplied key and a different digest, save
+the release without launching, then use the remembered publisher to serve it
+and compare the loopback response with the signed file.
 The test uses an isolated home directory.
 
 On Linux or WSL, run `python3 apps/cli/test/apps-resource-smoke.py` as a regular
 user with Node, Git, zstd, PostgreSQL's `initdb` and `pg_ctl`, and `ever-one` on
 PATH. It starts a disposable database and One server, signs the Works static
 starter and checks both an existing resource and a new development placement.
-It verifies that missing or mismatched approvals write nothing, then checks the
-uploaded bytes, release status and replay behavior with test executors.
+It checks that empty and mismatched server groups and missing or mismatched
+approvals leave the project unchanged. It then verifies the uploaded bytes,
+release status and replay behavior with test executors.
 No external provider account is used.
 
 Documentation: [docs.ever.works/cli](https://docs.ever.works/cli/)

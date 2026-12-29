@@ -89,13 +89,13 @@ def scenario(root, env, origin, binary):
     cookies = http.cookiejar.CookieJar()
     browser = build_opener(ProxyHandler({}), HTTPCookieProcessor(cookies))
 
-    def api(path, body=None):
+    def api(path, body=None, method=None):
         headers = {"Content-Type": "application/json"}
         for cookie in cookies:
             if cookie.name == "one_csrf":
                 headers["x-one-csrf"] = cookie.value
         req = Request(origin + path, json.dumps(body).encode() if body is not None else None,
-                      headers)
+                      headers, method=method)
         try:
             with browser.open(req, timeout=10) as response:
                 return json.loads(response.read() or "null")
@@ -201,6 +201,16 @@ def scenario(root, env, origin, binary):
     def resources():
         return json.loads(run(binary, "resources", "list", "--project", other["slug"],
                               "--env", "development", "--json"))
+
+    group = api("/v1/compute/server-groups/west", {"selector": "zone=west"}, method="PUT")
+    assert group["servers"] == []
+    empty = works(*release, "--project", other["slug"], "--server-group", "west",
+                  "--dry-run", expected=2)
+    assert empty["status"] == "refused" and "no healthy workspace node" in empty["reason"]
+    outside = works(*placement, "--server-group", "west", "--dry-run", expected=2)
+    assert outside["status"] == "refused" and "outside the selected server group" in outside["reason"]
+    assert resources() == []
+    print("One rejected empty and mismatched server groups before creating resources.")
 
     proposal = works(*placement, "--dry-run")
     assert proposal["status"] == "planned" and proposal["environment"] == "development"

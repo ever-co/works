@@ -39,6 +39,9 @@ interface Options {
     releaseFile?: string;
     target?: string;
     project?: string;
+    serverGroup?: string;
+    /** Commander represents --no-run as run: false. */
+    run?: boolean;
     dryRun?: boolean;
     local?: boolean;
     json?: boolean;
@@ -74,7 +77,10 @@ export async function installRelease(url: string, options: Options): Promise<voi
     if (options.via !== 'one') usage('Select the release installer explicitly with --via one.');
     if (options.publisherKey === '' || options.releaseFile === '')
         usage('Supply a nonempty file path.');
-    const remote = options.resource !== undefined || options.target !== undefined;
+    const placement = options.target !== undefined || options.serverGroup !== undefined;
+    const remote = options.resource !== undefined || placement;
+    if (options.run === false && (remote || options.dryRun))
+        usage('Use --no-run only for a local install without --dry-run.');
     if (options.publisherSha256 !== undefined) {
         if (!/^(?:sha256:)?[a-fA-F0-9]{64}$/.test(options.publisherSha256))
             usage('Supply the full 64-digit SHA-256 of the publisher DER public key.');
@@ -88,11 +94,16 @@ export async function installRelease(url: string, options: Options): Promise<voi
         usage('Remember a publisher only on a local install with an explicit key or fingerprint.');
     if (options.requireAssetDigest && options.releaseFile)
         usage('GitHub asset verification requires an online release. Omit --release-file.');
-    if ((remote && options.local) || (options.target && options.resource))
-        usage('Choose only one of --local, --target or --resource.');
+    if ((remote && options.local) || (placement && options.resource !== undefined))
+        usage('Choose a local install, an existing resource or a One target placement.');
+    if (options.serverGroup !== undefined) {
+        if (!options.project) usage('Use --server-group with a One --project.');
+        if (!/^[A-Za-z0-9](?:[A-Za-z0-9_.-]{0,61}[A-Za-z0-9])?$/.test(options.serverGroup))
+            usage('Supply a One server group name of up to 63 characters.');
+    }
     if (options.project !== undefined) {
-        if (!options.target)
-            usage('Use --project with an explicit One --target for a public static App.');
+        if (!placement)
+            usage('Use --project with --target or --server-group for a public static App.');
         if (!/^[a-z0-9][a-z0-9-]{0,99}$/.test(options.project))
             usage('Supply the existing One App project slug in lowercase.');
     }
@@ -125,9 +136,11 @@ export async function installRelease(url: string, options: Options): Promise<voi
     if (options.releaseFile) args.push('--release-file', resolve(options.releaseFile));
     if (options.target) args.push('--target', options.target);
     if (options.project) args.push('--project', options.project);
+    if (options.serverGroup) args.push('--server-group', options.serverGroup);
     if (options.resource) args.push('--resource', options.resource);
     if (options.approvePlan) args.push('--approve-plan', options.approvePlan);
     if (options.local) args.push('--local');
+    if (options.run === false) args.push('--no-run');
     if (options.dryRun) args.push('--dry-run');
     if (options.json) args.push('--json');
 

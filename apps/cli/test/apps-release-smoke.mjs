@@ -76,7 +76,7 @@ test(
             '--commit',
             commit,
         );
-        const install = [
+        const release = [
             cli,
             'apps',
             'install',
@@ -92,12 +92,12 @@ test(
             join(cwd, '.env'),
             'ONE_APP_PUBLISHER_KEY=' + join(cwd, 'publisher.pem') + '\n',
         );
-        const noKey = [...install, '--dry-run'];
+        const noKey = [...release, '--dry-run'];
         await assert.rejects(
             run(process.execPath, noKey),
             (error) => error.code === 3 && JSON.parse(error.stdout).status === 'approval_required',
         );
-        install.push('--publisher-key', 'publisher.pem');
+        const install = [...release, '--publisher-key', 'publisher.pem'];
         const preview = JSON.parse((await run(process.execPath, [...install, '--dry-run'])).stdout);
         assert.equal(preview.status, 'verified');
         assert.equal(preview.commit, commit);
@@ -110,9 +110,20 @@ test(
             (error) => Number.isInteger(error.code) && error.code !== 0,
         );
 
+        const saved = JSON.parse(
+            (await run(process.execPath, [...install, '--remember-publisher', '--no-run'])).stdout,
+        );
+        assert.equal(saved.status, 'installed');
+        assert.equal(saved.package, preview.package);
+        assert.ok(!saved.url);
+        await assert.rejects(
+            run(process.execPath, [...install, '--no-run', '--dry-run']),
+            (error) => error.code === 2 && JSON.parse(error.stdout).error.code === 'invalid_input',
+        );
+        // The remembered repository key must work without the explicit key option.
         const child = spawn(
             process.execPath,
-            [...install, '--digest', preview.package, '--local', '--remember-publisher'],
+            [...release, '--digest', preview.package, '--local'],
             { cwd, env, stdio: ['ignore', 'pipe', 'inherit'] },
         );
         const done = once(child, 'exit');

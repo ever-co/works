@@ -9,6 +9,7 @@ const url = 'https://github.com/example/notes';
 const opts = { via: 'one', publisherKey: 'key with spaces.pub' };
 const resource = 'res_01ARZ3NDEKTSV4RRFFQ69G5FAV';
 const project = 'paper-2';
+const serverGroup = 'west_2.dev-A';
 const target = 'tgt_01ARZ3NDEKTSV4RRFFQ69G5FAV';
 const approvePlan = 'sha256:' + 'b'.repeat(64);
 const publisherSha256 = 'a'.repeat(64);
@@ -85,6 +86,33 @@ describe('independent publisher release', () => {
         await running;
     });
 
+    it('saves a verified release without starting it or passing One credentials', async () => {
+        vi.stubEnv('ONE_API_KEY', 'one-only');
+        vi.stubEnv('ONE_URL', 'https://one.example');
+        vi.resetModules();
+        const installer = await import('../install');
+        const child = new EventEmitter();
+        launch.mockReturnValue(child);
+        const running = installer.installRelease(url, {
+            ...opts,
+            run: false,
+            rememberPublisher: true,
+        });
+        const [, args, { env }] = launch.mock.calls[0];
+        expect(args).toEqual([
+            'install',
+            url,
+            '--publisher-key',
+            resolve(opts.publisherKey),
+            '--remember-publisher',
+            '--no-run',
+        ]);
+        expect(env).not.toHaveProperty('ONE_API_KEY');
+        expect(env).not.toHaveProperty('ONE_URL');
+        child.emit('close', 0);
+        await running;
+    });
+
     it('forwards opt-in publisher trust and optional online asset verification', async () => {
         const child = new EventEmitter();
         launch.mockReturnValue(child);
@@ -141,6 +169,16 @@ describe('independent publisher release', () => {
             destination: { project, target },
             flags: ['--target', target, '--project', project],
         },
+        {
+            name: 'server group',
+            destination: { project, serverGroup },
+            flags: ['--project', project, '--server-group', serverGroup],
+        },
+        {
+            name: 'specific group member',
+            destination: { project, target, serverGroup },
+            flags: ['--target', target, '--project', project, '--server-group', serverGroup],
+        },
     ])(
         'plans and confirms a One $name deployment with the exact returned hash',
         async ({ destination, flags }) => {
@@ -149,6 +187,9 @@ describe('independent publisher release', () => {
             vi.stubEnv('EVER_WORKS_TOKEN', 'never-forward');
             vi.resetModules();
             const installer = await import('../install');
+            // Project .env is loaded only after importing the installer.
+            vi.stubEnv('ONE_URL', 'https://project.example');
+            vi.stubEnv('ONE_API_KEY', 'from-project');
             const options = {
                 via: 'one',
                 publisherSha256: 'sha256:' + publisherSha256,
@@ -196,6 +237,20 @@ describe('independent publisher release', () => {
             { ...opts, resource: 'res_short' },
             { ...opts, resource: 'res_8' + 'A'.repeat(25) },
             { ...opts, resource, target: 'tgt_prod' },
+            { ...opts, run: false, target },
+            { ...opts, run: false, resource },
+            { ...opts, run: false, dryRun: true },
+            { ...opts, run: false, project, serverGroup },
+            { ...opts, serverGroup },
+            { ...opts, target, serverGroup },
+            { ...opts, project, serverGroup, resource },
+            { ...opts, project, serverGroup, local: true },
+            { ...opts, project, serverGroup, rememberPublisher: true },
+            { ...opts, project, serverGroup: '' },
+            { ...opts, project, serverGroup: '--flag' },
+            { ...opts, project, serverGroup: 'west.' },
+            { ...opts, project, serverGroup: 'west east' },
+            { ...opts, project, serverGroup: 'x'.repeat(64) },
             { ...opts, project },
             { ...opts, project, resource },
             { ...opts, project, target, resource },
