@@ -38,7 +38,9 @@ export function EmptyState({ title, description, action, icon, helpTarget }: Emp
                     </svg>
                 </div>
             )}
-            <h3 className="text-lg font-semibold text-text dark:text-text-dark mb-2">{title}</h3>
+            <h3 className="text-lg font-semibold text-text dark:text-text-dark text-center mb-2">
+                {title}
+            </h3>
             {description && (
                 <p className="text-sm text-text-muted dark:text-text-muted-dark text-center max-w-sm mb-6">
                     {description}
