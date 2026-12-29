@@ -144,6 +144,24 @@ describe('TaskPeoplePanel', () => {
         expect(screen.queryByRole('button', { name: 'Ask again' })).not.toBeInTheDocument();
     });
 
+    it('says beside an answer about an older commit that no review of the newest one comes', () => {
+        const people = waitingForCritic({ reason: 'reviews-used-up', askAgain: 'no', at: null });
+        const [critic] = people.approvers;
+        show({ people: { ...people, approvers: [{ ...critic, state: 'rejected' }] } });
+
+        const sentence = 'This Task has used all its automatic reviews.';
+        expect(screen.getByText(sentence)).toBeInTheDocument();
+        expect(screen.getByText('Ask a person to approve.')).toBeInTheDocument();
+    });
+
+    it('says nothing about a failed review once the Agent has answered', () => {
+        const people = waitingForCritic({ reason: 'run-failed' });
+        const [critic] = people.approvers;
+        show({ people: { ...people, approvers: [{ ...critic, state: 'approved' }] } });
+
+        expect(screen.queryByTestId('task-agent-review')).not.toBeInTheDocument();
+    });
+
     it('asks for no person when the Task needs no approval', () => {
         const review = { reason: 'no-pull-request', askAgain: 'no', at: null } as const;
         show({ people: waitingForCritic(review), approvalRequired: false });

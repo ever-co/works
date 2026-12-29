@@ -75,11 +75,16 @@ function reviewOf(person: AnyPerson): { answeredAt: string | null; feedback: str
     return { answeredAt: answeredAt ?? null, feedback: feedback ?? null };
 }
 
-/** The review by an Agent the Task waits for. An answered one says it in the Agent's state. */
+/**
+ * The review by an Agent the Task waits for. An answered one says it in the Agent's state, unless
+ * that answer is about an older commit and no review of the newest one was started.
+ */
 function awaitedAgentReview(person: AnyPerson, inReview: boolean): TaskAgentLastReview | null {
     const review = 'lastReview' in person ? person.lastReview : null;
-    const isAwaited = inReview && 'state' in person && person.state === 'pending';
-    return isAwaited ? (review ?? null) : null;
+    if (!inReview || !review || !('state' in person)) return null;
+    const wasNeverStarted = review.status === 'not-run' && review.at === null;
+    const isAwaited = person.state === 'pending' || wasNeverStarted;
+    return isAwaited ? review : null;
 }
 
 /** A Task starts its assignees and asks its approvers. Nothing starts an Agent asked to review. */
