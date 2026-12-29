@@ -215,7 +215,7 @@ export function KbClassifyModal({
                     >
                         {t('title', { count: files.length })}
                     </h2>
-                    <p className="text-xs text-text-muted dark:text-text-muted-dark/70">
+                    <p className="text-xs text-text-muted dark:text-text-secondary-dark">
                         {t('subtitle')}
                     </p>
                 </header>
@@ -349,7 +349,7 @@ export function KbClassifyModal({
                                     'bg-card/30 dark:bg-card-primary-dark/20',
                                 )}
                             >
-                                <span className="text-text-muted dark:text-text-muted-dark/70">
+                                <span className="text-text-muted dark:text-text-secondary-dark">
                                     {file.name}
                                 </span>
                                 <input

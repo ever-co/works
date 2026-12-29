@@ -172,7 +172,7 @@ export async function KbDocumentView({
                 {doc.description ? (
                     <p
                         dir="auto"
-                        className="text-sm text-text-secondary dark:text-text-secondary-dark/80"
+                        className="text-sm text-text-secondary dark:text-text-secondary-dark"
                     >
                         {doc.description}
                     </p>
@@ -191,7 +191,7 @@ export async function KbDocumentView({
                         content={doc.workId ? rewriteWikilinks(doc.body, doc.workId) : doc.body}
                     />
                 ) : (
-                    <p className="text-sm italic text-text-muted dark:text-text-muted-dark/60">
+                    <p className="text-sm italic text-text-muted dark:text-text-secondary-dark">
                         {t('document.emptyBody')}
                     </p>
                 )}

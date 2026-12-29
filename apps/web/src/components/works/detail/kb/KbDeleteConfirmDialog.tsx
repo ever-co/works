@@ -87,7 +87,10 @@ export function KbDeleteConfirmDialog({
                     >
                         {title}
                     </h2>
-                    <p id={bodyId} className="text-sm text-text-muted dark:text-text-muted-dark/70">
+                    <p
+                        id={bodyId}
+                        className="text-sm text-text-muted dark:text-text-secondary-dark"
+                    >
                         {body}
                     </p>
                 </header>

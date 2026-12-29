@@ -194,14 +194,14 @@ export function KbSearchPalette({
                 className={cn(
                     'inline-flex items-center gap-2 rounded-md border px-3 py-1.5 text-xs',
                     'border-border bg-card/40 dark:border-border-dark dark:bg-card-primary-dark/30',
-                    'text-text-secondary dark:text-text-secondary-dark/80',
+                    'text-text-secondary dark:text-text-secondary-dark',
                     'hover:bg-card-hover dark:hover:bg-card-primary-dark/50',
                 )}
             >
                 <span aria-hidden="true">🔍</span>
                 <span>{t('triggerLabel')}</span>
                 <span className="ms-2 flex">
-                    <kbd className="rounded border border-border/60 bg-card/70 px-1 py-0.5 font-mono text-[10px] text-text-muted dark:border-border-dark/60 dark:bg-card-primary-dark/60 dark:text-text-muted-dark/70">
+                    <kbd className="rounded border border-border/60 bg-card/70 px-1 py-0.5 font-mono text-[10px] text-text-muted dark:border-border-dark/60 dark:bg-card-primary-dark/60 dark:text-text-secondary-dark">
                         ⌘K
                     </kbd>
                 </span>
@@ -244,14 +244,14 @@ export function KbSearchPalette({
                             className={cn(
                                 'w-full rounded-t-lg border-b bg-transparent px-4 py-3 text-sm outline-hidden',
                                 'border-border placeholder:text-text-muted dark:border-border-dark',
-                                'text-text dark:text-text-dark dark:placeholder:text-text-muted-dark/60',
+                                'text-text dark:text-text-dark dark:placeholder:text-text-secondary-dark',
                             )}
                         />
                         <div className="max-h-[50vh] overflow-y-auto p-1">
                             {state.status === 'loading' ? (
                                 <p
                                     data-testid="kb-search-loading"
-                                    className="px-3 py-4 text-center text-xs text-text-muted dark:text-text-muted-dark/70"
+                                    className="px-3 py-4 text-center text-xs text-text-muted dark:text-text-secondary-dark"
                                 >
                                     {t('loading')}
                                 </p>
@@ -265,14 +265,14 @@ export function KbSearchPalette({
                                 </p>
                             ) : null}
                             {state.status === 'idle' && query.trim().length < MIN_QUERY_LENGTH ? (
-                                <p className="px-3 py-4 text-center text-xs text-text-muted dark:text-text-muted-dark/70">
+                                <p className="px-3 py-4 text-center text-xs text-text-muted dark:text-text-secondary-dark">
                                     {t('hint', { min: MIN_QUERY_LENGTH })}
                                 </p>
                             ) : null}
                             {state.status === 'ready' && state.items.length === 0 ? (
                                 <p
                                     data-testid="kb-search-empty"
-                                    className="px-3 py-4 text-center text-xs text-text-muted dark:text-text-muted-dark/70"
+                                    className="px-3 py-4 text-center text-xs text-text-muted dark:text-text-secondary-dark"
                                 >
                                     {t('empty', { query: query.trim() })}
                                 </p>
@@ -298,7 +298,7 @@ export function KbSearchPalette({
                                                         'flex w-full items-center gap-2 rounded px-3 py-2 text-start text-sm',
                                                         isActive
                                                             ? 'bg-primary/10 text-primary dark:bg-primary/20'
-                                                            : 'text-text-secondary hover:bg-card-hover dark:text-text-secondary-dark/80 dark:hover:bg-card-primary-dark/40',
+                                                            : 'text-text-secondary hover:bg-card-hover dark:text-text-secondary-dark dark:hover:bg-card-primary-dark/40',
                                                     )}
                                                 >
                                                     <span dir="auto" className="grow truncate">
@@ -312,7 +312,7 @@ export function KbSearchPalette({
                                                     >
                                                         {doc.class}
                                                     </span>
-                                                    <span className="shrink-0 font-mono text-[10px] text-text-muted dark:text-text-muted-dark/60">
+                                                    <span className="shrink-0 font-mono text-[10px] text-text-muted dark:text-text-secondary-dark">
                                                         {doc.path}
                                                     </span>
                                                 </button>

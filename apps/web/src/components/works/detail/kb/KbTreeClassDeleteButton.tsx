@@ -98,7 +98,7 @@ export function KbTreeClassDeleteButton({
                 }}
                 className={cn(
                     'flex h-5 w-5 items-center justify-center rounded',
-                    'text-text-muted dark:text-text-muted-dark/70',
+                    'text-text-muted dark:text-text-secondary-dark',
                     'hover:bg-red-500/10 hover:text-red-600 dark:hover:text-red-400',
                     confirmOpen
                         ? 'opacity-100'

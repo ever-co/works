@@ -97,7 +97,7 @@ export async function KbTreePanel({
                 <h2 className="text-sm font-medium text-text dark:text-text-dark">
                     {t('panes.tree.title')}
                 </h2>
-                <p className="text-sm text-text-muted dark:text-text-muted-dark/60">
+                <p className="text-sm text-text-muted dark:text-text-secondary-dark">
                     {t('panes.tree.empty')}
                 </p>
             </section>
@@ -121,7 +121,7 @@ export async function KbTreePanel({
                     {t('panes.tree.title')}
                 </h2>
                 <span
-                    className="text-xs text-text-muted dark:text-text-muted-dark/60"
+                    className="text-xs text-text-muted dark:text-text-secondary-dark"
                     data-testid="kb-tree-count"
                 >
                     {documents.length}
@@ -172,11 +172,13 @@ function KbTreeGroup({ workId, kbClass, label, docs, activePath }: KbTreeGroupPr
                 className={cn(
                     'flex items-center gap-1.5',
                     'text-[11px] font-semibold uppercase tracking-wider',
-                    'text-text-muted dark:text-text-muted-dark/70',
+                    'text-text-muted dark:text-text-secondary-dark',
                 )}
             >
                 <span>{label}</span>
-                <span className="text-text-muted/60">({docs.length})</span>
+                <span className="text-text-muted/60 dark:text-text-secondary-dark">
+                    ({docs.length})
+                </span>
                 {/*
                  * EW-641 KB workbench follow-up — per-class bulk-delete
                  * button. Lives in the section header so it sits next
@@ -257,14 +259,16 @@ function KbInheritedSection({
             <h3
                 className={cn(
                     'text-[11px] font-semibold uppercase tracking-wider',
-                    'text-text-muted dark:text-text-muted-dark/70',
+                    'text-text-muted dark:text-text-secondary-dark',
                 )}
             >
                 {sectionTitle}
-                <span className="ms-1 text-text-muted/60">({sorted.length})</span>
+                <span className="ms-1 text-text-muted/60 dark:text-text-secondary-dark">
+                    ({sorted.length})
+                </span>
             </h3>
             <p
-                className="text-[11px] text-text-muted dark:text-text-muted-dark/60"
+                className="text-[11px] text-text-muted dark:text-text-secondary-dark"
                 data-testid="kb-tree-inherited-description"
             >
                 {sectionEmptyDescription}
@@ -280,7 +284,7 @@ function KbInheritedSection({
                             data-source="inherited"
                             className={cn(
                                 'flex items-center gap-2 rounded px-2 py-1.5 text-sm transition-colors',
-                                'text-text-secondary dark:text-text-secondary-dark/80',
+                                'text-text-secondary dark:text-text-secondary-dark',
                                 'hover:bg-card-hover dark:hover:bg-card-primary-dark/40',
                                 'hover:text-text dark:hover:text-text-dark',
                             )}
@@ -291,7 +295,7 @@ function KbInheritedSection({
                             <span
                                 aria-label={lockedLabel}
                                 title={lockedLabel}
-                                className="ms-auto text-xs text-text-muted dark:text-text-muted-dark/60"
+                                className="ms-auto text-xs text-text-muted dark:text-text-secondary-dark"
                             >
                                 🔒
                             </span>

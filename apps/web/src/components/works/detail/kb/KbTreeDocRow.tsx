@@ -79,7 +79,7 @@ export function KbTreeDocRow({ workId, doc, href, isActive }: KbTreeDocRowProps)
                     'flex flex-1 items-center gap-2 rounded px-2 py-1.5 pe-8 text-sm transition-colors',
                     isActive
                         ? 'bg-primary/10 text-primary dark:bg-primary/20'
-                        : 'text-text-secondary dark:text-text-secondary-dark/80 hover:bg-card-hover dark:hover:bg-card-primary-dark/40 hover:text-text dark:hover:text-text-dark',
+                        : 'text-text-secondary dark:text-text-secondary-dark hover:bg-card-hover dark:hover:bg-card-primary-dark/40 hover:text-text dark:hover:text-text-dark',
                 )}
             >
                 <span dir="auto" className="truncate">
