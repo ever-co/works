@@ -105,6 +105,14 @@ export interface AgentOpenPullRequestResult {
 export interface AgentGitFacade {
     commitToRepo(input: AgentCommitToRepoInput): Promise<AgentCommitToRepoResult>;
     openPullRequest(input: AgentOpenPullRequestInput): Promise<AgentOpenPullRequestResult>;
+    /** The commit a branch of the Work's repository stands at; null when there is no such branch. */
+    branchHead?(input: AgentBranchHeadInput): Promise<string | null>;
+}
+
+export interface AgentBranchHeadInput {
+    userId: string;
+    workId: string;
+    branch: string;
 }
 
 export const AGENT_GIT_FACADE = 'AGENT_GIT_FACADE' as const;

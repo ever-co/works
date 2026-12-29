@@ -1579,6 +1579,16 @@ function normalizeRepoPath(tool: string, raw: unknown): string {
                     (dir ? ((await readLocalDefaultBranch(providerId, dir)) ?? '') : '');
 
                 return {
+                    async branchHead({ userId, workId, branch }) {
+                        const target = await resolveWorkGitTarget('branchHead', workId);
+                        const { owner, repo, providerId } = target;
+                        const commit = await git.getLatestCommit(owner, repo, branch, {
+                            providerId,
+                            userId,
+                            workId,
+                        });
+                        return commit?.sha ?? null;
+                    },
                     async commitToRepo(input) {
                         const { userId, agentId, workId, message, files } = input;
                         const agent = await agents.findById(agentId);

@@ -1,124 +1,7 @@
-import { EventEmitter2 } from '@nestjs/event-emitter';
-import { resolveLadder } from '../../safety/trust-ladder';
-import type { AgentActionProposal } from '../../entities/agent-action-proposal.entity';
-import { AgentApprovalsService } from '../agent-approvals.service';
 import { fitsItsFingerprint, HELD_ACTION_MAX_BYTES } from '../held-action';
-import { HeldActionService } from '../held-action.service';
+import { HeldActionChangedException } from '../held-action-check.service';
 import { requiresIndividualDecision } from '../individual-decision';
-
-const NOW = new Date('2026-03-02T09:00:00Z');
-const EMAIL = {
-    to: ['ann@example.com'],
-    subject: 'Offer for March',
-    bodyText: 'Hello Ann, here is the offer.',
-};
-
-type Row = AgentActionProposal;
-
-function likeToRegExp(pattern: string): RegExp {
-    const escaped = pattern.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    return new RegExp(`^${escaped.replace(/%/g, '.*')}$`);
-}
-
-function fits(row: Row, where: Record<string, unknown>): boolean {
-    return Object.entries(where).every(([key, wanted]) => {
-        const value = row[key as keyof Row];
-        const pattern = (wanted as { _type?: string; _value?: string } | null) ?? {};
-        if (pattern._type === 'like') return likeToRegExp(String(pattern._value)).test(`${value}`);
-        return value === wanted;
-    });
-}
-
-/** The table, as far as the service uses it: an UPDATE changes only rows its WHERE fits. */
-function proposalsTable() {
-    const rows: Row[] = [];
-    return {
-        rows,
-        create: (row: Partial<Row>) => ({ ...row }) as Row,
-        save: jest.fn(async (row: Row) => {
-            const saved = { ...row, id: `p${rows.length + 1}` };
-            rows.push(saved);
-            return saved;
-        }),
-        find: async ({ where }: { where: Record<string, unknown> }) =>
-            rows.filter((row) => fits(row, where)),
-        findOne: async ({ where }: { where: Record<string, unknown> }) =>
-            rows.find((row) => fits(row, where)) ?? null,
-        update: jest.fn(async (where: Record<string, unknown>, patch: Partial<Row>) => {
-            const hit = rows.filter((row) => fits(row, where));
-            hit.forEach((row) => Object.assign(row, patch));
-            return { affected: hit.length };
-        }),
-    };
-}
-
-function setup() {
-    const table = proposalsTable();
-    const agents = {
-        findOne: jest.fn(async () => ({ id: 'a1', userId: 'u1', organizationId: 'org-1' })),
-    };
-    let level: 'ask' | 'off' = 'ask';
-    const ladder = {
-        resolve: jest.fn(async () =>
-            resolveLadder(
-                [
-                    {
-                        scopeType: 'workspace',
-                        scopeId: 'org-1',
-                        category: 'message.external',
-                        rung: level,
-                    },
-                ] as never,
-                { workspaceScopeId: 'org-1' },
-            ),
-        ),
-    };
-    const inbox = {
-        proposalPending: jest.fn(async () => undefined),
-        proposalDecided: jest.fn(async () => undefined),
-        proposalDropped: jest.fn(async () => undefined),
-        notice: jest.fn(async () => undefined),
-    };
-    const approvals = new AgentApprovalsService(
-        table as never,
-        agents as never,
-        inbox as never,
-        new EventEmitter2(),
-        ladder as never,
-    );
-    const service = new HeldActionService(
-        table as never,
-        agents as never,
-        approvals,
-        ladder as never,
-        inbox as never,
-    );
-    const hold = (args: unknown = EMAIL, tool = 'sendEmail') =>
-        service.hold(
-            {
-                userId: 'u1',
-                agentId: 'a1',
-                runId: 'r1',
-                taskId: 't1',
-                tool,
-                args,
-                category: 'message.external',
-                railId: 'ladder',
-                rung: 'ask',
-            },
-            NOW,
-        );
-    return {
-        table,
-        inbox,
-        approvals,
-        service,
-        hold,
-        switchOff: () => {
-            level = 'off';
-        },
-    };
-}
+import { COMMIT, EMAIL, heldActionBench as setup, NOW } from './held-action.fixture';
 
 describe('HeldActionService', () => {
     it('keeps a stopped message with its exact content for 14 days', async () => {
@@ -247,5 +130,37 @@ describe('HeldActionService', () => {
             'u1',
             expect.objectContaining({ body: expect.stringContaining('switched off') }),
         );
+    });
+
+    it('asks again when the branch moved, and takes the confirmation of exactly that state', async () => {
+        const { hold, approvals, git, table } = setup();
+        const id = (await hold(COMMIT, 'commitToRepo'))?.decisionId ?? '';
+        git.branchHead.mockResolvedValue('sha-2');
+
+        await expect(approvals.decide('u1', id, 'approved')).rejects.toBeInstanceOf(
+            HeldActionChangedException,
+        );
+        expect(table.rows[0]).toMatchObject({
+            status: 'pending',
+            staleReason: 'branchMoved:sha-2',
+        });
+
+        git.branchHead.mockResolvedValue('sha-3');
+        await expect(
+            approvals.decide('u1', id, 'approved', { confirmedChange: 'branchMoved:sha-2' }),
+        ).rejects.toMatchObject({ staleReason: 'branchMoved:sha-3' });
+
+        await approvals.decide('u1', id, 'approved', { confirmedChange: 'branchMoved:sha-3' });
+        expect(table.rows[0].status).toBe('approved');
+    });
+
+    it('takes an approval when the branch can not be read', async () => {
+        const { hold, approvals, git, table } = setup();
+        const id = (await hold(COMMIT, 'commitToRepo'))?.decisionId ?? '';
+        git.branchHead.mockRejectedValue(new Error('no answer'));
+
+        await approvals.decide('u1', id, 'approved');
+
+        expect(table.rows[0].status).toBe('approved');
     });
 });
