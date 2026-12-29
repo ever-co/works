@@ -7,6 +7,7 @@ const installed = (id: string, name: string): ModelProviderView => ({
     providerName: name,
     credentialFields: [],
     acceptsAccounts: true,
+    isUsable: true,
     accountCount: 0,
 });
 
