@@ -10,7 +10,8 @@ import { TaskWatcherRepository } from '../database/repositories/task-side.reposi
 import { RecordAccessPolicy } from '../record-visibility/record-access-policy.service';
 import { AgentRepository } from '../database/repositories/agent.repository';
 import { UserRepository } from '../database/repositories/user.repository';
-import type { AgentReviewProblem } from './task-agent-last-review';
+import { AGENT_REVIEW_DIFF_MAX_FILES } from './task-agent-review';
+import { canHelpToAskAgain, type AgentReviewProblem } from './task-agent-last-review';
 import type { NotificationTextValue } from '@ever-works/contracts';
 import { phrase } from '../notifications/notification-texts';
 import { chatAuthorNamesFrom } from './task-chat-author-names';
@@ -144,14 +145,32 @@ const REVIEW_NOT_RUN: Record<AgentReviewProblem, string> = {
     stopped: 'was stopped',
     'no-answer': 'ended without an answer',
     'new-commit': 'was about an older commit',
+    'too-large': `did not run: the pull request has more than ${AGENT_REVIEW_DIFF_MAX_FILES} changed files or too much text`,
+    'unreadable-file': 'did not run: a changed file has no readable text, for example a picture',
+    'no-changes': 'did not run: the pull request has no changes',
+    'no-pull-request': 'did not run: the Task has no pull request',
+    'pull-request-closed': 'did not run: the pull request is closed',
+    'reviews-used-up': 'did not run: the Task has used all its automatic reviews',
+    'switched-off': 'did not run: reviews by Agents are switched off here',
+    'not-readable': 'did not run: the pull request could not be read',
 };
+
+/** What the event is about: one review, or everything a plan ruled out for the same reason. */
+function reviewNotRunKey(extra: TaskNotificationContext['extra']): string {
+    if (extra?.reviewId) return `review:${String(extra.reviewId)}`;
+    return `${String(extra?.problem ?? '')}:${String(extra?.planKey ?? '')}`;
+}
 
 function reviewNotRunMessage(ctx: TaskNotificationContext): string {
     const problem = ctx.extra?.problem as AgentReviewProblem | undefined;
     const what = REVIEW_NOT_RUN[problem ?? 'not-started'] ?? REVIEW_NOT_RUN['not-started'];
     const agentName = ctx.extra?.agentName;
     const by = typeof agentName === 'string' && agentName ? ` by ${agentName}` : '';
-    return `The review of "${ctx.taskTitle}"${by} ${what}. Open the Task to ask again or to choose somebody else.`;
+    const mayAskAgain = !problem || canHelpToAskAgain(problem);
+    const wayOut = mayAskAgain
+        ? 'to ask again or to choose somebody else'
+        : 'to choose somebody else';
+    return `The review of "${ctx.taskTitle}"${by} ${what}. Open the Task ${wayOut}.`;
 }
 
 /** The width of `notifications.deduplicationKey`. PostgreSQL refuses a longer one. */
@@ -266,7 +285,7 @@ export class TaskNotificationService {
                         : new Date().toISOString().slice(0, 10);
                 }
                 case 'task_agent_review_not_run':
-                    return `review:${String(context.extra?.reviewId ?? '')}`;
+                    return reviewNotRunKey(context.extra);
                 case 'task_stalled':
                     // One notice per standstill: the last change names it, so a Task that
                     // moves and stops again is noticed again.

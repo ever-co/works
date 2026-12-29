@@ -19,7 +19,18 @@ export type AgentReviewProblem =
     /** The run ended without calling its one tool. */
     | 'no-answer'
     /** A commit made during the review took the meaning from its answer. */
-    | 'new-commit';
+    | 'new-commit'
+    /** From here on: no review was started at all. See `whyNoReviewStarted`. */
+    | 'too-large'
+    /** A changed file without text to read, such as a picture. */
+    | 'unreadable-file'
+    | 'no-changes'
+    | 'no-pull-request'
+    | 'pull-request-closed'
+    | 'reviews-used-up'
+    | 'switched-off'
+    /** The pull request could not be read, also not at the last attempt. */
+    | 'not-readable';
 
 /**
  * May the Task's owner ask for the review again?
@@ -31,10 +42,12 @@ export type AgentReviewAskAgain = 'yes' | 'limit' | 'no';
 
 /** The newest review of a Task by one Agent, for the people who wait for it. */
 export interface TaskAgentLastReview {
+    /** The review, or the approver's entry when no review was started: both can be asked again. */
     id: string;
     status: 'running' | 'answered' | 'not-run';
     reason: AgentReviewProblem | null;
-    at: Date;
+    /** `null` when no review was started. */
+    at: Date | null;
     askAgain: AgentReviewAskAgain;
 }
 
@@ -44,7 +57,22 @@ export type AgentReviewRun = Pick<AgentRun, 'status' | 'errorMessage'>;
 /** A claimed review gets its run within seconds. Without one after this time, it never will. */
 const RUN_EXPECTED_WITHIN_MS = 10 * 60 * 1000;
 
-const NEVER_AGAIN: ReadonlySet<AgentReviewProblem> = new Set(['agent-gone', 'own-work']);
+const NEVER_AGAIN: ReadonlySet<AgentReviewProblem> = new Set([
+    'agent-gone',
+    'own-work',
+    'too-large',
+    'unreadable-file',
+    'no-changes',
+    'no-pull-request',
+    'pull-request-closed',
+    'reviews-used-up',
+    'switched-off',
+]);
+
+/** Can the same review have another result when somebody asks for it again? */
+export function canHelpToAskAgain(problem: AgentReviewProblem): boolean {
+    return !NEVER_AGAIN.has(problem);
+}
 
 /** A failure text of the platform that starts a run, or the ledger's own code. */
 function problemOfFailure(text: string): AgentReviewProblem | null {
@@ -116,7 +144,7 @@ export function describeLastReview(input: {
 }
 
 function askAgainFor(reason: AgentReviewProblem, limitReached: boolean): AgentReviewAskAgain {
-    if (NEVER_AGAIN.has(reason)) return 'no';
+    if (!canHelpToAskAgain(reason)) return 'no';
     return limitReached ? 'limit' : 'yes';
 }
 
