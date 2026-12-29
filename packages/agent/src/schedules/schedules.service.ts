@@ -41,6 +41,7 @@ import {
 } from './schedule-health.service';
 import { buildScheduleControls } from './schedule-controls';
 import { scheduleFailuresOf } from './recurring-task-failures';
+import { stopOfNodeSchedule, stopOfRecurringTask, stopOfWorkSchedule } from './schedule-stop';
 import { NODE_SCHEDULE_PORT, type NodeScheduleSource } from './node-schedule.port';
 import { fireOfCommandRun, fireOfSourceCheck, fireOfUpstreamSync } from './schedule-last-fire';
 import type { ScheduleTiming, TimedSchedule } from './schedule-timing';
@@ -157,6 +158,8 @@ function withWorkPause(
             nextRunAt: null,
             pausedAt: toIso(work?.pausedAt ? new Date(work.pausedAt) : null),
             nextRunReasonKey: 'paused',
+            // Somebody paused the whole Work, so nothing of it stopped by itself.
+            stopped: null,
         },
         facts: { ...row.facts, paused: true },
         timing: row.timing,
@@ -485,6 +488,7 @@ export class SchedulesService {
                 return false;
             }
             if (filters.status && view.status !== filters.status) return false;
+            if (filters.stoppedOnly && !view.stopped) return false;
             if (filters.health === 'ok' && view.health?.ok === false) return false;
             if (filters.health === 'never-runs' && view.health?.ok !== false) return false;
             if (q) {
@@ -772,6 +776,7 @@ export class SchedulesService {
                     pausedAt: toIso(task.recurrencePausedAt),
                     nextRunReasonKey: ended ? 'ended' : paused ? 'paused' : null,
                     failures: scheduleFailuresOf(task),
+                    stopped: ended ? null : stopOfRecurringTask(task),
                 };
                 return {
                     view,
@@ -929,6 +934,7 @@ export class SchedulesService {
                     lastRunStatus: ws.lastRunStatus ?? null,
                     status,
                     enabled: ws.status === WorkScheduleStatus.ACTIVE,
+                    stopped: stopOfWorkSchedule(ws),
                     agentId: null,
                     agentName: null,
                     pausedAt: null,
@@ -1343,6 +1349,7 @@ export class SchedulesService {
                     nodeName: schedule.nodeName,
                     nodeTimeZone: schedule.nodeTimeZone,
                     nodeSchedule: schedule,
+                    stopped: stopOfNodeSchedule(schedule),
                 };
                 return {
                     view,

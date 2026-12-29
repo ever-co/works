@@ -17,6 +17,18 @@ import { WorkScheduleBillingMode, WorkScheduleStatus, GenerateStatusType } from 
 import { TimestampColumn } from './_types';
 import { UsageLedgerEntry } from './usage-ledger-entry.entity';
 
+/** Why a Work's schedule is paused. NULL on a paused row: it was paused before this was recorded. */
+export enum WorkSchedulePauseReason {
+    /** Somebody paused it on purpose. */
+    PERSON = 'person',
+    /** Its runs failed as often in a row as `maxFailureBeforePause` allows. */
+    FAILURES = 'failures',
+    /** The plan no longer includes its cadence, or as many schedules as are on. */
+    PLAN = 'plan',
+    /** The settings of its last update could not be read from the Work's repository. */
+    SOURCE = 'source',
+}
+
 @Index(['status', 'nextRunAt'])
 @Index(['userId', 'status'])
 @Index(['workId'], { unique: true })
@@ -44,6 +56,12 @@ export class WorkSchedule {
 
     @Column({ type: 'varchar', default: WorkScheduleStatus.DISABLED })
     status: WorkScheduleStatus;
+
+    @Column({ type: 'varchar', length: 32, nullable: true })
+    pausedReason?: WorkSchedulePauseReason | null;
+
+    @TimestampColumn({ nullable: true })
+    pausedAt?: Date | null;
 
     @Column({ type: 'varchar', default: WorkScheduleBillingMode.SUBSCRIPTION })
     billingMode: WorkScheduleBillingMode;

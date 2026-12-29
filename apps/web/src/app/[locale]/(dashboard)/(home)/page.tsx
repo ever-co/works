@@ -23,7 +23,12 @@ import { agentApprovalsAPI } from '@/lib/api/agent-approvals';
 // Dashboard blocks (spec §3) — Teams count, Soon runs, and the
 // server-composed Attention list. All three degrade gracefully (and log)
 // when their backend call fails.
-import { composeAttentionItems, getAttentionSchedules, getTeamsTotal } from './dashboard-data';
+import {
+    composeAttentionItems,
+    countStoppedSchedules,
+    getAttentionSchedules,
+    getTeamsTotal,
+} from './dashboard-data';
 // Home (AW-19) — the composed morning read, plus the job-runtime health flag
 // the dashboard layout already reads (React-cache()d, so no second request).
 import { readHome } from './home-read';
@@ -258,6 +263,7 @@ export default async function Dashboard({ searchParams }: DashboardPageProps) {
             // Dashboard blocks (spec §3/§4) — Teams tile + Attention/Soon.
             teamsTotal={teamsTotal}
             attentionItems={attentionItems}
+            stoppedSchedules={countStoppedSchedules(attentionSchedules)}
             // Home (AW-19) — the morning stack.
             homeSummary={home.summary}
             jobRuntimeConfigured={jobRuntimeConfigured}

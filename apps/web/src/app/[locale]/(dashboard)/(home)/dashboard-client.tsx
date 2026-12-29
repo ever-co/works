@@ -98,6 +98,8 @@ interface DashboardClientProps {
      */
     teamsTotal?: number;
     attentionItems?: AttentionItem[];
+    /** Every schedule that stopped without a person, also those without a card. */
+    stoppedSchedules?: number;
     soonItems?: SoonRunItem[];
     soonTotal?: number;
     /**
@@ -149,6 +151,7 @@ export default function DashboardClient({
     initialApprovals = [],
     teamsTotal,
     attentionItems = [],
+    stoppedSchedules = 0,
     homeSummary = null,
     jobRuntimeConfigured = null,
     disabledKinds = [],
@@ -172,6 +175,7 @@ export default function DashboardClient({
             <HomeMorningStack
                 summary={homeSummary}
                 attentionItems={attentionItems}
+                stoppedSchedules={stoppedSchedules}
                 jobRuntimeConfigured={jobRuntimeConfigured}
                 disabledKinds={disabledKinds}
                 workspaceStats={

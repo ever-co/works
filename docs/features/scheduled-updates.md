@@ -24,7 +24,7 @@ Enable scheduled updates on works where the underlying data changes frequently �
 1. **Schedule creation** — You set a cadence (one of the seven below, from hourly to monthly) via the API or the Web Dashboard. The platform calculates the next run time.
 2. **Automatic execution** — When `nextRunAt` arrives, the platform triggers a generation run using the work's existing config.
 3. **Success** — On completion, `nextRunAt` advances to the next cadence interval and the failure counter resets.
-4. **Failure handling** — On error, the run is retried after 15 minutes. If failures exceed the `maxFailureBeforePause` threshold (default 3), the schedule is automatically paused and you receive a notification.
+4. **Failure handling** — On error, the run is retried after 15 minutes. If failures exceed the `maxFailureBeforePause` threshold (default 3), the schedule is automatically paused and you receive a notification. The same happens when your plan no longer includes the cadence, or as many schedules as you have on, and when the settings of the last update cannot be read. The [dashboard](./dashboard.md#needs-attention) lists every schedule that stopped this way, and the schedule page of the Work says what to do next.
 5. **Stuck run recovery** — Runs stuck in a "generating" state for over 3 hours (`SCHEDULE_STUCK_TIMEOUT_MINUTES`, default 180) are automatically marked as failed.
 
 You can also run an update now, pause the schedule and resume it from the row menu in **Activity → Schedules**, without opening the Work. See [The Schedules view](./activity.md#the-schedules-view).
@@ -99,6 +99,7 @@ curl http://localhost:3100/api/works/<work-id>/schedule \
 	"workId": "<uuid>",
 	"schedule": {
 		"status": "active",
+		"pausedReason": null,
 		"cadence": "weekly",
 		"billingMode": "subscription",
 		"nextRunAt": "2026-02-26T10:00:00.000Z",
@@ -197,12 +198,12 @@ Returns `202 Accepted`. The schedule must be in `active` status — returns `400
 
 ## Schedule Statuses
 
-| Status     | Description                                                          |
-| ---------- | -------------------------------------------------------------------- |
-| `disabled` | Default state — schedule exists but was never activated              |
-| `active`   | Running on the configured cadence                                    |
-| `paused`   | Temporarily stopped (manually or due to exceeding failure threshold) |
-| `canceled` | Schedule was deleted and reset                                       |
+| Status     | Description                                                                              |
+| ---------- | ---------------------------------------------------------------------------------------- |
+| `disabled` | Default state — schedule exists but was never activated                                  |
+| `active`   | Running on the configured cadence                                                        |
+| `paused`   | Temporarily stopped, by you or by the platform (failures, the plan, unreadable settings) |
+| `canceled` | Schedule was deleted and reset                                                           |
 
 ## Related
 

@@ -9462,7 +9462,13 @@
                     "subtitle": "Pengeluaran akun telah mencapai batasnya"
                 }
             },
-            "alsoBroken": "Juga bermasalah"
+            "alsoBroken": "Juga bermasalah",
+            "stopped": {
+                "failures": "“{name}” berhenti setelah {count, plural, other {# kegagalan berturut-turut}}",
+                "plan": "“{name}” berhenti: paket Anda tidak mencakup jadwal ini",
+                "source": "“{name}” berhenti: pengaturannya tidak dapat dibaca"
+            },
+            "allPaused": "Tampilkan semua jadwal yang dijeda"
         },
         "soon": {
             "title": "Segera hadir",
@@ -9979,6 +9985,11 @@
                         "disabled": "Pembaruan terjadwal saat ini dinonaktifkan.",
                         "setupRequired": "Selesaikan penyiapan awal Work sebelum mengaktifkan pembaruan terjadwal.",
                         "checkFailed": "Kesiapan jadwal belum dapat diperiksa saat ini. Coba lagi sebentar lagi."
+                    },
+                    "stopped": {
+                        "failures": "Berhenti setelah {count, plural, other {# kegagalan berturut-turut}}. Lihat proses terakhir, lalu mulai lagi.",
+                        "plan": "Berhenti: paket Anda tidak mencakup jadwal ini. Pilih frekuensi lain atau bayar-per-penggunaan, lalu mulai lagi.",
+                        "source": "Berhenti: pengaturan Work ini tidak dapat dibaca. Jalankan pembaruan secara manual, lalu mulai lagi."
                     }
                 },
                 "actions": {

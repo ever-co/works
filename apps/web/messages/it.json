@@ -9462,7 +9462,13 @@
                     "subtitle": "La spesa dell’account ha raggiunto il limite"
                 }
             },
-            "alsoBroken": "Anche questi con problemi"
+            "alsoBroken": "Anche questi con problemi",
+            "stopped": {
+                "failures": "“{name}” si è fermata dopo {count, plural, one {# errore} other {# errori di fila}}",
+                "plan": "“{name}” si è fermata: il tuo piano non include questa pianificazione",
+                "source": "“{name}” si è fermata: non è stato possibile leggere le sue impostazioni"
+            },
+            "allPaused": "Mostra tutte le pianificazioni in pausa"
         },
         "soon": {
             "title": "Prossimamente",
@@ -9979,6 +9985,11 @@
                         "disabled": "Gli aggiornamenti programmati sono al momento disattivati.",
                         "setupRequired": "Completa la configurazione iniziale del Work prima di attivare gli aggiornamenti programmati.",
                         "checkFailed": "Al momento non è possibile verificare se la programmazione è disponibile. Riprova tra poco."
+                    },
+                    "stopped": {
+                        "failures": "Fermata dopo {count, plural, one {# errore} other {# errori di fila}}. Controlla le ultime esecuzioni, poi riavviala.",
+                        "plan": "Fermata: il tuo piano non include questa pianificazione. Scegli un’altra cadenza o il pay-per-use, poi riavviala.",
+                        "source": "Fermata: non è stato possibile leggere le impostazioni di questo Work. Esegui un aggiornamento a mano, poi riavviala."
                     }
                 },
                 "actions": {

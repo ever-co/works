@@ -17,6 +17,7 @@ import { runWorkSchedule, updateWorkSchedule } from '@/app/actions/dashboard/wor
 import { ShowDateTime } from '@/components/ui/show-datetime';
 import { useWorkDetail } from '../WorkDetailContext';
 import { ActiveProvidersBar, FieldCard, HelperPill, type ResolvedProvider } from '../shared';
+import { WhyStopped } from './WhyStopped';
 import { ROUTES } from '@/lib/constants';
 import type { FieldNumber } from '@/lib/hooks/use-number-value';
 import { useNumbersToSave } from '@/lib/hooks/use-numbers-to-save';
@@ -515,6 +516,8 @@ function ScheduleFormContent({
                     <SummaryChip key={item.label} label={item.label} value={item.value} />
                 ))}
             </div>
+
+            <WhyStopped schedule={schedule} />
 
             {activeProviders.length > 0 && (
                 <ActiveProvidersBar providers={activeProviders} sessionBudget={sessionBudget} />

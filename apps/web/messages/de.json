@@ -9845,7 +9845,13 @@
                     "subtitle": "Die Kontoausgaben haben ihr Limit erreicht"
                 }
             },
-            "alsoBroken": "Ebenfalls gestört"
+            "alsoBroken": "Ebenfalls gestört",
+            "stopped": {
+                "failures": "“{name}” wurde nach {count, plural, one {# Fehler} other {# Fehlern in Folge}} angehalten",
+                "plan": "“{name}” wurde angehalten: Ihr Plan enthält diesen Zeitplan nicht",
+                "source": "“{name}” wurde angehalten: Die Einstellungen konnten nicht gelesen werden"
+            },
+            "allPaused": "Alle pausierten Zeitpläne anzeigen"
         },
         "soon": {
             "title": "Demnächst",
@@ -10362,6 +10368,11 @@
                         "disabled": "Geplante Updates sind derzeit deaktiviert.",
                         "setupRequired": "Schließen Sie zuerst die Ersteinrichtung des Works ab, bevor Sie geplante Updates aktivieren.",
                         "checkFailed": "Ob ein Zeitplan möglich ist, konnte gerade nicht geprüft werden. Versuchen Sie es gleich noch einmal."
+                    },
+                    "stopped": {
+                        "failures": "Angehalten nach {count, plural, one {# Fehler} other {# Fehlern in Folge}}. Sehen Sie sich die letzten Ausführungen an und starten Sie die Automatisierung dann wieder.",
+                        "plan": "Angehalten: Ihr Plan enthält diesen Zeitplan nicht. Wählen Sie ein anderes Intervall oder „Nutzungsabhängig“ und starten Sie die Automatisierung dann wieder.",
+                        "source": "Angehalten: Die Einstellungen dieses Works konnten nicht gelesen werden. Führen Sie eine Aktualisierung von Hand aus und starten Sie die Automatisierung dann wieder."
                     }
                 },
                 "actions": {

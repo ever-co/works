@@ -9462,7 +9462,13 @@
                     "subtitle": "De accountuitgaven hebben hun limiet bereikt"
                 }
             },
-            "alsoBroken": "Ook met problemen"
+            "alsoBroken": "Ook met problemen",
+            "stopped": {
+                "failures": "“{name}” is gestopt na {count, plural, one {# fout} other {# fouten op rij}}",
+                "plan": "“{name}” is gestopt: je abonnement bevat deze planning niet",
+                "source": "“{name}” is gestopt: de instellingen konden niet worden gelezen"
+            },
+            "allPaused": "Alle gepauzeerde planningen tonen"
         },
         "soon": {
             "title": "Binnenkort",
@@ -9979,6 +9985,11 @@
                         "disabled": "Geplande updates zijn momenteel uitgeschakeld.",
                         "setupRequired": "Rond de eerste configuratie van het Work af voordat je geplande updates inschakelt.",
                         "checkFailed": "Er kon nu niet worden gecontroleerd of plannen mogelijk is. Probeer het zo meteen opnieuw."
+                    },
+                    "stopped": {
+                        "failures": "Gestopt na {count, plural, one {# fout} other {# fouten op rij}}. Bekijk de laatste uitvoeringen en start de planning daarna opnieuw.",
+                        "plan": "Gestopt: je abonnement bevat deze planning niet. Kies een andere frequentie of betaling per gebruik en start de planning daarna opnieuw.",
+                        "source": "Gestopt: de instellingen van deze Work konden niet worden gelezen. Voer een update met de hand uit en start de planning daarna opnieuw."
                     }
                 },
                 "actions": {

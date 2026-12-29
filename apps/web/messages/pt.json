@@ -9462,7 +9462,13 @@
                     "subtitle": "Os gastos da conta atingiram o limite"
                 }
             },
-            "alsoBroken": "Também com problemas"
+            "alsoBroken": "Também com problemas",
+            "stopped": {
+                "failures": "“{name}” parou após {count, plural, one {# falha} other {# falhas seguidas}}",
+                "plan": "“{name}” parou: seu plano não inclui este agendamento",
+                "source": "“{name}” parou: não foi possível ler suas configurações"
+            },
+            "allPaused": "Mostrar todos os agendamentos pausados"
         },
         "soon": {
             "title": "Em breve",
@@ -9979,6 +9985,11 @@
                         "disabled": "As atualizações agendadas estão desativadas no momento.",
                         "setupRequired": "Conclua a configuração inicial do Work antes de ativar as atualizações agendadas.",
                         "checkFailed": "Não foi possível verificar agora se o agendamento está disponível. Tente novamente em instantes."
+                    },
+                    "stopped": {
+                        "failures": "Parado após {count, plural, one {# falha} other {# falhas seguidas}}. Veja as últimas execuções e inicie de novo.",
+                        "plan": "Parado: seu plano não inclui este agendamento. Escolha outro ritmo ou o uso por execução e inicie de novo.",
+                        "source": "Parado: não foi possível ler as configurações deste Work. Faça uma atualização manual e inicie de novo."
                     }
                 },
                 "actions": {

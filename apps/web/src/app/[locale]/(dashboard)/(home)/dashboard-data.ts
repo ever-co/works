@@ -1,7 +1,7 @@
 import 'server-only';
 
 import { serverFetch } from '@/lib/api/server-api';
-import { schedulesAPI, type ScheduleEntry } from '@/lib/api/schedules';
+import { schedulesAPI, type ScheduleEntry, type ScheduleStop } from '@/lib/api/schedules';
 import { ROUTES } from '@/lib/constants';
 import type { Agent } from '@/lib/api/agents';
 import type { Task } from '@/lib/api/tasks';
@@ -181,13 +181,13 @@ export async function getSoonRuns(): Promise<{ items: SoonRunItem[]; total: numb
 
 /**
  * One read of schedules for the Attention block. It gets the same time as one
- * block of the morning read. A slow or failed one costs its own cards, never
- * the page or the other cards.
+ * block of the morning read. A slow or failed one answers `null` and costs its
+ * own cards, never the page or the other cards.
  */
 async function readForAttention(
     endpoint: string,
     read: () => Promise<ScheduleEntry[]>,
-): Promise<ScheduleEntry[]> {
+): Promise<ScheduleEntry[] | null> {
     let timer: ReturnType<typeof setTimeout> | undefined;
     const outOfTime = new Promise<never>((_, reject) => {
         timer = setTimeout(
@@ -200,7 +200,7 @@ async function readForAttention(
         return Array.isArray(rows) ? rows : [];
     } catch (error) {
         console.error(`[dashboard] Attention block: GET /api/${endpoint} failed`, error);
-        return [];
+        return null;
     } finally {
         clearTimeout(timer);
     }
@@ -210,22 +210,24 @@ async function readForAttention(
  * Every schedule of the person for the Attention block, paused ones included:
  * `enabledOnly` would leave out exactly the ones that stopped.
  *
- * The flat list does not say that failures paused a recurring Task, only the
- * page read does. So the paused Tasks come from there and replace their rows.
+ * The flat list does not say why a schedule is paused, only the page read does.
+ * So the ones that stopped without a person come from there, and every other
+ * row is marked as not stopped. When that read failed the rows stay unmarked.
  */
 export async function getAttentionSchedules(): Promise<ScheduleEntry[]> {
-    const [rows, pausedTasks] = await Promise.all([
+    const [all, stopped] = await Promise.all([
         readForAttention('schedules', () => schedulesAPI.getAll()),
         readForAttention('schedules/page', async () => {
-            const page = await schedulesAPI.getPage({
-                sourceType: 'recurring_task',
-                status: 'paused',
-            });
+            const page = await schedulesAPI.getPage({ stoppedOnly: true });
             return page.items;
         }),
     ]);
-    const byId = new Map(rows.map((row) => [row.id, row]));
-    for (const task of pausedTasks) byId.set(task.id, task);
+    const rows = all ?? [];
+    if (!stopped) return rows;
+    const byId = new Map<string, ScheduleEntry>(
+        rows.map((row) => [row.id, { ...row, stopped: null }]),
+    );
+    for (const schedule of stopped) byId.set(schedule.id, schedule);
     return [...byId.values()];
 }
 
@@ -235,25 +237,39 @@ const PAUSED_BY_FAILURES: ReadonlySet<ScheduleEntry['sourceType']> = new Set([
     'node_schedule',
 ]);
 
-type ScheduleSignal = Pick<AttentionItem, 'kind' | 'severity'>;
+type ScheduleSignal = Pick<AttentionItem, 'kind' | 'severity' | 'stop'>;
+
+/**
+ * Why a paused schedule stopped, or `null` when a person paused it. When the
+ * read did not say, a failed last run is the only hint: a pause that follows a
+ * failure is worth a look.
+ */
+function stopOf(schedule: ScheduleEntry): ScheduleStop | null {
+    if (schedule.stopped !== undefined) return schedule.stopped;
+    const didLastRunFail = FAILED_RUN_STATUSES.has(schedule.lastRunStatus ?? '');
+    const isPausedAfterFailure = didLastRunFail && PAUSED_BY_FAILURES.has(schedule.sourceType);
+    return isPausedAfterFailure ? { reason: 'unknown', at: null, failures: null } : null;
+}
 
 /**
  * What a schedule needs a person for, or `null`. A schedule somebody paused on
- * purpose needs nothing. A recurring Task says when its failures paused it. The
- * others do not say who paused them, but a failed last run tells them apart: a
- * pause that follows a failure is worth a look.
+ * purpose needs nothing.
  */
 function scheduleSignal(schedule: ScheduleEntry): ScheduleSignal | null {
     const lastRunFailed = homeScheduleOutcome(schedule.lastRunStatus) === 'failed';
     if (schedule.status === 'paused') {
-        const isPausedAfterFailure = lastRunFailed && PAUSED_BY_FAILURES.has(schedule.sourceType);
-        const isAutoPaused = Boolean(schedule.failures?.autoPausedAt);
-        const isStoppedByFailures = isPausedAfterFailure || isAutoPaused;
-        return isStoppedByFailures ? { kind: 'schedule-paused', severity: 'warning' } : null;
+        const stop = stopOf(schedule);
+        return stop ? { kind: 'schedule-paused', severity: 'warning', stop } : null;
     }
     if (schedule.status === 'error') return { kind: 'schedule-failed', severity: 'danger' };
     if (schedule.enabled && lastRunFailed) return { kind: 'schedule-failed', severity: 'danger' };
     return null;
+}
+
+/** How many schedules stopped without a person, also the ones the block has no room for. */
+export function countStoppedSchedules(schedules: ScheduleEntry[]): number {
+    return schedules.filter((schedule) => scheduleSignal(schedule)?.kind === 'schedule-paused')
+        .length;
 }
 
 /**
@@ -305,7 +321,7 @@ export function composeAttentionItems(input: {
             id: `schedule:${schedule.id}`,
             label: schedule.ownerName,
             href: schedule.ownerLink,
-            occurredAt: schedule.failures?.autoPausedAt ?? schedule.lastRunAt ?? undefined,
+            occurredAt: schedule.stopped?.at ?? schedule.lastRunAt ?? undefined,
         });
     }
 
