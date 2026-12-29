@@ -3790,7 +3790,8 @@
             "empty": {
                 "title": "No Tasks yet.",
                 "noneLoaded": "{status}: none among the {count, number} Tasks loaded so far.",
-                "subtitle": "Tasks ship in a later phase of the Agents/Skills/Tasks rollout. The page is reserved so the sidebar nav route resolves."
+                "subtitle": "Tasks ship in a later phase of the Agents/Skills/Tasks rollout. The page is reserved so the sidebar nav route resolves.",
+                "noneWithStatus": "No Tasks with the status {status}."
             },
             "scopedSection": {
                 "addExisting": "Add existing",
@@ -17913,7 +17914,8 @@
             "apiKeys": "We could not load your API keys.",
             "integrationKeys": "We could not load the integration keys.",
             "organizations": "We could not load your Organizations.",
-            "hint": "Nothing is lost. Try again in a moment."
+            "hint": "Nothing is lost. Try again in a moment.",
+            "tasks": "We could not load your Tasks."
         },
         "orgChartPage": {
             "title": "Org Chart",

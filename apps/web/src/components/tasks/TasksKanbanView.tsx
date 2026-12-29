@@ -756,6 +756,20 @@ function freshOpenDecisions(fresh: Task, known: Task): Task['openDecisions'] {
     return fresh.openDecisions;
 }
 
+/** How many more cards wait for the person after fresh rows came in; negative after an answer. */
+function waitingCardsMoved(cards: Task[], freshRows: Task[]): number {
+    const cardById = new Map(cards.map((card) => [card.id, card]));
+    let moved = 0;
+    for (const fresh of freshRows) {
+        const card = cardById.get(fresh.id);
+        if (!card) continue;
+        const waited = Boolean(card.openDecisions);
+        const waits = Boolean(freshOpenDecisions(fresh, card));
+        moved += Number(waits) - Number(waited);
+    }
+    return moved;
+}
+
 // ─── Main export ───────────────────────────────────────────────────────────
 
 /** Per-status header totals the server computed under the active filters. */
@@ -796,6 +810,8 @@ export interface TasksKanbanViewProps {
     ) => Promise<{ total: number; cards: Task[] } | null>;
     /** Record visibility (EW-P1-3) tab the board shows; run polling reads the same one. */
     view?: RecordListView;
+    /** Called when polling finds that more (or, negative, fewer) cards wait for the person. */
+    onWaitingMoved?: (by: number) => void;
 }
 
 /**
@@ -820,10 +836,15 @@ export function TasksKanbanView({
     pageSize,
     loadColumn,
     view = 'mine',
+    onWaitingMoved,
 }: TasksKanbanViewProps) {
     const t = useTranslations('dashboard.tasksPage');
     const tRefusal = useTranslations('dashboard.tasksPage.refusal');
     const [tasks, setTasks] = useState(initialTasks);
+    const cardsRef = useRef(tasks);
+    useEffect(() => {
+        cardsRef.current = tasks;
+    }, [tasks]);
     const [totals, setTotals] = useState<TasksKanbanTotals | undefined>(initialTotals);
     const [errors, setErrors] = useState<Record<string, string | null>>({});
     const [draggingTaskId, setDraggingTaskId] = useState<string | null>(null);
@@ -864,33 +885,38 @@ export function TasksKanbanView({
     // queued/running run, poll for fresh run telemetry every 10s and merge
     // ONLY the run-related fields by task id (never status/title — those
     // may hold un-flushed optimistic updates from a drag in progress).
-    const mergeRunData = useCallback((rows: Task[]) => {
-        const freshById = new Map(rows.map((row) => [row.id, row]));
-        setTasks((prev) =>
-            prev.map((task) => {
-                const fresh = freshById.get(task.id);
-                if (!fresh) return task;
-                return {
-                    ...task,
-                    run: fresh.run ?? null,
-                    latestRunId: fresh.latestRunId ?? task.latestRunId,
-                    latestRunStatus: fresh.latestRunStatus ?? task.latestRunStatus,
-                    // Kanban M5 — the CI dot rides the same poll. The
-                    // `task-pr-status-sync` cron owns the refresh; the
-                    // board just re-reads the cached verdict, so a check
-                    // going red reaches the card without its own request.
-                    prState: fresh.prState ?? task.prState,
-                    ciState: fresh.ciState ?? task.ciState,
-                    ciCheckedAt: fresh.ciCheckedAt ?? task.ciCheckedAt,
-                    prChecks: fresh.prChecks ?? task.prChecks,
-                    prNumber: fresh.prNumber ?? task.prNumber,
-                    prUrl: fresh.prUrl ?? task.prUrl,
-                    // A run that stops on a question files the decision as it ends.
-                    openDecisions: freshOpenDecisions(fresh, task),
-                };
-            }),
-        );
-    }, []);
+    const mergeRunData = useCallback(
+        (rows: Task[]) => {
+            const moved = waitingCardsMoved(cardsRef.current, rows);
+            if (moved !== 0) onWaitingMoved?.(moved);
+            const freshById = new Map(rows.map((row) => [row.id, row]));
+            setTasks((prev) =>
+                prev.map((task) => {
+                    const fresh = freshById.get(task.id);
+                    if (!fresh) return task;
+                    return {
+                        ...task,
+                        run: fresh.run ?? null,
+                        latestRunId: fresh.latestRunId ?? task.latestRunId,
+                        latestRunStatus: fresh.latestRunStatus ?? task.latestRunStatus,
+                        // Kanban M5 — the CI dot rides the same poll. The
+                        // `task-pr-status-sync` cron owns the refresh; the
+                        // board just re-reads the cached verdict, so a check
+                        // going red reaches the card without its own request.
+                        prState: fresh.prState ?? task.prState,
+                        ciState: fresh.ciState ?? task.ciState,
+                        ciCheckedAt: fresh.ciCheckedAt ?? task.ciCheckedAt,
+                        prChecks: fresh.prChecks ?? task.prChecks,
+                        prNumber: fresh.prNumber ?? task.prNumber,
+                        prUrl: fresh.prUrl ?? task.prUrl,
+                        // A run that stops on a question files the decision as it ends.
+                        openDecisions: freshOpenDecisions(fresh, task),
+                    };
+                }),
+            );
+        },
+        [onWaitingMoved],
+    );
     useTaskRunPolling(tasks, mergeRunData, view);
 
     const grouped = useMemo(() => {

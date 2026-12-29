@@ -17,6 +17,7 @@ import type {
     TaskStatus,
     TaskPriority,
 } from '@/lib/api/tasks';
+import type { TasksWithStatus } from '@/lib/api/scoped-tasks';
 import type { TaskScopeRef } from '@/lib/api/tasks.shared';
 import { getTaskBoardColumnAction } from '@/app/actions/tasks';
 import {
@@ -36,6 +37,10 @@ import {
     type TasksBoardDoneWindow,
     type TasksView,
 } from '@/lib/tasks-view';
+import { SCOPED_TASKS_STEP } from '@/lib/shown-rows';
+import { NOT_KNOWN, PageListLoadFailed } from '@/components/common/ListLoadFailed';
+import { ShowMoreRows } from '@/components/common/ShowMoreRows';
+import { useTaskStatusFilter } from './use-task-status-filter';
 import {
     TasksKanbanEmptyNotice,
     TasksKanbanErrorPanel,
@@ -143,6 +148,7 @@ export function TasksList({
     tasks,
     total = tasks.length,
     enableStatusFilter = true,
+    withStatus = null,
     scope,
     view: serverView,
     board,
@@ -151,6 +157,8 @@ export function TasksList({
     /** Every Task of the list, when `tasks` holds only the first of them. */
     total?: number;
     enableStatusFilter?: boolean;
+    /** The server's answer to the status in the address, when `tasks` cannot answer it alone. */
+    withStatus?: TasksWithStatus | null;
     /**
      * Set only when this list IS a scope's tab. Turns on the per-row
      * "remove from this scope" action; omitted on the global /tasks page,
@@ -179,8 +187,6 @@ export function TasksList({
     const router = useRouter();
     const pathname = usePathname();
     const searchParams = useSearchParams();
-    const [statusFilter, setStatusFilter] = useState<TaskStatus | 'all'>('all');
-
     // Board options — card order and how far back Done / Cancelled reach.
     // URL-driven (`/tasks`): read from `?sort=` / `?done=` (the board read
     // carries the values it was made with), written back to the URL so a
@@ -309,6 +315,19 @@ export function TasksList({
                 : [],
         [boardResult],
     );
+    const waitingAtLoad = boardResult?.counters?.waitingOnYou ?? null;
+    const [waitingMoved, setWaitingMoved] = useState({ on: boardResult, by: 0 });
+    const waitingMovedBy = waitingMoved.on === boardResult ? waitingMoved.by : 0;
+    const waitingCount =
+        waitingAtLoad === null ? null : Math.max(0, waitingAtLoad + waitingMovedBy);
+    const onWaitingMoved = useCallback(
+        (by: number) =>
+            setWaitingMoved((known) => {
+                const before = known.on === boardResult ? known.by : 0;
+                return { on: boardResult, by: before + by };
+            }),
+        [boardResult],
+    );
     const boardGrandTotal = boardResult
         ? boardResult.columns.reduce((sum, column) => sum + column.total, 0)
         : 0;
@@ -328,13 +347,14 @@ export function TasksList({
         [boardQuery],
     );
 
-    const filtered = useMemo(
-        () =>
-            !enableStatusFilter || statusFilter === 'all'
-                ? tasks
-                : tasks.filter((t) => t.status === statusFilter),
-        [enableStatusFilter, tasks, statusFilter],
-    );
+    const {
+        statusFilter,
+        selectStatus,
+        rows: rowsWithStatus,
+        answer: statusAnswer,
+        isLoading: isLoadingStatus,
+    } = useTaskStatusFilter({ tasks, total, withStatus, isInAddress: scope !== undefined });
+    const filtered = enableStatusFilter ? rowsWithStatus : tasks;
 
     const hasStatusFilter = view !== 'board' && enableStatusFilter;
     const isFiltered = hasStatusFilter && statusFilter !== 'all';
@@ -346,6 +366,11 @@ export function TasksList({
     if (hasMoreTasks && !isFiltered) {
         countText = isolateLeftToRight(`${tasks.length} / ${total}`);
     }
+    const statusFailed = isFiltered && statusAnswer?.tasks === null;
+    if (isFiltered && statusAnswer) {
+        const withThisStatus = statusFailed ? NOT_KNOWN : statusAnswer.total;
+        countText = isolateLeftToRight(`${withThisStatus} / ${total}`);
+    }
 
     let emptyText = t('empty.title');
     if (statusFilter !== 'all') {
@@ -355,7 +380,17 @@ export function TasksList({
         if (hasMoreTasks) {
             emptyText = t('empty.noneLoaded', { status, count: tasks.length });
         }
+        if (statusAnswer) {
+            emptyText = t('empty.noneWithStatus', { status });
+        }
     }
+
+    // The end of a tab's list: of the Tasks with the chosen status, or of all of them.
+    const listEnd =
+        isFiltered && statusAnswer
+            ? { loaded: filtered.length, total: statusAnswer.total }
+            : { loaded: tasks.length, total };
+    const hasListEnd = scope !== undefined && listEnd.loaded < listEnd.total && !statusFailed;
 
     return (
         <div className="space-y-4">
@@ -406,7 +441,8 @@ export function TasksList({
                             <button
                                 key={key}
                                 type="button"
-                                onClick={() => setStatusFilter(key)}
+                                onClick={() => selectStatus(key)}
+                                aria-pressed={isActive}
                                 className={cn(
                                     'inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded border whitespace-nowrap transition-colors shrink-0',
                                     isActive
@@ -466,7 +502,7 @@ export function TasksList({
                     )}
                     {boardResult?.counters && (
                         <TaskBoardWaitingCounter
-                            count={boardResult.counters.waitingOnYou}
+                            count={waitingCount}
                             active={waitingOnly}
                             onToggle={() => selectBoardOptions({ waiting: !waitingOnly })}
                         />
@@ -523,6 +559,7 @@ export function TasksList({
                             pageSize={boardResult.columnLimit}
                             loadColumn={loadBoardColumn}
                             view={board.query.view}
+                            onWaitingMoved={onWaitingMoved}
                         />
                     </div>
                 ) : (
@@ -533,8 +570,13 @@ export function TasksList({
                 // status filter. The list-level `statusFilter` only governs
                 // cards/table.
                 <TasksKanbanView tasks={tasks} sort={sort} />
+            ) : statusFailed ? (
+                <PageListLoadFailed list="tasks" />
             ) : filtered.length === 0 ? (
-                <div className="rounded-xl border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark p-8 text-center">
+                <div
+                    aria-busy={isLoadingStatus}
+                    className="rounded-xl border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark p-8 text-center"
+                >
                     <p className="text-sm text-text-muted dark:text-text-muted-dark">{emptyText}</p>
                     <HelpLink
                         target="tasks#creating-a-task"
@@ -543,13 +585,29 @@ export function TasksList({
                     />
                 </div>
             ) : view === 'cards' ? (
-                <div className="grid grid-cols-1 @lg/main:grid-cols-2 @3xl/main:grid-cols-3 gap-4">
+                <div
+                    aria-busy={isLoadingStatus}
+                    className={cn(
+                        'grid grid-cols-1 @lg/main:grid-cols-2 @3xl/main:grid-cols-3 gap-4',
+                        isLoadingStatus && 'opacity-60',
+                    )}
+                >
                     {filtered.map((t) => (
                         <TaskCard key={t.id} task={t} scope={scope} />
                     ))}
                 </div>
             ) : (
-                <TaskTable tasks={filtered} scope={scope} />
+                <div aria-busy={isLoadingStatus} className={cn(isLoadingStatus && 'opacity-60')}>
+                    <TaskTable tasks={filtered} scope={scope} />
+                </div>
+            )}
+            {hasListEnd && (
+                <ShowMoreRows
+                    of="tasks"
+                    loaded={listEnd.loaded}
+                    total={listEnd.total}
+                    step={SCOPED_TASKS_STEP}
+                />
             )}
         </div>
     );

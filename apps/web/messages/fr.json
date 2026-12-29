@@ -3576,7 +3576,8 @@
             "empty": {
                 "title": "Aucune Tâche pour l'instant.",
                 "noneLoaded": "{status} : aucune parmi les {count, number} Tâches chargées jusqu'ici.",
-                "subtitle": "Les Tâches seront disponibles dans une phase ultérieure du déploiement Agents/Skills/Tasks. La page est réservée pour que la route de navigation de la barre latérale soit résolue."
+                "subtitle": "Les Tâches seront disponibles dans une phase ultérieure du déploiement Agents/Skills/Tasks. La page est réservée pour que la route de navigation de la barre latérale soit résolue.",
+                "noneWithStatus": "Aucune Tâche avec le statut {status}."
             },
             "scopedSection": {
                 "addExisting": "Ajouter une existante",
@@ -17307,7 +17308,8 @@
             "apiKeys": "Impossible de charger vos clés API.",
             "integrationKeys": "Impossible de charger les clés d’intégration.",
             "organizations": "Impossible de charger vos organisations.",
-            "hint": "Rien n'est perdu. Réessayez dans un instant."
+            "hint": "Rien n'est perdu. Réessayez dans un instant.",
+            "tasks": "Impossible de charger vos Tâches."
         },
         "orgChartPage": {
             "title": "Organigramme",

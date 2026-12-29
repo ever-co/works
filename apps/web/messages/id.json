@@ -3545,7 +3545,8 @@
             "empty": {
                 "title": "Belum ada Tugas.",
                 "noneLoaded": "{status}: tidak ada di antara {count, number} Tugas yang sudah dimuat.",
-                "subtitle": "Tugas akan tersedia di fase berikutnya dari peluncuran Agen/Keterampilan/Tugas. Halaman ini telah disiapkan agar rute navigasi sidebar dapat teratasi."
+                "subtitle": "Tugas akan tersedia di fase berikutnya dari peluncuran Agen/Keterampilan/Tugas. Halaman ini telah disiapkan agar rute navigasi sidebar dapat teratasi.",
+                "noneWithStatus": "Tidak ada Tugas dengan status {status}."
             },
             "scopedSection": {
                 "addExisting": "Tambah yang ada",
@@ -16929,7 +16930,8 @@
             "apiKeys": "Kunci API Anda tidak dapat dimuat.",
             "integrationKeys": "Kunci integrasi tidak dapat dimuat.",
             "organizations": "Organisasi Anda tidak dapat dimuat.",
-            "hint": "Tidak ada yang hilang. Coba lagi sebentar lagi."
+            "hint": "Tidak ada yang hilang. Coba lagi sebentar lagi.",
+            "tasks": "Tugas Anda tidak dapat dimuat."
         },
         "orgChartPage": {
             "title": "Bagan Organisasi",

@@ -15,6 +15,7 @@ export type NamedList =
     | 'teams'
     | 'orgChart'
     | 'templates'
+    | 'tasks'
     | 'channels'
     | 'emailAddresses'
     | 'connections'
