@@ -81,12 +81,11 @@ function proposalsTable() {
             rows.push(saved);
             return { ...saved };
         }),
-        find: jest.fn(
-            async ({ where, take }: { where: Record<string, unknown>; take?: number }) =>
-                rows
-                    .filter((row) => fits(row, where))
-                    .slice(0, take)
-                    .map((row) => ({ ...row })),
+        find: jest.fn(async ({ where, take }: { where: Record<string, unknown>; take?: number }) =>
+            rows
+                .filter((row) => fits(row, where))
+                .slice(0, take)
+                .map((row) => ({ ...row })),
         ),
         findOne: async ({ where }: { where: Record<string, unknown> }) => {
             const row = rows.find((candidate) => fits(candidate, where));
