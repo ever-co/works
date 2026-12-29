@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { In, Repository } from 'typeorm';
 import { AgentBudget, AgentBudgetIntervalUnit } from '../../entities/agent-budget.entity';
 
 @Injectable()
@@ -12,6 +12,12 @@ export class AgentBudgetRepository {
 
     async findByAgentId(agentId: string): Promise<AgentBudget | null> {
         return this.repository.findOne({ where: { agentId } });
+    }
+
+    /** The budgets of a page of Agents in one query. An Agent without one is absent. */
+    async findByAgentIds(agentIds: readonly string[]): Promise<AgentBudget[]> {
+        if (agentIds.length === 0) return [];
+        return this.repository.find({ where: { agentId: In([...agentIds]) } });
     }
 
     async upsert(agentId: string, data: Partial<AgentBudget>): Promise<AgentBudget> {

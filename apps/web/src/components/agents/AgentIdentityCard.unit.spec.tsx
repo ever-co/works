@@ -100,6 +100,15 @@ describe('AgentIdentityCard', () => {
         expect(screen.getByText('No personality set')).toBeTruthy();
     });
 
+    it('says once that an active Agent stands still at its cap, with nothing to resume', () => {
+        const status: Partial<AgentStatusDto> = { reason: 'stoppedAtACap', capScope: 'agent' };
+        show(identityOf('active', status));
+
+        expect(screen.getByText('Stopped at a spending cap')).toBeTruthy();
+        expect(screen.queryByText('Active')).toBeNull();
+        expect(screen.getByTestId('agent-card-pause')).toBeTruthy();
+    });
+
     it('lists what waits while the Agent is paused, and lets it through on resume', async () => {
         listAgentHeldAction.mockResolvedValue({
             total: 2,

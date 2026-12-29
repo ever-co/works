@@ -27,12 +27,13 @@
  *                            proposal is blocking it.
  * - `pausedByYou`          — a person pressed Pause.
  * - `blockedOnCredential`  — a provider rejected this agent's account, so it
- *                            halted after ONE failure instead of three.
+ *                            halted after ONE failure instead of three, or
+ *                            the AI account it used last is refused now and
+ *                            its last run failed.
  * - `stoppedByFailures`    — consecutive run failures reached the agent's own
  *                            `pauseAfterFailures` threshold.
- * - `stoppedAtACap`        — a spend cap stopped it. Defined and rendered
- *                            here; the caps that raise it arrive with the
- *                            costs-and-caps work, so nothing raises it yet.
+ * - `stoppedAtACap`        — a spend cap refuses every run of it right now:
+ *                            its own, or its owner's account-wide one.
  * - `stoppedByThePlatform` — an operator stopped agents platform-wide.
  * - `blockedOnSchedule`    — its heartbeat cadence has no upcoming time (it
  *                            cannot be read, or it never matches again), so
@@ -92,6 +93,9 @@ export const AGENT_STATUS_BATCH_MAX = 100;
 /** What the reason's action link points at, when the reason has one. */
 export type AgentStatusLinkKind = 'run' | 'decision' | 'connection';
 
+/** Whose cap is behind `stoppedAtACap`: the agent's own, or its owner's account-wide one. */
+export type AgentStatusCapScope = 'agent' | 'account';
+
 /**
  * The status half of an agent's identity, computed per request.
  *
@@ -113,6 +117,8 @@ export interface AgentStatusDto {
 	repeatCount?: number;
 	/** Display name of whatever refused the agent — never any part of a credential. */
 	subjectLabel?: string | null;
+	/** Whose cap is reached, behind `stoppedAtACap`. Absent for a stored halt. */
+	capScope?: AgentStatusCapScope;
 	/** Consecutive run failures behind `stoppedByFailures`. */
 	failureCount?: number;
 	/** Open escalations + pending approval proposals behind `waitingOnYou`. */

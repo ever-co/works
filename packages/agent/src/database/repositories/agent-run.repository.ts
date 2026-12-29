@@ -28,7 +28,11 @@ import { ownershipSqlPredicate, ownershipWhereWith, type OwnershipScope } from '
 import { databaseClockOffsetMs } from '../database-clock';
 import { addInsertionOrderTieBreak, isSqliteFamilyDriver } from '../insertion-order';
 import { timeSortKeyColumnSql, timeSortKeyParameterSql } from '../time-sort-key';
-import { findLatestEndedRunsByAgent, type LatestEndedAgentRun } from './latest-agent-run.query';
+import {
+    findLastModelAccountByAgent,
+    findLatestEndedRunsByAgent,
+    type LatestEndedAgentRun,
+} from './latest-agent-run.query';
 import type { SubAgentScope } from '@ever-works/contracts';
 // Pure leaves (type-only imports of their own) — no runtime graph, no cycle.
 import { runFailureCodeOf, timeLimitReachedMessage } from '../../agents/run-failure-code';
@@ -2136,6 +2140,11 @@ export class AgentRunRepository {
         agentIds: readonly string[],
     ): Promise<Map<string, LatestEndedAgentRun>> {
         return findLatestEndedRunsByAgent(this.repository.manager, agentIds);
+    }
+
+    /** Per agent, the id of the AI account that answered it last. */
+    async findLastModelAccountForAgents(agentIds: readonly string[]): Promise<Map<string, string>> {
+        return findLastModelAccountByAgent(this.repository.manager, agentIds);
     }
 
     /**

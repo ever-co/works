@@ -361,6 +361,32 @@ export class PluginUsageRepository {
     }
 
     /**
+     * {@link getTotalSpendCentsForAgent} for a page of Agents in one query. An
+     * Agent that spent nothing in the period is absent.
+     */
+    async getTotalSpendCentsForAgents(
+        userId: string,
+        agentIds: readonly string[],
+        periodStart: Date,
+        periodEnd: Date,
+        currency: string,
+    ): Promise<Map<string, number>> {
+        if (agentIds.length === 0) return new Map();
+        const qb = this.repository
+            .createQueryBuilder('e')
+            .select('e.agentId', 'agentId')
+            .addSelect('COALESCE(SUM(e.costCents), 0)', 'total')
+            .where('e.userId = :userId', { userId })
+            .andWhere('e.agentId IN (:...agentIds)', { agentIds: [...agentIds] })
+            .andWhere('e.occurredAt >= :start', { start: periodStart })
+            .andWhere('e.occurredAt < :end', { end: periodEnd })
+            .andWhere('e.currency = :currency', { currency });
+        excludeFailedCalls(qb);
+        const rows = await qb.groupBy('e.agentId').getRawMany<{ agentId: string; total: string }>();
+        return new Map(rows.map((row) => [row.agentId, Number(row.total)]));
+    }
+
+    /**
      * Tasks feature — Phase 15.7. Per-Task spend rollup. Caller
      * filters by `since` (defaults to "all-time") + optional
      * `currency`. Returns the total cost in cents for usage events

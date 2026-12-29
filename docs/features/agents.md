@@ -100,7 +100,7 @@ A heartbeat is optional. Many Agents have none on purpose — for example Agents
 - **Runs on schedule · next `<time>`** — no heartbeat, and at least one of your **active** recurring Tasks is assigned to it (as an agent assignee, or as the Task's own Agent when the Task has no agent assignee). The time is the soonest next fire among those Tasks. Paused, ended and exhausted schedules do not count, and only your own Tasks are counted, so a shared Agent never reveals someone else's schedule.
 - **Runs when assigned** — one of **your** Agents with no heartbeat and none of your active recurring Tasks: it runs when work is assigned to it, or when you start it. A teammate's Agent that none of your Tasks drive shows nothing here — its owner's Tasks may drive it, and you cannot count those.
 
-Under that, every card shows **Last run `<time ago>` · `<status>`**: the Agent's most recent run that has **ended**, of any kind — a cloud Task run, a fleet run, a heartbeat, a chat reply, a cancel, or a run the stuck-run sweeper reaped or parked. The time is when it finished; the status is how (`completed`, `failed`, `cancelled`). It is read from the Agent's runs, for the whole list page at once. A run still in progress is not a finished run: the status pill already says **Running** for a heartbeat in flight.
+Under that, every card shows **Last run `<time ago>` · `<status>`**: the Agent's most recent run that has **ended**, of any kind — a cloud Task run, a fleet run, a heartbeat, a chat reply, a cancel, or a run the stuck-run sweeper reaped or parked. The time is when it finished; the status is how (`completed`, `failed`, `cancelled`). It is read from the Agent's runs, for the whole list page at once. A run still in progress is not a finished run: the status already says **Working**.
 
 :::note `lastRunAt` is the heartbeat's
 The Agent's own `lastRunAt` / `lastRunStatus` fields (on `GET /api/agents/:id`, and on the Schedules page's heartbeat rows and Home's Today) keep meaning the **heartbeat's** last run — only the heartbeat claim and release write them. The card's "Last run" is a separate value, `latestRun`, on the Agents list response. The Agent's **Dashboard** tab shows the heartbeat's result, which can also be **could not start**, **recovered after getting stuck**, **stopped by the budget** or **interrupted**.
@@ -110,25 +110,28 @@ The Agent's own `lastRunAt` / `lastRunStatus` fields (on `GET /api/agents/:id`, 
 
 The **Dashboard** tab opens with the Agent's card: its name, what it is working on, and one status with the reason in a sentence. It refreshes by itself every few seconds while the page is on screen.
 
-| Status                        | What it means                                                        | Where it leads       |
-| ----------------------------- | -------------------------------------------------------------------- | -------------------- |
-| **Working**                   | A run is in progress.                                                | The run              |
-| **Idle**                      | Nothing to do. It says when the next run starts, if one is planned.  |                      |
-| **Waiting on you**            | One or more decisions wait for your answer.                          | Your decisions       |
-| **Paused by you**             | Somebody pressed **Pause**. The card shows since when, and the note. |                      |
-| **Hit an error**              | Too many runs failed in a row.                                       | The run that failed  |
-| **Stopped by its schedule**   | The heartbeat schedule has no upcoming time.                         | The Agent's settings |
-| **Blocked on a credential**   | A service refused the Agent's account.                               | Your AI providers    |
-| **Stopped at a spending cap** | The Agent used up its budget.                                        | The Agent's budget   |
-| **Stopped by the platform**   | The operator of the platform stopped all Agents.                     |                      |
-| **Not started**               | The Agent has never run.                                             |                      |
-| **Archived**                  | Restore the Agent to use it again.                                   |                      |
+| Status                        | What it means                                                                     | Where it leads       |
+| ----------------------------- | --------------------------------------------------------------------------------- | -------------------- |
+| **Working**                   | A run is in progress.                                                             | The run              |
+| **Idle**                      | Nothing to do. It says when the next run starts, if one is planned.               |                      |
+| **Waiting on you**            | One or more decisions wait for your answer.                                       | Your decisions       |
+| **Paused by you**             | Somebody pressed **Pause**. The card shows since when, and the note.              |                      |
+| **Hit an error**              | Too many runs failed in a row.                                                    | The run that failed  |
+| **Stopped by its schedule**   | The heartbeat schedule has no upcoming time.                                      | The Agent's settings |
+| **Blocked on a credential**   | A service refused the Agent's account.                                            | Your AI providers    |
+| **Its AI key was refused**    | The last run failed, and the AI account the Agent uses is refused or has expired. | Your AI accounts     |
+| **Stopped at a spending cap** | The Agent used up its budget, or your account reached its monthly cap.            | The cap              |
+| **Stopped by the platform**   | The operator of the platform stopped all Agents.                                  |                      |
+| **Not started**               | The Agent has never run.                                                          |                      |
+| **Archived**                  | Restore the Agent to use it again.                                                |                      |
+
+A spending cap and a refused AI key stop an Agent although nobody paused it: every run it starts fails at once. The status says so only while it is true. It goes away by itself when the next period of the budget begins, when you raise the cap, or when the key works again. An Agent that you paused keeps saying **Paused by you**.
 
 **Pause** on the card asks for an optional note of up to 200 characters, so that a teammate or you next week can read why. A run in progress finishes, unless you tick **Also stop what is running**; you can also stop it later with **Stop now** on the card. A note that looks like a password or a key is refused.
 
 While an Agent is stopped, Tasks and replies that arrive for it wait. The card lists them, oldest first, each with a link to its Task. **Resume** starts them in that order, up to 50 at a time, and says how many it started. One that can't start yet, for example because its Work has used up its budget, doesn't hold back the others. What a resume leaves behind stays listed on the card and starts by itself: the platform tries again every two hours. A Task that was deleted in the meantime is not started any more.
 
-The cards on the **Agents** tab show the same status beside its badge, for every Agent of yours on the page, and refresh by themselves too. An Agent that somebody shares with you keeps its badge only: the reason belongs to its owner.
+The cards on the **Agents** tab show the same status, for every Agent of yours on the page, and refresh by themselves too. A draft that never ran reads **Draft**. An Agent that somebody shares with you shows a plain badge such as **Active** or **Paused** instead: the reason belongs to its owner.
 
 ### Give an Agent a Task {#assign-task}
 

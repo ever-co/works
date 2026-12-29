@@ -83,6 +83,7 @@ export * from './agent-brake.service';
 export * from './agent-halt.service';
 export * from './agent-halt-classifier';
 export * from './agent-status-reason';
+export * from './agent-live-block.service';
 export * from './agent-notes-preview.port';
 export * from './seat-guard';
 export * from './run-plan-limits';

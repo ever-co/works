@@ -74,6 +74,7 @@ import { NotificationsModule } from '../notifications/notifications.module';
 import { FacadesModule } from '../facades/facades.module';
 import { BudgetsModule } from '../budgets/budgets.module';
 import { PersonFilesModule } from './person-files.module';
+import { AgentLiveBlockModule } from './agent-live-block.module';
 import {
     AppWorkBudgetAdmissionInstaller,
     AppWorkBudgetService,
@@ -168,6 +169,8 @@ import {
         BudgetsModule,
         // The files of a Mission, an Idea and an Agent. A leaf: it imports only DatabaseModule.
         PersonFilesModule,
+        // What stops an Agent that nobody paused, read by the API's identity service.
+        AgentLiveBlockModule,
     ],
     providers: [
         AgentRepository,
@@ -276,6 +279,7 @@ import {
     ],
     exports: [
         PersonFilesModule,
+        AgentLiveBlockModule,
         AgentRepository,
         AgentRunRepository,
         AgentRunLogRepository,
