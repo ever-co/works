@@ -2808,7 +2808,7 @@
                 "pausedHint": "Non prende nulla di nuovo finché non lo riprendi.",
                 "blockedOnCredentialBy": "{subject} ha rifiutato l'account di questo agente.",
                 "blockedOnCredentialHint": "Un servizio ha rifiutato l'account di questo agente.",
-                "aiKeyRefusedHint": "L’account “{subject}” non funziona più: il fornitore rifiuta la sua chiave, oppure è scaduta. L’agente riprende appena la chiave funziona di nuovo.",
+                "aiKeyRefusedHint": "L’account “{subject}” non funziona più: il provider rifiuta la sua chiave, oppure è scaduta. L’agente riprende appena la chiave funziona di nuovo.",
                 "stoppedByFailuresHint": "{count, plural, one {# esecuzione non riuscita.} other {# esecuzioni di fila non riuscite.}}",
                 "stoppedAtACapHint": "Ha esaurito il suo budget.",
                 "stoppedAtTheAccountCapHint": "Il tuo account ha raggiunto il limite di spesa mensile. Nessun agente parte fino al mese prossimo, o finché non aumenti il limite.",

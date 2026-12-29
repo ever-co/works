@@ -227,7 +227,7 @@
     },
     "notification-titles": {
         "aiCreditsDepleted": "Кошти на ШІ закінчилися",
-        "aiProviderError": "Помилка провайдера ШІ",
+        "aiProviderError": "Помилка постачальника ШІ",
         "gitAuthExpired": "Термін входу в Git минув",
         "generationFailed": "Не вдалося виконати генерацію",
         "importFailed": "Не вдалося виконати імпорт",
@@ -360,10 +360,10 @@
     },
     "notification-phrases": {
         "anAgent": "Агент",
-        "aiProvider": "Провайдер ШІ",
-        "gitProvider": "Провайдер Git",
-        "noAiCredits": "у провайдера ШІ закінчилися кошти",
-        "aiProviderFailed": "провайдер ШІ повернув помилку",
+        "aiProvider": "Постачальник ШІ",
+        "gitProvider": "Постачальник Git",
+        "noAiCredits": "у постачальника ШІ закінчилися кошти",
+        "aiProviderFailed": "постачальник ШІ повернув помилку",
         "gitSignInExpired": "вхід у Git більше не дійсний",
         "budgetUsedUp": "бюджет вичерпано",
         "noSignOfLife": "запуск надто довго не подавав ознак життя",

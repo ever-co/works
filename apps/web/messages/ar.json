@@ -2839,7 +2839,7 @@
                 "pausedHint": "لا يبدأ أي شيء جديد حتى تستأنفه.",
                 "blockedOnCredentialBy": "رفض {subject} حساب هذا الوكيل.",
                 "blockedOnCredentialHint": "رفضت إحدى الخدمات حساب هذا الوكيل.",
-                "aiKeyRefusedHint": "لم يعد الحساب «{subject}» يعمل: إما أن المزوّد يرفض مفتاحه أو أن صلاحيته انتهت. يستمر الوكيل بمجرد أن يعمل المفتاح من جديد.",
+                "aiKeyRefusedHint": "لم يعد الحساب «{subject}» يعمل: إما أن المزود يرفض مفتاحه أو أن صلاحيته انتهت. يستمر الوكيل بمجرد أن يعمل المفتاح من جديد.",
                 "stoppedByFailuresHint": "{count, plural, zero {لم يفشل أي تشغيل.} one {فشل تشغيل واحد.} two {فشل تشغيلان متتاليان.} few {فشلت # تشغيلات متتالية.} many {فشل # تشغيلًا متتاليًا.} other {فشل # تشغيل متتالٍ.}}",
                 "stoppedAtACapHint": "استنفد ميزانيته.",
                 "stoppedAtTheAccountCapHint": "بلغ حسابك حد الإنفاق الشهري. لا يبدأ أي وكيل حتى الشهر التالي أو حتى ترفع الحد.",
@@ -15718,7 +15718,7 @@
         "notificationTexts": {
             "titles": {
                 "aiCreditsDepleted": "نفد رصيد الذكاء الاصطناعي",
-                "aiProviderError": "خطأ من مزوّد الذكاء الاصطناعي",
+                "aiProviderError": "خطأ من مزود الذكاء الاصطناعي",
                 "gitAuthExpired": "انتهت صلاحية تسجيل الدخول إلى Git",
                 "generationFailed": "فشل التوليد",
                 "importFailed": "فشل الاستيراد",
@@ -15851,10 +15851,10 @@
             },
             "phrases": {
                 "anAgent": "وكيل",
-                "aiProvider": "مزوّد الذكاء الاصطناعي",
-                "gitProvider": "مزوّد Git",
-                "noAiCredits": "لم يعد لدى مزوّد الذكاء الاصطناعي رصيد",
-                "aiProviderFailed": "أعاد مزوّد الذكاء الاصطناعي خطأ",
+                "aiProvider": "مزود الذكاء الاصطناعي",
+                "gitProvider": "مزود Git",
+                "noAiCredits": "لم يعد لدى مزود الذكاء الاصطناعي رصيد",
+                "aiProviderFailed": "أعاد مزود الذكاء الاصطناعي خطأ",
                 "gitSignInExpired": "لم يعد تسجيل الدخول إلى Git صالحًا",
                 "budgetUsedUp": "نفدت الميزانية",
                 "noSignOfLife": "لم يُظهر التشغيل أي نشاط لفترة طويلة جدًا",
