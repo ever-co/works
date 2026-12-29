@@ -29,7 +29,11 @@ import {
     type TaskRunStatus,
     type TaskScopeKey,
     type TaskStatus,
+    type TaskStopRuns,
+    type WorkingTaskRun,
 } from '@/lib/api/tasks';
+import { agentsAPI } from '@/lib/api/agents';
+import type { AgentRunSession } from '@/lib/api/agents.shared';
 import type { WorkMemberRole } from '@/lib/api/enums';
 import { ApiResponseError } from '@/lib/api/server-api';
 import { workAPI } from '@/lib/api/work';
@@ -220,7 +224,14 @@ export async function transitionTaskAction(
  * render. `transitionTaskAction` above stays as it was.
  */
 export type TransitionTaskBoardResult =
-    { ok: true; task: Task } | { ok: false; code: string; message: string };
+    | { ok: true; task: Task; runs?: CancelledTaskRuns }
+    | { ok: false; code: string; message: string };
+
+/** What became of the runs of a cancelled Task. Absent when the API does not tell. */
+export interface CancelledTaskRuns {
+    stopped: number;
+    working: WorkingTaskRun[];
+}
 
 export async function transitionTaskBoardAction(
     id: string,
@@ -241,6 +252,69 @@ export async function transitionTaskBoardAction(
         }
         return { ok: false, code: 'TRANSITION_FAILED', message: '' };
     }
+}
+
+/** Cancel a Task and end its runs. A refusal comes back as a value, as for a card move. */
+export async function cancelTaskAction(
+    id: string,
+    stopRuns: TaskStopRuns,
+): Promise<TransitionTaskBoardResult> {
+    // Security: verify session server-side before mutating data
+    const user = await getAuthFromCookie();
+    if (!user) redirect(ROUTES.AUTH_LOGIN);
+
+    try {
+        const { stoppedRuns, liveRuns, ...task } = await tasksAPI.cancelWithRuns(id, stopRuns);
+        revalidatePath('/tasks');
+        revalidatePath(`/tasks/${id}`);
+        if (!liveRuns) return { ok: true, task };
+        return { ok: true, task, runs: { stopped: stoppedRuns ?? 0, working: liveRuns } };
+    } catch (err) {
+        if (err instanceof ApiResponseError) {
+            return { ok: false, code: err.code ?? 'TRANSITION_FAILED', message: err.message };
+        }
+        return { ok: false, code: 'TRANSITION_FAILED', message: '' };
+    }
+}
+
+/** A run that waits for its turn works on nothing, and an answer in the chat is not work on the Task. */
+function worksOnItsTask(run: AgentRunSession): boolean {
+    if (run.triggerKind === 'chat') return false;
+    const isHandedOver = run.status === 'queued' && !run.queuedReason;
+    return run.status === 'running' || isHandedOver;
+}
+
+/** The runs that work on a Task right now. Empty when they can not be read. */
+export async function listWorkingTaskRunsAction(taskId: string): Promise<WorkingTaskRun[]> {
+    // Security: verify session server-side before reading data
+    const user = await getAuthFromCookie();
+    if (!user) redirect(ROUTES.AUTH_LOGIN);
+
+    try {
+        const { data } = await agentsAPI.listSessions({ taskId, limit: 25 });
+        const working = data.filter(worksOnItsTask);
+        return await Promise.all(
+            working.map(async (run) => {
+                const agent = await agentsAPI.get(run.agentId).catch(() => null);
+                return { id: run.id, agentId: run.agentId, agentName: agent?.name ?? '' };
+            }),
+        );
+    } catch {
+        return [];
+    }
+}
+
+/** Stop these runs. The answer holds the ones that could not be stopped. */
+export async function stopTaskRunsAction(runs: WorkingTaskRun[]): Promise<WorkingTaskRun[]> {
+    // Security: verify session server-side before mutating data
+    const user = await getAuthFromCookie();
+    if (!user) redirect(ROUTES.AUTH_LOGIN);
+
+    const answers = await Promise.allSettled(
+        runs.map((run) => agentsAPI.cancelRun(run.agentId, run.id)),
+    );
+    for (const run of runs) revalidatePath(`/agents/${run.agentId}/activity`);
+    return runs.filter((_, index) => answers[index].status === 'rejected');
 }
 
 /**

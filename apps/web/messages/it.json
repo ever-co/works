@@ -3826,6 +3826,18 @@
                 "add": "Aggiungi",
                 "saveFailed": "Non ha funzionato e non è cambiato nulla. Riprova."
             },
+            "cancelRuns": {
+                "title": "Fermare anche l’esecuzione?",
+                "working": "{count, plural, one {{agents} sta lavorando a questo Task.} other {{agents} stanno lavorando a questo Task.}}",
+                "stopToo": "Annulla il Task e ferma l’esecuzione",
+                "taskOnly": "Annulla solo il Task",
+                "stillWorking": "{count, plural, one {{agents} ci sta ancora lavorando.} other {{agents} ci stanno ancora lavorando.}}",
+                "stopRun": "Ferma l’esecuzione",
+                "stopped": "{count, plural, one {L’esecuzione è stata fermata.} other {Le esecuzioni sono state fermate.}}",
+                "stopFailed": "Impossibile fermare l’esecuzione. Riprova.",
+                "takenOut": "{count, plural, one {L’esecuzione in attesa è stata tolta dalla coda.} other {Le esecuzioni in attesa sono state tolte dalla coda.}}",
+                "someAgent": "Un Agente"
+            },
             "sendBack": {
                 "action": "Rimanda indietro",
                 "title": "Rimanda indietro questo Task",

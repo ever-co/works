@@ -19,9 +19,16 @@ import type {
     TaskStatus,
     TaskSubtaskRow,
     TaskSubtasksMeta,
+    TaskStopRuns,
+    WorkingTaskRun,
 } from '@/lib/api/tasks';
 import type { AgentRunSession } from '@/lib/api/agents.shared';
-import { transitionTaskBoardAction, updateTaskAction } from '@/app/actions/tasks';
+import {
+    cancelTaskAction,
+    listWorkingTaskRunsAction,
+    transitionTaskBoardAction,
+    updateTaskAction,
+} from '@/app/actions/tasks';
 import { taskRefusalText } from '@/lib/tasks/task-refusal-text.shared';
 import { TaskScheduleSection } from './TaskScheduleSection';
 import { TaskTitleEditor } from './TaskTitleEditor';
@@ -45,6 +52,8 @@ import { RunWithAgentMenu } from './RunWithAgentMenu';
 import { TaskSendBackButton } from './TaskSendBackButton';
 import { TaskDecisionConflicts } from './TaskDecisionConflicts';
 import { TaskDeleteButton } from './TaskDeleteButton';
+import { TaskCancelRunsDialog } from './TaskCancelRunsDialog';
+import { useCancelledTaskRuns } from './use-cancelled-task-runs';
 import { WorkSelect } from './WorkSelect';
 import { AgentSelect } from './AgentSelect';
 import { TaskExtraReposPicker } from './TaskExtraReposPicker';
@@ -252,8 +261,54 @@ export function TaskDetailClient({
         );
     };
 
+    // The runs that work on the Task while the person is asked what to do with them.
+    const [runsToAskAbout, setRunsToAskAbout] = useState<WorkingTaskRun[]>([]);
+    const cancelledRuns = useCancelledTaskRuns(() => router.refresh());
+
+    const cancelTask = async (stopRuns: TaskStopRuns, asked: WorkingTaskRun[]) => {
+        const transitionFailed = tTasks('board.transitionFailed');
+        const result = await cancelTaskAction(task.id, stopRuns).catch(() => null);
+        if (!result || !result.ok) {
+            setTransitionError(taskRefusalText(result, tRefusal, transitionFailed));
+            return;
+        }
+        setCurrentStatus(result.task.status);
+        if (asked.length === 0) {
+            cancelledRuns.tell(result.runs);
+        } else if (stopRuns === 'all' && !result.runs) {
+            // An API that does not stop runs with the Task: each is stopped on its own.
+            await cancelledRuns.stop(asked);
+        } else if (stopRuns === 'all' && result.runs?.working.length) {
+            cancelledRuns.tellStillWorking(result.runs.working);
+        }
+        router.refresh();
+    };
+
+    /** Asks first when an Agent works on the Task. */
+    const handleCancelTask = () => {
+        setTransitionError(null);
+        startTransition(async () => {
+            const working = await listWorkingTaskRunsAction(task.id).catch(() => []);
+            if (working.length > 0) {
+                setRunsToAskAbout(working);
+                return;
+            }
+            await cancelTask('waiting', []);
+        });
+    };
+
+    const handleRunsAnswer = (stopRuns: TaskStopRuns) => {
+        const asked = runsToAskAbout;
+        setRunsToAskAbout([]);
+        startTransition(() => cancelTask(stopRuns, asked));
+    };
+
     const handleTransition = (to: TaskStatus) => {
         if (to === currentStatus) return;
+        if (to === 'cancelled') {
+            handleCancelTask();
+            return;
+        }
         const transitionFailed = tTasks('board.transitionFailed');
         setTransitionError(null);
         startTransition(() => {
@@ -395,6 +450,13 @@ export function TaskDetailClient({
 
     return (
         <div className="max-w-screen-xl mx-auto p-6 wrap-break-word">
+            {runsToAskAbout.length > 0 && (
+                <TaskCancelRunsDialog
+                    runs={runsToAskAbout}
+                    onChoose={handleRunsAnswer}
+                    onClose={() => setRunsToAskAbout([])}
+                />
+            )}
             <div className="mb-4">
                 <Link
                     href={ROUTES.DASHBOARD_TASKS}

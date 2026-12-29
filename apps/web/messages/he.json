@@ -3857,6 +3857,18 @@
                 "add": "הוסף",
                 "saveFailed": "זה לא הצליח ושום דבר לא השתנה. נסו שוב."
             },
+            "cancelRuns": {
+                "title": "לעצור גם את ההרצה?",
+                "working": "{count, plural, one {{agents} עובד על המשימה הזו.} other {{agents} עובדים על המשימה הזו.}}",
+                "stopToo": "ביטול המשימה ועצירת ההרצה",
+                "taskOnly": "ביטול המשימה בלבד",
+                "stillWorking": "{count, plural, one {{agents} עדיין עובד עליה.} other {{agents} עדיין עובדים עליה.}}",
+                "stopRun": "עצירת ההרצה",
+                "stopped": "{count, plural, one {ההרצה נעצרה.} other {ההרצות נעצרו.}}",
+                "stopFailed": "לא ניתן היה לעצור את ההרצה. נסה שוב.",
+                "takenOut": "{count, plural, one {ההרצה שהמתינה הוצאה מהתור.} other {ההרצות שהמתינו הוצאו מהתור.}}",
+                "someAgent": "סוכן"
+            },
             "sendBack": {
                 "action": "החזרה לתיקון",
                 "title": "החזרת המשימה לתיקון",

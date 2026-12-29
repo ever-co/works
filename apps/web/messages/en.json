@@ -4081,6 +4081,18 @@
                 "add": "Add",
                 "saveFailed": "That did not work, and nothing changed. Try again."
             },
+            "cancelRuns": {
+                "title": "Stop the run too?",
+                "working": "{count, plural, one {{agents} is working on this Task.} other {{agents} are working on this Task.}}",
+                "stopToo": "Cancel Task and stop the run",
+                "taskOnly": "Cancel Task only",
+                "stillWorking": "{count, plural, one {{agents} is still working on it.} other {{agents} are still working on it.}}",
+                "stopRun": "Stop the run",
+                "stopped": "{count, plural, one {The run was stopped.} other {The runs were stopped.}}",
+                "stopFailed": "The run could not be stopped. Try again.",
+                "takenOut": "{count, plural, one {The run that waited was taken out of the queue.} other {The runs that waited were taken out of the queue.}}",
+                "someAgent": "An Agent"
+            },
             "sendBack": {
                 "action": "Send back",
                 "title": "Send this Task back",

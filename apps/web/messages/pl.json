@@ -3826,6 +3826,18 @@
                 "add": "Dodaj",
                 "saveFailed": "Nie udało się i nic się nie zmieniło. Spróbuj ponownie."
             },
+            "cancelRuns": {
+                "title": "Zatrzymać też uruchomienie?",
+                "working": "{count, plural, one {{agents} pracuje nad tym zadaniem.} other {{agents} pracują nad tym zadaniem.}}",
+                "stopToo": "Anuluj zadanie i zatrzymaj uruchomienie",
+                "taskOnly": "Anuluj tylko zadanie",
+                "stillWorking": "{count, plural, one {{agents} nadal nad nim pracuje.} other {{agents} nadal nad nim pracują.}}",
+                "stopRun": "Zatrzymaj uruchomienie",
+                "stopped": "{count, plural, one {Uruchomienie zostało zatrzymane.} other {Uruchomienia zostały zatrzymane.}}",
+                "stopFailed": "Nie udało się zatrzymać uruchomienia. Spróbuj ponownie.",
+                "takenOut": "{count, plural, one {Oczekujące uruchomienie zostało usunięte z kolejki.} other {Oczekujące uruchomienia zostały usunięte z kolejki.}}",
+                "someAgent": "Agent"
+            },
             "sendBack": {
                 "action": "Zwróć do poprawy",
                 "title": "Zwróć to zadanie do poprawy",

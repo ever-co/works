@@ -3826,6 +3826,18 @@
                 "add": "추가",
                 "saveFailed": "처리되지 않았으며 변경된 내용이 없습니다. 다시 시도하세요."
             },
+            "cancelRuns": {
+                "title": "실행도 중지할까요?",
+                "working": "{count, plural, one {{agents} 에이전트가 이 작업을 진행 중입니다.} other {{agents} 에이전트가 이 작업을 진행 중입니다.}}",
+                "stopToo": "작업 취소 및 실행 중지",
+                "taskOnly": "작업만 취소",
+                "stillWorking": "{count, plural, one {{agents} 에이전트가 아직 진행 중입니다.} other {{agents} 에이전트가 아직 진행 중입니다.}}",
+                "stopRun": "실행 중지",
+                "stopped": "{count, plural, one {실행을 중지했습니다.} other {모든 실행을 중지했습니다.}}",
+                "stopFailed": "실행을 중지하지 못했습니다. 다시 시도하세요.",
+                "takenOut": "{count, plural, one {대기 중이던 실행을 대기열에서 뺐습니다.} other {대기 중이던 실행을 모두 대기열에서 뺐습니다.}}",
+                "someAgent": "이름 없는"
+            },
             "sendBack": {
                 "action": "돌려보내기",
                 "title": "이 작업 돌려보내기",
