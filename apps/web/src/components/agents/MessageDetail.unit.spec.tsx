@@ -54,4 +54,11 @@ describe('MessageDetail', () => {
         expect(screen.getByText(order.bodyText)).toBeInTheDocument();
         expect(screen.queryByTitle('Message body')).not.toBeInTheDocument();
     });
+
+    it('keeps the note about another answer address readable in the dark theme', () => {
+        show({ ...order, replyToAddresses: ['orders@example.org'] });
+        const note = screen.getByRole('note');
+        expect(note).toHaveTextContent('orders@example.org');
+        expect(note).toHaveClass('bg-amber-50', 'dark:bg-amber-500/10', 'dark:text-amber-200');
+    });
 });
