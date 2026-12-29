@@ -126,6 +126,10 @@ answers, the run shows the first refusal.
 
 - **Add account** asks for a name and the provider's own secret fields, and checks the key with the provider before
   anything is saved. A stored key is never shown again, to anyone.
+- A key the provider refuses is never saved. When the provider gives no answer about it (it is down, busy or out of
+  money for this account), the dialog says so and offers **Try again** and **Save anyway**. A key saved that way reads
+  **Not checked yet**, agents use it, and it is checked again by itself within six hours, or at once with
+  **Check now**. **Replace key** works the same, and the old key stays in use until the new one is saved.
 - The menu of a row has **Move up**, **Move down**, **Check now**, **Rename**, **Replace key**, **Pause** and
   **Remove**. Replacing a key keeps the name, the place and the history of the account; removing one says first which
   account the calls use afterwards.

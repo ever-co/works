@@ -8487,7 +8487,9 @@
                     "pause": "Tạm dừng",
                     "resume": "Tiếp tục",
                     "remove": "Gỡ bỏ",
-                    "cancel": "Hủy"
+                    "cancel": "Hủy",
+                    "saveUnchecked": "Vẫn lưu",
+                    "tryAgain": "Thử lại"
                 },
                 "empty": {
                     "title": "Chưa có tài khoản nhà cung cấp nào",
@@ -8564,17 +8566,20 @@
                     "checkWorking": "{name} hoạt động.",
                     "checkRefused": "{provider} đã từ chối khóa của {name}. Hãy thay khóa để dùng lại tài khoản này.",
                     "checkExpired": "Khóa của {name} đã hết hạn. Hãy thay khóa để dùng lại tài khoản này.",
-                    "checkUnknown": "Hiện không kiểm tra được {provider}. Hãy thử lại sau vài phút."
+                    "checkUnknown": "Hiện không kiểm tra được {provider}. Hãy thử lại sau vài phút.",
+                    "addedUnchecked": "Đã thêm {name}. Khóa chưa được kiểm tra: hệ thống sẽ hỏi lại {provider} sau.",
+                    "replacedUnchecked": "Đã thay khóa. Khóa chưa được kiểm tra: hệ thống sẽ hỏi lại {provider} sau."
                 },
                 "errors": {
-                    "keyRefused": "{provider} không chấp nhận khóa này hoặc không phản hồi. Chưa lưu gì. Hãy kiểm tra khóa rồi thử lại.",
+                    "keyRefused": "{provider} không chấp nhận khóa này. Chưa lưu gì. Hãy kiểm tra khóa rồi thử lại.",
                     "duplicateName": "Bạn đã có tài khoản tên {name}. Hãy chọn tên khác.",
                     "staleOrder": "Có người đã đổi thứ tự trong lúc đó. Danh sách đã được cập nhật, hãy thực hiện lại thay đổi của bạn.",
                     "accountGone": "Tài khoản này đã bị gỡ trong lúc đó.",
                     "missingKey": "Hãy nhập khóa.",
                     "missingName": "Hãy đặt tên cho tài khoản.",
                     "providerGone": "Nhà cung cấp này không còn được cài đặt.",
-                    "generic": "Không thực hiện được. Hãy thử lại."
+                    "generic": "Không thực hiện được. Hãy thử lại.",
+                    "keyNotChecked": "{provider} hiện không thể kiểm tra khóa này. Chưa lưu gì. Hãy thử lại, hoặc vẫn lưu khóa: khóa sẽ được kiểm tra lại sau."
                 }
             },
             "modelDefaults": {

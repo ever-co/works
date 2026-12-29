@@ -8487,7 +8487,9 @@
                     "pause": "일시 중지",
                     "resume": "다시 시작",
                     "remove": "제거",
-                    "cancel": "취소"
+                    "cancel": "취소",
+                    "saveUnchecked": "그대로 저장",
+                    "tryAgain": "다시 시도"
                 },
                 "empty": {
                     "title": "아직 제공자 계정이 없습니다",
@@ -8564,17 +8566,20 @@
                     "checkWorking": "{name} 계정이 작동합니다.",
                     "checkRefused": "{provider}에서 {name} 키를 거부했습니다. 이 계정을 다시 사용하려면 키를 교체하세요.",
                     "checkExpired": "{name} 키가 만료되었습니다. 이 계정을 다시 사용하려면 키를 교체하세요.",
-                    "checkUnknown": "지금은 {provider} 계정을 확인할 수 없습니다. 몇 분 후 다시 시도하세요."
+                    "checkUnknown": "지금은 {provider} 계정을 확인할 수 없습니다. 몇 분 후 다시 시도하세요.",
+                    "addedUnchecked": "{name} 계정을 추가했습니다. 키는 아직 확인되지 않았으며, 나중에 {provider}에 다시 문의합니다.",
+                    "replacedUnchecked": "키를 교체했습니다. 아직 확인되지 않았으며, 나중에 {provider}에 다시 문의합니다."
                 },
                 "errors": {
-                    "keyRefused": "{provider}에서 이 키를 승인하지 않았거나 연결할 수 없습니다. 아무것도 저장되지 않았습니다. 키를 확인하고 다시 시도하세요.",
+                    "keyRefused": "{provider}에서 이 키를 승인하지 않았습니다. 아무것도 저장되지 않았습니다. 키를 확인하고 다시 시도하세요.",
                     "duplicateName": "이름이 {name}인 계정이 이미 있습니다. 다른 이름을 선택하세요.",
                     "staleOrder": "그사이 누군가 순서를 바꿨습니다. 목록이 다시 최신 상태이니 변경을 다시 해 주세요.",
                     "accountGone": "이 계정은 그사이 제거되었습니다.",
                     "missingKey": "키를 입력하세요.",
                     "missingName": "계정 이름을 입력하세요.",
                     "providerGone": "이 제공자는 더 이상 설치되어 있지 않습니다.",
-                    "generic": "처리하지 못했습니다. 다시 시도하세요."
+                    "generic": "처리하지 못했습니다. 다시 시도하세요.",
+                    "keyNotChecked": "{provider}에서 지금 이 키를 확인할 수 없습니다. 아무것도 저장되지 않았습니다. 다시 시도하거나 그대로 저장하세요. 키는 나중에 다시 확인됩니다."
                 }
             },
             "modelDefaults": {

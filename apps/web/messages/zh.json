@@ -8487,7 +8487,9 @@
                     "pause": "暂停",
                     "resume": "恢复",
                     "remove": "移除",
-                    "cancel": "取消"
+                    "cancel": "取消",
+                    "saveUnchecked": "仍然保存",
+                    "tryAgain": "重试"
                 },
                 "empty": {
                     "title": "还没有提供商账户",
@@ -8564,17 +8566,20 @@
                     "checkWorking": "{name} 可以正常使用。",
                     "checkRefused": "{provider} 拒绝了 {name} 的密钥。更换密钥后即可再次使用此账户。",
                     "checkExpired": "{name} 的密钥已过期。更换密钥后即可再次使用此账户。",
-                    "checkUnknown": "现在无法检查 {provider}。请几分钟后重试。"
+                    "checkUnknown": "现在无法检查 {provider}。请几分钟后重试。",
+                    "addedUnchecked": "已添加 {name}。其密钥尚未检查：稍后会再次向 {provider} 查询。",
+                    "replacedUnchecked": "密钥已更换。尚未检查：稍后会再次向 {provider} 查询。"
                 },
                 "errors": {
-                    "keyRefused": "{provider} 没有接受此密钥，或者无法连接。未保存任何内容。请检查密钥后重试。",
+                    "keyRefused": "{provider} 没有接受此密钥。未保存任何内容。请检查密钥后重试。",
                     "duplicateName": "您已经有一个名为 {name} 的账户。请选择其他名称。",
                     "staleOrder": "在此期间有人更改了顺序。列表已是最新，请重新进行更改。",
                     "accountGone": "此账户已在此期间被移除。",
                     "missingKey": "请输入密钥。",
                     "missingName": "请为账户命名。",
                     "providerGone": "此提供商已不再安装。",
-                    "generic": "操作未成功，请重试。"
+                    "generic": "操作未成功，请重试。",
+                    "keyNotChecked": "{provider} 目前无法检查此密钥。未保存任何内容。请重试，或仍然保存：稍后会再次检查。"
                 }
             },
             "modelDefaults": {

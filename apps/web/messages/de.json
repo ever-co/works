@@ -8870,7 +8870,9 @@
                     "pause": "Pausieren",
                     "resume": "Fortsetzen",
                     "remove": "Entfernen",
-                    "cancel": "Abbrechen"
+                    "cancel": "Abbrechen",
+                    "saveUnchecked": "Trotzdem speichern",
+                    "tryAgain": "Erneut versuchen"
                 },
                 "empty": {
                     "title": "Noch keine Konten bei Anbietern",
@@ -8947,17 +8949,20 @@
                     "checkWorking": "{name} funktioniert.",
                     "checkRefused": "{provider} hat den Schlüssel von {name} abgelehnt. Ersetzen Sie den Schlüssel, um dieses Konto wieder zu nutzen.",
                     "checkExpired": "Der Schlüssel von {name} ist abgelaufen. Ersetzen Sie den Schlüssel, um dieses Konto wieder zu nutzen.",
-                    "checkUnknown": "{provider} konnte gerade nicht geprüft werden. Versuchen Sie es in ein paar Minuten erneut."
+                    "checkUnknown": "{provider} konnte gerade nicht geprüft werden. Versuchen Sie es in ein paar Minuten erneut.",
+                    "addedUnchecked": "{name} ist hinzugefügt. Der Schlüssel ist noch nicht geprüft: {provider} wird später noch einmal gefragt.",
+                    "replacedUnchecked": "Schlüssel ersetzt. Er ist noch nicht geprüft: {provider} wird später noch einmal gefragt."
                 },
                 "errors": {
-                    "keyRefused": "{provider} hat diesen Schlüssel nicht angenommen oder war nicht erreichbar. Es wurde nichts gespeichert. Prüfen Sie den Schlüssel und versuchen Sie es erneut.",
+                    "keyRefused": "{provider} hat diesen Schlüssel nicht angenommen. Es wurde nichts gespeichert. Prüfen Sie den Schlüssel und versuchen Sie es erneut.",
                     "duplicateName": "Sie haben schon ein Konto mit dem Namen {name}. Wählen Sie einen anderen Namen.",
                     "staleOrder": "Jemand hat die Reihenfolge inzwischen geändert. Die Liste ist wieder aktuell. Wiederholen Sie bitte Ihre Änderung.",
                     "accountGone": "Dieses Konto wurde inzwischen entfernt.",
                     "missingKey": "Geben Sie den Schlüssel ein.",
                     "missingName": "Geben Sie dem Konto einen Namen.",
                     "providerGone": "Dieser Anbieter ist nicht mehr installiert.",
-                    "generic": "Das hat nicht geklappt. Versuchen Sie es erneut."
+                    "generic": "Das hat nicht geklappt. Versuchen Sie es erneut.",
+                    "keyNotChecked": "{provider} konnte diesen Schlüssel gerade nicht prüfen. Es wurde nichts gespeichert. Versuchen Sie es erneut, oder speichern Sie ihn trotzdem: Er wird später noch einmal geprüft."
                 }
             },
             "modelDefaults": {
