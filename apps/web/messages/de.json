@@ -3479,7 +3479,9 @@
                 "clear": "Filter zurücksetzen",
                 "activeCount": "{count} aktiv",
                 "archivedSuffix": "{name} (archiviert)",
-                "searchTooShort": "Geben Sie mindestens 2 Zeichen ein"
+                "searchTooShort": "Geben Sie mindestens 2 Zeichen ein",
+                "toolAll": "Alle Tools",
+                "tool": "Tool"
             },
             "empty": {
                 "neverTitle": "Noch keine Ausführungen",
@@ -3490,7 +3492,9 @@
                 "weekTitle": "In dieser Woche wurde nichts ausgeführt",
                 "monthTitle": "In diesem Monat wurde nichts ausgeführt",
                 "windowBody": "Ihre Agenten waren in diesem gesamten Zeitraum untätig. Blättern Sie zurück oder vor, um andere Ausführungen zu sehen.",
-                "filtersTitle": "Keine Ausführungen in diesem Zeitraum entsprechen diesen Filtern"
+                "filtersTitle": "Keine Ausführungen in diesem Zeitraum entsprechen diesen Filtern",
+                "lastDaysTitle": "In den letzten {days} Tagen wurde nichts ausgeführt",
+                "lastDaysBody": "Ihre Agenten waren die ganze Zeit untätig. Wählen Sie „Monat“ und blättern Sie zurück, um ältere Ausführungen zu sehen."
             },
             "errors": {
                 "loadWindow": "Die Ausführungen für diesen Zeitraum konnten nicht geladen werden.",
@@ -3502,7 +3506,8 @@
             "loading": {
                 "day": "Ausführungen dieses Tages werden geladen…",
                 "week": "Ausführungen dieser Woche werden geladen…",
-                "month": "Ausführungen dieses Monats werden geladen…"
+                "month": "Ausführungen dieses Monats werden geladen…",
+                "lastDays": "Ausführungen der letzten {days} Tage werden geladen…"
             },
             "table": {
                 "caption": "Ausführungen, {window}",
@@ -3602,7 +3607,9 @@
                 "close": "Beleg schließen",
                 "search": "Suchen",
                 "help": "Diese Liste"
-            }
+            },
+            "lastDaysLabel": "Letzte Tage bis jetzt",
+            "lastDays": "Letzte {days} Tage"
         },
         "shownRows": {
             "tasks": "{shown, number} von {total, number} Aufgaben",
@@ -9197,7 +9204,8 @@
                     "notMeasured": "Nicht gemessen: keine Aufrufe in diesem Zeitraum.",
                     "free": "Aus dem Cache: {cached, number}. Fehlgeschlagen: {failed, number}. Beide verbrauchen keine Credits.",
                     "unconfirmed": "Aufrufe, bei denen unklar ist, wer bezahlt hat: {count, number}."
-                }
+                },
+                "toolRuns": "Ausführungen öffnen, die das verwendet haben"
             },
             "agentPlugins": {
                 "title": "Agent-Plugins",
@@ -10011,7 +10019,8 @@
             "topPluginsEmpty": "Bisher noch keine Nutzung für diesen Zeitraum erfasst.",
             "trendTitle": "Tägliche Ausgaben — {period}",
             "trendEmpty": "Bisher noch keine Nutzung für diesen Zeitraum erfasst.",
-            "trendDayLabel": "Tag {day}"
+            "trendDayLabel": "Tag {day}",
+            "spend": "Ausgaben"
         },
         "workCard": {
             "status": {

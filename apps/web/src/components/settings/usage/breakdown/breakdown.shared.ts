@@ -1,4 +1,4 @@
-import type { RunLedgerGranularity } from '@ever-works/contracts';
+import type { RunLedgerFilters } from '@ever-works/contracts';
 import {
     buildCostsQuery,
     type CostsBreakdown,
@@ -64,18 +64,21 @@ export function rowKey(row: CostsBreakdownRow): string {
     return row.key ?? '__none__';
 }
 
-/** The run list has calendar windows only. */
-const RUNS_WINDOW: Record<CostsWindowDays, RunLedgerGranularity> = {
-    7: 'week',
-    30: 'month',
-    90: 'month',
-};
-
 export function missionRunsHref(missionId: string, windowDays: CostsWindowDays): string {
+    return runsHref({ missionId }, windowDays);
+}
+
+export function toolRunsHref(tool: string, windowDays: CostsWindowDays): string {
+    return runsHref({ tool }, windowDays);
+}
+
+/** The runs of the same days the breakdown was counted over. */
+function runsHref(filters: RunLedgerFilters, windowDays: CostsWindowDays): string {
     const search = buildRunsSearch({
-        granularity: RUNS_WINDOW[windowDays],
+        granularity: 'day',
         date: null,
-        filters: { missionId },
+        windowDays,
+        filters,
         runId: null,
     });
     return `${ROUTES.DASHBOARD_RUNS}?${search}`;

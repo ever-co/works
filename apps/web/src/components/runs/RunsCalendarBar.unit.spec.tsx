@@ -40,6 +40,7 @@ function renderBar(over: Partial<React.ComponentProps<typeof RunsCalendarBar>> =
         window: window(),
         granularity: 'day' as const,
         onGranularityChange: vi.fn(),
+        onWindowDaysChange: vi.fn(),
         onStep: vi.fn(),
         onToday: vi.fn(),
         onShowShortcuts: vi.fn(),
@@ -78,6 +79,18 @@ describe('RunsCalendarBar', () => {
         expect(props.onGranularityChange).toHaveBeenCalledWith('month');
     });
 
+    it('offers the last 7, 30 and 90 days, which have no next or previous window', async () => {
+        const props = renderBar({ windowDays: 30, window: window({ windowDays: 30 }) });
+        const pressed = screen.getAllByRole('button', { pressed: true });
+
+        expect(pressed.map((button) => button.textContent)).toEqual(['lastDays:{"days":30}']);
+        expect(screen.getByRole('button', { name: 'previousWindow' })).toBeDisabled();
+        expect(screen.getByRole('button', { name: 'nextWindow' })).toBeDisabled();
+        await userEvent.setup().click(screen.getByTestId('runs-last-days-90'));
+
+        expect(props.onWindowDaysChange).toHaveBeenCalledWith(90);
+    });
+
     it('states the timezone every time on the page is shown in', () => {
         renderBar();
         expect(screen.getByTestId('runs-timezone').textContent).toBe(
@@ -113,6 +126,9 @@ describe('RunsCalendarBar', () => {
             ).toMatch(/^7\s?[–-]\s?13 September 2026$/);
             expect(formatWindowLabel(window({ granularity: 'month' }), 'en-GB')).toBe(
                 'September 2026',
+            );
+            expect(formatWindowLabel(window({ windowDays: 7 }), 'en-GB')).toMatch(
+                /^2\s?[–-]\s?8 September 2026$/,
             );
         });
     });

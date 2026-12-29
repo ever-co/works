@@ -3693,7 +3693,9 @@
                 "clear": "Clear filters",
                 "activeCount": "{count} active",
                 "archivedSuffix": "{name} (archived)",
-                "searchTooShort": "Type at least 2 characters"
+                "searchTooShort": "Type at least 2 characters",
+                "toolAll": "All tools",
+                "tool": "Tool"
             },
             "empty": {
                 "neverTitle": "No runs yet",
@@ -3704,7 +3706,9 @@
                 "weekTitle": "Nothing ran this week",
                 "monthTitle": "Nothing ran this month",
                 "windowBody": "Your agents were idle for this whole window. Step back or forward to see other runs.",
-                "filtersTitle": "No runs match these filters in this window"
+                "filtersTitle": "No runs match these filters in this window",
+                "lastDaysTitle": "Nothing ran in the last {days} days",
+                "lastDaysBody": "Your agents were idle the whole time. Choose Month and step back to see older runs."
             },
             "errors": {
                 "loadWindow": "We could not load runs for this window.",
@@ -3716,7 +3720,8 @@
             "loading": {
                 "day": "Loading runs for this day…",
                 "week": "Loading runs for this week…",
-                "month": "Loading runs for this month…"
+                "month": "Loading runs for this month…",
+                "lastDays": "Loading runs of the last {days} days…"
             },
             "table": {
                 "caption": "Runs, {window}",
@@ -3816,7 +3821,9 @@
                 "close": "Close the receipt",
                 "search": "Search",
                 "help": "This list"
-            }
+            },
+            "lastDaysLabel": "Last days up to now",
+            "lastDays": "Last {days} days"
         },
         "shownRows": {
             "tasks": "{shown, number} of {total, number} Tasks",
@@ -9600,7 +9607,8 @@
                     "notMeasured": "Not measured: no calls in this window.",
                     "free": "From cache: {cached, number}. Failed: {failed, number}. Neither uses credits.",
                     "unconfirmed": "Calls where it isn't clear who paid: {count, number}."
-                }
+                },
+                "toolRuns": "Open the runs that used this"
             },
             "agentPlugins": {
                 "title": "Agent Plugins",
@@ -10436,7 +10444,8 @@
             "topPluginsEmpty": "No usage recorded yet this period.",
             "trendTitle": "Daily spend — {period}",
             "trendEmpty": "No usage recorded yet this period.",
-            "trendDayLabel": "Day {day}"
+            "trendDayLabel": "Day {day}",
+            "spend": "Spend"
         },
         "workCard": {
             "status": {

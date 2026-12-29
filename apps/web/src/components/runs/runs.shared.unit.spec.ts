@@ -102,6 +102,29 @@ describe('runs.shared', () => {
             expect(parseRunsViewState(params(buildRunsSearch(state)))).toEqual(state);
         });
 
+        it('round-trips the last days and a tool with signs in its name', () => {
+            const tool = 'mcp.a&b=c, d/e?';
+            const state = parseRunsViewState(
+                params(`g=day&days=30&tool=${encodeURIComponent(tool)}`),
+            );
+
+            expect(state).toEqual({
+                granularity: 'day',
+                date: null,
+                windowDays: 30,
+                filters: { tool },
+                runId: null,
+            });
+            expect(parseRunsViewState(params(buildRunsSearch(state)))).toEqual(state);
+            expect(countActiveFilters(state.filters)).toBe(1);
+        });
+
+        it('drops last days that are not offered and a tool name that is too long', () => {
+            const state = parseRunsViewState(params(`g=week&days=31&tool=${'x'.repeat(65)}`));
+
+            expect(state).toEqual({ granularity: 'week', date: null, filters: {}, runId: null });
+        });
+
         it('defaults to Day / today with no filters and drops invalid values', () => {
             const state = parseRunsViewState(
                 params('g=year&d=yesterday&agent=nope&kind=cron&status=exploded&q=a&run=123'),
