@@ -12,6 +12,9 @@ vi.mock('next/navigation', () => ({
         throw new Error(`redirect ${address}`);
     },
 }));
+vi.mock('next-intl/server', () => ({
+    getTranslations: async (path: string) => (key: string) => `${path}.${key}`,
+}));
 vi.mock('@/lib/auth', () => ({ getAuthFromCookie }));
 vi.mock('@/lib/api', () => ({ workAPI: { checkSlug, createProject } }));
 vi.mock('@/lib/api/server-api', () => ({
@@ -98,27 +101,22 @@ describe('createProjectWork', () => {
         });
     });
 
-    it('keeps the text of a server fault in the console', async () => {
-        const fault = new ApiResponseError('SqliteError: no such column: work.website', 500);
-        createProject.mockRejectedValueOnce(fault);
-
-        const result = await createProjectWork({ name: 'Move' });
-
-        expect(result).toEqual({ success: false, isDisabled: false });
-        expect(console.error).toHaveBeenCalledWith('Failed to create project:', fault);
-    });
-
     it.each([
-        ['no answer', new NoAnswerError('Look first', new TypeError('fetch failed'))],
-        ['a failure of the server', new ApiResponseError('Look first', 502)],
-    ])('does not call it a refusal after %s', async (_what, error) => {
+        ['no answer', new NoAnswerError('Look first', new TypeError('fetch failed')), 'Look first'],
+        [
+            'a failure of the server',
+            new ApiResponseError('SqliteError: no such column: work.website', 500),
+            'api.errors.serverFailedToChange',
+        ],
+    ])('does not call it a refusal after %s', async (_what, error, text) => {
         createProject.mockRejectedValueOnce(error);
 
         expect(await createProjectWork({ name: 'Move' })).toEqual({
             success: false,
-            error: 'Look first',
+            error: text,
             isLostAnswer: true,
         });
+        expect(console.error).toHaveBeenCalledWith('Failed to create project:', error);
     });
 
     it('sends somebody who is signed out to the sign-in page', async () => {
