@@ -19,14 +19,16 @@ import {
     ValidateIf,
     ValidateNested,
 } from 'class-validator';
-import { Type } from 'class-transformer';
+import { Transform, Type, type TransformFnParams } from 'class-transformer';
 import {
     AGENT_GUARDRAIL_MODES,
     AgentAvatarMode,
     AgentIdleBehavior,
     AgentScope,
     AgentStatus,
+    SCORECARD_SOURCES,
     type AgentGuardrails,
+    type AgentScorecardSource,
 } from '@ever-works/agent/agents';
 import {
     AGENT_ACTION_PROPOSAL_ACTION_TYPES,
@@ -44,6 +46,8 @@ import {
     AGENT_HALT_NOTE_MAX,
     AGENT_HELD_WORK_PAGE_SIZE,
     AGENT_INIT_SCRIPT_MAX_BYTES,
+    AGENT_RUN_TIME_LIMIT_MAX_SECONDS,
+    AGENT_RUN_TIME_LIMIT_MIN_SECONDS,
     AGENT_RUN_TIMELINE_CURSOR_PATTERN,
     AGENT_STATUS_BATCH_MAX,
 } from '@ever-works/contracts';
@@ -59,6 +63,10 @@ import { SentFileName } from '../../common/sent-file-name.decorator';
  * `varchar(32)` column behind them.
  */
 const AGENT_LANE_PATTERN = /^[a-z0-9][a-z0-9-]{0,31}$/;
+
+/** `browserTz` on the routes that answer an Agent with its counted scorecard. */
+export const AGENT_BROWSER_TZ_DESCRIPTION =
+    "The browser's own IANA timezone, used for the counted scorecard metrics only when the profile has no timezone. An unknown zone is ignored, never refused.";
 
 /**
  * Permissions partial sent on create/update — every flag optional;
@@ -76,7 +84,7 @@ export class AgentPermissionsDto {
 }
 
 /**
- * Agent Scorecards increment 1 — one quantified goal on an Agent's
+ * Agent Scorecards — one quantified goal on an Agent's
  * scorecard. Mirrors `AgentScorecardMetric` on the agent entity; the
  * service re-validates via `validateScorecard` (defense-in-depth for
  * non-HTTP callers).
@@ -100,9 +108,18 @@ export class AgentScorecardMetricDto {
     @IsNumber()
     target: number;
 
-    @ApiProperty()
+    @ApiProperty({
+        type: Number,
+        nullable: true,
+        description:
+            'The latest value. Ignored when `countedFrom` is set, and may be null then: the platform counts it. In an answer, null means the count could not be read.',
+    })
+    @ValidateIf((metric: AgentScorecardMetricDto) => {
+        const isCounted = metric.countedFrom != null;
+        return !isCounted || metric.current != null;
+    })
     @IsNumber()
-    current: number;
+    current: number | null;
 
     @ApiProperty({ required: false, nullable: true })
     @IsOptional()
@@ -123,6 +140,17 @@ export class AgentScorecardMetricDto {
     @ApiProperty({ enum: ['weekly', 'monthly', 'quarterly'] })
     @IsIn(['weekly', 'monthly', 'quarterly'])
     period: 'weekly' | 'monthly' | 'quarterly';
+
+    @ApiProperty({
+        required: false,
+        nullable: true,
+        enum: SCORECARD_SOURCES,
+        description:
+            'What the platform counts for this metric in the current week, month or quarter. Omitted or null = `current` is typed by a person.',
+    })
+    @IsOptional()
+    @IsIn(SCORECARD_SOURCES)
+    countedFrom?: AgentScorecardSource | null;
 }
 
 export class AgentTargetDto {
@@ -491,6 +519,23 @@ export class UpdateAgentDto {
     @IsString()
     @MaxLength(AGENT_INIT_SCRIPT_MAX_BYTES)
     initScript?: string | null;
+
+    @ApiProperty({
+        required: false,
+        nullable: true,
+        type: 'integer',
+        minimum: AGENT_RUN_TIME_LIMIT_MIN_SECONDS,
+        maximum: AGENT_RUN_TIME_LIMIT_MAX_SECONDS,
+        description:
+            'How long a scheduled run or a Task run of this Agent may take, in seconds. ' +
+            'null uses the limit of the deployment (`runTimeLimitDefaults` in the answer). ' +
+            'Applies to runs that start afterwards.',
+    })
+    @IsOptional()
+    @IsInt()
+    @Min(AGENT_RUN_TIME_LIMIT_MIN_SECONDS)
+    @Max(AGENT_RUN_TIME_LIMIT_MAX_SECONDS)
+    maxRunDurationSeconds?: number | null;
 }
 
 /**
@@ -564,6 +609,14 @@ export class UpdateAgentBudgetDto {
     capCents: number | null;
 }
 
+/** `?statuses=active,running` or a repeated param → a list; empty = no filter. */
+const toStatusList = ({ value }: TransformFnParams): unknown => {
+    if (value === undefined || value === null) return undefined;
+    const raw: unknown[] = Array.isArray(value) ? value : String(value).split(',');
+    const list = raw.map((entry) => String(entry).trim()).filter((entry) => entry.length > 0);
+    return list.length > 0 ? list : undefined;
+};
+
 export class ListAgentsQueryDto {
     @ApiProperty({
         required: false,
@@ -584,6 +637,17 @@ export class ListAgentsQueryDto {
     @IsOptional()
     @IsEnum(AgentStatus)
     status?: AgentStatus;
+
+    @ApiProperty({
+        required: false,
+        type: String,
+        description:
+            'Comma-separated statuses: Agents in ANY of them (`active,running` = switched on, busy or not). `status` wins when both are sent.',
+    })
+    @IsOptional()
+    @Transform(toStatusList)
+    @IsEnum(AgentStatus, { each: true })
+    statuses?: AgentStatus[];
 
     @ApiProperty({ required: false }) @IsOptional() @IsUUID() missionId?: string;
     @ApiProperty({ required: false }) @IsOptional() @IsUUID() ideaId?: string;
@@ -627,6 +691,12 @@ export class ListAgentsQueryDto {
     @IsInt()
     @Min(0)
     offset?: number;
+
+    @ApiProperty({ required: false, maxLength: 64, description: AGENT_BROWSER_TZ_DESCRIPTION })
+    @IsOptional()
+    @IsString()
+    @MaxLength(64)
+    browserTz?: string;
 }
 
 /**
@@ -639,6 +709,24 @@ export class ListAgentRunsQueryDto {
     @IsInt()
     @Min(1)
     @Max(200)
+    limit?: number;
+
+    @ApiProperty({ required: false, minimum: 0 })
+    @IsOptional()
+    @Type(() => Number)
+    @IsInt()
+    @Min(0)
+    offset?: number;
+}
+
+/** A page of the versions of one Agent file (`GET /api/agents/:id/files/:name/revisions`). */
+export class ListAgentFileVersionsQueryDto {
+    @ApiProperty({ required: false, minimum: 1, maximum: 50 })
+    @IsOptional()
+    @Type(() => Number)
+    @IsInt()
+    @Min(1)
+    @Max(50)
     limit?: number;
 
     @ApiProperty({ required: false, minimum: 0 })

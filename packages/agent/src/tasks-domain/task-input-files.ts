@@ -45,12 +45,20 @@ async function readTaskInputs(
     }));
 }
 
-function describeInput(attachment: TaskAttachment, upload: WorkKnowledgeUpload): AttachedFile {
+/** What is shown of a file of a Work: `sentName`, or else the name the upload has. */
+export function describeWorkUpload(
+    sentName: string | null | undefined,
+    upload: WorkKnowledgeUpload,
+): AttachedFile {
     return {
-        filename: attachmentName(attachment.filename, upload.originalFilename),
+        filename: attachmentName(sentName, upload.originalFilename),
         mimeType: upload.mimeType,
         sizeBytes: Number(upload.fileSize),
     };
+}
+
+function describeInput(attachment: TaskAttachment, upload: WorkKnowledgeUpload): AttachedFile {
+    return describeWorkUpload(attachment.filename, upload);
 }
 
 /**

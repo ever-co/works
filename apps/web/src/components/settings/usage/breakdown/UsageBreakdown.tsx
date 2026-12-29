@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
-import { Button } from '@/components/ui/button';
+import { WindowButton } from '../WindowButton';
 import {
     COSTS_WINDOW_DAYS,
     type CostsBreakdown,
@@ -102,7 +102,7 @@ export function UsageBreakdown({ initialWindowDays, initialSnapshot }: UsageBrea
     };
 
     return (
-        <div className="space-y-8" data-testid="usage-breakdown">
+        <div className="@container space-y-8" data-testid="usage-breakdown">
             <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
                     <h2 className="mb-2 text-xl font-semibold text-text dark:text-text-dark">
@@ -118,21 +118,19 @@ export function UsageBreakdown({ initialWindowDays, initialSnapshot }: UsageBrea
                     className="flex flex-wrap items-center gap-2"
                 >
                     {COSTS_WINDOW_DAYS.map((days) => (
-                        <Button
+                        <WindowButton
                             key={days}
-                            variant={windowDays === days ? 'primary' : 'secondary'}
-                            className="px-3 py-1 text-xs"
-                            data-testid={`breakdown-window-${days}`}
-                            aria-pressed={windowDays === days}
+                            isChosen={windowDays === days}
+                            testId={`breakdown-window-${days}`}
                             onClick={() => chooseWindow(days)}
                         >
                             {tWindow('days', { days })}
-                        </Button>
+                        </WindowButton>
                     ))}
                 </div>
             </div>
 
-            <div className="grid gap-4 @3xl/main:grid-cols-2">
+            <div className="grid gap-4 @4xl:grid-cols-2">
                 <BreakdownPanel
                     testId="breakdown-by-tool"
                     title={t('panels.tool')}

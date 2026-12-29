@@ -16,6 +16,7 @@ import {
 import {
     composioTriggersAPI,
     type ComposioTrigger,
+    type ComposioTriggerType,
     type CreateComposioTriggerInput,
 } from '@/lib/api/plugins-capabilities/composio-triggers';
 import { ApiResponseError } from '@/lib/api/server-api';
@@ -353,6 +354,20 @@ export async function listComposioTriggers(): Promise<ActionResult<ComposioTrigg
     }
 }
 
+export async function listComposioTriggerTypes(
+    toolkitSlug: string,
+): Promise<ActionResult<ComposioTriggerType[]>> {
+    try {
+        const data = await composioTriggersAPI.listTypes(toolkitSlug);
+        return { success: true, data };
+    } catch (error) {
+        return {
+            success: false,
+            error: error instanceof Error ? error.message : 'Failed to list Composio events',
+        };
+    }
+}
+
 export async function createComposioTrigger(
     input: CreateComposioTriggerInput,
 ): Promise<ActionResult<ComposioTrigger>> {
@@ -363,6 +378,7 @@ export async function createComposioTrigger(
         return {
             success: false,
             error: error instanceof Error ? error.message : 'Failed to create Composio trigger',
+            code: codeOf(error),
         };
     }
 }

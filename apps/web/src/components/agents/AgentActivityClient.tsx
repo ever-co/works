@@ -159,6 +159,7 @@ const EVENT_PRESENTATION = {
         key: 'unarchived',
         className: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/20 dark:text-emerald-300',
     },
+    agent_updated: { key: 'updated', className: DEFAULT_TYPE_COLOR },
     agent_exported: {
         key: 'exported',
         className: 'bg-indigo-50 text-indigo-700 dark:bg-indigo-900/20 dark:text-indigo-300',

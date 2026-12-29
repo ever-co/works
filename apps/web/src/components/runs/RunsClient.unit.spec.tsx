@@ -492,6 +492,25 @@ describe('RunsClient', () => {
         expect(addressBar()).toBe('/runs?g=day&d=2026-09-08&status=failed');
     });
 
+    it('names the reason below a failed run, and filters the list and the rail by it', async () => {
+        const rows = [
+            row(RUN_A, { status: 'failed', failureCode: 'timeout' }),
+            row(RUN_B, { status: 'failed', failureCode: 'unknown' }),
+        ];
+        renderClient({ initialPage: page({ rows }) });
+        const labels = screen.getAllByTestId('run-failure-label');
+        expect(labels.map((label) => label.textContent)).toEqual(['timeout']);
+
+        fireEvent.change(screen.getByTestId('runs-filter-reason'), {
+            target: { value: 'timeout' },
+        });
+
+        await waitFor(() => expect(getRunsAction).toHaveBeenCalled());
+        expect(getRunsAction.mock.calls[0][0].filters).toEqual({ failureCodes: ['timeout'] });
+        expect(getRunStatsAction.mock.calls[0][0].filters).toEqual({ failureCodes: ['timeout'] });
+        expect(addressBar()).toContain('reason=timeout');
+    });
+
     it('keeps the rail when the list fails, and offers a retry', () => {
         renderClient({ initialPage: null });
 
@@ -545,6 +564,24 @@ describe('RunsClient', () => {
 
         await waitFor(() => expect(screen.getAllByTestId('runs-row')).toHaveLength(3));
         expect(getRunsAction.mock.calls[0][0]).toMatchObject({ cursor: '1789290000000_x' });
+    });
+
+    it('downloads the window and filters of the moment, not the ones it was opened with', async () => {
+        const fetchMock = vi.fn(async () => Response.json({}, { status: 400 }));
+        vi.stubGlobal('fetch', fetchMock);
+        renderClient();
+
+        fireEvent.change(screen.getByTestId('runs-filter-outcome'), {
+            target: { value: 'failed' },
+        });
+        await userEvent.click(screen.getByTestId('runs-granularity-month'));
+        await userEvent.click(screen.getByTestId('runs-export-csv'));
+        vi.unstubAllGlobals();
+
+        expect(fetchMock).toHaveBeenCalledWith(
+            '/api/runs/export?granularity=month&date=2026-09-08&timezone=UTC&status=failed',
+            expect.anything(),
+        );
     });
 
     it('refreshes every 5 seconds only while the window includes now and a run is open', async () => {

@@ -1,9 +1,12 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { Work } from '@/lib/api/types-only';
 
+const { translate } = vi.hoisted(() => ({
+    translate: vi.fn((key: string, _values?: Record<string, unknown>) => key),
+}));
 vi.mock('next-intl', () => ({
-    useTranslations: () => (key: string) => key,
+    useTranslations: () => translate,
 }));
 // `Button` pulls in the locale-aware Link, which resolves `next/navigation`
 // through next-intl — unavailable under jsdom.
@@ -395,6 +398,16 @@ describe('DeleteComponent — an App Work (APW-01 T39)', () => {
 
     it('hides the stored-data box when the deploy target is none', async () => {
         vi.mocked(getAppDeleteTarget).mockResolvedValue({ success: true, target: 'none' });
+        vi.mocked(getAppDeletionPreview).mockResolvedValue({
+            success: true,
+            preview: makePreview({
+                target: 'none',
+                deployed: false,
+                removes: [],
+                keeps: [],
+                destroysWithData: [],
+            }),
+        });
 
         await openAppDialog(makeAppWork());
 
@@ -407,6 +420,7 @@ describe('DeleteComponent — an App Work (APW-01 T39)', () => {
         // The action reports the `404` as `none`; the dialog must not offer a
         // stored-data choice for a Work that deploys nowhere.
         vi.mocked(getAppDeleteTarget).mockResolvedValue({ success: true, target: 'none' });
+        vi.mocked(getAppDeletionPreview).mockResolvedValue({ success: false, error: 'not found' });
 
         await openAppDialog(makeAppWork({ relation: 'link', createdByThisWork: false }));
 
@@ -546,4 +560,125 @@ describe('DeleteComponent — an App Work (APW-01 T39)', () => {
         fireEvent.click(screen.getByText('deleteConfirmButton'));
         await waitFor(() => expect(deleteWork).toHaveBeenCalledWith('w-app', {}));
     });
+
+    it('takes the place and the stored-data box from the preview when the target read fails', async () => {
+        vi.mocked(getAppDeleteTarget).mockResolvedValue({ success: false, error: 'unreachable' });
+
+        await openAppDialog(makeAppWork());
+
+        expect(await screen.findByText('deleteAppWorkloadsNote')).toBeInTheDocument();
+        expect(screen.getByText('deleteAppStoredData')).toBeInTheDocument();
+        expect(screen.queryByTestId('app-delete-target-unreadable')).not.toBeInTheDocument();
+        expect(translate).not.toHaveBeenCalledWith('deleteAppPreviewRemoves', {
+            target: 'deleteAppTargetNone',
+        });
+        expect(translate).toHaveBeenCalledWith('deleteAppPreviewRemoves', {
+            target: 'deleteAppTargetYourCluster',
+        });
+    });
+
+    it('uses the target read when the preview could not read the runtime state', async () => {
+        vi.mocked(getAppDeletionPreview).mockResolvedValue({
+            success: true,
+            preview: makePreview({
+                target: 'none',
+                deployed: false,
+                stateUnreadable: true,
+                removes: [],
+                keeps: [],
+                destroysWithData: [],
+            }),
+        });
+
+        await openAppDialog(makeAppWork());
+
+        expect(await screen.findByText('deleteAppStoredData')).toBeInTheDocument();
+        expect(screen.queryByTestId('app-delete-target-unreadable')).not.toBeInTheDocument();
+    });
+
+    it('says the place could not be read when both reads fail, and reads again on the next opening', async () => {
+        vi.mocked(getAppDeleteTarget).mockResolvedValueOnce({ success: false, error: 'down' });
+        vi.mocked(getAppDeletionPreview).mockResolvedValueOnce({ success: false, error: 'down' });
+
+        await openAppDialog(makeAppWork());
+
+        expect(await screen.findByTestId('app-delete-target-unreadable')).toBeInTheDocument();
+        expect(screen.queryByText('deleteAppStoredData')).not.toBeInTheDocument();
+        expect(screen.queryByText('deleteAppWorkloadsNote')).not.toBeInTheDocument();
+
+        fireEvent.click(screen.getByText('cancel'));
+        await waitFor(() => expect(screen.queryByText('confirmWorkName')).not.toBeInTheDocument());
+        await openDeleteDialog();
+
+        expect(await screen.findByText('deleteAppStoredData')).toBeInTheDocument();
+        expect(screen.queryByTestId('app-delete-target-unreadable')).not.toBeInTheDocument();
+    });
+
+    it('still offers the stored-data choice when the request for the preview itself breaks off', async () => {
+        vi.mocked(getAppDeletionPreview).mockRejectedValue(new Error('Failed to fetch'));
+
+        await openAppDialog(makeAppWork());
+
+        expect(await screen.findByText('deleteAppStoredData')).toBeInTheDocument();
+        expect(screen.getByText('deleteAppPreviewUnavailable')).toBeInTheDocument();
+        expect(screen.queryByText('deleteAppPreviewLoading')).not.toBeInTheDocument();
+    });
+
+    it('says the place could not be read when both requests break off', async () => {
+        vi.mocked(getAppDeleteTarget).mockRejectedValue(new Error('Failed to fetch'));
+        vi.mocked(getAppDeletionPreview).mockRejectedValue(new Error('Failed to fetch'));
+
+        await openAppDialog(makeAppWork());
+
+        expect(await screen.findByTestId('app-delete-target-unreadable')).toBeInTheDocument();
+        expect(screen.queryByText('deleteAppStoredData')).not.toBeInTheDocument();
+    });
+
+    it('offers no stored-data choice before it knows whether a removal already recorded one', async () => {
+        let answer: (value: {
+            success: boolean;
+            preview: AppDeletionPreviewResponse;
+        }) => void = () => undefined;
+        vi.mocked(getAppDeletionPreview).mockReturnValue(
+            new Promise((resolve) => {
+                answer = resolve;
+            }),
+        );
+
+        await openAppDialog(makeAppWork());
+        await waitFor(() => expect(getAppDeleteTarget).toHaveBeenCalled());
+        await act(async () => undefined);
+        expect(screen.queryByText('deleteAppStoredData')).not.toBeInTheDocument();
+
+        await act(async () => answer({ success: true, preview: makePreview() }));
+        expect(await screen.findByText('deleteAppStoredData')).toBeInTheDocument();
+    });
+
+    it.each([
+        { deleteStoredData: true, line: 'deleteAppStoredDataRecordedDelete' },
+        { deleteStoredData: false, line: 'deleteAppStoredDataRecordedKeep' },
+    ])(
+        'shows the recorded stored-data choice, locked, while a removal runs ($deleteStoredData)',
+        async ({ deleteStoredData, line }) => {
+            vi.mocked(getAppDeletionPreview).mockResolvedValue({
+                success: true,
+                preview: makePreview({ deleting: true, deleteStoredData }),
+            });
+
+            await openAppDialog(makeAppWork());
+
+            expect(await screen.findByTestId('app-delete-stored-data-recorded')).toHaveTextContent(
+                line,
+            );
+            // "Kept unless you choose otherwise" would contradict a choice already made.
+            expect(screen.queryByText('deleteAppWorkloadsNote')).not.toBeInTheDocument();
+            const box = screen.getByLabelText(/^deleteAppStoredData/) as HTMLInputElement;
+            expect(box.disabled).toBe(true);
+            expect(box.checked).toBe(deleteStoredData);
+
+            confirmWorkName('Cal.diy');
+            fireEvent.click(screen.getByText('deleteConfirmButton'));
+            await waitFor(() => expect(deleteWork).toHaveBeenCalledWith('w-app', {}));
+        },
+    );
 });

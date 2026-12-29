@@ -128,6 +128,17 @@ describe('MemoryFactRecallService', () => {
         expect(recall.block.split(long)).toHaveLength(recall.factIds.length + 1);
     });
 
+    it('compares no meanings for a preview, and says when that happens', async () => {
+        givenPinned([fact('euros', { body: 'Invoices are in euros', pinned: true })]);
+
+        const recall = await service.recall({ agent: AGENT, query: 'anything', pinnedOnly: true });
+
+        expect(search.search).not.toHaveBeenCalled();
+        expect(recall).toMatchObject({ factIds: ['euros'], matching: 'later' });
+        expect(recall.block).toContain('Invoices are in euros');
+        expect(recall.block).toContain('are found when it starts');
+    });
+
     it('says so when nothing matched', async () => {
         const recall = await service.recall({ agent: AGENT, query: 'anything' });
 

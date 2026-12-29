@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { AgentDetailTabs } from './AgentDetailTabs';
 
@@ -41,6 +41,28 @@ describe('AgentDetailTabs', () => {
         expect(screen.getByRole('link', { name: 'settings' }).className).not.toContain(
             'border-primary',
         );
+    });
+});
+
+describe('AgentDetailTabs keeps the open tab in sight', () => {
+    // jsdom lays nothing out: the bar and the open tab get the places a browser would give them.
+    const box = (left: number, right: number) => ({ left, right, width: right - left }) as DOMRect;
+
+    afterEach(() => {
+        vi.restoreAllMocks();
+    });
+
+    it('scrolls the bar to an open tab behind its end', () => {
+        vi.spyOn(HTMLUListElement.prototype, 'getBoundingClientRect').mockReturnValue(box(0, 300));
+        vi.spyOn(HTMLAnchorElement.prototype, 'getBoundingClientRect').mockReturnValue(
+            box(500, 560),
+        );
+
+        render(<AgentDetailTabs agentId="agent-1" />);
+
+        expect(screen.getByRole('list').scrollLeft).toBeGreaterThanOrEqual(260);
+        expect(screen.getByRole('link', { name: 'inbox' })).toHaveAttribute('aria-current', 'page');
+        expect(screen.getByRole('link', { name: 'budgets' })).not.toHaveAttribute('aria-current');
     });
 });
 

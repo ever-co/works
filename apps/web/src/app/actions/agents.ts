@@ -2,7 +2,12 @@
 
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
-import type { AgentHeldWorkDto, AgentIdentityDto, AgentStatusDto } from '@ever-works/contracts';
+import type {
+    AgentHeldWorkDto,
+    AgentIdentityDto,
+    AgentStatusDto,
+    RecordListView,
+} from '@ever-works/contracts';
 import {
     agentsAPI,
     type Agent,
@@ -12,7 +17,6 @@ import {
     type AgentPickerOption,
     type AgentGuardrails,
     type AgentImportOptions,
-    type AgentImportResult,
     type CreateAgentInput,
     type UpdateAgentInput,
     type AgentFileName,
@@ -20,9 +24,25 @@ import {
     type PauseAgentInput,
     type ResumedAgent,
 } from '@/lib/api/agents';
+import { readAgentPlaces } from '@/lib/api/agent-places';
+import {
+    timeLimitInForce,
+    type AgentTimeLimit,
+    type RaiseTimeLimitResult,
+    type TimedRunKind,
+} from '@/components/agents/agent-time-limit.shared';
 import { ApiResponseError } from '@/lib/api/server-api';
+import type { AgentPlace, AgentPlaceScope } from '@/lib/agent-places';
+import {
+    AGENTS_LIST_PAGE_SIZE,
+    agentsListQuery,
+    parseAgentsListFilters,
+    type AgentsListFilters,
+} from '@/lib/agents-list-filters';
+import type { AgentPromptPreview } from '@ever-works/contracts';
 import { getAuthFromCookie } from '@/lib/auth';
 import { ROUTES } from '@/lib/constants';
+import { requestBrowserTimezone } from '@/lib/request-browser-timezone';
 
 /**
  * Agents/Skills/Tasks PR #1017 — Phase 5. Server actions that
@@ -56,10 +76,55 @@ export async function createAgentAction(input: CreateAgentInput): Promise<Agent>
 
 export async function updateAgentAction(id: string, input: UpdateAgentInput): Promise<Agent> {
     await ensureAuth();
-    const updated = await agentsAPI.update(id, input);
+    const updated = await saveAgent(id, input);
     revalidatePath('/agents');
     revalidatePath(`/agents/${id}`);
     return updated;
+}
+
+/** Null when the Agent, or its time limit, cannot be read. */
+export async function getAgentTimeLimitAction(id: string): Promise<AgentTimeLimit | null> {
+    const user = await ensureAuth();
+    try {
+        const agent = await agentsAPI.get(id);
+        if (!agent?.runTimeLimitDefaults) return null;
+        return {
+            ownSeconds: agent.maxRunDurationSeconds ?? null,
+            defaults: agent.runTimeLimitDefaults,
+            // Only its owner edits an Agent; the API refuses everybody else.
+            canEdit: agent.userId === user.id,
+        };
+    } catch {
+        return null;
+    }
+}
+
+/**
+ * Give an Agent more time. Its limit is read again first: somebody may have
+ * raised it since the page was opened, and that is never lowered here.
+ */
+export async function raiseAgentTimeLimitAction(
+    id: string,
+    kind: TimedRunKind,
+    seconds: number,
+): Promise<RaiseTimeLimitResult> {
+    const limit = await getAgentTimeLimitAction(id);
+    if (!limit) return { status: 'failed' };
+    const inForce = timeLimitInForce(limit, kind);
+    if (inForce >= seconds) return { status: 'unchanged', seconds: inForce };
+    try {
+        await agentsAPI.update(id, { maxRunDurationSeconds: seconds });
+    } catch {
+        return { status: 'failed' };
+    }
+    revalidatePath(`/agents/${id}`);
+    return { status: 'raised', seconds };
+}
+
+async function saveAgent(id: string, input: UpdateAgentInput): Promise<Agent> {
+    if (!input.scorecard) return agentsAPI.update(id, input);
+    // The answer carries the counted metrics, so it needs the reader's zone.
+    return agentsAPI.update(id, input, await requestBrowserTimezone());
 }
 
 /**
@@ -198,10 +263,11 @@ export async function writeAgentFileAction(
     name: AgentFileName,
     body: string,
     expectedHash?: string,
+    keepReplaced?: boolean,
 ): Promise<WriteAgentFileResult> {
     await ensureAuth();
     try {
-        const res = await agentsAPI.writeFile(id, name, body, expectedHash);
+        const res = await agentsAPI.writeFile(id, name, body, expectedHash, keepReplaced);
         revalidatePath(`/agents/${id}/instructions`);
         return { ok: true, newHash: res.newHash };
     } catch (err) {
@@ -210,19 +276,68 @@ export async function writeAgentFileAction(
     }
 }
 
-export async function exportAgentAction(id: string): Promise<AgentExportEnvelope> {
+export type ExportAgentResult =
+    { ok: true; file: AgentExportEnvelope } | { ok: false; reason: 'looksSecret' | 'failed' };
+
+/** The Agent as a file for another workspace, or for a copy in this one. */
+export async function exportAgentAction(id: string): Promise<ExportAgentResult> {
     await ensureAuth();
-    return agentsAPI.exportOne(id);
+    try {
+        return { ok: true, file: await agentsAPI.exportOne(id) };
+    } catch (error) {
+        return { ok: false, reason: isSecretRefusal(error) ? 'looksSecret' : 'failed' };
+    }
+}
+
+export type ImportAgentRefusal =
+    'nameTaken' | 'placeMissing' | 'looksSecret' | 'refused' | 'failed';
+
+export type ImportAgentResult =
+    | { ok: true; agentId: string; name: string; replaced: boolean; scheduleLeftOut: boolean }
+    | { ok: false; reason: ImportAgentRefusal };
+
+const IMPORT_REFUSAL_OF_STATUS: Record<number, ImportAgentRefusal | undefined> = {
+    400: 'refused',
+    404: 'placeMissing',
+    409: 'nameTaken',
+    413: 'refused',
+};
+
+function importRefusalOf(error: unknown): ImportAgentRefusal {
+    if (isSecretRefusal(error)) return 'looksSecret';
+    if (!(error instanceof ApiResponseError)) return 'failed';
+    return IMPORT_REFUSAL_OF_STATUS[error.statusCode] ?? 'failed';
 }
 
 export async function importAgentAction(
     envelope: AgentExportEnvelope,
     options: AgentImportOptions = {},
-): Promise<AgentImportResult> {
+): Promise<ImportAgentResult> {
     await ensureAuth();
-    const res = await agentsAPI.importOne(envelope, options);
-    revalidatePath('/agents');
-    return res;
+    try {
+        const result = await agentsAPI.importOne(envelope, options);
+        revalidatePath('/agents');
+        revalidatePath(`/agents/${result.created.id}`);
+        return {
+            ok: true,
+            agentId: result.created.id,
+            name: result.created.name,
+            replaced: result.conflictResolution === 'overwritten',
+            scheduleLeftOut: (result.warnings ?? []).length > 0,
+        };
+    } catch (error) {
+        return { ok: false, reason: importRefusalOf(error) };
+    }
+}
+
+/** `null` = the read failed, which is not the same as having none. */
+export async function listAgentPlacesAction(scope: AgentPlaceScope): Promise<AgentPlace[] | null> {
+    await ensureAuth();
+    try {
+        return await readAgentPlaces(scope);
+    } catch {
+        return null;
+    }
 }
 
 // FU-2 / FU-4 post-CI fix: client-side surfaces on `/agents/[id]/*`
@@ -231,25 +346,64 @@ export async function importAgentAction(
 // getBudget / runNow / cancelRun) so the AgentActivityClient /
 // AgentSkillsClient / AgentBudgetsClient client components stay clean.
 
+/** One more than a picker shows at once, so it can tell "exactly 100" from "more than 100". */
+const MOST_AGENT_OPTIONS = 101;
+
 /**
  * Options for an Agent picker (the Task detail rail's "Agent" row).
  *
  * A projection, not the Agent DTO: only what a dropdown row renders
  * crosses the boundary. Archived Agents are dropped — they cannot pick up
  * work, so offering one would produce a Task that never runs. Read-only,
- * so no `revalidatePath`.
+ * so no `revalidatePath`. `search` narrows the list to the Agents that match it.
  */
-export async function listAgentOptionsAction(limit = 100): Promise<AgentPickerOption[]> {
+export async function listAgentOptionsAction(
+    limit = 100,
+    search?: string,
+): Promise<AgentPickerOption[]> {
     await ensureAuth();
-    const res = await agentsAPI.list({ limit: Math.min(100, limit) });
-    return (res.data ?? [])
-        .filter((agent) => agent.status !== 'archived')
-        .map((agent) => ({
-            id: agent.id,
-            name: agent.name,
-            slug: agent.slug,
-            status: agent.status,
-        }));
+    const res = await agentsAPI.list({
+        limit: Math.min(MOST_AGENT_OPTIONS, limit),
+        ...(search ? { search } : {}),
+    });
+    return (res.data ?? []).filter((agent) => agent.status !== 'archived').map(toPickerOption);
+}
+
+function toPickerOption(agent: Agent): AgentPickerOption {
+    return { id: agent.id, name: agent.name, slug: agent.slug, status: agent.status };
+}
+
+/**
+ * The picker option of one Agent, also an archived one: a Task keeps the Agent it was given.
+ * `null` when it is gone or could not be read.
+ */
+export async function findAgentOptionAction(id: string): Promise<AgentPickerOption | null> {
+    await ensureAuth();
+    const read = await agentsAPI.lookup(id);
+    if (read.status !== 'found') return null;
+    return toPickerOption(read.agent);
+}
+
+/** Returned as data: `null` = the read failed, and the list keeps the Agents it shows. */
+export interface MoreAgents {
+    agents: Agent[];
+    total: number;
+}
+
+/** The next part of the Agents tab, with the same tab and filters as the part before it. */
+export async function listMoreAgentsAction(
+    view: RecordListView,
+    filters: AgentsListFilters,
+    offset: number,
+): Promise<MoreAgents | null> {
+    await ensureAuth();
+    const query = agentsListQuery(parseAgentsListFilters(filters));
+    try {
+        const page = await agentsAPI.list({ ...query, view, limit: AGENTS_LIST_PAGE_SIZE, offset });
+        return { agents: page.data, total: page.meta.total };
+    } catch {
+        return null;
+    }
 }
 
 /** Bulk read matching the other Agent picker surfaces. */
@@ -444,6 +598,19 @@ export async function runAgentNowAction(id: string): Promise<RunAgentNowResult> 
     } catch (err) {
         const message = err instanceof Error ? err.message : String(err);
         return { ok: false, message };
+    }
+}
+
+export type PreviewAgentPromptResult = { ok: true; preview: AgentPromptPreview } | { ok: false };
+
+/** `POST /agents/:id/dry-run`. A failure is data: the panel has its own line for it. */
+export async function previewAgentPromptAction(id: string): Promise<PreviewAgentPromptResult> {
+    await ensureAuth();
+    try {
+        const preview = await agentsAPI.previewPrompt(id);
+        return { ok: true, preview };
+    } catch {
+        return { ok: false };
     }
 }
 

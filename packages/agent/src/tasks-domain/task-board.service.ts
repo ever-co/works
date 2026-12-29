@@ -14,16 +14,28 @@ import {
     type TaskBoardSort,
     type TaskBoardTerminalWindow,
 } from '@ever-works/contracts';
-import type { TaskPriority, TaskStatus } from '../entities/task.entity';
-import type { ListTasksFilter } from '../database/repositories/task.repository';
+import type { Task, TaskPriority, TaskStatus } from '../entities/task.entity';
+import type {
+    ListTasksFilter,
+    TaskName,
+    TaskSubtaskCount,
+} from '../database/repositories/task.repository';
 import {
     InboxItemRepository,
     type OpenTaskDecisions,
 } from '../database/repositories/inbox-item.repository';
 import type { OwnershipScope } from '../database/ownership-scope';
+import { describeCron, describeRrule } from '../schedules/cadence';
+import { recurrenceState, type RecurrenceState } from './recurrence';
 import { TasksService, type TaskWithRun } from './tasks.service';
 
 const DAY_MS = 86_400_000;
+
+/** Recurring Tasks one board read names; the count beside them is of all. */
+const RECURRING_TASKS_MAX = 100;
+
+/** The strip above the columns: those that will run first, those that never will again last. */
+const RECURRING_ORDER: Record<RecurrenceState, number> = { active: 0, paused: 1, ended: 2 };
 
 /** Everything a board read can be asked for. Every field is optional. */
 export interface TaskBoardInput {
@@ -56,10 +68,16 @@ export interface TaskBoardInput {
     teamId?: string;
     agentId?: string;
     goalId?: string;
-    /** Default false: only top-level Tasks become cards. */
-    includeSubtasks?: boolean;
+    /**
+     * Default false: only top-level Tasks become cards. `true` = every sub-task is a card too.
+     * `'orphans'` = only those whose parent is not on the board under the active filters, so
+     * that a filter never hides a matching sub-task behind a card that is not shown.
+     */
+    includeSubtasks?: boolean | 'orphans';
     /** Default false: recurring templates are schedules, not cards. */
     includeTemplates?: boolean;
+    /** Default false. `true` = also name the recurring Tasks ({@link TaskBoardResult.recurring}). */
+    includeRecurring?: boolean;
     /** Default false: Tasks a Trigger keeps off the board stay off. */
     includeHidden?: boolean;
     /** Focus layout only — show the toggle-only Cancelled column. */
@@ -80,6 +98,37 @@ export type TaskWithOpenDecisions<T = TaskWithRun> = T & {
     openDecisions?: OpenTaskDecisions | null;
 };
 
+/** A Task row with its place among sub-tasks. A field is absent when its read failed. */
+export type TaskWithFamily<T> = T & {
+    /** Its direct sub-tasks. `null` = it has none. */
+    subtasks?: TaskSubtaskCount | null;
+    /** The Task it is a sub-task of. `null` = none, or one the caller may not see. */
+    parent?: TaskName | null;
+};
+
+export type TaskBoardCard = TaskWithFamily<TaskWithOpenDecisions>;
+
+/** A recurring Task as the strip above the columns names it. */
+export interface TaskBoardRecurringTask extends TaskName {
+    state: RecurrenceState;
+    /** The stored rhythm, a cron expression or a rule; the client words it in its language. */
+    cadenceRaw: string | null;
+    /** The rhythm in English, for a rhythm the client cannot word. */
+    cadenceHuman: string;
+    /** The zone the times of the rhythm are in. */
+    timezone: string;
+    /** `null` unless it is active. */
+    nextOccurrenceAt: Date | null;
+    /** When an ended one last made a Task. `null` = never, or it has not ended. */
+    lastOccurrenceAt: Date | null;
+}
+
+export interface TaskBoardRecurring {
+    /** All recurring Tasks under the filters, also those beyond the ones named. */
+    total: number;
+    tasks: TaskBoardRecurringTask[];
+}
+
 export interface TaskBoardCounters {
     /**
      * Tasks with at least one open decision of the caller, across every column shown and
@@ -96,7 +145,7 @@ export interface TaskBoardColumnResult {
      * number of cards returned. Comes from the same query as the cards.
      */
     total: number;
-    cards: TaskWithOpenDecisions[];
+    cards: TaskBoardCard[];
     offset: number;
     limit: number;
     /** True when this column's read failed; the other columns still render. */
@@ -112,6 +161,30 @@ export interface TaskBoardResult {
     /** The card order applied. */
     sort: TaskBoardSort;
     counters: TaskBoardCounters;
+    /** Only with `includeRecurring`. `null` = could not be read. */
+    recurring?: TaskBoardRecurring | null;
+}
+
+function toRecurringTask(
+    task: Task,
+    state: RecurrenceState,
+    lastOccurrenceAt: Date | null,
+): TaskBoardRecurringTask {
+    let cadenceHuman = describeRrule(task.recurrenceRule);
+    if (task.recurrenceCron) cadenceHuman = describeCron(task.recurrenceCron);
+    let nextOccurrenceAt: Date | null = null;
+    if (state === 'active') nextOccurrenceAt = task.nextOccurrenceAt ?? null;
+    return {
+        id: task.id,
+        slug: task.slug,
+        title: task.title,
+        state,
+        cadenceRaw: task.recurrenceCron ?? task.recurrenceRule ?? null,
+        cadenceHuman,
+        timezone: task.recurrenceTimezone || 'UTC',
+        nextOccurrenceAt,
+        lastOccurrenceAt,
+    };
 }
 
 /**
@@ -135,7 +208,8 @@ export interface TaskBoardResult {
  * column fails does the read itself fail.
  *
  * What waits for the caller (open decisions of My Decisions) is one more read for
- * the whole page of cards plus one count. Either can fail without the board failing.
+ * the whole page of cards plus one count. The sub-task counts, the names of the parents
+ * and the recurring Tasks are one read each. Any of them can fail without the board failing.
  */
 @Injectable()
 export class TaskBoardService {
@@ -160,13 +234,14 @@ export class TaskBoardService {
             includeCancelled: input.includeCancelled === true,
         });
 
-        const [settled, waitingOnYou] = await Promise.all([
+        const [settled, waitingOnYou, recurring] = await Promise.all([
             Promise.allSettled(
                 columns.map((column) =>
                     this.readColumn(userId, filter, input, column, 0, columnLimit, scope),
                 ),
             ),
             this.countWaitingOnYou(userId, filter, input, columns, scope),
+            this.readRecurring(userId, filter, input, scope),
         ]);
         const failures = settled.filter(
             (entry): entry is PromiseRejectedResult => entry.status === 'rejected',
@@ -192,14 +267,16 @@ export class TaskBoardService {
             };
         });
 
-        return {
+        const board: TaskBoardResult = {
             layout,
             columnLimit,
             terminalWindowDays,
             sort,
             counters: { waitingOnYou },
-            columns: await this.withOpenDecisionCards(userId, results),
+            columns: await this.withCardDetails(userId, results, input, scope),
         };
+        if (recurring !== undefined) board.recurring = recurring;
+        return board;
     }
 
     /**
@@ -229,8 +306,8 @@ export class TaskBoardService {
             clampTaskBoardColumnLimit(input.columnLimit),
             scope,
         );
-        const [withDecisions] = await this.withOpenDecisionCards(userId, [result]);
-        return withDecisions;
+        const [detailed] = await this.withCardDetails(userId, [result], input, scope);
+        return detailed;
     }
 
     /**
@@ -252,20 +329,108 @@ export class TaskBoardService {
         }
     }
 
-    private async withOpenDecisionCards(
+    /** The cards of all columns with everything that is read once for the whole page. */
+    private async withCardDetails(
         userId: string,
         columns: TaskBoardColumnResult[],
+        input: TaskBoardInput,
+        scope?: OwnershipScope,
     ): Promise<TaskBoardColumnResult[]> {
-        const cards = await this.attachOpenDecisions(
-            userId,
-            columns.flatMap((column) => column.cards),
-        );
+        const rows = columns.flatMap((column) => column.cards);
+        const withDecisions = await this.attachOpenDecisions(userId, rows);
+        const withCounts = await this.attachSubtaskCounts(userId, withDecisions, input, scope);
+        const cards = await this.attachParents(userId, withCounts, input, scope);
         let next = 0;
         return columns.map((column) => {
             const start = next;
             next += column.cards.length;
             return { ...column, cards: cards.slice(start, next) };
         });
+    }
+
+    private async attachSubtaskCounts(
+        userId: string,
+        cards: TaskBoardCard[],
+        input: TaskBoardInput,
+        scope?: OwnershipScope,
+    ): Promise<TaskBoardCard[]> {
+        if (cards.length === 0) return cards;
+        try {
+            const taskIds = cards.map((card) => card.id);
+            const options = { view: input.view, includeHidden: input.includeHidden };
+            const counts = await this.tasks.countSubtasks(userId, taskIds, options, scope);
+            return cards.map((card) => ({ ...card, subtasks: counts.get(card.id) ?? null }));
+        } catch (err) {
+            this.logger.warn(`Sub-tasks of ${cards.length} Tasks could not be counted: ${err}`);
+            return cards;
+        }
+    }
+
+    private async attachParents(
+        userId: string,
+        cards: TaskBoardCard[],
+        input: TaskBoardInput,
+        scope?: OwnershipScope,
+    ): Promise<TaskBoardCard[]> {
+        const parentIds = cards.flatMap((card) => card.parentTaskId ?? []);
+        if (parentIds.length === 0) return cards;
+        try {
+            const ids = [...new Set(parentIds)];
+            const names = await this.tasks.findNames(userId, ids, input.view, scope);
+            return cards.map((card) => ({
+                ...card,
+                parent: names.get(card.parentTaskId ?? '') ?? null,
+            }));
+        } catch (err) {
+            this.logger.warn(`Parents of ${parentIds.length} sub-tasks failed to load: ${err}`);
+            return cards;
+        }
+    }
+
+    /**
+     * The recurring Tasks under the filters of the board. Only what says something about a
+     * schedule narrows them: a template has no column, does not grow old and waits for nobody.
+     */
+    private async readRecurring(
+        userId: string,
+        filter: ListTasksFilter,
+        input: TaskBoardInput,
+        scope?: OwnershipScope,
+    ): Promise<TaskBoardRecurring | null | undefined> {
+        if (input.includeRecurring !== true) return undefined;
+        const templates: ListTasksFilter = {
+            ...filter,
+            isRecurring: true,
+            orderBy: 'nextOccurrence',
+            limit: RECURRING_TASKS_MAX,
+        };
+        delete templates.parentTaskId;
+        delete templates.rolledUpUnder;
+        delete templates.terminalUpdatedSince;
+        delete templates.waitingOnUserId;
+        delete templates.stallCutoff;
+        try {
+            const { rows, total } = await this.tasks.list(userId, templates, {}, scope);
+            return { total, tasks: await this.nameRecurring(rows, input.now ?? new Date()) };
+        } catch (err) {
+            this.logger.warn(`Recurring Tasks of the board failed to load: ${err}`);
+            return null;
+        }
+    }
+
+    private async nameRecurring(rows: Task[], now: Date): Promise<TaskBoardRecurringTask[]> {
+        const states = new Map(rows.map((row) => [row.id, recurrenceState(row, now)]));
+        const ended = rows.filter((row) => states.get(row.id) === 'ended');
+        const lastOccurrences = await this.tasks.findLastOccurrences(ended.map((row) => row.id));
+        return rows
+            .map((row) =>
+                toRecurringTask(
+                    row,
+                    states.get(row.id) ?? 'active',
+                    lastOccurrences.get(row.id) ?? null,
+                ),
+            )
+            .sort((a, b) => RECURRING_ORDER[a.state] - RECURRING_ORDER[b.state]);
     }
 
     /** The header count: one count over every status the board shows, never a sum of cards. */
@@ -281,6 +446,8 @@ export class TaskBoardService {
         if (status.length === 0) return 0;
         try {
             const waiting: ListTasksFilter = { ...filter, status, waitingOnUserId: userId };
+            // As with the filter on: a sub-task that waits is counted, whatever its parent does.
+            delete waiting.rolledUpUnder;
             const { total } = await this.tasks.list(userId, { ...waiting, limit: 1 }, {}, scope);
             return total;
         } catch (err) {
@@ -323,10 +490,24 @@ export class TaskBoardService {
             filter.orderBy = 'stalledThenPriority';
             filter.stallCutoff = taskBoardStallCutoff(now, TASK_BOARD_DEFAULT_STALL_AFTER_DAYS);
         }
-        if (input.includeSubtasks !== true) filter.parentTaskId = 'none';
+        this.narrowSubtasks(filter, input);
         if (input.includeTemplates !== true) filter.isRecurring = false;
         if (input.waitingOnYou === true) filter.waitingOnUserId = userId;
         return filter;
+    }
+
+    private narrowSubtasks(filter: ListTasksFilter, input: TaskBoardInput): void {
+        if (input.includeSubtasks === true) return;
+        if (input.includeSubtasks !== 'orphans') {
+            filter.parentTaskId = 'none';
+            return;
+        }
+        // What waits for the caller is never left to the card of the parent.
+        if (input.waitingOnYou === true) return;
+        const columns = taskBoardColumnsFor(input.layout ?? 'status', {
+            includeCancelled: input.includeCancelled === true,
+        });
+        filter.rolledUpUnder = columns.flatMap((column) => this.statusesShown(column, input));
     }
 
     /** The statuses of one column that the status filter leaves in. */

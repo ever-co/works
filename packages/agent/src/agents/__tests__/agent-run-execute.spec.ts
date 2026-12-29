@@ -241,7 +241,7 @@ describe('AgentRunService.execute() — LLM dispatch (FU-1)', () => {
         expect(result.status).toBe('dispatch-failed');
         expect(result.outcome?.errored).toBe(true);
         expect(result.outcome?.errorMessage).toBe('provider 429');
-        expect(runs.markFailed).toHaveBeenCalledWith('r1', 'provider 429');
+        expect(runs.markFailed).toHaveBeenCalledWith('r1', 'provider 429', 'provider-error');
         expect(chatBackPoster.postReply).not.toHaveBeenCalled();
         expect(runLogs.append).toHaveBeenCalledWith(
             expect.objectContaining({ level: 'ERROR', step: 'ai-dispatch' }),

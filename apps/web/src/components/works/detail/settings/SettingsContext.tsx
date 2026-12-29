@@ -26,6 +26,14 @@ type SettingsContextType = {
 
 export const SettingsContext = createContext<SettingsContextType>({} as SettingsContextType);
 
+/** The form with the Work's new owner, unless the person has chosen another one in the form. */
+function withMovedOwner(form: UpdateWorkDto, previous: string, current: string): UpdateWorkDto {
+    if (form.owner !== previous) {
+        return form;
+    }
+    return { ...form, owner: current };
+}
+
 export const SettingsProvider = ({
     user,
     work,
@@ -48,6 +56,15 @@ export const SettingsProvider = ({
         committerName: work.committerName ?? null,
         committerEmail: work.committerEmail ?? null,
     });
+
+    // A Work that follows its moved repository can get a new owner while the form is open.
+    // A form that kept the old one would show it, and send it with the next save.
+    const storedOwner = work.owner || '';
+    const [knownOwner, setKnownOwner] = useState(storedOwner);
+    if (storedOwner !== knownOwner) {
+        setKnownOwner(storedOwner);
+        setFormData((form) => withMovedOwner(form, knownOwner, storedOwner));
+    }
 
     const value = useMemo(() => {
         return {

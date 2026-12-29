@@ -91,6 +91,14 @@ export interface EmailMessageDetail extends EmailMessageListItem {
     providerMessageId: string | null;
 }
 
+/** The address an Agent sends from when nobody names one. */
+export interface AgentMailSender {
+    id: string;
+    address: string;
+    /** False while the address waits for its confirmation: a send would be refused. */
+    canSend: boolean;
+}
+
 export const emailAddressesAPI = {
     list: async (
         direction?: EmailAddressDirection,
@@ -164,9 +172,25 @@ export const emailAddressesAPI = {
         );
         return data.messages;
     },
+    /** The newest messages of an Agent, with the number of all of them. */
+    listNewestMessagesForAgent: async (agentId: string, limit = 50) => {
+        const query = new URLSearchParams({ agentId, limit: String(limit), includeTotal: 'true' });
+        return serverFetch<{ messages: EmailMessageListItem[]; total: number }>(
+            `/email/messages?${query.toString()}`,
+        );
+    },
     getMessage: async (id: string) => {
-        const data = await serverFetch<{ message: EmailMessageDetail }>(`/email/messages/${id}`);
+        const data = await serverFetch<{ message: EmailMessageDetail }>(
+            `/email/messages/${encodeURIComponent(id)}`,
+        );
         return data.message;
+    },
+    /** `null` when the Agent has no address to send from. */
+    getAgentSender: async (agentId: string) => {
+        const data = await serverFetch<{ sender: AgentMailSender | null }>(
+            `/email/agents/${encodeURIComponent(agentId)}/sender`,
+        );
+        return data.sender;
     },
     sendMessage: async (input: {
         agentId: string;
@@ -176,6 +200,8 @@ export const emailAddressesAPI = {
         cc?: string[];
         bodyHtml?: string;
         fromAddressId?: string;
+        /** The email this one answers, so that both stay in one conversation. */
+        inReplyToMessageId?: string;
     }) => {
         const data = await serverMutation<{
             result: { providerMessageId: string; accepted: string[]; rejected: unknown[] };

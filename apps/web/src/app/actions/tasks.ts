@@ -20,6 +20,7 @@ import {
     type TaskAssignCandidate,
     type TaskBoardColumn,
     type TaskBoardQuery,
+    type SentTaskChatFile,
     type TaskChatMessage,
     type TaskDiff,
     type TaskPriority,
@@ -32,6 +33,7 @@ import {
 import { ApiResponseError } from '@/lib/api/server-api';
 import { getAuthFromCookie } from '@/lib/auth';
 import { ROUTES } from '@/lib/constants';
+import { taskLabelsAfter, type TaskLabelChange } from '@/lib/tasks/task-labels.shared';
 
 export async function createTaskAction(input: {
     title: string;
@@ -130,6 +132,54 @@ export async function updateTaskPlanningAction(
         console.error('task planning save failed', err);
         return { ok: false, message: '' };
     }
+}
+
+/** `message` is the API's own reason for a refusal, empty when it gave none. */
+export type SaveTaskDetailsResult = { ok: true; task: Task } | { ok: false; message: string };
+
+async function savedOrRefused(save: () => Promise<Task | null>): Promise<SaveTaskDetailsResult> {
+    try {
+        const task = await save();
+        if (!task) return { ok: false, message: '' };
+        revalidatePath('/tasks');
+        revalidatePath(`/tasks/${task.id}`);
+        return { ok: true, task };
+    } catch (err) {
+        if (err instanceof ApiResponseError) return { ok: false, message: err.message };
+        console.error('task details save failed', err);
+        return { ok: false, message: '' };
+    }
+}
+
+/** The title or priority of a Task, saved from its page: a refusal comes back as a value. */
+export async function saveTaskDetailsAction(
+    id: string,
+    patch: Partial<Pick<Task, 'title' | 'priority'>>,
+): Promise<SaveTaskDetailsResult> {
+    // Security: verify session server-side before mutating data
+    const user = await getAuthFromCookie();
+    if (!user) redirect(ROUTES.AUTH_LOGIN);
+
+    return savedOrRefused(() => tasksAPI.update(id, patch));
+}
+
+/**
+ * The API takes the whole list of labels, so the list is read again right before it is written:
+ * a label an Agent added while the page was open stays.
+ */
+export async function changeTaskLabelsAction(
+    id: string,
+    change: TaskLabelChange,
+): Promise<SaveTaskDetailsResult> {
+    // Security: verify session server-side before mutating data
+    const user = await getAuthFromCookie();
+    if (!user) redirect(ROUTES.AUTH_LOGIN);
+
+    return savedOrRefused(async () => {
+        const current = await tasksAPI.get(id);
+        if (!current) return null;
+        return tasksAPI.update(id, { labels: taskLabelsAfter(current.labels, change) });
+    });
 }
 
 export async function deleteTaskAction(id: string): Promise<{ deleted: true }> {
@@ -526,6 +576,31 @@ export async function runTasksBatchAction(
     }
 }
 
+/** `message` is the API's own reason for a refusal, empty when it gave none. */
+export type SendTaskBackResult =
+    { ok: true; run: RunBatchItemResult | null } | { ok: false; message: string };
+
+/** Send a Task back with feedback. How the new run started comes back as data in `run`. */
+export async function sendTaskBackAction(
+    id: string,
+    input: { feedback: string; runNow: boolean },
+): Promise<SendTaskBackResult> {
+    // Security: verify session server-side before mutating data
+    const user = await getAuthFromCookie();
+    if (!user) redirect(ROUTES.AUTH_LOGIN);
+
+    try {
+        const rejection = await tasksAPI.reject(id, input);
+        revalidatePath('/tasks');
+        revalidatePath(`/tasks/${id}`);
+        return { ok: true, run: rejection.run ?? null };
+    } catch (err) {
+        if (err instanceof ApiResponseError) return { ok: false, message: err.message };
+        console.error('sending a task back failed', err);
+        return { ok: false, message: '' };
+    }
+}
+
 // ── PR insights (kanban M5 / M6) ──────────────────────────────────
 
 /**
@@ -638,25 +713,42 @@ export async function discardTaskBranchAction(id: string): Promise<{ ok: true }>
     return res;
 }
 
-export async function postTaskChatAction(taskId: string, body: string): Promise<TaskChatMessage> {
-    // Security: verify session server-side before mutating data
-    const user = await getAuthFromCookie();
-    if (!user) redirect(ROUTES.AUTH_LOGIN);
-
-    const message = await tasksAPI.postChat(taskId, body);
-    revalidatePath(`/tasks/${taskId}`);
-    return message;
-}
-
-export async function editTaskChatAction(
-    messageId: string,
+export async function postTaskChatAction(
+    taskId: string,
     body: string,
+    attachments?: SentTaskChatFile[],
 ): Promise<TaskChatMessage> {
     // Security: verify session server-side before mutating data
     const user = await getAuthFromCookie();
     if (!user) redirect(ROUTES.AUTH_LOGIN);
 
-    return tasksAPI.editChat(messageId, body);
+    const message = await tasksAPI.postChat(taskId, body, attachments);
+    revalidatePath(`/tasks/${taskId}`);
+    return message;
+}
+
+/** `message` is the API's own reason for a refusal, empty when it gave none. */
+export type EditTaskChatResult =
+    { ok: true; edited: TaskChatMessage } | { ok: false; message: string };
+
+/** Change your own message in a Task's chat: a refusal comes back as a value. */
+export async function editTaskChatAction(
+    messageId: string,
+    body: string,
+): Promise<EditTaskChatResult> {
+    // Security: verify session server-side before mutating data
+    const user = await getAuthFromCookie();
+    if (!user) redirect(ROUTES.AUTH_LOGIN);
+
+    try {
+        const edited = await tasksAPI.editChat(messageId, body);
+        revalidatePath(`/tasks/${edited.taskId}`);
+        return { ok: true, edited };
+    } catch (err) {
+        if (err instanceof ApiResponseError) return { ok: false, message: err.message };
+        console.error('editing a task chat message failed', err);
+        return { ok: false, message: '' };
+    }
 }
 
 /** People and Agents to mention in a Task's chat; `null` when they could not be read. */

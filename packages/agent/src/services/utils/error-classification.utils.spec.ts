@@ -43,6 +43,17 @@ describe('classifyGenerationError', () => {
             expect(result.type).toBe('ai_credits');
         });
 
+        it.each([
+            [
+                'https://bot:example-pass@git.example.com/acme',
+                'https://***:***@git.example.com/acme',
+            ],
+            ['the key sk-proj-****wxyz', 'the key [redacted secret]'],
+        ])('cleans the message like the error text on the Work: %s', (raw, cleaned) => {
+            const result = classifyGenerationError(`billing check failed for ${raw}`);
+            expect(result.message).toBe(`billing check failed for ${cleaned}`);
+        });
+
         it('coerces a number to a string via `String(...)`', () => {
             const result = classifyGenerationError(404);
             expect(result.message).toBe('404');
@@ -333,6 +344,7 @@ describe('notifyForClassifiedError', () => {
         notifyAiProviderError: jest.Mock;
         notifyGitAuthExpired: jest.Mock;
         notifyGenerationAccountError: jest.Mock;
+        notifyGenerationFailed: jest.Mock;
     };
 
     const buildService = (): FakeNotificationService => ({
@@ -340,6 +352,7 @@ describe('notifyForClassifiedError', () => {
         notifyAiProviderError: jest.fn().mockResolvedValue(undefined),
         notifyGitAuthExpired: jest.fn().mockResolvedValue(undefined),
         notifyGenerationAccountError: jest.fn().mockResolvedValue(undefined),
+        notifyGenerationFailed: jest.fn().mockResolvedValue(undefined),
     });
 
     const buildClassification = (
@@ -436,8 +449,7 @@ describe('notifyForClassifiedError', () => {
             expect(service.notifyGenerationAccountError.mock.calls[0]).toHaveLength(4);
         });
 
-        it('does NOT call any notifier for type="unknown" (silent return)', async () => {
-            // Pinned: the switch has no default branch so unknown errors fall through.
+        it('tells about an unknown error without its raw text', async () => {
             const service = buildService();
             await notifyForClassifiedError(
                 service as never,
@@ -445,7 +457,15 @@ describe('notifyForClassifiedError', () => {
                 'work-1',
                 'My Work',
                 buildClassification({ type: 'unknown', provider: '', message: 'mystery' }),
+                'import',
             );
+            expect(service.notifyGenerationFailed).toHaveBeenCalledTimes(1);
+            expect(service.notifyGenerationFailed).toHaveBeenCalledWith({
+                userId: 'user-1',
+                workId: 'work-1',
+                workName: 'My Work',
+                operation: 'import',
+            });
             expect(service.notifyAiCreditsDepleted).not.toHaveBeenCalled();
             expect(service.notifyAiProviderError).not.toHaveBeenCalled();
             expect(service.notifyGitAuthExpired).not.toHaveBeenCalled();

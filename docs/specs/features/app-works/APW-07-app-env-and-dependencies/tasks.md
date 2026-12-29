@@ -606,6 +606,8 @@ true }` App Work reaches `ready` while the tier's ports 25/465/587 stay refused 
       matches; the password entry is generated before the keypair and rotating it keeps the key pair; in every
       format a signature made with the private half verifies with the public half, and the only derived row is
       `<NAME>_PUBLIC` (ACC-07-29).
+      **Status (2026-12-28):** `base64url-raw` is built, with no new package: `node:crypto` exports both halves as a JWK.
+      Still open: `pkcs12`, which needs the two packages above and stays refused as `generatorUnavailable`.
       **Done when**: `pnpm --filter @ever-works/agent test -- keypair-formats generators` is green.
 
 - [ ] **T43. Ephemeral mode and ephemeral dependencies (Resolution R-10).**

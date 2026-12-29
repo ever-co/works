@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { CollapsibleCard } from '@/components/ui/collapsible-card';
 import { Save, Check, AlertCircle, Server } from 'lucide-react';
 import { updatePluginSettings } from '@/app/actions/plugins';
+import { BringInOlderItems } from '@/components/plugins/BringInOlderItems';
 import {
     EventSourceFailureLabel,
     EventSourceFailureNotice,
@@ -332,6 +333,8 @@ export function PluginSettingsInline({
                         hasConnection={hasOAuth || hasDeviceAuth}
                     />
                 )}
+
+                <BringInOlderItems plugin={plugin} />
             </div>
         </CollapsibleCard>
     );

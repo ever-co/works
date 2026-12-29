@@ -529,10 +529,11 @@ describe('Task board read model (integration)', () => {
             const result = await board.getBoard(ownerId, { now: NOW, status: [TaskStatus.TODO] });
             expect(result.columns.find((c) => c.key === 'todo')!.total).toBe(1);
             expect(result.columns.find((c) => c.key === 'blocked')!.total).toBe(0);
-            // One count + one page for the only column that can hold a match.
+            // One count + one page for the only column that can hold a match, and the
+            // sub-tasks of its cards, counted once for the whole board.
             expect(
                 captured.filter((q) => /^SELECT/i.test(q) && q.includes('"tasks"')),
-            ).toHaveLength(2);
+            ).toHaveLength(3);
         });
 
         it('groups statuses in the focus layout and totals across them', async () => {
@@ -557,30 +558,265 @@ describe('Task board read model (integration)', () => {
         });
     });
 
+    async function ask(
+        userId: string,
+        overrides: Partial<InboxItem>,
+        createdAt = daysAgo(1),
+    ): Promise<string> {
+        const inbox = dataSource.getRepository(InboxItem);
+        const item = await inbox.save(
+            inbox.create({
+                userId,
+                kind: 'question',
+                title: 'Which plan?',
+                body: 'Pick one.',
+                sourceType: 'agent-run',
+                status: 'open',
+                createdAt,
+                ...overrides,
+            } as Partial<InboxItem>),
+        );
+        return item.id;
+    }
+
+    const cardsOf = (result: Awaited<ReturnType<TaskBoardService['getBoard']>>) =>
+        result.columns.flatMap((column) => column.cards);
+
+    // ── Sub-tasks ────────────────────────────────────────────────────────
+
+    describe('sub-tasks', () => {
+        async function seedLaunchPage() {
+            const parent = await seed(ownerId, { title: 'Launch page', labels: ['launch'] });
+            const child = (title: string, status: TaskStatus, overrides: Partial<Task> = {}) =>
+                seed(ownerId, { title, status, parentTaskId: parent.id, ...overrides });
+            const copy = await child('Write the copy', TaskStatus.DONE);
+            await child('Draw the hero', TaskStatus.DONE);
+            await child('Check on a phone', TaskStatus.TODO);
+            await child('Old idea', TaskStatus.CANCELLED);
+            await child('Made by a trigger', TaskStatus.TODO, { hiddenFromBoard: true });
+            await seed(ownerId, {
+                title: 'Find a headline',
+                status: TaskStatus.DONE,
+                parentTaskId: copy.id,
+            });
+            return parent;
+        }
+
+        const orphans = { now: NOW, includeSubtasks: 'orphans' as const };
+
+        it('counts the direct sub-tasks of every card in one read', async () => {
+            await seedLaunchPage();
+            await seed(ownerId, { title: 'No parts', status: TaskStatus.BACKLOG });
+            captured.length = 0;
+
+            const result = await board.getBoard(ownerId, orphans);
+
+            const cards = cardsOf(result);
+            expect(cards.map((card) => [card.title, card.subtasks])).toEqual([
+                ['No parts', null],
+                ['Launch page', { done: 2, total: 4 }],
+            ]);
+            expect(captured.filter((q) => q.includes('GROUP BY'))).toHaveLength(1);
+        });
+
+        it('shows a sub-task that matches a filter its parent does not match, and names the parent', async () => {
+            const parent = await seedLaunchPage();
+
+            const found = await board.getBoard(ownerId, { ...orphans, search: 'phone' });
+
+            const [card] = cardsOf(found);
+            expect(cardsOf(found)).toHaveLength(1);
+            expect(card.title).toBe('Check on a phone');
+            expect(card.parent).toEqual({
+                id: parent.id,
+                slug: parent.slug,
+                title: 'Launch page',
+            });
+
+            const byStatus = await board.getBoard(ownerId, {
+                ...orphans,
+                status: [TaskStatus.DONE],
+            });
+            // "Find a headline" stays with "Write the copy", which is on the board itself.
+            const done = byStatus.columns.find((column) => column.key === 'done')!;
+            expect(done.cards.map((task) => task.title).sort()).toEqual([
+                'Draw the hero',
+                'Write the copy',
+            ]);
+            expect(done.total).toBe(2);
+        });
+
+        it('shows the open sub-tasks of a parent that is finished for longer than the board looks back', async () => {
+            const parent = await seed(ownerId, {
+                title: 'Finished',
+                status: TaskStatus.DONE,
+                updatedAt: daysAgo(20),
+            });
+            await seed(ownerId, { title: 'Left over', parentTaskId: parent.id });
+
+            const recent = await board.getBoard(ownerId, orphans);
+            const allTime = await board.getBoard(ownerId, {
+                ...orphans,
+                terminalWindowDays: 'all',
+            });
+
+            expect(cardsOf(recent).map((card) => card.title)).toEqual(['Left over']);
+            expect(cardsOf(allTime).map((card) => card.title)).toEqual(['Finished']);
+        });
+
+        it('pages a column by the same rule as the board', async () => {
+            await seedLaunchPage();
+
+            const page = await board.getColumn(ownerId, { ...orphans, search: 'the' }, 'done', 1);
+
+            expect(page.total).toBe(2);
+            expect(page.cards).toHaveLength(1);
+        });
+
+        it('never leaves a sub-task that waits for the caller to its parent', async () => {
+            const parent = await seedLaunchPage();
+            const child = await rows.findOneByOrFail({ title: 'Check on a phone' });
+            await ask(ownerId, { taskId: parent.id });
+            await ask(ownerId, { taskId: child.id });
+
+            const all = await waitingBoard.getBoard(ownerId, orphans);
+            const waiting = await waitingBoard.getBoard(ownerId, {
+                ...orphans,
+                waitingOnYou: true,
+            });
+
+            expect(all.counters.waitingOnYou).toBe(2);
+            expect(
+                cardsOf(waiting)
+                    .map((card) => card.title)
+                    .sort(),
+            ).toEqual(['Check on a phone', 'Launch page']);
+        });
+
+        it('keeps a parent the reader may not see out of the names and shows its sub-task', async () => {
+            const secret = await seed(strangerId, {
+                ...everScope,
+                title: 'Private plan',
+                visibility: 'private',
+            });
+            await seed(strangerId, {
+                ...everScope,
+                title: 'Shared step',
+                visibility: 'organization',
+                parentTaskId: secret.id,
+            });
+            const context = {
+                principal: { kind: 'user' as const, userId: ownerId },
+                organizationId: everScope.organizationId,
+                teamIds: [],
+                workIds: [],
+                isOrganizationMember: true,
+            };
+
+            const readable = await taskRepository.findVisibleFiltered(
+                context,
+                'organization',
+                { rolledUpUnder: [TaskStatus.TODO] },
+                everScope,
+            );
+            const reader = { context, view: 'organization' as const, scope: everScope };
+
+            expect(readable.rows.map((task) => task.title)).toEqual(['Shared step']);
+            expect(await taskRepository.findNames(reader, [secret.id])).toEqual([]);
+        });
+    });
+
+    // ── Recurring Tasks ──────────────────────────────────────────────────
+
+    describe('recurring Tasks beside the columns', () => {
+        const hoursAhead = (hours: number) => new Date(NOW.getTime() + hours * 3_600_000);
+        const withStrip = { now: NOW, includeRecurring: true };
+
+        it('names them by their next run, the paused and the ended last', async () => {
+            const template = { isRecurring: true, recurrenceTimezone: 'Europe/Berlin' };
+            const ended = await seed(ownerId, {
+                ...template,
+                title: 'Ended',
+                recurrenceRule: 'FREQ=WEEKLY;BYDAY=FR;BYHOUR=6',
+                recurrenceMaxOccurrences: 3,
+                recurrenceOccurredCount: 3,
+            });
+            await seed(ownerId, {
+                ...template,
+                title: 'Paused',
+                recurrenceCron: '0 7 * * *',
+                nextOccurrenceAt: hoursAhead(1),
+                recurrencePausedAt: daysAgo(1),
+            });
+            await seed(ownerId, {
+                ...template,
+                title: 'Tomorrow',
+                recurrenceCron: '0 9 * * 1',
+                nextOccurrenceAt: hoursAhead(30),
+            });
+            await seed(ownerId, {
+                ...template,
+                title: 'Soon',
+                status: TaskStatus.CANCELLED,
+                recurrenceCron: '0 9 * * 1',
+                nextOccurrenceAt: hoursAhead(2),
+                updatedAt: daysAgo(90),
+            });
+            await seed(ownerId, { title: 'First run', parentRecurringTaskId: ended.id });
+            const lastRun = await seed(ownerId, {
+                title: 'Last run',
+                parentRecurringTaskId: ended.id,
+            });
+            await rows.update({ title: 'First run' }, { createdAt: daysAgo(12) });
+            await rows.update({ title: 'Last run' }, { createdAt: daysAgo(5) });
+
+            const { recurring, columns } = await board.getBoard(ownerId, withStrip);
+
+            expect(recurring!.total).toBe(4);
+            expect(
+                recurring!.tasks.map((task) => [
+                    task.title,
+                    task.state,
+                    task.nextOccurrenceAt,
+                    task.lastOccurrenceAt,
+                ]),
+            ).toEqual([
+                ['Soon', 'active', hoursAhead(2), null],
+                ['Tomorrow', 'active', hoursAhead(30), null],
+                ['Paused', 'paused', null, null],
+                ['Ended', 'ended', null, daysAgo(5)],
+            ]);
+            expect(recurring!.tasks[1]).toMatchObject({
+                cadenceRaw: '0 9 * * 1',
+                timezone: 'Europe/Berlin',
+            });
+            const cards = columns.flatMap((column) => column.cards.map((card) => card.id));
+            expect(cards).toContain(lastRun.id);
+            expect(cards).toHaveLength(2);
+        });
+
+        it('follows the filters that fit a schedule, and asks nothing unless it is wanted', async () => {
+            const template = { isRecurring: true, nextOccurrenceAt: hoursAhead(2) };
+            await seed(ownerId, { ...template, title: 'Prices', labels: ['pricing'] });
+            await seed(ownerId, { ...template, title: 'Links' });
+            await seed(strangerId, { ...template, title: 'Not mine', labels: ['pricing'] });
+
+            const filtered = await board.getBoard(ownerId, {
+                ...withStrip,
+                label: 'pricing',
+                status: [TaskStatus.IN_REVIEW],
+                waitingOnYou: true,
+            });
+            const plain = await board.getBoard(ownerId, { now: NOW });
+
+            expect(filtered.recurring!.tasks.map((task) => task.title)).toEqual(['Prices']);
+            expect(plain).not.toHaveProperty('recurring');
+        });
+    });
+
     // ── What waits for a person ──────────────────────────────────────────
 
     describe('open decisions of the caller', () => {
-        async function ask(
-            userId: string,
-            overrides: Partial<InboxItem>,
-            createdAt = daysAgo(1),
-        ): Promise<string> {
-            const inbox = dataSource.getRepository(InboxItem);
-            const item = await inbox.save(
-                inbox.create({
-                    userId,
-                    kind: 'question',
-                    title: 'Which plan?',
-                    body: 'Pick one.',
-                    sourceType: 'agent-run',
-                    status: 'open',
-                    createdAt,
-                    ...overrides,
-                } as Partial<InboxItem>),
-            );
-            return item.id;
-        }
-
         async function runOf(userId: string, taskId: string): Promise<string> {
             const runs = dataSource.getRepository(AgentRun);
             const run = await runs.save(
@@ -594,9 +830,6 @@ describe('Task board read model (integration)', () => {
             );
             return run.id;
         }
-
-        const cardsOf = (result: Awaited<ReturnType<TaskBoardService['getBoard']>>) =>
-            result.columns.flatMap((column) => column.cards);
 
         it('gives each card its open decisions, oldest first, with one Inbox read', async () => {
             const asked = await seed(ownerId, { title: 'Asked twice' });

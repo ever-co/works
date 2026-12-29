@@ -1,10 +1,15 @@
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable, Optional } from '@nestjs/common';
 import {
     RUN_LEDGER_DEFAULT_LIMIT,
+    RUN_LEDGER_EXPORT_MAX_DAYS,
+    RUN_LEDGER_EXPORT_MAX_ROWS,
+    RUN_LEDGER_EXPORT_SUMMARY_MAX_CHARS,
     RUN_LEDGER_MAX_LIMIT,
     RUN_REPEAT_FAILURE_THRESHOLD,
     type RunCalendarDay,
     type RunCalendarMonth,
+    type RunLedgerExportRefusal,
+    type RunLedgerExportRow,
     type RunLedgerFilters,
     type RunLedgerGranularity,
     type RunLedgerPage,
@@ -15,11 +20,13 @@ import {
 } from '@ever-works/contracts';
 import {
     AgentRunRepository,
+    RUN_LEDGER_EXPORT_BATCH_SIZE,
     type RunLedgerQueryFilters,
 } from '../database/repositories/agent-run.repository';
 import type { OwnershipScope } from '../database/ownership-scope';
 import type { AgentRun } from '../entities/agent-run.entity';
 import { buildCapturePreview, CAPTURE_MESSAGE_MAX_CHARS } from './run-capture';
+import { RUN_COST_BREAKDOWN_READER, type RunModelReader } from './run-cost-breakdown-reader';
 import {
     addCalendarDays,
     addCalendarMonths,
@@ -34,6 +41,37 @@ import { computeRunWindowStats, scheduleKeyForRun } from './run-window-stats';
 
 /** Upper bound on runs scanned to paint one calendar month. */
 export const RUN_CALENDAR_SCAN_CAP = 20_000;
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/**
+ * The export was refused BEFORE a byte was written, because the file would be
+ * larger than a published limit. Stable-named so the API answers a 400 that
+ * carries the limit, never a truncated file presented as whole.
+ */
+export class RunLedgerExportTooLargeError extends Error {
+    constructor(
+        readonly reason: RunLedgerExportRefusal['reason'],
+        readonly limit: number,
+        readonly actual: number,
+    ) {
+        super(
+            reason === 'rows'
+                ? `That is more than ${limit} runs. Narrow the window or the filters and try again.`
+                : `Exports cover at most ${limit} days. Choose a shorter window.`,
+        );
+        this.name = 'RunLedgerExportTooLargeError';
+    }
+}
+
+/** An export that passed the limits: the days it covers and its rows, batch by batch. */
+export interface RunLedgerExport {
+    window: RunLedgerWindow;
+    /** First and last calendar day in the window, `YYYY-MM-DD` in its timezone. */
+    firstDay: string;
+    lastDay: string;
+    batches: AsyncIterable<RunLedgerExportRow[]>;
+}
 
 /** What a ledger caller asks for: a window, filters and (for pages) a cursor. */
 export interface RunLedgerRequest {
@@ -64,7 +102,14 @@ export type OpenRunsPage = Pick<RunLedgerPage, 'rows' | 'total' | 'limit'>;
  */
 @Injectable()
 export class RunLedgerService {
-    constructor(private readonly runs: AgentRunRepository) {}
+    constructor(
+        private readonly runs: AgentRunRepository,
+        // Unbound (a host without billing) means the file names the model the
+        // run itself recorded.
+        @Optional()
+        @Inject(RUN_COST_BREAKDOWN_READER)
+        private readonly models?: RunModelReader,
+    ) {}
 
     /** One cursor page of runs for the window, newest first. */
     async listRuns(
@@ -217,6 +262,89 @@ export class RunLedgerService {
         };
     }
 
+    /**
+     * The window's runs as rows of one table file, newest first — the same
+     * window, filters and scope {@link listRuns} reads. Refused with
+     * {@link RunLedgerExportTooLargeError} before any run is read when the
+     * window is too long or matches too many runs.
+     */
+    async createExport(
+        userId: string,
+        request: RunLedgerRequest,
+        ownershipScope?: OwnershipScope,
+    ): Promise<RunLedgerExport> {
+        const window = this.resolveWindow(request);
+        const range = toRange(window);
+        const filters = toQueryFilters(request.filters);
+
+        const days = Math.round((range.to.getTime() - range.from.getTime()) / DAY_MS);
+        if (days > RUN_LEDGER_EXPORT_MAX_DAYS) {
+            throw new RunLedgerExportTooLargeError('days', RUN_LEDGER_EXPORT_MAX_DAYS, days);
+        }
+        const total = await this.runs.countLedger(userId, range, filters, ownershipScope);
+        if (total > RUN_LEDGER_EXPORT_MAX_ROWS) {
+            throw new RunLedgerExportTooLargeError('rows', RUN_LEDGER_EXPORT_MAX_ROWS, total);
+        }
+
+        const lastInstant = new Date(range.to.getTime() - 1);
+        return {
+            window,
+            firstDay: calendarDateInTimezone(range.from, window.timezone),
+            lastDay: calendarDateInTimezone(lastInstant, window.timezone),
+            batches: this.exportBatches(userId, range, filters, ownershipScope),
+        };
+    }
+
+    private async *exportBatches(
+        userId: string,
+        range: { from: Date; to: Date },
+        filters: RunLedgerQueryFilters,
+        ownershipScope?: OwnershipScope,
+    ): AsyncGenerator<RunLedgerExportRow[]> {
+        let cursor: { at: Date; id: string } | undefined;
+        for (;;) {
+            const runs = await this.runs.listLedgerExportBatch(
+                userId,
+                range,
+                filters,
+                RUN_LEDGER_EXPORT_BATCH_SIZE,
+                cursor,
+                ownershipScope,
+            );
+            if (runs.length === 0) return;
+            yield await this.toExportRows(runs);
+            if (runs.length < RUN_LEDGER_EXPORT_BATCH_SIZE) return;
+            cursor = parseLedgerCursor(ledgerCursorOf(runs[runs.length - 1]));
+        }
+    }
+
+    private async toExportRows(runs: AgentRun[]): Promise<RunLedgerExportRow[]> {
+        const [rows, models] = await Promise.all([
+            this.toRows(runs),
+            this.models?.getRunModels(runs.map((run) => run.id)),
+        ]);
+        return rows.map((row, index) => ({
+            startedAt: row.startedAt,
+            finishedAt: row.finishedAt,
+            createdAt: row.createdAt,
+            durationMs: row.durationMs,
+            agentName: row.agentName,
+            triggerKind: row.triggerKind,
+            status: row.status,
+            modelId: models?.get(row.id) ?? runs[index].modelRouting?.model ?? null,
+            totalTokens: row.totalTokens,
+            costCents: row.costCents,
+            missionTitle: row.missionTitle,
+            taskTitle: row.taskTitle,
+            workName: row.workName,
+            summary: shortSummary(row.summary),
+            agentId: row.agentId,
+            taskId: row.taskId,
+            workId: row.workId,
+            runId: row.id,
+        }));
+    }
+
     /** The resolved window a request describes — exposed so callers echo the same one. */
     resolveWindow(request: RunLedgerRequest): RunLedgerWindow {
         return resolveRunWindow({
@@ -271,6 +399,7 @@ export class RunLedgerService {
                 queuedReason: run.queuedReason ?? null,
                 attentionReason: run.attentionReason ?? null,
                 fleetSessionId: run.fleetSessionId ?? null,
+                failureCode: run.failureCode ?? null,
             };
         });
     }
@@ -293,6 +422,12 @@ export function parseLedgerCursor(cursor?: string | null): { at: Date; id: strin
     return { at: new Date(ms), id };
 }
 
+function shortSummary(summary: string | null): string | null {
+    if (summary === null) return null;
+    const characters = Array.from(summary);
+    return characters.slice(0, RUN_LEDGER_EXPORT_SUMMARY_MAX_CHARS).join('');
+}
+
 function clampLimit(limit?: number | null): number {
     if (typeof limit !== 'number' || !Number.isFinite(limit) || limit < 1) {
         return RUN_LEDGER_DEFAULT_LIMIT;
@@ -310,6 +445,7 @@ function toQueryFilters(filters?: RunLedgerFilters): RunLedgerQueryFilters {
         agentIds: filters.agentIds,
         triggerKinds: filters.triggerKinds,
         statuses: filters.statuses,
+        failureCodes: filters.failureCodes,
         workId: filters.workId,
         missionId: filters.missionId,
         search: filters.search,
@@ -321,6 +457,7 @@ function hasActiveFilters(filters: RunLedgerQueryFilters): boolean {
         (filters.agentIds && filters.agentIds.length > 0) ||
         (filters.triggerKinds && filters.triggerKinds.length > 0) ||
         (filters.statuses && filters.statuses.length > 0) ||
+        (filters.failureCodes && filters.failureCodes.length > 0) ||
         filters.workId ||
         filters.missionId ||
         filters.search?.trim(),

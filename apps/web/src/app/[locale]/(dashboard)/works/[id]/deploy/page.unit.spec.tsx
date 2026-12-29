@@ -63,6 +63,12 @@ vi.mock('@/components/works/detail/deploy/SubdomainManagement', () => ({
 vi.mock('@/components/works/detail/deploy/DeployProgressPanel', () => ({
     DeployProgressPanel: () => null,
 }));
+vi.mock('@/components/works/detail/deploy/DeploymentHistory', () => ({
+    DeploymentHistory: ({ workId }: { workId: string }) => `history of ${workId}`,
+}));
+vi.mock('@/components/works/detail/deploy/DeploymentHistoryCard', () => ({
+    DeploymentHistoryLoading: () => null,
+}));
 vi.mock('@/components/works/detail/deploy/app/AppDeployPage', () => ({
     AppDeployPage: () => 'app',
 }));
@@ -119,6 +125,30 @@ describe('Deploy page of a temporary account', () => {
         const { container } = await openAsTemporaryAccount();
         expect(container).toHaveTextContent('app');
         expect(screen.getByTestId('account-required-publish')).toBeInTheDocument();
+    });
+});
+
+describe('Deployment history on the Deploy page', () => {
+    beforeEach(() => {
+        getWork.mockResolvedValue({ work });
+    });
+    afterEach(cleanup);
+
+    it.each([
+        ['a website that can be deployed', { canDeploy: true }],
+        ['a website whose token is gone', { canDeploy: false, isShared: false }],
+        ['a shared website whose owner has no token', { canDeploy: false, isShared: true }],
+    ])('is there for %s', async (_, capability) => {
+        checkCapability.mockResolvedValue(capability);
+        const { container } = await openAsTemporaryAccount();
+        expect(container).toHaveTextContent('history of w1');
+    });
+
+    it('is not there for an app, which has a history of its own', async () => {
+        getWork.mockResolvedValue({ work: { ...work, kind: 'app' } });
+        checkCapability.mockResolvedValue({ canDeploy: true });
+        const { container } = await openAsTemporaryAccount();
+        expect(container).not.toHaveTextContent('history of');
     });
 });
 

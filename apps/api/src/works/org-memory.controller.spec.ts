@@ -39,7 +39,7 @@ describe('OrgMemoryController — memory health', () => {
     let kb: Record<string, jest.Mock>;
     let consolidation: Record<string, jest.Mock>;
     let membership: { ensureMember: jest.Mock; ensureAdmin: jest.Mock; mayAdminister: jest.Mock };
-    let scopeContext: { getOrganizationId: jest.Mock };
+    let scopeContext: { getOrganizationId: jest.Mock; getScope: jest.Mock };
     let health: { getOrgHealth: jest.Mock; emptyHealth: jest.Mock };
     let controller: OrgMemoryController;
 
@@ -51,7 +51,10 @@ describe('OrgMemoryController — memory health', () => {
             ensureAdmin: jest.fn().mockResolvedValue({ id: 'o-1' }),
             mayAdminister: jest.fn().mockResolvedValue(false),
         };
-        scopeContext = { getOrganizationId: jest.fn().mockReturnValue('o-1') };
+        scopeContext = {
+            getOrganizationId: jest.fn().mockReturnValue('o-1'),
+            getScope: jest.fn().mockReturnValue({ tenantId: 't-1', organizationId: 'o-1' }),
+        };
         health = {
             getOrgHealth: jest.fn().mockResolvedValue({ recallHitRate: 0.5 }),
             emptyHealth: jest.fn().mockReturnValue({ recallHitRate: null }),
@@ -65,6 +68,7 @@ describe('OrgMemoryController — memory health', () => {
             health as unknown as MemoryHealthService,
             {} as never,
             {} as never,
+            { forOrganization: jest.fn().mockResolvedValue({ missions: [], teams: [] }) } as never,
         );
     });
 

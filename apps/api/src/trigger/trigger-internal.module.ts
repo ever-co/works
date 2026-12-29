@@ -24,7 +24,7 @@ import { DigestModule } from '@ever-works/agent/digest';
 import { SubscriptionsModule as AgentSubscriptionsModule } from '@ever-works/agent/subscriptions';
 import { FleetModule as AgentFleetModule } from '@ever-works/agent/fleet';
 import { ModelRoutingModule } from '@ever-works/agent/model-routing';
-import { SkillsModule as AgentSkillsModule } from '@ever-works/agent/skills';
+import { SkillCaptureModule, SkillsModule as AgentSkillsModule } from '@ever-works/agent/skills';
 import { AccountTransferModule } from '@ever-works/agent/account-transfer';
 import { WorkProposalsModule } from '../work-proposals/work-proposals.module';
 import { DataSyncModule } from '../data-sync/data-sync.module';
@@ -44,6 +44,8 @@ import { AppSpecModule } from '@ever-works/agent/app-spec';
 // the local stack only. `AppBuildsModule` imports `DatabaseModule` itself, which
 // is what its `DistributedTaskLockService` needs.
 import { AppBuildsModule } from '@ever-works/agent/app-builds';
+// APW-09 T18 — `UpstreamStatusService`, which the `upstream-pr-status` cron reaches by name.
+import { UpstreamPullRequestsModule } from '@ever-works/agent/upstream-pull-requests';
 // APW-06 §5.1 — `AppDeployBuildSourceAdapter`, the Build source the controller
 // publishes for the isolated App runtime worker's `APP_DEPLOY_BUILD_SOURCE` proxy.
 import { AppDeployRequestModule, AppRuntimeStateModule } from '@ever-works/agent/app-runtime';
@@ -150,6 +152,9 @@ import { AppDependenciesModule } from '@ever-works/agent/app-dependencies';
         // packages/tasks) can drive `sweepStale()` over the internal RPC
         // channel every hour.
         AgentSkillsModule,
+        // Skills shelf: exposes SkillCaptureService through the remote-proxy
+        // controller for the skill-capture-from-run task.
+        SkillCaptureModule,
         // Advanced prompts feature: exposes GenerationAdvancedPromptsService
         // through the remote-proxy controller so a Work generation the
         // Trigger.dev worker runs reads the Work's saved custom prompts.
@@ -181,6 +186,8 @@ import { AppDependenciesModule } from '@ever-works/agent/app-dependencies';
         // queued path would never work. Appended as its own import rather than folded
         // into AppWorksModule because the two epics' modules are separate graphs.
         AppBuildsModule,
+        // APW-09 T18 — the same module instance `ApiModule` and `WorksModule` import.
+        UpstreamPullRequestsModule,
         // APW-06 §5.1 / plan §6.4 — exposes `AppDeployBuildSourceAdapter` through the
         // remote-proxy controller: the isolated App runtime worker re-runs §5.1 and builds
         // the render input locally, but owns no DataSource, so its `APP_DEPLOY_BUILD_SOURCE`

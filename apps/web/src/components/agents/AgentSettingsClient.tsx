@@ -1,7 +1,7 @@
 'use client';
 
 import { RecordVisibilityPanel } from '@/components/record-visibility';
-import { useMemo, useState, useTransition } from 'react';
+import { useEffect, useMemo, useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
 import {
     Archive,
@@ -33,17 +33,21 @@ import {
 // Teams & Companies spec §4.3 — roster mutations for the Organization
 // card's Team select (v1 UI: one team per Agent).
 import { addTeamMemberAction, removeTeamMemberAction } from '@/app/actions/dashboard/teams';
+import { AgentModelPanel, type AgentModelPair } from '@/components/agents/AgentModelPanel';
 import { AgentScorecardCard } from '@/components/agents/AgentScorecardCard';
+import { AgentTimeLimitField } from '@/components/agents/AgentTimeLimitField';
 import { ArchiveAgentDialog } from '@/components/agents/ArchiveAgentDialog';
 import { DeleteAgentDialog } from '@/components/agents/DeleteAgentDialog';
+import { ExportAgentButton } from '@/components/agents/ExportAgentButton';
 import { RunAgentNowButton } from '@/components/agents/RunAgentNowButton';
+import { AgentPromptPreviewButton } from '@/components/agents/AgentPromptPreviewButton';
 import { AGENT_STATUS_KEY } from '@/components/agents/agent-card.shared';
 import { AGENT_PERMISSION_KEYS } from '@/components/agents/agent-permissions.shared';
 import { canPauseAgent, canResumeAgent } from '@/components/agents/agent-status-actions';
+import { minutesToSeconds, secondsToMinutes } from '@/components/agents/agent-time-limit.shared';
 import { MergePolicyCard } from '@/components/policy/MergePolicyCard';
-import type { MergePolicyOverride } from '@ever-works/contracts';
+import type { MergePolicyOverride, ModelSelection } from '@ever-works/contracts';
 import { SearchableSelect, type SearchableSelectOption } from '@/components/ui/searchable-select';
-import { PluginModelSelect } from '@/components/plugins/form/PluginModelSelect';
 import type { Agent, AgentIdleBehavior, AgentPermissions } from '@/lib/api/agents';
 import { AGENT_IDLE_BEHAVIORS, isAgentIdleBehavior } from '@/lib/api/agents.shared';
 import type { FieldNumber } from '@/lib/hooks/use-number-value';
@@ -112,6 +116,11 @@ interface AgentSettingsClientProps {
      */
     aiProviders?: Array<{ id: string; name: string; category?: string }>;
     /**
+     * The workspace's default model, used by an Agent without a choice of its
+     * own. Null when none is set, undefined when it could not be read.
+     */
+    workspaceModel?: ModelSelection | null;
+    /**
      * Environments (Settings → Environments) — the user's PUBLISHED
      * Environments for the Runtime picker (the server enforces the
      * published-only rule; this list is the matching UI filter). Empty
@@ -126,6 +135,7 @@ export function AgentSettingsClient({
     agent: initialAgent,
     organization,
     aiProviders = [],
+    workspaceModel,
     environments = [],
 }: AgentSettingsClientProps) {
     const router = useRouter();
@@ -147,13 +157,17 @@ export function AgentSettingsClient({
         [environments],
     );
     const [agent, setAgent] = useState(initialAgent);
+    // The search box can pause or resume this Agent and then refresh the page.
+    useEffect(() => setAgent(initialAgent), [initialAgent]);
     const [isSaving, startSaving] = useTransition();
     const [isChangingStatus, startChangingStatus] = useTransition();
     const [name, setName] = useState(agent.name);
     const [title, setTitle] = useState(agent.title ?? '');
     const [capabilities, setCapabilities] = useState(agent.capabilities ?? '');
-    const [aiProviderId, setAiProviderId] = useState(agent.aiProviderId ?? '');
-    const [modelId, setModelId] = useState(agent.modelId ?? '');
+    const [modelPair, setModelPair] = useState<AgentModelPair>({
+        aiProviderId: agent.aiProviderId ?? '',
+        modelId: agent.modelId ?? '',
+    });
     const [environmentId, setEnvironmentId] = useState(agent.environmentId ?? '');
     const [heartbeatCadence, setHeartbeatCadence] = useState(agent.heartbeatCadence ?? 'manual');
     const [idleBehavior, setIdleBehavior] = useState<string>(agent.idleBehavior);
@@ -179,6 +193,9 @@ export function AgentSettingsClient({
     );
     const [pauseAfterFailures, setPauseAfterFailures] = useState<FieldNumber>(
         agent.pauseAfterFailures,
+    );
+    const [timeLimitMinutes, setTimeLimitMinutes] = useState<FieldNumber>(
+        secondsToMinutes(agent.maxRunDurationSeconds),
     );
     const numbersToSave = useNumbersToSave();
     const [permissions, setPermissions] = useState<AgentPermissions>(agent.permissions);
@@ -263,8 +280,12 @@ export function AgentSettingsClient({
                 value: pauseAfterFailures,
                 isNeeded: true,
             },
+            timeLimitMinutes: { label: t('timeLimit'), value: timeLimitMinutes },
         });
         if (!numbers) return;
+        const { timeLimitMinutes: minutes, ...neededNumbers } = numbers;
+        const maxRunDurationSeconds = minutesToSeconds(minutes);
+        const isNewTimeLimit = maxRunDurationSeconds !== (agent.maxRunDurationSeconds ?? null);
         startSaving(async () => {
             try {
                 const normalizedCadence = heartbeatCadence.trim();
@@ -272,15 +293,16 @@ export function AgentSettingsClient({
                     name: name.trim(),
                     title: title.trim() ? title.trim() : null,
                     capabilities: capabilities.trim() ? capabilities.trim() : null,
-                    aiProviderId: aiProviderId.trim() ? aiProviderId.trim() : null,
-                    modelId: modelId.trim() ? modelId.trim() : null,
+                    aiProviderId: modelPair.aiProviderId.trim() || null,
+                    modelId: modelPair.modelId.trim() || null,
                     environmentId: environmentId ? environmentId : null,
                     heartbeatCadence:
                         normalizedCadence.length === 0 || normalizedCadence === 'manual'
                             ? null
                             : normalizedCadence,
                     ...idleBehaviorUpdate(idleBehavior),
-                    ...numbers,
+                    ...neededNumbers,
+                    ...(isNewTimeLimit ? { maxRunDurationSeconds } : {}),
                     permissions,
                 });
                 setAgent(updated);
@@ -410,6 +432,8 @@ export function AgentSettingsClient({
                             </Button>
                         ) : null}
                         <RunAgentNowButton agentId={agent.id} status={agent.status} />
+                        <ExportAgentButton agentId={agent.id} slug={agent.slug} />
+                        <AgentPromptPreviewButton agentId={agent.id} />
                         {/* Archive is reversible (the archived tab restores
                             it), so it stays a secondary control and only
                             Delete carries the danger treatment — otherwise
@@ -498,58 +522,14 @@ export function AgentSettingsClient({
                         </p>
                     </div>
                 </div>
+                <AgentModelPanel
+                    pair={modelPair}
+                    onChange={setModelPair}
+                    providers={aiProviderOptions}
+                    workspaceModel={workspaceModel}
+                    belongsToWork={Boolean(agent.workId)}
+                />
                 <div className="grid gap-4 md:grid-cols-2">
-                    {/* Provider and model were free-text id fields, which
-                        required the user to already know the exact string.
-                        Both are pickers now; both still accept a typed value
-                        so an id this build doesn't know about stays reachable. */}
-                    <SearchableSelect
-                        label={t('aiProvider')}
-                        value={aiProviderId}
-                        onChange={(value) => {
-                            setAiProviderId(value);
-                            // The model list is provider-specific, so a model
-                            // chosen under the previous provider is almost
-                            // certainly invalid under the new one. Clearing
-                            // falls back to the provider default rather than
-                            // silently keeping an unroutable id.
-                            //
-                            // Only when the provider ACTUALLY changes: the
-                            // picker fires onChange even when the user
-                            // re-selects what was already chosen, and
-                            // clearing then would silently discard a
-                            // configured model on a no-op interaction.
-                            if (value !== aiProviderId) {
-                                setModelId('');
-                            }
-                        }}
-                        options={aiProviderOptions}
-                        emptyOptionLabel={t('accountDefault')}
-                        placeholder={t('accountDefault')}
-                        allowCustom
-                        customLabel={t('customProvider')}
-                        customPlaceholder={t('customProviderExample')}
-                        testId="agent-ai-provider"
-                    />
-                    <div>
-                        <label className="block text-xs font-medium text-text dark:text-text-dark mb-2">
-                            {t('model')}
-                        </label>
-                        <PluginModelSelect
-                            pluginId={aiProviderId}
-                            value={modelId}
-                            onChange={setModelId}
-                            // NOT `!aiProviderId` alone: an Agent can hold a
-                            // pinned modelId with no provider (the DTO fields
-                            // are independent), and disabling then would make
-                            // that model uneditable without first adopting a
-                            // provider — which clears the model.
-                            disabled={!aiProviderId && !modelId}
-                        />
-                        <p className="mt-1 text-xs text-text-muted dark:text-text-muted-dark">
-                            {aiProviderId || modelId ? t('modelHint') : t('modelNeedsProvider')}
-                        </p>
-                    </div>
                     {/* Environments — published Environments only (the
                         server refuses drafts with a 422; this filter is
                         the matching UI affordance). "None (default)"
@@ -613,6 +593,13 @@ export function AgentSettingsClient({
                         value={pauseAfterFailures}
                         onChange={setPauseAfterFailures}
                     />
+                    {agent.runTimeLimitDefaults && (
+                        <AgentTimeLimitField
+                            minutes={timeLimitMinutes}
+                            defaults={agent.runTimeLimitDefaults}
+                            onChange={setTimeLimitMinutes}
+                        />
+                    )}
                 </div>
             </section>
 

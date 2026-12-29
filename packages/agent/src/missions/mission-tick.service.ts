@@ -51,6 +51,8 @@ import {
 } from '../database/ownership-scope';
 import { Agent } from '../entities/agent.entity';
 import { PersonFilesService, type PersonFile } from '../agents/person-files.service';
+import { NotificationService } from '../notifications/notification.service';
+import { classifyGenerationError } from '../services/utils/error-classification.utils';
 import { AppChangeTelemetry } from '../app-works/app-change.telemetry';
 import { readAppWorkSwitches } from '../app-works/app-work-switches';
 import type { ListTasksFilter } from '../database/repositories/task.repository';
@@ -477,6 +479,8 @@ export class MissionTickService {
         @Optional() private readonly buildChoices?: IdeaBuildChoicesService,
         // TRAILING + @Optional(): absent, Ideas are generated without the names of the files.
         @Optional() private readonly personFiles?: PersonFilesService,
+        // Tells the owner when a failed tick stops the Mission. TRAILING + @Optional().
+        @Optional() private readonly notifications?: NotificationService,
     ) {}
 
     /**
@@ -770,6 +774,7 @@ export class MissionTickService {
                         (message) => this.logger.warn(message),
                         `mission.status_changed for mission ${mission.id}`,
                     );
+                    await this.tellOwnerItStopped(mission, err);
                 }
                 await this.recordActivity(
                     mission,
@@ -787,6 +792,22 @@ export class MissionTickService {
                 );
             }
             return { outcome: 'failed', message };
+        }
+    }
+
+    /** Best-effort: the Mission is already Failed, and its activity still has to be written. */
+    private async tellOwnerItStopped(mission: Mission, error: unknown): Promise<void> {
+        try {
+            await this.notifications?.notifyMissionBlocked({
+                userId: mission.userId,
+                missionId: mission.id,
+                missionTitle: mission.title,
+                cause: classifyGenerationError(error).type,
+            });
+        } catch (notifyError) {
+            this.logger.warn(
+                `Mission ${mission.id}: failed to tell its owner that it stopped: ${String(notifyError)}`,
+            );
         }
     }
 

@@ -30,6 +30,26 @@ function entry(overrides: Partial<ChangelogEntryDto> = {}): ChangelogEntryDto {
  * call-to-action is only ever offered for an in-product path.
  */
 describe('ChangelogEntryCard', () => {
+    it('offers to copy the link only where the surface can copy it', () => {
+        const onCopyLink = vi.fn();
+        const shown = entry();
+        const { rerender } = render(<ChangelogEntryCard entry={shown} isRead />);
+        expect(screen.queryByTestId('whats-new-entry-copy-link')).not.toBeInTheDocument();
+
+        rerender(<ChangelogEntryCard entry={shown} isRead onCopyLink={onCopyLink} />);
+        fireEvent.click(screen.getByRole('button', { name: 'page.copyLink' }));
+
+        expect(onCopyLink).toHaveBeenCalledWith(shown);
+    });
+
+    it('marks the card a link was opened for', () => {
+        const { rerender } = render(<ChangelogEntryCard entry={entry()} isRead highlighted />);
+        expect(screen.getByTestId('whats-new-entry')).toHaveAttribute('data-highlighted', 'true');
+
+        rerender(<ChangelogEntryCard entry={entry()} isRead />);
+        expect(screen.getByTestId('whats-new-entry')).not.toHaveAttribute('data-highlighted');
+    });
+
     it('FR-5: renders markup in the body literally, with line breaks preserved', () => {
         render(
             <ChangelogEntryCard

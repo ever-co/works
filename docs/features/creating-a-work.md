@@ -20,10 +20,11 @@ flowchart LR
     I["Idea card → Build dialog"] --> P["/works/new?proposal=…&kind=…"]
     Q --> F["Create-Work form"]
     P --> F
-    F -->|Back to options| E["Entry view: prompt + kind chips<br/>Manual · Import · Campaign"]
+    F -->|Back to options| E["Entry view: prompt + kind chips<br/>Manual · Import · Campaign · Project"]
     E -->|Create Work Manually| F
     E -->|Import Existing Work| F
     E -->|Start a campaign| C["/works/new/campaign"]
+    E -->|Create a project| R["/works/new/project"]
 ```
 
 ### How you get to the form
@@ -38,7 +39,7 @@ flowchart LR
 | `/works/new?prompt=…`          | Implies `mode=ai`. The text is trimmed and capped at 4000 characters. |
 | `/works/new?proposal=<id>`     | Builds from an [Idea](#from-an-idea).                                 |
 
-An unrecognized `mode` is ignored — the page falls back to `ai` when a `prompt` is present, and otherwise redirects to `/new`. An unrecognized `kind` is dropped, and so is a kind that a feature flag has switched off for your environment.
+An unrecognized `mode` is ignored — the page falls back to `ai` when a `prompt` is present, and otherwise redirects to `/new`. An unrecognized `kind` is dropped, and so is a kind that a feature flag has switched off for your environment. `/new` adds `&template=<slug>` when you chose a template there, and the form's **Template** picker opens on it; an unknown template is ignored.
 
 ### The entry view
 
@@ -47,13 +48,13 @@ Click **← Back to options** at the top of the form and the page swaps to its e
 - A **prompt box** whose placeholder cycles through example briefs for the selected kind. **Enter** submits, **Shift+Enter** inserts a newline, **Cmd/Ctrl+Enter** submits from anywhere in the text. A description shorter than 10 characters is rejected with _"Add a description (at least 10 characters) to start."_
 - The **`+` attach menu** — upload files or a folder, or **Import GitHub repo** by public URL. You can also drag files onto the card or paste a screenshot. `/works/new` is the surface where pointing at an existing repository makes sense, so this menu is enabled here.
 - The **work-kind chips**, and a one-line description of the selected kind underneath them.
-- An **or** row with three buttons: **Create Work Manually**, **Import Existing Work**, and **Start a campaign**.
+- An **or** row with three buttons: **Create Work Manually**, **Import Existing Work**, and **Start a campaign**. Where Projects are switched on, a fourth one follows: [**Create a project**](#create-a-project).
 
 Submitting the prompt does not create anything on its own. The text is handed to the AI chat panel prefixed with the kind you picked ("website", "landing page", "blog", "directory", "awesome list repo", "knowledge base", "store") plus links to any attachments, the panel opens, and the canvas switches to the AI creation form. That form deliberately starts **empty**: the chat carries your brief, so you are never asked to confirm the same sentence twice. To create from the form itself, fill in **Describe Your Work**, which it requires. With **Repository** or **App** selected there is no chat turn: the text opens their form as the repository URL.
 
 ### Pick a kind
 
-The chip row offers the user-selectable [work kinds](./work-kinds.md): **Website**, **Landing Page**, **Blog**, **Directory**, **Awesome Repo**, **Knowledge Base**, **Repository**, **App** (only where App Works are switched on) and **Store** (an inert **Soon** chip while the `works-store` flag is off), followed by **Company**, which renders here as an inert **Soon** chip (the live Company chip lives on `/new`).
+The chip row offers the user-selectable [work kinds](./work-kinds.md): **Website**, **Landing Page**, **Blog**, **Directory**, **Awesome Repo**, **Knowledge Base**, **Repository**, **App** (only where App Works are switched on) and **Store** (an inert **Soon** chip while the `works-store` flag is off), followed by **Company**. Picking **Company** opens the form to register a company, the same one as on `/new`; the text in the box and the selected kind stay as they are.
 
 - **Picking a chip writes that kind's first example prompt into the box**, so you start from real text you can edit rather than a placeholder hint. It only ever replaces its own seed: once you have edited the text — or arrived with a `?prompt=` handoff — switching chips never overwrites what is in the box.
 - The line under the row explains the selected kind, for example _"A focused one-pager — waitlists, product launches, webinar signups, lead capture."_
@@ -275,6 +276,19 @@ Pressing **Start campaign** provisions the whole go-to-market setup in one call 
 The go-to-market pipeline plugin does **not** auto-enable — turn it on before starting a campaign, or runs fall back to auto-detecting a pipeline. A campaign Work also has no website repository, no deploy provider and no Deploy tab. See [Campaigns](./campaigns.md) for the full stage list and the review gate.
 :::
 
+## Create a project
+
+A **Project** is a Work for tasks and people only, such as an office move: it has Tasks, Goals and a team, and no repository, no website and no generator. **Create a project** is on `/new`, on the entry row of `/works/new` and under the composer on `/works`. It opens `/works/new/project`, which asks for two things:
+
+| Field                      | Required | Example              |
+| -------------------------- | -------- | -------------------- |
+| **Project name**           | Yes      | `Office move`        |
+| **Description (optional)** | No       | `Done by 31 January` |
+
+Pressing **Create project** opens the new Project. Its pages leave out what needs a repository: the Items, Pull requests, Knowledge base, Generator and Deploy tabs, and the matching settings. To see your Projects together, choose **Project** in the type filter on `/works`.
+
+The button and the page are there only when the API runs with `EVER_WORKS_PROJECT_WORKS_ENABLED=true`. Without it, `/works/new/project` answers "not found".
+
 ## Repository Works
 
 The **Repository** kind (`kind: repo`) turns an existing code repository — the
@@ -381,7 +395,7 @@ The preselected provider is resolved server-side in this order:
 
 ### Git Provider Picker — Connection States
 
-The **Git Provider** block above the deploy selector lists each available provider with its live connection state, and offers **Connect** for any that is not linked. Connecting starts the OAuth flow; when it completes it brings you back to the form you left, with the kind and mode you had chosen. The AI creator and the Repository form also keep what you typed, for that browser tab only and never a token or a key; the Import and App forms come back empty.
+The **Git Provider** block above the deploy selector lists each available provider with its live connection state, and offers **Connect** for any that is not linked. Connecting starts the OAuth flow; when it completes it brings you back to the form you left, with the kind and mode you had chosen. The AI creator, the Repository form and the Import form also keep what you typed, for that browser tab only and never a token or a key; the App form comes back empty. The Import form comes back on its first step: press **Analyze Repository** again, and the name you typed for that address is still there, together with **Keep synchronized**, **Restore .works/works.yml settings** and the choice between cloning the repository and reusing its README. The owner and the providers are chosen again. A login inside a pasted address is left out.
 
 Two behaviours are worth knowing:
 

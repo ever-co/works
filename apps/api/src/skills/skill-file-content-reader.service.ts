@@ -1,6 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { UserUploadRepository } from '@ever-works/agent/database';
 import type { SkillFileContentReadInput, SkillFileContentReader } from '@ever-works/agent/agents';
+import type { SkillFileBytesReader } from '@ever-works/agent/agent-plugins';
 import { MAX_SKILL_FILE_BYTES } from '@ever-works/agent/skills';
 import { UploadsService } from '../uploads/uploads.service';
 
@@ -16,13 +17,30 @@ import { UploadsService } from '../uploads/uploads.service';
  * loop feeds them back to the model as structured refusals.
  */
 @Injectable()
-export class SkillFileContentReaderService implements SkillFileContentReader {
+export class SkillFileContentReaderService implements SkillFileContentReader, SkillFileBytesReader {
     private readonly logger = new Logger(SkillFileContentReaderService.name);
 
     constructor(
         private readonly uploads: UploadsService,
         private readonly userUploads: UserUploadRepository,
     ) {}
+
+    /** The stored bytes of any companion file, text or not, or `null` when they cannot be read. */
+    async readBytes(input: { userId: string; uploadId: string }): Promise<Uint8Array | null> {
+        const owned = await this.userUploads.findOwnedByUser(input.uploadId, input.userId);
+        if (!owned) return null;
+        try {
+            const backend = await this.uploads.getBackend();
+            const result = await backend.getObject(owned.storagePath);
+            return result.buffer;
+        } catch (err) {
+            const reason = err instanceof Error ? err.message : String(err);
+            this.logger.warn(
+                `Skill-file read failed (upload ${input.uploadId.slice(0, 12)}…): ${reason}`,
+            );
+            return null;
+        }
+    }
 
     async readTextContent(
         input: SkillFileContentReadInput,

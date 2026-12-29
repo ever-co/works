@@ -831,6 +831,18 @@ describe('CommunityPrProcessorService', () => {
             expect(recorded.lastError).toBe('boom-string');
         });
 
+        it('saves the error of a pull request without the key a provider repeats in it', async () => {
+            const refusal = new Error('Invalid header: Bearer sk-live-abc123def456');
+            const { service, gitFacade, workRepository } = makeService();
+            gitFacade.listPullRequests.mockResolvedValue([makePr()]);
+            gitFacade.getPullRequestFiles.mockRejectedValue(refusal);
+
+            await service.processWork(makeWork() as any);
+
+            const recorded = workRepository.update.mock.calls[0][1].communityPrState;
+            expect(recorded.lastError).toBe('Invalid header: Bearer [redacted secret]');
+        });
+
         it('accumulates totalItemsAdded onto the existing state.totalItemsAdded counter', async () => {
             const pr = makePr({ number: 1 });
             const file = { filename: 'a.yml', status: 'added', patch: '+ added' };

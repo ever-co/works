@@ -12,7 +12,20 @@ const {
     unmuteCategoryMock,
     getPreferencesMock,
     rememberSavedTimeZoneMock,
+    sendTestEmailMock,
+    ApiResponseErrorMock,
 } = vi.hoisted(() => ({
+    sendTestEmailMock: vi.fn(),
+    ApiResponseErrorMock: class extends Error {
+        constructor(
+            message: string,
+            public readonly statusCode: number,
+            public readonly code?: string,
+            public readonly details?: Record<string, unknown>,
+        ) {
+            super(message);
+        }
+    },
     redirectMock: vi.fn((_path: string) => {
         throw new Error('__REDIRECT__');
     }),
@@ -32,8 +45,10 @@ vi.mock('next/cache', () => ({ revalidatePath: revalidatePathMock }));
 vi.mock('next/navigation', () => ({ redirect: redirectMock }));
 vi.mock('@/lib/auth', () => ({ getAuthFromCookie: getAuthFromCookieMock }));
 vi.mock('@/lib/constants', () => ({ ROUTES: { AUTH_LOGIN: '/login' } }));
+vi.mock('@/lib/api/server-api', () => ({ ApiResponseError: ApiResponseErrorMock }));
 vi.mock('@/lib/api/notification-preferences', () => ({
     notificationPreferencesAPI: {
+        sendTestEmail: sendTestEmailMock,
         setEventSubscription: setEventSubscriptionMock,
         setMatrixEventTargets: setMatrixEventTargetsMock,
         resetMatrix: resetMatrixMock,
@@ -50,6 +65,7 @@ vi.mock('@/lib/remember-saved-time-zone', () => ({
 import {
     loadNotificationMatrix,
     resetNotificationMatrix,
+    sendTestNotificationEmail,
     setNotificationEventTargets,
     setNotificationQuietHours,
     setProfileTimezone,
@@ -91,6 +107,7 @@ describe('notification matrix server actions', () => {
                 }),
         ],
         ['unmuteNotificationCategory', () => unmuteNotificationCategory('agent')],
+        ['sendTestNotificationEmail', () => sendTestNotificationEmail()],
     ])(
         '%s redirects an unauthenticated caller to login and proxies nothing',
         async (_name, call) => {
@@ -103,8 +120,49 @@ describe('notification matrix server actions', () => {
             expect(getMatrixMock).not.toHaveBeenCalled();
             expect(setQuietHoursMock).not.toHaveBeenCalled();
             expect(unmuteCategoryMock).not.toHaveBeenCalled();
+            expect(sendTestEmailMock).not.toHaveBeenCalled();
         },
     );
+
+    it('turns the limit on test emails into minutes to wait, and any other error into a failure', async () => {
+        sendTestEmailMock.mockRejectedValueOnce(
+            new ApiResponseErrorMock('Too many', 429, 'too_many_test_emails', {
+                retryAfterSeconds: 481,
+            }),
+        );
+        await expect(sendTestNotificationEmail()).resolves.toEqual({
+            status: 'throttled',
+            minutes: 9,
+        });
+
+        sendTestEmailMock.mockRejectedValueOnce(new ApiResponseErrorMock('Bad gateway', 502));
+        await expect(sendTestNotificationEmail()).resolves.toEqual({
+            status: 'failed',
+            reason: 'server-problem',
+        });
+    });
+
+    it('reports the address of a sent test email and the reason of one that was not', async () => {
+        sendTestEmailMock.mockResolvedValueOnce({
+            status: 'sent',
+            address: 'lea@example.com',
+            error: null,
+        });
+        await expect(sendTestNotificationEmail()).resolves.toEqual({
+            status: 'sent',
+            address: 'lea@example.com',
+        });
+
+        sendTestEmailMock.mockResolvedValueOnce({
+            status: 'failed',
+            address: 'lea@example.com',
+            error: 'address-unverified',
+        });
+        await expect(sendTestNotificationEmail()).resolves.toEqual({
+            status: 'failed',
+            reason: 'address-unverified',
+        });
+    });
 
     it('forwards exactly the target list it was given, an empty one included, through the matrix write', async () => {
         await expect(

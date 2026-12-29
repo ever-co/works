@@ -40,6 +40,7 @@ import {
 } from './DeleteCheckoutDialog';
 import { CleanUpButton } from '../sessions/CleanUpButton';
 import { canCleanUp } from '../sessions/session-git.shared';
+import { useCheckoutAnswerOf } from '../use-fleet-answer-of';
 import { GitLine } from './GitLine';
 import { NewCheckoutDialog } from './NewCheckoutDialog';
 import {
@@ -125,6 +126,7 @@ export function CheckoutsPanel({ mode, nodes, initial }: CheckoutsPanelProps) {
     const [creating, setCreating] = useState(false);
     const [scanning, setScanning] = useState(false);
     const [nodeFilter, setNodeFilter] = useState<string>('all');
+    const answerOf = useCheckoutAnswerOf();
     // Ages ("found 2 h ago") are computed after mount only, so the server's
     // render and the browser's first render agree.
     const [now, setNow] = useState<number | null>(null);
@@ -148,7 +150,9 @@ export function CheckoutsPanel({ mode, nodes, initial }: CheckoutsPanelProps) {
 
     const reload = useCallback(async () => {
         if (mode === 'computer' && single) {
-            const result = await listNodeCheckoutsAction(single.id);
+            const result = await answerOf(listNodeCheckoutsAction(single.id), {
+                canRepeat: true,
+            });
             if (result.success) {
                 setRows(result.data.data);
                 setBin(result.data.meta.bin);
@@ -160,7 +164,7 @@ export function CheckoutsPanel({ mode, nodes, initial }: CheckoutsPanelProps) {
             }
             return;
         }
-        const result = await listFleetCheckoutsAction();
+        const result = await answerOf(listFleetCheckoutsAction(), { canRepeat: true });
         if (result.success) {
             setRows(result.data.data);
             setBin(result.data.meta.bin);
@@ -168,7 +172,7 @@ export function CheckoutsPanel({ mode, nodes, initial }: CheckoutsPanelProps) {
         } else {
             setError({ code: result.code, hint: result.hint });
         }
-    }, [mode, single]);
+    }, [mode, single, answerOf]);
 
     const pollMs = checkoutsPollMs(rows);
     useEffect(() => {
@@ -206,7 +210,9 @@ export function CheckoutsPanel({ mode, nodes, initial }: CheckoutsPanelProps) {
         try {
             if (action === 'delete' || action === 'forget') {
                 // First ask: the computer says what would be lost (CONTRACTS §2.2 preview).
-                const result = await deleteCheckoutAction(row.id, { mode: action });
+                const result = await answerOf(deleteCheckoutAction(row.id, { mode: action }), {
+                    canRepeat: true,
+                });
                 if (!result.success && result.code === 'confirmation_required') {
                     const preview = readDeletePreview(result.details);
                     if (preview) {
@@ -228,14 +234,12 @@ export function CheckoutsPanel({ mode, nodes, initial }: CheckoutsPanelProps) {
                 action === 'pull' ||
                 action === 'push'
             ) {
-                const result =
+                const answer =
                     action === 'refresh'
-                        ? await refreshCheckoutAction(row.id)
-                        : await syncCheckoutAction(
-                              row.id,
-                              action,
-                              action === 'fetch' ? undefined : true,
-                          );
+                        ? refreshCheckoutAction(row.id)
+                        : syncCheckoutAction(row.id, action, action === 'fetch' ? undefined : true);
+                const isRead = action === 'refresh' || action === 'fetch';
+                const result = await answerOf(answer, { canRepeat: isRead });
                 setConfirming(null);
                 if (result.success) {
                     replaceRow(result.data.checkout);
@@ -270,7 +274,7 @@ export function CheckoutsPanel({ mode, nodes, initial }: CheckoutsPanelProps) {
                     }));
                 }
             } else if (action === 'archive') {
-                const result = await archiveCheckoutAction(row.id, true);
+                const result = await answerOf(archiveCheckoutAction(row.id, true));
                 setConfirming(null);
                 if (result.success) {
                     replaceRow(result.data);
@@ -283,7 +287,7 @@ export function CheckoutsPanel({ mode, nodes, initial }: CheckoutsPanelProps) {
                     }));
                 }
             } else if (action === 'restore') {
-                const result = await restoreCheckoutAction(row.id);
+                const result = await answerOf(restoreCheckoutAction(row.id));
                 if (result.success) {
                     setBinRows(
                         (current) => current?.filter((entry) => entry.id !== row.id) ?? null,
@@ -314,7 +318,9 @@ export function CheckoutsPanel({ mode, nodes, initial }: CheckoutsPanelProps) {
                           mayManageCheckouts(node),
                   );
             for (const node of targets.slice(0, 20)) {
-                const result = await listNodeCheckoutsAction(node.id, { rescan: true });
+                const result = await answerOf(listNodeCheckoutsAction(node.id, { rescan: true }), {
+                    canRepeat: true,
+                });
                 if (!result.success) {
                     setError({ code: result.code, hint: result.hint });
                     break;
@@ -334,9 +340,11 @@ export function CheckoutsPanel({ mode, nodes, initial }: CheckoutsPanelProps) {
         const next = !showBin;
         setShowBin(next);
         if (!next || binRows !== null) return;
-        const result = single
-            ? await listNodeCheckoutsAction(single.id, { state: 'archived' })
-            : await listFleetCheckoutsAction({ state: 'archived' });
+        const readBin = async () => {
+            if (single) return listNodeCheckoutsAction(single.id, { state: 'archived' });
+            return listFleetCheckoutsAction({ state: 'archived' });
+        };
+        const result = await answerOf(readBin(), { canRepeat: true });
         if (result.success) setBinRows(result.data.data);
         else setError({ code: result.code, hint: result.hint });
     };

@@ -9,6 +9,7 @@ import { cn } from '@/lib/utils/cn';
 import { usePluginNames } from '@/components/plugins/use-plugin-names';
 import { fixedText } from '@/lib/utils/number-text';
 import { formatCents, formatTokens } from './runs.shared';
+import { RunFailureReason, RunTimeLimitActions } from './RunReceiptFailure';
 import { RunReceiptFleetCostLine } from './RunReceiptFleetCostLine';
 
 /**
@@ -70,6 +71,7 @@ export function RunReceiptView({
     const locale = useLocale();
     const { row, cost, counts, filesTouched, knowledge } = receipt;
     const failed = row.status === 'failed';
+    const failure = receipt.failure ?? null;
 
     const settled = formatCents(cost.settledCents, locale);
     const metered = formatCents(cost.meteredCents, locale);
@@ -97,6 +99,7 @@ export function RunReceiptView({
 
             {failed && (
                 <Section title={t('error')} testId="run-receipt-error">
+                    {failure && <RunFailureReason failure={failure} />}
                     <div className="rounded-md border border-red-200 dark:border-red-900/60 bg-red-50 dark:bg-red-950/30 p-3 space-y-1">
                         <p className="flex items-center gap-1.5 text-[11px] font-medium text-red-700 dark:text-red-300">
                             <AlertTriangle className="w-3.5 h-3.5" aria-hidden />
@@ -109,6 +112,9 @@ export function RunReceiptView({
                             {row.errorMessage ?? '—'}
                         </p>
                     </div>
+                    {failure?.code === 'timeout' && (
+                        <RunTimeLimitActions row={row} failure={failure} />
+                    )}
                 </Section>
             )}
 

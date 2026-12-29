@@ -198,6 +198,12 @@ export interface AppLauncherListResponse {
 		/** How many Works this scope holds, so **View all {count}** is exact (FR-4 spec.md:193, ACC-11-14 spec.md:580). */
 		worksTotal: number;
 		/**
+		 * How many live Works of this scope the person has hidden, counted before the filter and
+		 * the cap. With no Work left to show it tells "everything is hidden" from "nothing is
+		 * deployed yet" (S13 spec.md:134, §6.2). Optional: an older API does not send it.
+		 */
+		worksHidden?: number;
+		/**
 		 * How many items are **eligible** in this scope — counted before `limit`
 		 * truncates the answer and before the FR-63 filter narrows it, so it is
 		 * the number the **Showing 200 of {count}** line means (FR-63

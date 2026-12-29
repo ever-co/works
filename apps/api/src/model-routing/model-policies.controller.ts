@@ -54,9 +54,17 @@ export class ModelPoliciesController {
 
     @Get('workspace')
     @ApiOperation({ summary: "The workspace's model defaults, or null when none are set" })
+    @ApiResponse({
+        status: 200,
+        description: 'The policy, and `canManage`: whether the caller may change it.',
+    })
     async getWorkspace(@CurrentUser() auth: AuthenticatedUser) {
         const scope = await this.access.resolve(auth.userId, 'read');
-        return { policy: await this.policies.get(scope, { type: 'workspace' }) };
+        const [policy, canManage] = await Promise.all([
+            this.policies.get(scope, { type: 'workspace' }),
+            this.access.canWrite(auth.userId),
+        ]);
+        return { policy, canManage };
     }
 
     @Put('workspace')

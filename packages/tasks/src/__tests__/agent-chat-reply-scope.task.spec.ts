@@ -90,6 +90,7 @@ describe('agentChatReplyTask — a claimed row runs under its OWN admission scop
     let runner: any;
     let agents: any;
     let tasks: any;
+    let chat: any;
 
     beforeAll(async () => {
         vi.resetModules();
@@ -112,7 +113,7 @@ describe('agentChatReplyTask — a claimed row runs under its OWN admission scop
         };
         runner = { execute: vi.fn().mockResolvedValue({ status: 'dispatched' }) };
         tasks = { getOne: vi.fn().mockResolvedValue(null) };
-        const chat = {
+        chat = {
             list: vi
                 .fn()
                 .mockResolvedValue([
@@ -166,6 +167,35 @@ describe('agentChatReplyTask — a claimed row runs under its OWN admission scop
         expect(runner.execute).toHaveBeenCalledTimes(1);
         expect(runner.execute.mock.calls[0][0].runId).toBe('run-chat-1');
         expect(runner.execute.mock.calls[0][0]).not.toHaveProperty('delegationScope');
+    });
+
+    it('tells the Agent about the files of the message and of the ones before it', async () => {
+        const prices = {
+            uploadId: '77777777-7777-4777-8777-777777777777',
+            filename: 'prices.pdf',
+            mimeType: 'application/pdf',
+            sizeBytes: 2048,
+        };
+        const gone = {
+            uploadId: '88888888-8888-4888-8888-888888888888',
+            filename: 'old-prices.pdf',
+        };
+        const author = { authorType: 'user', authorId: OWNER };
+        chat.list.mockResolvedValue([
+            { id: 'first', ...author, body: 'The old list', attachments: [gone] },
+            { id: MESSAGE_ID, ...author, body: '@reviewer compare', attachments: [prices, gone] },
+        ]);
+
+        await registeredConfig.run(payload, { ctx: { run: { id: 'run_abc' } } });
+
+        expect(chat.list).toHaveBeenCalledWith(OWNER, TASK_ID, { limit: 20, newest: true });
+        const context = runner.execute.mock.calls[0][0];
+        expect(context.immediateInput).toBe('@reviewer compare');
+        expect(context.attachedFiles).toEqual([prices, gone]);
+        expect(context.conversationContext).toMatchObject([
+            { body: 'The old list', files: [gone] },
+            { body: '@reviewer compare', files: [prices, gone] },
+        ]);
     });
 
     // #2213 `trigger-agentrun-stamp`: a Trigger worker has no request ALS, so the fallback row

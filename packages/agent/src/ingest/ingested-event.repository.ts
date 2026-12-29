@@ -47,6 +47,16 @@ export interface CreateIngestedEventData {
     title?: string | null;
     sourceUrl?: string | null;
     payload: Record<string, unknown>;
+    isHistory?: boolean;
+}
+
+/** Oldest first, and what a person brought in later after everything that is new. */
+const DRAIN_ORDER = { isHistory: 'ASC', occurredAt: 'ASC', createdAt: 'ASC' } as const;
+
+function byDrainOrder(a: IngestedEvent, b: IngestedEvent): number {
+    const byHistory = Number(Boolean(a.isHistory)) - Number(Boolean(b.isHistory));
+    if (byHistory !== 0) return byHistory;
+    return a.occurredAt.getTime() - b.occurredAt.getTime();
 }
 
 /** Filters for the owner-scoped recent-events page (chat tool + Work feed). */
@@ -123,13 +133,16 @@ export class IngestedEventRepository {
      * back oldest-first so per-issue ordering inside one owner is
      * unchanged.
      *
+     * Items a person brought in later wait until everything new is
+     * drained: a thousand of them take over an hour, and a new issue must
+     * not become a Task only after that.
+     *
      * The single-owner case (every non-hosted deployment, and every
      * hosted one at low volume) short-circuits to exactly the query it
      * always ran.
      */
     async findUnprocessed(limit: number): Promise<IngestedEvent[]> {
         const capped = Math.max(1, Math.trunc(limit));
-        const oldestFirst = { occurredAt: 'ASC', createdAt: 'ASC' } as const;
 
         const owners = await this.findOwnersWithUnprocessed(
             Math.min(capped, MAX_DRAIN_OWNERS),
@@ -141,7 +154,7 @@ export class IngestedEventRepository {
         if (!owners || owners.length <= 1) {
             return this.repository.find({
                 where: { processedAt: IsNull() },
-                order: oldestFirst,
+                order: DRAIN_ORDER,
                 take: capped,
             });
         }
@@ -151,15 +164,13 @@ export class IngestedEventRepository {
         for (const userId of owners) {
             const rows = await this.repository.find({
                 where: { processedAt: IsNull(), userId },
-                order: oldestFirst,
+                order: DRAIN_ORDER,
                 take: share,
             });
             batch.push(...rows);
         }
 
-        return batch
-            .sort((a, b) => a.occurredAt.getTime() - b.occurredAt.getTime())
-            .slice(0, capped);
+        return batch.sort(byDrainOrder).slice(0, capped);
     }
 
     /**
@@ -169,6 +180,10 @@ export class IngestedEventRepository {
      * starvation-free: draining an owner advances their minimum, so every
      * other owner's minimum becomes comparatively older and they rank in
      * on a later tick.
+     *
+     * Owners with nothing but history left come last. Their rows are the
+     * oldest by far and take days to drain, so a few of them would else
+     * keep everybody with something new out of the batch.
      */
     private async findOwnersWithUnprocessed(limit: number): Promise<string[]> {
         const rows = await this.repository
@@ -176,7 +191,8 @@ export class IngestedEventRepository {
             .select('event.userId', 'userId')
             .where('event.processedAt IS NULL')
             .groupBy('event.userId')
-            .orderBy('MIN(event.occurredAt)', 'ASC')
+            .orderBy('MIN(CASE WHEN event.isHistory THEN 1 ELSE 0 END)', 'ASC')
+            .addOrderBy('MIN(event.occurredAt)', 'ASC')
             .limit(limit)
             .getRawMany<{ userId: string }>();
         return rows.map((row) => row.userId).filter((userId): userId is string => Boolean(userId));

@@ -114,6 +114,20 @@ export class UpsertToolGrantDto {
     note?: string;
 }
 
+/** Query for `GET /api/tool-grants/tools`: every tool as it stands at ONE scope. */
+export class ScopeToolAccessQueryDto {
+    @ApiProperty({
+        enum: ['tenant', 'organization', 'work', 'agent'],
+        description: 'Which tool-grant scope to read.',
+    })
+    @IsIn(['tenant', 'organization', 'work', 'agent'])
+    scopeType: ToolGrantScope;
+
+    @ApiProperty({ description: 'Id of the scope entity. Must be owned/accessible by the caller.' })
+    @IsUUID()
+    scopeId: string;
+}
+
 /** Plugin ids are slug-shaped; bound the path segment before it reaches the registry. */
 const PROVIDER_ID_PATTERN = /^[a-z0-9][a-z0-9._-]{0,127}$/;
 

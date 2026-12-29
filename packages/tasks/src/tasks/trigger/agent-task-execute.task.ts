@@ -6,7 +6,12 @@ import type {
     TaskCheckResult,
     TaskGateJudgement,
 } from '@ever-works/contracts';
-import { isAppWorkKind } from '@ever-works/contracts';
+import {
+    effectiveRunTimeLimitSeconds,
+    isAppWorkKind,
+    runJobMaxDurationSeconds,
+    TASK_RUN_TIME_LIMIT_SECONDS,
+} from '@ever-works/contracts';
 import { AgentRepository, AgentRunRepository, WorkRepository } from '@ever-works/agent/database';
 // APW-08 T12 — the cloud pre-flight of isolated-run admission (a pure leaf, contracts only).
 import {
@@ -23,6 +28,7 @@ import {
     fingerprintFailures,
     runBudgetStopSentence,
     type AgentRunBudgetCheck,
+    type AgentRunContext,
     type DoomLoopVerdict,
     type LoopAttemptSample,
 } from '@ever-works/agent/agents';
@@ -51,6 +57,10 @@ import { TriggerInternalModule } from '../../trigger/worker/modules/trigger-inte
 import { createTriggerLogger } from '../../trigger/worker/trigger-logger';
 // Security: import assertUuid to validate Trigger.dev payload fields before any DB access
 import { assertUuid } from '../../trigger/worker/utils/assert-uuid.utils';
+import {
+    executeWithinTimeLimit,
+    hasUsedUpTimeLimit,
+} from '../../trigger/worker/utils/run-time-limit.utils';
 import {
     describeRunBudgetDecision,
     describeUnfinishedWork,
@@ -294,11 +304,12 @@ function describeBudgetDecision(refusal: AgentRunBudgetCheck | null): string {
  * once the LLM dispatch path lands. Status carries through to the
  * UI via the AgentRun row + AGENT_HEARTBEAT_* activity events.
  *
- * maxDuration = 60min per `features/task-tracking/plan.md §15`.
+ * A run stops at its Agent's own time limit, else after 60 minutes per
+ * `features/task-tracking/plan.md §15`; maxDuration only leaves room for that.
  */
 export const agentTaskExecuteTask = task<'agent-task-execute', AgentTaskExecutePayload>({
     id: 'agent-task-execute',
-    maxDuration: 3600,
+    maxDuration: runJobMaxDurationSeconds(TASK_RUN_TIME_LIMIT_SECONDS),
     onFailure: async ({ payload, error }) => {
         if (!payload) return;
         // Security: validate payload IDs before any DB access (defense-in-depth, mirrors agent-heartbeat)
@@ -478,6 +489,7 @@ export const agentTaskExecuteTask = task<'agent-task-execute', AgentTaskExecuteP
                 await bestEffort(() => runDenorm.recordQueued(payload.taskId, createdRunId));
             }
 
+            const claimedAt = Date.now();
             const claimed = await runs.markStarted(run.id, ctx?.run?.id ?? null);
             // Honour the CAS: markStarted returns false when the row went terminal
             // first — a user cancel, or the stuck-run sweeper reaping it. Executing
@@ -756,7 +768,7 @@ export const agentTaskExecuteTask = task<'agent-task-execute', AgentTaskExecuteP
                 typeof run.budgetCapCents === 'number'
                     ? { budgetCapCents: run.budgetCapCents }
                     : {};
-            const result = await runner.execute({
+            const context: AgentRunContext = {
                 runId: run.id,
                 agentId: agent.id,
                 userId: payload.userId,
@@ -776,7 +788,31 @@ export const agentTaskExecuteTask = task<'agent-task-execute', AgentTaskExecuteP
                 // re-delivering an old payload could not carry it).
                 delegationScope: run.delegationScope ?? null,
                 ...runBudgetCap,
+            };
+            const limitSeconds = effectiveRunTimeLimitSeconds(
+                agent.maxRunDurationSeconds,
+                TASK_RUN_TIME_LIMIT_SECONDS,
+            );
+            const { result, reachedLimit } = await executeWithinTimeLimit({
+                runs,
+                runId: run.id,
+                claimedAt,
+                limitSeconds,
+                execute: () => runner.execute(context),
             });
+            if (reachedLimit) {
+                await bestEffort(() =>
+                    runDenorm.recordTerminal(payload.taskId, claimedRunId, 'failed'),
+                );
+                await drainWork(taskRow.workId);
+                return {
+                    status: 'failed',
+                    reason: 'time-limit',
+                    agentId: agent.id,
+                    taskId: payload.taskId,
+                    runId: run.id,
+                };
+            }
 
             const runBudgetStop: RunBudgetStop = {
                 runId: claimedRunId,
@@ -807,7 +843,10 @@ export const agentTaskExecuteTask = task<'agent-task-execute', AgentTaskExecuteP
             // trail says the next attempt hits the same wall.
             // 'run-budget' = the run reached its own spend cap, between
             // attempts or inside one.
-            let iterateStop: 'budget' | 'run-budget' | 'agent-loop' | 'loop-detected' | null = null;
+            // 'time-limit' = the run used up its time limit between attempts.
+            let iterateStop:
+                'budget' | 'run-budget' | 'agent-loop' | 'loop-detected' | 'time-limit' | null =
+                null;
             let budgetRefusal: AgentRunBudgetCheck | null = null;
             // Judgment layer G2 — the acceptance-criteria judge's latest
             // opinion, and the verdict it collapses to together with the
@@ -941,6 +980,11 @@ export const agentTaskExecuteTask = task<'agent-task-execute', AgentTaskExecuteP
                     // attempts left, so the pre-judge entry conditions are
                     // unchanged.
                     while (gateVerdict === 'retry') {
+                        if (hasUsedUpTimeLimit({ claimedAt, limitSeconds })) {
+                            iterateStop = 'time-limit';
+                            break;
+                        }
+
                         // Budget consult between attempts (existing
                         // AgentBudget surface via AgentRunService — RPC).
                         // Only an explicit `allowed: false` stops the loop:
@@ -1174,7 +1218,9 @@ export const agentTaskExecuteTask = task<'agent-task-execute', AgentTaskExecuteP
                                     `Iteration stopped early: the run was cycling without progress. ${loopVerdict?.reason ?? ''}`.trim(),
                                     'The remaining attempts were NOT spent — they would have hit the same failure.',
                                 ]
-                              : runBudgetNote;
+                              : iterateStop === 'time-limit'
+                                ? ['', 'Iteration stopped early: the run used up its time limit.']
+                                : runBudgetNote;
                     const chatBody = judgeEscalated
                         ? [
                               `Every acceptance check passed, but the acceptance review found the task is not done after ${gateAttempts} ${attemptNoun} — no PR was opened.`,
@@ -1254,7 +1300,9 @@ export const agentTaskExecuteTask = task<'agent-task-execute', AgentTaskExecuteP
                                         ? 'This Work requires acceptance checks but none are configured. Add checks to the Task or the Work defaults, or change the checks policy.'
                                         : iterateStop === 'budget'
                                           ? describeBudgetDecision(budgetRefusal)
-                                          : 'The agent could not get the required checks green within its attempt budget. Decide whether to fix the failures by hand, adjust the checks, or raise the attempt budget.',
+                                          : iterateStop === 'time-limit'
+                                            ? "The run used up its time limit before the checks went green. Decide whether to raise the Agent's time limit, fix the failures by hand, or narrow the task."
+                                            : 'The agent could not get the required checks green within its attempt budget. Decide whether to fix the failures by hand, adjust the checks, or raise the attempt budget.',
                             attempted: judgeEscalated
                                 ? (judgement?.unmet ?? []).map((entry, index) => ({
                                       label: `criterion-${index + 1}`,

@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { type EntityManager, In, IsNull, LessThan, Repository } from 'typeorm';
+import { type EntityManager, In, IsNull, LessThan, Not, Repository } from 'typeorm';
 import {
     approverDecisionCountsTowardDone,
     isCommitBoundApproverDecision,
@@ -25,12 +25,15 @@ import { optionalTextWithoutNul, withoutNulCharacters } from '../../utils/saniti
  * support the service.
  */
 
+/** The people of a Task in the order they were added, so that an answer never moves a row. */
+const IN_ORDER_ADDED = { createdAt: 'ASC', id: 'ASC' } as const;
+
 @Injectable()
 export class TaskAssigneeRepository {
     constructor(@InjectRepository(TaskAssignee) private readonly repo: Repository<TaskAssignee>) {}
 
     async findByTaskId(taskId: string): Promise<TaskAssignee[]> {
-        return this.repo.find({ where: { taskId } });
+        return this.repo.find({ where: { taskId }, order: IN_ORDER_ADDED });
     }
     async findAgentAssignees(taskId: string): Promise<TaskAssignee[]> {
         return this.repo.find({ where: { taskId, assigneeType: 'agent' } });
@@ -76,7 +79,7 @@ export class TaskReviewerRepository {
     constructor(@InjectRepository(TaskReviewer) private readonly repo: Repository<TaskReviewer>) {}
 
     async findByTaskId(taskId: string): Promise<TaskReviewer[]> {
-        return this.repo.find({ where: { taskId } });
+        return this.repo.find({ where: { taskId }, order: IN_ORDER_ADDED });
     }
     async add(
         taskId: string,
@@ -117,7 +120,7 @@ export class TaskApproverRepository {
     constructor(@InjectRepository(TaskApprover) private readonly repo: Repository<TaskApprover>) {}
 
     async findByTaskId(taskId: string): Promise<TaskApprover[]> {
-        return this.repo.find({ where: { taskId } });
+        return this.repo.find({ where: { taskId }, order: IN_ORDER_ADDED });
     }
     /** Tasks upgrades — batch lookup for the sub-tasks projection
      *  (approval badge per row). Owner-scoping is the caller's job. */
@@ -459,6 +462,14 @@ export class TaskChatMessageRepository {
             take: limit,
         });
         return newestFirst.reverse();
+    }
+    /** The last `limit` messages of a Task that carry a file, newest first. */
+    async findNewestWithAttachments(taskId: string, limit: number): Promise<TaskChatMessage[]> {
+        return this.repo.find({
+            where: { taskId, attachments: Not(IsNull()) },
+            order: { createdAt: 'DESC' },
+            take: limit,
+        });
     }
     async countByTaskId(taskId: string): Promise<number> {
         return this.repo.count({ where: { taskId } });

@@ -151,6 +151,7 @@ With a provider and a token in place, the Deploy tab renders these cards, top to
 | **Site URL / Subdomain**       | Provider is `ever-works`, `cloudflare` or `k8s`    | The managed `*.ever.works` address.                                           |
 | **Custom Domains**             | The Work has a deployed website                    | Add, verify and remove your own domains.                                      |
 | **Database & environment**     | The Work has a deployed website                    | Database backend and the allow-listed runtime environment variables.          |
+| **Deployment history**         | The Work has a provider                            | The last deployments: when, how they ended, where they went, and by whom.     |
 
 ### Run a deploy
 
@@ -174,6 +175,12 @@ ever-works work deploy
 ```
 
 The CLI walks the same states interactively — it selects the Work, checks your role, refuses if content has not been generated, offers to pick a provider or configure a token when either is missing, then polls the deployment status every 5 seconds until `READY`, `ERROR`, `CANCELED` or `TIMEOUT`.
+
+### See earlier deployments
+
+The **Deployment history** card at the end of the Deploy tab lists the last 50 deployments of a website, newest first, ten at a time. Each one shows when it started, how it ended, where it went and how it was started: by a person, by a schedule, or by the platform after a content change or a template update. A deployment that failed says why, and one that went online links to the site.
+
+The name of the person is known for deployments started since this card exists. An older one reads **Started by hand**. A deployment without an ending after one hour reads **Result unknown**.
 
 ### Deploy states
 
@@ -327,7 +334,7 @@ Being precise about the edges saves you an afternoon:
 
 - **Only four targets exist.** Vercel, Cloudflare Workers, Kubernetes and the managed Ever Works provider. There is no Docker deploy target and no generic cloud (AWS / GCP / Azure) deploy target. Adding one means adding a plugin in the `deployment` category.
 - **No preview or per-branch deployments.** Every deploy replaces the Work's live site; there is no preview URL to promote from.
-- **No rollback or deployment-history UI.** The API has `GET /api/deploy/works/:id/deployments` and `POST /api/deploy/works/:id/rollback` (which takes a `deploymentId` UUID), but the Deploy tab does not render either yet.
+- **No rollback from the Deploy tab.** The **Deployment history** card lists the last deployments, and the API has `POST /api/deploy/works/:id/rollback` (which takes a `deploymentId` UUID), but the tab has no button for it yet.
 - **Domains are managed, not bought.** The platform writes records in zones that already exist. It does not register or transfer domains, does not add `www` redirects for you, does not route several Works under paths of one hostname, and does not merge their sitemaps.
 - **Kubernetes is one cluster per user in v1.** Every Work of yours that targets Kubernetes deploys to the cluster in your plugin settings; there are no per-Work cluster overrides, no Helm or Kustomize input, no GitOps mode, and no cluster provisioning.
 - **`k8s-works-shared` may still be provisioning** in a given environment; a deploy to it fails loudly rather than silently landing somewhere else.

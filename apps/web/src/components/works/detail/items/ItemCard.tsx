@@ -92,7 +92,7 @@ interface ItemCardViewProps {
     picking?: ItemPicking;
 }
 
-const PICKED_CARD = 'ring-2 ring-primary dark:ring-primary-dark';
+const PICKED_CARD = 'outline-2 -outline-offset-2 outline-primary dark:outline-primary-dark';
 
 /** The menu of a card, or its box while several items are picked. */
 function ItemCardControl({ item, canEdit, onDelete, onUpdate, picking }: ItemCardViewProps) {
@@ -180,7 +180,7 @@ const ItemCardList = memo(function ItemCardList({
                 )}
             </div>
 
-            <ItemPrice item={item} className="max-w-24 sm:max-w-40" />
+            <ItemPrice item={item} className="shrink-0 max-w-24 sm:max-w-40" />
 
             {/* Links + actions — fixed width area */}
             <div className="flex items-center gap-1 shrink-0">
@@ -287,7 +287,7 @@ const ItemCardGrid = memo(function ItemCardGrid({
             )}
 
             {/* Footer: metadata + links */}
-            <div className="flex items-center justify-between mt-auto pt-1">
+            <div className="flex items-center justify-between gap-2 mt-auto pt-1">
                 <div className="flex items-center gap-1.5 min-w-0">
                     <ItemPrice item={item} className="max-w-40" />
                     {item.order != null && (
@@ -346,7 +346,7 @@ function ItemPrice({ item, className }: { item: ItemData; className: string }) {
             dir="auto"
             title={item.price}
             className={cn(
-                'shrink-0 truncate text-xs font-medium tabular-nums text-text dark:text-text-dark',
+                'truncate text-xs font-medium tabular-nums text-text dark:text-text-dark',
                 className,
             )}
         >

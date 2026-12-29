@@ -158,7 +158,7 @@ On any Work page (`/works/:id/…`) the assistant knows which Work you mean and 
 
 ### Task chat
 
-Each Task at `/tasks/:id` has its own chat thread, separate from the rail. Mention an Agent by slug (`@ceo can you review this?`) and the platform dispatches a run for that Agent unless it already has one live; `[[kb-doc]]` tokens link Knowledge Base documents into the Task's Related panel. Messages are capped at 16,384 characters, can be edited afterwards, and anything that looks like an API secret is rejected before it is stored. See [Tasks](./tasks.md).
+Each Task at `/tasks/:id` has its own chat thread, separate from the rail. Mention an Agent by slug (`@ceo can you review this?`) and the platform dispatches a run for that Agent unless it already has one live; `[[kb-doc]]` tokens link Knowledge Base documents into the Task's Related panel. Messages can carry [files](./tasks.md#files-in-the-chat), are capped at 16,384 characters, can be edited afterwards, and anything that looks like an API secret is rejected before it is stored. See [Tasks](./tasks.md).
 
 ## Beyond the dashboard
 

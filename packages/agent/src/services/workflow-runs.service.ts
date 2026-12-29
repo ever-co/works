@@ -18,8 +18,14 @@ import {
     type WorkflowRunDispatcher,
 } from '../tasks/workflow-run-dispatcher';
 
+/** `code` of the 409 that answers a Stop on a run that had already ended. */
+export const WORKFLOW_RUN_ENDED_CODE = 'workflow_run_ended' as const;
+
+/** The run of a workflow that waits or runs right now, for a list that offers Stop. */
+export type ActiveWorkflowRun = Pick<WorkflowRunListRow, 'id' | 'status' | 'stepCount'>;
+
 /**
- * Starting and reading workflow graph runs (judgment layer G5) — the
+ * Starting, stopping and reading workflow graph runs (judgment layer G5) — the
  * REQUEST side.
  *
  * ## Why this service cannot execute anything
@@ -141,6 +147,56 @@ export class WorkflowRunsService {
             throw new NotFoundException({ status: 'error', message: 'Workflow run not found' });
         }
         return run;
+    }
+
+    /**
+     * Stop a run that waits or runs. The row is written first: the walk reads
+     * it before every step, so the stop holds even when the job runtime cannot
+     * be reached. Stopping a stopped run again answers with that run.
+     */
+    async cancel(userId: string, runId: string): Promise<WorkflowRun> {
+        const cancelled = await this.runs.markCancelled(runId, userId);
+        const run = await this.getRun(userId, runId);
+        if (cancelled) {
+            await this.cancelJob(run);
+            return run;
+        }
+        if (run.status === 'cancelled') return run;
+        throw new ConflictException({
+            status: 'error',
+            code: WORKFLOW_RUN_ENDED_CODE,
+            message: `This run already ended (${run.status}), so there is nothing to stop`,
+        });
+    }
+
+    /** The newest waiting or running run of each of these workflows. */
+    async findActiveRuns(
+        userId: string,
+        workflowIds: readonly string[],
+    ): Promise<Map<string, ActiveWorkflowRun>> {
+        const rows = await this.runs.findActiveForWorkflows(workflowIds, userId);
+        const newest = new Map<string, ActiveWorkflowRun>();
+        for (const row of rows) {
+            if (newest.has(row.workflowId)) continue;
+            newest.set(row.workflowId, {
+                id: row.id,
+                status: row.status,
+                stepCount: row.stepCount,
+            });
+        }
+        return newest;
+    }
+
+    private async cancelJob(run: WorkflowRun): Promise<void> {
+        if (!run.triggerRunId) return;
+        if (!this.dispatcher?.cancelWorkflowRun) return;
+        try {
+            await this.dispatcher.cancelWorkflowRun(run.triggerRunId);
+        } catch (err) {
+            this.logger.warn(
+                `workflow run ${run.id}: stopped, but its job could not be cancelled (${(err as Error).message})`,
+            );
+        }
     }
 
     private async enqueue(run: WorkflowRun, workflowId: string, userId: string): Promise<void> {

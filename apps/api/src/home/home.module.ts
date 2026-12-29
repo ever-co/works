@@ -1,9 +1,11 @@
 import { Module } from '@nestjs/common';
 import { HomeModule as AgentHomeModule } from '@ever-works/agent/home';
 import { HomeController } from './home.controller';
+import { HomePreferencesController } from './home-preferences.controller';
 
 /**
- * Home (AW-19) — API module for `GET /api/home/summary`.
+ * Home (AW-19) — API module for `GET /api/home/summary` and
+ * `GET`/`PUT /api/home/preferences`.
  *
  * A thin HTTP shell over the agent-side `HomeModule`, the same split the
  * Schedules and Runs endpoints use: all composition lives in
@@ -12,6 +14,6 @@ import { HomeController } from './home.controller';
  */
 @Module({
     imports: [AgentHomeModule],
-    controllers: [HomeController],
+    controllers: [HomeController, HomePreferencesController],
 })
 export class HomeModule {}

@@ -135,7 +135,7 @@ The `bulkCaptureImages` method processes multiple items to capture screenshots:
 | `missing` | Only processes items without existing images |
 | `all`     | Processes all items with source URLs         |
 
-Items can be filtered by `itemSlugs`. The method returns aggregated statistics:
+Items can be filtered by `itemSlugs`. The pictures are saved on their items in the data repository, one commit per 20 items; a picture an item has is never removed. `ItemPicturesCaptureService.start()` runs the same capture in the background, one per Work at a time. The method returns aggregated statistics:
 
 ```typescript
 interface BulkCaptureImagesResponseDto {
@@ -144,6 +144,8 @@ interface BulkCaptureImagesResponseDto {
 	totalProcessed: number;
 	successCount: number;
 	errorCount: number;
+	savedCount?: number; // pictures that are on their items now
+	stoppedEarly?: boolean; // a background run gave up after a batch without a saved picture
 }
 ```
 

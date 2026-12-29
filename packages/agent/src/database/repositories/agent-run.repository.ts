@@ -2,9 +2,14 @@ import { randomUUID } from 'node:crypto';
 import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { InjectRepository } from '@nestjs/typeorm';
-import { In, Repository, type SelectQueryBuilder } from 'typeorm';
+import { In, IsNull, Repository, type SelectQueryBuilder } from 'typeorm';
 import type { QueryDeepPartialEntity } from 'typeorm/query-builder/QueryPartialEntity';
-import type { GateStatus, TaskAcceptanceCheck, TaskCheckResult } from '@ever-works/contracts';
+import type {
+    GateStatus,
+    RunFailureCode,
+    TaskAcceptanceCheck,
+    TaskCheckResult,
+} from '@ever-works/contracts';
 import {
     AgentRun,
     AgentRunStatus,
@@ -24,7 +29,8 @@ import { addInsertionOrderTieBreak, isSqliteFamilyDriver } from '../insertion-or
 import { timeSortKeyColumnSql, timeSortKeyParameterSql } from '../time-sort-key';
 import { findLatestEndedRunsByAgent, type LatestEndedAgentRun } from './latest-agent-run.query';
 import type { SubAgentScope } from '@ever-works/contracts';
-// Pure leaf (type-only imports of its own) — no runtime graph, no cycle.
+// Pure leaves (type-only imports of their own) — no runtime graph, no cycle.
+import { runFailureCodeOf, timeLimitReachedMessage } from '../../agents/run-failure-code';
 import { isAgentReviewRunScope } from '../../tasks-domain/task-agent-review';
 import { optionalTextWithoutNul, withoutNulCharacters } from '../../utils/sanitize.util';
 
@@ -84,6 +90,23 @@ export interface RunResumeClaim {
 export type ResumeSuccessorSnapshot = Pick<AgentRun, 'id' | 'status' | 'startedAt'>;
 
 /**
+ * What {@link AgentRunRepository.cancelUnstarted} found: the run was cancelled
+ * before it began, it was already over without ever beginning, or it began (a
+ * run that is gone counts as begun).
+ */
+export interface UnstartedRunCancellation {
+    outcome: 'cancelled' | 'already-ended' | 'began';
+    triggerRunId: string | null;
+    workId: string | null;
+}
+
+/** A run that is over and never started: its dispatch failed, or it was cancelled in the queue. */
+export function endedWithoutStarting(run: Pick<AgentRun, 'status' | 'startedAt'>): boolean {
+    const failedOrCancelled = run.status === 'failed' || run.status === 'cancelled';
+    return failedOrCancelled && !run.startedAt;
+}
+
+/**
  * Thrown by {@link AgentRunRepository.createQueued} when it was asked to
  * create a resume successor under a claim that is no longer held (it
  * expired and another resume took it over). The insert is rolled back:
@@ -131,6 +154,23 @@ function shifted(moment: Date, byMs: number): Date {
 function inServerTime<T extends { createdAt: Date }>(rows: T[], offsetMs: number): T[] {
     if (offsetMs === 0) return rows;
     return rows.map((row) => ({ ...row, createdAt: shifted(row.createdAt, -offsetMs) }));
+}
+
+/** A failure to write on a run. Without a code the reason is sorted from its text. */
+interface RunFailure {
+    errorMessage: string;
+    failureCode?: RunFailureCode;
+}
+
+function failedPatch(
+    { errorMessage, failureCode }: RunFailure,
+    ranForMs: number | null,
+    timeLimitSeconds: number | null,
+): Pick<AgentRun, 'errorMessage' | 'failureCode'> {
+    return {
+        errorMessage: withoutNulCharacters(errorMessage),
+        failureCode: failureCode ?? runFailureCodeOf({ errorMessage, ranForMs, timeLimitSeconds }),
+    };
 }
 
 @Injectable()
@@ -563,6 +603,52 @@ export class AgentRunRepository {
     }
 
     /**
+     * Cancel a run only if it never began. `markStarted` is the one writer
+     * that leaves `queued` behind and it sets `startedAt` with it, so exactly
+     * one of the two wins; a run the capacity gate parked again keeps its
+     * `startedAt` and counts as begun.
+     *
+     * The seeded `pendingInput` goes too: the fleet planner replays the answers
+     * of a Task's earlier runs from it, and this answer was taken back.
+     */
+    async cancelUnstarted(runId: string, userId: string): Promise<UnstartedRunCancellation> {
+        const result = await this.repository
+            .createQueryBuilder()
+            .update(AgentRun)
+            .set({ status: 'cancelled', finishedAt: new Date(), pendingInput: null })
+            .where('id = :id', { id: runId })
+            .andWhere('userId = :userId', { userId })
+            .andWhere('status = :queued', { queued: 'queued' satisfies AgentRunStatus })
+            .andWhere('startedAt IS NULL')
+            .execute();
+        const run = await this.repository.findOne({
+            where: { id: runId, userId },
+            select: ['id', 'status', 'startedAt', 'triggerRunId', 'workId'],
+        });
+        const carried = { triggerRunId: run?.triggerRunId ?? null, workId: run?.workId ?? null };
+        if ((result.affected ?? 0) > 0) {
+            await this.afterTerminal([runId]);
+            return { outcome: 'cancelled', ...carried };
+        }
+        const neverBegan = run !== null && endedWithoutStarting(run);
+        return { outcome: neverBegan ? 'already-ended' : 'began', ...carried };
+    }
+
+    /**
+     * Which of these runs never began: still queued, or over without a start.
+     * A run that is not in the answer has begun, or is gone.
+     */
+    async findNeverBegan(runIds: readonly string[]): Promise<Set<string>> {
+        if (runIds.length === 0) return new Set();
+        const rows = await this.repository.find({
+            where: { id: In([...runIds]), startedAt: IsNull() },
+            select: ['id', 'status', 'startedAt'],
+        });
+        const waiting = rows.filter((run) => run.status === 'queued' || endedWithoutStarting(run));
+        return new Set(waiting.map((run) => run.id));
+    }
+
+    /**
      * Rows abandoned by a worker that died without reaching any checkpoint —
      * OOM, node eviction, deploy, Trigger.dev teardown. Nothing else reaps
      * them: `recoverStuckRunning()` operates exclusively on `agents` rows.
@@ -608,6 +694,7 @@ export class AgentRunRepository {
             | 'workId'
             | 'awaitingInput'
             | 'queuedReason'
+            | 'effectiveTimeoutSeconds'
         >[]
     > {
         const offset = await databaseClockOffsetMs(this.repository.manager);
@@ -620,6 +707,8 @@ export class AgentRunRepository {
                 'run.status',
                 'run.startedAt',
                 'run.createdAt',
+                // The sweeper leaves a run alone until its own time limit passed.
+                'run.effectiveTimeoutSeconds',
                 // Wave 4 M2 — the sweeper drains the concurrency queue for
                 // every Work whose stuck run it just reaped.
                 'run.workId',
@@ -671,7 +760,11 @@ export class AgentRunRepository {
      * statement, and NULL is the honest value for "we do not know when this
      * died" — nothing branches on it.
      */
-    async markStuckFailed(runIds: string[], errorMessage: string): Promise<number> {
+    async markStuckFailed(
+        runIds: string[],
+        errorMessage: string,
+        failureCode: RunFailureCode = 'swept-stale',
+    ): Promise<number> {
         // TypeORM renders `IN (:...ids)` as invalid SQL for an empty array.
         if (runIds.length === 0) return 0;
         const result = await this.repository
@@ -681,6 +774,7 @@ export class AgentRunRepository {
                 status: 'failed',
                 finishedAt: new Date(),
                 errorMessage: withoutNulCharacters(errorMessage),
+                failureCode,
             })
             .where('id IN (:...runIds)', { runIds })
             .andWhere('status IN (:...statuses)', { statuses: NON_TERMINAL })
@@ -975,6 +1069,11 @@ export class AgentRunRepository {
         return ok;
     }
 
+    /** Keep the time limit a run starts with, so its receipt can name it afterwards. */
+    async recordTimeLimit(runId: string, limitSeconds: number): Promise<void> {
+        await this.repository.update(runId, { effectiveTimeoutSeconds: limitSeconds });
+    }
+
     /**
      * FU-3 — atomic terminal transition, shared by {@link markCompleted},
      * {@link markFailed} and {@link markDispatchFailed}.
@@ -1012,17 +1111,21 @@ export class AgentRunRepository {
         runId: string,
         allowedFrom: AgentRunStatus[],
         patch: QueryDeepPartialEntity<AgentRun>,
+        failure?: RunFailure,
     ): Promise<boolean> {
         const now = new Date();
         const run = await this.repository.findOne({
             where: { id: runId },
-            select: ['id', 'startedAt'],
+            select: ['id', 'startedAt', 'effectiveTimeoutSeconds'],
         });
         const durationMs = run?.startedAt ? now.getTime() - run.startedAt.getTime() : null;
+        const failurePatch = failure
+            ? failedPatch(failure, durationMs, run?.effectiveTimeoutSeconds ?? null)
+            : {};
         const result = await this.repository
             .createQueryBuilder()
             .update(AgentRun)
-            .set({ ...patch, finishedAt: now, durationMs })
+            .set({ ...patch, ...failurePatch, finishedAt: now, durationMs })
             .where('id = :id', { id: runId })
             .andWhere('status IN (:...statuses)', { statuses: allowedFrom })
             .execute();
@@ -1072,15 +1175,37 @@ export class AgentRunRepository {
         return ok;
     }
 
-    async markFailed(runId: string, errorMessage: string): Promise<void> {
-        const ok = await this.casTerminal(runId, NON_TERMINAL, {
-            status: 'failed',
-            errorMessage: withoutNulCharacters(errorMessage),
+    /**
+     * `failureCode` is for a caller that knows why the run failed. Without it
+     * the reason is sorted from the error text, see `run-failure-code.ts`.
+     */
+    async markFailed(
+        runId: string,
+        errorMessage: string,
+        failureCode?: RunFailureCode,
+    ): Promise<void> {
+        await this.tryMarkFailed(runId, { errorMessage, failureCode });
+    }
+
+    /**
+     * End a run that used up its time limit. `false` when it had already ended:
+     * its work after the run itself, such as opening the pull request, is then
+     * left to finish.
+     */
+    async failAtTimeLimit(runId: string, limitSeconds: number): Promise<boolean> {
+        return this.tryMarkFailed(runId, {
+            errorMessage: timeLimitReachedMessage(limitSeconds),
+            failureCode: 'timeout',
         });
+    }
+
+    private async tryMarkFailed(runId: string, failure: RunFailure): Promise<boolean> {
+        const ok = await this.casTerminal(runId, NON_TERMINAL, { status: 'failed' }, failure);
         if (!ok) await this.warnTerminalNoOp(runId, 'markFailed');
         // Wave 9 M2 — failed runs still consumed provider spend; the
         // accumulator sums whatever the run actually metered (often 0).
         if (ok) await this.afterTerminal([runId]);
+        return ok;
     }
 
     /**
@@ -1093,10 +1218,12 @@ export class AgentRunRepository {
      * live run.
      */
     async markDispatchFailed(runId: string, errorMessage: string): Promise<void> {
-        const ok = await this.casTerminal(runId, QUEUED_ONLY, {
-            status: 'failed',
-            errorMessage: withoutNulCharacters(errorMessage),
-        });
+        const ok = await this.casTerminal(
+            runId,
+            QUEUED_ONLY,
+            { status: 'failed' },
+            { errorMessage },
+        );
         if (!ok) await this.warnTerminalNoOp(runId, 'markDispatchFailed');
         // Wave 9 M2 — a dispatch-failed run normally metered nothing (the
         // settler skips runs with zero tagged events); kept for the ONE
@@ -2762,6 +2889,11 @@ export class AgentRunRepository {
         if (filters.statuses && filters.statuses.length > 0) {
             qb.andWhere('run.status IN (:...ledgerStatuses)', { ledgerStatuses: filters.statuses });
         }
+        if (filters.failureCodes && filters.failureCodes.length > 0) {
+            qb.andWhere('run.failureCode IN (:...ledgerFailureCodes)', {
+                ledgerFailureCodes: filters.failureCodes,
+            });
+        }
         if (filters.workId) {
             qb.andWhere('run.workId = :ledgerWorkId', { ledgerWorkId: filters.workId });
         }
@@ -2813,6 +2945,41 @@ export class AgentRunRepository {
         cursor?: { at: Date; id: string },
         ownershipScope?: OwnershipScope,
     ): Promise<AgentRun[]> {
+        const take = Math.min(Math.max(Math.trunc(limit), 1), 201);
+        return this.ledgerPageQuery(userId, window, filters, cursor, ownershipScope)
+            .limit(take)
+            .getMany();
+    }
+
+    /**
+     * One batch of the ledger export: the order and cursor of
+     * {@link listLedgerPage}, up to {@link RUN_LEDGER_EXPORT_BATCH_SIZE} rows,
+     * and only the columns the file is made of. A run also carries its check
+     * results, workspace and pending input, which 50,000 rows must not load.
+     */
+    async listLedgerExportBatch(
+        userId: string,
+        window: { from: Date; to: Date },
+        filters: RunLedgerQueryFilters,
+        limit: number,
+        cursor?: { at: Date; id: string },
+        ownershipScope?: OwnershipScope,
+    ): Promise<AgentRun[]> {
+        const take = Math.min(Math.max(Math.trunc(limit), 1), RUN_LEDGER_EXPORT_BATCH_SIZE);
+        return this.ledgerPageQuery(userId, window, filters, cursor, ownershipScope)
+            .select(LEDGER_EXPORT_FIELDS)
+            .limit(take)
+            .getMany();
+    }
+
+    /** The ledger's rows below the cursor, newest first. */
+    private ledgerPageQuery(
+        userId: string,
+        window: { from: Date; to: Date },
+        filters: RunLedgerQueryFilters,
+        cursor?: { at: Date; id: string },
+        ownershipScope?: OwnershipScope,
+    ) {
         const qb = this.ledgerQuery(userId, window, filters, ownershipScope);
         const key = this.ledgerInstantKeySql();
         if (cursor) {
@@ -2824,14 +2991,11 @@ export class AgentRunRepository {
                 { ledgerCursorAt: cursor.at, ledgerCursorId: cursor.id },
             );
         }
-        const take = Math.min(Math.max(Math.trunc(limit), 1), 201);
         return (
             qb
                 .orderBy(key ?? LEDGER_INSTANT, 'DESC')
                 // No rowid tie-break: run.id is already unique here and is part of the cursor.
                 .addOrderBy('run.id', 'DESC')
-                .limit(take)
-                .getMany()
         );
     }
 
@@ -3039,6 +3203,27 @@ export class AgentRunRepository {
  */
 const LEDGER_INSTANT = 'COALESCE(run.startedAt, run.createdAt)';
 
+/** Rows the ledger export reads per round trip. */
+export const RUN_LEDGER_EXPORT_BATCH_SIZE = 1_000;
+
+/** The run columns one line of the ledger export needs. */
+const LEDGER_EXPORT_FIELDS = [
+    'run.id',
+    'run.agentId',
+    'run.triggerKind',
+    'run.status',
+    'run.startedAt',
+    'run.createdAt',
+    'run.finishedAt',
+    'run.durationMs',
+    'run.costCents',
+    'run.totalTokens',
+    'run.modelRouting',
+    'run.summary',
+    'run.taskId',
+    'run.workId',
+];
+
 /** Escape `%`, `_` and the escape character itself for a LIKE pattern. */
 function escapeLikePattern(value: string): string {
     return value.replace(/[\\%_]/g, (char) => `\\${char}`);
@@ -3049,6 +3234,7 @@ export interface RunLedgerQueryFilters {
     agentIds?: string[];
     triggerKinds?: string[];
     statuses?: string[];
+    failureCodes?: string[];
     workId?: string;
     missionId?: string;
     search?: string;

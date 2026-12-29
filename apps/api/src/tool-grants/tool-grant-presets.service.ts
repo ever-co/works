@@ -204,7 +204,9 @@ export class ToolGrantPresetsService {
 }
 
 /** Resolve the chain as it applies AT this scope (its ancestors plus itself). */
-function resolveInputFor(target: ToolGrantPresetTarget): ToolGrantResolveInput {
+export function resolveInputFor(
+    target: Pick<ToolGrantPresetTarget, 'userId' | 'scopeType' | 'scopeId'>,
+): ToolGrantResolveInput {
     switch (target.scopeType) {
         case 'agent':
             return { userId: target.userId, agentId: target.scopeId };

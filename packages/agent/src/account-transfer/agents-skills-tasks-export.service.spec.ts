@@ -1,5 +1,6 @@
 import { AgentsSkillsTasksExportService } from './agents-skills-tasks-export.service';
 import { ExportUnreadParts } from './export-unread-parts';
+import { restoredCommentBody } from './restored-task';
 
 function makeSvc(over: any = {}) {
     const agents = {
@@ -173,6 +174,28 @@ describe('AgentsSkillsTasksExportService.exportTail', () => {
             },
         ]);
         expect(skillFiles.findBySkillId).toHaveBeenCalledWith('s1', 'u1');
+    });
+
+    it('marks a Skill nobody accepted yet and leaves out one that is still being written', async () => {
+        const { svc, skills } = makeSvc();
+        const row = { id: 's1', ownerType: 'tenant', slug: 'refunds', title: 'Refunds' };
+        const written = { ...row, contentHash: 'abc', reviewState: 'proposed' };
+        const accepted = { ...row, id: 's2', slug: 'cron', contentHash: 'def', reviewState: null };
+        const empty = {
+            ...row,
+            id: 's3',
+            contentHash: 'draft:writing:1:ab',
+            reviewState: 'proposed',
+        };
+        skills.findByUserIdFiltered.mockResolvedValueOnce({
+            rows: [written, accepted, empty],
+            total: 3,
+        });
+        const tail = await svc.exportTail('u1', { includeSkills: true });
+        expect(tail.skills!.map(({ slug, awaitsReview }) => [slug, awaitsReview])).toEqual([
+            ['refunds', true],
+            ['cron', undefined],
+        ]);
     });
 
     it('exports skills without files/invocationSlug as null/[] (older rows)', async () => {
@@ -468,6 +491,23 @@ describe('AgentsSkillsTasksExportService.exportTail', () => {
         expect(names).toEqual(['Lena Hart', 'Scout', undefined, undefined, 'Lena Hart']);
         expect(tail.tasks?.[0].chat?.[2]).not.toHaveProperty('authorName');
         expect(users.findById).toHaveBeenCalledTimes(2);
+    });
+
+    it('writes the names of the files of a message that was sent without a text', async () => {
+        const { svc, tasks, chat } = makeSvc();
+        tasks.findByUserIdFiltered.mockResolvedValue({ rows: [chattyTask()], total: 1 });
+        const [sent] = messagesOfDecember(1);
+        const attachments = [
+            { uploadId: 'upload-1', filename: 'prices.pdf' },
+            { uploadId: 'upload-2', filename: 'old page.png' },
+        ];
+        chat.findNewestByTaskId.mockResolvedValue([{ ...sent, body: '', attachments }]);
+
+        const tail = await svc.exportTail('u1', { includeTasks: true, includeTaskChat: true });
+
+        const message = tail.tasks?.[0].chat?.[0];
+        expect(message?.body).toBe('prices.pdf, old page.png');
+        expect(message && restoredCommentBody(message)).toBe('prices.pdf, old page.png');
     });
 
     it('names each part it could not read and still exports the rest', async () => {

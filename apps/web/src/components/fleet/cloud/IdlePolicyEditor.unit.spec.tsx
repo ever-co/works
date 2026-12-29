@@ -103,6 +103,33 @@ describe('IdlePolicyEditor (FL-17 P2)', () => {
         },
     );
 
+    it('keeps the hours that were typed when the connection is lost, and Save works again', async () => {
+        const user = userEvent.setup();
+        const done = vi.fn();
+        actions.setFleetCloudIdlePolicyAction.mockRejectedValueOnce(
+            new TypeError('Failed to fetch'),
+        );
+        render(
+            <IdlePolicyEditor
+                nodeId={NODE}
+                name="fra-nina"
+                policy={{ mode: 'tell-me', afterHours: 3 }}
+                onDone={done}
+            />,
+        );
+        const hours = screen.getByTestId('fleet-cloud-idle-hours-tell-me');
+        await user.clear(hours);
+        await user.type(hours, '12');
+        await user.click(screen.getByTestId('fleet-cloud-idle-save'));
+
+        await waitFor(() => expect(toast.error).toHaveBeenCalledWith('noAnswer'));
+        expect(done).not.toHaveBeenCalled();
+        expect(screen.getByTestId('fleet-cloud-idle-hours-tell-me')).toHaveDisplayValue('12');
+
+        await user.click(screen.getByTestId('fleet-cloud-idle-save'));
+        await waitFor(() => expect(done).toHaveBeenCalled());
+    });
+
     it('shows the server’s refusal', async () => {
         const user = userEvent.setup();
         actions.setFleetCloudIdlePolicyAction.mockResolvedValue({

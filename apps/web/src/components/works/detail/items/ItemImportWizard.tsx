@@ -638,7 +638,7 @@ function PreviewStep({ validation }: { validation: ImportValidationResponse }) {
     const { summary, validationResults } = validation;
     return (
         <div className="space-y-4 max-h-[55vh] overflow-y-auto">
-            <div className="grid grid-cols-4 gap-3 text-center text-sm">
+            <div className="grid grid-cols-2 gap-3 text-center sm:grid-cols-4 text-sm">
                 <SummaryCard label={t('preview.total')} value={summary.total} />
                 <SummaryCard label={t('preview.valid')} value={summary.valid} tone="success" />
                 <SummaryCard label={t('preview.invalid')} value={summary.invalid} tone="danger" />
@@ -875,7 +875,7 @@ function ResultsStep({ result }: ResultsStepProps) {
                 <CheckCircle2 className="w-5 h-5 shrink-0" />
                 <span>{t('results.completed')}</span>
             </div>
-            <div className="grid grid-cols-4 gap-3 text-center text-sm">
+            <div className="grid grid-cols-2 gap-3 text-center sm:grid-cols-4 text-sm">
                 <SummaryCard label={t('results.created')} value={result.created} tone="success" />
                 <SummaryCard label={t('results.updated')} value={result.updated} tone="success" />
                 <SummaryCard label={t('results.skipped')} value={result.skipped} tone="warning" />

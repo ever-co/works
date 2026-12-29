@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { DatabaseModule } from '@src/database/database.module';
+import { AgentRepository } from '@src/database/repositories/agent.repository';
 import { NotificationService } from './notification.service';
 import { UserNotificationSubscriptionService } from './user-notification-subscription.service';
 import { DefaultInboundEmailDispatcher } from './default-inbound-email-dispatcher.service';
@@ -15,6 +16,9 @@ import { AGENT_INBOUND_EMAIL_DISPATCHER } from './agent-inbound-email-dispatcher
         // INBOUND_EMAIL_TASK_SPAWNER adapter to wire real Task creation.
         DefaultInboundEmailDispatcher,
         { provide: AGENT_INBOUND_EMAIL_DISPATCHER, useExisting: DefaultInboundEmailDispatcher },
+        // Names the Agent an email arrived for. Not in the DatabaseModule inventory, so it is
+        // provided here, as ActivityLogModule does.
+        AgentRepository,
     ],
     exports: [
         NotificationService,

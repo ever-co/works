@@ -24,7 +24,13 @@ import {
     recordGoalProgress,
     rescoreFromExternalValues,
 } from './goal-domain-events';
-import { DEFAULT_GOAL_KIND, GOAL_KINDS, isGoalKind, type GoalKind } from '@ever-works/contracts';
+import {
+    DEFAULT_GOAL_KIND,
+    GOAL_KINDS,
+    isGoalKind,
+    type GoalKind,
+    type WorkMetricsSourceStatus,
+} from '@ever-works/contracts';
 import {
     Goal,
     GoalStatus,
@@ -874,6 +880,20 @@ export class GoalsService {
         const entry = await this.evaluationService.evaluateOne(existing);
         const fresh = await this.findOrThrow(userId, goalId, scope);
         return { entry, goal: await this.withWorkName(toGoalDto(fresh), userId) };
+    }
+
+    /**
+     * Whether the Goal's Work number can be read now (`GET /me/goals/:id/metric-source`), so the
+     * page can say what is missing before anybody presses Evaluate now. The owner's own Goals only,
+     * like every write: the answer names the owner's analytics plugin.
+     */
+    async getMetricSourceStatus(
+        userId: string,
+        goalId: string,
+        scope?: OwnershipScope,
+    ): Promise<WorkMetricsSourceStatus> {
+        const goal = await this.findOrThrow(userId, goalId, scope);
+        return this.evaluationService.metricSourceStatus(goal);
     }
 
     // ─── Mission ↔ Goal links ───────────────────────────────────────

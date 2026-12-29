@@ -58,11 +58,15 @@ export function KbInheritedOverrideButton({
     const handleClick = () => {
         setError(null);
         startTransition(async () => {
+            // Without the catch a lost connection takes the whole page away.
+            const unanswered: Awaited<ReturnType<typeof overrideInheritedKbDocumentAction>> = {
+                success: false,
+            };
             const result = await overrideInheritedKbDocumentAction({
                 workId,
                 orgId,
                 idOrPath,
-            });
+            }).catch(() => unanswered);
             // `ActionResult.data` is typed as optional in the shared
             // envelope; the server action always returns it on
             // success, but TS can't narrow through that — guard

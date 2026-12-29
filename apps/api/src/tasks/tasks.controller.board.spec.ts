@@ -94,6 +94,7 @@ describe('TasksController — Task board routes', () => {
                 goalId: undefined,
                 includeSubtasks: false,
                 includeTemplates: false,
+                includeRecurring: false,
                 includeHidden: false,
                 includeCancelled: false,
                 waitingOnYou: false,
@@ -193,6 +194,7 @@ describe('TasksController — Task board routes', () => {
         it.each([
             'includeSubtasks',
             'includeTemplates',
+            'includeRecurring',
             'includeHidden',
             'includeCancelled',
         ] as const)(
@@ -209,6 +211,12 @@ describe('TasksController — Task board routes', () => {
                 expect({ ...on, [flag]: false }).toEqual(baseline);
             },
         );
+
+        it("asks for the sub-tasks without a parent on the board with includeSubtasks='orphans'", async () => {
+            const { controller, service } = make();
+            await controller.board(auth, { includeSubtasks: 'orphans' });
+            expect(inputOf(service.getBoard).includeSubtasks).toBe('orphans');
+        });
 
         it('parses status and priority lists with the list route rules', async () => {
             const { controller, service } = make();

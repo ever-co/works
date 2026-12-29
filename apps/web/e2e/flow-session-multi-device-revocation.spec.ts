@@ -16,13 +16,12 @@ import { API_BASE, authedHeaders, makeTestUser, registerUserViaAPI } from './hel
  * ============================================================================
  * DEVIATION FROM THE ASSIGNED BRIEF — VERIFIED LIVE, NOT GUESSED.
  *
- * The brief named GET /api/auth/session, a session-LIST endpoint, revoke-by-id
- * and revoke-others. Those exact endpoints DO NOT exist on this build — probed
+ * The brief named GET /api/auth/session and POST /api/auth/refresh. Those
+ * exact endpoints DO NOT exist on this build — probed
  * live against http://127.0.0.1:3100 AND read from
  * apps/api/src/auth/controllers/auth.controller.ts +
  * providers/auth-provider.service.ts:
  *   - GET  /api/auth/session   → 404   (no single-session read)
- *   - GET  /api/auth/sessions  → 404   (no list endpoint → no revoke-by-id)
  *   - POST /api/auth/refresh   → 404   (login/register return ONLY
  *                                       {access_token,user}; no refresh cycle)
  *
@@ -82,6 +81,7 @@ const LOGIN = `${API_BASE}/api/auth/login`;
 const LOGOUT = `${API_BASE}/api/auth/logout`;
 const LOGOUT_ALL = `${API_BASE}/api/auth/logout-all`;
 const PROFILE = `${API_BASE}/api/auth/profile`;
+const SESSIONS = `${API_BASE}/api/auth/sessions`;
 const UPDATE_PASSWORD = `${API_BASE}/api/auth/update-password`;
 
 const SINGLE_LOGOUT_MSG = 'Logged out successfully';
@@ -157,12 +157,56 @@ async function expectRevoked(request: APIRequestContext, d: DeviceSession): Prom
 }
 
 test.describe('flow-session-multi-device-revocation', () => {
+    /** FLOW 0 — The list in Settings → Security: see every device, end one, end all others. */
+    test('lists the devices of the account, ends one by its id, then all but the current one', async ({
+        request,
+    }) => {
+        const { devices } = await bringUpFleet(request, 'rev-list', 3);
+        const [laptop, phone, tablet] = devices;
+
+        const listed = await request.get(SESSIONS, {
+            headers: authedHeaders(phone.access_token),
+            timeout: T,
+        });
+        expect(listed.status(), 'session list').toBe(200);
+        const ofPhone = (await listed.json()) as { items: { id: string; current: boolean }[] };
+        const phoneId = ofPhone.items.find((session) => session.current)?.id;
+        expect(phoneId, 'the list marks the session that asked').toBeTruthy();
+        expect(JSON.stringify(ofPhone), 'no token in the list').not.toContain(phone.access_token);
+
+        const stranger = await registerUserViaAPI(request, {
+            email: makeTestUser('rev-stranger').email,
+        });
+        const refused = await request.delete(`${SESSIONS}/${phoneId}`, {
+            headers: authedHeaders(stranger.access_token),
+            timeout: T,
+        });
+        expect(refused.status(), 'somebody else cannot end it').toBe(404);
+        await expectLive(request, phone);
+
+        const ended = await request.delete(`${SESSIONS}/${phoneId}`, {
+            headers: authedHeaders(laptop.access_token),
+            timeout: T,
+        });
+        expect(ended.status(), 'end one device').toBe(204);
+        await expectRevoked(request, phone);
+        await expectLive(request, tablet);
+
+        const others = await request.post(`${SESSIONS}/sign-out-others`, {
+            headers: authedHeaders(laptop.access_token),
+            timeout: T,
+        });
+        expect(others.status(), 'end all other devices').toBe(200);
+        await expectRevoked(request, tablet);
+        await expectLive(request, laptop);
+    });
+
     /**
      * FLOW 1 — Multi-device session INVENTORY baseline + the propagation pattern
      * of a single targeted revoke.
      *
-     * There is no GET-sessions list endpoint (404, see docblock), so the truthful
-     * equivalent of a session inventory is: hold every device token and prove
+     * The session inventory here is independent of the list endpoint (FLOW 0
+     * covers that one): hold every device token and prove
      * each independently resolves /profile to the SAME account, and that all the
      * tokens are DISTINCT (a reused token across devices would be a credential
      * leak). Then we log out exactly ONE device and assert the load-bearing

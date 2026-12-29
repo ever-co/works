@@ -55,7 +55,7 @@ export interface WorkspaceSearchHit {
 	kind: WorkspaceSearchKind;
 	sourceId: string;
 	title: string;
-	/** Breadcrumb, path, identifier or owner. */
+	/** Breadcrumb, path, identifier or owner. For a meeting its start, as `YYYY-MM-DD HH:MM UTC`. */
 	subtitle: string | null;
 	/** Raw status value of the source record (rendered as a badge). */
 	statusLabel: string | null;

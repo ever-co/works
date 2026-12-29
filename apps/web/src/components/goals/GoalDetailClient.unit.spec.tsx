@@ -64,6 +64,8 @@ vi.mock('@/components/work-agent', () => ({
     StatusPill: ({ status }: { status: string }) => <span>{status}</span>,
 }));
 
+import { toast } from 'sonner';
+import { evaluateGoalNowAction } from './actions';
 import { GoalDetailClient } from './GoalDetailClient';
 
 function goal(overrides: Partial<Goal> = {}): Goal {
@@ -154,5 +156,66 @@ describe('GoalDetailClient — a Goal shared with the viewer is read-only', () =
         await openProgressTab();
         expect(screen.getByTestId('goal-detail-work-select').matches(':disabled')).toBe(false);
         expect(screen.getByTestId('goal-detail-outcome-select').matches(':disabled')).toBe(false);
+    });
+});
+
+describe('GoalDetailClient — a Goal that measures its Work', () => {
+    const campaignGoal = goal({
+        goalKind: 'metric',
+        metricSource: {
+            pluginId: 'work-metrics',
+            metricId: 'conversions',
+            params: { workId: 'w1' },
+        },
+        comparator: 'gte',
+        targetValue: 25,
+        unit: 'demos',
+        currentValue: null,
+        baselineValue: null,
+    });
+    const source = {
+        state: 'ready' as const,
+        workId: 'w1',
+        providerName: 'Site analytics',
+        supportedWindows: ['day', 'week', 'month'],
+    };
+
+    beforeEach(() => {
+        vi.clearAllMocks();
+        getWorks.mockResolvedValue({ success: true, works: [], total: 0 });
+    });
+
+    function renderCampaignGoal() {
+        render(
+            <GoalDetailClient
+                goal={campaignGoal}
+                samples={[]}
+                events={[]}
+                sessions={[]}
+                metricSource={source}
+            />,
+        );
+    }
+
+    it('names the number and the plugin that counts it instead of internal ids', async () => {
+        renderCampaignGoal();
+        await openProgressTab();
+
+        expect(screen.getByText('workMetrics.source')).toBeTruthy();
+        expect(screen.getByText('Site analytics')).toBeTruthy();
+        expect(screen.getByText('conversions')).toBeTruthy();
+        expect(screen.queryByText('work-metrics')).toBeNull();
+    });
+
+    it('says what is missing when Evaluate now can read no number', async () => {
+        vi.mocked(evaluateGoalNowAction).mockResolvedValue({ problem: 'analyticsNotConnected' });
+        renderCampaignGoal();
+
+        fireEvent.click(screen.getByText('actions.evaluateNow'));
+
+        await waitFor(() =>
+            expect(toast.error).toHaveBeenCalledWith('workMetrics.analyticsNotConnected.title'),
+        );
+        expect(toast.success).not.toHaveBeenCalled();
     });
 });

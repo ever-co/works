@@ -51,6 +51,15 @@ function getLockoutDurationMs(): number {
     return Math.floor(raw);
 }
 
+/** How old a session's last recorded use gets before the next request records it again. */
+const SESSION_USE_INTERVAL_MS = 10 * 60 * 1000;
+
+function isSessionUseDue(session: AuthSession): boolean {
+    const lastUse = session.updatedAt?.getTime();
+    if (lastUse === undefined) return false;
+    return Date.now() - lastUse >= SESSION_USE_INTERVAL_MS;
+}
+
 @Injectable()
 export class AuthProviderService extends AuthProvider {
     private readonly logger = new Logger(AuthProviderService.name);
@@ -79,6 +88,9 @@ export class AuthProviderService extends AuthProvider {
             }
 
             const user = await this.assertActiveUser(session.userId);
+            if (isSessionUseDue(session)) {
+                void this.recordSessionUse(session.id);
+            }
             return this.mapAuthenticatedUserFromUser(user);
         }
 
@@ -239,7 +251,7 @@ export class AuthProviderService extends AuthProvider {
             };
         }
 
-        return this.issueSession(result.user.id);
+        return this.issueSession(result.user.id, { userAgent: headers.get('user-agent') });
     }
 
     async issueSession(
@@ -443,6 +455,16 @@ export class AuthProviderService extends AuthProvider {
             session.tokenHash = tokenHash;
         }
         return session;
+    }
+
+    /** For "last used" in the person's list of sessions. Never holds up or fails a request. */
+    private async recordSessionUse(sessionId: string): Promise<void> {
+        try {
+            await this.getSessionRepository().update(sessionId, { updatedAt: new Date() });
+        } catch (error) {
+            const reason = error instanceof Error ? error.message : String(error);
+            this.logger.warn(`Could not record the use of a session: ${reason}`);
+        }
     }
 
     private async deleteSessionRecord(token: string) {

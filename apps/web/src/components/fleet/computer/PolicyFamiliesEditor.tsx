@@ -13,6 +13,7 @@ import {
     type FleetControlPolicyFamiliesInput,
     type FleetNodeView,
 } from '@ever-works/contracts';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { Button } from '@/components/ui/button';
 import { setFleetNodePolicyFamiliesAction } from '@/app/actions/settings/fleet';
 
@@ -63,13 +64,16 @@ export function PolicyFamiliesEditor({ node }: { node: FleetNodeView }) {
     const [saved, setSaved] = useState<FleetControlPolicyFamilies>(initial);
     const [draft, setDraft] = useState<FleetControlPolicyFamilies>(initial);
     const [isPending, startTransition] = useTransition();
+    const answerOf = useAnswerOf();
     const changes = changedFamilies(saved, draft);
     const dirty = Object.keys(changes).length > 0;
 
     const save = () => {
         if (!dirty) return;
         startTransition(async () => {
-            const result = await setFleetNodePolicyFamiliesAction(node.id, changes);
+            const result = await answerOf(setFleetNodePolicyFamiliesAction(node.id, changes), {
+                canRepeat: true,
+            });
             if (result.success) {
                 const next = result.data.controlPolicyFamilies ?? draft;
                 setSaved(next);

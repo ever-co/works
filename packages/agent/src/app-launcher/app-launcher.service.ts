@@ -375,6 +375,7 @@ export class AppLauncherService {
                     catalogAvailable: options.catalogAvailable ?? catalog.length > 0,
                     scopeKey,
                     worksTotal: 0,
+                    worksHidden: 0,
                     // An anonymous read has no eligible set to count — and this
                     // early return is a response like any other, so it owes the
                     // client every field (FR-63).
@@ -423,6 +424,7 @@ export class AppLauncherService {
                 catalogAvailable: options.catalogAvailable ?? catalog.length > 0,
                 scopeKey,
                 worksTotal: ordered.worksTotal,
+                worksHidden: ordered.worksHidden,
                 // FR-63's `{count}`: the eligible set, counted before the filter
                 // and before the cap by the ordering module.
                 total: ordered.total,

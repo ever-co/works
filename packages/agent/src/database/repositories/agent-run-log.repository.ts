@@ -150,6 +150,11 @@ export class AgentRunLogRepository {
         });
     }
 
+    /** The newest line this step wrote in the run's log, if it wrote any. */
+    async findLatestByStep(runId: string, step: string): Promise<AgentRunLog | null> {
+        return this.repository.findOne({ where: { runId, step }, order: { createdAt: 'DESC' } });
+    }
+
     /**
      * Session detail (Feature K) — count rows per step-name subset, one
      * query per subset. Powers the "N messages / N tool calls" chips.

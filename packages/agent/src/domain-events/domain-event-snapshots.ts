@@ -40,6 +40,7 @@ import { User } from '../entities/user.entity';
 import { WorkProposal } from '../entities/work-proposal.entity';
 import { Work } from '../entities/work.entity';
 import { WorkMember } from '../entities/work-member.entity';
+import { textOrFileNames } from '../tasks-domain/task-chat-files';
 
 /**
  * Integration DTO snapshots (integration contract v1, B.6) built from the
@@ -240,7 +241,7 @@ export function toTaskCommentDto(
                       source: message.externalAuthor.source,
                   }
                 : null,
-        body: message.body,
+        body: textOrFileNames(message),
         mentions: (message.mentions ?? []).map((mention) => ({
             type: mention.type,
             id: mention.id ?? null,

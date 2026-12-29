@@ -1429,7 +1429,10 @@ timeoutMinutes + 30` (or `max(queuedAt, dispatchedAt) + 5 min + timeoutMinutes +
 never-adopted clock starts at the later of the two, clarified 2026-09-25) are failed as `lost`; the never-adopted
 `lost` write re-checks `providerRunId IS NULL` and the `dispatchedAt` it read
 (`AppBuildRepository.markNeverAdoptedLost`), so a Build adopted or claimed between the read and the write is left
-alone (2026-09-26). A queued manual or verification Build with `dispatchedAt` NULL and a queue age in [90 s, 450 s)
+alone (2026-09-26). A started Build is asked for one last time through the watch runner before it is failed, at most 20
+per tick: a final answer settles it with its real result, an answer that the run is still going leaves it open, and it
+is `lost` only when the build service gives no answer and has given none for 30 minutes (FR-36, clarified 2026-12-28).
+A queued manual or verification Build with `dispatchedAt` NULL and a queue age in [90 s, 450 s)
 gets `requestPrepare(workId, 'sweep')`, once per Work per tick; that is §9.2's "3 times" (added 2026-09-25): three
 re-drives at exactly periodic ticks, three ±1 under schedule jitter, and fewer when a hung pass holds the lock. The
 window always bounds them from above, and a re-drive is idempotent (clarified 2026-09-26). Also

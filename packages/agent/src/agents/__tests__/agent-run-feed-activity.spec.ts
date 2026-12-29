@@ -207,6 +207,31 @@ describe('AgentRunService: activity of a run', () => {
         expect(types()).toEqual([ActivityActionType.AGENT_RUN_STARTED]);
     });
 
+    it.each([
+        ['task' as const, ActivityActionType.AGENT_RUN_FAILED],
+        ['heartbeat' as const, ActivityActionType.AGENT_HEARTBEAT_FAILED],
+    ])(
+        'says that a %s run failed when it was stopped before its last answer came',
+        async (kind, actionType) => {
+            const errorMessage = 'The run reached its time limit of 60 seconds and was stopped.';
+            dispatch.mockImplementation(async () => {
+                runs.findById.mockResolvedValue({
+                    triggerKind: kind,
+                    status: 'failed',
+                    errorMessage,
+                });
+                return answer;
+            });
+            runs.findById.mockResolvedValue({ triggerKind: kind });
+
+            await makeService().execute({ ...run, kind });
+
+            const ended = rows[rows.length - 1];
+            expect(ended).toMatchObject({ actionType, status: ActivityStatus.FAILED });
+            expect(ended.details.errorMessage).toBe(errorMessage);
+        },
+    );
+
     it('never lets the activity list stop a run', async () => {
         runs.findById.mockRejectedValue(new Error('database gone'));
 

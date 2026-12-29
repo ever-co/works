@@ -1,7 +1,7 @@
 'use client';
 
 import { RecordVisibilityPanel } from '@/components/record-visibility';
-import { useRef, useState, useTransition, type ReactNode } from 'react';
+import { useState, useTransition, type ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 import { ArrowLeft, ArrowUpRight, Loader2, Pencil } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -11,10 +11,6 @@ import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
 import { CollapsibleMarkdown } from '@/components/markdown/CollapsibleMarkdown';
 import { MarkdownField } from '@/components/markdown/MarkdownField';
-// Priority dot/tone — shared so the detail rail and the New Task form
-// picker cannot drift apart. Labels stay in the `tasksPage.priority`
-// i18n namespace.
-import { TASK_PRIORITY_PRESENTATION } from '@/lib/task-priorities/catalog';
 import type {
     Task,
     TaskActivityRow,
@@ -25,16 +21,16 @@ import type {
     TaskSubtasksMeta,
 } from '@/lib/api/tasks';
 import type { AgentRunSession } from '@/lib/api/agents.shared';
-import {
-    postTaskChatAction,
-    transitionTaskBoardAction,
-    updateTaskAction,
-} from '@/app/actions/tasks';
+import { transitionTaskBoardAction, updateTaskAction } from '@/app/actions/tasks';
 import { taskRefusalText } from '@/lib/tasks/task-refusal-text.shared';
 import { TaskScheduleSection } from './TaskScheduleSection';
-import { TaskChatMessageText } from './TaskChatMessageText';
+import { TaskTitleEditor } from './TaskTitleEditor';
+import { TaskLabelsField, TaskPriorityField } from './TaskPriorityLabelsEditor';
+import { TaskChatMessageBody } from './TaskChatMessageBody';
 import type { TaskChatAuthorWords } from './task-chat-author';
 import { TaskChatAuthorName } from './TaskChatAuthorName';
+import { TaskChatComposer } from './TaskChatComposer';
+import { TaskChatFiles } from './TaskChatFiles';
 import { TaskPlanningSection } from './TaskPlanningSection';
 import { TaskSubtasksSection } from './TaskSubtasksSection';
 import { TaskActivitySection } from './TaskActivitySection';
@@ -46,6 +42,7 @@ import { TaskCostSection } from './TaskCostSection';
 import { TaskRunControls, type TaskRunOpenQuestion } from './TaskRunControls';
 import { TaskRunsHistory } from './TaskRunsHistory';
 import { RunWithAgentMenu } from './RunWithAgentMenu';
+import { TaskSendBackButton } from './TaskSendBackButton';
 import { TaskDecisionConflicts } from './TaskDecisionConflicts';
 import { TaskDeleteButton } from './TaskDeleteButton';
 import { WorkSelect } from './WorkSelect';
@@ -54,13 +51,6 @@ import { TaskExtraReposPicker } from './TaskExtraReposPicker';
 import type { TaskExtraRepo } from '@ever-works/contracts';
 import { MissionSelect } from './MissionSelect';
 import { IdeaSelect } from './IdeaSelect';
-// Skills feature — invocation slugs. Task chat is the surface whose
-// messages run through `AgentRunService` with kind='chat', which is
-// where a leading `/<invocation-slug>` is resolved server-side; the
-// popup is the discovery affordance for it.
-import { SlashCommandPopup, useSlashCommands } from '@/components/skills/SlashCommandAutocomplete';
-import { MentionPicker } from '@/components/ai/conversations/MentionPicker';
-import { useTaskMentionPicker } from './use-task-mention-picker';
 import { readableErrorMessage } from '@/lib/readable-error-message';
 
 // Status tones + dots mirror /tasks (TasksList) so colours stay
@@ -121,6 +111,8 @@ const NEXT_STATUS: Record<TaskStatus, TaskStatus[]> = {
  */
 export function TaskDetailClient({
     task,
+    canEdit = false,
+    meId = null,
     initialChat,
     initialAttachments = [],
     initialChatError = null,
@@ -143,6 +135,10 @@ export function TaskDetailClient({
     peopleSection = null,
 }: {
     task: Task;
+    /** The Task's owner: only they may edit its title, priority and labels, or send it back. */
+    canEdit?: boolean;
+    /** The person looking at the page: they may change their own new messages. */
+    meId?: string | null;
     /**
      * Tasks on computers (FL-15 P1) — **Fix with an agent on this computer**
      * beside Run with agent, and the **Computer** block after the run
@@ -214,14 +210,9 @@ export function TaskDetailClient({
     const dateTimeText = useDateTimeText();
     const tTasks = useTranslations('dashboard.tasksPage');
     const tStatus = useTranslations('dashboard.tasksPage.status');
-    const tPriority = useTranslations('dashboard.tasksPage.priority');
     const [messages, setMessages] = useState(initialChat);
     const [currentStatus, setCurrentStatus] = useState<TaskStatus>(task.status);
-    const [draft, setDraft] = useState('');
-    const draftRef = useRef<HTMLTextAreaElement | null>(null);
-    const [pendingPost, startPost] = useTransition();
     const [pendingTransition, startTransition] = useTransition();
-    const [postError, setPostError] = useState<string | null>(null);
     const [transitionError, setTransitionError] = useState<string | null>(null);
     const [description, setDescription] = useState(task.description ?? '');
     const [editingDesc, setEditingDesc] = useState(false);
@@ -245,41 +236,20 @@ export function TaskDetailClient({
     const [pendingIdea, startIdea] = useTransition();
     const [ideaError, setIdeaError] = useState<string | null>(null);
     const router = useRouter();
-    // Re-litigation guard (memory upgrades M6). Bumped after a
+    // Re-litigation guard (memory upgrades M6). Bumped after a title or
     // description save so the conflict check re-runs against the new
     // intent — "created OR its description is edited".
     const [conflictKey, setConflictKey] = useState(0);
 
-    // Skills feature — `/slug` completions for the chat draft.
-    const slash = useSlashCommands({
-        value: draft,
-        onChange: setDraft,
-        disabled: pendingPost,
-        inputRef: draftRef,
-    });
-    const mentions = useTaskMentionPicker({
-        taskId: task.id,
-        textareaRef: draftRef,
-        onInsert: setDraft,
-        disabled: pendingPost,
-    });
+    const handleMessageSent = (sent: TaskChatMessage) => setMessages((prev) => [...prev, sent]);
 
-    const handlePost = (e: React.FormEvent) => {
-        e.preventDefault();
-        if (!draft.trim()) return;
-        setPostError(null);
-        startPost(() => {
-            void (async () => {
-                try {
-                    const message = await postTaskChatAction(task.id, draft.trim());
-                    setMessages((prev) => [...prev, message]);
-                    setDraft('');
-                    mentions.update('', 0);
-                } catch (err) {
-                    setPostError(readableErrorMessage(err, t('postFailed')));
-                }
-            })();
-        });
+    const handleMessageEdited = (edited: TaskChatMessage) => {
+        setMessages((prev) =>
+            prev.map((message) => {
+                if (message.id === edited.id) return edited;
+                return message;
+            }),
+        );
     };
 
     const handleTransition = (to: TaskStatus) => {
@@ -421,8 +391,7 @@ export function TaskDetailClient({
     // Statuses reachable from the current one — drives which workflow
     // buttons are clickable vs. shown disabled.
     const allowedNext = new Set(NEXT_STATUS[currentStatus] ?? []);
-    const labels = task.labels ?? [];
-    const priority = TASK_PRIORITY_PRESENTATION[task.priority];
+    const canSendBack = canEdit && currentStatus === 'in_review';
 
     return (
         <div className="max-w-screen-xl mx-auto p-6 wrap-break-word">
@@ -450,20 +419,18 @@ export function TaskDetailClient({
                             title. Buttons fill that line, but beside the title nearly all free
                             room is the title's (999 to 1), so they stay at the end. */}
                         <div className="flex flex-wrap items-start justify-between gap-3">
-                            <div
-                                data-title={task.title}
-                                className="min-w-0 flex-[999_1_auto] text-2xl font-semibold leading-tight before:invisible before:block before:h-0 before:max-w-[22rem] before:overflow-hidden before:whitespace-nowrap before:content-[attr(data-title)]"
-                            >
-                                <h1 className="w-0 min-w-full text-text dark:text-text-dark">
-                                    {task.title}
-                                </h1>
-                            </div>
+                            <TaskTitleEditor
+                                task={task}
+                                canEdit={canEdit}
+                                onSaved={() => setConflictKey((prev) => prev + 1)}
+                            />
                             <div className="relative flex grow flex-wrap items-center gap-1.5">
                                 {/* Keyed on the assignment: the picker
                                     caches its candidate list on first open,
                                     so re-assigning must remount it rather
                                     than leave a stale list behind. */}
                                 <RunWithAgentMenu key={agentId ?? 'no-agent'} taskId={task.id} />
+                                {canSendBack && <TaskSendBackButton taskId={task.id} />}
                                 {fleetAction}
                                 {upstreamAction}
                                 {watchAction}
@@ -695,10 +662,12 @@ export function TaskDetailClient({
                                                     {m.editedAt && ` · ${t('edited')}`}
                                                 </span>
                                             </div>
-                                            <p className="text-sm text-text dark:text-text-dark mt-1 whitespace-pre-wrap">
-                                                {/* APW-08 T54 — a keyed post in the reader's locale; else the body. */}
-                                                <TaskChatMessageText message={m} />
-                                            </p>
+                                            <TaskChatMessageBody
+                                                message={m}
+                                                meId={meId}
+                                                onEdited={handleMessageEdited}
+                                            />
+                                            <TaskChatFiles files={m.attachments ?? []} />
                                             {(m.mentions ?? []).length > 0 && (
                                                 <div className="mt-2 flex flex-wrap gap-1">
                                                     {(m.mentions ?? []).map((mention, i) => (
@@ -719,50 +688,11 @@ export function TaskDetailClient({
                             </ul>
                         )}
 
-                        <form
-                            onSubmit={handlePost}
-                            className="relative mt-5 pt-4 border-t border-border/40 dark:border-border-dark/40 space-y-2"
-                        >
-                            <SlashCommandPopup state={slash} />
-                            <MentionPicker state={mentions} />
-                            <textarea
-                                ref={draftRef}
-                                value={draft}
-                                onChange={(e) => {
-                                    setDraft(e.target.value);
-                                    mentions.update(e.target.value, e.target.selectionStart);
-                                }}
-                                onSelect={(e) =>
-                                    mentions.update(
-                                        e.currentTarget.value,
-                                        e.currentTarget.selectionStart,
-                                    )
-                                }
-                                onKeyDown={(e) => {
-                                    if (mentions.handleKeyDown(e)) return;
-                                    slash.handleKeyDown(e);
-                                }}
-                                // The API's chat body cap (16384 characters).
-                                maxLength={16384}
-                                rows={3}
-                                placeholder={t('draftPlaceholder')}
-                                className="w-full rounded-md border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark p-3 text-sm text-text dark:text-text-dark"
-                            />
-                            {postError && (
-                                <p className="text-xs text-danger" role="alert">
-                                    {postError}
-                                </p>
-                            )}
-                            <div className="flex justify-end">
-                                <Button
-                                    type="submit"
-                                    size="sm"
-                                    disabled={pendingPost || !draft.trim()}
-                                >
-                                    {pendingPost ? '…' : t('post')}
-                                </Button>
-                            </div>
-                        </form>
+                        <TaskChatComposer
+                            taskId={task.id}
+                            workId={workId}
+                            onSent={handleMessageSent}
+                        />
                     </section>
 
                     {/* APW-08 T27 — Cost, last: the Task's runs, their receipts and the total
@@ -793,28 +723,10 @@ export function TaskDetailClient({
                                 </span>
                             </DetailRow>
                             <DetailRow label={t('priority')}>
-                                <span
-                                    className={`inline-flex items-center gap-1.5 text-xs font-medium ${priority.tone}`}
-                                >
-                                    <span className={`w-2 h-2 rounded-full ${priority.dot}`} />
-                                    {tPriority(task.priority)}
-                                </span>
+                                <TaskPriorityField task={task} canEdit={canEdit} />
                             </DetailRow>
                             <DetailRow label={t('labels')}>
-                                {labels.length > 0 ? (
-                                    <div className="flex flex-wrap gap-1.5">
-                                        {labels.map((l) => (
-                                            <span
-                                                key={l}
-                                                className="text-[10px] px-1.5 py-0.5 rounded bg-surface-secondary dark:bg-surface-secondary-dark text-text-secondary"
-                                            >
-                                                {l}
-                                            </span>
-                                        ))}
-                                    </div>
-                                ) : (
-                                    <span className="text-xs text-text-muted">—</span>
-                                )}
+                                <TaskLabelsField task={task} canEdit={canEdit} />
                             </DetailRow>
                             {/* Work / Mission / Idea are the three SCOPE owners and
                                 sit together; Agent (who works it) follows. All

@@ -457,6 +457,21 @@ describe('orderLauncherItems — FR-4 panel maxima vs FR-34 response cap', () =>
         });
         expect(manage.worksTotal).toBe(3);
     });
+
+    it('counts the live Works the person has hidden, and nothing else (S13)', () => {
+        const items = [
+            { ...work('hidden', T1), visible: false },
+            { ...work('hidden-too', T1), visible: false },
+            { ...work('hidden-not-live', T1), visible: false, manageState: 'notLive' as const },
+            { ...work('shown', T1), visible: true },
+            { ...work('platform', T1), kind: 'platform' as const, visible: false },
+        ];
+        const scopeKey = LAUNCHER_PERSONAL_SCOPE_KEY;
+
+        expect(orderLauncherItems(items, [], { scopeKey }).worksHidden).toBe(2);
+        expect(orderLauncherItems(items, [], { scopeKey, filter: 'shown' }).worksHidden).toBe(2);
+        expect(orderLauncherItems([work('w1', T1)], [], { scopeKey }).worksHidden).toBe(0);
+    });
 });
 
 describe('orderLauncherItems — the Manage apps filter (FR-63)', () => {

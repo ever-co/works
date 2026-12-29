@@ -14,8 +14,12 @@ export {
     FeedTooManyAgentsError,
     encodeFeedCursor,
     decodeFeedCursor,
+    encodeFeedWindow,
+    decodeFeedWindow,
     type FeedPageQuery,
 } from './feed.service';
+export { FeedReadStateService, type FeedSeenRequest } from './feed-read-state.service';
+export { FeedAwaySummaryService } from './feed-away-summary.service';
 export {
     resolveFeedKind,
     buildFeedKindSets,

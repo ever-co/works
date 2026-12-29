@@ -3,10 +3,10 @@
 import { useMemo, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { AlertCircle, Download } from 'lucide-react';
-import { cn } from '@/lib/utils/cn';
-import { Button } from '@/components/ui/button';
 import { UsageByDayChart } from '@/components/settings/usage/UsageByDayChart';
 import { UsageBreakdownChart } from '@/components/settings/usage/UsageBreakdownChart';
+import { PriceListLink } from '@/components/settings/billing/PriceListLink';
+import { WindowButton } from '@/components/settings/usage/WindowButton';
 import {
     type CreditsPricing,
     buildUsageExportQuery,
@@ -219,15 +219,14 @@ export function UsageCreditsSettings({
                     data-testid="usage-period-bar"
                 >
                     {USAGE_ROLLING_PERIODS.map((range) => (
-                        <Button
+                        <WindowButton
                             key={range}
-                            variant={period === range ? 'primary' : 'secondary'}
-                            className={cn('text-xs px-3 py-1')}
-                            data-testid={`usage-range-${range}`}
+                            isChosen={period === range}
+                            testId={`usage-range-${range}`}
                             onClick={() => handlePeriodChange(range)}
                         >
                             {t(`charts.range${range}`)}
-                        </Button>
+                        </WindowButton>
                     ))}
                     <select
                         aria-label={t('period.monthLabel')}
@@ -353,6 +352,9 @@ export function UsageCreditsSettings({
                           })}
                 </p>
             ) : null}
+            <div className="-mt-4">
+                <PriceListLink testId="usage-price-list-link" />
+            </div>
 
             {/* ── §4.3 — usage per day ─────────────────────────────── */}
             <ChartCard title={t('charts.byDay')}>

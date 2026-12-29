@@ -12,11 +12,14 @@ export * from './roster-blueprints';
 export * from './roster-skill-binder.port';
 export * from './roster-provisioning.service';
 export * from './agent-file.service';
+export * from './context-file-history.service';
 export * from './agent-schedule-dispatcher.service';
 export * from './agent-export.service';
 export * from './prompt-assembler.service';
+export * from './context-budget.service';
 export * from './agent-run.service';
 export * from './run-budget-stop';
+export * from './agent-prompt-preview.service';
 // Session detail (Feature K) — timeline-capture constants + preview
 // helpers, shared with the api-side detail endpoint.
 export * from './run-capture';
@@ -93,6 +96,8 @@ export * from './terminal-transcript.module';
 export * from './agent-run-canceller';
 export * from './agent-run-abort';
 export * from './agent-run-sweeper.service';
+export * from './run-failure-code';
+export * from './run-time-limit';
 export * from './agent-run-post-processor';
 export * from './agent-ai-dispatch-facade';
 export * from './agent-git-facade';
@@ -121,6 +126,8 @@ export * from './budget-period';
 export * from './guardrails';
 export * from './heartbeat-cron';
 export * from './scorecard';
+export * from './scorecard-counts';
+export * from './agent-scorecard.service';
 export * from './types';
 // Re-export the entity types so api callers don't need a deep import.
 export {
@@ -135,6 +142,7 @@ export {
     type AgentPermissions,
     type AgentScorecardMetric,
     type AgentScorecardPeriod,
+    type AgentScorecardSource,
     type AgentTarget,
 } from '../entities/agent.entity';
 export { AgentBudget, type AgentBudgetIntervalUnit } from '../entities/agent-budget.entity';

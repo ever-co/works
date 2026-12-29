@@ -207,6 +207,8 @@ export interface OrderLauncherItemsResult<T extends LauncherOrderableItem> {
      * it, because the Works it names are the ones this request is about.
      */
     worksTotal: number;
+    /** Live Works the person has hidden in this scope, whatever the filter, the cap or `includeHidden`. */
+    worksHidden: number;
     /**
      * `true` when the response holds fewer items than the set it was asked for —
      * either because a section hit spec FR-4's maximum or because the response
@@ -373,6 +375,8 @@ export function orderLauncherItems<T extends LauncherOrderableItem>(
     // the filter narrows the set and before the cap shortens it.
     const total = eligible.length;
 
+    const worksHidden = items.filter(isHiddenLiveWork).length;
+
     // The filter narrows the ELIGIBLE set, and the cap then applies to what is
     // left. That order is the whole of FR-63's "no eligible item is
     // unreachable": filtering after the cap could only ever answer from the 200
@@ -420,6 +424,7 @@ export function orderLauncherItems<T extends LauncherOrderableItem>(
         items: numberWithinSections(capped),
         total,
         worksTotal,
+        worksHidden,
         truncated: capped.length < matching.length,
         pinnedTotal: pinnedKeys.length,
     };
@@ -463,6 +468,12 @@ export function reorderSection(
     keys.splice(target, 0, moved);
 
     return keys.map((key, order) => ({ key, order }));
+}
+
+/** A Work that would be on the panel had the person not hidden it (S13). */
+function isHiddenLiveWork(item: LauncherOrderableItem): boolean {
+    const isLive = (item.manageState ?? 'listed') === 'listed';
+    return item.kind === 'work' && item.visible === false && isLive;
 }
 
 /** `['global', <active>]`, deduped — FR-62's merged view for one request. */

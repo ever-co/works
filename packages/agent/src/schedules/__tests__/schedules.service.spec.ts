@@ -1,7 +1,7 @@
 import { SchedulesService } from '../schedules.service';
 import { AgentStatus } from '../../entities/agent.entity';
 import { MissionType, MissionStatus } from '../../entities/mission.entity';
-import { WorkScheduleStatus, WorkScheduleCadence } from '../../entities/types';
+import { WorkMemberRole, WorkScheduleStatus, WorkScheduleCadence } from '../../entities/types';
 
 function makeRepo(rows: unknown[]) {
     return {
@@ -1046,5 +1046,70 @@ describe('SchedulesService — the App Works upstream sync source (APW-02 T53)',
                 where: expect.objectContaining({ userId: 'user-1', kind: 'app' }),
             }),
         );
+    });
+});
+
+describe('SchedulesService — the update schedules of shared Works', () => {
+    const NEXT = new Date('2026-12-29T09:00:00.000Z');
+
+    function sharedWorksService(role: WorkMemberRole | null, status = WorkScheduleStatus.ACTIVE) {
+        const updateOf = (id: string, ownerId: string) => ({
+            id: `ws-${id}`,
+            workId: id,
+            work: { id, name: id, status: 'active', userId: ownerId },
+            cadence: WorkScheduleCadence.DAILY,
+            nextRunAt: NEXT,
+            lastRunAt: null,
+            lastRunStatus: null,
+            status,
+        });
+        const members = role ? [{ workId: 'work-shared', userId: 'user-1', role }] : [];
+        const workMemberRepo = makeRepo(members);
+        const service = new SchedulesService(
+            makeRepo([]) as never,
+            makeRepo([]) as never,
+            makeWorkScheduleRepo([
+                updateOf('work-own', 'user-1'),
+                updateOf('work-shared', 'user-2'),
+            ]) as never,
+            makeRepo([]) as never,
+            makeRepo([]) as never,
+            makeRepo([]) as never,
+            undefined,
+            undefined,
+            undefined,
+            undefined,
+            undefined,
+            workMemberRepo as never,
+        );
+        return { service, workMemberRepo };
+    }
+
+    const rowOf = async (service: SchedulesService, workId: string) => {
+        const page = await service.getPage(SCOPE);
+        return page.items.find((item) => item.ownerId === workId);
+    };
+
+    it.each([
+        [WorkMemberRole.EDITOR, true],
+        [WorkMemberRole.VIEWER, false],
+        [null, false],
+    ])('a member with the role %s may control the schedule: %s', async (role, mayControl) => {
+        const { service } = sharedWorksService(role);
+        const shared = await rowOf(service, 'work-shared');
+        expect(shared?.controls?.runNow).toBe(mayControl);
+        expect(shared?.controls?.pause).toBe(mayControl);
+        const reason = mayControl ? undefined : 'workReadOnly';
+        expect(shared?.controls?.disabledReasons.pause).toBe(reason);
+        expect((await rowOf(service, 'work-own'))?.controls?.pause).toBe(true);
+    });
+
+    it('a paused update schedule shows no next run, because nothing runs', async () => {
+        const { service } = sharedWorksService(WorkMemberRole.EDITOR, WorkScheduleStatus.PAUSED);
+        expect(await rowOf(service, 'work-own')).toMatchObject({
+            status: 'paused',
+            nextRunAt: null,
+            nextRunReasonKey: 'paused',
+        });
     });
 });

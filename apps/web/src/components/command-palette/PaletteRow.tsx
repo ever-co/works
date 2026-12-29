@@ -2,6 +2,7 @@
 
 import { Command } from 'cmdk';
 import { ArrowRight, PanelLeft } from 'lucide-react';
+import { useDateTimeText } from '@/components/ui/show-datetime';
 import { directionOfText } from '@/lib/utils/bidi';
 import { cn } from '@/lib/utils/cn';
 import type { PaletteRow as PaletteRowModel } from './registry/sections';
@@ -12,20 +13,34 @@ const ICONS_WITH_A_SIDE = new Set([ArrowRight, PanelLeft]);
 interface PaletteRowProps {
     row: PaletteRowModel;
     onActivate: (row: PaletteRowModel) => void;
+    /** A click on a row that cannot be chosen: the reason is read out. */
+    onBlocked?: (reason: string) => void;
 }
 
 /**
  * One palette row: icon · title · optional secondary line · optional status
  * badge. Status is always a text badge, never colour alone. Rows are at least
- * 44 px tall on small screens so they stay comfortable touch targets.
+ * 44 px tall on small screens so they stay comfortable touch targets. A row that
+ * cannot be chosen says why at its end, in place of the status, and the list
+ * primitive keeps it out of the keys and the clicks.
  */
-export function PaletteRow({ row, onActivate }: PaletteRowProps) {
+export function PaletteRow({ row, onActivate, onBlocked }: PaletteRowProps) {
+    const dateTimeText = useDateTimeText();
+    const start = row.startsAt ? dateTimeText(row.startsAt) : null;
+    const subtitle = [row.subtitle, start].filter(Boolean).join(' · ');
     const Icon = row.icon;
     const hasASide = ICONS_WITH_A_SIDE.has(row.icon);
+    const isDisabled = Boolean(row.disabledReason);
+    // The list primitive drops the click handler of a disabled row, but not this one.
+    const onClickCapture = () => {
+        if (row.disabledReason) onBlocked?.(row.disabledReason);
+    };
     return (
         <Command.Item
             value={row.key}
+            disabled={isDisabled}
             onSelect={() => onActivate(row)}
+            onClickCapture={onClickCapture}
             data-testid="command-palette-row"
             data-row-key={row.key}
             data-action={row.action.type}
@@ -47,16 +62,24 @@ export function PaletteRow({ row, onActivate }: PaletteRowProps) {
                 <span dir={directionOfText(row.name ?? row.title)} className="block truncate">
                     {row.title}
                 </span>
-                {row.subtitle ? (
+                {subtitle ? (
                     <span
-                        dir={directionOfText(row.subtitle)}
+                        dir={directionOfText(subtitle)}
                         className="block truncate text-xs text-text-muted dark:text-text-muted-dark"
                     >
-                        {row.subtitle}
+                        {subtitle}
                     </span>
                 ) : null}
             </span>
-            {row.badge ? (
+            {row.disabledReason ? (
+                <span
+                    data-testid="command-palette-row-reason"
+                    className="max-w-[45%] shrink-0 text-end text-xs"
+                >
+                    {row.disabledReason}
+                </span>
+            ) : null}
+            {row.badge && !isDisabled ? (
                 <span
                     data-testid="command-palette-row-badge"
                     className={cn(

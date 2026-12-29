@@ -389,6 +389,8 @@ describe('Generation per kind, end to end (chip kind -> template -> generation -
             getWebUrl: jest.fn().mockResolvedValue('https://github.com/ever-works/kiln'),
             getStatus: jest.fn().mockResolvedValue([{ path: WEB_TEMPLATE_SITE_CONFIG_PATH }]),
             removeLocalDir: jest.fn().mockResolvedValue(undefined),
+            listFileCommits: jest.fn().mockResolvedValue([]),
+            getFileContent: jest.fn().mockResolvedValue(null),
         };
         model = modelDouble();
         pipelineOrchestrator = {
@@ -1025,6 +1027,133 @@ describe('Generation per kind, end to end (chip kind -> template -> generation -
             ),
         ).resolves.not.toHaveProperty('siteContentWritten');
         expect(await readSiteYml()).toMatchObject({ name: 'Kiln Studio' });
+    });
+
+    describe('a landing page a person changed after its last run', () => {
+        const work = workOf('landing-page');
+        const recreate = { ...firstRun, generation_method: GenerationMethod.RECREATE };
+        const marksFile = () => path.join(dataDir, '.works', 'site-content.json');
+
+        type RunResult = {
+            success: boolean;
+            keptSiteSections?: string[];
+            stats?: { changelog?: { summary?: string } };
+        };
+
+        async function run(request = updateRun, options = {}): Promise<RunResult> {
+            return (await generator.initialize(work, user, request, options)) as RunResult;
+        }
+
+        async function changePrice(price: string): Promise<void> {
+            const site = (await readSiteYml()) as unknown as SiteContent;
+            site.pricing.plans[0].price = price;
+            await writeFile(path.join(dataDir, 'site.yml'), yaml.stringify(site));
+        }
+
+        async function storedCopy() {
+            const site = (await readSiteYml()) as unknown as SiteContent;
+            return { name: site.name, price: site.pricing.plans[0].price };
+        }
+
+        beforeEach(async () => {
+            await run(firstRun);
+        });
+
+        it('keeps the changed section on every later run and writes the others new', async () => {
+            await changePrice('$49');
+
+            const result = await run();
+
+            expect(await storedCopy()).toEqual({ name: 'Kiln & Co 2', price: '$49' });
+            expect(result.keptSiteSections).toEqual(['Plans']);
+            expect(result.stats?.changelog?.summary).toBe(
+                'Kept the sections a person changed: Plans',
+            );
+            const [prompt] = model.askJson.mock.calls.at(-1) ?? [];
+            expect(prompt).toContain('$49');
+
+            await run();
+            expect(await storedCopy()).toEqual({ name: 'Kiln & Co 3', price: '$49' });
+        });
+
+        it('keeps what is saved while the AI writes', async () => {
+            const answer = model.askJson.getMockImplementation();
+            model.askJson.mockImplementationOnce(async (prompt, schema) => {
+                await changePrice('$51');
+                return answer!(prompt, schema);
+            });
+
+            await run();
+
+            expect(await storedCopy()).toEqual({ name: 'Kiln & Co 2', price: '$51' });
+        });
+
+        it('writes everything new on a recreate', async () => {
+            const { price } = await storedCopy();
+            await changePrice('$49');
+
+            const result = await run(recreate);
+
+            expect(await storedCopy()).toEqual({ name: 'Kiln & Co 2', price });
+            expect(result).not.toHaveProperty('keptSiteSections');
+        });
+
+        it('keeps what is saved while a recreate is at work', async () => {
+            const answer = model.askJson.getMockImplementation();
+            model.askJson.mockImplementationOnce(async (prompt, schema) => {
+                await changePrice('$51');
+                return answer!(prompt, schema);
+            });
+
+            await run(recreate);
+
+            expect(await storedCopy()).toEqual({ name: 'Kiln & Co 2', price: '$51' });
+        });
+
+        describe('when its copy was written before runs left marks', () => {
+            let written: string;
+
+            beforeEach(async () => {
+                written = await readFile(path.join(dataDir, 'site.yml'), 'utf-8');
+                await rm(marksFile());
+                await changePrice('$49');
+            });
+
+            it('finds the change in the history of the file', async () => {
+                gitFacade.listFileCommits.mockResolvedValue([
+                    { sha: 'c2', message: 'Correct the price' },
+                    { sha: 'c1', message: 'update items' },
+                ]);
+                gitFacade.getFileContent.mockImplementation(
+                    async (_owner, _repo, _path, _options, sha) =>
+                        sha === 'c1' ? { content: written, encoding: 'utf-8' } : null,
+                );
+
+                const result = await run();
+
+                expect(await storedCopy()).toEqual({ name: 'Kiln & Co 2', price: '$49' });
+                expect(result.keptSiteSections).toEqual(['Plans']);
+            });
+
+            it('leaves all of the copy, and says so, when the history does not tell', async () => {
+                const logCollector = {
+                    log: jest.fn(),
+                    message: jest.fn(),
+                    getRecentLogs: jest.fn().mockReturnValue([]),
+                };
+
+                const result = await run(updateRun, { logCollector });
+
+                expect(result.success).toBe(true);
+                expect(await storedCopy()).toEqual({ name: 'Kiln & Co', price: '$49' });
+                expect(logCollector.message).toHaveBeenCalledWith(
+                    expect.stringContaining('left all of it as it was'),
+                    'warn',
+                );
+                // The next run looks again: nothing is marked as a person's change.
+                await expect(readFile(marksFile(), 'utf-8')).rejects.toThrow('ENOENT');
+            });
+        });
     });
 
     it('knowledge-base: articles are grouped in sections, stored as categories', async () => {

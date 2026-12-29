@@ -131,13 +131,32 @@ export function resolveTasksBoardDoneWindow(
     );
 }
 
+// ── Board switches: on or off, and off leaves no trace in the address ───
+
 /** `?waiting=1`: the board shows only Tasks with an open decision for the person looking at it. */
 export const TASKS_BOARD_WAITING_PARAM = 'waiting';
 
-export const TASKS_BOARD_WAITING_ON = '1';
+/** `?subtasks=1`: every sub-task has a card of its own. */
+export const TASKS_BOARD_SUBTASKS_PARAM = 'subtasks';
 
-/** Only the exact value turns the filter on. Reads the first value of a repeated parameter. */
-export function resolveTasksBoardWaiting(url: string | string[] | null | undefined): boolean {
+/** `?templates=1`: the recurring Tasks stand in the columns as cards too. */
+export const TASKS_BOARD_TEMPLATES_PARAM = 'templates';
+
+/** `?recurring=1`: the strip above the columns names every recurring Task. */
+export const TASKS_BOARD_RECURRING_PARAM = 'recurring';
+
+export const TASKS_BOARD_SWITCH_ON = '1';
+
+/** Only the exact value turns a switch on. Reads the first value of a repeated parameter. */
+export function isTasksBoardSwitchOn(url: string | string[] | null | undefined): boolean {
     const value = Array.isArray(url) ? url[0] : url;
-    return value === TASKS_BOARD_WAITING_ON;
+    return value === TASKS_BOARD_SWITCH_ON;
+}
+
+export function setTasksBoardSwitch(params: URLSearchParams, name: string, isOn: boolean): void {
+    if (isOn) {
+        params.set(name, TASKS_BOARD_SWITCH_ON);
+    } else {
+        params.delete(name);
+    }
 }

@@ -395,7 +395,7 @@ export class TeamsService {
             // boundary (one user listing others) and `User` holds
             // `password`, `emailVerificationToken`, `passwordResetToken` and
             // `magicLinkToken`. An allowlist cannot leak a column added later.
-            select: ['id', 'username', 'email', 'avatar'],
+            select: ['id', 'username', 'displayName', 'email', 'avatar'],
             order: { username: 'ASC' },
             take: ORG_USER_DIRECTORY_LIMIT,
         });
@@ -403,6 +403,7 @@ export class TeamsService {
         return rows.map((user) => ({
             id: user.id,
             username: user.username,
+            displayName: user.displayName ?? null,
             email: user.email ?? null,
             avatar: user.avatar ?? null,
         }));

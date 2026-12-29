@@ -225,10 +225,30 @@ describe('IntegrationMissionsController', () => {
             'mission-1',
             'cancelled',
             expect.anything(),
+            'Gauzy',
         );
         // Already there: a no-op.
         await paused.controller.update(user, 'mission-1', { status: 'paused' }, undefined, res());
         expect(paused.missions.pause).not.toHaveBeenCalled();
+    });
+
+    it('PATCH completes as the owner when the integration acts for the owner', async () => {
+        const { controller, missions } = setup('active');
+        const actingUser = {
+            userId: 'owner-1',
+            authMethod: 'integration',
+            integration: { ...principal, actAsUserId: 'owner-1' },
+        } as never;
+
+        await controller.update(actingUser, 'mission-1', { status: 'completed' }, undefined, res());
+
+        expect(missions.complete).toHaveBeenCalledWith(
+            'owner-1',
+            'mission-1',
+            null,
+            expect.anything(),
+            undefined,
+        );
     });
 
     it('PUT goals unlinks the missing, links the new (demotions before the primary), at most one primary', async () => {
