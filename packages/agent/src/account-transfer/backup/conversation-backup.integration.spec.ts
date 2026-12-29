@@ -57,13 +57,14 @@ function contextFor(
     };
 }
 
-it('keeps only safe conversation history in the downloaded workspace archive', async () => {
+async function checkArchive(organizationId: string | null, fullHistory: boolean) {
     await withConversations(async (dataSource) => {
         const source = new TypeOrmBackupRowSource(dataSource);
         const clean = randomUUID();
         const labelled = randomUUID();
         const historical = randomUUID();
-        const organizationId = randomUUID();
+        const legacy = randomUUID();
+        const lastMessageAt = new Date('2026-09-16T12:15:00Z');
         const base = { tenantId: randomUUID(), organizationId, userId: randomUUID() };
         const marked = 'SYNTHETIC_PROTECTED_TITLE';
         const receipt = {
@@ -75,7 +76,13 @@ it('keeps only safe conversation history in the downloaded workspace archive', a
         const repository = dataSource.getRepository('Conversation');
         await repository.insert([
             { ...base, id: clean, title: 'Release notes', metadata: { aiTitle: true } },
-            { ...base, id: labelled, title: marked, providerId: DISPLAY_ONLY_CONTEXT },
+            {
+                ...base,
+                id: labelled,
+                title: marked,
+                providerId: DISPLAY_ONLY_CONTEXT,
+                lastMessageAt,
+            },
             {
                 ...base,
                 id: historical,
@@ -84,7 +91,7 @@ it('keeps only safe conversation history in the downloaded workspace archive', a
             },
             { ...base, id: randomUUID(), title: 'Other member', userId: randomUUID() },
             { ...base, id: randomUUID(), title: 'Other tenant', tenantId: randomUUID() },
-            { ...base, id: randomUUID(), title: 'No tenant', tenantId: null },
+            { ...base, id: legacy, title: 'No tenant', tenantId: null },
             {
                 ...base,
                 id: randomUUID(),
@@ -92,7 +99,7 @@ it('keeps only safe conversation history in the downloaded workspace archive', a
                 organizationId: randomUUID(),
             },
         ]);
-        const context = contextFor(source, base, false);
+        const context = contextFor(source, base, fullHistory);
         const collector = BACKUP_COLLECTORS.get('communication')!;
         const plan = (await collector.plan(context)).find(
             (file) => file.file === 'conversations.jsonl',
@@ -122,17 +129,51 @@ it('keeps only safe conversation history in the downloaded workspace archive', a
             .split('\n')
             .map((line) => JSON.parse(line));
         expect(entry.records).toBe(emitted.length);
-        expect(emitted.map((row) => row.id).sort()).toEqual([clean, labelled, historical].sort());
+        const expected = [clean, labelled, historical];
+        if (organizationId === null) expected.push(legacy);
+        expect(emitted.map((row) => row.id).sort()).toEqual(expected.sort());
+        expect(checksum).toBe(entry.sha256);
+        // Keep only the existing history fields on both forms of protected summary.
+        for (const id of [labelled, historical]) {
+            expect(emitted.find((row) => row.id === id)).toEqual({
+                ...base,
+                id,
+                createdAt: expect.any(String),
+                updatedAt: expect.any(String),
+                lastMessageAt: id === labelled ? expect.stringMatching(/^2026-09-16/) : null,
+            });
+        }
+        if (organizationId === null) {
+            expect(emitted.find((row) => row.id === legacy)).toMatchObject({
+                userId: base.userId,
+                tenantId: null,
+                organizationId: null,
+                title: 'No tenant',
+            });
+        }
         expect(serialized).not.toContain(marked);
         expect(serialized).not.toContain(DISPLAY_ONLY_CONTEXT);
         expect(serialized).not.toContain(receipt.proof);
         expect(emitted.find((row) => row.id === clean)).toMatchObject({
+            ...base,
             title: 'Release notes',
             metadata: { wasSet: true },
         });
         expect(await repository.findOneBy({ id: historical })).toMatchObject({ title: marked });
     });
-});
+}
+
+it.each([
+    { scope: 'organization', fullHistory: false },
+    { scope: 'organization', fullHistory: true },
+    { scope: 'personal', fullHistory: false },
+    { scope: 'personal', fullHistory: true },
+])(
+    'keeps only safe conversation history in the downloaded workspace archive ($scope, full history $fullHistory)',
+    async ({ scope, fullHistory }) => {
+        await checkArchive(scope === 'personal' ? null : randomUUID(), fullHistory);
+    },
+);
 
 it('matches personal and organization tenant ownership before conversation paging', async () => {
     await withConversations(async (dataSource) => {
