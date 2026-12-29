@@ -9,13 +9,12 @@ import {
     type KbInheritanceMode,
     type KbInheritanceSettings,
 } from '@ever-works/contracts';
-import {
-    updateKbInheritanceAction,
-    type KbInheritanceProblem,
-} from '@/app/actions/works/kb-inheritance';
+import { updateKbInheritanceAction } from '@/app/actions/works/kb-inheritance';
 import { useKbValueLabel } from '@/components/kb/use-kb-value-label';
 import { Select } from '@/components/ui/select';
 import { useRouter } from '@/i18n/navigation';
+import { isLostAnswer } from '@/lib/lost-answer';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 
 interface KbCompanyDocumentsSettingsProps {
     readonly workId: string;
@@ -78,9 +77,10 @@ function CompanyDocumentsChoice({
 }: CompanyDocumentsChoiceProps) {
     const t = useTranslations('dashboard.workDetail.kb.companyDocuments');
     const router = useRouter();
+    const answerOf = useAnswerOf();
     const [modes, setModes] = useState(initialModes);
     const [isSaved, setIsSaved] = useState(false);
-    const [problem, setProblem] = useState<KbInheritanceProblem | null>(null);
+    const [problem, setProblem] = useState<string | null>(null);
     const [isSaving, startSaving] = useTransition();
 
     const choose = (documentClass: KbInheritableClass, mode: KbInheritanceMode) => {
@@ -89,7 +89,13 @@ function CompanyDocumentsChoice({
         setIsSaved(false);
         setProblem(null);
         startSaving(async () => {
-            const result = await updateKbInheritanceAction({ workId, documentClass, mode });
+            const saving = updateKbInheritanceAction({ workId, documentClass, mode });
+            const result = await answerOf(saving, { canRepeat: true });
+            if (isLostAnswer(result)) {
+                setModes(previous);
+                setProblem(result.error);
+                return;
+            }
             if (result.ok) {
                 setModes(result.modes);
                 setIsSaved(true);
@@ -98,7 +104,7 @@ function CompanyDocumentsChoice({
                 return;
             }
             setModes(previous);
-            setProblem(result.problem);
+            setProblem(t(result.problem));
         });
     };
 
@@ -122,7 +128,7 @@ function CompanyDocumentsChoice({
             )}
             {problem ? (
                 <p role="alert" className="text-red-700 dark:text-red-300">
-                    {t(problem)}
+                    {problem}
                 </p>
             ) : null}
             <p

@@ -69,6 +69,16 @@ describe('KbCompanyDocumentsSettings', () => {
         expect(refresh).not.toHaveBeenCalled();
     });
 
+    it('keeps the page and the old choice when the connection is lost', async () => {
+        save.mockRejectedValue(new TypeError('Failed to fetch'));
+        show(SETTINGS);
+        chooseForLegal('Use none');
+
+        expect((await screen.findByRole('alert')).textContent).toMatch(/try again/i);
+        expect(part('legal').getByRole('button').textContent).toContain('Use company documents');
+        expect(refresh).not.toHaveBeenCalled();
+    });
+
     it('shows the choice without a control to people who may not edit', () => {
         show(SETTINGS, false);
         expect(part('legal').getByText('Use company documents')).toBeTruthy();
