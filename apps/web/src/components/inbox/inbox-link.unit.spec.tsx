@@ -54,6 +54,7 @@ function decision(id: string): InboxDecision {
     return {
         ...message(id, { kind: 'escalation' }),
         decision: {
+            actionType: null,
             blocking: false,
             blockingReason: null,
             confidence: null,

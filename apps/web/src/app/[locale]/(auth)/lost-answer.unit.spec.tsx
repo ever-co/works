@@ -72,7 +72,7 @@ describe('the forms before sign-in when the connection drops', () => {
     });
 
     it('keeps the email address and the password of a sign-in', async () => {
-        renderInEnglish(<LoginClient availableSocialProviders={[]} />);
+        renderInEnglish(<LoginClient availableSocialProviders={[]} magicLinkEnabled={false} />);
         fill({ email: EMAIL, password: PASSWORD });
         await submit();
 
