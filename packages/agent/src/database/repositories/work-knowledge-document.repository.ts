@@ -389,41 +389,7 @@ export class WorkKnowledgeDocumentRepository {
             );
         }
 
-        if (opts.q) {
-            // Security: escape LIKE wildcards (%/_/\) in the user-supplied
-            // search term and pair each predicate with an explicit ESCAPE
-            // clause. The value is already bound, so this is not SQLi, but
-            // unescaped wildcards otherwise let a caller bypass the filter
-            // (e.g. `%`) or force an index-defeating leading-wildcard scan
-            // (DoS amplification within the caller's authorized Work/Org).
-            //
-            // Both sides are lower-cased (LOWER() on the column via
-            // `buildCaseInsensitiveLikeClause`, `.toLowerCase()` on the
-            // pattern via `prepareCaseInsensitiveContainsPattern`). SQLite's
-            // LIKE folds ASCII case for free; PostgreSQL's does not, so the
-            // previous bare LIKE made KB search case-SENSITIVE in stage and
-            // production while CI (SQLite) saw the correct results.
-            // Mirrors agent.repository.ts / work.repository.ts.
-            const searchPattern = prepareCaseInsensitiveContainsPattern(opts.q);
-            if (searchPattern) {
-                qb.andWhere(
-                    new Brackets((searchQb) => {
-                        searchQb
-                            .where(buildCaseInsensitiveLikeClause('doc.title', 'q'), {
-                                q: searchPattern,
-                            })
-                            .orWhere(buildCaseInsensitiveLikeClause('doc.description', 'q'), {
-                                q: searchPattern,
-                            });
-                        if (opts.searchBody) {
-                            searchQb.orWhere(buildCaseInsensitiveLikeClause('doc.metadata', 'q'), {
-                                q: searchPattern,
-                            });
-                        }
-                    }),
-                );
-            }
-        }
+        if (opts.q) this.andWhereContains(qb, opts.q, opts.searchBody);
 
         qb.orderBy('doc.updatedAt', 'DESC');
 
@@ -439,6 +405,58 @@ export class WorkKnowledgeDocumentRepository {
         const items = await qb.getMany();
 
         return { items, total };
+    }
+
+    /**
+     * Which of these documents contain the words in their title or description,
+     * and with `searchBody` in their text: the rule of `list`.
+     */
+    async findIdsContaining(ids: string[], q: string, searchBody = false): Promise<Set<string>> {
+        if (ids.length === 0) return new Set();
+        const qb = this.repository
+            .createQueryBuilder('doc')
+            .select('doc.id', 'id')
+            .where('doc.id IN (:...ids)', { ids });
+        this.andWhereContains(qb, q, searchBody);
+        const rows = await qb.getRawMany<{ id: string }>();
+        return new Set(rows.map((row) => row.id));
+    }
+
+    private andWhereContains(
+        qb: SelectQueryBuilder<WorkKnowledgeDocument>,
+        q: string,
+        searchBody = false,
+    ): void {
+        // Security: escape LIKE wildcards (%/_/\) in the user-supplied
+        // search term and pair each predicate with an explicit ESCAPE
+        // clause. The value is already bound, so this is not SQLi, but
+        // unescaped wildcards otherwise let a caller bypass the filter
+        // (e.g. `%`) or force an index-defeating leading-wildcard scan
+        // (DoS amplification within the caller's authorized Work/Org).
+        //
+        // Both sides are lower-cased (LOWER() on the column via
+        // `buildCaseInsensitiveLikeClause`, `.toLowerCase()` on the
+        // pattern via `prepareCaseInsensitiveContainsPattern`). SQLite's
+        // LIKE folds ASCII case for free; PostgreSQL's does not, so the
+        // previous bare LIKE made KB search case-SENSITIVE in stage and
+        // production while CI (SQLite) saw the correct results.
+        // Mirrors agent.repository.ts / work.repository.ts.
+        const searchPattern = prepareCaseInsensitiveContainsPattern(q);
+        if (!searchPattern) return;
+        qb.andWhere(
+            new Brackets((searchQb) => {
+                searchQb
+                    .where(buildCaseInsensitiveLikeClause('doc.title', 'q'), { q: searchPattern })
+                    .orWhere(buildCaseInsensitiveLikeClause('doc.description', 'q'), {
+                        q: searchPattern,
+                    });
+                if (searchBody) {
+                    searchQb.orWhere(buildCaseInsensitiveLikeClause('doc.metadata', 'q'), {
+                        q: searchPattern,
+                    });
+                }
+            }),
+        );
     }
 
     /**

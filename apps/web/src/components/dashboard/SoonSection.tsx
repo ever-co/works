@@ -1,6 +1,6 @@
 'use client';
 
-import { CalendarClock, Check, CircleAlert, PauseCircle } from 'lucide-react';
+import { CalendarClock, Check, CircleAlert, CircleSlash, PauseCircle } from 'lucide-react';
 import { useFormatter, useTranslations } from 'next-intl';
 import type { HomeScheduleKind, HomeScheduleRow, HomeToday } from '@ever-works/contracts';
 import { HomeBlockShell, type HomeBlockState } from '@/components/home/HomeBlockShell';
@@ -186,9 +186,10 @@ function todayState(today: HomeToday | null, failed: boolean, loading: boolean):
 
 /**
  * Home (AW-19) — the Today panel: the rows that already fired today, dimmed
- * with a tick, above a rule; then the rows still due before the end of the
- * local day, soonest first, with a link to the full schedules view when more
- * are due than the panel previews.
+ * with a tick (or a mark and a word when the run did not do its work), above a
+ * rule; then the rows still due before the end of the local day, soonest
+ * first, with a link to the full schedules view when more are due than the
+ * panel previews.
  */
 function SoonToday({
     today,
@@ -268,6 +269,32 @@ function SoonToday({
     );
 }
 
+type HomeRunOutcome = NonNullable<HomeScheduleRow['outcome']>;
+
+const QUIET_OUTCOME_CLASS =
+    'bg-surface-secondary text-text-secondary dark:bg-white/6 dark:text-text-secondary-dark';
+
+const OUTCOME_CLASS: Record<HomeRunOutcome, string> = {
+    failed: 'bg-danger/10 text-danger',
+    skipped: QUIET_OUTCOME_CLASS,
+    cancelled: QUIET_OUTCOME_CLASS,
+};
+
+function RanIcon({ outcome }: { outcome?: HomeRunOutcome }) {
+    if (outcome === 'failed') {
+        return <CircleAlert aria-hidden="true" className="h-3.5 w-3.5 text-danger" />;
+    }
+    if (outcome) {
+        return (
+            <CircleSlash
+                aria-hidden="true"
+                className="h-3.5 w-3.5 text-text-muted dark:text-text-muted-dark"
+            />
+        );
+    }
+    return <Check aria-hidden="true" className="h-3.5 w-3.5 text-success" />;
+}
+
 function TodayRow({ row, timeZone }: { row: HomeScheduleRow; timeZone?: string }) {
     const t = useTranslations('dashboard.soon');
     // The kind key is chosen at runtime from a closed map, so relax the
@@ -289,18 +316,25 @@ function TodayRow({ row, timeZone }: { row: HomeScheduleRow; timeZone?: string }
         }
     }
     const ran = row.state === 'ran';
+    const outcomeLabel: Record<HomeRunOutcome, string> = {
+        failed: t('outcomeFailed'),
+        skipped: t('outcomeSkipped'),
+        cancelled: t('outcomeCancelled'),
+    };
+    const happened = ran && row.outcome !== 'skipped';
+    const statusSaysIt = row.status === 'error' && row.outcome === 'failed';
 
     return (
         <li data-testid="dashboard-soon-today-row" data-state={row.state} data-kind={row.kind}>
             <Link
                 href={row.href}
-                className="flex items-center gap-2 rounded-md px-1 py-1 text-sm no-underline hover:bg-card-hover dark:hover:bg-white/3"
+                className="flex flex-wrap items-center justify-end gap-x-2 gap-y-1 rounded-md px-1 py-1 text-sm no-underline hover:bg-card-hover dark:hover:bg-white/3"
             >
                 <span className="flex w-4 shrink-0 justify-center">
-                    {ran ? <Check aria-hidden="true" className="h-3.5 w-3.5 text-success" /> : null}
+                    {ran ? <RanIcon outcome={row.outcome} /> : null}
                 </span>
                 <span className="w-12 shrink-0 tabular-nums text-text-secondary dark:text-text-secondary-dark">
-                    {ran ? (
+                    {happened ? (
                         <>
                             <span className="sr-only">{t('ranAt', { time })}</span>
                             <span aria-hidden="true">{time}</span>
@@ -309,7 +343,10 @@ function TodayRow({ row, timeZone }: { row: HomeScheduleRow; timeZone?: string }
                         time
                     )}
                 </span>
-                <span dir="auto" className="min-w-0 flex-1 truncate text-text dark:text-text-dark">
+                <span
+                    dir="auto"
+                    className="min-w-0 grow basis-24 truncate text-text dark:text-text-dark"
+                >
                     {row.name}
                 </span>
                 {row.status !== 'active' ? (
@@ -327,6 +364,17 @@ function TodayRow({ row, timeZone }: { row: HomeScheduleRow; timeZone?: string }
                             <PauseCircle aria-hidden="true" className="h-3 w-3" />
                         )}
                         {row.status === 'error' ? t('statusError') : t('statusPaused')}
+                    </span>
+                ) : null}
+                {row.outcome && !statusSaysIt ? (
+                    <span
+                        data-testid="dashboard-soon-today-outcome"
+                        className={cn(
+                            'shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-medium',
+                            OUTCOME_CLASS[row.outcome],
+                        )}
+                    >
+                        {outcomeLabel[row.outcome]}
                     </span>
                 ) : null}
                 <span className="shrink-0 rounded-md bg-surface-secondary px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-text-secondary dark:bg-white/6 dark:text-text-secondary-dark">

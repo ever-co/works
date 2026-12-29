@@ -42,6 +42,7 @@ import type { AuthenticatedUser } from '../auth/types/auth.types';
 import { ScopeContextService } from '../scope/scope-context.service';
 import { HumanOnly } from './decorators/human-only.decorator';
 import { HumanActorGuard } from './guards/human-actor.guard';
+import { RefusalAgentsService, type RefusalReader } from './refusal-agents.service';
 import {
     ExpandRefusalGroupQueryDto,
     LadderQueryDto,
@@ -95,6 +96,7 @@ export class SafetyController {
         private readonly gate: SafetyGateService,
         private readonly scope: ScopeContextService,
         private readonly tenants: TenantRepository,
+        private readonly refusalAgents: RefusalAgentsService,
     ) {}
 
     @Get('categories')
@@ -263,7 +265,7 @@ export class SafetyController {
         const from = query.from
             ? new Date(query.from)
             : new Date(to.getTime() - READINESS_WINDOW_DAYS * 24 * 60 * 60 * 1000);
-        return this.refusals.list({
+        const log = await this.refusals.list({
             userId: auth.userId,
             railId: query.railId ?? null,
             category: query.category ?? null,
@@ -272,6 +274,7 @@ export class SafetyController {
             to,
             cursor: query.cursor ?? null,
         });
+        return this.refusalAgents.nameInLog(log, this.refusalReader(auth));
     }
 
     @Get('refusals/:collapseKey')
@@ -282,7 +285,9 @@ export class SafetyController {
         @Param('collapseKey') collapseKey: string,
         @Query() _query: ExpandRefusalGroupQueryDto,
     ): Promise<{ items: RailRefusalDto[] }> {
-        return { items: await this.refusals.expand(auth.userId, collapseKey) };
+        const stops = await this.refusals.expand(auth.userId, collapseKey);
+        const reader = this.refusalReader(auth);
+        return { items: await this.refusalAgents.nameInStops(stops, reader) };
     }
 
     /**
@@ -309,6 +314,14 @@ export class SafetyController {
         const tenantId = this.scope.getTenantId() ?? auth.tenantId ?? null;
         if (!tenantId) return null;
         return { tenantId, organizationId: this.scope.getOrganizationId() };
+    }
+
+    private refusalReader(auth: AuthenticatedUser): RefusalReader {
+        return {
+            userId: auth.userId,
+            tenantId: this.scope.getTenantId() ?? auth.tenantId ?? null,
+            organizationId: this.scope.getOrganizationId(),
+        };
     }
 
     /**

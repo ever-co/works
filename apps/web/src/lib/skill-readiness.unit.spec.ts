@@ -7,6 +7,7 @@ import {
     SKILL_REQUIREMENT_KIND_KEYS,
     skillRequirementFixHref,
     skillRequirementFixLabelKey,
+    skillRequirementRowHref,
     skillRequirementStatusKey,
     unmetSkillRequirements,
 } from './skill-readiness';
@@ -129,5 +130,31 @@ describe('skill readiness copy', () => {
             }).map((requirement) => requirement.id),
         ).toEqual(['b', 'c']);
         expect(unmetSkillRequirements(null)).toEqual([]);
+    });
+});
+
+describe('link to the row of a missing item', () => {
+    it('names the connection or the tool, escaped, after the page', () => {
+        const connection = row({
+            kind: 'connection',
+            id: 'billing api',
+            fixTarget: { surface: 'connections', ref: 'billing api' },
+        });
+        const tool = row({ id: 'createTask', fixTarget: { surface: 'access', ref: 'agent-1' } });
+
+        expect(skillRequirementRowHref(connection)).toBe(
+            '/settings/connections#connection-billing%20api',
+        );
+        expect(skillRequirementRowHref(tool)).toBe('/agents/agent-1/capabilities#tool-createTask');
+    });
+
+    it('is absent where no page exists', () => {
+        const credential = row({
+            kind: 'credential',
+            fixTarget: { surface: 'credentials', ref: 'stripe_key' },
+        });
+
+        expect(skillRequirementRowHref(credential)).toBeNull();
+        expect(skillRequirementRowHref(row({}))).toBeNull();
     });
 });

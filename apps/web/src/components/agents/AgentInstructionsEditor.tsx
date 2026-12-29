@@ -145,6 +145,7 @@ export function AgentInstructionsEditor({
             )}
 
             <textarea
+                dir="auto"
                 value={activeBody}
                 onChange={(e) => edit(active, e.target.value)}
                 readOnly={choosing}

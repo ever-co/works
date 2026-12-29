@@ -20,7 +20,8 @@ import {
 } from '@/lib/api/safety.shared';
 import { ROUTES } from '@/lib/constants';
 import { RefusalGroupRow, RefusalRow } from './RefusalRow';
-import { appendRefusals, refusalLines } from './refusals.shared';
+import { RefusalAgentFilter } from './RefusalAgentFilter';
+import { agentOfLine, appendRefusals, refusalLines, type AgentName } from './refusals.shared';
 import { SafetyPanelError } from './SafetyPanelError';
 import { useSafetyNames } from './use-safety-names';
 
@@ -29,19 +30,17 @@ const ALL = '';
 
 const RAILS = [...SAFETY_RAIL_ORDER, 'taxonomy'] as const;
 
-export interface AgentName {
-    id: string;
-    name: string;
-}
-
 /** What the rails stopped, newest first, with its filters. It loads and fails on its own. */
 export function RefusalLog({
     loaded,
     agents,
+    hasMoreAgents = false,
 }: {
     /** The first page, or null when it could not be read. */
     loaded: RailRefusalListDto | null;
     agents: AgentName[];
+    /** The workspace has other Agents than the ones in `agents`. */
+    hasMoreAgents?: boolean;
 }) {
     const t = useTranslations('dashboard.settings.safety.refusals');
     const [filters, setFilters] = useState<RefusalFilters>(DEFAULT_REFUSAL_FILTERS);
@@ -51,10 +50,6 @@ export function RefusalLog({
     const latestRequest = useRef(0);
 
     const agentNames = new Map(agents.map((agent) => [agent.id, agent.name]));
-    const nameOf = (agentId: string | null): string | null => {
-        if (agentId === null) return null;
-        return agentNames.get(agentId) ?? null;
-    };
 
     const read = async (wanted: RefusalFilters, cursor?: string) => {
         latestRequest.current += 1;
@@ -106,7 +101,12 @@ export function RefusalLog({
                     </p>
                 )}
             </div>
-            <RefusalFilterBar filters={filters} agents={agents} onChange={applyFilters} />
+            <RefusalFilterBar
+                filters={filters}
+                agents={agents}
+                hasMoreAgents={hasMoreAgents}
+                onChange={applyFilters}
+            />
             {isFirstLoad && (
                 <p
                     role="status"
@@ -122,13 +122,13 @@ export function RefusalLog({
                             <RefusalRow
                                 key={line.id}
                                 stop={line.stop}
-                                agentName={nameOf(line.stop.agentId)}
+                                agent={agentOfLine(line.stop, agentNames)}
                             />
                         ) : (
                             <RefusalGroupRow
                                 key={line.id}
                                 group={line.group}
-                                agentName={nameOf(line.group.agentId)}
+                                agent={agentOfLine(line.group, agentNames)}
                             />
                         ),
                     )}
@@ -158,10 +158,12 @@ export function RefusalLog({
 function RefusalFilterBar({
     filters,
     agents,
+    hasMoreAgents,
     onChange,
 }: {
     filters: RefusalFilters;
     agents: AgentName[];
+    hasMoreAgents: boolean;
     onChange: (change: Partial<RefusalFilters>) => void;
 }) {
     const t = useTranslations('dashboard.settings.safety');
@@ -219,20 +221,12 @@ function RefusalFilterBar({
                     </option>
                 ))}
             </Select>
-            <Select
-                size="sm"
-                aria-label={t('refusals.filterAgent')}
-                value={filters.agentId ?? ALL}
-                onValueChange={(value) => onChange({ agentId: value || null })}
-                data-testid="refusals-agent"
-            >
-                <option value={ALL}>{t('refusals.allAgents')}</option>
-                {agents.map((agent) => (
-                    <option key={agent.id} value={agent.id}>
-                        {agent.name}
-                    </option>
-                ))}
-            </Select>
+            <RefusalAgentFilter
+                agents={agents}
+                hasMore={hasMoreAgents}
+                value={filters.agentId}
+                onChange={(agentId) => onChange({ agentId })}
+            />
         </div>
     );
 }

@@ -76,6 +76,11 @@ export interface KbDocumentDto {
 	 */
 	reviewState?: KbReviewState | null;
 	/**
+	 * Only on an archived document that was not published: the state it had,
+	 * which restoring gives back. Absent: it comes back `active`.
+	 */
+	archivedFromStatus?: KbDocumentStatus;
+	/**
 	 * The document's content revision: it moves on every substantive edit
 	 * (title, tags, class, body) and on a move, never on a bookkeeping write.
 	 * Optional so pre-existing DTO producers stay valid.

@@ -173,6 +173,20 @@ describe.each(FIELDS)('$name', ({ input, save, action, sent, refused }) => {
         expect(field(input)).toHaveValue(text);
         expect(action).not.toHaveBeenCalled();
     });
+
+    it('stay as typed, with a message, when the connection is lost', async () => {
+        action.mockRejectedValue(new TypeError('Failed to fetch'));
+        renderPage('en');
+        type(input, '30');
+        press(save);
+        await waitFor(() =>
+            expect(toastError).toHaveBeenCalledWith(
+                expect.stringContaining('The server did not answer.'),
+            ),
+        );
+        expect(field(input)).toHaveValue('30');
+        await waitFor(() => expect(screen.getByTestId(save)).toBeEnabled());
+    });
 });
 
 describe('an empty field for the seats of a new plan', () => {

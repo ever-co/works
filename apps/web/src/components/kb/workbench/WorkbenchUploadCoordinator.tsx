@@ -35,7 +35,10 @@ export interface WorkbenchUploadCoordinatorProps {
     readonly workId: string;
     /** Forwarded to `KbTreePanel` so the active row stays highlighted. */
     readonly currentDocPath?: string;
-    /** Forwarded to `KbTreePanel`: shows "New document" to people who may edit the Work. */
+    /**
+     * Forwarded to `KbTreePanel`: shows "New document" to people who may edit the Work. `false`
+     * also refuses a dropped file, as the server would.
+     */
     readonly canCreateDocument?: boolean;
     /** Forwarded to `KbTreePanel`: the Work's choice about company documents. */
     readonly companyDocumentsKey?: string;
@@ -57,6 +60,7 @@ export function WorkbenchUploadCoordinator({
     companyDocumentsKey,
 }: WorkbenchUploadCoordinatorProps) {
     const tUpload = useTranslations('common.promptComposer');
+    const tViewer = useTranslations('dashboard.workDetail.kb.workbench.forViewers');
     const failedAnswerText = useFailedAnswerText();
     const router = useRouter();
     const [pending, setPending] = useState<PendingDrop | null>(null);
@@ -157,6 +161,7 @@ export function WorkbenchUploadCoordinator({
         setPending(null);
     }, []);
 
+    const refusal = canCreateDocument === false ? tViewer('drop') : undefined;
     const treeProps: KbTreePanelProps = {
         workId,
         currentDocPath,
@@ -167,7 +172,7 @@ export function WorkbenchUploadCoordinator({
 
     return (
         <>
-            <UploadDropZone onDrop={handleDrop}>
+            <UploadDropZone onDrop={handleDrop} refusal={refusal}>
                 <KbTreePanel {...treeProps} />
             </UploadDropZone>
             {pending ? (

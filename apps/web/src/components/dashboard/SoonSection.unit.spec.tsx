@@ -92,6 +92,41 @@ describe('SoonSection — Today panel', () => {
         expect(rows[1]).toHaveTextContent('18:00');
     });
 
+    it('ticks a run that worked and says in words what happened to the others', () => {
+        const ranRow = (id: string, overrides: Partial<HomeScheduleRow>) =>
+            row({ id, name: id, state: 'ran', at: '2026-09-14T06:15:00.000Z', ...overrides });
+        const today: HomeToday = {
+            ran: [
+                ranRow('worked', {}),
+                ranRow('broke', { outcome: 'failed' }),
+                ranRow('left out', { outcome: 'skipped' }),
+            ],
+            due: [],
+            dueTotal: 0,
+        };
+        renderSection({ today, timeZone: 'UTC' });
+
+        const [worked, broke, leftOut] = screen.getAllByTestId('dashboard-soon-today-row');
+        expect(worked.querySelector('.text-success')).not.toBeNull();
+        expect(within(worked).queryByTestId('dashboard-soon-today-outcome')).toBeNull();
+        expect(broke.querySelector('.text-success')).toBeNull();
+        expect(within(broke).getByTestId('dashboard-soon-today-outcome')).toHaveTextContent(
+            'failed',
+        );
+        expect(leftOut.querySelector('.text-success')).toBeNull();
+        expect(leftOut).toHaveTextContent('skipped');
+        expect(leftOut).not.toHaveTextContent('ran at');
+    });
+
+    it('says a failure once when the schedule itself is in error', () => {
+        const broken = row({ state: 'ran', status: 'error', outcome: 'failed' });
+        renderSection({ today: { ran: [broken], due: [], dueTotal: 0 }, timeZone: 'UTC' });
+
+        const listed = screen.getByTestId('dashboard-soon-today-row');
+        expect(listed).toHaveTextContent('error');
+        expect(within(listed).queryByTestId('dashboard-soon-today-outcome')).toBeNull();
+    });
+
     it('renders times on the wall clock of the summary timezone', () => {
         renderSection({
             today: { ran: [], due: [row({ at: '2026-09-14T15:00:00.000Z' })], dueTotal: 1 },

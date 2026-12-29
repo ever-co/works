@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
-import { readScopedTasks } from '@/lib/api/scoped-tasks';
+import { readScopedTasks, type ScopedTasksAddress } from '@/lib/api/scoped-tasks';
 import { workProposalsAPI } from '@/lib/api/work-proposals';
 import { ApiResponseError } from '@/lib/api/server-api';
 import { TasksScopedSection } from '@/components/tasks/TasksScopedSection';
@@ -35,7 +35,7 @@ export default async function IdeaTasksTabPage({
     searchParams,
 }: {
     params: Promise<{ id: string }>;
-    searchParams?: Promise<{ shown?: string | string[] }>;
+    searchParams?: Promise<ScopedTasksAddress>;
 }) {
     const { id } = await params;
     const query = (await searchParams) ?? {};
@@ -71,7 +71,7 @@ export default async function IdeaTasksTabPage({
     const result = await readScopedTasks(
         { ideaId: id },
         { includeRun: true, includeDecisions: true },
-        query.shown,
+        query,
     );
 
     return (

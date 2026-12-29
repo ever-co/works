@@ -551,15 +551,8 @@ export const HELP_ARTICLES = [
                 text: 'Running a Task with an Agent',
                 level: 2,
             },
-            { id: 'run', text: 'Run', level: 3 },
-            { id: 'the-works-default-agent', text: 'The Work\'s default Agent', level: 3 },
-            { id: 'moving-to-in-progress', text: 'Moving to In progress', level: 3 },
-            {
-                id: 'when-a-reviewer-rejects-the-work',
-                text: 'When a reviewer rejects the work',
-                level: 3,
-            },
             { id: 'the-people-on-a-task', text: 'The people on a Task', level: 2 },
+            { id: 'the-history-of-a-task', text: 'The history of a Task', level: 2 },
             { id: 'watching-a-task', text: 'Watching a Task', level: 2 },
             {
                 id: 'linking-a-pull-request-you-opened-yourself',
@@ -606,6 +599,36 @@ export const HELP_ARTICLES = [
                 level: 2,
             },
             { id: 'deleting-a-task', text: 'Deleting a Task', level: 2 },
+            { id: 'related', text: 'Related', level: 2 },
+        ],
+    },
+    {
+        id: 'task-runs',
+        section: 'running-the-loop',
+        order: 41,
+        title: 'Running a Task with an Agent',
+        label: 'Running a Task',
+        summary: 'How an Agent gets a Task to do: which Agent takes it, what starts a run, and how rejected work is fixed.',
+        keywords: ['run', 'agent', 'default agent', 'in progress', 'reviewer', 'rejected'],
+        documents: ['DASHBOARD_TASK'],
+        related: [
+            'tasks',
+            'agents',
+            'sessions-and-steering',
+            'approvals-and-escalations',
+        ],
+        reviewedAt: '2026-12-29',
+        source: 'docs/features/task-runs.md',
+        docsUrl: 'https://docs.ever.works/features/task-runs',
+        headings: [
+            { id: 'run', text: 'Run', level: 2 },
+            { id: 'the-works-default-agent', text: 'The Work\'s default Agent', level: 2 },
+            { id: 'moving-to-in-progress', text: 'Moving to In progress', level: 2 },
+            {
+                id: 'when-a-reviewer-rejects-the-work',
+                text: 'When a reviewer rejects the work',
+                level: 2,
+            },
             { id: 'related', text: 'Related', level: 2 },
         ],
     },
@@ -672,6 +695,7 @@ export const HELP_ARTICLES = [
             },
             { id: 'at-most-n-open-at-a-time', text: 'At most N open at a time', level: 2 },
             { id: 'when-it-keeps-failing', text: 'When it keeps failing', level: 2 },
+            { id: 'pausing-it-yourself', text: 'Pausing it yourself', level: 2 },
             {
                 id: 'copying-it-or-giving-it-to-another-agent',
                 text: 'Copying it or giving it to another Agent',
@@ -766,6 +790,7 @@ export const HELP_ARTICLES = [
             { id: 'summary-cards', text: 'Summary cards', level: 2 },
             { id: 'filters', text: 'Filters', level: 2 },
             { id: 'exporting-to-csv', text: 'Exporting to CSV', level: 2 },
+            { id: 'runs-of-the-last-days', text: 'Runs of the last days', level: 2 },
             { id: 'taking-the-runs-with-you', text: 'Taking the runs with you', level: 2 },
             { id: 'the-schedules-view', text: 'The Schedules view', level: 2 },
             { id: 'the-calendar', text: 'The calendar', level: 3 },
@@ -1065,6 +1090,11 @@ export const HELP_ARTICLES = [
             {
                 id: 'attaching-skills-to-agents',
                 text: 'Attaching Skills to Agents',
+                level: 2,
+            },
+            {
+                id: 'repairing-a-skill-that-is-not-ready',
+                text: 'Repairing a Skill that is not ready',
                 level: 2,
             },
             {
@@ -1679,6 +1709,11 @@ export const HELP_ARTICLES = [
                 id: 'per-idea--per-work-budgets',
                 text: 'Per-Idea + per-Work budgets',
                 level: 2,
+            },
+            {
+                id: 'when-a-work-reaches-its-cap',
+                text: 'When a Work reaches its cap',
+                level: 3,
             },
             { id: 'billing-modes', text: 'Billing modes', level: 2 },
             {

@@ -46,6 +46,7 @@ import { materializeUsablePlugin } from '../plugins/services/plugin-operation.ut
 import { PluginSettingsService } from '../plugins/services/plugin-settings.service';
 import { WorkPluginRepository } from '../plugins/repositories/work-plugin.repository';
 import { PluginUsageService } from '../usage/plugin-usage.service';
+import { BudgetExceededException } from '../budgets/budget-exceeded.exception';
 import { BudgetGuardService } from '../budgets/budget-guard.service';
 import { AccountBudgetGuardService } from '../budgets/account-budget-guard.service';
 import { PluginUsageCapability } from '@src/entities/plugin-usage-event.entity';
@@ -58,7 +59,9 @@ import {
     type ModelAccountSelection,
     type ModelRoutePlan,
     type ModelRoutePlanner,
+    type RefusedModelAccount,
 } from '../model-routing/model-route-planner.port';
+import { accountRefusalOf } from '../model-routing/model-routing.signals';
 import { config } from '../config';
 import {
     DEMO_AI_PROVIDER_ID,
@@ -114,6 +117,26 @@ function withoutEverAiRouting<Template extends string>(
     delete routing.providerOverride;
     delete routing.modelOverride;
     return { ...options, routing: routing as AiRoutingOptions };
+}
+
+/** So many accounts of one provider a call tries before it fails. */
+const MODEL_ACCOUNTS_PER_CALL = 3;
+
+/**
+ * One call on a provider and the Model Account it runs on right now. When the
+ * provider refuses the account, the next one takes its place in here.
+ */
+interface AccountCall {
+    readonly route: ModelRoutePlan | null;
+    readonly plugin: IAiProviderPlugin;
+    readonly facadeOptions: FacadeOptions;
+    /** The plugin's settings without the credentials of any account. */
+    readonly ownSettings: Record<string, unknown>;
+    settings: Record<string, unknown>;
+    account: ModelAccountSelection | null;
+    startedAt: number;
+    readonly triedAccountIds: string[];
+    readonly refusedAccounts: RefusedModelAccount[];
 }
 
 export class AiFacadeError extends FacadeError {
@@ -320,13 +343,20 @@ export class AiFacadeService extends BaseFacadeService implements IAiFacade {
         plugin: IAiProviderPlugin,
         settings: Record<string, unknown>,
         facadeOptions: FacadeOptions,
+        triedAccountIds: readonly string[] = [],
     ): Promise<{ settings: Record<string, unknown>; account: ModelAccountSelection | null }> {
         if (!plan || !plan.accountsAvailable || !this.modelRoutePlanner) {
             return { settings, account: null };
         }
         try {
-            const account = await this.modelRoutePlanner.selectAccount(plan, plugin.id);
-            if (!account) return { settings, account: null };
+            const account = await this.modelRoutePlanner.selectAccount(
+                plan,
+                plugin.id,
+                triedAccountIds,
+            );
+            if (!account || triedAccountIds.includes(account.accountId)) {
+                return { settings, account: null };
+            }
             const secretKeys = secretSettingKeys(plugin);
             const keys = Object.keys(account.credentials).filter((key) => secretKeys.has(key));
             if (keys.length === 0) return { settings, account: null };
@@ -367,31 +397,152 @@ export class AiFacadeService extends BaseFacadeService implements IAiFacade {
         return keys.some((key) => resolved[key]?.source === 'work' && !!resolved[key]?.value);
     }
 
+    /** The call on the first usable account, or on the plugin's own settings when there is none. */
+    private async startAccountCall(
+        route: ModelRoutePlan | null,
+        plugin: IAiProviderPlugin,
+        facadeOptions: FacadeOptions,
+    ): Promise<AccountCall> {
+        const ownSettings = await this.getResolvedSettings(plugin.id, {
+            userId: facadeOptions.userId,
+            workId: facadeOptions.workId,
+        });
+        const { settings, account } = await this.applyModelAccount(
+            route,
+            plugin,
+            ownSettings,
+            facadeOptions,
+        );
+        return {
+            route,
+            plugin,
+            facadeOptions,
+            ownSettings,
+            settings,
+            account,
+            startedAt: Date.now(),
+            triedAccountIds: account ? [account.accountId] : [],
+            refusedAccounts: [],
+        };
+    }
+
+    /**
+     * Model accounts (AW-16) — send a call, and send it again on the provider's
+     * next account when the provider refuses the one it ran on (its key, its
+     * balance, too many requests). With no account left the first refusal is
+     * what the caller sees. Any other failure is the caller's at once.
+     */
+    private async withNextAccount<T>(
+        call: AccountCall,
+        checkBudget: () => Promise<void>,
+        send: () => Promise<T>,
+    ): Promise<T> {
+        let firstRefusal: unknown;
+        for (;;) {
+            try {
+                return await send();
+            } catch (error) {
+                firstRefusal ??= error;
+                const hasMoved = await this.moveToNextAccount(call, error);
+                if (!hasMoved) throw accountRefusalOf(error) ? firstRefusal : error;
+            }
+            await checkBudget();
+        }
+    }
+
+    /**
+     * {@link withNextAccount} for a stream: only while nothing of the answer has
+     * reached the caller, because a part of an answer cannot be taken back.
+     */
+    private async *streamWithNextAccount(
+        call: AccountCall,
+        checkBudget: () => Promise<void>,
+        open: () => AsyncIterable<ChatCompletionChunk>,
+    ): AsyncGenerator<ChatCompletionChunk> {
+        let firstRefusal: unknown;
+        for (;;) {
+            let hasDelivered = false;
+            try {
+                for await (const chunk of open()) {
+                    hasDelivered = true;
+                    yield chunk;
+                }
+                return;
+            } catch (error) {
+                firstRefusal ??= error;
+                const hasMoved = await this.moveToNextAccount(call, error, hasDelivered);
+                if (!hasMoved) throw accountRefusalOf(error) ? firstRefusal : error;
+            }
+            await checkBudget();
+        }
+    }
+
+    /**
+     * Report the failure of the account in use and put the next one in its
+     * place. `false`: the failure is not about the account, or no account is left.
+     */
+    private async moveToNextAccount(
+        call: AccountCall,
+        error: unknown,
+        isTooLate = false,
+    ): Promise<boolean> {
+        // Ever AI answers with a refusal of its own, and never pays twice for one call.
+        if (isEverAiUnavailableError(error)) return false;
+        await this.reportModelAccountFailure(call.account, error);
+        const refusal = accountRefusalOf(error);
+        const mayMove = !isTooLate && !isEverAiFailedError(error) && !config.demo.isEnabled();
+        if (!refusal || !call.account || !mayMove) return false;
+        if (call.triedAccountIds.length >= MODEL_ACCOUNTS_PER_CALL) return false;
+
+        const refused = call.account;
+        const next = await this.applyModelAccount(
+            call.route,
+            call.plugin,
+            call.ownSettings,
+            call.facadeOptions,
+            call.triedAccountIds,
+        );
+        if (!next.account) return false;
+
+        const now = Date.now();
+        call.refusedAccounts.push({
+            accountLabel: refused.label,
+            reason: refusal.reason,
+            durationMs: now - call.startedAt,
+        });
+        call.triedAccountIds.push(next.account.accountId);
+        call.settings = next.settings;
+        call.account = next.account;
+        call.startedAt = now;
+        this.logger.warn(
+            `Model account ${refused.accountId} of ${call.plugin.id} was refused (${refusal.reason}), trying ${next.account.accountId}`,
+        );
+        return true;
+    }
+
     /** Model accounts (AW-16) — record on the Run what answered. Never throws. */
     private async recordModelAnswer(
-        plan: ModelRoutePlan | null,
-        facadeOptions: FacadeOptions,
-        provider: string,
+        call: AccountCall,
         model: string | undefined,
-        account: ModelAccountSelection | null,
-        startedAt: number,
         requestedEffort?: ReasoningEffort,
     ): Promise<void> {
+        const { route, plugin, facadeOptions, account, refusedAccounts } = call;
         if (!this.modelRoutePlanner || !facadeOptions.runId || !model) return;
         await this.modelRoutePlanner
             .recordAnswer({
                 runId: facadeOptions.runId,
-                plan,
-                provider,
+                plan: route,
+                provider: plugin.id,
                 model,
                 account: account ? { accountId: account.accountId, label: account.label } : null,
-                durationMs: Date.now() - startedAt,
+                durationMs: Date.now() - call.startedAt,
                 requestedEffort,
+                ...(refusedAccounts.length > 0 ? { refusedAccounts } : {}),
             })
             .catch(() => undefined);
     }
 
-    /** Model accounts (AW-16) — a call on an account failed; a credential rejection marks it at once. */
+    /** Model accounts (AW-16) — a call on an account failed; the planner takes a refused one out of service. */
     private async reportModelAccountFailure(
         account: ModelAccountSelection | null,
         error: unknown,
@@ -494,15 +645,8 @@ export class AiFacadeService extends BaseFacadeService implements IAiFacade {
             facadeOptions.workId,
         );
 
-        const { settings, account } = await this.applyModelAccount(
-            route,
-            plugin,
-            await this.getResolvedSettings(plugin.id, {
-                userId: facadeOptions.userId,
-                workId: facadeOptions.workId,
-            }),
-            facadeOptions,
-        );
+        const accountCall = await this.startAccountCall(route, plugin, facadeOptions);
+        const { settings } = accountCall;
 
         const routing: AiRoutingOptions | undefined =
             route?.modelId !== undefined
@@ -514,7 +658,9 @@ export class AiFacadeService extends BaseFacadeService implements IAiFacade {
             : resolvedModel;
 
         if (demo) await this.consumeDemoQuota(facadeOptions, 'background');
-        await this.enforceBudget(facadeOptions, plugin, model, settings);
+        const checkBudget = () =>
+            this.enforceBudget(facadeOptions, plugin, model, accountCall.settings);
+        await checkBudget();
 
         const prompt = substituteVariables(promptTemplate, options?.variables);
 
@@ -525,15 +671,17 @@ export class AiFacadeService extends BaseFacadeService implements IAiFacade {
                 await this.consumeDemoQuota(facadeOptions, 'background');
             }
             attemptedModel = callModel ?? model;
-            return this.callAskJson(plugin, prompt, schema, {
-                model: attemptedModel,
-                temperature: options?.temperature ?? 0.7,
-                settings,
-                scope: callScope(facadeOptions),
-            });
+            return this.withNextAccount(accountCall, checkBudget, () =>
+                this.callAskJson(plugin, prompt, schema, {
+                    model: attemptedModel,
+                    temperature: options?.temperature ?? 0.7,
+                    settings: accountCall.settings,
+                    scope: callScope(facadeOptions),
+                }),
+            );
         };
 
-        const startedAt = Date.now();
+        accountCall.startedAt = Date.now();
         let response: AskJsonCompletionResponse;
         try {
             response = await this.withEscalation(call, settings, model, routing);
@@ -547,16 +695,12 @@ export class AiFacadeService extends BaseFacadeService implements IAiFacade {
                 });
             }
             await this.recordEverAiDebit(plugin, facadeOptions, error, 'askJson', attemptedModel);
-            await this.reportModelAccountFailure(account, error);
             throw demo ? this.demoUpstreamError(error, attemptedModel) : error;
         }
+        const { account } = accountCall;
         await this.recordModelAnswer(
-            route,
-            facadeOptions,
-            plugin.id,
+            accountCall,
             response.model,
-            account,
-            startedAt,
             options?.routing?.reasoningEffort,
         );
 
@@ -577,7 +721,12 @@ export class AiFacadeService extends BaseFacadeService implements IAiFacade {
                 ? stated / 100
                 : costUnknown
                   ? null
-                  : await this.calculateCost(plugin, response.model, response.usage, settings);
+                  : await this.calculateCost(
+                        plugin,
+                        response.model,
+                        response.usage,
+                        accountCall.settings,
+                    );
 
         await this.pluginUsageService?.record({
             workId: facadeOptions.workId,
@@ -694,6 +843,8 @@ export class AiFacadeService extends BaseFacadeService implements IAiFacade {
             // Ever AI failed a call Ever Platform debits: one request, at most one debit, so it is
             // never tried again on a bigger model there.
             if (isEverAiFailedError(error)) throw error;
+            // A cap reached between two accounts stops the call, on every model.
+            if (error instanceof BudgetExceededException) throw error;
             if (routing?.autoEscalate !== false && routing?.complexity) {
                 let escalated = this.escalateModel(settings, routing.complexity);
                 // Platform demo mode: never escalate to a model that is not free.
@@ -789,15 +940,8 @@ export class AiFacadeService extends BaseFacadeService implements IAiFacade {
             facadeOptions.workId,
         );
 
-        const { settings, account } = await this.applyModelAccount(
-            route,
-            plugin,
-            await this.getResolvedSettings(plugin.id, {
-                userId: facadeOptions.userId,
-                workId: facadeOptions.workId,
-            }),
-            facadeOptions,
-        );
+        const accountCall = await this.startAccountCall(route, plugin, facadeOptions);
+        const { settings } = accountCall;
 
         const model = this.resolveModel(plugin, settings, routingHints);
         const requestedModel = route?.modelId ?? options.model ?? model;
@@ -805,7 +949,7 @@ export class AiFacadeService extends BaseFacadeService implements IAiFacade {
             ? pickFreeModel(requestedModel, settings, routingHints.complexity)
             : requestedModel;
 
-        return { route, demo, plugin, settings, account, effectiveModel };
+        return { demo, plugin, accountCall, effectiveModel };
     }
 
     async createChatCompletion(
@@ -813,29 +957,33 @@ export class AiFacadeService extends BaseFacadeService implements IAiFacade {
         facadeOptions: FacadeOptions,
     ): Promise<ChatCompletionResponse> {
         const routingHints = options as unknown as AiRoutingOptions;
-        const { route, demo, plugin, settings, account, effectiveModel } =
-            await this.chooseChatModel(options, facadeOptions);
-
-        if (demo) await this.consumeDemoQuota(facadeOptions, 'interactive');
-        await this.enforceBudget(
+        const { demo, plugin, accountCall, effectiveModel } = await this.chooseChatModel(
+            options,
             facadeOptions,
-            plugin,
-            effectiveModel,
-            settings,
-            options.maxTokens,
         );
 
-        const mergedOptions: ChatCompletionOptions = {
-            ...options,
-            model: effectiveModel,
-            settings,
-            scope: callScope(facadeOptions),
-        };
+        if (demo) await this.consumeDemoQuota(facadeOptions, 'interactive');
+        const checkBudget = () =>
+            this.enforceBudget(
+                facadeOptions,
+                plugin,
+                effectiveModel,
+                accountCall.settings,
+                options.maxTokens,
+            );
+        await checkBudget();
 
-        const startedAt = Date.now();
+        accountCall.startedAt = Date.now();
         let response: ChatCompletionResponse;
         try {
-            response = await plugin.createChatCompletion(mergedOptions);
+            response = await this.withNextAccount(accountCall, checkBudget, () =>
+                plugin.createChatCompletion({
+                    ...options,
+                    model: effectiveModel,
+                    settings: accountCall.settings,
+                    scope: callScope(facadeOptions),
+                }),
+            );
         } catch (error) {
             if (this.isEverAiRefusal(plugin, error)) {
                 // Ever AI never blocks: the installation's own provider answers instead.
@@ -852,18 +1000,10 @@ export class AiFacadeService extends BaseFacadeService implements IAiFacade {
                 'createChatCompletion',
                 effectiveModel,
             );
-            await this.reportModelAccountFailure(account, error);
             throw demo ? this.demoUpstreamError(error, effectiveModel) : error;
         }
-        await this.recordModelAnswer(
-            route,
-            facadeOptions,
-            plugin.id,
-            response.model,
-            account,
-            startedAt,
-            routingHints.reasoningEffort,
-        );
+        const { account, settings } = accountCall;
+        await this.recordModelAnswer(accountCall, response.model, routingHints.reasoningEffort);
 
         const stated = statedCostCents(response.usage);
         // Charged, how much not said (Ever AI: the stream ended before its usage): no estimate.
@@ -906,8 +1046,8 @@ export class AiFacadeService extends BaseFacadeService implements IAiFacade {
         options: ChatCompletionOptions,
         facadeOptions: FacadeOptions,
     ): AsyncGenerator<ChatCompletionChunk> {
-        // AW-16 — a streamed call resolves its route once, before the first
-        // byte; it is never re-routed mid-stream.
+        // AW-16 — a streamed call resolves its route before the first byte; once
+        // a part of the answer went out it is never re-routed.
         const routingHints = options as unknown as AiRoutingOptions;
         const route = await this.planModelRoute(facadeOptions, {
             providerId: facadeOptions.providerOverride,
@@ -927,15 +1067,8 @@ export class AiFacadeService extends BaseFacadeService implements IAiFacade {
             facadeOptions.workId,
         );
 
-        const { settings, account } = await this.applyModelAccount(
-            route,
-            plugin,
-            await this.getResolvedSettings(plugin.id, {
-                userId: facadeOptions.userId,
-                workId: facadeOptions.workId,
-            }),
-            facadeOptions,
-        );
+        const accountCall = await this.startAccountCall(route, plugin, facadeOptions);
+        const { settings } = accountCall;
 
         const model = this.resolveModel(plugin, settings, routingHints);
         const requestedModel = route?.modelId ?? options.model ?? model;
@@ -944,34 +1077,38 @@ export class AiFacadeService extends BaseFacadeService implements IAiFacade {
             : requestedModel;
 
         if (demo) await this.consumeDemoQuota(facadeOptions, 'interactive');
-        await this.enforceBudget(
-            facadeOptions,
-            plugin,
-            effectiveModel,
-            settings,
-            options.maxTokens,
-        );
+        const checkBudget = () =>
+            this.enforceBudget(
+                facadeOptions,
+                plugin,
+                effectiveModel,
+                accountCall.settings,
+                options.maxTokens,
+            );
+        await checkBudget();
 
-        const mergedOptions: ChatCompletionOptions = {
-            ...options,
-            model: effectiveModel,
-            stream: true,
-            settings,
-            scope: callScope(facadeOptions),
-        };
+        const openStream = () =>
+            plugin.createStreamingChatCompletion({
+                ...options,
+                model: effectiveModel,
+                stream: true,
+                settings: accountCall.settings,
+                scope: callScope(facadeOptions),
+            });
 
         let chunkCount = 0;
         let contentChars = 0;
-        let streamedModel = mergedOptions.model ?? model;
+        let streamedModel = effectiveModel ?? model;
         // The usage of the whole answer, when the provider reports it on a last chunk of its own.
         let streamedUsage: TokenUsage | undefined;
         let everAiRefusal: EverAiUnavailableError | null = null;
         // A call Ever AI failed after Ever Platform debited it: recorded with the stream's row.
         let everAiFailed: EverAiFailedError | null = null;
-        const startedAt = Date.now();
+        accountCall.startedAt = Date.now();
 
         try {
-            for await (const chunk of plugin.createStreamingChatCompletion(mergedOptions)) {
+            const chunks = this.streamWithNextAccount(accountCall, checkBudget, openStream);
+            for await (const chunk of chunks) {
                 if (chunk.usage && chunk.choices.length === 0) {
                     // Recorded below; not an answer chunk, so not passed on.
                     streamedUsage = chunk.usage;
@@ -995,7 +1132,6 @@ export class AiFacadeService extends BaseFacadeService implements IAiFacade {
                 everAiRefusal = error;
             } else {
                 if (isEverAiPluginId(plugin.id) && isEverAiFailedError(error)) everAiFailed = error;
-                await this.reportModelAccountFailure(account, error);
                 throw demo ? this.demoUpstreamError(error, effectiveModel) : error;
             }
         } finally {
@@ -1011,13 +1147,10 @@ export class AiFacadeService extends BaseFacadeService implements IAiFacade {
             if (chunkCount > 0) {
                 // Awaited, so what answered is on the Run before the stream
                 // completes (recordModelAnswer never throws).
+                const { account } = accountCall;
                 await this.recordModelAnswer(
-                    route,
-                    facadeOptions,
-                    plugin.id,
+                    accountCall,
                     streamedModel,
-                    account,
-                    startedAt,
                     routingHints.reasoningEffort,
                 );
                 this.pluginUsageService

@@ -11,6 +11,7 @@ import {
     type RecordListView,
 } from '@ever-works/contracts';
 import { ApiResponseError, serverFetch, serverMutation } from './server-api';
+import { nullIfNotThere } from './not-found-or-throw';
 
 /**
  * Agents/Skills/Tasks PR #1017 — Phase 5 web client mirroring the
@@ -112,6 +113,8 @@ export interface AgentScorecardMetric {
 export interface Agent {
     id: string;
     userId: string;
+    /** `false` = a colleague's Agent: only its overview can be read. Older APIs do not say. */
+    viewerCanManage?: boolean;
     scope: AgentScope;
     missionId: string | null;
     ideaId: string | null;
@@ -149,8 +152,8 @@ export interface Agent {
     lastRunStatus: string | null;
     /**
      * The most recent ENDED run of any kind (Task, fleet, heartbeat, chat):
-     * when it finished and how. Present on the Agents LIST only; `null` = it
-     * never ran to an end; absent = not computed.
+     * when it finished and how. Present on the Agents LIST and on the read of
+     * one Agent; `null` = it never ran to an end; absent = not computed.
      */
     latestRun?: { status: string; finishedAt: string } | null;
     /**
@@ -427,8 +430,10 @@ export interface AgentImportResult {
     conflictResolution: 'none' | 'skipped' | 'overwritten' | 'renamed';
     originalSlug: string;
     finalSlug: string;
-    /** Parts of the file that were left out. Today that is the schedule only. */
+    /** Parts of the file that were left out, one sentence each. */
     warnings?: string[];
+    /** The same parts by name. An older API sends no names, and warned about the schedule only. */
+    leftOut?: Array<'schedule' | 'memberships'>;
 }
 
 /**
@@ -493,19 +498,16 @@ export const agentsAPI = {
     },
 
     async get(id: string, browserTimezone?: string | null): Promise<Agent | null> {
-        try {
-            return await serverFetch<Agent>(
-                `/agents/${id}${browserTimezoneQuery(browserTimezone)}`,
-                { method: 'GET' },
-            );
-        } catch {
-            return null;
-        }
+        return nullIfNotThere(
+            serverFetch<Agent>(`/agents/${id}${browserTimezoneQuery(browserTimezone)}`, {
+                method: 'GET',
+            }),
+        );
     },
 
     /**
      * {@link get} that tells a 404 (`missing`: deleted, or no longer the caller's)
-     * from a read that failed (`unknown`), which `get` answers alike as `null`.
+     * from a read that failed (`unknown`), for a caller that must not throw.
      */
     async lookup(
         id: string,
@@ -976,13 +978,14 @@ export const agentsAPI = {
     },
 
     /**
-     * Starts a run of this Agent on a Task. `queued` when the run waits: the
-     * Agent is paused, or too many runs are going on.
+     * Puts this Agent on a Task and starts its run (`assigned` is missing from an older API, which
+     * only starts the run). `queued` when the run waits: the Agent is paused, or too many runs are
+     * going on.
      */
     async assignTask(
         id: string,
         taskId: string,
-    ): Promise<{ runId: string; queued?: boolean; queuedReason?: string }> {
+    ): Promise<{ runId: string; assigned?: boolean; queued?: boolean; queuedReason?: string }> {
         return serverMutation({
             endpoint: `/agents/${id}/assign-task`,
             data: { taskId },

@@ -84,4 +84,55 @@ describe("A Task's activity", () => {
 
         expect(rows[0]).toHaveTextContent('Task fix-login — agent merged PR #12 into main');
     });
+
+    it('says who did it, and who was asked to review or approve', () => {
+        const byJan = { kind: 'user' as const, name: 'Jan' };
+        const rows = renderSection('en', [
+            {
+                ...row('r1', 'task_transitioned', { from: 'in_progress', to: 'in_review' }),
+                actor: byJan,
+            },
+            {
+                ...row('r2', 'task_updated', {
+                    action: 'task.reviewer_added',
+                    reviewerType: 'user',
+                    reviewerId: 'u-mateo',
+                    name: 'Mateo',
+                }),
+                actor: byJan,
+            },
+            {
+                ...row('r3', 'task_updated', {
+                    action: 'task.approver_added',
+                    approverType: null,
+                    approverId: null,
+                }),
+                actor: { kind: 'user', name: null },
+            },
+            { ...row('r4', 'task_approved', {}), actor: { kind: 'agent', name: null } },
+            { ...row('r5', 'task_deleted', {}), actor: { kind: 'system', name: null } },
+            row('r6', 'task_created', {}),
+            row('r7', 'task_updated', { action: 'task.review_changes_requested' }),
+            row('r8', 'task_updated', { action: 'task.review_approved' }),
+        ]);
+
+        expect(rows[6]).toHaveTextContent('Asked for changes');
+        expect(rows[7]).toHaveTextContent('Said that the work looks good');
+        expect(rows[0]).toHaveTextContent('Moved from In progress to In review');
+        expect(rows[0]).toHaveTextContent('Jan');
+        expect(rows[1]).toHaveTextContent('Asked Mateo to review');
+        expect(rows[2]).toHaveTextContent('Approval asked for');
+        expect(rows[2]).toHaveTextContent('Somebody');
+        expect(rows[3]).toHaveTextContent('An Agent');
+        expect(rows[4]).toHaveTextContent('Automatic');
+        expect(screen.getAllByTestId('task-activity-actor')).toHaveLength(5);
+    });
+
+    it('shows the change of a text that only its writer may read', () => {
+        const rows = renderSection('en', [
+            row('r1', 'task_updated', { description: { after: null }, title: null }),
+        ]);
+
+        expect(rows[0]).toHaveTextContent('Changed: description');
+    });
 });

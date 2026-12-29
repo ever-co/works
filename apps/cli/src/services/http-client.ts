@@ -46,14 +46,10 @@ function assertApiUrlSafeForToken(apiUrl: string): void {
 
 export class HttpClient {
     private client: AxiosInstance;
-    private apiUrl: string;
 
     constructor(apiUrl?: string) {
-        this.apiUrl = apiUrl || API_URL;
-        this.apiUrl = this.ensureApiEndpoint(this.apiUrl);
-
         this.client = axios.create({
-            baseURL: this.apiUrl,
+            baseURL: this.ensureApiEndpoint(apiUrl || API_URL),
             timeout: 30000,
             headers: {
                 'Content-Type': 'application/json',
@@ -70,11 +66,8 @@ export class HttpClient {
                     // cannot silently exfiltrate the token to an attacker-controlled host.
                     assertApiUrlSafeForToken(credentials.apiUrl);
                     config.headers.Authorization = `Bearer ${credentials.token}`;
-                    // Update base URL if different from stored credentials
-                    if (credentials.apiUrl !== this.apiUrl) {
-                        this.apiUrl = this.ensureApiEndpoint(credentials.apiUrl);
-                        config.baseURL = this.apiUrl;
-                    }
+                    // On every request: each one starts with the address the client was built with.
+                    config.baseURL = this.ensureApiEndpoint(credentials.apiUrl);
                     // Reading the choice can fail, and that must not stop a personal request.
                     if (!isPersonalRequest(config.url)) {
                         const organization = chooseOrganization(credentials.organization);

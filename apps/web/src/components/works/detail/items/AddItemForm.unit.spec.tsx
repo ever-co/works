@@ -69,7 +69,7 @@ function renderForm(entry?: SiteEntry) {
 }
 
 function linkField() {
-    return screen.getByPlaceholderText('https://example.com/product');
+    return screen.getByPlaceholderText(/^https:\/\/example\.com\/(my-post|page)$/);
 }
 
 function isBefore(first: HTMLElement, second: HTMLElement) {
@@ -87,6 +87,16 @@ describe('AddItemForm', () => {
         const body = screen.getByLabelText('body');
         expect(isBefore(title, body)).toBe(true);
         expect(isBefore(body, linkField())).toBe(true);
+    });
+
+    it.each([
+        ['posts', 'https://example.com/my-post'],
+        ['articles', 'https://example.com/page'],
+    ] as const)('shows a link of its own kind as the example for %s', (entry, example) => {
+        renderForm(entry);
+
+        expect(screen.getByPlaceholderText(example)).toBeInTheDocument();
+        expect(screen.queryByPlaceholderText('https://example.com/product')).toBeNull();
     });
 
     it('offers to retrieve details and take a screenshot once a post has a link', () => {

@@ -38,6 +38,11 @@ export const EMAIL_PHRASE_SECTIONS = [
     'budget-alert-states',
     'trial-ending',
     'test-email',
+    // The sentences of the notifications, the same as `dashboard.notificationTexts` of the web app.
+    'notification-titles',
+    'notification-messages',
+    'notification-actions',
+    'notification-phrases',
 ] as const;
 
 export type EmailPhraseSection = (typeof EMAIL_PHRASE_SECTIONS)[number];

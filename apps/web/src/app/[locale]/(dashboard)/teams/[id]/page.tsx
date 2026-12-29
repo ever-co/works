@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import { teamsAPI, type OrgUser, type Team, type TeamResourcesGrouped } from '@/lib/api/teams';
 import { agentsAPI, type Agent } from '@/lib/api/agents';
+import { notFoundOrThrow } from '@/lib/api/not-found-or-throw';
 import { getWorks } from '@/app/actions/dashboard/works';
 import { TeamDetailClient } from '@/components/teams/TeamDetailClient';
 import type { ResourceOption } from '@/components/teams/TeamResourcesSection';
@@ -15,7 +16,7 @@ import type { ResourceOption } from '@/components/teams/TeamResourcesSection';
  */
 export default async function TeamDetailPage({ params }: { params: Promise<{ id: string }> }) {
     const { id } = await params;
-    const orgs = await teamsAPI.listOrganizations();
+    const orgs = await teamsAPI.readOrganizations().catch(notFoundOrThrow);
     if (orgs.length === 0) notFound();
     const org = orgs[0];
 

@@ -6,6 +6,7 @@ import {
     IsBoolean,
     IsEnum,
     IsInt,
+    IsObject,
     IsOptional,
     IsString,
     IsUUID,
@@ -128,6 +129,21 @@ export class UpdateTaskTemplateDto {
     steps?: TaskTemplateStepDto[];
 }
 
+/** Where the workflow is going to start. All optional: without them only the Agents for everything count. */
+export class TaskTemplateStepAgentsQueryDto {
+    @IsOptional()
+    @IsUUID()
+    workId?: string;
+
+    @IsOptional()
+    @IsUUID()
+    missionId?: string;
+
+    @IsOptional()
+    @IsUUID()
+    ideaId?: string;
+}
+
 export class InstantiateTaskTemplateDto {
     @IsString()
     @MaxLength(200)
@@ -155,6 +171,15 @@ export class InstantiateTaskTemplateDto {
     @IsString()
     @MaxLength(200)
     branchName?: string | null;
+
+    /**
+     * Who does which step, by step position: `{ "0": "<agent id>", "2": null }`. `null` leaves the
+     * step open. A step that is not named gets the Agent `GET /api/task-templates/step-agents`
+     * shows for it. The service checks every position and every Agent.
+     */
+    @IsOptional()
+    @IsObject()
+    agents?: Record<string, string | null>;
 
     /** Priority stamped on the parent Task and every step. Default P2. */
     @IsOptional()

@@ -4,6 +4,7 @@ import { GitFacadeService, type GitFacadeOptions } from '../facades/git.facade';
 import { Work } from '../entities/work.entity';
 import { User } from '../entities/user.entity';
 import { DataRepository, IDataConfig } from '../generators/data-generator/data-repository';
+import { editedFieldsAfter, editedFieldsOf } from '../generators/data-generator/edited-item-fields';
 import { slugifyOrHash, slugifyText, trimEdgeChars } from '../utils/text.utils';
 import { ScreenshotFacadeService } from '../facades/screenshot.facade';
 import type { ItemData, MutableItemData } from '@ever-works/contracts';
@@ -24,9 +25,9 @@ import {
     commitAndPushOnce,
 } from '../utils/git-push.utils';
 import { dataCheckoutOf, inTurnOnSharedCheckout } from '../utils/shared-checkout.utils';
-import { isHttpSourceUrl } from '../generators/data-generator/item-relations-fill';
 import { isPublishedOnOwnSite, sitePathOf } from '../generators/site-content/site-path';
-import { priceOf, priceProblem } from './item-price';
+import { defaultArticle, isDefaultArticle, renewDefaultArticle } from './default-article';
+import { priceOf, priceRefusal, type ItemRefusal } from './item-price';
 import { collectionToStore } from './item-collection';
 import { type ItemDetails, detailsAfterEdit } from './item-details';
 import { tagsAfterEdit } from './item-tags';
@@ -107,6 +108,7 @@ type ItemUpdate = {
         health?: { status: 'unchecked' };
         source_validation?: undefined;
         markdown?: string;
+        edited_fields?: string[];
     };
     sourceUrlChanged: boolean;
     markdownChanged: boolean;
@@ -161,6 +163,11 @@ function itemUpdateFor(existingItem: ItemData, updateItemDto: UpdateItemDto): It
         itemUpdates.markdown = updateItemDto.markdown;
     }
 
+    const editedFields = editedFieldsAfter(existingItem, itemUpdates);
+    if (editedFields.length > 0) {
+        itemUpdates.edited_fields = editedFields;
+    }
+
     return { updates: itemUpdates, sourceUrlChanged, markdownChanged, detailsChanged };
 }
 
@@ -209,46 +216,6 @@ function comparableUrl(value: string | undefined): string {
 function contentOf(item: ReadItem & { updated_at?: string }): Record<string, unknown> {
     const { slug: _slug, updated_at: _updatedAt, ...content } = item;
     return JSON.parse(JSON.stringify(content));
-}
-
-function defaultLines(item: Pick<ItemData, 'name' | 'description'>): string {
-    return `# ${item.name}\n\n${item.description}`;
-}
-
-/** The article of an item that was sent without one. A page of the Work's own site has no link to print. */
-function defaultArticle(
-    item: Pick<ItemData, 'name' | 'description' | 'source_url'>,
-    kind: string | null | undefined,
-): string {
-    const lines = defaultLines(item);
-    const hasNoLink = isPublishedOnOwnSite(kind) && !isHttpSourceUrl(item.source_url);
-    if (hasNoLink) {
-        return lines;
-    }
-    return `${lines}\n\n[${item.source_url}](${item.source_url})`;
-}
-
-/** Whether the article is only the lines made from the item's name, description and source. */
-function isDefaultArticle(article: string, item: Pick<ItemData, 'name' | 'description'>): boolean {
-    const text = article.trim();
-    const lines = defaultLines(item);
-    if (text === lines.trim()) {
-        return true;
-    }
-    const defaultStart = `${lines}\n\n[`;
-    if (!text.startsWith(defaultStart)) {
-        return false;
-    }
-    const link = text.slice(defaultStart.length);
-    return !link.includes('\n');
-}
-
-/** Whether one of the lines a default article is made of differs between the two. */
-function hasOtherArticleLines(before: ItemData, after: ItemData): boolean {
-    const isSameName = before.name === after.name;
-    const isSameDescription = before.description === after.description;
-    const isSameSource = before.source_url === after.source_url;
-    return !(isSameName && isSameDescription && isSameSource);
 }
 
 function withoutDefaultArticle<T extends ReadItem>(item: T): T | Omit<T, 'markdown'> {
@@ -342,12 +309,12 @@ const LINK_REQUIRED =
     'source_url is required for an item of this Work. Only a post of a blog, a page of a website and an article of a knowledge base can leave it out.';
 
 /** Why the item cannot be added to this kind of Work as it was sent. */
-function submissionProblem(work: Work, submitItemDto: SubmitItemDto): string | undefined {
+function submissionRefusal(work: Work, submitItemDto: SubmitItemDto): ItemRefusal | undefined {
     const isLinkMissing = isLinkLeftOut(submitItemDto) && !isPublishedOnOwnSite(work.kind);
     if (isLinkMissing) {
-        return LINK_REQUIRED;
+        return { message: LINK_REQUIRED };
     }
-    return priceProblem(work.kind, submitItemDto.price);
+    return priceRefusal(work.kind, submitItemDto.price);
 }
 
 /** The line of a pull request that says where the item leads. */
@@ -470,29 +437,6 @@ export class ItemSubmissionService {
             return false;
         }
         return !isDefaultArticle(article, item);
-    }
-
-    /**
-     * An item without an article of its own has a file made from its name, description and source.
-     * It is made again when one of them changed, or the site would go on showing the old ones.
-     */
-    private async renewDefaultArticle(
-        data: DataRepository,
-        before: ItemData,
-        after: ItemData,
-        slug: string,
-        kind: string | null | undefined,
-    ): Promise<void> {
-        const text = before.markdown?.trim() ?? '';
-        const hasOwnText = text !== '' && !isDefaultArticle(text, before);
-        if (hasOwnText || !hasOtherArticleLines(before, after)) {
-            return;
-        }
-        const article = await data.getMarkdown(slug).catch(() => undefined);
-        if (!article?.trim()) {
-            return;
-        }
-        await data.writeItemMarkdown({ ...after, slug }, defaultArticle(after, kind));
     }
 
     /**
@@ -639,13 +583,13 @@ export class ItemSubmissionService {
     ): Promise<SubmitItemResponseDto> {
         this.logger.debug(`Submitting item for work: ${work.slug}, item: ${submitItemDto.name}`);
 
-        const problem = submissionProblem(work, submitItemDto);
-        if (problem) {
+        const refusal = submissionRefusal(work, submitItemDto);
+        if (refusal) {
             return {
                 status: 'error',
                 slug: work.slug,
                 item_name: submitItemDto.name,
-                message: problem,
+                ...refusal,
             };
         }
 
@@ -1160,14 +1104,14 @@ export class ItemSubmissionService {
         user: User,
         updateItemDto: UpdateItemDto,
     ): Promise<SubmitItemResponseDto> {
-        const problem = priceProblem(work.kind, updateItemDto.price);
-        if (problem) {
+        const refusal = priceRefusal(work.kind, updateItemDto.price);
+        if (refusal) {
             return {
                 status: 'error',
                 slug: work.slug,
                 item_name: 'Unknown',
                 item_slug: updateItemDto.item_slug,
-                message: problem,
+                ...refusal,
             };
         }
         return inTurnOnSharedCheckout(dataCheckoutOf(work), () =>
@@ -1293,7 +1237,7 @@ export class ItemSubmissionService {
                     // non-null assertion is provably safe here (null is excluded).
                     await data.writeItemMarkdown(written, updateItemDto.markdown!);
                 } else {
-                    await this.renewDefaultArticle(data, current, written, itemSlug, work.kind);
+                    await renewDefaultArticle(data, current, written, itemSlug, work.kind);
                 }
 
                 await this.gitFacade.addAll(provider, dest, { paths: touched });
@@ -1383,12 +1327,17 @@ export class ItemSubmissionService {
             };
         }
 
-        return {
+        const answer: SubmitItemResponseDto = {
             status: 'success',
             slug: work.slug,
             item_name: updatedItem.name,
             item_slug: itemSlug,
             message: `Item "${updatedItem.name}" ${updateKind} updated.`,
         };
+        const editedFields = editedFieldsOf(updatedItem);
+        if (editedFields.length > 0) {
+            answer.edited_fields = editedFields;
+        }
+        return answer;
     }
 }

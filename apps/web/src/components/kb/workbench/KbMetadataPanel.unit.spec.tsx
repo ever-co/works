@@ -29,6 +29,7 @@ vi.mock('./KbGitHistoryModal', () => ({
     KbGitHistoryModal: () => null,
 }));
 
+import { takeReaderStateChange } from '@/components/knowledge/reader-state-signal';
 import { KbMetadataPanel } from './KbMetadataPanel';
 import type { KbDocumentDto } from '@ever-works/contracts';
 
@@ -296,6 +297,43 @@ describe('KbMetadataPanel', () => {
         });
     });
 
+    it('shows the locked banner for the reason the action names', async () => {
+        updateActionMock.mockResolvedValueOnce({
+            success: false,
+            error: 'This document is locked.',
+            problem: 'locked',
+        });
+
+        render(<KbMetadataPanel workId="work-1" document={doc()} />);
+        fireEvent.change(screen.getByTestId('kb-workbench-metadata-status-select'), {
+            target: { value: 'archived' },
+        });
+
+        expect(await screen.findByTestId('kb-workbench-metadata-locked-banner')).toBeTruthy();
+    });
+
+    it('takes the locked banner away once the document is unlocked in the panel', async () => {
+        updateActionMock.mockResolvedValueOnce({
+            success: false,
+            error: 'This document is locked.',
+            problem: 'locked',
+        });
+        unlockActionMock.mockResolvedValueOnce({ success: true, data: doc({ locked: false }) });
+
+        render(
+            <KbMetadataPanel workId="work-1" document={doc({ locked: true, lockMode: 'full' })} />,
+        );
+        fireEvent.change(screen.getByTestId('kb-workbench-metadata-status-select'), {
+            target: { value: 'archived' },
+        });
+        await screen.findByTestId('kb-workbench-metadata-locked-banner');
+        fireEvent.click(screen.getByTestId('kb-workbench-metadata-lock-toggle'));
+
+        await waitFor(() =>
+            expect(screen.queryByTestId('kb-workbench-metadata-locked-banner')).toBeNull(),
+        );
+    });
+
     it('clicking a different class chip PATCHes { class }', async () => {
         updateActionMock.mockResolvedValueOnce({
             success: true,
@@ -316,6 +354,25 @@ describe('KbMetadataPanel', () => {
                 body: { class: 'legal' },
             });
         });
+    });
+
+    it.each([
+        ['tells the library that its status archived the document', true],
+        ['leaves the library alone when the status was refused', false],
+    ])('%s', async (_name, success) => {
+        takeReaderStateChange();
+        const archived = { success: true, data: doc({ status: 'archived' }) };
+        updateActionMock.mockResolvedValueOnce(success ? archived : { success, error: 'no' });
+        render(<KbMetadataPanel workId="work-1" document={doc()} />);
+
+        await act(async () => {
+            fireEvent.change(screen.getByTestId('kb-workbench-metadata-status-select'), {
+                target: { value: 'archived' },
+            });
+        });
+
+        expect(updateActionMock).toHaveBeenCalledTimes(1);
+        expect(takeReaderStateChange()).toBe(success);
     });
 
     // `UpdateKbDocumentDto` takes at most 32 tags of 64 characters. Beyond

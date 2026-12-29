@@ -105,6 +105,23 @@ describe('workbench UploadDropZone', () => {
         expect(onDrop.mock.calls[0][1]).toBe('freeform');
     });
 
+    it('says why a file cannot be dropped, and takes none', () => {
+        const onDrop = vi.fn();
+        render(
+            <UploadDropZone onDrop={onDrop} refusal="You can read here">
+                <div>tree</div>
+            </UploadDropZone>,
+        );
+        const zone = screen.getByTestId('kb-workbench-dropzone');
+        const file = new File(['a'], 'price-list.pdf');
+
+        fireEvent.dragEnter(zone, { dataTransfer: dt([file]) });
+        expect(screen.getByText('You can read here')).toBeTruthy();
+        // Without this the browser opens the file in place of the page.
+        expect(fireEvent.drop(zone, { dataTransfer: dt([file]) })).toBe(false);
+        expect(onDrop).not.toHaveBeenCalled();
+    });
+
     it('ignores non-file drags (e.g. text/html from in-page drags)', () => {
         const onDrop = vi.fn();
         render(

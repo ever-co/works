@@ -49,7 +49,11 @@ import type {
     AppUpstreamSyncRequest,
 } from '@ever-works/contracts';
 import { APIResponse, ItemData, Category, Tag, Collection, TaxonomyEntryInput } from './types';
-import { CreateItemsGeneratorDto, ItemsGeneratorResponse } from './items-generator';
+import {
+    CreateItemsGeneratorDto,
+    ItemsGeneratorResponse,
+    type ScheduledRunSkipReason,
+} from './items-generator';
 
 // Re-export work types from contracts for convenience
 export type {
@@ -1063,8 +1067,14 @@ export const workAPI = {
         );
     },
 
+    /** `run` is there when `runImmediately` started nothing. */
     updateSchedule: async (id: string, data: UpdateWorkSchedulePayload) => {
-        return serverMutation<APIResponse<{ schedule: WorkScheduleDto }>>({
+        return serverMutation<
+            APIResponse<{
+                schedule: WorkScheduleDto;
+                run?: { status: 'skipped'; reason: ScheduledRunSkipReason; message: string };
+            }>
+        >({
             endpoint: `/works/${id}/schedule`,
             data,
             method: 'PUT',

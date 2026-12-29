@@ -66,7 +66,7 @@ Every transition is gated by the source status — you can't `resume` an already
 
 ### Run-now
 
-The **Run now** button on a Mission's detail page triggers a tick immediately, bypassing the cron schedule. For one-shot Missions this is the primary way to spawn Ideas; for scheduled Missions it does an out-of-band run while still honoring the [outstanding-Ideas cap](#outstanding-ideas-cap).
+The **Run now** button on a Mission's detail page triggers a tick immediately, bypassing the cron schedule. For one-shot Missions this is the primary way to spawn Ideas; for scheduled Missions it does an out-of-band run while still honoring the [outstanding-Ideas cap](#outstanding-ideas-cap). If the server does not answer, press **Check now** in the message and look at **Activity** before you run it again.
 
 ## Auto-build Works
 
@@ -92,7 +92,7 @@ Cap resolution priority:
 2. **Your account default** (`missionDefaultOutstandingCap` setting).
 3. **Platform default** of 20.
 
-Set the cap on the Mission detail page under **Settings**. The current count vs cap shows live on the page so you can see why a tick was a no-op.
+Set the cap on the Mission detail page under **Settings**. The current count vs cap shows live on the page so you can see why a tick was a no-op. Only the Mission's owner can change these settings, or run, pause, complete, clone and delete the Mission: somebody else who may open it sees the values without those buttons.
 
 ## Output
 
@@ -108,7 +108,7 @@ When the Mission files Tasks:
 
 - It works on at most 5 App or Repository Works attached as **Improves** (product changes) or **Operates** (maintenance). These are the two kinds whose Tasks are delivered as pull requests an agent run opens; Works of every other kind are never filed on. A Mission with Task output and no such Work is saved all the same, and says so: _Attach an App or Repository Work as Improves or Operates to file Tasks on it._
 - **A Repository Work needs Task isolation on.** A Task on a Repository Work only becomes a branch and a pull request while the Work's [Task isolation](./task-isolation.md) setting is on (an App Work always isolates its Tasks). The Mission never turns the setting on for you. While it is off the Mission files nothing on that Work, and tells you three ways: the **Output** card names the Work and links to its settings, saving the Mission answers the `repoWorkTaskIsolationOff` warning, and the day's "nothing to file" Activity entry names the Work.
-- **A Repository Work needs an Agent that can deliver a pull request.** Before it plans for a Repository Work, the Mission works out which Agent the Task would run with, the same way **Run** does: the Mission's own Task output Agent, else the [Work's default Agent](./tasks.md#the-works-default-agent), else the Work's only Agent. A Mission has one Task output Agent for all its Works, so when the Works it improves are served by different Agents, or by one Agent shared across them that is pinned to none, leave the Task output Agent empty and name each Work's default Agent instead. That Agent must be allowed both to **commit** and to **open pull requests**: without the first its run gets no branch and changes nothing, and without the second it ends with a pushed branch and no pull request, so the Task never completes. If no single Agent resolves, or it lacks either permission, the Mission files nothing on that Work: saving answers `repoWorkAgentCannotOpenPullRequests`, the **Output** card says so, and the day's Activity entry names the Work.
+- **A Repository Work needs an Agent that can deliver a pull request.** Before it plans for a Repository Work, the Mission works out which Agent the Task would run with, the same way **Run** does: the Mission's own Task output Agent, else the [Work's default Agent](./task-runs.md#the-works-default-agent), else the Work's only Agent. A Mission has one Task output Agent for all its Works, so when the Works it improves are served by different Agents, or by one Agent shared across them that is pinned to none, leave the Task output Agent empty and name each Work's default Agent instead. That Agent must be allowed both to **commit** and to **open pull requests**: without the first its run gets no branch and changes nothing, and without the second it ends with a pushed branch and no pull request, so the Task never completes. If no single Agent resolves, or it lacks either permission, the Mission files nothing on that Work: saving answers `repoWorkAgentCannotOpenPullRequests`, the **Output** card says so, and the day's Activity entry names the Work.
 - **A Repository Work whose merge policy lets agents merge gets no unattended Tasks.** If the Work's effective merge policy (the Work's, or its organization's or tenant's) has `allowAgentMerge` on, a Mission's run could land a change in the base branch with nobody looking, so the Mission files nothing there unless you opt it in over the API (`taskOutput.allowAgentMerge: true`; there is no form for it, and a Mission template cannot set it). Saving answers `repoWorkAllowsAgentMerge` until then.
 - These checks run again when each Task is started: a Task the Mission filed on a Repository Work is not started if its Agent, the Work's Task isolation or the merge policy changed in the meantime (the run is refused before it costs anything).
 - On a Repository Work each Task is one small pull request into the Work's base branch, and the Task's title becomes the pull request's title. The planner is told to write titles that stand on their own and to keep the Mission's private context out of titles and descriptions, because the repository may be public. While such a Task runs on its own branch, the agent's commit tool refuses the Work's base branch, so its change reaches the base branch only through that pull request.
@@ -264,6 +264,7 @@ The same affordance exists earlier in the flow: the prompt composer on `/mission
 **What the files are used for.** Add your market study, and the Ideas and the work can follow it:
 
 - An Agent that works on a Task of this Mission is told the name, type and size of each file and opens the ones it needs with its `getAttachedFile` tool. It gets only the files of a Mission that belongs to the person the run belongs to. [What an Agent can read](./tasks.md#files-for-the-agent) is the same as for the files of a Task.
+- An Agent that belongs to this Mission gets them on its own runs as well, such as a scheduled run or a Task that is in no Mission, Idea or Work.
 - When the Mission generates Ideas, the names of its files are part of the request. The content is not, so put what every Idea must respect into the description of the Mission.
 - A run on an App Work is not told of these files, because such a run reads code that others wrote.
 

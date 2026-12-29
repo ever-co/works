@@ -15,7 +15,7 @@ describe('AgentRunFinishedListener', () => {
         ...overrides,
     });
 
-    function build(triggerKind = 'task') {
+    function build(triggerKind = 'task', awaitingInput = false) {
         const notifyAgentRunFinished = jest.fn().mockResolvedValue(undefined);
         const run = {
             id: 'run-1',
@@ -23,6 +23,7 @@ describe('AgentRunFinishedListener', () => {
             userId: 'user-1',
             taskId: triggerKind === 'task' ? 'task-1' : null,
             triggerKind,
+            awaitingInput,
         };
         const runs = { findById: jest.fn().mockResolvedValue(run) };
         const agents = { findById: jest.fn().mockResolvedValue({ id: 'agent-1', name: 'Nova' }) };
@@ -54,6 +55,14 @@ describe('AgentRunFinishedListener', () => {
         await listener.tellFinished(event);
 
         expect(runs.findById).not.toHaveBeenCalled();
+        expect(notifyAgentRunFinished).not.toHaveBeenCalled();
+    });
+
+    it('says nothing about a run that ended with a question', async () => {
+        const { listener, notifyAgentRunFinished } = build('heartbeat', true);
+
+        await listener.tellFinished(ended());
+
         expect(notifyAgentRunFinished).not.toHaveBeenCalled();
     });
 

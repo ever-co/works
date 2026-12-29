@@ -367,29 +367,28 @@ describe('AgentEmailSendPolicyPanel', () => {
         expect(await screen.findByText('addresses.duplicate')).toBeInTheDocument();
     });
 
-    describe('when the connection is lost', () => {
-        const lostConnection = new TypeError('Failed to fetch');
+    it('keeps the typed limit and says that no answer came when the connection is lost', async () => {
+        saveMock.mockRejectedValue(new TypeError('Failed to fetch'));
+        renderPanel();
+        const limit = screen.getByTestId('email-cap-burstSendCap');
+        fireEvent.change(limit, { target: { value: '7' } });
 
-        it('keeps the limits as they were typed', async () => {
-            saveMock.mockRejectedValue(lostConnection);
-            renderPanel();
-            const burst = screen.getByTestId('email-cap-burstSendCap');
-            fireEvent.change(burst, { target: { value: '7' } });
-            fireEvent.click(screen.getByRole('button', { name: 'policy.save' }));
+        fireEvent.click(screen.getByRole('button', { name: 'policy.save' }));
 
-            expect(await screen.findByText('noAnswer')).toBeInTheDocument();
-            expect(burst).toHaveValue('7');
-        });
+        expect(await screen.findByText('noAnswer')).toBeInTheDocument();
+        expect(limit).toHaveValue('7');
+        expect(screen.getByRole('button', { name: 'policy.save' })).toBeEnabled();
+    });
 
-        it('keeps the chosen address', async () => {
-            assignMock.mockRejectedValue(lostConnection);
-            renderPanel();
-            const address = screen.getByRole('combobox', { name: 'addresses.choose' });
-            fireEvent.change(address, { target: { value: 'addr-out' } });
-            fireEvent.click(screen.getByRole('button', { name: 'addresses.add' }));
+    it('keeps the chosen address when the connection is lost while it is assigned', async () => {
+        assignMock.mockRejectedValue(new TypeError('Failed to fetch'));
+        renderPanel();
+        const choose = screen.getByRole('combobox', { name: 'addresses.choose' });
+        fireEvent.change(choose, { target: { value: 'addr-out' } });
 
-            expect(await screen.findByText('noAnswer')).toBeInTheDocument();
-            expect(address).toHaveValue('addr-out');
-        });
+        fireEvent.click(screen.getByRole('button', { name: 'addresses.add' }));
+
+        expect(await screen.findByText('noAnswerToChange')).toBeInTheDocument();
+        expect(choose).toHaveValue('addr-out');
     });
 });

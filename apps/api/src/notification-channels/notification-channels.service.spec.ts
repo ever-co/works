@@ -50,10 +50,11 @@ describe('NotificationChannelsService', () => {
         save: jest.fn(),
         update: jest.fn(),
     };
+    const facade = { sendDirect: jest.fn() };
     const deliveries = { findRecentByChannel: jest.fn(), findLastOfEachChannel: jest.fn() };
     const service = new NotificationChannelsService(
         channels as unknown as NotificationChannelRepository,
-        {} as NotificationChannelFacadeService,
+        facade as unknown as NotificationChannelFacadeService,
         deliveries as unknown as NotificationChannelDeliveryLogRepository,
     );
 
@@ -174,5 +175,71 @@ describe('NotificationChannelsService', () => {
 
         await service.update(OWNER, 'ch-1', { name: 'Shop alerts' });
         expect(channels.update).toHaveBeenCalledWith('ch-1', { name: 'Shop alerts' });
+    });
+
+    describe('the mark "Verified"', () => {
+        const ACCEPTED = { channelId: 'ch-1', pluginId: 'slack-channel', status: 'delivered' };
+        const REFUSED = { ...ACCEPTED, status: 'failed', error: 'Webhook failed (404)' };
+
+        it('is set by a test message the provider accepted', async () => {
+            channels.findByIdForUser.mockResolvedValue(channel({ verified: false }));
+            facade.sendDirect.mockResolvedValue(ACCEPTED);
+
+            const answer = await service.sendTest(OWNER, 'ch-1');
+
+            expect(answer).toMatchObject({ status: 'delivered', verified: true });
+            expect(channels.update).toHaveBeenCalledWith('ch-1', { verified: true });
+        });
+
+        it('goes away when a later test fails, and the reason is told', async () => {
+            channels.findByIdForUser.mockResolvedValue(channel({ verified: true }));
+            facade.sendDirect.mockResolvedValue(REFUSED);
+
+            const answer = await service.sendTest(OWNER, 'ch-1');
+
+            expect(answer).toMatchObject({ error: 'Webhook failed (404)', verified: false });
+            expect(channels.update).toHaveBeenCalledWith('ch-1', { verified: false });
+        });
+
+        it('says nothing about an address that was replaced while the test ran', async () => {
+            const replaced = channel({ targetConfig: { webhookUrl: 'https://hooks.example.com' } });
+            channels.findByIdForUser.mockResolvedValueOnce(channel({ verified: false }));
+            channels.findByIdForUser.mockResolvedValueOnce({ ...replaced, verified: false });
+            facade.sendDirect.mockResolvedValue(ACCEPTED);
+
+            const answer = await service.sendTest(OWNER, 'ch-1');
+
+            expect(answer.verified).toBe(false);
+            expect(channels.update).not.toHaveBeenCalled();
+        });
+
+        it('stays while a channel is paused, because nothing is sent then', async () => {
+            const paused = channel({
+                verified: true,
+                disabledAt: new Date('2026-12-21T09:00:00Z'),
+            });
+            channels.findByIdForUser.mockResolvedValue(paused);
+            facade.sendDirect.mockResolvedValue(REFUSED);
+
+            const answer = await service.sendTest(OWNER, 'ch-1');
+
+            expect(answer.verified).toBe(true);
+            expect(channels.update).not.toHaveBeenCalled();
+        });
+
+        it('goes away with new delivery details, not with the same ones or a new name', async () => {
+            channels.findAllByUser.mockResolvedValue([channel()]);
+            const newAddress = { webhookUrl: 'https://hooks.example.com/services/new' };
+
+            await service.update(OWNER, 'ch-1', { targetConfig: newAddress });
+            await service.update(OWNER, 'ch-1', { targetConfig: { webhookUrl: WEBHOOK_URL } });
+            await service.update(OWNER, 'ch-1', { name: 'Shop alerts' });
+
+            expect(channels.update.mock.calls.map(([, patch]) => patch)).toEqual([
+                { targetConfig: newAddress, verified: false },
+                { targetConfig: { webhookUrl: WEBHOOK_URL } },
+                { name: 'Shop alerts' },
+            ]);
+        });
     });
 });

@@ -3,6 +3,7 @@ import { NextIntlClientProvider } from 'next-intl';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { WorkInvitation } from '@/lib/api/invitations';
 import { localeMessages } from '@/lib/__tests__/locale-messages';
+import { lostConnection, noAnswerToChange } from '@/lib/__tests__/lost-connection';
 
 const mocks = vi.hoisted(() => ({ revokeInvitation: vi.fn() }));
 
@@ -45,6 +46,15 @@ function renderSection(locale: string, invitations: WorkInvitation[] = INVITATIO
 describe('PendingInvitationsSection', () => {
     beforeEach(() => vi.clearAllMocks());
     afterEach(() => cleanup());
+
+    it('keeps the invitation and says what to check when the connection drops', async () => {
+        mocks.revokeInvitation.mockRejectedValue(lostConnection());
+        renderSection('en', [INVITATIONS[0]]);
+        fireEvent.click(screen.getByRole('button', { name: 'Revoke' }));
+
+        expect(await screen.findByText(noAnswerToChange)).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'Revoke' })).toBeEnabled();
+    });
 
     it('lists the pending links in the language of the page', () => {
         renderSection('fr');

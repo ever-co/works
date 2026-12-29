@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import type { RunLedgerGranularity } from '@ever-works/contracts';
+import type { RunLedgerGranularity, RunLedgerWindowDays } from '@ever-works/contracts';
 import { Button } from '@/components/ui/button';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
@@ -17,14 +17,23 @@ export type RunsEmptyVariant = 'never' | 'window' | 'filters';
 export function RunsEmptyState({
     variant,
     granularity,
+    windowDays,
     onClearFilters,
 }: {
     variant: RunsEmptyVariant;
     granularity: RunLedgerGranularity;
+    windowDays?: RunLedgerWindowDays;
     onClearFilters: () => void;
 }) {
     const t = useTranslations('dashboard.runsPage.empty');
     const tFilters = useTranslations('dashboard.runsPage.filters');
+    const windowTitle = (): string => {
+        if (windowDays) return t('lastDaysTitle', { days: windowDays });
+        if (granularity === 'week') return t('weekTitle');
+        if (granularity === 'month') return t('monthTitle');
+        return t('dayTitle');
+    };
+    const windowBody = windowDays ? t('lastDaysBody') : t('windowBody');
 
     return (
         <div
@@ -58,13 +67,9 @@ export function RunsEmptyState({
             {variant === 'window' && (
                 <>
                     <p className="text-sm font-medium text-text dark:text-text-dark">
-                        {granularity === 'week'
-                            ? t('weekTitle')
-                            : granularity === 'month'
-                              ? t('monthTitle')
-                              : t('dayTitle')}
+                        {windowTitle()}
                     </p>
-                    <p className="text-xs text-text-muted">{t('windowBody')}</p>
+                    <p className="text-xs text-text-muted">{windowBody}</p>
                 </>
             )}
             {variant === 'filters' && (

@@ -110,15 +110,7 @@ export class TaskReviewRejectionService {
         const task = await this.tasks.findByIdAndUser(taskId, userId);
         if (!task) throw new NotFoundException(`Task ${taskId} not found.`);
 
-        const row = await this.rejections.record({
-            taskId: task.id,
-            source: 'task-review',
-            feedback: trimmed,
-            workId: task.workId ?? null,
-            runId: opts.runId ?? null,
-            reviewerUserId: userId,
-            organizationId: task.organizationId ?? null,
-        });
+        const row = await this.recordFeedback(task, userId, trimmed, opts.runId ?? null);
         // `record` only returns null for empty feedback, which is already
         // refused above — but the type is honest, so satisfy it honestly.
         if (!row) throw new ForbiddenException('Rejection feedback is required.');
@@ -144,6 +136,38 @@ export class TaskReviewRejectionService {
 
         this.logger.log(`Task ${task.id}: rejection recorded by user ${userId}.`);
         return row;
+    }
+
+    /** Keep a person's feedback on a Task for its next run. The caller checked who may give it. */
+    async recordFeedback(
+        task: Pick<Task, 'id' | 'workId' | 'organizationId'>,
+        userId: string,
+        feedback: string,
+        runId: string | null = null,
+    ): Promise<TaskReviewRejection | null> {
+        return this.rejections.record({
+            taskId: task.id,
+            source: 'task-review',
+            feedback,
+            workId: task.workId ?? null,
+            runId,
+            reviewerUserId: userId,
+            organizationId: task.organizationId ?? null,
+        });
+    }
+
+    /** What each of these reviewers asked for last. */
+    async newestFeedback(
+        taskId: string,
+        reviewerUserIds: readonly string[],
+    ): Promise<Map<string, string>> {
+        const rows = await this.rejections.newestByReviewer(taskId, reviewerUserIds);
+        return new Map([...rows].map(([userId, row]) => [userId, row.feedback]));
+    }
+
+    /** The reviewer is content after all: their open feedback is given to no run any more. */
+    async withdrawFeedback(taskId: string, reviewerUserId: string): Promise<void> {
+        await this.rejections.withdrawByReviewer(taskId, reviewerUserId);
     }
 
     /**

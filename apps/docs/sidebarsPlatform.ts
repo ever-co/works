@@ -124,6 +124,7 @@ const sidebars: SidebarsConfig = {
 				// Goals rather than with the other Work kinds.
 				'features/campaigns',
 				'features/tasks',
+				'features/task-runs',
 				'features/task-templates',
 				'features/recurring-tasks',
 				// The webhook-to-Task edge of Tasks: a signed HTTPS call or a

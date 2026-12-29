@@ -122,6 +122,21 @@ export class AgentRepository {
     }
 
     /**
+     * The name and the owner of each of these Agents, whoever owns them: for rows that belong to the
+     * person who asks. An Agent that was deleted is left out.
+     */
+    async findNamesByIds(
+        ids: readonly string[],
+    ): Promise<Array<Pick<Agent, 'id' | 'name' | 'userId'>>> {
+        const unique = [...new Set(ids)];
+        if (unique.length === 0) return [];
+        return this.repository.find({
+            select: { id: true, name: true, userId: true },
+            where: { id: In(unique) },
+        });
+    }
+
+    /**
      * Live Feed actor roster — one keyset page of the agents in an ownership
      * scope, in id order, with only the columns the roster shows. Archived
      * agents are left out, as on every catalog surface.
@@ -224,6 +239,27 @@ export class AgentRepository {
             where: branches.map((branch) => ({
                 ...branch,
                 lane: In([...lanes]),
+                status: Not(AgentStatus.ARCHIVED),
+            })),
+            order: { createdAt: 'ASC' },
+        });
+    }
+
+    /**
+     * The person's own Agents in this workspace that were made from one of these ready-made ones,
+     * oldest first. Archived ones are left out: they take no new Tasks.
+     */
+    async findByUserAndTemplateSlugs(
+        userId: string,
+        templateSlugs: readonly string[],
+        ownershipScope?: OwnershipScope,
+    ): Promise<Agent[]> {
+        if (templateSlugs.length === 0) return [];
+        const branches = ownershipWhere<Agent>(userId, ownershipScope);
+        return this.repository.find({
+            where: branches.map((branch) => ({
+                ...branch,
+                templateSlug: In([...templateSlugs]),
                 status: Not(AgentStatus.ARCHIVED),
             })),
             order: { createdAt: 'ASC' },

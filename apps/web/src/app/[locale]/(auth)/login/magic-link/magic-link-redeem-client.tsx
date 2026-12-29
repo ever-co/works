@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { redeemMagicLink } from '@/app/actions/auth';
 import { REDIRECT_SEARCH_PARAM, ROUTES } from '@/lib/constants';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 
 type RedeemState =
     { status: 'loading' } | { status: 'missing-token' } | { status: 'error'; message: string };
@@ -16,6 +17,7 @@ type RedeemState =
 export function MagicLinkRedeemClient() {
     const searchParams = useSearchParams();
     const t = useTranslations('auth.login.magicLink.redeem');
+    const answerOf = useAnswerOf();
     const [, startTransition] = useTransition();
 
     const token = searchParams.get('token');
@@ -35,7 +37,9 @@ export function MagicLinkRedeemClient() {
         redeemedTokens.current.add(token);
 
         startTransition(async () => {
-            const response = await redeemMagicLink(token, redirectUrl);
+            const response = await answerOf(redeemMagicLink(token, redirectUrl), {
+                canRepeat: true,
+            });
             // On success the server action calls `redirect()`, so this
             // component is replaced before we get a return value back.
             // If we do get a response, it's an error envelope.
@@ -43,7 +47,7 @@ export function MagicLinkRedeemClient() {
                 setState({ status: 'error', message: response.error || t('errorBody') });
             }
         });
-    }, [token, redirectUrl, t]);
+    }, [answerOf, token, redirectUrl, t]);
 
     const resendHref =
         ROUTES.AUTH_LOGIN +

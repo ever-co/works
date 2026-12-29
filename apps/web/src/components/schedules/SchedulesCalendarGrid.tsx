@@ -17,12 +17,15 @@ const CHIPS_PER_HOUR = 3;
 const CHIPS_PER_MONTH_DAY = 3;
 const CHIPS_PER_LISTED_DAY = 8;
 
-const TABLE_STYLE =
-    'w-full min-w-[52rem] table-fixed border-collapse overflow-hidden rounded-lg text-start';
+/** The frame draws the outer lines: the corners of a table with joined borders cannot be round. */
+const FRAME_STYLE = 'overflow-x-auto rounded-lg border border-border dark:border-border-dark';
+const TABLE_STYLE = 'w-full min-w-[52rem] table-fixed border-collapse border-hidden text-start';
 const CELL_STYLE = 'border border-border p-1 align-top dark:border-border-dark';
 const HEADER_STYLE =
     'border border-border px-2 py-1.5 text-start text-xs font-medium text-text-muted dark:border-border-dark dark:text-text-muted-dark';
 const TODAY_STYLE = 'bg-primary/5 text-primary';
+/** Takes no room, and stays a cell: hidden as a whole, it leaves an empty column behind. */
+const WEEK_NAME_STYLE = 'w-px border-hidden p-0';
 
 /** A `YYYY-MM-DD` in the page's language. It is a day, not an instant, so no zone applies. */
 function useDayText(options: Intl.DateTimeFormatOptions): (day: string) => string {
@@ -47,7 +50,7 @@ export function CalendarWeekTable({ weeks, chips, today }: CalendarGridProps) {
     const hourText = (hour: number) => hourFormat.format(Date.UTC(2023, 0, 1, hour));
 
     return (
-        <div className="overflow-x-auto">
+        <div className={FRAME_STYLE}>
             <table className={TABLE_STYLE} data-testid="schedules-calendar-week">
                 <thead>
                     <tr>
@@ -103,12 +106,12 @@ export function CalendarMonthTable({
     const fullDay = useDayText({ day: 'numeric', month: 'long' });
 
     return (
-        <div className="overflow-x-auto">
+        <div className={FRAME_STYLE}>
             <table className={TABLE_STYLE} data-testid="schedules-calendar-month">
                 <thead>
                     <tr>
-                        <th scope="col" className="sr-only">
-                            {t('week')}
+                        <th scope="col" className={WEEK_NAME_STYLE}>
+                            <span className="sr-only">{t('week')}</span>
                         </th>
                         {weeks[0].map((day) => (
                             <th key={day} scope="col" className={HEADER_STYLE}>
@@ -120,8 +123,10 @@ export function CalendarMonthTable({
                 <tbody>
                     {weeks.map((week) => (
                         <tr key={week[0]}>
-                            <th scope="row" className="sr-only">
-                                {t('weekOf', { day: fullDay(week[0]) })}
+                            <th scope="row" className={WEEK_NAME_STYLE}>
+                                <span className="sr-only">
+                                    {t('weekOf', { day: fullDay(week[0]) })}
+                                </span>
                             </th>
                             {week.map((day) => {
                                 const isOtherMonth = !day.startsWith(month);

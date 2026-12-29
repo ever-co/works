@@ -20,6 +20,8 @@ interface ModelAccountDialogProps {
     pending: boolean;
     /** Why the last try did not work. The dialog stays open with what was typed. */
     error: string | null;
+    /** Another way on, beside the main button, when the last try did not work. */
+    alternative?: { label: string; onClick: () => void } | null;
     onSubmit: () => void;
     onClose: () => void;
     children: ReactNode;
@@ -33,6 +35,7 @@ export function ModelAccountDialog({
     submitDisabled = false,
     pending,
     error,
+    alternative = null,
     onSubmit,
     onClose,
     children,
@@ -72,6 +75,17 @@ export function ModelAccountDialog({
                         <Button type="button" variant="ghost" onClick={close} disabled={pending}>
                             {t('actions.cancel')}
                         </Button>
+                        {alternative && (
+                            <Button
+                                type="button"
+                                variant="secondary"
+                                onClick={alternative.onClick}
+                                disabled={pending || submitDisabled}
+                                data-testid="model-account-alternative"
+                            >
+                                {alternative.label}
+                            </Button>
+                        )}
                         <Button
                             type="submit"
                             variant={submitVariant}

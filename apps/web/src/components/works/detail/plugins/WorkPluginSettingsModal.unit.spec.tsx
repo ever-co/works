@@ -28,6 +28,7 @@ const PLUGIN = {
 const OVERRIDDEN = { ...PLUGIN, workSettings: { maxTurns: 5 } } as unknown as WorkPlugin;
 
 const texts = localeMessages('de').dashboard.workPlugins;
+const { noAnswer } = localeMessages('de').api.errors;
 
 function dialog(open: boolean, plugin = PLUGIN, onOpenChange = vi.fn()) {
     return (
@@ -96,7 +97,7 @@ describe('taking back the settings of a Work', () => {
 
         await reset();
 
-        expect((await screen.findByRole('alert')).textContent).toBe(texts.resetError);
+        expect((await screen.findByRole('alert')).textContent).toBe(noAnswer);
     });
 
     it('does not show an old refusal when the settings are opened again', async () => {

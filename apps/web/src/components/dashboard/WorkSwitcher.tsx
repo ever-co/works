@@ -28,6 +28,7 @@ import {
 } from 'lucide-react';
 import { HoverPopup } from '@/components/works/detail/items/HoverPopup';
 import { WorkErrorPopup } from '@/components/works/WorkErrorPopup';
+import { onWorkGone } from '@/components/works/work-gone';
 import { useSearchParams } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { useRouter as useTopLoaderRouter } from 'nextjs-toploader/app';
@@ -35,6 +36,7 @@ import { toast } from 'sonner';
 import { getWorks, getWorkForStatusRefresh } from '@/app/actions/dashboard/works';
 import { Work } from '@/lib/api/work';
 import type { OrganizationResponse } from '@ever-works/contracts/api';
+import { workKindHasRepository } from '@ever-works/contracts';
 import { GenerateStatusType } from '@/lib/api/enums';
 import { getPathname, usePathname } from '@/i18n/navigation';
 import { directionOfText } from '@/lib/utils/bidi';
@@ -54,6 +56,8 @@ import { useOrganizations } from '@/lib/hooks/use-organizations';
 import { useWorkspaceScope } from '@/lib/hooks/use-workspace-scope';
 
 const WORK_SWITCHER_LIMIT = 1000;
+/** A list older than this is read again when the menu opens. */
+const LIST_STAYS_FRESH_MS = 60_000;
 const PERSONAL_SCOPE: WorkspaceScope = { kind: 'personal' };
 
 function organizationOfWork(
@@ -135,6 +139,25 @@ function mergeWorks(currentWorks: Work[], nextWorks: Work[]): Work[] {
     return Array.from(workById.values());
 }
 
+/** What the person can open now, in the order of the list they know, with the Work that is open. */
+function replaceWorks(currentWorks: Work[], freshWorks: Work[], openWorkId: string | null): Work[] {
+    const freshIds = new Set(freshWorks.map((work) => work.id));
+
+    return mergeWorks(currentWorks, freshWorks).filter(
+        (work) => freshIds.has(work.id) || work.id === openWorkId,
+    );
+}
+
+/** Lies in the menu, so it is mounted exactly while the menu is open. */
+function MenuIsOpen({ onChange }: { onChange: (isOpen: boolean) => void }) {
+    useEffect(() => {
+        onChange(true);
+        return () => onChange(false);
+    }, [onChange]);
+
+    return null;
+}
+
 export function WorkSwitcher() {
     const pathname = usePathname();
     const router = useTopLoaderRouter();
@@ -147,7 +170,10 @@ export function WorkSwitcher() {
     const [works, setWorks] = useState<Work[]>([]);
     const [query, setQuery] = useState('');
     const [isLoading, setIsLoading] = useState(false);
+    const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const [freshWorks, setFreshWorks] = useState<Work[] | null>(null);
     const hasLoadedRef = useRef(false);
+    const loadedAtRef = useRef(0);
     const inputRef = useRef<HTMLInputElement | null>(null);
     const routedWork = useDashboardCurrentWork();
     const deferredQuery = useDeferredValue(query);
@@ -172,7 +198,8 @@ export function WorkSwitcher() {
     );
     const showsWorkspaces = useMemo(() => lieInSeveralWorkspaces(works), [works]);
     const currentWorkStatus = useMemo(() => {
-        if (!currentWork) {
+        // A Project is never generated, so "not started" would stand beside its name for ever.
+        if (!currentWork || !workKindHasRepository(currentWork.kind)) {
             return null;
         }
 
@@ -298,6 +325,7 @@ export function WorkSwitcher() {
 
                 setWorks((currentWorks) => mergeWorks(currentWorks, response.works));
                 hasLoadedRef.current = true;
+                loadedAtRef.current = Date.now();
             } catch (error) {
                 if (!isCancelled) {
                     console.error('Failed to load Works for switcher:', error);
@@ -316,6 +344,54 @@ export function WorkSwitcher() {
             isCancelled = true;
         };
     }, [isVisible, t]);
+
+    useEffect(
+        () =>
+            onWorkGone((goneWorkId) => {
+                setWorks((currentWorks) => currentWorks.filter((work) => work.id !== goneWorkId));
+                loadedAtRef.current = 0;
+            }),
+        [],
+    );
+
+    useEffect(() => {
+        const isFresh = Date.now() - loadedAtRef.current < LIST_STAYS_FRESH_MS;
+        if (!isMenuOpen || isFresh) {
+            return;
+        }
+
+        let isClosed = false;
+        const readAgain = async () => {
+            try {
+                const response = await getWorks({ limit: WORK_SWITCHER_LIMIT });
+                // A list asked for before the menu closed can still hold a Work left since then.
+                if (isClosed) return;
+                if (!response.success) {
+                    toast.error(response.error || t('searchFailed'));
+                    return;
+                }
+
+                hasLoadedRef.current = true;
+                loadedAtRef.current = Date.now();
+                setFreshWorks(response.works);
+            } catch (error) {
+                console.error('Failed to refresh Works for switcher:', error);
+                if (!isClosed) toast.error(t('searchFailed'));
+            }
+        };
+
+        void readAgain();
+        return () => {
+            isClosed = true;
+        };
+    }, [isMenuOpen, t]);
+
+    // Somebody who searches keeps the results under the pointer until the search ends.
+    const isSearching = isMenuOpen && query !== '';
+    if (freshWorks && !isSearching) {
+        setWorks(replaceWorks(works, freshWorks, currentWorkId));
+        setFreshWorks(null);
+    }
 
     if (!isVisible || !currentWorkId) {
         return null;
@@ -432,6 +508,7 @@ export function WorkSwitcher() {
                             'empty:invisible',
                         )}
                     >
+                        <MenuIsOpen onChange={setIsMenuOpen} />
                         <div className="max-h-78 overflow-y-auto">
                             {isLoading ? (
                                 <div className="flex items-center gap-2 px-3 py-3 text-sm text-text-muted dark:text-text-muted-dark">
@@ -510,15 +587,17 @@ export function WorkSwitcher() {
                                                 </div>
 
                                                 <div className="flex shrink-0 items-center gap-2 self-center">
-                                                    <WorkStatusBadge
-                                                        label={displayLabel}
-                                                        badgeClassName={statusStyle.badge}
-                                                        isGenerating={isItemGenerating}
-                                                        showWarningIcon={
-                                                            isItemGeneratedWithWarnings
-                                                        }
-                                                        work={work}
-                                                    />
+                                                    {workKindHasRepository(work.kind) && (
+                                                        <WorkStatusBadge
+                                                            label={displayLabel}
+                                                            badgeClassName={statusStyle.badge}
+                                                            isGenerating={isItemGenerating}
+                                                            showWarningIcon={
+                                                                isItemGeneratedWithWarnings
+                                                            }
+                                                            work={work}
+                                                        />
+                                                    )}
 
                                                     {isCurrentWork && (
                                                         <Check className="h-4 w-4 shrink-0 text-primary dark:text-primary-dark" />

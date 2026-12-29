@@ -48,7 +48,10 @@ export function AgentContextReport({
     }
 
     return (
-        <CollapsibleCard header={<LoadMeter label={t('everything')} use={load.total} />}>
+        <CollapsibleCard
+            header={<LoadMeter label={t('everything')} use={load.total} />}
+            headerClassName="pe-3"
+        >
             <div className="space-y-4 px-5 py-4">
                 <SectionList load={load} />
                 <p className="text-xs text-text-muted dark:text-text-muted-dark">{t('measured')}</p>

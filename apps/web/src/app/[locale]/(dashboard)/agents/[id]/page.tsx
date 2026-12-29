@@ -1,7 +1,16 @@
 import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
-import { Bot, CalendarClock, Clock, HeartPulse, Monitor, Moon, TriangleAlert } from 'lucide-react';
+import {
+    Bot,
+    CalendarClock,
+    CheckCircle2,
+    Clock,
+    HeartPulse,
+    Monitor,
+    Moon,
+    TriangleAlert,
+} from 'lucide-react';
 import { agentsAPI } from '@/lib/api/agents';
 import { isAgentIdleBehavior } from '@/lib/api/agents.shared';
 import { AgentAttachmentsPanel } from '@/components/agents/AgentAttachmentsPanel';
@@ -87,14 +96,20 @@ export default async function AgentDashboardPage({ params }: { params: Promise<{
     // An Agent shared with the viewer is readable, but its runs and Tasks are its owner's.
     const isOwner = viewer?.id === agent.userId;
     const canAssignTask = isOwner && agent.status !== 'archived';
+    // Whatever would only be refused is left out. An older API does not say it, and shows it all.
+    const isReadOnly = agent.viewerCanManage === false;
 
     const t = await getTranslations('dashboard.agentsPage.overview');
     const tCard = await getTranslations('dashboard.agentsPage.card');
     const runFailing = agent.errorCount > 0;
     let healthTitle = t('healthy');
+    let HealthIcon = CheckCircle2;
     if (runFailing) {
         healthTitle = t('failing');
+        HealthIcon = TriangleAlert;
     }
+    // The run its card in the list shows. The heartbeat's own stands in where that was not read.
+    const lastRunAt = agent.latestRun?.finishedAt ?? agent.lastRunAt;
     const healthFacts = [
         t('errorCount', { count: agent.errorCount }),
         t('pausesAfter', { count: agent.pauseAfterFailures }),
@@ -112,7 +127,7 @@ export default async function AgentDashboardPage({ params }: { params: Promise<{
     // Agent computers — the primary action row's "Watch computer", shown
     // with the fleet it watches. With no computer yet it still opens the
     // page, whose empty state is the way to add one.
-    const showWatchComputer = isFleetEnabled();
+    const showWatchComputer = isFleetEnabled() && !isReadOnly;
     const tComputer = await getTranslations('dashboard.computer');
     const tIdleBehavior = await getTranslations('dashboard.agentsPage.settings.idleBehavior');
     // A stored value outside the enum (an imported envelope) shows as written.
@@ -152,7 +167,8 @@ export default async function AgentDashboardPage({ params }: { params: Promise<{
                 >
                     <Button
                         size="sm"
-                        variant="secondary"
+                        variant="ghost"
+                        className="border border-border dark:border-border-dark"
                         href={ROUTES.DASHBOARD_AGENT_COMPUTER(agent.id)}
                     >
                         <Monitor className="me-1.5 h-3.5 w-3.5" aria-hidden />
@@ -171,7 +187,9 @@ export default async function AgentDashboardPage({ params }: { params: Promise<{
     const heroActions = (
         <>
             {canAssignTask ? <AssignTaskButton agent={assignableAgent} /> : null}
-            <MessageAgentButton agent={messageTarget} className="min-h-8 px-3" />
+            {isReadOnly ? null : (
+                <MessageAgentButton agent={messageTarget} className="min-h-8 px-3" />
+            )}
         </>
     );
 
@@ -225,7 +243,7 @@ export default async function AgentDashboardPage({ params }: { params: Promise<{
                     {idleBehaviorLabel}
                 </StatTile>
                 <StatTile icon={Clock} label={t('lastRun')}>
-                    {agent.lastRunAt ? <ShowDateTime value={agent.lastRunAt} /> : '—'}
+                    {lastRunAt ? <ShowDateTime value={lastRunAt} /> : '—'}
                 </StatTile>
                 <StatTile icon={CalendarClock} label={t('nextHeartbeat')}>
                     {agent.nextHeartbeatAt ? <ShowDateTime value={agent.nextHeartbeatAt} /> : '—'}
@@ -247,7 +265,7 @@ export default async function AgentDashboardPage({ params }: { params: Promise<{
                             : 'bg-success/10 border border-success/20'
                     }`}
                 >
-                    <TriangleAlert
+                    <HealthIcon
                         className={`w-4 h-4 ${runFailing ? 'text-danger' : 'text-success'}`}
                     />
                 </div>
@@ -292,13 +310,17 @@ export default async function AgentDashboardPage({ params }: { params: Promise<{
                 )}
             </section>
 
-            {/* Dispatch guardrails */}
-            <AgentGuardrailsCard agentId={id} initial={agent.guardrails ?? null} />
+            {isReadOnly ? null : (
+                <>
+                    {/* Dispatch guardrails */}
+                    <AgentGuardrailsCard agentId={id} initial={agent.guardrails ?? null} />
 
-            {/* Sessions on computers (FL-04 P2) — renders nothing unless FLEET_SESSIONS_ENABLED. */}
-            <AgentSessionsBlock agentId={id} agentName={agent.name} />
+                    {/* Sessions on computers (FL-04 P2) — renders nothing unless FLEET_SESSIONS_ENABLED. */}
+                    <AgentSessionsBlock agentId={id} agentName={agent.name} />
 
-            <AgentAttachmentsPanel agentId={id} initial={attachments} />
+                    <AgentAttachmentsPanel agentId={id} initial={attachments} />
+                </>
+            )}
         </div>
     );
 }

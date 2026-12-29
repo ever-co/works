@@ -6,6 +6,7 @@ import type { NotificationsView } from './notifications-view';
 const push = vi.fn();
 const unreadNumber = vi.fn();
 vi.mock('next-intl', () => ({
+    useLocale: () => 'en',
     useTranslations: () => (key: string, values?: { count?: number }) => {
         if (key === 'unreadCount') unreadNumber(values?.count);
         return key;

@@ -5,6 +5,7 @@ import { requireAuth } from '../auth';
 import { getHttpClient } from '../../services/http-client';
 import { failCommand } from '../../utils/script-command';
 import { resolveWorkId } from '../work/works';
+import { documentAddress } from './documents';
 
 /**
  * Shape returned by `GET /api/works/:id/kb/documents/:docIdOrPath` —
@@ -39,17 +40,7 @@ export const getCommand = new Command('get')
             const spinner = ora('Fetching KB document...').start();
 
             try {
-                // `docIdOrPath` legitimately accepts forward slashes
-                // (KB paths are slash-separated). `encodeURIComponent`
-                // would escape them and break the route match — only
-                // escape characters that have URL semantics in path
-                // segments. Mirrors the server-side controller param.
-                const safeIdOrPath = idOrPath
-                    .split('/')
-                    .map((segment) => encodeURIComponent(segment))
-                    .join('/');
-                const url = `/works/${encodeURIComponent(workId)}/kb/documents/${safeIdOrPath}`;
-                const { data } = await http.get<KbDocumentBody>(url);
+                const { data } = await http.get<KbDocumentBody>(documentAddress(workId, idOrPath));
                 spinner.stop();
 
                 if (options.json) {

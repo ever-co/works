@@ -10,11 +10,12 @@ import { HomeBlockShell } from './HomeBlockShell';
 export interface WorkspaceStatsProps {
     /** The time-bounded counters — the block's `Today` half. */
     glance: HomeBlock<HomeGlance> | undefined;
-    totalMissions?: number;
-    totalIdeas?: number;
-    totalWorks?: number;
-    totalItems?: number;
-    activeWebsites?: number;
+    /** These five are `null` when they could not be read. */
+    totalMissions?: number | null;
+    totalIdeas?: number | null;
+    totalWorks?: number | null;
+    totalItems?: number | null;
+    activeWebsites?: number | null;
     monthSpendCents?: number;
     monthSpendCurrency?: string;
     agentsTotal?: number;
@@ -38,9 +39,10 @@ export interface WorkspaceStatsProps {
  * between them.
  *
  * Only the `Today` half can fail on its own (it comes from the morning read);
- * the `All` totals are server-rendered page data and are always present. The
- * shell is therefore always `ready`, and the counters own their loading and
- * failed states so a broken read can never pass for a quiet day.
+ * the `All` totals are server-rendered page data, and one that could not be
+ * read is shown as not known. The shell is therefore always `ready`, and the
+ * counters own their loading and failed states so a broken read can never pass
+ * for a quiet day.
  */
 export function WorkspaceStats({
     glance,

@@ -23,6 +23,13 @@ export interface CreateModelAccountPayload {
     label: string;
     credentials: Record<string, string>;
     position: ModelAccountPosition;
+    /** Save the key although the provider could not check it. A refused key is never saved. */
+    saveUnchecked?: boolean;
+}
+
+export interface ReplaceModelAccountKeyPayload {
+    credentials: Record<string, string>;
+    saveUnchecked?: boolean;
 }
 
 export interface UpdateModelAccountPayload {
@@ -73,11 +80,11 @@ export const modelAccountsAPI = {
 
     async replaceCredentials(
         id: string,
-        credentials: Record<string, string>,
+        payload: ReplaceModelAccountKeyPayload,
     ): Promise<ModelAccountView> {
         const answer = await serverFetch<AccountAnswer>(`${accountPath(id)}/credentials`, {
             method: 'POST',
-            body: JSON.stringify({ credentials }),
+            body: JSON.stringify(payload),
         });
         return answer.account;
     },

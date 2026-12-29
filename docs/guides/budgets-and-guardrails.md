@@ -173,7 +173,7 @@ These are **operator safety valves, not product limits** — set either to `0` o
 
 Two things matter for day-to-day operation:
 
-- **A parked run is not a lost run.** It is created with `status: queued` and a `queuedReason`, and the **Sessions** view of **Sidebar → Teams → Agents → Activity** (`/agents/activity`) shows _"Waiting for a concurrency slot"_ on the row. When a run reaches a terminal state, the gate promotes the **oldest** parked run for that Work; a stuck-run sweeper is the safety net behind that.
+- **A parked run is not a lost run.** It is created with `status: queued` and a `queuedReason`, and the **Sessions** view of **Sidebar → Teams → Agents → Activity** (`/agents/activity`) says on the row why it waits, for example _"Waits for a free place: other runs are still going."_ When a run reaches a terminal state, the gate promotes the **oldest** parked run for that Work; a stuck-run sweeper is the safety net behind that.
 - **The two queued reasons behave differently.** `concurrency-limit` drains automatically. `insufficient-credits` does not — a credit-parked run is waiting for a top-up, not for capacity, and stays visibly queued until you add credits. A run that never gets capacity inside the bound files a `queued-too-long` escalation.
 
 The gate is **fail-open** by design: if its own counting query breaks, the run is dispatched anyway. A broken safety valve must never stop legitimate work. The stop flag and an Agent's pause are the exceptions: when either cannot be read, the run is held.

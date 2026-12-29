@@ -4,6 +4,7 @@ import { useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
 import { confirmEmailAddressAction } from '@/app/actions/email-addresses';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 
 type Outcome = 'idle' | 'confirmed' | 'invalid' | 'error';
 
@@ -14,6 +15,7 @@ type Outcome = 'idle' | 'confirmed' | 'invalid' | 'error';
 export function ConfirmEmailAddressButton({ token }: { token: string }) {
     const t = useTranslations('emailAddressVerify');
     const tSettings = useTranslations('dashboard.settings');
+    const answerOf = useAnswerOf();
     const [isPending, startTransition] = useTransition();
     const [outcome, setOutcome] = useState<Outcome>('idle');
     const [error, setError] = useState<string | null>(null);
@@ -21,7 +23,7 @@ export function ConfirmEmailAddressButton({ token }: { token: string }) {
     const confirm = () => {
         setError(null);
         startTransition(async () => {
-            const result = await confirmEmailAddressAction(token);
+            const result = await answerOf(confirmEmailAddressAction(token));
             if (!result.success) {
                 setOutcome('error');
                 setError(result.error);

@@ -42,8 +42,10 @@ import { ModelWorkspaceAccessService } from './model-workspace-access.service';
  * `toModelAccountView`, which has no credential field.
  *
  * Refusals: 409 `limit_reached` / `duplicate_label` / `stale_order`, 422
- * `credential_rejected` / `unknown_provider` / `no_credential_fields`, 400
- * `invalid_credentials` / `invalid_label`, 404 for an id in another workspace.
+ * `credential_rejected` / `credential_not_checked` (the provider gave no
+ * answer: `saveUnchecked` saves the key all the same) / `unknown_provider` /
+ * `no_credential_fields`, 400 `invalid_credentials` / `invalid_label`, 404 for
+ * an id in another workspace.
  */
 @ApiTags('Model accounts')
 @Controller('api/model-accounts')
@@ -96,7 +98,8 @@ export class ModelAccountsController {
     @ApiResponse({ status: 409, description: 'limit_reached or duplicate_label.' })
     @ApiResponse({
         status: 422,
-        description: 'credential_rejected, unknown_provider or no_credential_fields.',
+        description:
+            'credential_rejected, credential_not_checked, unknown_provider or no_credential_fields.',
     })
     async create(@CurrentUser() auth: AuthenticatedUser, @Body() body: CreateModelAccountDto) {
         const scope = await this.access.resolve(auth.userId, 'write');
@@ -106,6 +109,7 @@ export class ModelAccountsController {
                 label: body.label,
                 credentials: body.credentials,
                 position: body.position,
+                saveUnchecked: body.saveUnchecked,
             }),
         };
     }
@@ -155,14 +159,20 @@ export class ModelAccountsController {
             "Replace an account's credential in place (reconnect), keeping its position, name and history",
     })
     @ApiResponse({ status: 200, description: 'The account.' })
-    @ApiResponse({ status: 422, description: 'credential_rejected — the old credential is kept.' })
+    @ApiResponse({
+        status: 422,
+        description: 'credential_rejected or credential_not_checked: the old credential is kept.',
+    })
     async replaceCredentials(
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id', ParseUUIDPipe) id: string,
         @Body() body: ReplaceModelAccountCredentialsDto,
     ) {
         const scope = await this.access.resolve(auth.userId, 'write');
-        return { account: await this.accounts.replaceCredentials(scope, id, body.credentials) };
+        const account = await this.accounts.replaceCredentials(scope, id, body.credentials, {
+            saveUnchecked: body.saveUnchecked,
+        });
+        return { account };
     }
 
     @Post(':id/check')

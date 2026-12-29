@@ -7,7 +7,7 @@ import {
 import { ScheduleControlService, parseScheduleId } from '../schedule-control.service';
 import { buildScheduleControls } from '../schedule-controls';
 import type { ScheduleView } from '../schedule-view.types';
-import { ActivityActionType } from '../../entities/activity-log.types';
+import { ActivityActionType, ActivityStatus } from '../../entities/activity-log.types';
 
 const CTX = { userId: 'user-1', tenantId: 'tenant-1', organizationId: 'org-1' };
 const SCOPE = { tenantId: 'tenant-1', organizationId: 'org-1' };
@@ -413,6 +413,34 @@ describe('ScheduleControlService', () => {
             schedules.findOne.mockResolvedValueOnce(paused).mockResolvedValueOnce(active);
             expect((await service.resume(CTX, active.id)).status).toBe('active');
             expect(workSchedules.resumeUpdates).toHaveBeenCalledWith('w-1', ACTOR);
+        });
+
+        it('answers and records why an update did not start', async () => {
+            const active = update();
+            const { service, workSchedules, activityLog } = build([active]);
+            workSchedules.runUpdate.mockResolvedValue({
+                reason: 'plan',
+                record: 'Entitlement check failed',
+                message: 'Not started: the plan does not cover this schedule. It is paused now.',
+            });
+
+            expect(await service.runNow(CTX, active.id)).toEqual({
+                kind: 'work-update',
+                scheduleId: active.id,
+                workId: 'w-1',
+                ownerLink: '/works/w-1/generator/schedule',
+                nextRunAt: null,
+                skipped: 'plan',
+            });
+            expect(activityLog.log).toHaveBeenCalledTimes(1);
+            expect(activityLog.log).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    actionType: ActivityActionType.SCHEDULE_EXECUTED,
+                    action: 'schedule.not_started',
+                    status: ActivityStatus.CANCELLED,
+                    details: expect.objectContaining({ reason: 'plan' }),
+                }),
+            );
         });
 
         it('syncs the data of a Work now and hands on what the sync answered', async () => {

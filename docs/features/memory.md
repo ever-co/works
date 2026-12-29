@@ -43,7 +43,7 @@ The page is a single column of blocks, in this order:
 
 ## Facts in the runs of your Agents
 
-A fact you save, for example "Our invoices are always in euros", goes with every run of your Agents: a scheduled run, **Run now**, a Task and a chat reply. Only a Task that an Agent does on one of your own computers doesn't get them yet. A run gets your pinned facts first, then up to 8 more whose meaning is close to what the run is about, 1,200 tokens in all. When they don't all fit, whole facts are left out, the weakest match first, and the run is told how many. Without an AI provider or a vector store there is no matching by meaning: a run then gets the pinned facts and the ones that hold its exact words.
+A fact you save, for example "Our invoices are always in euros", goes with every run of your Agents: a scheduled run, **Run now**, a Task and a chat reply. A Task that an Agent does on one of your own computers gets them too. A run gets your pinned facts first, then up to 8 more whose meaning is close to what the run is about, 1,200 tokens in all. When they don't all fit, whole facts are left out, the weakest match first, and the run is told how many. Without an AI provider or a vector store there is no matching by meaning: a run then gets the pinned facts and the ones that hold its exact words.
 
 An Agent only gets your own facts of its workspace, never those of another person or Organization. A fact limited to one Agent goes to that Agent alone. Proposed and forgotten facts stay out. The row of a fact says in how many runs it was used, and the log of each run says how many facts it got, in its `memory-recall` step. If the facts can't be read within 2 seconds, the run goes on without them.
 
@@ -77,7 +77,7 @@ Chips of one group add up, and groups narrow each other: with the Mission "Sprin
 1. **Sidebar → Memory**.
 2. Type into the search box — results refresh as you type.
 3. Narrow with the chips: **Type** for a class, **Work** to stay inside one Work, **Source** to see only what agents wrote, **Status** to include archived material.
-4. Click the Work name on a row to open that document's home at `/works/:id/kb`.
+4. Click a title to open the document. The Work name on a row opens that Work's Knowledge Base at `/works/:id/kb`. A document of a Work you are not a member of is listed without a link.
 5. **Clear all** to start over.
 
 ## Adding to Memory
@@ -115,17 +115,17 @@ Click a company document in the list or in the Library to open it at `/memory/do
 | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Save**                  | Every Work that inherits the document reads the new text. Nothing is sent while you type; an unsaved text is still there when you come back. |
 | **Publish**               | A draft becomes active, and every Work inherits it.                                                                                          |
-| **Archive** / **Restore** | The document leaves every Work and stays in Memory, until you restore it.                                                                    |
+| **Archive** / **Restore** | The document leaves every Work and stays in Memory, until you restore it. A draft comes back as a draft.                                     |
 | **Delete**                | The document is gone for good, in every Work that inherits it.                                                                               |
 
 If somebody else changed the text while you were writing, your save waits: you see their text or save yours, as you choose. A locked document opens for reading only.
 
 **Inheritance.** Three classes are inheritable at the organization level: `legal`, `style` and `seo`. Brand identity always stays per-Work. When an inheritable organization document is accepted it is overlaid into every Work in the Organization, and any Work can override it with its own document at the same path.
 
-| Endpoint                                      | What it answers                                          |
-| --------------------------------------------- | -------------------------------------------------------- |
-| `GET /api/works/:id/kb/inheritable`           | Which organization documents this Work actually inherits |
-| `GET /api/works/:id/kb/inheritable/*idOrPath` | The body of one inherited document                       |
+| Endpoint                                      | What it answers                                                                                 |
+| --------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `GET /api/works/:id/kb/inheritable`           | Which organization documents this Work actually inherits. `q` and `searchBody=true` search them |
+| `GET /api/works/:id/kb/inheritable/*idOrPath` | The body of one inherited document                                                              |
 
 ## The review queue
 
@@ -141,7 +141,7 @@ Both are idempotent, and a document belonging to another Organization is indisti
 ### How to clear the queue
 
 1. Open `/memory`. If neither the **Awaiting review** panel nor a notice that it could not load is there, there is nothing to do.
-2. Read the row — title, class and description say where the text came from.
+2. Click the title to read the whole document. The browser's Back returns to the queue.
 3. **Accept** to let it start feeding agent context, or **Reject** to archive it.
 4. A failed action names the verb that failed and leaves the row in place, so a refusal never reads as a no-op.
 
@@ -273,18 +273,18 @@ This is the half of Memory that is **not** a knowledge base: what the agents the
 
 It is **read-only by design**. Sessions are opened, written and closed by agents during runs; someone browsing the page should be able to see that history without mutating it as a side effect of looking.
 
-Agent memory lives in an external agent-memory backend rather than in Postgres — the only Postgres surface is the `memorySessionId` recorded on an agent run, which correlates the run with its session. Because the capability is plugin-backed and often not configured, the panel does not hide itself when unavailable; it says **"No agent-memory provider is enabled."** That absence is the answer to the question you came with.
+Agent memory lives in an external agent-memory backend rather than in Postgres — the only Postgres surface is the `memorySessionId` recorded on an agent run, which correlates the run with its session. Because the capability is plugin-backed and often not configured, the panel does not hide itself when unavailable; it says **"No agent-memory provider is enabled."**, or that none is set up yet when a plugin is on without its settings. That absence is the answer to the question you came with. A list that could not be loaded is shown as an error, never as an empty list.
 
-| Endpoint                                    | What it does                         |
-| ------------------------------------------- | ------------------------------------ |
-| `GET /api/agent-memory/check-availability`  | Is a provider loaded, and which one? |
-| `POST /api/agent-memory/sessions`           | Open a session                       |
-| `GET /api/agent-memory/sessions`            | List recent sessions                 |
-| `POST /api/agent-memory/sessions/:id/close` | Close an open session                |
-| `POST /api/agent-memory/save`               | Persist an observation               |
-| `POST /api/agent-memory/search`             | Search persisted memories            |
-| `POST /api/agent-memory/context`            | Build a context payload for a prompt |
-| `DELETE /api/agent-memory/entries/:id`      | Forget a single record               |
+| Endpoint                                    | What it does                                                                    |
+| ------------------------------------------- | ------------------------------------------------------------------------------- |
+| `GET /api/agent-memory/check-availability`  | Is a provider loaded, and which one? With `workId`: which one serves that Work? |
+| `POST /api/agent-memory/sessions`           | Open a session                                                                  |
+| `GET /api/agent-memory/sessions`            | List recent sessions                                                            |
+| `POST /api/agent-memory/sessions/:id/close` | Close an open session                                                           |
+| `POST /api/agent-memory/save`               | Persist an observation                                                          |
+| `POST /api/agent-memory/search`             | Search persisted memories                                                       |
+| `POST /api/agent-memory/context`            | Build a context payload for a prompt                                            |
+| `DELETE /api/agent-memory/entries/:id`      | Forget a single record                                                          |
 
 Two first-party providers ship; enable one from [Plugins](./plugins.md):
 
@@ -293,7 +293,7 @@ Two first-party providers ship; enable one from [Plugins](./plugins.md):
 | `memanto`     | A [Memanto](https://github.com/moorcheh-ai/memanto) server on Moorcheh | **The default, and auto-enabled wherever a Memanto server is configured** (`MEMANTO_BASE_URL` on the API turns it on for everyone). Semantic, typed memory (fact, decision, preference, …) with no LLM call per write. Needs a Moorcheh key or on-prem licence. |
 | `agentmemory` | An [`agentmemory`](https://github.com/rohitg00/agentmemory) server     | Zero-config and fully offline (keyless BM25 search). Agents use it when it is the only provider enabled.                                                                                                                                                        |
 
-Memanto has no list of work sessions, so with it the panel above stays empty; the memories themselves are reachable through search, recall and the agents' `memory_search` tool. The comparison behind the default is in the [Memanto plugin](../plugin-system/built-in-plugins.md#memanto-memory) section.
+Memanto has no list of work sessions, so with it the panel above says that there is no list; the memories themselves are reachable through search, recall and the agents' `memory_search` tool. The comparison behind the default is in the [Memanto plugin](../plugin-system/built-in-plugins.md#memanto-memory) section.
 
 ## Meetings
 

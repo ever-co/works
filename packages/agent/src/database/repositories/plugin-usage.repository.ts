@@ -142,6 +142,8 @@ export type UserMeteredGroupRow = {
     calls: number;
     costCents: number;
     credits: number;
+    /** How many runs made these calls. A chat or a build of a Work calls outside a run. */
+    runs?: number;
 };
 
 /** AW-17 — one user's rows in a window grouped by meter × outcome × payer. */
@@ -358,6 +360,32 @@ export class PluginUsageRepository {
         }
         const row = await qb.getRawOne<{ total: string }>();
         return Number(row?.total ?? 0);
+    }
+
+    /**
+     * {@link getTotalSpendCentsForAgent} for a page of Agents in one query. An
+     * Agent that spent nothing in the period is absent.
+     */
+    async getTotalSpendCentsForAgents(
+        userId: string,
+        agentIds: readonly string[],
+        periodStart: Date,
+        periodEnd: Date,
+        currency: string,
+    ): Promise<Map<string, number>> {
+        if (agentIds.length === 0) return new Map();
+        const qb = this.repository
+            .createQueryBuilder('e')
+            .select('e.agentId', 'agentId')
+            .addSelect('COALESCE(SUM(e.costCents), 0)', 'total')
+            .where('e.userId = :userId', { userId })
+            .andWhere('e.agentId IN (:...agentIds)', { agentIds: [...agentIds] })
+            .andWhere('e.occurredAt >= :start', { start: periodStart })
+            .andWhere('e.occurredAt < :end', { end: periodEnd })
+            .andWhere('e.currency = :currency', { currency });
+        excludeFailedCalls(qb);
+        const rows = await qb.groupBy('e.agentId').getRawMany<{ agentId: string; total: string }>();
+        return new Map(rows.map((row) => [row.agentId, Number(row.total)]));
     }
 
     /**
@@ -978,6 +1006,7 @@ export class PluginUsageRepository {
             .addSelect('COUNT(e.id)', 'calls')
             .addSelect('COALESCE(SUM(e.costCents), 0)', 'costCents')
             .addSelect('COALESCE(SUM(e.creditsCharged), 0)', 'credits')
+            .addSelect('COUNT(DISTINCT e.runId)', 'runs')
             .where('e.userId = :userId', { userId })
             .andWhere('e.occurredAt >= :start', { start: periodStart })
             .andWhere('e.occurredAt < :end', { end: periodEnd })
@@ -992,6 +1021,7 @@ export class PluginUsageRepository {
                 calls: Number(row.calls ?? 0) || 0,
                 costCents: Number(row.costCents ?? 0) || 0,
                 credits: Number(row.credits ?? 0) || 0,
+                runs: Number(row.runs ?? 0) || 0,
             }))
             .sort(
                 (a, b) =>

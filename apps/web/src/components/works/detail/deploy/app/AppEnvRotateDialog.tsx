@@ -15,6 +15,8 @@ import {
 } from '@/components/ui/dialog';
 import { rotateAppEnvAction } from '@/app/actions/dashboard/app-env';
 import type { AppEnvRotateView, AppEnvVariableView } from '@/lib/api/app-env.types';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 
 export interface AppEnvRotateDialogProps {
     workId: string;
@@ -49,6 +51,7 @@ export function AppEnvRotateDialog({
     onRotated,
 }: AppEnvRotateDialogProps) {
     const t = useTranslations('dashboard.workDetail.appDeploy.environment.rotate');
+    const answerOf = useAnswerOf();
     const inputId = useId();
     const [typed, setTyped] = useState('');
     const [pending, setPending] = useState(false);
@@ -62,10 +65,14 @@ export function AppEnvRotateDialog({
         setPending(true);
         setMessage(null);
         try {
-            const result = await rotateAppEnvAction(workId, entry.name, typed);
+            const result = await answerOf(rotateAppEnvAction(workId, entry.name, typed));
             if (result.success && result.data) {
                 toast.success(t('rotated', { name: entry.name }));
                 onRotated(result.data);
+                return;
+            }
+            if (isLostAnswer(result)) {
+                setMessage(result.error);
                 return;
             }
             if (result.httpStatus === 429) {

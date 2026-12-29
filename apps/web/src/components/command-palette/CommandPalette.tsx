@@ -6,7 +6,6 @@ import { Command } from 'cmdk';
 import { Search, X } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
-import { logout } from '@/app/actions/auth';
 import { useChatContextOptional } from '@/components/ai/ChatProvider';
 import { EverIdSignOutDialog, useEverIdSignOut } from '@/components/auth/EverIdSignOutDialog';
 import {
@@ -19,6 +18,7 @@ import { ROUTES } from '@/lib/constants';
 import { useActiveScope } from '@/lib/hooks/use-active-scope';
 import { useOrganizations } from '@/lib/hooks/use-organizations';
 import { useShortcut } from '@/lib/hooks/use-shortcut';
+import { useSignOut } from '@/lib/hooks/use-sign-out';
 import { useTheme } from '@/lib/hooks/use-theme';
 import {
     isModKey,
@@ -163,6 +163,7 @@ export function CommandPalette({
     const { organizations } = useOrganizations();
     const { slug: activeOrganizationSlug } = useActiveScope();
     const chat = useChatContextOptional();
+    const signOut = useSignOut();
     const [, startTransition] = useTransition();
     // APW-12 (Ever ID): "Sign out" asks about Ever ID first for a session opened
     // with it (S7); every other session signs out exactly as before.
@@ -260,7 +261,7 @@ export function CommandPalette({
                 startTransition(() => {
                     void (async () => {
                         if (await offerEverIdSignOut()) return;
-                        await logout();
+                        await signOut();
                     })();
                 });
             },
@@ -304,6 +305,7 @@ export function CommandPalette({
             chatOpen,
             onChatOpenChange,
             copyLink,
+            signOut,
             offerEverIdSignOut,
             organizations,
             activeOrganizationSlug,

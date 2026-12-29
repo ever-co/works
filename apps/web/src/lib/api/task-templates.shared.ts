@@ -5,6 +5,7 @@
  */
 
 import type { TaskExtraRepo } from '@ever-works/contracts';
+import type { AgentPickerOption } from './agents.shared';
 
 export interface TaskTemplateStepRow {
     id: string;
@@ -89,4 +90,35 @@ export interface InstantiateTemplateInput {
     missionId?: string | null;
     ideaId?: string | null;
     branchName?: string | null;
+    /** Who does which step, by step position. `null` leaves the step open. */
+    agents?: Record<string, string | null>;
 }
+
+/** Nothing was made: the Agent chosen for the step at this 0-based position can't be used. */
+export interface RefusedStepAgent {
+    refusedStep: number;
+}
+
+/** Where a workflow is going to start. */
+export interface TaskTemplatePlace {
+    workId?: string | null;
+    missionId?: string | null;
+    ideaId?: string | null;
+}
+
+export interface TaskTemplateStepAgent {
+    position: number;
+    /** Who does the step when the workflow starts now. */
+    agent: Pick<AgentPickerOption, 'id' | 'name' | 'status'> | null;
+    /** The ready-made Agent the step is written for, when the platform brings it along. */
+    readyMade: { slug: string; name: string } | null;
+}
+
+export interface TaskTemplateStepAgents {
+    templateId: string;
+    steps: TaskTemplateStepAgent[];
+}
+
+export type ReadStepAgentsResult =
+    | { success: true; templates: TaskTemplateStepAgents[]; agents: AgentPickerOption[] }
+    | { success: false };

@@ -6,7 +6,9 @@ import { GitFacadeService, type GitFacadeOptions } from '../facades/git.facade';
 import { Work } from '../entities/work.entity';
 import { User } from '../entities/user.entity';
 import { DataRepository } from '../generators/data-generator/data-repository';
+import { editedFieldsAfter } from '../generators/data-generator/edited-item-fields';
 import { config as appConfig } from '../config';
+import { hasOtherArticleLines, renewDefaultArticle } from './default-article';
 import { ItemImportService } from './item-import.service';
 import { ImportIdentities } from './item-import-identity';
 import { itemAfterImport } from './item-import-update';
@@ -70,6 +72,7 @@ type ImportWrite = {
     createdCount: number;
     updatedCount: number;
     skippedCount: number;
+    pagesNotRenewed: number;
     errors: { rowIndex: number; message: string }[];
 };
 
@@ -326,11 +329,17 @@ export class ItemImportExecutorService {
         let createdCount = 0;
         let updatedCount = 0;
         let skippedCount = 0;
+        let pagesNotRenewed = 0;
         const errors: { rowIndex: number; message: string }[] = [];
 
         type PlanEntry =
             | { kind: 'create'; rowIndex: number; itemData: MutableItemData }
-            | { kind: 'update'; rowIndex: number; itemData: MutableItemData };
+            | {
+                  kind: 'update';
+                  rowIndex: number;
+                  itemData: MutableItemData;
+                  existing?: ItemData;
+              };
         const plan: PlanEntry[] = [];
         const identities = new ImportIdentities(
             existingItems,
@@ -377,15 +386,25 @@ export class ItemImportExecutorService {
             if (revalidated.data.price) {
                 itemData.price = revalidated.data.price;
             }
-            plan.push({ kind: 'update', rowIndex: row.rowIndex, itemData });
+            // Who fills in a column of the file writes it by hand.
+            const editedFields = editedFieldsAfter(existing, itemData);
+            if (editedFields.length > 0) {
+                itemData.edited_fields = editedFields;
+            }
+            plan.push({ kind: 'update', rowIndex: row.rowIndex, itemData, existing });
         }
 
         const writeEntry = async (entry: PlanEntry): Promise<void> => {
             try {
                 touched.push(data.getItemFolder(entry.itemData.slug));
                 if (entry.kind === 'update') {
+                    const before = await this.itemWithPageToRenew(data, entry);
                     await data.writeItem(entry.itemData);
                     updatedCount += 1;
+                    const isRenewed = await this.renewPage(data, before, entry.itemData, kind);
+                    if (!isRenewed) {
+                        pagesNotRenewed += 1;
+                    }
                     return;
                 }
                 await data.createItemDir(entry.itemData);
@@ -404,7 +423,39 @@ export class ItemImportExecutorService {
         };
         await pMap(plan, writeEntry, { concurrency: WRITE_CONCURRENCY });
 
-        return { createdCount, updatedCount, skippedCount, errors };
+        return { createdCount, updatedCount, skippedCount, pagesNotRenewed, errors };
+    }
+
+    /**
+     * An updated item as it was, with the text of its page, when a line that an item without a text
+     * shows there changed. The other pages of an import of thousands of rows are not read.
+     */
+    private async itemWithPageToRenew(
+        data: DataRepository,
+        { existing, itemData }: { existing?: ItemData; itemData: MutableItemData },
+    ): Promise<ItemData | null> {
+        if (!existing || !hasOtherArticleLines(existing, itemData)) {
+            return null;
+        }
+        return data.getItem(itemData.slug);
+    }
+
+    /** The item is imported whether its page can be renewed or not: the answer says which it was. */
+    private async renewPage(
+        data: DataRepository,
+        before: ItemData | null,
+        after: MutableItemData,
+        kind: string | null | undefined,
+    ): Promise<boolean> {
+        if (!before) {
+            return true;
+        }
+        try {
+            return await renewDefaultArticle(data, before, after, after.slug, kind);
+        } catch (error) {
+            this.logger.warn(`Could not renew the page of item "${after.slug}"`, error);
+            return false;
+        }
     }
 
     private buildItemData(row: ImportRowData, slug: string): MutableItemData {
@@ -452,13 +503,17 @@ function emptiedCellsOf(row: ImportRowValidation): string[] {
 }
 
 function resultOf(input: ExecuteImportInput, written: ImportWrite): ImportResult {
-    return {
+    const result: ImportResult = {
         total: input.rows.length,
         created: written.createdCount,
         updated: written.updatedCount,
         skipped: written.skippedCount,
         errors: written.errors,
     };
+    if (written.pagesNotRenewed > 0) {
+        result.pages_not_renewed = written.pagesNotRenewed;
+    }
+    return result;
 }
 
 function buildCommitTitle(created: number, updated: number): string {

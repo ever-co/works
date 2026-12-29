@@ -18,6 +18,10 @@ function givePageASize(width = 1200): void {
     vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(800);
 }
 
+function giveRowsAHeightOf(height: number): void {
+    vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(height);
+}
+
 const rowOf = (name: string) => screen.getByText(name).closest<HTMLElement>('[data-index]');
 
 describe('ItemsList', () => {
@@ -37,6 +41,7 @@ describe('ItemsList', () => {
 
     it('moves the rows together on a phone when the list view is chosen', () => {
         givePageASize(343);
+        giveRowsAHeightOf(200);
         const { container } = render(
             <main id="main-content">
                 <ItemsList items={ITEMS} />
@@ -44,8 +49,21 @@ describe('ItemsList', () => {
         );
         expect(rowOf('Herb Box')?.style.transform).toBe('translateY(216px)');
 
+        giveRowsAHeightOf(80);
         fireEvent.click(container.querySelector('.lucide-list')!);
 
         expect(rowOf('Herb Box')?.style.transform).toBe('translateY(96px)');
+    });
+
+    it('leaves the same small distance under cards with little text', () => {
+        givePageASize(343);
+        giveRowsAHeightOf(130);
+        render(
+            <main id="main-content">
+                <ItemsList items={ITEMS} />
+            </main>,
+        );
+
+        expect(rowOf('Herb Box')?.style.transform).toBe('translateY(146px)');
     });
 });

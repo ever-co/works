@@ -17,6 +17,7 @@ import { Button } from '@/components/ui/button';
 import { usePluginSettings } from '@/lib/hooks/use-plugin-settings';
 import { ROUTES } from '@/lib/constants';
 import { PluginSaveError } from '@/lib/plugin-save-error';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 
 interface OnboardingPluginStepProps {
     plugin: UserPlugin;
@@ -71,13 +72,16 @@ function FieldBasedPluginStep({
     deviceAuthStatus?: PluginDeviceAuthStatus | null;
 }) {
     const t = useTranslations('onboarding.pluginStep');
+    const answerOf = useAnswerOf();
 
     const onSave = useCallback(
         async (data: {
             settings?: Record<string, unknown>;
             secretSettings?: Record<string, unknown>;
         }) => {
-            const result = await updatePluginSettings(plugin.pluginId, data);
+            const result = await answerOf(updatePluginSettings(plugin.pluginId, data), {
+                canRepeat: true,
+            });
             if (!result.success) {
                 throw new PluginSaveError(result);
             }
@@ -91,7 +95,7 @@ function FieldBasedPluginStep({
                 return { validationSuccess: validation.message };
             }
         },
-        [plugin.pluginId],
+        [answerOf, plugin.pluginId],
     );
 
     const {

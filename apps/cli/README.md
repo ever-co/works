@@ -25,7 +25,7 @@ Every command and group accepts `--help`, for example `works fleet commands run 
 - `works org` - List your organizations and choose the one you work in
 - `works work` - Create, generate, update, deploy and delete works; submit and remove items; register a repository
 - `works plugins` - Browse, enable and configure plugins
-- `works kb` - List, read, upload and lock Knowledge Base documents of a work
+- `works kb` - List, read, write, upload and lock Knowledge Base documents of a work
 - `works fleet` - Your computers: sessions, commands, checkouts, logs, services, Docker, ports, schedules, virtual and cloud computers, usage, Actions runners
 - `works completion <bash|zsh|fish>` - Print a shell completion script
 

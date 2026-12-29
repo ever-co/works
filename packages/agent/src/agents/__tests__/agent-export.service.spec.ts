@@ -1,6 +1,8 @@
 import { BadRequestException, ConflictException, NotFoundException } from '@nestjs/common';
 import {
     AgentExportService,
+    COPY_MEMBERSHIPS_NOT_SAVED_WARNING,
+    MEMBERSHIPS_NOT_SAVED_WARNING,
     SCHEDULE_KEPT_WARNING,
     SCHEDULE_NOT_IMPORTED_WARNING,
     SCHEDULE_TOO_LONG_KEPT_WARNING,
@@ -14,7 +16,7 @@ import {
     AgentScope,
     AgentStatus,
 } from '../../entities/agent.entity';
-import type { Agent } from '../../entities/agent.entity';
+import type { Agent, AgentTarget } from '../../entities/agent.entity';
 import { ActivityActionType } from '../../entities/activity-log.types';
 import { computeNextHeartbeat } from '../heartbeat-cron';
 
@@ -349,6 +351,63 @@ describe('AgentExportService', () => {
 
             const [, patch] = agents.updateById.mock.calls[0];
             expect('targets' in patch).toBe(false);
+        });
+
+        describe('the teams an overwritten Agent belongs to', () => {
+            const SPRING = { type: 'mission', id: 'mission-spring' } as const;
+
+            function overwriteWith(targets: AgentExportEnvelope['runtime']['targets']) {
+                const existing = makeAgent({ id: 'existing-ceo' });
+                agents.findByUserIdAndSlug.mockResolvedValueOnce(existing);
+                agents.findByIdAndUser.mockResolvedValueOnce(existing);
+                const env = baseEnvelope();
+                env.runtime.targets = targets;
+                return svc.importOne('u1', env, { onConflict: 'overwrite' });
+            }
+
+            it('follow the file', async () => {
+                const res = await overwriteWith([SPRING, { type: 'wildcard' }] as AgentTarget[]);
+
+                expect(memberships.replaceForAgent).toHaveBeenCalledWith('existing-ceo', [
+                    { targetType: 'mission', targetId: 'mission-spring' },
+                ]);
+                expect(res).toMatchObject({ warnings: [], leftOut: [] });
+            });
+
+            it('are left with an empty list, and stay when the file names none', async () => {
+                await overwriteWith([]);
+                expect(memberships.replaceForAgent).toHaveBeenCalledWith('existing-ceo', []);
+
+                memberships.replaceForAgent.mockClear();
+                await overwriteWith(undefined);
+                expect(memberships.replaceForAgent).not.toHaveBeenCalled();
+            });
+
+            it('are named in the result when they could not be saved', async () => {
+                memberships.replaceForAgent.mockRejectedValueOnce(new Error('timeout'));
+
+                const res = await overwriteWith([SPRING]);
+
+                expect(res.conflictResolution).toBe('overwritten');
+                expect(res.warnings).toEqual([MEMBERSHIPS_NOT_SAVED_WARNING]);
+                expect(res.leftOut).toEqual(['memberships']);
+            });
+        });
+
+        it('does not tell to replace the Agent a renamed copy was kept apart from', async () => {
+            agents.findByUserIdAndSlug
+                .mockResolvedValueOnce(makeAgent({ id: 'existing-ceo' }))
+                .mockResolvedValueOnce(null);
+            agents.create.mockResolvedValueOnce(makeAgent({ id: 'new-a', slug: 'ceo-2' }));
+            memberships.replaceForAgent.mockRejectedValueOnce(new Error('timeout'));
+            const env = baseEnvelope();
+            env.runtime.targets = [{ type: 'mission', id: 'mission-spring' }];
+
+            const res = await svc.importOne('u1', env, { onConflict: 'rename' });
+
+            expect(res.conflictResolution).toBe('renamed');
+            expect(res.warnings).toEqual([COPY_MEMBERSHIPS_NOT_SAVED_WARNING]);
+            expect(res.leftOut).toEqual(['memberships']);
         });
 
         it('creates an Agent without assignments from a file that carries none', async () => {

@@ -1,6 +1,8 @@
 import type { AgentStatusDotTone, AgentStatusDto } from '@ever-works/contracts';
 import { ROUTES } from '@/lib/constants';
 
+const ACCOUNT_CAP_HREF = `${ROUTES.DASHBOARD_SETTINGS_WORK_AGENT}#account-budgets`;
+
 /** The `dashboard.agentsPage.status` headline of each reason. */
 const HEADLINE_KEY = {
     working: 'working',
@@ -16,10 +18,18 @@ const HEADLINE_KEY = {
     archived: 'archived',
 } as const satisfies Record<AgentStatusDto['reason'], string>;
 
-/** An Agent that came back from the archive is paused, but nobody pressed Pause. */
-export function agentStatusHeadlineKey(status: AgentStatusDto) {
+/** An AI account that is refused now, unlike a stored stop, which leads to the run that hit it. */
+export function isRefusedAiKey(status: AgentStatusDto): boolean {
+    return status.reason === 'blockedOnCredential' && status.linkKind === 'connection';
+}
+
+export function agentStatusHeadlineKey(status: AgentStatusDto, isDraft = false) {
+    // An Agent that came back from the archive is paused, but nobody pressed Pause.
     const isPauseWithoutAuthor = status.reason === 'pausedByYou' && !status.since;
     if (isPauseWithoutAuthor) return 'paused' as const;
+    if (isRefusedAiKey(status)) return 'aiKeyRefused' as const;
+    const isUntouchedDraft = isDraft && status.reason === 'notStarted';
+    if (isUntouchedDraft) return 'draft' as const;
     return HEADLINE_KEY[status.reason];
 }
 
@@ -38,7 +48,9 @@ export interface AgentStatusLink {
         | 'seeTheFailingRun'
         | 'openTheDecisions'
         | 'fixTheConnection'
+        | 'checkTheKey'
         | 'openTheBudget'
+        | 'changeTheCap'
         | 'changeTheSchedule';
     href: string;
 }
@@ -54,6 +66,21 @@ function runLinkOf(status: AgentStatusDto): AgentStatusLink[] {
     return [{ labelKey, href: ROUTES.DASHBOARD_AGENT_SESSION(status.linkId) }];
 }
 
+function credentialLinkOf(status: AgentStatusDto): AgentStatusLink {
+    if (isRefusedAiKey(status)) {
+        return { labelKey: 'checkTheKey', href: ROUTES.DASHBOARD_SETTINGS_MODELS };
+    }
+    return {
+        labelKey: 'fixTheConnection',
+        href: ROUTES.DASHBOARD_SETTINGS_PLUGIN_CATEGORY('ai-provider'),
+    };
+}
+
+function capLinkOf(status: AgentStatusDto): AgentStatusLink {
+    if (status.capScope === 'account') return { labelKey: 'changeTheCap', href: ACCOUNT_CAP_HREF };
+    return { labelKey: 'openTheBudget', href: ROUTES.DASHBOARD_AGENT_BUDGETS(status.agentId) };
+}
+
 function solvingLinkOf(status: AgentStatusDto): AgentStatusLink[] {
     switch (status.reason) {
         case 'waitingOnYou':
@@ -64,19 +91,9 @@ function solvingLinkOf(status: AgentStatusDto): AgentStatusLink[] {
                 },
             ];
         case 'blockedOnCredential':
-            return [
-                {
-                    labelKey: 'fixTheConnection',
-                    href: ROUTES.DASHBOARD_SETTINGS_PLUGIN_CATEGORY('ai-provider'),
-                },
-            ];
+            return [credentialLinkOf(status)];
         case 'stoppedAtACap':
-            return [
-                {
-                    labelKey: 'openTheBudget',
-                    href: ROUTES.DASHBOARD_AGENT_BUDGETS(status.agentId),
-                },
-            ];
+            return [capLinkOf(status)];
         case 'blockedOnSchedule':
             return [
                 {

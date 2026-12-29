@@ -46,7 +46,7 @@ import { AGENT_PERMISSION_KEYS } from '@/components/agents/agent-permissions.sha
 import { canPauseAgent, canResumeAgent } from '@/components/agents/agent-status-actions';
 import { minutesToSeconds, secondsToMinutes } from '@/components/agents/agent-time-limit.shared';
 import { MergePolicyCard } from '@/components/policy/MergePolicyCard';
-import type { MergePolicyOverride, ModelSelection } from '@ever-works/contracts';
+import type { MergePolicyOverride, ModelProviderView, ModelSelection } from '@ever-works/contracts';
 import { SearchableSelect, type SearchableSelectOption } from '@/components/ui/searchable-select';
 import type { Agent, AgentIdleBehavior, AgentPermissions } from '@/lib/api/agents';
 import { AGENT_IDLE_BEHAVIORS, isAgentIdleBehavior } from '@/lib/api/agents.shared';
@@ -120,6 +120,10 @@ interface AgentSettingsClientProps {
      * own. Null when none is set, undefined when it could not be read.
      */
     workspaceModel?: ModelSelection | null;
+    /** Which AI providers have a key, for an Agent that uses the workspace's keys. */
+    modelProviders?: readonly ModelProviderView[];
+    /** Whether the reader may change the workspace's model accounts. */
+    canManageModels?: boolean;
     /**
      * Environments (Settings → Environments) — the user's PUBLISHED
      * Environments for the Runtime picker (the server enforces the
@@ -136,6 +140,8 @@ export function AgentSettingsClient({
     organization,
     aiProviders = [],
     workspaceModel,
+    modelProviders,
+    canManageModels,
     environments = [],
 }: AgentSettingsClientProps) {
     const router = useRouter();
@@ -528,6 +534,8 @@ export function AgentSettingsClient({
                     providers={aiProviderOptions}
                     workspaceModel={workspaceModel}
                     belongsToWork={Boolean(agent.workId)}
+                    modelProviders={modelProviders}
+                    canManageModels={canManageModels}
                 />
                 <div className="grid gap-4 md:grid-cols-2">
                     {/* Environments — published Environments only (the

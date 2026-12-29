@@ -6,6 +6,9 @@ import { toast } from 'sonner';
 import type { AppBuildSummary } from '@ever-works/contracts';
 import { startAppBuildAction } from '@/app/actions/dashboard/app-builds';
 import { appBuildRefusalMessage } from '@/lib/works/app-builds.shared';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { useLostStartToast } from '@/lib/hooks/use-lost-start-toast';
+import { isLostAnswer } from '@/lib/lost-answer';
 
 /**
  * APW-05 T26/T28 — **Start build**, single-flight.
@@ -26,6 +29,8 @@ export function useStartAppBuild({
     onStarted?: (build: AppBuildSummary | null) => void | Promise<void>;
 }) {
     const t = useTranslations('dashboard.workDetail.builds');
+    const answerOf = useAnswerOf();
+    const tellLostStart = useLostStartToast();
     const inFlight = useRef(false);
     const mounted = useRef(true);
     const [starting, setStarting] = useState(false);
@@ -44,15 +49,18 @@ export function useStartAppBuild({
             setStarting(true);
             void (async () => {
                 try {
-                    const result = await startAppBuildAction(
-                        workId,
-                        commitSha ? { commitSha } : {},
+                    const result = await answerOf(
+                        startAppBuildAction(workId, commitSha ? { commitSha } : {}),
                     );
                     if (result.success) {
                         toast.success(
                             t(result.data?.deduped ? 'toasts.deduped' : 'toasts.started'),
                         );
                         await onStarted?.(result.data?.build ?? null);
+                        return;
+                    }
+                    if (isLostAnswer(result)) {
+                        tellLostStart(result.error, () => void onStarted?.(null));
                         return;
                     }
                     const refusal = appBuildRefusalMessage(result);
@@ -65,7 +73,7 @@ export function useStartAppBuild({
                 }
             })();
         },
-        [canEdit, onStarted, t, workId],
+        [answerOf, canEdit, onStarted, t, tellLostStart, workId],
     );
 
     return { start, starting };

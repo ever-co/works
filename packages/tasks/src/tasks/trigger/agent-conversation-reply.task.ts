@@ -3,14 +3,22 @@ import { NestFactory } from '@nestjs/core';
 import { AgentRepository, AgentRunRepository } from '@ever-works/agent/database';
 import { AgentRunService, type AgentRunExecuteResult } from '@ever-works/agent/agents';
 import { ConversationMessageService } from '@ever-works/agent/conversations';
+import type { BudgetExceededScope } from '@ever-works/agent/budgets';
 import type { ConversationFailureCode } from '@ever-works/contracts';
 import { TriggerInternalModule } from '../../trigger/worker/modules/trigger-internal.module';
 import { createTriggerLogger } from '../../trigger/worker/trigger-logger';
 // Security: validate every payload id before any DB access.
 import { assertUuid } from '../../trigger/worker/utils/assert-uuid.utils';
 
+const CAP_FAILURE_CODES: Record<BudgetExceededScope, ConversationFailureCode> = {
+    account: 'account_budget_exceeded',
+    global: 'work_budget_exceeded',
+    plugin: 'work_budget_exceeded',
+};
+
 /** Why no reply came, for the line under the person's message. */
 function replyFailureCode(result: AgentRunExecuteResult): ConversationFailureCode {
+    if (result.budgetStop) return CAP_FAILURE_CODES[result.budgetStop.scope];
     if (result.status !== 'budget-blocked') return 'provider_unavailable';
     const isAccountStop = result.budgetCheck?.scope === 'account';
     return isAccountStop ? 'account_budget_exceeded' : 'budget_exceeded';
@@ -57,7 +65,8 @@ export interface AgentConversationReplyPayload {
  *     before it marks the run completed, once per run; this job only falls
  *     back to recording it when the runner did not. When the Agent's budget
  *     refused the run (`budget_exceeded`), its owner's account-wide cap did
- *     (`account_budget_exceeded`), the model call failed, or the
+ *     (`account_budget_exceeded`), a cap of its Work refused the model call
+ *     (`work_budget_exceeded`), that call failed, or the
  *     reply could not be stored (`provider_unavailable`), the triggering
  *     message is marked `failed` so the failure is visible and retryable. A
  *     worker that crashes outright does the same from `onFailure`, with

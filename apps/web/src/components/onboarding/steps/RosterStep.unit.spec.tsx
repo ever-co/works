@@ -1,6 +1,7 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { lostConnection } from '@/lib/__tests__/lost-connection';
 
 vi.mock('next-intl', () => ({
     useTranslations: (ns: string) => (key: string) => `${ns}.${key}`,
@@ -278,6 +279,17 @@ describe('RosterStep', () => {
             'A roster is already being set up.',
         );
         expect(screen.queryByTestId('stub-progress')).toBeNull();
+    });
+
+    it('keeps the names on the step when the connection drops', async () => {
+        const user = userEvent.setup();
+        provisionRoster.mockRejectedValue(lostConnection());
+        render(<RosterStep initialBlueprints={blueprints()} />);
+
+        await user.click(screen.getByTestId('onboarding-roster-submit'));
+
+        expect(await screen.findByRole('alert')).toHaveTextContent('api.errors.noAnswerToChange');
+        expect(screen.getByTestId('onboarding-roster-submit')).toBeEnabled();
     });
 
     it('says a starting point was picked when no roles were answered', () => {

@@ -1,5 +1,7 @@
 import { validateUrl } from '@ever-works/cli-shared';
+import { getWorkCapabilities } from '@ever-works/contracts';
 import type { SubmitItemDto } from '../../services/api.service';
+import type { OptionProblem } from '../../utils/script-command';
 import { splitList } from './command-line-values';
 
 /** What a person can say about an item, in a question, in an option or in a file. */
@@ -8,6 +10,7 @@ export type ItemFieldKey =
     | 'name'
     | 'description'
     | 'category'
+    | 'price'
     | 'tags'
     | 'brand'
     | 'brand_logo_url'
@@ -37,14 +40,18 @@ function checkUrl(value: string): string | true {
     return validateUrl(value).error ?? true;
 }
 
-/** The bounds are the ones of the API, so a wrong value is named before anything is sent. */
+/**
+ * Every field an item can have. The bounds are the ones of the API, so a wrong value is named
+ * before anything is sent. Whether an item needs its link depends on the kind of the Work, see
+ * {@link itemFieldsOf}.
+ */
 export const ITEM_FIELDS: ItemField[] = [
     {
         key: 'source_url',
         option: '--url',
         label: 'Item URL',
-        question: 'Item URL:',
-        isRequired: true,
+        question: 'Item URL (optional):',
+        isRequired: false,
         check: checkUrl,
     },
     {
@@ -70,6 +77,14 @@ export const ITEM_FIELDS: ItemField[] = [
         question: 'Item category:',
         isRequired: true,
         check: maxLength('Item category', 200),
+    },
+    {
+        key: 'price',
+        option: '--price',
+        label: 'Price',
+        question: 'Price, for example $24.00 (optional):',
+        isRequired: false,
+        check: maxLength('Price', 200),
     },
     {
         key: 'tags',
@@ -106,6 +121,58 @@ export const ITEM_FIELDS: ItemField[] = [
         check: checkUrl,
     },
 ];
+
+type WorkKindName = string | undefined;
+
+/** The items of a blog, a website or a knowledge base are pages of its own site. */
+function needsLink(kind: WorkKindName): boolean {
+    return getWorkCapabilities(kind).items.sitePath === undefined;
+}
+
+function hasPrices(kind: WorkKindName): boolean {
+    return getWorkCapabilities(kind).items.hasPrice === true;
+}
+
+/** The fields to ask for in a Work of this kind. */
+export function itemFieldsOf(kind: WorkKindName): ItemField[] {
+    const fields = ITEM_FIELDS.filter((field) => field.key !== 'price' || hasPrices(kind));
+    if (!needsLink(kind)) {
+        return fields;
+    }
+    return fields.map((field) => {
+        if (field.key === 'source_url') {
+            return { ...field, question: 'Item URL:', isRequired: true };
+        }
+        return field;
+    });
+}
+
+type ItemOfKind = Pick<SubmitItemDto, 'source_url' | 'price'>;
+
+/** A price in a Work without products. An API that does not say the kind decides by itself. */
+export function priceProblems(item: ItemOfKind, kind: WorkKindName): OptionProblem[] {
+    const isRefused = Boolean(item.price) && kind !== undefined && !hasPrices(kind);
+    if (!isRefused) {
+        return [];
+    }
+    return [{ option: '--price', message: 'Only a store has prices' }];
+}
+
+function linkProblems(item: ItemOfKind, kind: WorkKindName): OptionProblem[] {
+    if (item.source_url || !needsLink(kind)) {
+        return [];
+    }
+    let work = 'This Work';
+    if (kind !== undefined) {
+        work = `A Work of the kind "${kind}"`;
+    }
+    return [{ option: '--url', message: `${work} needs a link for each item` }];
+}
+
+/** What an item misses, or has too much of, in a Work of this kind. */
+export function kindProblems(item: ItemOfKind, kind: WorkKindName): OptionProblem[] {
+    return [...linkProblems(item, kind), ...priceProblems(item, kind)];
+}
 
 export function isList(field: ItemField): boolean {
     return field.maxValues !== undefined;
@@ -151,8 +218,9 @@ export function buildItem(texts: ItemTexts, featured: boolean | undefined): Subm
     return {
         name: texts.name ?? '',
         description: texts.description ?? '',
-        source_url: texts.source_url ?? '',
+        source_url: texts.source_url || undefined,
         category: texts.category,
+        price: texts.price || undefined,
         tags: readList(texts.tags),
         brand: texts.brand || undefined,
         brand_logo_url: texts.brand_logo_url || undefined,

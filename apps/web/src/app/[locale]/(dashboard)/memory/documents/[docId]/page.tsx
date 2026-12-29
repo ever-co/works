@@ -5,6 +5,7 @@ import { getTranslations } from 'next-intl/server';
 import { ArrowLeft } from 'lucide-react';
 import { CompanyDocumentEditor } from '@/components/memory/company-documents/CompanyDocumentEditor';
 import { CompanyDocumentNotice } from '@/components/memory/company-documents/CompanyDocumentNotice';
+import { CompanyDocumentReadMark } from '@/components/memory/company-documents/CompanyDocumentReadMark';
 import { KbDocumentView } from '@/components/works/detail/kb/KbDocumentView';
 import { Link, redirect } from '@/i18n/navigation';
 import { kbAPI } from '@/lib/api/kb';
@@ -67,6 +68,7 @@ export default async function CompanyDocumentPage({ params }: { params: Params }
     if (!document) notFound();
     const isLocked = document.locked && document.lockMode !== 'additions-only';
     const isEditable = row.canEdit && !isLocked;
+    const readRevision = row.readState === 'read' ? row.revision : 0;
 
     return (
         <div className="flex max-w-5xl flex-col gap-4 p-4 sm:p-6 lg:p-8">
@@ -87,9 +89,15 @@ export default async function CompanyDocumentPage({ params }: { params: Params }
                     key={document.id}
                     organizationId={organizationId}
                     document={document}
+                    readRevision={readRevision}
                 />
             ) : (
                 <>
+                    <CompanyDocumentReadMark
+                        documentId={document.id}
+                        revision={document.revision ?? 1}
+                        readRevision={readRevision}
+                    />
                     <CompanyDocumentNotice testId="company-document-state">
                         {t(companyDocumentState(document))}
                     </CompanyDocumentNotice>

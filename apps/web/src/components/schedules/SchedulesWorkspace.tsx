@@ -1,5 +1,6 @@
 'use client';
 
+import { toast } from 'sonner';
 import { useRouter } from '@/i18n/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import { Loader2, PauseCircle } from 'lucide-react';
@@ -20,6 +21,7 @@ import { SchedulesDegradedNotice } from './SchedulesDegradedNotice';
 import { SchedulesEmptyState } from './SchedulesEmptyState';
 import { SchedulesFilters } from './SchedulesFilters';
 import { SchedulesLayoutSwitch } from './SchedulesLayoutSwitch';
+import { answerOrNone } from './schedule-answer';
 import { ScheduleSourceChips } from './ScheduleSourceChips';
 import {
     EMPTY_SCHEDULE_FILTERS,
@@ -35,6 +37,8 @@ import {
     scheduleLayoutParams,
     type SchedulesLayout,
 } from './schedules-layout.shared';
+
+type SchedulePageAnswer = Awaited<ReturnType<typeof getSchedulePage>>;
 
 /** Re-read the list at least this often while the list is open (FR-10). */
 const REFRESH_MS = 60_000;
@@ -181,7 +185,9 @@ export function SchedulesWorkspace({
             let loaded = 0;
             try {
                 do {
-                    const response = await getSchedulePage({ ...pageParamsFor(filters), cursor });
+                    const response: SchedulePageAnswer = await answerOrNone(
+                        getSchedulePage({ ...pageParamsFor(filters), cursor }),
+                    );
                     if (!isCurrent()) return;
                     if (!response.ok) {
                         setFailed(true);
@@ -208,7 +214,7 @@ export function SchedulesWorkspace({
     );
 
     const loadHealth = useCallback(async () => {
-        const response = await getScheduleHealth();
+        const response = await answerOrNone(getScheduleHealth());
         if (response.ok) {
             setHealth(response.summary);
             setHealthFailed(false);
@@ -293,16 +299,20 @@ export function SchedulesWorkspace({
         const request = ++generation.current;
         setLoadingMore(true);
         try {
-            const response = await getSchedulePage({
-                ...pageParamsFor(filters),
-                cursor: page.nextCursor,
-            });
+            const response = await answerOrNone(
+                getSchedulePage({
+                    ...pageParamsFor(filters),
+                    cursor: page.nextCursor,
+                }),
+            );
             if (request !== generation.current) return;
             if (response.ok) {
                 setItems((current) => [...current, ...response.page.items]);
                 setKnownAgents((known) => withAgentsFrom(known, response.page.items));
                 setPage(response.page);
                 setPagesLoaded((count) => count + 1);
+            } else {
+                toast.error(t('fetchFailed'));
             }
         } finally {
             setLoadingMore(false);
@@ -352,7 +362,9 @@ export function SchedulesWorkspace({
                             {t('pauseAll.button')}
                         </Button>
                     )}
-                    <SchedulesCreateMenu onNewTrigger={() => createTriggerRef?.current?.()} />
+                    <div className="shrink-0">
+                        <SchedulesCreateMenu onNewTrigger={() => createTriggerRef?.current?.()} />
+                    </div>
                 </div>
             }
         />

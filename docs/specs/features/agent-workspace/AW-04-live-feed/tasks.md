@@ -413,7 +413,9 @@
     - **Test**: `packages/agent/src/agents/__tests__/agent-run-feed-activity.spec.ts` — one record
       per terminal state for each of the 5 trigger kinds; heartbeat still uses the heartbeat action
       types; a repeated `finalize()` writes exactly one record.
-    - **Done**: spec FR-53/54/55/56 covered.
+    - **Done**: spec FR-53/54/55/56 covered. Since then the end of a run is written by
+      `agent-run-activity.listener.ts` from the run's own row, so it also covers runs on a person's own
+      computer, runs cancelled with their Task and runs the sweeper ended.
 
 - [ ] **T39 · P2** (parallel with T38). Actor stamping at the other high-value writers.
     - Add `actorKind` / `actorAgentId` / `actorLabel` to the `ActivityLogService.log()` calls that

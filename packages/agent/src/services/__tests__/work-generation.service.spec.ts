@@ -1501,6 +1501,29 @@ describe('WorkGenerationService', () => {
     // ════════════════════════════════════════════════════════════════════
     //  runScheduledUpdate
     // ════════════════════════════════════════════════════════════════════
+    describe('skipOfManualRun', () => {
+        const pausedWork = () => buildWork({ pausedAt: new Date() } as any);
+        const reasonFor = async (work: ReturnType<typeof buildWork>) => {
+            const schedule = buildSchedule({ user: buildUser() as any, work: work as any });
+            const skip = await buildService().skipOfManualRun(schedule);
+            return skip?.reason ?? null;
+        };
+
+        it('names a paused Work and a plan that does not cover the schedule', async () => {
+            expect(await reasonFor(buildWork())).toBeNull();
+            expect(await reasonFor(pausedWork())).toBe('work_paused');
+
+            workScheduleService.validateRunEntitlement.mockResolvedValue(false);
+            expect(await reasonFor(buildWork())).toBe('plan');
+            expect(workScheduleService.finalizeScheduleRun).not.toHaveBeenCalled();
+        });
+
+        it('lets the run start, and record the error, when a check breaks', async () => {
+            workScheduleService.validateRunEntitlement.mockRejectedValue(new Error('no database'));
+            expect(await reasonFor(buildWork())).toBeNull();
+        });
+    });
+
     describe('runScheduledUpdate', () => {
         it('uses schedule.user verbatim when present — does NOT call userRepository.findByIdForScheduledRun', async () => {
             // Avoids an N+1 lookup on the cron path: callers preload the

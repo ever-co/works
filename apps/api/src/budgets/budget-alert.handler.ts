@@ -46,6 +46,7 @@ export class BudgetAlertHandler {
                 currentSpendCents: event.currentSpendCents,
                 capCents: event.capCents,
                 currency: event.currency,
+                periodStart: event.periodStart,
             });
         } catch (error) {
             this.logger.warn(

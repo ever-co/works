@@ -1,12 +1,14 @@
 import { normalizeUrl } from '@ever-works/plugin/pipeline';
 import { comparableText, plainName } from '../../utils/same-name';
 import { slugifyOrHash, slugifyText } from '../../utils/text.utils';
+import { editedFieldsOf } from './edited-item-fields';
 
 export interface SluggedItem {
     readonly name?: string;
     readonly slug?: string;
     readonly source_url?: string;
     readonly description?: string;
+    readonly edited_fields?: readonly string[];
 }
 
 export interface ItemSlugOptions {
@@ -44,6 +46,17 @@ const isRenamed: ItemMatch = (existing, item) => {
     return hasOwnSlug && description !== '' && isSameDescription;
 };
 
+/**
+ * Somebody corrected both the name and the source by hand: only the slug still says what the item
+ * was called. "C++" is no such item under `c`, its name is more than the slug.
+ */
+const isCorrectedByHand: ItemMatch = (existing, item) => {
+    const edited = editedFieldsOf(existing);
+    const areBothEdited = edited.includes('name') && edited.includes('source_url');
+    const name = plainName(item.name);
+    return areBothEdited && name !== '' && name === plainName(slugOfItem(existing));
+};
+
 const isSameNameAndSource: ItemMatch = (one, other) =>
     isSameName(one, other) && isSameSource(one, other);
 
@@ -54,6 +67,7 @@ const MATCHES: readonly ItemMatch[] = [
     isSameSource,
     isRenamed,
     isSimilarName,
+    isCorrectedByHand,
 ];
 
 export function slugOfItem(item: SluggedItem): string {
@@ -132,7 +146,8 @@ class ExistingItems {
  * Different names can lead to one slug: "C", "C++" and "C#" all give `c`, and a name without a
  * Latin letter gives none. Such an item gets a slug of its own (`c-2`, `item-<hash>`), so it never
  * takes the place of another one. An item the Work has already is known again by its name, its
- * source, or by its slug and description, and keeps its slug. Two items of one run with the same
+ * source, or by its slug and description, and keeps its slug. So is one whose name and source were
+ * corrected by hand, by the slug it kept. Two items of one run with the same
  * name are one item, also when the run found two addresses for it.
  */
 export function assignItemSlugs(

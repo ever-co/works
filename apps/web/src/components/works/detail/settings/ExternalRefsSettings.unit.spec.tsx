@@ -1,11 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {
     INGEST_WORK_HINT_EXTERNAL_ID_MAX_CHARS,
     WORK_EXTERNAL_REFS_MAX_PER_KIND,
     WORK_EXTERNAL_REF_KINDS,
 } from '@ever-works/contracts';
+
+import { lostConnection } from '@/lib/__tests__/lost-connection';
 
 vi.mock('next-intl', () => ({
     useTranslations: () => (key: string, vars?: Record<string, unknown>) =>
@@ -80,6 +82,19 @@ describe('ExternalRefsSettings', () => {
         });
         expect(toastSuccess).toHaveBeenCalledWith('saved');
         expect(refresh).toHaveBeenCalled();
+    });
+
+    it('keeps the added claims when the connection drops during the save', async () => {
+        updateWorkExternalRefs.mockRejectedValue(lostConnection());
+        const user = userEvent.setup();
+        render(<ExternalRefsSettings />);
+
+        await user.type(screen.getByLabelText('kinds.chat-channel.label'), 'C0123456789');
+        await user.click(screen.getAllByText('add')[0]);
+        await user.click(screen.getByTestId('external-refs-save'));
+
+        await waitFor(() => expect(toastError).toHaveBeenCalledWith('noAnswer'));
+        expect(screen.getByText('C0123456789')).toBeInTheDocument();
     });
 
     it('rejects a duplicate claim under the same kind (case-insensitive) without adding a row', async () => {

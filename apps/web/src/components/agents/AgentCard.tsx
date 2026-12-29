@@ -24,8 +24,10 @@ import { AGENT_STATUS_KEYS } from './agent-status-keys';
  * link, since a button nested in an anchor is invalid markup and
  * swallows keyboard activation.
  *
- * `liveStatus` is the Agent's status with its reason. `null` keeps its line
- * free while it loads, so the cards do not jump; without it there is no line.
+ * `liveStatus` is the Agent's status with its reason, and the only status the
+ * card shows: "Active" says nothing about an Agent that is stopped at its cap.
+ * `null` keeps its line free while it loads, so the cards do not jump. Without
+ * it (never asked for, or not readable) the stored status is all there is.
  */
 export function AgentCard({
     agent,
@@ -38,6 +40,7 @@ export function AgentCard({
 }) {
     const t = useTranslations('dashboard.agentsPage.card');
     const relativeTimeText = useRelativeTimeText();
+    const hasLiveStatus = liveStatus !== undefined;
 
     const scopeLabel: Record<Agent['scope'], string> = {
         tenant: t('scopeTenant'),
@@ -75,7 +78,7 @@ export function AgentCard({
     // "Last run" is the Agent's most recent ENDED run of any kind (Task,
     // fleet, heartbeat, chat), read from its runs by the list. Not
     // `lastRunAt`: that is the heartbeat's own last run. A run in progress is
-    // not an ended run — the status pill already says "Running".
+    // not an ended run — the status already says so.
     const latestRun = agent.latestRun ?? null;
     const lastRunAt = latestRun ? new Date(latestRun.finishedAt) : null;
     const lastRunStatusKey = agentLastRunStatusKey(latestRun?.status);
@@ -126,11 +129,13 @@ export function AgentCard({
                             {agent.name}
                         </h3>
                         <div className="flex items-center gap-1 shrink-0">
-                            <span
-                                className={`text-[10px] uppercase tracking-wide px-1.5 py-0.5 rounded ${statusToneClass[agent.status]}`}
-                            >
-                                {t(AGENT_STATUS_KEYS[agent.status])}
-                            </span>
+                            {hasLiveStatus ? null : (
+                                <span
+                                    className={`text-[10px] uppercase tracking-wide px-1.5 py-0.5 rounded ${statusToneClass[agent.status]}`}
+                                >
+                                    {t(AGENT_STATUS_KEYS[agent.status])}
+                                </span>
+                            )}
                             {actions ? <div className="relative z-10">{actions}</div> : null}
                         </div>
                     </div>
@@ -140,11 +145,17 @@ export function AgentCard({
                     >
                         {agent.title ?? t('noTitle')}
                     </p>
-                    {liveStatus === undefined ? null : (
+                    {hasLiveStatus ? (
                         <div className="mt-2 h-4" data-testid="agent-card-live-status">
-                            {liveStatus ? <AgentStatusDot status={liveStatus} compact /> : null}
+                            {liveStatus ? (
+                                <AgentStatusDot
+                                    status={liveStatus}
+                                    isDraft={agent.status === 'draft'}
+                                    compact
+                                />
+                            ) : null}
                         </div>
-                    )}
+                    ) : null}
                     <div className="flex items-center gap-2 mt-3 text-[11px] text-text-secondary dark:text-text-secondary-dark">
                         <span className="px-1.5 py-0.5 rounded bg-surface-secondary dark:bg-surface-secondary-dark">
                             {scopeLabel[agent.scope]}

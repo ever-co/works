@@ -27,6 +27,12 @@ import { runTimeLimitDefaults } from './run-time-limit';
 export interface AgentDto {
     id: string;
     userId: string;
+    /**
+     * Whether the person who asks may change this Agent and read what only its owner reads (its
+     * files, runs, budgets, ...). Only `GET /api/agents/:id` says it: the other routes answer the
+     * owner alone. A hint for screens, never a permission.
+     */
+    viewerCanManage?: boolean;
     tenantId: string | null;
     organizationId: string | null;
     scope: AgentScope;
@@ -72,8 +78,8 @@ export interface AgentDto {
     /**
      * The Agent's most recent ENDED run of any kind (Task, fleet, heartbeat,
      * chat), read from `agent_runs`: when it finished and how. Present on the
-     * Agents LIST only (one batched read per page); `null` = it never ran to
-     * an end; absent = not computed.
+     * Agents LIST (one batched read per page) and on the read of one Agent;
+     * `null` = it never ran to an end; absent = not computed.
      */
     latestRun?: AgentLatestRunSummary | null;
     /**

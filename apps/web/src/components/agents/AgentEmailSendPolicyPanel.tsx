@@ -6,6 +6,8 @@ import type { AgentInboxMode } from '@ever-works/contracts';
 import { Link } from '@/i18n/navigation';
 import { CLOCK_TIME, useDateTimeText } from '@/components/ui/show-datetime';
 import { ROUTES } from '@/lib/constants';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 import {
     AGENT_INBOX_CAP_FIELDS,
     AGENT_INBOX_CAP_FIELD_TO_CAP,
@@ -17,8 +19,6 @@ import {
     type AgentInboxCapField,
 } from '@/lib/agent-email-policy';
 import type { AgentEmailAssignment, AgentInboxSettingsInput } from '@/lib/api/email-addresses';
-import { useAnswerOf } from '@/lib/hooks/use-answer-of';
-import { isLostAnswer } from '@/lib/lost-answer';
 import { EmailApprovalField, EmailLimitFields } from './EmailSendPolicyFields';
 import {
     assignAgentAddressAction,
@@ -149,10 +149,12 @@ export function AgentEmailSendPolicyPanel({
     const assign = () => {
         if (!newAddressId) return;
         startAssigning(async () => {
-            const input = { emailAddressId: newAddressId, direction: newUse };
-            const result = await answerOf(assignAgentAddressAction(agentId, input), {
-                canRepeat: true,
-            });
+            const result = await answerOf(
+                assignAgentAddressAction(agentId, {
+                    emailAddressId: newAddressId,
+                    direction: newUse,
+                }),
+            );
             if (isLostAnswer(result)) {
                 setAddressNotice({ tone: 'error', text: result.error });
                 return;
@@ -175,9 +177,7 @@ export function AgentEmailSendPolicyPanel({
 
     const remove = (assignmentId: string) => {
         startAssigning(async () => {
-            const result = await answerOf(removeAgentAddressAction(agentId, assignmentId), {
-                canRepeat: true,
-            });
+            const result = await answerOf(removeAgentAddressAction(agentId, assignmentId));
             if (isLostAnswer(result)) {
                 setAddressNotice({ tone: 'error', text: result.error });
                 return;

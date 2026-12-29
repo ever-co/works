@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { toast } from 'sonner';
 import type {
     EverPlatformConnectionStatusView,
     EverPlatformOrganizationLinkView,
@@ -186,6 +187,19 @@ describe('EverPlatformConnectionPanel', () => {
         expect(screen.getByTestId('ever-platform-connection-state').textContent).toBe(
             'states.disconnected',
         );
+    });
+
+    it('keeps the code when no answer came, and says so', async () => {
+        const failed = vi.spyOn(toast, 'error');
+        connect.mockRejectedValue(new TypeError('Failed to fetch'));
+        render(<EverPlatformConnectionPanel state="loaded" initial={status()} />);
+        const input = screen.getByTestId('ever-platform-connect-code') as HTMLInputElement;
+        await userEvent.type(input, 'EVC-TEST-0000-0004');
+
+        await userEvent.click(screen.getByTestId('ever-platform-connect-submit'));
+
+        await waitFor(() => expect(failed).toHaveBeenCalledWith('noAnswerToChange'));
+        expect(input.value).toBe('EVC-TEST-0000-0004');
     });
 
     it('the last failed attempt is named while not connected', () => {

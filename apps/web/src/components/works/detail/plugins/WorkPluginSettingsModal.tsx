@@ -21,6 +21,8 @@ import { usePluginSettings } from '@/lib/hooks/use-plugin-settings';
 import { updateWorkPluginSettings } from '@/app/actions/plugins';
 import { RotateCcw, Save, Check } from 'lucide-react';
 import { isPluginLoadFailure, PluginSaveError } from '@/lib/plugin-save-error';
+import { readableErrorMessage } from '@/lib/readable-error-message';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 
 interface WorkPluginSettingsModalProps {
     open: boolean;
@@ -36,6 +38,7 @@ export function WorkPluginSettingsModal({
     plugin,
 }: WorkPluginSettingsModalProps) {
     const t = useTranslations('dashboard.workPlugins');
+    const answerOf = useAnswerOf();
     const router = useRouter();
     const [showResetConfirm, setShowResetConfirm] = useState(false);
     const [isResetting, setIsResetting] = useState(false);
@@ -49,7 +52,9 @@ export function WorkPluginSettingsModal({
             settings?: Record<string, unknown>;
             secretSettings?: Record<string, unknown>;
         }) => {
-            const result = await updateWorkPluginSettings(workId, plugin.pluginId, data);
+            const result = await answerOf(updateWorkPluginSettings(workId, plugin.pluginId, data), {
+                canRepeat: true,
+            });
             if (!result.success) {
                 throw new PluginSaveError(result);
             }
@@ -64,7 +69,7 @@ export function WorkPluginSettingsModal({
                 return { validationSuccess: validation.message };
             }
         },
-        [workId, plugin.pluginId],
+        [answerOf, workId, plugin.pluginId],
     );
 
     const {
@@ -152,13 +157,14 @@ export function WorkPluginSettingsModal({
 
         setIsResetting(true);
         try {
-            const result = await updateWorkPluginSettings(workId, plugin.pluginId, {
+            const answer = updateWorkPluginSettings(workId, plugin.pluginId, {
                 settings: Object.keys(settingsToReset).length > 0 ? settingsToReset : undefined,
                 secretSettings:
                     Object.keys(secretSettingsToReset).length > 0
                         ? secretSettingsToReset
                         : undefined,
             });
+            const result = await answerOf(answer, { canRepeat: true });
             if (!result.success) {
                 throw new PluginSaveError(result);
             }
@@ -169,6 +175,10 @@ export function WorkPluginSettingsModal({
             console.error('Failed to reset settings:', error);
             if (isPluginLoadFailure(error)) {
                 setResetError(t('resetCouldNotLoad'));
+                return;
+            }
+            if (error instanceof PluginSaveError && error.isLostAnswer) {
+                setResetError(readableErrorMessage(error, t('resetError')));
                 return;
             }
             setResetError(t('resetError'));

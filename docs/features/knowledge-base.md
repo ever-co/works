@@ -53,7 +53,9 @@ A dedicated page at **`/works/:id/kb`** gives you:
 - A top bar with search and filters by class, tag, status, and lock state.
 - A **New document** button above the tree, for everyone who may edit the Work. It asks for a class, a title and, if you like, a description and tags, then opens the new document in the editor. When the tree is filtered to one class, or a document is open, the dialog starts on that class.
 
-A Work without any document shows starter cards in the middle instead: brand voice, legal text, your buyers, glossary and writing style. **Create document** on a card opens the same dialog with the class and a title filled in, and the document starts with a short outline to complete. Somebody who may only view the Work sees neither the button nor the cards.
+A Work without any document shows starter cards in the middle instead: brand voice, legal text, your buyers, glossary and writing style. **Create document** on a card opens the same dialog with the class and a title filled in, and the document starts with a short outline to complete. Somebody who may only view the Work sees neither the button nor the cards: the page tells them that they can read here, and to ask a manager of the Work for the Editor role to add documents. A file they drag over the tree is not taken.
+
+On a phone an open document, or the review queue, stands in the place of the tree. **All documents** above it leads back.
 
 A sibling page at **`/works/:id/kb/review`** holds the review queue for agent-written material — see [Memory & Decisions](./memory-decisions.md).
 
@@ -129,6 +131,8 @@ Both plugins are additive: enabling one never removes the default processor, it 
 
 The workbench search box and `GET /api/works/:id/kb/documents` accept a `q` query. By default `q` matches **title and description**; pass `searchBody=true` to search the body text as well. Filters stack on top: `class` (one value) or `classes` (repeatable), `sources` (repeatable), `status` or `statuses`, `tag` or `tags`, `locked`, `language`, `reviewState`, plus `limit` / `offset`.
 
+The search box also looks into the text of the documents the Work inherits from the organization (`GET /api/works/:id/kb/inheritable?q=…&searchBody=true`). If that part fails, they are matched by title and the list says **Company documents: only titles were searched.**
+
 Underneath, KB retrieval is **hybrid**. A lexical filter and a vector nearest-neighbour search each produce a ranked list, and the two are fused with **Reciprocal Rank Fusion** — `score(doc) = Σ 1 / (k + rank + 1)`, with `k = 60`. RRF uses ordinal rank rather than raw scores, so swapping the embedding model does not force a re-tune of any weighting, and ties break deterministically by document id so the search palette never flickers between renders.
 
 ## Vector stores — where the embeddings live
@@ -193,8 +197,8 @@ The KB is exposed over REST, the [MCP server](./mcp-server.md), and the [CLI](..
 | ------------- | ------------------------------------------------ | ----------- | ---------------------------------- |
 | List docs     | `GET /api/works/:id/kb/documents`                | `kb.list`   | `ever-works kb list`               |
 | Read one doc  | `GET /api/works/:id/kb/documents/:docIdOrPath`   | `kb.get`    | `ever-works kb get`                |
-| Create a doc  | `POST /api/works/:id/kb/documents`               | `kb.create` | —                                  |
-| Update a doc  | `PATCH /api/works/:id/kb/documents/:docId`       | `kb.update` | —                                  |
+| Create a doc  | `POST /api/works/:id/kb/documents`               | `kb.create` | `ever-works kb create`             |
+| Update a doc  | `PATCH /api/works/:id/kb/documents/:docId`       | `kb.update` | `ever-works kb update`             |
 | Lock a doc    | `POST /api/works/:id/kb/documents/:docId/lock`   | `kb.lock`   | `ever-works kb lock --mode <mode>` |
 | Unlock a doc  | `POST /api/works/:id/kb/documents/:docId/unlock` | —           | `ever-works kb unlock`             |
 | Upload source | `POST /api/works/:id/kb/uploads` (multipart)     | —           | `ever-works kb upload`             |
@@ -219,10 +223,12 @@ The API and the `kb.lock` MCP tool accept exactly two modes, `full` and `additio
 ever-works auth login
 ever-works kb list <workId> --class brand --limit 50
 ever-works kb list <workId> --q "tone of voice"
-ever-works kb get <workId> brand/voice --json | jq '.tags'
+ever-works kb get <workId> brand/voice.md --json | jq '.tags'
+ever-works kb create <workId> brand/tone.md --title "Tone" --file ./tone.md
+ever-works kb update <workId> brand/tone.md --file ./tone.md
 ever-works kb upload <workId> ./calls/2026-09-01.mp3 --class research
-ever-works kb lock <workId> legal/disclaimer --mode full
-ever-works kb unlock <workId> legal/disclaimer
+ever-works kb lock <workId> legal/disclaimer.md --mode full
+ever-works kb unlock <workId> legal/disclaimer.md
 ```
 
 The binary is `ever-works` (published as `ever-works-cli`), `kb` is a top-level command group, and auth reuses the same token store as the rest of the CLI. Field-by-field tables for both machine surfaces live in the [MCP & CLI Reference](../kb/mcp-cli-reference.md).

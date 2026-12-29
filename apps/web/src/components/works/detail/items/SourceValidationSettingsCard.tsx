@@ -10,6 +10,8 @@ import { FieldCard } from '@/components/works/detail/shared';
 import { WorkScheduleCadence } from '@/lib/api/enums';
 import { updateSourceValidationSettings } from '@/app/actions/dashboard/items';
 import type { SourceValidationSettingsDto } from '@/lib/api/types-only';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 
 type SourceValidationCadence =
     | WorkScheduleCadence.HOURLY
@@ -33,6 +35,7 @@ export function SourceValidationSettingsCard({
 }) {
     const t = useTranslations('dashboard.workDetail.items.sourceValidationSettings');
     const tCadence = useTranslations('dashboard.workDetail.schedule.card');
+    const answerOf = useAnswerOf();
     const [enabled, setEnabled] = useState(settings.enabled);
     const availableCadences: SourceValidationCadence[] =
         settings.allowedCadences.length > 0
@@ -56,11 +59,18 @@ export function SourceValidationSettingsCard({
 
     const save = () => {
         startSaving(async () => {
-            const result = await updateSourceValidationSettings(workId, {
-                enabled,
-                cadence,
-            });
+            const result = await answerOf(
+                updateSourceValidationSettings(workId, {
+                    enabled,
+                    cadence,
+                }),
+                { canRepeat: true },
+            );
 
+            if (isLostAnswer(result)) {
+                toast.error(result.error);
+                return;
+            }
             if (result.status === 'error') {
                 toast.error(result.message || t('saveFailed'));
                 return;

@@ -1,5 +1,6 @@
 import type {
     SkillCardState,
+    SkillOpenRepair,
     SkillReadinessDetail,
     SkillReadinessState,
 } from '@ever-works/contracts';
@@ -27,6 +28,7 @@ export interface SkillReadinessResponse {
     readinessCheckedAt: string | null;
     cardState: SkillCardState;
     stale?: boolean;
+    openRepair?: SkillOpenRepair | null;
 }
 
 async function post<T>(url: string): Promise<T> {

@@ -1,10 +1,11 @@
 import type { ReactNode } from 'react';
-import { render, renderHook, screen } from '@testing-library/react';
+import { render, renderHook, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { NextIntlClientProvider } from 'next-intl';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import en from '../../../messages/en.json';
 import { localeMessages } from '@/lib/__tests__/locale-messages';
+import { upsertJobRuntimeConfigAction } from '@/app/actions/settings/job-runtime';
 import type {
     TenantJobRuntimeConfigResponse,
     TenantJobRuntimeProviderId,
@@ -214,6 +215,34 @@ describe('Missing credential fields', () => {
         expect(toastError).toHaveBeenCalledWith(
             'Erforderliche Felder der Anmeldedaten sind leer: Persönliches Zugriffstoken (PAT), Geheimer Projektschlüssel und Projektreferenz',
         );
+    });
+
+    it('keeps the typed credentials when the connection is lost while saving', async () => {
+        vi.mocked(upsertJobRuntimeConfigAction).mockRejectedValue(new TypeError('Failed to fetch'));
+        const user = userEvent.setup();
+        const page = (
+            <JobRuntimeSettings
+                initialConfig={savedConfig('bullmq', 'byo')}
+                availableProviders={['bullmq']}
+                loadError={null}
+            />
+        );
+        render(withLocale(page, 'en', localeMessages('en')));
+
+        await user.type(screen.getByLabelText('Secret pointer'), 'vault://example/runtime');
+        const redisUrl = screen.getByPlaceholderText(
+            JOB_RUNTIME_CREDENTIAL_SCHEMAS.bullmq[0].placeholder ?? '',
+        );
+        await user.type(redisUrl, 'redis://jobs.example.com');
+        await user.click(screen.getByRole('button', { name: 'Save' }));
+
+        await waitFor(() =>
+            expect(toastError).toHaveBeenCalledWith(
+                'The server did not answer. Try again in a moment.',
+            ),
+        );
+        expect(redisUrl).toHaveValue('redis://jobs.example.com');
+        expect(screen.getByLabelText('Secret pointer')).toHaveValue('vault://example/runtime');
     });
 });
 

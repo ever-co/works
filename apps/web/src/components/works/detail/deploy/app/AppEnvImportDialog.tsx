@@ -19,6 +19,8 @@ import {
     type AppEnvImportPreviewView,
     type AppEnvPatchResponse,
 } from '@/lib/api/app-env.types';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 
 export interface AppEnvImportDialogProps {
     workId: string;
@@ -51,6 +53,7 @@ type ImportRefusalLeaf = (typeof IMPORT_REFUSALS)[keyof typeof IMPORT_REFUSALS];
  */
 export function AppEnvImportDialog({ workId, onOpenChange, onImported }: AppEnvImportDialogProps) {
     const t = useTranslations('dashboard.workDetail.appDeploy.environment.import');
+    const answerOf = useAnswerOf();
     const textId = useId();
     const fileId = useId();
     const [text, setText] = useState('');
@@ -74,8 +77,11 @@ export function AppEnvImportDialog({ workId, onOpenChange, onImported }: AppEnvI
         setPending('preview');
         setMessage(null);
         try {
-            const result = await previewAppEnvImportAction(workId, text);
+            const result = await answerOf(previewAppEnvImportAction(workId, text), {
+                canRepeat: true,
+            });
             if (result.success && result.data) setPreview(result.data);
+            else if (isLostAnswer(result)) setMessage(result.error);
             else setMessage(refusal(result.code, result.error));
         } finally {
             inFlight.current = false;
@@ -89,12 +95,16 @@ export function AppEnvImportDialog({ workId, onOpenChange, onImported }: AppEnvI
         setPending('import');
         setMessage(null);
         try {
-            const result = await importAppEnvAction(workId, text);
+            const result = await answerOf(importAppEnvAction(workId, text), { canRepeat: true });
             if (result.success && result.data) {
                 toast.success(t('imported', { count: result.data.changed.length }));
                 setText('');
                 setPreview(null);
                 onImported(result.data);
+                return;
+            }
+            if (isLostAnswer(result)) {
+                setMessage(result.error);
                 return;
             }
             setMessage(refusal(result.code, result.error));

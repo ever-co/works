@@ -46,7 +46,7 @@ const post = {
 } as unknown as ItemData;
 const onUpdate = vi.fn();
 
-function openDetails(item: ItemData = post, collections: Collection[] = []) {
+function openDetails(item: ItemData = post, collections: Collection[] = [], more = {}) {
     const context = {
         workId: 'work-1',
         canEdit: true,
@@ -54,6 +54,7 @@ function openDetails(item: ItemData = post, collections: Collection[] = []) {
         collections,
         screenshotAvailable: false,
         screenshotProviders: [],
+        ...more,
     };
     render(
         <NextIntlClientProvider locale="en" messages={messages} timeZone="UTC">
@@ -96,6 +97,31 @@ describe('the details of an item that is there already', () => {
         );
         await waitFor(() => expect(onUpdate).toHaveBeenCalledWith({ name: 'Corner Cafe' }));
         await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    });
+
+    it('says which fields a run leaves alone, and hands on what the server answers', async () => {
+        const answer = { edited_fields: ['name', 'description'] };
+        mocks.updateItem.mockResolvedValue({ status: 'success', message: 'ok', item: answer });
+        const dialog = openDetails({ ...post, edited_fields: ['name'] });
+        expect(dialog.getAllByText(texts.changedByHand)).toHaveLength(1);
+
+        type(dialog, `${texts.addModal.description} *`, 'Coffee, cake and tea');
+        save(dialog);
+
+        await waitFor(() =>
+            expect(onUpdate).toHaveBeenCalledWith({
+                description: 'Coffee, cake and tea',
+                edited_fields: ['name', 'description'],
+            }),
+        );
+    });
+
+    it('speaks of a post in a blog, and shows the link of a post as the example', () => {
+        const dialog = openDetails(post, [], { itemsName: 'posts' });
+
+        expect(dialog.getByLabelText(`${texts.addEntry.titleLabel} *`)).toHaveValue('Cornre Cafe');
+        expect(dialog.getByLabelText(`${texts.addEntry.shortDescription} *`)).toBeInTheDocument();
+        expect(dialog.getByPlaceholderText('https://example.com/my-post')).toBeInTheDocument();
     });
 
     it('says what is missing instead of sending it', () => {
@@ -148,6 +174,14 @@ describe('the details of an item that is there already', () => {
         it('is not asked for in a Work without collections', () => {
             const dialog = openDetails();
             expect(dialog.queryByText(field.label)).toBeNull();
+            expect(dialog.getByText(texts.editDetails.description)).toBeInTheDocument();
+        });
+
+        it('is named among the things to correct', () => {
+            const dialog = openDetails(post, [picks]);
+            const sentence = texts.editDetails.descriptionWithCollection;
+            expect(sentence).toContain('the collection');
+            expect(dialog.getByText(sentence)).toBeInTheDocument();
         });
 
         it('is set to one of the Work', async () => {

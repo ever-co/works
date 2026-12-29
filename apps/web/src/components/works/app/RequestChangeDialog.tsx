@@ -16,6 +16,8 @@ import {
 } from '@/components/ui/dialog';
 import { Textarea } from '@/components/ui/textarea';
 import { ROUTES } from '@/lib/constants';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 import { requestAppChangeAction } from '@/app/actions/dashboard/app-changes';
 
 /** The longest request the API accepts (`EvolveWorkDto.request`). */
@@ -54,7 +56,8 @@ type Outcome =
           awaitingOwner: boolean;
           cloudPushOff: boolean;
       }
-    | { kind: 'refused'; errorKey: AppChangeErrorKey };
+    | { kind: 'refused'; errorKey: AppChangeErrorKey }
+    | { kind: 'lost'; text: string };
 
 export interface RequestChangeDialogProps {
     workId: string;
@@ -76,6 +79,8 @@ export function RequestChangeDialog({
     renderTrigger,
 }: RequestChangeDialogProps) {
     const t = useTranslations('dashboard.workDetail.appChange');
+    const tLost = useTranslations('common.lostStart');
+    const answerOf = useAnswerOf();
     const [open, setOpen] = useState(false);
     const [text, setText] = useState('');
     const [pending, setPending] = useState(false);
@@ -100,7 +105,7 @@ export function RequestChangeDialog({
         if (!canSubmit) return;
         setPending(true);
         try {
-            const result = await requestAppChangeAction(workId, trimmed);
+            const result = await answerOf(requestAppChangeAction(workId, trimmed));
             if (result.success && result.data) {
                 setOutcome({
                     kind: 'filed',
@@ -109,6 +114,8 @@ export function RequestChangeDialog({
                     awaitingOwner: result.data.awaitingOwner === true,
                     cloudPushOff: (result.data.warnings ?? []).includes('cloudPushOff'),
                 });
+            } else if (isLostAnswer(result)) {
+                setOutcome({ kind: 'lost', text: result.error });
             } else {
                 setOutcome({ kind: 'refused', errorKey: appChangeErrorKey(result.code) });
             }
@@ -207,6 +214,20 @@ export function RequestChangeDialog({
                                             data-code={outcome.errorKey}
                                         >
                                             {t(`errors.${outcome.errorKey}`)}
+                                        </p>
+                                    )}
+                                    {outcome?.kind === 'lost' && (
+                                        <p
+                                            role="alert"
+                                            className="text-sm text-red-600 dark:text-red-400"
+                                        >
+                                            {outcome.text} {tLost('mayHaveStarted')}{' '}
+                                            <Link
+                                                href={ROUTES.DASHBOARD_TASKS}
+                                                className="underline"
+                                            >
+                                                {tLost('look')}
+                                            </Link>
                                         </p>
                                     )}
                                 </div>

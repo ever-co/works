@@ -28,6 +28,7 @@ import {
     TaskAssigneeRepository,
     TaskBlockRepository,
     TaskApproverRepository,
+    TaskReviewerRepository,
 } from '../database/repositories/task-side.repositories';
 import { AgentRunRepository } from '../database/repositories/agent-run.repository';
 import { AgentRepository } from '../database/repositories/agent.repository';
@@ -41,7 +42,7 @@ import {
 } from './task-dispatcher';
 import { AgentTaskNoticeService, isAgentHandover } from './agent-task-notice.service';
 import { TaskNotificationService } from './task-notification.service';
-import { waitingApproverUserIds } from './task-people';
+import { reviewerUserIds, waitingApproverUserIds } from './task-people';
 import { DomainEventPublisher } from '../domain-events/domain-event-publisher.service';
 import { describeTaskPatch } from '../domain-events/domain-event-task-fields';
 import { TaskRunDenormService } from './task-run-denorm.service';
@@ -71,9 +72,12 @@ import {
     classifyAgentReviewPlanOutcome,
     decideAgentReviewPlanAttempt,
     resolveCompletionGateHead,
+    type AgentReviewDispatchReason,
     type AgentReviewPlanMode,
 } from './task-agent-review';
+import type { TaskAgentReview } from '../entities/task-agent-review.entity';
 import { resolveTaskDispatchAgentIds } from './task-dispatch-agents';
+import { taskMoverOf, type TaskMover } from './task-mover';
 import { isAppWorkKind, normalizeCommitSha, type SubAgentScope } from '@ever-works/contracts';
 import { randomUUID } from 'node:crypto';
 import { AWAITING_OWNER_LABEL, isAwaitingOwner, withoutAwaitingOwner } from './awaiting-owner';
@@ -196,6 +200,27 @@ export interface TransitionOptions {
      * the red-gate review refusal; every human path is unaffected.
      */
     actorType?: TaskActorType;
+    /**
+     * The Agent that makes the move, from a caller that knows it. Only names it to people, in the
+     * Task's history; no gate reads it.
+     */
+    actorAgentId?: string | null;
+    /**
+     * The person who makes the move. Only the notices about it name them; no gate reads it.
+     * `TasksService` fills in its caller. Set it when the move is made in the name of somebody
+     * else, `null` when nobody stands behind it.
+     */
+    actorUserId?: string | null;
+    /**
+     * The platform makes the move by itself, for example because a pull request was merged. It is
+     * filed under the owner, and the history must not say that they did it. No gate reads it.
+     */
+    byPlatform?: boolean;
+    /**
+     * One hop of a sync walk that goes on: the Task does not stay in this status, so nobody is
+     * asked to review it here.
+     */
+    isStopover?: boolean;
     /**
      * Reviewer agent stage (review of Greptile P1-A on PR #2419) — the pull
      * request head the CALLER read from the provider moments ago, for the
@@ -440,6 +465,9 @@ export class TaskTransitionService {
         // Tells the owner that an Agent handed its work over. Appended LAST + @Optional
         // (positional-spec arity rule); absent, the owner is told what they were told before.
         @Optional() private readonly agentTaskNotices?: AgentTaskNoticeService,
+        // The people asked to review, told when the Task gets to review. Appended LAST +
+        // @Optional (positional-spec arity rule); absent, only the approvers are told.
+        @Optional() private readonly reviewers?: TaskReviewerRepository,
     ) {}
 
     /**
@@ -782,6 +810,17 @@ export class TaskTransitionService {
             );
         }
 
+        const isBackToWork = from === TaskStatus.IN_REVIEW && to === TaskStatus.IN_PROGRESS;
+        if (isBackToWork && this.reviewers) {
+            // "Looks good" was said about work that now changes. What a reviewer asked for stays
+            // to be read until the Task is in review again.
+            void this.reviewers
+                .clearAnswersOfPeople(refreshed.id, ['approved'])
+                .catch((err) =>
+                    this.logger.warn(`Could not reopen the review of ${refreshed.id}: ${err}`),
+                );
+        }
+
         // Review-fix I13: in-app notifications. `task_status_changed`
         // on every transition, `task_blocked` when the destination is
         // `blocked`. Best-effort — emit failures log inside
@@ -793,8 +832,10 @@ export class TaskTransitionService {
         const toldUserId = await this.tellOwnerOfHandover(refreshed, from, opts);
         if (this.notifications) {
             const movedAt = Date.now();
+            const mover = taskMoverOf(opts);
             void this.notifications
                 .emit('task_status_changed', {
+                    ...mover,
                     taskId: refreshed.id,
                     taskSlug: refreshed.slug,
                     taskTitle: refreshed.title,
@@ -805,7 +846,7 @@ export class TaskTransitionService {
                 })
                 .catch(() => undefined);
             if (to === TaskStatus.IN_REVIEW) {
-                void this.askForApprovals(refreshed).catch((err) =>
+                void this.askForAnswers(refreshed, mover, opts.isStopover === true).catch((err) =>
                     this.logger.warn(`Approval request failed for task ${refreshed.id}: ${err}`),
                 );
             }
@@ -814,6 +855,7 @@ export class TaskTransitionService {
                     try {
                         const openBlockerIds = await this.findOpenBlockers(refreshed.id);
                         await this.notifications!.emit('task_blocked', {
+                            ...mover,
                             taskId: refreshed.id,
                             taskSlug: refreshed.slug,
                             taskTitle: refreshed.title,
@@ -834,15 +876,39 @@ export class TaskTransitionService {
         return refreshed;
     }
 
-    /** Spec 5.5 — a Task that enters review tells every person it still waits for. */
-    private async askForApprovals(task: Task): Promise<void> {
-        const waitingFor = waitingApproverUserIds(await this.approvers.findByTaskId(task.id));
-        if (waitingFor.length === 0) return;
+    /**
+     * Spec 5.5 — a Task that enters review tells every person it still waits for: the approvers
+     * who have not approved, and the reviewers, whose earlier answers were about earlier work.
+     * Somebody who is both is told once.
+     */
+    private async askForAnswers(task: Task, mover: TaskMover, isStopover: boolean): Promise<void> {
+        const context = {
+            ...mover,
+            taskId: task.id,
+            taskSlug: task.slug,
+            taskTitle: task.title,
+            toStatus: TaskStatus.IN_REVIEW,
+        };
+        const approving = waitingApproverUserIds(await this.approvers.findByTaskId(task.id));
+        if (approving.length > 0) {
+            await this.notifications?.emit('task_approval_requested', context, approving);
+        }
+        if (isStopover) return;
+        const reviewing = await this.peopleToReview(task.id);
+        const notToldYet = reviewing.filter((userId) => !approving.includes(userId));
+        if (notToldYet.length === 0) return;
         await this.notifications?.emit(
             'task_approval_requested',
-            { taskId: task.id, taskSlug: task.slug, taskTitle: task.title },
-            waitingFor,
+            { ...context, extra: { ask: 'review' } },
+            notToldYet,
         );
+    }
+
+    /** Every person asked to review, with their earlier answers taken back. */
+    private async peopleToReview(taskId: string): Promise<string[]> {
+        if (!this.reviewers) return [];
+        await this.reviewers.clearAnswersOfPeople(taskId, ['approved', 'requested-changes']);
+        return reviewerUserIds(await this.reviewers.findByTaskId(taskId));
     }
 
     /**
@@ -904,6 +970,7 @@ export class TaskTransitionService {
         let current = task;
         const walked: TaskStatus[] = [];
         for (const hop of path) {
+            const isStopover = walked.length < path.length - 1;
             try {
                 // A sync hop starts no agent work (D9) — except that a caller
                 // which asked only for `suppressAgentFanOut` (a fleet run,
@@ -913,8 +980,8 @@ export class TaskTransitionService {
                     current,
                     hop,
                     opts.suppressAgentFanOut
-                        ? { ...opts, suppressAgentFanOut: true }
-                        : { ...opts, suppressAgentDispatch: true },
+                        ? { ...opts, isStopover, suppressAgentFanOut: true }
+                        : { ...opts, isStopover, suppressAgentDispatch: true },
                 );
             } catch (err) {
                 if (
@@ -1158,6 +1225,11 @@ export class TaskTransitionService {
             }
             return plan;
         }
+        await this.startPlannedReviews(task, plan);
+        return plan;
+    }
+
+    private async startPlannedReviews(task: Task, plan: AgentReviewPlan): Promise<void> {
         for (const planned of plan.dispatches) {
             const result = await this.dispatchAgentRun(task, planned.reviewerAgentId, {
                 dedupKey: planned.dedupKey,
@@ -1170,9 +1242,27 @@ export class TaskTransitionService {
                 // Bound to its ledger row BEFORE the enqueue.
                 reviewId: planned.reviewId,
             });
-            await this.agentReviews.recordDispatchResult(planned.reviewId, result);
+            await this.agentReviews?.recordDispatchResult(planned.reviewId, result);
         }
-        return plan;
+    }
+
+    /**
+     * Start one further review by the Agent of `review`, because a person asked for it again.
+     * Answers why none was started, or `null` when one was, or one runs or has answered already.
+     */
+    async reviewAgain(
+        task: Task,
+        review: TaskAgentReview,
+    ): Promise<AgentReviewDispatchReason | null> {
+        if (!this.agentReviews || !this.dispatcher) return 'disabled';
+        const plan = await this.agentReviews.planReviewAgain(task, review);
+        if (plan.dispatches.length > 0) {
+            await this.startPlannedReviews(task, plan);
+            return null;
+        }
+        const reason = plan.reason ?? plan.decisions[0]?.reason ?? 'error';
+        const isDone = reason === 'already-claimed' || reason === 'no-agent-approvers';
+        return isDone ? null : reason;
     }
 
     /**

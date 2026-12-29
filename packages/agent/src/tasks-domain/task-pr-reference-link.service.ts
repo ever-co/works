@@ -382,6 +382,7 @@ export class TaskPullRequestReferenceService {
         try {
             const result = await this.tasksService.syncTransition(userId, taskId, TaskStatus.DONE, {
                 force: false,
+                byPlatform: true,
             });
             return result.path.length > 0;
         } catch (error) {

@@ -1,4 +1,5 @@
 import type { ModelPolicyFieldSource, ReasoningEffort } from '@ever-works/contracts';
+import type { AccountRefusalReason } from './model-routing.signals';
 
 /**
  * Model accounts (AW-16) — injection token + contract for the questions the
@@ -57,6 +58,13 @@ export interface ModelAccountSelection {
     readonly credentials: Readonly<Record<string, string>>;
 }
 
+/** An account the provider refused before another one answered the same call. */
+export interface RefusedModelAccount {
+    readonly accountLabel: string;
+    readonly reason: AccountRefusalReason;
+    readonly durationMs: number;
+}
+
 export interface ModelAnswerRecord {
     readonly runId: string;
     readonly plan: ModelRoutePlan | null;
@@ -65,6 +73,8 @@ export interface ModelAnswerRecord {
     readonly account: { readonly accountId: string; readonly label: string } | null;
     readonly durationMs: number;
     readonly requestedEffort?: ReasoningEffort;
+    /** In the order they were tried. Absent when the first account answered. */
+    readonly refusedAccounts?: readonly RefusedModelAccount[];
 }
 
 export interface ModelRoutePlanner {
@@ -74,16 +84,24 @@ export interface ModelRoutePlanner {
      */
     plan(request: ModelRouteRequest): Promise<ModelRoutePlan | null>;
 
-    /** The first usable account for a provider in the plan's workspace, by position. */
+    /**
+     * The first usable account for a provider in the plan's workspace, by
+     * position. `exceptAccountIds` leaves out the accounts this call already
+     * tried.
+     */
     selectAccount(
         plan: ModelRoutePlan,
         providerPluginId: string,
+        exceptAccountIds?: readonly string[],
     ): Promise<ModelAccountSelection | null>;
 
     /** Record what answered a Run and stamp the account as used. Best-effort; never throws. */
     recordAnswer(record: ModelAnswerRecord): Promise<void>;
 
-    /** A call on this account failed. A credential rejection marks it invalid at once. */
+    /**
+     * A call on this account failed. A credential rejection marks it invalid at
+     * once; a used-up balance or too many requests passes it over for a while.
+     */
     reportFailure(accountId: string, error: unknown): Promise<void>;
 }
 

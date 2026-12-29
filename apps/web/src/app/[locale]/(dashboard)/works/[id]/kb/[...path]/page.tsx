@@ -6,6 +6,7 @@ import { kbAPI } from '@/lib/api/kb';
 import { ApiResponseError } from '@/lib/api/server-api';
 import { notFoundOrThrow } from '@/lib/api/not-found-or-throw';
 import { canEdit } from '@/lib/permissions';
+import { ROUTES } from '@/lib/constants';
 import { decodeAddressPath } from '@/lib/utils/address-part';
 import { WorkbenchShell } from '@/components/kb/workbench/WorkbenchShell';
 import { WorkbenchUploadCoordinator } from '@/components/kb/workbench/WorkbenchUploadCoordinator';
@@ -115,6 +116,8 @@ export default async function WorkKnowledgeBaseDocumentPage({ params }: Params) 
         notFoundOrThrow(error);
     }
 
+    const t = await getTranslations('dashboard.workDetail.kb');
+    const backToList = { href: ROUTES.DASHBOARD_WORK_KB(id), label: t('workbench.backToList') };
     const doc = await orNull(kbAPI.getDocument(id, joined));
     if (!doc) {
         const inherited = await findInheritedDocument(id, organizationId, joined);
@@ -123,6 +126,7 @@ export default async function WorkKnowledgeBaseDocumentPage({ params }: Params) 
             <>
                 <KbSearchPalette workId={id} />
                 <WorkbenchShell
+                    backToList={backToList}
                     left={
                         // The key differs from the one below: after an override the
                         // same address shows the Work's own document, and the tree
@@ -180,6 +184,7 @@ export default async function WorkKnowledgeBaseDocumentPage({ params }: Params) 
         <>
             <KbSearchPalette workId={id} />
             <WorkbenchShell
+                backToList={backToList}
                 left={
                     <WorkbenchUploadCoordinator
                         key="own"

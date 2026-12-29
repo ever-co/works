@@ -109,6 +109,10 @@ export class InMemoryModelAccounts {
             const row = this.rows.find((candidate) => candidate.id === id);
             if (row) Object.assign(row, patch);
         }),
+        startCooldown: jest.fn(async (id: string, patch: Partial<ModelAccount>) => {
+            const row = this.rows.find((candidate) => candidate.id === id);
+            if (row) Object.assign(row, patch);
+        }),
         listDueForCheck: async (cutoff: Date, limit: number) =>
             this.rows
                 .filter((row) => row.enabled && (!row.lastCheckedAt || row.lastCheckedAt < cutoff))

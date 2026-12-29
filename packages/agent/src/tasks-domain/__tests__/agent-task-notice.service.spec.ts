@@ -83,6 +83,7 @@ describe('AgentTaskNoticeService', () => {
     it.each([
         ['failed', { status: 'failed' }],
         ['was parked half-way', { attentionReason: 'stale-parked' }],
+        ['ended with a question', { awaitingInput: true }],
         ['answered in the chat of the Task', { triggerKind: 'chat' }],
     ])('says nothing about a run that %s', async (_name, run) => {
         const { service, notifications } = build(run);

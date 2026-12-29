@@ -16,6 +16,12 @@ vi.mock('@/i18n/navigation', () => ({
 }));
 
 describe('AgentDetailTabs', () => {
+    it('has only the overview for a colleague’s Agent, also while the fleet is on', () => {
+        render(<AgentDetailTabs agentId="agent-1" showComputer isReadOnly />);
+        const hrefs = screen.getAllByRole('link').map((link) => link.getAttribute('href'));
+        expect(hrefs).toEqual(['/agents/agent-1']);
+    });
+
     it('reaches the Inbox by clicking, and keeps every existing tab where it was', () => {
         render(<AgentDetailTabs agentId="agent-1" />);
         const hrefs = screen.getAllByRole('link').map((link) => link.getAttribute('href'));

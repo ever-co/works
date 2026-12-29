@@ -38,6 +38,7 @@ import { lockKbDocumentAction, unlockKbDocumentAction } from '@/app/actions/work
 import { unarchiveKbDocumentAction } from '@/app/actions/works/kb-review';
 import { DocumentFilePicker } from '@/components/knowledge/DocumentFilePicker';
 import { knowledgeLibraryClient } from '@/components/knowledge/library-client';
+import { noteLibraryChange } from '@/components/knowledge/reader-state-signal';
 import { shelfBlockReason } from '@/components/knowledge/shelf-block-reason';
 import { useLibraryDocument } from '@/components/knowledge/use-library-document';
 import { menuStart } from './menu-position';
@@ -231,6 +232,7 @@ export function KbDocumentContextMenu({
                     body,
                 });
                 if (result.success && result.data) {
+                    noteLibraryChange();
                     onPatched?.(result.data);
                     router.refresh();
                     return { ok: true as const, data: result.data };
@@ -346,6 +348,7 @@ export function KbDocumentContextMenu({
                     setError(tMenu(renameErrorKey(res.status, payload?.code)));
                     return;
                 }
+                noteLibraryChange();
                 const { linkRewrite, ...moved } = (await res.json()) as KbDocumentMoveResult;
                 setRenameOpen(false);
                 onPatched?.(moved);
@@ -420,6 +423,7 @@ export function KbDocumentContextMenu({
                 path: document.path,
             });
             if (result.success) {
+                noteLibraryChange();
                 setDeleteOpen(false);
                 closeMenu();
                 router.refresh();
@@ -447,6 +451,7 @@ export function KbDocumentContextMenu({
                 path: document.path,
             });
             if (result.success && result.data) {
+                noteLibraryChange();
                 onPatched?.(result.data.document);
                 router.refresh();
                 closeMenu();

@@ -438,16 +438,16 @@ export class AccountImportService {
         // Detect slug conflicts
         const conflicts: ImportConflict[] = [];
         const existingWorks = await this.workRepository.findByUser(userId);
-        const existingSlugs = new Map(existingWorks.map((d) => [d.slug, d.name]));
-
-        for (const dir of payload.data.works) {
-            if (existingSlugs.has(dir.slug)) {
-                conflicts.push({
-                    slug: dir.slug,
-                    existingName: existingSlugs.get(dir.slug)!,
-                    incomingName: dir.name,
-                });
-            }
+        const slugsInUse = countSlugs(existingWorks);
+        const sameNamed = payload.data.works.filter((dir) => slugsInUse.has(dir.slug));
+        if (sameNamed.length > 0) {
+            const user = await this.userRepository.findById(userId);
+            const found = await pMap(
+                sameNamed,
+                (dir) => this.conflictOf(userId, user?.username ?? '', dir),
+                { concurrency: FORECAST_CONCURRENCY },
+            );
+            conflicts.push(...found.filter((conflict) => conflict !== null));
         }
 
         // Check for missing plugins
@@ -877,7 +877,7 @@ export class AccountImportService {
     ): Promise<void> {
         let slug = dir.slug;
         const fileOwner = fileOwnerOf(dir, user.username);
-        const earlier = await this.findEarlierWork(userId, fileOwner, slug);
+        const earlier = await this.findEarlierWork(userId, user.username, dir);
         const existing = earlier.work;
 
         // APW-01 T41 (FR-54, lane aw-safety 2026-10-26) — an import never creates an App Work and
@@ -902,28 +902,11 @@ export class AccountImportService {
             }
 
             if (resolution.strategy === 'rename') {
-                slug = resolution.newSlug || `${dir.slug}-imported`;
-                // Security: `newSlug` comes straight from the request body and
-                // flows into the created work's `slug`, which is later used to
-                // build the `${slug}-data` git clone directory name in
-                // importWorkRepoData. Reject anything outside the canonical slug
-                // charset so a value like `../../../injected` can't escape the
-                // repo namespace (path traversal). Legitimate renames always use
-                // a canonical slug, so this is a no-op for valid input.
-                if (!SLUG_PATTERN.test(slug)) {
-                    result.errors.push(`Cannot rename "${dir.slug}" to "${slug}" - invalid slug`);
-                    result.worksSkipped++;
+                const newSlug = await this.renamedSlug(userId, dir.slug, resolution, result);
+                if (newSlug === null) {
                     return;
                 }
-                // Check the new slug doesn't conflict either
-                const newExisting = await this.workRepository.existsByUserAndSlug(userId, slug);
-                if (newExisting) {
-                    result.errors.push(
-                        `Cannot rename "${dir.slug}" to "${slug}" - slug already exists`,
-                    );
-                    result.worksSkipped++;
-                    return;
-                }
+                slug = newSlug;
             }
 
             if (resolution.strategy === 'overwrite' && earlier.others.length > 0) {
@@ -1039,9 +1022,28 @@ export class AccountImportService {
             }
         }
 
+        // The person's Work of this short name has another owner than the one in the file. It is
+        // left alone, and what the person chose for the short name counts all the same.
+        let choice: ConflictResolution | undefined;
+        const isOnlySameNamed = !existing && earlier.sameNamed !== null;
+        if (isOnlySameNamed) {
+            choice = resolutionMap.get(dir.slug);
+        }
+        if (choice?.strategy === 'skip') {
+            result.worksSkipped++;
+            return;
+        }
+        if (choice?.strategy === 'rename') {
+            const newSlug = await this.renamedSlug(userId, dir.slug, choice, result);
+            if (newSlug === null) {
+                return;
+            }
+            slug = newSlug;
+        }
+
         // A renamed Work was checked above; a new one keeps the file's slug, which names its
         // repositories.
-        const keepsFileSlug = !existing;
+        const keepsFileSlug = !existing && slug === dir.slug;
         if (keepsFileSlug && !isImportableWorkSlug(slug)) {
             result.worksSkipped++;
             result.warnings.push(unusableWorkSlugWarning(dir.name, slug));
@@ -1136,30 +1138,104 @@ export class AccountImportService {
     }
 
     /**
-     * The Work this entry of the file was imported into before: the person's Work of the file's
-     * owner and short name, as always, else the one an earlier import made from that owner and
-     * moved to the Git login it created the data repository under. `others` holds any further
-     * Work such an import made, which leaves the choice open.
+     * The new short name "Import with new slug" gives the Work of the file, or `null` when it
+     * cannot have it: the Work is then left out, with the reason in `result.errors`.
+     */
+    private async renamedSlug(
+        userId: string,
+        fileSlug: string,
+        resolution: ConflictResolution,
+        result: ImportResult,
+    ): Promise<string | null> {
+        const slug = resolution.newSlug || `${fileSlug}-imported`;
+        // Security: `newSlug` comes straight from the request body and
+        // flows into the created work's `slug`, which is later used to
+        // build the `${slug}-data` git clone directory name in
+        // importWorkRepoData. Reject anything outside the canonical slug
+        // charset so a value like `../../../injected` can't escape the
+        // repo namespace (path traversal). Legitimate renames always use
+        // a canonical slug, so this is a no-op for valid input.
+        if (!SLUG_PATTERN.test(slug)) {
+            result.errors.push(`Cannot rename "${fileSlug}" to "${slug}" - invalid slug`);
+            result.worksSkipped++;
+            return null;
+        }
+        // Check the new slug doesn't conflict either
+        const isTaken = await this.workRepository.existsByUserAndSlug(userId, slug);
+        if (isTaken) {
+            result.errors.push(`Cannot rename "${fileSlug}" to "${slug}" - slug already exists`);
+            result.worksSkipped++;
+            return null;
+        }
+        return slug;
+    }
+
+    /**
+     * What the preview says about an entry whose short name the person already uses. It asks the
+     * question the import asks, so the choice made here is the one that is carried out.
+     */
+    private async conflictOf(
+        userId: string,
+        username: string,
+        dir: ExportedWork,
+    ): Promise<ImportConflict | null> {
+        const earlier = await this.findEarlierWork(userId, username, dir);
+        const shown = earlier.work ?? earlier.sameNamed;
+        if (shown === null) {
+            return null;
+        }
+        const conflict: ImportConflict = {
+            slug: dir.slug,
+            existingName: shown.name,
+            incomingName: dir.name,
+        };
+        if (earlier.work === null) {
+            conflict.notOverwritable = 'other-owner';
+        } else if (earlier.others.length > 0) {
+            conflict.notOverwritable = 'several-works';
+        }
+        return conflict;
+    }
+
+    /**
+     * The person's Work this entry of the file stands for, asked by the preview and by the import
+     * alike. First the Work of the file's owner and short name, else the one an earlier import
+     * made from that owner and moved to the Git login it created the data repository under, else
+     * a Work that stores no owner, such as one built from an Idea: its owner is the person.
+     * `others` holds any further Work such an import made, which leaves the choice open.
+     * `sameNamed` is a Work that only shares the short name: never overwritten, never merged.
      */
     private async findEarlierWork(
         userId: string,
-        fileOwner: string,
-        slug: string,
+        username: string,
+        dir: ExportedWork,
     ): Promise<EarlierWork> {
+        const { slug } = dir;
+        const fileOwner = fileOwnerOf(dir, username);
         const byOwner = await this.workRepository.findByOwnerAndSlug({
             userId,
             owner: fileOwner,
             slug,
         });
         if (byOwner) {
-            return { work: byOwner, others: [] };
+            return { work: byOwner, others: [], sameNamed: null };
         }
         const [moved = null, ...others] = await this.workRepository.findMovedByImport({
             userId,
             importedFromOwner: fileOwner,
             slug,
         });
-        return { work: moved, others };
+        if (moved) {
+            return { work: moved, others, sameNamed: null };
+        }
+        const sameNamed = await this.workRepository.findAllByUserAndSlug(userId, slug);
+        const [firstSameNamed = null] = sameNamed;
+        const isOwnEntry = fileOwner === username;
+        if (!isOwnEntry) {
+            return { work: null, others: [], sameNamed: firstSameNamed };
+        }
+        const [withoutOwner = null, ...further] = sameNamed.filter((work) => !work.owner);
+        return { work: withoutOwner, others: further, sameNamed: firstSameNamed };
     }
 
     private async importWorkRelations(
@@ -1623,7 +1699,7 @@ export class AccountImportService {
                 }
                 continue;
             }
-            const overwritten = await this.overwriteCandidate(userId, fileOwner, dir, slugCounts);
+            const overwritten = await this.overwriteCandidate(userId, username, dir, slugCounts);
             if (overwritten) {
                 candidates.push(overwritten);
             }
@@ -1644,11 +1720,11 @@ export class AccountImportService {
     /** The Work "Overwrite" lands in, when the import would create its data repository. */
     private async overwriteCandidate(
         userId: string,
-        fileOwner: string,
+        username: string,
         dir: ExportedWork,
         slugCounts: Map<string, number>,
     ): Promise<RepositoryCandidate | null> {
-        const earlier = await this.findEarlierWork(userId, fileOwner, dir.slug);
+        const earlier = await this.findEarlierWork(userId, username, dir);
         const work = earlier.work;
         const hasOthers = earlier.others.length > 0;
         if (work === null || hasOthers) {
@@ -2132,11 +2208,20 @@ interface ContentTarget {
 interface EarlierWork {
     work: Work | null;
     others: Work[];
+    sameNamed: Work | null;
+}
+
+/** `owner/slug`, or the slug alone for a Work that stores no owner. */
+function nameWithOwner(work: Work): string {
+    if (!work.owner) {
+        return work.slug;
+    }
+    return `${work.owner}/${work.slug}`;
 }
 
 function ambiguousEarlierWorkWarning(slug: string, earlier: EarlierWork): string {
     const candidates = [earlier.work, ...earlier.others].filter((work) => work !== null);
-    const names = candidates.map((work) => `${work.owner}/${work.slug}`).join(', ');
+    const names = candidates.map(nameWithOwner).join(', ');
     return `"${slug}" was not overwritten: an earlier import made more than one of your Works from it (${names}). Choose "Import with new slug" to import it as another Work.`;
 }
 
