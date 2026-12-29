@@ -8,8 +8,10 @@ import type {
 import { isGenerationCancelledError } from '../../utils/generation-cancellation.utils';
 import {
     classifyGenerationError,
+    detectGitProvider,
     notifyForClassifiedError,
     UNNAMED_AI_PROVIDER,
+    UNNAMED_GIT_PROVIDER,
     type ErrorClassification,
 } from './error-classification.utils';
 
@@ -18,17 +20,39 @@ export type GenerationNotice = {
     logger: Pick<Logger, 'warn'>;
     /** Whoever started the run: the person at the button, or the one the schedule belongs to. */
     user: Pick<User, 'id'>;
-    work: Pick<Work, 'id' | 'name' | 'userId'>;
+    work: Pick<Work, 'id' | 'name' | 'userId'> &
+        Partial<Pick<Work, 'gitProvider' | 'storageProvider'>>;
     operation?: GenerationOperation;
 };
 
+/** The platform signs in to the repositories it keeps itself: nobody can reconnect that. */
+const PLATFORM_GIT_STORAGE = 'ever-works-git';
+
+function classifyGitSignIn(
+    classification: ErrorClassification,
+    work: GenerationNotice['work'],
+    readsFromGit: boolean,
+): ErrorClassification {
+    if (work.storageProvider === PLATFORM_GIT_STORAGE && !readsFromGit) {
+        return { ...classification, type: 'unknown', provider: '' };
+    }
+    if (classification.provider !== UNNAMED_GIT_PROVIDER) {
+        return classification;
+    }
+    return { ...classification, provider: detectGitProvider(work.gitProvider ?? '') };
+}
+
 /**
- * An import and a source update sign in to a Git provider first. When a refused sign-in names no AI
- * provider, "AI Provider Error" would send the person to the wrong settings.
+ * An import and a source update sign in to a Git provider first. When a refused sign-in names no
+ * provider at all, "AI Provider Error" would send the person to the wrong settings.
  */
-function classifyRunError(error: unknown, operation?: GenerationOperation): ErrorClassification {
+function classifyRunError(error: unknown, notice: GenerationNotice): ErrorClassification {
+    const { operation, work } = notice;
     const classification = classifyGenerationError(error);
     const readsFromGit = operation === 'import' || operation === 'source-sync';
+    if (classification.type === 'git_auth') {
+        return classifyGitSignIn(classification, work, readsFromGit);
+    }
     const isAiProviderError = classification.type === 'ai_provider';
     const isUnnamed = classification.provider === UNNAMED_AI_PROVIDER;
     if (readsFromGit && isAiProviderError && isUnnamed) {
@@ -56,7 +80,7 @@ export async function tellGenerationFailed(
             user.id,
             work.id,
             work.name,
-            classifyRunError(error, operation),
+            classifyRunError(error, notice),
             operation,
         );
     } catch (notifyError) {

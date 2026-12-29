@@ -17,6 +17,7 @@ const PLATFORM_REASONS: Reasons = [
 
 const CLASSIFIED_REASONS: Readonly<Record<string, NotificationPhrase>> = {
     ai_credits: 'noAiCredits',
+    ai_busy: 'aiProviderBusy',
     ai_provider: 'aiProviderFailed',
     git_auth: 'gitSignInExpired',
 };

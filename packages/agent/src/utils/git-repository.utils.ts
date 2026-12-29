@@ -65,6 +65,44 @@ export function assertContentRepositoryTarget(
     );
 }
 
+/** A 403 that says one of these is about a limit or a right, and a new sign-in changes neither. */
+const REFUSED_FOR_ANOTHER_REASON = /rate limit|write access|permission to \S+ denied/i;
+
+/** The words of isomorphic-git and of the API of GitHub for a refused sign-in. */
+const REFUSED_SIGN_IN_MESSAGE = /\bHTTP Error: 401\b|\bbad credentials\b/i;
+
+function isRefusedGitRequest(candidate: { code?: unknown; data?: unknown }): boolean {
+    if (candidate.code !== 'HttpError') return false;
+    const data = candidate.data as { statusCode?: unknown; response?: unknown } | undefined;
+    if (data?.statusCode === 401) return true;
+    if (data?.statusCode !== 403) return false;
+    return !REFUSED_FOR_ANOTHER_REASON.test(String(data.response ?? ''));
+}
+
+/**
+ * Does this failure (or anything in its `cause` chain) say that a Git host refused the sign-in?
+ * isomorphic-git writes `HTTP Error: 401 Unauthorized`, which names neither Git nor the host.
+ */
+export const isGitSignInError = (error: unknown): boolean => {
+    if (typeof error === 'string') return REFUSED_SIGN_IN_MESSAGE.test(error);
+    const seen = new Set<unknown>();
+    let current: unknown = error;
+    while (current && typeof current === 'object' && !seen.has(current)) {
+        seen.add(current);
+        const candidate = current as {
+            code?: unknown;
+            message?: unknown;
+            data?: unknown;
+            cause?: unknown;
+        };
+        if (isRefusedGitRequest(candidate)) return true;
+        const message = candidate.message;
+        if (typeof message === 'string' && REFUSED_SIGN_IN_MESSAGE.test(message)) return true;
+        current = candidate.cause;
+    }
+    return false;
+};
+
 /**
  * Does this clone failure (or anything in its `cause` chain) say the remote
  * repository was not found? Matches isomorphic-git's `HttpError` with status
