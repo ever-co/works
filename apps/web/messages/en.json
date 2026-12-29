@@ -20419,6 +20419,148 @@
                     "refused": "Couldn't send: the mail service didn't accept the message. Try again in a few minutes.",
                     "serverProblem": "Couldn't send: the server had a problem. Try again."
                 }
+            },
+            "events": {
+                "ai_credits_depleted": {
+                    "title": "AI credits depleted",
+                    "description": "Your configured AI provider has run out of credits. Top up to resume generation."
+                },
+                "ai_provider_error": {
+                    "title": "AI provider error",
+                    "description": "Recurring error from one of your enabled AI providers."
+                },
+                "generation_error": {
+                    "title": "Generation failed",
+                    "description": "A scheduled or manual content generation run failed for one of your Works."
+                },
+                "schedule_paused": {
+                    "title": "Schedule paused",
+                    "description": "Scheduled updates for a Work have been paused — likely due to repeated errors or an exhausted credit pool."
+                },
+                "git_auth_expired": {
+                    "title": "Git authentication expired",
+                    "description": "Your Git provider authentication has expired and needs to be refreshed."
+                },
+                "work_generation_finished": {
+                    "title": "Work generation finished",
+                    "description": "A scheduled or manual content generation run for a Work finished."
+                },
+                "work_published": {
+                    "title": "Work published",
+                    "description": "The site of a Work is live after a deployment. An automatic redeploy of a live site is not told."
+                },
+                "agent_task_completed": {
+                    "title": "Agent task completed",
+                    "description": "An Agent finished its work on a Task: it is ready for review, or done."
+                },
+                "agent_task_failed": {
+                    "title": "Agent task failed",
+                    "description": "The last attempt of an Agent on a Task ended in an error."
+                },
+                "agent_inbound_email_received": {
+                    "title": "Agent received inbound email",
+                    "description": "An email arrived for one of your Agents."
+                },
+                "agent_run_finished": {
+                    "title": "Agent run finished",
+                    "description": "An autonomous agent run completed."
+                },
+                "mission_completed": {
+                    "title": "Mission completed",
+                    "description": "An integration completed one of your Missions."
+                },
+                "mission_blocked": {
+                    "title": "Mission blocked",
+                    "description": "A Mission stopped after a failed run. Nothing more happens until you resume it."
+                },
+                "agent_run_queued_too_long": {
+                    "title": "Agent run queued too long",
+                    "description": "An agent run has been waiting for capacity longer than the configured bound. Nothing was cancelled."
+                },
+                "task_schedule_failing": {
+                    "title": "Recurring Task keeps failing",
+                    "description": "A recurring Task failed twice in a row, or was paused after five failures in a row."
+                },
+                "goal_check_failing": {
+                    "title": "Goal's number cannot be read",
+                    "description": "Three checks of a Goal in a row failed, so the number it shows may be old. Nothing was stopped."
+                },
+                "agent_run_escalated": {
+                    "title": "Agent needs a decision",
+                    "description": "An agent stopped without finishing (checks exhausted, guardrail refusal, budget stop or refused merge) and a human decision is required."
+                },
+                "inbox_question": {
+                    "title": "Agent asked a question",
+                    "description": "An agent paused its run on a blocking question and is waiting for your reply in the Inbox."
+                },
+                "inbox_approval_requested": {
+                    "title": "Approval requested",
+                    "description": "An agent proposed a side-effectful action and is waiting for your approval in the Inbox."
+                },
+                "inbox_escalation": {
+                    "title": "Agent escalation in your Inbox",
+                    "description": "An agent stopped without finishing and the escalation is waiting in your Inbox."
+                },
+                "inbox_notice": {
+                    "title": "Inbox notice",
+                    "description": "The platform filed a notice in your Inbox."
+                },
+                "fleet_runner_fallback": {
+                    "title": "Local runner fallback",
+                    "description": "A run that preferred your local runner was executed in the cloud instead, because no runner could take it."
+                },
+                "fleet_session_needs_you": {
+                    "title": "A session needs you",
+                    "description": "A session on one of your computers stopped to ask — for permission to run a tool, an answer to a question — or is blocked."
+                },
+                "fleet_session_finished": {
+                    "title": "A session finished",
+                    "description": "An agent session on one of your computers finished its turn while you were not looking at it."
+                },
+                "fleet_session_failed": {
+                    "title": "A session failed",
+                    "description": "An agent session on one of your computers ended with an error."
+                },
+                "credits_balance_exhausted": {
+                    "title": "Credits balance exhausted",
+                    "description": "Your credit balance could not cover a run's metered usage. Top up credits to keep usage billing normally."
+                },
+                "payg_cap_80": {
+                    "title": "Pay-as-you-go at 80% of cap",
+                    "description": "Your pay-as-you-go usage reached 80% of your monthly cap."
+                },
+                "payg_cap_100": {
+                    "title": "Pay-as-you-go cap reached",
+                    "description": "Your pay-as-you-go usage reached your monthly cap. New runs that need credits are paused until you raise the cap, buy a credit pack, or the cycle resets."
+                },
+                "payg_past_due": {
+                    "title": "Pay-as-you-go payment failed",
+                    "description": "A pay-as-you-go invoice could not be collected. Pay-as-you-go is paused until it is settled."
+                },
+                "budget_threshold_warning": {
+                    "title": "Budget cap approaching",
+                    "description": "A Work budget crossed 75% or 90% of its cap for this period, or your account-wide cap crossed 80%."
+                },
+                "budget_threshold_reached": {
+                    "title": "Budget cap reached",
+                    "description": "A Work budget or your account-wide cap was reached for this period, or is running in overage."
+                },
+                "ever_platform_install_request": {
+                    "title": "Install request from apps.ever.co",
+                    "description": "An organization owner asked on apps.ever.co for a plugin to be installed into (or removed from) this installation. Nothing changes until a platform admin answers."
+                },
+                "memory_consolidation_ready": {
+                    "title": "Memory ready for review",
+                    "description": "A scheduled memory consolidation pass produced changes waiting for review."
+                },
+                "digest_ready": {
+                    "title": "Digest ready",
+                    "description": "Your scheduled activity digest is ready."
+                },
+                "shared_view_first_view": {
+                    "title": "Shared view opened",
+                    "description": "A share link you published was opened for the first time."
+                }
             }
         },
         "inbox": {

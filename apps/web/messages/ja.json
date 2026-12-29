@@ -20242,6 +20242,148 @@
                     "refused": "送信できませんでした。メールサービスがメッセージを受け付けませんでした。数分後にもう一度お試しください。",
                     "serverProblem": "送信できませんでした。サーバーで問題が発生しました。もう一度お試しください。"
                 }
+            },
+            "events": {
+                "ai_credits_depleted": {
+                    "title": "AI クレジットを使い切りました",
+                    "description": "設定済みの AI プロバイダーのクレジットを使い切りました。生成を再開するにはチャージしてください。"
+                },
+                "ai_provider_error": {
+                    "title": "AI プロバイダーのエラー",
+                    "description": "有効にしている AI プロバイダーのいずれかで、エラーが繰り返し発生しています。"
+                },
+                "generation_error": {
+                    "title": "生成に失敗しました",
+                    "description": "Work のいずれかで、スケジュールまたは手動によるコンテンツの生成に失敗しました。"
+                },
+                "schedule_paused": {
+                    "title": "スケジュールを一時停止しました",
+                    "description": "Work の定期更新が一時停止されました。エラーの繰り返しか、クレジット切れが原因と考えられます。"
+                },
+                "git_auth_expired": {
+                    "title": "Git のサインインの有効期限切れ",
+                    "description": "Git プロバイダーへのサインインの有効期限が切れました。更新が必要です。"
+                },
+                "work_generation_finished": {
+                    "title": "生成が完了しました",
+                    "description": "Work のスケジュールまたは手動によるコンテンツの生成が完了しました。"
+                },
+                "work_published": {
+                    "title": "Work を公開しました",
+                    "description": "デプロイ後に Work のサイトが公開されました。公開中のサイトの自動再デプロイは通知しません。"
+                },
+                "agent_task_completed": {
+                    "title": "エージェントがタスクを完了しました",
+                    "description": "エージェントがタスクの作業を終えました。レビュー待ち、または完了の状態です。"
+                },
+                "agent_task_failed": {
+                    "title": "エージェントのタスクが失敗しました",
+                    "description": "タスクに対するエージェントの最後の試行がエラーで終了しました。"
+                },
+                "agent_inbound_email_received": {
+                    "title": "エージェントがメールを受信しました",
+                    "description": "エージェントのいずれかにメールが届きました。"
+                },
+                "agent_run_finished": {
+                    "title": "エージェントの実行が完了しました",
+                    "description": "エージェントの自律実行が完了しました。"
+                },
+                "mission_completed": {
+                    "title": "ミッションが完了しました",
+                    "description": "連携アプリがミッションのいずれかを完了しました。"
+                },
+                "mission_blocked": {
+                    "title": "ミッションが停止しました",
+                    "description": "実行の失敗後にミッションが停止しました。再開するまで、これ以上は何も実行されません。"
+                },
+                "agent_run_queued_too_long": {
+                    "title": "エージェントの実行が長時間待機しています",
+                    "description": "エージェントの実行が、設定された時間を超えて空きを待っています。キャンセルされたものはありません。"
+                },
+                "task_schedule_failing": {
+                    "title": "定期タスクの失敗が続いています",
+                    "description": "定期タスクが 2 回連続で失敗したか、5 回連続の失敗後に一時停止されました。"
+                },
+                "goal_check_failing": {
+                    "title": "ゴールの数値を読み取れません",
+                    "description": "ゴールのチェックが 3 回連続で失敗したため、表示中の数値が古い可能性があります。停止したものはありません。"
+                },
+                "agent_run_escalated": {
+                    "title": "エージェントが判断を求めています",
+                    "description": "エージェントが完了せずに停止しました（チェック回数の上限、ガードレールによる拒否、予算による停止、またはマージの拒否）。人による判断が必要です。"
+                },
+                "inbox_question": {
+                    "title": "エージェントが質問しました",
+                    "description": "エージェントが回答なしでは進めない質問のために実行を一時停止し、受信トレイで返信を待っています。"
+                },
+                "inbox_approval_requested": {
+                    "title": "承認が必要です",
+                    "description": "エージェントが外部に影響する操作を提案し、受信トレイで承認を待っています。"
+                },
+                "inbox_escalation": {
+                    "title": "受信トレイにエージェントのエスカレーション",
+                    "description": "エージェントが完了せずに停止し、エスカレーションが受信トレイで待っています。"
+                },
+                "inbox_notice": {
+                    "title": "受信トレイのお知らせ",
+                    "description": "プラットフォームが受信トレイにお知らせを入れました。"
+                },
+                "fleet_runner_fallback": {
+                    "title": "ローカルランナーの代わりにクラウドで実行",
+                    "description": "ローカルランナーを優先する実行を引き受けられるランナーがなかったため、クラウドで実行されました。"
+                },
+                "fleet_session_needs_you": {
+                    "title": "セッションが対応を待っています",
+                    "description": "お使いのコンピューターのセッションが、ツール実行の許可や質問への回答を求めて停止したか、先に進めなくなっています。"
+                },
+                "fleet_session_finished": {
+                    "title": "セッションが完了しました",
+                    "description": "見ていない間に、お使いのコンピューターのエージェントセッションが作業を終えました。"
+                },
+                "fleet_session_failed": {
+                    "title": "セッションが失敗しました",
+                    "description": "お使いのコンピューターのエージェントセッションがエラーで終了しました。"
+                },
+                "credits_balance_exhausted": {
+                    "title": "クレジット残高を使い切りました",
+                    "description": "クレジット残高が、実行の計測された使用量に足りませんでした。通常どおり課金を続けるには、クレジットをチャージしてください。"
+                },
+                "payg_cap_80": {
+                    "title": "従量課金が上限の 80% に達しました",
+                    "description": "従量課金が月間上限の 80% に達しました。"
+                },
+                "payg_cap_100": {
+                    "title": "従量課金の上限に達しました",
+                    "description": "従量課金が月間上限に達しました。クレジットが必要な新しい実行は、上限を引き上げるか、クレジットパックを購入するか、次の期間が始まるまで停止します。"
+                },
+                "payg_past_due": {
+                    "title": "従量課金の支払いに失敗しました",
+                    "description": "従量課金の請求を回収できませんでした。支払いが済むまで従量課金は停止します。"
+                },
+                "budget_threshold_warning": {
+                    "title": "予算の上限が近づいています",
+                    "description": "この期間の Work の予算が上限の 75% または 90% を超えたか、アカウント全体の上限が 80% を超えました。"
+                },
+                "budget_threshold_reached": {
+                    "title": "予算の上限に達しました",
+                    "description": "この期間の Work の予算、またはアカウント全体の上限に達したか、上限を超えて使用しています。"
+                },
+                "ever_platform_install_request": {
+                    "title": "apps.ever.co からのインストール依頼",
+                    "description": "組織の所有者が apps.ever.co で、このインストールへのプラグインの追加（または削除）を依頼しました。プラットフォーム管理者が回答するまで、何も変更されません。"
+                },
+                "memory_consolidation_ready": {
+                    "title": "Memory のレビュー準備完了",
+                    "description": "定期的な Memory の統合により、レビュー待ちの変更が作成されました。"
+                },
+                "digest_ready": {
+                    "title": "ダイジェストの準備ができました",
+                    "description": "定期的なアクティビティのダイジェストの準備ができました。"
+                },
+                "shared_view_first_view": {
+                    "title": "共有ビューが開かれました",
+                    "description": "公開した共有リンクが初めて開かれました。"
+                }
             }
         },
         "inbox": {

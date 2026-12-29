@@ -20242,6 +20242,148 @@
                     "refused": "发送失败：邮件服务未接受此邮件。请几分钟后重试。",
                     "serverProblem": "发送失败：服务器出现问题。请重试。"
                 }
+            },
+            "events": {
+                "ai_credits_depleted": {
+                    "title": "AI 额度已用尽",
+                    "description": "您配置的 AI 提供商额度已用尽。请充值以继续生成。"
+                },
+                "ai_provider_error": {
+                    "title": "AI 提供商错误",
+                    "description": "您启用的某个 AI 提供商反复出错。"
+                },
+                "generation_error": {
+                    "title": "生成失败",
+                    "description": "您的某个 Work 的计划或手动内容生成失败。"
+                },
+                "schedule_paused": {
+                    "title": "计划已暂停",
+                    "description": "某个 Work 的计划更新已暂停，可能是因为反复出错或额度用尽。"
+                },
+                "git_auth_expired": {
+                    "title": "Git 登录已过期",
+                    "description": "您的 Git 提供商登录已过期，需要更新。"
+                },
+                "work_generation_finished": {
+                    "title": "生成已完成",
+                    "description": "某个 Work 的计划或手动内容生成已完成。"
+                },
+                "work_published": {
+                    "title": "Work 已发布",
+                    "description": "部署后，某个 Work 的网站已上线。已上线网站的自动重新部署不会通知。"
+                },
+                "agent_task_completed": {
+                    "title": "智能体已完成任务",
+                    "description": "智能体已完成其在某个任务上的工作：任务等待审核或已完成。"
+                },
+                "agent_task_failed": {
+                    "title": "智能体任务失败",
+                    "description": "智能体对某个任务的最后一次尝试以错误结束。"
+                },
+                "agent_inbound_email_received": {
+                    "title": "智能体收到一封邮件",
+                    "description": "您的某个智能体收到了一封邮件。"
+                },
+                "agent_run_finished": {
+                    "title": "智能体运行已完成",
+                    "description": "智能体的一次自主运行已完成。"
+                },
+                "mission_completed": {
+                    "title": "使命已完成",
+                    "description": "某个集成完成了您的一项使命。"
+                },
+                "mission_blocked": {
+                    "title": "使命已停止",
+                    "description": "某项使命在一次运行失败后停止。在您恢复之前，不会再执行任何操作。"
+                },
+                "agent_run_queued_too_long": {
+                    "title": "智能体运行排队时间过长",
+                    "description": "某次智能体运行等待可用资源的时间超过了设定的限制。没有任何内容被取消。"
+                },
+                "task_schedule_failing": {
+                    "title": "周期性任务持续失败",
+                    "description": "某个周期性任务已连续失败两次，或在连续失败五次后被暂停。"
+                },
+                "goal_check_failing": {
+                    "title": "无法读取目标的数字",
+                    "description": "某个目标已连续三次检查失败，因此显示的数字可能已过时。没有任何内容被停止。"
+                },
+                "agent_run_escalated": {
+                    "title": "智能体需要您做出决定",
+                    "description": "智能体未完成就停止了（检查次数用尽、护栏拒绝、预算停止或合并被拒绝），需要由人来决定。"
+                },
+                "inbox_question": {
+                    "title": "智能体提出了问题",
+                    "description": "智能体因一个必须得到回答才能继续的问题暂停了运行，正在收件箱中等待您的回复。"
+                },
+                "inbox_approval_requested": {
+                    "title": "请求批准",
+                    "description": "智能体提议了一项会产生外部影响的操作，正在收件箱中等待您的批准。"
+                },
+                "inbox_escalation": {
+                    "title": "收件箱中的智能体上报",
+                    "description": "智能体未完成就停止了，上报事项正在您的收件箱中等待处理。"
+                },
+                "inbox_notice": {
+                    "title": "收件箱通知",
+                    "description": "平台在您的收件箱中放入了一条通知。"
+                },
+                "fleet_runner_fallback": {
+                    "title": "改用云端代替本地运行器",
+                    "description": "由于没有运行器可以接手，一次优先使用您本地运行器的运行改在云端执行。"
+                },
+                "fleet_session_needs_you": {
+                    "title": "有会话需要您处理",
+                    "description": "您某台计算机上的会话停下来询问（运行工具的权限或问题的答案），或者已受阻。"
+                },
+                "fleet_session_finished": {
+                    "title": "会话已完成",
+                    "description": "在您没有查看时，您某台计算机上的智能体会话完成了本轮工作。"
+                },
+                "fleet_session_failed": {
+                    "title": "会话失败",
+                    "description": "您某台计算机上的智能体会话以错误结束。"
+                },
+                "credits_balance_exhausted": {
+                    "title": "积分余额已用尽",
+                    "description": "您的积分余额不足以支付某次运行的计量用量。请充值积分，以便用量继续正常计费。"
+                },
+                "payg_cap_80": {
+                    "title": "按量付费已达上限的 80%",
+                    "description": "您的按量付费用量已达到每月上限的 80%。"
+                },
+                "payg_cap_100": {
+                    "title": "已达到按量付费上限",
+                    "description": "您的按量付费用量已达到每月上限。需要积分的新运行已暂停，直到您提高上限、购买积分包或新周期开始。"
+                },
+                "payg_past_due": {
+                    "title": "按量付费付款失败",
+                    "description": "一期按量付费账单未能收取。在结清之前，按量付费已暂停。"
+                },
+                "budget_threshold_warning": {
+                    "title": "即将达到预算上限",
+                    "description": "某个 Work 的预算已超过本周期上限的 75% 或 90%，或者您整个账户的上限已超过 80%。"
+                },
+                "budget_threshold_reached": {
+                    "title": "已达到预算上限",
+                    "description": "某个 Work 的预算或您整个账户的上限在本周期已达到，或正在超额使用。"
+                },
+                "ever_platform_install_request": {
+                    "title": "来自 apps.ever.co 的安装请求",
+                    "description": "某个组织的所有者在 apps.ever.co 上请求在此安装中安装（或移除）一个插件。在平台管理员答复之前，不会有任何更改。"
+                },
+                "memory_consolidation_ready": {
+                    "title": "Memory 等待审核",
+                    "description": "一次计划的 Memory 整合产生了等待审核的更改。"
+                },
+                "digest_ready": {
+                    "title": "摘要已就绪",
+                    "description": "您的计划活动摘要已就绪。"
+                },
+                "shared_view_first_view": {
+                    "title": "共享视图已被打开",
+                    "description": "您发布的共享链接首次被打开。"
+                }
             }
         },
         "inbox": {

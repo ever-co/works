@@ -20242,6 +20242,148 @@
                     "refused": "Gönderilemedi: E-posta hizmeti iletiyi kabul etmedi. Birkaç dakika sonra tekrar deneyin.",
                     "serverProblem": "Gönderilemedi: Sunucuda bir sorun oluştu. Tekrar deneyin."
                 }
+            },
+            "events": {
+                "ai_credits_depleted": {
+                    "title": "Yapay zekâ kredisi bitti",
+                    "description": "Ayarladığınız yapay zekâ sağlayıcısının kredisi bitti. Üretimin devam etmesi için kredi yükleyin."
+                },
+                "ai_provider_error": {
+                    "title": "Yapay zekâ sağlayıcısı hatası",
+                    "description": "Etkinleştirdiğiniz yapay zekâ sağlayıcılarından birinde yinelenen hata."
+                },
+                "generation_error": {
+                    "title": "Üretim başarısız",
+                    "description": "Work’lerinizden birinde zamanlanmış veya elle başlatılan bir içerik üretimi başarısız oldu."
+                },
+                "schedule_paused": {
+                    "title": "Zamanlama duraklatıldı",
+                    "description": "Bir Work’ün zamanlanmış güncellemeleri duraklatıldı. Bunun nedeni büyük olasılıkla yinelenen hatalar veya biten kredidir."
+                },
+                "git_auth_expired": {
+                    "title": "Git oturumunun süresi doldu",
+                    "description": "Git sağlayıcınızdaki oturumunuzun süresi doldu ve yenilenmesi gerekiyor."
+                },
+                "work_generation_finished": {
+                    "title": "Oluşturma tamamlandı",
+                    "description": "Bir Work için zamanlanmış veya elle başlatılan bir içerik üretimi tamamlandı."
+                },
+                "work_published": {
+                    "title": "Work yayınlandı",
+                    "description": "Bir Work’ün sitesi dağıtımdan sonra yayında. Yayındaki bir sitenin otomatik olarak yeniden dağıtılması bildirilmez."
+                },
+                "agent_task_completed": {
+                    "title": "Bir ajan görevi tamamladı",
+                    "description": "Bir ajan bir görevdeki işini bitirdi: görev incelemeye hazır veya tamamlandı."
+                },
+                "agent_task_failed": {
+                    "title": "Bir ajanın görevi başarısız oldu",
+                    "description": "Bir ajanın bir görevdeki son denemesi hatayla sonuçlandı."
+                },
+                "agent_inbound_email_received": {
+                    "title": "Ajan bir e-posta aldı",
+                    "description": "Ajanlarınızdan birine bir e-posta geldi."
+                },
+                "agent_run_finished": {
+                    "title": "Ajan çalıştırması tamamlandı",
+                    "description": "Bir ajanın kendi başına yaptığı çalıştırma tamamlandı."
+                },
+                "mission_completed": {
+                    "title": "Misyon tamamlandı",
+                    "description": "Bir entegrasyon misyonlarınızdan birini tamamladı."
+                },
+                "mission_blocked": {
+                    "title": "Misyon durdu",
+                    "description": "Bir misyon, başarısız bir çalıştırmadan sonra durdu. Siz devam ettirene kadar başka bir şey olmaz."
+                },
+                "agent_run_queued_too_long": {
+                    "title": "Ajan çalıştırması çok uzun süredir sırada",
+                    "description": "Bir ajan çalıştırması, ayarlanan sınırdan daha uzun süredir boş kapasite bekliyor. Hiçbir şey iptal edilmedi."
+                },
+                "task_schedule_failing": {
+                    "title": "Yinelenen görev sürekli başarısız oluyor",
+                    "description": "Yinelenen bir görev art arda iki kez başarısız oldu veya art arda beş başarısızlıktan sonra duraklatıldı."
+                },
+                "goal_check_failing": {
+                    "title": "Bir hedefin sayısı okunamıyor",
+                    "description": "Bir hedefin art arda üç kontrolü başarısız oldu, bu yüzden gösterilen sayı eski olabilir. Hiçbir şey durdurulmadı."
+                },
+                "agent_run_escalated": {
+                    "title": "Ajan bir karar bekliyor",
+                    "description": "Bir ajan işini bitirmeden durdu (kontroller tükendi, korkuluklar reddetti, bütçe durdurdu veya birleştirme reddedildi) ve bir insanın karar vermesi gerekiyor."
+                },
+                "inbox_question": {
+                    "title": "Ajan bir soru sordu",
+                    "description": "Bir ajan, yanıtı olmadan devam edemeyeceği bir soru için çalıştırmasını duraklattı ve Gelen kutusunda yanıtınızı bekliyor."
+                },
+                "inbox_approval_requested": {
+                    "title": "Onay istendi",
+                    "description": "Bir ajan dışarıya etkisi olan bir işlem önerdi ve Gelen kutusunda onayınızı bekliyor."
+                },
+                "inbox_escalation": {
+                    "title": "Gelen kutunuzda bir ajan eskalasyonu",
+                    "description": "Bir ajan işini bitirmeden durdu ve eskalasyon Gelen kutunuzda bekliyor."
+                },
+                "inbox_notice": {
+                    "title": "Gelen kutusu bildirimi",
+                    "description": "Platform, Gelen kutunuza bir bildirim bıraktı."
+                },
+                "fleet_runner_fallback": {
+                    "title": "Yerel çalıştırıcı yerine bulut",
+                    "description": "Yerel çalıştırıcınızı tercih eden bir çalıştırma, hiçbir çalıştırıcı onu alamadığı için bulutta yapıldı."
+                },
+                "fleet_session_needs_you": {
+                    "title": "Bir oturum size ihtiyaç duyuyor",
+                    "description": "Bilgisayarlarınızdan birindeki bir oturum bir şey sormak için durdu (bir aracı çalıştırma izni veya bir sorunun yanıtı) ya da takıldı."
+                },
+                "fleet_session_finished": {
+                    "title": "Bir oturum tamamlandı",
+                    "description": "Bilgisayarlarınızdan birindeki bir ajan oturumu, siz ona bakmazken sırasını tamamladı."
+                },
+                "fleet_session_failed": {
+                    "title": "Bir oturum başarısız oldu",
+                    "description": "Bilgisayarlarınızdan birindeki bir ajan oturumu hatayla sonuçlandı."
+                },
+                "credits_balance_exhausted": {
+                    "title": "Kredi bakiyesi tükendi",
+                    "description": "Kredi bakiyeniz bir çalıştırmanın ölçülen kullanımına yetmedi. Kullanımın normal şekilde faturalanması için kredi yükleyin."
+                },
+                "payg_cap_80": {
+                    "title": "Kullandıkça öde, limitin %80 seviyesinde",
+                    "description": "Kullandıkça öde kullanımınız aylık limitinizin %80’ine ulaştı."
+                },
+                "payg_cap_100": {
+                    "title": "Kullandıkça öde limitine ulaşıldı",
+                    "description": "Kullandıkça öde kullanımınız aylık limitinize ulaştı. Kredi gerektiren yeni çalıştırmalar, siz limiti yükseltene, bir kredi paketi alana veya dönem yenilenene kadar duraklatıldı."
+                },
+                "payg_past_due": {
+                    "title": "Kullandıkça öde ödemesi başarısız",
+                    "description": "Bir kullandıkça öde faturası tahsil edilemedi. Fatura ödenene kadar kullandıkça öde duraklatıldı."
+                },
+                "budget_threshold_warning": {
+                    "title": "Bütçe limitine yaklaşılıyor",
+                    "description": "Bir Work bütçesi bu dönem için limitinin %75’ini veya %90’ını aştı ya da tüm hesabınızın limiti %80’i aştı."
+                },
+                "budget_threshold_reached": {
+                    "title": "Bütçe limitine ulaşıldı",
+                    "description": "Bir Work bütçesi veya tüm hesabınızın limiti bu dönem için doldu ya da aşılıyor."
+                },
+                "ever_platform_install_request": {
+                    "title": "apps.ever.co’dan kurulum isteği",
+                    "description": "Bir kuruluş sahibi apps.ever.co’da bu kuruluma bir eklentinin yüklenmesini (veya kaldırılmasını) istedi. Bir platform yöneticisi yanıtlayana kadar hiçbir şey değişmez."
+                },
+                "memory_consolidation_ready": {
+                    "title": "Memory incelemeye hazır",
+                    "description": "Zamanlanmış bir Memory birleştirmesi, inceleme bekleyen değişiklikler oluşturdu."
+                },
+                "digest_ready": {
+                    "title": "Özet hazır",
+                    "description": "Zamanlanmış etkinlik özetiniz hazır."
+                },
+                "shared_view_first_view": {
+                    "title": "Paylaşılan görünüm açıldı",
+                    "description": "Yayınladığınız bir paylaşım bağlantısı ilk kez açıldı."
+                }
             }
         },
         "inbox": {

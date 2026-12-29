@@ -20242,6 +20242,148 @@
                     "refused": "Tidak dapat mengirim: layanan email tidak menerima pesan. Coba lagi dalam beberapa menit.",
                     "serverProblem": "Tidak dapat mengirim: terjadi masalah di server. Coba lagi."
                 }
+            },
+            "events": {
+                "ai_credits_depleted": {
+                    "title": "Kredit AI Habis",
+                    "description": "Kredit di penyedia AI yang Anda atur sudah habis. Isi ulang untuk melanjutkan pembuatan."
+                },
+                "ai_provider_error": {
+                    "title": "Kesalahan Penyedia AI",
+                    "description": "Kesalahan berulang dari salah satu penyedia AI yang Anda aktifkan."
+                },
+                "generation_error": {
+                    "title": "Pembuatan gagal",
+                    "description": "Pembuatan konten terjadwal atau manual gagal untuk salah satu Work Anda."
+                },
+                "schedule_paused": {
+                    "title": "Jadwal dijeda",
+                    "description": "Pembaruan terjadwal sebuah Work dijeda, kemungkinan karena kesalahan berulang atau kredit yang habis."
+                },
+                "git_auth_expired": {
+                    "title": "Login Git Kedaluwarsa",
+                    "description": "Login Anda di penyedia Git sudah kedaluwarsa dan perlu diperbarui."
+                },
+                "work_generation_finished": {
+                    "title": "Pembuatan selesai",
+                    "description": "Pembuatan konten terjadwal atau manual untuk sebuah Work selesai."
+                },
+                "work_published": {
+                    "title": "Work diterbitkan",
+                    "description": "Situs sebuah Work sudah aktif setelah deployment. Deployment ulang otomatis untuk situs yang sudah aktif tidak diberitahukan."
+                },
+                "agent_task_completed": {
+                    "title": "Tugas diselesaikan oleh agen",
+                    "description": "Seorang agen menyelesaikan pekerjaannya pada sebuah tugas: tugas itu siap ditinjau atau sudah selesai."
+                },
+                "agent_task_failed": {
+                    "title": "Tugas agen gagal",
+                    "description": "Percobaan terakhir seorang agen pada sebuah tugas berakhir dengan kesalahan."
+                },
+                "agent_inbound_email_received": {
+                    "title": "Agen menerima email",
+                    "description": "Ada email masuk untuk salah satu agen Anda."
+                },
+                "agent_run_finished": {
+                    "title": "Eksekusi agen selesai",
+                    "description": "Eksekusi mandiri seorang agen selesai."
+                },
+                "mission_completed": {
+                    "title": "Misi selesai",
+                    "description": "Sebuah integrasi menyelesaikan salah satu Misi Anda."
+                },
+                "mission_blocked": {
+                    "title": "Misi terhenti",
+                    "description": "Sebuah Misi berhenti setelah eksekusi yang gagal. Tidak ada yang berjalan lagi sampai Anda melanjutkannya."
+                },
+                "agent_run_queued_too_long": {
+                    "title": "Eksekusi agen terlalu lama mengantre",
+                    "description": "Sebuah eksekusi agen menunggu kapasitas lebih lama dari batas yang diatur. Tidak ada yang dibatalkan."
+                },
+                "task_schedule_failing": {
+                    "title": "Tugas berulang terus gagal",
+                    "description": "Sebuah tugas berulang gagal dua kali berturut-turut, atau dijeda setelah lima kali gagal berturut-turut."
+                },
+                "goal_check_failing": {
+                    "title": "Angka sebuah Sasaran tidak dapat dibaca",
+                    "description": "Tiga pemeriksaan berturut-turut untuk sebuah Sasaran gagal, jadi angka yang ditampilkan mungkin sudah lama. Tidak ada yang dihentikan."
+                },
+                "agent_run_escalated": {
+                    "title": "Agen memerlukan keputusan",
+                    "description": "Seorang agen berhenti sebelum selesai (pemeriksaan habis, ditolak pagar pengaman, dihentikan anggaran, atau penggabungan ditolak) dan keputusan manusia diperlukan."
+                },
+                "inbox_question": {
+                    "title": "Agen mengajukan pertanyaan",
+                    "description": "Seorang agen menjeda eksekusinya karena pertanyaan yang harus dijawab sebelum ia bisa melanjutkan, dan menunggu balasan Anda di Kotak masuk."
+                },
+                "inbox_approval_requested": {
+                    "title": "Persetujuan diminta",
+                    "description": "Seorang agen mengusulkan tindakan yang berdampak ke luar dan menunggu persetujuan Anda di Kotak masuk."
+                },
+                "inbox_escalation": {
+                    "title": "Eskalasi agen di Kotak masuk Anda",
+                    "description": "Seorang agen berhenti sebelum selesai dan eskalasinya menunggu di Kotak masuk Anda."
+                },
+                "inbox_notice": {
+                    "title": "Pemberitahuan di Kotak masuk",
+                    "description": "Platform menaruh pemberitahuan di Kotak masuk Anda."
+                },
+                "fleet_runner_fallback": {
+                    "title": "Cloud menggantikan runner lokal",
+                    "description": "Eksekusi yang mengutamakan runner lokal Anda dijalankan di cloud karena tidak ada runner yang dapat mengambilnya."
+                },
+                "fleet_session_needs_you": {
+                    "title": "Sebuah sesi memerlukan Anda",
+                    "description": "Sebuah sesi di salah satu komputer Anda berhenti untuk bertanya (izin menjalankan alat atau jawaban atas pertanyaan), atau terhambat."
+                },
+                "fleet_session_finished": {
+                    "title": "Sebuah sesi selesai",
+                    "description": "Sesi agen di salah satu komputer Anda menyelesaikan gilirannya saat Anda tidak melihatnya."
+                },
+                "fleet_session_failed": {
+                    "title": "Sebuah sesi gagal",
+                    "description": "Sesi agen di salah satu komputer Anda berakhir dengan kesalahan."
+                },
+                "credits_balance_exhausted": {
+                    "title": "Saldo kredit habis",
+                    "description": "Saldo kredit Anda tidak cukup untuk pemakaian terukur sebuah eksekusi. Isi ulang kredit agar pemakaian tetap ditagih secara normal."
+                },
+                "payg_cap_80": {
+                    "title": "Bayar sesuai pemakaian mencapai 80% dari batas",
+                    "description": "Pemakaian bayar sesuai pemakaian Anda mencapai 80% dari batas bulanan."
+                },
+                "payg_cap_100": {
+                    "title": "Batas bayar sesuai pemakaian tercapai",
+                    "description": "Pemakaian bayar sesuai pemakaian Anda mencapai batas bulanan. Eksekusi baru yang memerlukan kredit dijeda sampai Anda menaikkan batas, membeli paket kredit, atau siklus dimulai lagi."
+                },
+                "payg_past_due": {
+                    "title": "Pembayaran sesuai pemakaian gagal",
+                    "description": "Sebuah faktur bayar sesuai pemakaian tidak dapat ditagih. Bayar sesuai pemakaian dijeda sampai faktur dilunasi."
+                },
+                "budget_threshold_warning": {
+                    "title": "Batas anggaran hampir tercapai",
+                    "description": "Anggaran sebuah Work melewati 75% atau 90% dari batasnya untuk periode ini, atau batas seluruh akun Anda melewati 80%."
+                },
+                "budget_threshold_reached": {
+                    "title": "Batas anggaran tercapai",
+                    "description": "Anggaran sebuah Work atau batas seluruh akun Anda tercapai untuk periode ini, atau sedang terlampaui."
+                },
+                "ever_platform_install_request": {
+                    "title": "Permintaan pemasangan dari apps.ever.co",
+                    "description": "Pemilik sebuah organisasi meminta di apps.ever.co agar sebuah plugin dipasang di instalasi ini (atau dihapus darinya). Tidak ada yang berubah sampai admin platform menjawab."
+                },
+                "memory_consolidation_ready": {
+                    "title": "Memory siap ditinjau",
+                    "description": "Konsolidasi Memory terjadwal menghasilkan perubahan yang menunggu tinjauan."
+                },
+                "digest_ready": {
+                    "title": "Ringkasan siap",
+                    "description": "Ringkasan aktivitas terjadwal Anda sudah siap."
+                },
+                "shared_view_first_view": {
+                    "title": "Tampilan bersama dibuka",
+                    "description": "Tautan berbagi yang Anda terbitkan dibuka untuk pertama kalinya."
+                }
             }
         },
         "inbox": {

@@ -19,12 +19,15 @@ const MESSAGES: Record<string, string> = {
 };
 
 vi.mock('next-intl', () => ({
-    useTranslations: () => (key: string, values?: Record<string, unknown>) => {
-        let text = MESSAGES[key] ?? key;
-        for (const [name, value] of Object.entries(values ?? {})) {
-            text = text.replace(`{${name}}`, String(value));
-        }
-        return text;
+    useTranslations: () => {
+        const t = (key: string, values?: Record<string, unknown>) => {
+            let text = MESSAGES[key] ?? key;
+            for (const [name, value] of Object.entries(values ?? {})) {
+                text = text.replace(`{${name}}`, String(value));
+            }
+            return text;
+        };
+        return Object.assign(t, { has: (key: string) => key in MESSAGES });
     },
     useLocale: () => 'en',
 }));
@@ -151,6 +154,16 @@ describe('NotificationMatrix', () => {
         const heading = screen.getByRole('heading', { level: 1 });
         expect(heading).toHaveClass('break-words', 'max-sm:text-xl');
         expect(heading.parentElement).toHaveClass('min-w-0');
+    });
+
+    it('names the column under each switch until the switches fit beside the text', () => {
+        const { container } = render(<NotificationMatrix initialMatrix={matrix()} />);
+        const row = container.querySelector('[data-event-key="generation_error"]');
+        const names = [...(row?.querySelectorAll('[role="gridcell"] > span') ?? [])];
+
+        expect(names.map((name) => name.textContent)).toEqual(['In-app', 'Email']);
+        for (const name of names) expect(name).toHaveClass('@md:hidden');
+        expect(screen.getByRole('grid')).toHaveClass('@container');
     });
 
     it('offers a test email only where one can arrive', () => {

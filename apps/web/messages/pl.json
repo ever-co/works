@@ -20242,6 +20242,148 @@
                     "refused": "Nie udało się wysłać: usługa pocztowa nie przyjęła wiadomości. Spróbuj ponownie za kilka minut.",
                     "serverProblem": "Nie udało się wysłać: wystąpił problem z serwerem. Spróbuj ponownie."
                 }
+            },
+            "events": {
+                "ai_credits_depleted": {
+                    "title": "Środki na AI wyczerpane",
+                    "description": "Środki u skonfigurowanego dostawcy AI się skończyły. Doładuj je, aby wznowić generowanie."
+                },
+                "ai_provider_error": {
+                    "title": "Błąd dostawcy AI",
+                    "description": "Powtarzający się błąd jednego z włączonych dostawców AI."
+                },
+                "generation_error": {
+                    "title": "Generowanie nie powiodło się",
+                    "description": "Zaplanowane lub ręczne generowanie treści dla jednego z Twoich Works nie powiodło się."
+                },
+                "schedule_paused": {
+                    "title": "Harmonogram wstrzymany",
+                    "description": "Zaplanowane aktualizacje Work zostały wstrzymane, prawdopodobnie z powodu powtarzających się błędów lub wyczerpanych środków."
+                },
+                "git_auth_expired": {
+                    "title": "Logowanie do Git wygasło",
+                    "description": "Twoje logowanie u dostawcy Git wygasło i trzeba je odnowić."
+                },
+                "work_generation_finished": {
+                    "title": "Generowanie zakończone",
+                    "description": "Zaplanowane lub ręczne generowanie treści dla Work zostało zakończone."
+                },
+                "work_published": {
+                    "title": "Work opublikowany",
+                    "description": "Strona Work jest dostępna po wdrożeniu. O automatycznym ponownym wdrożeniu działającej strony nie informujemy."
+                },
+                "agent_task_completed": {
+                    "title": "Agent ukończył zadanie",
+                    "description": "Agent zakończył pracę nad zadaniem: czeka ono na weryfikację albo jest ukończone."
+                },
+                "agent_task_failed": {
+                    "title": "Zadanie agenta nie powiodło się",
+                    "description": "Ostatnia próba agenta przy zadaniu zakończyła się błędem."
+                },
+                "agent_inbound_email_received": {
+                    "title": "Agent otrzymał e-mail",
+                    "description": "Do jednego z Twoich agentów przyszedł e-mail."
+                },
+                "agent_run_finished": {
+                    "title": "Uruchomienie agenta zakończone",
+                    "description": "Samodzielne uruchomienie agenta zostało zakończone."
+                },
+                "mission_completed": {
+                    "title": "Misja ukończona",
+                    "description": "Integracja ukończyła jedną z Twoich misji."
+                },
+                "mission_blocked": {
+                    "title": "Misja zatrzymana",
+                    "description": "Misja została zatrzymana po nieudanym uruchomieniu. Nic więcej się nie wydarzy, dopóki jej nie wznowisz."
+                },
+                "agent_run_queued_too_long": {
+                    "title": "Uruchomienie agenta zbyt długo czeka w kolejce",
+                    "description": "Uruchomienie agenta czeka na wolne zasoby dłużej, niż pozwala ustawiony limit. Niczego nie anulowano."
+                },
+                "task_schedule_failing": {
+                    "title": "Zadanie cykliczne ciągle się nie udaje",
+                    "description": "Zadanie cykliczne nie powiodło się dwa razy z rzędu albo zostało wstrzymane po pięciu niepowodzeniach z rzędu."
+                },
+                "goal_check_failing": {
+                    "title": "Nie można odczytać liczby celu",
+                    "description": "Trzy kolejne sprawdzenia celu nie powiodły się, więc pokazana liczba może być nieaktualna. Niczego nie zatrzymano."
+                },
+                "agent_run_escalated": {
+                    "title": "Agent potrzebuje decyzji",
+                    "description": "Agent zatrzymał się przed ukończeniem (wyczerpane sprawdzenia, odmowa barier ochronnych, zatrzymanie przez budżet lub odrzucone scalenie) i potrzebna jest decyzja człowieka."
+                },
+                "inbox_question": {
+                    "title": "Agent zadał pytanie",
+                    "description": "Agent wstrzymał uruchomienie z powodu pytania, bez odpowiedzi na które nie może kontynuować, i czeka na Twoją odpowiedź w Skrzynce odbiorczej."
+                },
+                "inbox_approval_requested": {
+                    "title": "Prośba o zatwierdzenie",
+                    "description": "Agent zaproponował działanie ze skutkami na zewnątrz i czeka na Twoje zatwierdzenie w Skrzynce odbiorczej."
+                },
+                "inbox_escalation": {
+                    "title": "Eskalacja agenta w Skrzynce odbiorczej",
+                    "description": "Agent zatrzymał się przed ukończeniem, a eskalacja czeka w Twojej Skrzynce odbiorczej."
+                },
+                "inbox_notice": {
+                    "title": "Powiadomienie w Skrzynce odbiorczej",
+                    "description": "Platforma umieściła powiadomienie w Twojej Skrzynce odbiorczej."
+                },
+                "fleet_runner_fallback": {
+                    "title": "Chmura zamiast lokalnego runnera",
+                    "description": "Uruchomienie, które miało trafić na Twój lokalny runner, wykonano w chmurze, ponieważ żaden runner nie mógł go przejąć."
+                },
+                "fleet_session_needs_you": {
+                    "title": "Sesja czeka na Ciebie",
+                    "description": "Sesja na jednym z Twoich komputerów zatrzymała się, aby o coś zapytać (o zgodę na użycie narzędzia lub o odpowiedź na pytanie), albo jest zablokowana."
+                },
+                "fleet_session_finished": {
+                    "title": "Sesja zakończona",
+                    "description": "Sesja agenta na jednym z Twoich komputerów zakończyła swoją turę, kiedy nie była przez Ciebie oglądana."
+                },
+                "fleet_session_failed": {
+                    "title": "Sesja nie powiodła się",
+                    "description": "Sesja agenta na jednym z Twoich komputerów zakończyła się błędem."
+                },
+                "credits_balance_exhausted": {
+                    "title": "Saldo kredytów wyczerpane",
+                    "description": "Saldo kredytów nie wystarczyło na zmierzone zużycie uruchomienia. Doładuj kredyty, aby zużycie było dalej normalnie rozliczane."
+                },
+                "payg_cap_80": {
+                    "title": "Płatność za użycie: 80% limitu",
+                    "description": "Twoja płatność za użycie osiągnęła 80% miesięcznego limitu."
+                },
+                "payg_cap_100": {
+                    "title": "Osiągnięto limit płatności za użycie",
+                    "description": "Twoja płatność za użycie osiągnęła miesięczny limit. Nowe uruchomienia, które wymagają kredytów, są wstrzymane, dopóki nie zwiększysz limitu, nie kupisz pakietu kredytów lub nie rozpocznie się nowy cykl."
+                },
+                "payg_past_due": {
+                    "title": "Płatność za użycie nie powiodła się",
+                    "description": "Nie udało się pobrać płatności za fakturę za użycie. Płatność za użycie jest wstrzymana do czasu uregulowania faktury."
+                },
+                "budget_threshold_warning": {
+                    "title": "Zbliża się limit budżetu",
+                    "description": "Budżet Work przekroczył 75% lub 90% limitu w tym okresie albo limit całego konta przekroczył 80%."
+                },
+                "budget_threshold_reached": {
+                    "title": "Osiągnięto limit budżetu",
+                    "description": "Budżet Work lub limit całego konta został w tym okresie osiągnięty albo jest przekraczany."
+                },
+                "ever_platform_install_request": {
+                    "title": "Prośba o instalację z apps.ever.co",
+                    "description": "Właściciel organizacji poprosił na apps.ever.co o zainstalowanie wtyczki w tej instalacji (lub o jej usunięcie). Nic się nie zmieni, dopóki administrator platformy nie odpowie."
+                },
+                "memory_consolidation_ready": {
+                    "title": "Memory gotowa do weryfikacji",
+                    "description": "Zaplanowana konsolidacja Memory przygotowała zmiany, które czekają na weryfikację."
+                },
+                "digest_ready": {
+                    "title": "Podsumowanie aktywności gotowe",
+                    "description": "Twoje zaplanowane podsumowanie aktywności jest gotowe."
+                },
+                "shared_view_first_view": {
+                    "title": "Otwarto udostępniony widok",
+                    "description": "Opublikowany przez Ciebie link do udostępniania otwarto po raz pierwszy."
+                }
             }
         },
         "inbox": {
