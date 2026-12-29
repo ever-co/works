@@ -137,7 +137,6 @@ const MAX_BODY_BYTES = 64 * 1024;
 /** What the slug starts with when the title has no Latin letter or digit. */
 const SKILL_SLUG_PREFIX = 'skill';
 
-/** The slug a new Skill takes: the one it asks for, else the one its title gives. */
 /** The account itself has no id in a binding. */
 function bindingTargetId(input: CreateBindingInput): string | null {
     if (input.targetType === 'tenant') return null;
@@ -148,6 +147,7 @@ function alreadyAttached(): ConflictException {
     return skillConflict('skill_already_attached', 'This Skill is attached there already.');
 }
 
+/** The slug a new Skill takes: the one it asks for, else the one its title gives. */
 function skillSlugOf(input: { slug?: string; title: string }): string {
     if (input.slug !== undefined && input.slug !== null) {
         return input.slug;
