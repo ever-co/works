@@ -29,7 +29,8 @@ For background, see the [user guide](./user-guide.md).
 The MCP server exposes five mutating tools and two read tools. All
 tools accept a `workId` (UUID); document-scoped tools additionally take
 an `idOrPath` that resolves to either a document UUID or a slash-separated
-KB path (e.g. `brand/voice`).
+KB path (e.g. `brand/voice`). The ending `.md` may be left out: `brand/voice` opens
+`brand/voice.md`, unless there is a document at exactly `brand/voice`.
 
 ### `kb.list`
 

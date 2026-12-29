@@ -1009,6 +1009,37 @@ export class KnowledgeBaseService {
         return doc.reviewState !== KbReviewState.PROPOSED;
     }
 
+    /**
+     * The document at exactly this path, else the one whose stored path only has the ending `.md`
+     * more: the app writes the ending, and people and models leave it out.
+     */
+    private async findAtPath(
+        path: string,
+        find: (path: string) => Promise<WorkKnowledgeDocument | null>,
+    ): Promise<WorkKnowledgeDocument | null> {
+        const exact = await find(path);
+        if (exact || !mayLackMarkdownEnding(path)) return exact;
+        return find(`${path}.md`);
+    }
+
+    private findWorkDocument(
+        workId: string,
+        idOrPath: string,
+    ): Promise<WorkKnowledgeDocument | null> {
+        return this.findAtPath(idOrPath, (path) =>
+            this.documentRepository.findByWorkOrPath(workId, path),
+        );
+    }
+
+    private findOrgDocumentAt(
+        organizationId: string,
+        path: string,
+    ): Promise<WorkKnowledgeDocument | null> {
+        return this.findAtPath(path, (tried) =>
+            this.documentRepository.findOrgByPath(organizationId, tried),
+        );
+    }
+
     async getDocument(
         workId: string,
         idOrPath: string,
@@ -1016,7 +1047,7 @@ export class KnowledgeBaseService {
     ): Promise<KbDocumentBodyDto> {
         await this.ownershipService.ensureCanView(workId, userId);
 
-        const doc = await this.documentRepository.findByWorkOrPath(workId, idOrPath);
+        const doc = await this.findWorkDocument(workId, idOrPath);
         if (!doc) {
             throw new NotFoundException(`KB document not found: ${idOrPath}`);
         }
@@ -1032,7 +1063,7 @@ export class KnowledgeBaseService {
     ): Promise<KbDocumentForModel> {
         await this.ownershipService.ensureCanView(workId, userId);
 
-        const doc = await this.documentRepository.findByWorkOrPath(workId, idOrPath);
+        const doc = await this.findWorkDocument(workId, idOrPath);
         if (!doc) {
             throw new NotFoundException(`KB document not found: ${idOrPath}`);
         }
@@ -1073,7 +1104,7 @@ export class KnowledgeBaseService {
 
         const isPath = idOrPath.includes('/') || idOrPath.endsWith('.md');
         const doc = isPath
-            ? await this.documentRepository.findOrgByPath(organizationId, idOrPath)
+            ? await this.findOrgDocumentAt(organizationId, idOrPath)
             : await this.documentRepository.findOrgById(organizationId, idOrPath);
 
         // Review 2026-10-17 F14: only what a Work actually inherits, the same predicate
@@ -3357,7 +3388,7 @@ export class KnowledgeBaseService {
     ): Promise<KbDocumentBodyDto | null> {
         const doc = isUUID(idOrPath)
             ? await this.documentRepository.findOrgById(organizationId, idOrPath)
-            : await this.documentRepository.findOrgByPath(organizationId, idOrPath);
+            : await this.findOrgDocumentAt(organizationId, idOrPath);
         return doc ? this.toBodyDto(doc) : null;
     }
 
@@ -5886,6 +5917,13 @@ export class KnowledgeBaseService {
             assets: [],
         };
     }
+}
+
+/** A path, not an id, whose file name has no ending yet. */
+function mayLackMarkdownEnding(path: string): boolean {
+    if (!path.includes('/')) return false;
+    const fileName = path.slice(path.lastIndexOf('/') + 1);
+    return fileName !== '' && !fileName.includes('.');
 }
 
 /** 403 with a code, so a screen can tell a lock from a missing permission. */
