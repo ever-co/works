@@ -36,6 +36,8 @@ export type DeployWebsiteResponseDto = APIResponse<{
     owner: string;
     repository: string;
     message: string;
+    /** The start files of the hosting provider this start added to the website's repository. */
+    addedStartFiles?: readonly string[];
 }>;
 
 export type DeploymentTeam = {
@@ -196,6 +198,8 @@ export interface ListedDeployment {
     deployTarget?: string | null;
     state: string;
     triggerSource: string;
+    /** The commit of the website that went online. Missing when it is not known. */
+    commitSha?: string | null;
     /** Missing when the platform started it, and on older rows. */
     requestedByUserId?: string | null;
     website?: string | null;
@@ -204,6 +208,8 @@ export interface ListedDeployment {
 }
 
 export type ListedDeploymentsResponseDto = APIResponse<{ deployments: ListedDeployment[] }>;
+
+export type RollbackWebsiteResponseDto = APIResponse<{ deploymentId?: string }>;
 
 export const deployAPI = {
     // Get available deployment providers
@@ -229,6 +235,16 @@ export const deployAPI = {
         return serverFetch<ListedDeploymentsResponseDto>(
             `/deploy/works/${encodeURIComponent(workId)}/deployments`,
         );
+    },
+
+    // Put the website back to the version of an earlier deployment
+    rollback: async (workId: string, deploymentId: string) => {
+        return serverMutation<RollbackWebsiteResponseDto>({
+            endpoint: `/deploy/works/${encodeURIComponent(workId)}/rollback`,
+            data: { deploymentId },
+            method: 'POST',
+            wrapInData: false,
+        });
     },
 
     // Check if a provider is configured for the current user

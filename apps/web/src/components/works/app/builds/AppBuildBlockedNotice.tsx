@@ -10,6 +10,8 @@ import {
 } from '@ever-works/contracts';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
+import { cn } from '@/lib/utils/cn';
+import { appEnvironmentHref } from '@/lib/works/app-environment-link';
 import {
     appBuildMessageParams,
     isKnownBlockedReason,
@@ -34,11 +36,18 @@ export interface AppBuildBlockedNoticeProps {
     onRebuild?: () => void;
 }
 
+/** The notice lists every missing value; the link leads to the first one. */
+function firstMissingName(build: AppBuildBlockedNoticeProps['build']): string | undefined {
+    const names = build.blockedDetail?.names;
+    if (!Array.isArray(names)) return undefined;
+    return names[0];
+}
+
 function linkFor(
     action: AppBuildBlockedAction,
     props: Pick<
         AppBuildBlockedNoticeProps,
-        'workId' | 'workflowPullRequestUrl' | 'repositoryFullName'
+        'workId' | 'build' | 'workflowPullRequestUrl' | 'repositoryFullName'
     >,
 ): AppBuildBlockedLink {
     const repo = props.repositoryFullName;
@@ -53,9 +62,12 @@ function linkFor(
                 : null;
         case 'openRepositorySettings':
             return repo ? { kind: 'external', href: `https://github.com/${repo}/settings` } : null;
-        case 'setValue':
+        case 'setValue': {
+            const name = firstMissingName(props.build);
+            return { kind: 'internal', href: appEnvironmentHref(props.workId, name) };
+        }
         case 'openEnvironment':
-            return { kind: 'internal', href: ROUTES.DASHBOARD_WORK_SETTINGS(props.workId) };
+            return { kind: 'internal', href: appEnvironmentHref(props.workId) };
         case 'useLargerRunner':
             // Build settings live on the build plugin's Work settings (plan §5).
             return { kind: 'internal', href: ROUTES.DASHBOARD_WORK_PLUGINS(props.workId) };
@@ -68,6 +80,12 @@ function linkFor(
     }
 }
 
+/** These lead to the Deploy page, which opens only for people who may edit the App. */
+const ACTIONS_WITH_EDIT_ACCESS: ReadonlySet<AppBuildBlockedAction> = new Set([
+    'setValue',
+    'openEnvironment',
+]);
+
 const actionClass =
     'inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline dark:text-primary-dark';
 
@@ -79,6 +97,8 @@ export function AppBuildBlockedNotice(props: AppBuildBlockedNoticeProps) {
     const params = appBuildMessageParams(props.build.blockedDetail ?? undefined);
     const action = APP_BUILD_BLOCKED_REASON_ACTIONS[reason];
     const link = action ? linkFor(action, props) : null;
+    const isForEditors = action !== null && ACTIONS_WITH_EDIT_ACCESS.has(action);
+    const isOutOfReach = isForEditors && !props.canEdit;
 
     return (
         <div
@@ -100,10 +120,25 @@ export function AppBuildBlockedNotice(props: AppBuildBlockedNoticeProps) {
                     <ExternalLink className="h-3 w-3" aria-hidden="true" />
                 </a>
             )}
-            {action && link?.kind === 'internal' && (
+            {action && link?.kind === 'internal' && !isOutOfReach && (
                 <Link href={link.href} className={actionClass}>
                     {t(`blockedAction.${action}`)}
                 </Link>
+            )}
+            {action && isOutOfReach && (
+                <>
+                    <button
+                        type="button"
+                        disabled
+                        className={cn(
+                            actionClass,
+                            'cursor-not-allowed opacity-60 hover:no-underline',
+                        )}
+                    >
+                        {t(`blockedAction.${action}`)}
+                    </button>
+                    <span className="text-xs">{t('viewerDisabled')}</span>
+                </>
             )}
             {action && link?.kind === 'rebuild' && props.onRebuild && (
                 <button

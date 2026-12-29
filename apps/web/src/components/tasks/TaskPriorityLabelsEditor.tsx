@@ -91,7 +91,7 @@ function labelsToShow(saved: readonly string[], pending: TaskLabelChange | null)
 }
 
 const CHIP =
-    'inline-flex max-w-full items-center rounded bg-surface-secondary dark:bg-surface-secondary-dark text-[10px] text-text-secondary';
+    'inline-flex max-w-full items-center rounded bg-surface-secondary dark:bg-surface-secondary-dark text-[10px] text-text-secondary dark:text-text-secondary-dark';
 
 /** The labels in the Details panel. Its owner adds and removes them, everybody else reads them. */
 export function TaskLabelsField({ task, canEdit }: TaskFieldProps) {

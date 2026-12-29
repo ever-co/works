@@ -66,7 +66,7 @@ export function EmailApprovalField<Choice extends EmailApprovalChoice>({
                 <div
                     role="alertdialog"
                     aria-label={confirmText}
-                    className="space-y-2 rounded-md border border-red-300 bg-red-50 p-3 text-sm text-red-900"
+                    className="space-y-2 rounded-md border border-red-300 bg-red-50 p-3 text-sm text-red-900 dark:border-red-500/25 dark:bg-red-500/10 dark:text-red-200"
                 >
                     <p>{confirmText}</p>
                     <div className="flex gap-2">

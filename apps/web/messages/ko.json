@@ -740,10 +740,16 @@
                 "action": "Slack 연결",
                 "close": "닫기",
                 "enable": "Slack 활성화",
-                "enabled": "Slack이 연결되어 있습니다",
-                "enabledToast": "Slack을 연결했습니다",
+                "enabled": "Slack이 켜져 있습니다.",
+                "enabledToast": "Slack을 켰습니다",
                 "enableFailed": "Slack을 활성화하지 못했습니다. 다시 시도하세요.",
-                "advancedSettings": "고급 설정"
+                "advancedSettings": "고급 설정",
+                "checking": "연결을 확인하는 중…",
+                "tokenMissing": "연결하려면 위에 토큰을 입력하고 저장하세요.",
+                "tokenRefused": "Slack이 토큰을 받아들이지 않았습니다. 위에 새 토큰을 입력하고 저장하세요.",
+                "notChecked": "지금은 연결을 확인할 수 없습니다. 계속 진행하고 나중에 다시 시도할 수 있습니다.",
+                "connectedTo": "{workspace}에 연결되었습니다.",
+                "opensInNewTab": "(새 탭에서 열림)"
             },
             "discord": {
                 "name": "Discord",
@@ -1205,6 +1211,7 @@
                 "send_message": "메시지 보내기",
                 "budget_override": "예산 재정의",
                 "merge_pull_request": "풀 리퀘스트 병합",
+                "publish": "게시",
                 "other": "작업"
             },
             "riskFlags": {
@@ -1225,6 +1232,50 @@
             "proposal": {
                 "fileEdit": "{file}의 새 내용 제안({bytes}바이트): 승인하면 표시된 그대로 기록됩니다",
                 "escalation": "에스컬레이션 {id}을(를) 종료합니다. 승인해도 이를 기다리던 작업이 다시 시작되지는 않습니다."
+            },
+            "held": {
+                "heading": "에이전트가 하려는 일",
+                "waiting": "{date}까지 승인을 기다립니다.",
+                "waitingLong": "일주일째 기다리고 있습니다. 답하지 않으면 {date}에 취소됩니다.",
+                "running": "승인되었습니다. 지금 실행 중입니다.",
+                "done": "완료, {date}.",
+                "failed": "실행하지 못했습니다: {reason}",
+                "expired": "제때 답한 사람이 없어 취소되었고 아무 일도 일어나지 않았습니다.",
+                "switchedOff": "이 종류의 작업이 지금 꺼져 있어 취소되었고 아무 일도 일어나지 않았습니다.",
+                "rejected": "거절되었습니다. 아무 일도 일어나지 않았습니다.",
+                "changed": "그 뒤로 바뀐 것이 있습니다. 다시 보고 확인해 주세요.",
+                "change": {
+                    "branchMoved": "에이전트가 이것을 쓴 뒤 브랜치에 새 커밋이 생겼습니다."
+                },
+                "approveSend": "승인하고 보내기",
+                "approvePublish": "승인하고 게시하기",
+                "confirmSend": "확인하고 보내기",
+                "confirmPublish": "확인하고 게시하기",
+                "approved": "승인되었습니다. 지금 실행 중입니다.",
+                "unreadable": "이 결정이 무엇을 할지 읽지 못했습니다. 답하기 전에 읽어 주세요.",
+                "readAgain": "다시 읽기",
+                "rest": "함께 보내는 것 ({count})",
+                "line": {
+                    "to": "받는 사람",
+                    "cc": "참조",
+                    "bcc": "숨은 참조",
+                    "subject": "제목",
+                    "channelId": "채널",
+                    "branch": "브랜치",
+                    "message": "커밋 메시지",
+                    "title": "제목",
+                    "head": "원본 브랜치",
+                    "base": "대상 브랜치"
+                },
+                "problem": {
+                    "contentChanged": "중지된 뒤 내용이 바뀌었습니다. 에이전트에게 다시 요청하세요.",
+                    "switchedOff": "이 종류의 작업이 지금 꺼져 있습니다. 설정 → 안전에서 단계를 바꿀 수 있습니다.",
+                    "paused": "작업이 일시 중지되어 있습니다. 다시 시작한 뒤 에이전트에게 한 번 더 요청하세요.",
+                    "checkedByInbox": "에이전트의 받은편지함은 모든 메시지를 검토하므로, 이 메시지는 그곳에서 별도의 결정으로 기다립니다.",
+                    "agentGone": "에이전트가 삭제되었습니다.",
+                    "toolGone": "에이전트에게 더 이상 이 권한이 없습니다. 권한을 확인하고 다시 요청하세요.",
+                    "interrupted": "서버가 도중에 멈췄습니다. 다시 요청하기 전에 실행되었는지 확인하세요."
+                }
             }
         },
         "inbox": {
@@ -2977,7 +3028,9 @@
                     "back": "이메일로 돌아가기",
                     "introduction": "{date}에 {sender} 님이 작성:",
                     "missing": "회신하려는 이메일을 열 수 없습니다. 받은편지함에서 이메일을 열고 회신을 다시 누르세요.",
-                    "writeNew": "새 이메일 작성"
+                    "writeNew": "새 이메일 작성",
+                    "answersGoTo": "답장은 {address} 주소로 전송됩니다.",
+                    "answersCheck": "이메일 자체는 다른 도메인인 {sender}에서 왔습니다. 답장하기 전에 이 주소가 맞는지 확인하세요."
                 },
                 "sender": {
                     "none": "이 에이전트에는 아직 보내는 주소가 없습니다.",
@@ -3334,7 +3387,7 @@
                 "subtitle": "여기서는 제한만 할 수 있습니다. 에이전트가 더 많은 일을 하게 하려면 워크스페이스 사다리를 변경하세요.",
                 "openLadder": "워크스페이스 사다리 열기",
                 "startingNote": "초기 설정이 아직 적용되지 않은 작업은 {agent}이(가) 지금처럼 계속합니다. {agent}에게만 적용하려면 여기서 단계를 선택하세요.",
-                "heldNote": "내 컴퓨터에서 멈춘 작업은 내 결정에서 기다리다가 승인하면 실행됩니다. 그 밖의 멈춘 작업은 설정 → 안전에 기록되며 나중에 저절로 실행되지 않습니다.",
+                "heldNote": "중지된 외부 메시지, 커밋, 풀 리퀘스트는 내용 그대로 14일 동안 “내 결정”에서 기다립니다. 승인하면 바로 그 내용이 한 번 실행됩니다. 내 컴퓨터에서 중지된 작업도 그곳에서 기다립니다. 삭제나 크레딧 사용처럼 중지된 다른 작업은 설정 → 안전에 기록되며 나중에 저절로 실행되지 않습니다.",
                 "guardrails": "이 에이전트의 제안은 가드레일도 따릅니다. 둘이 다르면 더 엄격한 쪽이 적용됩니다.",
                 "openGuardrails": "가드레일 열기",
                 "count": "이 에이전트에 설정됨: 작업 종류 {total}개 중 {count}개",
@@ -4515,7 +4568,9 @@
                 "runEndedNotSaved": "실행이 예정보다 일찍 끝났으며 변경 사항을 저장하지 못했습니다.",
                 "answerRoutingFailed": "저장했지만 질문에 대한 답변으로 실행에 보낼 수 없었습니다. 받은편지함에서 질문을 확인하고, 아직 열려 있으면 그곳에서 답변하세요.",
                 "answerTooLong": "저장했지만 {limit}자를 초과하여 질문에 대한 답변으로 보내지 않았습니다. 내용을 줄여 다시 보내거나 받은편지함에서 답변하세요.",
-                "answerWithdrawn": "\"{question}\"에 대한 이전 답변이 철회되었습니다. 새 답변을 기다리고 있습니다."
+                "answerWithdrawn": "\"{question}\"에 대한 이전 답변이 철회되었습니다. 새 답변을 기다리고 있습니다.",
+                "approvedActionDone": "승인된 작업을 실행했습니다: {action}",
+                "approvedActionFailed": "승인된 작업을 실행하지 못했습니다: {action}. 이유는 “내 결정”의 해당 결정에 있습니다."
             },
             "changesSheet": {
                 "title": "변경 사항",
@@ -4740,7 +4795,13 @@
                 "saveFailed": "저장하지 못했습니다",
                 "targetRequired": "먼저 대상을 선택하세요.",
                 "bindFailed": "바인딩하지 못했습니다",
-                "unbindFailed": "바인딩을 해제하지 못했습니다"
+                "unbindFailed": "바인딩을 해제하지 못했습니다",
+                "alreadyAttached": "이 스킬은 이미 그곳에 연결되어 있습니다.",
+                "contentUse": "콘텐츠를 작성할 때도 사용",
+                "contentUseTooLong": "콘텐츠 작성 실행에 쓰기에는 너무 길어 제외됩니다.",
+                "attachedTimes": "{count, plural, =2 {두 번 연결됨} other {#번 연결됨}}",
+                "removeOne": "하나 제거",
+                "bindingChangeFailed": "변경 사항을 저장하지 못했습니다. 다시 시도하세요."
             },
             "tabs": {
                 "label": "스킬 섹션",
@@ -6063,6 +6124,7 @@
                     "memberInvited": "멤버 초대됨",
                     "memberRoleChanged": "역할 변경됨",
                     "memberRemoved": "멤버 제거됨",
+                    "memberLeft": "멤버 나감",
                     "scheduleCreated": "스케줄 생성됨",
                     "scheduleExecuted": "스케줄 실행됨",
                     "scheduleSkipped": "스케줄 건너뜀",
@@ -6207,6 +6269,7 @@
                     "environmentPublished": "환경 게시됨",
                     "environmentDeleted": "환경 삭제됨",
                     "skillInstalled": "스킬 설치됨",
+                    "skillUpdated": "스킬 업데이트됨",
                     "skillAttachedToAgent": "에이전트에 스킬 부여됨",
                     "skillInvoked": "스킬 사용됨",
                     "skillFileEdited": "스킬 파일 편집됨",
@@ -6241,6 +6304,7 @@
                     "mcpBindingUpdated": "MCP 도구 업데이트됨",
                     "inboxItemCreated": "결정 요청됨",
                     "inboxItemAnswered": "결정 응답됨",
+                    "inboxAnswerWithdrawn": "답변 철회됨",
                     "memoryFactCreated": "Memory 사실 추가됨",
                     "memoryFactUpdated": "Memory 사실 업데이트됨",
                     "memoryFactForgotten": "Memory 사실 잊힘",
@@ -6280,7 +6344,10 @@
                     "integrationWrite": "연동 쓰기",
                     "integrationKeyCreated": "연동 키 생성됨",
                     "integrationKeyRotated": "연동 키 교체됨",
-                    "integrationKeyRevoked": "연동 키 취소됨"
+                    "integrationKeyRevoked": "연동 키 취소됨",
+                    "safetyRungChanged": "안전 단계 변경됨",
+                    "safetyHeldActionExecuted": "승인된 작업 실행됨",
+                    "safetyHeldActionFailed": "승인된 작업 실패"
                 },
                 "statuses": {
                     "allStatuses": "모든 상태",
@@ -6515,9 +6582,11 @@
                 "ideaFailed": "<b>{actor}</b> · 아이디어 빌드하지 못함",
                 "skillInvoked": "<b>{actor}</b> · {hasSubject, select, yes {스킬 “{subject}”} other {스킬}} 사용함",
                 "skillInstalled": "<b>{actor}</b> · 스킬 설치함",
+                "skillUpdated": "<b>{actor}</b> · {hasSubject, select, yes {스킬 “{subject}”} other {스킬}}{hasVersion, select, yes { 버전 {version}(으)로} other {}} 업데이트함",
                 "skillAttachedToAgent": "<b>{actor}</b> · 에이전트에 스킬 부여함",
                 "inboxItemCreated": "<b>{actor}</b> · 내 결정이 필요함",
                 "inboxItemAnswered": "<b>{actor}</b> · 결정 요청에 응답함",
+                "inboxAnswerWithdrawn": "<b>{actor}</b> · 답변을 철회함",
                 "kbDocumentCreated": "<b>{actor}</b> · 지식 베이스에 {hasSubject, select, yes {“{subject}”} other {문서}} 추가함",
                 "kbDocumentUpdated": "<b>{actor}</b> · 지식 베이스의 {hasSubject, select, yes {“{subject}”} other {문서}} 업데이트함",
                 "kbReembedCompleted": "<b>{actor}</b> · 지식 베이스 검색 인덱스 새로 고침함",
@@ -6530,6 +6599,10 @@
                 "deploymentCompleted": "<b>{actor}</b> · {hasWork, select, yes {“{work}”} other {Work}} {status, select, pending {배포를 대기열에 추가함} in_progress {배포 시작함} failed {배포하지 못함} cancelled {배포 중지함} other {배포함}}",
                 "generationCompleted": "<b>{actor}</b> · {hasWork, select, yes {“{work}”} other {Work}} {status, select, pending {생성을 대기열에 추가함} in_progress {생성 시작함} failed {생성하지 못함} cancelled {생성 중지함} other {생성 완료함}}",
                 "memoryFolderSynced": "<b>{actor}</b> · {hasSubject, select, yes {Memory 폴더 “{subject}”} other {Memory 폴더}} 동기화함",
+                "safetyRungChanged": "<b>{actor}</b> ·{scope, select, agent {{hasAgent, select, yes { {agent}의} other { 에이전트 하나의}}} other {}} “{category, select, read_external {웹 탐색} write_internal {워크스페이스 내부에 쓰기} write_destructive {사본 없이 삭제} message_internal {내 팀에 메시지 보내기} message_external {외부 사람에게 이메일 보내기} publish_external {게시 또는 병합} spend_metered {크레딧 사용} spend_commitment {구매, 환불, 송금} access_grant {자신의 액세스 권한 넓히기} machine_run {컴퓨터에서 명령 실행} machine_admin {컴퓨터 변경} agent_fanout {에이전트 고용, 일정 설정} other {작업 종류}}”: “{before, select, off {꺼짐} draft {초안} ask {확인} auto {자동} start {초기 설정} other {다른 단계}}”에서 “{after, select, off {꺼짐} draft {초안} ask {확인} auto {자동} start {초기 설정} other {다른 단계}}”(으)로 변경함{hasNote, select, yes { (“{note}”)} other {}}",
+                "safetyHeldActionExecuted": "<b>{actor}</b>: 승인된 작업을 실행했습니다{hasSubject, select, yes {: “{subject}”} other {}}",
+                "safetyHeldActionFailed": "<b>{actor}</b>: 승인된 작업을 실행하지 못했습니다{hasSubject, select, yes {: “{subject}”} other {}}",
+                "memberLeft": "<b>{actor}</b> · {hasWork, select, yes {“{work}”} other {Work}}에서 나감",
                 "appSpecNewerAccepted": "<b>{actor}</b> · {hasVersion, select, yes {버전 {version} 앱 스펙 파일} other {더 새로운 앱 스펙 파일}}을 읽힌 그대로 수락함{hasWork, select, yes { (“{work}”)} other {}}"
             },
             "seen": {
@@ -9386,7 +9459,7 @@
                     "title": "신뢰 사다리",
                     "subtitle": "한 번에 한 단계씩 움직입니다. 저절로 올라가는 일은 없습니다.",
                     "notEnforcedNote": "초기 설정은 아직 적용되지 않습니다. 직접 단계를 선택할 때까지 에이전트는 이 종류의 작업을 지금처럼 계속합니다.",
-                    "heldNote": "내 컴퓨터에서 멈춘 작업은 내 결정에서 기다리다가 승인하면 실행됩니다. 그 밖의 멈춘 작업은 아래에 기록되며 나중에 저절로 실행되지 않습니다.",
+                    "heldNote": "중지된 외부 메시지, 커밋, 풀 리퀘스트는 내용 그대로 14일 동안 “내 결정”에서 기다립니다. 승인하면 바로 그 내용이 한 번 실행됩니다. 내 컴퓨터에서 중지된 작업도 그곳에서 기다립니다. 삭제나 크레딧 사용처럼 중지된 다른 작업은 아래에 기록되며 나중에 저절로 실행되지 않습니다.",
                     "loadError": "신뢰 사다리를 불러오지 못했습니다.",
                     "columnWork": "에이전트가 하려는 일",
                     "columnStatus": "상태",
@@ -12333,7 +12406,8 @@
                         "byHand": "수동으로 시작",
                         "schedule": "일정에 따라 시작",
                         "contentChange": "콘텐츠 변경 후 시작",
-                        "templateUpdate": "템플릿 업데이트 후 시작"
+                        "templateUpdate": "템플릿 업데이트 후 시작",
+                        "formerMember": "이전 멤버가 시작"
                     },
                     "notes": {
                         "buildNotStarted": "GitHub가 웹사이트 빌드를 시작하지 않았습니다. GitHub 연결을 확인한 후 다시 배포하세요.",
@@ -12342,6 +12416,16 @@
                         "timedOut": "웹사이트가 응답하기 전에 플랫폼이 대기를 멈췄습니다. 나중에 공개되었을 수 있으니 웹사이트를 열어 확인하거나 다시 배포하세요.",
                         "canceled": "중지되었거나 더 새로운 배포로 대체되었습니다.",
                         "unknown": "이 배포가 어떻게 끝났는지 기록되지 않았습니다. 웹사이트를 열어 확인하거나 다시 배포하세요."
+                    },
+                    "goBack": {
+                        "action": "이 버전으로 되돌리기",
+                        "title": "이전 버전으로 되돌릴까요?",
+                        "what": "{date}의 웹사이트가 다시 온라인 상태가 됩니다. 항목과 텍스트는 지금 그대로 유지됩니다.",
+                        "next": "다음 배포에서는 다시 최신 버전이 온라인에 올라갑니다.",
+                        "version": "버전 {version}",
+                        "confirm": "되돌리기",
+                        "cancel": "취소",
+                        "noAnswer": "응답이 없었습니다. 이미 되돌리는 중일 수 있으니 다시 시도하기 전에 기록을 확인하세요."
                     }
                 },
                 "noProviderAlert": {
@@ -12405,7 +12489,8 @@
                         "saveSettingsBeforeDeploymentFailed": "배포 전에 설정 저장 실패",
                         "updateSuccess": "저장소가 성공적으로 업데이트되었습니다",
                         "updateFailed": "저장소 업데이트 실패",
-                        "updateError": "저장소 업데이트 중 오류가 발생했습니다"
+                        "updateError": "저장소 업데이트 중 오류가 발생했습니다",
+                        "startFileAdded": "{provider}용 시작 파일을 웹사이트 저장소에 추가했습니다."
                     },
                     "info": {
                         "deployInfo": "배포는 일반적으로 1-3분이 걸립니다. 완료되면 URL을 받게 됩니다.",
@@ -13412,7 +13497,7 @@
                     },
                     "missingBuildValue": {
                         "title": "빌드 값이 누락되었습니다: {names}",
-                        "suggestion": "설정 ▸ 환경에서 설정한 다음 다시 빌드하세요."
+                        "suggestion": "배포 페이지의 환경에서 설정한 다음 다시 빌드하세요."
                     },
                     "secretInImage": {
                         "title": "시크릿이 이미지 안에 게시될 뻔했습니다: {name}",
@@ -13916,7 +14001,7 @@
                             "specUnavailable": "이 앱에는 아직 사용할 수 있는 App spec이 없습니다.",
                             "secureStorageUnavailable": "이 설치에는 보안 저장소가 구성되어 있지 않아 값을 저장할 수 없습니다.",
                             "storeUnavailable": "지금은 환경 저장소를 사용할 수 없습니다. 아무것도 변경되지 않았습니다.",
-                            "tooLarge": "이 파일은 1 MiB보다 큽니다.",
+                            "tooLarge": "이 파일은 {size} KiB보다 크거나 {lines}줄을 넘습니다.",
                             "tooMany": "이 파일의 줄 수가 허용된 것보다 많습니다.",
                             "forbidden": "값을 가져오려면 이 앱의 편집 권한이 필요합니다.",
                             "invalid": "Ever Works가 읽을 수 있는 .env 파일이 아닙니다."
@@ -13941,6 +14026,10 @@
                             "rateLimited": "로테이션 횟수가 너무 많습니다. 나중에 다시 시도해 주세요.",
                             "forbidden": "값을 교체하려면 이 앱의 편집 권한이 필요합니다."
                         }
+                    },
+                    "asked": {
+                        "set": "{name}이(가) 설정되어 있습니다. 다음 빌드에서 사용됩니다.",
+                        "readOnly": "{name}이(가) 아직 설정되지 않았습니다. 이 앱의 편집 권한이 있는 사람이 여기에서 설정할 수 있습니다."
                     }
                 },
                 "dependencies": {
@@ -15378,7 +15467,8 @@
                 "taskNeedsAgent": "{slug}에 에이전트가 필요합니다",
                 "taskStalled": "{slug}이(가) {days}일 동안 움직이지 않았습니다",
                 "repeatFailing": "일정이 계속 실패합니다",
-                "repeatPaused": "일정이 일시 중지됨"
+                "repeatPaused": "일정이 일시 중지됨",
+                "goalCheckFailing": "목표의 수치를 읽을 수 없습니다"
             },
             "messages": {
                 "aiCreditsDepleted": "{provider} 크레딧을 모두 사용했습니다. 계속하려면 크레딧을 추가하세요.",
@@ -15441,7 +15531,8 @@
                 "repeatFailing": "“{schedule}” 일정이 {failures}회 연속 실패했습니다. {limit}회 연속 실패하면 자동으로 일시 중지됩니다.",
                 "repeatFailingError": "“{schedule}” 일정이 {failures}회 연속 실패했습니다. 마지막 오류: {error} {limit}회 연속 실패하면 자동으로 일시 중지됩니다.",
                 "repeatPaused": "“{schedule}” 일정이 {failures}회 연속 실패하여 일시 중지되었습니다. 원인을 해결한 다음 일정에서 다시 시작하세요.",
-                "repeatPausedError": "“{schedule}” 일정이 {failures}회 연속 실패하여 일시 중지되었습니다. 마지막 오류: {error} 원인을 해결한 다음 일정에서 다시 시작하세요."
+                "repeatPausedError": "“{schedule}” 일정이 {failures}회 연속 실패하여 일시 중지되었습니다. 마지막 오류: {error} 원인을 해결한 다음 일정에서 다시 시작하세요.",
+                "goalCheckFailing": "목표 “{goal}” 확인이 {failures}회 연속 실패했습니다. {reason} 수치가 오래되었을 수 있습니다."
             },
             "actions": {
                 "addCredits": "크레딧 추가",
@@ -15465,7 +15556,8 @@
                 "review": "검토",
                 "openSharing": "공유 열기",
                 "seeFailedRun": "실패한 실행 보기",
-                "openSchedules": "일정 열기"
+                "openSchedules": "일정 열기",
+                "openGoal": "목표 열기"
             },
             "phrases": {
                 "anAgent": "에이전트",
@@ -15495,7 +15587,14 @@
                 "statusBlocked": "차단됨",
                 "statusDone": "완료됨",
                 "statusCancelled": "취소됨",
-                "someone": "누군가"
+                "someone": "누군가",
+                "goalKeyRefused": "소스가 키를 거부했습니다.",
+                "goalNotReachable": "소스에 연결할 수 없었습니다.",
+                "goalNumberMissing": "소스에 해당 수치가 없습니다.",
+                "goalCapReached": "지출 한도에 도달하여 소스에 묻지 않았습니다.",
+                "goalNotConnected": "소스가 설치되지 않았거나 꺼져 있습니다.",
+                "goalSettingsMissing": "소스의 설정이 빠졌거나 잘못되었습니다.",
+                "goalNoAnswer": "소스가 쓸 수 있는 답을 주지 않았습니다."
             }
         },
         "goalsPage": {
@@ -15543,6 +15642,7 @@
                 },
                 "nextCheckPrefix": "다음 확인:",
                 "windowPrefix": "집계 기간:",
+                "lastCheckFailed": "마지막 확인 실패",
                 "window": {
                     "day": "일간",
                     "week": "주간",
@@ -15683,9 +15783,27 @@
                 "checkFrequency": "확인 빈도",
                 "minutes": "{count}분",
                 "nextCheck": "다음 확인",
+                "lastGoodCheck": "마지막으로 성공한 확인",
                 "deadline": "기한",
                 "noDeadline": "기한 없음",
                 "lastObserved": "마지막 관측"
+            },
+            "check": {
+                "failed": "마지막 확인에 실패했습니다.",
+                "lastGood": "마지막으로 성공한 확인: {date}. 수치가 오래되었을 수 있습니다.",
+                "neverGood": "아직 성공한 확인이 없습니다.",
+                "openSource": "소스 설정 열기",
+                "openPlugins": "플러그인 열기",
+                "openUsage": "사용량 및 한도 열기",
+                "reasons": {
+                    "keyRefused": "소스가 키를 거부했습니다. 새 키를 입력하세요.",
+                    "notReachable": "소스에 연결할 수 없었습니다.",
+                    "numberMissing": "소스에 해당 수치가 없습니다. 이 목표의 지표를 확인하세요.",
+                    "capReached": "지출 한도에 도달하여 소스에 묻지 않았습니다.",
+                    "notConnected": "소스가 설치되지 않았거나 꺼져 있습니다.",
+                    "settingsMissing": "소스의 설정이 빠졌거나 잘못되었습니다.",
+                    "noAnswer": "소스가 쓸 수 있는 답을 주지 않았습니다."
+                }
             },
             "outcome": {
                 "hint": "이 목표가 어떻게 끝났는지 나타냅니다. 평가를 통해 자동으로 설정되며, 언제든지 직접 변경할 수 있습니다.",
@@ -16507,7 +16625,8 @@
                 "permissionMissing": "키는 유효하지만 이 이벤트를 읽을 권한이 없습니다. 서비스에서 부족한 권한을 부여하거나 아래에 다른 키를 입력하세요.",
                 "rateLimited": "서비스가 요청 횟수를 제한하고 있습니다. 읽기는 자동으로 계속되므로 따로 할 일은 없습니다.",
                 "unreachable": "서비스에 연결할 수 없습니다. 응답하면 읽기가 자동으로 계속됩니다. 이 상태가 계속되면 아래 설정을 확인하세요.",
-                "failed": "읽는 중에 문제가 발생했습니다. 아래 설정을 확인하고 저장하세요. 해결되지 않으면 이 설치의 운영자에게 알려 주세요."
+                "failed": "읽는 중에 문제가 발생했습니다. 아래 설정을 확인하고 저장하세요. 해결되지 않으면 이 설치의 운영자에게 알려 주세요.",
+                "notAMember": "앱이 더 이상 채널에 없거나 채널이 없어졌습니다. 앱을 다시 초대하면 놓친 내용을 읽습니다. 또는 아래 설정에서 채널을 빼세요."
             },
             "olderItems": {
                 "title": "이전 항목",
@@ -16535,7 +16654,8 @@
                     "rateLimited": "서비스가 요청 횟수를 제한하고 있습니다. 몇 분 기다린 뒤 다시 시도하세요.",
                     "unreachable": "서비스에 연결할 수 없습니다. 몇 분 뒤 다시 시도하세요.",
                     "failed": "읽는 중에 문제가 발생했습니다. 이 설정을 확인한 뒤 다시 시도하세요. 해결되지 않으면 이 설치의 운영자에게 알려 주세요.",
-                    "notConfigured": "빠진 설정이 있습니다. {name}의 설정을 입력하고 저장한 뒤 다시 시도하세요."
+                    "notConfigured": "빠진 설정이 있습니다. {name}의 설정을 입력하고 저장한 뒤 다시 시도하세요.",
+                    "notAMember": "앱이 더 이상 채널에 없거나 채널이 없어졌습니다. 앱을 다시 초대한 다음 다시 시도하세요."
                 }
             },
             "builtIn": "내장",
@@ -19355,10 +19475,19 @@
                 "rateLimit": "GitHub에서 현재 요청 수를 제한하고 있어 빌드를 시작하지 않았습니다. 몇 분 후에 다시 시도하세요. 페이지는 변경되지 않았습니다.",
                 "unavailable": "GitHub에서 예상한 응답이 없어 빌드가 시작되지 않았습니다. 몇 분 후에 다시 시도하세요. 페이지는 변경되지 않았습니다.",
                 "workflowNotFound": "GitHub에서 이 저장소의 배포 워크플로를 찾지 못합니다. Actions가 켜져 있고 기본 브랜치에 워크플로가 있는지 확인한 후 다시 시도하세요. 페이지는 변경되지 않았습니다.",
-                "workflowRejected": "GitHub에서 이 저장소의 배포 워크플로를 받아들이지 않습니다. 저장소의 Actions 탭에서 이유를 확인한 후 다시 시도하세요. 페이지는 변경되지 않았습니다."
+                "workflowRejected": "GitHub에서 이 저장소의 배포 워크플로를 받아들이지 않습니다. 저장소의 Actions 탭에서 이유를 확인한 후 다시 시도하세요. 페이지는 변경되지 않았습니다.",
+                "startFileNotAdded": "빌드가 시작되지 않았습니다. 이 호스팅 제공자의 시작 파일을 웹사이트 저장소에 추가할 수 없었습니다. 연결된 계정이 브랜치와 워크플로에 쓸 수 있는지, 브랜치가 보호되어 있지 않은지 확인하세요. 페이지는 변경되지 않았습니다.",
+                "startFileUnknown": "빌드가 시작되지 않았습니다. 이 웹사이트의 템플릿에는 이 호스팅 제공자용 시작 파일이 없습니다. 다른 제공자나 다른 템플릿을 선택하세요. 페이지는 변경되지 않았습니다."
             },
             "updateRepositoryFailed": "리포지토리 업데이트 실패",
-            "updateSettingsFailed": "Work 템플릿 설정 업데이트 실패"
+            "updateSettingsFailed": "Work 템플릿 설정 업데이트 실패",
+            "goBack": {
+                "versionUnknown": "이 배포에는 어떤 버전이었는지 기록이 없어 사용할 수 없습니다.",
+                "inProgress": "이 웹사이트의 배포가 아직 진행 중입니다. 끝날 때까지 기다린 다음 다시 시도하세요.",
+                "startFileTooOld": "이 웹사이트의 시작 파일이 너무 오래되어 최신 버전만 배포할 수 있습니다. 웹사이트는 변경되지 않았습니다.",
+                "notStarted": "웹사이트가 이 버전으로 되돌아가지 않았습니다. 이유는 배포 기록에 나와 있습니다. 온라인 상태였던 버전은 그대로 유지됩니다.",
+                "failed": "웹사이트가 이 버전으로 되돌아가지 않았습니다. 몇 분 후에 다시 시도하세요."
+            }
         }
     },
     "validation": {

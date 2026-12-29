@@ -16,6 +16,8 @@ export interface AnsweredMail {
     direction: EmailMessageDetail['direction'];
     from: string;
     toAddresses: string[];
+    /** Where the sender wants answers to go. Empty when the email does not say. */
+    replyTo: string[];
     subject: string;
     bodyText: string;
     /** Only when the email has no plain text. */
@@ -53,6 +55,7 @@ export function answeredMailOf(message: EmailMessageDetail): AnsweredMail {
         direction: message.direction,
         from: message.from,
         toAddresses: message.toAddresses,
+        replyTo: message.replyToAddresses ?? [],
         subject: message.subject,
         bodyText: message.bodyText,
         bodyHtml: htmlWithoutPlainText(message),
@@ -73,7 +76,40 @@ export function mailAddressOf(sender: string): string | null {
 
 function recipientsOf(answered: AnsweredMail): string {
     if (answered.direction === 'outbound') return answered.toAddresses.join(', ');
+    if (answered.replyTo.length > 0) return answered.replyTo.join(', ');
     return mailAddressOf(answered.from) ?? '';
+}
+
+/** Answers to an email that go to somebody else than its sender. */
+export interface AnswersElsewhere {
+    sender: string;
+    addresses: string[];
+    /** One of the addresses is at another domain than the sender, which can be a trick. */
+    isOtherDomain: boolean;
+}
+
+function domainOf(address: string): string {
+    return address.slice(address.lastIndexOf('@') + 1).toLowerCase();
+}
+
+/** `mail.example.com` and `example.com` belong together. */
+function isSameDomain(one: string, other: string): boolean {
+    if (one === other) return true;
+    return one.endsWith(`.${other}`) || other.endsWith(`.${one}`);
+}
+
+/** Where answers to an email go when that is not its sender, else `null`. */
+export function answersElsewhereOf(
+    answered: Pick<AnsweredMail, 'direction' | 'from' | 'replyTo'>,
+): AnswersElsewhere | null {
+    if (answered.direction !== 'inbound') return null;
+    const addresses = answered.replyTo;
+    const sender = mailAddressOf(answered.from) ?? answered.from;
+    const others = addresses.filter((address) => address.toLowerCase() !== sender.toLowerCase());
+    if (others.length === 0) return null;
+    const domain = domainOf(sender);
+    const isOtherDomain = others.some((address) => !isSameDomain(domainOf(address), domain));
+    return { sender, addresses, isOtherDomain };
 }
 
 export function replySubject(subject: string): string {

@@ -740,10 +740,16 @@
                 "action": "Slack verbinden",
                 "close": "Schließen",
                 "enable": "Slack aktivieren",
-                "enabled": "Slack ist verbunden",
-                "enabledToast": "Slack verbunden",
+                "enabled": "Slack ist eingeschaltet.",
+                "enabledToast": "Slack ist eingeschaltet",
                 "enableFailed": "Slack konnte nicht aktiviert werden. Bitte versuchen Sie es erneut.",
-                "advancedSettings": "Erweiterte Einstellungen"
+                "advancedSettings": "Erweiterte Einstellungen",
+                "checking": "Die Verbindung wird geprüft…",
+                "tokenMissing": "Tragen Sie oben ein Token ein und speichern Sie es, um die Verbindung herzustellen.",
+                "tokenRefused": "Slack hat das Token nicht angenommen. Tragen Sie oben ein neues ein und speichern Sie es.",
+                "notChecked": "Die Verbindung konnte jetzt nicht geprüft werden. Sie können weitermachen und es später versuchen.",
+                "connectedTo": "Verbunden mit {workspace}.",
+                "opensInNewTab": "(öffnet in einem neuen Tab)"
             },
             "discord": {
                 "name": "Discord",
@@ -1205,6 +1211,7 @@
                 "send_message": "Nachricht senden",
                 "budget_override": "Budgetüberschreibung",
                 "merge_pull_request": "Pull Request zusammenführen",
+                "publish": "Veröffentlichen",
                 "other": "Aktion"
             },
             "riskFlags": {
@@ -1225,6 +1232,50 @@
             "proposal": {
                 "fileEdit": "Vorgeschlagene neue Fassung von {file} ({bytes} Byte): wird bei Ihrer Freigabe genau so gespeichert, wie sie hier steht",
                 "escalation": "Schließt die Eskalation {id}. Mit der Freigabe wird die Arbeit, die darauf gewartet hat, nicht neu gestartet."
+            },
+            "held": {
+                "heading": "Was der Agent tun möchte",
+                "waiting": "Wartet bis {date} auf Ihr Ja.",
+                "waitingLong": "Das wartet seit einer Woche. Ohne Ihre Antwort wird es am {date} verworfen.",
+                "running": "Freigegeben. Es wird gerade ausgeführt.",
+                "done": "Erledigt, {date}.",
+                "failed": "Es konnte nicht ausgeführt werden: {reason}",
+                "expired": "Niemand hat rechtzeitig geantwortet. Es wurde verworfen, nichts ist passiert.",
+                "switchedOff": "Diese Art von Arbeit ist jetzt ausgeschaltet. Es wurde verworfen, nichts ist passiert.",
+                "rejected": "Abgelehnt. Nichts ist passiert.",
+                "changed": "Das hat sich seitdem geändert. Bitte noch einmal ansehen und bestätigen.",
+                "change": {
+                    "branchMoved": "Der Branch hat neue Commits, seit der Agent das geschrieben hat."
+                },
+                "approveSend": "Freigeben und senden",
+                "approvePublish": "Freigeben und veröffentlichen",
+                "confirmSend": "Bestätigen und senden",
+                "confirmPublish": "Bestätigen und veröffentlichen",
+                "approved": "Freigegeben. Es wird gerade ausgeführt.",
+                "unreadable": "Was diese Entscheidung auslöst, konnte nicht gelesen werden. Lesen Sie es, bevor Sie antworten.",
+                "readAgain": "Noch einmal lesen",
+                "rest": "Wird mitgeschickt ({count})",
+                "line": {
+                    "to": "An",
+                    "cc": "Kopie",
+                    "bcc": "Blindkopie",
+                    "subject": "Betreff",
+                    "channelId": "Kanal",
+                    "branch": "Branch",
+                    "message": "Commit-Nachricht",
+                    "title": "Titel",
+                    "head": "Aus Branch",
+                    "base": "In Branch"
+                },
+                "problem": {
+                    "contentChanged": "Der Inhalt wurde nach dem Anhalten geändert. Bitten Sie den Agenten erneut.",
+                    "switchedOff": "Diese Art von Arbeit ist jetzt ausgeschaltet. Die Stufe ändern Sie unter Einstellungen → Agentensicherheit.",
+                    "paused": "Die Arbeit ist pausiert. Starten Sie sie wieder und bitten Sie den Agenten noch einmal.",
+                    "checkedByInbox": "Das Postfach des Agenten prüft jede Nachricht. Diese wartet dort als eigene Entscheidung.",
+                    "agentGone": "Der Agent wurde gelöscht.",
+                    "toolGone": "Der Agent darf das nicht mehr. Prüfen Sie seine Berechtigungen und bitten Sie ihn erneut.",
+                    "interrupted": "Der Server blieb mittendrin stehen. Prüfen Sie, ob es erledigt ist, bevor Sie den Agenten erneut bitten."
+                }
             }
         },
         "inbox": {
@@ -3008,7 +3059,9 @@
                     "back": "Zurück zur E-Mail",
                     "introduction": "Am {date} schrieb {sender}:",
                     "missing": "Die E-Mail, auf die Sie antworten möchten, konnte nicht geöffnet werden. Öffnen Sie sie im Posteingang und klicken Sie erneut auf „Antworten“.",
-                    "writeNew": "Neue E-Mail verfassen"
+                    "writeNew": "Neue E-Mail verfassen",
+                    "answersGoTo": "Antworten gehen an {address}.",
+                    "answersCheck": "Die E-Mail selbst kam von {sender}, das ist eine andere Domain. Prüfen Sie, ob diese Adresse stimmt, bevor Sie antworten."
                 },
                 "sender": {
                     "none": "Dieser Agent hat noch keine Adresse, von der er senden kann.",
@@ -3365,7 +3418,7 @@
                 "subtitle": "Hier können Sie nur einschränken. Soll ein Agent mehr dürfen, ändern Sie die Leiter des Arbeitsbereichs.",
                 "openLadder": "Leiter des Arbeitsbereichs öffnen",
                 "startingNote": "Wo eine Starteinstellung noch nicht durchgesetzt wird, erledigt {agent} diese Art von Arbeit so wie heute. Wählen Sie hier eine Stufe, damit sie nur für {agent} gilt.",
-                "heldNote": "Eine angehaltene Aktion auf einem Ihrer Computer wartet unter „Meine Entscheidungen“ und läuft, sobald Sie zustimmen. Jede andere angehaltene Aktion steht unter Einstellungen → Agentensicherheit und läuft später nicht von selbst.",
+                "heldNote": "Eine angehaltene Nachricht nach außen, ein Commit oder ein Pull Request wartet 14 Tage mit genau diesem Inhalt in „Meine Entscheidungen“. Geben Sie frei, passiert genau das, einmal. Auch eine angehaltene Aktion auf einem Ihrer Computer wartet dort. Jede andere angehaltene Aktion, etwa Löschen oder Guthaben ausgeben, wird unter Einstellungen → Agentensicherheit notiert und läuft später nicht von selbst.",
                 "guardrails": "Was dieser Agent vorschlägt, folgt auch seinen Guardrails. Widersprechen sich beide, gilt die strengere Regel.",
                 "openGuardrails": "Guardrails öffnen",
                 "count": "Für diesen Agenten festgelegt: {count} von {total} Arten von Arbeit",
@@ -4546,7 +4599,9 @@
                 "runEndedNotSaved": "Die Ausführung endete vorzeitig, und ihre Änderungen konnten nicht gespeichert werden.",
                 "answerRoutingFailed": "Gespeichert, konnte aber nicht als Antwort auf die Frage an die Ausführung gesendet werden. Sehen Sie sich die Frage im Posteingang an und antworten Sie dort, falls sie noch offen ist.",
                 "answerTooLong": "Gespeichert, aber nicht als Antwort auf die Frage gesendet: Der Text ist länger als {limit} Zeichen. Kürzen Sie ihn und senden Sie ihn erneut, oder antworten Sie im Posteingang.",
-                "answerWithdrawn": "Die frühere Antwort auf „{question}“ wurde zurückgenommen. Eine neue steht noch aus."
+                "answerWithdrawn": "Die frühere Antwort auf „{question}“ wurde zurückgenommen. Eine neue steht noch aus.",
+                "approvedActionDone": "Das Freigegebene ist erledigt: {action}",
+                "approvedActionFailed": "Das Freigegebene konnte nicht ausgeführt werden: {action}. Den Grund nennt die Entscheidung in „Meine Entscheidungen“."
             },
             "changesSheet": {
                 "title": "Änderungen",
@@ -4818,7 +4873,13 @@
                 "saveFailed": "Speichern fehlgeschlagen",
                 "targetRequired": "Wählen Sie zuerst ein Ziel.",
                 "bindFailed": "Binden fehlgeschlagen",
-                "unbindFailed": "Bindung konnte nicht gelöst werden"
+                "unbindFailed": "Bindung konnte nicht gelöst werden",
+                "alreadyAttached": "Diese Fähigkeit ist dort schon angehängt.",
+                "contentUse": "Auch verwenden, wenn Inhalte geschrieben werden",
+                "contentUseTooLong": "Zu lang für das Schreiben von Inhalten: Sie würde weggelassen.",
+                "attachedTimes": "{count, plural, =2 {Zweimal angehängt} one {Einmal angehängt} other {#-mal angehängt}}",
+                "removeOne": "Eine entfernen",
+                "bindingChangeFailed": "Die Änderung wurde nicht gespeichert. Versuchen Sie es erneut."
             },
             "newPage": {
                 "title": "Neue Fähigkeit",
@@ -6446,6 +6507,7 @@
                     "memberInvited": "Mitglied eingeladen",
                     "memberRoleChanged": "Rolle geändert",
                     "memberRemoved": "Mitglied entfernt",
+                    "memberLeft": "Mitglied ausgetreten",
                     "scheduleCreated": "Zeitplan erstellt",
                     "scheduleExecuted": "Zeitplan ausgeführt",
                     "scheduleSkipped": "Zeitplan übersprungen",
@@ -6590,6 +6652,7 @@
                     "environmentPublished": "Umgebung veröffentlicht",
                     "environmentDeleted": "Umgebung gelöscht",
                     "skillInstalled": "Fähigkeit installiert",
+                    "skillUpdated": "Fähigkeit aktualisiert",
                     "skillAttachedToAgent": "Fähigkeit dem Agenten zugewiesen",
                     "skillInvoked": "Fähigkeit verwendet",
                     "skillFileEdited": "Fähigkeitsdatei bearbeitet",
@@ -6624,6 +6687,7 @@
                     "mcpBindingUpdated": "MCP-Werkzeuge aktualisiert",
                     "inboxItemCreated": "Entscheidung angefordert",
                     "inboxItemAnswered": "Entscheidung getroffen",
+                    "inboxAnswerWithdrawn": "Antwort zurückgenommen",
                     "memoryFactCreated": "Memory-Fakt hinzugefügt",
                     "memoryFactUpdated": "Memory-Fakt aktualisiert",
                     "memoryFactForgotten": "Memory-Fakt vergessen",
@@ -6663,7 +6727,10 @@
                     "integrationWrite": "Schreibzugriff der Integration",
                     "integrationKeyCreated": "Integrationsschlüssel erstellt",
                     "integrationKeyRotated": "Integrationsschlüssel rotiert",
-                    "integrationKeyRevoked": "Integrationsschlüssel widerrufen"
+                    "integrationKeyRevoked": "Integrationsschlüssel widerrufen",
+                    "safetyRungChanged": "Sicherheitsstufe geändert",
+                    "safetyHeldActionExecuted": "Freigegebene Aktion ausgeführt",
+                    "safetyHeldActionFailed": "Freigegebene Aktion fehlgeschlagen"
                 },
                 "statuses": {
                     "allStatuses": "Alle Status",
@@ -6898,9 +6965,11 @@
                 "ideaFailed": "<b>{actor}</b>: Idee konnte nicht umgesetzt werden",
                 "skillInvoked": "<b>{actor}</b>: {hasSubject, select, yes {Fähigkeit „{subject}“} other {Fähigkeit}} verwendet",
                 "skillInstalled": "<b>{actor}</b>: Fähigkeit installiert",
+                "skillUpdated": "<b>{actor}</b>: {hasSubject, select, yes {Fähigkeit „{subject}“} other {Fähigkeit}}{hasVersion, select, yes { auf Version {version}} other {}} aktualisiert",
                 "skillAttachedToAgent": "<b>{actor}</b>: Fähigkeit einem Agenten zugewiesen",
                 "inboxItemCreated": "<b>{actor}</b>: Eine Entscheidung von Ihnen ist nötig",
                 "inboxItemAnswered": "<b>{actor}</b>: Entscheidung getroffen",
+                "inboxAnswerWithdrawn": "<b>{actor}</b>: Antwort zurückgenommen",
                 "kbDocumentCreated": "<b>{actor}</b>: {hasSubject, select, yes {„{subject}“} other {Dokument}} zur Wissensdatenbank hinzugefügt",
                 "kbDocumentUpdated": "<b>{actor}</b>: {hasSubject, select, yes {„{subject}“} other {Dokument}} in der Wissensdatenbank aktualisiert",
                 "kbReembedCompleted": "<b>{actor}</b>: Suchindex der Wissensdatenbank aktualisiert",
@@ -6913,6 +6982,10 @@
                 "deploymentCompleted": "<b>{actor}</b>: Bereitstellung von {hasWork, select, yes {„{work}“} other {einem Work}} {status, select, pending {eingereiht} in_progress {gestartet} failed {fehlgeschlagen} cancelled {abgebrochen} other {abgeschlossen}}",
                 "generationCompleted": "<b>{actor}</b>: Generierung von {hasWork, select, yes {„{work}“} other {einem Work}} {status, select, pending {eingereiht} in_progress {gestartet} failed {fehlgeschlagen} cancelled {abgebrochen} other {abgeschlossen}}",
                 "memoryFolderSynced": "<b>{actor}</b>: {hasSubject, select, yes {Memory-Ordner „{subject}“} other {Memory-Ordner}} synchronisiert",
+                "safetyRungChanged": "<b>{actor}</b>: „{category, select, read_external {Im Web surfen} write_internal {Im Arbeitsbereich schreiben} write_destructive {Ohne Kopie löschen} message_internal {Meinem Team schreiben} message_external {Personen außerhalb E-Mails senden} publish_external {Veröffentlichen oder zusammenführen} spend_metered {Credits ausgeben} spend_commitment {Kaufen, erstatten, Geld bewegen} access_grant {Den eigenen Zugriff erweitern} machine_run {Befehle auf einem Computer ausführen} machine_admin {Einen Computer ändern} agent_fanout {Agenten einstellen, Zeitpläne festlegen} other {Art von Arbeit}}“ von „{before, select, off {Aus} draft {Entwurf} ask {Nachfragen} auto {Automatisch} start {Starteinstellung} other {andere Stufe}}“ auf „{after, select, off {Aus} draft {Entwurf} ask {Nachfragen} auto {Automatisch} start {Starteinstellung} other {andere Stufe}}“ geändert{scope, select, agent {{hasAgent, select, yes { für {agent}} other { für einen Agenten}}} other {}}{hasNote, select, yes {: „{note}“} other {}}",
+                "safetyHeldActionExecuted": "<b>{actor}</b>: {hasSubject, select, yes {Freigegebenes ausgeführt: „{subject}“} other {freigegebene Aktion ausgeführt}}",
+                "safetyHeldActionFailed": "<b>{actor}</b>: {hasSubject, select, yes {Freigegebenes konnte nicht ausgeführt werden: „{subject}“} other {freigegebene Aktion konnte nicht ausgeführt werden}}",
+                "memberLeft": "<b>{actor}</b>: {hasWork, select, yes {„{work}“} other {ein Work}} verlassen",
                 "appSpecNewerAccepted": "<b>{actor}</b>: {hasVersion, select, yes {App-Spec-Datei der Version {version}} other {neuere App-Spec-Datei}}{hasWork, select, yes { für „{work}“} other {}} so akzeptiert, wie sie gelesen wird"
             },
             "seen": {
@@ -7654,7 +7727,7 @@
                 "signedInPlaces": {
                     "title": "Wo Sie angemeldet sind",
                     "subtitle": "Diese Browser und Apps sind in Ihrem Konto angemeldet. Melden Sie die ab, die Sie nicht mehr benutzen.",
-                    "browserOnSystem": "{browser} unter {system}",
+                    "browserOnSystem": "{browser} auf {system}",
                     "unknownPlace": "Unbekannter Browser oder unbekannte App",
                     "thisDevice": "Dieses Gerät",
                     "signedInOn": "Angemeldet am {date}",
@@ -9769,7 +9842,7 @@
                     "title": "Die Vertrauensleiter",
                     "subtitle": "Immer nur eine Stufe auf einmal. Nichts steigt von selbst auf.",
                     "notEnforcedNote": "Eine Starteinstellung wird noch nicht durchgesetzt. Bis Sie selbst eine Stufe wählen, erledigen Ihre Agenten diese Art von Arbeit so wie heute.",
-                    "heldNote": "Eine angehaltene Aktion auf einem Ihrer Computer wartet unter „Meine Entscheidungen“ und läuft, sobald Sie zustimmen. Jede andere angehaltene Aktion steht unten im Protokoll und läuft später nicht von selbst.",
+                    "heldNote": "Eine angehaltene Nachricht nach außen, ein Commit oder ein Pull Request wartet 14 Tage mit genau diesem Inhalt in „Meine Entscheidungen“. Geben Sie frei, passiert genau das, einmal. Auch eine angehaltene Aktion auf einem Ihrer Computer wartet dort. Jede andere angehaltene Aktion, etwa Löschen oder Guthaben ausgeben, wird unten notiert und läuft später nicht von selbst.",
                     "loadError": "Wir konnten die Vertrauensleiter nicht laden.",
                     "columnWork": "Was der Agent tun möchte",
                     "columnStatus": "Status",
@@ -12716,7 +12789,8 @@
                         "byHand": "Von Hand gestartet",
                         "schedule": "Durch einen Zeitplan gestartet",
                         "contentChange": "Nach einer Änderung der Inhalte gestartet",
-                        "templateUpdate": "Nach einer Aktualisierung der Vorlage gestartet"
+                        "templateUpdate": "Nach einer Aktualisierung der Vorlage gestartet",
+                        "formerMember": "Von einem früheren Mitglied gestartet"
                     },
                     "notes": {
                         "buildNotStarted": "GitHub hat den Build der Website nicht gestartet. Prüfen Sie Ihre GitHub-Verbindung und stellen Sie die Website dann erneut bereit.",
@@ -12725,6 +12799,16 @@
                         "timedOut": "Die Plattform hat aufgehört zu warten, bevor die Website antwortete. Vielleicht ging sie später noch online: Öffnen Sie sie zur Kontrolle oder stellen Sie sie erneut bereit.",
                         "canceled": "Angehalten oder durch eine neuere Bereitstellung ersetzt.",
                         "unknown": "Wie diese Bereitstellung endete, wurde nicht erfasst. Öffnen Sie die Website zur Kontrolle oder stellen Sie sie erneut bereit."
+                    },
+                    "goBack": {
+                        "action": "Zu dieser Version zurückkehren",
+                        "title": "Zu einer früheren Version zurückkehren?",
+                        "what": "Die Website vom {date} geht wieder online. Einträge und Texte bleiben, wie sie jetzt sind.",
+                        "next": "Die nächste Bereitstellung bringt wieder die neueste Version online.",
+                        "version": "Version {version}",
+                        "confirm": "Zurückkehren",
+                        "cancel": "Abbrechen",
+                        "noAnswer": "Es kam keine Antwort. Vielleicht läuft die Rückkehr schon: Sehen Sie im Verlauf nach, bevor Sie es erneut versuchen."
                     }
                 },
                 "noProviderAlert": {
@@ -12788,7 +12872,8 @@
                         "saveSettingsBeforeDeploymentFailed": "Einstellungen konnten vor der Bereitstellung nicht gespeichert werden",
                         "updateSuccess": "Repository erfolgreich aktualisiert",
                         "updateFailed": "Repository konnte nicht aktualisiert werden",
-                        "updateError": "Beim Aktualisieren des Repositories ist ein Fehler aufgetreten"
+                        "updateError": "Beim Aktualisieren des Repositories ist ein Fehler aufgetreten",
+                        "startFileAdded": "Die Startdatei für {provider} wurde dem Repository der Website hinzugefügt."
                     },
                     "info": {
                         "deployInfo": "Die Bereitstellung dauert in der Regel 1-3 Minuten. Sie erhalten eine URL, sobald sie abgeschlossen ist.",
@@ -13795,7 +13880,7 @@
                     },
                     "missingBuildValue": {
                         "title": "Ein Build-Wert fehlt: {names}",
-                        "suggestion": "Legen Sie ihn unter Einstellungen ▸ Umgebung fest und bauen Sie dann neu."
+                        "suggestion": "Legen Sie ihn auf der Seite „Bereitstellung“ unter „Umgebung“ fest und bauen Sie dann neu."
                     },
                     "secretInImage": {
                         "title": "Ein Secret wäre im Image veröffentlicht worden: {name}",
@@ -14299,7 +14384,7 @@
                             "specUnavailable": "Diese App hat noch keine verwendbare App-Spezifikation.",
                             "secureStorageUnavailable": "Sicherer Speicher ist auf dieser Installation nicht eingerichtet, daher können keine Werte gespeichert werden.",
                             "storeUnavailable": "Der Speicher für Umgebungswerte ist gerade nicht erreichbar. Es wurde nichts geändert.",
-                            "tooLarge": "Diese Datei ist größer als 1 MiB.",
+                            "tooLarge": "Diese Datei ist größer als {size} KiB oder hat mehr als {lines} Zeilen.",
                             "tooMany": "Diese Datei hat mehr Zeilen als erlaubt.",
                             "forbidden": "Um Werte zu importieren, brauchen Sie Bearbeitungszugriff auf diese App.",
                             "invalid": "Das ist keine .env-Datei, die Ever Works lesen kann."
@@ -14324,6 +14409,10 @@
                             "rateLimited": "Zu viele Rotationen. Versuchen Sie es später erneut.",
                             "forbidden": "Um Werte zu rotieren, brauchen Sie Bearbeitungszugriff auf diese App."
                         }
+                    },
+                    "asked": {
+                        "set": "{name} ist festgelegt. Der nächste Build verwendet den Wert.",
+                        "readOnly": "{name} ist noch nicht festgelegt. Personen mit Bearbeitungszugriff auf diese App können den Wert hier festlegen."
                     }
                 },
                 "dependencies": {
@@ -15760,7 +15849,8 @@
                 "taskNeedsAgent": "{slug} braucht einen Agenten",
                 "taskStalled": "{slug} steht seit {days} Tagen still",
                 "repeatFailing": "Ein Zeitplan schlägt immer wieder fehl",
-                "repeatPaused": "Ein Zeitplan wurde pausiert"
+                "repeatPaused": "Ein Zeitplan wurde pausiert",
+                "goalCheckFailing": "Die Zahl eines Ziels kann nicht gelesen werden"
             },
             "messages": {
                 "aiCreditsDepleted": "Ihr Guthaben bei {provider} ist aufgebraucht. Laden Sie Guthaben auf, um fortzufahren.",
@@ -15823,7 +15913,8 @@
                 "repeatFailing": "„{schedule}“ ist {failures} Mal in Folge fehlgeschlagen. Nach {limit} Fehlern in Folge pausiert der Zeitplan von selbst.",
                 "repeatFailingError": "„{schedule}“ ist {failures} Mal in Folge fehlgeschlagen. Letzter Fehler: {error} Nach {limit} Fehlern in Folge pausiert der Zeitplan von selbst.",
                 "repeatPaused": "„{schedule}“ ist {failures} Mal in Folge fehlgeschlagen und jetzt pausiert. Beheben Sie die Ursache und setzen Sie ihn dann unter „Zeitpläne“ fort.",
-                "repeatPausedError": "„{schedule}“ ist {failures} Mal in Folge fehlgeschlagen und jetzt pausiert. Letzter Fehler: {error} Beheben Sie die Ursache und setzen Sie ihn dann unter „Zeitpläne“ fort."
+                "repeatPausedError": "„{schedule}“ ist {failures} Mal in Folge fehlgeschlagen und jetzt pausiert. Letzter Fehler: {error} Beheben Sie die Ursache und setzen Sie ihn dann unter „Zeitpläne“ fort.",
+                "goalCheckFailing": "Die letzten {failures} Prüfungen des Ziels „{goal}“ sind fehlgeschlagen. {reason} Die Zahl kann veraltet sein."
             },
             "actions": {
                 "addCredits": "Guthaben aufladen",
@@ -15847,7 +15938,8 @@
                 "review": "Prüfen",
                 "openSharing": "Freigabe öffnen",
                 "seeFailedRun": "Fehlgeschlagenen Lauf ansehen",
-                "openSchedules": "Zeitpläne öffnen"
+                "openSchedules": "Zeitpläne öffnen",
+                "openGoal": "Ziel öffnen"
             },
             "phrases": {
                 "anAgent": "Ein Agent",
@@ -15877,7 +15969,14 @@
                 "statusBlocked": "Blockiert",
                 "statusDone": "Erledigt",
                 "statusCancelled": "Abgebrochen",
-                "someone": "Jemand"
+                "someone": "Jemand",
+                "goalKeyRefused": "Die Quelle hat den Schlüssel abgelehnt.",
+                "goalNotReachable": "Die Quelle war nicht erreichbar.",
+                "goalNumberMissing": "Die Quelle kennt diese Zahl nicht.",
+                "goalCapReached": "Das Ausgabenlimit ist erreicht, deshalb wurde die Quelle nicht gefragt.",
+                "goalNotConnected": "Die Quelle ist nicht installiert oder ausgeschaltet.",
+                "goalSettingsMissing": "Eine Einstellung der Quelle fehlt oder ist falsch.",
+                "goalNoAnswer": "Die Quelle hat keine brauchbare Antwort gegeben."
             }
         },
         "goalsPage": {
@@ -15925,6 +16024,7 @@
                 },
                 "nextCheckPrefix": "Nächste Prüfung:",
                 "windowPrefix": "Zeitraum:",
+                "lastCheckFailed": "Letzte Prüfung fehlgeschlagen",
                 "window": {
                     "day": "Täglich",
                     "week": "Wöchentlich",
@@ -16065,9 +16165,27 @@
                 "checkFrequency": "Prüffrequenz",
                 "minutes": "{count} min",
                 "nextCheck": "Nächste Prüfung",
+                "lastGoodCheck": "Letzte erfolgreiche Prüfung",
                 "deadline": "Frist",
                 "noDeadline": "Ohne Frist",
                 "lastObserved": "Zuletzt gemessen"
+            },
+            "check": {
+                "failed": "Die letzte Prüfung ist fehlgeschlagen.",
+                "lastGood": "Letzte erfolgreiche Prüfung: {date}. Die Zahl kann veraltet sein.",
+                "neverGood": "Bisher ist keine Prüfung gelungen.",
+                "openSource": "Einstellungen der Quelle öffnen",
+                "openPlugins": "Plugins öffnen",
+                "openUsage": "Nutzung und Limits öffnen",
+                "reasons": {
+                    "keyRefused": "Die Quelle hat den Schlüssel abgelehnt. Geben Sie einen neuen ein.",
+                    "notReachable": "Die Quelle war nicht erreichbar.",
+                    "numberMissing": "Die Quelle kennt diese Zahl nicht. Prüfen Sie die Metrik dieses Ziels.",
+                    "capReached": "Das Ausgabenlimit ist erreicht, deshalb wurde die Quelle nicht gefragt.",
+                    "notConnected": "Die Quelle ist nicht installiert oder ausgeschaltet.",
+                    "settingsMissing": "Eine Einstellung der Quelle fehlt oder ist falsch.",
+                    "noAnswer": "Die Quelle hat keine brauchbare Antwort gegeben."
+                }
             },
             "outcome": {
                 "hint": "Wie dieses Ziel ausgegangen ist. Die Auswertung setzt das Ergebnis automatisch, Sie können es jederzeit ändern.",
@@ -16889,7 +17007,8 @@
                 "permissionMissing": "Der Schlüssel funktioniert, darf diese Ereignisse aber nicht lesen. Geben Sie ihm beim Dienst die fehlende Berechtigung oder tragen Sie unten einen anderen Schlüssel ein.",
                 "rateLimited": "Der Dienst begrenzt, wie oft er abgefragt werden darf. Das Lesen geht von selbst weiter, Sie müssen nichts tun.",
                 "unreachable": "Der Dienst ist nicht erreichbar. Das Lesen geht von selbst weiter, sobald er antwortet. Falls das länger dauert, prüfen Sie die Einstellungen unten.",
-                "failed": "Beim Lesen ist etwas schiefgegangen. Prüfen Sie die Einstellungen unten und speichern Sie sie. Wenn das nicht hilft, informieren Sie bitte den Betreiber dieser Installation."
+                "failed": "Beim Lesen ist etwas schiefgegangen. Prüfen Sie die Einstellungen unten und speichern Sie sie. Wenn das nicht hilft, informieren Sie bitte den Betreiber dieser Installation.",
+                "notAMember": "Die App ist nicht mehr im Kanal, oder den Kanal gibt es nicht mehr. Laden Sie die App wieder ein, dann liest sie das Verpasste nach, oder nehmen Sie den Kanal unten aus den Einstellungen."
             },
             "olderItems": {
                 "title": "Ältere Einträge",
@@ -16917,7 +17036,8 @@
                     "rateLimited": "Der Dienst begrenzt, wie oft er abgefragt werden darf. Warten Sie einige Minuten und versuchen Sie es dann erneut.",
                     "unreachable": "Der Dienst ist nicht erreichbar. Versuchen Sie es in einigen Minuten erneut.",
                     "failed": "Beim Lesen ist etwas schiefgegangen. Prüfen Sie diese Einstellungen und versuchen Sie es dann erneut. Wenn das nicht hilft, informieren Sie bitte den Betreiber dieser Installation.",
-                    "notConfigured": "Eine Einstellung fehlt. Füllen Sie die Einstellungen von {name} aus, speichern Sie sie und versuchen Sie es dann erneut."
+                    "notConfigured": "Eine Einstellung fehlt. Füllen Sie die Einstellungen von {name} aus, speichern Sie sie und versuchen Sie es dann erneut.",
+                    "notAMember": "Die App ist nicht mehr im Kanal, oder den Kanal gibt es nicht mehr. Laden Sie die App wieder ein und versuchen Sie es dann erneut."
                 }
             },
             "builtIn": "Eingebaut",
@@ -19354,10 +19474,19 @@
                 "rateLimit": "GitHub begrenzt gerade die Anfragen und hat den Build nicht gestartet. Versuchen Sie es in ein paar Minuten erneut. Ihre Seiten wurden nicht verändert.",
                 "unavailable": "GitHub hat nicht wie erwartet geantwortet und den Build nicht gestartet. Versuchen Sie es in ein paar Minuten erneut. Ihre Seiten wurden nicht verändert.",
                 "workflowNotFound": "GitHub findet den Bereitstellungs-Workflow dieses Repositorys nicht. Prüfen Sie, ob Actions eingeschaltet sind und ob der Workflow im Standardbranch liegt, und versuchen Sie es dann erneut. Ihre Seiten wurden nicht verändert.",
-                "workflowRejected": "GitHub nimmt den Bereitstellungs-Workflow dieses Repositorys nicht an. Öffnen Sie dort den Tab „Actions“, um den Grund zu sehen, und versuchen Sie es dann erneut. Ihre Seiten wurden nicht verändert."
+                "workflowRejected": "GitHub nimmt den Bereitstellungs-Workflow dieses Repositorys nicht an. Öffnen Sie dort den Tab „Actions“, um den Grund zu sehen, und versuchen Sie es dann erneut. Ihre Seiten wurden nicht verändert.",
+                "startFileNotAdded": "Der Build wurde nicht gestartet: Die Startdatei dieses Hosting-Anbieters konnte dem Repository der Website nicht hinzugefügt werden. Prüfen Sie, ob das verbundene Konto in den Branch und die Workflows schreiben darf und ob der Branch nicht geschützt ist. Ihre Seiten wurden nicht verändert.",
+                "startFileUnknown": "Der Build wurde nicht gestartet: Die Vorlage dieser Website hat keine Startdatei für diesen Hosting-Anbieter. Wählen Sie einen anderen Anbieter oder eine andere Vorlage. Ihre Seiten wurden nicht verändert."
             },
             "updateRepositoryFailed": "Repository-Aktualisierung fehlgeschlagen",
-            "updateSettingsFailed": "Work-Vorlageneinstellungen konnten nicht aktualisiert werden"
+            "updateSettingsFailed": "Work-Vorlageneinstellungen konnten nicht aktualisiert werden",
+            "goBack": {
+                "versionUnknown": "Diese Bereitstellung sagt nicht, welche Version sie war, und lässt sich deshalb nicht verwenden.",
+                "inProgress": "Eine Bereitstellung dieser Website läuft noch. Warten Sie, bis sie beendet ist, und versuchen Sie es dann erneut.",
+                "startFileTooOld": "Die Startdatei dieser Website ist dafür zu alt: Sie kann nur die neueste Version bereitstellen. Ihre Website wurde nicht verändert.",
+                "notStarted": "Die Website ist nicht zu dieser Version zurückgekehrt. Der Grund steht im Verlauf der Bereitstellungen. Die bisherige Version bleibt online.",
+                "failed": "Die Website ist nicht zu dieser Version zurückgekehrt. Versuchen Sie es in ein paar Minuten erneut."
+            }
         }
     },
     "validation": {

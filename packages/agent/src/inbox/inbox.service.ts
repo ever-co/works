@@ -35,6 +35,10 @@ import { AgentRunRepository } from '../database/repositories/agent-run.repositor
 import { RunSteeringService } from '../agents/run-steering.service';
 import { AgentApprovalsService } from '../agent-approvals/agent-approvals.service';
 import { approvalDecisionIsFinal } from '../agent-approvals/final-decision';
+import {
+    HeldActionChangedException,
+    HeldActionOverdueException,
+} from '../agent-approvals/held-action-check.service';
 import { AgentEscalationService } from '../agents/agent-escalation.service';
 import { NotificationService } from '../notifications/notification.service';
 import { ActivityLogService } from '../activity-log/activity-log.service';
@@ -57,6 +61,7 @@ import type {
     InboxProposalDecidedInput,
     InboxProposalPendingInput,
     InboxQuestionRaisedInput,
+    InboxReminder,
     InboxSessionAttentionClearedInput,
     InboxSessionAttentionRaisedInput,
 } from './inbox-producer.port';
@@ -731,6 +736,8 @@ export class InboxService implements InboxProducer {
             optionId?: string | null;
             requireReason?: boolean;
             attachedFiles?: readonly AttachedFile[];
+            /** See `DecideProposalOptions.confirmedChange`. */
+            confirmedChange?: string | null;
         },
     ): Promise<InboxReplyOutcome> {
         const row = await this.items.findOwned(id, userId);
@@ -858,7 +865,12 @@ export class InboxService implements InboxProducer {
                         break;
                     }
                     case 'approval': {
-                        const decided = await this.routeApprovalReply(row, userId, option);
+                        const decided = await this.routeApprovalReply(
+                            row,
+                            userId,
+                            option,
+                            answer.confirmedChange ?? null,
+                        );
                         routed = decided.routed;
                         effect = { restart: 'none', final: decided.final };
                         if (routed === 'approved' || routed === 'rejected') {
@@ -1126,6 +1138,31 @@ export class InboxService implements InboxProducer {
         }
     }
 
+    /** {@link InboxProducer.proposalDropped} */
+    async proposalDropped(proposalId: string): Promise<void> {
+        const row = await this.items.findByProposalId(proposalId);
+        if (!row || row.status !== 'open') return;
+        await this.items.setArchived(row.id, row.userId, true, 'source-gone');
+        await this.recordChanged(row.id, 'inbox.item.state_changed', ['status'], {
+            status: 'open',
+        });
+    }
+
+    /** {@link InboxProducer.proposalReminder} */
+    async proposalReminder(proposalId: string, reminder: InboxReminder): Promise<void> {
+        const row = await this.items.findByProposalId(proposalId);
+        if (!row || row.status !== 'open') return;
+        await this.setUnread(row.id, row.userId, true);
+        await this.notifications?.notifyInboxItem({
+            userId: row.userId,
+            itemId: row.id,
+            kind: 'approval',
+            title: reminder.title,
+            message: reminder.message,
+            isReminder: true,
+        });
+    }
+
     // ── domain events (EW-P3-1) ───────────────────────────────────
 
     /** `inbox.item.created` at version 1, right after the row is filed. */
@@ -1373,6 +1410,7 @@ export class InboxService implements InboxProducer {
         row: InboxItem,
         userId: string,
         option: InboxItemOption | null,
+        confirmedChange: string | null,
     ): Promise<{ routed: InboxReplyRouted; final: boolean }> {
         if (!row.proposalId || !this.approvals) return { routed: 'none', final: false };
         if (!option || (option.id !== 'approve' && option.id !== 'reject')) {
@@ -1382,9 +1420,15 @@ export class InboxService implements InboxProducer {
         }
         const decision = option.id === 'approve' ? 'approved' : 'rejected';
         try {
-            const decided = await this.approvals.decide(userId, row.proposalId, decision);
+            const decided = confirmedChange
+                ? await this.approvals.decide(userId, row.proposalId, decision, { confirmedChange })
+                : await this.approvals.decide(userId, row.proposalId, decision);
             return { routed: decision, final: !decided || approvalDecisionIsFinal(decided) };
         } catch (err) {
+            // Not decided yet: the person has to look at what changed first.
+            if (err instanceof HeldActionChangedException) throw err;
+            // Not decided and not decided elsewhere: the item must not read as answered.
+            if (err instanceof HeldActionOverdueException) throw err;
             if (err instanceof ConflictException) {
                 // Decided elsewhere (queue UI, chat tool) — the item is
                 // stale, not the human wrong. Record and move on.

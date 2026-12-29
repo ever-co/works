@@ -358,6 +358,7 @@ export class EverEmailRouterPlugin implements IEmailInboundPlugin {
 		const headerTo = mailboxes(email.to);
 		const to = headerTo.length > 0 ? headerTo : [recipient];
 		const cc = mailboxes(email.cc);
+		const replyTo = mailboxes(email.replyTo);
 
 		const messageIdHeader = normalizeMessageId(email.messageId);
 		const inReplyTo = parseMessageIdList(email.inReplyTo)[0];
@@ -392,6 +393,7 @@ export class EverEmailRouterPlugin implements IEmailInboundPlugin {
 			from,
 			to,
 			...(cc.length > 0 ? { cc } : {}),
+			...(replyTo.length > 0 ? { replyTo } : {}),
 			subject: email.subject ?? '',
 			bodyText: email.text ?? '',
 			bodyHtml: email.html,

@@ -269,7 +269,8 @@
         "taskNeedsAgent": "{slug} braucht einen Agenten",
         "taskStalled": "{slug} steht seit {days} Tagen still",
         "repeatFailing": "Ein Zeitplan schlägt immer wieder fehl",
-        "repeatPaused": "Ein Zeitplan wurde pausiert"
+        "repeatPaused": "Ein Zeitplan wurde pausiert",
+        "goalCheckFailing": "Die Zahl eines Ziels kann nicht gelesen werden"
     },
     "notification-messages": {
         "aiCreditsDepleted": "Ihr Guthaben bei {provider} ist aufgebraucht. Laden Sie Guthaben auf, um fortzufahren.",
@@ -332,7 +333,8 @@
         "repeatFailing": "„{schedule}“ ist {failures} Mal in Folge fehlgeschlagen. Nach {limit} Fehlern in Folge pausiert der Zeitplan von selbst.",
         "repeatFailingError": "„{schedule}“ ist {failures} Mal in Folge fehlgeschlagen. Letzter Fehler: {error} Nach {limit} Fehlern in Folge pausiert der Zeitplan von selbst.",
         "repeatPaused": "„{schedule}“ ist {failures} Mal in Folge fehlgeschlagen und jetzt pausiert. Beheben Sie die Ursache und setzen Sie ihn dann unter „Zeitpläne“ fort.",
-        "repeatPausedError": "„{schedule}“ ist {failures} Mal in Folge fehlgeschlagen und jetzt pausiert. Letzter Fehler: {error} Beheben Sie die Ursache und setzen Sie ihn dann unter „Zeitpläne“ fort."
+        "repeatPausedError": "„{schedule}“ ist {failures} Mal in Folge fehlgeschlagen und jetzt pausiert. Letzter Fehler: {error} Beheben Sie die Ursache und setzen Sie ihn dann unter „Zeitpläne“ fort.",
+        "goalCheckFailing": "Die letzten {failures} Prüfungen des Ziels „{goal}“ sind fehlgeschlagen. {reason} Die Zahl kann veraltet sein."
     },
     "notification-actions": {
         "addCredits": "Guthaben aufladen",
@@ -356,7 +358,8 @@
         "review": "Prüfen",
         "openSharing": "Freigabe öffnen",
         "seeFailedRun": "Fehlgeschlagenen Lauf ansehen",
-        "openSchedules": "Zeitpläne öffnen"
+        "openSchedules": "Zeitpläne öffnen",
+        "openGoal": "Ziel öffnen"
     },
     "notification-phrases": {
         "anAgent": "Ein Agent",
@@ -386,6 +389,13 @@
         "statusBlocked": "Blockiert",
         "statusDone": "Erledigt",
         "statusCancelled": "Abgebrochen",
-        "someone": "Jemand"
+        "someone": "Jemand",
+        "goalKeyRefused": "Die Quelle hat den Schlüssel abgelehnt.",
+        "goalNotReachable": "Die Quelle war nicht erreichbar.",
+        "goalNumberMissing": "Die Quelle kennt diese Zahl nicht.",
+        "goalCapReached": "Das Ausgabenlimit ist erreicht, deshalb wurde die Quelle nicht gefragt.",
+        "goalNotConnected": "Die Quelle ist nicht installiert oder ausgeschaltet.",
+        "goalSettingsMissing": "Eine Einstellung der Quelle fehlt oder ist falsch.",
+        "goalNoAnswer": "Die Quelle hat keine brauchbare Antwort gegeben."
     }
 }

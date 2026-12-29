@@ -4,6 +4,7 @@ jest.mock('@ever-works/agent/entities', () => ({
     ActivityActionType: {
         MEMBER_ROLE_CHANGED: 'MEMBER_ROLE_CHANGED',
         MEMBER_REMOVED: 'MEMBER_REMOVED',
+        MEMBER_LEFT: 'MEMBER_LEFT',
     },
     ActivityStatus: { COMPLETED: 'COMPLETED' },
     ASSIGNABLE_MEMBER_ROLES: ['viewer', 'editor', 'manager'],
@@ -264,7 +265,7 @@ describe('MembersController', () => {
             expect(activityLogService.log).toHaveBeenCalledWith({
                 userId: 'auth-1',
                 workId: 'w-1',
-                actionType: ActivityActionType.MEMBER_REMOVED,
+                actionType: ActivityActionType.MEMBER_LEFT,
                 action: 'member.left',
                 status: ActivityStatus.COMPLETED,
                 summary: 'Left the work',

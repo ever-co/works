@@ -740,10 +740,16 @@
                 "action": "Kết nối Slack",
                 "close": "Đóng",
                 "enable": "Bật Slack",
-                "enabled": "Slack đã được kết nối",
-                "enabledToast": "Đã kết nối Slack",
+                "enabled": "Slack đã được bật.",
+                "enabledToast": "Slack đã được bật",
                 "enableFailed": "Không bật được Slack. Vui lòng thử lại.",
-                "advancedSettings": "Cài đặt nâng cao"
+                "advancedSettings": "Cài đặt nâng cao",
+                "checking": "Đang kiểm tra kết nối…",
+                "tokenMissing": "Thêm token ở trên và lưu lại để kết nối.",
+                "tokenRefused": "Slack không chấp nhận token. Nhập token mới ở trên và lưu lại.",
+                "notChecked": "Hiện không thể kiểm tra kết nối. Bạn có thể tiếp tục và thử lại sau.",
+                "connectedTo": "Đã kết nối với {workspace}.",
+                "opensInNewTab": "(mở trong thẻ mới)"
             },
             "discord": {
                 "name": "Discord",
@@ -1205,6 +1211,7 @@
                 "send_message": "Gửi tin nhắn",
                 "budget_override": "Ghi đè ngân sách",
                 "merge_pull_request": "Hợp nhất pull request",
+                "publish": "Đăng",
                 "other": "Hành động"
             },
             "riskFlags": {
@@ -1225,6 +1232,50 @@
             "proposal": {
                 "fileEdit": "Nội dung mới được đề xuất cho {file} ({bytes} byte): sẽ được ghi đúng như hiển thị nếu bạn phê duyệt",
                 "escalation": "Đóng yêu cầu chuyển cấp {id}. Việc phê duyệt không khởi động lại công việc đang chờ yêu cầu này."
+            },
+            "held": {
+                "heading": "Việc tác nhân muốn làm",
+                "waiting": "Chờ bạn đồng ý đến {date}.",
+                "waitingLong": "Việc này đã chờ một tuần. Nếu bạn không trả lời, nó sẽ bị bỏ vào {date}.",
+                "running": "Đã duyệt. Đang được thực hiện.",
+                "done": "Đã xong, {date}.",
+                "failed": "Không thực hiện được: {reason}",
+                "expired": "Không ai trả lời kịp nên đã bị bỏ và không có gì xảy ra.",
+                "switchedOff": "Loại công việc này đang tắt nên đã bị bỏ và không có gì xảy ra.",
+                "rejected": "Đã từ chối. Không có gì xảy ra.",
+                "changed": "Từ đó đến nay đã có thay đổi. Hãy xem lại và xác nhận.",
+                "change": {
+                    "branchMoved": "Nhánh có commit mới kể từ khi tác nhân viết nội dung này."
+                },
+                "approveSend": "Duyệt và gửi",
+                "approvePublish": "Duyệt và đăng",
+                "confirmSend": "Xác nhận và gửi",
+                "confirmPublish": "Xác nhận và đăng",
+                "approved": "Đã duyệt. Đang được thực hiện.",
+                "unreadable": "Không đọc được quyết định này sẽ làm gì. Hãy đọc trước khi trả lời.",
+                "readAgain": "Đọc lại",
+                "rest": "Gửi kèm ({count})",
+                "line": {
+                    "to": "Đến",
+                    "cc": "Đồng gửi",
+                    "bcc": "Đồng gửi ẩn",
+                    "subject": "Chủ đề",
+                    "channelId": "Kênh",
+                    "branch": "Nhánh",
+                    "message": "Thông điệp commit",
+                    "title": "Tiêu đề",
+                    "head": "Từ nhánh",
+                    "base": "Vào nhánh"
+                },
+                "problem": {
+                    "contentChanged": "Nội dung đã bị sửa sau khi bị dừng. Hãy yêu cầu tác nhân lần nữa.",
+                    "switchedOff": "Loại công việc này đang tắt. Bạn có thể đổi mức trong Cài đặt → An toàn.",
+                    "paused": "Công việc đang tạm dừng. Hãy chạy lại và yêu cầu tác nhân thêm lần nữa.",
+                    "checkedByInbox": "Hộp thư của tác nhân kiểm tra mọi tin nhắn, nên tin này chờ ở đó như một quyết định riêng.",
+                    "agentGone": "Tác nhân đã bị xóa.",
+                    "toolGone": "Tác nhân không còn được phép làm việc này. Hãy kiểm tra quyền rồi yêu cầu lại.",
+                    "interrupted": "Máy chủ dừng giữa chừng. Hãy kiểm tra việc đã xong chưa trước khi yêu cầu lại."
+                }
             }
         },
         "inbox": {
@@ -2977,7 +3028,9 @@
                     "back": "Quay lại thư",
                     "introduction": "Vào {date}, {sender} đã viết:",
                     "missing": "Không mở được thư bạn muốn trả lời. Hãy mở thư từ Hộp thư đến rồi nhấn Trả lời lần nữa.",
-                    "writeNew": "Soạn thư mới"
+                    "writeNew": "Soạn thư mới",
+                    "answersGoTo": "Thư trả lời sẽ được gửi đến {address}.",
+                    "answersCheck": "Bản thân email được gửi từ {sender}, là một tên miền khác. Hãy kiểm tra xem địa chỉ này có đúng không trước khi trả lời."
                 },
                 "sender": {
                     "none": "Agent này chưa có địa chỉ nào để gửi thư.",
@@ -3334,7 +3387,7 @@
                 "subtitle": "Ở đây bạn chỉ có thể thu hẹp. Để Agent làm được nhiều hơn, hãy thay đổi thang của không gian làm việc.",
                 "openLadder": "Mở thang của không gian làm việc",
                 "startingNote": "Khi cài đặt ban đầu chưa được áp dụng, {agent} vẫn làm loại việc đó như hiện nay. Hãy chọn một bậc ở đây để chỉ áp dụng cho {agent}.",
-                "heldNote": "Hành động bị dừng trên một máy tính của bạn sẽ chờ trong Quyết định của tôi và chạy khi bạn phê duyệt. Mọi hành động bị dừng khác được ghi lại trong Cài đặt → An toàn và không tự chạy về sau.",
+                "heldNote": "Tin nhắn ra bên ngoài, commit hoặc pull request bị dừng sẽ chờ 14 ngày trong “Quyết định của tôi” với đúng nội dung đó. Nếu bạn duyệt, đúng việc đó được làm, một lần. Hành động bị dừng trên một máy tính của bạn cũng chờ ở đó. Mọi hành động bị dừng khác, như xóa hoặc tiêu tín dụng, được ghi lại trong Cài đặt → An toàn và không tự chạy về sau.",
                 "guardrails": "Những gì Agent này đề xuất cũng tuân theo rào chắn an toàn của nó. Khi hai bên khác nhau, quy tắc chặt hơn được áp dụng.",
                 "openGuardrails": "Mở rào chắn an toàn",
                 "count": "Đã đặt cho Agent này: {count} trên {total} loại việc",
@@ -4515,7 +4568,9 @@
                 "runEndedNotSaved": "Lượt chạy kết thúc sớm và không thể lưu các thay đổi của nó.",
                 "answerRoutingFailed": "Đã lưu, nhưng không thể gửi đến lượt chạy làm câu trả lời cho câu hỏi. Hãy xem câu hỏi trong Hộp thư đến và trả lời ở đó nếu câu hỏi vẫn còn mở.",
                 "answerTooLong": "Đã lưu, nhưng không gửi làm câu trả lời cho câu hỏi: nội dung dài hơn {limit} ký tự. Hãy rút ngắn rồi gửi lại, hoặc trả lời trong Hộp thư đến.",
-                "answerWithdrawn": "Câu trả lời trước cho \"{question}\" đã được rút lại. Đang chờ câu trả lời mới."
+                "answerWithdrawn": "Câu trả lời trước cho \"{question}\" đã được rút lại. Đang chờ câu trả lời mới.",
+                "approvedActionDone": "Đã làm việc được duyệt: {action}",
+                "approvedActionFailed": "Không làm được việc đã được duyệt: {action}. Lý do nằm ở quyết định đó trong “Quyết định của tôi”."
             },
             "changesSheet": {
                 "title": "Thay đổi",
@@ -4740,7 +4795,13 @@
                 "saveFailed": "Không lưu được",
                 "targetRequired": "Hãy chọn đối tượng trước.",
                 "bindFailed": "Không gắn được",
-                "unbindFailed": "Không gỡ được ràng buộc"
+                "unbindFailed": "Không gỡ được ràng buộc",
+                "alreadyAttached": "Skill này đã được gắn ở đó rồi.",
+                "contentUse": "Dùng cả khi viết nội dung",
+                "contentUseTooLong": "Quá dài cho các lượt chạy viết nội dung: Skill sẽ bị bỏ qua.",
+                "attachedTimes": "{count, plural, =2 {Đã gắn hai lần} other {Đã gắn # lần}}",
+                "removeOne": "Gỡ một",
+                "bindingChangeFailed": "Chưa lưu được thay đổi. Hãy thử lại."
             },
             "tabs": {
                 "label": "Các mục của Skill",
@@ -6063,6 +6124,7 @@
                     "memberInvited": "Thành viên Đã Mời",
                     "memberRoleChanged": "Vai trò Đã Thay đổi",
                     "memberRemoved": "Thành viên Đã Xóa",
+                    "memberLeft": "Thành viên Đã Rời đi",
                     "scheduleCreated": "Lịch Đã Tạo",
                     "scheduleExecuted": "Lịch Đã Thực thi",
                     "scheduleSkipped": "Lịch Đã Bỏ qua",
@@ -6207,6 +6269,7 @@
                     "environmentPublished": "Môi trường Đã Xuất bản",
                     "environmentDeleted": "Môi trường Đã Xóa",
                     "skillInstalled": "Skill Đã Cài đặt",
+                    "skillUpdated": "Skill Đã Cập nhật",
                     "skillAttachedToAgent": "Skill Đã Giao cho Agent",
                     "skillInvoked": "Skill Đã Dùng",
                     "skillFileEdited": "Tệp Skill Đã Sửa",
@@ -6241,6 +6304,7 @@
                     "mcpBindingUpdated": "Công cụ MCP Đã Cập nhật",
                     "inboxItemCreated": "Đã Yêu cầu Quyết định",
                     "inboxItemAnswered": "Đã Trả lời Quyết định",
+                    "inboxAnswerWithdrawn": "Đã Rút lại Câu trả lời",
                     "memoryFactCreated": "Dữ kiện Memory Đã Thêm",
                     "memoryFactUpdated": "Dữ kiện Memory Đã Cập nhật",
                     "memoryFactForgotten": "Dữ kiện Memory Đã Quên",
@@ -6280,7 +6344,10 @@
                     "integrationWrite": "Ghi Tích hợp",
                     "integrationKeyCreated": "Khóa Tích hợp Đã Tạo",
                     "integrationKeyRotated": "Khóa Tích hợp Đã Xoay",
-                    "integrationKeyRevoked": "Khóa Tích hợp Đã Thu hồi"
+                    "integrationKeyRevoked": "Khóa Tích hợp Đã Thu hồi",
+                    "safetyRungChanged": "Đã Thay đổi Mức An toàn",
+                    "safetyHeldActionExecuted": "Đã làm việc được duyệt",
+                    "safetyHeldActionFailed": "Việc được duyệt không thành công"
                 },
                 "statuses": {
                     "allStatuses": "Tất cả Trạng thái",
@@ -6515,9 +6582,11 @@
                 "ideaFailed": "<b>{actor}</b> không thể dựng một ý tưởng",
                 "skillInvoked": "<b>{actor}</b> đã dùng {hasSubject, select, yes {Skill “{subject}”} other {một Skill}}",
                 "skillInstalled": "<b>{actor}</b> đã cài đặt một Skill",
+                "skillUpdated": "<b>{actor}</b> đã cập nhật {hasSubject, select, yes {Skill “{subject}”} other {một Skill}}{hasVersion, select, yes { lên phiên bản {version}} other {}}",
                 "skillAttachedToAgent": "<b>{actor}</b> đã giao một Skill cho một Agent",
                 "inboxItemCreated": "<b>{actor}</b> cần bạn đưa ra quyết định",
                 "inboxItemAnswered": "<b>{actor}</b> đã trả lời một yêu cầu quyết định",
+                "inboxAnswerWithdrawn": "<b>{actor}</b> đã rút lại một câu trả lời",
                 "kbDocumentCreated": "<b>{actor}</b> đã thêm {hasSubject, select, yes {“{subject}”} other {một tài liệu}} vào cơ sở tri thức",
                 "kbDocumentUpdated": "<b>{actor}</b> đã cập nhật {hasSubject, select, yes {“{subject}”} other {một tài liệu}} trong cơ sở tri thức",
                 "kbReembedCompleted": "<b>{actor}</b> đã làm mới chỉ mục tìm kiếm của cơ sở tri thức",
@@ -6530,6 +6599,10 @@
                 "deploymentCompleted": "<b>{actor}</b> {status, select, pending {đã xếp hàng đợi triển khai} in_progress {đã bắt đầu triển khai} failed {không thể triển khai} cancelled {đã dừng triển khai} other {đã triển khai}} {hasWork, select, yes {“{work}”} other {một Work}}",
                 "generationCompleted": "<b>{actor}</b> {status, select, pending {đã xếp hàng đợi tạo} in_progress {đã bắt đầu tạo} failed {không thể tạo} cancelled {đã dừng tạo} other {đã tạo xong}} {hasWork, select, yes {“{work}”} other {một Work}}",
                 "memoryFolderSynced": "<b>{actor}</b> đã đồng bộ {hasSubject, select, yes {thư mục Memory “{subject}”} other {một thư mục Memory}}",
+                "safetyRungChanged": "<b>{actor}</b> đã đổi “{category, select, read_external {Duyệt web} write_internal {Ghi trong không gian làm việc} write_destructive {Xóa mà không có bản sao} message_internal {Nhắn tin cho nhóm của tôi} message_external {Gửi email cho người bên ngoài} publish_external {Xuất bản hoặc hợp nhất} spend_metered {Tiêu tín dụng} spend_commitment {Mua, hoàn tiền, chuyển tiền} access_grant {Mở rộng quyền truy cập của chính nó} machine_run {Chạy lệnh trên một máy tính} machine_admin {Thay đổi một máy tính} agent_fanout {Thuê Agent, đặt lịch chạy} other {một loại công việc}}” từ “{before, select, off {Tắt} draft {Bản nháp} ask {Hỏi} auto {Tự động} start {Cài đặt ban đầu} other {mức khác}}” thành “{after, select, off {Tắt} draft {Bản nháp} ask {Hỏi} auto {Tự động} start {Cài đặt ban đầu} other {mức khác}}”{scope, select, agent {{hasAgent, select, yes { cho {agent}} other { cho một Agent}}} other {}}{hasNote, select, yes {: “{note}”} other {}}",
+                "safetyHeldActionExecuted": "<b>{actor}</b> đã làm việc được duyệt{hasSubject, select, yes {: “{subject}”} other {}}",
+                "safetyHeldActionFailed": "<b>{actor}</b> không làm được việc đã được duyệt{hasSubject, select, yes {: “{subject}”} other {}}",
+                "memberLeft": "<b>{actor}</b> đã rời {hasWork, select, yes {“{work}”} other {một Work}}",
                 "appSpecNewerAccepted": "<b>{actor}</b> đã chấp nhận {hasVersion, select, yes {một tệp spec ứng dụng phiên bản {version}} other {một tệp spec ứng dụng mới hơn}} đúng như được đọc{hasWork, select, yes { cho “{work}”} other {}}"
             },
             "seen": {
@@ -9386,7 +9459,7 @@
                     "title": "Thang tin cậy",
                     "subtitle": "Mỗi lần một bậc. Không có gì tự lên bậc.",
                     "notEnforcedNote": "Cài đặt ban đầu chưa được áp dụng. Cho đến khi bạn tự chọn một bậc, Agent của bạn vẫn làm loại việc này như hiện nay.",
-                    "heldNote": "Hành động bị dừng trên một máy tính của bạn sẽ chờ trong Quyết định của tôi và chạy khi bạn phê duyệt. Mọi hành động bị dừng khác được ghi lại bên dưới và không tự chạy về sau.",
+                    "heldNote": "Tin nhắn ra bên ngoài, commit hoặc pull request bị dừng sẽ chờ 14 ngày trong “Quyết định của tôi” với đúng nội dung đó. Nếu bạn duyệt, đúng việc đó được làm, một lần. Hành động bị dừng trên một máy tính của bạn cũng chờ ở đó. Mọi hành động bị dừng khác, như xóa hoặc tiêu tín dụng, được ghi lại bên dưới và không tự chạy về sau.",
                     "loadError": "Chúng tôi không tải được thang tin cậy.",
                     "columnWork": "Việc Agent muốn làm",
                     "columnStatus": "Trạng thái",
@@ -12333,7 +12406,8 @@
                         "byHand": "Bắt đầu thủ công",
                         "schedule": "Bắt đầu theo lịch",
                         "contentChange": "Bắt đầu sau khi nội dung thay đổi",
-                        "templateUpdate": "Bắt đầu sau khi cập nhật mẫu"
+                        "templateUpdate": "Bắt đầu sau khi cập nhật mẫu",
+                        "formerMember": "Do một thành viên cũ bắt đầu"
                     },
                     "notes": {
                         "buildNotStarted": "GitHub không bắt đầu bản dựng của trang web. Hãy kiểm tra kết nối GitHub rồi triển khai lại.",
@@ -12342,6 +12416,16 @@
                         "timedOut": "Nền tảng ngừng chờ trước khi trang web trả lời. Có thể trang đã lên mạng sau đó: hãy mở để kiểm tra hoặc triển khai lại.",
                         "canceled": "Đã dừng, hoặc được thay bằng một lần triển khai mới hơn.",
                         "unknown": "Không ghi lại được lần triển khai này kết thúc ra sao. Hãy mở trang web để kiểm tra hoặc triển khai lại."
+                    },
+                    "goBack": {
+                        "action": "Quay lại phiên bản này",
+                        "title": "Quay lại phiên bản trước?",
+                        "what": "Trang web của {date} sẽ trực tuyến trở lại. Các mục và văn bản vẫn giữ nguyên như hiện tại.",
+                        "next": "Lần triển khai tiếp theo sẽ lại đưa phiên bản mới nhất lên mạng.",
+                        "version": "Phiên bản {version}",
+                        "confirm": "Quay lại",
+                        "cancel": "Hủy",
+                        "noAnswer": "Không có phản hồi. Trang web có thể đang quay lại rồi: hãy xem lịch sử trước khi thử lại."
                     }
                 },
                 "noProviderAlert": {
@@ -12405,7 +12489,8 @@
                         "saveSettingsBeforeDeploymentFailed": "Thất bại trong lưu cài đặt trước triển khai",
                         "updateSuccess": "Kho lưu trữ được cập nhật thành công",
                         "updateFailed": "Thất bại trong cập nhật kho lưu trữ",
-                        "updateError": "Đã xảy ra lỗi khi cập nhật kho lưu trữ"
+                        "updateError": "Đã xảy ra lỗi khi cập nhật kho lưu trữ",
+                        "startFileAdded": "Tệp khởi chạy cho {provider} đã được thêm vào kho lưu trữ của trang web."
                     },
                     "info": {
                         "deployInfo": "Triển khai thường mất 1-3 phút. Bạn sẽ nhận được URL khi hoàn tất.",
@@ -13412,7 +13497,7 @@
                     },
                     "missingBuildValue": {
                         "title": "Thiếu một giá trị build: {names}",
-                        "suggestion": "Đặt nó trong Cài đặt ▸ Môi trường, rồi dựng lại."
+                        "suggestion": "Đặt nó trên trang Triển khai, trong mục Môi trường, rồi dựng lại."
                     },
                     "secretInImage": {
                         "title": "Một secret lẽ ra đã bị công bố bên trong image: {name}",
@@ -13916,7 +14001,7 @@
                             "specUnavailable": "Ứng dụng này chưa có đặc tả dùng được.",
                             "secureStorageUnavailable": "Bộ lưu trữ an toàn chưa được cấu hình trên bản cài đặt này nên không thể lưu giá trị.",
                             "storeUnavailable": "Kho lưu môi trường hiện không khả dụng. Không có gì thay đổi.",
-                            "tooLarge": "Tệp này lớn hơn 1 MiB.",
+                            "tooLarge": "Tệp này lớn hơn {size} KiB hoặc có hơn {lines} dòng.",
                             "tooMany": "Tệp này có nhiều dòng hơn mức cho phép.",
                             "forbidden": "Bạn cần quyền chỉnh sửa ứng dụng này để nhập giá trị.",
                             "invalid": "Đây không phải là tệp .env mà Ever Works đọc được."
@@ -13941,6 +14026,10 @@
                             "rateLimited": "Quá nhiều lần xoay vòng. Hãy thử lại sau.",
                             "forbidden": "Bạn cần quyền chỉnh sửa ứng dụng này để xoay giá trị."
                         }
+                    },
+                    "asked": {
+                        "set": "{name} đã được đặt. Bản dựng tiếp theo sẽ dùng giá trị này.",
+                        "readOnly": "{name} chưa được đặt. Những người có quyền chỉnh sửa ứng dụng này có thể đặt tại đây."
                     }
                 },
                 "dependencies": {
@@ -15378,7 +15467,8 @@
                 "taskNeedsAgent": "{slug} cần một Agent",
                 "taskStalled": "{slug} không thay đổi trong {days} ngày",
                 "repeatFailing": "Một lịch trình liên tục thất bại",
-                "repeatPaused": "Một lịch trình đã bị tạm dừng"
+                "repeatPaused": "Một lịch trình đã bị tạm dừng",
+                "goalCheckFailing": "Không đọc được con số của một mục tiêu"
             },
             "messages": {
                 "aiCreditsDepleted": "Tín dụng {provider} của bạn đã hết. Hãy thêm tín dụng để tiếp tục.",
@@ -15441,7 +15531,8 @@
                 "repeatFailing": "“{schedule}” đã thất bại {failures} lần liên tiếp. Lịch này tự tạm dừng sau {limit} lần thất bại liên tiếp.",
                 "repeatFailingError": "“{schedule}” đã thất bại {failures} lần liên tiếp. Lỗi gần nhất: {error} Lịch này tự tạm dừng sau {limit} lần thất bại liên tiếp.",
                 "repeatPaused": "“{schedule}” đã thất bại {failures} lần liên tiếp và đang tạm dừng. Hãy khắc phục nguyên nhân rồi tiếp tục lịch này trong Lịch trình.",
-                "repeatPausedError": "“{schedule}” đã thất bại {failures} lần liên tiếp và đang tạm dừng. Lỗi gần nhất: {error} Hãy khắc phục nguyên nhân rồi tiếp tục lịch này trong Lịch trình."
+                "repeatPausedError": "“{schedule}” đã thất bại {failures} lần liên tiếp và đang tạm dừng. Lỗi gần nhất: {error} Hãy khắc phục nguyên nhân rồi tiếp tục lịch này trong Lịch trình.",
+                "goalCheckFailing": "{failures} lần kiểm tra gần nhất của mục tiêu “{goal}” đều thất bại. {reason} Con số có thể đã cũ."
             },
             "actions": {
                 "addCredits": "Thêm tín dụng",
@@ -15465,7 +15556,8 @@
                 "review": "Xem xét",
                 "openSharing": "Mở phần chia sẻ",
                 "seeFailedRun": "Xem lượt chạy thất bại",
-                "openSchedules": "Mở Lịch trình"
+                "openSchedules": "Mở Lịch trình",
+                "openGoal": "Mở mục tiêu"
             },
             "phrases": {
                 "anAgent": "Một Agent",
@@ -15495,7 +15587,14 @@
                 "statusBlocked": "Bị chặn",
                 "statusDone": "Hoàn thành",
                 "statusCancelled": "Đã hủy",
-                "someone": "Ai đó"
+                "someone": "Ai đó",
+                "goalKeyRefused": "Nguồn từ chối khóa.",
+                "goalNotReachable": "Không thể kết nối tới nguồn.",
+                "goalNumberMissing": "Nguồn không có con số này.",
+                "goalCapReached": "Đã đạt giới hạn chi tiêu nên nguồn không được hỏi.",
+                "goalNotConnected": "Nguồn chưa được cài đặt hoặc đang tắt.",
+                "goalSettingsMissing": "Một cài đặt của nguồn còn thiếu hoặc sai.",
+                "goalNoAnswer": "Nguồn không đưa ra câu trả lời dùng được."
             }
         },
         "goalsPage": {
@@ -15543,6 +15642,7 @@
                 },
                 "nextCheckPrefix": "Lần kiểm tra tiếp theo:",
                 "windowPrefix": "Khoảng thời gian:",
+                "lastCheckFailed": "Lần kiểm tra gần nhất thất bại",
                 "window": {
                     "day": "Hàng ngày",
                     "week": "Hàng tuần",
@@ -15683,9 +15783,27 @@
                 "checkFrequency": "Tần suất kiểm tra",
                 "minutes": "{count} phút",
                 "nextCheck": "Lần kiểm tra tiếp theo",
+                "lastGoodCheck": "Lần kiểm tra thành công gần nhất",
                 "deadline": "Hạn chót",
                 "noDeadline": "Không thời hạn",
                 "lastObserved": "Lần đo gần nhất"
+            },
+            "check": {
+                "failed": "Lần kiểm tra gần nhất thất bại.",
+                "lastGood": "Lần kiểm tra thành công gần nhất: {date}. Con số có thể đã cũ.",
+                "neverGood": "Chưa có lần kiểm tra nào thành công.",
+                "openSource": "Mở cài đặt của nguồn",
+                "openPlugins": "Mở Plugin",
+                "openUsage": "Mở mức sử dụng và giới hạn",
+                "reasons": {
+                    "keyRefused": "Nguồn từ chối khóa. Hãy nhập khóa mới.",
+                    "notReachable": "Không thể kết nối tới nguồn.",
+                    "numberMissing": "Nguồn không có con số này. Hãy kiểm tra chỉ số của mục tiêu này.",
+                    "capReached": "Đã đạt giới hạn chi tiêu nên nguồn không được hỏi.",
+                    "notConnected": "Nguồn chưa được cài đặt hoặc đang tắt.",
+                    "settingsMissing": "Một cài đặt của nguồn còn thiếu hoặc sai.",
+                    "noAnswer": "Nguồn không đưa ra câu trả lời dùng được."
+                }
             },
             "outcome": {
                 "hint": "Mục tiêu này đã kết thúc như thế nào. Kết quả được tự động đặt khi đánh giá và bạn luôn có thể thay đổi.",
@@ -16507,7 +16625,8 @@
                 "permissionMissing": "Khóa hoạt động nhưng không được phép đọc các sự kiện này. Hãy cấp quyền còn thiếu tại dịch vụ hoặc nhập khóa khác bên dưới.",
                 "rateLimited": "Dịch vụ giới hạn tần suất truy vấn. Việc đọc sẽ tự tiếp tục, bạn không cần làm gì.",
                 "unreachable": "Không thể kết nối tới dịch vụ. Việc đọc sẽ tự tiếp tục ngay khi dịch vụ phản hồi. Nếu tình trạng này kéo dài, hãy kiểm tra cài đặt bên dưới.",
-                "failed": "Đã xảy ra lỗi khi đọc. Hãy kiểm tra cài đặt bên dưới rồi lưu. Nếu vẫn không được, hãy báo cho người vận hành bản cài đặt này."
+                "failed": "Đã xảy ra lỗi khi đọc. Hãy kiểm tra cài đặt bên dưới rồi lưu. Nếu vẫn không được, hãy báo cho người vận hành bản cài đặt này.",
+                "notAMember": "Ứng dụng không còn trong kênh, hoặc kênh không còn tồn tại. Hãy mời lại ứng dụng để nó đọc những gì đã bỏ lỡ, hoặc bỏ kênh khỏi phần cài đặt bên dưới."
             },
             "olderItems": {
                 "title": "Mục cũ hơn",
@@ -16535,7 +16654,8 @@
                     "rateLimited": "Dịch vụ giới hạn tần suất truy vấn. Hãy đợi vài phút rồi thử lại.",
                     "unreachable": "Không kết nối được với dịch vụ. Hãy thử lại sau vài phút.",
                     "failed": "Đã xảy ra lỗi khi đọc. Hãy kiểm tra phần cài đặt này rồi thử lại. Nếu vẫn không được, hãy báo cho người vận hành bản cài đặt này.",
-                    "notConfigured": "Còn thiếu một cài đặt. Hãy điền phần cài đặt của {name}, lưu lại rồi thử lại."
+                    "notConfigured": "Còn thiếu một cài đặt. Hãy điền phần cài đặt của {name}, lưu lại rồi thử lại.",
+                    "notAMember": "Ứng dụng không còn trong kênh, hoặc kênh không còn tồn tại. Hãy mời lại ứng dụng rồi thử lại."
                 }
             },
             "builtIn": "Tích hợp sẵn",
@@ -19355,10 +19475,19 @@
                 "rateLimit": "GitHub hiện đang giới hạn số yêu cầu và chưa bắt đầu bản dựng. Hãy thử lại sau vài phút. Các trang của bạn không bị thay đổi.",
                 "unavailable": "GitHub không phản hồi như mong đợi và chưa bắt đầu bản dựng. Hãy thử lại sau vài phút. Các trang của bạn không bị thay đổi.",
                 "workflowNotFound": "GitHub không tìm thấy workflow triển khai của kho lưu trữ này. Hãy kiểm tra xem Actions đã được bật và nhánh mặc định có workflow chưa, rồi thử lại. Các trang của bạn không bị thay đổi.",
-                "workflowRejected": "GitHub không chấp nhận workflow triển khai của kho lưu trữ này. Hãy mở thẻ Actions để xem lý do, rồi thử lại. Các trang của bạn không bị thay đổi."
+                "workflowRejected": "GitHub không chấp nhận workflow triển khai của kho lưu trữ này. Hãy mở thẻ Actions để xem lý do, rồi thử lại. Các trang của bạn không bị thay đổi.",
+                "startFileNotAdded": "Bản dựng chưa bắt đầu: không thể thêm tệp khởi chạy của nhà cung cấp lưu trữ này vào kho lưu trữ của trang web. Hãy kiểm tra xem tài khoản đã kết nối có quyền ghi vào nhánh và quy trình làm việc hay không, và nhánh có bị bảo vệ không. Các trang của bạn không bị thay đổi.",
+                "startFileUnknown": "Bản dựng chưa bắt đầu: mẫu của trang web này không có tệp khởi chạy cho nhà cung cấp lưu trữ này. Hãy chọn nhà cung cấp khác hoặc mẫu khác. Các trang của bạn không bị thay đổi."
             },
             "updateRepositoryFailed": "Cập nhật kho lưu trữ thất bại",
-            "updateSettingsFailed": "Cập nhật cài đặt mẫu Work thất bại"
+            "updateSettingsFailed": "Cập nhật cài đặt mẫu Work thất bại",
+            "goBack": {
+                "versionUnknown": "Lần triển khai này không cho biết đó là phiên bản nào nên không thể sử dụng.",
+                "inProgress": "Một lần triển khai của trang web này vẫn đang chạy. Hãy đợi đến khi xong rồi thử lại.",
+                "startFileTooOld": "Tệp khởi chạy của trang web này quá cũ cho việc này: tệp chỉ có thể triển khai phiên bản mới nhất. Trang web của bạn không bị thay đổi.",
+                "notStarted": "Trang web không quay lại phiên bản này. Lịch sử triển khai cho biết lý do. Phiên bản đang trực tuyến vẫn trực tuyến.",
+                "failed": "Trang web không quay lại phiên bản này. Hãy thử lại sau vài phút."
+            }
         }
     },
     "validation": {

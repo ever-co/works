@@ -1018,6 +1018,19 @@ describe('DefaultInboundEmailDispatcher', () => {
             );
         });
 
+        it('keeps the plain addresses the sender wants answers at, and tells the Task', async () => {
+            const svc = await agentOn('task-spawn');
+            const replyTo = ['nina@example.org', 'not an address'];
+            await svc.dispatch({ ...basePayload, replyTo });
+
+            expect(messages.save).toHaveBeenCalledWith(
+                expect.objectContaining({ replyToAddresses: ['nina@example.org'] }),
+            );
+            expect(taskSpawner.spawnTaskForInboundEmail).toHaveBeenCalledWith(
+                expect.objectContaining({ replyTo: ['nina@example.org'] }),
+            );
+        });
+
         it('keeps cc and the provider metadata', async () => {
             const svc = await agentOn('task-spawn');
             await svc.dispatch({

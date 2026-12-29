@@ -3,6 +3,7 @@ import type { Repository } from 'typeorm';
 import { Goal, GoalOutcome, GoalStatus } from '../../entities/goal.entity';
 import type { GoalMetricSample } from '../../entities/goal-metric-sample.entity';
 import type { MetricsFacadeService } from '../../facades/metrics.facade';
+import type { NotificationService } from '../../notifications/notification.service';
 import { GoalEvaluationService } from '../goal-evaluation.service';
 import { MIN_CHECK_FREQUENCY_MINUTES } from '../types';
 
@@ -62,12 +63,19 @@ function makeMocks() {
     const metricsFacade = {
         getMetricValue: jest.fn(),
     };
+    const notifications = {
+        notifyGoalCheckFailing: jest.fn(async () => undefined),
+        clearGoalCheckFailing: jest.fn(async () => undefined),
+    };
     const service = new GoalEvaluationService(
         goals as unknown as Repository<Goal>,
         samples as unknown as Repository<GoalMetricSample>,
         metricsFacade as unknown as MetricsFacadeService,
+        undefined,
+        undefined,
+        notifications as unknown as NotificationService,
     );
-    return { goals, samples, metricsFacade, service };
+    return { goals, samples, metricsFacade, notifications, service };
 }
 
 describe('GoalEvaluationService', () => {
@@ -176,6 +184,53 @@ describe('GoalEvaluationService', () => {
             expect(goal.status).toBe(GoalStatus.ACTIVE);
             expect(goal.outcome).toBeNull();
             expect(goal.currentValue).toBeNull();
+        });
+    });
+
+    describe('a number that cannot be read', () => {
+        const refusedKey = () => Object.assign(new Error('401 key xyz expired'), { status: 401 });
+
+        it('keeps why, counts it, and leaves the text of the source out', async () => {
+            const { service, metricsFacade, goals, notifications } = makeMocks();
+            metricsFacade.getMetricValue.mockRejectedValue(refusedKey());
+
+            await expect(service.evaluateOne(makeGoal())).rejects.toThrow('401');
+
+            expect(goals.update).toHaveBeenCalledWith(
+                { id: 'g1' },
+                { lastCheckError: 'keyRefused', failedChecks: 1 },
+            );
+            expect(notifications.notifyGoalCheckFailing).not.toHaveBeenCalled();
+        });
+
+        it.each([
+            [1, 0],
+            [2, 1],
+            [3, 0],
+        ])('after %i failures before it, tells the owner %i times', async (failedChecks, times) => {
+            const { service, metricsFacade, notifications } = makeMocks();
+            metricsFacade.getMetricValue.mockRejectedValue(refusedKey());
+
+            await expect(service.evaluateOne(makeGoal({ failedChecks }))).rejects.toThrow();
+
+            expect(notifications.notifyGoalCheckFailing).toHaveBeenCalledTimes(times);
+        });
+
+        it('is forgotten by a good check, and its notice is taken back', async () => {
+            const { service, metricsFacade, notifications } = makeMocks();
+            metricsFacade.getMetricValue.mockResolvedValue({
+                value: 214,
+                unit: 'orders',
+                at: '2026-07-19T00:00:00.000Z',
+            });
+            const goal = makeGoal({ lastCheckError: 'keyRefused', failedChecks: 4 });
+
+            await service.evaluateOne(goal);
+
+            expect(goal.lastCheckError).toBeNull();
+            expect(goal.failedChecks).toBe(0);
+            expect(goal.lastCheckedAt).toBeInstanceOf(Date);
+            expect(notifications.clearGoalCheckFailing).toHaveBeenCalledWith('u1', 'g1');
         });
     });
 

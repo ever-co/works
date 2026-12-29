@@ -740,10 +740,16 @@
                 "action": "Conectar Slack",
                 "close": "Fechar",
                 "enable": "Ativar Slack",
-                "enabled": "O Slack está conectado",
-                "enabledToast": "Slack conectado",
+                "enabled": "O Slack está ativado.",
+                "enabledToast": "O Slack está ativado",
                 "enableFailed": "Não foi possível ativar o Slack. Tente novamente.",
-                "advancedSettings": "Configurações avançadas"
+                "advancedSettings": "Configurações avançadas",
+                "checking": "Verificando a conexão…",
+                "tokenMissing": "Adicione um token acima e salve para conectar.",
+                "tokenRefused": "O Slack não aceitou o token. Digite um novo acima e salve.",
+                "notChecked": "Não foi possível verificar a conexão agora. Você pode continuar e tentar mais tarde.",
+                "connectedTo": "Conectado a {workspace}.",
+                "opensInNewTab": "(abre em uma nova aba)"
             },
             "discord": {
                 "name": "Discord",
@@ -1205,6 +1211,7 @@
                 "send_message": "Enviar mensagem",
                 "budget_override": "Substituição de orçamento",
                 "merge_pull_request": "Mesclar pull request",
+                "publish": "Publicar",
                 "other": "Ação"
             },
             "riskFlags": {
@@ -1225,6 +1232,50 @@
             "proposal": {
                 "fileEdit": "Nova versão proposta de {file} ({bytes} bytes): será gravada exatamente como mostrada se você aprovar",
                 "escalation": "Encerra o escalonamento {id}. A aprovação não reinicia o trabalho que aguardava por ele."
+            },
+            "held": {
+                "heading": "O que o agente quer fazer",
+                "waiting": "Espera pelo seu sim até {date}.",
+                "waitingLong": "Isto espera há uma semana. Sem a sua resposta, é descartado em {date}.",
+                "running": "Aprovado. Está sendo feito agora.",
+                "done": "Feito, {date}.",
+                "failed": "Não foi possível fazer: {reason}",
+                "expired": "Ninguém respondeu a tempo, então foi descartado e nada aconteceu.",
+                "switchedOff": "Este tipo de trabalho está desativado agora, então foi descartado e nada aconteceu.",
+                "rejected": "Rejeitado. Nada aconteceu.",
+                "changed": "Isto mudou desde então. Veja de novo e confirme.",
+                "change": {
+                    "branchMoved": "A branch tem commits novos desde que o agente escreveu isto."
+                },
+                "approveSend": "Aprovar e enviar",
+                "approvePublish": "Aprovar e publicar",
+                "confirmSend": "Confirmar e enviar",
+                "confirmPublish": "Confirmar e publicar",
+                "approved": "Aprovado. Está sendo feito agora.",
+                "unreadable": "Não foi possível ler o que esta decisão faria. Leia antes de responder.",
+                "readAgain": "Ler de novo",
+                "rest": "Também vai junto ({count})",
+                "line": {
+                    "to": "Para",
+                    "cc": "Cópia",
+                    "bcc": "Cópia oculta",
+                    "subject": "Assunto",
+                    "channelId": "Canal",
+                    "branch": "Branch",
+                    "message": "Mensagem do commit",
+                    "title": "Título",
+                    "head": "Da branch",
+                    "base": "Para a branch"
+                },
+                "problem": {
+                    "contentChanged": "O conteúdo foi alterado depois de parado. Peça de novo ao agente.",
+                    "switchedOff": "Este tipo de trabalho está desativado agora. O nível é alterado em Configurações → Segurança dos agentes.",
+                    "paused": "O trabalho está em pausa. Retome-o e peça mais uma vez ao agente.",
+                    "checkedByInbox": "A caixa do agente verifica cada mensagem, então esta espera lá como uma decisão própria.",
+                    "agentGone": "O agente foi excluído.",
+                    "toolGone": "O agente não pode mais fazer isto. Verifique as permissões dele e peça de novo.",
+                    "interrupted": "O servidor parou no meio. Verifique se foi feito antes de pedir de novo ao agente."
+                }
             }
         },
         "inbox": {
@@ -2977,7 +3028,9 @@
                     "back": "Voltar ao e-mail",
                     "introduction": "Em {date}, {sender} escreveu:",
                     "missing": "Não foi possível abrir o e-mail que você quer responder. Abra-o na caixa de entrada e clique em Responder novamente.",
-                    "writeNew": "Escrever um novo e-mail"
+                    "writeNew": "Escrever um novo e-mail",
+                    "answersGoTo": "As respostas vão para {address}.",
+                    "answersCheck": "O e-mail em si veio de {sender}, que é outro domínio. Verifique se este endereço está certo antes de responder."
                 },
                 "sender": {
                     "none": "Este agente ainda não tem um endereço para enviar.",
@@ -3334,7 +3387,7 @@
                 "subtitle": "Aqui você só pode restringir. Para um agente poder fazer mais, altere a escada do espaço de trabalho.",
                 "openLadder": "Abrir a escada do espaço de trabalho",
                 "startingNote": "Onde uma configuração inicial ainda não é aplicada, {agent} continua fazendo esse tipo de trabalho como hoje. Escolha um nível aqui para aplicá-lo só a {agent}.",
-                "heldNote": "Uma ação parada em um dos seus computadores espera em Minhas decisões e é executada quando você a aprova. Qualquer outra ação parada fica registrada em Configurações → Segurança dos agentes e não é executada depois por conta própria.",
+                "heldNote": "Uma mensagem parada para pessoas de fora, um commit ou um pull request espera 14 dias em “Minhas decisões” com o conteúdo exato. Se você aprovar, é feito exatamente isso, uma vez. Uma ação parada em um dos seus computadores também espera lá. Qualquer outra ação parada, como excluir algo ou gastar créditos, fica anotada em Configurações → Segurança dos agentes e não roda depois por conta própria.",
                 "guardrails": "O que este agente propõe também segue as salvaguardas dele. Se houver divergência, vale a regra mais rígida.",
                 "openGuardrails": "Abrir as salvaguardas",
                 "count": "Definido para este agente: {count} de {total} tipos de trabalho",
@@ -4515,7 +4568,9 @@
                 "runEndedNotSaved": "A execução terminou antes do previsto e não foi possível salvar as alterações dela.",
                 "answerRoutingFailed": "Salvo, mas não foi possível enviá-lo à execução como resposta à pergunta. Confira a pergunta na Caixa de entrada e responda lá se ela ainda estiver aberta.",
                 "answerTooLong": "Salvo, mas não enviado como resposta à pergunta: tem mais de {limit} caracteres. Encurte o texto e envie de novo, ou responda na Caixa de entrada.",
-                "answerWithdrawn": "A resposta anterior a \"{question}\" foi retirada. Falta uma nova."
+                "answerWithdrawn": "A resposta anterior a \"{question}\" foi retirada. Falta uma nova.",
+                "approvedActionDone": "O que foi aprovado está feito: {action}",
+                "approvedActionFailed": "Não foi possível fazer o que foi aprovado: {action}. O motivo está na decisão, em “Minhas decisões”."
             },
             "changesSheet": {
                 "title": "Alterações",
@@ -4740,7 +4795,13 @@
                 "saveFailed": "Falha ao salvar",
                 "targetRequired": "Escolha um destino primeiro.",
                 "bindFailed": "Falha ao vincular",
-                "unbindFailed": "Falha ao desvincular"
+                "unbindFailed": "Falha ao desvincular",
+                "alreadyAttached": "Esta habilidade já está vinculada ali.",
+                "contentUse": "Usar também quando o conteúdo é escrito",
+                "contentUseTooLong": "Longa demais para escrever conteúdo: ela ficaria de fora.",
+                "attachedTimes": "{count, plural, =2 {Vinculada duas vezes} one {Vinculada # vez} other {Vinculada # vezes}}",
+                "removeOne": "Remover uma",
+                "bindingChangeFailed": "A alteração não foi salva. Tente novamente."
             },
             "tabs": {
                 "label": "Seções de habilidades",
@@ -6063,6 +6124,7 @@
                     "memberInvited": "Membro Convidado",
                     "memberRoleChanged": "Função Alterada",
                     "memberRemoved": "Membro Removido",
+                    "memberLeft": "Membro Saiu",
                     "scheduleCreated": "Agendamento Criado",
                     "scheduleExecuted": "Agendamento Executado",
                     "scheduleSkipped": "Agendamento Ignorado",
@@ -6207,6 +6269,7 @@
                     "environmentPublished": "Ambiente Publicado",
                     "environmentDeleted": "Ambiente Excluído",
                     "skillInstalled": "Habilidade Instalada",
+                    "skillUpdated": "Habilidade Atualizada",
                     "skillAttachedToAgent": "Habilidade Atribuída ao Agente",
                     "skillInvoked": "Habilidade Usada",
                     "skillFileEdited": "Arquivo da Habilidade Editado",
@@ -6241,6 +6304,7 @@
                     "mcpBindingUpdated": "Ferramentas MCP Atualizadas",
                     "inboxItemCreated": "Decisão Solicitada",
                     "inboxItemAnswered": "Decisão Respondida",
+                    "inboxAnswerWithdrawn": "Resposta Retirada",
                     "memoryFactCreated": "Fato de Memory Adicionado",
                     "memoryFactUpdated": "Fato de Memory Atualizado",
                     "memoryFactForgotten": "Fato de Memory Esquecido",
@@ -6280,7 +6344,10 @@
                     "integrationWrite": "Gravação via Integração",
                     "integrationKeyCreated": "Chave de Integração Criada",
                     "integrationKeyRotated": "Chave de Integração Rotacionada",
-                    "integrationKeyRevoked": "Chave de Integração Revogada"
+                    "integrationKeyRevoked": "Chave de Integração Revogada",
+                    "safetyRungChanged": "Nível de Segurança Alterado",
+                    "safetyHeldActionExecuted": "Ação aprovada realizada",
+                    "safetyHeldActionFailed": "Ação aprovada com falha"
                 },
                 "statuses": {
                     "allStatuses": "Todos os Status",
@@ -6515,9 +6582,11 @@
                 "ideaFailed": "<b>{actor}</b>: não foi possível construir uma ideia",
                 "skillInvoked": "<b>{actor}</b>: {hasSubject, select, yes {habilidade “{subject}” usada} other {habilidade usada}}",
                 "skillInstalled": "<b>{actor}</b>: habilidade instalada",
+                "skillUpdated": "<b>{actor}</b>: {hasSubject, select, yes {habilidade “{subject}”} other {habilidade}} atualizada{hasVersion, select, yes { para a versão {version}} other {}}",
                 "skillAttachedToAgent": "<b>{actor}</b>: habilidade atribuída a um agente",
                 "inboxItemCreated": "<b>{actor}</b>: é necessária uma decisão sua",
                 "inboxItemAnswered": "<b>{actor}</b>: decisão respondida",
+                "inboxAnswerWithdrawn": "<b>{actor}</b>: resposta retirada",
                 "kbDocumentCreated": "<b>{actor}</b>: {hasSubject, select, yes {documento “{subject}” adicionado} other {documento adicionado}} à base de conhecimento",
                 "kbDocumentUpdated": "<b>{actor}</b>: {hasSubject, select, yes {documento “{subject}” atualizado} other {documento atualizado}} na base de conhecimento",
                 "kbReembedCompleted": "<b>{actor}</b>: índice de busca da base de conhecimento atualizado",
@@ -6530,6 +6599,10 @@
                 "deploymentCompleted": "<b>{actor}</b>: {status, select, pending {na fila a implantação de} in_progress {iniciada a implantação de} failed {falhou a implantação de} cancelled {interrompida a implantação de} other {concluída a implantação de}} {hasWork, select, yes {“{work}”} other {um Work}}",
                 "generationCompleted": "<b>{actor}</b>: {status, select, pending {na fila a geração de} in_progress {iniciada a geração de} failed {falhou a geração de} cancelled {interrompida a geração de} other {concluída a geração de}} {hasWork, select, yes {“{work}”} other {um Work}}",
                 "memoryFolderSynced": "<b>{actor}</b>: {hasSubject, select, yes {pasta de Memory “{subject}” sincronizada} other {pasta de Memory sincronizada}}",
+                "safetyRungChanged": "<b>{actor}</b>: “{category, select, read_external {Navegar na web} write_internal {Escrever dentro do espaço de trabalho} write_destructive {Excluir sem cópia} message_internal {Enviar mensagem à minha equipe} message_external {Enviar e-mail a pessoas de fora} publish_external {Publicar ou mesclar} spend_metered {Gastar créditos} spend_commitment {Comprar, reembolsar, movimentar dinheiro} access_grant {Ampliar o próprio acesso} machine_run {Executar comandos em um computador} machine_admin {Alterar um computador} agent_fanout {Contratar agentes, definir agendamentos} other {tipo de trabalho}}” alterado de “{before, select, off {Desativado} draft {Rascunho} ask {Perguntar} auto {Automático} start {Configuração inicial} other {outro nível}}” para “{after, select, off {Desativado} draft {Rascunho} ask {Perguntar} auto {Automático} start {Configuração inicial} other {outro nível}}”{scope, select, agent {{hasAgent, select, yes { para {agent}} other { para um agente}}} other {}}{hasNote, select, yes {: “{note}”} other {}}",
+                "safetyHeldActionExecuted": "<b>{actor}</b> fez o que foi aprovado{hasSubject, select, yes {: “{subject}”} other {}}",
+                "safetyHeldActionFailed": "<b>{actor}</b> não conseguiu fazer o que foi aprovado{hasSubject, select, yes {: “{subject}”} other {}}",
+                "memberLeft": "<b>{actor}</b>: saída de {hasWork, select, yes {“{work}”} other {um Work}}",
                 "appSpecNewerAccepted": "<b>{actor}</b>: {hasVersion, select, yes {arquivo App spec da versão {version}} other {arquivo App spec mais recente}} aceito da forma como é lido{hasWork, select, yes { para “{work}”} other {}}"
             },
             "seen": {
@@ -9386,7 +9459,7 @@
                     "title": "A escada de confiança",
                     "subtitle": "Um nível por vez. Nada sobe sozinho.",
                     "notEnforcedNote": "Uma configuração inicial ainda não é aplicada. Até você escolher um nível, seus agentes continuam fazendo esse tipo de trabalho como hoje.",
-                    "heldNote": "Uma ação parada em um dos seus computadores espera em Minhas decisões e é executada quando você a aprova. Qualquer outra ação parada fica registrada abaixo e não é executada depois por conta própria.",
+                    "heldNote": "Uma mensagem parada para pessoas de fora, um commit ou um pull request espera 14 dias em “Minhas decisões” com o conteúdo exato. Se você aprovar, é feito exatamente isso, uma vez. Uma ação parada em um dos seus computadores também espera lá. Qualquer outra ação parada, como excluir algo ou gastar créditos, fica anotada abaixo e não roda depois por conta própria.",
                     "loadError": "Não conseguimos carregar a escada de confiança.",
                     "columnWork": "O que o agente quer fazer",
                     "columnStatus": "Status",
@@ -12333,7 +12406,8 @@
                         "byHand": "Iniciada manualmente",
                         "schedule": "Iniciada por um agendamento",
                         "contentChange": "Iniciada após uma mudança no conteúdo",
-                        "templateUpdate": "Iniciada após uma atualização do modelo"
+                        "templateUpdate": "Iniciada após uma atualização do modelo",
+                        "formerMember": "Iniciada por um antigo membro"
                     },
                     "notes": {
                         "buildNotStarted": "O GitHub não iniciou o build do site. Verifique sua conexão com o GitHub e implante novamente.",
@@ -12342,6 +12416,16 @@
                         "timedOut": "A plataforma parou de esperar antes que o site respondesse. Ele pode ter entrado no ar depois: abra-o para conferir ou implante novamente.",
                         "canceled": "Interrompida ou substituída por uma implantação mais recente.",
                         "unknown": "O fim desta implantação não foi registrado. Abra o site para conferir ou implante novamente."
+                    },
+                    "goBack": {
+                        "action": "Voltar a esta versão",
+                        "title": "Voltar a uma versão anterior?",
+                        "what": "O site de {date} volta a ficar on-line. Os itens e os textos ficam como estão agora.",
+                        "next": "A próxima implantação volta a colocar on-line a versão mais recente.",
+                        "version": "Versão {version}",
+                        "confirm": "Voltar",
+                        "cancel": "Cancelar",
+                        "noAnswer": "Não houve resposta. O site talvez já esteja voltando: veja o histórico antes de tentar de novo."
                     }
                 },
                 "noProviderAlert": {
@@ -12405,7 +12489,8 @@
                         "saveSettingsBeforeDeploymentFailed": "Falha ao salvar configurações antes da implantação",
                         "updateSuccess": "Repositório atualizado com sucesso",
                         "updateFailed": "Falha ao atualizar repositório",
-                        "updateError": "Ocorreu um erro ao atualizar o repositório"
+                        "updateError": "Ocorreu um erro ao atualizar o repositório",
+                        "startFileAdded": "O arquivo de início para {provider} foi adicionado ao repositório do site."
                     },
                     "info": {
                         "deployInfo": "A implantação geralmente leva de 1 a 3 minutos. Você receberá uma URL assim que estiver concluída.",
@@ -13412,7 +13497,7 @@
                     },
                     "missingBuildValue": {
                         "title": "Falta um valor de build: {names}",
-                        "suggestion": "Defina-o em Configurações ▸ Ambiente e refaça o build."
+                        "suggestion": "Defina-o na página Implantação, em Ambiente, e refaça o build."
                     },
                     "secretInImage": {
                         "title": "Um segredo teria sido publicado dentro da imagem: {name}",
@@ -13916,7 +14001,7 @@
                             "specUnavailable": "Esta app ainda não tem uma especificação utilizável.",
                             "secureStorageUnavailable": "O armazenamento seguro não está configurado nesta instalação, por isso os valores não podem ser salvos.",
                             "storeUnavailable": "O armazenamento do ambiente não está disponível agora. Nada foi alterado.",
-                            "tooLarge": "Este arquivo é maior que 1 MiB.",
+                            "tooLarge": "Este arquivo é maior que {size} KiB ou tem mais de {lines} linhas.",
                             "tooMany": "Este arquivo tem mais linhas do que o permitido.",
                             "forbidden": "Você precisa de acesso de edição a esta app para importar valores.",
                             "invalid": "Este não é um arquivo .env que o Ever Works consiga ler."
@@ -13941,6 +14026,10 @@
                             "rateLimited": "Rotações demais. Tente novamente mais tarde.",
                             "forbidden": "Você precisa de acesso de edição a esta app para rotacionar valores."
                         }
+                    },
+                    "asked": {
+                        "set": "{name} está definido. O próximo build vai usá-lo.",
+                        "readOnly": "{name} ainda não está definido. Quem tem acesso de edição a esta app pode defini-lo aqui."
                     }
                 },
                 "dependencies": {
@@ -15378,7 +15467,8 @@
                 "taskNeedsAgent": "{slug} precisa de um agente",
                 "taskStalled": "{slug} está parada há {days} dias",
                 "repeatFailing": "Um agendamento continua falhando",
-                "repeatPaused": "Um agendamento foi pausado"
+                "repeatPaused": "Um agendamento foi pausado",
+                "goalCheckFailing": "Não é possível ler o número de um objetivo"
             },
             "messages": {
                 "aiCreditsDepleted": "Seus créditos de {provider} acabaram. Adicione mais créditos para continuar.",
@@ -15441,7 +15531,8 @@
                 "repeatFailing": "“{schedule}” falhou {failures} vezes seguidas. Ele se pausa sozinho após {limit} falhas seguidas.",
                 "repeatFailingError": "“{schedule}” falhou {failures} vezes seguidas. Último erro: {error} Ele se pausa sozinho após {limit} falhas seguidas.",
                 "repeatPaused": "“{schedule}” falhou {failures} vezes seguidas e está pausado. Corrija a causa e depois retome-o em Agendamentos.",
-                "repeatPausedError": "“{schedule}” falhou {failures} vezes seguidas e está pausado. Último erro: {error} Corrija a causa e depois retome-o em Agendamentos."
+                "repeatPausedError": "“{schedule}” falhou {failures} vezes seguidas e está pausado. Último erro: {error} Corrija a causa e depois retome-o em Agendamentos.",
+                "goalCheckFailing": "As últimas {failures} verificações do objetivo “{goal}” falharam. {reason} O número pode estar desatualizado."
             },
             "actions": {
                 "addCredits": "Adicionar créditos",
@@ -15465,7 +15556,8 @@
                 "review": "Revisar",
                 "openSharing": "Abrir compartilhamento",
                 "seeFailedRun": "Ver a execução que falhou",
-                "openSchedules": "Abrir Agendamentos"
+                "openSchedules": "Abrir Agendamentos",
+                "openGoal": "Abrir objetivo"
             },
             "phrases": {
                 "anAgent": "Um agente",
@@ -15495,7 +15587,14 @@
                 "statusBlocked": "Bloqueado",
                 "statusDone": "Concluído",
                 "statusCancelled": "Cancelado",
-                "someone": "Alguém"
+                "someone": "Alguém",
+                "goalKeyRefused": "A fonte recusou a chave.",
+                "goalNotReachable": "Não foi possível acessar a fonte.",
+                "goalNumberMissing": "A fonte não tem esse número.",
+                "goalCapReached": "O limite de gastos foi atingido, por isso a fonte não foi consultada.",
+                "goalNotConnected": "A fonte não está instalada ou está desativada.",
+                "goalSettingsMissing": "Falta uma configuração da fonte ou ela está errada.",
+                "goalNoAnswer": "A fonte não deu uma resposta utilizável."
             }
         },
         "goalsPage": {
@@ -15543,6 +15642,7 @@
                 },
                 "nextCheckPrefix": "Próxima verificação:",
                 "windowPrefix": "Período:",
+                "lastCheckFailed": "A última verificação falhou",
                 "window": {
                     "day": "Diário",
                     "week": "Semanal",
@@ -15683,9 +15783,27 @@
                 "checkFrequency": "Frequência de verificação",
                 "minutes": "{count} min",
                 "nextCheck": "Próxima verificação",
+                "lastGoodCheck": "Última verificação bem-sucedida",
                 "deadline": "Prazo",
                 "noDeadline": "Sem prazo",
                 "lastObserved": "Última medição"
+            },
+            "check": {
+                "failed": "A última verificação falhou.",
+                "lastGood": "Última verificação bem-sucedida: {date}. O número pode estar desatualizado.",
+                "neverGood": "Nenhuma verificação funcionou até agora.",
+                "openSource": "Abrir as configurações da fonte",
+                "openPlugins": "Abrir Plugins",
+                "openUsage": "Abrir uso e limites",
+                "reasons": {
+                    "keyRefused": "A fonte recusou a chave. Insira uma nova.",
+                    "notReachable": "Não foi possível acessar a fonte.",
+                    "numberMissing": "A fonte não tem esse número. Confira a métrica deste objetivo.",
+                    "capReached": "O limite de gastos foi atingido, por isso a fonte não foi consultada.",
+                    "notConnected": "A fonte não está instalada ou está desativada.",
+                    "settingsMissing": "Falta uma configuração da fonte ou ela está errada.",
+                    "noAnswer": "A fonte não deu uma resposta utilizável."
+                }
             },
             "outcome": {
                 "hint": "Como este objetivo terminou. Definido automaticamente pela avaliação, e você sempre pode alterá-lo.",
@@ -16507,7 +16625,8 @@
                 "permissionMissing": "A chave funciona, mas não pode ler estes eventos. Conceda a ela a permissão que falta no serviço ou insira outra chave abaixo.",
                 "rateLimited": "O serviço limita a frequência das consultas. A leitura continua sozinha, você não precisa fazer nada.",
                 "unreachable": "Não é possível acessar o serviço. A leitura continua sozinha assim que ele responder. Se isso persistir, verifique as configurações abaixo.",
-                "failed": "Algo deu errado durante a leitura. Verifique as configurações abaixo e salve. Se isso não ajudar, avise o operador desta instalação."
+                "failed": "Algo deu errado durante a leitura. Verifique as configurações abaixo e salve. Se isso não ajudar, avise o operador desta instalação.",
+                "notAMember": "O aplicativo não está mais no canal, ou o canal não existe mais. Convide-o de novo e ele lerá o que perdeu, ou tire o canal das configurações abaixo."
             },
             "olderItems": {
                 "title": "Itens mais antigos",
@@ -16535,7 +16654,8 @@
                     "rateLimited": "O serviço limita a frequência das consultas. Espere alguns minutos e tente novamente.",
                     "unreachable": "Não é possível acessar o serviço. Tente novamente em alguns minutos.",
                     "failed": "Algo deu errado durante a leitura. Verifique estas configurações e tente novamente. Se isso não ajudar, avise o operador desta instalação.",
-                    "notConfigured": "Falta uma configuração. Preencha as configurações de {name}, salve e tente novamente."
+                    "notConfigured": "Falta uma configuração. Preencha as configurações de {name}, salve e tente novamente.",
+                    "notAMember": "O aplicativo não está mais no canal, ou o canal não existe mais. Convide-o de novo e tente outra vez."
                 }
             },
             "builtIn": "Integrado",
@@ -19355,10 +19475,19 @@
                 "rateLimit": "O GitHub está limitando as solicitações neste momento e não iniciou a compilação. Tente novamente em alguns minutos. Suas páginas não foram alteradas.",
                 "unavailable": "O GitHub não respondeu como esperado e não iniciou a compilação. Tente novamente em alguns minutos. Suas páginas não foram alteradas.",
                 "workflowNotFound": "O GitHub não encontra o fluxo de trabalho de implantação deste repositório. Verifique se o Actions está ativado e se o branch padrão contém o fluxo de trabalho e tente novamente. Suas páginas não foram alteradas.",
-                "workflowRejected": "O GitHub não aceita o fluxo de trabalho de implantação deste repositório. Abra a aba Actions para ver o motivo e tente novamente. Suas páginas não foram alteradas."
+                "workflowRejected": "O GitHub não aceita o fluxo de trabalho de implantação deste repositório. Abra a aba Actions para ver o motivo e tente novamente. Suas páginas não foram alteradas.",
+                "startFileNotAdded": "A compilação não começou: não foi possível adicionar o arquivo de início deste provedor de hospedagem ao repositório do site. Verifique se a conta conectada pode escrever na branch e nos fluxos de trabalho e se a branch não está protegida. Suas páginas não foram alteradas.",
+                "startFileUnknown": "A compilação não começou: o modelo deste site não tem um arquivo de início para este provedor de hospedagem. Escolha outro provedor ou outro modelo. Suas páginas não foram alteradas."
             },
             "updateRepositoryFailed": "Falha ao atualizar repositório",
-            "updateSettingsFailed": "Falha ao atualizar configurações do modelo de Work"
+            "updateSettingsFailed": "Falha ao atualizar configurações do modelo de Work",
+            "goBack": {
+                "versionUnknown": "Esta implantação não diz qual versão era, por isso não pode ser usada.",
+                "inProgress": "Uma implantação deste site ainda está em andamento. Espere terminar e tente de novo.",
+                "startFileTooOld": "O arquivo de início deste site é antigo demais para isso: ele só consegue implantar a versão mais recente. Seu site não foi alterado.",
+                "notStarted": "O site não voltou a esta versão. O histórico de implantações diz por quê. A versão que estava on-line continua on-line.",
+                "failed": "O site não voltou a esta versão. Tente de novo em alguns minutos."
+            }
         }
     },
     "validation": {

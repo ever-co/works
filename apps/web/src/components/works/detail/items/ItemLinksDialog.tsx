@@ -124,7 +124,7 @@ export function ItemLinksDialog({ workId, counts, onClose }: ItemLinksDialogProp
                 )}
 
                 <DialogFooter>
-                    <Button variant="secondary" onClick={onClose}>
+                    <Button variant="ghost" onClick={onClose}>
                         {tRuns('close')}
                     </Button>
                     {isAsking && (

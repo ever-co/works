@@ -614,7 +614,7 @@ export function TaskDeliverySection({
 
             {followUpOpened && (
                 <p
-                    className="mt-3 text-xs text-text-secondary"
+                    className="mt-3 text-xs text-text-secondary dark:text-text-secondary-dark"
                     role="status"
                     data-testid="task-delivery-follow-up-opened"
                 >

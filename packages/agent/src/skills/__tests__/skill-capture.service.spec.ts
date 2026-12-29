@@ -107,6 +107,7 @@ function setUp(options: { status?: string; logs?: Partial<AgentRunLog>[] } = {})
     const service = new SkillsService(
         skills as never,
         {
+            findBySkillId: jest.fn(async () => bindings),
             create: jest.fn(async (binding: Record<string, unknown>) => {
                 bindings.push(binding);
                 return binding;

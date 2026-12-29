@@ -152,6 +152,11 @@ export interface EmailInboundMessage {
 	 * never used for routing.
 	 */
 	readonly cc?: readonly string[];
+	/**
+	 * `Reply-To` mailboxes, bare: where the sender wants answers to go. Absent when the message
+	 * names none, and an answer then goes to `from`. Sender-written, like every other field.
+	 */
+	readonly replyTo?: readonly string[];
 	readonly subject: string;
 	readonly bodyText: string;
 	readonly bodyHtml?: string;
@@ -180,6 +185,42 @@ export const EMAIL_MESSAGE_ID_MAX_LENGTH = 255;
 
 /** Most `References` ids kept per message — the newest ones. */
 export const EMAIL_REFERENCES_MAX_IDS = 50;
+
+/** Most `Reply-To` mailboxes kept per message — the first ones. */
+export const EMAIL_REPLY_TO_MAX_ADDRESSES = 10;
+
+/** RFC 5321: the longest mailbox a server takes. */
+const EMAIL_ADDRESS_MAX_LENGTH = 254;
+
+/** Characters that end a bare mailbox, or make it two. */
+const NOT_IN_BARE_ADDRESS = /[\s<>,;"\p{Cc}]/u;
+
+/** `maria@example.com`: one `@`, something before it and a dotted domain after it. */
+function isBareEmailAddress(address: string): boolean {
+	if (address.length > EMAIL_ADDRESS_MAX_LENGTH) return false;
+	if (NOT_IN_BARE_ADDRESS.test(address)) return false;
+	const [mailbox, domain, ...rest] = address.split('@');
+	const hasBothParts = Boolean(mailbox) && Boolean(domain);
+	if (!hasBothParts || rest.length > 0) return false;
+	return domain.includes('.') && !domain.startsWith('.') && !domain.endsWith('.');
+}
+
+/**
+ * The `Reply-To` mailboxes an answer can go to: each once, at most
+ * {@link EMAIL_REPLY_TO_MAX_ADDRESSES}. The header is sender-written, so what is no plain address is
+ * left out; an empty list means that the answer goes to the sender.
+ */
+export function replyToAddresses(addresses: readonly string[] | undefined): string[] {
+	const kept = new Map<string, string>();
+	for (const written of addresses ?? []) {
+		const address = written.trim();
+		const key = address.toLowerCase();
+		if (!isBareEmailAddress(address) || kept.has(key)) continue;
+		kept.set(key, address);
+		if (kept.size === EMAIL_REPLY_TO_MAX_ADDRESSES) break;
+	}
+	return [...kept.values()];
+}
 
 /**
  * Normalize one RFC 5322 `msg-id` to the bare form the platform stores and

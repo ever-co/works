@@ -10,6 +10,7 @@ import {
     type AgentSettingsOrganization,
 } from '@/components/agents/AgentSettingsClient';
 import { AgentReposCard } from '@/components/agents/AgentReposCard';
+import { agentAiProviders } from '@/components/agents/agent-ai-providers';
 import { repoConnectionsAPI } from '@/lib/api/repo-connections';
 import { requestBrowserTimezone } from '@/lib/request-browser-timezone';
 import type { Agent } from '@/lib/api/agents';
@@ -25,9 +26,9 @@ function workspaceModelOf(
 }
 
 /** Nothing for an Agent of a Work: the Work can hold a key of its own, which this list leaves out. */
-async function readModelProviders(agent: Agent): Promise<ModelProviderView[]> {
+function providersWithKnownKeys(agent: Agent, installed: ModelProviderView[]): ModelProviderView[] {
     if (agent.workId) return [];
-    return modelAccountsAPI.providers().catch(() => []);
+    return installed;
 }
 
 export default async function AgentSettingsPage({ params }: { params: Promise<{ id: string }> }) {
@@ -43,14 +44,20 @@ export default async function AgentSettingsPage({ params }: { params: Promise<{ 
     // Runtime picker options. A failed read degrades to an empty list: the
     // picker still accepts a typed provider id, so a flaky plugins API never
     // blocks the settings page.
-    const [aiPlugins, modelDefaults, modelProviders] = await Promise.all([
+    const [aiPlugins, modelDefaults, installedProviders] = await Promise.all([
         pluginsAPI.listByCategory('ai-provider').catch(() => []),
         modelPoliciesAPI.workspace().catch(() => null),
-        readModelProviders(agent),
+        modelAccountsAPI.providers().catch(() => []),
     ]);
-    const aiProviders = aiPlugins
-        .map((plugin) => ({ id: plugin.id, name: plugin.name ?? plugin.id }))
-        .sort((a, b) => a.name.localeCompare(b.name));
+    const switchedOn = aiPlugins.map((plugin) => ({
+        id: plugin.id,
+        name: plugin.name ?? plugin.id,
+    }));
+    const workspaceModel = workspaceModelOf(modelDefaults);
+    const aiProviders = agentAiProviders(switchedOn, installedProviders, [
+        agent.aiProviderId,
+        workspaceModel?.providerPluginId,
+    ]);
 
     // Environments — published rows only for the Runtime "Environment"
     // picker (server refuses draft assignment with a 422; this filter is
@@ -92,8 +99,8 @@ export default async function AgentSettingsPage({ params }: { params: Promise<{ 
                 agent={agent}
                 organization={organization}
                 aiProviders={aiProviders}
-                workspaceModel={workspaceModelOf(modelDefaults)}
-                modelProviders={modelProviders}
+                workspaceModel={workspaceModel}
+                modelProviders={providersWithKnownKeys(agent, installedProviders)}
                 canManageModels={modelDefaults?.canManage ?? false}
                 environments={environments}
             />

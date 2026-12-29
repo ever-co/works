@@ -30,7 +30,7 @@ Before you start, decide which type you are building:
 
 ## Prerequisites
 
-- Node.js >= 20
+- Node.js >= 26
 - pnpm (never npm or yarn)
 - Familiarity with the [Creating a Plugin](./creating-a-plugin.md) guide
 - The monorepo cloned and dependencies installed (`pnpm install`)

@@ -180,6 +180,11 @@ export interface InboxSessionAttentionClearedInput {
     note?: string | null;
 }
 
+export interface InboxReminder {
+    title: string;
+    message: string;
+}
+
 export interface InboxProducer {
     /** Mirror a freshly-recorded escalation as an inbox item. */
     escalationRaised(input: InboxEscalationRaisedInput): Promise<void>;
@@ -205,6 +210,10 @@ export interface InboxProducer {
     escalationResolved?(input: InboxEscalationResolvedInput): Promise<void>;
     /** My Decisions: the proposal twin of {@link escalationResolved}. */
     proposalDecided?(input: InboxProposalDecidedInput): Promise<void>;
+    /** The platform dropped a proposal nobody had decided: its item is put aside, not answered. */
+    proposalDropped?(proposalId: string): Promise<void>;
+    /** An open approval nobody answered for days: unread again, with one more notification. */
+    proposalReminder?(proposalId: string, reminder: InboxReminder): Promise<void>;
     /** FL-05: file (once per attention key) the item for a session that needs its person. */
     sessionAttentionRaised?(input: InboxSessionAttentionRaisedInput): Promise<void>;
     /** FL-05: close that item — answered, or expired with its session. */

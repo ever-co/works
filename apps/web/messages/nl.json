@@ -740,10 +740,16 @@
                 "action": "Slack verbinden",
                 "close": "Sluiten",
                 "enable": "Slack inschakelen",
-                "enabled": "Slack is verbonden",
-                "enabledToast": "Slack verbonden",
+                "enabled": "Slack staat aan.",
+                "enabledToast": "Slack staat aan",
                 "enableFailed": "Slack kon niet worden ingeschakeld. Probeer het opnieuw.",
-                "advancedSettings": "Geavanceerde instellingen"
+                "advancedSettings": "Geavanceerde instellingen",
+                "checking": "De verbinding wordt gecontroleerd…",
+                "tokenMissing": "Vul hierboven een token in en sla het op om verbinding te maken.",
+                "tokenRefused": "Slack heeft het token niet geaccepteerd. Vul hierboven een nieuw token in en sla het op.",
+                "notChecked": "De verbinding kon nu niet worden gecontroleerd. Je kunt verdergaan en het later proberen.",
+                "connectedTo": "Verbonden met {workspace}.",
+                "opensInNewTab": "(opent in een nieuw tabblad)"
             },
             "discord": {
                 "name": "Discord",
@@ -1205,6 +1211,7 @@
                 "send_message": "Bericht versturen",
                 "budget_override": "Budgetoverschrijving",
                 "merge_pull_request": "Pull request samenvoegen",
+                "publish": "Publiceren",
                 "other": "Actie"
             },
             "riskFlags": {
@@ -1225,6 +1232,50 @@
             "proposal": {
                 "fileEdit": "Voorgestelde nieuwe versie van {file} ({bytes} bytes): wordt precies zo opgeslagen als hier getoond wanneer je goedkeurt",
                 "escalation": "Sluit escalatie {id}. Door goed te keuren start het werk dat erop wachtte niet opnieuw."
+            },
+            "held": {
+                "heading": "Wat de agent wil doen",
+                "waiting": "Wacht op je ja tot {date}.",
+                "waitingLong": "Dit wacht al een week. Zonder je antwoord vervalt het op {date}.",
+                "running": "Goedgekeurd. Het wordt nu gedaan.",
+                "done": "Gedaan, {date}.",
+                "failed": "Het kon niet worden gedaan: {reason}",
+                "expired": "Niemand antwoordde op tijd. Het is vervallen en er is niets gebeurd.",
+                "switchedOff": "Dit soort werk staat nu uit. Het is vervallen en er is niets gebeurd.",
+                "rejected": "Afgewezen. Er is niets gebeurd.",
+                "changed": "Dit is sindsdien veranderd. Kijk nog eens en bevestig.",
+                "change": {
+                    "branchMoved": "De branch heeft nieuwe commits sinds de agent dit schreef."
+                },
+                "approveSend": "Goedkeuren en versturen",
+                "approvePublish": "Goedkeuren en publiceren",
+                "confirmSend": "Bevestigen en versturen",
+                "confirmPublish": "Bevestigen en publiceren",
+                "approved": "Goedgekeurd. Het wordt nu gedaan.",
+                "unreadable": "Wat deze beslissing doet kon niet worden gelezen. Lees het voordat je antwoordt.",
+                "readAgain": "Opnieuw lezen",
+                "rest": "Gaat ook mee ({count})",
+                "line": {
+                    "to": "Aan",
+                    "cc": "Kopie",
+                    "bcc": "Blinde kopie",
+                    "subject": "Onderwerp",
+                    "channelId": "Kanaal",
+                    "branch": "Branch",
+                    "message": "Commitbericht",
+                    "title": "Titel",
+                    "head": "Van branch",
+                    "base": "Naar branch"
+                },
+                "problem": {
+                    "contentChanged": "De inhoud is gewijzigd nadat het was gestopt. Vraag het de agent opnieuw.",
+                    "switchedOff": "Dit soort werk staat nu uit. Je wijzigt het niveau in Instellingen → Veiligheid.",
+                    "paused": "Het werk is gepauzeerd. Start het weer en vraag het de agent nog een keer.",
+                    "checkedByInbox": "De inbox van de agent controleert elk bericht. Dit bericht wacht daar als eigen beslissing.",
+                    "agentGone": "De agent is verwijderd.",
+                    "toolGone": "De agent mag dit niet meer. Controleer de rechten en vraag het opnieuw.",
+                    "interrupted": "De server stopte halverwege. Controleer of het is gedaan voordat je de agent opnieuw vraagt."
+                }
             }
         },
         "inbox": {
@@ -2977,7 +3028,9 @@
                     "back": "Terug naar de e-mail",
                     "introduction": "Op {date} schreef {sender}:",
                     "missing": "De e-mail die je wilt beantwoorden kon niet worden geopend. Open hem vanuit de inbox en klik opnieuw op Beantwoorden.",
-                    "writeNew": "Nieuwe e-mail opstellen"
+                    "writeNew": "Nieuwe e-mail opstellen",
+                    "answersGoTo": "Antwoorden gaan naar {address}.",
+                    "answersCheck": "De e-mail zelf kwam van {sender}, dat is een ander domein. Controleer of dit adres klopt voordat je antwoordt."
                 },
                 "sender": {
                     "none": "Deze agent heeft nog geen adres om vanaf te verzenden.",
@@ -3334,7 +3387,7 @@
                 "subtitle": "Hier kun je alleen beperken. Mag een agent meer doen, wijzig dan de ladder van de werkruimte.",
                 "openLadder": "Ladder van de werkruimte openen",
                 "startingNote": "Waar een startinstelling nog niet wordt afgedwongen, doet {agent} dat soort werk zoals nu. Kies hier een trede om die alleen voor {agent} te laten gelden.",
-                "heldNote": "Een gestopte actie op een van je computers wacht in Mijn beslissingen en wordt uitgevoerd zodra je haar goedkeurt. Elke andere gestopte actie staat in Instellingen → Veiligheid en wordt later niet vanzelf uitgevoerd.",
+                "heldNote": "Een gestopt bericht naar buiten, een commit of een pull request wacht 14 dagen in ‘Mijn beslissingen’ met precies die inhoud. Keur je het goed, dan gebeurt precies dat, één keer. Een gestopte actie op een van je computers wacht daar ook. Elke andere gestopte actie, zoals iets verwijderen of tegoed uitgeven, wordt genoteerd in Instellingen → Veiligheid en loopt later niet vanzelf.",
                 "guardrails": "Wat deze agent voorstelt volgt ook zijn vangrails. Spreken ze elkaar tegen, dan geldt de strengste regel.",
                 "openGuardrails": "Vangrails openen",
                 "count": "Ingesteld voor deze agent: {count} van {total} soorten werk",
@@ -4515,7 +4568,9 @@
                 "runEndedNotSaved": "De uitvoering eindigde voortijdig en de wijzigingen konden niet worden opgeslagen.",
                 "answerRoutingFailed": "Opgeslagen, maar het kon niet als antwoord op de vraag naar de uitvoering worden gestuurd. Bekijk de vraag in de Inbox en antwoord daar als die nog openstaat.",
                 "answerTooLong": "Opgeslagen, maar niet verstuurd als antwoord op de vraag: de tekst is langer dan {limit} tekens. Maak hem korter en verstuur hem opnieuw, of antwoord in de Inbox.",
-                "answerWithdrawn": "Het eerdere antwoord op \"{question}\" is ingetrokken. Er is een nieuw antwoord nodig."
+                "answerWithdrawn": "Het eerdere antwoord op \"{question}\" is ingetrokken. Er is een nieuw antwoord nodig.",
+                "approvedActionDone": "Wat was goedgekeurd is gedaan: {action}",
+                "approvedActionFailed": "Wat was goedgekeurd kon niet worden gedaan: {action}. De reden staat bij de beslissing in ‘Mijn beslissingen’."
             },
             "changesSheet": {
                 "title": "Wijzigingen",
@@ -4740,7 +4795,13 @@
                 "saveFailed": "Opslaan mislukt",
                 "targetRequired": "Kies eerst een doel.",
                 "bindFailed": "Koppelen mislukt",
-                "unbindFailed": "Ontkoppelen mislukt"
+                "unbindFailed": "Ontkoppelen mislukt",
+                "alreadyAttached": "Deze vaardigheid is daar al gekoppeld.",
+                "contentUse": "Ook gebruiken wanneer content wordt geschreven",
+                "contentUseTooLong": "Te lang voor runs die content schrijven: ze zou worden weggelaten.",
+                "attachedTimes": "{count, plural, =2 {Twee keer gekoppeld} one {Eén keer gekoppeld} other {# keer gekoppeld}}",
+                "removeOne": "Eén verwijderen",
+                "bindingChangeFailed": "De wijziging is niet opgeslagen. Probeer het opnieuw."
             },
             "tabs": {
                 "label": "Onderdelen van vaardigheden",
@@ -6063,6 +6124,7 @@
                     "memberInvited": "Lid uitgenodigd",
                     "memberRoleChanged": "Rol gewijzigd",
                     "memberRemoved": "Lid verwijderd",
+                    "memberLeft": "Lid vertrokken",
                     "scheduleCreated": "Schema gemaakt",
                     "scheduleExecuted": "Schema uitgevoerd",
                     "scheduleSkipped": "Schema overgeslagen",
@@ -6207,6 +6269,7 @@
                     "environmentPublished": "Omgeving gepubliceerd",
                     "environmentDeleted": "Omgeving verwijderd",
                     "skillInstalled": "Vaardigheid geïnstalleerd",
+                    "skillUpdated": "Vaardigheid bijgewerkt",
                     "skillAttachedToAgent": "Vaardigheid aan agent gegeven",
                     "skillInvoked": "Vaardigheid gebruikt",
                     "skillFileEdited": "Vaardigheidsbestand bewerkt",
@@ -6241,6 +6304,7 @@
                     "mcpBindingUpdated": "MCP-tools bijgewerkt",
                     "inboxItemCreated": "Beslissing gevraagd",
                     "inboxItemAnswered": "Beslissing beantwoord",
+                    "inboxAnswerWithdrawn": "Antwoord teruggenomen",
                     "memoryFactCreated": "Memory-feit toegevoegd",
                     "memoryFactUpdated": "Memory-feit bijgewerkt",
                     "memoryFactForgotten": "Memory-feit vergeten",
@@ -6280,7 +6344,10 @@
                     "integrationWrite": "Schrijfactie via integratie",
                     "integrationKeyCreated": "Integratiesleutel gemaakt",
                     "integrationKeyRotated": "Integratiesleutel geroteerd",
-                    "integrationKeyRevoked": "Integratiesleutel ingetrokken"
+                    "integrationKeyRevoked": "Integratiesleutel ingetrokken",
+                    "safetyRungChanged": "Veiligheidsniveau gewijzigd",
+                    "safetyHeldActionExecuted": "Goedgekeurde actie uitgevoerd",
+                    "safetyHeldActionFailed": "Goedgekeurde actie mislukt"
                 },
                 "statuses": {
                     "allStatuses": "Alle statussen",
@@ -6515,9 +6582,11 @@
                 "ideaFailed": "<b>{actor}</b>: idee kon niet worden gebouwd",
                 "skillInvoked": "<b>{actor}</b>: {hasSubject, select, yes {vaardigheid “{subject}”} other {vaardigheid}} gebruikt",
                 "skillInstalled": "<b>{actor}</b>: vaardigheid geïnstalleerd",
+                "skillUpdated": "<b>{actor}</b>: {hasSubject, select, yes {vaardigheid “{subject}”} other {vaardigheid}} bijgewerkt{hasVersion, select, yes { naar versie {version}} other {}}",
                 "skillAttachedToAgent": "<b>{actor}</b>: vaardigheid aan een agent gegeven",
                 "inboxItemCreated": "<b>{actor}</b>: beslissing van jou nodig",
                 "inboxItemAnswered": "<b>{actor}</b>: beslissing genomen",
+                "inboxAnswerWithdrawn": "<b>{actor}</b>: antwoord teruggenomen",
                 "kbDocumentCreated": "<b>{actor}</b>: {hasSubject, select, yes {“{subject}”} other {document}} toegevoegd aan de kennisbank",
                 "kbDocumentUpdated": "<b>{actor}</b>: {hasSubject, select, yes {“{subject}”} other {document}} bijgewerkt in de kennisbank",
                 "kbReembedCompleted": "<b>{actor}</b>: zoekindex van de kennisbank vernieuwd",
@@ -6530,6 +6599,10 @@
                 "deploymentCompleted": "<b>{actor}</b>: deployment van {hasWork, select, yes {“{work}”} other {een Work}} {status, select, pending {in de wachtrij gezet} in_progress {gestart} failed {mislukt} cancelled {gestopt} other {voltooid}}",
                 "generationCompleted": "<b>{actor}</b>: generatie van {hasWork, select, yes {“{work}”} other {een Work}} {status, select, pending {in de wachtrij gezet} in_progress {gestart} failed {mislukt} cancelled {gestopt} other {voltooid}}",
                 "memoryFolderSynced": "<b>{actor}</b>: {hasSubject, select, yes {Memory-map “{subject}”} other {Memory-map}} gesynchroniseerd",
+                "safetyRungChanged": "<b>{actor}</b>: “{category, select, read_external {Op het web surfen} write_internal {Schrijven in de werkruimte} write_destructive {Verwijderen zonder kopie} message_internal {Mijn team een bericht sturen} message_external {Mensen buiten de werkruimte mailen} publish_external {Publiceren of samenvoegen} spend_metered {Credits uitgeven} spend_commitment {Kopen, terugbetalen, geld verplaatsen} access_grant {De eigen toegang uitbreiden} machine_run {Opdrachten uitvoeren op een computer} machine_admin {Een computer wijzigen} agent_fanout {Agenten inhuren, schema’s instellen} other {soort werk}}” gewijzigd van “{before, select, off {Uit} draft {Concept} ask {Vragen} auto {Automatisch} start {Startinstelling} other {ander niveau}}” naar “{after, select, off {Uit} draft {Concept} ask {Vragen} auto {Automatisch} start {Startinstelling} other {ander niveau}}”{scope, select, agent {{hasAgent, select, yes { voor {agent}} other { voor één agent}}} other {}}{hasNote, select, yes {: “{note}”} other {}}",
+                "safetyHeldActionExecuted": "<b>{actor}</b> heeft uitgevoerd wat was goedgekeurd{hasSubject, select, yes {: “{subject}”} other {}}",
+                "safetyHeldActionFailed": "<b>{actor}</b> kon niet uitvoeren wat was goedgekeurd{hasSubject, select, yes {: “{subject}”} other {}}",
+                "memberLeft": "<b>{actor}</b>: {hasWork, select, yes {“{work}”} other {een Work}} verlaten",
                 "appSpecNewerAccepted": "<b>{actor}</b>: {hasVersion, select, yes {App-spec-bestand van versie {version}} other {nieuwer App-spec-bestand}}{hasWork, select, yes { voor “{work}”} other {}} geaccepteerd zoals het wordt gelezen"
             },
             "seen": {
@@ -9386,7 +9459,7 @@
                     "title": "De vertrouwensladder",
                     "subtitle": "Eén trede tegelijk. Niets klimt vanzelf.",
                     "notEnforcedNote": "Een startinstelling wordt nog niet afgedwongen. Tot je zelf een trede kiest, doen je agenten dit soort werk zoals nu.",
-                    "heldNote": "Een gestopte actie op een van je computers wacht in Mijn beslissingen en wordt uitgevoerd zodra je haar goedkeurt. Elke andere gestopte actie staat hieronder en wordt later niet vanzelf uitgevoerd.",
+                    "heldNote": "Een gestopt bericht naar buiten, een commit of een pull request wacht 14 dagen in ‘Mijn beslissingen’ met precies die inhoud. Keur je het goed, dan gebeurt precies dat, één keer. Een gestopte actie op een van je computers wacht daar ook. Elke andere gestopte actie, zoals iets verwijderen of tegoed uitgeven, wordt hieronder genoteerd en loopt later niet vanzelf.",
                     "loadError": "We konden de vertrouwensladder niet laden.",
                     "columnWork": "Wat de agent wil doen",
                     "columnStatus": "Status",
@@ -12333,7 +12406,8 @@
                         "byHand": "Handmatig gestart",
                         "schedule": "Gestart door een planning",
                         "contentChange": "Gestart na een wijziging van de inhoud",
-                        "templateUpdate": "Gestart na een update van de template"
+                        "templateUpdate": "Gestart na een update van de template",
+                        "formerMember": "Gestart door een voormalig lid"
                     },
                     "notes": {
                         "buildNotStarted": "GitHub heeft de build van de website niet gestart. Controleer je GitHub-koppeling en deploy daarna opnieuw.",
@@ -12342,6 +12416,16 @@
                         "timedOut": "Het platform stopte met wachten voordat de website antwoordde. Misschien ging die later alsnog online: open de website om te kijken, of deploy opnieuw.",
                         "canceled": "Gestopt, of vervangen door een nieuwere deployment.",
                         "unknown": "Hoe deze deployment eindigde, is niet vastgelegd. Open de website om te kijken, of deploy opnieuw."
+                    },
+                    "goBack": {
+                        "action": "Terug naar deze versie",
+                        "title": "Teruggaan naar een eerdere versie?",
+                        "what": "De website van {date} gaat weer online. Items en teksten blijven zoals ze nu zijn.",
+                        "next": "De volgende deployment zet weer de nieuwste versie online.",
+                        "version": "Versie {version}",
+                        "confirm": "Teruggaan",
+                        "cancel": "Annuleren",
+                        "noAnswer": "Er kwam geen antwoord. Misschien gaat de website al terug: kijk in de geschiedenis voordat je het opnieuw probeert."
                     }
                 },
                 "noProviderAlert": {
@@ -12405,7 +12489,8 @@
                         "saveSettingsBeforeDeploymentFailed": "Instellingen opslaan vóór het deployen mislukt",
                         "updateSuccess": "Repository succesvol bijgewerkt",
                         "updateFailed": "Repository bijwerken mislukt",
-                        "updateError": "Er is een fout opgetreden bij het bijwerken van de repository"
+                        "updateError": "Er is een fout opgetreden bij het bijwerken van de repository",
+                        "startFileAdded": "Het startbestand voor {provider} is toegevoegd aan de repository van de website."
                     },
                     "info": {
                         "deployInfo": "Een deployment duurt doorgaans 1-3 minuten. Je ontvangt een URL zodra het voltooid is.",
@@ -13412,7 +13497,7 @@
                     },
                     "missingBuildValue": {
                         "title": "Er ontbreekt een buildwaarde: {names}",
-                        "suggestion": "Stel deze in via Instellingen ▸ Omgeving en bouw daarna opnieuw."
+                        "suggestion": "Stel deze in op de pagina Deployen, onder Omgeving, en bouw daarna opnieuw."
                     },
                     "secretInImage": {
                         "title": "Een secret zou in de image zijn gepubliceerd: {name}",
@@ -13916,7 +14001,7 @@
                             "specUnavailable": "Deze app heeft nog geen bruikbare app-specificatie.",
                             "secureStorageUnavailable": "Beveiligde opslag is op deze installatie niet ingesteld, dus waarden kunnen niet worden opgeslagen.",
                             "storeUnavailable": "De opslag voor omgevingswaarden is nu niet beschikbaar. Er is niets gewijzigd.",
-                            "tooLarge": "Dit bestand is groter dan 1 MiB.",
+                            "tooLarge": "Dit bestand is groter dan {size} KiB of heeft meer dan {lines} regels.",
                             "tooMany": "Dit bestand heeft meer regels dan toegestaan.",
                             "forbidden": "Je hebt bewerkingstoegang tot deze app nodig om waarden te importeren.",
                             "invalid": "Dit is geen .env-bestand dat Ever Works kan lezen."
@@ -13941,6 +14026,10 @@
                             "rateLimited": "Te veel rotaties. Probeer het later opnieuw.",
                             "forbidden": "Je hebt bewerkingstoegang tot deze app nodig om waarden te roteren."
                         }
+                    },
+                    "asked": {
+                        "set": "{name} is ingesteld. De volgende build gebruikt deze waarde.",
+                        "readOnly": "{name} is nog niet ingesteld. Mensen met bewerkingstoegang tot deze app kunnen deze waarde hier instellen."
                     }
                 },
                 "dependencies": {
@@ -15378,7 +15467,8 @@
                 "taskNeedsAgent": "{slug} heeft een agent nodig",
                 "taskStalled": "{slug} staat al {days} dagen stil",
                 "repeatFailing": "Een planning mislukt steeds",
-                "repeatPaused": "Een planning is gepauzeerd"
+                "repeatPaused": "Een planning is gepauzeerd",
+                "goalCheckFailing": "Het cijfer van een doel kan niet worden gelezen"
             },
             "messages": {
                 "aiCreditsDepleted": "Je tegoed bij {provider} is op. Voeg tegoed toe om door te gaan.",
@@ -15441,7 +15531,8 @@
                 "repeatFailing": "“{schedule}” is {failures} keer op rij mislukt. De planning pauzeert zichzelf na {limit} mislukte uitvoeringen op rij.",
                 "repeatFailingError": "“{schedule}” is {failures} keer op rij mislukt. Laatste fout: {error} De planning pauzeert zichzelf na {limit} mislukte uitvoeringen op rij.",
                 "repeatPaused": "“{schedule}” is {failures} keer op rij mislukt en is gepauzeerd. Los de oorzaak op en hervat de planning daarna onder Planningen.",
-                "repeatPausedError": "“{schedule}” is {failures} keer op rij mislukt en is gepauzeerd. Laatste fout: {error} Los de oorzaak op en hervat de planning daarna onder Planningen."
+                "repeatPausedError": "“{schedule}” is {failures} keer op rij mislukt en is gepauzeerd. Laatste fout: {error} Los de oorzaak op en hervat de planning daarna onder Planningen.",
+                "goalCheckFailing": "De laatste {failures} controles van het doel “{goal}” zijn mislukt. {reason} Het cijfer kan verouderd zijn."
             },
             "actions": {
                 "addCredits": "Tegoed toevoegen",
@@ -15465,7 +15556,8 @@
                 "review": "Beoordelen",
                 "openSharing": "Delen openen",
                 "seeFailedRun": "Mislukte uitvoering bekijken",
-                "openSchedules": "Planningen openen"
+                "openSchedules": "Planningen openen",
+                "openGoal": "Doel openen"
             },
             "phrases": {
                 "anAgent": "Een agent",
@@ -15495,7 +15587,14 @@
                 "statusBlocked": "Geblokkeerd",
                 "statusDone": "Klaar",
                 "statusCancelled": "Geannuleerd",
-                "someone": "Iemand"
+                "someone": "Iemand",
+                "goalKeyRefused": "De bron weigerde de sleutel.",
+                "goalNotReachable": "De bron was niet bereikbaar.",
+                "goalNumberMissing": "De bron heeft dit cijfer niet.",
+                "goalCapReached": "De uitgavenlimiet is bereikt, dus de bron is niet gevraagd.",
+                "goalNotConnected": "De bron is niet geïnstalleerd of staat uit.",
+                "goalSettingsMissing": "Een instelling van de bron ontbreekt of is onjuist.",
+                "goalNoAnswer": "De bron gaf geen bruikbaar antwoord."
             }
         },
         "goalsPage": {
@@ -15543,6 +15642,7 @@
                 },
                 "nextCheckPrefix": "Volgende controle:",
                 "windowPrefix": "Periode:",
+                "lastCheckFailed": "Laatste controle mislukt",
                 "window": {
                     "day": "Dagelijks",
                     "week": "Wekelijks",
@@ -15683,9 +15783,27 @@
                 "checkFrequency": "Controlefrequentie",
                 "minutes": "{count} min",
                 "nextCheck": "Volgende controle",
+                "lastGoodCheck": "Laatste geslaagde controle",
                 "deadline": "Deadline",
                 "noDeadline": "Geen deadline",
                 "lastObserved": "Laatst gemeten"
+            },
+            "check": {
+                "failed": "De laatste controle is mislukt.",
+                "lastGood": "Laatste geslaagde controle: {date}. Het cijfer kan verouderd zijn.",
+                "neverGood": "Er is nog geen controle geslaagd.",
+                "openSource": "Instellingen van de bron openen",
+                "openPlugins": "Plug-ins openen",
+                "openUsage": "Gebruik en limieten openen",
+                "reasons": {
+                    "keyRefused": "De bron weigerde de sleutel. Voer een nieuwe in.",
+                    "notReachable": "De bron was niet bereikbaar.",
+                    "numberMissing": "De bron heeft dit cijfer niet. Controleer de metriek van dit doel.",
+                    "capReached": "De uitgavenlimiet is bereikt, dus de bron is niet gevraagd.",
+                    "notConnected": "De bron is niet geïnstalleerd of staat uit.",
+                    "settingsMissing": "Een instelling van de bron ontbreekt of is onjuist.",
+                    "noAnswer": "De bron gaf geen bruikbaar antwoord."
+                }
             },
             "outcome": {
                 "hint": "Hoe dit doel is afgelopen. De evaluatie stelt het resultaat automatisch in, en je kunt het altijd aanpassen.",
@@ -16507,7 +16625,8 @@
                 "permissionMissing": "De sleutel werkt, maar mag deze gebeurtenissen niet lezen. Geef de sleutel bij de dienst de ontbrekende machtiging of voer hieronder een andere sleutel in.",
                 "rateLimited": "De dienst beperkt hoe vaak die mag worden bevraagd. Het lezen gaat vanzelf verder, je hoeft niets te doen.",
                 "unreachable": "De dienst is niet bereikbaar. Het lezen gaat vanzelf verder zodra de dienst antwoordt. Controleer de instellingen hieronder als dit aanhoudt.",
-                "failed": "Er ging iets mis bij het lezen. Controleer de instellingen hieronder en sla ze op. Helpt dat niet, meld het dan aan de operator van deze installatie."
+                "failed": "Er ging iets mis bij het lezen. Controleer de instellingen hieronder en sla ze op. Helpt dat niet, meld het dan aan de operator van deze installatie.",
+                "notAMember": "De app zit niet meer in het kanaal, of het kanaal bestaat niet meer. Nodig de app opnieuw uit en hij leest wat hij gemist heeft, of haal het kanaal hieronder uit de instellingen."
             },
             "olderItems": {
                 "title": "Oudere items",
@@ -16535,7 +16654,8 @@
                     "rateLimited": "De dienst beperkt hoe vaak die mag worden bevraagd. Wacht een paar minuten en probeer het dan opnieuw.",
                     "unreachable": "De dienst is niet bereikbaar. Probeer het over een paar minuten opnieuw.",
                     "failed": "Er ging iets mis bij het lezen. Controleer deze instellingen en probeer het dan opnieuw. Helpt dat niet, meld het dan aan de operator van deze installatie.",
-                    "notConfigured": "Er ontbreekt een instelling. Vul de instellingen van {name} in, sla ze op en probeer het dan opnieuw."
+                    "notConfigured": "Er ontbreekt een instelling. Vul de instellingen van {name} in, sla ze op en probeer het dan opnieuw.",
+                    "notAMember": "De app zit niet meer in het kanaal, of het kanaal bestaat niet meer. Nodig de app opnieuw uit en probeer het dan nog eens."
                 }
             },
             "builtIn": "Ingebouwd",
@@ -19355,10 +19475,19 @@
                 "rateLimit": "GitHub beperkt op dit moment het aantal verzoeken en heeft de build niet gestart. Probeer het over een paar minuten opnieuw. Je pagina's zijn niet gewijzigd.",
                 "unavailable": "GitHub antwoordde niet zoals verwacht en heeft de build niet gestart. Probeer het over een paar minuten opnieuw. Je pagina's zijn niet gewijzigd.",
                 "workflowNotFound": "GitHub vindt de deploy-workflow van deze repository niet. Controleer of Actions aanstaat en of de workflow in de standaardbranch staat, en probeer het dan opnieuw. Je pagina's zijn niet gewijzigd.",
-                "workflowRejected": "GitHub accepteert de deploy-workflow van deze repository niet. Open het tabblad Actions om te zien waarom, en probeer het dan opnieuw. Je pagina's zijn niet gewijzigd."
+                "workflowRejected": "GitHub accepteert de deploy-workflow van deze repository niet. Open het tabblad Actions om te zien waarom, en probeer het dan opnieuw. Je pagina's zijn niet gewijzigd.",
+                "startFileNotAdded": "De build is niet gestart: het startbestand van deze hostingprovider kon niet aan de repository van de website worden toegevoegd. Controleer of het gekoppelde account naar de branch en de workflows mag schrijven en of de branch niet beveiligd is. Je pagina’s zijn niet veranderd.",
+                "startFileUnknown": "De build is niet gestart: het sjabloon van deze website heeft geen startbestand voor deze hostingprovider. Kies een andere provider of een ander sjabloon. Je pagina’s zijn niet veranderd."
             },
             "updateRepositoryFailed": "Repository bijwerken mislukt",
-            "updateSettingsFailed": "Work-sjablooninstellingen bijwerken mislukt"
+            "updateSettingsFailed": "Work-sjablooninstellingen bijwerken mislukt",
+            "goBack": {
+                "versionUnknown": "Deze deployment zegt niet welke versie het was en kan daarom niet worden gebruikt.",
+                "inProgress": "Er loopt nog een deployment van deze website. Wacht tot die klaar is en probeer het dan opnieuw.",
+                "startFileTooOld": "Het startbestand van deze website is hiervoor te oud: het kan alleen de nieuwste versie deployen. Je website is niet veranderd.",
+                "notStarted": "De website is niet teruggegaan naar deze versie. In de deploymentgeschiedenis staat waarom. De versie die online was, blijft online.",
+                "failed": "De website is niet teruggegaan naar deze versie. Probeer het over een paar minuten opnieuw."
+            }
         }
     },
     "validation": {

@@ -269,7 +269,8 @@
         "taskNeedsAgent": "{slug} needs an agent",
         "taskStalled": "{slug} has not moved in {days} days",
         "repeatFailing": "A schedule keeps failing",
-        "repeatPaused": "A schedule was paused"
+        "repeatPaused": "A schedule was paused",
+        "goalCheckFailing": "A Goal's number cannot be read"
     },
     "notification-messages": {
         "aiCreditsDepleted": "Your {provider} credits have been exhausted. Please add more credits to continue.",
@@ -332,7 +333,8 @@
         "repeatFailing": "\"{schedule}\" failed {failures} times in a row. It pauses itself after {limit} failures in a row.",
         "repeatFailingError": "\"{schedule}\" failed {failures} times in a row. Last error: {error} It pauses itself after {limit} failures in a row.",
         "repeatPaused": "\"{schedule}\" failed {failures} times in a row and is paused. Fix the cause, then resume it in Schedules.",
-        "repeatPausedError": "\"{schedule}\" failed {failures} times in a row and is paused. Last error: {error} Fix the cause, then resume it in Schedules."
+        "repeatPausedError": "\"{schedule}\" failed {failures} times in a row and is paused. Last error: {error} Fix the cause, then resume it in Schedules.",
+        "goalCheckFailing": "The last {failures} checks of \"{goal}\" failed. {reason} The number it shows may be old."
     },
     "notification-actions": {
         "addCredits": "Add Credits",
@@ -356,7 +358,8 @@
         "review": "Review",
         "openSharing": "Open sharing",
         "seeFailedRun": "See the failed run",
-        "openSchedules": "Open Schedules"
+        "openSchedules": "Open Schedules",
+        "openGoal": "Open the Goal"
     },
     "notification-phrases": {
         "anAgent": "An Agent",
@@ -386,6 +389,13 @@
         "statusBlocked": "Blocked",
         "statusDone": "Done",
         "statusCancelled": "Cancelled",
-        "someone": "Someone"
+        "someone": "Someone",
+        "goalKeyRefused": "The source refused the key.",
+        "goalNotReachable": "The source could not be reached.",
+        "goalNumberMissing": "The source has no such number.",
+        "goalCapReached": "The spending limit is reached, so the source was not asked.",
+        "goalNotConnected": "The source is not installed, or it is switched off.",
+        "goalSettingsMissing": "A setting of the source is missing or wrong.",
+        "goalNoAnswer": "The source gave no usable answer."
     }
 }

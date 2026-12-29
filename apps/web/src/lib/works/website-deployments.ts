@@ -8,6 +8,8 @@ const BUILD_NOT_STARTED_ERROR = 'Workflow dispatch failed';
 const LONGEST_REPORT = 400;
 const EVER_WORKS_TARGET = 'k8s:ever-works';
 const EVER_WORKS_NAME = 'Ever Works';
+/** As long as GitHub shows a commit. */
+const SHORT_VERSION = 7;
 
 const RESULT_OF_STATE = {
     READY: 'online',
@@ -34,7 +36,8 @@ const PLACE_OF_TARGET = {
 export type WebsiteDeploymentResult =
     (typeof RESULT_OF_STATE)[keyof typeof RESULT_OF_STATE] | 'inProgress' | 'unknown';
 
-export type WebsiteDeploymentStart = (typeof START_OF_TRIGGER)[keyof typeof START_OF_TRIGGER];
+export type WebsiteDeploymentStart =
+    (typeof START_OF_TRIGGER)[keyof typeof START_OF_TRIGGER] | 'formerMember';
 
 export type WebsiteDeploymentPlace = (typeof PLACE_OF_TARGET)[keyof typeof PLACE_OF_TARGET];
 
@@ -55,6 +58,8 @@ export interface WebsiteDeploymentView {
     /** The words of the host or of GitHub that belong to the note `reported`. */
     report: string | null;
     address: string | null;
+    /** The version the website can go back to. Null for the version that is online now. */
+    earlierVersion: string | null;
 }
 
 export interface WebsiteDeploymentNames {
@@ -104,10 +109,36 @@ function providerNameOf(deployment: ListedDeployment, names: WebsiteDeploymentNa
     return names.providers.get(deployment.provider) ?? deployment.provider;
 }
 
+/** The names hold everybody who can deploy now, unless they could not be read. */
+function startOf(
+    { triggerSource, requestedByUserId }: ListedDeployment,
+    { people }: WebsiteDeploymentNames,
+): WebsiteDeploymentStart | null {
+    const start = valueOf<WebsiteDeploymentStart>(START_OF_TRIGGER, triggerSource);
+    if (start !== 'person') return start;
+    if (!requestedByUserId) return start;
+
+    const areNamesKnown = people.size > 0;
+    const isOnTeam = people.has(requestedByUserId);
+    if (areNamesKnown && !isOnTeam) return 'formerMember';
+    return start;
+}
+
+function earlierVersionOf(
+    { commitSha }: ListedDeployment,
+    isOnline: boolean,
+    liveCommit: string | null,
+): string | null {
+    if (!isOnline || !commitSha) return null;
+    if (commitSha === liveCommit) return null;
+    return commitSha.slice(0, SHORT_VERSION);
+}
+
 function viewOf(
     deployment: ListedDeployment,
     names: WebsiteDeploymentNames,
     now: number,
+    liveCommit: string | null,
 ): WebsiteDeploymentView {
     const error = deployment.lastError?.trim() ?? '';
     const result = resultOf(deployment, now);
@@ -121,11 +152,12 @@ function viewOf(
         result,
         providerName: providerNameOf(deployment, names),
         place: placeOf(deployment.deployTarget ?? ''),
-        startedBy: valueOf<WebsiteDeploymentStart>(START_OF_TRIGGER, deployment.triggerSource),
+        startedBy: startOf(deployment, names),
         personName: names.people.get(deployment.requestedByUserId ?? '') ?? null,
         note,
         report: isReported ? reportOf(error) : null,
         address: isOnline ? safeWebUrl(deployment.website) : null,
+        earlierVersion: earlierVersionOf(deployment, isOnline, liveCommit),
     };
 }
 
@@ -135,7 +167,8 @@ export function websiteDeploymentViews(
     names: WebsiteDeploymentNames,
     now: number,
 ): WebsiteDeploymentView[] {
-    return deployments
-        .filter(({ environment }) => environment === 'production')
-        .map((deployment) => viewOf(deployment, names, now));
+    const production = deployments.filter(({ environment }) => environment === 'production');
+    const live = production.find((deployment) => resultOf(deployment, now) === 'online');
+    const liveCommit = live?.commitSha ?? null;
+    return production.map((deployment) => viewOf(deployment, names, now, liveCommit));
 }

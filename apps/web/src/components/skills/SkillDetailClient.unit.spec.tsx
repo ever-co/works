@@ -16,7 +16,7 @@ vi.mock('@/i18n/navigation', () => ({
     useRouter: () => ({ push: vi.fn(), refresh: vi.fn() }),
 }));
 vi.mock('@/app/actions/skills', () => ({
-    createBindingAction: vi.fn(),
+    attachSkillAction: vi.fn(),
     deleteBindingAction: vi.fn(),
     deleteSkillAction: vi.fn(),
     deleteSkillFileAction: vi.fn(),

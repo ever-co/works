@@ -267,7 +267,7 @@ describe('SkillsService — tags and readiness on every write', () => {
 
     it('creating or removing a binding recomputes the Skill’s readiness', async () => {
         const { svc, readiness } = build();
-        await svc.createBinding('u1', { skillId: 'sk1', targetType: 'agent', targetId: 'a1' });
+        await svc.createBinding('u1', { skillId: 'sk1', targetType: 'agent', targetId: 'a2' });
         expect(readiness.refresh).toHaveBeenLastCalledWith('u1', 'sk1');
         await svc.removeBinding('u1', 'b1');
         expect(readiness.refresh).toHaveBeenCalledTimes(2);

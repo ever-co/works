@@ -505,9 +505,10 @@ The registry is not frozen at those twelve. Two more sources top it up, which is
   (urgent), `inbox_approval_requested`, `inbox_escalation`, `inbox_notice`, and
   `fleet_runner_fallback`, plus `fleet_session_needs_you`, `fleet_session_finished`,
   `fleet_session_failed`, `budget_threshold_warning`, `budget_threshold_reached`,
-  `ever_platform_install_request`, `shared_view_first_view` and `task_schedule_failing` (a
+  `ever_platform_install_request`, `shared_view_first_view`, `task_schedule_failing` (a
   [recurring Task](./recurring-tasks.md#when-it-keeps-failing) failed twice in a row, or was paused
-  after five failures in a row). See [Inbox](./inbox.md) for the surface those land on.
+  after five failures in a row), and `goal_check_failing` (three checks of a
+  [Goal](./goals.md) in a row could not read its number). See [Inbox](./inbox.md) for the surface those land on.
 - **Plugins.** A plugin can declare its own notification events in its manifest; they are registered
   at plugin load under a namespaced `<pluginId>:<key>` so they can never collide with a core key.
 

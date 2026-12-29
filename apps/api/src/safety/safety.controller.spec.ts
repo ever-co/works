@@ -37,6 +37,7 @@ describe('SafetyController', () => {
         pauses: { state: jest.Mock };
         readiness: { forWorkspace: jest.Mock };
         gate: { invalidate: jest.Mock };
+        heldActions: { discardSwitchedOff: jest.Mock };
         scope: { getOrganizationId: jest.Mock; getTenantId: jest.Mock };
         tenants: { findById: jest.Mock };
         refusalAgents: { nameInLog: jest.Mock; nameInStops: jest.Mock };
@@ -72,6 +73,7 @@ describe('SafetyController', () => {
                 nameInLog: jest.fn(async (log) => log),
                 nameInStops: jest.fn(async (stops) => stops),
             },
+            heldActions: { discardSwitchedOff: jest.fn().mockResolvedValue(0) },
             ...overrides,
         };
         const controller = new SafetyController(
@@ -83,6 +85,7 @@ describe('SafetyController', () => {
             mocks.scope as never,
             mocks.tenants as never,
             mocks.refusalAgents as never,
+            mocks.heldActions as never,
         );
         return { controller, mocks };
     };
@@ -271,6 +274,20 @@ describe('SafetyController', () => {
                 expect.anything(),
                 expect.objectContaining({ scopeType: 'agent', agentId: 'agent-7' }),
             );
+        });
+
+        it('drops the kept actions of a kind that was just switched off', async () => {
+            const { controller, mocks } = build();
+            await controller.putLadder(auth(), { ...body });
+            await controller.deleteLadder(auth(), 'grant-1', {});
+            expect(mocks.heldActions.discardSwitchedOff.mock.calls).toEqual([[OWNER], [OWNER]]);
+        });
+
+        it('keeps the new rung when the kept actions could not be read', async () => {
+            const { controller } = build({
+                heldActions: { discardSwitchedOff: jest.fn().mockRejectedValue(new Error('down')) },
+            });
+            await expect(controller.putLadder(auth(), { ...body })).resolves.toEqual(ladder());
         });
 
         it('invalidates the local cache so the rung takes effect at once', async () => {

@@ -119,6 +119,8 @@ describe('InboxApiModule — INBOX_PRODUCER binding', () => {
         const inbox = {
             escalationResolved: jest.fn(async () => undefined),
             proposalDecided: jest.fn(async () => undefined),
+            proposalDropped: jest.fn(async () => undefined),
+            proposalReminder: jest.fn(async () => undefined),
         };
         const get = jest.fn(() => inbox);
         const producer = (provider.useFactory as (ref: unknown) => InboxProducer)({ get });
@@ -135,7 +137,12 @@ describe('InboxApiModule — INBOX_PRODUCER binding', () => {
             decidedByUserId: 'u1',
         });
 
+        await producer.proposalDropped?.('p2');
+        await producer.proposalReminder?.('p3', { title: 't', message: 'm' });
+
         expect(get).toHaveBeenCalledWith(InboxService, { strict: false });
+        expect(inbox.proposalDropped).toHaveBeenCalledWith('p2');
+        expect(inbox.proposalReminder).toHaveBeenCalledWith('p3', { title: 't', message: 'm' });
         expect(inbox.escalationResolved).toHaveBeenCalledWith(
             expect.objectContaining({ escalationId: 'e1' }),
         );
@@ -206,6 +213,21 @@ describe('InboxApiModule — INBOX_PRODUCER binding', () => {
             messageKey: 'deliveryPosts.answerWithdrawn',
             messageParams: { question: 'Use Postgres?' },
         });
+
+        await thread.approvedActionFinished?.({
+            userId: 'u1',
+            taskId: 't1',
+            action: 'Send "Offer for March" to ann@example.com',
+            done: true,
+        });
+
+        expect(chat.post).toHaveBeenLastCalledWith(
+            'u1',
+            expect.objectContaining({
+                body: 'What was approved is done: Send "Offer for March" to ann@example.com',
+                messageKey: 'deliveryPosts.approvedActionDone',
+            }),
+        );
     });
 
     it('the cyclic graph shape boots (this hangs with useExisting)', async () => {

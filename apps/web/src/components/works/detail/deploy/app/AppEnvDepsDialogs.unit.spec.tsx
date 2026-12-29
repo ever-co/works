@@ -157,6 +157,30 @@ describe('AppEnvImportDialog', () => {
     });
 });
 
+describe('AppEnvImportDialog and the size of a paste', () => {
+    const LIMIT = 'This file is larger than 64 KiB or has more than 500 lines.';
+
+    it.each([
+        ['at the limit of the API', 65_536, null],
+        ['one character above it', 65_537, LIMIT],
+    ])('%s', (_case, length, sentence) => {
+        wrap(
+            <AppEnvImportDialog
+                workId={WORK_ID}
+                onOpenChange={() => undefined}
+                onImported={vi.fn()}
+            />,
+        );
+        const paste = 'A='.padEnd(length, 'x');
+        fireEvent.change(screen.getByTestId('app-env-import-text'), { target: { value: paste } });
+
+        const refused = sentence !== null;
+        expect(screen.queryAllByText(LIMIT)).toHaveLength(refused ? 1 : 0);
+        const preview = screen.getByTestId<HTMLButtonElement>('app-env-import-preview');
+        expect(preview.disabled).toBe(refused);
+    });
+});
+
 describe('AppEnvRotateDialog', () => {
     const entry = {
         name: 'SESSION',

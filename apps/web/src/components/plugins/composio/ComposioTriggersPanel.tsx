@@ -155,7 +155,7 @@ export function ComposioTriggersPanel({
                         <li key={trigger.id} className="px-6 py-4 flex items-start gap-4">
                             <div className="flex-1 min-w-0">
                                 <div className="flex items-center gap-2 flex-wrap">
-                                    <span className="font-mono text-sm text-text dark:text-text-dark">
+                                    <span className="min-w-0 break-words font-mono text-sm text-text dark:text-text-dark">
                                         {trigger.triggerSlug}
                                     </span>
                                     <span className="text-xs text-text-muted dark:text-text-muted-dark">

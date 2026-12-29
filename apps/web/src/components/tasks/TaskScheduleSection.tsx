@@ -83,7 +83,7 @@ export function TaskScheduleSection({
                                 'px-2.5 py-1.5 text-xs font-medium rounded border transition-colors',
                                 mode === value
                                     ? 'border-primary bg-primary/10 text-primary'
-                                    : 'border-border/60 dark:border-border-dark/60 text-text-secondary hover:text-text dark:hover:text-text-dark',
+                                    : 'border-border/60 dark:border-border-dark/60 text-text-secondary hover:text-text dark:text-text-secondary-dark dark:hover:text-text-dark',
                             )}
                         >
                             {MODE_LABEL[value]}

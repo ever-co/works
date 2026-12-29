@@ -158,6 +158,10 @@ function providerValue(provider: string, unnamed: NotificationPhrase): Notificat
     return provider;
 }
 
+function goalCheckFailingKey(goalId: string): string {
+    return `goal_check_failing_${goalId}`;
+}
+
 @Injectable()
 export class NotificationService {
     private readonly logger = new Logger(NotificationService.name);
@@ -1255,6 +1259,61 @@ export class NotificationService {
     }
 
     /**
+     * A Goal's number could not be read several times in a row. One notice per Goal while it is
+     * open; {@link clearGoalCheckFailing} takes it back once the number is read again.
+     */
+    async notifyGoalCheckFailing(args: {
+        userId: string;
+        goalId: string;
+        goalTitle: string;
+        failures: number;
+        /** One of our own sentences, never the text of the source. */
+        reason: NotificationPhrase;
+    }): Promise<void> {
+        const words = writeNotification({
+            title: 'goalCheckFailing',
+            message: 'goalCheckFailing',
+            action: 'openGoal',
+            values: {
+                failures: { number: args.failures },
+                goal: this.sanitizeLabel(args.goalTitle),
+                reason: phrase(args.reason),
+            },
+        });
+        const actionUrl = `/goals/${args.goalId}`;
+        const inApp = await this.writeInApp(
+            {
+                eventKey: 'goal_check_failing',
+                userId: args.userId,
+                type: NotificationType.WARNING,
+                category: NotificationCategory.AGENT,
+                title: words.title,
+                message: words.message,
+                actionUrl,
+                actionLabel: words.actionLabel,
+                metadata: { goalId: args.goalId, failures: args.failures, text: words.text },
+                deduplicationKey: goalCheckFailingKey(args.goalId),
+            },
+            { renewWhenDismissed: true },
+        );
+        await this.dispatchFanout({
+            userId: args.userId,
+            eventKey: 'goal_check_failing',
+            deduplicated: !inApp.created,
+            title: words.title,
+            message: words.message,
+            actionUrl,
+            actionLabel: words.actionLabel,
+            text: words.text,
+            urgent: false,
+        });
+    }
+
+    async clearGoalCheckFailing(userId: string, goalId: string): Promise<void> {
+        await this.repository.clearDeduplicationKey(userId, goalCheckFailingKey(goalId));
+    }
+
+    /**
      * An Agent finished a run it worked on by itself. Off until switched on.
      * The Agent's own summary stays out: it is model text, and this message
      * can leave the platform through a channel. A run that already made the
@@ -1962,6 +2021,8 @@ export class NotificationService {
         kind: 'question' | 'approval' | 'escalation' | 'notice';
         title: string;
         message: string;
+        /** Told although the first notification about the item is still unread. */
+        isReminder?: boolean;
     }): Promise<void> {
         const eventKeyByKind: Record<typeof args.kind, string> = {
             question: 'inbox_question',
@@ -1979,6 +2040,7 @@ export class NotificationService {
         // encode it rather than trusting the shape of a value that reaches
         // here through a producer input.
         const actionUrl = `/inbox?id=${encodeURIComponent(args.itemId)}`;
+        const firstKey = `inbox_item_${args.itemId}`;
         const inApp = await this.writeInApp({
             eventKey: eventKeyByKind[args.kind],
             userId: args.userId,
@@ -1989,7 +2051,7 @@ export class NotificationService {
             actionUrl,
             actionLabel: 'Open inbox',
             metadata: { inboxItemId: args.itemId, kind: args.kind },
-            deduplicationKey: `inbox_item_${args.itemId}`,
+            deduplicationKey: args.isReminder ? `${firstKey}_reminder` : firstKey,
         });
         await this.dispatchFanout({
             userId: args.userId,

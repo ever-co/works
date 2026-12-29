@@ -213,6 +213,17 @@ describe('the sentences of the notifications', () => {
             (s) =>
                 s.notifySharedViewFirstView({ userId: 'u', sharedViewId: 'v', rotationCount: 0 }),
         ],
+        [
+            'a Goal whose number cannot be read',
+            (s) =>
+                s.notifyGoalCheckFailing({
+                    userId: 'u',
+                    goalId: 'g',
+                    goalTitle: 'Orders',
+                    failures: 3,
+                    reason: 'goalKeyRefused',
+                }),
+        ],
     ])('are stored with every value they need, for %s', async (_name, tell) => {
         const { text, handedOn } = await stored(tell);
 

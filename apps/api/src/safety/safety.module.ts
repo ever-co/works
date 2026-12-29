@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { SafetyModule as AgentSafetyModule } from '@ever-works/agent/safety';
 import { AgentRepository, DatabaseModule } from '@ever-works/agent/database';
 import { RecordVisibilityModule } from '@ever-works/agent/record-visibility';
+import { AgentApprovalsModule } from '@ever-works/agent/agent-approvals';
 import { DistributedTaskLockService } from '@ever-works/agent/cache';
 import { SafetyController } from './safety.controller';
 import { RefusalAgentsService } from './refusal-agents.service';
@@ -27,7 +28,7 @@ import { HumanActorGuard } from './guards/human-actor.guard';
  * `AgentRepository`, which gives the lines of the refusal log the names of their Agents.
  */
 @Module({
-    imports: [AgentSafetyModule, DatabaseModule, RecordVisibilityModule],
+    imports: [AgentSafetyModule, AgentApprovalsModule, DatabaseModule, RecordVisibilityModule],
     controllers: [SafetyController],
     providers: [
         HumanActorGuard,

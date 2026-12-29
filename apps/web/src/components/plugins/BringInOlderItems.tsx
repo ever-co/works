@@ -17,6 +17,7 @@ import { useOlderItems, type OlderItemsOutcome } from './use-older-items';
 const WHY_STOPPED = {
     credential_rejected: 'stopped.credentialRejected',
     permission_missing: 'stopped.permissionMissing',
+    not_a_member: 'stopped.notAMember',
     rate_limited: 'stopped.rateLimited',
     unreachable: 'stopped.unreachable',
     failed: 'stopped.failed',

@@ -1,9 +1,10 @@
 import { useTranslations } from 'next-intl';
 import type { EmailMessageDetail } from '@/lib/api/email-addresses';
-import { canReplyTo } from '@/lib/agent-mail-reply';
+import { answeredMailOf, answersElsewhereOf, canReplyTo } from '@/lib/agent-mail-reply';
 import { ShowDateTime } from '@/components/ui/show-datetime';
 import { TextArrow } from '@/components/ui/text-arrow';
 import { Link } from '@/i18n/navigation';
+import { AnswersElsewhereNote } from './AnswersElsewhereNote';
 
 interface Props {
     agentId: string;
@@ -18,6 +19,7 @@ interface Props {
 export function MessageDetail({ agentId, message }: Props) {
     const t = useTranslations('dashboard.agentsPage.agentInbox');
     const when = message.receivedAt ?? message.sentAt ?? message.createdAt;
+    const answers = answersElsewhereOf(answeredMailOf(message));
     return (
         <div className="space-y-4">
             <div className="flex items-center justify-between gap-4">
@@ -39,7 +41,9 @@ export function MessageDetail({ agentId, message }: Props) {
                 <div className="text-sm text-muted-foreground">
                     <span
                         className={
-                            message.direction === 'inbound' ? 'text-green-700' : 'text-blue-700'
+                            message.direction === 'inbound'
+                                ? 'text-green-700 dark:text-green-300'
+                                : 'text-blue-700 dark:text-blue-300'
                         }
                     >
                         {message.direction === 'inbound'
@@ -64,6 +68,7 @@ export function MessageDetail({ agentId, message }: Props) {
                         </div>
                     ) : null}
                 </div>
+                {answers && <AnswersElsewhereNote answers={answers} />}
             </header>
 
             {message.bodyHtml ? (
@@ -71,7 +76,7 @@ export function MessageDetail({ agentId, message }: Props) {
                     title={t('bodyTitle')}
                     sandbox=""
                     srcDoc={message.bodyHtml}
-                    className="h-[60vh] w-full rounded-md border"
+                    className="h-[60vh] w-full rounded-md border bg-white"
                 />
             ) : (
                 <pre dir="auto" className="whitespace-pre-wrap break-words text-sm leading-relaxed">

@@ -5,6 +5,7 @@ import {
     Get,
     HttpCode,
     HttpStatus,
+    Logger,
     NotFoundException,
     Param,
     Put,
@@ -36,6 +37,7 @@ import {
     SafetyReadinessService,
     WorkspacePauseService,
 } from '@ever-works/agent/safety';
+import { HeldActionService } from '@ever-works/agent/agent-approvals';
 import { TenantRepository } from '@ever-works/agent/database';
 import { CurrentUser } from '../auth/decorators/user.decorator';
 import type { AuthenticatedUser } from '../auth/types/auth.types';
@@ -88,6 +90,8 @@ import {
 @Controller('api/safety')
 @UseGuards(HumanActorGuard)
 export class SafetyController {
+    private readonly logger = new Logger(SafetyController.name);
+
     constructor(
         private readonly grants: AutonomyGrantService,
         private readonly refusals: RailRefusalService,
@@ -97,6 +101,7 @@ export class SafetyController {
         private readonly scope: ScopeContextService,
         private readonly tenants: TenantRepository,
         private readonly refusalAgents: RefusalAgentsService,
+        private readonly heldActions: HeldActionService,
     ) {}
 
     @Get('categories')
@@ -205,6 +210,7 @@ export class SafetyController {
         // Take effect on this replica immediately; the others expire inside
         // the ten-second cache window (FR-37).
         this.gate.invalidate(auth.userId, workspaceScopeId);
+        await this.dropSwitchedOff(auth.userId);
         return ladder;
     }
 
@@ -231,6 +237,7 @@ export class SafetyController {
             { workspaceScopeId, agentId: query.agentId ?? null },
         );
         this.gate.invalidate(auth.userId, workspaceScopeId);
+        await this.dropSwitchedOff(auth.userId);
         return ladder;
     }
 
@@ -344,6 +351,15 @@ export class SafetyController {
             return tenant?.ownerUserId === auth.userId;
         } catch {
             return false;
+        }
+    }
+
+    /** The level is written either way: approving a kept action checks the level again. */
+    private async dropSwitchedOff(userId: string): Promise<void> {
+        try {
+            await this.heldActions.discardSwitchedOff(userId);
+        } catch (error) {
+            this.logger.warn(`Kept actions of ${userId} were not checked: ${String(error)}`);
         }
     }
 

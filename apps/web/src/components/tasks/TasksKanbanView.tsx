@@ -391,7 +391,7 @@ function TaskKanbanCard({
                     {(task.labels ?? []).slice(0, 3).map((label) => (
                         <span
                             key={label}
-                            className="text-[10px] px-1.5 py-0.5 rounded bg-surface-secondary dark:bg-surface-secondary-dark text-text-secondary"
+                            className="text-[10px] px-1.5 py-0.5 rounded bg-surface-secondary dark:bg-surface-secondary-dark text-text-secondary dark:text-text-secondary-dark"
                         >
                             {label}
                         </span>

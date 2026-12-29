@@ -300,6 +300,7 @@ export class InboxController {
             // Conditional so a caller that never opts in reaches the
             // service with exactly the call shape it always had.
             ...(body.requireReason === true ? { requireReason: true } : {}),
+            ...(body.confirmedChange ? { confirmedChange: body.confirmedChange } : {}),
         });
     }
 

@@ -269,7 +269,8 @@
         "taskNeedsAgent": "{slug}: потрібен агент",
         "taskStalled": "{slug} не рухається, днів: {days}",
         "repeatFailing": "Розклад раз за разом завершується помилкою",
-        "repeatPaused": "Розклад призупинено"
+        "repeatPaused": "Розклад призупинено",
+        "goalCheckFailing": "Не вдається прочитати число цілі"
     },
     "notification-messages": {
         "aiCreditsDepleted": "Ваші кошти закінчилися: {provider}. Поповніть баланс, щоб продовжити.",
@@ -332,7 +333,8 @@
         "repeatFailing": "Збоїв поспіль у розкладу «{schedule}»: {failures}. Розклад призупиниться сам, коли їх стане {limit}.",
         "repeatFailingError": "Збоїв поспіль у розкладу «{schedule}»: {failures}. Остання помилка: {error} Розклад призупиниться сам, коли їх стане {limit}.",
         "repeatPaused": "«{schedule}» призупинено. Збоїв поспіль: {failures}. Усуньте причину та відновіть його в розділі «Розклади».",
-        "repeatPausedError": "«{schedule}» призупинено. Збоїв поспіль: {failures}. Остання помилка: {error} Усуньте причину та відновіть його в розділі «Розклади»."
+        "repeatPausedError": "«{schedule}» призупинено. Збоїв поспіль: {failures}. Остання помилка: {error} Усуньте причину та відновіть його в розділі «Розклади».",
+        "goalCheckFailing": "Невдалих перевірок цілі «{goal}» поспіль: {failures}. {reason} Число могло застаріти."
     },
     "notification-actions": {
         "addCredits": "Поповнити баланс",
@@ -356,7 +358,8 @@
         "review": "Перевірити",
         "openSharing": "Відкрити налаштування доступу",
         "seeFailedRun": "Переглянути невдалий запуск",
-        "openSchedules": "Відкрити розклади"
+        "openSchedules": "Відкрити розклади",
+        "openGoal": "Відкрити ціль"
     },
     "notification-phrases": {
         "anAgent": "Агент",
@@ -386,6 +389,13 @@
         "statusBlocked": "Заблоковано",
         "statusDone": "Виконано",
         "statusCancelled": "Скасовано",
-        "someone": "Хтось"
+        "someone": "Хтось",
+        "goalKeyRefused": "Джерело відхилило ключ.",
+        "goalNotReachable": "Не вдалося зв’язатися з джерелом.",
+        "goalNumberMissing": "Джерело не має такого числа.",
+        "goalCapReached": "Ліміт витрат вичерпано, тому джерело не опитувалося.",
+        "goalNotConnected": "Джерело не встановлено або вимкнено.",
+        "goalSettingsMissing": "Налаштування джерела не задано або воно хибне.",
+        "goalNoAnswer": "Джерело не дало придатної відповіді."
     }
 }

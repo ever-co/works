@@ -740,10 +740,16 @@
                 "action": "Connecter Slack",
                 "close": "Fermer",
                 "enable": "Activer Slack",
-                "enabled": "Slack est connecté",
-                "enabledToast": "Slack connecté",
+                "enabled": "Slack est activé.",
+                "enabledToast": "Slack est activé",
                 "enableFailed": "Impossible d'activer Slack. Veuillez réessayer.",
-                "advancedSettings": "Paramètres avancés"
+                "advancedSettings": "Paramètres avancés",
+                "checking": "Vérification de la connexion…",
+                "tokenMissing": "Ajoutez un jeton ci-dessus et enregistrez-le pour établir la connexion.",
+                "tokenRefused": "Slack n’a pas accepté le jeton. Saisissez-en un nouveau ci-dessus et enregistrez-le.",
+                "notChecked": "La connexion n’a pas pu être vérifiée pour le moment. Vous pouvez continuer et réessayer plus tard.",
+                "connectedTo": "Connecté à {workspace}.",
+                "opensInNewTab": "(s'ouvre dans un nouvel onglet)"
             },
             "discord": {
                 "name": "Discord",
@@ -1205,6 +1211,7 @@
                 "send_message": "Envoyer un message",
                 "budget_override": "Dépassement de budget",
                 "merge_pull_request": "Fusionner la pull request",
+                "publish": "Publier",
                 "other": "Action"
             },
             "riskFlags": {
@@ -1225,6 +1232,50 @@
             "proposal": {
                 "fileEdit": "Nouvelle version proposée de {file} ({bytes} octets) : enregistrée exactement telle qu’affichée si vous approuvez",
                 "escalation": "Clôt l’escalade {id}. L’approbation ne relance pas le travail qui l’attendait."
+            },
+            "held": {
+                "heading": "Ce que l’agent veut faire",
+                "waiting": "Attend votre accord jusqu’au {date}.",
+                "waitingLong": "Cela attend depuis une semaine. Sans réponse de votre part, l’action est abandonnée le {date}.",
+                "running": "Approuvé. C’est en cours.",
+                "done": "Fait, {date}.",
+                "failed": "Cela n’a pas pu être fait : {reason}",
+                "expired": "Personne n’a répondu à temps : l’action a été abandonnée et rien ne s’est passé.",
+                "switchedOff": "Ce type de travail est désactivé : l’action a été abandonnée et rien ne s’est passé.",
+                "rejected": "Refusé. Rien ne s’est passé.",
+                "changed": "Cela a changé depuis. Regardez à nouveau et confirmez.",
+                "change": {
+                    "branchMoved": "La branche a de nouveaux commits depuis que l’agent a écrit ceci."
+                },
+                "approveSend": "Approuver et envoyer",
+                "approvePublish": "Approuver et publier",
+                "confirmSend": "Confirmer et envoyer",
+                "confirmPublish": "Confirmer et publier",
+                "approved": "Approuvé. C’est en cours.",
+                "unreadable": "Impossible de lire ce que ferait cette décision. Lisez-la avant de répondre.",
+                "readAgain": "Relire",
+                "rest": "Part aussi avec ({count})",
+                "line": {
+                    "to": "À",
+                    "cc": "Copie",
+                    "bcc": "Copie cachée",
+                    "subject": "Objet",
+                    "channelId": "Canal",
+                    "branch": "Branche",
+                    "message": "Message du commit",
+                    "title": "Titre",
+                    "head": "Depuis la branche",
+                    "base": "Vers la branche"
+                },
+                "problem": {
+                    "contentChanged": "Le contenu a été modifié après l’arrêt. Redemandez à l’agent.",
+                    "switchedOff": "Ce type de travail est désactivé. Le niveau se change dans Paramètres → Sécurité des agents.",
+                    "paused": "Le travail est en pause. Relancez-le et redemandez à l’agent.",
+                    "checkedByInbox": "La boîte de l’agent vérifie chaque message : celui-ci y attend comme une décision à part.",
+                    "agentGone": "L’agent a été supprimé.",
+                    "toolGone": "L’agent n’a plus ce droit. Vérifiez ses autorisations et redemandez-lui.",
+                    "interrupted": "Le serveur s’est arrêté en plein milieu. Vérifiez si c’est fait avant de redemander à l’agent."
+                }
             }
         },
         "inbox": {
@@ -3008,7 +3059,9 @@
                     "back": "Retour à l'e-mail",
                     "introduction": "Le {date}, {sender} a écrit :",
                     "missing": "L'e-mail auquel vous voulez répondre n'a pas pu être ouvert. Ouvrez-le depuis la boîte de réception et cliquez de nouveau sur Répondre.",
-                    "writeNew": "Rédiger un nouvel e-mail"
+                    "writeNew": "Rédiger un nouvel e-mail",
+                    "answersGoTo": "Les réponses vont à {address}.",
+                    "answersCheck": "L’e-mail lui-même vient de {sender}, qui est un autre domaine. Vérifiez que cette adresse est la bonne avant de répondre."
                 },
                 "sender": {
                     "none": "Cet agent n'a pas encore d'adresse d'envoi.",
@@ -3365,7 +3418,7 @@
                 "subtitle": "Ici, vous pouvez seulement restreindre. Pour qu’un agent puisse en faire plus, modifiez l’échelle de l’espace de travail.",
                 "openLadder": "Ouvrir l’échelle de l’espace de travail",
                 "startingNote": "Quand un réglage de départ n’est pas encore appliqué, {agent} fait ce type de travail comme aujourd’hui. Choisissez un échelon ici pour l’appliquer seulement à {agent}.",
-                "heldNote": "Une action arrêtée sur l’un de vos ordinateurs attend dans Mes décisions et s’exécute dès que vous l’approuvez. Toute autre action arrêtée est notée dans Paramètres → Sécurité des agents et ne s’exécute pas d’elle-même plus tard.",
+                "heldNote": "Un message arrêté vers l’extérieur, un commit ou une pull request attend 14 jours dans « Mes décisions » avec son contenu exact. Si vous l’approuvez, c’est exactement cela qui est fait, une seule fois. Une action arrêtée sur l’un de vos ordinateurs y attend aussi. Toute autre action arrêtée, comme supprimer quelque chose ou dépenser des crédits, est notée dans Paramètres → Sécurité des agents et ne s’exécute pas plus tard d’elle-même.",
                 "guardrails": "Ce que propose cet agent suit aussi ses garde-fous. En cas de désaccord, la règle la plus stricte l’emporte.",
                 "openGuardrails": "Ouvrir les garde-fous",
                 "count": "Défini pour cet agent : {count} types de travail sur {total}",
@@ -4546,7 +4599,9 @@
                 "runEndedNotSaved": "L’exécution s’est terminée plus tôt que prévu et ses modifications n’ont pas pu être enregistrées.",
                 "answerRoutingFailed": "Enregistré, mais impossible de l’envoyer à l’exécution comme réponse à la question. Consultez la question dans la Boîte de réception et répondez-y si elle est encore ouverte.",
                 "answerTooLong": "Enregistré, mais pas envoyé comme réponse à la question : le texte dépasse {limit} caractères. Raccourcissez-le et renvoyez-le, ou répondez dans la Boîte de réception.",
-                "answerWithdrawn": "La réponse précédente à « {question} » a été retirée. Une nouvelle réponse est attendue."
+                "answerWithdrawn": "La réponse précédente à « {question} » a été retirée. Une nouvelle réponse est attendue.",
+                "approvedActionDone": "Ce qui a été approuvé est fait : {action}",
+                "approvedActionFailed": "Ce qui a été approuvé n’a pas pu être fait : {action}. La raison figure dans la décision, dans « Mes décisions »."
             },
             "changesSheet": {
                 "title": "Modifications",
@@ -4818,7 +4873,13 @@
                 "saveFailed": "Échec de l'enregistrement",
                 "targetRequired": "Choisissez d'abord une cible.",
                 "bindFailed": "Échec de l'association",
-                "unbindFailed": "Échec de la dissociation"
+                "unbindFailed": "Échec de la dissociation",
+                "alreadyAttached": "Cette compétence y est déjà associée.",
+                "contentUse": "L’utiliser aussi quand du contenu est rédigé",
+                "contentUseTooLong": "Trop longue pour la rédaction de contenu : elle serait laissée de côté.",
+                "attachedTimes": "{count, plural, =2 {Associée deux fois} one {Associée # fois} other {Associée # fois}}",
+                "removeOne": "En retirer une",
+                "bindingChangeFailed": "La modification n’a pas été enregistrée. Réessayez."
             },
             "newPage": {
                 "title": "Nouvelle compétence",
@@ -6446,6 +6507,7 @@
                     "memberInvited": "Membre invité",
                     "memberRoleChanged": "Rôle modifié",
                     "memberRemoved": "Membre supprimé",
+                    "memberLeft": "Membre parti",
                     "scheduleCreated": "Planning créé",
                     "scheduleExecuted": "Planning exécuté",
                     "scheduleSkipped": "Planning ignoré",
@@ -6590,6 +6652,7 @@
                     "environmentPublished": "Environnement publié",
                     "environmentDeleted": "Environnement supprimé",
                     "skillInstalled": "Compétence installée",
+                    "skillUpdated": "Compétence mise à jour",
                     "skillAttachedToAgent": "Compétence attribuée à l'agent",
                     "skillInvoked": "Compétence utilisée",
                     "skillFileEdited": "Fichier de compétence modifié",
@@ -6624,6 +6687,7 @@
                     "mcpBindingUpdated": "Outils MCP mis à jour",
                     "inboxItemCreated": "Décision demandée",
                     "inboxItemAnswered": "Décision rendue",
+                    "inboxAnswerWithdrawn": "Réponse retirée",
                     "memoryFactCreated": "Fait Memory ajouté",
                     "memoryFactUpdated": "Fait Memory mis à jour",
                     "memoryFactForgotten": "Fait Memory oublié",
@@ -6663,7 +6727,10 @@
                     "integrationWrite": "Écriture d'intégration",
                     "integrationKeyCreated": "Clé d'intégration créée",
                     "integrationKeyRotated": "Clé d'intégration renouvelée",
-                    "integrationKeyRevoked": "Clé d'intégration révoquée"
+                    "integrationKeyRevoked": "Clé d'intégration révoquée",
+                    "safetyRungChanged": "Niveau de sécurité modifié",
+                    "safetyHeldActionExecuted": "Action approuvée effectuée",
+                    "safetyHeldActionFailed": "Échec d’une action approuvée"
                 },
                 "statuses": {
                     "allStatuses": "Tous les statuts",
@@ -6898,9 +6965,11 @@
                 "ideaFailed": "<b>{actor}</b> : impossible de construire une idée",
                 "skillInvoked": "<b>{actor}</b> : {hasSubject, select, yes {compétence « {subject} »} other {compétence}} utilisée",
                 "skillInstalled": "<b>{actor}</b> : compétence installée",
+                "skillUpdated": "<b>{actor}</b> : {hasSubject, select, yes {compétence « {subject} »} other {compétence}} mise à jour{hasVersion, select, yes { vers la version {version}} other {}}",
                 "skillAttachedToAgent": "<b>{actor}</b> : compétence attribuée à un agent",
                 "inboxItemCreated": "<b>{actor}</b> : une décision de votre part est nécessaire",
                 "inboxItemAnswered": "<b>{actor}</b> : décision rendue",
+                "inboxAnswerWithdrawn": "<b>{actor}</b> : réponse retirée",
                 "kbDocumentCreated": "<b>{actor}</b> : {hasSubject, select, yes {« {subject} »} other {document}} ajouté à la base de connaissances",
                 "kbDocumentUpdated": "<b>{actor}</b> : {hasSubject, select, yes {« {subject} »} other {document}} mis à jour dans la base de connaissances",
                 "kbReembedCompleted": "<b>{actor}</b> : index de recherche de la base de connaissances actualisé",
@@ -6913,6 +6982,10 @@
                 "deploymentCompleted": "<b>{actor}</b> : déploiement {hasWork, select, yes {de « {work} »} other {d'un Work}} {status, select, pending {mis en file d'attente} in_progress {lancé} failed {en échec} cancelled {arrêté} other {terminé}}",
                 "generationCompleted": "<b>{actor}</b> : génération {hasWork, select, yes {de « {work} »} other {d'un Work}} {status, select, pending {mise en file d'attente} in_progress {lancée} failed {en échec} cancelled {arrêtée} other {terminée}}",
                 "memoryFolderSynced": "<b>{actor}</b> : {hasSubject, select, yes {dossier Memory « {subject} »} other {dossier Memory}} synchronisé",
+                "safetyRungChanged": "<b>{actor}</b> : « {category, select, read_external {Naviguer sur le Web} write_internal {Écrire dans l’espace de travail} write_destructive {Supprimer sans copie} message_internal {Écrire à mon équipe} message_external {Envoyer des e-mails à l’extérieur} publish_external {Publier ou fusionner} spend_metered {Dépenser des crédits} spend_commitment {Acheter, rembourser, déplacer de l’argent} access_grant {Élargir son propre accès} machine_run {Exécuter des commandes sur un ordinateur} machine_admin {Modifier un ordinateur} agent_fanout {Recruter des agents, planifier} other {type de travail}} » passé de « {before, select, off {Désactivé} draft {Brouillon} ask {Demander} auto {Auto} start {Réglage de départ} other {autre niveau}} » à « {after, select, off {Désactivé} draft {Brouillon} ask {Demander} auto {Auto} start {Réglage de départ} other {autre niveau}} »{scope, select, agent {{hasAgent, select, yes { pour {agent}} other { pour un agent}}} other {}}{hasNote, select, yes { : « {note} »} other {}}",
+                "safetyHeldActionExecuted": "<b>{actor}</b> a fait ce qui a été approuvé{hasSubject, select, yes { : « {subject} »} other {}}",
+                "safetyHeldActionFailed": "<b>{actor}</b> n’a pas pu faire ce qui a été approuvé{hasSubject, select, yes { : « {subject} »} other {}}",
+                "memberLeft": "<b>{actor}</b> : départ {hasWork, select, yes {de « {work} »} other {d’un Work}}",
                 "appSpecNewerAccepted": "<b>{actor}</b> : {hasVersion, select, yes {fichier App spec en version {version}} other {fichier App spec plus récent}} accepté tel qu'il est lu{hasWork, select, yes { pour « {work} »} other {}}"
             },
             "seen": {
@@ -9769,7 +9842,7 @@
                     "title": "L’échelle de confiance",
                     "subtitle": "Un échelon à la fois. Rien ne monte tout seul.",
                     "notEnforcedNote": "Un réglage de départ n’est pas encore appliqué. Tant que vous n’avez pas choisi vous-même un échelon, vos agents font ce type de travail comme aujourd’hui.",
-                    "heldNote": "Une action arrêtée sur l’un de vos ordinateurs attend dans Mes décisions et s’exécute dès que vous l’approuvez. Toute autre action arrêtée est notée ci-dessous et ne s’exécute pas d’elle-même plus tard.",
+                    "heldNote": "Un message arrêté vers l’extérieur, un commit ou une pull request attend 14 jours dans « Mes décisions » avec son contenu exact. Si vous l’approuvez, c’est exactement cela qui est fait, une seule fois. Une action arrêtée sur l’un de vos ordinateurs y attend aussi. Toute autre action arrêtée, comme supprimer quelque chose ou dépenser des crédits, est notée ci-dessous et ne s’exécute pas plus tard d’elle-même.",
                     "loadError": "Nous n’avons pas pu charger l’échelle de confiance.",
                     "columnWork": "Ce que l’agent veut faire",
                     "columnStatus": "État",
@@ -12716,7 +12789,8 @@
                         "byHand": "Lancé à la main",
                         "schedule": "Lancé par une planification",
                         "contentChange": "Lancé après une modification du contenu",
-                        "templateUpdate": "Lancé après une mise à jour du modèle"
+                        "templateUpdate": "Lancé après une mise à jour du modèle",
+                        "formerMember": "Lancé par un ancien membre"
                     },
                     "notes": {
                         "buildNotStarted": "GitHub n’a pas lancé le build du site web. Vérifiez votre connexion à GitHub, puis déployez à nouveau.",
@@ -12725,6 +12799,16 @@
                         "timedOut": "La plateforme a cessé d’attendre avant que le site web réponde. Il a peut-être été mis en ligne plus tard : ouvrez-le pour vérifier, ou déployez à nouveau.",
                         "canceled": "Arrêté, ou remplacé par un déploiement plus récent.",
                         "unknown": "La fin de ce déploiement n’a pas été enregistrée. Ouvrez le site web pour vérifier, ou déployez à nouveau."
+                    },
+                    "goBack": {
+                        "action": "Revenir à cette version",
+                        "title": "Revenir à une version précédente ?",
+                        "what": "Le site web du {date} est remis en ligne. Les éléments et les textes restent tels qu’ils sont maintenant.",
+                        "next": "Le prochain déploiement remettra en ligne la version la plus récente.",
+                        "version": "Version {version}",
+                        "confirm": "Revenir",
+                        "cancel": "Annuler",
+                        "noAnswer": "Aucune réponse. Le retour est peut-être déjà en cours : regardez l’historique avant de réessayer."
                     }
                 },
                 "noProviderAlert": {
@@ -12788,7 +12872,8 @@
                         "saveSettingsBeforeDeploymentFailed": "Échec de la sauvegarde des paramètres avant déploiement",
                         "updateSuccess": "Dépôt mis à jour avec succès",
                         "updateFailed": "Échec de la mise à jour du dépôt",
-                        "updateError": "Une erreur s'est produite lors de la mise à jour du dépôt"
+                        "updateError": "Une erreur s'est produite lors de la mise à jour du dépôt",
+                        "startFileAdded": "Le fichier de démarrage pour {provider} a été ajouté au dépôt du site web."
                     },
                     "info": {
                         "deployInfo": "Le déploiement prend généralement 1 à 3 minutes. Vous recevrez une URL une fois terminé.",
@@ -13795,7 +13880,7 @@
                     },
                     "missingBuildValue": {
                         "title": "Une valeur de build est manquante : {names}",
-                        "suggestion": "Définissez-la dans Paramètres ▸ Environnement, puis reconstruisez."
+                        "suggestion": "Définissez-la sur la page Déploiement, sous Environnement, puis reconstruisez."
                     },
                     "secretInImage": {
                         "title": "Un secret aurait été publié dans l'image : {name}",
@@ -14299,7 +14384,7 @@
                             "specUnavailable": "Cette app n'a pas encore de spécification utilisable.",
                             "secureStorageUnavailable": "Le stockage sécurisé n'est pas configuré sur cette installation : les valeurs ne peuvent pas être enregistrées.",
                             "storeUnavailable": "Le stockage de l'environnement n'est pas disponible pour le moment. Rien n'a été modifié.",
-                            "tooLarge": "Ce fichier dépasse 1 Mio.",
+                            "tooLarge": "Ce fichier dépasse {size} Kio ou compte plus de {lines} lignes.",
                             "tooMany": "Ce fichier contient plus de lignes que ce qui est autorisé.",
                             "forbidden": "Pour importer des valeurs, vous devez pouvoir modifier cette app.",
                             "invalid": "Ce n'est pas un fichier .env qu'Ever Works peut lire."
@@ -14324,6 +14409,10 @@
                             "rateLimited": "Trop de rotations. Réessayez plus tard.",
                             "forbidden": "Pour renouveler des valeurs, vous devez pouvoir modifier cette app."
                         }
+                    },
+                    "asked": {
+                        "set": "{name} est définie. Le prochain build l’utilisera.",
+                        "readOnly": "{name} n’est pas encore définie. Les personnes qui peuvent modifier cette app peuvent la définir ici."
                     }
                 },
                 "dependencies": {
@@ -15760,7 +15849,8 @@
                 "taskNeedsAgent": "{slug} a besoin d’un agent",
                 "taskStalled": "{slug} n’a pas avancé depuis {days} jours",
                 "repeatFailing": "Une planification échoue sans cesse",
-                "repeatPaused": "Une planification a été mise en pause"
+                "repeatPaused": "Une planification a été mise en pause",
+                "goalCheckFailing": "Le chiffre d’un objectif ne peut pas être lu"
             },
             "messages": {
                 "aiCreditsDepleted": "Vos crédits {provider} sont épuisés. Ajoutez des crédits pour continuer.",
@@ -15823,7 +15913,8 @@
                 "repeatFailing": "« {schedule} » a échoué {failures} fois de suite. Elle se met en pause d’elle-même après {limit} échecs consécutifs.",
                 "repeatFailingError": "« {schedule} » a échoué {failures} fois de suite. Dernière erreur : {error} Elle se met en pause d’elle-même après {limit} échecs consécutifs.",
                 "repeatPaused": "« {schedule} » a échoué {failures} fois de suite et est en pause. Corrigez la cause, puis reprenez-la dans Planifications.",
-                "repeatPausedError": "« {schedule} » a échoué {failures} fois de suite et est en pause. Dernière erreur : {error} Corrigez la cause, puis reprenez-la dans Planifications."
+                "repeatPausedError": "« {schedule} » a échoué {failures} fois de suite et est en pause. Dernière erreur : {error} Corrigez la cause, puis reprenez-la dans Planifications.",
+                "goalCheckFailing": "Les {failures} dernières vérifications de l’objectif « {goal} » ont échoué. {reason} Le chiffre est peut-être ancien."
             },
             "actions": {
                 "addCredits": "Ajouter des crédits",
@@ -15847,7 +15938,8 @@
                 "review": "Examiner",
                 "openSharing": "Ouvrir le partage",
                 "seeFailedRun": "Voir l’exécution en échec",
-                "openSchedules": "Ouvrir les planifications"
+                "openSchedules": "Ouvrir les planifications",
+                "openGoal": "Ouvrir l’objectif"
             },
             "phrases": {
                 "anAgent": "Un agent",
@@ -15877,7 +15969,14 @@
                 "statusBlocked": "Bloqué",
                 "statusDone": "Terminé",
                 "statusCancelled": "Annulé",
-                "someone": "Quelqu’un"
+                "someone": "Quelqu’un",
+                "goalKeyRefused": "La source a refusé la clé.",
+                "goalNotReachable": "La source est injoignable.",
+                "goalNumberMissing": "La source n’a pas ce chiffre.",
+                "goalCapReached": "Le plafond de dépenses est atteint, la source n’a donc pas été interrogée.",
+                "goalNotConnected": "La source n’est pas installée ou elle est désactivée.",
+                "goalSettingsMissing": "Un paramètre de la source manque ou est incorrect.",
+                "goalNoAnswer": "La source n’a pas donné de réponse exploitable."
             }
         },
         "goalsPage": {
@@ -15925,6 +16024,7 @@
                 },
                 "nextCheckPrefix": "Prochaine vérification :",
                 "windowPrefix": "Période :",
+                "lastCheckFailed": "Dernière vérification en échec",
                 "window": {
                     "day": "Quotidien",
                     "week": "Hebdomadaire",
@@ -16065,9 +16165,27 @@
                 "checkFrequency": "Fréquence de vérification",
                 "minutes": "{count} min",
                 "nextCheck": "Prochaine vérification",
+                "lastGoodCheck": "Dernière vérification réussie",
                 "deadline": "Échéance",
                 "noDeadline": "Sans échéance",
                 "lastObserved": "Dernière mesure"
+            },
+            "check": {
+                "failed": "La dernière vérification a échoué.",
+                "lastGood": "Dernière vérification réussie : {date}. Le chiffre est peut-être ancien.",
+                "neverGood": "Aucune vérification n’a encore réussi.",
+                "openSource": "Ouvrir les paramètres de la source",
+                "openPlugins": "Ouvrir Plugins",
+                "openUsage": "Ouvrir l’utilisation et les limites",
+                "reasons": {
+                    "keyRefused": "La source a refusé la clé. Saisissez-en une nouvelle.",
+                    "notReachable": "La source est injoignable.",
+                    "numberMissing": "La source n’a pas ce chiffre. Vérifiez la mesure de cet objectif.",
+                    "capReached": "Le plafond de dépenses est atteint, la source n’a donc pas été interrogée.",
+                    "notConnected": "La source n’est pas installée ou elle est désactivée.",
+                    "settingsMissing": "Un paramètre de la source manque ou est incorrect.",
+                    "noAnswer": "La source n’a pas donné de réponse exploitable."
+                }
             },
             "outcome": {
                 "hint": "L’issue de cet objectif. Elle est définie automatiquement par l’évaluation et vous pouvez toujours la modifier.",
@@ -16889,7 +17007,8 @@
                 "permissionMissing": "La clé fonctionne, mais elle n’a pas le droit de lire ces événements. Accordez-lui l’autorisation manquante auprès du service, ou saisissez une autre clé ci-dessous.",
                 "rateLimited": "Le service limite la fréquence des requêtes. La lecture reprend toute seule, vous n’avez rien à faire.",
                 "unreachable": "Le service est injoignable. La lecture reprend toute seule dès qu’il répond. Si cela dure, vérifiez les paramètres ci-dessous.",
-                "failed": "Une erreur s’est produite pendant la lecture. Vérifiez les paramètres ci-dessous et enregistrez-les. Si cela ne suffit pas, prévenez l’opérateur de cette installation."
+                "failed": "Une erreur s’est produite pendant la lecture. Vérifiez les paramètres ci-dessous et enregistrez-les. Si cela ne suffit pas, prévenez l’opérateur de cette installation.",
+                "notAMember": "L’application n’est plus dans le canal, ou le canal n’existe plus. Invitez-la à nouveau et elle lira ce qu’elle a manqué, ou retirez le canal des paramètres ci-dessous."
             },
             "olderItems": {
                 "title": "Éléments plus anciens",
@@ -16917,7 +17036,8 @@
                     "rateLimited": "Le service limite la fréquence des requêtes. Attendez quelques minutes, puis réessayez.",
                     "unreachable": "Le service est injoignable. Réessayez dans quelques minutes.",
                     "failed": "Une erreur s’est produite pendant la lecture. Vérifiez ces paramètres, puis réessayez. Si cela ne suffit pas, prévenez l’opérateur de cette installation.",
-                    "notConfigured": "Il manque un paramètre. Remplissez les paramètres de {name}, enregistrez-les, puis réessayez."
+                    "notConfigured": "Il manque un paramètre. Remplissez les paramètres de {name}, enregistrez-les, puis réessayez.",
+                    "notAMember": "L’application n’est plus dans le canal, ou le canal n’existe plus. Invitez-la à nouveau, puis réessayez."
                 }
             },
             "builtIn": "Intégré",
@@ -19354,10 +19474,19 @@
                 "rateLimit": "GitHub limite les requêtes en ce moment et n'a pas lancé la compilation. Réessayez dans quelques minutes. Vos pages n'ont pas été modifiées.",
                 "unavailable": "GitHub n'a pas répondu comme prévu et n'a pas lancé la compilation. Réessayez dans quelques minutes. Vos pages n'ont pas été modifiées.",
                 "workflowNotFound": "GitHub ne trouve pas le workflow de déploiement de ce dépôt. Vérifiez que les Actions sont activées et que la branche par défaut contient le workflow, puis réessayez. Vos pages n'ont pas été modifiées.",
-                "workflowRejected": "GitHub n'accepte pas le workflow de déploiement de ce dépôt. Ouvrez son onglet Actions pour en voir la raison, puis réessayez. Vos pages n'ont pas été modifiées."
+                "workflowRejected": "GitHub n'accepte pas le workflow de déploiement de ce dépôt. Ouvrez son onglet Actions pour en voir la raison, puis réessayez. Vos pages n'ont pas été modifiées.",
+                "startFileNotAdded": "La compilation n’a pas démarré : le fichier de démarrage de cet hébergeur n’a pas pu être ajouté au dépôt du site web. Vérifiez que le compte connecté peut écrire dans la branche et dans les workflows, et que la branche n’est pas protégée. Vos pages n’ont pas été modifiées.",
+                "startFileUnknown": "La compilation n’a pas démarré : le modèle de ce site web n’a pas de fichier de démarrage pour cet hébergeur. Choisissez un autre hébergeur ou un autre modèle. Vos pages n’ont pas été modifiées."
             },
             "updateRepositoryFailed": "Échec de la mise à jour du dépôt",
-            "updateSettingsFailed": "Échec de la mise à jour des paramètres du modèle de Work"
+            "updateSettingsFailed": "Échec de la mise à jour des paramètres du modèle de Work",
+            "goBack": {
+                "versionUnknown": "Ce déploiement n’indique pas de quelle version il s’agissait, il ne peut donc pas être utilisé.",
+                "inProgress": "Un déploiement de ce site web est encore en cours. Attendez qu’il se termine, puis réessayez.",
+                "startFileTooOld": "Le fichier de démarrage de ce site web est trop ancien pour cela : il ne peut déployer que la version la plus récente. Votre site web n’a pas été modifié.",
+                "notStarted": "Le site web n’est pas revenu à cette version. L’historique des déploiements indique pourquoi. La version qui était en ligne le reste.",
+                "failed": "Le site web n’est pas revenu à cette version. Réessayez dans quelques minutes."
+            }
         }
     },
     "validation": {

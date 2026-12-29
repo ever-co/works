@@ -150,6 +150,8 @@ export function AppEnvValueDialog({
                                 value={value}
                                 onChange={(event) => setValue(event.target.value)}
                                 rows={4}
+                                autoFocus
+                                data-autofocus
                                 className="w-full rounded-lg border border-card-border bg-white px-3 py-2 font-mono text-sm dark:border-white/9 dark:bg-card-primary-dark"
                                 data-testid="app-env-value-input"
                             />
@@ -159,6 +161,8 @@ export function AppEnvValueDialog({
                                 type={entry.masked ? 'password' : 'text'}
                                 autoComplete="off"
                                 spellCheck={false}
+                                autoFocus
+                                data-autofocus
                                 value={value}
                                 onChange={(event) => setValue(event.target.value)}
                                 className="w-full rounded-lg border border-card-border bg-white px-3 py-2 font-mono text-sm dark:border-white/9 dark:bg-card-primary-dark"

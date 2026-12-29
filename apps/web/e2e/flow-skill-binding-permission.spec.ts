@@ -33,7 +33,7 @@ import { createAgentViaAPI } from './helpers/agents-tasks';
  *       * non-tenant targetType WITHOUT targetId → 400 "targetId is required when targetType=<t>."
  *       * unknown targetType → 400 (class-validator enum guard:
  *         "targetType must be one of the following values: …").
- *       * an IDENTICAL (skill+targetType+targetId) binding → 500 (uq_skill_binding).
+ *       * an IDENTICAL (skill+targetType+targetId) binding → 409 (skill_already_attached).
  *       * targetId OWNERSHIP IS ENFORCED (hardened): a non-tenant targetId must
  *         be a REAL entity the caller owns — SkillsService.createBinding runs
  *         assertOwnedScope(userId, targetType, targetId). Binding onto a FOREIGN
@@ -547,13 +547,12 @@ test.describe('Skill binding — permission gate, scope rules, cross-tenant isol
         });
         expect(wb.id).toBeTruthy();
 
-        // …and an IDENTICAL (skill+targetType+targetId) binding hits the unique
-        // index — the API surfaces it as a raw 500 (no graceful conflict handler).
+        // …and an IDENTICAL (skill+targetType+targetId) binding is refused.
         const dup = await request.post(`${API_BASE}/api/skills/${skill.id}/bindings`, {
             headers: authedHeaders(token),
             data: { targetType: 'work', targetId: workId },
         });
-        expect(dup.status()).toBe(500);
+        expect(dup.status()).toBe(409);
 
         // A SECOND skill bound tenant-wide co-resolves with the work binding on
         // the work agent (both targets are in the agent's scope tuple).

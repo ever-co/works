@@ -740,10 +740,16 @@
                 "action": "Hubungkan Slack",
                 "close": "Tutup",
                 "enable": "Aktifkan Slack",
-                "enabled": "Slack terhubung",
-                "enabledToast": "Slack berhasil dihubungkan",
+                "enabled": "Slack sudah diaktifkan.",
+                "enabledToast": "Slack sudah diaktifkan",
                 "enableFailed": "Slack tidak dapat diaktifkan. Harap coba lagi.",
-                "advancedSettings": "Pengaturan lanjutan"
+                "advancedSettings": "Pengaturan lanjutan",
+                "checking": "Memeriksa koneksi…",
+                "tokenMissing": "Tambahkan token di atas dan simpan untuk menghubungkannya.",
+                "tokenRefused": "Slack tidak menerima token. Masukkan yang baru di atas dan simpan.",
+                "notChecked": "Koneksi tidak dapat diperiksa sekarang. Anda dapat melanjutkan dan mencobanya nanti.",
+                "connectedTo": "Terhubung ke {workspace}.",
+                "opensInNewTab": "(terbuka di tab baru)"
             },
             "discord": {
                 "name": "Discord",
@@ -1205,6 +1211,7 @@
                 "send_message": "Kirim pesan",
                 "budget_override": "Penggantian anggaran",
                 "merge_pull_request": "Gabungkan pull request",
+                "publish": "Terbitkan",
                 "other": "Tindakan"
             },
             "riskFlags": {
@@ -1225,6 +1232,50 @@
             "proposal": {
                 "fileEdit": "Usulan {file} baru ({bytes} byte): ditulis persis seperti yang ditampilkan jika Anda menyetujui",
                 "escalation": "Menutup eskalasi {id}. Menyetujui tidak memulai ulang pekerjaan yang menunggunya."
+            },
+            "held": {
+                "heading": "Yang ingin dilakukan Agen",
+                "waiting": "Menunggu persetujuan Anda hingga {date}.",
+                "waitingLong": "Ini sudah menunggu seminggu. Tanpa jawaban Anda, ini dibatalkan pada {date}.",
+                "running": "Disetujui. Sedang dijalankan.",
+                "done": "Selesai, {date}.",
+                "failed": "Tidak dapat dijalankan: {reason}",
+                "expired": "Tidak ada yang menjawab tepat waktu, jadi dibatalkan dan tidak terjadi apa-apa.",
+                "switchedOff": "Jenis pekerjaan ini kini dimatikan, jadi dibatalkan dan tidak terjadi apa-apa.",
+                "rejected": "Ditolak. Tidak terjadi apa-apa.",
+                "changed": "Ini sudah berubah sejak itu. Lihat lagi dan konfirmasi.",
+                "change": {
+                    "branchMoved": "Cabang ini punya commit baru sejak Agen menulis ini."
+                },
+                "approveSend": "Setujui dan kirim",
+                "approvePublish": "Setujui dan terbitkan",
+                "confirmSend": "Konfirmasi dan kirim",
+                "confirmPublish": "Konfirmasi dan terbitkan",
+                "approved": "Disetujui. Sedang dijalankan.",
+                "unreadable": "Isi keputusan ini tidak dapat dibaca. Bacalah sebelum Anda menjawab.",
+                "readAgain": "Baca lagi",
+                "rest": "Ikut dikirim ({count})",
+                "line": {
+                    "to": "Kepada",
+                    "cc": "Tembusan",
+                    "bcc": "Tembusan tersembunyi",
+                    "subject": "Subjek",
+                    "channelId": "Kanal",
+                    "branch": "Cabang",
+                    "message": "Pesan commit",
+                    "title": "Judul",
+                    "head": "Dari cabang",
+                    "base": "Ke cabang"
+                },
+                "problem": {
+                    "contentChanged": "Isinya diubah setelah dihentikan. Minta Agen sekali lagi.",
+                    "switchedOff": "Jenis pekerjaan ini kini dimatikan. Tingkatnya dapat diubah di Pengaturan → Keamanan agen.",
+                    "paused": "Pekerjaan sedang dijeda. Jalankan lagi dan minta Agen sekali lagi.",
+                    "checkedByInbox": "Kotak masuk Agen memeriksa setiap pesan, jadi pesan ini menunggu di sana sebagai keputusan tersendiri.",
+                    "agentGone": "Agen sudah dihapus.",
+                    "toolGone": "Agen tidak lagi diizinkan melakukan ini. Periksa izinnya dan minta lagi.",
+                    "interrupted": "Server berhenti di tengah jalan. Periksa apakah sudah selesai sebelum meminta Agen lagi."
+                }
             }
         },
         "inbox": {
@@ -2977,7 +3028,9 @@
                     "back": "Kembali ke email",
                     "introduction": "Pada {date}, {sender} menulis:",
                     "missing": "Email yang ingin Anda balas tidak dapat dibuka. Buka dari kotak masuk lalu tekan Balas lagi.",
-                    "writeNew": "Tulis email baru"
+                    "writeNew": "Tulis email baru",
+                    "answersGoTo": "Balasan dikirim ke {address}.",
+                    "answersCheck": "Emailnya sendiri datang dari {sender}, yang merupakan domain lain. Pastikan alamat ini benar sebelum Anda membalas."
                 },
                 "sender": {
                     "none": "Agen ini belum memiliki alamat untuk mengirim.",
@@ -3334,7 +3387,7 @@
                 "subtitle": "Di sini Anda hanya dapat membatasi. Agar agen dapat berbuat lebih, ubah tangga ruang kerja.",
                 "openLadder": "Buka tangga ruang kerja",
                 "startingNote": "Jika pengaturan awal belum diterapkan, {agent} tetap melakukan jenis pekerjaan itu seperti sekarang. Pilih tingkat di sini agar berlaku hanya untuk {agent}.",
-                "heldNote": "Tindakan yang dihentikan di salah satu komputer Anda menunggu di Keputusan Saya dan berjalan setelah Anda setujui. Tindakan lain yang dihentikan dicatat di Pengaturan → Keamanan agen dan tidak berjalan sendiri nanti.",
+                "heldNote": "Pesan ke orang luar, commit, atau pull request yang dihentikan menunggu di “Keputusan Saya” selama 14 hari dengan isi persisnya. Jika Anda setujui, persis itulah yang dijalankan, satu kali. Tindakan yang dihentikan di salah satu komputer Anda juga menunggu di sana. Tindakan lain yang dihentikan, seperti menghapus sesuatu atau memakai kredit, dicatat di Pengaturan → Keamanan agen dan tidak berjalan sendiri nanti.",
                 "guardrails": "Usulan agen ini juga mengikuti pagar pengamannya. Jika keduanya berbeda, yang lebih ketat yang berlaku.",
                 "openGuardrails": "Buka pagar pengaman",
                 "count": "Ditetapkan untuk agen ini: {count} dari {total} jenis pekerjaan",
@@ -4515,7 +4568,9 @@
                 "runEndedNotSaved": "Eksekusi berakhir lebih awal dan perubahannya tidak dapat disimpan.",
                 "answerRoutingFailed": "Disimpan, tetapi tidak dapat dikirim ke eksekusi sebagai jawaban atas pertanyaan itu. Periksa pertanyaannya di kotak masuk dan jawab di sana jika masih terbuka.",
                 "answerTooLong": "Disimpan, tetapi tidak dikirim sebagai jawaban atas pertanyaan itu: panjangnya lebih dari {limit} karakter. Persingkat lalu kirim lagi, atau jawab di kotak masuk.",
-                "answerWithdrawn": "Jawaban sebelumnya untuk \"{question}\" ditarik. Menunggu jawaban baru."
+                "answerWithdrawn": "Jawaban sebelumnya untuk \"{question}\" ditarik. Menunggu jawaban baru.",
+                "approvedActionDone": "Yang disetujui sudah dijalankan: {action}",
+                "approvedActionFailed": "Yang disetujui tidak dapat dijalankan: {action}. Alasannya ada pada keputusan di “Keputusan Saya”."
             },
             "changesSheet": {
                 "title": "Perubahan",
@@ -4740,7 +4795,13 @@
                 "saveFailed": "Gagal menyimpan",
                 "targetRequired": "Pilih tujuan terlebih dahulu.",
                 "bindFailed": "Gagal menyambungkan",
-                "unbindFailed": "Gagal melepas sambungan"
+                "unbindFailed": "Gagal melepas sambungan",
+                "alreadyAttached": "Keterampilan ini sudah terlampir di sana.",
+                "contentUse": "Gunakan juga saat konten ditulis",
+                "contentUseTooLong": "Terlalu panjang untuk eksekusi penulisan konten: akan dilewati.",
+                "attachedTimes": "{count, plural, =2 {Terlampir dua kali} other {Terlampir # kali}}",
+                "removeOne": "Hapus satu",
+                "bindingChangeFailed": "Perubahan tidak tersimpan. Coba lagi."
             },
             "tabs": {
                 "label": "Bagian Keterampilan",
@@ -6063,6 +6124,7 @@
                     "memberInvited": "Anggota Diundang",
                     "memberRoleChanged": "Peran Diubah",
                     "memberRemoved": "Anggota Dihapus",
+                    "memberLeft": "Anggota Keluar",
                     "scheduleCreated": "Jadwal Dibuat",
                     "scheduleExecuted": "Jadwal Dieksekusi",
                     "scheduleSkipped": "Jadwal Dilewati",
@@ -6207,6 +6269,7 @@
                     "environmentPublished": "Lingkungan Diterbitkan",
                     "environmentDeleted": "Lingkungan Dihapus",
                     "skillInstalled": "Keterampilan Dipasang",
+                    "skillUpdated": "Keterampilan Diperbarui",
                     "skillAttachedToAgent": "Keterampilan Diberikan ke Agen",
                     "skillInvoked": "Keterampilan Digunakan",
                     "skillFileEdited": "Berkas Keterampilan Diedit",
@@ -6241,6 +6304,7 @@
                     "mcpBindingUpdated": "Alat MCP Diperbarui",
                     "inboxItemCreated": "Keputusan Diminta",
                     "inboxItemAnswered": "Keputusan Dijawab",
+                    "inboxAnswerWithdrawn": "Jawaban Ditarik Kembali",
                     "memoryFactCreated": "Fakta Memory Ditambahkan",
                     "memoryFactUpdated": "Fakta Memory Diperbarui",
                     "memoryFactForgotten": "Fakta Memory Dilupakan",
@@ -6280,7 +6344,10 @@
                     "integrationWrite": "Penulisan oleh Integrasi",
                     "integrationKeyCreated": "Kunci Integrasi Dibuat",
                     "integrationKeyRotated": "Kunci Integrasi Dirotasi",
-                    "integrationKeyRevoked": "Kunci Integrasi Dicabut"
+                    "integrationKeyRevoked": "Kunci Integrasi Dicabut",
+                    "safetyRungChanged": "Tingkat Keamanan Diubah",
+                    "safetyHeldActionExecuted": "Tindakan yang Disetujui Dijalankan",
+                    "safetyHeldActionFailed": "Tindakan yang Disetujui Gagal"
                 },
                 "statuses": {
                     "allStatuses": "Semua Status",
@@ -6515,9 +6582,11 @@
                 "ideaFailed": "<b>{actor}</b> tidak dapat membangun sebuah ide",
                 "skillInvoked": "<b>{actor}</b> menggunakan {hasSubject, select, yes {keterampilan “{subject}”} other {sebuah keterampilan}}",
                 "skillInstalled": "<b>{actor}</b> memasang sebuah keterampilan",
+                "skillUpdated": "<b>{actor}</b> memperbarui {hasSubject, select, yes {keterampilan “{subject}”} other {sebuah keterampilan}}{hasVersion, select, yes { ke versi {version}} other {}}",
                 "skillAttachedToAgent": "<b>{actor}</b> memberikan sebuah keterampilan kepada agen",
                 "inboxItemCreated": "<b>{actor}</b> memerlukan keputusan dari Anda",
                 "inboxItemAnswered": "<b>{actor}</b> menjawab sebuah permintaan keputusan",
+                "inboxAnswerWithdrawn": "<b>{actor}</b> menarik kembali sebuah jawaban",
                 "kbDocumentCreated": "<b>{actor}</b> menambahkan {hasSubject, select, yes {“{subject}”} other {sebuah dokumen}} ke basis pengetahuan",
                 "kbDocumentUpdated": "<b>{actor}</b> memperbarui {hasSubject, select, yes {“{subject}”} other {sebuah dokumen}} di basis pengetahuan",
                 "kbReembedCompleted": "<b>{actor}</b> menyegarkan indeks pencarian basis pengetahuan",
@@ -6530,6 +6599,10 @@
                 "deploymentCompleted": "<b>{actor}</b> {status, select, pending {mengantrekan penyebaran} in_progress {mulai menyebarkan} failed {tidak dapat menyebarkan} cancelled {menghentikan penyebaran} other {menyebarkan}} {hasWork, select, yes {“{work}”} other {sebuah Work}}",
                 "generationCompleted": "<b>{actor}</b> {status, select, pending {mengantrekan pembuatan isi untuk} in_progress {mulai membuat isi untuk} failed {tidak dapat membuat isi untuk} cancelled {menghentikan pembuatan isi untuk} other {selesai membuat isi untuk}} {hasWork, select, yes {“{work}”} other {sebuah Work}}",
                 "memoryFolderSynced": "<b>{actor}</b> menyinkronkan {hasSubject, select, yes {folder Memory “{subject}”} other {sebuah folder Memory}}",
+                "safetyRungChanged": "<b>{actor}</b> mengubah “{category, select, read_external {Menjelajahi web} write_internal {Menulis di dalam ruang kerja} write_destructive {Menghapus tanpa salinan} message_internal {Mengirim pesan ke tim saya} message_external {Mengirim email ke orang luar} publish_external {Menerbitkan atau menggabungkan} spend_metered {Memakai kredit} spend_commitment {Membeli, mengembalikan dana, memindahkan uang} access_grant {Memperluas aksesnya sendiri} machine_run {Menjalankan perintah di komputer} machine_admin {Mengubah komputer} agent_fanout {Merekrut agen, mengatur jadwal} other {satu jenis pekerjaan}}” dari “{before, select, off {Nonaktif} draft {Draf} ask {Tanya} auto {Otomatis} start {Pengaturan awal} other {tingkat lain}}” ke “{after, select, off {Nonaktif} draft {Draf} ask {Tanya} auto {Otomatis} start {Pengaturan awal} other {tingkat lain}}”{scope, select, agent {{hasAgent, select, yes { untuk {agent}} other { untuk satu agen}}} other {}}{hasNote, select, yes {: “{note}”} other {}}",
+                "safetyHeldActionExecuted": "<b>{actor}</b> menjalankan yang disetujui{hasSubject, select, yes {: “{subject}”} other {}}",
+                "safetyHeldActionFailed": "<b>{actor}</b> tidak dapat menjalankan yang disetujui{hasSubject, select, yes {: “{subject}”} other {}}",
+                "memberLeft": "<b>{actor}</b> keluar dari {hasWork, select, yes {“{work}”} other {sebuah Work}}",
                 "appSpecNewerAccepted": "<b>{actor}</b> menerima {hasVersion, select, yes {berkas App spec versi {version}} other {berkas App spec yang lebih baru}} sebagaimana terbaca{hasWork, select, yes { untuk “{work}”} other {}}"
             },
             "seen": {
@@ -9386,7 +9459,7 @@
                     "title": "Tangga kepercayaan",
                     "subtitle": "Satu tingkat setiap kali. Tidak ada yang naik sendiri.",
                     "notEnforcedNote": "Pengaturan awal belum diterapkan. Sampai Anda memilih tingkat sendiri, agen Anda tetap melakukan jenis pekerjaan ini seperti sekarang.",
-                    "heldNote": "Tindakan yang dihentikan di salah satu komputer Anda menunggu di Keputusan Saya dan berjalan setelah Anda setujui. Tindakan lain yang dihentikan dicatat di bawah dan tidak berjalan sendiri nanti.",
+                    "heldNote": "Pesan ke orang luar, commit, atau pull request yang dihentikan menunggu di “Keputusan Saya” selama 14 hari dengan isi persisnya. Jika Anda setujui, persis itulah yang dijalankan, satu kali. Tindakan yang dihentikan di salah satu komputer Anda juga menunggu di sana. Tindakan lain yang dihentikan, seperti menghapus sesuatu atau memakai kredit, dicatat di bawah dan tidak berjalan sendiri nanti.",
                     "loadError": "Kami tidak dapat memuat tangga kepercayaan.",
                     "columnWork": "Yang ingin dilakukan agen",
                     "columnStatus": "Status",
@@ -12333,7 +12406,8 @@
                         "byHand": "Dimulai secara manual",
                         "schedule": "Dimulai oleh jadwal",
                         "contentChange": "Dimulai setelah perubahan konten",
-                        "templateUpdate": "Dimulai setelah pembaruan templat"
+                        "templateUpdate": "Dimulai setelah pembaruan templat",
+                        "formerMember": "Dimulai oleh mantan anggota"
                     },
                     "notes": {
                         "buildNotStarted": "GitHub tidak memulai build situs web. Periksa koneksi GitHub Anda, lalu sebarkan lagi.",
@@ -12342,6 +12416,16 @@
                         "timedOut": "Platform berhenti menunggu sebelum situs web menjawab. Situs mungkin daring setelahnya: buka untuk memeriksa, atau sebarkan lagi.",
                         "canceled": "Dihentikan, atau digantikan oleh penyebaran yang lebih baru.",
                         "unknown": "Akhir penyebaran ini tidak tercatat. Buka situs web untuk memeriksanya, atau sebarkan lagi."
+                    },
+                    "goBack": {
+                        "action": "Kembali ke versi ini",
+                        "title": "Kembali ke versi sebelumnya?",
+                        "what": "Situs web dari {date} kembali online. Item dan teks tetap seperti sekarang.",
+                        "next": "Penyebaran berikutnya akan kembali menayangkan versi terbaru.",
+                        "version": "Versi {version}",
+                        "confirm": "Kembali",
+                        "cancel": "Batal",
+                        "noAnswer": "Tidak ada jawaban. Situs web mungkin sudah dalam proses kembali: lihat riwayatnya sebelum mencoba lagi."
                     }
                 },
                 "noProviderAlert": {
@@ -12405,7 +12489,8 @@
                         "saveSettingsBeforeDeploymentFailed": "Gagal menyimpan pengaturan sebelum penyebaran",
                         "updateSuccess": "Repositori berhasil diperbarui",
                         "updateFailed": "Gagal memperbarui repositori",
-                        "updateError": "Terjadi kesalahan saat memperbarui repositori"
+                        "updateError": "Terjadi kesalahan saat memperbarui repositori",
+                        "startFileAdded": "Berkas awal untuk {provider} telah ditambahkan ke repositori situs web."
                     },
                     "info": {
                         "deployInfo": "Penyebaran biasanya memakan waktu 1-3 menit. Anda akan menerima URL setelah selesai.",
@@ -13412,7 +13497,7 @@
                     },
                     "missingBuildValue": {
                         "title": "Nilai build tidak ada: {names}",
-                        "suggestion": "Atur di Pengaturan ▸ Lingkungan, lalu build ulang."
+                        "suggestion": "Atur di halaman Penyebaran, di bagian Lingkungan, lalu build ulang."
                     },
                     "secretInImage": {
                         "title": "Sebuah rahasia akan dipublikasikan di dalam image: {name}",
@@ -13916,7 +14001,7 @@
                             "specUnavailable": "Aplikasi ini belum memiliki spesifikasi yang dapat digunakan.",
                             "secureStorageUnavailable": "Penyimpanan aman belum dikonfigurasi di instalasi ini, jadi nilai tidak dapat disimpan.",
                             "storeUnavailable": "Penyimpanan lingkungan tidak tersedia saat ini. Tidak ada yang berubah.",
-                            "tooLarge": "Berkas ini lebih besar dari 1 MiB.",
+                            "tooLarge": "Berkas ini lebih besar dari {size} KiB atau berisi lebih dari {lines} baris.",
                             "tooMany": "Berkas ini memiliki lebih banyak baris daripada yang diizinkan.",
                             "forbidden": "Anda memerlukan akses edit ke aplikasi ini untuk mengimpor nilai.",
                             "invalid": "Ini bukan berkas .env yang dapat dibaca Ever Works."
@@ -13941,6 +14026,10 @@
                             "rateLimited": "Terlalu banyak rotasi. Coba lagi nanti.",
                             "forbidden": "Anda memerlukan akses edit ke aplikasi ini untuk merotasi nilai."
                         }
+                    },
+                    "asked": {
+                        "set": "{name} sudah diatur. Build berikutnya akan memakainya.",
+                        "readOnly": "{name} belum diatur. Orang dengan akses edit ke aplikasi ini dapat mengaturnya di sini."
                     }
                 },
                 "dependencies": {
@@ -15378,7 +15467,8 @@
                 "taskNeedsAgent": "{slug} memerlukan agen",
                 "taskStalled": "{slug} tidak bergerak selama {days} hari",
                 "repeatFailing": "Sebuah jadwal terus gagal",
-                "repeatPaused": "Sebuah jadwal dijeda"
+                "repeatPaused": "Sebuah jadwal dijeda",
+                "goalCheckFailing": "Angka sebuah Sasaran tidak dapat dibaca"
             },
             "messages": {
                 "aiCreditsDepleted": "Kredit {provider} Anda telah habis. Tambahkan kredit untuk melanjutkan.",
@@ -15441,7 +15531,8 @@
                 "repeatFailing": "“{schedule}” gagal {failures} kali berturut-turut. Jadwal ini berhenti sendiri setelah {limit} kegagalan berturut-turut.",
                 "repeatFailingError": "“{schedule}” gagal {failures} kali berturut-turut. Kesalahan terakhir: {error} Jadwal ini berhenti sendiri setelah {limit} kegagalan berturut-turut.",
                 "repeatPaused": "“{schedule}” gagal {failures} kali berturut-turut dan sekarang dijeda. Perbaiki penyebabnya, lalu lanjutkan di Jadwal.",
-                "repeatPausedError": "“{schedule}” gagal {failures} kali berturut-turut dan sekarang dijeda. Kesalahan terakhir: {error} Perbaiki penyebabnya, lalu lanjutkan di Jadwal."
+                "repeatPausedError": "“{schedule}” gagal {failures} kali berturut-turut dan sekarang dijeda. Kesalahan terakhir: {error} Perbaiki penyebabnya, lalu lanjutkan di Jadwal.",
+                "goalCheckFailing": "{failures} pemeriksaan terakhir untuk Sasaran “{goal}” gagal. {reason} Angkanya mungkin sudah lama."
             },
             "actions": {
                 "addCredits": "Tambah Kredit",
@@ -15465,7 +15556,8 @@
                 "review": "Tinjau",
                 "openSharing": "Buka pengaturan berbagi",
                 "seeFailedRun": "Lihat proses yang gagal",
-                "openSchedules": "Buka Jadwal"
+                "openSchedules": "Buka Jadwal",
+                "openGoal": "Buka Sasaran"
             },
             "phrases": {
                 "anAgent": "Seorang agen",
@@ -15495,7 +15587,14 @@
                 "statusBlocked": "Diblokir",
                 "statusDone": "Selesai",
                 "statusCancelled": "Dibatalkan",
-                "someone": "Seseorang"
+                "someone": "Seseorang",
+                "goalKeyRefused": "Sumber menolak kuncinya.",
+                "goalNotReachable": "Sumber tidak dapat dihubungi.",
+                "goalNumberMissing": "Sumber tidak memiliki angka itu.",
+                "goalCapReached": "Batas pengeluaran sudah tercapai, jadi sumber tidak ditanyai.",
+                "goalNotConnected": "Sumber belum terpasang atau dimatikan.",
+                "goalSettingsMissing": "Ada pengaturan sumber yang kosong atau salah.",
+                "goalNoAnswer": "Sumber tidak memberi jawaban yang dapat dipakai."
             }
         },
         "goalsPage": {
@@ -15543,6 +15642,7 @@
                 },
                 "nextCheckPrefix": "Pemeriksaan berikutnya:",
                 "windowPrefix": "Rentang waktu:",
+                "lastCheckFailed": "Pemeriksaan terakhir gagal",
                 "window": {
                     "day": "Harian",
                     "week": "Mingguan",
@@ -15683,9 +15783,27 @@
                 "checkFrequency": "Frekuensi pemeriksaan",
                 "minutes": "{count} mnt",
                 "nextCheck": "Pemeriksaan berikutnya",
+                "lastGoodCheck": "Pemeriksaan berhasil terakhir",
                 "deadline": "Tenggat",
                 "noDeadline": "Tanpa tenggat",
                 "lastObserved": "Pengukuran terakhir"
+            },
+            "check": {
+                "failed": "Pemeriksaan terakhir gagal.",
+                "lastGood": "Pemeriksaan berhasil terakhir: {date}. Angkanya mungkin sudah lama.",
+                "neverGood": "Belum ada pemeriksaan yang berhasil.",
+                "openSource": "Buka pengaturan sumber",
+                "openPlugins": "Buka Plugin",
+                "openUsage": "Buka penggunaan dan batas",
+                "reasons": {
+                    "keyRefused": "Sumber menolak kuncinya. Masukkan yang baru.",
+                    "notReachable": "Sumber tidak dapat dihubungi.",
+                    "numberMissing": "Sumber tidak memiliki angka itu. Periksa metrik Sasaran ini.",
+                    "capReached": "Batas pengeluaran sudah tercapai, jadi sumber tidak ditanyai.",
+                    "notConnected": "Sumber belum terpasang atau dimatikan.",
+                    "settingsMissing": "Ada pengaturan sumber yang kosong atau salah.",
+                    "noAnswer": "Sumber tidak memberi jawaban yang dapat dipakai."
+                }
             },
             "outcome": {
                 "hint": "Bagaimana Sasaran ini berakhir. Ditetapkan otomatis oleh evaluasi, dan selalu dapat Anda ubah.",
@@ -16507,7 +16625,8 @@
                 "permissionMissing": "Kunci berfungsi, tetapi tidak boleh membaca peristiwa ini. Berikan izin yang kurang di layanan tersebut, atau masukkan kunci lain di bawah.",
                 "rateLimited": "Layanan membatasi seberapa sering dapat dihubungi. Pembacaan berlanjut dengan sendirinya, Anda tidak perlu melakukan apa pun.",
                 "unreachable": "Layanan tidak dapat dijangkau. Pembacaan berlanjut dengan sendirinya begitu layanan menjawab. Jika ini berlangsung lama, periksa pengaturan di bawah.",
-                "failed": "Terjadi kesalahan saat membaca. Periksa pengaturan di bawah, lalu simpan. Jika itu tidak membantu, beri tahu operator instalasi ini."
+                "failed": "Terjadi kesalahan saat membaca. Periksa pengaturan di bawah, lalu simpan. Jika itu tidak membantu, beri tahu operator instalasi ini.",
+                "notAMember": "Aplikasi tidak lagi ada di saluran, atau salurannya sudah tidak ada. Undang lagi aplikasinya dan ia akan membaca yang terlewat, atau hapus saluran itu dari pengaturan di bawah."
             },
             "olderItems": {
                 "title": "Item lama",
@@ -16535,7 +16654,8 @@
                     "rateLimited": "Layanan membatasi seberapa sering dapat dihubungi. Tunggu beberapa menit, lalu coba lagi.",
                     "unreachable": "Layanan tidak dapat dijangkau. Coba lagi dalam beberapa menit.",
                     "failed": "Terjadi kesalahan saat membaca. Periksa pengaturan ini, lalu coba lagi. Jika itu tidak membantu, beri tahu operator instalasi ini.",
-                    "notConfigured": "Ada pengaturan yang belum diisi. Isi pengaturan {name}, simpan, lalu coba lagi."
+                    "notConfigured": "Ada pengaturan yang belum diisi. Isi pengaturan {name}, simpan, lalu coba lagi.",
+                    "notAMember": "Aplikasi tidak lagi ada di saluran, atau salurannya sudah tidak ada. Undang lagi aplikasinya, lalu coba lagi."
                 }
             },
             "builtIn": "Bawaan",
@@ -19355,10 +19475,19 @@
                 "rateLimit": "GitHub sedang membatasi permintaan dan tidak memulai build. Coba lagi dalam beberapa menit. Halaman Anda tidak berubah.",
                 "unavailable": "GitHub tidak menjawab seperti yang diharapkan dan tidak memulai build. Coba lagi dalam beberapa menit. Halaman Anda tidak berubah.",
                 "workflowNotFound": "GitHub tidak menemukan workflow penyebaran repositori ini. Pastikan Actions aktif dan workflow ada di branch default, lalu coba lagi. Halaman Anda tidak berubah.",
-                "workflowRejected": "GitHub tidak menerima workflow penyebaran repositori ini. Buka tab Actions untuk melihat alasannya, lalu coba lagi. Halaman Anda tidak berubah."
+                "workflowRejected": "GitHub tidak menerima workflow penyebaran repositori ini. Buka tab Actions untuk melihat alasannya, lalu coba lagi. Halaman Anda tidak berubah.",
+                "startFileNotAdded": "Build tidak dimulai: berkas awal penyedia hosting ini tidak dapat ditambahkan ke repositori situs web. Periksa apakah akun yang terhubung boleh menulis ke cabang dan alur kerjanya, dan apakah cabang itu tidak dilindungi. Halaman Anda tidak berubah.",
+                "startFileUnknown": "Build tidak dimulai: templat situs web ini tidak memiliki berkas awal untuk penyedia hosting ini. Pilih penyedia lain atau templat lain. Halaman Anda tidak berubah."
             },
             "updateRepositoryFailed": "Gagal memperbarui repositori",
-            "updateSettingsFailed": "Gagal memperbarui pengaturan template Work"
+            "updateSettingsFailed": "Gagal memperbarui pengaturan template Work",
+            "goBack": {
+                "versionUnknown": "Penyebaran ini tidak menyebutkan versinya, jadi tidak bisa digunakan.",
+                "inProgress": "Penyebaran situs web ini masih berjalan. Tunggu sampai selesai, lalu coba lagi.",
+                "startFileTooOld": "Berkas awal situs web ini terlalu lama untuk ini: berkas itu hanya bisa menyebarkan versi terbaru. Situs web Anda tidak berubah.",
+                "notStarted": "Situs web tidak kembali ke versi ini. Riwayat penyebaran menjelaskan alasannya. Versi yang sedang online tetap online.",
+                "failed": "Situs web tidak kembali ke versi ini. Coba lagi dalam beberapa menit."
+            }
         }
     },
     "validation": {

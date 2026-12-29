@@ -1,3 +1,4 @@
+import type { ActionCategory, ProposalExecutionState } from '@ever-works/contracts';
 import type {
     AgentActionProposal,
     AgentActionProposalActionType,
@@ -33,6 +34,17 @@ export interface AgentActionProposalDto {
     decidedById: string | null;
     decidedAt: Date | null;
     decidedVia: AgentActionProposalDecidedVia | null;
+    /** An action the trust ladder stopped: what became of it. `not_required` for every other row. */
+    executionState: ProposalExecutionState;
+    executedAt: Date | null;
+    /** A `HeldActionProblem`, or the sentence of the receiving service. */
+    executionError: string | null;
+    expiresAt: Date | null;
+    remindedAt: Date | null;
+    /** What changed since it was stopped, as its person was last told. */
+    staleReason: string | null;
+    category: ActionCategory | null;
+    rung: string | null;
     tenantId: string | null;
     organizationId: string | null;
     createdAt: Date;
@@ -54,6 +66,14 @@ export function toAgentActionProposalDto(row: AgentActionProposal): AgentActionP
         decidedById: row.decidedById ?? null,
         decidedAt: row.decidedAt ?? null,
         decidedVia: row.decidedVia ?? null,
+        executionState: row.executionState ?? 'not_required',
+        executedAt: row.executedAt ?? null,
+        executionError: row.executionError ?? null,
+        expiresAt: row.expiresAt ?? null,
+        remindedAt: row.remindedAt ?? null,
+        staleReason: row.staleReason ?? null,
+        category: row.category ?? null,
+        rung: row.rung ?? null,
         tenantId: row.tenantId ?? null,
         organizationId: row.organizationId ?? null,
         createdAt: row.createdAt,

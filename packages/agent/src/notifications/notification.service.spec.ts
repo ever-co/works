@@ -1023,6 +1023,51 @@ describe('NotificationService', () => {
         });
     });
 
+    describe('notifyGoalCheckFailing', () => {
+        const FAILING = {
+            userId: 'u',
+            goalId: 'g7',
+            goalTitle: 'Orders',
+            failures: 3,
+            reason: 'goalKeyRefused' as const,
+        };
+
+        it('says which Goal it is and why, and opens it', async () => {
+            const { service, repository } = makeService({
+                findByDeduplicationKey: jest.fn().mockResolvedValue(null),
+                create: jest.fn().mockResolvedValue({ id: 'c' }),
+            });
+
+            await service.notifyGoalCheckFailing(FAILING);
+
+            expect(repository.create).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    eventKey: 'goal_check_failing',
+                    message:
+                        'The last 3 checks of "Orders" failed. The source refused the key. ' +
+                        'The number it shows may be old.',
+                    actionUrl: '/goals/g7',
+                }),
+            );
+        });
+
+        it('is told again after an earlier one was put away', async () => {
+            const releaseDeduplicationKey = jest.fn();
+            const { service, repository } = makeService({
+                findByDeduplicationKey: jest.fn().mockResolvedValue({ id: 'a', isDismissed: true }),
+                releaseDeduplicationKey,
+                create: jest.fn().mockResolvedValue({ id: 'c' }),
+            });
+
+            await service.notifyGoalCheckFailing(FAILING);
+
+            expect(releaseDeduplicationKey).toHaveBeenCalledWith('u', 'goal_check_failing_g7', {
+                onlyDismissed: true,
+            });
+            expect(repository.create).toHaveBeenCalledTimes(1);
+        });
+    });
+
     describe('notifySchedulePaused', () => {
         it('emits a WARNING notification routed to the per-work schedule page', async () => {
             const { service, repository } = makeService({
@@ -1229,6 +1274,22 @@ describe('NotificationService', () => {
             expect(eventName).toBe(NOTIFICATION_FANOUT_EVENT);
             expect(payload.actionUrl).toBe('/inbox?id=item-9');
             expect(payload.eventKey).toBe('inbox_question');
+        });
+
+        it('rings again for a reminder although the first notification is unread', async () => {
+            const { service, repository } = makeInboxService();
+
+            await service.notifyInboxItem({
+                userId: 'u1',
+                itemId: 'item-9',
+                kind: 'approval',
+                title: 'Still waiting',
+                message: 'Dropped on 2026-03-16.',
+                isReminder: true,
+            });
+
+            const args = (repository.create as jest.Mock).mock.calls[0][0];
+            expect(args.deduplicationKey).toBe('inbox_item_item-9_reminder');
         });
 
         it('treats a question as urgent and everything else as informational', async () => {

@@ -545,7 +545,10 @@ describe('activity-log.types', () => {
             //    in the same change -> 233. Nothing existing moves.
             // +1 agent_updated (AW-09 FR-44 — an Agent's time limit was changed), with its
             //    `feed-kind.ts` row in the same change -> 234. Nothing existing moves.
-            expect(literals).toHaveLength(234);
+            // +1 safety_rung_changed (AW-24 T30) -> 235, counted from the merged enum.
+            // +3 member_left, skill_updated, inbox_answer_withdrawn -> 238.
+            // +2 safety_held_action_executed, safety_held_action_failed (AW-24 T27) -> 240.
+            expect(literals).toHaveLength(240);
         });
 
         it('every literal fits the varchar(50) action_type column', () => {

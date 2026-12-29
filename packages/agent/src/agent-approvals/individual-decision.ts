@@ -1,3 +1,4 @@
+import { HELD_TOOL_CALL_PROPOSAL_KIND } from '@ever-works/contracts';
 import type { AgentActionProposal } from '../entities/agent-action-proposal.entity';
 import {
     AGENT_ESCALATION_RESOLUTION_PROPOSAL_KIND,
@@ -23,6 +24,8 @@ export function requiresIndividualDecision(
     row: Pick<AgentActionProposal, 'actionType' | 'payload'>,
 ): boolean {
     if (row.actionType === 'merge_pull_request') return true;
+    // Approving a stopped action sends or publishes it.
+    if (row.payload?.kind === HELD_TOOL_CALL_PROPOSAL_KIND) return true;
     if (row.actionType === 'send_message' && row.payload?.kind === 'email-draft') return true;
     return (
         row.actionType === 'other' &&

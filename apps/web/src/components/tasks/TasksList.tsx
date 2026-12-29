@@ -660,7 +660,7 @@ function BoardOptionGroup<T extends string | number>({
             role="group"
             aria-labelledby={labelId}
             data-testid={testId}
-            className="flex items-center gap-2"
+            className="flex flex-wrap items-center gap-x-2 gap-y-1"
         >
             <span id={labelId} className="text-xs text-text-muted dark:text-text-muted-dark">
                 {label}
@@ -733,7 +733,7 @@ function TaskCard({ task, scope }: { task: Task; scope?: TaskScopeRef }) {
                 {(task.labels ?? []).slice(0, 3).map((label) => (
                     <span
                         key={label}
-                        className="text-[10px] px-1.5 py-0.5 rounded bg-surface-secondary dark:bg-surface-secondary-dark text-text-secondary"
+                        className="text-[10px] px-1.5 py-0.5 rounded bg-surface-secondary dark:bg-surface-secondary-dark text-text-secondary dark:text-text-secondary-dark"
                     >
                         {label}
                     </span>
@@ -769,7 +769,7 @@ function TaskTable({ tasks, scope }: { tasks: Task[]; scope?: TaskScopeRef }) {
     return (
         <div className="rounded-xl border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark overflow-hidden">
             <table className="w-full text-sm">
-                <thead className="bg-surface-secondary/50 dark:bg-surface-secondary-dark/50 text-xs text-text-secondary">
+                <thead className="bg-surface-secondary/50 dark:bg-surface-secondary-dark/50 text-xs text-text-secondary dark:text-text-secondary-dark">
                     <tr>
                         <th className="text-start px-4 py-2.5 font-medium">{t('columns.slug')}</th>
                         <th className="text-start px-4 py-2.5 font-medium">{t('columns.title')}</th>

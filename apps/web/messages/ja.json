@@ -740,10 +740,16 @@
                 "action": "Slack を接続",
                 "close": "閉じる",
                 "enable": "Slack を有効化",
-                "enabled": "Slack は接続済みです",
-                "enabledToast": "Slack を接続しました",
+                "enabled": "Slack は有効になっています。",
+                "enabledToast": "Slack を有効にしました",
                 "enableFailed": "Slack を有効化できませんでした。もう一度お試しください。",
-                "advancedSettings": "詳細設定"
+                "advancedSettings": "詳細設定",
+                "checking": "接続を確認しています…",
+                "tokenMissing": "接続するには、上にトークンを入力して保存してください。",
+                "tokenRefused": "Slack がトークンを受け付けませんでした。上に新しいトークンを入力して保存してください。",
+                "notChecked": "今は接続を確認できませんでした。このまま先に進み、後でもう一度お試しください。",
+                "connectedTo": "{workspace} に接続しています。",
+                "opensInNewTab": "（新しいタブで開きます）"
             },
             "discord": {
                 "name": "Discord",
@@ -1205,6 +1211,7 @@
                 "send_message": "メッセージ送信",
                 "budget_override": "予算の上書き",
                 "merge_pull_request": "プルリクエストをマージ",
+                "publish": "公開",
                 "other": "アクション"
             },
             "riskFlags": {
@@ -1225,6 +1232,50 @@
             "proposal": {
                 "fileEdit": "{file} の新しい内容の提案 ({bytes} バイト): 承認すると、表示どおりに書き込まれます",
                 "escalation": "エスカレーション {id} を終了します。承認しても、その回答を待っていた作業は再開されません。"
+            },
+            "held": {
+                "heading": "エージェントがしようとしていること",
+                "waiting": "{date} まで承認を待っています。",
+                "waitingLong": "1 週間お待ちしています。回答がない場合は {date} に取りやめます。",
+                "running": "承認されました。いま実行しています。",
+                "done": "完了しました（{date}）。",
+                "failed": "実行できませんでした：{reason}",
+                "expired": "期限までに回答がなかったため取りやめました。何も行われていません。",
+                "switchedOff": "この種類の作業はいまオフのため取りやめました。何も行われていません。",
+                "rejected": "却下されました。何も行われていません。",
+                "changed": "その後、内容の前提が変わりました。もう一度確認してください。",
+                "change": {
+                    "branchMoved": "エージェントがこれを書いた後、ブランチに新しいコミットがあります。"
+                },
+                "approveSend": "承認して送信",
+                "approvePublish": "承認して公開",
+                "confirmSend": "確認して送信",
+                "confirmPublish": "確認して公開",
+                "approved": "承認されました。いま実行しています。",
+                "unreadable": "この判断で何が行われるかを読み込めませんでした。回答する前に内容を確認してください。",
+                "readAgain": "もう一度読み込む",
+                "rest": "一緒に送られるもの（{count}）",
+                "line": {
+                    "to": "宛先",
+                    "cc": "CC",
+                    "bcc": "BCC",
+                    "subject": "件名",
+                    "channelId": "チャンネル",
+                    "branch": "ブランチ",
+                    "message": "コミットメッセージ",
+                    "title": "タイトル",
+                    "head": "元のブランチ",
+                    "base": "取り込み先"
+                },
+                "problem": {
+                    "contentChanged": "止められた後に内容が変更されました。エージェントにもう一度依頼してください。",
+                    "switchedOff": "この種類の作業はいまオフです。レベルは「設定 → 安全」で変更できます。",
+                    "paused": "作業は一時停止中です。再開してから、エージェントにもう一度依頼してください。",
+                    "checkedByInbox": "エージェントの受信トレイはすべてのメッセージを確認するため、これはそちらで別の判断として待っています。",
+                    "agentGone": "エージェントは削除されました。",
+                    "toolGone": "エージェントにはこの操作の権限がもうありません。権限を確認して、もう一度依頼してください。",
+                    "interrupted": "サーバーが途中で止まりました。もう一度依頼する前に、実行されたかどうかを確認してください。"
+                }
             }
         },
         "inbox": {
@@ -2977,7 +3028,9 @@
                     "back": "メールに戻る",
                     "introduction": "{date}、{sender} さんのメール:",
                     "missing": "返信するメールを開けませんでした。受信トレイからメールを開き、もう一度「返信」を押してください。",
-                    "writeNew": "新しいメールを作成"
+                    "writeNew": "新しいメールを作成",
+                    "answersGoTo": "返信は {address} に届きます。",
+                    "answersCheck": "メール自体は別のドメインの {sender} から届きました。返信する前に、このアドレスが正しいか確認してください。"
                 },
                 "sender": {
                     "none": "このエージェントには、まだ送信元のアドレスがありません。",
@@ -3334,7 +3387,7 @@
                 "subtitle": "ここでは制限を強めることだけができます。エージェントにもっと任せるには、ワークスペースのはしごを変更してください。",
                 "openLadder": "ワークスペースのはしごを開く",
                 "startingNote": "初期設定がまだ適用されていない作業は、{agent} が今までどおり行います。{agent} だけに適用するには、ここで段階を選んでください。",
-                "heldNote": "あなたのコンピューターで止まった操作は「あなたの判断」で待機し、承認すると実行されます。それ以外の止まった操作は「設定 → 安全」に記録され、後から自動で実行されることはありません。",
+                "heldNote": "止められた外部宛てのメッセージ、コミット、プルリクエストは、そのままの内容で「あなたの判断」に 14 日間残ります。承認すると、まさにその内容が一度だけ実行されます。あなたのコンピューターで止められた操作も、そこで待っています。削除やクレジットの使用など、止められたその他の操作は「設定 → 安全」に記録され、後から自動で実行されることはありません。",
                 "guardrails": "このエージェントの提案はガードレールにも従います。両者が異なる場合は、厳しいほうが優先されます。",
                 "openGuardrails": "ガードレールを開く",
                 "count": "このエージェントで設定済み：{total} 種類中 {count} 種類",
@@ -4515,7 +4568,9 @@
                 "runEndedNotSaved": "実行は途中で終了し、変更を保存できませんでした。",
                 "answerRoutingFailed": "保存しましたが、質問への回答として実行に送信できませんでした。受信トレイで質問を確認し、まだ未回答の場合はそこで回答してください。",
                 "answerTooLong": "保存しましたが、{limit} 文字を超えているため、質問への回答としては送信されませんでした。短くしてもう一度送信するか、受信トレイで回答してください。",
-                "answerWithdrawn": "「{question}」への以前の回答は取り消されました。新しい回答を待っています。"
+                "answerWithdrawn": "「{question}」への以前の回答は取り消されました。新しい回答を待っています。",
+                "approvedActionDone": "承認された操作を実行しました：{action}",
+                "approvedActionFailed": "承認された操作を実行できませんでした：{action}。理由は「あなたの判断」のその項目に書かれています。"
             },
             "changesSheet": {
                 "title": "変更内容",
@@ -4740,7 +4795,13 @@
                 "saveFailed": "保存できませんでした",
                 "targetRequired": "先に対象を選択してください。",
                 "bindFailed": "バインドできませんでした",
-                "unbindFailed": "バインドを解除できませんでした"
+                "unbindFailed": "バインドを解除できませんでした",
+                "alreadyAttached": "このスキルはそこにすでに追加されています。",
+                "contentUse": "コンテンツを書くときにも使う",
+                "contentUseTooLong": "コンテンツ作成の実行には長すぎるため、使われません。",
+                "attachedTimes": "{count, plural, =2 {2 回追加されています} other {# 回追加されています}}",
+                "removeOne": "1 つ削除",
+                "bindingChangeFailed": "変更を保存できませんでした。もう一度お試しください。"
             },
             "tabs": {
                 "label": "スキルのセクション",
@@ -6063,6 +6124,7 @@
                     "memberInvited": "メンバー招待",
                     "memberRoleChanged": "ロール変更",
                     "memberRemoved": "メンバー削除",
+                    "memberLeft": "メンバー退出",
                     "scheduleCreated": "スケジュール作成",
                     "scheduleExecuted": "スケジュール実行",
                     "scheduleSkipped": "スケジュールのスキップ",
@@ -6207,6 +6269,7 @@
                     "environmentPublished": "環境公開",
                     "environmentDeleted": "環境削除",
                     "skillInstalled": "スキルのインストール",
+                    "skillUpdated": "スキル更新",
                     "skillAttachedToAgent": "エージェントにスキルを付与",
                     "skillInvoked": "スキル使用",
                     "skillFileEdited": "スキルファイル編集",
@@ -6241,6 +6304,7 @@
                     "mcpBindingUpdated": "MCP ツール更新",
                     "inboxItemCreated": "判断の依頼",
                     "inboxItemAnswered": "判断への回答",
+                    "inboxAnswerWithdrawn": "回答の取り消し",
                     "memoryFactCreated": "Memory の事実を追加",
                     "memoryFactUpdated": "Memory の事実を更新",
                     "memoryFactForgotten": "Memory の事実を忘却",
@@ -6280,7 +6344,10 @@
                     "integrationWrite": "連携による書き込み",
                     "integrationKeyCreated": "連携キー作成",
                     "integrationKeyRotated": "連携キーのローテーション",
-                    "integrationKeyRevoked": "連携キーの取り消し"
+                    "integrationKeyRevoked": "連携キーの取り消し",
+                    "safetyRungChanged": "安全レベル変更",
+                    "safetyHeldActionExecuted": "承認された操作の実行",
+                    "safetyHeldActionFailed": "承認された操作の失敗"
                 },
                 "statuses": {
                     "allStatuses": "すべてのステータス",
@@ -6515,9 +6582,11 @@
                 "ideaFailed": "<b>{actor}</b> はアイデアをビルドできませんでした",
                 "skillInvoked": "<b>{actor}</b> が{hasSubject, select, yes {スキル「{subject}」} other {スキル}}を使用しました",
                 "skillInstalled": "<b>{actor}</b> がスキルをインストールしました",
+                "skillUpdated": "<b>{actor}</b> が{hasSubject, select, yes {スキル「{subject}」} other {スキル}}を{hasVersion, select, yes {バージョン {version} に} other {}}更新しました",
                 "skillAttachedToAgent": "<b>{actor}</b> がエージェントにスキルを付与しました",
                 "inboxItemCreated": "<b>{actor}</b> があなたの判断を求めています",
                 "inboxItemAnswered": "<b>{actor}</b> が判断の依頼に回答しました",
+                "inboxAnswerWithdrawn": "<b>{actor}</b> が回答を取り消しました",
                 "kbDocumentCreated": "<b>{actor}</b> がナレッジベースに{hasSubject, select, yes {「{subject}」} other {ドキュメント}}を追加しました",
                 "kbDocumentUpdated": "<b>{actor}</b> がナレッジベースの{hasSubject, select, yes {「{subject}」} other {ドキュメント}}を更新しました",
                 "kbReembedCompleted": "<b>{actor}</b> がナレッジベースの検索インデックスを更新しました",
@@ -6530,6 +6599,10 @@
                 "deploymentCompleted": "<b>{actor}</b> が{hasWork, select, yes {「{work}」} other { Work }}{status, select, pending {のデプロイをキューに追加しました} in_progress {のデプロイを開始しました} failed {をデプロイできませんでした} cancelled {のデプロイを中止しました} other {をデプロイしました}}",
                 "generationCompleted": "<b>{actor}</b> が{hasWork, select, yes {「{work}」} other { Work }}{status, select, pending {の生成をキューに追加しました} in_progress {の生成を開始しました} failed {を生成できませんでした} cancelled {の生成を中止しました} other {の生成を完了しました}}",
                 "memoryFolderSynced": "<b>{actor}</b> が{hasSubject, select, yes { Memory フォルダー「{subject}」} other { Memory フォルダー}}を同期しました",
+                "safetyRungChanged": "<b>{actor}</b> が{scope, select, agent {{hasAgent, select, yes { {agent} の} other { 1 つのエージェントの}}} other {}}「{category, select, read_external {ウェブを閲覧} write_internal {ワークスペース内に書き込む} write_destructive {コピーを残さず削除} message_internal {チームにメッセージを送る} message_external {外部の人にメールを送る} publish_external {公開またはマージ} spend_metered {クレジットを消費} spend_commitment {購入、返金、送金} access_grant {自分のアクセス権を広げる} machine_run {コンピューターでコマンドを実行} machine_admin {コンピューターを変更} agent_fanout {エージェントの雇用とスケジュールの設定} other {作業の種類}}」を「{before, select, off {オフ} draft {ドラフト} ask {確認} auto {自動} start {初期設定} other {別のレベル}}」から「{after, select, off {オフ} draft {ドラフト} ask {確認} auto {自動} start {初期設定} other {別のレベル}}」に変更しました{hasNote, select, yes {（「{note}」）} other {}}",
+                "safetyHeldActionExecuted": "<b>{actor}</b> が承認された操作を実行しました{hasSubject, select, yes {：「{subject}」} other {}}",
+                "safetyHeldActionFailed": "<b>{actor}</b> は承認された操作を実行できませんでした{hasSubject, select, yes {：「{subject}」} other {}}",
+                "memberLeft": "<b>{actor}</b> が{hasWork, select, yes {「{work}」} other { Work }}から退出しました",
                 "appSpecNewerAccepted": "<b>{actor}</b> が{hasVersion, select, yes {バージョン {version} のアプリスペックファイル} other {より新しいアプリスペックファイル}}を読み取られたとおりに承認しました{hasWork, select, yes {（「{work}」）} other {}}"
             },
             "seen": {
@@ -9386,7 +9459,7 @@
                     "title": "信頼のはしご",
                     "subtitle": "一度に一段ずつ動かします。自動で上がることはありません。",
                     "notEnforcedNote": "初期設定はまだ適用されていません。あなたが段階を選ぶまで、エージェントはこの種類の作業を今までどおり行います。",
-                    "heldNote": "あなたのコンピューターで止まった操作は「あなたの判断」で待機し、承認すると実行されます。それ以外の止まった操作は下に記録され、後から自動で実行されることはありません。",
+                    "heldNote": "止められた外部宛てのメッセージ、コミット、プルリクエストは、そのままの内容で「あなたの判断」に 14 日間残ります。承認すると、まさにその内容が一度だけ実行されます。あなたのコンピューターで止められた操作も、そこで待っています。削除やクレジットの使用など、止められたその他の操作は下に記録され、後から自動で実行されることはありません。",
                     "loadError": "信頼のはしごを読み込めませんでした。",
                     "columnWork": "エージェントがしたいこと",
                     "columnStatus": "状態",
@@ -12333,7 +12406,8 @@
                         "byHand": "手動で開始",
                         "schedule": "スケジュールで開始",
                         "contentChange": "コンテンツの変更後に開始",
-                        "templateUpdate": "テンプレートの更新後に開始"
+                        "templateUpdate": "テンプレートの更新後に開始",
+                        "formerMember": "以前のメンバーが開始"
                     },
                     "notes": {
                         "buildNotStarted": "GitHub がウェブサイトのビルドを開始しませんでした。GitHub との接続を確認してから、もう一度デプロイしてください。",
@@ -12342,6 +12416,16 @@
                         "timedOut": "ウェブサイトが応答する前に、プラットフォームが待機を終了しました。後から公開された可能性があります。ウェブサイトを開いて確認するか、もう一度デプロイしてください。",
                         "canceled": "停止されたか、新しいデプロイに置き換えられました。",
                         "unknown": "このデプロイがどう終わったかは記録されていません。ウェブサイトを開いて確認するか、もう一度デプロイしてください。"
+                    },
+                    "goBack": {
+                        "action": "このバージョンに戻す",
+                        "title": "以前のバージョンに戻しますか？",
+                        "what": "{date} のウェブサイトが再び公開されます。アイテムとテキストは今のまま変わりません。",
+                        "next": "次のデプロイでは、再び最新のバージョンが公開されます。",
+                        "version": "バージョン {version}",
+                        "confirm": "戻す",
+                        "cancel": "キャンセル",
+                        "noAnswer": "応答がありませんでした。すでに戻し始めている可能性があります。もう一度試す前に履歴を確認してください。"
                     }
                 },
                 "noProviderAlert": {
@@ -12405,7 +12489,8 @@
                         "saveSettingsBeforeDeploymentFailed": "デプロイ前の設定保存に失敗しました",
                         "updateSuccess": "リポジトリが正常に更新されました",
                         "updateFailed": "リポジトリの更新に失敗しました",
-                        "updateError": "リポジトリの更新中にエラーが発生しました"
+                        "updateError": "リポジトリの更新中にエラーが発生しました",
+                        "startFileAdded": "{provider} 用の起動ファイルをウェブサイトのリポジトリに追加しました。"
                     },
                     "info": {
                         "deployInfo": "デプロイには通常1〜3分かかります。完了したらURLが通知されます。",
@@ -13412,7 +13497,7 @@
                     },
                     "missingBuildValue": {
                         "title": "ビルド値が不足しています: {names}",
-                        "suggestion": "設定 ▸ 環境 で設定してから、再ビルドしてください。"
+                        "suggestion": "デプロイページの「環境」で設定してから、再ビルドしてください。"
                     },
                     "secretInImage": {
                         "title": "シークレットがイメージ内に公開されるところでした: {name}",
@@ -13916,7 +14001,7 @@
                             "specUnavailable": "このアプリにはまだ使用可能な App spec がありません。",
                             "secureStorageUnavailable": "このインストールではセキュアストレージが設定されていないため、値を保存できません。",
                             "storeUnavailable": "現在、環境値のストアを利用できません。何も変更されていません。",
-                            "tooLarge": "このファイルは 1 MiB を超えています。",
+                            "tooLarge": "このファイルは {size} KiB を超えているか、{lines} 行を超えています。",
                             "tooMany": "このファイルの行数が上限を超えています。",
                             "forbidden": "値をインポートするには、このアプリの編集権限が必要です。",
                             "invalid": "これは Ever Works が読み取れる .env ファイルではありません。"
@@ -13941,6 +14026,10 @@
                             "rateLimited": "ローテーションの回数が多すぎます。後でもう一度お試しください。",
                             "forbidden": "値をローテーションするには、このアプリの編集権限が必要です。"
                         }
+                    },
+                    "asked": {
+                        "set": "{name} は設定済みです。次のビルドで使われます。",
+                        "readOnly": "{name} はまだ設定されていません。このアプリの編集権限を持つ人がここで設定できます。"
                     }
                 },
                 "dependencies": {
@@ -15378,7 +15467,8 @@
                 "taskNeedsAgent": "{slug} にエージェントが必要です",
                 "taskStalled": "{slug} は {days} 日間動きがありません",
                 "repeatFailing": "スケジュールが失敗し続けています",
-                "repeatPaused": "スケジュールを一時停止しました"
+                "repeatPaused": "スケジュールを一時停止しました",
+                "goalCheckFailing": "ゴールの数値を読み取れません"
             },
             "messages": {
                 "aiCreditsDepleted": "{provider} のクレジットを使い切りました。続けるにはクレジットを追加してください。",
@@ -15441,7 +15531,8 @@
                 "repeatFailing": "「{schedule}」が {failures} 回連続で失敗しました。{limit} 回連続で失敗すると自動的に一時停止します。",
                 "repeatFailingError": "「{schedule}」が {failures} 回連続で失敗しました。 最後のエラー: {error} {limit} 回連続で失敗すると自動的に一時停止します。",
                 "repeatPaused": "「{schedule}」が {failures} 回連続で失敗したため、一時停止しました。原因を解決してから、「スケジュール」で再開してください。",
-                "repeatPausedError": "「{schedule}」が {failures} 回連続で失敗したため、一時停止しました。 最後のエラー: {error} 原因を解決してから、「スケジュール」で再開してください。"
+                "repeatPausedError": "「{schedule}」が {failures} 回連続で失敗したため、一時停止しました。 最後のエラー: {error} 原因を解決してから、「スケジュール」で再開してください。",
+                "goalCheckFailing": "ゴール「{goal}」のチェックが {failures} 回連続で失敗しました。{reason}数値が古い可能性があります。"
             },
             "actions": {
                 "addCredits": "クレジットを追加",
@@ -15465,7 +15556,8 @@
                 "review": "確認する",
                 "openSharing": "共有設定を開く",
                 "seeFailedRun": "失敗した実行を見る",
-                "openSchedules": "スケジュールを開く"
+                "openSchedules": "スケジュールを開く",
+                "openGoal": "ゴールを開く"
             },
             "phrases": {
                 "anAgent": "エージェント",
@@ -15495,7 +15587,14 @@
                 "statusBlocked": "ブロック中",
                 "statusDone": "完了",
                 "statusCancelled": "キャンセル済み",
-                "someone": "誰か"
+                "someone": "誰か",
+                "goalKeyRefused": "取得元がキーを拒否しました。",
+                "goalNotReachable": "取得元に接続できませんでした。",
+                "goalNumberMissing": "取得元にこの数値がありません。",
+                "goalCapReached": "支出上限に達したため、取得元に問い合わせていません。",
+                "goalNotConnected": "取得元がインストールされていないか、オフになっています。",
+                "goalSettingsMissing": "取得元の設定が不足しているか、間違っています。",
+                "goalNoAnswer": "取得元から使える回答がありませんでした。"
             }
         },
         "goalsPage": {
@@ -15543,6 +15642,7 @@
                 },
                 "nextCheckPrefix": "次回のチェック:",
                 "windowPrefix": "集計期間:",
+                "lastCheckFailed": "前回のチェックに失敗",
                 "window": {
                     "day": "日次",
                     "week": "週次",
@@ -15683,9 +15783,27 @@
                 "checkFrequency": "チェック頻度",
                 "minutes": "{count} 分",
                 "nextCheck": "次回のチェック",
+                "lastGoodCheck": "最後に成功したチェック",
                 "deadline": "期限",
                 "noDeadline": "期限なし",
                 "lastObserved": "最終観測"
+            },
+            "check": {
+                "failed": "前回のチェックに失敗しました。",
+                "lastGood": "最後に成功したチェック: {date}。数値が古い可能性があります。",
+                "neverGood": "まだ成功したチェックはありません。",
+                "openSource": "取得元の設定を開く",
+                "openPlugins": "プラグインを開く",
+                "openUsage": "使用量と上限を開く",
+                "reasons": {
+                    "keyRefused": "取得元がキーを拒否しました。新しいキーを入力してください。",
+                    "notReachable": "取得元に接続できませんでした。",
+                    "numberMissing": "取得元にこの数値がありません。このゴールの指標を確認してください。",
+                    "capReached": "支出上限に達したため、取得元に問い合わせていません。",
+                    "notConnected": "取得元がインストールされていないか、オフになっています。",
+                    "settingsMissing": "取得元の設定が不足しているか、間違っています。",
+                    "noAnswer": "取得元から使える回答がありませんでした。"
+                }
             },
             "outcome": {
                 "hint": "このゴールがどのように終わったかを示します。評価によって自動で設定され、いつでも自分で変更できます。",
@@ -16507,7 +16625,8 @@
                 "permissionMissing": "キーは有効ですが、これらのイベントを読み取る権限がありません。サービス側で不足している権限を付与するか、下に別のキーを入力してください。",
                 "rateLimited": "サービスが問い合わせの頻度を制限しています。読み取りは自動的に再開されるため、操作は不要です。",
                 "unreachable": "サービスに接続できません。応答があり次第、読み取りは自動的に再開されます。この状態が続く場合は、下の設定を確認してください。",
-                "failed": "読み取り中に問題が発生しました。下の設定を確認して保存してください。解決しない場合は、このインストールの運用者にお知らせください。"
+                "failed": "読み取り中に問題が発生しました。下の設定を確認して保存してください。解決しない場合は、このインストールの運用者にお知らせください。",
+                "notAMember": "アプリがチャンネルに参加していないか、チャンネルがなくなっています。アプリをもう一度招待すると、読めなかった分を読み取ります。または、下の設定からチャンネルを外してください。"
             },
             "olderItems": {
                 "title": "過去の項目",
@@ -16535,7 +16654,8 @@
                     "rateLimited": "サービスが問い合わせの頻度を制限しています。数分待ってから、もう一度お試しください。",
                     "unreachable": "サービスに接続できません。数分後にもう一度お試しください。",
                     "failed": "読み取り中に問題が発生しました。この設定を確認してから、もう一度お試しください。解決しない場合は、このインストールの運用者にお知らせください。",
-                    "notConfigured": "設定が不足しています。{name} の設定を入力して保存してから、もう一度お試しください。"
+                    "notConfigured": "設定が不足しています。{name} の設定を入力して保存してから、もう一度お試しください。",
+                    "notAMember": "アプリがチャンネルに参加していないか、チャンネルがなくなっています。アプリをもう一度招待してから、もう一度お試しください。"
                 }
             },
             "builtIn": "ビルトイン",
@@ -19355,10 +19475,19 @@
                 "rateLimit": "GitHub が現在リクエスト数を制限しているため、ビルドは開始されませんでした。数分後にもう一度お試しください。ページは変更されていません。",
                 "unavailable": "GitHub から想定どおりの応答がなく、ビルドは開始されませんでした。数分後にもう一度お試しください。ページは変更されていません。",
                 "workflowNotFound": "GitHub がこのリポジトリのデプロイ用ワークフローを見つけられません。Actions が有効で、デフォルトブランチにワークフローがあることを確認してから、もう一度お試しください。ページは変更されていません。",
-                "workflowRejected": "GitHub がこのリポジトリのデプロイ用ワークフローを受け付けません。リポジトリの Actions タブで理由を確認してから、もう一度お試しください。ページは変更されていません。"
+                "workflowRejected": "GitHub がこのリポジトリのデプロイ用ワークフローを受け付けません。リポジトリの Actions タブで理由を確認してから、もう一度お試しください。ページは変更されていません。",
+                "startFileNotAdded": "ビルドは開始されませんでした。このホスティングプロバイダーの起動ファイルをウェブサイトのリポジトリに追加できませんでした。接続したアカウントがブランチとワークフローに書き込めること、ブランチが保護されていないことを確認してください。ページは変更されていません。",
+                "startFileUnknown": "ビルドは開始されませんでした。このウェブサイトのテンプレートには、このホスティングプロバイダー用の起動ファイルがありません。別のプロバイダーか別のテンプレートを選んでください。ページは変更されていません。"
             },
             "updateRepositoryFailed": "リポジトリの更新に失敗しました",
-            "updateSettingsFailed": "Work テンプレート設定の更新に失敗しました"
+            "updateSettingsFailed": "Work テンプレート設定の更新に失敗しました",
+            "goBack": {
+                "versionUnknown": "このデプロイにはどのバージョンだったかの記録がないため、使用できません。",
+                "inProgress": "このウェブサイトのデプロイがまだ実行中です。終わるのを待ってから、もう一度お試しください。",
+                "startFileTooOld": "このウェブサイトの起動ファイルは古く、最新のバージョンしかデプロイできません。ウェブサイトは変更されていません。",
+                "notStarted": "ウェブサイトはこのバージョンに戻りませんでした。理由はデプロイ履歴に記載されています。公開中だったバージョンはそのまま公開されています。",
+                "failed": "ウェブサイトはこのバージョンに戻りませんでした。数分後にもう一度お試しください。"
+            }
         }
     },
     "validation": {

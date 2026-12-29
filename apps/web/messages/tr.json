@@ -740,10 +740,16 @@
                 "action": "Slack'i bağla",
                 "close": "Kapat",
                 "enable": "Slack'i etkinleştir",
-                "enabled": "Slack bağlı",
-                "enabledToast": "Slack bağlandı",
+                "enabled": "Slack açık.",
+                "enabledToast": "Slack açık",
                 "enableFailed": "Slack etkinleştirilemedi. Lütfen tekrar deneyin.",
-                "advancedSettings": "Gelişmiş ayarlar"
+                "advancedSettings": "Gelişmiş ayarlar",
+                "checking": "Bağlantı kontrol ediliyor…",
+                "tokenMissing": "Bağlanmak için yukarıya bir belirteç ekleyip kaydedin.",
+                "tokenRefused": "Slack belirteci kabul etmedi. Yukarıya yeni bir tane girip kaydedin.",
+                "notChecked": "Bağlantı şu anda kontrol edilemedi. Devam edip daha sonra deneyebilirsiniz.",
+                "connectedTo": "{workspace} alanına bağlı.",
+                "opensInNewTab": "(yeni sekmede açılır)"
             },
             "discord": {
                 "name": "Discord",
@@ -1205,6 +1211,7 @@
                 "send_message": "Mesaj gönder",
                 "budget_override": "Bütçe aşımı",
                 "merge_pull_request": "Pull request birleştir",
+                "publish": "Yayımlama",
                 "other": "Eylem"
             },
             "riskFlags": {
@@ -1225,6 +1232,50 @@
             "proposal": {
                 "fileEdit": "Önerilen yeni {file} ({bytes} bayt): onaylarsanız tam gösterildiği gibi yazılır",
                 "escalation": "{id} numaralı eskalasyonu kapatır. Onaylamak, onu bekleyen çalışmayı yeniden başlatmaz."
+            },
+            "held": {
+                "heading": "Ajanın yapmak istediği",
+                "waiting": "{date} tarihine kadar onayınızı bekliyor.",
+                "waitingLong": "Bu bir haftadır bekliyor. Yanıt vermezseniz {date} tarihinde iptal edilir.",
+                "running": "Onaylandı. Şu anda yapılıyor.",
+                "done": "Yapıldı, {date}.",
+                "failed": "Yapılamadı: {reason}",
+                "expired": "Kimse zamanında yanıt vermedi, bu yüzden iptal edildi ve hiçbir şey olmadı.",
+                "switchedOff": "Bu tür iş şu anda kapalı, bu yüzden iptal edildi ve hiçbir şey olmadı.",
+                "rejected": "Reddedildi. Hiçbir şey olmadı.",
+                "changed": "Bu, o zamandan beri değişti. Yeniden bakın ve onaylayın.",
+                "change": {
+                    "branchMoved": "Ajan bunu yazdıktan sonra dala yeni commit’ler eklendi."
+                },
+                "approveSend": "Onayla ve gönder",
+                "approvePublish": "Onayla ve yayımla",
+                "confirmSend": "Doğrula ve gönder",
+                "confirmPublish": "Doğrula ve yayımla",
+                "approved": "Onaylandı. Şu anda yapılıyor.",
+                "unreadable": "Bu kararın ne yapacağı okunamadı. Yanıtlamadan önce okuyun.",
+                "readAgain": "Yeniden oku",
+                "rest": "Birlikte giden diğerleri ({count})",
+                "line": {
+                    "to": "Kime",
+                    "cc": "Bilgi",
+                    "bcc": "Gizli",
+                    "subject": "Konu",
+                    "channelId": "Kanal",
+                    "branch": "Dal",
+                    "message": "Commit mesajı",
+                    "title": "Başlık",
+                    "head": "Kaynak dal",
+                    "base": "Hedef dal"
+                },
+                "problem": {
+                    "contentChanged": "Durdurulduktan sonra içeriği değiştirildi. Ajandan yeniden isteyin.",
+                    "switchedOff": "Bu tür iş şu anda kapalı. Düzeyi Ayarlar → Ajan güvenliği bölümünden değiştirebilirsiniz.",
+                    "paused": "İş duraklatıldı. Yeniden başlatın ve ajandan bir kez daha isteyin.",
+                    "checkedByInbox": "Ajanın gelen kutusu her iletiyi denetler, bu yüzden bu ileti orada ayrı bir karar olarak bekliyor.",
+                    "agentGone": "Ajan silindi.",
+                    "toolGone": "Ajanın artık bunu yapma izni yok. İzinlerini denetleyin ve yeniden isteyin.",
+                    "interrupted": "Sunucu yarıda durdu. Ajandan yeniden istemeden önce yapılıp yapılmadığını denetleyin."
+                }
             }
         },
         "inbox": {
@@ -2977,7 +3028,9 @@
                     "back": "E-postaya dön",
                     "introduction": "{date} tarihinde {sender} şunu yazdı:",
                     "missing": "Yanıtlamak istediğiniz e-posta açılamadı. E-postayı gelen kutusundan açın ve yeniden Yanıtla'ya basın.",
-                    "writeNew": "Yeni e-posta yaz"
+                    "writeNew": "Yeni e-posta yaz",
+                    "answersGoTo": "Yanıtlar {address} adresine gider.",
+                    "answersCheck": "E-postanın kendisi {sender} adresinden geldi; bu farklı bir alan adı. Yanıtlamadan önce bu adresin doğru olduğunu kontrol edin."
                 },
                 "sender": {
                     "none": "Bu ajanın henüz gönderim yapabileceği bir adresi yok.",
@@ -3334,7 +3387,7 @@
                 "subtitle": "Burada yalnızca kısıtlayabilirsiniz. Bir ajanın daha fazlasını yapması için çalışma alanı merdivenini değiştirin.",
                 "openLadder": "Çalışma alanı merdivenini aç",
                 "startingNote": "Başlangıç ayarının henüz uygulanmadığı yerlerde {agent} bu tür işleri bugünkü gibi yapmaya devam eder. Yalnızca {agent} için geçerli olması için burada bir basamak seçin.",
-                "heldNote": "Bilgisayarlarınızdan birinde durdurulan bir işlem Kararlarım bölümünde bekler ve onayladığınızda çalışır. Durdurulan diğer işlemler Ayarlar → Ajan güvenliği bölümüne yazılır ve sonradan kendiliğinden çalışmaz.",
+                "heldNote": "Durdurulan bir dış ileti, commit veya pull request, tam içeriğiyle 14 gün boyunca “Kararlarım” bölümünde bekler. Onaylarsanız tam olarak o yapılır, bir kez. Bilgisayarlarınızdan birinde durdurulan bir işlem de orada bekler. Silme veya kredi harcama gibi durdurulan diğer işlemler Ayarlar → Ajan güvenliği bölümüne yazılır ve sonradan kendiliğinden çalışmaz.",
                 "guardrails": "Bu ajanın önerileri kendi korkuluklarına da uyar. İkisi çeliştiğinde daha katı olan geçerlidir.",
                 "openGuardrails": "Korkulukları aç",
                 "count": "Bu ajan için ayarlanan: {total} iş türünden {count}",
@@ -4515,7 +4568,9 @@
                 "runEndedNotSaved": "Çalıştırma erken sona erdi ve değişiklikleri kaydedilemedi.",
                 "answerRoutingFailed": "Kaydedildi, ancak sorunun yanıtı olarak çalıştırmaya gönderilemedi. Soruyu gelen kutusunda kontrol edin ve hâlâ açıksa orada yanıtlayın.",
                 "answerTooLong": "Kaydedildi, ancak sorunun yanıtı olarak gönderilmedi: {limit} karakterden uzun. Kısaltıp yeniden gönderin veya gelen kutusunda yanıtlayın.",
-                "answerWithdrawn": "\"{question}\" için verilen önceki yanıt geri çekildi. Yeni bir yanıt bekleniyor."
+                "answerWithdrawn": "\"{question}\" için verilen önceki yanıt geri çekildi. Yeni bir yanıt bekleniyor.",
+                "approvedActionDone": "Onaylanan iş yapıldı: {action}",
+                "approvedActionFailed": "Onaylanan iş yapılamadı: {action}. Nedeni “Kararlarım” içindeki kararda yazıyor."
             },
             "changesSheet": {
                 "title": "Değişiklikler",
@@ -4740,7 +4795,13 @@
                 "saveFailed": "Kaydedilemedi",
                 "targetRequired": "Önce bir hedef seçin.",
                 "bindFailed": "Bağlanamadı",
-                "unbindFailed": "Bağlantı kaldırılamadı"
+                "unbindFailed": "Bağlantı kaldırılamadı",
+                "alreadyAttached": "Bu yetenek oraya zaten eklenmiş.",
+                "contentUse": "İçerik yazılırken de kullan",
+                "contentUseTooLong": "İçerik yazan çalıştırmalar için çok uzun: dışarıda bırakılır.",
+                "attachedTimes": "{count, plural, =2 {İki kez eklendi} one {Bir kez eklendi} other {# kez eklendi}}",
+                "removeOne": "Birini kaldır",
+                "bindingChangeFailed": "Değişiklik kaydedilmedi. Yeniden deneyin."
             },
             "tabs": {
                 "label": "Yetenek bölümleri",
@@ -6063,6 +6124,7 @@
                     "memberInvited": "Üye Davet Edildi",
                     "memberRoleChanged": "Rol Değiştirildi",
                     "memberRemoved": "Üye Kaldırıldı",
+                    "memberLeft": "Üye Ayrıldı",
                     "scheduleCreated": "Zamanlama Oluşturuldu",
                     "scheduleExecuted": "Zamanlama Yürütüldü",
                     "scheduleSkipped": "Zamanlama Atlandı",
@@ -6207,6 +6269,7 @@
                     "environmentPublished": "Ortam Yayımlandı",
                     "environmentDeleted": "Ortam Silindi",
                     "skillInstalled": "Yetenek Yüklendi",
+                    "skillUpdated": "Yetenek Güncellendi",
                     "skillAttachedToAgent": "Yetenek Ajana Verildi",
                     "skillInvoked": "Yetenek Kullanıldı",
                     "skillFileEdited": "Yetenek Dosyası Düzenlendi",
@@ -6241,6 +6304,7 @@
                     "mcpBindingUpdated": "MCP Araçları Güncellendi",
                     "inboxItemCreated": "Karar İstendi",
                     "inboxItemAnswered": "Karar Yanıtlandı",
+                    "inboxAnswerWithdrawn": "Yanıt Geri Alındı",
                     "memoryFactCreated": "Memory Bilgisi Eklendi",
                     "memoryFactUpdated": "Memory Bilgisi Güncellendi",
                     "memoryFactForgotten": "Memory Bilgisi Unutuldu",
@@ -6280,7 +6344,10 @@
                     "integrationWrite": "Entegrasyon Yazması",
                     "integrationKeyCreated": "Entegrasyon Anahtarı Oluşturuldu",
                     "integrationKeyRotated": "Entegrasyon Anahtarı Değiştirildi",
-                    "integrationKeyRevoked": "Entegrasyon Anahtarı İptal Edildi"
+                    "integrationKeyRevoked": "Entegrasyon Anahtarı İptal Edildi",
+                    "safetyRungChanged": "Güvenlik Düzeyi Değiştirildi",
+                    "safetyHeldActionExecuted": "Onaylanan İş Yapıldı",
+                    "safetyHeldActionFailed": "Onaylanan İş Yapılamadı"
                 },
                 "statuses": {
                     "allStatuses": "Tüm Durumlar",
@@ -6515,9 +6582,11 @@
                 "ideaFailed": "<b>{actor}</b> · bir fikir hayata geçirilemedi",
                 "skillInvoked": "<b>{actor}</b> · {hasSubject, select, yes {“{subject}” yeteneği} other {bir yetenek}} kullanıldı",
                 "skillInstalled": "<b>{actor}</b> · bir yetenek yüklendi",
+                "skillUpdated": "<b>{actor}</b> · {hasSubject, select, yes {“{subject}” yeteneği} other {bir yetenek}}{hasVersion, select, yes { {version} sürümüne} other {}} güncellendi",
                 "skillAttachedToAgent": "<b>{actor}</b> · bir ajana yetenek verildi",
                 "inboxItemCreated": "<b>{actor}</b> · sizden bir karar bekleniyor",
                 "inboxItemAnswered": "<b>{actor}</b> · bir karar talebi yanıtlandı",
+                "inboxAnswerWithdrawn": "<b>{actor}</b> · bir yanıt geri alındı",
                 "kbDocumentCreated": "<b>{actor}</b> · bilgi tabanına {hasSubject, select, yes {“{subject}”} other {bir belge}} eklendi",
                 "kbDocumentUpdated": "<b>{actor}</b> · bilgi tabanında {hasSubject, select, yes {“{subject}”} other {bir belge}} güncellendi",
                 "kbReembedCompleted": "<b>{actor}</b> · bilgi tabanının arama dizini yenilendi",
@@ -6530,6 +6599,10 @@
                 "deploymentCompleted": "<b>{actor}</b> · {hasWork, select, yes {“{work}”} other {bir Work}} {status, select, pending {için dağıtım sıraya alındı} in_progress {için dağıtım başladı} failed {dağıtılamadı} cancelled {için dağıtım durduruldu} other {dağıtıldı}}",
                 "generationCompleted": "<b>{actor}</b> · {hasWork, select, yes {“{work}”} other {bir Work}} {status, select, pending {için üretim sıraya alındı} in_progress {için üretim başladı} failed {için üretim yapılamadı} cancelled {için üretim durduruldu} other {için üretim tamamlandı}}",
                 "memoryFolderSynced": "<b>{actor}</b> · {hasSubject, select, yes {“{subject}” Memory klasörü} other {bir Memory klasörü}} senkronize edildi",
+                "safetyRungChanged": "<b>{actor}</b> ·{scope, select, agent {{hasAgent, select, yes { {agent} için} other { bir ajan için}}} other {}} “{category, select, read_external {Web’de gezinme} write_internal {Çalışma alanında yazma} write_destructive {Kopyası olmadan silme} message_internal {Ekibime mesaj gönderme} message_external {Dışarıdaki kişilere e-posta gönderme} publish_external {Yayımlama veya birleştirme} spend_metered {Kredi harcama} spend_commitment {Satın alma, iade, para aktarma} access_grant {Kendi erişimini genişletme} machine_run {Bir bilgisayarda komut çalıştırma} machine_admin {Bir bilgisayarda değişiklik yapma} agent_fanout {Ajan işe alma, zamanlama ayarlama} other {bir iş türü}}”: “{before, select, off {Kapalı} draft {Taslak} ask {Önce sorar} auto {Otomatik} start {Başlangıç ayarı} other {başka bir düzey}}” yerine “{after, select, off {Kapalı} draft {Taslak} ask {Önce sorar} auto {Otomatik} start {Başlangıç ayarı} other {başka bir düzey}}” yapıldı{hasNote, select, yes {: “{note}”} other {}}",
+                "safetyHeldActionExecuted": "<b>{actor}</b> · {hasSubject, select, yes {onaylanan iş yapıldı: “{subject}”} other {onaylanan bir iş yapıldı}}",
+                "safetyHeldActionFailed": "<b>{actor}</b> · {hasSubject, select, yes {onaylanan iş yapılamadı: “{subject}”} other {onaylanan bir iş yapılamadı}}",
+                "memberLeft": "<b>{actor}</b> · {hasWork, select, yes {“{work}”} other {bir Work}} bırakıldı",
                 "appSpecNewerAccepted": "<b>{actor}</b> ·{hasWork, select, yes { “{work}” için} other {}} {hasVersion, select, yes {{version} sürümlü bir App spec dosyası} other {daha yeni bir App spec dosyası}} okunduğu hâliyle kabul edildi"
             },
             "seen": {
@@ -9386,7 +9459,7 @@
                     "title": "Güven merdiveni",
                     "subtitle": "Her seferinde bir basamak. Hiçbir şey kendiliğinden yükselmez.",
                     "notEnforcedNote": "Başlangıç ayarı henüz uygulanmıyor. Siz bir basamak seçene kadar ajanlarınız bu tür işleri bugünkü gibi yapmaya devam eder.",
-                    "heldNote": "Bilgisayarlarınızdan birinde durdurulan bir işlem Kararlarım bölümünde bekler ve onayladığınızda çalışır. Durdurulan diğer işlemler aşağıya yazılır ve sonradan kendiliğinden çalışmaz.",
+                    "heldNote": "Durdurulan bir dış ileti, commit veya pull request, tam içeriğiyle 14 gün boyunca “Kararlarım” bölümünde bekler. Onaylarsanız tam olarak o yapılır, bir kez. Bilgisayarlarınızdan birinde durdurulan bir işlem de orada bekler. Silme veya kredi harcama gibi durdurulan diğer işlemler aşağıya yazılır ve sonradan kendiliğinden çalışmaz.",
                     "loadError": "Güven merdivenini yükleyemedik.",
                     "columnWork": "Ajanın yapmak istediği",
                     "columnStatus": "Durum",
@@ -12333,7 +12406,8 @@
                         "byHand": "Elle başlatıldı",
                         "schedule": "Zamanlama ile başlatıldı",
                         "contentChange": "İçerik değişikliğinden sonra başlatıldı",
-                        "templateUpdate": "Şablon güncellemesinden sonra başlatıldı"
+                        "templateUpdate": "Şablon güncellemesinden sonra başlatıldı",
+                        "formerMember": "Eski bir üye tarafından başlatıldı"
                     },
                     "notes": {
                         "buildNotStarted": "GitHub, web sitesinin derlemesini başlatmadı. GitHub bağlantınızı kontrol edin, ardından yeniden dağıtın.",
@@ -12342,6 +12416,16 @@
                         "timedOut": "Platform, web sitesi yanıt vermeden beklemeyi bıraktı. Site daha sonra yayına alınmış olabilir: kontrol etmek için açın veya yeniden dağıtın.",
                         "canceled": "Durduruldu veya daha yeni bir dağıtımla değiştirildi.",
                         "unknown": "Bu dağıtımın nasıl sona erdiği kaydedilmedi. Kontrol etmek için web sitesini açın veya yeniden dağıtın."
+                    },
+                    "goBack": {
+                        "action": "Bu sürüme geri dön",
+                        "title": "Önceki bir sürüme geri dönülsün mü?",
+                        "what": "{date} tarihli web sitesi yeniden yayına girer. Öğeler ve metinler şimdiki gibi kalır.",
+                        "next": "Bir sonraki dağıtım yine en yeni sürümü yayına alır.",
+                        "version": "Sürüm {version}",
+                        "confirm": "Geri dön",
+                        "cancel": "İptal",
+                        "noAnswer": "Yanıt gelmedi. Web sitesi zaten geri dönüyor olabilir: yeniden denemeden önce geçmişe bakın."
                     }
                 },
                 "noProviderAlert": {
@@ -12405,7 +12489,8 @@
                         "saveSettingsBeforeDeploymentFailed": "Dağıtım öncesi ayarlar kaydedilemedi",
                         "updateSuccess": "Depo başarıyla güncellendi",
                         "updateFailed": "Depo güncellenemedi",
-                        "updateError": "Depo güncellenirken bir hata oluştu"
+                        "updateError": "Depo güncellenirken bir hata oluştu",
+                        "startFileAdded": "{provider} için başlatma dosyası web sitesinin deposuna eklendi."
                     },
                     "info": {
                         "deployInfo": "Dağıtım genellikle 1-3 dakika sürer. Tamamlandığında bir URL alacaksınız.",
@@ -13412,7 +13497,7 @@
                     },
                     "missingBuildValue": {
                         "title": "Bir derleme değeri eksik: {names}",
-                        "suggestion": "Ayarlar ▸ Ortam bölümünde ayarlayın, ardından yeniden derleyin."
+                        "suggestion": "Dağıt sayfasındaki Ortam bölümünde ayarlayın, ardından yeniden derleyin."
                     },
                     "secretInImage": {
                         "title": "Bir gizli bilgi imajın içinde yayımlanacaktı: {name}",
@@ -13916,7 +14001,7 @@
                             "specUnavailable": "Bu uygulamanın henüz kullanılabilir bir uygulama belirtimi yok.",
                             "secureStorageUnavailable": "Bu kurulumda güvenli depolama yapılandırılmamış; bu yüzden değerler kaydedilemiyor.",
                             "storeUnavailable": "Ortam deposu şu anda kullanılamıyor. Hiçbir şey değiştirilmedi.",
-                            "tooLarge": "Bu dosya 1 MiB'tan büyük.",
+                            "tooLarge": "Bu dosya {size} KiB’tan büyük veya {lines} satırdan fazla.",
                             "tooMany": "Bu dosyada izin verilenden fazla satır var.",
                             "forbidden": "Değerleri içe aktarmak için bu uygulamada düzenleme erişimine ihtiyacınız var.",
                             "invalid": "Bu, Ever Works'ün okuyabileceği bir .env dosyası değil."
@@ -13941,6 +14026,10 @@
                             "rateLimited": "Çok fazla yenileme. Daha sonra tekrar deneyin.",
                             "forbidden": "Değerleri yenilemek için bu uygulamada düzenleme erişimine ihtiyacınız var."
                         }
+                    },
+                    "asked": {
+                        "set": "{name} ayarlı. Sonraki derleme bunu kullanır.",
+                        "readOnly": "{name} henüz ayarlanmadı. Bu uygulamada düzenleme erişimi olan kişiler burada ayarlayabilir."
                     }
                 },
                 "dependencies": {
@@ -15378,7 +15467,8 @@
                 "taskNeedsAgent": "{slug} için bir ajan gerekiyor",
                 "taskStalled": "{slug} {days} gündür ilerlemedi",
                 "repeatFailing": "Bir zamanlama sürekli başarısız oluyor",
-                "repeatPaused": "Bir zamanlama duraklatıldı"
+                "repeatPaused": "Bir zamanlama duraklatıldı",
+                "goalCheckFailing": "Bir hedefin sayısı okunamıyor"
             },
             "messages": {
                 "aiCreditsDepleted": "{provider} krediniz bitti. Devam etmek için kredi ekleyin.",
@@ -15441,7 +15531,8 @@
                 "repeatFailing": "“{schedule}” art arda {failures} kez başarısız oldu. Art arda {limit} başarısızlıktan sonra kendiliğinden duraklar.",
                 "repeatFailingError": "“{schedule}” art arda {failures} kez başarısız oldu. Son hata: {error} Art arda {limit} başarısızlıktan sonra kendiliğinden duraklar.",
                 "repeatPaused": "“{schedule}” art arda {failures} kez başarısız oldu ve duraklatıldı. Nedenini giderin, ardından Zamanlamalar bölümünden sürdürün.",
-                "repeatPausedError": "“{schedule}” art arda {failures} kez başarısız oldu ve duraklatıldı. Son hata: {error} Nedenini giderin, ardından Zamanlamalar bölümünden sürdürün."
+                "repeatPausedError": "“{schedule}” art arda {failures} kez başarısız oldu ve duraklatıldı. Son hata: {error} Nedenini giderin, ardından Zamanlamalar bölümünden sürdürün.",
+                "goalCheckFailing": "“{goal}” hedefinin son {failures} kontrolü başarısız oldu. {reason} Sayı eski olabilir."
             },
             "actions": {
                 "addCredits": "Kredi ekle",
@@ -15465,7 +15556,8 @@
                 "review": "İncele",
                 "openSharing": "Paylaşımı aç",
                 "seeFailedRun": "Başarısız çalıştırmayı gör",
-                "openSchedules": "Zamanlamalar’ı aç"
+                "openSchedules": "Zamanlamalar’ı aç",
+                "openGoal": "Hedefi aç"
             },
             "phrases": {
                 "anAgent": "Bir ajan",
@@ -15495,7 +15587,14 @@
                 "statusBlocked": "Engellendi",
                 "statusDone": "Tamamlandı",
                 "statusCancelled": "İptal edildi",
-                "someone": "Birisi"
+                "someone": "Birisi",
+                "goalKeyRefused": "Kaynak anahtarı reddetti.",
+                "goalNotReachable": "Kaynağa ulaşılamadı.",
+                "goalNumberMissing": "Kaynakta böyle bir sayı yok.",
+                "goalCapReached": "Harcama sınırına ulaşıldı, bu yüzden kaynağa sorulmadı.",
+                "goalNotConnected": "Kaynak yüklü değil ya da kapalı.",
+                "goalSettingsMissing": "Kaynağın bir ayarı eksik ya da yanlış.",
+                "goalNoAnswer": "Kaynak kullanılabilir bir yanıt vermedi."
             }
         },
         "goalsPage": {
@@ -15543,6 +15642,7 @@
                 },
                 "nextCheckPrefix": "Sonraki kontrol:",
                 "windowPrefix": "Zaman aralığı:",
+                "lastCheckFailed": "Son kontrol başarısız",
                 "window": {
                     "day": "Günlük",
                     "week": "Haftalık",
@@ -15683,9 +15783,27 @@
                 "checkFrequency": "Kontrol sıklığı",
                 "minutes": "{count} dk",
                 "nextCheck": "Sonraki kontrol",
+                "lastGoodCheck": "Son başarılı kontrol",
                 "deadline": "Son tarih",
                 "noDeadline": "Süresiz",
                 "lastObserved": "Son ölçüm"
+            },
+            "check": {
+                "failed": "Son kontrol başarısız oldu.",
+                "lastGood": "Son başarılı kontrol: {date}. Sayı eski olabilir.",
+                "neverGood": "Henüz hiçbir kontrol başarılı olmadı.",
+                "openSource": "Kaynağın ayarlarını aç",
+                "openPlugins": "Eklentileri aç",
+                "openUsage": "Kullanımı ve sınırları aç",
+                "reasons": {
+                    "keyRefused": "Kaynak anahtarı reddetti. Yeni bir anahtar girin.",
+                    "notReachable": "Kaynağa ulaşılamadı.",
+                    "numberMissing": "Kaynakta böyle bir sayı yok. Bu hedefin metriğini kontrol edin.",
+                    "capReached": "Harcama sınırına ulaşıldı, bu yüzden kaynağa sorulmadı.",
+                    "notConnected": "Kaynak yüklü değil ya da kapalı.",
+                    "settingsMissing": "Kaynağın bir ayarı eksik ya da yanlış.",
+                    "noAnswer": "Kaynak kullanılabilir bir yanıt vermedi."
+                }
             },
             "outcome": {
                 "hint": "Bu Hedefin nasıl sonuçlandığı. Değerlendirme tarafından otomatik belirlenir ve istediğiniz zaman değiştirebilirsiniz.",
@@ -16507,7 +16625,8 @@
                 "permissionMissing": "Anahtar çalışıyor ama bu olayları okuma izni yok. Eksik izni hizmette verin veya aşağıya başka bir anahtar girin.",
                 "rateLimited": "Hizmet, ne sıklıkla sorgulanabileceğini sınırlıyor. Okuma kendiliğinden devam eder, bir şey yapmanız gerekmez.",
                 "unreachable": "Hizmete ulaşılamıyor. Yanıt verdiği anda okuma kendiliğinden devam eder. Bu durum sürerse aşağıdaki ayarları kontrol edin.",
-                "failed": "Okuma sırasında bir sorun oluştu. Aşağıdaki ayarları kontrol edip kaydedin. İşe yaramazsa bu kurulumun operatörüne haber verin."
+                "failed": "Okuma sırasında bir sorun oluştu. Aşağıdaki ayarları kontrol edip kaydedin. İşe yaramazsa bu kurulumun operatörüne haber verin.",
+                "notAMember": "Uygulama artık kanalda değil ya da kanal artık yok. Uygulamayı yeniden davet edin, kaçırdıklarını okur; ya da kanalı aşağıdaki ayarlardan çıkarın."
             },
             "olderItems": {
                 "title": "Daha eski öğeler",
@@ -16535,7 +16654,8 @@
                     "rateLimited": "Hizmet, ne sıklıkla sorgulanabileceğini sınırlıyor. Birkaç dakika bekleyip tekrar deneyin.",
                     "unreachable": "Hizmete ulaşılamıyor. Birkaç dakika sonra tekrar deneyin.",
                     "failed": "Okuma sırasında bir sorun oluştu. Bu ayarları kontrol edip tekrar deneyin. İşe yaramazsa bu kurulumun operatörüne haber verin.",
-                    "notConfigured": "Bir ayar eksik. {name} ayarlarını doldurup kaydedin, ardından tekrar deneyin."
+                    "notConfigured": "Bir ayar eksik. {name} ayarlarını doldurup kaydedin, ardından tekrar deneyin.",
+                    "notAMember": "Uygulama artık kanalda değil ya da kanal artık yok. Uygulamayı yeniden davet edin, sonra tekrar deneyin."
                 }
             },
             "builtIn": "Dahili",
@@ -19355,10 +19475,19 @@
                 "rateLimit": "GitHub şu anda istek sayısını sınırlıyor ve derlemeyi başlatmadı. Birkaç dakika sonra tekrar deneyin. Sayfalarınız değişmedi.",
                 "unavailable": "GitHub beklendiği gibi yanıt vermedi ve derlemeyi başlatmadı. Birkaç dakika sonra tekrar deneyin. Sayfalarınız değişmedi.",
                 "workflowNotFound": "GitHub bu deponun dağıtım iş akışını bulamıyor. Actions özelliğinin açık olduğunu ve iş akışının varsayılan dalda bulunduğunu kontrol edip tekrar deneyin. Sayfalarınız değişmedi.",
-                "workflowRejected": "GitHub bu deponun dağıtım iş akışını kabul etmiyor. Nedenini görmek için Actions sekmesini açın, sonra tekrar deneyin. Sayfalarınız değişmedi."
+                "workflowRejected": "GitHub bu deponun dağıtım iş akışını kabul etmiyor. Nedenini görmek için Actions sekmesini açın, sonra tekrar deneyin. Sayfalarınız değişmedi.",
+                "startFileNotAdded": "Derleme başlamadı: bu barındırma sağlayıcısının başlatma dosyası web sitesinin deposuna eklenemedi. Bağlı hesabın dala ve iş akışlarına yazabildiğini ve dalın korumalı olmadığını kontrol edin. Sayfalarınız değiştirilmedi.",
+                "startFileUnknown": "Derleme başlamadı: bu web sitesinin şablonunda bu barındırma sağlayıcısı için bir başlatma dosyası yok. Başka bir sağlayıcı veya başka bir şablon seçin. Sayfalarınız değiştirilmedi."
             },
             "updateRepositoryFailed": "Depo güncellenemedi",
-            "updateSettingsFailed": "Work şablonu ayarları güncellenemedi"
+            "updateSettingsFailed": "Work şablonu ayarları güncellenemedi",
+            "goBack": {
+                "versionUnknown": "Bu dağıtım hangi sürüm olduğunu söylemiyor, bu yüzden kullanılamaz.",
+                "inProgress": "Bu web sitesinin bir dağıtımı hâlâ sürüyor. Bitmesini bekleyin, sonra yeniden deneyin.",
+                "startFileTooOld": "Bu web sitesinin başlatma dosyası bunun için çok eski: yalnızca en yeni sürümü dağıtabilir. Web siteniz değiştirilmedi.",
+                "notStarted": "Web sitesi bu sürüme geri dönmedi. Nedeni dağıtım geçmişinde yazıyor. Yayında olan sürüm yayında kalır.",
+                "failed": "Web sitesi bu sürüme geri dönmedi. Birkaç dakika sonra yeniden deneyin."
+            }
         }
     },
     "validation": {

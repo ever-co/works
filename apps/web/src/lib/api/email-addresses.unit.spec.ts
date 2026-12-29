@@ -213,8 +213,15 @@ describe('emailAddressesAPI — agent email routes (AW-05)', () => {
     it('asks for the sender of an Agent and sends which email is answered', async () => {
         const { emailAddressesAPI } = await importApi();
         serverFetchMock.mockResolvedValue({ sender: null });
-        await expect(emailAddressesAPI.getAgentSender('agent-1')).resolves.toBeNull();
+        await expect(emailAddressesAPI.getAgentSenders('agent-1')).resolves.toEqual({
+            sender: null,
+            choices: [],
+        });
         expect(serverFetchMock).toHaveBeenCalledWith('/email/agents/agent-1/sender');
+        await emailAddressesAPI.getAgentSenders('agent-1', 'mail-1');
+        expect(serverFetchMock).toHaveBeenLastCalledWith(
+            '/email/agents/agent-1/sender?inReplyToMessageId=mail-1',
+        );
 
         const reply = {
             agentId: 'agent-1',

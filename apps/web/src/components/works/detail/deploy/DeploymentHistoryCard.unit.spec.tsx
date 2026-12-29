@@ -4,7 +4,8 @@ import { NextIntlClientProvider } from 'next-intl';
 import { localeMessages, localeNames, rawText } from '@/lib/__tests__/locale-messages';
 import type { WebsiteDeploymentView } from '@/lib/works/website-deployments';
 
-const { router, followPage, serverAnswers } = vi.hoisted(() => ({
+const { router, followPage, serverAnswers, goBack } = vi.hoisted(() => ({
+    goBack: vi.fn(),
     router: { refresh: vi.fn(), replace: vi.fn() },
     followPage: vi.fn(() => () => undefined),
     serverAnswers: vi.fn(),
@@ -12,6 +13,7 @@ const { router, followPage, serverAnswers } = vi.hoisted(() => ({
 
 vi.mock('@/i18n/navigation', () => ({ useRouter: () => router, Link: () => null }));
 vi.mock('@/app/actions/server-answers', () => ({ serverAnswersAction: serverAnswers }));
+vi.mock('@/app/actions/dashboard/deploy', () => ({ goBackToDeployment: goBack }));
 vi.mock('@/lib/utils', async (importOriginal) => ({
     ...(await importOriginal<typeof import('@/lib/utils')>()),
     pageIntervalRefresh: followPage,
@@ -31,17 +33,23 @@ function deployment(view: Partial<WebsiteDeploymentView> = {}): WebsiteDeploymen
         note: null,
         report: null,
         address: null,
+        earlierVersion: null,
         ...view,
     };
 }
 
 function renderCard(
     deployments: readonly WebsiteDeploymentView[] | null,
-    { locale = 'en', isDeploying = false } = {},
+    { locale = 'en', isDeploying = false, canDeploy = true } = {},
 ) {
     render(
         <NextIntlClientProvider locale={locale} messages={localeMessages(locale)} timeZone="UTC">
-            <DeploymentHistoryCard deployments={deployments} isDeploying={isDeploying} />
+            <DeploymentHistoryCard
+                workId="work-1"
+                deployments={deployments}
+                isDeploying={isDeploying}
+                canDeploy={canDeploy}
+            />
         </NextIntlClientProvider>,
     );
 }
@@ -125,9 +133,58 @@ describe('DeploymentHistoryCard', () => {
         expect(followPage).toHaveBeenCalledTimes(1);
     });
 
+    describe('going back to a version', () => {
+        const earlier = deployment({
+            id: 'd1',
+            createdAt: '2026-12-27T09:30:00.000Z',
+            earlierVersion: 'abc1234',
+        });
+        const live = deployment({ id: 'd2' });
+
+        it('asks first, naming the day and the version, and then starts it', async () => {
+            goBack.mockResolvedValue({ success: true });
+            renderCard([live, earlier]);
+
+            fireEvent.click(screen.getByRole('button', { name: 'Go back to this version' }));
+            const dialog = screen.getByRole('dialog');
+            expect(dialog).toHaveTextContent('2026');
+            expect(dialog).toHaveTextContent('Version abc1234');
+            expect(goBack).not.toHaveBeenCalled();
+
+            fireEvent.click(within(dialog).getByRole('button', { name: 'Go back' }));
+            await waitFor(() => expect(goBack).toHaveBeenCalledWith('work-1', 'd1'));
+            await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+        });
+
+        it('keeps the question open and says why it did not start', async () => {
+            goBack.mockResolvedValue({ success: false, error: 'A deployment is still running.' });
+            renderCard([live, earlier]);
+
+            fireEvent.click(screen.getByRole('button', { name: 'Go back to this version' }));
+            fireEvent.click(screen.getByRole('button', { name: 'Go back' }));
+
+            expect(await screen.findByRole('alert')).toHaveTextContent('still running');
+        });
+
+        it('is not offered while a deployment runs or when the website cannot be deployed', () => {
+            renderCard([deployment({ id: 'd3', result: 'inProgress' }), live, earlier]);
+            renderCard([live, earlier], { isDeploying: true });
+            renderCard([live, earlier], { canDeploy: false });
+
+            expect(screen.queryByRole('button', { name: 'Go back to this version' })).toBeNull();
+        });
+    });
+
     it.each(localeNames().filter((locale) => locale !== 'en'))('is translated in %s', (locale) => {
         const root = 'dashboard.workDetail.deploy.history';
-        const texts = ['title', 'empty', 'loadFailed', 'results.online', 'notes.timedOut'];
+        const texts = [
+            'title',
+            'empty',
+            'loadFailed',
+            'results.online',
+            'notes.timedOut',
+            'goBack.what',
+        ];
         const english = texts.filter(
             (text) => rawText(locale, `${root}.${text}`) === rawText('en', `${root}.${text}`),
         );

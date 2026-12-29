@@ -215,6 +215,50 @@ describe('feed narration', () => {
         expect(Array.from(subject)).toHaveLength(FEED_NARRATION_PARAM_MAX_CHARS + 1);
     });
 
+    it('says that a person left, also on a record from before the type existed', () => {
+        const older = {
+            ...row(ActivityActionType.MEMBER_REMOVED, { work: { name: 'Tools' } }),
+            action: 'member.left',
+        };
+        const removedByAnAdmin = {
+            ...row(ActivityActionType.MEMBER_REMOVED),
+            action: 'member.removed',
+        };
+
+        expect(narrate(older, null)).toEqual({
+            key: 'memberLeft',
+            params: { actor: '', work: 'Tools', hasWork: 'yes' },
+        });
+        expect(narrate(row(ActivityActionType.MEMBER_LEFT), null).key).toBe('memberLeft');
+        expect(narrate(removedByAnAdmin, null).key).toBe('fallback');
+    });
+
+    it('narrates a changed safety level with a category a message select can hold', () => {
+        const changed = row(ActivityActionType.SAFETY_RUNG_CHANGED, {
+            details: {
+                category: 'message.external',
+                before: 'ask',
+                after: 'draft',
+                scopeType: 'agent',
+                agentName: 'Scout',
+            },
+        });
+
+        expect(narrate(changed, null)).toEqual({
+            key: 'safetyRungChanged',
+            params: {
+                actor: '',
+                category: 'message_external',
+                before: 'ask',
+                after: 'draft',
+                scope: 'agent',
+                agent: 'Scout',
+                hasAgent: 'yes',
+                hasNote: 'no',
+            },
+        });
+    });
+
     it('emits a select-safe token for choice params and `unknown` for anything else', () => {
         expect(
             narrate(

@@ -269,7 +269,8 @@
         "taskNeedsAgent": "{slug} ha bisogno di un agente",
         "taskStalled": "{slug} è fermo da {days} giorni",
         "repeatFailing": "Una pianificazione continua a non riuscire",
-        "repeatPaused": "Una pianificazione è stata messa in pausa"
+        "repeatPaused": "Una pianificazione è stata messa in pausa",
+        "goalCheckFailing": "Impossibile leggere il numero di un obiettivo"
     },
     "notification-messages": {
         "aiCreditsDepleted": "I tuoi crediti {provider} sono esauriti. Aggiungi altri crediti per continuare.",
@@ -332,7 +333,8 @@
         "repeatFailing": "«{schedule}» non è riuscita {failures} volte di fila. Si mette in pausa da sola dopo {limit} errori di fila.",
         "repeatFailingError": "«{schedule}» non è riuscita {failures} volte di fila. Ultimo errore: {error} Si mette in pausa da sola dopo {limit} errori di fila.",
         "repeatPaused": "«{schedule}» non è riuscita {failures} volte di fila ed è in pausa. Correggi la causa, poi riprendila in Pianificazioni.",
-        "repeatPausedError": "«{schedule}» non è riuscita {failures} volte di fila ed è in pausa. Ultimo errore: {error} Correggi la causa, poi riprendila in Pianificazioni."
+        "repeatPausedError": "«{schedule}» non è riuscita {failures} volte di fila ed è in pausa. Ultimo errore: {error} Correggi la causa, poi riprendila in Pianificazioni.",
+        "goalCheckFailing": "Gli ultimi {failures} controlli dell’obiettivo «{goal}» non sono riusciti. {reason} Il numero potrebbe essere vecchio."
     },
     "notification-actions": {
         "addCredits": "Aggiungi crediti",
@@ -356,7 +358,8 @@
         "review": "Esamina",
         "openSharing": "Apri condivisione",
         "seeFailedRun": "Vedi l’esecuzione non riuscita",
-        "openSchedules": "Apri Pianificazioni"
+        "openSchedules": "Apri Pianificazioni",
+        "openGoal": "Apri l’obiettivo"
     },
     "notification-phrases": {
         "anAgent": "Un agente",
@@ -386,6 +389,13 @@
         "statusBlocked": "Bloccato",
         "statusDone": "Completato",
         "statusCancelled": "Annullato",
-        "someone": "Qualcuno"
+        "someone": "Qualcuno",
+        "goalKeyRefused": "La fonte ha rifiutato la chiave.",
+        "goalNotReachable": "Non è stato possibile raggiungere la fonte.",
+        "goalNumberMissing": "La fonte non ha questo numero.",
+        "goalCapReached": "Il limite di spesa è raggiunto, quindi la fonte non è stata interrogata.",
+        "goalNotConnected": "La fonte non è installata o è disattivata.",
+        "goalSettingsMissing": "Un’impostazione della fonte manca o è errata.",
+        "goalNoAnswer": "La fonte non ha dato una risposta utilizzabile."
     }
 }

@@ -573,6 +573,25 @@ export enum ActivityActionType {
     INTEGRATION_KEY_CREATED = 'integration_key_created',
     INTEGRATION_KEY_ROTATED = 'integration_key_rotated',
     INTEGRATION_KEY_REVOKED = 'integration_key_revoked',
+    // Safety rails (AW-24 T30) — a person changed how far Agents may go with one kind of work, or
+    // took such a level back. `details` carry `{ category, before, after, scopeType, note? }` plus
+    // the Agent (`resourceType: 'agent'`, `resourceId`, `agentName`) when it was for one Agent.
+    // Additive member — `actionType` is a plain varchar, so no migration is needed.
+    SAFETY_RUNG_CHANGED = 'safety_rung_changed',
+    // Things that used to borrow a neighbour's type. Additive members — `actionType` is a plain
+    // varchar, so no migration is needed.
+    //   MEMBER_LEFT             a person left a Work by themselves. Older rows carry
+    //                           MEMBER_REMOVED with `action: 'member.left'`.
+    //   SKILL_UPDATED           an installed Skill took the catalog's newer version;
+    //                           `details` = `{ resourceType: 'skill', resourceId, skillName, version }`.
+    //   INBOX_ANSWER_WITHDRAWN  a person took back an answer within its ten minutes; `details` as on
+    //                           INBOX_ITEM_ANSWERED, never the answer text.
+    MEMBER_LEFT = 'member_left',
+    SKILL_UPDATED = 'skill_updated',
+    INBOX_ANSWER_WITHDRAWN = 'inbox_answer_withdrawn',
+    // An action the trust ladder had stopped, after its person approved it (AW-24 T27).
+    SAFETY_HELD_ACTION_EXECUTED = 'safety_held_action_executed',
+    SAFETY_HELD_ACTION_FAILED = 'safety_held_action_failed',
 }
 
 /**

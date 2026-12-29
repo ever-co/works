@@ -16,6 +16,16 @@ export interface InboxAnswerWithdrawnInput {
     question: string;
 }
 
+export interface InboxApprovedActionInput {
+    userId: string;
+    taskId: string;
+    /** The title of the decision, never the reason: that one belongs to its owner. */
+    action: string;
+    done: boolean;
+}
+
 export interface InboxTaskThread {
     answerWithdrawn(input: InboxAnswerWithdrawnInput): Promise<void>;
+    /** An action the trust ladder had stopped was approved, and done or not. */
+    approvedActionFinished?(input: InboxApprovedActionInput): Promise<void>;
 }

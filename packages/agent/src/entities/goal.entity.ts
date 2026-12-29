@@ -8,7 +8,7 @@ import {
     PrimaryGeneratedColumn,
     UpdateDateColumn,
 } from 'typeorm';
-import type { RecordVisibility } from '@ever-works/contracts';
+import type { GoalCheckProblem, RecordVisibility } from '@ever-works/contracts';
 import { GOAL_KINDS, type GoalKind } from '@ever-works/contracts';
 import { User } from './user.entity';
 import { PortableDateColumn } from './_types';
@@ -403,6 +403,18 @@ export class Goal {
     /** When `currentValue` was observed. */
     @PortableDateColumn({ nullable: true })
     currentValueAt?: Date | null;
+
+    /** When the source last gave the number. NULL where nothing is read: a delivery Goal, or pushed values. */
+    @PortableDateColumn({ nullable: true })
+    lastCheckedAt?: Date | null;
+
+    /** Why the last check failed; NULL after a good one. The text of the error is only in the log. */
+    @Column({ type: 'varchar', length: 32, nullable: true })
+    lastCheckError?: GoalCheckProblem | null;
+
+    /** Failed checks in a row. */
+    @Column({ type: 'int', default: 0 })
+    failedChecks: number;
 
     /**
      * Optional deadline. When it passes and the comparator is still

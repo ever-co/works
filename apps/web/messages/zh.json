@@ -740,10 +740,16 @@
                 "action": "连接 Slack",
                 "close": "关闭",
                 "enable": "启用 Slack",
-                "enabled": "Slack 已连接",
-                "enabledToast": "已连接 Slack",
+                "enabled": "Slack 已启用。",
+                "enabledToast": "Slack 已启用",
                 "enableFailed": "无法启用 Slack。请重试。",
-                "advancedSettings": "高级设置"
+                "advancedSettings": "高级设置",
+                "checking": "正在检查连接…",
+                "tokenMissing": "请在上方添加令牌并保存以完成连接。",
+                "tokenRefused": "Slack 未接受该令牌。请在上方输入新令牌并保存。",
+                "notChecked": "目前无法检查连接。您可以继续，稍后再试。",
+                "connectedTo": "已连接到 {workspace}。",
+                "opensInNewTab": "（在新标签页中打开）"
             },
             "discord": {
                 "name": "Discord",
@@ -1205,6 +1211,7 @@
                 "send_message": "发送消息",
                 "budget_override": "预算覆盖",
                 "merge_pull_request": "合并拉取请求",
+                "publish": "发布",
                 "other": "操作"
             },
             "riskFlags": {
@@ -1225,6 +1232,50 @@
             "proposal": {
                 "fileEdit": "提议的 {file} 新内容（{bytes} 字节）：如果您批准，将完全按所示内容写入",
                 "escalation": "关闭上报事项 {id}。批准不会重新启动等待它的工作。"
+            },
+            "held": {
+                "heading": "智能体想做的事",
+                "waiting": "等待您同意，截止 {date}。",
+                "waitingLong": "这件事已经等了一周。如果您不答复，将于 {date} 取消。",
+                "running": "已批准，正在执行。",
+                "done": "已完成，{date}。",
+                "failed": "未能执行：{reason}",
+                "expired": "没有人及时答复，因此已取消，什么都没有发生。",
+                "switchedOff": "这类工作现已关闭，因此已取消，什么都没有发生。",
+                "rejected": "已拒绝，什么都没有发生。",
+                "changed": "此后情况有变。请再看一遍并确认。",
+                "change": {
+                    "branchMoved": "智能体写下这些内容之后，该分支有了新的提交。"
+                },
+                "approveSend": "批准并发送",
+                "approvePublish": "批准并发布",
+                "confirmSend": "确认并发送",
+                "confirmPublish": "确认并发布",
+                "approved": "已批准，正在执行。",
+                "unreadable": "无法读取这项决策会做什么。请在回答之前先阅读。",
+                "readAgain": "重新读取",
+                "rest": "一并发送的内容（{count}）",
+                "line": {
+                    "to": "收件人",
+                    "cc": "抄送",
+                    "bcc": "密送",
+                    "subject": "主题",
+                    "channelId": "频道",
+                    "branch": "分支",
+                    "message": "提交说明",
+                    "title": "标题",
+                    "head": "来源分支",
+                    "base": "目标分支"
+                },
+                "problem": {
+                    "contentChanged": "内容在被拦下之后被改动过。请再次让智能体来做。",
+                    "switchedOff": "这类工作现已关闭。您可以在“设置 → 智能体安全”中更改级别。",
+                    "paused": "工作已暂停。请恢复后再让智能体做一次。",
+                    "checkedByInbox": "该智能体的收件箱会检查每一封邮件，因此它在那里作为单独的一项决策等待。",
+                    "agentGone": "该智能体已被删除。",
+                    "toolGone": "该智能体不再有权这样做。请检查其权限后再试。",
+                    "interrupted": "服务器中途停止。再次让智能体来做之前，请先确认是否已经完成。"
+                }
             }
         },
         "inbox": {
@@ -2977,7 +3028,9 @@
                     "back": "返回邮件",
                     "introduction": "{date}，{sender} 写道：",
                     "missing": "无法打开您要回复的邮件。请从收件箱打开该邮件，然后再次点击“回复”。",
-                    "writeNew": "写新邮件"
+                    "writeNew": "写新邮件",
+                    "answersGoTo": "回复将发送到 {address}。",
+                    "answersCheck": "邮件本身来自 {sender}，属于另一个域名。回复之前请确认此地址是否正确。"
                 },
                 "sender": {
                     "none": "此智能体还没有可用于发信的地址。",
@@ -3334,7 +3387,7 @@
                 "subtitle": "此处只能收紧。如需让智能体做更多，请更改工作区阶梯。",
                 "openLadder": "打开工作区阶梯",
                 "startingNote": "在初始设置尚未强制执行的地方，{agent} 会像现在一样处理这类工作。在此选择级别，即可仅对 {agent} 生效。",
-                "heldNote": "在您的计算机上被停下的操作会在“我的决策”中等待，批准后即会运行。其他被停下的操作会记录在“设置 → 智能体安全”中，之后不会自动运行。",
+                "heldNote": "被拦下的对外消息、提交或拉取请求会原样保留在“我的决策”中，等待 14 天。您批准后，就会照原样执行一次。在您某台电脑上被拦下的操作也在那里等待。其他被拦下的操作，例如删除或花费额度，会记录在“设置 → 智能体安全”中，之后不会自行执行。",
                 "guardrails": "此智能体的提议也遵循其护栏。两者不一致时，以更严格的为准。",
                 "openGuardrails": "打开护栏",
                 "count": "已为此智能体设定：{total} 类工作中的 {count} 类",
@@ -4515,7 +4568,9 @@
                 "runEndedNotSaved": "运行提前结束，其更改未能保存。",
                 "answerRoutingFailed": "已保存，但无法作为问题的回答发送给运行。请在收件箱中查看该问题，如果仍未解决，请在那里回答。",
                 "answerTooLong": "已保存，但未作为问题的回答发送：内容超过 {limit} 个字符。请缩短后重新发送，或在收件箱中回答。",
-                "answerWithdrawn": "对“{question}”的先前回答已撤回，正在等待新的回答。"
+                "answerWithdrawn": "对“{question}”的先前回答已撤回，正在等待新的回答。",
+                "approvedActionDone": "已执行获批的操作：{action}",
+                "approvedActionFailed": "未能执行获批的操作：{action}。原因写在“我的决策”中的该项里。"
             },
             "changesSheet": {
                 "title": "变更",
@@ -4740,7 +4795,13 @@
                 "saveFailed": "保存失败",
                 "targetRequired": "请先选择目标对象。",
                 "bindFailed": "绑定失败",
-                "unbindFailed": "解除绑定失败"
+                "unbindFailed": "解除绑定失败",
+                "alreadyAttached": "此技能已附加在那里。",
+                "contentUse": "编写内容时也使用",
+                "contentUseTooLong": "对编写内容的运行来说过长：将被略过。",
+                "attachedTimes": "{count, plural, =2 {已附加两次} other {已附加 # 次}}",
+                "removeOne": "移除一个",
+                "bindingChangeFailed": "更改未能保存。请重试。"
             },
             "tabs": {
                 "label": "技能分区",
@@ -6063,6 +6124,7 @@
                     "memberInvited": "成员已邀请",
                     "memberRoleChanged": "角色已更改",
                     "memberRemoved": "成员已移除",
+                    "memberLeft": "成员已退出",
                     "scheduleCreated": "计划已创建",
                     "scheduleExecuted": "计划已执行",
                     "scheduleSkipped": "计划已跳过",
@@ -6207,6 +6269,7 @@
                     "environmentPublished": "环境已发布",
                     "environmentDeleted": "环境已删除",
                     "skillInstalled": "技能已安装",
+                    "skillUpdated": "技能已更新",
                     "skillAttachedToAgent": "技能已授予智能体",
                     "skillInvoked": "技能已使用",
                     "skillFileEdited": "技能文件已编辑",
@@ -6241,6 +6304,7 @@
                     "mcpBindingUpdated": "MCP 工具已更新",
                     "inboxItemCreated": "已请求决策",
                     "inboxItemAnswered": "决策已答复",
+                    "inboxAnswerWithdrawn": "答复已撤回",
                     "memoryFactCreated": "Memory 事实已添加",
                     "memoryFactUpdated": "Memory 事实已更新",
                     "memoryFactForgotten": "Memory 事实已遗忘",
@@ -6280,7 +6344,10 @@
                     "integrationWrite": "集成写入",
                     "integrationKeyCreated": "集成密钥已创建",
                     "integrationKeyRotated": "集成密钥已轮换",
-                    "integrationKeyRevoked": "集成密钥已撤销"
+                    "integrationKeyRevoked": "集成密钥已撤销",
+                    "safetyRungChanged": "安全级别已更改",
+                    "safetyHeldActionExecuted": "已执行获批操作",
+                    "safetyHeldActionFailed": "获批操作失败"
                 },
                 "statuses": {
                     "allStatuses": "所有状态",
@@ -6515,9 +6582,11 @@
                 "ideaFailed": "<b>{actor}</b> 未能构建一个想法",
                 "skillInvoked": "<b>{actor}</b> 使用了{hasSubject, select, yes {技能“{subject}”} other {一项技能}}",
                 "skillInstalled": "<b>{actor}</b> 安装了一项技能",
+                "skillUpdated": "<b>{actor}</b> 将{hasSubject, select, yes {技能“{subject}”} other {一项技能}}更新{hasVersion, select, yes {到版本 {version}} other {}}",
                 "skillAttachedToAgent": "<b>{actor}</b> 为一个智能体授予了一项技能",
                 "inboxItemCreated": "<b>{actor}</b> 需要您做出决定",
                 "inboxItemAnswered": "<b>{actor}</b> 答复了一项决策",
+                "inboxAnswerWithdrawn": "<b>{actor}</b> 撤回了一个答复",
                 "kbDocumentCreated": "<b>{actor}</b> 向知识库添加了{hasSubject, select, yes {“{subject}”} other {一个文档}}",
                 "kbDocumentUpdated": "<b>{actor}</b> 更新了知识库中的{hasSubject, select, yes {“{subject}”} other {一个文档}}",
                 "kbReembedCompleted": "<b>{actor}</b> 刷新了知识库的搜索索引",
@@ -6530,6 +6599,10 @@
                 "deploymentCompleted": "<b>{actor}</b> {status, select, pending {已排队等待部署} in_progress {开始部署} failed {未能部署} cancelled {停止了部署} other {部署了}}{hasWork, select, yes {“{work}”} other {一个 Work}}",
                 "generationCompleted": "<b>{actor}</b> {status, select, pending {已排队等待生成} in_progress {开始生成} failed {未能生成} cancelled {停止了生成} other {已完成生成}}{hasWork, select, yes {“{work}”} other {一个 Work}}",
                 "memoryFolderSynced": "<b>{actor}</b> 同步了{hasSubject, select, yes { Memory 文件夹“{subject}”} other {一个 Memory 文件夹}}",
+                "safetyRungChanged": "<b>{actor}</b> {scope, select, agent {{hasAgent, select, yes {为 {agent} } other {为一个智能体}}} other {}}将“{category, select, read_external {浏览网页} write_internal {在工作区内写入} write_destructive {无副本删除} message_internal {给我的团队发消息} message_external {给外部人员发邮件} publish_external {发布或合并} spend_metered {消耗积分} spend_commitment {购买、退款、转移资金} access_grant {扩大自身的访问权限} machine_run {在计算机上运行命令} machine_admin {更改计算机} agent_fanout {雇用智能体、设置计划} other {某类工作}}”从“{before, select, off {已关闭} draft {草稿} ask {询问} auto {自动} start {初始设置} other {其他级别}}”改为“{after, select, off {已关闭} draft {草稿} ask {询问} auto {自动} start {初始设置} other {其他级别}}”{hasNote, select, yes {（“{note}”）} other {}}",
+                "safetyHeldActionExecuted": "<b>{actor}</b> 已执行获批的操作{hasSubject, select, yes {：“{subject}”} other {}}",
+                "safetyHeldActionFailed": "<b>{actor}</b> 未能执行获批的操作{hasSubject, select, yes {：“{subject}”} other {}}",
+                "memberLeft": "<b>{actor}</b> 退出了{hasWork, select, yes {“{work}”} other {一个 Work}}",
                 "appSpecNewerAccepted": "<b>{actor}</b> 按读取到的内容接受了{hasVersion, select, yes {版本 {version} 的应用规范文件} other {较新的应用规范文件}}{hasWork, select, yes {（“{work}”）} other {}}"
             },
             "seen": {
@@ -9386,7 +9459,7 @@
                     "title": "信任阶梯",
                     "subtitle": "一次一级。没有任何工作会自动升级。",
                     "notEnforcedNote": "初始设置尚未强制执行。在您亲自选择级别之前，智能体仍会像现在一样处理这类工作。",
-                    "heldNote": "在您的计算机上被停下的操作会在“我的决策”中等待，批准后即会运行。其他被停下的操作会记录在下方，之后不会自动运行。",
+                    "heldNote": "被拦下的对外消息、提交或拉取请求会原样保留在“我的决策”中，等待 14 天。您批准后，就会照原样执行一次。在您某台电脑上被拦下的操作也在那里等待。其他被拦下的操作，例如删除或花费额度，会记录在下方，之后不会自行执行。",
                     "loadError": "我们无法加载信任阶梯。",
                     "columnWork": "智能体想做的事",
                     "columnStatus": "状态",
@@ -12333,7 +12406,8 @@
                         "byHand": "手动启动",
                         "schedule": "按计划启动",
                         "contentChange": "内容更改后启动",
-                        "templateUpdate": "模板更新后启动"
+                        "templateUpdate": "模板更新后启动",
+                        "formerMember": "由前成员启动"
                     },
                     "notes": {
                         "buildNotStarted": "GitHub 没有开始构建网站。请检查您的 GitHub 连接，然后重新部署。",
@@ -12342,6 +12416,16 @@
                         "timedOut": "网站响应之前，平台停止了等待。网站可能在之后上线：请打开网站查看，或重新部署。",
                         "canceled": "已停止，或被更新的部署取代。",
                         "unknown": "没有记录此次部署的结果。请打开网站查看，或重新部署。"
+                    },
+                    "goBack": {
+                        "action": "恢复到此版本",
+                        "title": "恢复到较早的版本？",
+                        "what": "{date} 的网站将重新上线。项目和文本保持现在的样子。",
+                        "next": "下一次部署会重新上线最新版本。",
+                        "version": "版本 {version}",
+                        "confirm": "恢复",
+                        "cancel": "取消",
+                        "noAnswer": "没有收到答复。网站可能已经在恢复中：请先查看历史记录，再重试。"
                     }
                 },
                 "noProviderAlert": {
@@ -12405,7 +12489,8 @@
                         "saveSettingsBeforeDeploymentFailed": "部署前保存设置失败",
                         "updateSuccess": "仓库已成功更新",
                         "updateFailed": "更新仓库失败",
-                        "updateError": "更新仓库时发生错误"
+                        "updateError": "更新仓库时发生错误",
+                        "startFileAdded": "已将 {provider} 的启动文件添加到网站的代码仓库。"
                     },
                     "info": {
                         "deployInfo": "部署通常需要 1-3 分钟。完成后您将收到 URL。",
@@ -13412,7 +13497,7 @@
                     },
                     "missingBuildValue": {
                         "title": "缺少构建值：{names}",
-                        "suggestion": "请在“设置 ▸ 环境”中设置，然后重新构建。"
+                        "suggestion": "请在“部署”页面的“环境”中设置，然后重新构建。"
                     },
                     "secretInImage": {
                         "title": "有一项机密本会被发布到镜像中：{name}",
@@ -13916,7 +14001,7 @@
                             "specUnavailable": "此应用还没有可用的 App spec。",
                             "secureStorageUnavailable": "此安装未配置安全存储，因此无法保存值。",
                             "storeUnavailable": "环境存储目前不可用。未做任何更改。",
-                            "tooLarge": "此文件大于 1 MiB。",
+                            "tooLarge": "此文件大于 {size} KiB 或超过 {lines} 行。",
                             "tooMany": "此文件的行数超出允许范围。",
                             "forbidden": "您需要此应用的编辑权限才能导入值。",
                             "invalid": "这不是 Ever Works 能读取的 .env 文件。"
@@ -13941,6 +14026,10 @@
                             "rateLimited": "轮换次数过多。请稍后再试。",
                             "forbidden": "您需要此应用的编辑权限才能轮换值。"
                         }
+                    },
+                    "asked": {
+                        "set": "{name} 已设置。下一次构建会使用它。",
+                        "readOnly": "{name} 尚未设置。拥有此应用编辑权限的人可以在这里设置。"
                     }
                 },
                 "dependencies": {
@@ -15378,7 +15467,8 @@
                 "taskNeedsAgent": "{slug} 需要一个智能体",
                 "taskStalled": "{slug} 已有 {days} 天没有进展",
                 "repeatFailing": "有计划任务反复失败",
-                "repeatPaused": "有计划任务已暂停"
+                "repeatPaused": "有计划任务已暂停",
+                "goalCheckFailing": "无法读取目标的数字"
             },
             "messages": {
                 "aiCreditsDepleted": "您的 {provider} 额度已用尽。请增加额度以继续。",
@@ -15441,7 +15531,8 @@
                 "repeatFailing": "“{schedule}”已连续失败 {failures} 次。连续失败 {limit} 次后会自动暂停。",
                 "repeatFailingError": "“{schedule}”已连续失败 {failures} 次。 上次错误：{error} 连续失败 {limit} 次后会自动暂停。",
                 "repeatPaused": "“{schedule}”已连续失败 {failures} 次，现已暂停。请先解决问题，再到“计划任务”中恢复。",
-                "repeatPausedError": "“{schedule}”已连续失败 {failures} 次，现已暂停。 上次错误：{error} 请先解决问题，再到“计划任务”中恢复。"
+                "repeatPausedError": "“{schedule}”已连续失败 {failures} 次，现已暂停。 上次错误：{error} 请先解决问题，再到“计划任务”中恢复。",
+                "goalCheckFailing": "目标“{goal}”已连续 {failures} 次检查失败。{reason}该数字可能已过时。"
             },
             "actions": {
                 "addCredits": "增加额度",
@@ -15465,7 +15556,8 @@
                 "review": "审核",
                 "openSharing": "打开共享设置",
                 "seeFailedRun": "查看失败的运行",
-                "openSchedules": "打开计划任务"
+                "openSchedules": "打开计划任务",
+                "openGoal": "打开目标"
             },
             "phrases": {
                 "anAgent": "某个智能体",
@@ -15495,7 +15587,14 @@
                 "statusBlocked": "受阻",
                 "statusDone": "完成",
                 "statusCancelled": "已取消",
-                "someone": "某人"
+                "someone": "某人",
+                "goalKeyRefused": "数据源拒绝了密钥。",
+                "goalNotReachable": "无法连接到数据源。",
+                "goalNumberMissing": "数据源没有这个数字。",
+                "goalCapReached": "已达到支出上限，因此没有查询数据源。",
+                "goalNotConnected": "数据源未安装或已关闭。",
+                "goalSettingsMissing": "数据源的某项设置缺失或有误。",
+                "goalNoAnswer": "数据源没有给出可用的回答。"
             }
         },
         "goalsPage": {
@@ -15543,6 +15642,7 @@
                 },
                 "nextCheckPrefix": "下次检查：",
                 "windowPrefix": "统计周期：",
+                "lastCheckFailed": "上次检查失败",
                 "window": {
                     "day": "每日",
                     "week": "每周",
@@ -15683,9 +15783,27 @@
                 "checkFrequency": "检查频率",
                 "minutes": "{count} 分钟",
                 "nextCheck": "下次检查",
+                "lastGoodCheck": "上次成功检查",
                 "deadline": "截止日期",
                 "noDeadline": "无截止日期",
                 "lastObserved": "上次观测"
+            },
+            "check": {
+                "failed": "上次检查失败。",
+                "lastGood": "上次成功检查：{date}。该数字可能已过时。",
+                "neverGood": "尚无成功的检查。",
+                "openSource": "打开数据源设置",
+                "openPlugins": "打开插件",
+                "openUsage": "打开用量与限额",
+                "reasons": {
+                    "keyRefused": "数据源拒绝了密钥。请输入新的密钥。",
+                    "notReachable": "无法连接到数据源。",
+                    "numberMissing": "数据源没有这个数字。请检查此目标的指标。",
+                    "capReached": "已达到支出上限，因此没有查询数据源。",
+                    "notConnected": "数据源未安装或已关闭。",
+                    "settingsMissing": "数据源的某项设置缺失或有误。",
+                    "noAnswer": "数据源没有给出可用的回答。"
+                }
             },
             "outcome": {
                 "hint": "此目标的最终结果。由评估自动设置，您也可以随时手动更改。",
@@ -16507,7 +16625,8 @@
                 "permissionMissing": "密钥有效，但无权读取这些事件。请在该服务中授予缺少的权限，或在下方输入其他密钥。",
                 "rateLimited": "该服务限制了查询频率。读取会自动继续，您无需任何操作。",
                 "unreachable": "无法连接到该服务。服务恢复响应后，读取会自动继续。如果持续如此，请检查下方的设置。",
-                "failed": "读取时出现问题。请检查下方的设置并保存。如果仍无法解决，请告知此安装的运维人员。"
+                "failed": "读取时出现问题。请检查下方的设置并保存。如果仍无法解决，请告知此安装的运维人员。",
+                "notAMember": "应用已不在该频道中，或该频道已不存在。重新邀请应用后，它会读取错过的内容；或者在下方设置中移除该频道。"
             },
             "olderItems": {
                 "title": "较早的条目",
@@ -16535,7 +16654,8 @@
                     "rateLimited": "该服务限制了查询频率。请等待几分钟，然后重试。",
                     "unreachable": "无法连接到该服务。请几分钟后重试。",
                     "failed": "读取时出现问题。请检查这些设置，然后重试。如果仍无法解决，请告知此安装的运维人员。",
-                    "notConfigured": "缺少一项设置。请填写 {name} 的设置并保存，然后重试。"
+                    "notConfigured": "缺少一项设置。请填写 {name} 的设置并保存，然后重试。",
+                    "notAMember": "应用已不在该频道中，或该频道已不存在。请重新邀请应用，然后重试。"
                 }
             },
             "builtIn": "内置",
@@ -19355,10 +19475,19 @@
                 "rateLimit": "GitHub 目前正在限制请求数量，未启动构建。请过几分钟再试。您的页面没有任何更改。",
                 "unavailable": "GitHub 未按预期响应，未启动构建。请过几分钟再试。您的页面没有任何更改。",
                 "workflowNotFound": "GitHub 找不到此仓库的部署工作流。请确认已启用 Actions，且默认分支中包含该工作流，然后重试。您的页面没有任何更改。",
-                "workflowRejected": "GitHub 不接受此仓库的部署工作流。请打开仓库的 Actions 选项卡查看原因，然后重试。您的页面没有任何更改。"
+                "workflowRejected": "GitHub 不接受此仓库的部署工作流。请打开仓库的 Actions 选项卡查看原因，然后重试。您的页面没有任何更改。",
+                "startFileNotAdded": "构建没有启动：无法将此托管提供商的启动文件添加到网站的代码仓库。请检查已连接的账户是否可以写入该分支及其工作流，以及该分支是否受保护。您的页面没有更改。",
+                "startFileUnknown": "构建没有启动：此网站的模板没有适用于此托管提供商的启动文件。请选择其他提供商或其他模板。您的页面没有更改。"
             },
             "updateRepositoryFailed": "更新仓库失败",
-            "updateSettingsFailed": "更新 Work 模板设置失败"
+            "updateSettingsFailed": "更新 Work 模板设置失败",
+            "goBack": {
+                "versionUnknown": "此部署没有说明是哪个版本，因此无法使用。",
+                "inProgress": "此网站的一次部署仍在进行。请等它结束后再试。",
+                "startFileTooOld": "此网站的启动文件太旧，无法这样做：它只能部署最新版本。您的网站没有更改。",
+                "notStarted": "网站没有恢复到此版本。部署历史记录中写有原因。之前在线的版本仍然在线。",
+                "failed": "网站没有恢复到此版本。请过几分钟再试。"
+            }
         }
     },
     "validation": {

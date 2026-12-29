@@ -464,10 +464,16 @@
                 "action": "Connect Slack",
                 "close": "Close",
                 "enable": "Enable Slack",
-                "enabled": "Slack is connected",
-                "enabledToast": "Slack connected",
+                "enabled": "Slack is switched on.",
+                "enabledToast": "Slack is switched on",
                 "enableFailed": "Could not enable Slack. Please try again.",
-                "advancedSettings": "Advanced settings"
+                "advancedSettings": "Advanced settings",
+                "checking": "Checking the connection…",
+                "tokenMissing": "Add a token above and save it to connect.",
+                "tokenRefused": "Slack did not accept the token. Enter a new one above and save it.",
+                "notChecked": "The connection could not be checked now. You can go on and try later.",
+                "connectedTo": "Connected to {workspace}.",
+                "opensInNewTab": "(opens in a new tab)"
             },
             "discord": {
                 "name": "Discord",
@@ -1419,6 +1425,7 @@
                 "send_message": "Send message",
                 "budget_override": "Budget override",
                 "merge_pull_request": "Merge pull request",
+                "publish": "Publish",
                 "other": "Action"
             },
             "riskFlags": {
@@ -1439,6 +1446,50 @@
             "proposal": {
                 "fileEdit": "Proposed new {file} ({bytes} bytes) — written exactly as shown if you approve",
                 "escalation": "Closes escalation {id}. Approving does not restart the work that was waiting on it."
+            },
+            "held": {
+                "heading": "What the Agent wants to do",
+                "waiting": "Waits for your yes until {date}.",
+                "waitingLong": "This has waited for a week. Without your answer it is dropped on {date}.",
+                "running": "Approved. It is being done now.",
+                "done": "Done, {date}.",
+                "failed": "It could not be done: {reason}",
+                "expired": "Nobody answered in time, so it was dropped and nothing happened.",
+                "switchedOff": "This kind of work is switched off now, so it was dropped and nothing happened.",
+                "rejected": "Rejected. Nothing happened.",
+                "changed": "This has changed since. Look again and confirm.",
+                "change": {
+                    "branchMoved": "The branch has new commits since the Agent wrote this."
+                },
+                "approveSend": "Approve and send",
+                "approvePublish": "Approve and publish",
+                "confirmSend": "Confirm and send",
+                "confirmPublish": "Confirm and publish",
+                "approved": "Approved. It is being done now.",
+                "unreadable": "What this decision would do could not be read. Read it before you answer.",
+                "readAgain": "Read again",
+                "rest": "Also goes with it ({count})",
+                "line": {
+                    "to": "To",
+                    "cc": "Copy",
+                    "bcc": "Blind copy",
+                    "subject": "Subject",
+                    "channelId": "Channel",
+                    "branch": "Branch",
+                    "message": "Commit message",
+                    "title": "Title",
+                    "head": "From branch",
+                    "base": "Into branch"
+                },
+                "problem": {
+                    "contentChanged": "Its content was changed after it was stopped. Ask the Agent again.",
+                    "switchedOff": "This kind of work is switched off now. You can change the level in Settings → Safety.",
+                    "paused": "Work is paused. Start it again and ask the Agent once more.",
+                    "checkedByInbox": "The Agent’s inbox checks every message, so this one waits there as a decision of its own.",
+                    "agentGone": "The Agent was deleted.",
+                    "toolGone": "The Agent may not do this any more. Check its permissions and ask it again.",
+                    "interrupted": "The server stopped in the middle. Check whether it was done before you ask the Agent again."
+                }
             }
         },
         "inbox": {
@@ -3221,7 +3272,9 @@
                     "back": "Back to the email",
                     "introduction": "On {date}, {sender} wrote:",
                     "missing": "The email you want to answer could not be opened. Open it from the inbox and press Reply again.",
-                    "writeNew": "Write a new email"
+                    "writeNew": "Write a new email",
+                    "answersGoTo": "Answers go to {address}.",
+                    "answersCheck": "The email itself came from {sender}, which is a different domain. Check that this address is right before you answer."
                 },
                 "sender": {
                     "none": "This Agent has no address to send from yet.",
@@ -3578,7 +3631,7 @@
                 "subtitle": "You can only narrow here. To let an agent do more, change the workspace ladder.",
                 "openLadder": "Open the workspace ladder",
                 "startingNote": "Where a starting setting is not enforced yet, {agent} keeps doing that kind of work as it does today. Choose a rung here to hold only {agent} to it.",
-                "heldNote": "A stopped action on one of your computers waits in My Decisions and runs once you approve it. Any other stopped action is written down in Settings → Safety and does not run later by itself.",
+                "heldNote": "A stopped message to people outside, a commit or a pull request waits in My Decisions for 14 days with its exact content. Approve it and exactly that is done, once. A stopped action on one of your computers waits there too. Any other stopped action, such as deleting something or spending credits, is written down in Settings → Safety and does not run later by itself.",
                 "guardrails": "What this agent proposes also follows its guardrails. Where the two disagree, the stricter one wins.",
                 "openGuardrails": "Open the guardrails",
                 "count": "Set for this agent: {count} of {total} kinds of work",
@@ -4760,7 +4813,9 @@
                 "runEndedNotSaved": "The run ended early and its changes could not be saved.",
                 "answerRoutingFailed": "Saved, but it could not be sent to the run as the answer to the question. Check the question in the Inbox and answer there if it is still open.",
                 "answerTooLong": "Saved, but not sent as the answer to the question: it is longer than {limit} characters. Shorten it and send it again, or answer in the Inbox.",
-                "answerWithdrawn": "The earlier answer to \"{question}\" was withdrawn. It waits for a new one."
+                "answerWithdrawn": "The earlier answer to \"{question}\" was withdrawn. It waits for a new one.",
+                "approvedActionDone": "What was approved is done: {action}",
+                "approvedActionFailed": "What was approved could not be done: {action}. The decision in My Decisions says why."
             },
             "changesSheet": {
                 "title": "Changes",
@@ -5032,7 +5087,13 @@
                 "saveFailed": "Save failed",
                 "targetRequired": "Choose a target first.",
                 "bindFailed": "Bind failed",
-                "unbindFailed": "Unbind failed"
+                "unbindFailed": "Unbind failed",
+                "alreadyAttached": "This Skill is attached there already.",
+                "contentUse": "Also use it when content is written",
+                "contentUseTooLong": "Too long for content runs: it would be left out.",
+                "attachedTimes": "{count, plural, =2 {Attached twice} one {Attached once} other {Attached # times}}",
+                "removeOne": "Remove one",
+                "bindingChangeFailed": "The change was not saved. Try again."
             },
             "newPage": {
                 "title": "New Skill",
@@ -6849,6 +6910,7 @@
                     "memberInvited": "Member Invited",
                     "memberRoleChanged": "Role Changed",
                     "memberRemoved": "Member Removed",
+                    "memberLeft": "Member Left",
                     "scheduleCreated": "Schedule Created",
                     "scheduleExecuted": "Schedule Executed",
                     "scheduleSkipped": "Schedule Skipped",
@@ -6993,6 +7055,7 @@
                     "environmentPublished": "Environment Published",
                     "environmentDeleted": "Environment Deleted",
                     "skillInstalled": "Skill Installed",
+                    "skillUpdated": "Skill Updated",
                     "skillAttachedToAgent": "Skill Given to Agent",
                     "skillInvoked": "Skill Used",
                     "skillFileEdited": "Skill File Edited",
@@ -7027,6 +7090,7 @@
                     "mcpBindingUpdated": "MCP Tools Updated",
                     "inboxItemCreated": "Decision Requested",
                     "inboxItemAnswered": "Decision Answered",
+                    "inboxAnswerWithdrawn": "Answer Taken Back",
                     "memoryFactCreated": "Memory Fact Added",
                     "memoryFactUpdated": "Memory Fact Updated",
                     "memoryFactForgotten": "Memory Fact Forgotten",
@@ -7066,7 +7130,10 @@
                     "integrationWrite": "Integration Write",
                     "integrationKeyCreated": "Integration Key Created",
                     "integrationKeyRotated": "Integration Key Rotated",
-                    "integrationKeyRevoked": "Integration Key Revoked"
+                    "integrationKeyRevoked": "Integration Key Revoked",
+                    "safetyRungChanged": "Safety Level Changed",
+                    "safetyHeldActionExecuted": "Approved Action Done",
+                    "safetyHeldActionFailed": "Approved Action Failed"
                 },
                 "statuses": {
                     "allStatuses": "All Statuses",
@@ -7301,9 +7368,11 @@
                 "ideaFailed": "<b>{actor}</b> could not build an idea",
                 "skillInvoked": "<b>{actor}</b> used {hasSubject, select, yes {the skill “{subject}”} other {a skill}}",
                 "skillInstalled": "<b>{actor}</b> installed a skill",
+                "skillUpdated": "<b>{actor}</b> updated {hasSubject, select, yes {the skill “{subject}”} other {a skill}}{hasVersion, select, yes { to version {version}} other {}}",
                 "skillAttachedToAgent": "<b>{actor}</b> gave an agent a skill",
                 "inboxItemCreated": "<b>{actor}</b> needs a decision from you",
                 "inboxItemAnswered": "<b>{actor}</b> answered a decision",
+                "inboxAnswerWithdrawn": "<b>{actor}</b> took back an answer",
                 "kbDocumentCreated": "<b>{actor}</b> added {hasSubject, select, yes {“{subject}”} other {a document}} to the knowledge base",
                 "kbDocumentUpdated": "<b>{actor}</b> updated {hasSubject, select, yes {“{subject}”} other {a document}} in the knowledge base",
                 "kbReembedCompleted": "<b>{actor}</b> refreshed the knowledge base search index",
@@ -7316,6 +7385,10 @@
                 "deploymentCompleted": "<b>{actor}</b> {status, select, pending {queued a deployment of} in_progress {started deploying} failed {could not deploy} cancelled {stopped deploying} other {deployed}} {hasWork, select, yes {“{work}”} other {a Work}}",
                 "generationCompleted": "<b>{actor}</b> {status, select, pending {queued generation for} in_progress {started generating} failed {could not generate} cancelled {stopped generating} other {finished generating}} {hasWork, select, yes {“{work}”} other {a Work}}",
                 "memoryFolderSynced": "<b>{actor}</b> synced {hasSubject, select, yes {the memory folder “{subject}”} other {a memory folder}}",
+                "safetyRungChanged": "<b>{actor}</b> changed “{category, select, read_external {Browse the web} write_internal {Write inside the workspace} write_destructive {Delete without a copy} message_internal {Message my team} message_external {Email people outside} publish_external {Publish or merge} spend_metered {Spend credits} spend_commitment {Buy, refund, move money} access_grant {Widen its own access} machine_run {Run commands on a computer} machine_admin {Change a computer} agent_fanout {Hire agents, set schedules} other {a kind of work}}” from {before, select, off {Off} draft {Draft} ask {Ask} auto {Auto} start {the starting setting} other {another level}} to {after, select, off {Off} draft {Draft} ask {Ask} auto {Auto} start {the starting setting} other {another level}}{scope, select, agent {{hasAgent, select, yes { for {agent}} other { for one Agent}}} other {}}{hasNote, select, yes {: “{note}”} other {}}",
+                "safetyHeldActionExecuted": "<b>{actor}</b> did what was approved{hasSubject, select, yes {: “{subject}”} other {}}",
+                "safetyHeldActionFailed": "<b>{actor}</b> could not do what was approved{hasSubject, select, yes {: “{subject}”} other {}}",
+                "memberLeft": "<b>{actor}</b> left {hasWork, select, yes {“{work}”} other {a Work}}",
                 "appSpecNewerAccepted": "<b>{actor}</b> accepted {hasVersion, select, yes {a version {version} App spec file} other {a newer App spec file}} as it is read{hasWork, select, yes { for “{work}”} other {}}"
             },
             "seen": {
@@ -10172,7 +10245,7 @@
                     "title": "The trust ladder",
                     "subtitle": "Move one rung at a time. Nothing graduates itself.",
                     "notEnforcedNote": "A starting setting is not enforced yet. Until you choose a rung yourself, your agents keep doing this kind of work as they do today.",
-                    "heldNote": "A stopped action on one of your computers waits in My Decisions and runs once you approve it. Any other stopped action is written down below and does not run later by itself.",
+                    "heldNote": "A stopped message to people outside, a commit or a pull request waits in My Decisions for 14 days with its exact content. Approve it and exactly that is done, once. A stopped action on one of your computers waits there too. Any other stopped action, such as deleting something or spending credits, is written down below and does not run later by itself.",
                     "loadError": "We could not load the trust ladder.",
                     "columnWork": "What the agent wants to do",
                     "columnStatus": "Status",
@@ -13117,7 +13190,8 @@
                         "byHand": "Started by hand",
                         "schedule": "Started by a schedule",
                         "contentChange": "Started after a content change",
-                        "templateUpdate": "Started after a template update"
+                        "templateUpdate": "Started after a template update",
+                        "formerMember": "Started by a former member"
                     },
                     "notes": {
                         "buildNotStarted": "GitHub did not start the build of the website. Check your GitHub connection, then deploy again.",
@@ -13126,6 +13200,16 @@
                         "timedOut": "The platform stopped waiting before the website answered. It may have gone online later: open it to check, or deploy again.",
                         "canceled": "Stopped, or replaced by a newer deployment.",
                         "unknown": "How it ended was not recorded. Open the website to check it, or deploy again."
+                    },
+                    "goBack": {
+                        "action": "Go back to this version",
+                        "title": "Go back to an earlier version?",
+                        "what": "The website of {date} goes online again. Items and texts stay as they are now.",
+                        "next": "The next deployment puts the newest version online again.",
+                        "version": "Version {version}",
+                        "confirm": "Go back",
+                        "cancel": "Cancel",
+                        "noAnswer": "There was no answer. The website may already be going back: look at the history before you try again."
                     }
                 },
                 "noProviderAlert": {
@@ -13189,7 +13273,8 @@
                         "saveSettingsBeforeDeploymentFailed": "Failed to save settings before deployment",
                         "updateSuccess": "Repository updated successfully",
                         "updateFailed": "Failed to update repository",
-                        "updateError": "An error occurred while updating the repository"
+                        "updateError": "An error occurred while updating the repository",
+                        "startFileAdded": "The start file for {provider} was added to the website’s repository."
                     },
                     "info": {
                         "deployInfo": "Deployment typically takes 1-3 minutes. You'll receive a URL once complete.",
@@ -14292,7 +14377,7 @@
                     },
                     "missingBuildValue": {
                         "title": "A build value is missing: {names}",
-                        "suggestion": "Set it in Settings ▸ Environment, then rebuild."
+                        "suggestion": "Set it on the Deploy page, under Environment, then rebuild."
                     },
                     "secretInImage": {
                         "title": "A secret would have been published inside the image: {name}",
@@ -14796,7 +14881,7 @@
                             "specUnavailable": "This app has no usable App spec yet.",
                             "secureStorageUnavailable": "Secure storage isn't configured on this installation, so values can't be saved.",
                             "storeUnavailable": "The environment store isn't available right now. Nothing was changed.",
-                            "tooLarge": "This file is larger than 1 MiB.",
+                            "tooLarge": "This file is larger than {size} KiB or has more than {lines} lines.",
                             "tooMany": "This file has more lines than allowed.",
                             "forbidden": "You need edit access to this App to import values.",
                             "invalid": "This isn't a .env file Ever Works can read."
@@ -14821,6 +14906,10 @@
                             "rateLimited": "Too many rotations. Try again later.",
                             "forbidden": "You need edit access to this App to rotate values."
                         }
+                    },
+                    "asked": {
+                        "set": "{name} is set. The next build uses it.",
+                        "readOnly": "{name} is not set yet. People with edit access to this App can set it here."
                     }
                 },
                 "dependencies": {
@@ -16185,7 +16274,8 @@
                 "taskNeedsAgent": "{slug} needs an agent",
                 "taskStalled": "{slug} has not moved in {days} days",
                 "repeatFailing": "A schedule keeps failing",
-                "repeatPaused": "A schedule was paused"
+                "repeatPaused": "A schedule was paused",
+                "goalCheckFailing": "A Goal's number cannot be read"
             },
             "messages": {
                 "aiCreditsDepleted": "Your {provider} credits have been exhausted. Please add more credits to continue.",
@@ -16248,7 +16338,8 @@
                 "repeatFailing": "\"{schedule}\" failed {failures} times in a row. It pauses itself after {limit} failures in a row.",
                 "repeatFailingError": "\"{schedule}\" failed {failures} times in a row. Last error: {error} It pauses itself after {limit} failures in a row.",
                 "repeatPaused": "\"{schedule}\" failed {failures} times in a row and is paused. Fix the cause, then resume it in Schedules.",
-                "repeatPausedError": "\"{schedule}\" failed {failures} times in a row and is paused. Last error: {error} Fix the cause, then resume it in Schedules."
+                "repeatPausedError": "\"{schedule}\" failed {failures} times in a row and is paused. Last error: {error} Fix the cause, then resume it in Schedules.",
+                "goalCheckFailing": "The last {failures} checks of \"{goal}\" failed. {reason} The number it shows may be old."
             },
             "actions": {
                 "addCredits": "Add Credits",
@@ -16272,7 +16363,8 @@
                 "review": "Review",
                 "openSharing": "Open sharing",
                 "seeFailedRun": "See the failed run",
-                "openSchedules": "Open Schedules"
+                "openSchedules": "Open Schedules",
+                "openGoal": "Open the Goal"
             },
             "phrases": {
                 "anAgent": "An Agent",
@@ -16302,7 +16394,14 @@
                 "statusBlocked": "Blocked",
                 "statusDone": "Done",
                 "statusCancelled": "Cancelled",
-                "someone": "Someone"
+                "someone": "Someone",
+                "goalKeyRefused": "The source refused the key.",
+                "goalNotReachable": "The source could not be reached.",
+                "goalNumberMissing": "The source has no such number.",
+                "goalCapReached": "The spending limit is reached, so the source was not asked.",
+                "goalNotConnected": "The source is not installed, or it is switched off.",
+                "goalSettingsMissing": "A setting of the source is missing or wrong.",
+                "goalNoAnswer": "The source gave no usable answer."
             }
         },
         "goalsPage": {
@@ -16350,6 +16449,7 @@
                 },
                 "nextCheckPrefix": "Next check:",
                 "windowPrefix": "Window:",
+                "lastCheckFailed": "Last check failed",
                 "window": {
                     "day": "Daily",
                     "week": "Weekly",
@@ -16490,9 +16590,27 @@
                 "checkFrequency": "Check frequency",
                 "minutes": "{count} min",
                 "nextCheck": "Next check",
+                "lastGoodCheck": "Last good check",
                 "deadline": "Deadline",
                 "noDeadline": "Open-ended",
                 "lastObserved": "Last observed"
+            },
+            "check": {
+                "failed": "The last check failed.",
+                "lastGood": "Last good check: {date}. The number may be old.",
+                "neverGood": "No check has worked yet.",
+                "openSource": "Open the source's settings",
+                "openPlugins": "Open Plugins",
+                "openUsage": "Open usage and limits",
+                "reasons": {
+                    "keyRefused": "The source refused the key. Enter a new one.",
+                    "notReachable": "The source could not be reached.",
+                    "numberMissing": "The source has no such number. Check the metric of this Goal.",
+                    "capReached": "The spending limit is reached, so the source was not asked.",
+                    "notConnected": "The source is not installed, or it is switched off.",
+                    "settingsMissing": "A setting of the source is missing or wrong.",
+                    "noAnswer": "The source gave no usable answer."
+                }
             },
             "outcome": {
                 "hint": "How this Goal ended. Auto-set by evaluation, and always overridable by you.",
@@ -17495,7 +17613,8 @@
                 "permissionMissing": "The key works, but it may not read these events. Give it the missing permission at the service, or enter another key below.",
                 "rateLimited": "The service limits how often it can be asked. Reading goes on by itself, you don't have to do anything.",
                 "unreachable": "The service can't be reached. Reading goes on by itself as soon as it answers. If this lasts, check the settings below.",
-                "failed": "Something went wrong while reading. Check the settings below and save them. If that doesn't help, tell the person who runs this installation."
+                "failed": "Something went wrong while reading. Check the settings below and save them. If that doesn't help, tell the person who runs this installation.",
+                "notAMember": "The app is not in the channel any more, or the channel is gone. Invite the app again and it reads what it missed, or take the channel out of the settings below."
             },
             "olderItems": {
                 "title": "Older items",
@@ -17523,7 +17642,8 @@
                     "rateLimited": "The service limits how often it can be asked. Wait a few minutes, then try again.",
                     "unreachable": "The service can't be reached. Try again in a few minutes.",
                     "failed": "Something went wrong while reading. Check these settings, then try again. If that doesn't help, tell the person who runs this installation.",
-                    "notConfigured": "A setting is missing. Fill in the settings of {name}, save them, then try again."
+                    "notConfigured": "A setting is missing. Fill in the settings of {name}, save them, then try again.",
+                    "notAMember": "The app is not in the channel any more, or the channel is gone. Invite the app again, then try again."
                 }
             },
             "builtIn": "Built-in",
@@ -19532,10 +19652,19 @@
                 "rateLimit": "GitHub is limiting requests right now and did not start the build. Try again in a few minutes. Your pages were not changed.",
                 "unavailable": "GitHub did not answer as expected and did not start the build. Try again in a few minutes. Your pages were not changed.",
                 "workflowNotFound": "GitHub does not find the deploy workflow of this repository. Check that Actions are switched on and that the default branch holds the workflow, then try again. Your pages were not changed.",
-                "workflowRejected": "GitHub does not accept the deploy workflow of this repository. Open its Actions tab to see why, then try again. Your pages were not changed."
+                "workflowRejected": "GitHub does not accept the deploy workflow of this repository. Open its Actions tab to see why, then try again. Your pages were not changed.",
+                "startFileNotAdded": "The build did not start: the start file of this hosting provider could not be added to the website’s repository. Check that the connected account may write to its branch and its workflows, and that the branch is not protected. Your pages were not changed.",
+                "startFileUnknown": "The build did not start: the template of this website has no start file for this hosting provider. Choose another provider or another template. Your pages were not changed."
             },
             "updateRepositoryFailed": "Failed to update repository",
-            "updateSettingsFailed": "Failed to update Work template settings"
+            "updateSettingsFailed": "Failed to update Work template settings",
+            "goBack": {
+                "versionUnknown": "This deployment doesn’t say which version it was, so it can’t be used.",
+                "inProgress": "A deployment of this website is still running. Wait until it has ended, then try again.",
+                "startFileTooOld": "This website’s start file is too old for this: it can only deploy the newest version. Your website was not changed.",
+                "notStarted": "The website did not go back to this version. The deployment history says why. The version that was online stays online.",
+                "failed": "The website did not go back to this version. Try again in a few minutes."
+            }
         }
     },
     "validation": {

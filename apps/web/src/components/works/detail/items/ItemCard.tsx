@@ -288,8 +288,8 @@ const ItemCardGrid = memo(function ItemCardGrid({
 
             {/* Footer: metadata + links */}
             <div className="flex items-center justify-between gap-2 mt-auto pt-1">
-                <div className="flex items-center gap-1.5 min-w-0">
-                    <ItemPrice item={item} className="max-w-40" />
+                <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+                    <ItemPrice item={item} className="max-w-[min(100%,10rem)]" />
                     {item.order != null && (
                         <span className="px-2 py-0.5 text-[11px] font-medium rounded-full bg-muted/60 dark:bg-muted/20 text-text-muted dark:text-text-muted-dark ring-1 ring-border dark:ring-border-dark">
                             #{item.order}

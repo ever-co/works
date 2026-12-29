@@ -16,6 +16,7 @@ import {
 import { SHORT_DATE, useDateTimeText, useRelativeTimeText } from '@/components/ui/show-datetime';
 import { useRouter } from '@/i18n/navigation';
 import type { AccountSession, AccountSessionList } from '@/lib/api/account-sessions';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 
 export interface SignedInPlacesCardProps {
     /** `GET /auth/sessions`, or `null` when it could not be read. */
@@ -45,6 +46,7 @@ function usePlaceName() {
 /** Settings → Security: where the person is signed in, and how to sign out there. */
 export function SignedInPlacesCard({ sessions }: SignedInPlacesCardProps) {
     const t = useTranslations('dashboard.settings.security.signedInPlaces');
+    const answerOf = useAnswerOf();
     const placeName = usePlaceName();
     const router = useRouter();
     const headingId = useId();
@@ -81,7 +83,7 @@ export function SignedInPlacesCard({ sessions }: SignedInPlacesCardProps) {
     };
 
     const signOutOthers = async () => {
-        const result = await signOutOtherPlaces();
+        const result = await answerOf(signOutOtherPlaces(), { canRepeat: true });
         if (!result.success) {
             setError(result.error);
             return;
@@ -93,7 +95,7 @@ export function SignedInPlacesCard({ sessions }: SignedInPlacesCardProps) {
     };
 
     const signOutOne = async (id: string) => {
-        const result = await signOutOnePlace(id);
+        const result = await answerOf(signOutOnePlace(id), { canRepeat: true });
         if (!result.success) {
             setError(result.error);
             return;

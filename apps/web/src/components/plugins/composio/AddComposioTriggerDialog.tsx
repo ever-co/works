@@ -1,6 +1,6 @@
 'use client';
 
-import { type FormEvent, useState } from 'react';
+import { type FormEvent, useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Loader2 } from 'lucide-react';
 import { createComposioTrigger, listComposioTriggerTypes } from '@/app/actions/plugins';
@@ -110,6 +110,8 @@ function RefusalNotice({ refusal }: { refusal: Refusal }) {
     );
 }
 
+const WRONG_FIELD = '[data-problem] :is(input, textarea, button)';
+
 interface AddComposioTriggerDialogProps {
     existing: readonly ComposioTrigger[];
     onAdded: (trigger: ComposioTrigger) => void;
@@ -131,6 +133,14 @@ export function AddComposioTriggerDialog({
     const [problems, setProblems] = useState<Problems>({});
     const [refusal, setRefusal] = useState<Refusal | null>(null);
     const [isSaving, setIsSaving] = useState(false);
+    const [failedTries, setFailedTries] = useState(0);
+    const form = useRef<HTMLFormElement>(null);
+
+    // The field can be far above the button on a phone, and the button then seems to do nothing.
+    useEffect(() => {
+        if (failedTries === 0) return;
+        form.current?.querySelector<HTMLElement>(WRONG_FIELD)?.focus();
+    }, [failedTries]);
 
     const { list: accountList, retry: retryAccounts } = useLoadedList(
         loadTriggerAccounts,
@@ -189,7 +199,10 @@ export function AddComposioTriggerDialog({
         if (!canSave || !account || !event) return;
         const answer = buildTriggerConfig(event.fields, draft);
         setProblems(answer.problems);
-        if (Object.keys(answer.problems).length > 0) return;
+        if (Object.keys(answer.problems).length > 0) {
+            setFailedTries((count) => count + 1);
+            return;
+        }
 
         const input: CreateComposioTriggerInput = {
             toolkitSlug: account.toolkitSlug,
@@ -272,7 +285,7 @@ export function AddComposioTriggerDialog({
                     {isTaken && <p className="text-sm text-warning">{t('alreadyAdded')}</p>}
                 </div>
 
-                <form noValidate onSubmit={submit} className="mt-4 space-y-4">
+                <form ref={form} noValidate onSubmit={submit} className="mt-4 space-y-4">
                     {event && !isTaken && (
                         <ComposioEventSettings
                             key={event.slug}

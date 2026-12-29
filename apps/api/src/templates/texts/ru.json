@@ -269,7 +269,8 @@
         "taskNeedsAgent": "{slug}: нужен агент",
         "taskStalled": "{slug} не двигается, дней: {days}",
         "repeatFailing": "Расписание раз за разом завершается ошибкой",
-        "repeatPaused": "Расписание приостановлено"
+        "repeatPaused": "Расписание приостановлено",
+        "goalCheckFailing": "Не удаётся прочитать число цели"
     },
     "notification-messages": {
         "aiCreditsDepleted": "Ваши средства закончились: {provider}. Пополните баланс, чтобы продолжить.",
@@ -332,7 +333,8 @@
         "repeatFailing": "Сбоев подряд у расписания «{schedule}»: {failures}. Расписание приостановится само, когда их станет {limit}.",
         "repeatFailingError": "Сбоев подряд у расписания «{schedule}»: {failures}. Последняя ошибка: {error} Расписание приостановится само, когда их станет {limit}.",
         "repeatPaused": "«{schedule}» приостановлено. Сбоев подряд: {failures}. Устраните причину и возобновите его в разделе «Расписания».",
-        "repeatPausedError": "«{schedule}» приостановлено. Сбоев подряд: {failures}. Последняя ошибка: {error} Устраните причину и возобновите его в разделе «Расписания»."
+        "repeatPausedError": "«{schedule}» приостановлено. Сбоев подряд: {failures}. Последняя ошибка: {error} Устраните причину и возобновите его в разделе «Расписания».",
+        "goalCheckFailing": "Неудачных проверок цели «{goal}» подряд: {failures}. {reason} Число могло устареть."
     },
     "notification-actions": {
         "addCredits": "Пополнить баланс",
@@ -356,7 +358,8 @@
         "review": "Проверить",
         "openSharing": "Открыть настройки доступа",
         "seeFailedRun": "Посмотреть неудачный запуск",
-        "openSchedules": "Открыть расписания"
+        "openSchedules": "Открыть расписания",
+        "openGoal": "Открыть цель"
     },
     "notification-phrases": {
         "anAgent": "Агент",
@@ -386,6 +389,13 @@
         "statusBlocked": "Заблокировано",
         "statusDone": "Выполнено",
         "statusCancelled": "Отменено",
-        "someone": "Кто-то"
+        "someone": "Кто-то",
+        "goalKeyRefused": "Источник отклонил ключ.",
+        "goalNotReachable": "Не удалось связаться с источником.",
+        "goalNumberMissing": "У источника нет такого числа.",
+        "goalCapReached": "Лимит расходов исчерпан, поэтому источник не опрашивался.",
+        "goalNotConnected": "Источник не установлен или выключен.",
+        "goalSettingsMissing": "Настройка источника не задана или неверна.",
+        "goalNoAnswer": "Источник не дал пригодного ответа."
     }
 }

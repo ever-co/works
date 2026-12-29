@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { EmailMessageDetail } from '@/lib/api/email-addresses';
 import {
     answeredMailOf,
+    answersElsewhereOf,
     canReplyTo,
     mailAddressOf,
     MAX_QUOTED_CHARACTERS,
@@ -35,6 +36,41 @@ function message(overrides: Partial<EmailMessageDetail> = {}): EmailMessageDetai
         ...overrides,
     };
 }
+
+describe('where answers to an email go', () => {
+    const SHOP = 'Shop <noreply@mail.shop.example.com>';
+    const answersOf = (overrides: Partial<EmailMessageDetail>) =>
+        answersElsewhereOf(answeredMailOf(message(overrides)));
+
+    it('fills in every address the sender asked for', () => {
+        const answered = answeredMailOf(
+            message({ from: SHOP, replyToAddresses: ['nina@example.org', 'help@example.org'] }),
+        );
+        expect(replyFields(answered, '', '').to).toBe('nina@example.org, help@example.org');
+    });
+
+    it('is worth a word only when it is not the sender', () => {
+        expect(answersOf({})).toBeNull();
+        expect(answersOf({ replyToAddresses: ['Maria@example.com'] })).toBeNull();
+        expect(
+            answersOf({ direction: 'outbound', replyToAddresses: ['nina@example.org'] }),
+        ).toBeNull();
+    });
+
+    it('tells another domain from a part of the same one', () => {
+        const sender = 'noreply@mail.shop.example.com';
+        expect(answersOf({ from: SHOP, replyToAddresses: ['help@shop.example.com'] })).toEqual({
+            sender,
+            addresses: ['help@shop.example.com'],
+            isOtherDomain: false,
+        });
+        expect(answersOf({ from: SHOP, replyToAddresses: ['help@notshop.example.com'] })).toEqual({
+            sender,
+            addresses: ['help@notshop.example.com'],
+            isOtherDomain: true,
+        });
+    });
+});
 
 describe('the reply to an email of an Agent', () => {
     it('goes to the sender, with the subject and the quoted text filled in', () => {

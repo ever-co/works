@@ -663,7 +663,7 @@ export function TaskDetailClient({
                                                     : '👤'}
                                         </div>
                                         <div className="min-w-0 flex-1">
-                                            <div className="flex items-center justify-between gap-2 text-[11px] text-text-muted">
+                                            <div className="flex flex-wrap items-center justify-between gap-x-2 text-[11px] text-text-muted">
                                                 <TaskChatAuthorName
                                                     message={m}
                                                     words={authorWords}
@@ -836,12 +836,12 @@ export function TaskDetailClient({
                                 </div>
                             </DetailRow>
                             <DetailRow label={t('created')}>
-                                <span className="text-xs text-text-secondary">
+                                <span className="text-xs text-text-secondary dark:text-text-secondary-dark">
                                     {dateTimeText(task.createdAt, SHORT_DATE)}
                                 </span>
                             </DetailRow>
                             <DetailRow label={t('updated')}>
-                                <span className="text-xs text-text-secondary">
+                                <span className="text-xs text-text-secondary dark:text-text-secondary-dark">
                                     {dateTimeText(task.updatedAt, SHORT_DATE)}
                                 </span>
                             </DetailRow>

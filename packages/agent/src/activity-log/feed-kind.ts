@@ -103,6 +103,7 @@ export const FEED_KIND_RULES: Readonly<Record<string, FeedKindRule>> = {
     [ActivityActionType.MEMBER_INVITED]: 'system',
     [ActivityActionType.MEMBER_ROLE_CHANGED]: 'system',
     [ActivityActionType.MEMBER_REMOVED]: 'system',
+    [ActivityActionType.MEMBER_LEFT]: 'system',
 
     // Schedules
     [ActivityActionType.SCHEDULE_CREATED]: 'system',
@@ -286,6 +287,7 @@ export const FEED_KIND_RULES: Readonly<Record<string, FeedKindRule>> = {
 
     // Skills
     [ActivityActionType.SKILL_INSTALLED]: 'work',
+    [ActivityActionType.SKILL_UPDATED]: 'work',
     [ActivityActionType.SKILL_ATTACHED_TO_AGENT]: 'work',
     [ActivityActionType.SKILL_INVOKED]: 'work',
     [ActivityActionType.SKILL_FILE_EDITED]: 'work',
@@ -334,6 +336,7 @@ export const FEED_KIND_RULES: Readonly<Record<string, FeedKindRule>> = {
     // Inbox — the decisions only a person can make
     [ActivityActionType.INBOX_ITEM_CREATED]: 'decision',
     [ActivityActionType.INBOX_ITEM_ANSWERED]: 'decision',
+    [ActivityActionType.INBOX_ANSWER_WITHDRAWN]: 'decision',
 
     // Model Accounts and model policies — workspace configuration.
     [ActivityActionType.MODEL_ACCOUNT_ADDED]: 'system',
@@ -452,6 +455,11 @@ export const FEED_KIND_RULES: Readonly<Record<string, FeedKindRule>> = {
     // `delivery` once it is live (`app.change.live`, written COMPLETED), and a failed build or
     // deployment is a `problem` through the failed-status rule.
     [ActivityActionType.APP_CHANGE]: 'deliveryWhenCompleted',
+
+    // Safety (AW-24) — who may do what changed, like a member's role.
+    [ActivityActionType.SAFETY_RUNG_CHANGED]: 'system',
+    [ActivityActionType.SAFETY_HELD_ACTION_EXECUTED]: 'work',
+    [ActivityActionType.SAFETY_HELD_ACTION_FAILED]: 'problem',
 };
 
 /** The rule for an action type: the explicit decision, else the suffix rule, else `work`. */

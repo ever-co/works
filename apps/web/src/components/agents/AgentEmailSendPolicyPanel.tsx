@@ -206,7 +206,7 @@ export function AgentEmailSendPolicyPanel({
                 {meter.pausedUntil ? (
                     <p
                         role="status"
-                        className="rounded-md border border-amber-300 bg-amber-50 p-2 text-sm text-amber-900"
+                        className="rounded-md border border-amber-300 bg-amber-50 p-2 text-sm text-amber-900 dark:border-amber-500/25 dark:bg-amber-500/10 dark:text-amber-200"
                     >
                         {t('policy.pausedUntil', {
                             time: dateTimeText(meter.pausedUntil, CLOCK_TIME),
@@ -233,12 +233,14 @@ export function AgentEmailSendPolicyPanel({
                     {meter.enforced ? (
                         <p className="text-xs text-muted-foreground">{t('policy.limitsHint')}</p>
                     ) : (
-                        <p className="text-xs text-amber-700">{t('policy.enforcedOff')}</p>
+                        <p className="text-xs text-amber-700 dark:text-amber-300">
+                            {t('policy.enforcedOff')}
+                        </p>
                     )}
                     {noConfiguredLimits ? (
                         <div
                             role="status"
-                            className="space-y-2 rounded-md border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900"
+                            className="space-y-2 rounded-md border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900 dark:border-amber-500/25 dark:bg-amber-500/10 dark:text-amber-200"
                             data-testid="email-no-limits-notice"
                         >
                             <p className="font-medium">{t('policy.noLimitsTitle')}</p>
@@ -255,7 +257,7 @@ export function AgentEmailSendPolicyPanel({
                                 type="button"
                                 onClick={applyRecommended}
                                 disabled={isSaving}
-                                className="rounded-md border border-amber-400 bg-white px-2 py-1 text-sm font-medium disabled:opacity-50"
+                                className="rounded-md border border-amber-400 bg-white px-2 py-1 text-sm font-medium disabled:opacity-50 dark:border-amber-500/40 dark:bg-transparent"
                             >
                                 {t('policy.applyRecommended')}
                             </button>
@@ -322,8 +324,8 @@ export function AgentEmailSendPolicyPanel({
                             role="status"
                             className={
                                 policyNotice.tone === 'ok'
-                                    ? 'text-sm text-green-700'
-                                    : 'text-sm text-red-700'
+                                    ? 'text-sm text-green-700 dark:text-green-300'
+                                    : 'text-sm text-red-700 dark:text-red-300'
                             }
                         >
                             {policyNotice.text}
@@ -411,7 +413,7 @@ export function AgentEmailSendPolicyPanel({
                     </div>
                 )}
                 {addressNotice ? (
-                    <p role="status" className="text-sm text-red-700">
+                    <p role="status" className="text-sm text-red-700 dark:text-red-300">
                         {addressNotice.text}
                     </p>
                 ) : null}

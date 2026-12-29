@@ -95,4 +95,25 @@ describe('DeployForm: a deploy that GitHub refused to start', () => {
         await waitFor(() => expect(toast.success).toHaveBeenCalled());
         expect(toast.dismiss).toHaveBeenCalledWith('refused-1');
     });
+
+    it('says that the start file of a new hosting provider was added', async () => {
+        actions.getDeploymentTeams.mockResolvedValue({ teams: [] });
+        const addedStartFiles = ['.github/workflows/deploy_k8s.yaml'];
+        actions.deploy.mockResolvedValue({
+            success: true,
+            data: { status: 'pending', addedStartFiles },
+        });
+        const work = { id: 'w1', website: 'https://site.example.com' } as Work;
+        render(<DeployForm work={work} providerName="Kubernetes" />);
+
+        fireEvent.click(screen.getByRole('button', { name: 'form.deployment.deployButton' }));
+        fireEvent.click(await screen.findByRole('button', { name: 'confirm' }));
+
+        await waitFor(() =>
+            expect(toast.info).toHaveBeenCalledWith('form.messages.startFileAdded'),
+        );
+        expect(translate).toHaveBeenCalledWith('form.messages.startFileAdded', {
+            provider: 'Kubernetes',
+        });
+    });
 });

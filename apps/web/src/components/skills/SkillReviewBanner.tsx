@@ -12,11 +12,7 @@ import {
     type SkillAttachTarget,
 } from '@/components/skills/SkillAttachField';
 import { captureOutcomeKey } from '@/components/skills/skill-capture-texts';
-import {
-    acceptSkillDraftAction,
-    createBindingAction,
-    deleteSkillAction,
-} from '@/app/actions/skills';
+import { acceptSkillDraftAction, attachSkillAction, deleteSkillAction } from '@/app/actions/skills';
 import { Link, useRouter } from '@/i18n/navigation';
 import type { Skill } from '@/lib/api/skills';
 import { ROUTES } from '@/lib/constants';
@@ -221,7 +217,8 @@ function AttachStep({ skillId, onBack }: { skillId: string; onBack: () => void }
         // Attached a moment ago, and only the accepting failed: not a second time.
         if (attachedTo.current === target) return;
         const isWorkspace = target.targetType === 'tenant';
-        await createBindingAction(skillId, {
+        // Attached there already is what the person asks for, so accepting goes on.
+        await attachSkillAction(skillId, {
             targetType: target.targetType,
             targetId: isWorkspace ? null : target.targetId.trim(),
         });

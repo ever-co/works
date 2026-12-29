@@ -6,6 +6,7 @@ import { isOnlyTheProductWord, namesTheProduct } from './product-word';
 const NOT_THE_PRODUCT = new Set([
     'dashboard.agentsPage.readyMade.agents.starter-planner.description',
     'dashboard.appLauncher.lineTeams',
+    'dashboard.approvals.held.problem.paused',
     'dashboard.missionDetail.team.viaWork',
     'dashboard.settings.admin.everId.checkOk',
     'dashboard.settings.fleet.killSwitch.stoppedBody',

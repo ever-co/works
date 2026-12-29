@@ -84,12 +84,12 @@ The three combine with AND: a search of `deploy` with Type **Deployment** and St
 
 Search reads the summary as it was stored, which is English. Where the list shows a sentence in another language, search for the English words, such as `signed in`, or for the name of the Work.
 
-The Type dropdown offers: Generation, Comparison, Deployment, Work Created, Work Updated, Work Deleted, Plugin Enabled, Plugin Disabled, Plugin Configured, Member Invited, Schedule Executed, Import, Login, Signup, Logout, Identity Connected, Identity Disconnected, Delegated Access, and Identity Provider Configured.
+The Type dropdown offers: Generation, Comparison, Deployment, Work Created, Work Updated, Work Deleted, Plugin Enabled, Plugin Disabled, Plugin Configured, Member Invited, Schedule Executed, Import, Login, Signup, Logout, Identity Connected, Identity Disconnected, Delegated Access, Identity Provider Configured, and Safety Level Changed.
 
 :::caution The Type dropdown lists fewer types than the log records
 The platform records many more event kinds than the dropdown offers — item changes, settings updates, data-sync outcomes, template and knowledge-base events, member role changes, and schedule create/update/delete among them. Those entries appear normally in the list and in the export, but you cannot select them in the Type filter. Use **Search** to find them by their stored summary.
 
-Each of these entries still carries a readable badge in the language of the page: a member role change reads **Role Changed**, and a signup on a deployed site reads **Website User Registered**.
+Each of these entries still carries a readable badge in the language of the page: a member role change reads **Role Changed**, somebody who left a Work reads **Member Left**, and a signup on a deployed site reads **Website User Registered**.
 :::
 
 :::caution No date-range control

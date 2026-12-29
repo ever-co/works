@@ -89,6 +89,7 @@ export function OrganizationSendPolicyForm({ organizationSlug, initialView }: Pr
             setNotice({ tone: 'error', text: tPolicy('invalidNumber') });
             return;
         }
+        setNotice(null);
         startSaving(async () => {
             const result = await saveOrganizationSendPolicyAction(organizationSlug, changes).catch(
                 () => NOT_SAVED,

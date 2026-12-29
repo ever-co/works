@@ -71,6 +71,10 @@ export const TASK_THREAD_POST_ENGLISH = Object.freeze({
     runFailedSaved:
         'The run failed. What was changed so far is saved in the branch {branch}. The next run of this Task goes on from there.',
     runEndedNotSaved: 'The run ended early and its changes could not be saved.',
+    // An action the trust ladder had stopped (`HeldActionExecutor`).
+    approvedActionDone: 'What was approved is done: {action}',
+    approvedActionFailed:
+        'What was approved could not be done: {action}. The decision in My Decisions says why.',
 } as const);
 
 export type TaskThreadPostLeaf = keyof typeof TASK_THREAD_POST_ENGLISH;

@@ -71,7 +71,7 @@ export function TestEmailButton() {
             <p
                 aria-live="polite"
                 className={cn(
-                    'text-xs break-words',
+                    'text-xs break-words sm:w-0 sm:min-w-full',
                     isSent && 'text-text-secondary dark:text-text-secondary-dark',
                     !isSent && 'text-danger',
                 )}

@@ -269,7 +269,8 @@
         "taskNeedsAgent": "{slug} memerlukan agen",
         "taskStalled": "{slug} tidak bergerak selama {days} hari",
         "repeatFailing": "Sebuah jadwal terus gagal",
-        "repeatPaused": "Sebuah jadwal dijeda"
+        "repeatPaused": "Sebuah jadwal dijeda",
+        "goalCheckFailing": "Angka sebuah Sasaran tidak dapat dibaca"
     },
     "notification-messages": {
         "aiCreditsDepleted": "Kredit {provider} Anda telah habis. Tambahkan kredit untuk melanjutkan.",
@@ -332,7 +333,8 @@
         "repeatFailing": "“{schedule}” gagal {failures} kali berturut-turut. Jadwal ini berhenti sendiri setelah {limit} kegagalan berturut-turut.",
         "repeatFailingError": "“{schedule}” gagal {failures} kali berturut-turut. Kesalahan terakhir: {error} Jadwal ini berhenti sendiri setelah {limit} kegagalan berturut-turut.",
         "repeatPaused": "“{schedule}” gagal {failures} kali berturut-turut dan sekarang dijeda. Perbaiki penyebabnya, lalu lanjutkan di Jadwal.",
-        "repeatPausedError": "“{schedule}” gagal {failures} kali berturut-turut dan sekarang dijeda. Kesalahan terakhir: {error} Perbaiki penyebabnya, lalu lanjutkan di Jadwal."
+        "repeatPausedError": "“{schedule}” gagal {failures} kali berturut-turut dan sekarang dijeda. Kesalahan terakhir: {error} Perbaiki penyebabnya, lalu lanjutkan di Jadwal.",
+        "goalCheckFailing": "{failures} pemeriksaan terakhir untuk Sasaran “{goal}” gagal. {reason} Angkanya mungkin sudah lama."
     },
     "notification-actions": {
         "addCredits": "Tambah Kredit",
@@ -356,7 +358,8 @@
         "review": "Tinjau",
         "openSharing": "Buka pengaturan berbagi",
         "seeFailedRun": "Lihat proses yang gagal",
-        "openSchedules": "Buka Jadwal"
+        "openSchedules": "Buka Jadwal",
+        "openGoal": "Buka Sasaran"
     },
     "notification-phrases": {
         "anAgent": "Seorang agen",
@@ -386,6 +389,13 @@
         "statusBlocked": "Diblokir",
         "statusDone": "Selesai",
         "statusCancelled": "Dibatalkan",
-        "someone": "Seseorang"
+        "someone": "Seseorang",
+        "goalKeyRefused": "Sumber menolak kuncinya.",
+        "goalNotReachable": "Sumber tidak dapat dihubungi.",
+        "goalNumberMissing": "Sumber tidak memiliki angka itu.",
+        "goalCapReached": "Batas pengeluaran sudah tercapai, jadi sumber tidak ditanyai.",
+        "goalNotConnected": "Sumber belum terpasang atau dimatikan.",
+        "goalSettingsMissing": "Ada pengaturan sumber yang kosong atau salah.",
+        "goalNoAnswer": "Sumber tidak memberi jawaban yang dapat dipakai."
     }
 }
