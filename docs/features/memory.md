@@ -53,7 +53,7 @@ An Agent can also propose a fact itself, with the `remember_fact` tool. It waits
 
 The search box ("Search across everything the organization knows…") runs a lexical search over document **title and description**, debounced so a fast typist issues one query rather than ten. The header then reads, for example, `428 documents indexed · 12 Works`.
 
-Six chip groups filter the feed. Each chip carries its own count, toggles on click, and **Clear all** resets the search and every chip at once.
+Six chip groups filter the feed. Each chip carries its own count, toggles on click, and **Clear all** resets the search and every chip at once. When the documents of a search or a chip cannot be loaded, the page says so and offers **Try again**. It shows no earlier list in their place.
 
 | Chip        | Values                                                                                                                                |
 | ----------- | ------------------------------------------------------------------------------------------------------------------------------------- |
