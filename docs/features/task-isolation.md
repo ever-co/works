@@ -59,7 +59,7 @@ The same branch state appears as a chip on the Task's card on the [board](../api
 
 A run is _Running_ until its checks are done and its pull request is open, not only while the Agent works. Its second line says which step it is at. When the pull request cannot be opened, for example because the access to the repository has run out, the run is _Failed_ and names the reason.
 
-The Agent reads nothing any more once its checks run. A message you write to it by then, or an answer to its question, starts its next run as soon as this one is over.
+While the checks run and the pull request is opened, the Agent itself is done. It reads what you write to it by then, or your answer to its question, when it tries again after red checks. Otherwise its next run starts with it, as soon as this one is over.
 
 ## When a run does not end well
 
