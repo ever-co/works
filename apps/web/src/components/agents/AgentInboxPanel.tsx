@@ -102,7 +102,7 @@ export function AgentInboxPanel({ agentId, initialMessages, initialTotal }: Prop
                     )}
                     {waitingDrafts > 0 ? (
                         <p
-                            className="text-sm font-medium text-amber-700"
+                            className="text-sm font-medium text-amber-700 dark:text-amber-300"
                             data-testid="agent-inbox-waiting-drafts"
                         >
                             {t('drafts.waiting', { count: waitingDrafts })}

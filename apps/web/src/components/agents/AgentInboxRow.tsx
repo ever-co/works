@@ -26,8 +26,16 @@ export function AgentInboxRow({ agentId, message: m, onDecided }: Props) {
     return (
         <tr className={`border-b ${CARD_ON_A_PHONE}`}>
             <td className="py-2 pe-3 max-md:order-4 max-md:p-0">
-                {isInbound && <span className="text-green-700">↓ {tInbox('inboundShort')}</span>}
-                {!isInbound && <span className="text-blue-700">↑ {tInbox('outboundShort')}</span>}
+                {isInbound && (
+                    <span className="text-green-700 dark:text-green-300">
+                        ↓ {tInbox('inboundShort')}
+                    </span>
+                )}
+                {!isInbound && (
+                    <span className="text-blue-700 dark:text-blue-300">
+                        ↑ {tInbox('outboundShort')}
+                    </span>
+                )}
             </td>
             {/* Security: m.from is untrusted external content; safe here as a React text child */}
             <td className="py-2 pe-3 [overflow-wrap:anywhere] max-md:order-1 max-md:p-0">

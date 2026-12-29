@@ -39,7 +39,9 @@ export function MessageDetail({ agentId, message }: Props) {
                 <div className="text-sm text-muted-foreground">
                     <span
                         className={
-                            message.direction === 'inbound' ? 'text-green-700' : 'text-blue-700'
+                            message.direction === 'inbound'
+                                ? 'text-green-700 dark:text-green-300'
+                                : 'text-blue-700 dark:text-blue-300'
                         }
                     >
                         {message.direction === 'inbound'
