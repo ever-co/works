@@ -35,6 +35,8 @@ const MESSAGE = {
     from: 'ada@example.com',
     toAddresses: ['nova@example.com'],
     subject: 'Quarterly numbers',
+    bodyText: 'The numbers of the third quarter are ready.',
+    bodyHtml: null,
     pluginId: 'postmark',
     receivedAt: NOON,
     createdAt: NOON,
