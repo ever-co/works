@@ -241,8 +241,8 @@ describe('Hosted Work SI', () => {
             site,
             store,
             new HostedModelGateway(site, post),
-            async () => work,
-            async () => work,
+            () => Promise.resolve(work),
+            () => Promise.resolve(work),
             { planWorkSi: plan },
         );
         return { client, settings, plan };
@@ -268,19 +268,21 @@ describe('Hosted Work SI', () => {
             if (loss === 'enablement') settings.WORK_SI_ENABLED = 'false';
             if (loss === 'owner') work.userId = 'replacement';
         }
-        post.mockImplementationOnce(async () => {
+        post.mockImplementationOnce(() => {
             change('provision');
             change('pending');
-            return Response.json(during === 'pending' ? { ...model, status: 'pending' } : model);
-        }).mockImplementationOnce(async () => {
+            return Promise.resolve(
+                Response.json(during === 'pending' ? { ...model, status: 'pending' } : model),
+            );
+        }).mockImplementationOnce(() => {
             change('inspection');
-            return Response.json(model);
+            return Promise.resolve(Response.json(model));
         });
         let reads = 0;
         await expect(
-            client.activate(work, 'manager', grant, async () => {
+            client.activate(work, 'manager', grant, () => {
                 change(++reads === 1 ? 'preview' : 'publication');
-                return seed;
+                return Promise.resolve(seed);
             }),
         ).rejects.toMatchObject({ status: loss === 'capability' ? 503 : 404 });
         expect(post).toHaveBeenCalledTimes(calls);
@@ -300,7 +302,7 @@ describe('Hosted Work SI', () => {
             return head;
         });
         await expect(
-            client.activate(work, 'manager', grant, async () => seed),
+            client.activate(work, 'manager', grant, () => Promise.resolve(seed)),
         ).rejects.toMatchObject({ status: 404 });
         expect(await activate()).toEqual(active);
         expect(post).toHaveBeenCalledTimes(2);
@@ -311,10 +313,12 @@ describe('Hosted Work SI', () => {
         const active = await activate();
         await runtime.visitor(origin, query);
         const retry = () =>
-            client.activate(work, 'manager', { ...grant, revision: 1 }, async () => seed);
-        post.mockImplementationOnce(async () => {
+            client.activate(work, 'manager', { ...grant, revision: 1 }, () =>
+                Promise.resolve(seed),
+            );
+        post.mockImplementationOnce(() => {
             settings.WORK_SI_TOKEN_PILOT = 'z'.repeat(40);
-            return Response.json(model);
+            return Promise.resolve(Response.json(model));
         });
         await expect(retry()).rejects.toMatchObject({ status: 404 });
         expect(post).toHaveBeenCalledTimes(4);
