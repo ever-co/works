@@ -211,11 +211,11 @@ describe('EventIngestService', () => {
                     envelope({
                         sourceEventId: 'one',
                         sourceUrl: address,
-                        subject: { type: 'post', title },
+                        subject: { type: 'post', externalId: 'post-1', title },
                     }),
                     envelope({
                         sourceEventId: 'two',
-                        subject: { type: 'post', title: 'be\u0000fore' },
+                        subject: { type: 'post', externalId: 'post-2', title: 'be\u0000fore' },
                     }),
                 ]);
 
