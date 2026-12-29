@@ -1,4 +1,4 @@
-import { cleanup, render, screen, within } from '@testing-library/react';
+import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { NextIntlClientProvider } from 'next-intl';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -13,7 +13,7 @@ import { WorkSwitcher } from './WorkSwitcher';
  * after the status, and from sm up as the pill.
  */
 
-const state = vi.hoisted(() => ({ work: null as Work | null }));
+const state = vi.hoisted(() => ({ work: null as Work | null, works: [] as Work[] }));
 
 vi.mock('@/i18n/navigation', () => ({
     usePathname: () => '/works/work-1',
@@ -30,7 +30,7 @@ vi.mock('@/lib/leave-page', () => ({ openDocument: vi.fn() }));
 vi.mock('nextjs-toploader/app', () => ({ useRouter: () => ({ replace: vi.fn() }) }));
 vi.mock('sonner', () => ({ toast: { error: vi.fn() } }));
 vi.mock('@/app/actions/dashboard/works', () => ({
-    getWorks: () => Promise.resolve({ success: true, works: [] }),
+    getWorks: () => Promise.resolve({ success: true, works: state.works }),
     getWorkForStatusRefresh: () => Promise.resolve(null),
 }));
 vi.mock('@/lib/hooks/use-dashboard-current-work', () => ({
@@ -58,6 +58,7 @@ function renderSwitcher(work: Work) {
 describe('WorkSwitcher: the current Work status in the header', () => {
     afterEach(() => {
         cleanup();
+        state.works = [];
     });
 
     it('shows a dot named after the status below sm and the pill from sm up', () => {
@@ -98,6 +99,23 @@ describe('WorkSwitcher: the current Work status in the header', () => {
         const trigger = dot.closest('[aria-haspopup]');
         expect(trigger).not.toBeNull();
         expect(trigger).toContainElement(screen.getByText('Fehler'));
+    });
+
+    it('says nothing about the generation of a Project, which is never generated', async () => {
+        const project: Work = { ...exampleWork(), kind: 'project' };
+        const website: Work = { ...exampleWork(), id: 'work-2', name: 'Shop', kind: 'website' };
+        state.works = [project, website];
+        renderSwitcher(project);
+
+        expect(screen.queryByRole('img', { name: 'Nicht gestartet' })).not.toBeInTheDocument();
+        await waitFor(() => expect(screen.getByRole('combobox')).toBeEnabled());
+        await userEvent.click(screen.getByRole('button'));
+
+        const list = await screen.findByRole('listbox');
+        const statusOf = (name: RegExp) =>
+            within(within(list).getByRole('option', { name })).queryByText('Nicht gestartet');
+        expect(statusOf(/Example tools/)).toBeNull();
+        expect(statusOf(/Shop/)).toBeInTheDocument();
     });
 
     it('leaves the name of the Work most of the room on a phone, and cuts it at its end', () => {
