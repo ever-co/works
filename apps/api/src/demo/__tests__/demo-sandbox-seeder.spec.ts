@@ -844,6 +844,11 @@ describe('DemoSandboxSeederService', () => {
                 if (entry.details?.goalId) expect(entry.details.goalId).toBe(goal.id);
                 if (entry.details?.missionId) expect(entry.details.missionId).toBe(mission.id);
             }
+            // The Mission is a one-time one, so no schedule started its run.
+            const missionRun = activity.find(
+                (entry) => entry.actionType === ActivityActionType.MISSION_TICK,
+            );
+            expect(missionRun?.details?.trigger).toBe('manual');
             // What an Agent did is the Agent's, as the Live Feed derives it in production.
             const finished = activity.filter(
                 (entry) => entry.actionType === ActivityActionType.AGENT_RUN_COMPLETED,
