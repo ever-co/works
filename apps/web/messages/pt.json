@@ -4162,7 +4162,7 @@
                 },
                 "hints": {
                     "assignees": "A pessoa que você adiciona recebe um aviso e pode abrir e mover esta tarefa, mesmo que seja privada.",
-                    "reviewers": "A pessoa que você adiciona pode abrir e mover esta tarefa, mesmo que seja privada.",
+                    "reviewers": "A pessoa que você adiciona pode abrir e mover esta tarefa, mesmo que seja privada. A pergunta chega quando a tarefa entra em revisão.",
                     "approvers": "Esta tarefa espera pela aprovação deles antes de poder ir para Concluído. A pessoa que você adiciona pode abri-la, mesmo que seja privada.",
                     "agentApprovers": "Um Agente só pode aprovar uma tarefa que tenha um pull request, e nunca o próprio trabalho."
                 },
@@ -4186,6 +4186,16 @@
                     "none": "Não há mais ninguém para adicionar.",
                     "noMatch": "Ninguém corresponde a essa busca.",
                     "cancel": "Cancelar"
+                },
+                "review": {
+                    "waiting": "Pediram que você revise esta tarefa.",
+                    "approved": "Você disse que está bom.",
+                    "changesRequested": "Você pediu alterações.",
+                    "looksGood": "Está bom",
+                    "askForChanges": "Pedir alterações",
+                    "hint": "Escreva o que ainda não está certo. O proprietário recebe um aviso e a próxima execução desta tarefa recebe o seu texto.",
+                    "send": "Enviar",
+                    "advice": "A sua resposta é um conselho. Somente aprovadores podem reter a tarefa."
                 }
             },
             "activity": {
@@ -4227,6 +4237,8 @@
                     "approverRemoved": "Aprovador removido",
                     "approved": "Tarefa aprovada",
                     "rejected": "Tarefa rejeitada",
+                    "reviewApproved": "Disse que o trabalho está bom",
+                    "changesRequested": "Pediu alterações",
                     "instanceCreated": "Ocorrência iniciada agora",
                     "commented": "Comentário adicionado",
                     "line": "<task>{name}</task>: {what}",
@@ -4496,6 +4508,7 @@
                 "moveNotAllowed": "Esta tarefa mudou desde que a página foi carregada. Recarregue a página e mova a tarefa novamente.",
                 "notPermitted": "Somente o proprietário, os responsáveis, os aprovadores e os revisores desta tarefa podem movê-la. Peça a um deles.",
                 "approvalNotAsked": "Somente uma pessoa a quem a aprovação foi pedida pode aprovar ou rejeitar esta tarefa. Peça ao proprietário para adicionar você como aprovador.",
+                "reviewNotAsked": "Somente uma pessoa a quem a revisão desta tarefa foi pedida pode responder. Peça ao proprietário para adicionar você como revisor.",
                 "notInReview": "Esta tarefa não está em revisão. Mova-a para Em revisão e depois aprove ou rejeite."
             }
         },

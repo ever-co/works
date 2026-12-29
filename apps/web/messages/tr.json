@@ -4162,7 +4162,7 @@
                 },
                 "hints": {
                     "assignees": "Eklediğiniz kişi bildirim alır ve özel olsa bile bu Görevi açıp taşıyabilir.",
-                    "reviewers": "Eklediğiniz kişi, özel olsa bile bu Görevi açıp taşıyabilir.",
+                    "reviewers": "Eklediğiniz kişi, özel olsa bile bu Görevi açıp taşıyabilir. Görev incelemeye geçince kendisine sorulur.",
                     "approvers": "Bu Görev, Tamamlandı durumuna geçmeden önce onların onayını bekler. Eklediğiniz kişi, özel olsa bile Görevi açabilir.",
                     "agentApprovers": "Bir Ajan yalnızca pull request'i olan bir Görevi onaylayabilir, kendi işini asla onaylayamaz."
                 },
@@ -4186,6 +4186,16 @@
                     "none": "Eklenecek başka kimse yok.",
                     "noMatch": "Bu aramayla eşleşen kimse yok.",
                     "cancel": "İptal"
+                },
+                "review": {
+                    "waiting": "Bu Görevi gözden geçirmeniz istendi.",
+                    "approved": "İyi göründüğünü söylediniz.",
+                    "changesRequested": "Değişiklik istediniz.",
+                    "looksGood": "İyi görünüyor",
+                    "askForChanges": "Değişiklik iste",
+                    "hint": "Neyin henüz doğru olmadığını yazın. Sahibine bildirim gider ve bu Görevin sonraki çalıştırması yazdıklarınızı alır.",
+                    "send": "Gönder",
+                    "advice": "Yanıtınız bir öneridir. Görevi yalnızca onaylayanlar bekletebilir."
                 }
             },
             "activity": {
@@ -4227,6 +4237,8 @@
                     "approverRemoved": "Onaylayan kaldırıldı",
                     "approved": "Görev onaylandı",
                     "rejected": "Görev reddedildi",
+                    "reviewApproved": "İşin iyi göründüğünü söyledi",
+                    "changesRequested": "Değişiklik istedi",
                     "instanceCreated": "Tekrar şimdi başlatıldı",
                     "commented": "Yorum eklendi",
                     "line": "<task>{name}</task>: {what}",
@@ -4496,6 +4508,7 @@
                 "moveNotAllowed": "Bu Görev, sayfa yüklendiğinden beri değişti. Sayfayı yeniden yükleyin, sonra Görevi tekrar taşıyın.",
                 "notPermitted": "Bu Görevi yalnızca sahibi, atananlar, onaylayanlar ve gözden geçirenler taşıyabilir. Onlardan birinden isteyin.",
                 "approvalNotAsked": "Bu Görevi yalnızca onayı istenen bir kişi onaylayabilir veya reddedebilir. Sahibinden sizi onaylayan olarak eklemesini isteyin.",
+                "reviewNotAsked": "Yalnızca bu Görevi gözden geçirmesi istenen bir kişi yanıt verebilir. Sahibinden sizi gözden geçiren olarak eklemesini isteyin.",
                 "notInReview": "Bu Görev incelemede değil. Önce İncelemede durumuna taşıyın, sonra onaylayın veya reddedin."
             }
         },

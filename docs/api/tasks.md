@@ -86,6 +86,7 @@ answers to everybody but the owner.
 | POST   | `/api/tasks/:id/approvers`             | Add an approver.                                                                                 |
 | DELETE | `/api/tasks/:id/approvers/:approverId` | Remove one, by the `id` of its entry. The Task no longer waits for their approval.               |
 | POST   | `/api/tasks/:id/approval`              | Body: `{decision}`, `approved` or `rejected`: the caller's own answer. (60/min)                  |
+| POST   | `/api/tasks/:id/review`                | Body: `{state, feedback?}`, `approved` or `requested-changes`: the caller's own review. (60/min) |
 | GET    | `/api/tasks/:id/people`                | Assignees, reviewers and approvers with their names and what each reviewer and approver decided. |
 | POST   | `/api/tasks/:id/blocks`                | Add `{blockedByTaskId}`.                                                                         |
 | DELETE | `/api/tasks/:id/blocks/:blockId`       | Remove a blocker.                                                                                |
@@ -97,6 +98,10 @@ An approval belongs to the person who was asked: `POST /api/tasks/:id/approval` 
 signed-in person and nobody else's, also not for the Task's owner. It needs the person's own session, so an API
 key, an integration, a fleet run or an assistant is refused. The answer can be changed while the Task is
 `in_review`. A Task that enters `in_review` sends each person who has not approved it a notification.
+
+A review works the same way with `POST /api/tasks/:id/review`, and holds no gate. `requested-changes` needs
+`feedback`, which the next run of the Task is given; `GET /api/tasks/:id/people` answers it with the reviewer's
+entry. The answers of people go back to `pending` when the Task enters `in_review` again.
 
 `GET /api/tasks/:id/people` answers everyone who may read the Task. `name` is `null` for a deleted account.
 

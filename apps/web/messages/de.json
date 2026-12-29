@@ -4193,7 +4193,7 @@
                 },
                 "hints": {
                     "assignees": "Eine Person, die Sie hinzufügen, wird benachrichtigt und kann diese Aufgabe öffnen und verschieben, auch wenn sie privat ist.",
-                    "reviewers": "Eine Person, die Sie hinzufügen, kann diese Aufgabe öffnen und verschieben, auch wenn sie privat ist.",
+                    "reviewers": "Eine Person, die Sie hinzufügen, kann diese Aufgabe öffnen und verschieben, auch wenn sie privat ist. Sie wird gefragt, sobald die Aufgabe geprüft werden kann.",
                     "approvers": "Diese Aufgabe wartet auf ihre Freigabe, bevor sie auf Erledigt gesetzt werden kann. Eine Person, die Sie hinzufügen, kann sie öffnen, auch wenn sie privat ist.",
                     "agentApprovers": "Ein Agent kann nur eine Aufgabe mit Pull Request freigeben und nie die eigene Arbeit."
                 },
@@ -4217,6 +4217,16 @@
                     "none": "Es gibt niemanden mehr zum Hinzufügen.",
                     "noMatch": "Niemand passt zu dieser Suche.",
                     "cancel": "Abbrechen"
+                },
+                "review": {
+                    "waiting": "Sie wurden gebeten, diese Aufgabe zu prüfen.",
+                    "approved": "Sie haben gesagt, dass es gut aussieht.",
+                    "changesRequested": "Sie haben um Änderungen gebeten.",
+                    "looksGood": "Sieht gut aus",
+                    "askForChanges": "Änderungen erbitten",
+                    "hint": "Schreiben Sie, was noch nicht stimmt. Der Eigentümer wird benachrichtigt, und die nächste Ausführung dieser Aufgabe bekommt Ihren Text.",
+                    "send": "Senden",
+                    "advice": "Ihre Antwort ist ein Rat. Nur Freigebende können die Aufgabe aufhalten."
                 }
             },
             "activity": {
@@ -4258,6 +4268,8 @@
                     "approverRemoved": "Freigebende Person entfernt",
                     "approved": "Aufgabe freigegeben",
                     "rejected": "Freigabe der Aufgabe abgelehnt",
+                    "reviewApproved": "Fand das Ergebnis gut",
+                    "changesRequested": "Um Änderungen gebeten",
                     "instanceCreated": "Wiederholung jetzt gestartet",
                     "commented": "Kommentar hinzugefügt",
                     "line": "<task>{name}</task>: {what}",
@@ -4527,6 +4539,7 @@
                 "moveNotAllowed": "Diese Aufgabe hat sich geändert, seit die Seite geladen wurde. Laden Sie die Seite neu und verschieben Sie die Aufgabe dann erneut.",
                 "notPermitted": "Nur Eigentümer, Zuständige, Freigebende und Prüfende dieser Aufgabe können sie verschieben. Bitten Sie eine dieser Personen darum.",
                 "approvalNotAsked": "Nur wer um eine Freigabe gebeten wurde, kann diese Aufgabe freigeben oder ablehnen. Bitten Sie den Eigentümer, Sie als freigebende Person hinzuzufügen.",
+                "reviewNotAsked": "Nur wer um eine Prüfung dieser Aufgabe gebeten wurde, kann antworten. Bitten Sie den Eigentümer, Sie als prüfende Person hinzuzufügen.",
                 "notInReview": "Diese Aufgabe ist nicht in Prüfung. Verschieben Sie sie nach „In Prüfung“ und geben Sie sie dann frei oder lehnen Sie sie ab."
             }
         },

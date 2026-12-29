@@ -243,6 +243,7 @@ describe('TasksService.listPeople', () => {
                     name: null,
                     state: 'pending',
                     decidedAt: null,
+                    feedback: null,
                 },
             ],
             approvers: [

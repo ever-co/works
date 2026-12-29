@@ -7,6 +7,15 @@ import type { ChatAuthorNames } from './task-chat-author-names';
 /** What an approver answers with. */
 export type TaskApprovalDecision = Exclude<TaskApprovalState, 'pending'>;
 
+/** What a reviewer answers with. */
+export type TaskReviewDecision = Exclude<TaskReviewState, 'pending'>;
+
+export interface TaskReviewAnswer {
+    state: TaskReviewDecision;
+    /** What to change. Asked for together with `requested-changes`. */
+    feedback?: string;
+}
+
 /** A person or an Agent with a part in a Task. */
 export interface TaskPerson {
     /** The id of the assignee, reviewer or approver entry, which the remove routes take. */
@@ -21,6 +30,8 @@ export interface TaskPerson {
 export interface TaskReviewingPerson extends TaskPerson {
     state: TaskReviewState;
     decidedAt: Date | null;
+    /** What the reviewer asked to change, while their answer is `requested-changes`. */
+    feedback: string | null;
 }
 
 export interface TaskApprovingPerson extends TaskPerson {
@@ -52,12 +63,13 @@ export async function assigneePerson(
 export async function reviewerPerson(
     row: TaskReviewer,
     names: ChatAuthorNames,
+    feedback: string | null = null,
 ): Promise<TaskReviewingPerson> {
     const person = await personOf(
         { id: row.id, type: row.reviewerType, actorId: row.reviewerId },
         names,
     );
-    return { ...person, state: row.reviewState, decidedAt: row.reviewedAt ?? null };
+    return { ...person, state: row.reviewState, decidedAt: row.reviewedAt ?? null, feedback };
 }
 
 export async function approverPerson(
@@ -77,6 +89,18 @@ export function ownApproverRow(
     userId: string,
 ): TaskApprover | undefined {
     return rows.find((row) => row.approverType === 'user' && row.approverId === userId);
+}
+
+/** The reviewer entry of one person, never an Agent's that carries the same id. */
+export function ownReviewerRow(
+    rows: readonly TaskReviewer[],
+    userId: string,
+): TaskReviewer | undefined {
+    return rows.find((row) => row.reviewerType === 'user' && row.reviewerId === userId);
+}
+
+export function reviewerUserIds(rows: readonly TaskReviewer[]): string[] {
+    return rows.filter((row) => row.reviewerType === 'user').map((row) => row.reviewerId);
 }
 
 /** The people a Task in review still waits for: everyone asked who has not approved. */

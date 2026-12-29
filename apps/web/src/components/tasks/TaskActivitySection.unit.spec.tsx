@@ -112,8 +112,12 @@ describe("A Task's activity", () => {
             { ...row('r4', 'task_approved', {}), actor: { kind: 'agent', name: null } },
             { ...row('r5', 'task_deleted', {}), actor: { kind: 'system', name: null } },
             row('r6', 'task_created', {}),
+            row('r7', 'task_updated', { action: 'task.review_changes_requested' }),
+            row('r8', 'task_updated', { action: 'task.review_approved' }),
         ]);
 
+        expect(rows[6]).toHaveTextContent('Asked for changes');
+        expect(rows[7]).toHaveTextContent('Said that the work looks good');
         expect(rows[0]).toHaveTextContent('Moved from In progress to In review');
         expect(rows[0]).toHaveTextContent('Jan');
         expect(rows[1]).toHaveTextContent('Asked Mateo to review');

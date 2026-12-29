@@ -4162,7 +4162,7 @@
                 },
                 "hints": {
                     "assignees": "Dodana osoba dostaje powiadomienie i może otwierać oraz przenosić to zadanie, nawet gdy jest prywatne.",
-                    "reviewers": "Dodana osoba może otwierać i przenosić to zadanie, nawet gdy jest prywatne.",
+                    "reviewers": "Dodana osoba może otwierać i przenosić to zadanie, nawet gdy jest prywatne. Otrzyma pytanie, gdy zadanie trafi do recenzji.",
                     "approvers": "To zadanie czeka na ich zatwierdzenie, zanim będzie mogło przejść do kolumny Zrobione. Dodana osoba może je otwierać, nawet gdy jest prywatne.",
                     "agentApprovers": "Agent może zatwierdzić tylko zadanie, które ma pull request, i nigdy własnej pracy."
                 },
@@ -4186,6 +4186,16 @@
                     "none": "Nie ma nikogo więcej do dodania.",
                     "noMatch": "Nikt nie pasuje do tego wyszukiwania.",
                     "cancel": "Anuluj"
+                },
+                "review": {
+                    "waiting": "Poproszono Cię o recenzję tego zadania.",
+                    "approved": "Twoja odpowiedź: wygląda dobrze.",
+                    "changesRequested": "Twoja odpowiedź: prośba o zmiany.",
+                    "looksGood": "Wygląda dobrze",
+                    "askForChanges": "Poproś o zmiany",
+                    "hint": "Napisz, co jeszcze jest nie tak. Właściciel dostanie powiadomienie, a następne uruchomienie tego zadania dostanie Twoje uwagi.",
+                    "send": "Wyślij",
+                    "advice": "Twoja odpowiedź jest radą. Tylko zatwierdzający mogą wstrzymać zadanie."
                 }
             },
             "activity": {
@@ -4227,6 +4237,8 @@
                     "approverRemoved": "Usunięto zatwierdzającego",
                     "approved": "Zatwierdzono zadanie",
                     "rejected": "Odrzucono zadanie",
+                    "reviewApproved": "Recenzja: wygląda dobrze",
+                    "changesRequested": "Poproszono o zmiany",
                     "instanceCreated": "Powtórzenie rozpoczęte teraz",
                     "commented": "Dodano komentarz",
                     "line": "<task>{name}</task>: {what}",
@@ -4496,6 +4508,7 @@
                 "moveNotAllowed": "To zadanie zmieniło się od załadowania strony. Odśwież stronę, a potem przenieś zadanie ponownie.",
                 "notPermitted": "Tylko właściciel, osoby przypisane, zatwierdzający i recenzenci tego zadania mogą je przenosić. Poproś jedną z tych osób.",
                 "approvalNotAsked": "Tylko osoba poproszona o zatwierdzenie może zatwierdzić lub odrzucić to zadanie. Poproś właściciela o dodanie Cię jako zatwierdzającego.",
+                "reviewNotAsked": "Odpowiedzieć może tylko osoba poproszona o recenzję tego zadania. Poproś właściciela o dodanie Cię jako recenzenta.",
                 "notInReview": "To zadanie nie jest w recenzji. Przenieś je do „W recenzji”, a potem zatwierdź lub odrzuć."
             }
         },

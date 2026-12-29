@@ -34,6 +34,7 @@ import {
     type TaskOrigin,
 } from '../entities/task.entity';
 import type { TaskApprover } from '../entities/task-approver.entity';
+import type { TaskReviewer } from '../entities/task-reviewer.entity';
 import type { TaskAssignee } from '../entities/task-assignee.entity';
 import { Mission } from '../entities/mission.entity';
 import { Team } from '../entities/team.entity';
@@ -131,11 +132,17 @@ import {
     approverPerson,
     assigneePerson,
     ownApproverRow,
+    ownReviewerRow,
     reviewerPerson,
+    reviewerUserIds,
     type TaskApprovalDecision,
     type TaskApprovingPerson,
     type TaskPeople,
+    type TaskReviewAnswer,
+    type TaskReviewDecision,
+    type TaskReviewingPerson,
 } from './task-people';
+import { TaskReviewRejectionService } from './task-review-rejection.service';
 import { describeTaskLinks, hiddenBlockerIds, taskLinkRows, type TaskLinks } from './task-links';
 
 /**
@@ -532,6 +539,12 @@ const APPROVAL_ACTIVITY: Record<TaskApprovalDecision, ActivityActionType> = {
     rejected: ActivityActionType.TASK_REJECTED,
 };
 
+/** The `action` detail of the row that says what a reviewer answered. */
+const REVIEW_ACTIVITY: Record<TaskReviewDecision, string> = {
+    approved: 'task.review_approved',
+    'requested-changes': 'task.review_changes_requested',
+};
+
 @Injectable()
 export class TasksService {
     private readonly logger = new Logger(TasksService.name);
@@ -599,6 +612,9 @@ export class TasksService {
         // Appended LAST + @Optional per the positional-spec arity rule; absent,
         // the watcher methods refuse.
         @Optional() private readonly watchers?: TaskWatcherRepository,
+        // What a reviewer asks to change, kept for the next run. Appended LAST + @Optional per
+        // the positional-spec arity rule; absent, a reviewer's answer is refused.
+        @Optional() private readonly reviewFeedback?: TaskReviewRejectionService,
     ) {}
 
     /** Per-process run-now claims, used only when `runNowLock` is unbound. */
@@ -3011,7 +3027,40 @@ export class TasksService {
             reviewerId,
             ...(await this.nameDetail(reviewerType, reviewerId)),
         });
+        const askedNow = task.status === TaskStatus.IN_REVIEW && reviewerId !== userId;
+        if (reviewerType === 'user' && askedNow) {
+            await this.askForReview(task, reviewerId, userId);
+        }
         return row;
+    }
+
+    /**
+     * Tell a person added to a Task already in review that it waits for their review. An approver
+     * who has not answered was told about the same Task, and finds both questions on its page.
+     */
+    private async askForReview(
+        task: Task,
+        reviewerUserId: string,
+        actorUserId: string,
+    ): Promise<void> {
+        const asApprover = ownApproverRow(
+            await this.approvers.findByTaskId(task.id),
+            reviewerUserId,
+        );
+        if (asApprover?.approvalState === 'pending') return;
+        void this.notifications
+            ?.emit(
+                'task_approval_requested',
+                {
+                    taskId: task.id,
+                    taskSlug: task.slug,
+                    taskTitle: task.title,
+                    actorUserId,
+                    extra: { ask: 'review' },
+                },
+                [reviewerUserId],
+            )
+            .catch(() => undefined);
     }
 
     /** The row that says who was asked to review or to approve. */
@@ -3194,11 +3243,26 @@ export class TasksService {
             this.approvers.findByTaskId(taskId),
         ]);
         const names = chatAuthorNamesFrom(this.users, this.agents);
+        const feedback = await this.feedbackOfReviewers(taskId, reviewers);
         return {
             assignees: await Promise.all(assignees.map((row) => assigneePerson(row, names))),
-            reviewers: await Promise.all(reviewers.map((row) => reviewerPerson(row, names))),
+            reviewers: await Promise.all(
+                reviewers.map((row) => reviewerPerson(row, names, feedback.get(row.reviewerId))),
+            ),
             approvers: await Promise.all(approvers.map((row) => approverPerson(row, names))),
         };
+    }
+
+    /** What the people who asked for changes want changed. */
+    private async feedbackOfReviewers(
+        taskId: string,
+        reviewers: readonly TaskReviewer[],
+    ): Promise<Map<string, string>> {
+        const asking = reviewerUserIds(
+            reviewers.filter((row) => row.reviewState === 'requested-changes'),
+        );
+        if (asking.length === 0 || !this.reviewFeedback) return new Map();
+        return this.reviewFeedback.newestFeedback(taskId, asking);
     }
 
     /**
@@ -3260,6 +3324,101 @@ export class TasksService {
             'TASK_APPROVAL_NOT_ASKED',
             'Only a person asked to approve this Task can approve or reject it.',
         );
+    }
+
+    /**
+     * Spec S8 — a person asked to review a Task says that the work looks good, or what to change.
+     *
+     * Like {@link decideApproval}, on the caller's own entry and only while the Task is in review.
+     * Unlike it, the answer is advice: it opens and closes no gate. What to change is given to the
+     * next run of the Task. It starts none, since a run is paid by the Task's owner.
+     */
+    async answerReview(
+        userId: string,
+        taskId: string,
+        answer: TaskReviewAnswer,
+        ownershipScope?: OwnershipScope,
+    ): Promise<TaskReviewingPerson> {
+        const task = await this.getReadable(userId, taskId, ownershipScope);
+        const own = await this.requireOwnReviewerRow(userId, taskId);
+        if (task.status !== TaskStatus.IN_REVIEW) {
+            throw taskRefusal(
+                ConflictException,
+                'TASK_NOT_IN_REVIEW',
+                'This Task is not in review. It can be reviewed once it moves to In review.',
+            );
+        }
+        const names = chatAuthorNamesFrom(this.users, this.agents);
+        const isSaidAlready = answer.state === 'approved' && own.reviewState === 'approved';
+        if (isSaidAlready) return reviewerPerson(own, names);
+
+        const feedback = await this.keepReviewFeedback(task, userId, answer);
+        await this.withTaskEvent(
+            (manager) =>
+                this.reviewers.setState(own.id, answer.state, taskId, ...managerArg(manager)),
+            (publisher, manager) =>
+                publisher.changed(manager, 'task', taskId, 'task.updated', {
+                    changedFields: ['reviewers'],
+                }),
+        );
+        const answered = await this.requireOwnReviewerRow(userId, taskId);
+        await this.logActivity({
+            userId,
+            taskId,
+            scope: ownershipScopeOf(task),
+            actionType: ActivityActionType.TASK_UPDATED,
+            title: task.title,
+            details: { action: REVIEW_ACTIVITY[answer.state] },
+        });
+        const mustTellOwner = answer.state === 'requested-changes' && userId !== task.userId;
+        if (mustTellOwner) this.tellOwnerAboutChanges(task, userId);
+        return reviewerPerson(answered, names, feedback);
+    }
+
+    /** The words of the answer, as they are kept for the next run. `null` when all is well. */
+    private async keepReviewFeedback(
+        task: Task,
+        userId: string,
+        answer: TaskReviewAnswer,
+    ): Promise<string | null> {
+        const store = this.requireReviewFeedback();
+        if (answer.state === 'approved') {
+            await store.withdrawFeedback(task.id, userId);
+            return null;
+        }
+        const row = await store.recordFeedback(task, userId, answer.feedback ?? '');
+        if (row) return row.feedback;
+        throw new BadRequestException('feedback is required: say what should change.');
+    }
+
+    private requireReviewFeedback(): TaskReviewRejectionService {
+        if (this.reviewFeedback) return this.reviewFeedback;
+        throw new ServiceUnavailableException('Reviews cannot be answered here.');
+    }
+
+    private async requireOwnReviewerRow(userId: string, taskId: string): Promise<TaskReviewer> {
+        const own = ownReviewerRow(await this.reviewers.findByTaskId(taskId), userId);
+        if (own) return own;
+        throw taskRefusal(
+            ForbiddenException,
+            'TASK_REVIEW_NOT_ASKED',
+            'Only a person asked to review this Task can answer the review.',
+        );
+    }
+
+    private tellOwnerAboutChanges(task: Task, reviewerUserId: string): void {
+        void this.notifications
+            ?.emit(
+                'task_changes_requested',
+                {
+                    taskId: task.id,
+                    taskSlug: task.slug,
+                    taskTitle: task.title,
+                    actorUserId: reviewerUserId,
+                },
+                [task.userId],
+            )
+            .catch(() => undefined);
     }
 
     /** The Tasks linked to one Task, in both directions, for everyone who may read it. */

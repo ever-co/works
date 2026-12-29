@@ -14,8 +14,11 @@ export type TaskNotificationEvent =
     | 'task_assigned'
     | 'task_mentioned'
     | 'task_status_changed'
-    // Spec 5.5 — a Task in review waits for this person's approval.
+    // Spec 5.5 — a Task in review waits for this person's approval, or for their review
+    // (`extra.ask: 'review'`).
     | 'task_approval_requested'
+    // A reviewer asked for changes: the Task's owner decides what happens next.
+    | 'task_changes_requested'
     | 'task_blocked'
     | 'task_due_soon'
     | 'task_recurrence_fired'
@@ -52,6 +55,7 @@ const TYPE_BY_EVENT: Record<TaskNotificationEvent, NotificationType> = {
     task_mentioned: NotificationType.INFO,
     task_status_changed: NotificationType.INFO,
     task_approval_requested: NotificationType.WARNING,
+    task_changes_requested: NotificationType.WARNING,
     task_blocked: NotificationType.WARNING,
     task_due_soon: NotificationType.WARNING,
     task_recurrence_fired: NotificationType.INFO,
@@ -67,7 +71,21 @@ const EVENTS_FOR_ONE_PERSON: ReadonlySet<TaskNotificationEvent> = new Set([
     'task_assigned',
     'task_mentioned',
     'task_approval_requested',
+    'task_changes_requested',
 ]);
+
+function isAskedToReview(ctx: TaskNotificationContext): boolean {
+    return ctx.extra?.ask === 'review';
+}
+
+/** What a Task in review waits for, to the person it waits for. */
+function askMessage(ctx: TaskNotificationContext, actor: string): string {
+    if (!isAskedToReview(ctx)) {
+        return `"${ctx.taskTitle}" is in review and waits for you to approve or reject it.`;
+    }
+    if (ctx.actorUserId) return `${actor} asks you to review "${ctx.taskTitle}".`;
+    return `"${ctx.taskTitle}" is in review and waits for your review.`;
+}
 
 const UNKNOWN_ACTOR = 'Someone';
 
@@ -260,7 +278,10 @@ export class TaskNotificationService {
             case 'task_status_changed':
                 return `${ctx.taskSlug} → ${ctx.toStatus ?? 'updated'}`;
             case 'task_approval_requested':
+                if (isAskedToReview(ctx)) return `${ctx.taskSlug} waits for your review`;
                 return `${ctx.taskSlug} waits for your approval`;
+            case 'task_changes_requested':
+                return `Changes asked for: ${ctx.taskSlug}`;
             case 'task_blocked':
                 return `${ctx.taskSlug} blocked`;
             case 'task_due_soon':
@@ -287,7 +308,9 @@ export class TaskNotificationService {
             case 'task_status_changed':
                 return `${actor} moved "${ctx.taskTitle}" from ${ctx.fromStatus ?? '?'} to ${ctx.toStatus ?? '?'}.`;
             case 'task_approval_requested':
-                return `"${ctx.taskTitle}" is in review and waits for you to approve or reject it.`;
+                return askMessage(ctx, actor);
+            case 'task_changes_requested':
+                return `${actor} reviewed "${ctx.taskTitle}" and asks for changes. Open the Task to read them.`;
             case 'task_blocked':
                 return `"${ctx.taskTitle}" is blocked.`;
             case 'task_due_soon':

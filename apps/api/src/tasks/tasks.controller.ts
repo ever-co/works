@@ -119,6 +119,7 @@ import {
     CloseTaskDeliveryDto,
     CreateTaskDto,
     DecideTaskApprovalDto,
+    AnswerTaskReviewDto,
     RejectTaskDto,
     TaskMentionCandidatesQueryDto,
     RequestTaskDeliveryFollowUpDto,
@@ -156,6 +157,7 @@ import {
  *   POST   /api/tasks/:id/approvers            add approver
  *   DELETE /api/tasks/:id/approvers/:id        remove
  *   POST   /api/tasks/:id/approval             the caller's own approve / reject
+ *   POST   /api/tasks/:id/review               the caller's own review
  *   GET    /api/tasks/:id/people               assignees, reviewers, approvers with names
  *   GET    /api/tasks/:id/mention-candidates   people and Agents to mention in the chat
  *   POST   /api/tasks/:id/blocks               add blocker
@@ -1655,6 +1657,43 @@ export class TasksController {
             auth.userId,
             id,
             body.decision,
+            this.scopeContext.getScope(),
+        );
+    }
+
+    /**
+     * A person answers their own review request. The same checks as an approval: what to change
+     * becomes part of the next run's instructions, so a run must not be able to write it.
+     */
+    @Post(':id/review')
+    @ApiOperation({
+        summary:
+            "Answer the review of a Task in review, as the signed-in person asked to review it: it looks good, or what to change. Answers the caller's own reviewer entry only, and holds no gate.",
+    })
+    @HttpCode(HttpStatus.OK)
+    @Throttle({ long: { limit: 60, ttl: 60_000 } })
+    async answerReview(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', ParseUUIDPipe) id: string,
+        @Body() body: AnswerTaskReviewDto,
+        @Req() req?: MachinePrincipalRequest,
+    ) {
+        requireHumanSession(auth, 'answer the review of a Task');
+        refuseMachinePrincipalAction(
+            auth,
+            req,
+            'answer the review of a Task',
+            'a person reviews in the app.',
+        );
+        if (isAiRelayedRequest(req)) {
+            throw new ForbiddenException(
+                'An assistant cannot answer the review of a Task; the person asked to review it answers in the app.',
+            );
+        }
+        return this.service.answerReview(
+            auth.userId,
+            id,
+            { state: body.state, feedback: body.feedback },
             this.scopeContext.getScope(),
         );
     }

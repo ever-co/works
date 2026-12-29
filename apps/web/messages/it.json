@@ -4162,7 +4162,7 @@
                 },
                 "hints": {
                     "assignees": "La persona che aggiungi riceve un avviso e può aprire e spostare questo Task, anche se è privato.",
-                    "reviewers": "La persona che aggiungi può aprire e spostare questo Task, anche se è privato.",
+                    "reviewers": "La persona che aggiungi può aprire e spostare questo Task, anche se è privato. Le viene chiesto quando il Task è in revisione.",
                     "approvers": "Questo Task aspetta la loro approvazione prima di poter passare a Completato. La persona che aggiungi può aprirlo, anche se è privato.",
                     "agentApprovers": "Un Agente può approvare solo un Task che ha una pull request, e mai il proprio lavoro."
                 },
@@ -4186,6 +4186,16 @@
                     "none": "Non c'è nessun altro da aggiungere.",
                     "noMatch": "Nessuno corrisponde a questa ricerca.",
                     "cancel": "Annulla"
+                },
+                "review": {
+                    "waiting": "Ti è stato chiesto di rivedere questo Task.",
+                    "approved": "Hai detto che va bene.",
+                    "changesRequested": "Hai chiesto modifiche.",
+                    "looksGood": "Va bene",
+                    "askForChanges": "Chiedi modifiche",
+                    "hint": "Scrivi che cosa non va ancora bene. Il proprietario riceve un avviso e la prossima esecuzione di questo Task riceve il tuo testo.",
+                    "send": "Invia",
+                    "advice": "La tua risposta è un consiglio. Solo gli approvatori possono fermare il Task."
                 }
             },
             "activity": {
@@ -4227,6 +4237,8 @@
                     "approverRemoved": "Approvatore rimosso",
                     "approved": "Task approvato",
                     "rejected": "Task respinto",
+                    "reviewApproved": "Ha detto che il lavoro va bene",
+                    "changesRequested": "Ha chiesto modifiche",
                     "instanceCreated": "Ricorrenza avviata ora",
                     "commented": "Commento aggiunto",
                     "line": "<task>{name}</task>: {what}",
@@ -4496,6 +4508,7 @@
                 "moveNotAllowed": "Questo Task è cambiato da quando la pagina è stata caricata. Ricarica la pagina, poi spostalo di nuovo.",
                 "notPermitted": "Solo il proprietario, gli assegnatari, gli approvatori e i revisori di questo Task possono spostarlo. Chiedi a uno di loro.",
                 "approvalNotAsked": "Solo una persona a cui è stata chiesta l'approvazione può approvare o respingere questo Task. Chiedi al proprietario di aggiungerti come approvatore.",
+                "reviewNotAsked": "Solo una persona a cui è stato chiesto di rivedere questo Task può rispondere. Chiedi al proprietario di aggiungerti come revisore.",
                 "notInReview": "Questo Task non è in revisione. Spostalo in In revisione, poi approvalo o respingilo."
             }
         },
