@@ -100,7 +100,7 @@ export function TaskWorkflowTemplatesList({
                                 <div className="min-w-0">
                                     <h3
                                         dir="auto"
-                                        className="text-sm font-medium text-text dark:text-text-dark truncate"
+                                        className="text-sm font-medium text-text dark:text-text-dark line-clamp-3 wrap-anywhere"
                                     >
                                         {template.name}
                                     </h3>

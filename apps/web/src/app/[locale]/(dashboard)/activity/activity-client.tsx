@@ -736,7 +736,7 @@ export function ActivityClient({
                                         aria-pressed={active}
                                         aria-label={label}
                                         data-testid={`activity-view-${tab.key}`}
-                                        className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium transition-all duration-150 ${
+                                        className={`flex items-center gap-1.5 px-2 @sm/main:px-2.5 py-1.5 rounded-md text-xs font-medium transition-all duration-150 ${
                                             active
                                                 ? 'bg-card dark:bg-card-primary-dark text-text dark:text-text-dark shadow-sm'
                                                 : 'text-text-muted dark:text-text-muted-dark hover:text-text-secondary dark:hover:text-text-secondary-dark'
