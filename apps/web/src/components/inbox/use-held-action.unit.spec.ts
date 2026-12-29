@@ -18,10 +18,14 @@ const RUNNING = {
 };
 const DONE = { ...RUNNING, executionState: 'executed' };
 
-const passes = (seconds: number) =>
-    act(async () => {
-        await vi.advanceTimersByTimeAsync(seconds * 1_000);
-    });
+/** Second by second: React sets the next timer only once the answer before it is drawn. */
+async function passes(seconds: number) {
+    for (let second = 0; second < seconds; second += 1) {
+        await act(async () => {
+            await vi.advanceTimersByTimeAsync(1_000);
+        });
+    }
+}
 
 beforeEach(() => {
     vi.useFakeTimers();
@@ -35,8 +39,9 @@ afterEach(() => {
 it('goes on asking after a minute, less often, until the action is done', async () => {
     mocks.getApprovalAction.mockResolvedValue(RUNNING);
     const { result } = renderHook(() => useHeldAction('p1'));
-    await passes(65);
+    await passes(62);
     const asked = mocks.getApprovalAction.mock.calls.length;
+    expect(asked).toBe(21);
     mocks.getApprovalAction.mockResolvedValue(DONE);
 
     await passes(30);
