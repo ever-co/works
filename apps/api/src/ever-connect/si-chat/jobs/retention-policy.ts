@@ -4,7 +4,8 @@ type Organization = Pick<ChatMember, 'tenantId' | 'organizationId'>;
 
 export interface RetentionCheck {
     readonly operatorDays?: number;
-    readonly settings: Organization & { retentionDays: number | null };
+    /** A missing settings row is unresolved. Only an explicit null retentionDays inherits. */
+    readonly settings?: (Organization & { retentionDays: number | null }) | null;
     readonly conversation: Organization & {
         lastMessageAt: number | null;
         /** Maximum stored message creation time for this conversation, in epoch milliseconds. */
@@ -16,32 +17,55 @@ export interface RetentionCheck {
 }
 
 const dayMs = 86_400_000;
+// The deployment policy defaults to 365 elapsed days when the operator omits the setting.
+const defaultOperatorDays = 365;
+// JavaScript Date spans 100 million days on either side of the epoch.
+// A safe integer timestamp can exceed that range, including after adding retention.
+const maxDateMs = 100_000_000 * dayMs;
 
 function validDays(days: number) {
     return Number.isInteger(days) && days >= 1 && days <= 730;
 }
 
 function validTime(time: number | null): time is number {
+    return typeof time === 'number' && Number.isSafeInteger(time) && time >= 0 && time <= maxDateMs;
+}
+
+function sameOrganization(conversation: Organization, settings: Organization) {
+    if (!identifier(conversation.tenantId) || !identifier(conversation.organizationId)) {
+        return false;
+    }
     return (
-        time !== null &&
-        Number.isSafeInteger(time) &&
-        time >= 0 &&
-        Number.isFinite(new Date(time).getTime())
+        settings.tenantId === conversation.tenantId &&
+        settings.organizationId === conversation.organizationId
     );
 }
 
-function retentionDays({ conversation, settings, operatorDays = 365 }: RetentionCheck) {
-    if (
-        !identifier(conversation?.tenantId) ||
-        !identifier(conversation?.organizationId) ||
-        settings?.tenantId !== conversation.tenantId ||
-        settings.organizationId !== conversation.organizationId ||
-        !validDays(operatorDays)
-    )
-        return undefined;
+function retentionDays({
+    conversation,
+    settings,
+    operatorDays = defaultOperatorDays,
+}: RetentionCheck) {
+    if (!conversation || !settings) return undefined;
+    if (!sameOrganization(conversation, settings)) return undefined;
+    if (!validDays(operatorDays)) return undefined;
     const days = settings.retentionDays;
     if (days === null) return operatorDays;
-    return validDays(days) && days < operatorDays ? days : undefined;
+    if (!validDays(days) || days >= operatorDays) return undefined;
+    return days;
+}
+
+function latestActivity({ latestMessageAt, lastMessageAt }: RetentionCheck['conversation']) {
+    if (!validTime(latestMessageAt)) return undefined;
+    if (lastMessageAt === null) return latestMessageAt;
+    if (!validTime(lastMessageAt)) return undefined;
+    // Batch inserts may run ahead of the conversation timestamp. A later
+    // conversation touch can only postpone eligibility, never bring it forward.
+    return Math.max(lastMessageAt, latestMessageAt);
+}
+
+function validReadWindow(start: number, finish: number) {
+    return validTime(start) && validTime(finish) && start <= finish;
 }
 
 /**
@@ -50,24 +74,13 @@ function retentionDays({ conversation, settings, operatorDays = 365 }: Retention
  * same transaction as any future removal. Never infer activity from updatedAt.
  */
 export function conversationRetention(check: RetentionCheck): 'undetermined' | 'retain' | 'due' {
+    const { startedAt, finishedAt } = check;
+    if (!validReadWindow(startedAt, finishedAt)) return 'undetermined';
     const days = retentionDays(check);
     if (days === undefined) return 'undetermined';
-
-    const { startedAt, finishedAt } = check;
-    const { lastMessageAt, latestMessageAt } = check.conversation;
-    if (
-        !validTime(startedAt) ||
-        !validTime(finishedAt) ||
-        finishedAt < startedAt ||
-        !validTime(latestMessageAt) ||
-        (lastMessageAt !== null && !validTime(lastMessageAt))
-    )
-        return 'undetermined';
-
-    // Batch inserts may run ahead of the conversation timestamp. A later
-    // conversation touch can only postpone eligibility, never bring it forward.
-    const last = Math.max(lastMessageAt ?? latestMessageAt, latestMessageAt);
+    const last = latestActivity(check.conversation);
+    if (last === undefined || last > finishedAt) return 'undetermined';
     const deadline = last + days * dayMs;
-    if (last > finishedAt || !validTime(deadline)) return 'undetermined';
+    if (!validTime(deadline)) return 'undetermined';
     return deadline <= startedAt ? 'due' : 'retain';
 }

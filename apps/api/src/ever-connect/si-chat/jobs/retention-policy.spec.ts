@@ -4,6 +4,11 @@ const day = 86_400_000;
 const start = Date.UTC(2024, 1, 29, 12);
 const scope = { tenantId: 'tenant', organizationId: 'organization' };
 
+// Simulate malformed stored fields at the runtime boundary without changing production types.
+function storedField<T extends object>(row: T, field: keyof T, value: unknown) {
+    return { ...row, [field]: value };
+}
+
 function snapshot(elapsed = 365 * day): RetentionCheck {
     return {
         settings: { ...scope, retentionDays: null },
@@ -39,7 +44,7 @@ describe('SI conversation retention eligibility', () => {
     it.each([0, -1, 1.5, 731, NaN, Infinity, '30', true, null])(
         'refuses invalid operator days %p',
         (value) => {
-            const check = { ...snapshot(), operatorDays: value as number };
+            const check = storedField(snapshot(), 'operatorDays', value);
             expect(conversationRetention(check)).toBe('undetermined');
         },
     );
@@ -47,32 +52,48 @@ describe('SI conversation retention eligibility', () => {
     it.each([0, -1, 1.5, 30, 31, 731, NaN, Infinity, '1', true, undefined])(
         'requires a strictly shorter integer override or explicit inheritance, got %p',
         (value) => {
-            const settings = { ...scope, retentionDays: value as number };
+            const settings = storedField({ ...scope, retentionDays: null }, 'retentionDays', value);
             expect(conversationRetention({ ...snapshot(), operatorDays: 30, settings })).toBe(
                 'undetermined',
             );
         },
     );
 
-    it.each(['tenantId', 'organizationId'] as const)('requires the exact %s', (field) => {
+    it.each<keyof typeof scope>(['tenantId', 'organizationId'])(
+        'requires the exact %s',
+        (field) => {
+            const check = snapshot();
+            const settings = { ...scope, retentionDays: null, [field]: 'other' };
+            expect(conversationRetention({ ...check, settings })).toBe('undetermined');
+            for (const invalid of ['', ' ', null, undefined, 'a'.repeat(65), 'has.dot']) {
+                const conversation = storedField(check.conversation, field, invalid);
+                expect(
+                    conversationRetention({
+                        ...check,
+                        conversation,
+                        settings: storedField(settings, field, invalid),
+                    }),
+                ).toBe('undetermined');
+            }
+        },
+    );
+
+    it('accepts both identifier length boundaries and the supported separators', () => {
+        const memberScope = { tenantId: 'Z', organizationId: 'a-_' + '8'.repeat(61) };
         const check = snapshot();
-        const settings = { ...check.settings, [field]: 'other' };
-        expect(conversationRetention({ ...check, settings })).toBe('undetermined');
-        for (const invalid of ['', ' ', null, undefined]) {
-            const conversation = { ...check.conversation, [field]: invalid };
-            expect(
-                conversationRetention({
-                    ...check,
-                    conversation,
-                    settings: { ...settings, [field]: invalid },
-                }),
-            ).toBe('undetermined');
-        }
+        const conversation = { ...check.conversation, ...memberScope };
+        const settings = { ...memberScope, retentionDays: null };
+        expect(conversationRetention({ ...check, conversation, settings })).toBe('due');
     });
 
-    it('never substitutes missing settings for an explicit organization policy', () => {
-        const check: Partial<RetentionCheck> = { ...snapshot(), settings: undefined };
-        expect(conversationRetention(check as RetentionCheck)).toBe('undetermined');
+    it('requires settings even if the default operator deadline has passed', () => {
+        const { conversation, startedAt, finishedAt } = snapshot(366 * day);
+        const missing = { conversation, startedAt, finishedAt };
+        expect(conversationRetention(missing)).toBe('undetermined');
+        expect(conversationRetention({ ...missing, settings: null })).toBe('undetermined');
+        expect(conversationRetention({ ...missing, settings: undefined })).toBe('undetermined');
+        const inherited = { ...scope, retentionDays: null };
+        expect(conversationRetention({ ...missing, settings: inherited })).toBe('due');
     });
 
     it('uses the last stored message when the activity column is null', () => {
@@ -112,11 +133,18 @@ describe('SI conversation retention eligibility', () => {
         'refuses a missing or invalid clock %p',
         (input) => {
             const check = snapshot();
-            const time = input as number;
-            expect(conversationRetention({ ...check, startedAt: time })).toBe('undetermined');
-            expect(conversationRetention({ ...check, finishedAt: time })).toBe('undetermined');
-            for (const field of ['lastMessageAt', 'latestMessageAt']) {
-                const conversation = { ...check.conversation, [field]: time };
+            expect(conversationRetention(storedField(check, 'startedAt', input))).toBe(
+                'undetermined',
+            );
+            expect(conversationRetention(storedField(check, 'finishedAt', input))).toBe(
+                'undetermined',
+            );
+            const fields: (keyof RetentionCheck['conversation'])[] = [
+                'lastMessageAt',
+                'latestMessageAt',
+            ];
+            for (const field of fields) {
+                const conversation = storedField(check.conversation, field, input);
                 expect(conversationRetention({ ...check, conversation })).toBe('undetermined');
             }
         },
@@ -130,6 +158,20 @@ describe('SI conversation retention eligibility', () => {
                 conversation,
                 startedAt: day,
                 finishedAt: day,
+                operatorDays: 1,
+            }),
+        ).toBe('due');
+    });
+
+    it('accepts a deadline exactly at the Date limit', () => {
+        const limit = 8_640_000_000_000_000;
+        const conversation = { ...scope, latestMessageAt: limit - day, lastMessageAt: null };
+        expect(
+            conversationRetention({
+                ...snapshot(),
+                conversation,
+                startedAt: limit,
+                finishedAt: limit,
                 operatorDays: 1,
             }),
         ).toBe('due');
