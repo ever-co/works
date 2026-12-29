@@ -282,6 +282,7 @@ export function DashboardLayoutClient({
         onboarding: onboardingState,
     };
     const shouldAutoOpenOnboarding = opensSetupWizard(setupWizardFacts);
+    const isSetupWizardOffered = offersSetupWizard(setupWizardFacts);
     const isOnboardingOpen = onboardingOpenManually || shouldAutoOpenOnboarding;
     // Track header-badge dismissal separately from wizard dismissal — both share
     // `dismissedAt` on the server, but dismissing the badge X must not require
@@ -305,8 +306,7 @@ export function DashboardLayoutClient({
         }
         setHeaderHydrated(true);
     }, [headerDismissedKey]);
-    const showOnboardingBadge =
-        headerHydrated && offersSetupWizard(setupWizardFacts) && !headerDismissed;
+    const showOnboardingBadge = headerHydrated && isSetupWizardOffered && !headerDismissed;
 
     /**
      * Opens or closes Ever SI. Either way it leaves the full page: the panel
