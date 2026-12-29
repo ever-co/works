@@ -5,6 +5,7 @@ const { settings } = vi.hoisted(() => ({ settings: { current: {} as unknown } })
 
 vi.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }));
 vi.mock('./SettingsContext', () => ({ useSettings: () => settings.current }));
+vi.mock('@/i18n/navigation', () => ({ Link: 'a' }));
 vi.mock('../../OrganizationSelector', () => ({ OrganizationSelector: () => null }));
 vi.mock('./AppLauncherExposureSetting', () => ({ AppLauncherExposureSetting: () => null }));
 vi.mock('@/components/markdown/MarkdownField', async (original) => ({
