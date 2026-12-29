@@ -12448,7 +12448,8 @@
                     "overrideErrorFallback": "Het document kon niet naar dit Work worden gekopieerd. Probeer het opnieuw of laad de pagina opnieuw.",
                     "viewerDescription": "Dit document is van je organisatie en kan hier alleen worden gelezen.",
                     "badge": "Overgenomen",
-                    "loadFailed": "De documenten van je organisatie konden niet worden geladen. Laad de pagina opnieuw om het nog eens te proberen."
+                    "loadFailed": "De documenten van je organisatie konden niet worden geladen. Laad de pagina opnieuw om het nog eens te proberen.",
+                    "titlesOnly": "Bedrijfsdocumenten: alleen in de titels gezocht."
                 },
                 "status": {
                     "draft": "Concept",

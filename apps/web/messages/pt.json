@@ -12448,7 +12448,8 @@
                     "overrideErrorFallback": "Não foi possível copiar o documento para este Work. Tente novamente ou recarregue a página.",
                     "viewerDescription": "Este documento é da sua organização e aqui é somente leitura.",
                     "badge": "Herdado",
-                    "loadFailed": "Não foi possível carregar os documentos da sua organização. Recarregue a página para tentar novamente."
+                    "loadFailed": "Não foi possível carregar os documentos da sua organização. Recarregue a página para tentar novamente.",
+                    "titlesOnly": "Documentos da empresa: a pesquisa abrangeu apenas os títulos."
                 },
                 "status": {
                     "draft": "Rascunho",

@@ -12448,7 +12448,8 @@
                     "overrideErrorFallback": "无法将文档复制到此 Work。请重试或重新加载页面。",
                     "viewerDescription": "此文档归您的组织所有，在此处为只读。",
                     "badge": "已继承",
-                    "loadFailed": "无法加载您组织的文档。请重新加载页面重试。"
+                    "loadFailed": "无法加载您组织的文档。请重新加载页面重试。",
+                    "titlesOnly": "公司文档：仅搜索了标题。"
                 },
                 "status": {
                     "draft": "草稿",

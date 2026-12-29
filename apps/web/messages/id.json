@@ -12448,7 +12448,8 @@
                     "overrideErrorFallback": "Dokumen tidak dapat disalin ke Work ini. Coba lagi atau muat ulang halaman.",
                     "viewerDescription": "Dokumen ini milik organisasi Anda dan hanya dapat dibaca di sini.",
                     "badge": "Diwarisi",
-                    "loadFailed": "Dokumen organisasi Anda tidak dapat dimuat. Muat ulang halaman untuk mencoba lagi."
+                    "loadFailed": "Dokumen organisasi Anda tidak dapat dimuat. Muat ulang halaman untuk mencoba lagi.",
+                    "titlesOnly": "Dokumen perusahaan: hanya judul yang dicari."
                 },
                 "status": {
                     "draft": "Draf",

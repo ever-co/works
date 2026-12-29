@@ -12448,7 +12448,8 @@
                     "overrideErrorFallback": "Nie udało się skopiować dokumentu do tego Work. Spróbuj ponownie lub odśwież stronę.",
                     "viewerDescription": "Ten dokument należy do Twojej organizacji i tutaj można go tylko czytać.",
                     "badge": "Odziedziczony",
-                    "loadFailed": "Nie udało się wczytać dokumentów Twojej organizacji. Odśwież stronę, aby spróbować ponownie."
+                    "loadFailed": "Nie udało się wczytać dokumentów Twojej organizacji. Odśwież stronę, aby spróbować ponownie.",
+                    "titlesOnly": "Dokumenty firmy: przeszukano tylko tytuły."
                 },
                 "status": {
                     "draft": "Szkic",

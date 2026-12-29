@@ -12448,7 +12448,8 @@
                     "overrideErrorFallback": "Belge bu Work içine kopyalanamadı. Yeniden deneyin veya sayfayı yenileyin.",
                     "viewerDescription": "Bu belge kuruluşunuza aittir ve burada yalnızca okunabilir.",
                     "badge": "Devralındı",
-                    "loadFailed": "Kuruluşunuzun belgeleri yüklenemedi. Yeniden denemek için sayfayı yenileyin."
+                    "loadFailed": "Kuruluşunuzun belgeleri yüklenemedi. Yeniden denemek için sayfayı yenileyin.",
+                    "titlesOnly": "Şirket belgeleri: yalnızca başlıklarda arandı."
                 },
                 "status": {
                     "draft": "Taslak",

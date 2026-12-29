@@ -12448,7 +12448,8 @@
                     "overrideErrorFallback": "Không thể sao chép tài liệu vào Work này. Hãy thử lại hoặc tải lại trang.",
                     "viewerDescription": "Tài liệu này thuộc về tổ chức của bạn và ở đây chỉ có thể đọc.",
                     "badge": "Kế thừa",
-                    "loadFailed": "Không thể tải tài liệu của tổ chức bạn. Hãy tải lại trang để thử lại."
+                    "loadFailed": "Không thể tải tài liệu của tổ chức bạn. Hãy tải lại trang để thử lại.",
+                    "titlesOnly": "Tài liệu công ty: chỉ tìm trong tiêu đề."
                 },
                 "status": {
                     "draft": "Bản nháp",

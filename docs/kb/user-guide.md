@@ -255,6 +255,7 @@ organization. The pattern:
    **Inherited** badge. Opening one shows an "Inherited from
    organization" banner and the document is read-only in that Work.
    People who may edit the Work get **Override in this Work** beside it.
+   The search box above the tree finds it by its title and its text.
    Agents pull it on every relevant run.
 3. A Work can **override** the inherited doc by creating a doc with
    the same path at the Work scope. The Work-scoped version wins for

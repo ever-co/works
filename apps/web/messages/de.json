@@ -12831,7 +12831,8 @@
                     "overrideErrorFallback": "Das Dokument konnte nicht in dieses Work kopiert werden. Versuchen Sie es erneut oder laden Sie die Seite neu.",
                     "viewerDescription": "Dieses Dokument gehört Ihrer Organisation und kann hier nur gelesen werden.",
                     "badge": "Geerbt",
-                    "loadFailed": "Die Dokumente Ihrer Organisation konnten nicht geladen werden. Laden Sie die Seite neu, um es erneut zu versuchen."
+                    "loadFailed": "Die Dokumente Ihrer Organisation konnten nicht geladen werden. Laden Sie die Seite neu, um es erneut zu versuchen.",
+                    "titlesOnly": "Firmendokumente: Nur die Titel wurden durchsucht."
                 },
                 "status": {
                     "draft": "Entwurf",

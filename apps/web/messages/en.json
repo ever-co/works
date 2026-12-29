@@ -13232,7 +13232,8 @@
                     "overrideErrorFallback": "The document could not be copied into this Work. Try again, or reload the page.",
                     "viewerDescription": "This document belongs to your organization and is read only here.",
                     "badge": "Inherited",
-                    "loadFailed": "Your organization's documents could not be loaded. Reload the page to try again."
+                    "loadFailed": "Your organization's documents could not be loaded. Reload the page to try again.",
+                    "titlesOnly": "Company documents: only titles were searched."
                 },
                 "status": {
                     "draft": "Draft",

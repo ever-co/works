@@ -38,7 +38,12 @@ import type {
     KbDocumentStatus,
 } from '@ever-works/contracts';
 import { KbDocumentContextMenu } from './KbDocumentContextMenu';
-import { filterInherited, KbInheritedGroup, useInheritedDocuments } from './KbInheritedGroup';
+import {
+    filterInherited,
+    KbInheritedGroup,
+    useInheritedDocuments,
+    useInheritedSearch,
+} from './KbInheritedGroup';
 import { KbSourceBadge } from './KbSourceBadge';
 
 /**
@@ -209,13 +214,15 @@ export function KbTreePanel({
             filterInherited(inherited.documents, {
                 classes: classFilter,
                 sources: sourceFilter,
-                search: debouncedSearch,
                 ownPaths: new Set(documents.map((doc) => doc.path)),
             }),
-        [inherited.documents, classFilter, sourceFilter, debouncedSearch, documents],
+        [inherited.documents, classFilter, sourceFilter, documents],
     );
-    // "No documents match" beside a matching document of the Organization would be wrong.
-    const onlyInheritedMatches = filtersActive && inheritedRows.length > 0;
+    const inheritedSearch = useInheritedSearch(workId, debouncedSearch, inheritedRows);
+    // "No documents match" beside a matching document of the Organization would be
+    // wrong, and before its documents are searched nobody knows.
+    const inheritedMayMatch = inheritedSearch.rows.length > 0 || inheritedSearch.searching;
+    const onlyInheritedMatches = filtersActive && inheritedMayMatch;
     // Memory upgrades M8 — how many documents are waiting for review.
     // Derived from the list this panel already fetched (the KB list is
     // unfiltered, so `proposed` docs are in it) — zero extra requests.
@@ -236,7 +243,8 @@ export function KbTreePanel({
 
     return (
         <div data-testid="kb-workbench-tree" className="flex h-full flex-col" data-work-id={workId}>
-            <header className="flex items-center gap-1 border-b border-border px-3 py-2 dark:border-border-dark">
+            {/* The pane is at most 280px wide beside the document: the row wraps. */}
+            <header className="flex flex-wrap items-center gap-1 border-b border-border px-3 py-2 dark:border-border-dark">
                 <h2 className="sr-only">{t('workbench.title')}</h2>
                 <TreeTab
                     label={t('workbench.tab.kb')}
@@ -369,8 +377,10 @@ export function KbTreePanel({
                         />
                         <KbInheritedGroup
                             workId={workId}
-                            documents={inheritedRows}
+                            documents={inheritedSearch.rows}
                             failed={inherited.failed}
+                            searching={inheritedSearch.searching}
+                            textSearchFailed={inheritedSearch.failed}
                             currentDocPath={currentDocPath ?? null}
                         />
                     </>
