@@ -590,6 +590,8 @@ export interface MissionActivityEntry {
         readonly outcome?: string;
         readonly reason?: string;
         readonly message?: string;
+        /** What started the run: `schedule` or `manual`. Runs from before it was stored have none. */
+        readonly trigger?: string;
         readonly count?: number;
         readonly ideasCreated?: number;
         readonly ideasQueued?: number;

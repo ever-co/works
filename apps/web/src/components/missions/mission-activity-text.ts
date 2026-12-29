@@ -47,15 +47,28 @@ function completedText(entry: MissionActivityEntry, t: MissionTranslator): Missi
     };
 }
 
-function runTitle(outcome: string | undefined, t: MissionTranslator): string {
+function scheduledRunTitle(outcome: string | undefined, t: MissionTranslator): string {
     if (outcome === 'no-ideas') return t('activity.ranNoIdeas');
     if (outcome === 'no-tasks') return t('activity.ranNoTasks');
     return t('activity.ran');
 }
 
+function otherRunTitle(outcome: string | undefined, t: MissionTranslator): string {
+    if (outcome === 'no-ideas') return t('activity.otherRun.noIdeas');
+    if (outcome === 'no-tasks') return t('activity.otherRun.noTasks');
+    return t('activity.otherRun.ran');
+}
+
+/** Only a run from before its trigger was stored is read by the type the Mission has today. */
+function ranOnSchedule(entry: MissionActivityEntry, isScheduled: boolean): boolean {
+    const { trigger } = entry.details;
+    if (trigger === undefined) return isScheduled;
+    return trigger === 'schedule';
+}
+
 /**
  * The new Ideas are not repeated here: they have an event of their own just before the run's. A
- * one-time Mission has no schedule it could have run on, so its row starts with what the run made.
+ * run that no schedule started has none to name, so its row starts with what the run made.
  */
 function runText(
     entry: MissionActivityEntry,
@@ -66,10 +79,10 @@ function runText(
     const notes: string[] = [];
     if (ideasQueued > 0) notes.push(t('activity.ideasQueued', { count: ideasQueued }));
     if (tasksFiled > 0) notes.push(t('activity.tasksFiled', { count: tasksFiled }));
+    if (ranOnSchedule(entry, isScheduled)) return { title: scheduledRunTitle(outcome, t), notes };
     const [firstNote, ...otherNotes] = notes;
-    const startsWithResult = !isScheduled && firstNote !== undefined;
-    if (startsWithResult) return { title: firstNote, notes: otherNotes };
-    return { title: runTitle(outcome, t), notes };
+    if (firstNote !== undefined) return { title: firstNote, notes: otherNotes };
+    return { title: otherRunTitle(outcome, t), notes };
 }
 
 function cappedText(entry: MissionActivityEntry, t: MissionTranslator): MissionActivityText {
