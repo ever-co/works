@@ -535,6 +535,49 @@ describe('TasksList — the Tasks a trigger keeps off the board', () => {
         expect(screen.getAllByTestId('task-hidden-chip')).toHaveLength(1);
     });
 
+    it('shows the Tasks again when a link leads back to the address without it', () => {
+        search = 'view=table';
+        const { rerender } = render(wrap(<TasksList tasks={[task()]} view="table" />));
+        fireEvent.click(showHidden());
+        expect(screen.queryByRole('table')).toBeNull();
+
+        search = 'view=table&hidden=1';
+        rerender(wrap(<TasksList tasks={[task(), hiddenTask()]} view="table" />));
+        expect(screen.getByRole('table')).toBeTruthy();
+
+        search = 'view=table';
+        rerender(wrap(<TasksList tasks={[task()]} view="table" />));
+        expect(showHidden()).toHaveAttribute('aria-pressed', 'false');
+        expect(screen.getByRole('table')).toBeTruthy();
+    });
+
+    it('goes along when another view is opened before its page has landed', () => {
+        search = 'view=table&subtasks=1';
+        const { rerender } = render(wrap(<TasksList tasks={[task()]} view="table" />));
+        fireEvent.click(showHidden());
+        fireEvent.click(screen.getByRole('button', { name: 'Kanban' }));
+        expect(lastReplaceUrl().search).toBe('?view=board&subtasks=1&hidden=1');
+
+        search = 'view=board&subtasks=1&hidden=1';
+        const shown = boardData({ includeSubtasks: true, includeHidden: true }, [hiddenTask()]);
+        rerender(wrap(<TasksList tasks={[]} view="board" board={shown} />));
+        expect(screen.getByTestId('task-hidden-chip')).toBeTruthy();
+    });
+
+    it('never leaves the Cards view waiting for a choice made on the board', () => {
+        search = 'view=board';
+        const { rerender } = render(
+            wrap(<TasksList tasks={[]} view="board" board={boardData({})} />),
+        );
+        fireEvent.click(screen.getByTestId('task-board-subtasks'));
+        fireEvent.click(screen.getByRole('button', { name: 'Cards' }));
+        expect(lastReplaceUrl().search).toBe('?view=cards&subtasks=1');
+
+        search = 'view=cards&subtasks=1';
+        rerender(wrap(<TasksList tasks={[task({ title: 'Check the prices' })]} view="cards" />));
+        expect(screen.getByText('Check the prices')).toBeTruthy();
+    });
+
     it('marks a card in the Cards view', () => {
         search = 'view=cards&hidden=1';
         render(wrap(<TasksList tasks={[hiddenTask()]} view="cards" />));

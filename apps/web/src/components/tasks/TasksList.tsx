@@ -219,14 +219,17 @@ export function TasksList({
         hidden: board ? board.query.includeHidden === true : isHiddenInAddress,
     };
     const optionsKey = boardOptionsKey(urlOptions);
+    const pageKey = `${serverView}|${optionsKey}`;
     const [pendingOptions, setPendingOptions] = useState<{
         from: string;
         options: BoardOptions;
     } | null>(null);
     const livePendingOptions =
-        urlDriven && pendingOptions && pendingOptions.from === optionsKey
+        urlDriven && pendingOptions && pendingOptions.from === pageKey
             ? pendingOptions.options
             : null;
+    // Reset leads back to the address of the choice, where it must not wait once more.
+    if (pendingOptions && !livePendingOptions) setPendingOptions(null);
     const boardOptions = livePendingOptions ?? urlOptions;
     const sort: TaskBoardSort = urlDriven ? boardOptions.sort : localSort;
     const doneWindow = boardOptions.done;
@@ -244,11 +247,13 @@ export function TasksList({
      * The option just chosen, and any earlier choice whose navigation has not
      * landed yet, so a quick second click never drops the first from the URL.
      */
-    const writeBoardOptions = (
+    const writeOptions = (
         params: URLSearchParams,
         next: Partial<BoardOptions>,
         chosen: BoardOptions,
     ) => {
+        setTasksBoardSwitch(params, TASKS_BOARD_HIDDEN_PARAM, chosen.hidden);
+        if (view !== 'board') return;
         if (next.sort || chosen.sort !== urlSort) {
             params.set(TASKS_BOARD_SORT_PARAM, chosen.sort);
         }
@@ -269,48 +274,45 @@ export function TasksList({
         const chosenKey = boardOptionsKey(chosen);
         if (chosenKey === boardOptionsKey(boardOptions)) return;
         const isBackToUrl = chosenKey === optionsKey;
-        setPendingOptions(isBackToUrl ? null : { from: optionsKey, options: chosen });
+        setPendingOptions(isBackToUrl ? null : { from: pageKey, options: chosen });
         const params = new URLSearchParams(searchParams?.toString() ?? '');
         params.set('view', view);
-        setTasksBoardSwitch(params, TASKS_BOARD_HIDDEN_PARAM, chosen.hidden);
-        if (view === 'board') writeBoardOptions(params, next, chosen);
+        writeOptions(params, next, chosen);
         // The list is another one now, so its third page would be a different third page.
-        else params.delete('offset');
+        if (view !== 'board') params.delete('offset');
         startViewTransition(() => {
             router.replace(`${pathname}?${params.toString()}`, { scroll: false });
         });
     };
 
-    const selectView = useCallback(
-        (next: ViewKey) => {
-            if (!urlDriven) {
-                setLocalView(next);
-                return;
-            }
-            try {
-                document.cookie = tasksViewCookie(next, {
-                    secure: window.location.protocol === 'https:',
-                });
-            } catch {
-                // Cookies unavailable — the URL still carries the view.
-            }
-            if (next === serverView) {
-                setPending(null);
-                return;
-            }
-            setPending({ from: serverView, to: next });
-            const params = new URLSearchParams(searchParams?.toString() ?? '');
-            params.set('view', next);
-            // Offset paging belongs to the list views; the board pages per column.
-            params.delete('offset');
-            // Cards and Table cannot apply it, so the link must not claim it.
-            if (next !== 'board') params.delete(TASKS_BOARD_WAITING_PARAM);
-            startViewTransition(() => {
-                router.replace(`${pathname}?${params.toString()}`, { scroll: false });
+    const selectView = (next: ViewKey) => {
+        if (!urlDriven) {
+            setLocalView(next);
+            return;
+        }
+        try {
+            document.cookie = tasksViewCookie(next, {
+                secure: window.location.protocol === 'https:',
             });
-        },
-        [urlDriven, serverView, searchParams, pathname, router],
-    );
+        } catch {
+            // Cookies unavailable — the URL still carries the view.
+        }
+        if (next === serverView) {
+            setPending(null);
+            return;
+        }
+        setPending({ from: serverView, to: next });
+        const params = new URLSearchParams(searchParams?.toString() ?? '');
+        params.set('view', next);
+        if (livePendingOptions) writeOptions(params, {}, livePendingOptions);
+        // Offset paging belongs to the list views; the board pages per column.
+        params.delete('offset');
+        // Cards and Table cannot apply it, so the link must not claim it.
+        if (next !== 'board') params.delete(TASKS_BOARD_WAITING_PARAM);
+        startViewTransition(() => {
+            router.replace(`${pathname}?${params.toString()}`, { scroll: false });
+        });
+    };
 
     const serverBoard = urlDriven && serverView === 'board' && board !== undefined;
     const boardResult = board?.result ?? null;
