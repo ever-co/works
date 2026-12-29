@@ -271,6 +271,43 @@ describe('AgentRunService — cooperative mid-run abort', () => {
         expect(result.status).toBe('cancelled');
     });
 
+    describe('a run whose job goes on after the Agent, with checks and a pull request', () => {
+        const taskContext = { ...baseContext, kind: 'task' as const, taskId: 't1' };
+        const answer = {
+            text: 'Changed nine files.',
+            toolCalls: [],
+            finishReason: 'stop',
+            usage: { promptTokens: 1, completionTokens: 1, totalTokens: 2 },
+            model: 'gpt-4o-mini',
+        } as AgentAiDispatchResult;
+
+        it('stays open when the Agent is done, and the job gets the summary', async () => {
+            ai.dispatch.mockResolvedValue(answer);
+
+            const result = await makeSvc().execute({ ...taskContext, hostEndsRun: true });
+
+            expect(result.status).toBe('dispatched');
+            expect(result.outcome?.summary).toBe('Changed nine files.');
+            expect(runs.markCompleted).not.toHaveBeenCalled();
+        });
+
+        it('is completed here when the job does not ask to end it', async () => {
+            ai.dispatch.mockResolvedValue(answer);
+
+            await makeSvc().execute(taskContext);
+
+            expect(runs.markCompleted).toHaveBeenCalledWith('r1', 'Changed nine files.');
+        });
+
+        it('fails here all the same when the Agent fails', async () => {
+            ai.dispatch.mockRejectedValue(new Error('provider exploded'));
+
+            await makeSvc().execute({ ...taskContext, hostEndsRun: true });
+
+            expect(runs.markFailed).toHaveBeenCalledTimes(1);
+        });
+    });
+
     it('proceeds normally when the status read throws', async () => {
         runs.findById.mockRejectedValue(new Error('DB down'));
         ai.dispatch.mockResolvedValue({
