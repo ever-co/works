@@ -366,4 +366,30 @@ describe('AgentEmailSendPolicyPanel', () => {
         fireEvent.click(screen.getByRole('button', { name: 'addresses.add' }));
         expect(await screen.findByText('addresses.duplicate')).toBeInTheDocument();
     });
+
+    describe('when the connection is lost', () => {
+        const lostConnection = new TypeError('Failed to fetch');
+
+        it('keeps the limits as they were typed', async () => {
+            saveMock.mockRejectedValue(lostConnection);
+            renderPanel();
+            const burst = screen.getByTestId('email-cap-burstSendCap');
+            fireEvent.change(burst, { target: { value: '7' } });
+            fireEvent.click(screen.getByRole('button', { name: 'policy.save' }));
+
+            expect(await screen.findByText('noAnswer')).toBeInTheDocument();
+            expect(burst).toHaveValue('7');
+        });
+
+        it('keeps the chosen address', async () => {
+            assignMock.mockRejectedValue(lostConnection);
+            renderPanel();
+            const address = screen.getByRole('combobox', { name: 'addresses.choose' });
+            fireEvent.change(address, { target: { value: 'addr-out' } });
+            fireEvent.click(screen.getByRole('button', { name: 'addresses.add' }));
+
+            expect(await screen.findByText('noAnswer')).toBeInTheDocument();
+            expect(address).toHaveValue('addr-out');
+        });
+    });
 });

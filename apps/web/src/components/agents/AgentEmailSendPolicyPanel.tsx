@@ -17,6 +17,8 @@ import {
     type AgentInboxCapField,
 } from '@/lib/agent-email-policy';
 import type { AgentEmailAssignment, AgentInboxSettingsInput } from '@/lib/api/email-addresses';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 import { EmailApprovalField, EmailLimitFields } from './EmailSendPolicyFields';
 import {
     assignAgentAddressAction,
@@ -56,6 +58,7 @@ export function AgentEmailSendPolicyPanel({
 }: Props) {
     const t = useTranslations('dashboard.agentsPage.email');
     const dateTimeText = useDateTimeText();
+    const answerOf = useAnswerOf();
     const [policy, setPolicy] = useState(initialPolicy);
     const [mode, setMode] = useState<AgentInboxMode>(initialPolicy?.meter.mode ?? 'draft-review');
     const [confirmingAutoSend, setConfirmingAutoSend] = useState(false);
@@ -95,7 +98,13 @@ export function AgentEmailSendPolicyPanel({
             if (next !== current) input[field] = next as number | null;
         }
         startSaving(async () => {
-            const result = await saveAgentInboxSettingsAction(agentId, input);
+            const result = await answerOf(saveAgentInboxSettingsAction(agentId, input), {
+                canRepeat: true,
+            });
+            if (isLostAnswer(result)) {
+                setPolicyNotice({ tone: 'error', text: result.error });
+                return;
+            }
             if (result.ok) {
                 setPolicy(result.policy);
                 setMode(result.policy.meter.mode);
@@ -116,7 +125,13 @@ export function AgentEmailSendPolicyPanel({
         const input: AgentInboxSettingsInput = { ...RECOMMENDED_AGENT_INBOX_CAPS };
         if (!inbox || meter.modeSource !== 'inbox') input.mode = meter.mode;
         startSaving(async () => {
-            const result = await saveAgentInboxSettingsAction(agentId, input);
+            const result = await answerOf(saveAgentInboxSettingsAction(agentId, input), {
+                canRepeat: true,
+            });
+            if (isLostAnswer(result)) {
+                setPolicyNotice({ tone: 'error', text: result.error });
+                return;
+            }
             if (result.ok) {
                 setPolicy(result.policy);
                 setMode(result.policy.meter.mode);
@@ -134,10 +149,14 @@ export function AgentEmailSendPolicyPanel({
     const assign = () => {
         if (!newAddressId) return;
         startAssigning(async () => {
-            const result = await assignAgentAddressAction(agentId, {
-                emailAddressId: newAddressId,
-                direction: newUse,
+            const input = { emailAddressId: newAddressId, direction: newUse };
+            const result = await answerOf(assignAgentAddressAction(agentId, input), {
+                canRepeat: true,
             });
+            if (isLostAnswer(result)) {
+                setAddressNotice({ tone: 'error', text: result.error });
+                return;
+            }
             if (result.ok) {
                 setAssignments((rows) => [...rows, result.assignment]);
                 setNewAddressId('');
@@ -156,7 +175,13 @@ export function AgentEmailSendPolicyPanel({
 
     const remove = (assignmentId: string) => {
         startAssigning(async () => {
-            const result = await removeAgentAddressAction(agentId, assignmentId);
+            const result = await answerOf(removeAgentAddressAction(agentId, assignmentId), {
+                canRepeat: true,
+            });
+            if (isLostAnswer(result)) {
+                setAddressNotice({ tone: 'error', text: result.error });
+                return;
+            }
             if (result.ok) {
                 setAssignments((rows) => rows.filter((row) => row.id !== assignmentId));
                 setAddressNotice(null);
