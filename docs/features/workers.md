@@ -158,6 +158,10 @@ A killed process — out of memory, an eviction, a deploy, a laptop going to sle
 - `agent-run-sweeper` reaps `agent_runs` rows stranded in `queued` or `running`. Its cutoff is derived from the longest Agent task's duration ceiling and clamped to at least three times that ceiling, so a run that is legitimately still retrying is never reaped out from under itself.
 - `fleet-job-lease-sweeper` reclaims expired [Fleet](./fleet.md) leases. A lease is a deadline, not a lock. Reclaim also runs inline on every lease poll, which covers the ordinary case of one node dying while its siblings keep polling; the cron covers the case inline reclaim structurally cannot — a fleet where every node went away at once. Detection lag is bounded by the lease TTL plus five minutes.
 
+### How long a step may take
+
+An Agent works for as long as it needs, up to its **time limit**. The same holds for the checks of a Task and for the push of its branch. The Agent itself runs on the platform's server, and the Worker asks every few seconds whether it is done. When that server restarts in the middle, for example for an update, the run fails within a few minutes with "The server restarted while the Agent was working." It is not started again by itself, because it may have changed something and used AI already.
+
 ## Where they run
 
 Workers are powered by the platform's background-jobs infrastructure. In the cloud, this is fully managed for you. When you self-host — or run the [Desktop App](./desktop-app.md) — Workers run alongside the rest of the stack, and you can also point them at an external or self-hosted jobs backend.

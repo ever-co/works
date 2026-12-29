@@ -4544,6 +4544,10 @@
                 "runInterruptedSaved": "L’exécution a été interrompue. Ce qui a été modifié jusqu’ici est enregistré sur la branche {branch}. La prochaine exécution de cette Tâche reprend à partir de là.",
                 "runFailedSaved": "L’exécution a échoué. Ce qui a été modifié jusqu’ici est enregistré sur la branche {branch}. La prochaine exécution de cette Tâche reprend à partir de là.",
                 "runEndedNotSaved": "L’exécution s’est terminée plus tôt que prévu et ses modifications n’ont pas pu être enregistrées.",
+                "runTimeLimitSaved": "L’exécution a atteint sa limite de temps de {minutes} min. Ce qui a été modifié jusqu’ici est enregistré sur la branche {branch}. La prochaine exécution de cette Tâche reprend à partir de là.",
+                "runTimeLimitNotSaved": "L’exécution a atteint sa limite de temps de {minutes} min. Ses modifications n’ont pas pu être enregistrées.",
+                "runTimeLimitNoChanges": "L’exécution a atteint sa limite de temps de {minutes} min. Elle n’avait modifié aucun fichier.",
+                "runTimeLimit": "L’exécution a atteint sa limite de temps de {minutes} min.",
                 "answerRoutingFailed": "Enregistré, mais impossible de l’envoyer à l’exécution comme réponse à la question. Consultez la question dans la Boîte de réception et répondez-y si elle est encore ouverte.",
                 "answerTooLong": "Enregistré, mais pas envoyé comme réponse à la question : le texte dépasse {limit} caractères. Raccourcissez-le et renvoyez-le, ou répondez dans la Boîte de réception.",
                 "answerWithdrawn": "La réponse précédente à « {question} » a été retirée. Une nouvelle réponse est attendue."

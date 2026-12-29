@@ -34,7 +34,7 @@ describe('executeWithinTimeLimit', () => {
         return () => new Promise((resolve) => setTimeout(() => resolve(FINISHED), ms));
     }
 
-    function start(execute: () => Promise<AgentRunExecuteResult>, usedMs = 0) {
+    function start(execute: (signal: AbortSignal) => Promise<AgentRunExecuteResult>, usedMs = 0) {
         return executeWithinTimeLimit({
             runs,
             runId: RUN_ID,
@@ -66,6 +66,46 @@ describe('executeWithinTimeLimit', () => {
         });
         expect(runs.failAtTimeLimit).toHaveBeenCalledTimes(1);
         expect(runs.failAtTimeLimit).toHaveBeenCalledWith(RUN_ID, 3600);
+    });
+
+    it('tells the call that nobody waits for it after the limit', async () => {
+        const execute = vi.fn((_signal: AbortSignal) => finishesAfter(3 * HOUR_MS)());
+        const execution = start(execute);
+        await vi.advanceTimersByTimeAsync(HOUR_MS - 1000);
+        const [signal] = execute.mock.calls[0];
+        expect(signal.aborted).toBe(false);
+
+        await vi.advanceTimersByTimeAsync(1000);
+        await execution;
+        expect(signal.aborted).toBe(true);
+    });
+
+    describe('for a caller that looks at what the run left', () => {
+        const startWithLastStep = (runsForMs: number) =>
+            executeWithinTimeLimit({
+                runs,
+                runId: RUN_ID,
+                claimedAt: Date.now(),
+                limitSeconds: 3600,
+                lastStepMs: 10_000,
+                execute: finishesAfter(runsForMs),
+            });
+
+        it.each([
+            ['the step ends', HOUR_MS + 4000, 4000],
+            ['ten seconds have passed', 3 * HOUR_MS, 10_000],
+        ])('waits after the limit until %s', async (_case, runsForMs, waitedMs) => {
+            const settled = vi.fn();
+            const execution = startWithLastStep(runsForMs);
+            void execution.then(settled);
+
+            await vi.advanceTimersByTimeAsync(HOUR_MS + waitedMs - 1);
+            expect(runs.failAtTimeLimit).toHaveBeenCalledTimes(1);
+            expect(settled).not.toHaveBeenCalled();
+
+            await vi.advanceTimersByTimeAsync(1);
+            await expect(execution).resolves.toMatchObject({ reachedLimit: true });
+        });
     });
 
     it.each([

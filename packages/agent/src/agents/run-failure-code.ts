@@ -24,6 +24,7 @@ const CODE_OF_START: ReadonlyArray<readonly [start: string, code: RunFailureCode
     ['stuck-timeout', 'swept-stale'],
     ['Lease expired', 'swept-stale'],
     ['The fleet node stopped reporting', 'swept-stale'],
+    ['The server restarted while the Agent was working', 'swept-stale'],
     ['Workspace provisioning failed', 'tool-error'],
     ['Quality gate execution failed', 'tool-error'],
 ];
