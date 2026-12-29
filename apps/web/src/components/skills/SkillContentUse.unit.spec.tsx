@@ -111,6 +111,23 @@ it('changes an attached Skill with the same box, and goes back when that is not 
     expect(screen.getByRole('alert')).toBeInTheDocument();
 });
 
+it('keeps what was changed at another place while the first one could not be saved', async () => {
+    let failFirst: (error: Error) => void = () => {};
+    const firstSave = new Promise<void>((_resolve, reject) => {
+        failFirst = reject;
+    });
+    actions.updateBindingAction.mockReturnValueOnce(firstSave).mockResolvedValue(undefined);
+    show([binding('b1'), binding('b2', { targetType: 'work', targetId: 'work-1' })]);
+    const [workspaceBox, workBox] = screen.getAllByRole('checkbox', { name: CONTENT_USE });
+
+    fireEvent.click(workspaceBox);
+    fireEvent.click(workBox);
+    failFirst(new Error('offline'));
+
+    await waitFor(() => expect(workspaceBox).not.toBeChecked());
+    expect(workBox).toBeChecked();
+});
+
 it('offers no box for a Skill attached to an Agent, which no content run reads', () => {
     show([binding('b1', { targetType: 'agent', targetId: 'agent-1' })]);
 

@@ -32,6 +32,7 @@ import {
     rowIdsForContentUse,
     withContentUse,
     withoutExtraRow,
+    withPlaceRestored,
     type AttachedPlace,
 } from '@/components/skills/attached-places';
 import { ContentUseBox } from '@/components/skills/ContentUseBox';
@@ -682,14 +683,13 @@ function BindingsPanel({
         changed: SkillBinding[],
         save: () => Promise<void>,
     ) => {
-        const before = bindings;
         setBusyId(place.binding.id);
         setError(null);
         setBindings(changed);
         try {
             await save();
         } catch (err) {
-            setBindings(before);
+            setBindings((current) => withPlaceRestored(current, place));
             setError(readableErrorMessage(err, t('bindingChangeFailed')));
         } finally {
             setBusyId(null);

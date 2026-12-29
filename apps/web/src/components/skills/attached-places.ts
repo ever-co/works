@@ -79,3 +79,16 @@ export function withoutExtraRow(
         return place.binding;
     });
 }
+
+/** The rows of one place as they were. What changed at another place meanwhile stays. */
+export function withPlaceRestored(
+    rows: readonly SkillBinding[],
+    place: AttachedPlace,
+): SkillBinding[] {
+    const ids = place.rows.map((row) => row.id);
+    return rows.flatMap((row) => {
+        if (row.id === place.binding.id) return place.rows;
+        if (ids.includes(row.id)) return [];
+        return [row];
+    });
+}
