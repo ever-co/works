@@ -1245,7 +1245,7 @@
                 "rejected": "Ditolak. Tidak terjadi apa-apa.",
                 "changed": "Ini sudah berubah sejak itu. Lihat lagi dan konfirmasi.",
                 "change": {
-                    "branchMoved": "Branch ini punya commit baru sejak Agen menulis ini."
+                    "branchMoved": "Cabang ini punya commit baru sejak Agen menulis ini."
                 },
                 "approveSend": "Setujui dan kirim",
                 "approvePublish": "Setujui dan terbitkan",
@@ -1261,11 +1261,11 @@
                     "bcc": "Tembusan tersembunyi",
                     "subject": "Subjek",
                     "channelId": "Kanal",
-                    "branch": "Branch",
+                    "branch": "Cabang",
                     "message": "Pesan commit",
                     "title": "Judul",
-                    "head": "Dari branch",
-                    "base": "Ke branch"
+                    "head": "Dari cabang",
+                    "base": "Ke cabang"
                 },
                 "problem": {
                     "contentChanged": "Isinya diubah setelah dihentikan. Minta Agen sekali lagi.",
