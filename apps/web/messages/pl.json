@@ -4513,6 +4513,10 @@
                 "runInterruptedSaved": "Uruchomienie zostało przerwane. To, co dotąd zmieniono, jest zapisane w gałęzi {branch}. Następne uruchomienie tego Zadania będzie kontynuowane od tego miejsca.",
                 "runFailedSaved": "Uruchomienie nie powiodło się. To, co dotąd zmieniono, jest zapisane w gałęzi {branch}. Następne uruchomienie tego Zadania będzie kontynuowane od tego miejsca.",
                 "runEndedNotSaved": "Uruchomienie zakończyło się przedwcześnie, a jego zmian nie udało się zapisać.",
+                "runTimeLimitSaved": "Uruchomienie osiągnęło swój limit czasu: {minutes} min. To, co dotąd zmieniono, jest zapisane w gałęzi {branch}. Następne uruchomienie tego Zadania będzie kontynuowane od tego miejsca.",
+                "runTimeLimitNotSaved": "Uruchomienie osiągnęło swój limit czasu: {minutes} min. Jego zmian nie udało się zapisać.",
+                "runTimeLimitNoChanges": "Uruchomienie osiągnęło swój limit czasu: {minutes} min. Nie zmieniło żadnych plików.",
+                "runTimeLimit": "Uruchomienie osiągnęło swój limit czasu: {minutes} min.",
                 "answerRoutingFailed": "Zapisano, ale nie udało się wysłać tego do uruchomienia jako odpowiedzi na pytanie. Sprawdź pytanie w Skrzynce odbiorczej i odpowiedz tam, jeśli nadal jest otwarte.",
                 "answerTooLong": "Zapisano, ale nie wysłano jako odpowiedzi na pytanie: tekst ma więcej niż {limit} znaków. Skróć go i wyślij ponownie albo odpowiedz w Skrzynce odbiorczej.",
                 "answerWithdrawn": "Wcześniejsza odpowiedź na „{question}” została wycofana. Czeka na nową."

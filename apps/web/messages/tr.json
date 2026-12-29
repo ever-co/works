@@ -4513,6 +4513,10 @@
                 "runInterruptedSaved": "Çalıştırma yarıda kesildi. Şimdiye kadar değiştirilenler {branch} dalına kaydedildi. Bu Görevin sonraki çalıştırması oradan devam eder.",
                 "runFailedSaved": "Çalıştırma başarısız oldu. Şimdiye kadar değiştirilenler {branch} dalına kaydedildi. Bu Görevin sonraki çalıştırması oradan devam eder.",
                 "runEndedNotSaved": "Çalıştırma erken sona erdi ve değişiklikleri kaydedilemedi.",
+                "runTimeLimitSaved": "Çalıştırma, {minutes} dakikalık süre sınırına ulaştı. Şimdiye kadar değiştirilenler {branch} dalına kaydedildi. Bu Görevin sonraki çalıştırması oradan devam eder.",
+                "runTimeLimitNotSaved": "Çalıştırma, {minutes} dakikalık süre sınırına ulaştı. Değişiklikleri kaydedilemedi.",
+                "runTimeLimitNoChanges": "Çalıştırma, {minutes} dakikalık süre sınırına ulaştı. Hiçbir dosyayı değiştirmemişti.",
+                "runTimeLimit": "Çalıştırma, {minutes} dakikalık süre sınırına ulaştı.",
                 "answerRoutingFailed": "Kaydedildi, ancak sorunun yanıtı olarak çalıştırmaya gönderilemedi. Soruyu gelen kutusunda kontrol edin ve hâlâ açıksa orada yanıtlayın.",
                 "answerTooLong": "Kaydedildi, ancak sorunun yanıtı olarak gönderilmedi: {limit} karakterden uzun. Kısaltıp yeniden gönderin veya gelen kutusunda yanıtlayın.",
                 "answerWithdrawn": "\"{question}\" için verilen önceki yanıt geri çekildi. Yeni bir yanıt bekleniyor."

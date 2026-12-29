@@ -4544,6 +4544,10 @@
                 "runInterruptedSaved": "Die Ausführung wurde unterbrochen. Was bisher geändert wurde, ist im Branch {branch} gespeichert. Die nächste Ausführung dieser Aufgabe macht dort weiter.",
                 "runFailedSaved": "Die Ausführung ist fehlgeschlagen. Was bisher geändert wurde, ist im Branch {branch} gespeichert. Die nächste Ausführung dieser Aufgabe macht dort weiter.",
                 "runEndedNotSaved": "Die Ausführung endete vorzeitig, und ihre Änderungen konnten nicht gespeichert werden.",
+                "runTimeLimitSaved": "Die Ausführung hat ihr Zeitlimit von {minutes} Min. erreicht. Was bisher geändert wurde, ist im Branch {branch} gespeichert. Die nächste Ausführung dieser Aufgabe macht dort weiter.",
+                "runTimeLimitNotSaved": "Die Ausführung hat ihr Zeitlimit von {minutes} Min. erreicht. Ihre Änderungen konnten nicht gespeichert werden.",
+                "runTimeLimitNoChanges": "Die Ausführung hat ihr Zeitlimit von {minutes} Min. erreicht. Sie hatte keine Dateien geändert.",
+                "runTimeLimit": "Die Ausführung hat ihr Zeitlimit von {minutes} Min. erreicht.",
                 "answerRoutingFailed": "Gespeichert, konnte aber nicht als Antwort auf die Frage an die Ausführung gesendet werden. Sehen Sie sich die Frage im Posteingang an und antworten Sie dort, falls sie noch offen ist.",
                 "answerTooLong": "Gespeichert, aber nicht als Antwort auf die Frage gesendet: Der Text ist länger als {limit} Zeichen. Kürzen Sie ihn und senden Sie ihn erneut, oder antworten Sie im Posteingang.",
                 "answerWithdrawn": "Die frühere Antwort auf „{question}“ wurde zurückgenommen. Eine neue steht noch aus."
