@@ -230,6 +230,42 @@ describe('InboxService.answerParkedTaskQuestion', () => {
         expect(store.rows.get('i1')?.status).toBe('open');
     });
 
+    it('hands the answer to a run that asked and is still running its checks', async () => {
+        const { service, store, steering } = build({
+            row: makeRow({ sourceType: 'agent-run' }),
+            run: { ...PARKED_RUN, status: 'running' },
+        });
+
+        const outcome = await service.answerParkedTaskQuestion({
+            taskId: 't1',
+            userId: 'u1',
+            text: ANSWER,
+        });
+
+        expect(outcome).toMatchObject({ answered: true, delivered: true, agentId: 'agent-asker' });
+        expect(steering.steer).toHaveBeenCalledWith(
+            expect.objectContaining({ runId: 'run-1', message: ANSWER }),
+        );
+        expect(steering.resume).not.toHaveBeenCalled();
+        expect(store.rows.get('i1')?.status).toBe('answered');
+    });
+
+    it('leaves a live run without a question to steering', async () => {
+        const { service, steering } = build({
+            row: makeRow({ sourceType: 'agent-run' }),
+            run: { ...PARKED_RUN, status: 'running', awaitingInput: false },
+        });
+
+        const outcome = await service.answerParkedTaskQuestion({
+            taskId: 't1',
+            userId: 'u1',
+            text: ANSWER,
+        });
+
+        expect(outcome.answered).toBe(false);
+        expect(steering.steer).not.toHaveBeenCalled();
+    });
+
     it('leaves a review run alone', async () => {
         const { service, steering } = build({
             run: { ...PARKED_RUN, delegationScope: agentReviewRunScope() },

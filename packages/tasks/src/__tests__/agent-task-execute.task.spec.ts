@@ -1757,6 +1757,63 @@ describe('agentTaskExecuteTask — Task ownership IDOR guard', () => {
                 );
             });
 
+            describe('when somebody stops the run after the Agent was done', () => {
+                const askToStop = () =>
+                    runs.findById.mockResolvedValue({
+                        id: 'run-1',
+                        status: 'running',
+                        interruptRequested: true,
+                    });
+                const expectStoppedWithItsWork = () => {
+                    expect(taskWorkspace.finalizeRun).not.toHaveBeenCalled();
+                    expect(taskWorkspace.keepUnfinishedRun).toHaveBeenCalledTimes(1);
+                    expect(
+                        taskWorkspace.keepUnfinishedRun.mock.invocationCallOrder[0],
+                    ).toBeLessThan(runs.markCompleted.mock.invocationCallOrder[0]);
+                    expect(runDenorm.recordTerminal.mock.calls).toEqual([
+                        [OWNED_TASK_ID, 'run-1', 'completed'],
+                    ]);
+                    expect(taskChat.post.mock.calls).toEqual([
+                        [
+                            OWNER,
+                            expect.objectContaining({
+                                messageKey: 'deliveryPosts.runInterruptedSaved',
+                            }),
+                        ],
+                    ]);
+                };
+
+                beforeEach(() => {
+                    runner.execute.mockResolvedValue({ status: 'dispatched' });
+                });
+
+                it.each(['green', 'red'])(
+                    'during its checks, which end %s: no pull request is opened',
+                    async (gateStatus) => {
+                        useRequiredGate();
+                        gateRunner.runChecks.mockImplementation(async () => {
+                            askToStop();
+                            return { ...RED_GATE, gateStatus };
+                        });
+
+                        const result = await registeredConfig.run(basePayload(OWNED_TASK_ID));
+
+                        expect(result).toMatchObject({ status: 'interrupted' });
+                        expectStoppedWithItsWork();
+                        expect(escalations.record).not.toHaveBeenCalled();
+                    },
+                );
+
+                it('without any checks: no pull request is opened', async () => {
+                    askToStop();
+
+                    const result = await registeredConfig.run(basePayload(OWNED_TASK_ID));
+
+                    expect(result).toMatchObject({ status: 'interrupted' });
+                    expectStoppedWithItsWork();
+                });
+            });
+
             describe('when somebody cancels the run', () => {
                 const JOB = { ctx: { run: { id: 'job-1' } } };
                 let answerOfAgent: (result: { status: string }) => void;

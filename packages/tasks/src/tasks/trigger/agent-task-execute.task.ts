@@ -266,6 +266,25 @@ async function endForTask(
 }
 
 /**
+ * Whether a person stopped the run once its Agent was done. The Agent looks for a stop only
+ * between its own steps, so the job looks before it opens a pull request.
+ */
+async function stopAfterAgent(
+    runs: AgentRunRepository,
+    runId: string,
+): Promise<'cancelled' | 'interrupted' | null> {
+    try {
+        const row = await runs.findById(runId);
+        if (row?.status === 'cancelled') return 'cancelled';
+        const isAskedToStop = row?.status === 'running' && row.interruptRequested === true;
+        return isAskedToStop ? 'interrupted' : null;
+    } catch {
+        // The row cannot be read: nothing says that somebody stopped the run.
+        return null;
+    }
+}
+
+/**
  * Has the run spent its own cap? Asked only for a run that has one. A check the
  * worker cannot reach does not stop the run: the loop asks again before its
  * next model call.
@@ -876,17 +895,26 @@ export const agentTaskExecuteTask = task<'agent-task-execute', AgentTaskExecuteP
                 await recordEnd('cancelled');
                 await finishCancelled();
             });
+            const finishInterrupted = async (): Promise<void> => {
+                await keepWork();
+                await runs.markCompleted(
+                    claimedRunId,
+                    'Interrupted by the user after the work of the Agent.',
+                );
+                await finishEarly('completed', 'interrupted');
+            };
             /**
-             * The answer of the job when somebody cancelled the run after the Agent was done.
-             * The process goes on while its cancel hook runs, and a cancelled run opens no pull
-             * request.
+             * The answer of the job when somebody stopped the run after the Agent was done. The
+             * process of a cancelled run goes on while its cancel hook runs, and a stopped run
+             * opens no pull request.
              */
-            const endIfCancelled = async () => {
-                const state = await endForTask(runs, claimedRunId, 'completed');
-                if (state !== 'cancelled') return null;
-                await finishCancelled();
+            const endIfStopped = async () => {
+                const stop = await stopAfterAgent(runs, claimedRunId);
+                if (!stop) return null;
+                if (stop === 'cancelled') await finishCancelled();
+                else await finishInterrupted();
                 return {
-                    status: 'cancelled',
+                    status: stop,
                     agentId: agent.id,
                     taskId: payload.taskId,
                     runId: claimedRunId,
@@ -1261,8 +1289,8 @@ export const agentTaskExecuteTask = task<'agent-task-execute', AgentTaskExecuteP
                         dedupKey: payload.dedupKey,
                     };
                 }
-                const cancelledAtChecks = await endIfCancelled();
-                if (cancelledAtChecks) return cancelledAtChecks;
+                const stoppedAtChecks = await endIfStopped();
+                if (stoppedAtChecks) return stoppedAtChecks;
 
                 // The loop can also exit through a `break` (budget cap, or an
                 // iterate attempt whose agent loop never completed), which
@@ -1557,8 +1585,8 @@ export const agentTaskExecuteTask = task<'agent-task-execute', AgentTaskExecuteP
                     gateOutcome.results.every((checkResult) => checkResult.status === 'green')
                         ? { checksPassed: gateOutcome.results.length }
                         : undefined;
-                const cancelledBeforeEnd = await endIfCancelled();
-                if (cancelledBeforeEnd) return cancelledBeforeEnd;
+                const stoppedBeforeEnd = await endIfStopped();
+                if (stoppedBeforeEnd) return stoppedBeforeEnd;
                 // From here on the work is on its way to its pull request: nothing else saves it.
                 whenCancelled(ctx?.run?.id, () => finishRun('cancelled'));
                 let finalize: Awaited<ReturnType<TaskWorkspaceService['finalizeRun']>>;

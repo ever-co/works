@@ -179,6 +179,8 @@ The response tells you which of two things happened:
 
 In Task chat, posting a message while a run is live steers that run rather than dispatching a second one.
 
+A message queued into a Task run whose Agent is done already, while its checks run or its pull request is opened, is not lost: the Agent's [next run starts with it](./task-isolation.md#when-a-run-is-finished).
+
 On the session detail the message box appears whenever the run is live **or** awaiting input, with **Interrupt** beside it while the run is `running` and **Cancel** while it is open at all. The two outcomes read back as _"Message queued — it will be injected into the live run."_ and _"This run already finished — start a new run to continue."_ Every steer, interrupt and resume is stamped into the run's own log under the `steering` step, carrying the acting user — best-effort, so an audit-row failure never fails the control action it describes.
 
 ## Interrupting
@@ -188,6 +190,8 @@ POST /api/agents/:id/runs/:runId/interrupt
 ```
 
 asks for a **cooperative stop**. The tool loop honours it at its next per-iteration checkpoint, so the run halts _between_ iterations and completes with a summary instead of being killed mid-call. If the run is already terminal you get a `409` — unlike steering, there is no meaningful fallback.
+
+A Task run can also be interrupted once its Agent is done, while its checks run: it then ends without a pull request, and what it changed is [saved on the Task's branch](./task-isolation.md#when-a-run-does-not-end-well).
 
 To kill a run outright, use the existing `POST /api/agents/:id/runs/:runId/cancel`.
 
