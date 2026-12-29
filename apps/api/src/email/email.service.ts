@@ -778,7 +778,10 @@ export class EmailService {
         return pinned;
     }
 
-    /** The Agent's own address of the message that is answered, when the Agent may send from it. */
+    /**
+     * The Agent's own address of the message that is answered, when a mail can leave from it now.
+     * One that still waits for its confirmation is passed over: the primary address may send already.
+     */
     private async resolveAnsweringAddress(
         userId: string,
         agentId: string,
@@ -786,7 +789,9 @@ export class EmailService {
     ): Promise<TenantEmailAddress | null> {
         if (answered?.agentId !== agentId) return null;
         const addresses = await this.usableOutboundAddresses(userId, agentId);
-        return addresses.find(({ id }) => id === answered.emailAddressId) ?? null;
+        const writtenTo = addresses.find(({ id }) => id === answered.emailAddressId);
+        if (!writtenTo || !senderView(writtenTo).canSend) return null;
+        return writtenTo;
     }
 
     /** The addresses assigned to an Agent for sending that still can, the primary one first. */
