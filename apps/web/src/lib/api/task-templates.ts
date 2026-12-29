@@ -4,7 +4,9 @@ import type { Task } from './tasks';
 import type {
     InstantiateTemplateInput,
     SaveTaskTemplateInput,
+    TaskTemplatePlace,
     TaskTemplateRow,
+    TaskTemplateStepAgents,
 } from './task-templates.shared';
 
 export type { InstantiateTemplateInput, TaskTemplateRow } from './task-templates.shared';
@@ -36,6 +38,19 @@ export const taskTemplatesAPI = {
             if (isNoSuchTemplate(error)) return null;
             throw error;
         }
+    },
+
+    /** Who does which step of each workflow when it starts in this place now. */
+    async stepAgents(place: TaskTemplatePlace = {}) {
+        const query = new URLSearchParams();
+        for (const [key, id] of Object.entries(place)) {
+            if (id) query.set(key, id);
+        }
+        const suffix = query.size > 0 ? `?${query}` : '';
+        return serverFetch<{ data: TaskTemplateStepAgents[] }>(
+            `/task-templates/step-agents${suffix}`,
+            { method: 'GET' },
+        );
     },
 
     async create(input: SaveTaskTemplateInput & { slug: string }) {

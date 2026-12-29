@@ -18,7 +18,7 @@ import { readableErrorMessage } from '@/lib/readable-error-message';
 /** Matches the bulk Agent read the Teams and Skills surfaces already do. */
 const AGENT_PICKER_LIMIT = 100;
 /** The one more tells whether the server has others than the ones shown. */
-const AGENT_READ_LIMIT = AGENT_PICKER_LIMIT + 1;
+export const AGENT_READ_LIMIT = AGENT_PICKER_LIMIT + 1;
 
 /**
  * How an Agent's status is PRESENTED in the picker — icon + badge tone,

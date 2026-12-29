@@ -246,6 +246,27 @@ export class AgentRepository {
     }
 
     /**
+     * The person's own Agents in this workspace that were made from one of these ready-made ones,
+     * oldest first. Archived ones are left out: they take no new Tasks.
+     */
+    async findByUserAndTemplateSlugs(
+        userId: string,
+        templateSlugs: readonly string[],
+        ownershipScope?: OwnershipScope,
+    ): Promise<Agent[]> {
+        if (templateSlugs.length === 0) return [];
+        const branches = ownershipWhere<Agent>(userId, ownershipScope);
+        return this.repository.find({
+            where: branches.map((branch) => ({
+                ...branch,
+                templateSlug: In([...templateSlugs]),
+                status: Not(AgentStatus.ARCHIVED),
+            })),
+            order: { createdAt: 'ASC' },
+        });
+    }
+
+    /**
      * AW-20 — the person's Agent on `lane`, in any of their workspaces,
      * archived or not. `uq_agents_user_lane` lets a person hold one such
      * row, and while it exists no other Agent of theirs can take the lane.

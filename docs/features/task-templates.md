@@ -24,20 +24,28 @@ That catalog produces **one** Task. The other kind of template produces a whole 
 4. Fill **Feature name** and **Feature description** — the same two inputs the blank form calls Title and Description — and pick a **Work** if the tree should be filed under one.
 5. **Create workflow** expands the tree and lands you on the parent Task's detail page.
 
-Under the dropdown, **Will create a parent Task plus N sub-tasks** previews the steps in order and marks each one carrying an _approval_ gate.
+Under the dropdown, **Will create a parent Task plus N sub-tasks** previews the steps in order and marks each one carrying an _approval_ gate. **Who does what** shows beside each step the Agent that gets it, and you can choose another one, or **Nobody yet**, before you start.
+
+A step gets, in this order:
+
+1. The Agent you choose here.
+2. The Agent the step names itself.
+3. Your own Agent made from the [ready-made Agent](./agents.md#ready-made-agents) the step is written for: one of the same Work, Mission or Idea first, then one for your whole Workspace, the oldest first. A paused Agent is taken only when there is no other, and the page says that it is paused.
+
+Where you have no such Agent, **Add Planner** (or whichever the step is written for) makes it as a draft and puts it on the step. Otherwise the step stays open, and you can assign somebody later. An Agent you made before the platform kept where it came from is not found by itself: choose it in the list.
 
 What each step turns into:
 
-| The step carries        | The created sub-task gets                                                                                                      |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| A **prompt**            | Your feature description, then an `## Agent prompt` heading holding the step's prompt — which is what the Agent actually reads |
-| A **`dependsOn`** entry | A blocker row pointing at that step's sub-task, so this step cannot reach In progress or Done while the one it needs is open   |
-| A bound **Agent**       | An Agent assignee row — the kind of assignment no other screen creates                                                         |
-| **`requiresApproval`**  | An approver row for you, plus _require all approvers_, so the step cannot reach Done unapproved                                |
+| The step carries         | The created sub-task gets                                                                                                      |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| A **prompt**             | Your feature description, then an `## Agent prompt` heading holding the step's prompt — which is what the Agent actually reads |
+| A **`dependsOn`** entry  | A blocker row pointing at that step's sub-task, so this step cannot reach In progress or Done while the one it needs is open   |
+| An **Agent** (see above) | An Agent assignee row — the kind of assignment no other screen creates                                                         |
+| **`requiresApproval`**   | An approver row for you, plus _require all approvers_, so the step cannot reach Done unapproved                                |
 
 Parent and children are all created in **To do** (not Backlog), at **P2** unless the caller sends another priority, carrying the template's labels and the Work / Mission / Idea you chose on the form. The parent's description records `Instantiated from template: <name> (<slug>)`.
 
-Your workflow templates live under **My workflows**, at the top of `/tasks/templates` and above the single-Task catalog. Each card lists the steps in order, flags the ones that require approval, names the agent template a step is bound to, and carries **Edit** and a delete button — deleting a template keeps every Task already created from it. The first time that list is ever read, the platform seeds one for you: **Compound Engineering Workflow** (`compound-engineering-workflow`), nine steps — _Write spec → Plan implementation → Plan review → Revise plan from review → Implement → AI review → Apply review fixes → Update wiki → Review & Deploy_, the last one deliberately a human step with no agent.
+Your workflow templates live under **My workflows**, at the top of `/tasks/templates` and above the single-Task catalog. Each card lists the steps in order, flags the ones that require approval, names who does each step when you start it now (or **Nobody yet**, with the ready-made Agent it is written for), and carries **Edit** and a delete button — deleting a template keeps every Task already created from it. The first time that list is ever read, the platform seeds one for you: **Compound Engineering Workflow** (`compound-engineering-workflow`), nine steps — _Write spec → Plan implementation → Plan review → Revise plan from review → Implement → AI review → Apply review fixes → Update wiki → Review & Deploy_, the last one deliberately a human step with no agent.
 
 ### Writing your own workflow
 
@@ -49,13 +57,14 @@ Saving replaces the list of steps. A step can carry settings that this form only
 
 The same is available through the API:
 
-| Endpoint                                   | What it does                                                                                                          |
-| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
-| `GET /api/task-templates`                  | Your templates with their steps embedded. Seeds the default template on your first call.                              |
-| `POST /api/task-templates`                 | Create one: `name`, optional `slug` / `description` / `labels`, and **1–30** `steps`.                                 |
-| `PATCH /api/task-templates/:id`            | Update. A supplied `steps` array **replaces** the step list wholesale.                                                |
-| `DELETE /api/task-templates/:id`           | Delete the template. Tasks already instantiated from it are untouched.                                                |
-| `POST /api/task-templates/:id/instantiate` | The expansion above: `title`, plus optional `description`, `workId`, `missionId`, `ideaId`, `branchName`, `priority`. |
+| Endpoint                                   | What it does                                                                                                                                                                                                                  |
+| ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET /api/task-templates`                  | Your templates with their steps embedded. Seeds the default template on your first call.                                                                                                                                      |
+| `POST /api/task-templates`                 | Create one: `name`, optional `slug` / `description` / `labels`, and **1–30** `steps`.                                                                                                                                         |
+| `PATCH /api/task-templates/:id`            | Update. A supplied `steps` array **replaces** the step list wholesale.                                                                                                                                                        |
+| `DELETE /api/task-templates/:id`           | Delete the template. Tasks already instantiated from it are untouched.                                                                                                                                                        |
+| `POST /api/task-templates/:id/instantiate` | The expansion above: `title`, plus optional `description`, `workId`, `missionId`, `ideaId`, `branchName`, `priority`, and `agents`: who does which step, by position (`{ "0": "<agent id>", "2": null }`, `null` for nobody). |
+| `GET /api/task-templates/step-agents`      | Who does each step of your templates when they start now. Optional `workId`, `missionId`, `ideaId`: where they start.                                                                                                         |
 
 A step that depends on a position which does not exist, on itself, or on a cycle is rejected at write time — so a stored template is always one that can actually expand.
 

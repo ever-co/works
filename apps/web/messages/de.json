@@ -3333,6 +3333,30 @@
                     "workspace-coordinator": {
                         "title": "Leitet Arbeit an die richtige Stelle",
                         "description": "Nimmt an, was Sie übergeben, findet heraus, welcher Teil des Teams zuständig ist, und gibt es weiter. Ist das nicht eindeutig, fragt er zuerst Sie."
+                    },
+                    "starter-spec-writer": {
+                        "title": "Spezifikationen, nach denen man bauen kann",
+                        "description": "Macht aus einer Idee eine Spezifikation mit Zielen, Grenzen, User Stories, Daten und Bedingungen, die zeigen, wann sie fertig ist. Fragt nach, wo die Idee etwas offen lässt."
+                    },
+                    "starter-planner": {
+                        "title": "Pläne in überprüfbaren Schritten",
+                        "description": "Macht aus einer freigegebenen Spezifikation einen Plan: welche Dateien sich ändern, in welcher Reihenfolge, mit welchen Tests und Risiken. Arbeitet die Anmerkungen eines Reviews ein."
+                    },
+                    "starter-review-coordinator": {
+                        "title": "Reviews von Plänen und Änderungen",
+                        "description": "Prüft einen Plan oder eine Änderung auf Fehler, Lücken, Sicherheit und fehlende Tests und listet auf, was sich ändern muss, das Schwerwiegendste zuerst. Ändert selbst nichts."
+                    },
+                    "starter-plan-executor": {
+                        "title": "Baut, was ein freigegebener Plan vorgibt",
+                        "description": "Folgt einem freigegebenen Plan vom ersten bis zum letzten Schritt auf dem Branch der Aufgabe, mit Tests und kleinen Commits. Hält an und fragt, wo der Plan nicht zum Code passt."
+                    },
+                    "starter-senior-dev": {
+                        "title": "Korrekturen für bestätigte Befunde",
+                        "description": "Prüft die Befunde eines Reviews, behebt die echten mit je einem Test und sagt, warum die anderen nicht geändert werden."
+                    },
+                    "starter-librarian": {
+                        "title": "Hält das Wissen aktuell",
+                        "description": "Schreibt auf, was gebaut wurde, welche Entscheidungen fielen und was noch zu tun ist, damit die nächste Person es findet. Korrigiert Seiten, die nicht mehr stimmen."
                     }
                 }
             },
@@ -4573,6 +4597,13 @@
                 "reviewLimitReached": "Diese Aufgabe hat alle automatischen Prüfungen aufgebraucht. Bitten Sie eine Person um die Freigabe.",
                 "reviewNotPossible": "Ein Agent kann diese Aufgabe so nicht prüfen. Sehen Sie nach, ob der Pull Request offen und nicht zu groß ist, oder wählen Sie jemand anderen.",
                 "reviewTryLater": "Die Prüfung konnte gerade nicht gestartet werden. Versuchen Sie es in ein paar Minuten noch einmal."
+            },
+            "stepAgents": {
+                "title": "Wer macht was",
+                "nobody": "Noch niemand",
+                "add": "{name} hinzufügen",
+                "loadFailed": "Wer welchen Schritt macht, konnte nicht geladen werden. Beim Start bekommt trotzdem jeder Schritt seinen Agenten.",
+                "agentGone": "Der für den Schritt „{step}“ gewählte Agent kann nicht mehr verwendet werden. Wählen Sie einen anderen."
             },
             "partAccess": {
                 "changes": "Nur die Mitglieder des Works dieser Aufgabe können die Codeänderungen sehen.",

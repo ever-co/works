@@ -3302,6 +3302,30 @@
                     "workspace-coordinator": {
                         "title": "Kieruje pracę we właściwe miejsce",
                         "description": "Przyjmuje to, co mu przekażesz, ustala, która część zespołu się tym zajmuje, i przekazuje dalej. Gdy nie jest to jasne, najpierw pyta Ciebie."
+                    },
+                    "starter-spec-writer": {
+                        "title": "Specyfikacje, z których da się budować",
+                        "description": "Zamienia pomysł w specyfikację z celami, granicami, historiami użytkowników, danymi i warunkami, które mówią, kiedy jest gotowa. Pyta tam, gdzie pomysł zostawia coś otwartego."
+                    },
+                    "starter-planner": {
+                        "title": "Plany w krokach, które można sprawdzić",
+                        "description": "Zamienia zatwierdzoną specyfikację w plan: które pliki się zmienią, w jakiej kolejności, z jakimi testami i ryzykiem. Uwzględnia uwagi z przeglądu."
+                    },
+                    "starter-review-coordinator": {
+                        "title": "Przeglądy planów i zmian",
+                        "description": "Sprawdza plan lub zmianę pod kątem błędów, luk, bezpieczeństwa i brakujących testów, a potem wypisuje, co trzeba zmienić, od najpoważniejszych. Sam niczego nie zmienia."
+                    },
+                    "starter-plan-executor": {
+                        "title": "Buduje to, co mówi zatwierdzony plan",
+                        "description": "Realizuje zatwierdzony plan od pierwszego do ostatniego kroku na gałęzi Zadania, z testami i małymi commitami. Zatrzymuje się i pyta, gdy plan nie pasuje do kodu."
+                    },
+                    "starter-senior-dev": {
+                        "title": "Poprawki potwierdzonych uwag",
+                        "description": "Sprawdza uwagi z przeglądu, poprawia te prawdziwe, każdą z testem, i mówi, dlaczego pozostałe nie są zmieniane."
+                    },
+                    "starter-librarian": {
+                        "title": "Dba o aktualność wiedzy",
+                        "description": "Zapisuje, co powstało, jakie decyzje zapadły i co zostało do zrobienia, żeby następna osoba to znalazła. Poprawia strony, które już nie pasują."
                     }
                 }
             },
@@ -4542,6 +4566,13 @@
                 "reviewLimitReached": "To zadanie wykorzystało wszystkie automatyczne recenzje. Poproś człowieka o zatwierdzenie.",
                 "reviewNotPossible": "Agent nie może zrecenzować tego zadania w obecnym stanie. Sprawdź, czy pull request jest otwarty i nie za duży, albo wybierz kogoś innego.",
                 "reviewTryLater": "Nie udało się teraz uruchomić recenzji. Spróbuj ponownie za kilka minut."
+            },
+            "stepAgents": {
+                "title": "Kto co robi",
+                "nobody": "Jeszcze nikt",
+                "add": "Dodaj: {name}",
+                "loadFailed": "Nie udało się wczytać, kto wykonuje który krok. Przy starcie każdy krok i tak dostanie swojego agenta.",
+                "agentGone": "Agent wybrany dla kroku „{step}” nie może już być używany. Wybierz innego."
             },
             "partAccess": {
                 "changes": "Tylko członkowie Work tego Zadania widzą zmiany w kodzie.",

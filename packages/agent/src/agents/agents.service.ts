@@ -123,6 +123,8 @@ export interface CreateAgentInput {
      * Agent, exactly as before.
      */
     lane?: string | null;
+    /** The ready-made Agent it is made from. Set by `AgentTemplatesService`, never by a request. */
+    templateSlug?: string | null;
     aiProviderId?: string | null;
     modelId?: string | null;
     maxSkillContextTokens?: number;
@@ -663,6 +665,7 @@ export class AgentsService {
                 // and provisioning treats that rejection as "this lane is
                 // already filled" rather than as an error.
                 lane: input.lane ?? null,
+                templateSlug: input.templateSlug ?? null,
                 aiProviderId: input.aiProviderId ?? null,
                 modelId: input.modelId ?? null,
                 maxSkillContextTokens: input.maxSkillContextTokens ?? 4000,

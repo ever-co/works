@@ -3302,6 +3302,30 @@
                     "workspace-coordinator": {
                         "title": "Meneruskan pekerjaan ke tempat yang tepat",
                         "description": "Menerima apa pun yang Anda serahkan, mencari bagian tim mana yang menanganinya, lalu meneruskannya. Jika tidak jelas, ia bertanya dulu kepada Anda."
+                    },
+                    "starter-spec-writer": {
+                        "title": "Spesifikasi yang siap dikerjakan",
+                        "description": "Mengubah ide menjadi spesifikasi berisi tujuan, batasan, cerita pengguna, data, dan syarat kapan pekerjaan selesai. Bertanya jika ada yang belum jelas."
+                    },
+                    "starter-planner": {
+                        "title": "Rencana dengan langkah yang bisa diperiksa",
+                        "description": "Mengubah spesifikasi yang disetujui menjadi rencana: berkas mana yang berubah, dengan urutan apa, pengujian dan risikonya. Memasukkan catatan tinjauan ke dalamnya."
+                    },
+                    "starter-review-coordinator": {
+                        "title": "Tinjauan rencana dan perubahan",
+                        "description": "Memeriksa rencana atau perubahan untuk mencari kesalahan, celah, keamanan, dan pengujian yang kurang, lalu mendaftar apa yang harus diubah, yang paling serius lebih dulu. Tidak mengubah apa pun sendiri."
+                    },
+                    "starter-plan-executor": {
+                        "title": "Membangun sesuai rencana yang disetujui",
+                        "description": "Mengikuti rencana yang disetujui dari langkah pertama sampai terakhir di cabang Tugas, dengan pengujian dan commit kecil. Berhenti dan bertanya jika rencana tidak cocok dengan kode."
+                    },
+                    "starter-senior-dev": {
+                        "title": "Perbaikan untuk temuan yang terbukti",
+                        "description": "Memeriksa temuan tinjauan, memperbaiki yang memang benar dengan satu pengujian untuk masing-masing, dan menjelaskan mengapa yang lain tidak diubah."
+                    },
+                    "starter-librarian": {
+                        "title": "Menjaga pengetahuan tetap mutakhir",
+                        "description": "Mencatat apa yang dibangun, keputusan yang diambil, dan apa yang tersisa agar orang berikutnya menemukannya. Memperbaiki halaman yang tidak sesuai lagi."
                     }
                 }
             },
@@ -4542,6 +4566,13 @@
                 "reviewLimitReached": "Tugas ini sudah memakai semua peninjauan otomatisnya. Minta seseorang untuk menyetujuinya.",
                 "reviewNotPossible": "Agen tidak dapat meninjau Tugas ini dalam keadaan sekarang. Pastikan pull request-nya terbuka dan tidak terlalu besar, atau pilih yang lain.",
                 "reviewTryLater": "Peninjauan tidak dapat dimulai saat ini. Coba lagi dalam beberapa menit."
+            },
+            "stepAgents": {
+                "title": "Siapa mengerjakan apa",
+                "nobody": "Belum ada",
+                "add": "Tambahkan {name}",
+                "loadFailed": "Siapa yang mengerjakan setiap langkah tidak dapat dimuat. Setiap langkah tetap mendapat Agennya saat Anda memulai.",
+                "agentGone": "Agen yang dipilih untuk langkah “{step}” tidak dapat digunakan lagi. Pilih yang lain."
             },
             "partAccess": {
                 "changes": "Hanya anggota Work dari Tugas ini yang dapat melihat perubahan kodenya.",

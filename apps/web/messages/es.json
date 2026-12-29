@@ -3333,6 +3333,30 @@
                     "workspace-coordinator": {
                         "title": "Lleva el trabajo a quien corresponde",
                         "description": "Recibe lo que le entregas, averigua qué parte del equipo se ocupa de ello y se lo pasa. Si no está claro, te pregunta primero."
+                    },
+                    "starter-spec-writer": {
+                        "title": "Especificaciones con las que se puede construir",
+                        "description": "Convierte una idea en una especificación con objetivos, límites, historias de usuario, datos y condiciones que indican cuándo está terminada. Pregunta donde la idea deja algo abierto."
+                    },
+                    "starter-planner": {
+                        "title": "Planes en pasos que se pueden comprobar",
+                        "description": "Convierte una especificación aprobada en un plan: qué archivos cambian, en qué orden, con qué pruebas y riesgos. Incorpora los comentarios de una revisión."
+                    },
+                    "starter-review-coordinator": {
+                        "title": "Revisiones de planes y cambios",
+                        "description": "Revisa un plan o un cambio en busca de errores, huecos, seguridad y pruebas que faltan, y enumera lo que debe cambiar, lo más grave primero. No cambia nada por su cuenta."
+                    },
+                    "starter-plan-executor": {
+                        "title": "Construye lo que dice un plan aprobado",
+                        "description": "Sigue un plan aprobado del primer paso al último en la rama de la Tarea, con pruebas y commits pequeños. Se detiene y pregunta donde el plan no encaja con el código."
+                    },
+                    "starter-senior-dev": {
+                        "title": "Arreglos de los hallazgos confirmados",
+                        "description": "Comprueba los hallazgos de una revisión, arregla los reales con una prueba para cada uno y explica por qué los demás no se cambian."
+                    },
+                    "starter-librarian": {
+                        "title": "Mantiene el conocimiento al día",
+                        "description": "Anota lo que se construyó, qué decisiones se tomaron y qué queda por hacer, para que la siguiente persona lo encuentre. Corrige las páginas que ya no encajan."
                     }
                 }
             },
@@ -4573,6 +4597,13 @@
                 "reviewLimitReached": "Esta Tarea ha usado todas sus revisiones automáticas. Pide a una persona que la apruebe.",
                 "reviewNotPossible": "Un Agente no puede revisar esta Tarea tal como está. Comprueba que su pull request esté abierta y no sea demasiado grande, o elige a otra persona o Agente.",
                 "reviewTryLater": "La revisión no se pudo iniciar ahora. Inténtalo de nuevo en unos minutos."
+            },
+            "stepAgents": {
+                "title": "Quién hace qué",
+                "nobody": "Nadie todavía",
+                "add": "Añadir {name}",
+                "loadFailed": "No se pudo cargar quién hace cada paso. Al empezar, cada paso recibe igualmente su Agente.",
+                "agentGone": "El Agente elegido para el paso «{step}» ya no se puede usar. Elige otro."
             },
             "partAccess": {
                 "changes": "Solo los miembros del Work de esta Tarea pueden ver los cambios de código.",

@@ -3333,6 +3333,30 @@
                     "workspace-coordinator": {
                         "title": "Confie le travail au bon endroit",
                         "description": "Prend ce que vous lui confiez, trouve quelle partie de l'équipe en est responsable et le transmet. Si ce n'est pas évident, il vous demande d'abord."
+                    },
+                    "starter-spec-writer": {
+                        "title": "Des spécifications prêtes à être réalisées",
+                        "description": "Transforme une idée en spécification : objectifs, limites, récits utilisateur, données et conditions qui disent quand c'est terminé. Pose une question là où l'idée reste floue."
+                    },
+                    "starter-planner": {
+                        "title": "Des plans en étapes vérifiables",
+                        "description": "Transforme une spécification approuvée en plan : quels fichiers changent, dans quel ordre, avec quels tests et quels risques. Y intègre les remarques d'une revue."
+                    },
+                    "starter-review-coordinator": {
+                        "title": "Revues de plans et de modifications",
+                        "description": "Vérifie un plan ou une modification : erreurs, oublis, sécurité et tests manquants. Liste ce qui doit changer, le plus grave d'abord. Ne modifie rien lui-même."
+                    },
+                    "starter-plan-executor": {
+                        "title": "Réalise ce que dit un plan approuvé",
+                        "description": "Suit un plan approuvé de la première à la dernière étape sur la branche de la Tâche, avec des tests et de petits commits. S'arrête et demande là où le plan ne correspond pas au code."
+                    },
+                    "starter-senior-dev": {
+                        "title": "Corrections des problèmes confirmés",
+                        "description": "Vérifie les remarques d'une revue, corrige celles qui sont fondées avec un test pour chacune, et explique pourquoi les autres ne changent rien."
+                    },
+                    "starter-librarian": {
+                        "title": "Garde les connaissances à jour",
+                        "description": "Note ce qui a été réalisé, les décisions prises et ce qui reste à faire, pour que la personne suivante le retrouve. Corrige les pages qui ne sont plus justes."
                     }
                 }
             },
@@ -4573,6 +4597,13 @@
                 "reviewLimitReached": "Cette Tâche a utilisé toutes ses relectures automatiques. Demandez à une personne de l'approuver.",
                 "reviewNotPossible": "Un Agent ne peut pas relire cette Tâche en l'état. Vérifiez que sa pull request est ouverte et pas trop grande, ou choisissez quelqu'un d'autre.",
                 "reviewTryLater": "La relecture n'a pas pu démarrer pour le moment. Réessayez dans quelques minutes."
+            },
+            "stepAgents": {
+                "title": "Qui fait quoi",
+                "nobody": "Personne pour l'instant",
+                "add": "Ajouter {name}",
+                "loadFailed": "Impossible de charger qui fait quelle étape. Chaque étape reçoit quand même son Agent au démarrage.",
+                "agentGone": "L’Agent choisi pour l’étape « {step} » ne peut plus être utilisé. Choisissez-en un autre."
             },
             "partAccess": {
                 "changes": "Seuls les membres du Work de cette Tâche peuvent voir les modifications du code.",

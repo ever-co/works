@@ -10,7 +10,8 @@ import { AgentFileService } from './agent-file.service';
 import type { AgentDto } from './types';
 import type { AgentGuardrails } from './guardrails';
 import { AgentTemplateSetupFailedError, type AgentLeftBySetup } from './agent-template-setup-error';
-import { getAgentTemplate, listAgentTemplates, type AgentTemplate } from './agent-templates';
+import type { AgentTemplate } from './agent-templates';
+import { getReadyMadeAgent, listReadyMadeAgents } from './ready-made-agents';
 import type { OwnershipScope } from '../database/ownership-scope';
 // APW-04 T2 — the repo-template reader and its catalog rules (plan §7.1).
 import {
@@ -108,12 +109,12 @@ export class AgentTemplatesService {
 
     /** The full prebuilt-template catalog. */
     list(): readonly AgentTemplate[] {
-        return listAgentTemplates();
+        return listReadyMadeAgents();
     }
 
     /** One template by slug — 404 when unknown. */
     get(slug: string): AgentTemplate {
-        const template = getAgentTemplate(slug);
+        const template = getReadyMadeAgent(slug);
         if (!template) {
             throw new NotFoundException(`Agent template "${slug}" not found.`);
         }
@@ -159,6 +160,7 @@ export class AgentTemplatesService {
             title: template.title,
             capabilities: template.capabilities,
             lane: input.lane ?? null,
+            templateSlug: slug,
             permissions: template.defaultPermissions,
         };
         const created = ownershipScope
@@ -228,6 +230,7 @@ export class AgentTemplatesService {
             title: template.title,
             capabilities: template.capabilities,
             lane: input.lane ?? null,
+            templateSlug: slug,
             // All false, taken from the entity's own default. The manifest's
             // `permissions` mapping was validated for SHAPE only and is never
             // applied (FR-10: the Provisioner's tools are granted separately,

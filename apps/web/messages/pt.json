@@ -3302,6 +3302,30 @@
                     "workspace-coordinator": {
                         "title": "Leva o trabalho ao lugar certo",
                         "description": "Recebe o que você entrega, descobre qual parte da equipe cuida disso e repassa. Quando não está claro, pergunta primeiro a você."
+                    },
+                    "starter-spec-writer": {
+                        "title": "Especificações prontas para construir",
+                        "description": "Transforma uma ideia numa especificação com objetivos, limites, histórias de utilizador, dados e condições que dizem quando está concluída. Pergunta onde a ideia deixa algo em aberto."
+                    },
+                    "starter-planner": {
+                        "title": "Planos em etapas que se podem verificar",
+                        "description": "Transforma uma especificação aprovada num plano: que ficheiros mudam, por que ordem, com que testes e riscos. Integra os comentários de uma revisão."
+                    },
+                    "starter-review-coordinator": {
+                        "title": "Revisões de planos e alterações",
+                        "description": "Verifica um plano ou uma alteração quanto a erros, lacunas, segurança e testes em falta, e lista o que tem de mudar, o mais grave primeiro. Não altera nada por si."
+                    },
+                    "starter-plan-executor": {
+                        "title": "Constrói o que diz um plano aprovado",
+                        "description": "Segue um plano aprovado da primeira à última etapa no ramo da Tarefa, com testes e commits pequenos. Para e pergunta onde o plano não encaixa no código."
+                    },
+                    "starter-senior-dev": {
+                        "title": "Correções dos problemas confirmados",
+                        "description": "Verifica os problemas de uma revisão, corrige os que são reais com um teste para cada um e explica porque os outros não mudam."
+                    },
+                    "starter-librarian": {
+                        "title": "Mantém o conhecimento atualizado",
+                        "description": "Regista o que foi construído, que decisões foram tomadas e o que falta fazer, para a pessoa seguinte o encontrar. Corrige páginas que já não estão certas."
                     }
                 }
             },
@@ -4542,6 +4566,13 @@
                 "reviewLimitReached": "Esta tarefa já usou todas as revisões automáticas. Peça a uma pessoa que a aprove.",
                 "reviewNotPossible": "Um Agente não pode revisar esta tarefa como ela está. Verifique se o pull request está aberto e não é grande demais, ou escolha outra pessoa ou outro Agente.",
                 "reviewTryLater": "Não foi possível iniciar a revisão agora. Tente de novo em alguns minutos."
+            },
+            "stepAgents": {
+                "title": "Quem faz o quê",
+                "nobody": "Ninguém ainda",
+                "add": "Adicionar {name}",
+                "loadFailed": "Não foi possível carregar quem faz cada etapa. Ao começar, cada etapa recebe mesmo assim o seu Agente.",
+                "agentGone": "O Agente escolhido para a etapa “{step}” já não pode ser usado. Escolha outro."
             },
             "partAccess": {
                 "changes": "Só os membros do Work desta Tarefa podem ver as alterações no código.",

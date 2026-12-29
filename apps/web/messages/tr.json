@@ -3302,6 +3302,30 @@
                     "workspace-coordinator": {
                         "title": "İşi doğru yere yönlendirir",
                         "description": "Verdiğiniz her işi alır, ekibin hangi bölümünün sorumlu olduğunu bulur ve ona iletir. Net değilse önce size sorar."
+                    },
+                    "starter-spec-writer": {
+                        "title": "Üzerine inşa edilebilecek tanımlar",
+                        "description": "Bir fikri hedefleri, sınırları, kullanıcı hikâyeleri, verileri ve ne zaman bittiğini gösteren koşullarıyla bir tanıma dönüştürür. Fikrin açık bıraktığı yerleri sorar."
+                    },
+                    "starter-planner": {
+                        "title": "Denetlenebilir adımlarla planlar",
+                        "description": "Onaylanmış bir tanımı plana dönüştürür: hangi dosyalar, hangi sırayla, hangi testler ve risklerle değişir. İnceleme notlarını plana işler."
+                    },
+                    "starter-review-coordinator": {
+                        "title": "Plan ve değişiklik incelemeleri",
+                        "description": "Bir planı veya değişikliği hatalar, eksikler, güvenlik ve eksik testler açısından denetler, değişmesi gerekenleri en ciddisinden başlayarak sıralar. Kendisi hiçbir şeyi değiştirmez."
+                    },
+                    "starter-plan-executor": {
+                        "title": "Onaylanmış bir planda yazanı yapar",
+                        "description": "Onaylanmış planı Görevin dalında ilk adımdan sonuncuya kadar testlerle ve küçük commitlerle uygular. Plan koda uymadığında durur ve sorar."
+                    },
+                    "starter-senior-dev": {
+                        "title": "Doğrulanan bulgular için düzeltmeler",
+                        "description": "Bir incelemenin bulgularını denetler, gerçek olanları her biri için bir testle düzeltir ve diğerlerinin neden değişmediğini söyler."
+                    },
+                    "starter-librarian": {
+                        "title": "Bilgiyi güncel tutar",
+                        "description": "Neyin yapıldığını, hangi kararların alındığını ve ne kaldığını yazar, böylece sonraki kişi bulabilir. Artık uymayan sayfaları düzeltir."
                     }
                 }
             },
@@ -4542,6 +4566,13 @@
                 "reviewLimitReached": "Bu Görev tüm otomatik gözden geçirmelerini kullandı. Onaylaması için bir kişiden isteyin.",
                 "reviewNotPossible": "Bir Ajan bu Görevi şu haliyle gözden geçiremez. Pull request'inin açık ve çok büyük olmadığını kontrol edin ya da başka birini seçin.",
                 "reviewTryLater": "Gözden geçirme şu anda başlatılamadı. Birkaç dakika sonra yeniden deneyin."
+            },
+            "stepAgents": {
+                "title": "Kim ne yapıyor",
+                "nobody": "Henüz kimse yok",
+                "add": "{name} ekle",
+                "loadFailed": "Hangi adımı kimin yaptığı yüklenemedi. Başlattığınızda her adım yine de ajanını alır.",
+                "agentGone": "“{step}” adımı için seçilen ajan artık kullanılamıyor. Başka birini seçin."
             },
             "partAccess": {
                 "changes": "Kod değişikliklerini yalnızca bu Görevin Work üyeleri görebilir.",

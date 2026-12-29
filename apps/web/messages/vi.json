@@ -3302,6 +3302,30 @@
                     "workspace-coordinator": {
                         "title": "Chuyển việc đến đúng nơi",
                         "description": "Nhận bất cứ việc gì bạn giao, tìm xem phần nào của nhóm phụ trách và chuyển tiếp. Khi không rõ, Agent hỏi bạn trước."
+                    },
+                    "starter-spec-writer": {
+                        "title": "Bản đặc tả để bắt tay vào làm",
+                        "description": "Biến ý tưởng thành bản đặc tả gồm mục tiêu, giới hạn, câu chuyện người dùng, dữ liệu và điều kiện cho biết khi nào là xong. Hỏi lại ở những chỗ ý tưởng còn bỏ ngỏ."
+                    },
+                    "starter-planner": {
+                        "title": "Kế hoạch theo từng bước có thể kiểm tra",
+                        "description": "Biến bản đặc tả đã duyệt thành kế hoạch: tệp nào thay đổi, theo thứ tự nào, với kiểm thử và rủi ro nào. Đưa các nhận xét khi rà soát vào kế hoạch."
+                    },
+                    "starter-review-coordinator": {
+                        "title": "Rà soát kế hoạch và thay đổi",
+                        "description": "Kiểm tra kế hoạch hoặc thay đổi để tìm lỗi, thiếu sót, vấn đề bảo mật và kiểm thử còn thiếu, rồi liệt kê những gì phải sửa, nghiêm trọng nhất trước. Tự nó không thay đổi gì."
+                    },
+                    "starter-plan-executor": {
+                        "title": "Làm đúng theo kế hoạch đã duyệt",
+                        "description": "Làm theo kế hoạch đã duyệt từ bước đầu đến bước cuối trên nhánh của Task, có kiểm thử và các commit nhỏ. Dừng lại và hỏi khi kế hoạch không khớp với mã."
+                    },
+                    "starter-senior-dev": {
+                        "title": "Sửa những vấn đề đã được xác nhận",
+                        "description": "Kiểm tra các nhận xét khi rà soát, sửa những điểm đúng kèm một kiểm thử cho mỗi điểm, và nói vì sao những điểm khác không đổi."
+                    },
+                    "starter-librarian": {
+                        "title": "Giữ cho kiến thức luôn cập nhật",
+                        "description": "Ghi lại những gì đã làm, các quyết định và việc còn lại để người sau tìm thấy. Sửa những trang không còn đúng."
                     }
                 }
             },
@@ -4542,6 +4566,13 @@
                 "reviewLimitReached": "Task này đã dùng hết các lượt xem xét tự động. Hãy nhờ một người phê duyệt.",
                 "reviewNotPossible": "Agent không thể xem xét Task này như hiện tại. Hãy kiểm tra xem pull request có đang mở và không quá lớn, hoặc chọn người khác.",
                 "reviewTryLater": "Hiện không thể bắt đầu xem xét. Hãy thử lại sau vài phút."
+            },
+            "stepAgents": {
+                "title": "Ai làm việc gì",
+                "nobody": "Chưa có ai",
+                "add": "Thêm {name}",
+                "loadFailed": "Không tải được ai làm bước nào. Khi bạn bắt đầu, mỗi bước vẫn nhận được Agent của mình.",
+                "agentGone": "Agent đã chọn cho bước “{step}” không còn dùng được nữa. Hãy chọn Agent khác."
             },
             "partAccess": {
                 "changes": "Chỉ thành viên Work của Task này mới xem được các thay đổi mã.",
