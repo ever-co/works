@@ -30,7 +30,7 @@ import {
 import {
     GOAL_CHECK_FAILURES_BEFORE_NOTICE,
     goalCheckProblemOf,
-    goalCheckSentence,
+    goalCheckPhrase,
 } from './goal-check-problem';
 import { summarizeDoD } from './goal-dod';
 import { isDeliveryGoal } from './goal-kind';
@@ -457,7 +457,7 @@ export class GoalEvaluationService {
                 goalId: goal.id,
                 goalTitle: goal.title,
                 failures,
-                reason: goalCheckSentence(problem),
+                reason: goalCheckPhrase(problem),
             });
         } catch (writeError) {
             this.logger.warn(

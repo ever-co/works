@@ -269,7 +269,8 @@
         "taskNeedsAgent": "⁨{slug}⁩ بحاجة إلى وكيل",
         "taskStalled": "لم تتقدم ⁨{slug}⁩، عدد الأيام: ⁨{days}⁩",
         "repeatFailing": "جدول زمني يفشل باستمرار",
-        "repeatPaused": "تم إيقاف جدول زمني مؤقتًا"
+        "repeatPaused": "تم إيقاف جدول زمني مؤقتًا",
+        "goalCheckFailing": "تعذّرت قراءة رقم أحد الأهداف"
     },
     "notification-messages": {
         "aiCreditsDepleted": "نفد رصيدك لدى ⁨{provider}⁩. أضف رصيدًا للمتابعة.",
@@ -332,7 +333,8 @@
         "repeatFailing": "عدد حالات الفشل المتتالية للجدول «⁨{schedule}⁩»: {failures}. يتوقف الجدول مؤقتًا من تلقاء نفسه عندما يصل هذا العدد إلى {limit}.",
         "repeatFailingError": "عدد حالات الفشل المتتالية للجدول «⁨{schedule}⁩»: {failures}. آخر خطأ: ⁨{error}⁩ يتوقف الجدول مؤقتًا من تلقاء نفسه عندما يصل هذا العدد إلى {limit}.",
         "repeatPaused": "«⁨{schedule}⁩» متوقف مؤقتًا. عدد حالات الفشل المتتالية: {failures}. أصلح السبب ثم استأنفه في الجداول الزمنية.",
-        "repeatPausedError": "«⁨{schedule}⁩» متوقف مؤقتًا. عدد حالات الفشل المتتالية: {failures}. آخر خطأ: ⁨{error}⁩ أصلح السبب ثم استأنفه في الجداول الزمنية."
+        "repeatPausedError": "«⁨{schedule}⁩» متوقف مؤقتًا. عدد حالات الفشل المتتالية: {failures}. آخر خطأ: ⁨{error}⁩ أصلح السبب ثم استأنفه في الجداول الزمنية.",
+        "goalCheckFailing": "عدد عمليات الفحص الفاشلة المتتالية للهدف «⁨{goal}⁩»: {failures}. {reason} قد يكون الرقم قديمًا."
     },
     "notification-actions": {
         "addCredits": "إضافة رصيد",
@@ -356,7 +358,8 @@
         "review": "مراجعة",
         "openSharing": "فتح المشاركة",
         "seeFailedRun": "عرض التشغيل الفاشل",
-        "openSchedules": "فتح الجداول الزمنية"
+        "openSchedules": "فتح الجداول الزمنية",
+        "openGoal": "فتح الهدف"
     },
     "notification-phrases": {
         "anAgent": "وكيل",
@@ -386,6 +389,13 @@
         "statusBlocked": "مُعطَّل",
         "statusDone": "مكتمل",
         "statusCancelled": "ملغى",
-        "someone": "شخص ما"
+        "someone": "شخص ما",
+        "goalKeyRefused": "رفض المصدر المفتاح.",
+        "goalNotReachable": "تعذّر الوصول إلى المصدر.",
+        "goalNumberMissing": "لا يوجد هذا الرقم لدى المصدر.",
+        "goalCapReached": "تم بلوغ حد الإنفاق، لذلك لم يُسأل المصدر.",
+        "goalNotConnected": "المصدر غير مثبّت أو متوقف.",
+        "goalSettingsMissing": "أحد إعدادات المصدر ناقص أو غير صحيح.",
+        "goalNoAnswer": "لم يعطِ المصدر إجابة قابلة للاستخدام."
     }
 }

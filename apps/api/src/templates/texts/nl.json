@@ -269,7 +269,8 @@
         "taskNeedsAgent": "{slug} heeft een agent nodig",
         "taskStalled": "{slug} staat al {days} dagen stil",
         "repeatFailing": "Een planning mislukt steeds",
-        "repeatPaused": "Een planning is gepauzeerd"
+        "repeatPaused": "Een planning is gepauzeerd",
+        "goalCheckFailing": "Het cijfer van een doel kan niet worden gelezen"
     },
     "notification-messages": {
         "aiCreditsDepleted": "Je tegoed bij {provider} is op. Voeg tegoed toe om door te gaan.",
@@ -332,7 +333,8 @@
         "repeatFailing": "“{schedule}” is {failures} keer op rij mislukt. De planning pauzeert zichzelf na {limit} mislukte uitvoeringen op rij.",
         "repeatFailingError": "“{schedule}” is {failures} keer op rij mislukt. Laatste fout: {error} De planning pauzeert zichzelf na {limit} mislukte uitvoeringen op rij.",
         "repeatPaused": "“{schedule}” is {failures} keer op rij mislukt en is gepauzeerd. Los de oorzaak op en hervat de planning daarna onder Planningen.",
-        "repeatPausedError": "“{schedule}” is {failures} keer op rij mislukt en is gepauzeerd. Laatste fout: {error} Los de oorzaak op en hervat de planning daarna onder Planningen."
+        "repeatPausedError": "“{schedule}” is {failures} keer op rij mislukt en is gepauzeerd. Laatste fout: {error} Los de oorzaak op en hervat de planning daarna onder Planningen.",
+        "goalCheckFailing": "De laatste {failures} controles van het doel “{goal}” zijn mislukt. {reason} Het cijfer kan verouderd zijn."
     },
     "notification-actions": {
         "addCredits": "Tegoed toevoegen",
@@ -356,7 +358,8 @@
         "review": "Beoordelen",
         "openSharing": "Delen openen",
         "seeFailedRun": "Mislukte uitvoering bekijken",
-        "openSchedules": "Planningen openen"
+        "openSchedules": "Planningen openen",
+        "openGoal": "Doel openen"
     },
     "notification-phrases": {
         "anAgent": "Een agent",
@@ -386,6 +389,13 @@
         "statusBlocked": "Geblokkeerd",
         "statusDone": "Klaar",
         "statusCancelled": "Geannuleerd",
-        "someone": "Iemand"
+        "someone": "Iemand",
+        "goalKeyRefused": "De bron weigerde de sleutel.",
+        "goalNotReachable": "De bron was niet bereikbaar.",
+        "goalNumberMissing": "De bron heeft dit cijfer niet.",
+        "goalCapReached": "De uitgavenlimiet is bereikt, dus de bron is niet gevraagd.",
+        "goalNotConnected": "De bron is niet geïnstalleerd of staat uit.",
+        "goalSettingsMissing": "Een instelling van de bron ontbreekt of is onjuist.",
+        "goalNoAnswer": "De bron gaf geen bruikbaar antwoord."
     }
 }

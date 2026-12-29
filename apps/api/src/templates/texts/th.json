@@ -269,7 +269,8 @@
         "taskNeedsAgent": "{slug} ต้องการเอเจนต์",
         "taskStalled": "{slug} ไม่มีความเคลื่อนไหวมา {days} วัน",
         "repeatFailing": "กำหนดการล้มเหลวซ้ำ ๆ",
-        "repeatPaused": "กำหนดการถูกหยุดชั่วคราว"
+        "repeatPaused": "กำหนดการถูกหยุดชั่วคราว",
+        "goalCheckFailing": "อ่านตัวเลขของเป้าหมายไม่ได้"
     },
     "notification-messages": {
         "aiCreditsDepleted": "เครดิต {provider} ของคุณหมดแล้ว โปรดเพิ่มเครดิตเพื่อดำเนินการต่อ",
@@ -332,7 +333,8 @@
         "repeatFailing": "“{schedule}” ล้มเหลว {failures} ครั้งติดต่อกัน กำหนดการจะหยุดชั่วคราวเองหลังจากล้มเหลว {limit} ครั้งติดต่อกัน",
         "repeatFailingError": "“{schedule}” ล้มเหลว {failures} ครั้งติดต่อกัน ข้อผิดพลาดล่าสุด: {error} กำหนดการจะหยุดชั่วคราวเองหลังจากล้มเหลว {limit} ครั้งติดต่อกัน",
         "repeatPaused": "“{schedule}” ล้มเหลว {failures} ครั้งติดต่อกันและถูกหยุดชั่วคราว แก้ไขสาเหตุ แล้วให้ทำงานต่อในหน้ากำหนดการ",
-        "repeatPausedError": "“{schedule}” ล้มเหลว {failures} ครั้งติดต่อกันและถูกหยุดชั่วคราว ข้อผิดพลาดล่าสุด: {error} แก้ไขสาเหตุ แล้วให้ทำงานต่อในหน้ากำหนดการ"
+        "repeatPausedError": "“{schedule}” ล้มเหลว {failures} ครั้งติดต่อกันและถูกหยุดชั่วคราว ข้อผิดพลาดล่าสุด: {error} แก้ไขสาเหตุ แล้วให้ทำงานต่อในหน้ากำหนดการ",
+        "goalCheckFailing": "การตรวจสอบเป้าหมาย “{goal}” ล้มเหลว {failures} ครั้งติดต่อกัน {reason} ตัวเลขนี้อาจเก่าแล้ว"
     },
     "notification-actions": {
         "addCredits": "เพิ่มเครดิต",
@@ -356,7 +358,8 @@
         "review": "ตรวจทาน",
         "openSharing": "เปิดการแชร์",
         "seeFailedRun": "ดูการทำงานที่ล้มเหลว",
-        "openSchedules": "เปิดกำหนดการ"
+        "openSchedules": "เปิดกำหนดการ",
+        "openGoal": "เปิดเป้าหมาย"
     },
     "notification-phrases": {
         "anAgent": "เอเจนต์ตัวหนึ่ง",
@@ -386,6 +389,13 @@
         "statusBlocked": "ถูกบล็อก",
         "statusDone": "เสร็จสิ้น",
         "statusCancelled": "ถูกยกเลิก",
-        "someone": "มีคน"
+        "someone": "มีคน",
+        "goalKeyRefused": "แหล่งข้อมูลปฏิเสธคีย์",
+        "goalNotReachable": "ไม่สามารถเชื่อมต่อแหล่งข้อมูลได้",
+        "goalNumberMissing": "แหล่งข้อมูลไม่มีตัวเลขนี้",
+        "goalCapReached": "ถึงขีดจำกัดการใช้จ่ายแล้ว จึงไม่ได้สอบถามแหล่งข้อมูล",
+        "goalNotConnected": "แหล่งข้อมูลยังไม่ได้ติดตั้งหรือถูกปิดอยู่",
+        "goalSettingsMissing": "การตั้งค่าของแหล่งข้อมูลขาดหายหรือไม่ถูกต้อง",
+        "goalNoAnswer": "แหล่งข้อมูลไม่ได้ให้คำตอบที่ใช้ได้"
     }
 }

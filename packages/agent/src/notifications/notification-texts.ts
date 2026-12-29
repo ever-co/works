@@ -57,6 +57,7 @@ export const NOTIFICATION_TEXTS = {
         taskStalled: '{slug} has not moved in {days} days',
         repeatFailing: 'A schedule keeps failing',
         repeatPaused: 'A schedule was paused',
+        goalCheckFailing: "A Goal's number cannot be read",
     },
     messages: {
         aiCreditsDepleted:
@@ -147,6 +148,8 @@ export const NOTIFICATION_TEXTS = {
             '"{schedule}" failed {failures} times in a row and is paused. Fix the cause, then resume it in Schedules.',
         repeatPausedError:
             '"{schedule}" failed {failures} times in a row and is paused. Last error: {error} Fix the cause, then resume it in Schedules.',
+        goalCheckFailing:
+            'The last {failures} checks of "{goal}" failed. {reason} The number it shows may be old.',
     },
     actions: {
         addCredits: 'Add Credits',
@@ -171,6 +174,7 @@ export const NOTIFICATION_TEXTS = {
         openSharing: 'Open sharing',
         seeFailedRun: 'See the failed run',
         openSchedules: 'Open Schedules',
+        openGoal: 'Open the Goal',
     },
     phrases: {
         anAgent: 'An Agent',
@@ -201,6 +205,13 @@ export const NOTIFICATION_TEXTS = {
         statusDone: 'Done',
         statusCancelled: 'Cancelled',
         someone: 'Someone',
+        goalKeyRefused: 'The source refused the key.',
+        goalNotReachable: 'The source could not be reached.',
+        goalNumberMissing: 'The source has no such number.',
+        goalCapReached: 'The spending limit is reached, so the source was not asked.',
+        goalNotConnected: 'The source is not installed, or it is switched off.',
+        goalSettingsMissing: 'A setting of the source is missing or wrong.',
+        goalNoAnswer: 'The source gave no usable answer.',
     },
 } as const;
 

@@ -15467,7 +15467,8 @@
                 "taskNeedsAgent": "{slug} için bir ajan gerekiyor",
                 "taskStalled": "{slug} {days} gündür ilerlemedi",
                 "repeatFailing": "Bir zamanlama sürekli başarısız oluyor",
-                "repeatPaused": "Bir zamanlama duraklatıldı"
+                "repeatPaused": "Bir zamanlama duraklatıldı",
+                "goalCheckFailing": "Bir hedefin sayısı okunamıyor"
             },
             "messages": {
                 "aiCreditsDepleted": "{provider} krediniz bitti. Devam etmek için kredi ekleyin.",
@@ -15530,7 +15531,8 @@
                 "repeatFailing": "“{schedule}” art arda {failures} kez başarısız oldu. Art arda {limit} başarısızlıktan sonra kendiliğinden duraklar.",
                 "repeatFailingError": "“{schedule}” art arda {failures} kez başarısız oldu. Son hata: {error} Art arda {limit} başarısızlıktan sonra kendiliğinden duraklar.",
                 "repeatPaused": "“{schedule}” art arda {failures} kez başarısız oldu ve duraklatıldı. Nedenini giderin, ardından Zamanlamalar bölümünden sürdürün.",
-                "repeatPausedError": "“{schedule}” art arda {failures} kez başarısız oldu ve duraklatıldı. Son hata: {error} Nedenini giderin, ardından Zamanlamalar bölümünden sürdürün."
+                "repeatPausedError": "“{schedule}” art arda {failures} kez başarısız oldu ve duraklatıldı. Son hata: {error} Nedenini giderin, ardından Zamanlamalar bölümünden sürdürün.",
+                "goalCheckFailing": "“{goal}” hedefinin son {failures} kontrolü başarısız oldu. {reason} Sayı eski olabilir."
             },
             "actions": {
                 "addCredits": "Kredi ekle",
@@ -15554,7 +15556,8 @@
                 "review": "İncele",
                 "openSharing": "Paylaşımı aç",
                 "seeFailedRun": "Başarısız çalıştırmayı gör",
-                "openSchedules": "Zamanlamalar’ı aç"
+                "openSchedules": "Zamanlamalar’ı aç",
+                "openGoal": "Hedefi aç"
             },
             "phrases": {
                 "anAgent": "Bir ajan",
@@ -15584,7 +15587,14 @@
                 "statusBlocked": "Engellendi",
                 "statusDone": "Tamamlandı",
                 "statusCancelled": "İptal edildi",
-                "someone": "Birisi"
+                "someone": "Birisi",
+                "goalKeyRefused": "Kaynak anahtarı reddetti.",
+                "goalNotReachable": "Kaynağa ulaşılamadı.",
+                "goalNumberMissing": "Kaynakta böyle bir sayı yok.",
+                "goalCapReached": "Harcama sınırına ulaşıldı, bu yüzden kaynağa sorulmadı.",
+                "goalNotConnected": "Kaynak yüklü değil ya da kapalı.",
+                "goalSettingsMissing": "Kaynağın bir ayarı eksik ya da yanlış.",
+                "goalNoAnswer": "Kaynak kullanılabilir bir yanıt vermedi."
             }
         },
         "goalsPage": {

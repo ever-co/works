@@ -1268,26 +1268,30 @@ export class NotificationService {
         goalTitle: string;
         failures: number;
         /** One of our own sentences, never the text of the source. */
-        reason: string;
+        reason: NotificationPhrase;
     }): Promise<void> {
-        const goal = this.sanitizeLabel(args.goalTitle);
-        const title = "A Goal's number cannot be read";
-        const message =
-            `The last ${args.failures} checks of "${goal}" failed. ${args.reason} ` +
-            'The number it shows may be old.';
+        const words = writeNotification({
+            title: 'goalCheckFailing',
+            message: 'goalCheckFailing',
+            action: 'openGoal',
+            values: {
+                failures: { number: args.failures },
+                goal: this.sanitizeLabel(args.goalTitle),
+                reason: phrase(args.reason),
+            },
+        });
         const actionUrl = `/goals/${args.goalId}`;
-        const actionLabel = 'Open the Goal';
         const inApp = await this.writeInApp(
             {
                 eventKey: 'goal_check_failing',
                 userId: args.userId,
                 type: NotificationType.WARNING,
                 category: NotificationCategory.AGENT,
-                title,
-                message,
+                title: words.title,
+                message: words.message,
                 actionUrl,
-                actionLabel,
-                metadata: { goalId: args.goalId, failures: args.failures },
+                actionLabel: words.actionLabel,
+                metadata: { goalId: args.goalId, failures: args.failures, text: words.text },
                 deduplicationKey: goalCheckFailingKey(args.goalId),
             },
             { renewWhenDismissed: true },
@@ -1296,10 +1300,11 @@ export class NotificationService {
             userId: args.userId,
             eventKey: 'goal_check_failing',
             deduplicated: !inApp.created,
-            title,
-            message,
+            title: words.title,
+            message: words.message,
             actionUrl,
-            actionLabel,
+            actionLabel: words.actionLabel,
+            text: words.text,
             urgent: false,
         });
     }

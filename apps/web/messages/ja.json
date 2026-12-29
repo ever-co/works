@@ -15467,7 +15467,8 @@
                 "taskNeedsAgent": "{slug} にエージェントが必要です",
                 "taskStalled": "{slug} は {days} 日間動きがありません",
                 "repeatFailing": "スケジュールが失敗し続けています",
-                "repeatPaused": "スケジュールを一時停止しました"
+                "repeatPaused": "スケジュールを一時停止しました",
+                "goalCheckFailing": "ゴールの数値を読み取れません"
             },
             "messages": {
                 "aiCreditsDepleted": "{provider} のクレジットを使い切りました。続けるにはクレジットを追加してください。",
@@ -15530,7 +15531,8 @@
                 "repeatFailing": "「{schedule}」が {failures} 回連続で失敗しました。{limit} 回連続で失敗すると自動的に一時停止します。",
                 "repeatFailingError": "「{schedule}」が {failures} 回連続で失敗しました。 最後のエラー: {error} {limit} 回連続で失敗すると自動的に一時停止します。",
                 "repeatPaused": "「{schedule}」が {failures} 回連続で失敗したため、一時停止しました。原因を解決してから、「スケジュール」で再開してください。",
-                "repeatPausedError": "「{schedule}」が {failures} 回連続で失敗したため、一時停止しました。 最後のエラー: {error} 原因を解決してから、「スケジュール」で再開してください。"
+                "repeatPausedError": "「{schedule}」が {failures} 回連続で失敗したため、一時停止しました。 最後のエラー: {error} 原因を解決してから、「スケジュール」で再開してください。",
+                "goalCheckFailing": "ゴール「{goal}」のチェックが {failures} 回連続で失敗しました。{reason}数値が古い可能性があります。"
             },
             "actions": {
                 "addCredits": "クレジットを追加",
@@ -15554,7 +15556,8 @@
                 "review": "確認する",
                 "openSharing": "共有設定を開く",
                 "seeFailedRun": "失敗した実行を見る",
-                "openSchedules": "スケジュールを開く"
+                "openSchedules": "スケジュールを開く",
+                "openGoal": "ゴールを開く"
             },
             "phrases": {
                 "anAgent": "エージェント",
@@ -15584,7 +15587,14 @@
                 "statusBlocked": "ブロック中",
                 "statusDone": "完了",
                 "statusCancelled": "キャンセル済み",
-                "someone": "誰か"
+                "someone": "誰か",
+                "goalKeyRefused": "取得元がキーを拒否しました。",
+                "goalNotReachable": "取得元に接続できませんでした。",
+                "goalNumberMissing": "取得元にこの数値がありません。",
+                "goalCapReached": "支出上限に達したため、取得元に問い合わせていません。",
+                "goalNotConnected": "取得元がインストールされていないか、オフになっています。",
+                "goalSettingsMissing": "取得元の設定が不足しているか、間違っています。",
+                "goalNoAnswer": "取得元から使える回答がありませんでした。"
             }
         },
         "goalsPage": {

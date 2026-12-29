@@ -269,7 +269,8 @@
         "taskNeedsAgent": "{slug} potrzebuje agenta",
         "taskStalled": "{slug} stoi w miejscu, dni: {days}",
         "repeatFailing": "Harmonogram ciągle kończy się błędem",
-        "repeatPaused": "Harmonogram został wstrzymany"
+        "repeatPaused": "Harmonogram został wstrzymany",
+        "goalCheckFailing": "Nie można odczytać liczby celu"
     },
     "notification-messages": {
         "aiCreditsDepleted": "Twoje środki u dostawcy {provider} się skończyły. Doładuj je, aby kontynuować.",
@@ -332,7 +333,8 @@
         "repeatFailing": "Niepowodzenia z rzędu harmonogramu „{schedule}”: {failures}. Harmonogram wstrzyma się sam, gdy ta liczba dojdzie do {limit}.",
         "repeatFailingError": "Niepowodzenia z rzędu harmonogramu „{schedule}”: {failures}. Ostatni błąd: {error} Harmonogram wstrzyma się sam, gdy ta liczba dojdzie do {limit}.",
         "repeatPaused": "„{schedule}” jest wstrzymany. Liczba niepowodzeń z rzędu: {failures}. Usuń przyczynę, a potem wznów go w Harmonogramach.",
-        "repeatPausedError": "„{schedule}” jest wstrzymany. Liczba niepowodzeń z rzędu: {failures}. Ostatni błąd: {error} Usuń przyczynę, a potem wznów go w Harmonogramach."
+        "repeatPausedError": "„{schedule}” jest wstrzymany. Liczba niepowodzeń z rzędu: {failures}. Ostatni błąd: {error} Usuń przyczynę, a potem wznów go w Harmonogramach.",
+        "goalCheckFailing": "Nieudane sprawdzenia celu „{goal}” z rzędu: {failures}. {reason} Liczba może być nieaktualna."
     },
     "notification-actions": {
         "addCredits": "Doładuj środki",
@@ -356,7 +358,8 @@
         "review": "Sprawdź",
         "openSharing": "Otwórz udostępnianie",
         "seeFailedRun": "Zobacz nieudane uruchomienie",
-        "openSchedules": "Otwórz Harmonogramy"
+        "openSchedules": "Otwórz Harmonogramy",
+        "openGoal": "Otwórz cel"
     },
     "notification-phrases": {
         "anAgent": "Agent",
@@ -386,6 +389,13 @@
         "statusBlocked": "Zablokowany",
         "statusDone": "Zrobione",
         "statusCancelled": "Anulowano",
-        "someone": "Ktoś"
+        "someone": "Ktoś",
+        "goalKeyRefused": "Źródło odrzuciło klucz.",
+        "goalNotReachable": "Nie udało się połączyć ze źródłem.",
+        "goalNumberMissing": "Źródło nie ma takiej liczby.",
+        "goalCapReached": "Limit wydatków został osiągnięty, więc źródło nie zostało zapytane.",
+        "goalNotConnected": "Źródło nie jest zainstalowane lub jest wyłączone.",
+        "goalSettingsMissing": "Brakuje ustawienia źródła lub jest ono błędne.",
+        "goalNoAnswer": "Źródło nie dało użytecznej odpowiedzi."
     }
 }

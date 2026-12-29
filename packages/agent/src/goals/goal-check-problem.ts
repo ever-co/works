@@ -2,6 +2,7 @@ import { HttpException } from '@nestjs/common';
 import type { GoalCheckProblem } from '@ever-works/contracts';
 import { BudgetExceededException } from '../budgets/budget-exceeded.exception';
 import { NoProviderError, ProviderNotFoundError } from '../facades/base.facade';
+import type { NotificationPhrase } from '../notifications/notification-texts';
 
 /** After so many failed checks in a row the owner is told once. */
 export const GOAL_CHECK_FAILURES_BEFORE_NOTICE = 3;
@@ -34,15 +35,15 @@ const PROBLEM_BY_CODE: Readonly<Record<string, GoalCheckProblem>> = {
     workUnavailable: 'notConnected',
 };
 
-/** For the notification, which is written in English like every other one. */
-const SENTENCES: Readonly<Record<GoalCheckProblem, string>> = {
-    keyRefused: 'Its key was refused.',
-    notReachable: 'The source could not be reached.',
-    numberMissing: 'The source has no such number.',
-    capReached: 'The spending limit is reached.',
-    notConnected: 'The source is not installed, or it is switched off.',
-    settingsMissing: 'A setting of the source is missing.',
-    noAnswer: 'The source gave no answer.',
+/** The sentence of the notification about it, in every language. */
+const PHRASES: Readonly<Record<GoalCheckProblem, NotificationPhrase>> = {
+    keyRefused: 'goalKeyRefused',
+    notReachable: 'goalNotReachable',
+    numberMissing: 'goalNumberMissing',
+    capReached: 'goalCapReached',
+    notConnected: 'goalNotConnected',
+    settingsMissing: 'goalSettingsMissing',
+    noAnswer: 'goalNoAnswer',
 };
 
 interface ErrorDetails {
@@ -105,6 +106,6 @@ export function goalCheckProblemOf(error: unknown): GoalCheckProblem {
     return 'noAnswer';
 }
 
-export function goalCheckSentence(problem: GoalCheckProblem): string {
-    return SENTENCES[problem];
+export function goalCheckPhrase(problem: GoalCheckProblem): NotificationPhrase {
+    return PHRASES[problem];
 }

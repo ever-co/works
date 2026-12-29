@@ -15467,7 +15467,8 @@
                 "taskNeedsAgent": "{slug} को एजेंट चाहिए",
                 "taskStalled": "{slug} में {days} दिनों से कोई बदलाव नहीं",
                 "repeatFailing": "एक शेड्यूल बार-बार विफल हो रहा है",
-                "repeatPaused": "एक शेड्यूल रोका गया"
+                "repeatPaused": "एक शेड्यूल रोका गया",
+                "goalCheckFailing": "एक लक्ष्य की संख्या पढ़ी नहीं जा सकी"
             },
             "messages": {
                 "aiCreditsDepleted": "आपके {provider} क्रेडिट समाप्त हो गए हैं। जारी रखने के लिए और क्रेडिट जोड़ें।",
@@ -15530,7 +15531,8 @@
                 "repeatFailing": "“{schedule}” लगातार {failures} बार विफल हुआ। लगातार {limit} विफलताओं के बाद यह अपने आप रुक जाता है।",
                 "repeatFailingError": "“{schedule}” लगातार {failures} बार विफल हुआ। पिछली त्रुटि: {error} लगातार {limit} विफलताओं के बाद यह अपने आप रुक जाता है।",
                 "repeatPaused": "“{schedule}” लगातार {failures} बार विफल हुआ और रोक दिया गया है। कारण ठीक करें, फिर इसे शेड्यूल में जारी करें।",
-                "repeatPausedError": "“{schedule}” लगातार {failures} बार विफल हुआ और रोक दिया गया है। पिछली त्रुटि: {error} कारण ठीक करें, फिर इसे शेड्यूल में जारी करें।"
+                "repeatPausedError": "“{schedule}” लगातार {failures} बार विफल हुआ और रोक दिया गया है। पिछली त्रुटि: {error} कारण ठीक करें, फिर इसे शेड्यूल में जारी करें।",
+                "goalCheckFailing": "लक्ष्य “{goal}” की पिछली {failures} जाँचें विफल रहीं। {reason} यह संख्या पुरानी हो सकती है।"
             },
             "actions": {
                 "addCredits": "क्रेडिट जोड़ें",
@@ -15554,7 +15556,8 @@
                 "review": "समीक्षा करें",
                 "openSharing": "साझाकरण खोलें",
                 "seeFailedRun": "विफल रन देखें",
-                "openSchedules": "शेड्यूल खोलें"
+                "openSchedules": "शेड्यूल खोलें",
+                "openGoal": "लक्ष्य खोलें"
             },
             "phrases": {
                 "anAgent": "एक एजेंट",
@@ -15584,7 +15587,14 @@
                 "statusBlocked": "रोका गया",
                 "statusDone": "पूर्ण",
                 "statusCancelled": "रद्द",
-                "someone": "कोई व्यक्ति"
+                "someone": "कोई व्यक्ति",
+                "goalKeyRefused": "स्रोत ने कुंजी अस्वीकार कर दी।",
+                "goalNotReachable": "स्रोत तक पहुँचा नहीं जा सका।",
+                "goalNumberMissing": "स्रोत के पास ऐसी कोई संख्या नहीं है।",
+                "goalCapReached": "खर्च की सीमा पूरी हो चुकी है, इसलिए स्रोत से पूछा नहीं गया।",
+                "goalNotConnected": "स्रोत इंस्टॉल नहीं है या बंद है।",
+                "goalSettingsMissing": "स्रोत की कोई सेटिंग नहीं भरी गई है या गलत है।",
+                "goalNoAnswer": "स्रोत ने उपयोग लायक उत्तर नहीं दिया।"
             }
         },
         "goalsPage": {

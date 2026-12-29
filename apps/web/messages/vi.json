@@ -15467,7 +15467,8 @@
                 "taskNeedsAgent": "{slug} cần một Agent",
                 "taskStalled": "{slug} không thay đổi trong {days} ngày",
                 "repeatFailing": "Một lịch trình liên tục thất bại",
-                "repeatPaused": "Một lịch trình đã bị tạm dừng"
+                "repeatPaused": "Một lịch trình đã bị tạm dừng",
+                "goalCheckFailing": "Không đọc được con số của một mục tiêu"
             },
             "messages": {
                 "aiCreditsDepleted": "Tín dụng {provider} của bạn đã hết. Hãy thêm tín dụng để tiếp tục.",
@@ -15530,7 +15531,8 @@
                 "repeatFailing": "“{schedule}” đã thất bại {failures} lần liên tiếp. Lịch này tự tạm dừng sau {limit} lần thất bại liên tiếp.",
                 "repeatFailingError": "“{schedule}” đã thất bại {failures} lần liên tiếp. Lỗi gần nhất: {error} Lịch này tự tạm dừng sau {limit} lần thất bại liên tiếp.",
                 "repeatPaused": "“{schedule}” đã thất bại {failures} lần liên tiếp và đang tạm dừng. Hãy khắc phục nguyên nhân rồi tiếp tục lịch này trong Lịch trình.",
-                "repeatPausedError": "“{schedule}” đã thất bại {failures} lần liên tiếp và đang tạm dừng. Lỗi gần nhất: {error} Hãy khắc phục nguyên nhân rồi tiếp tục lịch này trong Lịch trình."
+                "repeatPausedError": "“{schedule}” đã thất bại {failures} lần liên tiếp và đang tạm dừng. Lỗi gần nhất: {error} Hãy khắc phục nguyên nhân rồi tiếp tục lịch này trong Lịch trình.",
+                "goalCheckFailing": "{failures} lần kiểm tra gần nhất của mục tiêu “{goal}” đều thất bại. {reason} Con số có thể đã cũ."
             },
             "actions": {
                 "addCredits": "Thêm tín dụng",
@@ -15554,7 +15556,8 @@
                 "review": "Xem xét",
                 "openSharing": "Mở phần chia sẻ",
                 "seeFailedRun": "Xem lượt chạy thất bại",
-                "openSchedules": "Mở Lịch trình"
+                "openSchedules": "Mở Lịch trình",
+                "openGoal": "Mở mục tiêu"
             },
             "phrases": {
                 "anAgent": "Một Agent",
@@ -15584,7 +15587,14 @@
                 "statusBlocked": "Bị chặn",
                 "statusDone": "Hoàn thành",
                 "statusCancelled": "Đã hủy",
-                "someone": "Ai đó"
+                "someone": "Ai đó",
+                "goalKeyRefused": "Nguồn từ chối khóa.",
+                "goalNotReachable": "Không thể kết nối tới nguồn.",
+                "goalNumberMissing": "Nguồn không có con số này.",
+                "goalCapReached": "Đã đạt giới hạn chi tiêu nên nguồn không được hỏi.",
+                "goalNotConnected": "Nguồn chưa được cài đặt hoặc đang tắt.",
+                "goalSettingsMissing": "Một cài đặt của nguồn còn thiếu hoặc sai.",
+                "goalNoAnswer": "Nguồn không đưa ra câu trả lời dùng được."
             }
         },
         "goalsPage": {

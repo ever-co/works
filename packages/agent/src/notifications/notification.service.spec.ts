@@ -1029,7 +1029,7 @@ describe('NotificationService', () => {
             goalId: 'g7',
             goalTitle: 'Orders',
             failures: 3,
-            reason: 'Its key was refused.',
+            reason: 'goalKeyRefused' as const,
         };
 
         it('says which Goal it is and why, and opens it', async () => {
@@ -1044,7 +1044,7 @@ describe('NotificationService', () => {
                 expect.objectContaining({
                     eventKey: 'goal_check_failing',
                     message:
-                        'The last 3 checks of "Orders" failed. Its key was refused. ' +
+                        'The last 3 checks of "Orders" failed. The source refused the key. ' +
                         'The number it shows may be old.',
                     actionUrl: '/goals/g7',
                 }),

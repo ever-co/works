@@ -269,7 +269,8 @@
         "taskNeedsAgent": "{slug} има нужда от агент",
         "taskStalled": "{slug} не се е променяла от {days} дни",
         "repeatFailing": "График продължава да се проваля",
-        "repeatPaused": "График беше поставен на пауза"
+        "repeatPaused": "График беше поставен на пауза",
+        "goalCheckFailing": "Числото на една цел не може да се прочете"
     },
     "notification-messages": {
         "aiCreditsDepleted": "Кредитите ви за {provider} са изчерпани. Добавете кредити, за да продължите.",
@@ -332,7 +333,8 @@
         "repeatFailing": "„{schedule}“ се провали {failures} пъти поред. Графикът сам спира на пауза след {limit} поредни неуспеха.",
         "repeatFailingError": "„{schedule}“ се провали {failures} пъти поред. Последна грешка: {error} Графикът сам спира на пауза след {limit} поредни неуспеха.",
         "repeatPaused": "„{schedule}“ се провали {failures} пъти поред и е на пауза. Отстранете причината и го възобновете в „Графици“.",
-        "repeatPausedError": "„{schedule}“ се провали {failures} пъти поред и е на пауза. Последна грешка: {error} Отстранете причината и го възобновете в „Графици“."
+        "repeatPausedError": "„{schedule}“ се провали {failures} пъти поред и е на пауза. Последна грешка: {error} Отстранете причината и го възобновете в „Графици“.",
+        "goalCheckFailing": "Последните {failures} проверки на целта „{goal}“ са неуспешни. {reason} Числото може да е старо."
     },
     "notification-actions": {
         "addCredits": "Добавяне на кредити",
@@ -356,7 +358,8 @@
         "review": "Преглед",
         "openSharing": "Отвори споделянето",
         "seeFailedRun": "Виж неуспешното изпълнение",
-        "openSchedules": "Отвори Графици"
+        "openSchedules": "Отвори Графици",
+        "openGoal": "Отвори целта"
     },
     "notification-phrases": {
         "anAgent": "Агент",
@@ -386,6 +389,13 @@
         "statusBlocked": "Блокиран",
         "statusDone": "Готово",
         "statusCancelled": "Отменен",
-        "someone": "Някой"
+        "someone": "Някой",
+        "goalKeyRefused": "Източникът отказа ключа.",
+        "goalNotReachable": "Източникът не можа да бъде достигнат.",
+        "goalNumberMissing": "Източникът няма такова число.",
+        "goalCapReached": "Лимитът за разходи е достигнат, затова източникът не беше попитан.",
+        "goalNotConnected": "Източникът не е инсталиран или е изключен.",
+        "goalSettingsMissing": "Липсва настройка на източника или тя е грешна.",
+        "goalNoAnswer": "Източникът не даде използваем отговор."
     }
 }

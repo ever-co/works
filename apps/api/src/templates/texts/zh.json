@@ -269,7 +269,8 @@
         "taskNeedsAgent": "{slug} 需要一个智能体",
         "taskStalled": "{slug} 已有 {days} 天没有进展",
         "repeatFailing": "有计划任务反复失败",
-        "repeatPaused": "有计划任务已暂停"
+        "repeatPaused": "有计划任务已暂停",
+        "goalCheckFailing": "无法读取目标的数字"
     },
     "notification-messages": {
         "aiCreditsDepleted": "您的 {provider} 额度已用尽。请增加额度以继续。",
@@ -332,7 +333,8 @@
         "repeatFailing": "“{schedule}”已连续失败 {failures} 次。连续失败 {limit} 次后会自动暂停。",
         "repeatFailingError": "“{schedule}”已连续失败 {failures} 次。 上次错误：{error} 连续失败 {limit} 次后会自动暂停。",
         "repeatPaused": "“{schedule}”已连续失败 {failures} 次，现已暂停。请先解决问题，再到“计划任务”中恢复。",
-        "repeatPausedError": "“{schedule}”已连续失败 {failures} 次，现已暂停。 上次错误：{error} 请先解决问题，再到“计划任务”中恢复。"
+        "repeatPausedError": "“{schedule}”已连续失败 {failures} 次，现已暂停。 上次错误：{error} 请先解决问题，再到“计划任务”中恢复。",
+        "goalCheckFailing": "目标“{goal}”已连续 {failures} 次检查失败。{reason}该数字可能已过时。"
     },
     "notification-actions": {
         "addCredits": "增加额度",
@@ -356,7 +358,8 @@
         "review": "审核",
         "openSharing": "打开共享设置",
         "seeFailedRun": "查看失败的运行",
-        "openSchedules": "打开计划任务"
+        "openSchedules": "打开计划任务",
+        "openGoal": "打开目标"
     },
     "notification-phrases": {
         "anAgent": "某个智能体",
@@ -386,6 +389,13 @@
         "statusBlocked": "受阻",
         "statusDone": "完成",
         "statusCancelled": "已取消",
-        "someone": "某人"
+        "someone": "某人",
+        "goalKeyRefused": "数据源拒绝了密钥。",
+        "goalNotReachable": "无法连接到数据源。",
+        "goalNumberMissing": "数据源没有这个数字。",
+        "goalCapReached": "已达到支出上限，因此没有查询数据源。",
+        "goalNotConnected": "数据源未安装或已关闭。",
+        "goalSettingsMissing": "数据源的某项设置缺失或有误。",
+        "goalNoAnswer": "数据源没有给出可用的回答。"
     }
 }

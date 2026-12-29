@@ -15849,7 +15849,8 @@
                 "taskNeedsAgent": "⁨{slug}⁩ צריכה סוכן",
                 "taskStalled": "⁨{slug}⁩ לא זזה כבר ⁨{days}⁩ ימים",
                 "repeatFailing": "תזמון נכשל שוב ושוב",
-                "repeatPaused": "תזמון הושהה"
+                "repeatPaused": "תזמון הושהה",
+                "goalCheckFailing": "לא ניתן לקרוא את המספר של אחד היעדים"
             },
             "messages": {
                 "aiCreditsDepleted": "הקרדיט שלך אצל ⁨{provider}⁩ נגמר. יש להוסיף קרדיט כדי להמשיך.",
@@ -15912,7 +15913,8 @@
                 "repeatFailing": "\"⁨{schedule}⁩\" נכשל {failures} פעמים ברצף. הוא מושהה מעצמו אחרי {limit} כשלים ברצף.",
                 "repeatFailingError": "\"⁨{schedule}⁩\" נכשל {failures} פעמים ברצף. שגיאה אחרונה: ⁨{error}⁩ הוא מושהה מעצמו אחרי {limit} כשלים ברצף.",
                 "repeatPaused": "\"⁨{schedule}⁩\" נכשל {failures} פעמים ברצף והושהה. תקן את הסיבה ואז חדש אותו בתזמונים.",
-                "repeatPausedError": "\"⁨{schedule}⁩\" נכשל {failures} פעמים ברצף והושהה. שגיאה אחרונה: ⁨{error}⁩ תקן את הסיבה ואז חדש אותו בתזמונים."
+                "repeatPausedError": "\"⁨{schedule}⁩\" נכשל {failures} פעמים ברצף והושהה. שגיאה אחרונה: ⁨{error}⁩ תקן את הסיבה ואז חדש אותו בתזמונים.",
+                "goalCheckFailing": "{failures} הבדיקות האחרונות של היעד \"⁨{goal}⁩\" נכשלו. {reason} ייתכן שהמספר ישן."
             },
             "actions": {
                 "addCredits": "הוספת קרדיט",
@@ -15936,7 +15938,8 @@
                 "review": "בדיקה",
                 "openSharing": "פתח את השיתוף",
                 "seeFailedRun": "הצג את ההרצה שנכשלה",
-                "openSchedules": "פתח תזמונים"
+                "openSchedules": "פתח תזמונים",
+                "openGoal": "פתח את היעד"
             },
             "phrases": {
                 "anAgent": "סוכן",
@@ -15966,7 +15969,14 @@
                 "statusBlocked": "חסום",
                 "statusDone": "הושלם",
                 "statusCancelled": "בוטל",
-                "someone": "מישהו"
+                "someone": "מישהו",
+                "goalKeyRefused": "המקור דחה את המפתח.",
+                "goalNotReachable": "לא ניתן היה להגיע למקור.",
+                "goalNumberMissing": "אין למקור מספר כזה.",
+                "goalCapReached": "הגעתם למגבלת ההוצאה, ולכן המקור לא נשאל.",
+                "goalNotConnected": "המקור לא מותקן או כבוי.",
+                "goalSettingsMissing": "הגדרה של המקור חסרה או שגויה.",
+                "goalNoAnswer": "המקור לא נתן תשובה שאפשר להשתמש בה."
             }
         },
         "goalsPage": {

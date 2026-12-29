@@ -269,7 +269,8 @@
         "taskNeedsAgent": "{slug} necesita un agente",
         "taskStalled": "{slug} no avanza desde hace {days} días",
         "repeatFailing": "Una programación falla una y otra vez",
-        "repeatPaused": "Se pausó una programación"
+        "repeatPaused": "Se pausó una programación",
+        "goalCheckFailing": "No se puede leer la cifra de un objetivo"
     },
     "notification-messages": {
         "aiCreditsDepleted": "Tus créditos de {provider} se han agotado. Añade más créditos para continuar.",
@@ -332,7 +333,8 @@
         "repeatFailing": "«{schedule}» falló {failures} veces seguidas. Se pausa sola después de {limit} fallos seguidos.",
         "repeatFailingError": "«{schedule}» falló {failures} veces seguidas. Último error: {error} Se pausa sola después de {limit} fallos seguidos.",
         "repeatPaused": "«{schedule}» falló {failures} veces seguidas y está en pausa. Corrige la causa y luego reanúdala en Programaciones.",
-        "repeatPausedError": "«{schedule}» falló {failures} veces seguidas y está en pausa. Último error: {error} Corrige la causa y luego reanúdala en Programaciones."
+        "repeatPausedError": "«{schedule}» falló {failures} veces seguidas y está en pausa. Último error: {error} Corrige la causa y luego reanúdala en Programaciones.",
+        "goalCheckFailing": "Las últimas {failures} comprobaciones del objetivo «{goal}» fallaron. {reason} La cifra puede estar desactualizada."
     },
     "notification-actions": {
         "addCredits": "Añadir créditos",
@@ -356,7 +358,8 @@
         "review": "Revisar",
         "openSharing": "Abrir opciones de compartir",
         "seeFailedRun": "Ver la ejecución fallida",
-        "openSchedules": "Abrir Programaciones"
+        "openSchedules": "Abrir Programaciones",
+        "openGoal": "Abrir el objetivo"
     },
     "notification-phrases": {
         "anAgent": "Un agente",
@@ -386,6 +389,13 @@
         "statusBlocked": "Bloqueado",
         "statusDone": "Hecho",
         "statusCancelled": "Cancelado",
-        "someone": "Alguien"
+        "someone": "Alguien",
+        "goalKeyRefused": "La fuente rechazó la clave.",
+        "goalNotReachable": "No se pudo contactar con la fuente.",
+        "goalNumberMissing": "La fuente no tiene esa cifra.",
+        "goalCapReached": "Se alcanzó el límite de gasto, así que no se consultó la fuente.",
+        "goalNotConnected": "La fuente no está instalada o está desactivada.",
+        "goalSettingsMissing": "Falta un ajuste de la fuente o es incorrecto.",
+        "goalNoAnswer": "La fuente no dio una respuesta utilizable."
     }
 }
