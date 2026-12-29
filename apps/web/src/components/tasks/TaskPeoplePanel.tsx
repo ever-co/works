@@ -396,13 +396,15 @@ function ReviewAnswer({ person }: { person: AnyPerson }) {
         <div className="ms-5.5 mt-0.5 space-y-1 text-[11px] text-text-muted">
             <time dateTime={answeredAt}>{dateTimeText(answeredAt)}</time>
             {feedback && (
-                <p
-                    dir="auto"
-                    data-testid="task-reviewer-feedback"
-                    className="max-h-40 overflow-y-auto whitespace-pre-wrap wrap-break-word border-s-2 border-border/60 ps-2 text-xs text-text-secondary dark:border-border-dark/60 dark:text-text-secondary-dark"
-                >
-                    {feedback}
-                </p>
+                <div className="border-s-2 border-border/60 ps-2 dark:border-border-dark/60">
+                    <p
+                        dir="auto"
+                        data-testid="task-reviewer-feedback"
+                        className="max-h-40 overflow-y-auto whitespace-pre-wrap wrap-break-word text-xs text-text-secondary dark:text-text-secondary-dark"
+                    >
+                        {feedback}
+                    </p>
+                </div>
             )}
         </div>
     );

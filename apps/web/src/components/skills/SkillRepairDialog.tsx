@@ -100,12 +100,14 @@ function RepairDialogBody({
     return (
         <div className="space-y-4" data-testid="skill-repair-dialog">
             <DialogHeader className="mb-0">
-                <DialogTitle
-                    dir="auto"
-                    className="break-words pe-8 text-sm font-medium text-text dark:text-text-dark"
-                >
-                    {t('dialogTitle', { title: skill.title })}
-                </DialogTitle>
+                <div className="pe-8">
+                    <DialogTitle
+                        dir="auto"
+                        className="break-words text-sm font-medium text-text dark:text-text-dark"
+                    >
+                        {t('dialogTitle', { title: skill.title })}
+                    </DialogTitle>
+                </div>
                 <DialogDescription>
                     <ProblemText state={state} detail={detail} />
                 </DialogDescription>
@@ -287,11 +289,11 @@ function MutedBindings({
                         <li key={binding.id} className="text-xs text-text dark:text-text-dark">
                             {tDetail(binding.targetType)}
                             {binding.targetId ? (
-                                <span
-                                    dir="auto"
-                                    className="ms-1.5 break-words text-text-secondary dark:text-text-secondary-dark"
-                                >
-                                    {names.get(binding.targetId) ?? binding.targetId.slice(0, 8)}
+                                <span className="ms-1.5 break-words text-text-secondary dark:text-text-secondary-dark">
+                                    <span dir="auto">
+                                        {names.get(binding.targetId) ??
+                                            binding.targetId.slice(0, 8)}
+                                    </span>
                                 </span>
                             ) : null}
                         </li>
