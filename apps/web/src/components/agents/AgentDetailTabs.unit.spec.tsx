@@ -2,11 +2,12 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { AgentDetailTabs } from './AgentDetailTabs';
 
+const place = vi.hoisted(() => ({ pathname: '/en/agents/agent-1/inbox' }));
 vi.mock('next-intl', () => ({
     useTranslations: () => (key: string) => key,
 }));
 vi.mock('@/i18n/navigation', () => ({
-    usePathname: () => '/en/agents/agent-1/inbox',
+    usePathname: () => place.pathname,
     Link: ({ children, href, ...rest }: { children: React.ReactNode; href: string }) => (
         <a href={href} {...rest}>
             {children}
@@ -41,6 +42,30 @@ describe('AgentDetailTabs', () => {
         expect(screen.getByRole('link', { name: 'settings' }).className).not.toContain(
             'border-primary',
         );
+    });
+});
+
+describe('AgentDetailTabs on a page below a tab', () => {
+    afterEach(() => {
+        place.pathname = '/en/agents/agent-1/inbox';
+    });
+
+    it.each(['message-1', 'compose'])('keeps the Inbox tab open on inbox/%s', (page) => {
+        place.pathname = `/org/acme/agents/agent-1/inbox/${page}`;
+        render(<AgentDetailTabs agentId="agent-1" />);
+        const open = screen
+            .getAllByRole('link')
+            .filter((link) => link.hasAttribute('aria-current'));
+        expect(open.map((link) => link.textContent)).toEqual(['inbox']);
+    });
+
+    it('opens no other tab on the dashboard of the Agent', () => {
+        place.pathname = '/org/acme/agents/agent-1';
+        render(<AgentDetailTabs agentId="agent-1" />);
+        const open = screen
+            .getAllByRole('link')
+            .filter((link) => link.hasAttribute('aria-current'));
+        expect(open.map((link) => link.textContent)).toEqual(['dashboard']);
     });
 });
 

@@ -77,7 +77,8 @@ export function AgentDetailTabs({
 
     const isActiveTab = (tab: (typeof tabs)[number]) => {
         if (tab.key === 'dashboard') return pathname.endsWith(`/agents/${agentId}`);
-        return pathname.endsWith(tab.href.replace(/^\//, ''));
+        // A page below a tab belongs to it: one email and the composer to the inbox.
+        return `${pathname}/`.includes(`${tab.href}/`);
     };
 
     // The bar holds more tabs than fit, also on a wide screen: the open one stays in sight.
