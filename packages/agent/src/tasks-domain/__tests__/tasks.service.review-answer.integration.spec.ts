@@ -91,7 +91,7 @@ describe('the review of a person', () => {
         moving[1] = { findByTaskId: async () => [], findTasksBlockedBy: async () => [] };
         moving[2] = approvers;
         moving[6] = notifications;
-        moving[18] = reviewers;
+        moving[19] = reviewers;
         transitions = new TaskTransitionService(
             ...(moving as ConstructorParameters<typeof TaskTransitionService>),
         );
