@@ -62,6 +62,8 @@ GET /api/works/:id/runs-summary
 | **Attach**                       | Opens this run's live terminal — see below.                                                                                                                                                        |
 | Queued reason                    | A second line under a `queued` row saying why it is waiting.                                                                                                                                       |
 
+A run of a Task with a [branch of its own](./task-isolation.md) stays `Running` while its checks run and while its pull request is opened. It keeps its place in the queue until then.
+
 Clicking the row body opens the **session detail** at `/agents/activity/:runId`: the same header plus a **runner** chip naming the pipeline plugin hosting the run, message / tool-call / file counts, the touched-file list, and the captured **Timeline** — message bubbles and expandable tool-call rows with redacted argument and result previews, paged by **Load more entries**. While the run is live, or awaiting input, the page follows it every **5 seconds** and appends only entries it does not already have; the steering box described below sits at the foot of the page, and the footer prints the run id (plus the chat-message and memory-session ids when the run has them) for support.
 
 ### Attach a terminal to a live run

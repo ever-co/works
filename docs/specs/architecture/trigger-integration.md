@@ -366,7 +366,9 @@ the outcome are in `cache_entries`, so any API server can answer.
 
 - **Nothing starts twice.** An Agent run has one lock,
   `agent-run:<runId>`. A job that began again asks with a new id, hears
-  the id of the call that is at work, and waits for that one.
+  the id of the call that is at work, and waits for that one. When the
+  Agent was done already, it gets the stored result: it names the `turn`
+  of the run, 1 and then one more for every try after red checks.
 - **A restart of the API** ends the work it was doing. Two minutes later
   the lock is free and the ask is answered `lost`. The run fails with
   "The server restarted while the Agent was working.", and nothing is
