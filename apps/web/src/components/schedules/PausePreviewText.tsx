@@ -75,7 +75,7 @@ export function PausePreviewText({
                         data-testid="schedules-pause-all-runs"
                     >
                         {t('showRuns')}
-                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        <ArrowUpRight className="h-3.5 w-3.5 rtl:-scale-x-100" aria-hidden="true" />
                     </Link>
                 </p>
             )}
