@@ -171,13 +171,17 @@ function WindowOption({
 
 const DAY_MS = 86_400_000;
 
+/** The server writes thin spaces around the dash and a browser may write normal ones. */
+const THIN_SPACES = /\u2009/g;
+
 function dayRangeLabel(first: Date, last: Date, locale: string): string {
-    return new Intl.DateTimeFormat(locale, {
+    const range = new Intl.DateTimeFormat(locale, {
         timeZone: 'UTC',
         day: 'numeric',
         month: 'long',
         year: 'numeric',
     }).formatRange(first, last);
+    return range.replace(THIN_SPACES, ' ');
 }
 
 /**

@@ -36,6 +36,7 @@ import { toast } from 'sonner';
 import { getWorks, getWorkForStatusRefresh } from '@/app/actions/dashboard/works';
 import { Work } from '@/lib/api/work';
 import type { OrganizationResponse } from '@ever-works/contracts/api';
+import { workKindHasRepository } from '@ever-works/contracts';
 import { GenerateStatusType } from '@/lib/api/enums';
 import { getPathname, usePathname } from '@/i18n/navigation';
 import { directionOfText } from '@/lib/utils/bidi';
@@ -197,7 +198,8 @@ export function WorkSwitcher() {
     );
     const showsWorkspaces = useMemo(() => lieInSeveralWorkspaces(works), [works]);
     const currentWorkStatus = useMemo(() => {
-        if (!currentWork) {
+        // A Project is never generated, so "not started" would stand beside its name for ever.
+        if (!currentWork || !workKindHasRepository(currentWork.kind)) {
             return null;
         }
 
@@ -585,15 +587,17 @@ export function WorkSwitcher() {
                                                 </div>
 
                                                 <div className="flex shrink-0 items-center gap-2 self-center">
-                                                    <WorkStatusBadge
-                                                        label={displayLabel}
-                                                        badgeClassName={statusStyle.badge}
-                                                        isGenerating={isItemGenerating}
-                                                        showWarningIcon={
-                                                            isItemGeneratedWithWarnings
-                                                        }
-                                                        work={work}
-                                                    />
+                                                    {workKindHasRepository(work.kind) && (
+                                                        <WorkStatusBadge
+                                                            label={displayLabel}
+                                                            badgeClassName={statusStyle.badge}
+                                                            isGenerating={isItemGenerating}
+                                                            showWarningIcon={
+                                                                isItemGeneratedWithWarnings
+                                                            }
+                                                            work={work}
+                                                        />
+                                                    )}
 
                                                     {isCurrentWork && (
                                                         <Check className="h-4 w-4 shrink-0 text-primary dark:text-primary-dark" />

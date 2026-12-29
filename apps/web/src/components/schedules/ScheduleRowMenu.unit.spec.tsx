@@ -721,6 +721,40 @@ describe('ScheduleRowMenu', () => {
         await waitFor(() => expect(toastSuccess).toHaveBeenCalledWith(`${T}.pauseToast`));
     });
 
+    it.each([
+        [
+            'pause',
+            () => vi.mocked(pauseSchedule).mockRejectedValueOnce(new TypeError('Failed to fetch')),
+        ],
+        [
+            'runNow',
+            () => vi.mocked(runScheduleNow).mockRejectedValueOnce(new TypeError('Failed to fetch')),
+        ],
+    ])(
+        'keeps the page and says so when the server does not answer %s',
+        async (control, loseAnswer) => {
+            loseAnswer();
+            render(
+                <ScheduleRowMenu
+                    schedule={schedule(
+                        { ownerName: 'Morning scan' },
+                        { runNow: true, pause: true, disabledReasons: {} },
+                    )}
+                />,
+            );
+            await openMenu('Morning scan');
+            fireEvent.click(screen.getByTestId(`schedule-control-${control}`));
+            await waitFor(() => expect(toastError).toHaveBeenCalledTimes(1));
+            // A lost start also offers to look for the run, so only the text is the same.
+            expect(toastError.mock.calls[0][0]).toBe(`${T}.noAnswer`);
+            expect(
+                screen.getByRole('button', {
+                    name: `${T}.actions.menuLabel({"name":"Morning scan"})`,
+                }),
+            ).toBeInTheDocument();
+        },
+    );
+
     it('pauses and resumes a recurring Task directly', async () => {
         vi.mocked(pauseSchedule).mockResolvedValue({ ok: true, schedule: schedule() });
         vi.mocked(resumeSchedule).mockResolvedValue({ ok: true, schedule: schedule() });

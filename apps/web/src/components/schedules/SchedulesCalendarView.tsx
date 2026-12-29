@@ -153,8 +153,9 @@ function CalendarBar({
                 </Button>
             </div>
             <Button
-                variant="secondary"
+                variant="ghost"
                 size="sm"
+                className="border border-border dark:border-border-dark"
                 onClick={onToday}
                 data-testid="schedules-calendar-today"
             >
