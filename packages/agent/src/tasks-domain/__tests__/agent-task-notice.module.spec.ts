@@ -18,6 +18,7 @@ import { AgentTaskNoticeService } from '../agent-task-notice.service';
 import { TaskRunDenormService } from '../task-run-denorm.service';
 import { TaskTransitionService } from '../task-transition.service';
 import { TasksDomainModule } from '../tasks.module';
+import { UnreadRunMessagesService } from '../unread-run-messages.service';
 
 /** Same app-root stubs as `task-lifecycle-posts.module.spec.ts`. */
 const APP_ROOT_PROVIDERS = [
@@ -80,6 +81,12 @@ describe('TasksDomainModule: what an Agent did reaches the owner', () => {
 
         expect(partsOf(TaskTransitionService).agentTaskNotices === notices).toBe(true);
         expect(partsOf(TaskRunDenormService).agentTaskNotices === notices).toBe(true);
+    });
+
+    it('lets the end of a run pass on what the run did not read', () => {
+        const unreadMessages = moduleRef.get(UnreadRunMessagesService, { strict: false });
+
+        expect(partsOf(TaskRunDenormService).unreadMessages === unreadMessages).toBe(true);
     });
 
     it('lets the notification about an email name the Agent', () => {

@@ -72,6 +72,7 @@ import { AgentTaskFailedListener } from '../agents/agent-task-failed.listener';
 import { AgentTaskNoticeService } from './agent-task-notice.service';
 import { TaskNotificationService } from './task-notification.service';
 import { TaskRunDenormService } from './task-run-denorm.service';
+import { UnreadRunMessagesService } from './unread-run-messages.service';
 import { TaskReviewRejectionService } from './task-review-rejection.service';
 import { TaskReviewApprovalService } from './task-review-approval.service';
 import { TaskMergeGateService } from './task-merge-gate.service';
@@ -268,6 +269,8 @@ import { RecordVisibilityModule } from '../record-visibility/record-visibility.m
         TaskGraphFanoutService,
         TaskNotificationService,
         AgentTaskNoticeService,
+        // A message written to a run whose Agent was done starts the next run.
+        UnreadRunMessagesService,
         // Tells the owner of a Task that the run of an Agent on it failed.
         // Here and not in AgentsModule, which has no Tasks to read.
         AgentTaskFailedListener,
