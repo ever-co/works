@@ -129,7 +129,7 @@ function makeHarness(options: { profile?: any; used?: number; configured?: boole
     const notificationService = {
         notifyPaygCapThreshold: jest.fn(async () => undefined),
         notifyPaygPastDue: jest.fn(async () => undefined),
-        clearByDeduplicationKey: jest.fn(async () => undefined),
+        settlePaygPastDue: jest.fn(async () => undefined),
     };
     const service = new PaygService(
         billingProvider as any,
@@ -619,10 +619,12 @@ describe('PaygService webhooks', () => {
         expect(h.billingProfileRepository.updatePayg).toHaveBeenCalledWith('u1', {
             paygStatus: 'active',
         });
-        expect(h.notificationService.clearByDeduplicationKey).toHaveBeenCalledWith(
-            'u1',
-            'payg_past_due',
-        );
+        expect(h.notificationService.settlePaygPastDue).toHaveBeenCalledWith('u1');
+
+        // The provider told about the subscription first, so the profile is active already.
+        h.notificationService.settlePaygPastDue.mockClear();
+        await h.service.applyInvoice(h.stored(), invoice({ status: 'paid', amountPaidCents: 380 }));
+        expect(h.notificationService.settlePaygPastDue).toHaveBeenCalledWith('u1');
 
         // A PLAN invoice never touches pay-as-you-go.
         h.billingProfileRepository.updatePayg.mockClear();

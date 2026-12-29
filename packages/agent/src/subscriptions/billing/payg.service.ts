@@ -455,14 +455,14 @@ export class PaygService {
             }
             return;
         }
-        if (invoice.status === 'paid' && isPastDueSubscriptionStatus(profile.paygStatus)) {
+        if (invoice.status !== 'paid') return;
+        if (isPastDueSubscriptionStatus(profile.paygStatus)) {
             await this.billingProfileRepository.updatePayg(profile.userId, {
                 paygStatus: 'active',
             });
-            await this.notify(() =>
-                this.notificationService?.clearByDeduplicationKey(profile.userId, 'payg_past_due'),
-            );
         }
+        // Also when the provider's message about the subscription came first and made it active.
+        await this.notify(() => this.notificationService?.settlePaygPastDue(profile.userId));
     }
 
     // ── Internals ─────────────────────────────────────────────────────

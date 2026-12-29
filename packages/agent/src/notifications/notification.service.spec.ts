@@ -535,7 +535,7 @@ describe('NotificationService', () => {
     });
 
     describe('notifyAiCreditsDepleted', () => {
-        it('emits a persistent ERROR notification with the default templated message and stable dedup key', async () => {
+        it('emits an ERROR notification that can be put away, with the default message and stable dedup key', async () => {
             const created = { id: 'created' };
             const { service, repository } = makeService({
                 findByDeduplicationKey: jest.fn().mockResolvedValue(null),
@@ -554,10 +554,11 @@ describe('NotificationService', () => {
                         'Your OpenAI credits have been exhausted. Please add more credits to continue.',
                     actionUrl: '/settings/plugins/ai-provider',
                     actionLabel: 'Add Credits',
-                    isPersistent: true,
                     deduplicationKey: 'ai_credits_depleted_openai',
                 }),
             );
+            const written = (repository.create as jest.Mock).mock.calls[0][0];
+            expect(written.isPersistent).toBeUndefined();
         });
 
         it('uses the explicit errorMessage override over the default template', async () => {

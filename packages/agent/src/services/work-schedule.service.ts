@@ -223,6 +223,10 @@ export class WorkScheduleService {
             nextRunAt,
         });
 
+        if (creatingOrActivating && existing) {
+            await this.notificationService?.settleSchedulePaused(existing.userId, work.id);
+        }
+
         await this.syncWork(work.id, schedule);
         this.requestWorksConfigSync(work.id, user.id, 'schedule_updated');
 
@@ -251,6 +255,8 @@ export class WorkScheduleService {
             alwaysCreatePullRequest: false,
             providerOverrides: null,
         });
+
+        await this.notificationService?.settleSchedulePaused(schedule.userId, work.id);
 
         await this.syncWork(work.id, updated);
         this.requestWorksConfigSync(work.id, user.id, 'schedule_cancelled');
