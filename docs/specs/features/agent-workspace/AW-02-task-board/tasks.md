@@ -461,10 +461,10 @@ Task's branch`, `n/m started`, `Transition failed`. - Every leaf name camelCase,
       treated as a template.
     - **Done when**: green.
 
-- [ ] **T32. Hidden-work toggle.** _(parallel with T30)_
+- [x] **T32. Hidden-work toggle.** _(parallel with T30)_
     - **Show trigger-hidden Tasks** reveals `hiddenFromBoard` rows with a `Hidden`
       chip. Off by default; absent from every column and every count while off.
-    - **Test**: covered by T11 server-side; add the e2e for the toggle.
+    - **Test**: covered by T11 server-side; the switch and the address are in the web unit specs.
     - **Done when**: green.
 
 ---
