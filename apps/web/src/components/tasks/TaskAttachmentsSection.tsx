@@ -16,6 +16,8 @@ interface Props {
     workId?: string | null;
     initial: TaskAttachmentRow[];
     initialError?: string | null;
+    /** The API takes and removes files of a Task for its owner only. */
+    canChange?: boolean;
 }
 
 /**
@@ -40,8 +42,15 @@ interface Props {
  * Tasks without a Work can't own attachments at all, so the drop zone
  * is replaced by the `attachmentsWorkOnly` explainer.
  */
-export function TaskAttachmentsSection({ taskId, workId, initial, initialError = null }: Props) {
+export function TaskAttachmentsSection({
+    taskId,
+    workId,
+    initial,
+    initialError = null,
+    canChange = true,
+}: Props) {
     const t = useTranslations('dashboard.tasksPage.detail');
+    const tAccess = useTranslations('dashboard.tasksPage.partAccess');
     // Which side of the Task the NEXT attachment lands on. `initial` is
     // the default (input material the requester brings); `result` marks a
     // worked output and is what puts the corner chip on the tile. Without
@@ -52,6 +61,11 @@ export function TaskAttachmentsSection({ taskId, workId, initial, initialError =
     const downloadUrl = (uploadId: string): string | null =>
         workId ? `/api/works/${workId}/kb/uploads/${uploadId}/download` : null;
 
+    const openUrl = (row: TaskAttachmentRow): string | null => {
+        if (row.canOpen === false) return null;
+        return row.upload?.downloadUrl ?? downloadUrl(row.uploadId);
+    };
+
     // Task rows nest their joined upload metadata under `upload`; the
     // shared panel reads it flat, so normalize on the way in.
     const toTile = (row: TaskAttachmentRow): EntityAttachmentRow => ({
@@ -61,7 +75,7 @@ export function TaskAttachmentsSection({ taskId, workId, initial, initialError =
         filename: row.filename ?? row.upload?.filename ?? null,
         mimeType: row.upload?.contentType ?? null,
         sizeBytes: row.upload?.sizeBytes ?? null,
-        url: row.upload?.downloadUrl ?? downloadUrl(row.uploadId),
+        url: openUrl(row),
         // Role chip: `result` marks agent/worked output; the default
         // `initial` role is the unmarked common case (no chip noise).
         badge: row.role === 'result' ? t('attachmentRoleResult') : null,
@@ -74,6 +88,13 @@ export function TaskAttachmentsSection({ taskId, workId, initial, initialError =
         return uploadWorkFile(workId, file);
     };
 
+    const readOnlyNote = (): string | undefined => {
+        if (initialError) return undefined;
+        if (initial.length === 0) return tAccess('noFiles');
+        if (initial.some((row) => row.canOpen === false)) return tAccess('fileNames');
+        return undefined;
+    };
+
     const ROLE_LABEL: Record<TaskAttachmentRole, string> = {
         initial: t('attachmentRoleInitial'),
         result: t('attachmentRoleResult'),
@@ -81,7 +102,7 @@ export function TaskAttachmentsSection({ taskId, workId, initial, initialError =
 
     return (
         <div className="space-y-2">
-            {workId && (
+            {workId && canChange && (
                 <div
                     role="radiogroup"
                     aria-label={t('attachmentAttachAs')}
@@ -120,6 +141,8 @@ export function TaskAttachmentsSection({ taskId, workId, initial, initialError =
                 uploader={uploader}
                 disabled={!workId}
                 disabledMessage={t('attachmentsWorkOnly')}
+                readOnly={!canChange}
+                readOnlyNote={readOnlyNote()}
                 agentHint="task"
                 testId="task-attachments"
             />

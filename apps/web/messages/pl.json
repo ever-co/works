@@ -4528,6 +4528,13 @@
                 "reviewLimitReached": "To zadanie wykorzystało wszystkie automatyczne recenzje. Poproś człowieka o zatwierdzenie.",
                 "reviewNotPossible": "Agent nie może zrecenzować tego zadania w obecnym stanie. Sprawdź, czy pull request jest otwarty i nie za duży, albo wybierz kogoś innego.",
                 "reviewTryLater": "Nie udało się teraz uruchomić recenzji. Spróbuj ponownie za kilka minut."
+            },
+            "partAccess": {
+                "changes": "Tylko członkowie Work tego Zadania widzą zmiany w kodzie.",
+                "repository": "Zmiany w kodzie widać przez własne konto u dostawcy Git. Połącz konto, które może otworzyć to repozytorium, albo zapytaj właściciela Zadania.",
+                "delivery": "Tylko członkowie Work tego Zadania widzą, na jakim etapie jest ta zmiana.",
+                "fileNames": "Widzisz nazwy tych plików. Otworzyć je mogą tylko członkowie Work tego Zadania.",
+                "noFiles": "Nie ma jeszcze plików."
             }
         },
         "workflowEditor": {

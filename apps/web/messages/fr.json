@@ -4559,6 +4559,13 @@
                 "reviewLimitReached": "Cette Tâche a utilisé toutes ses relectures automatiques. Demandez à une personne de l'approuver.",
                 "reviewNotPossible": "Un Agent ne peut pas relire cette Tâche en l'état. Vérifiez que sa pull request est ouverte et pas trop grande, ou choisissez quelqu'un d'autre.",
                 "reviewTryLater": "La relecture n'a pas pu démarrer pour le moment. Réessayez dans quelques minutes."
+            },
+            "partAccess": {
+                "changes": "Seuls les membres du Work de cette Tâche peuvent voir les modifications du code.",
+                "repository": "Vous voyez les modifications du code avec votre propre compte chez le fournisseur Git. Connectez un compte qui peut ouvrir ce dépôt, ou demandez au propriétaire de la Tâche.",
+                "delivery": "Seuls les membres du Work de cette Tâche peuvent voir où en est cette modification.",
+                "fileNames": "Vous voyez les noms de ces fichiers. Seuls les membres du Work de cette Tâche peuvent les ouvrir.",
+                "noFiles": "Aucun fichier pour l'instant."
             }
         },
         "workflowEditor": {

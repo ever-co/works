@@ -6,9 +6,23 @@ import type { TaskCostView } from '@ever-works/contracts';
 import { Link } from '@/i18n/navigation';
 import { formatCents } from '@/components/works/app/WorkCostSummary';
 import { getTaskCostAction } from '@/app/actions/tasks';
+import { isTaskPartRefusal } from '@/lib/tasks/task-refusal-text.shared';
 import { TaskRunContainmentNotice } from './TaskRunContainmentNotice';
 
-type Load = { kind: 'loading' } | { kind: 'unavailable' } | { kind: 'ready'; cost: TaskCostView };
+type Load =
+    | { kind: 'loading' }
+    | { kind: 'unavailable' }
+    /** The reader of the Task is not in its Work, whose money this is: no section. */
+    | { kind: 'hidden' }
+    | { kind: 'ready'; cost: TaskCostView };
+
+type CostRead = Awaited<ReturnType<typeof getTaskCostAction>>;
+
+function loadOf(result: CostRead): Load {
+    if (result.ok) return { kind: 'ready', cost: result.cost };
+    if (isTaskPartRefusal(result.code)) return { kind: 'hidden' };
+    return { kind: 'unavailable' };
+}
 
 /**
  * The runs' sum, or `null` (unknown) as soon as one run is not priced yet: a partial sum would
@@ -33,15 +47,18 @@ function receiptHref(url: string | null | undefined): string | null {
  * APW-08 T27 (`TaskCostSection`, spec §6.2 `COST`) — the Task page's last section, from
  * `GET /api/tasks/:id/cost`: the runs and what they cost (each with its receipt), the Builds when
  * per-Task Build accounting reports any, and the total. An unpriced amount reads **unknown**,
- * never `$0.00`. Neutral copy only — no status colour on a cost figure.
+ * never `$0.00`. Neutral copy only — no status colour on a cost figure. A colleague who reads the
+ * Task without being in its Work gets no section at all, and only the owner can open a receipt.
  */
 export function TaskCostSection({
     taskId,
     workId,
+    isOwner = true,
 }: {
     taskId: string;
     /** APW-08 T48 — the Task's Work, for the containment notice's allowance route. */
     workId?: string | null;
+    isOwner?: boolean;
 }) {
     const t = useTranslations('dashboard.tasksPage.cost');
     const locale = useLocale();
@@ -54,7 +71,7 @@ export function TaskCostSection({
         void getTaskCostAction(taskId)
             .then((result) => {
                 if (cancelled) return;
-                setLoad(result.ok ? { kind: 'ready', cost: result.cost } : { kind: 'unavailable' });
+                setLoad(loadOf(result));
             })
             .catch(() => {
                 if (!cancelled) setLoad({ kind: 'unavailable' });
@@ -66,6 +83,10 @@ export function TaskCostSection({
 
     const money = (cents: number | null | undefined, currency: string) =>
         cents === null || cents === undefined ? t('unknown') : formatCents(cents, currency, locale);
+
+    if (load.kind === 'hidden') return null;
+    // A colleague's section appears with its figures, so it never comes and goes under their eyes.
+    if (load.kind === 'loading' && !isOwner) return null;
 
     return (
         <section
@@ -129,7 +150,7 @@ export function TaskCostSection({
                             data-testid="task-cost-run-list"
                         >
                             {load.cost.runs.map((run) => {
-                                const href = receiptHref(run.receiptUrl);
+                                const href = isOwner ? receiptHref(run.receiptUrl) : null;
                                 return (
                                     <li
                                         key={run.runId}

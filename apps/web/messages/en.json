@@ -4773,6 +4773,13 @@
                 "reviewLimitReached": "This Task has used all its automatic reviews. Ask a person to approve it.",
                 "reviewNotPossible": "An Agent cannot review this Task as it is now. Check that its pull request is open and not too large, or choose somebody else.",
                 "reviewTryLater": "The review could not be started right now. Try again in a few minutes."
+            },
+            "partAccess": {
+                "changes": "Only the members of this Task's Work can see its code changes.",
+                "repository": "You see code changes with your own account at the git provider. Connect one that can open this repository, or ask the owner of the Task.",
+                "delivery": "Only the members of this Task's Work can see where this change stands.",
+                "fileNames": "You see the names of these files. Only the members of this Task's Work can open them.",
+                "noFiles": "No files yet."
             }
         },
         "workflowEditor": {

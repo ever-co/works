@@ -4528,6 +4528,13 @@
                 "reviewLimitReached": "Bu Görev tüm otomatik gözden geçirmelerini kullandı. Onaylaması için bir kişiden isteyin.",
                 "reviewNotPossible": "Bir Ajan bu Görevi şu haliyle gözden geçiremez. Pull request'inin açık ve çok büyük olmadığını kontrol edin ya da başka birini seçin.",
                 "reviewTryLater": "Gözden geçirme şu anda başlatılamadı. Birkaç dakika sonra yeniden deneyin."
+            },
+            "partAccess": {
+                "changes": "Kod değişikliklerini yalnızca bu Görevin Work üyeleri görebilir.",
+                "repository": "Kod değişikliklerini Git sağlayıcısındaki kendi hesabınızla görürsünüz. Bu depoyu açabilen bir hesap bağlayın veya Görevin sahibine sorun.",
+                "delivery": "Bu değişikliğin hangi aşamada olduğunu yalnızca bu Görevin Work üyeleri görebilir.",
+                "fileNames": "Bu dosyaların adlarını görüyorsunuz. Dosyaları yalnızca bu Görevin Work üyeleri açabilir.",
+                "noFiles": "Henüz dosya yok."
             }
         },
         "workflowEditor": {

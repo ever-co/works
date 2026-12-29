@@ -4559,6 +4559,13 @@
                 "reviewLimitReached": "Esta Tarea ha usado todas sus revisiones automáticas. Pide a una persona que la apruebe.",
                 "reviewNotPossible": "Un Agente no puede revisar esta Tarea tal como está. Comprueba que su pull request esté abierta y no sea demasiado grande, o elige a otra persona o Agente.",
                 "reviewTryLater": "La revisión no se pudo iniciar ahora. Inténtalo de nuevo en unos minutos."
+            },
+            "partAccess": {
+                "changes": "Solo los miembros del Work de esta Tarea pueden ver los cambios de código.",
+                "repository": "Los cambios de código se ven con tu propia cuenta en el proveedor de Git. Conecta una que pueda abrir este repositorio o pregunta al propietario de la Tarea.",
+                "delivery": "Solo los miembros del Work de esta Tarea pueden ver en qué punto está este cambio.",
+                "fileNames": "Ves los nombres de estos archivos. Solo los miembros del Work de esta Tarea pueden abrirlos.",
+                "noFiles": "Aún no hay archivos."
             }
         },
         "workflowEditor": {

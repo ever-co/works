@@ -4559,6 +4559,13 @@
                 "reviewLimitReached": "Diese Aufgabe hat alle automatischen Prüfungen aufgebraucht. Bitten Sie eine Person um die Freigabe.",
                 "reviewNotPossible": "Ein Agent kann diese Aufgabe so nicht prüfen. Sehen Sie nach, ob der Pull Request offen und nicht zu groß ist, oder wählen Sie jemand anderen.",
                 "reviewTryLater": "Die Prüfung konnte gerade nicht gestartet werden. Versuchen Sie es in ein paar Minuten noch einmal."
+            },
+            "partAccess": {
+                "changes": "Nur die Mitglieder des Works dieser Aufgabe können die Codeänderungen sehen.",
+                "repository": "Codeänderungen sehen Sie mit Ihrem eigenen Konto beim Git-Anbieter. Verbinden Sie ein Konto, das dieses Repository öffnen kann, oder fragen Sie den Besitzer der Aufgabe.",
+                "delivery": "Nur die Mitglieder des Works dieser Aufgabe können sehen, wie weit diese Änderung ist.",
+                "fileNames": "Sie sehen die Namen dieser Dateien. Nur die Mitglieder des Works dieser Aufgabe können sie öffnen.",
+                "noFiles": "Noch keine Dateien."
             }
         },
         "workflowEditor": {

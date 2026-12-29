@@ -29,6 +29,9 @@ import { safePrUrl } from './TaskPrPill';
  *    (production redacts Server-Action messages).
  */
 
+const NEEDS_WORK = 'NEEDS_WORK';
+const REPOSITORY_CLOSED = 'REPOSITORY_CLOSED';
+
 const FAILURE_COPY: Record<string, 'notFound' | 'providerUnavailable' | 'failed'> = {
     NOT_FOUND: 'notFound',
     PROVIDER_UNAVAILABLE: 'providerUnavailable',
@@ -122,6 +125,7 @@ export function TaskDiffSheet({
     onClose: () => void;
 }) {
     const t = useTranslations('dashboard.tasksPage.changesSheet');
+    const tAccess = useTranslations('dashboard.tasksPage.partAccess');
     const tCommon = useTranslations('common.ui');
     const [loading, setLoading] = useState(false);
     const [data, setData] = useState<TaskDiff | null>(null);
@@ -143,6 +147,12 @@ export function TaskDiffSheet({
     useEffect(() => {
         if (open) void load();
     }, [open, load]);
+
+    const failureText = (code: string): string => {
+        if (code === NEEDS_WORK) return tAccess('changes');
+        if (code === REPOSITORY_CLOSED) return tAccess('repository');
+        return t(`errors.${FAILURE_COPY[code] ?? 'failed'}`);
+    };
 
     // Escape closes the sheet. Registered only while open so the board
     // keeps its own key handling (the `r` run shortcut) when it is not.
@@ -201,7 +211,7 @@ export function TaskDiffSheet({
 
                 {!loading && errorCode && (
                     <p className="text-xs text-danger" role="alert" data-testid="task-diff-error">
-                        {t(`errors.${FAILURE_COPY[errorCode] ?? 'failed'}`)}
+                        {failureText(errorCode)}
                     </p>
                 )}
 

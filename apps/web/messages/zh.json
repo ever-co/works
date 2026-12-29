@@ -4528,6 +4528,13 @@
                 "reviewLimitReached": "此任务已用完所有自动审阅次数。请让其他人来批准。",
                 "reviewNotPossible": "智能体无法审阅当前状态的此任务。请确认其拉取请求处于打开状态且不太大，或另选他人。",
                 "reviewTryLater": "目前无法启动审阅。请几分钟后再试。"
+            },
+            "partAccess": {
+                "changes": "只有此任务所属 Work 的成员才能查看代码变更。",
+                "repository": "代码变更通过您自己在 Git 提供商的账户显示。请连接能打开此仓库的账户，或询问任务的所有者。",
+                "delivery": "只有此任务所属 Work 的成员才能查看此变更的进展。",
+                "fileNames": "您可以看到这些文件的名称。只有此任务所属 Work 的成员才能打开它们。",
+                "noFiles": "还没有文件。"
             }
         },
         "workflowEditor": {

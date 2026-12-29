@@ -4528,6 +4528,13 @@
                 "reviewLimitReached": "Questo Task ha usato tutte le sue revisioni automatiche. Chiedi a una persona di approvarlo.",
                 "reviewNotPossible": "Un Agente non può rivedere questo Task così com'è. Controlla che la pull request sia aperta e non troppo grande, oppure scegli qualcun altro.",
                 "reviewTryLater": "Non è stato possibile avviare la revisione in questo momento. Riprova tra qualche minuto."
+            },
+            "partAccess": {
+                "changes": "Solo i membri del Work di questo Task possono vedere le modifiche al codice.",
+                "repository": "Vedi le modifiche al codice con il tuo account presso il provider Git. Collega un account che possa aprire questo repository oppure chiedi al proprietario del Task.",
+                "delivery": "Solo i membri del Work di questo Task possono vedere a che punto è questa modifica.",
+                "fileNames": "Vedi i nomi di questi file. Solo i membri del Work di questo Task possono aprirli.",
+                "noFiles": "Ancora nessun file."
             }
         },
         "workflowEditor": {

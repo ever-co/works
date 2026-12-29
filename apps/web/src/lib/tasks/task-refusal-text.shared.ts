@@ -17,6 +17,23 @@ const REFUSAL_TEXT_KEYS = {
     TASK_REVIEW_TRY_LATER: 'reviewTryLater',
 } as const satisfies Partial<Record<TaskRefusalCode, string>>;
 
+const PART_NEEDS_WORK: TaskRefusalCode = 'TASK_PART_NEEDS_WORK';
+
+/**
+ * Whether the API refused a part of a Task because it shows its Work, which this reader of the
+ * Task is not in. The Task itself stays open to them.
+ */
+export function isTaskPartRefusal(code: string | null | undefined): boolean {
+    return code === PART_NEEDS_WORK;
+}
+
+const REPOSITORY_CLOSED: TaskRefusalCode = 'TASK_REPOSITORY_CLOSED';
+
+/** Whether the reader's own account at the git provider does not open the Task's repository. */
+export function isTaskRepositoryRefusal(code: string | null | undefined): boolean {
+    return code === REPOSITORY_CLOSED;
+}
+
 type KnownRefusalCode = keyof typeof REFUSAL_TEXT_KEYS;
 
 export type TaskRefusalTextKey = (typeof REFUSAL_TEXT_KEYS)[KnownRefusalCode];

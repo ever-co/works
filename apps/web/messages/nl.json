@@ -4528,6 +4528,13 @@
                 "reviewLimitReached": "Deze Taak heeft al zijn automatische reviews gebruikt. Vraag iemand om goedkeuring.",
                 "reviewNotPossible": "Een Agent kan deze Taak zo niet reviewen. Controleer of de pull request open is en niet te groot, of kies iemand anders.",
                 "reviewTryLater": "De review kon nu niet worden gestart. Probeer het over een paar minuten opnieuw."
+            },
+            "partAccess": {
+                "changes": "Alleen de leden van het Work van deze Taak kunnen de codewijzigingen zien.",
+                "repository": "Je ziet codewijzigingen met je eigen account bij de Git-provider. Koppel een account dat deze repository kan openen, of vraag het de eigenaar van de Taak.",
+                "delivery": "Alleen de leden van het Work van deze Taak kunnen zien hoe ver deze wijziging is.",
+                "fileNames": "Je ziet de namen van deze bestanden. Alleen de leden van het Work van deze Taak kunnen ze openen.",
+                "noFiles": "Nog geen bestanden."
             }
         },
         "workflowEditor": {

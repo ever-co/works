@@ -74,9 +74,12 @@ function formatDuration(ms: number, unitText: DurationUnitText): string {
 function CheckRow({
     check,
     result,
+    resultKnown,
 }: {
     check: TaskAcceptanceCheck;
     result: TaskCheckResult | null;
+    /** The runs are the owner's: without them, a check without a result may still have run. */
+    resultKnown: boolean;
 }) {
     const t = useTranslations('dashboard.tasksPage.checks');
     const tEditor = useTranslations('dashboard.tasksPage.checksEditor');
@@ -147,7 +150,9 @@ function CheckRow({
                         </span>
                     </>
                 ) : (
-                    <span className="text-[10px] text-text-muted shrink-0">{t('notRun')}</span>
+                    resultKnown && (
+                        <span className="text-[10px] text-text-muted shrink-0">{t('notRun')}</span>
+                    )
                 )}
             </div>
             {hasLog && logOpen && (
@@ -165,10 +170,13 @@ function CheckRow({
 export function TaskChecksSection({
     task,
     initialGateRun,
+    isOwner = true,
 }: {
     task: Task;
     /** Latest AgentRun for this Task (gate columns included) — server-fetched. */
     initialGateRun: AgentRunSession | null;
+    /** The API takes a change of the checks from the Task's owner only. */
+    isOwner?: boolean;
 }) {
     const t = useTranslations('dashboard.tasksPage.checks');
     const tEditor = useTranslations('dashboard.tasksPage.checksEditor');
@@ -261,7 +269,7 @@ export function TaskChecksSection({
                         </span>
                     )}
                 </div>
-                {!editing && (
+                {isOwner && !editing && (
                     <Button
                         type="button"
                         variant="ghost"
@@ -338,6 +346,7 @@ export function TaskChecksSection({
                             key={check.id}
                             check={check}
                             result={resultsById.get(check.id) ?? null}
+                            resultKnown={isOwner || run !== null}
                         />
                     ))}
                 </ul>

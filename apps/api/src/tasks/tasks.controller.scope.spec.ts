@@ -61,6 +61,8 @@ describe('TasksController — board-run active scope', () => {
             getOne: jest.fn().mockResolvedValue({ id: taskId, workId: null, ...everScope }),
             // Record visibility (EW-P1-3): GET /tasks/:id reads through getReadable.
             getReadable: jest.fn().mockResolvedValue({ id: taskId, workId: null, ...everScope }),
+            // What a Task cost is read by its owner and by the members of its Work.
+            getReadableWithWork: jest.fn().mockResolvedValue({ id: taskId, ...everScope }),
             update: jest.fn().mockResolvedValue({ id: taskId }),
             listSubtasks: jest.fn().mockResolvedValue({ rows: [], total: 0, doneCount: 0 }),
             remove: jest.fn().mockResolvedValue({ deleted: true }),
@@ -239,8 +241,8 @@ describe('TasksController — board-run active scope', () => {
         const scopedMethods = [
             'list',
             'create',
-            'getOne',
             'getReadable',
+            'getReadableWithWork',
             'update',
             'listSubtasks',
             'remove',

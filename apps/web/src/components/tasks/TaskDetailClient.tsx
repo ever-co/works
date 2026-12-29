@@ -135,7 +135,7 @@ export function TaskDetailClient({
     peopleSection = null,
 }: {
     task: Task;
-    /** The Task's owner: only they may edit its title, priority and labels, pause its repetition, or send it back. */
+    /** The person owns the Task: only they may change it and its parts, pause its repetition, or send it back. */
     canEdit?: boolean;
     /** The person looking at the page: they may change their own new messages. */
     meId?: string | null;
@@ -579,6 +579,7 @@ export function TaskDetailClient({
                         initial={initialSubtasks}
                         initialMeta={initialSubtasksMeta}
                         initialError={initialSubtasksError}
+                        canAdd={canEdit}
                     />
 
                     {linksSection}
@@ -600,11 +601,16 @@ export function TaskDetailClient({
                             taskId={task.id}
                             workId={task.workId ?? null}
                             initial={initialDelivery}
+                            canAct={canEdit}
                         />
                     )}
 
                     {/* Quality gates (Wave 3 M6) — Checks section */}
-                    <TaskChecksSection task={task} initialGateRun={initialGateRun} />
+                    <TaskChecksSection
+                        task={task}
+                        initialGateRun={initialGateRun}
+                        isOwner={canEdit}
+                    />
 
                     {/* Run-driven lifecycle (kanban M7) — every run this
                         Task has accrued, not just the latest. */}
@@ -617,6 +623,7 @@ export function TaskDetailClient({
                         workId={workId}
                         initial={initialAttachments}
                         initialError={initialAttachmentsError}
+                        canChange={canEdit}
                     />
 
                     {/* Tasks upgrades — audit trail for this Task (distinct
@@ -701,7 +708,11 @@ export function TaskDetailClient({
 
                     {/* APW-08 T27 — Cost, last: the Task's runs, their receipts and the total
                         (`GET /api/tasks/:id/cost`); an unpriced amount reads "unknown". */}
-                    <TaskCostSection taskId={task.id} workId={task.workId ?? null} />
+                    <TaskCostSection
+                        taskId={task.id}
+                        workId={task.workId ?? null}
+                        isOwner={canEdit}
+                    />
                 </div>
 
                 {/* ---- Right rail: Details + recurring -------------------- */}
