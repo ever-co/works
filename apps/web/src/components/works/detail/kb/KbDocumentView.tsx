@@ -150,7 +150,7 @@ export async function KbDocumentView({
                                 ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
                                 : doc.status === 'archived'
                                   ? 'bg-amber-500/10 text-amber-700 dark:text-amber-300'
-                                  : 'bg-card-hover dark:bg-card-primary-dark/40 text-text-muted dark:text-text-muted-dark/70',
+                                  : 'bg-card-hover dark:bg-card-primary-dark/40 text-text-muted dark:text-text-secondary-dark',
                         )}
                         data-kb-status={doc.status}
                     >
@@ -165,7 +165,7 @@ export async function KbDocumentView({
                             🔒 {t(`lock.${doc.lockMode ?? 'full'}`)}
                         </span>
                     ) : null}
-                    <span className="ms-auto font-mono text-[11px] text-text-muted dark:text-text-muted-dark/60">
+                    <span className="ms-auto font-mono text-[11px] text-text-muted dark:text-text-secondary-dark">
                         {doc.path}
                     </span>
                 </div>
