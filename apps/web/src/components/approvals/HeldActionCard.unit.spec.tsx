@@ -71,7 +71,7 @@ describe('HeldActionCard', () => {
         expect(screen.getByTestId('held-action-body').textContent).toBe(
             'Hello Ann, here is the offer.',
         );
-        expect(screen.getByText('Also goes with it (1)')).toBeTruthy();
+        expect(screen.getByText('Also goes with it (1)').closest('details')?.open).toBe(true);
         expect(screen.getByText('sales@example.com')).toBeTruthy();
         expect(screen.getByTestId('held-action-state-p1').textContent).toMatch(
             /^Waits for your yes until Mar 16, 2026/,
