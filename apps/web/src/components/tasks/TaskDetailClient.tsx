@@ -226,7 +226,7 @@ export function TaskDetailClient({
     const dateTimeText = useDateTimeText();
     const tTasks = useTranslations('dashboard.tasksPage');
     const tStatus = useTranslations('dashboard.tasksPage.status');
-    const chat = useTaskChat(task.id, initialChat, initialChatTotal);
+    const { listRef, ...chat } = useTaskChat(task.id, initialChat, initialChatTotal);
     const [currentStatus, setCurrentStatus] = useState<TaskStatus>(task.status);
     const [pendingTransition, startTransition] = useTransition();
     const [transitionError, setTransitionError] = useState<string | null>(null);
@@ -711,7 +711,7 @@ export function TaskDetailClient({
                         {chat.messages.length === 0 ? (
                             <p className="text-xs text-text-muted">{t('noMessages')}</p>
                         ) : (
-                            <ul ref={chat.listRef} tabIndex={-1} className="space-y-4 outline-none">
+                            <ul ref={listRef} tabIndex={-1} className="space-y-4 outline-none">
                                 {chat.messages.map((m) => (
                                     <li key={m.id} className="flex gap-3">
                                         <div
