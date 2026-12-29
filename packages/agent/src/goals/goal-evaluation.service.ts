@@ -466,8 +466,11 @@ export class GoalEvaluationService {
         }
     }
 
-    /** The number is read again, so a next series of failures is told as a new case. */
-    private async takeBackFailingNotice(goal: Goal, failedBefore: number): Promise<void> {
+    /**
+     * The number is read again, or from another source: a next series of failures is told as a new
+     * case.
+     */
+    async takeBackFailingNotice(goal: Goal, failedBefore: number): Promise<void> {
         if (failedBefore < GOAL_CHECK_FAILURES_BEFORE_NOTICE) return;
         try {
             await this.notifications?.clearGoalCheckFailing(goal.userId, goal.id);

@@ -632,13 +632,18 @@ export class GoalsService {
         if (input.description !== undefined) {
             existing.description = input.description?.trim() || null;
         }
+        let failuresOfOldSource = 0;
         if (input.metricSource !== undefined) {
             const metricSource = this.validateMetricSource(input.metricSource, {
                 // An ACTIVE goal must keep an evaluable source.
                 requireProvider: existing.status === GoalStatus.ACTIVE,
             });
             // What went wrong with another source says nothing about this one.
-            if (!isEqual(metricSource, existing.metricSource)) existing.lastCheckError = null;
+            if (!isEqual(metricSource, existing.metricSource)) {
+                failuresOfOldSource = existing.failedChecks ?? 0;
+                existing.lastCheckError = null;
+                existing.failedChecks = 0;
+            }
             existing.metricSource = metricSource;
         }
         if (input.comparator !== undefined) {
@@ -751,6 +756,9 @@ export class GoalsService {
                 },
             ),
         );
+        if (failuresOfOldSource > 0) {
+            await this.evaluationService.takeBackFailingNotice(existing, failuresOfOldSource);
+        }
         // Review of #3061 — the answer names the Work, like the single-Goal read.
         return this.withWorkName(dto, userId);
     }
