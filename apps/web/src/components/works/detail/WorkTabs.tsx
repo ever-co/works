@@ -8,6 +8,7 @@ import { useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/i18n/navigation';
 import { Work } from '@/lib/api';
 import { useWorkDetail, useWorkPermissions } from './WorkDetailContext';
+import { STRIP_FADE_CLASSES } from './shared/strip-fade';
 import { useActiveTabInView } from './shared/use-active-tab-in-view';
 import {
     getWorkCapabilities,
@@ -407,7 +408,10 @@ export function WorkTabs({ work, appRelation }: WorkTabsProps) {
 
     return (
         <nav className="border-b border-border dark:border-border-dark">
-            <div ref={stripRef} className="-mb-px flex overflow-x-auto scrollbar-none">
+            <div
+                ref={stripRef}
+                className={cn('-mb-px flex overflow-x-auto scrollbar-none', STRIP_FADE_CLASSES)}
+            >
                 <div className="flex min-w-full @sm/main:min-w-0 gap-0.5 @sm/main:gap-1 @2xl/main:gap-2 @3xl/main:gap-3 px-1">
                     {tabs.map((tab) => (
                         <Link

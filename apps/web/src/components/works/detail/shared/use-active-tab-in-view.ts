@@ -1,11 +1,23 @@
 import { useEffect, useRef } from 'react';
 import { revealInStrip } from './reveal-in-strip';
+import { hiddenSides, markHiddenSides, STRIP_FADE_WIDTH } from './strip-fade';
+
+function fadeWidth(isFaded: boolean): number {
+    if (isFaded) return STRIP_FADE_WIDTH;
+    return 0;
+}
 
 function revealActiveTab(strip: HTMLElement) {
     const activeTab = strip.querySelector('[aria-current="page"]');
-    if (activeTab) {
-        revealInStrip(strip, activeTab);
+    if (!activeTab) {
+        return;
     }
+    revealInStrip(strip, activeTab);
+    const hidden = hiddenSides(strip);
+    revealInStrip(strip, activeTab, {
+        left: fadeWidth(hidden.left),
+        right: fadeWidth(hidden.right),
+    });
 }
 
 /**
@@ -14,6 +26,8 @@ function revealActiveTab(strip: HTMLElement) {
  * goes, and whenever the strip or the active tab changes width (the chat panel
  * docking, a font that finishes loading). The row itself shrinks to the strip,
  * so its own width says nothing about the tabs.
+ *
+ * It also marks the sides where more tabs are hidden, for `STRIP_FADE_CLASSES`.
  */
 export function useActiveTabInView<Strip extends HTMLElement>(
     activeHref: string | undefined,
@@ -26,20 +40,26 @@ export function useActiveTabInView<Strip extends HTMLElement>(
         if (!strip) {
             return undefined;
         }
-        revealActiveTab(strip);
-        if (typeof ResizeObserver === 'undefined') {
-            return undefined;
-        }
-        const observer = new ResizeObserver(() => {
+        const update = () => {
             revealActiveTab(strip);
-        });
-        observer.observe(strip);
-        const activeTab = strip.querySelector('[aria-current="page"]');
-        if (activeTab) {
-            observer.observe(activeTab);
+            markHiddenSides(strip);
+        };
+        const markAgain = () => markHiddenSides(strip);
+        update();
+        strip.addEventListener('scroll', markAgain, { passive: true });
+
+        let observer: ResizeObserver | undefined;
+        if (typeof ResizeObserver !== 'undefined') {
+            observer = new ResizeObserver(update);
+            observer.observe(strip);
+            const activeTab = strip.querySelector('[aria-current="page"]');
+            if (activeTab) {
+                observer.observe(activeTab);
+            }
         }
         return () => {
-            observer.disconnect();
+            strip.removeEventListener('scroll', markAgain);
+            observer?.disconnect();
         };
     }, [activeHref, visibleTabsKey]);
 
