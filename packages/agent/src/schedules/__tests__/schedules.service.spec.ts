@@ -1118,6 +1118,23 @@ describe('SchedulesService — the update schedules of shared Works', () => {
     };
 
     it.each([
+        ['false', false],
+        ['true', true],
+    ])('with SCHEDULED_UPDATES_ENABLED=%s an update may be paused: %s', async (value, may) => {
+        const before = process.env.SCHEDULED_UPDATES_ENABLED;
+        process.env.SCHEDULED_UPDATES_ENABLED = value;
+        try {
+            const own = await rowOf(sharedWorksService(null).service, 'work-own');
+            const reason = may ? undefined : 'updatesSwitchedOff';
+            expect(own?.controls).toMatchObject({ pause: may, runNow: may });
+            expect(own?.controls?.disabledReasons.pause).toBe(reason);
+        } finally {
+            if (before === undefined) delete process.env.SCHEDULED_UPDATES_ENABLED;
+            else process.env.SCHEDULED_UPDATES_ENABLED = before;
+        }
+    });
+
+    it.each([
         [WorkMemberRole.EDITOR, true],
         [WorkMemberRole.VIEWER, false],
         [null, false],

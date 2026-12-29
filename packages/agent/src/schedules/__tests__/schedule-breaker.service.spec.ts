@@ -23,6 +23,7 @@ const later = (minutes: number) => new Date(FRIDAY.getTime() + minutes * 60_000)
 interface Row extends Partial<ScheduleView> {
     id: string;
     workReadOnly?: boolean;
+    updatesSwitchedOff?: boolean;
 }
 
 /** The rows of a workspace that the owning services change, as the database would. */
@@ -168,6 +169,17 @@ describe('ScheduleBreakerService', () => {
         });
         expect(place.tasks.pause).not.toHaveBeenCalled();
         await expect(entries()).resolves.toHaveLength(0);
+    });
+
+    it('does not count an update that the server does not run', async () => {
+        const { breaker } = build([
+            { id: 'recurring_task:digest' },
+            { id: 'work_schedule:guide', updatesSwitchedOff: true },
+        ]);
+
+        const preview = await breaker.preview(CTX, WORKSPACE, FRIDAY);
+
+        expect(preview).toMatchObject({ count: 1, leftOutCount: 0 });
     });
 
     it('pauses all that is on and this person may pause, with one entry in Activity', async () => {

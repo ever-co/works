@@ -550,6 +550,7 @@ export class SchedulesService {
             ...nodeSchedules,
             ...upstreamSyncs,
         ];
+        const updatesSwitchedOff = !config.subscriptions.scheduledUpdatesEnabled();
         for (const row of rows) {
             const health = evaluateScheduleHealth({ ...row.facts, now });
             row.view.health = health;
@@ -563,6 +564,7 @@ export class SchedulesService {
                 agentSession: row.view.agentSession,
                 workPaused: row.workPaused,
                 workReadOnly: row.workReadOnly,
+                updatesSwitchedOff,
             });
         }
         return { rows, degraded };

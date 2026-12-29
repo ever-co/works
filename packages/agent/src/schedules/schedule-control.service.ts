@@ -149,6 +149,13 @@ function refusalCode(
     return SCHEDULE_CONTROL_UNAVAILABLE;
 }
 
+function refusalMessage(reason: ScheduleControlReasonKey | undefined): string {
+    if (reason === 'updatesSwitchedOff') {
+        return 'Scheduled updates are switched off on this server.';
+    }
+    return 'This control is not available for this schedule.';
+}
+
 /**
  * Schedules — run now, pause and resume, for any row of the workspace list,
  * plus duplicate and reassign for a recurring Task.
@@ -584,7 +591,7 @@ export class ScheduleControlService {
         return new ConflictException({
             code: refusalCode(control, reasonKey),
             reasonKey: reasonKey ?? null,
-            message: `This control is not available for this schedule.`,
+            message: refusalMessage(reasonKey),
         });
     }
 

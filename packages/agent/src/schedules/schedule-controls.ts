@@ -23,7 +23,8 @@ import type {
  *  - inbound Trigger — pause / resume; it fires on an external event, so
  *    there is nothing to run now;
  *  - a Work's content update — run now, pause and resume, for whoever may
- *    change the Work, exactly as on the Work's own schedule page;
+ *    change the Work, exactly as on the Work's own schedule page, and only
+ *    where the deployment runs scheduled updates;
  *  - a Work's data sync — run now only: its pause is the interval in the
  *    Work's own settings;
  *  - source validation and the upstream sync — managed on the Work;
@@ -51,6 +52,8 @@ type RowState = Pick<ScheduleView, 'sourceType' | 'status' | 'pausedAt' | 'healt
     workPaused?: boolean;
     /** A Work-owned row whose Work the person may only look at. */
     workReadOnly?: boolean;
+    /** The deployment runs no content updates of Works. */
+    updatesSwitchedOff?: boolean;
 };
 
 /** What keeps every control of a Work-owned row from working, or null. */
@@ -149,14 +152,18 @@ export function buildScheduleControls(row: RowState): ScheduleControls {
         case 'work_schedule': {
             const blocked = workBlock(row);
             const paused = row.status === 'paused';
+            const switchedOff = row.updatesSwitchedOff ? 'updatesSwitchedOff' : null;
             if (blocked) {
                 runNow = blocked;
                 pause = blocked;
                 resume = blocked;
             } else if (paused) {
-                runNow = 'resumeFirst';
+                runNow = switchedOff ?? 'resumeFirst';
                 pause = 'alreadyPaused';
+                resume = switchedOff;
             } else {
+                runNow = switchedOff;
+                pause = switchedOff;
                 resume = 'notPaused';
             }
             break;
