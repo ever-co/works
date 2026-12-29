@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { Injectable, Logger, Optional } from '@nestjs/common';
 import { NotificationService } from '../notifications/notification.service';
 import {
@@ -153,6 +154,17 @@ function reviewNotRunMessage(ctx: TaskNotificationContext): string {
     return `The review of "${ctx.taskTitle}"${by} ${what}. Open the Task to ask again or to choose somebody else.`;
 }
 
+/** The width of `notifications.deduplicationKey`. PostgreSQL refuses a longer one. */
+const DEDUP_KEY_MAX_CHARS = 100;
+
+/** Two ids in one key are too long for the column: a digest stands for what does not fit. */
+function dedupKeyOf(taskId: string, event: TaskNotificationEvent, discriminator: string): string {
+    const key = `task:${taskId}:${event}:${discriminator}`;
+    if (key.length <= DEDUP_KEY_MAX_CHARS) return key;
+    const digest = createHash('sha256').update(key).digest('hex');
+    return `task:${taskId}:${digest.slice(0, 48)}`;
+}
+
 /**
  * Tasks feature — Phase 18.4.
  *
@@ -263,7 +275,7 @@ export class TaskNotificationService {
                     return String(Date.now());
             }
         })();
-        const dedupKey = `task:${context.taskId}:${event}:${discriminator}`;
+        const dedupKey = dedupKeyOf(context.taskId, event, discriminator);
 
         let sent = 0;
         for (const userId of uniqueRecipients) {
