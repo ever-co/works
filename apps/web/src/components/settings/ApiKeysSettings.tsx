@@ -163,22 +163,22 @@ export function ApiKeysSettings({ initialKeys, mcpServerUrl = null }: ApiKeysSet
                     <table className="w-full">
                         <thead>
                             <tr className="bg-surface-secondary dark:bg-surface-secondary-dark border-b border-border dark:border-border-dark">
-                                <th className="text-start px-4 py-3 text-xs font-medium text-text-muted dark:text-text-muted-dark">
+                                <th className="text-start px-2 py-3 @sm/main:px-4 text-xs font-medium text-text-muted dark:text-text-muted-dark">
                                     {t('columns.name')}
                                 </th>
-                                <th className="text-start px-4 py-3 text-xs font-medium text-text-muted dark:text-text-muted-dark">
+                                <th className="text-start px-2 py-3 @sm/main:px-4 text-xs font-medium text-text-muted dark:text-text-muted-dark">
                                     {t('columns.key')}
                                 </th>
-                                <th className="text-start px-4 py-3 text-xs font-medium text-text-muted dark:text-text-muted-dark hidden @sm/main:table-cell">
+                                <th className="text-start px-2 py-3 @sm/main:px-4 text-xs font-medium text-text-muted dark:text-text-muted-dark hidden @sm/main:table-cell">
                                     {t('columns.created')}
                                 </th>
-                                <th className="text-start px-4 py-3 text-xs font-medium text-text-muted dark:text-text-muted-dark hidden @lg/main:table-cell">
+                                <th className="text-start px-2 py-3 @sm/main:px-4 text-xs font-medium text-text-muted dark:text-text-muted-dark hidden @lg/main:table-cell">
                                     {t('columns.lastUsed')}
                                 </th>
-                                <th className="text-start px-4 py-3 text-xs font-medium text-text-muted dark:text-text-muted-dark hidden @lg/main:table-cell">
+                                <th className="text-start px-2 py-3 @sm/main:px-4 text-xs font-medium text-text-muted dark:text-text-muted-dark hidden @lg/main:table-cell">
                                     {t('columns.expires')}
                                 </th>
-                                <th className="text-end px-4 py-3 text-xs font-medium text-text-muted dark:text-text-muted-dark">
+                                <th className="text-end px-2 py-3 @sm/main:px-4 text-xs font-medium text-text-muted dark:text-text-muted-dark">
                                     {t('columns.actions')}
                                 </th>
                             </tr>
@@ -189,26 +189,26 @@ export function ApiKeysSettings({ initialKeys, mcpServerUrl = null }: ApiKeysSet
                                     key={key.id}
                                     className="border-b border-border dark:border-border-dark last:border-b-0"
                                 >
-                                    <td className="px-4 py-3 text-xs text-text dark:text-text-dark font-medium">
+                                    <td className="px-2 py-3 @sm/main:px-4 text-xs text-text dark:text-text-dark font-medium wrap-anywhere">
                                         {key.name}
                                     </td>
-                                    <td className="px-4 py-3">
+                                    <td className="px-2 py-3 @sm/main:px-4">
                                         <code className="text-xs bg-surface-secondary dark:bg-surface-secondary-dark px-2 py-1 rounded font-mono text-text-muted dark:text-text-muted-dark">
                                             {key.prefix}...
                                         </code>
                                     </td>
-                                    <td className="px-4 py-3 text-xs text-text-muted dark:text-text-muted-dark hidden @sm/main:table-cell">
+                                    <td className="px-2 py-3 @sm/main:px-4 text-xs text-text-muted dark:text-text-muted-dark hidden @sm/main:table-cell">
                                         {dateTimeText(key.createdAt, SHORT_DATE)}
                                     </td>
-                                    <td className="px-4 py-3 text-xs text-text-muted dark:text-text-muted-dark hidden @lg/main:table-cell">
+                                    <td className="px-2 py-3 @sm/main:px-4 text-xs text-text-muted dark:text-text-muted-dark hidden @lg/main:table-cell">
                                         {dateTimeText(key.lastUsedAt, SHORT_DATE)}
                                     </td>
-                                    <td className="px-4 py-3 text-xs text-text-muted dark:text-text-muted-dark hidden @lg/main:table-cell">
+                                    <td className="px-2 py-3 @sm/main:px-4 text-xs text-text-muted dark:text-text-muted-dark hidden @lg/main:table-cell">
                                         {key.expiresAt
                                             ? dateTimeText(key.expiresAt, SHORT_DATE)
                                             : t('neverExpires')}
                                     </td>
-                                    <td className="px-4 py-3 text-end">
+                                    <td className="px-2 py-3 @sm/main:px-4 text-end">
                                         <Button
                                             variant="ghost"
                                             size="sm"
