@@ -271,6 +271,63 @@ describe('AgentRunService — cooperative mid-run abort', () => {
         expect(result.status).toBe('cancelled');
     });
 
+    describe('stopped while the model writes the answer, its only round', () => {
+        const answer = {
+            text: 'I wrote to the supplier.',
+            toolCalls: [],
+            finishReason: 'stop',
+            usage: { promptTokens: 1, completionTokens: 1, totalTokens: 2 },
+            model: 'gpt-4o-mini',
+        } as AgentAiDispatchResult;
+        const chatContext = {
+            ...baseContext,
+            kind: 'chat' as const,
+            taskId: 't1',
+            chatMessageId: 'm1',
+            immediateInput: 'Write to the supplier that we cancel?',
+        };
+
+        it.each(['cancelled', 'failed'])('%s: the answer is not posted', async (status) => {
+            ai.dispatch.mockImplementation(async () => {
+                runs.findById.mockResolvedValue({ id: 'r1', status });
+                return answer;
+            });
+
+            const result = await makeSvc().execute(chatContext);
+
+            expect(result.status).toBe('cancelled');
+            expect(chatBackPoster.postReply).not.toHaveBeenCalled();
+            expect(runs.markCompleted).not.toHaveBeenCalled();
+        });
+
+        it.each([
+            ['running', 1],
+            ['cancelled', 0],
+        ])('%s: the Task is moved %s times', async (status, moves) => {
+            const move = { id: 'tc-1', name: 'transitionTask', args: { to: 'done' } };
+            ai.dispatch
+                .mockResolvedValueOnce(toolCallRound({ toolCalls: [move] }))
+                .mockImplementation(async () => {
+                    runs.findById.mockResolvedValue({ id: 'r1', status });
+                    return answer;
+                });
+
+            await makeSvc().execute({ ...baseContext, kind: 'task', taskId: 't1' });
+
+            expect(ai.dispatch).toHaveBeenCalledTimes(2);
+            expect(taskFinisher.finishTask).toHaveBeenCalledTimes(moves);
+        });
+
+        it('the answer is posted when the state of the run cannot be read', async () => {
+            runs.findById.mockRejectedValue(new Error('DB down'));
+            ai.dispatch.mockResolvedValue(answer);
+
+            await makeSvc().execute(chatContext);
+
+            expect(chatBackPoster.postReply).toHaveBeenCalledTimes(1);
+        });
+    });
+
     describe('a run whose job goes on after the Agent, with checks and a pull request', () => {
         const taskContext = { ...baseContext, kind: 'task' as const, taskId: 't1' };
         const answer = {

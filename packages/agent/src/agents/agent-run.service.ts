@@ -97,7 +97,7 @@ import {
     type MemoryFactRecall,
 } from '../services/memory-fact-recall.service';
 import { VisionContextService } from '../services/vision-context.service';
-import { createAgentRunAbortSource } from './agent-run-abort';
+import { createAgentRunAbortSource, isStoppedRunStatus } from './agent-run-abort';
 import { modelCallFailureCode } from './run-failure-code';
 // Tool-grant matrix (G4) + grant-aware skill activation (G12). Leaf
 // modules with type-only / contracts-only imports — no runtime graph is
@@ -1103,9 +1103,10 @@ export class AgentRunService {
             memorySessionId,
             agent,
         );
+        const wasStopped = finalizeResult.status === 'cancelled';
         return {
             runId: context.runId,
-            status: 'dispatched',
+            status: wasStopped ? 'cancelled' : 'dispatched',
             prompt,
             budgetCheck,
             outcome: dispatchResult.outcome,
@@ -1620,6 +1621,9 @@ export class AgentRunService {
                     });
                 }
             }
+            // Most answers are one round without a tool, so the look before each round never
+            // sees a stop that came while the model wrote the answer.
+            if (!interrupted) await abort.finalCheckpoint();
         } catch (err) {
             // Cancel wins over a coincident provider error: if the signal is
             // aborted, whatever the provider threw is a consequence of the
@@ -2409,6 +2413,12 @@ export class AgentRunService {
                 .markCompleted(context.runId, summary ?? undefined)
                 .catch(() => undefined);
         }
+        // Stopped between the last look of the loop and the write above, which then did nothing.
+        // A reply stored in a Conversation is already read by its person: that run goes on.
+        if (!postedMessageId && (await this.isStopped(context.runId))) {
+            await this.tryCloseMemorySession(memorySessionId, context, agent ?? null);
+            return { runId: context.runId, status: 'cancelled' };
+        }
         // Run steering (Wave 4 M5) — a run that finished WITHOUT a definitive
         // outcome because it needs a human is parked here, at the one place
         // every completion path funnels through. Signal-driven only: the
@@ -2444,6 +2454,16 @@ export class AgentRunService {
             postedMessageId,
             finishedTaskStatus,
         };
+    }
+
+    /** Whether the row says that the run was stopped. A row that cannot be read stops nothing. */
+    private async isStopped(runId: string): Promise<boolean> {
+        try {
+            const run = await this.runs.findById(runId);
+            return isStoppedRunStatus(run?.status);
+        } catch {
+            return false;
+        }
     }
 
     private async tryPostChatReply(
