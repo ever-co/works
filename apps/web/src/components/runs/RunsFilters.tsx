@@ -181,7 +181,7 @@ export const RunsFilters = forwardRef<
             {active > 0 && (
                 <>
                     <span
-                        className="text-[11px] px-1.5 py-0.5 rounded bg-surface-secondary dark:bg-surface-secondary-dark text-text-secondary"
+                        className="text-[11px] px-1.5 py-0.5 rounded bg-surface-secondary dark:bg-surface-secondary-dark text-text-secondary dark:text-text-secondary-dark"
                         data-testid="runs-filter-count"
                     >
                         {t('activeCount', { count: active })}
