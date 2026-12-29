@@ -1,5 +1,6 @@
 import { DataSource } from 'typeorm';
-import type { AgentRunModelRouting, UserBudgetSummary } from '@ever-works/contracts';
+import type { AgentRunModelRouting } from '@ever-works/contracts';
+import type { UserBudgetSummary } from '../../budgets/budget.service';
 import { AccountBudgetGuardService } from '@src/budgets/account-budget-guard.service';
 import { ENTITIES } from '@src/database/_entities-inventory';
 import { AgentBudgetRepository } from '@src/database/repositories/agent-budget.repository';
@@ -187,7 +188,7 @@ describe('AgentLiveBlockService', () => {
     });
 
     it('says nothing about a key once it works, or once another one answers', async () => {
-        await addAccount(ACCOUNT_1, 'Team key', 'healthy');
+        await addAccount(ACCOUNT_1, 'Team key', 'working');
         await addAccount(ACCOUNT_2, 'Old key', 'invalid');
         await addRun(AGENT_A, 'completed', 60, ACCOUNT_1);
         await addRun(AGENT_A, 'failed', 5);

@@ -101,6 +101,7 @@ function makeDataRepo(overrides: Partial<Record<string, jest.Mock>> = {}) {
         getItem: jest.fn().mockResolvedValue(null),
         createItemDir: jest.fn().mockResolvedValue(undefined),
         writeItem: jest.fn().mockResolvedValue(undefined),
+        writeItemMarkdown: jest.fn().mockResolvedValue(undefined),
         getItemFolder: jest.fn((slug: string) => `data/${slug}`),
         getConfigFile: jest.fn().mockReturnValue('.works/works.yml'),
         wroteDefaultConfig: false,
