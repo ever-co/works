@@ -21,7 +21,7 @@ import {
 import { ROUTES } from '@/lib/constants';
 import { RefusalGroupRow, RefusalRow } from './RefusalRow';
 import { RefusalAgentFilter } from './RefusalAgentFilter';
-import { agentOfLine, appendRefusals, refusalLines } from './refusals.shared';
+import { agentOfLine, appendRefusals, refusalLines, type AgentName } from './refusals.shared';
 import { SafetyPanelError } from './SafetyPanelError';
 import { useSafetyNames } from './use-safety-names';
 
