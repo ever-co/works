@@ -150,6 +150,8 @@ You do not have to edit the website repository to change how the site behaves. T
 
 The generated site reads the same file, so a change here is live after the next content sync or deploy.
 
+When the stored settings cannot be read, for example while the Git account of the Work has to be connected again, the card and the dialog say so with **Try again** and show no form. Nothing can be saved before the real values were loaded. **Skip & Deploy** still deploys without changing the settings.
+
 ## The minimal directory site (Astro)
 
 The `minimal` template ([`ever-works/directory-web-minimal-template`](https://github.com/ever-works/directory-web-minimal-template)) reads the **same data repository format** (items, categories, tags, collections, comparisons and `.works/works.yml`) but trades the classic feature surface for a deliberately blank, static canvas:

@@ -13,6 +13,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Loader2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { LoadFailedNotice } from '@/components/common/LoadFailedNotice';
 import {
     useWebsiteSettingsForm,
     WebsiteSettingsFormContent,
@@ -38,10 +39,12 @@ export function DeployConfigDialog({
 }: DeployConfigDialogProps) {
     const t = useTranslations('dashboard.workDetail.deploy.form.configDialog');
     const tSettings = useTranslations('dashboard.workDetail.settings.websiteConfig');
+    const tLoadFailed = useTranslations('dashboard.listLoadFailed');
 
     const {
         isLoading,
         hasLoaded,
+        loadFailed,
         formData,
         setFormData,
         loadSettings,
@@ -72,11 +75,19 @@ export function DeployConfigDialog({
                     <DialogDescription>{t('description')}</DialogDescription>
                 </DialogHeader>
 
-                {isLoading ? (
+                {isLoading && (
                     <div className="flex justify-center py-16">
                         <Loader2 className="animate-spin h-8 w-8 text-primary" />
                     </div>
-                ) : (
+                )}
+                {!isLoading && loadFailed && (
+                    <LoadFailedNotice
+                        text={t('loadFailed')}
+                        hint={tLoadFailed('hint')}
+                        onRetry={loadSettings}
+                    />
+                )}
+                {!isLoading && hasLoaded && (
                     <WebsiteSettingsFormContent
                         formData={formData}
                         setFormData={setFormData}
@@ -110,7 +121,7 @@ export function DeployConfigDialog({
                     <Button
                         type="button"
                         onClick={handleSaveAndDeploy}
-                        disabled={isSubmitting || isLoading}
+                        disabled={isSubmitting || isLoading || !hasLoaded}
                     >
                         {isSubmitting ? (
                             <span className="flex items-center gap-2">

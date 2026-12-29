@@ -9,6 +9,7 @@ import { Globe, LayoutGrid, PanelTop, PanelBottom, PlusIcon, TrashIcon } from 'l
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import { getWebsiteSettings } from '@/app/actions/dashboard/works';
+import { storedWebsiteSettings } from '@/lib/works/stored-website-settings';
 
 // ============================================================================
 // Types
@@ -117,16 +118,20 @@ export const DEFAULT_FORM_DATA: WebsiteSettingsFormData = {
 // ============================================================================
 
 export function useWebsiteSettingsForm(workId: string, loadErrorMessage: string) {
-    const [isLoading, setIsLoading] = useState(false);
+    const [isReading, setIsReading] = useState(false);
     const [hasLoaded, setHasLoaded] = useState(false);
+    const [loadFailed, setLoadFailed] = useState(false);
     const [formData, setFormData] = useState<WebsiteSettingsFormData>(DEFAULT_FORM_DATA);
 
     const loadSettings = useCallback(async () => {
-        setIsLoading(true);
+        setIsReading(true);
+        setLoadFailed(false);
         try {
             const result = await getWebsiteSettings(workId);
-            if (result.success && result.data) {
-                const { company_name, company_website, settings, custom_menu } = result.data;
+            const stored = storedWebsiteSettings(result);
+            setLoadFailed(stored === null);
+            if (stored) {
+                const { company_name, company_website, settings, custom_menu } = stored;
                 setFormData({
                     company_name: company_name || '',
                     company_website: company_website || '',
@@ -146,9 +151,10 @@ export function useWebsiteSettingsForm(workId: string, loadErrorMessage: string)
             }
         } catch (error) {
             console.error('Failed to load website settings:', error);
+            setLoadFailed(true);
             toast.error(loadErrorMessage);
         } finally {
-            setIsLoading(false);
+            setIsReading(false);
         }
     }, [workId, loadErrorMessage]);
 
@@ -229,9 +235,13 @@ export function useWebsiteSettingsForm(workId: string, loadErrorMessage: string)
         }));
     };
 
+    const isNotReadYet = !hasLoaded && !loadFailed;
+
     return {
-        isLoading,
+        isLoading: isReading || isNotReadYet,
+        /** The form may only be shown and saved once this is true: until then it holds blanks. */
         hasLoaded,
+        loadFailed,
         formData,
         setFormData,
         loadSettings,

@@ -684,6 +684,8 @@ export interface WebsiteSettings {
 
 export interface WebsiteSettingsResponse {
     directoryChat?: DirectoryChatEditor | null;
+    /** The stored settings could not be read: the values are blanks, not the Work's own. */
+    unavailable?: boolean;
     company_name: string;
     company_website: string;
     settings: WebsiteSettings;

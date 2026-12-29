@@ -16,7 +16,9 @@ import { Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 import type { FieldNumber } from '@/lib/hooks/use-number-value';
 import { useNumbersToSave } from '@/lib/hooks/use-numbers-to-save';
+import { storedWebsiteSettings } from '@/lib/works/stored-website-settings';
 import { getWebsiteSettings, updateWebsiteSettings } from '@/app/actions/dashboard/works';
+import { LoadFailedNotice } from '@/components/common/LoadFailedNotice';
 
 interface ItemImportExportSettingsProps {
     workId: string;
@@ -44,9 +46,12 @@ const MAX_ROWS_CEILING = 2000;
  */
 export function ItemImportExportSettings({ workId }: ItemImportExportSettingsProps) {
     const t = useTranslations('dashboard.workDetail.settings.itemImportExport');
+    const tLoadFailed = useTranslations('dashboard.listLoadFailed');
     const [isExpanded, setIsExpanded] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
     const [hasLoaded, setHasLoaded] = useState(false);
+    const [loadFailed, setLoadFailed] = useState(false);
+    const [attempt, setAttempt] = useState(1);
     const [isSaving, setIsSaving] = useState(false);
     const [formData, setFormData] = useState<FormState>(DEFAULT_FORM);
     const numbersToSave = useNumbersToSave();
@@ -57,13 +62,16 @@ export function ItemImportExportSettings({ workId }: ItemImportExportSettingsPro
         }
         let cancelled = false;
         setIsLoading(true);
+        setLoadFailed(false);
         getWebsiteSettings(workId)
             .then((result) => {
                 if (cancelled) {
                     return;
                 }
-                if (result.success && result.data) {
-                    const settings = result.data.settings ?? {};
+                const stored = storedWebsiteSettings(result);
+                setLoadFailed(stored === null);
+                if (stored) {
+                    const settings = stored.settings ?? {};
                     setFormData({
                         export_enabled: settings.export_enabled ?? false,
                         import_enabled: settings.import_enabled ?? false,
@@ -74,6 +82,7 @@ export function ItemImportExportSettings({ workId }: ItemImportExportSettingsPro
             })
             .catch(() => {
                 if (!cancelled) {
+                    setLoadFailed(true);
                     toast.error(t('loadFailed'));
                 }
             })
@@ -85,7 +94,9 @@ export function ItemImportExportSettings({ workId }: ItemImportExportSettingsPro
         return () => {
             cancelled = true;
         };
-    }, [isExpanded, hasLoaded, workId, t]);
+    }, [isExpanded, hasLoaded, attempt, workId, t]);
+
+    const loadAgain = () => setAttempt((previous) => previous + 1);
 
     const handleSave = async () => {
         const numbers = numbersToSave({
@@ -136,11 +147,19 @@ export function ItemImportExportSettings({ workId }: ItemImportExportSettingsPro
                     </div>
                 </AccordionTrigger>
                 <AccordionContent className="px-5 pb-4 pt-2">
-                    {isLoading ? (
+                    {isLoading && (
                         <div className="flex justify-center py-12">
                             <Loader2 className="animate-spin h-8 w-8 text-primary" />
                         </div>
-                    ) : (
+                    )}
+                    {!isLoading && loadFailed && (
+                        <LoadFailedNotice
+                            text={t('loadFailed')}
+                            hint={tLoadFailed('hint')}
+                            onRetry={loadAgain}
+                        />
+                    )}
+                    {!isLoading && hasLoaded && (
                         <div className="space-y-4">
                             <p className="text-xs text-text-muted dark:text-text-muted-dark">
                                 {t('intro')}
