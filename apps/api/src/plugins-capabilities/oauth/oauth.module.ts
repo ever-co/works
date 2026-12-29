@@ -4,6 +4,7 @@ import { DatabaseModule } from '@ever-works/agent/database';
 import { NotificationsModule } from '@ever-works/agent/notifications';
 import { AuthModule } from '../../auth/auth.module';
 import { GitSignInNoticesService } from './git-sign-in-notices.service';
+import { GitTokenSavedListener } from './git-token-saved.listener';
 import { OAuthController } from './oauth.controller';
 import { OAuthService } from './oauth.service';
 import { ReadPackagesTokenScopeModule } from './read-packages-token-scope.module';
@@ -24,7 +25,12 @@ import { ReadPackagesTokenRevocationService } from './read-packages-token-revoca
         ReadPackagesTokenScopeModule,
     ],
     controllers: [OAuthController],
-    providers: [OAuthService, GitSignInNoticesService, ReadPackagesTokenRevocationService],
+    providers: [
+        OAuthService,
+        GitSignInNoticesService,
+        GitTokenSavedListener,
+        ReadPackagesTokenRevocationService,
+    ],
     exports: [OAuthService],
 })
 export class OAuthModule {}

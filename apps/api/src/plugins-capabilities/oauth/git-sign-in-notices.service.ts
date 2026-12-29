@@ -1,12 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
-import { OnEvent } from '@nestjs/event-emitter';
 import { GitFacadeService } from '@ever-works/agent/facades';
 import { NotificationService } from '@ever-works/agent/notifications';
-import { PluginEvents } from '@ever-works/agent/plugins';
-import type { PluginSettingsChangedPayload } from '@ever-works/plugin';
-
-/** The setting a person saves a Git token in. */
-const TOKEN_SETTING = 'accessToken';
 
 /**
  * "Git Authentication Expired" goes away when the person signs in again. A run that worked says
@@ -29,14 +23,6 @@ export class GitSignInNoticesService {
             }
         } catch (error) {
             this.logger.warn(`The Git notice of ${providerId} stays open: ${String(error)}`);
-        }
-    }
-
-    @OnEvent(PluginEvents.SETTINGS_CHANGED)
-    async onSettingsChanged(event: PluginSettingsChangedPayload): Promise<void> {
-        const isOfOnePerson = event.scope === 'user' && Boolean(event.userId);
-        if (isOfOnePerson && event.changedKeys.includes(TOKEN_SETTING)) {
-            await this.settle(event.userId, event.pluginId);
         }
     }
 

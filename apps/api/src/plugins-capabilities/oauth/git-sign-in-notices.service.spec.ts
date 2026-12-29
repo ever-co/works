@@ -2,6 +2,7 @@ import type { GitFacadeService } from '@ever-works/agent/facades';
 import type { NotificationService } from '@ever-works/agent/notifications';
 import type { PluginSettingsChangedPayload } from '@ever-works/plugin';
 import { GitSignInNoticesService } from './git-sign-in-notices.service';
+import { GitTokenSavedListener } from './git-token-saved.listener';
 
 describe('GitSignInNoticesService', () => {
     const gitFacade = { getAvailableProviders: () => [{ id: 'github' }] };
@@ -11,7 +12,7 @@ describe('GitSignInNoticesService', () => {
             gitFacade as unknown as GitFacadeService,
             { settleGitAuthExpired } as unknown as NotificationService,
         );
-        return { service, settleGitAuthExpired };
+        return { service, listener: new GitTokenSavedListener(service), settleGitAuthExpired };
     }
 
     const saved = (
@@ -26,8 +27,8 @@ describe('GitSignInNoticesService', () => {
     });
 
     it('settles the notice when a person saves a token for a Git provider', async () => {
-        const { service, settleGitAuthExpired } = build();
-        await service.onSettingsChanged(saved({}));
+        const { listener, settleGitAuthExpired } = build();
+        await listener.onSettingsChanged(saved({}));
         expect(settleGitAuthExpired).toHaveBeenCalledWith('mira', 'github');
     });
 
@@ -36,8 +37,8 @@ describe('GitSignInNoticesService', () => {
         ['a token for one Work', saved({ scope: 'work', userId: undefined, workId: 'work-1' })],
         ['a plugin that is no Git provider', saved({ pluginId: 'github-storage' })],
     ])('leaves the notice for %s', async (_case, event) => {
-        const { service, settleGitAuthExpired } = build();
-        await service.onSettingsChanged(event);
+        const { listener, settleGitAuthExpired } = build();
+        await listener.onSettingsChanged(event);
         expect(settleGitAuthExpired).not.toHaveBeenCalled();
     });
 
