@@ -16,6 +16,7 @@ import type {
     RosterLaneLabelKey,
     RosterLaneOption,
 } from '@/lib/api/onboarding';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import type { RosterBlueprintSlug, RosterLaneKey } from '@ever-works/contracts/api';
 import { RosterProvisionProgress } from '@/components/get-started/RosterProvisionProgress';
 
@@ -54,6 +55,7 @@ export interface RosterStepProps {
  */
 export function RosterStep({ initialBlueprints, onProvisioned, onLeave }: RosterStepProps) {
     const t = useTranslations('onboarding.rosterStep');
+    const answerOf = useAnswerOf();
 
     const [blueprints, setBlueprints] = useState<RosterBlueprintsResponse | null>(
         initialBlueprints ?? null,
@@ -73,7 +75,10 @@ export function RosterStep({ initialBlueprints, onProvisioned, onLeave }: Roster
         if (initialBlueprints) return;
         let cancelled = false;
         void (async () => {
-            const [proposal, state] = await Promise.all([getRosterBlueprints(), getRosterState()]);
+            const [proposal, state] = await Promise.all([
+                answerOf(getRosterBlueprints(), { canRepeat: true }),
+                answerOf(getRosterState(), { canRepeat: true }),
+            ]);
             if (cancelled) return;
             if (proposal.success && proposal.data) {
                 setBlueprints(proposal.data);
@@ -93,7 +98,7 @@ export function RosterStep({ initialBlueprints, onProvisioned, onLeave }: Roster
         return () => {
             cancelled = true;
         };
-    }, [initialBlueprints]);
+    }, [answerOf, initialBlueprints]);
 
     const maxLanes = blueprints?.maxLanes ?? 8;
     const nameMax = blueprints?.nameMax ?? 60;
@@ -119,17 +124,19 @@ export function RosterStep({ initialBlueprints, onProvisioned, onLeave }: Roster
         if (blocked || submitting || !canCreateAgents) return;
         setSubmitting(true);
         setSubmitError(null);
-        const result = await provisionRoster({
-            blueprintSlug: blueprints?.blueprintSlug as RosterBlueprintSlug | undefined,
-            lanes: lanes.map((lane) => ({ laneKey: lane.laneKey, name: lane.name.trim() })),
-        });
+        const result = await answerOf(
+            provisionRoster({
+                blueprintSlug: blueprints?.blueprintSlug as RosterBlueprintSlug | undefined,
+                lanes: lanes.map((lane) => ({ laneKey: lane.laneKey, name: lane.name.trim() })),
+            }),
+        );
         setSubmitting(false);
         if (result.success && result.data) {
             setRunId(result.data.runId);
             return;
         }
         setSubmitError(result.error ?? t('provisionFailed'));
-    }, [blocked, blueprints, canCreateAgents, lanes, submitting, t]);
+    }, [answerOf, blocked, blueprints, canCreateAgents, lanes, submitting, t]);
 
     // Ctrl/Cmd+Enter is the primary action anywhere in the step. Esc is
     // deliberately NOT bound: it already closes the wizard dialog, and

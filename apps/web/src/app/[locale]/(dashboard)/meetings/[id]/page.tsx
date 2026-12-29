@@ -22,7 +22,7 @@ const WORK_OPTIONS_LIMIT = 100;
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
     const { id } = await params;
-    const meeting = await meetingsAPI.get(id);
+    const meeting = await meetingsAPI.get(id).catch(() => null);
     if (!meeting) {
         const t = await getTranslations('dashboard.meetingsPage');
         return { title: t('title') };

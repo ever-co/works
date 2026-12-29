@@ -55,6 +55,8 @@ export interface ChannelTestResult {
     success: boolean;
     status?: string;
     providerMessageId?: string;
+    /** Whether the channel carries the "Verified" mark now. Left out when the API did not answer. */
+    verified?: boolean;
     error?: string;
 }
 
@@ -176,6 +178,8 @@ export async function sendNotificationChannelTest(id: string): Promise<ChannelTe
     await ensureAuth();
     try {
         const result = await notificationChannelsAPI.sendTest(id);
+        // The answer can set or take away the "Verified" mark of the channel.
+        revalidateChannels();
         // The provider plugin returns `{ status, error?, providerMessageId? }`.
         // A delivered/queued status is success; a returned `error` is failure.
         const ok = !result.error && result.status !== 'failed';
@@ -183,6 +187,7 @@ export async function sendNotificationChannelTest(id: string): Promise<ChannelTe
             success: ok,
             status: result.status,
             providerMessageId: result.providerMessageId,
+            verified: result.verified,
             error: result.error,
         };
     } catch (error) {

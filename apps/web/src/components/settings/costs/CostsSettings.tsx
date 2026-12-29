@@ -159,7 +159,7 @@ export function CostsSettings({ initialWindowDays, initialSnapshot }: CostsSetti
     const dataUnavailable = !summary && !daily && !byAgent && !byModel && !topRuns;
 
     return (
-        <div className="space-y-8" data-testid="costs-settings">
+        <div className="@container space-y-8" data-testid="costs-settings">
             <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
                     <h2 className="text-xl font-semibold text-text dark:text-text-dark mb-2">
@@ -242,7 +242,7 @@ export function CostsSettings({ initialWindowDays, initialSnapshot }: CostsSetti
             </Panel>
 
             {/* ── By agent / by model ─────────────────────────────── */}
-            <div className="grid gap-4 @3xl/main:grid-cols-2">
+            <div className="grid gap-4 @4xl:grid-cols-2" data-testid="costs-breakdowns">
                 <Panel title={t('panels.byAgent')}>
                     {byAgent && byAgent.rows.length > 0 ? (
                         <div className="overflow-x-auto">

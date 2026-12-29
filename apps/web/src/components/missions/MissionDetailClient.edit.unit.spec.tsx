@@ -132,6 +132,16 @@ describe('MissionDetailClient — Markdown description and Edit', () => {
         expect(screen.queryByTestId('mission-edit-button')).toBeNull();
     });
 
+    it('shows a viewer the settings as they are, without a button the API would refuse', () => {
+        render(<MissionDetailClient mission={mkMission()} ideas={[]} canEdit={false} />);
+
+        const autoBuild = screen.getByLabelText('fields.autoBuildWorks');
+        expect(autoBuild.closest('fieldset')?.disabled).toBe(true);
+        for (const action of ['saveSettings', 'runNow', 'pause', 'complete', 'clone', 'delete']) {
+            expect(screen.queryByText(`actions.${action}`)).toBeNull();
+        }
+    });
+
     it('offers the cap per run only to a person who may change the Mission', () => {
         const { unmount } = render(<MissionDetailClient mission={mkMission()} ideas={[]} />);
         expect(screen.getByTestId('mission-guardrails-edit')).toBeTruthy();

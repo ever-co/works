@@ -45,10 +45,12 @@ import { parseItemDisplayOrder } from '@/lib/works/item-display-order.shared';
 import { useItemsContext } from './ItemsContext';
 import { ScreenshotProviderDialog } from './ScreenshotProviderDialog';
 import { EditDetailsDialog } from './EditDetailsDialog';
+import { FieldSetByHand, fieldsSetByHandIn } from './FieldSetByHand';
 import { MarkdownBodyField } from './MarkdownBodyField';
 import { PriceField } from './PriceField';
 import { TagsField, withTag } from './TagsField';
 import { ToggleRow } from './ToggleRow';
+import { useSavePicture } from './use-save-picture';
 
 type ItemActionsProps = {
     item: ItemData;
@@ -70,7 +72,9 @@ export const ItemActions = memo(function ItemActions({
     const [isContentDialogOpen, setIsContentDialogOpen] = useState(false);
     const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
     const [isScreenshotDialogOpen, setIsScreenshotDialogOpen] = useState(false);
-    const [isCapturingScreenshot, setIsCapturingScreenshot] = useState(false);
+    const [isTakingPicture, setIsTakingPicture] = useState(false);
+    const { isSavingPicture, savePicture } = useSavePicture(item, onUpdate);
+    const isCapturingScreenshot = isTakingPicture || isSavingPicture;
     const [isCheckingHealth, setIsCheckingHealth] = useState(false);
     const [isApplyingSuggestedSource, setIsApplyingSuggestedSource] = useState(false);
     const [selectedScreenshotProvider, setSelectedScreenshotProvider] = useState<string | null>(
@@ -111,7 +115,7 @@ export const ItemActions = memo(function ItemActions({
             return;
         }
 
-        setIsCapturingScreenshot(true);
+        setIsTakingPicture(true);
         try {
             const result = await captureScreenshot(item.source_url, {
                 workId,
@@ -119,17 +123,7 @@ export const ItemActions = memo(function ItemActions({
             });
 
             if (result.success && result.imageUrl) {
-                // Update the item's images with the new screenshot
-                const currentImages = item.images || [];
-                if (!currentImages.includes(result.imageUrl)) {
-                    onUpdate?.({
-                        images: [result.imageUrl, ...currentImages],
-                    });
-                }
-                toast.success(
-                    result.message ||
-                        t('screenshot.success', { defaultValue: 'Screenshot captured' }),
-                );
+                await savePicture(result.imageUrl, result.message || t('screenshot.success'));
             } else {
                 toast.error(
                     result.error ||
@@ -139,7 +133,7 @@ export const ItemActions = memo(function ItemActions({
         } catch (error) {
             toast.error(t('screenshot.error', { defaultValue: 'Screenshot capture error' }));
         } finally {
-            setIsCapturingScreenshot(false);
+            setIsTakingPicture(false);
         }
     };
 
@@ -201,6 +195,7 @@ export const ItemActions = memo(function ItemActions({
                     source_url: suggestedSourceUrl,
                     health: { status: 'unchecked' },
                     source_validation: undefined,
+                    ...fieldsSetByHandIn(result),
                 });
                 toast.success(result.message || t('sourceValidation.suggestedSourceApplied'));
             } else {
@@ -425,6 +420,7 @@ const DisplayDialog = ({ open, onOpenChange, item, workId, onUpdate }: DisplayDi
                     onUpdate?.({
                         featured,
                         order: parsedOrder,
+                        ...fieldsSetByHandIn(result),
                     });
                     onOpenChange(false);
                 } else {
@@ -451,33 +447,37 @@ const DisplayDialog = ({ open, onOpenChange, item, workId, onUpdate }: DisplayDi
                 </DialogHeader>
 
                 <div className="space-y-4 py-2">
-                    <ToggleRow
-                        label={t('addModal.featured')}
-                        description={t('addModal.featuredHelp')}
-                        checked={featured}
-                        onChange={setFeatured}
-                    />
-
-                    <div className="space-y-2">
-                        <label className="text-sm font-medium text-text dark:text-text-dark">
-                            {t('orderLabel', { defaultValue: 'Display order (optional)' })}
-                        </label>
-                        <NumberInput
-                            min={0}
-                            isWhole
-                            value={order}
-                            onChange={setOrder}
-                            placeholder="0"
-                            error={orderError}
-                            aria-invalid={orderError ? true : undefined}
+                    <FieldSetByHand item={item} field="featured">
+                        <ToggleRow
+                            label={t('addModal.featured')}
+                            description={t('addModal.featuredHelp')}
+                            checked={featured}
+                            onChange={setFeatured}
                         />
-                        <p className="text-xs text-text-secondary dark:text-text-secondary-dark">
-                            {t('orderHelp', {
-                                defaultValue:
-                                    'Lower numbers appear first within featured/non-featured items.',
-                            })}
-                        </p>
-                    </div>
+                    </FieldSetByHand>
+
+                    <FieldSetByHand item={item} field="order">
+                        <div className="space-y-2">
+                            <label className="text-sm font-medium text-text dark:text-text-dark">
+                                {t('orderLabel', { defaultValue: 'Display order (optional)' })}
+                            </label>
+                            <NumberInput
+                                min={0}
+                                isWhole
+                                value={order}
+                                onChange={setOrder}
+                                placeholder="0"
+                                error={orderError}
+                                aria-invalid={orderError ? true : undefined}
+                            />
+                            <p className="text-xs text-text-secondary dark:text-text-secondary-dark">
+                                {t('orderHelp', {
+                                    defaultValue:
+                                        'Lower numbers appear first within featured/non-featured items.',
+                                })}
+                            </p>
+                        </div>
+                    </FieldSetByHand>
 
                     <ToggleRow
                         label={t('createPRLabel', { defaultValue: 'Create Pull Request' })}
@@ -574,7 +574,7 @@ const TagsDialog = ({ onClose, item, workId, onUpdate }: TagsDialogProps) => {
                     toast.success(result.message || t('updateSuccess'));
                 } else {
                     toast.success(t('updateSuccess'));
-                    onUpdate?.({ tags: editedTags });
+                    onUpdate?.({ tags: editedTags, ...fieldsSetByHandIn(result) });
                 }
                 onClose();
             } catch (error) {
@@ -594,14 +594,16 @@ const TagsDialog = ({ onClose, item, workId, onUpdate }: TagsDialogProps) => {
                 </DialogHeader>
 
                 <div className="space-y-4 py-2">
-                    <TagsField
-                        tags={tags}
-                        tagInput={tagInput}
-                        setTagInput={setTagInput}
-                        onAddTag={handleAddTag}
-                        onRemoveTag={handleRemoveTag}
-                        isPending={isSubmitting}
-                    />
+                    <FieldSetByHand item={item} field="tags">
+                        <TagsField
+                            tags={tags}
+                            tagInput={tagInput}
+                            setTagInput={setTagInput}
+                            onAddTag={handleAddTag}
+                            onRemoveTag={handleRemoveTag}
+                            isPending={isSubmitting}
+                        />
+                    </FieldSetByHand>
 
                     <ToggleRow
                         label={t('createPRLabel')}
@@ -659,7 +661,10 @@ const PriceDialog = ({ onClose, item, workId, onUpdate }: PriceDialogProps) => {
                     toast.success(result.message || t('updateSuccess'));
                 } else {
                     toast.success(t('updateSuccess'));
-                    onUpdate?.({ price: editedPrice || undefined });
+                    onUpdate?.({
+                        price: editedPrice || undefined,
+                        ...fieldsSetByHandIn(result),
+                    });
                 }
                 onClose();
             } catch (error) {
@@ -679,7 +684,9 @@ const PriceDialog = ({ onClose, item, workId, onUpdate }: PriceDialogProps) => {
                 </DialogHeader>
 
                 <div className="space-y-4 py-2">
-                    <PriceField value={price} onChange={setPrice} disabled={isSubmitting} />
+                    <FieldSetByHand item={item} field="price">
+                        <PriceField value={price} onChange={setPrice} disabled={isSubmitting} />
+                    </FieldSetByHand>
 
                     <ToggleRow
                         label={t('createPRLabel')}
@@ -749,7 +756,7 @@ const EditContentDialogInner = ({
                         result.message ||
                             t('editContentSuccess', { defaultValue: 'Item content updated.' }),
                     );
-                    onUpdate?.({ markdown });
+                    onUpdate?.({ markdown, ...fieldsSetByHandIn(result) });
                     onOpenChange(false);
                 } else {
                     toast.error(
@@ -785,12 +792,14 @@ const EditContentDialogInner = ({
                 </DialogHeader>
 
                 <div className="space-y-4 py-2">
-                    <MarkdownBodyField
-                        value={markdown}
-                        onChange={setMarkdown}
-                        disabled={isSubmitting}
-                        rows={14}
-                    />
+                    <FieldSetByHand item={item} field="markdown">
+                        <MarkdownBodyField
+                            value={markdown}
+                            onChange={setMarkdown}
+                            disabled={isSubmitting}
+                            rows={14}
+                        />
+                    </FieldSetByHand>
 
                     <ToggleRow
                         label={t('createPRLabel', { defaultValue: 'Create Pull Request' })}

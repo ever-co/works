@@ -52,6 +52,16 @@ describe('AgentStatusDot', () => {
             /3 runs failed in a row\./,
         ],
         [{ reason: 'stoppedAtACap' }, 'Stopped at a spending cap', /used up its budget/],
+        [
+            { reason: 'stoppedAtACap', capScope: 'account' },
+            'Stopped at a spending cap',
+            /Your account has reached its monthly spending cap/,
+        ],
+        [
+            { reason: 'blockedOnCredential', linkKind: 'connection', subjectLabel: 'Team key' },
+            'Its AI key was refused',
+            /Team key/,
+        ],
         [{ reason: 'stoppedByThePlatform' }, 'Stopped by the platform', /stopped all Agents/],
         [{ reason: 'blockedOnSchedule' }, 'Stopped by its schedule', /no upcoming time/],
         [{ reason: 'notStarted' }, 'Not started', /has never run/],
@@ -88,6 +98,25 @@ describe('AgentStatusDot', () => {
 
         const link = dot.getByRole('link', { name: 'Open the budget' });
         expect(link.getAttribute('href')).toContain('/agents/a1/');
+    });
+
+    it('leads to the cap of the account when that one is reached', () => {
+        const dot = show({ reason: 'stoppedAtACap', capScope: 'account' });
+
+        const link = dot.getByRole('link', { name: 'Change the cap' });
+        expect(link.getAttribute('href')).toBe('/settings/work-agent#account-budgets');
+    });
+
+    it('leads from a refused AI key to the AI accounts', () => {
+        const dot = show({
+            reason: 'blockedOnCredential',
+            linkKind: 'connection',
+            linkId: 'account-1',
+            subjectLabel: 'Team key',
+        });
+
+        const link = dot.getByRole('link', { name: 'Check the key' });
+        expect(link.getAttribute('href')).toBe('/settings/models');
     });
 
     it('says when an Agent keeps stopping', () => {

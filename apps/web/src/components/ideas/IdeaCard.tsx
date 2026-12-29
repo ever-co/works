@@ -12,6 +12,7 @@ import type { WorkProposal } from '@/lib/api/work-proposals';
 import { dismissProposalAction } from '@/app/actions/dashboard/work-proposals';
 import { BUILT_BADGE_STYLE, STATUS_STYLES, deriveIdeaBadge } from './idea-status';
 import { deriveIdeaBuiltState } from './idea-built';
+import { isAddedByHand } from './idea-origin';
 import { BuildIdeaDialog } from './BuildIdeaDialog';
 import { markdownExcerpt } from '@/lib/markdown/markdown-excerpt';
 
@@ -209,6 +210,11 @@ export function IdeaCard({ proposal, onDismissed, matchedWorkId = null }: IdeaCa
             {proposal.reasoning && (
                 <p className="text-[10px] italic text-text-secondary dark:text-text-secondary-dark line-clamp-2 mb-2 border-s-2 border-border/60 dark:border-white/10 ps-2.5">
                     <bdi>&quot;{proposal.reasoning}&quot;</bdi>
+                </p>
+            )}
+            {isAddedByHand(proposal) && (
+                <p className="mb-2 text-[10px] text-text-secondary dark:text-text-secondary-dark">
+                    {tPage('addedByHand')}
                 </p>
             )}
 

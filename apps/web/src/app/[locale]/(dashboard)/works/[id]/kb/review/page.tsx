@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { workAPI } from '@/lib/api';
 import { kbAPI } from '@/lib/api/kb';
 import { loadErrorText } from '@/lib/api/load-error-text';
+import { ROUTES } from '@/lib/constants';
 import { canEdit } from '@/lib/permissions';
 import { notFoundOrThrow } from '@/lib/api/not-found-or-throw';
 import { WorkbenchShell } from '@/components/kb/workbench/WorkbenchShell';
@@ -36,6 +37,7 @@ type Params = { params: Promise<{ id: string; locale: string }> };
  */
 export default async function WorkKnowledgeBaseReviewPage({ params }: Params) {
     const { id } = await params;
+    const t = await getTranslations('dashboard.workDetail.kb');
 
     let mayEdit = false;
     try {
@@ -60,6 +62,10 @@ export default async function WorkKnowledgeBaseReviewPage({ params }: Params) {
         <>
             <KbSearchPalette workId={id} />
             <WorkbenchShell
+                backToList={{
+                    href: ROUTES.DASHBOARD_WORK_KB(id),
+                    label: t('workbench.backToList'),
+                }}
                 left={<WorkbenchUploadCoordinator workId={id} canCreateDocument={mayEdit} />}
                 center={
                     <div className="flex flex-col gap-4">

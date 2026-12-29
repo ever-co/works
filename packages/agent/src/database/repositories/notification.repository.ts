@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { type FindOptionsWhere, Repository } from 'typeorm';
 import { Notification } from '../../entities/notification.entity';
 import { CreateNotificationDto, NotificationQueryOptions } from '../../entities/notification.types';
 @Injectable()
@@ -187,8 +187,21 @@ export class NotificationRepository {
         await this.repository.update({ userId, deduplicationKey }, { isDismissed: true });
     }
 
-    /** The notification stays as it is; the next one with this key is written as a new row. */
-    async releaseDeduplicationKey(userId: string, deduplicationKey: string): Promise<void> {
-        await this.repository.update({ userId, deduplicationKey }, { deduplicationKey: null });
+    /**
+     * The notification stays as it is; the next one with this key is written as a new row.
+     *
+     * `onlyDismissed`: leave an open notification alone. Of two servers that renew the same
+     * dismissed one, the second must not take the key from the row the first has just written.
+     */
+    async releaseDeduplicationKey(
+        userId: string,
+        deduplicationKey: string,
+        options: { onlyDismissed?: boolean } = {},
+    ): Promise<void> {
+        const held: FindOptionsWhere<Notification> = { userId, deduplicationKey };
+        if (options.onlyDismissed) {
+            held.isDismissed = true;
+        }
+        await this.repository.update(held, { deduplicationKey: null });
     }
 }

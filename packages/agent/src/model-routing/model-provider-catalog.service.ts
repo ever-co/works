@@ -130,3 +130,10 @@ export function secretFieldsOf(schema: JsonSchema | undefined): ModelCredentialF
     }
     return fields;
 }
+
+/** The secret settings a provider can't answer without. */
+export function requiredSecretKeysOf(schema: JsonSchema | undefined): string[] {
+    const required = new Set(schema?.required ?? []);
+    const secretKeys = secretFieldsOf(schema).map((field) => field.key);
+    return secretKeys.filter((key) => required.has(key));
+}

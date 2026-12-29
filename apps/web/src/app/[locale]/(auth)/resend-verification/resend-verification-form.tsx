@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { ROUTES } from '@/lib/constants';
 import { requestVerificationEmail } from '@/app/actions/auth';
 import { useEarlyInput } from '@/lib/hooks/use-early-input';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 
 /**
  * EW-070 — signed-out verification resend.
@@ -23,6 +24,7 @@ import { useEarlyInput } from '@/lib/hooks/use-early-input';
 export default function ResendVerificationForm() {
     const [isPending, startTransition] = useTransition();
     const t = useTranslations('auth.resendVerification');
+    const answerOf = useAnswerOf();
     const [email, setEmail] = useState('');
     const formRef = useEarlyInput((textOf) => setEmail(textOf('email')));
     const [submittedEmail, setSubmittedEmail] = useState('');
@@ -35,7 +37,9 @@ export default function ResendVerificationForm() {
 
         startTransition(() => {
             void (async () => {
-                const response = await requestVerificationEmail(email);
+                const response = await answerOf(requestVerificationEmail(email), {
+                    canRepeat: true,
+                });
                 if (!response.success) {
                     setError(response.error || t('errors.failed'));
                     return;

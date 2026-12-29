@@ -140,7 +140,7 @@ export function FeedRow({
             <ActorAvatar actor={entry.actor} name={actorName} />
             <p
                 id={`feed-entry-${entry.id}-line`}
-                className="min-w-0 flex-1 text-sm text-text-secondary dark:text-text-secondary-dark line-clamp-2"
+                className="min-w-0 flex-1 text-sm text-text-secondary dark:text-text-secondary-dark line-clamp-3 sm:line-clamp-2"
             >
                 {line}
             </p>
@@ -149,7 +149,7 @@ export function FeedRow({
                 dateTime={entry.createdAt}
                 title={new Date(entry.createdAt).toLocaleString(locale, { timeZone })}
                 suppressHydrationWarning
-                className="w-24 shrink-0 text-end text-xs tabular-nums text-text-muted dark:text-text-muted-dark"
+                className="w-18 sm:w-24 shrink-0 text-end text-xs tabular-nums text-text-muted dark:text-text-muted-dark"
             >
                 {relative}
             </time>

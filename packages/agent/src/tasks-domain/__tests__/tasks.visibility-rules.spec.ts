@@ -158,6 +158,7 @@ describe('Task visibility rules (EW-P1-3)', () => {
             expect(transitions.transition).toHaveBeenCalledWith(shared, TaskStatus.IN_PROGRESS, {
                 force: false,
                 suppressAgentDispatch: true,
+                actorUserId: 'reader-1',
             });
         });
 
@@ -178,6 +179,7 @@ describe('Task visibility rules (EW-P1-3)', () => {
             await service.transition('owner-1', 'task-1', TaskStatus.DONE, { force: true }, scope);
             expect(transitions.transition).toHaveBeenCalledWith(own, TaskStatus.DONE, {
                 force: true,
+                actorUserId: 'owner-1',
             });
         });
 

@@ -360,6 +360,30 @@ export class RecordAccessPolicy {
         return qb.getOne();
     }
 
+    /** Those of `ids` that {@link findVisibleNotOwned} would find, with one query for all of them. */
+    async visibleNotOwnedAmong(input: {
+        aggregate: VisibilityAggregate;
+        userId: string;
+        ids: readonly string[];
+        scope?: OwnershipScope | null;
+    }): Promise<Set<string>> {
+        if (!input.scope?.organizationId) return new Set();
+        if (input.ids.length === 0) return new Set();
+        const alias = 'rec';
+        const qb = await this.visibleQuery(
+            this.repositoryFor(input.aggregate),
+            alias,
+            input.aggregate,
+            input.userId,
+            input.scope,
+            'shared-or-org',
+        );
+        qb.andWhere(`${alias}.id IN (:...visRecordIds)`, { visRecordIds: [...input.ids] });
+        qb.andWhere(`${alias}.userId <> :visNotOwner`, { visNotOwner: input.userId });
+        const rows = await qb.select(`${alias}.id`).getMany();
+        return new Set(rows.map((row) => String(row.id)));
+    }
+
     private async visibleQuery<T extends ObjectLiteral>(
         repository: Repository<T>,
         alias: string,

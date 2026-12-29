@@ -13,33 +13,44 @@ import {
 } from '@/lib/api/costs.shared';
 import {
     EVERYTHING_ELSE_KEY,
-    isNamedTool,
     missionRunsHref,
-    TOOL_NAMES,
+    toolRunsHref,
     type BreakdownSnapshot,
 } from './breakdown.shared';
 import { BreakdownPanel } from './BreakdownPanel';
 import { BreakdownTable } from './BreakdownTable';
 import { MeterTable } from './MeterTable';
 import { useBreakdownSection } from './use-breakdown-section';
+import { useToolName } from './use-tool-name';
 
 interface UsageBreakdownProps {
     initialWindowDays: CostsWindowDays;
     initialSnapshot: BreakdownSnapshot;
 }
 
-function ToolName({ row }: { row: CostsBreakdownRow }) {
+function ToolName({ row, windowDays }: { row: CostsBreakdownRow; windowDays: CostsWindowDays }) {
     const t = useTranslations('dashboard.settings.breakdown');
+    const toolName = useToolName();
     if (row.key === EVERYTHING_ELSE_KEY) {
         return t('everythingElse');
     }
     if (row.key === null) {
         return t('otherCalls');
     }
-    if (isNamedTool(row.key)) {
-        return t(`tools.${TOOL_NAMES[row.key]}`);
+    // Chats and builds of a Work call tools outside a run: nothing to open then.
+    const hasNoRuns = row.runs === 0;
+    if (hasNoRuns) {
+        return toolName(row.key);
     }
-    return row.key;
+    return (
+        <Link
+            href={toolRunsHref(row.key, windowDays)}
+            title={t('toolRuns')}
+            className="text-primary hover:underline"
+        >
+            {toolName(row.key)}
+        </Link>
+    );
 }
 
 function MissionName({ row, windowDays }: { row: CostsBreakdownRow; windowDays: CostsWindowDays }) {
@@ -144,7 +155,7 @@ export function UsageBreakdown({ initialWindowDays, initialSnapshot }: UsageBrea
                         <BreakdownTable
                             breakdown={byTool.data}
                             nameHeading={t('columns.tool')}
-                            renderName={(row) => <ToolName row={row} />}
+                            renderName={(row) => <ToolName row={row} windowDays={windowDays} />}
                             seeAllLabel={t('seeAllTools')}
                             loading={byTool.loading}
                             onSeeAll={() => byTool.load({ windowDays, full: true })}

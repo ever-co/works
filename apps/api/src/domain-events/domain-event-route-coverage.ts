@@ -42,6 +42,8 @@ export const DOMAIN_EVENT_ROUTE_COVERAGE: Readonly<Record<string, RouteCoverage>
     'POST /api/tasks/:id/approvers': { events: ['task.updated'] },
     'DELETE /api/tasks/:id/approvers/:approverId': { events: ['task.updated'] },
     'POST /api/tasks/:id/approval': { events: ['task.updated'] },
+    'POST /api/tasks/:id/review': { events: ['task.updated'] },
+    'POST /api/tasks/:id/agent-reviews/:reviewId/retry': { events: ['task.runtime_updated'] },
     'POST /api/tasks/:id/blocks': { events: ['task.block.added'] },
     'DELETE /api/tasks/:id/blocks/:blockId': { events: ['task.block.removed'] },
     'POST /api/tasks/:id/attachments': { events: ['task.attachment.added'] },
@@ -195,9 +197,8 @@ export const DOMAIN_EVENT_ROUTE_COVERAGE: Readonly<Record<string, RouteCoverage>
     'POST /api/agents/:id/runs/:runId/resume': {
         exempt: 'Writes agent_runs (runtime), not the agent aggregate.',
     },
-    'POST /api/agents/:id/assign-task': {
-        exempt: 'Queues an agent run for a task (agent_runs); the task records task.runtime_updated when the run is dispatched.',
-    },
+    // The run it queues records task.runtime_updated when it is dispatched.
+    'POST /api/agents/:id/assign-task': { events: ['task.assignee.added'] },
     'POST /api/agents/:id/attachments': {
         exempt: 'Agent attachments are not part of the agent integration DTO.',
     },

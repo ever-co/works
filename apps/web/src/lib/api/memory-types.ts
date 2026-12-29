@@ -38,6 +38,8 @@ export interface MemoryDocument {
     workId: string | null;
     /** Display name of the source Work; null for org-scoped documents. */
     workName: string | null;
+    /** Whether this person may open the source Work; absent for org-scoped documents. */
+    canOpen?: boolean;
     /** KB document class (brand | legal | seo | style | glossary | …). */
     class: string;
     status: string;

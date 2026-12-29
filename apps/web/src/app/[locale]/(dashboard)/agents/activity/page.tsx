@@ -6,8 +6,10 @@ import { ROUTES } from '@/lib/constants';
 import { agentsAPI } from '@/lib/api/agents';
 import type { AgentRunSession } from '@/lib/api/agents.shared';
 import { loadLedgerTimeZone } from '@/lib/ledger-time-zone';
+import { isPausedForRuns } from '@/lib/runs/queued-reason';
 import { runsAPI } from '@/lib/api/runs';
 import { workAPI } from '@/lib/api';
+import type { WorkMemberRole } from '@/lib/api/enums';
 import { AgentsPageTabs } from '@/components/agents/AgentsPageTabs';
 import { AgentsHubTabs } from '@/components/agents/AgentsHubTabs';
 import { AgentsActivityClient } from '@/components/agents/AgentsActivityClient';
@@ -71,9 +73,17 @@ export default async function AgentsActivityPage({
     ]);
 
     const agentNames: Record<string, string> = {};
-    for (const agent of agents) agentNames[agent.id] = agent.name;
+    const pausedAgents: Record<string, boolean> = {};
+    for (const agent of agents) {
+        agentNames[agent.id] = agent.name;
+        pausedAgents[agent.id] = isPausedForRuns(agent.status);
+    }
     const workNames: Record<string, string> = {};
-    for (const work of works) workNames[work.id] = work.name;
+    const workRoles: Record<string, WorkMemberRole | undefined> = {};
+    for (const work of works) {
+        workNames[work.id] = work.name;
+        workRoles[work.id] = work.userRole;
+    }
 
     const initialView = runsView ?? parseRunsViewState({ get: () => null });
     let ledgerPage: RunLedgerPage | null = null;
@@ -82,6 +92,7 @@ export default async function AgentsActivityPage({
         const query = {
             granularity: runsView.granularity,
             date: runsView.date ?? undefined,
+            windowDays: runsView.windowDays,
             timezone: timeZone,
             filters: runsView.filters,
         };
@@ -118,7 +129,9 @@ export default async function AgentsActivityPage({
             <AgentsActivityClient
                 initialSessions={sessions}
                 agentNames={agentNames}
+                pausedAgents={pausedAgents}
                 workNames={workNames}
+                workRoles={workRoles}
                 runs={{
                     view: initialView,
                     // `view=ledger` without `g` means the viewer's remembered

@@ -24,6 +24,7 @@ import {
     draftText,
     type CreateWorkDraftProps,
 } from '@/lib/works/create-work-draft.shared';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 
 /**
  * Create form for the `repo` Work kind (self-build slice D, EW-766).
@@ -81,6 +82,7 @@ export function RepositoryWorkForm({
     onDraftChange,
 }: RepositoryWorkFormProps) {
     const t = useTranslations('dashboard.workCreation.repo');
+    const answerOf = useAnswerOf();
     const router = useRouter();
     const [isPending, startTransition] = useTransition();
 
@@ -159,19 +161,21 @@ export function RepositoryWorkForm({
             return;
         }
         startTransition(async () => {
-            const result = await createWork({
-                name: name.trim(),
-                slug: slug.trim(),
-                // The API requires a description; fall back to the
-                // repository coordinates so the field is never empty.
-                description: description.trim() || `${parsed.owner}/${parsed.repo}`,
-                organization: false,
-                gitProvider,
-                kind: 'repo',
-                // Canonical, never the raw field: `parsed` already proved it
-                // reduces to owner/repo, and the API stores what we send.
-                repositoryUrl: canonicalRepositoryUrl(repositoryUrl) ?? repositoryUrl.trim(),
-            });
+            const result = await answerOf(
+                createWork({
+                    name: name.trim(),
+                    slug: slug.trim(),
+                    // The API requires a description; fall back to the
+                    // repository coordinates so the field is never empty.
+                    description: description.trim() || `${parsed.owner}/${parsed.repo}`,
+                    organization: false,
+                    gitProvider,
+                    kind: 'repo',
+                    // Canonical, never the raw field: `parsed` already proved it
+                    // reduces to owner/repo, and the API stores what we send.
+                    repositoryUrl: canonicalRepositoryUrl(repositoryUrl) ?? repositoryUrl.trim(),
+                }),
+            );
             if (result.success && result.work) {
                 clearCreateWorkDraft();
                 toast.success(t('success'));

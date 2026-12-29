@@ -86,6 +86,8 @@ export class BudgetGuardService {
             );
         }
 
+        const resetsAt = this.budgetService.getNextPeriodStart(now).toISOString();
+
         // Post-flight: a previous call already pushed spend to or past the cap.
         const blocking = evaluations.find((e) => e.blocked);
         if (blocking) {
@@ -96,6 +98,7 @@ export class BudgetGuardService {
                 currentSpendCents: blocking.currentSpendCents,
                 capCents: blocking.capCents,
                 currency: blocking.budget.currency,
+                resetsAt,
             });
         }
 
@@ -116,6 +119,7 @@ export class BudgetGuardService {
                     currentSpendCents: preflightBlocking.currentSpendCents,
                     capCents: preflightBlocking.capCents,
                     currency: preflightBlocking.budget.currency,
+                    resetsAt,
                 });
             }
         }

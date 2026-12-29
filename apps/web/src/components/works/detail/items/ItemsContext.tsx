@@ -2,6 +2,7 @@
 
 import { createContext, useContext } from 'react';
 import type { Collection, ProviderOption } from '@/lib/api/types-only';
+import type { ItemsName } from './item-words';
 
 interface ItemsContextType {
     workId: string;
@@ -16,6 +17,8 @@ interface ItemsContextType {
     activeScreenshotProvider?: ProviderOption | null;
     /** The items are the products of a store, each with a price. */
     hasPrice?: boolean;
+    /** What the items of this Work are called, "items" when it is left out. */
+    itemsName?: ItemsName;
 }
 
 const ItemsContext = createContext<ItemsContextType>({

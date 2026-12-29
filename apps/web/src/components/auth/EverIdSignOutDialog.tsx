@@ -2,7 +2,6 @@
 
 import { useCallback, useId, useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
-import { logout } from '@/app/actions/auth';
 import { getEverIdLogoutUrl, logoutWithEverId } from '@/app/actions/ever-id';
 import {
     Dialog,
@@ -11,6 +10,7 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
+import { useSignOut } from '@/lib/hooks/use-sign-out';
 import { cn } from '@/lib/utils/cn';
 
 /**
@@ -76,6 +76,7 @@ interface EverIdSignOutDialogProps {
 export function EverIdSignOutDialog({ open, onOpenChange }: EverIdSignOutDialogProps) {
     const t = useTranslations('dashboard.signOut');
     const [alsoEverId, setAlsoEverId] = useState(false);
+    const leave = useSignOut();
     const [isPending, startTransition] = useTransition();
     const checkboxId = useId();
 
@@ -90,9 +91,9 @@ export function EverIdSignOutDialog({ open, onOpenChange }: EverIdSignOutDialogP
         if (isPending) return;
         startTransition(async () => {
             if (alsoEverId) {
-                await logoutWithEverId();
+                await leave(logoutWithEverId);
             } else {
-                await logout();
+                await leave();
             }
         });
     };

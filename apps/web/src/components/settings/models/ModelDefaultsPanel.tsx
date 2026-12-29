@@ -8,6 +8,7 @@ import { useRouter } from '@/i18n/navigation';
 import { Button } from '@/components/ui/button';
 import type { WorkspaceModelPolicy } from '@/lib/api/model-policies';
 import { ModelDefaultsForm } from './ModelDefaultsForm';
+import { ModelKeyNotice } from './ModelKeyNotice';
 import { isEmptyChoice, providerNameOf, toModelChoice } from './model-choice';
 
 interface ModelDefaultsPanelProps {
@@ -86,15 +87,22 @@ function CurrentDefault({ defaults, providers }: CurrentDefaultProps) {
     }
 
     return (
-        <p
-            className="flex flex-wrap items-baseline gap-x-2 text-sm text-text dark:text-text-dark"
-            data-testid="model-defaults-current"
-        >
-            <bdi className="min-w-0 break-all font-medium">{choice.modelId}</bdi>
-            <bdi className="text-text-muted dark:text-text-muted-dark">
-                {providerNameOf(choice.providerPluginId, providers)}
-            </bdi>
-        </p>
+        <>
+            <p
+                className="flex flex-wrap items-baseline gap-x-2 text-sm text-text dark:text-text-dark"
+                data-testid="model-defaults-current"
+            >
+                <bdi className="min-w-0 break-all font-medium">{choice.modelId}</bdi>
+                <bdi className="text-text-muted dark:text-text-muted-dark">
+                    {providerNameOf(choice.providerPluginId, providers)}
+                </bdi>
+            </p>
+            <ModelKeyNotice
+                providerPluginId={choice.providerPluginId}
+                providers={providers}
+                canManage={defaults.canManage}
+            />
+        </>
     );
 }
 

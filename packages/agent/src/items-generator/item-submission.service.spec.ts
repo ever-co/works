@@ -2091,12 +2091,17 @@ describe('ItemSubmissionService', () => {
             expect(dataRepo.updateItemMetadata).toHaveBeenCalledWith('tool-a', {
                 featured: true,
                 order: 5,
+                edited_fields: ['featured', 'order'],
             });
         });
 
         it.each([
-            ['the tags that were sent', ['Maps', 'Travel'], { tags: ['Maps', 'Travel'] }],
-            ['no tags for an empty list', [], { tags: [] }],
+            [
+                'the tags that were sent',
+                ['Maps', 'Travel'],
+                { tags: ['Maps', 'Travel'], edited_fields: ['tags'] },
+            ],
+            ['no tags for an empty list', [], { tags: [], edited_fields: ['tags'] }],
             ['nothing about tags when they were left out', undefined, {}],
             ['nothing about tags for null', null, {}],
         ])('writes %s', async (_case, tags, expected) => {
@@ -2140,6 +2145,7 @@ describe('ItemSubmissionService', () => {
 
             expect(dataRepo.updateItemMetadata).toHaveBeenCalledWith('tool-a', {
                 featured: true,
+                edited_fields: ['featured'],
             });
             // order field should NOT be present in the update payload.
             expect(
@@ -2178,6 +2184,7 @@ describe('ItemSubmissionService', () => {
                 source_url: 'https://new.example.com',
                 health: { status: 'unchecked' },
                 source_validation: undefined,
+                edited_fields: ['source_url'],
             });
         });
 
@@ -2254,6 +2261,7 @@ describe('ItemSubmissionService', () => {
                 expect(dataRepo.updateItemMetadata).toHaveBeenCalledTimes(2);
                 expect(dataRepo.updateItemMetadata).toHaveBeenLastCalledWith('tool-a', {
                     featured: true,
+                    edited_fields: ['featured'],
                 });
                 expect(gitFacade.push).toHaveBeenCalledTimes(2);
                 expect(result.status).toBe('success');

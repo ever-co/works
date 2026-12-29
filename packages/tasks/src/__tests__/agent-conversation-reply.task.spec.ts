@@ -255,6 +255,27 @@ describe('agentConversationReplyTask', () => {
         });
     });
 
+    it.each([
+        ['global', 'work_budget_exceeded'],
+        ['plugin', 'work_budget_exceeded'],
+        ['account', 'account_budget_exceeded'],
+    ])('names the cap when one of scope %s refused the model call', async (scope, failureCode) => {
+        runner.execute.mockResolvedValue({
+            status: 'dispatch-failed',
+            finalizeResult: { status: 'failed' },
+            budgetCheck: { allowed: true },
+            budgetStop: { scope, workId: 'work-1' },
+        });
+
+        await config.run(payload);
+
+        expect(messages.markReplyRefused).toHaveBeenCalledWith({
+            conversationId: CONVERSATION_ID,
+            messageId: MESSAGE_ID,
+            failureCode,
+        });
+    });
+
     it('surfaces a reply whose model call failed on the person’s message so it can be retried', async () => {
         runner.execute.mockResolvedValue({
             status: 'dispatch-failed',

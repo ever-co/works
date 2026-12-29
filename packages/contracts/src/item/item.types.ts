@@ -170,6 +170,11 @@ export interface ItemData {
 	readonly price?: string;
 	/** Links to other products; absent (never an empty list) when the item has none. */
 	readonly relations?: readonly ItemRelation[];
+	/**
+	 * The fields somebody changed by hand, by their names in this type. A generation run leaves
+	 * them as they are, also when they were emptied. Absent when there are none.
+	 */
+	readonly edited_fields?: readonly string[];
 }
 
 /**
@@ -194,7 +199,27 @@ export interface MutableItemData {
 	source_validation?: ItemSourceValidation;
 	price?: string;
 	relations?: ItemRelation[];
+	edited_fields?: string[];
 }
+
+/** The fields of an item that somebody can change by hand, and that a run then leaves alone. */
+export const ITEM_FIELDS_SET_BY_HAND = [
+	'name',
+	'description',
+	'category',
+	'source_url',
+	'collection',
+	'brand',
+	'brand_logo_url',
+	'images',
+	'tags',
+	'featured',
+	'order',
+	'price',
+	'markdown'
+] as const satisfies ReadonlyArray<keyof ItemData>;
+
+export type ItemFieldSetByHand = (typeof ITEM_FIELDS_SET_BY_HAND)[number];
 
 /**
  * A single dimension/axis used to compare two items (e.g. "Performance", "Pricing")

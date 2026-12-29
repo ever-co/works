@@ -31,6 +31,7 @@ import {
 } from './skill-capture-draft';
 import { isDraftFree, isStrandedDraft, isUnwrittenDraft, newDraftMark } from './skill-capture-mark';
 import { buildRunTranscript } from './skill-capture-transcript';
+import { settleWithin } from './settle-within';
 import { skillCaptureRefused } from './skill-refusals';
 import { SkillsService, type CreateRunDraftInput } from './skills.service';
 
@@ -458,18 +459,4 @@ function emphasisOf(payload: SkillCapturePayload): string | null {
 
 function messageOf(error: unknown): string {
     return error instanceof Error ? error.message : String(error);
-}
-
-/** The value of `work`, or `late` when it takes longer. A late failure is swallowed, nobody waits for it. */
-async function settleWithin<T, L>(work: Promise<T>, ms: number, late: L): Promise<T | L> {
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    const deadline = new Promise<L>((resolve) => {
-        timer = setTimeout(() => resolve(late), ms);
-    });
-    work.catch(() => undefined);
-    try {
-        return await Promise.race([work, deadline]);
-    } finally {
-        clearTimeout(timer);
-    }
 }

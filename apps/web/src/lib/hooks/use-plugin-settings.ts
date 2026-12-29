@@ -15,7 +15,8 @@ import {
     validateRequiredSettings,
     sanitizeSettingsForSave,
 } from '@ever-works/plugin/api';
-import { isPluginLoadFailure } from '@/lib/plugin-save-error';
+import { isPluginLoadFailure, PluginSaveError } from '@/lib/plugin-save-error';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 import { holdsUnreadableNumber } from '@/lib/utils/unreadable-number';
 import { choiceLabel } from '@/components/plugins/form/utils';
 
@@ -282,6 +283,10 @@ export function usePluginSettings({
             console.error('Failed to save settings:', error);
             if (isPluginLoadFailure(error)) {
                 setValidationError(t('notSavedCouldNotLoad'));
+                return;
+            }
+            if (error instanceof PluginSaveError && error.isLostAnswer) {
+                setValidationError(readableErrorMessage(error, t('saveError')));
                 return;
             }
             // Some plugins check their stored values too, so an unchanged one can be the reason.

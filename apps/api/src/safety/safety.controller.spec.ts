@@ -39,6 +39,7 @@ describe('SafetyController', () => {
         gate: { invalidate: jest.Mock };
         scope: { getOrganizationId: jest.Mock; getTenantId: jest.Mock };
         tenants: { findById: jest.Mock };
+        refusalAgents: { nameInLog: jest.Mock; nameInStops: jest.Mock };
     };
 
     const ladder = (overrides: Record<string, unknown> = {}) => ({
@@ -67,6 +68,10 @@ describe('SafetyController', () => {
                 getTenantId: jest.fn().mockReturnValue('tenant-1'),
             },
             tenants: { findById: jest.fn().mockResolvedValue({ ownerUserId: OWNER }) },
+            refusalAgents: {
+                nameInLog: jest.fn(async (log) => log),
+                nameInStops: jest.fn(async (stops) => stops),
+            },
             ...overrides,
         };
         const controller = new SafetyController(
@@ -77,6 +82,7 @@ describe('SafetyController', () => {
             mocks.gate as never,
             mocks.scope as never,
             mocks.tenants as never,
+            mocks.refusalAgents as never,
         );
         return { controller, mocks };
     };
@@ -350,6 +356,19 @@ describe('SafetyController', () => {
                 from: new Date('2026-01-01T00:00:00.000Z'),
                 to: new Date('2026-01-31T00:00:00.000Z'),
                 cursor: '2026-01-15T00:00:00.000Z',
+            });
+        });
+
+        it('answers with the names of the Agents, for the person who asks', async () => {
+            const { controller, mocks } = build();
+            const named = { items: [], groups: [], nextCursor: null, total: 1 };
+            mocks.refusalAgents.nameInLog.mockResolvedValue(named);
+
+            await expect(controller.listRefusals(auth(), {})).resolves.toBe(named);
+            expect(mocks.refusalAgents.nameInLog.mock.calls[0][1]).toEqual({
+                userId: OWNER,
+                tenantId: 'tenant-1',
+                organizationId: 'org-1',
             });
         });
 

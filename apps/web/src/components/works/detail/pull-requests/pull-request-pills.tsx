@@ -23,14 +23,14 @@ export type PullRequestCiState = 'success' | 'failure' | 'pending' | 'unknown';
 const STATE_STYLES: Record<PullRequestView['state'], string> = {
     open: 'text-success bg-success/10 border-success/30',
     merged: 'text-info bg-info/10 border-info/30',
-    closed: 'text-text-secondary bg-card/60 border-border dark:border-border-dark',
+    closed: 'text-text-secondary bg-card/60 border-border dark:bg-white/6 dark:border-border-dark',
 };
 
 const CI_STYLES: Record<PullRequestCiState, string> = {
     success: 'text-success bg-success/10 border-success/30',
     failure: 'text-danger bg-danger/10 border-danger/30',
     pending: 'text-warning bg-warning/10 border-warning/30',
-    unknown: 'text-text-secondary bg-card/60 border-border dark:border-border-dark',
+    unknown: 'text-text-secondary bg-card/60 border-border dark:bg-white/6 dark:border-border-dark',
 };
 
 const BASE_PILL =
@@ -63,7 +63,7 @@ export function PullRequestReviewPill({
                 BASE_PILL,
                 reviewed
                     ? 'text-info bg-info/10 border-info/30'
-                    : 'text-text-secondary bg-card/60 border-border dark:border-border-dark',
+                    : 'text-text-secondary bg-card/60 border-border dark:bg-white/6 dark:border-border-dark',
             )}
             data-testid={`pr-review-pill-${reviewed ? 'reviewed' : 'unreviewed'}`}
         >

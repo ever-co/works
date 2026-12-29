@@ -29,6 +29,8 @@ export interface AgentRunChatBackPoster {
 export interface AgentTaskFinishInput {
     userId: string;
     taskId: string;
+    /** The Agent whose run ends, named in the Task's history. */
+    agentId?: string;
     /** Target status — typically `done` on success, `blocked` on need-input. */
     to: 'done' | 'in_review' | 'blocked' | 'cancelled';
     /** Forces past approver gate (not blocker) — security spec §6. */

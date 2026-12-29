@@ -46,8 +46,8 @@ export function MembersPage({
 
     return (
         <div className="space-y-6">
-            <div className="flex items-center justify-between">
-                <div>
+            <div className="flex items-center justify-between gap-4">
+                <div className="min-w-0">
                     <h2 className="text-xl font-semibold text-text dark:text-text-dark">
                         {t('title')}
                     </h2>
@@ -56,7 +56,11 @@ export function MembersPage({
                     </p>
                 </div>
                 {canInvite && (
-                    <Button onClick={() => setInviteDialogOpen(true)} size="sm">
+                    <Button
+                        onClick={() => setInviteDialogOpen(true)}
+                        size="sm"
+                        className="shrink-0"
+                    >
                         {t('inviteMember')}
                     </Button>
                 )}

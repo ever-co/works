@@ -97,13 +97,14 @@ function queue(
     decisions: InboxDecision[],
     filters: InboxDecisionFilters = { tab: 'open' },
     total = decisions.length,
+    nextCursor: string | null = null,
 ) {
     return (
         <InboxDecisionsClient
             decisions={decisions}
             total={total}
             counts={null}
-            nextCursor={null}
+            nextCursor={nextCursor}
             filters={filters}
         />
     );
@@ -288,6 +289,18 @@ describe('InboxDecisionsClient — Archive all', () => {
         );
         expect(nav.refresh).toHaveBeenCalledTimes(1);
         await waitFor(() => expect(screen.queryByTestId('confirm-archive-all')).toBeNull());
+    });
+
+    it('keeps no archived decision below the ones that are left', async () => {
+        actions.preview.mockResolvedValue({ total: 4, ids: ['b'] });
+        actions.archiveAll.mockResolvedValue({ archived: 1, skipped: 0 });
+        const view = renderQueue([decision('a'), decision('b')], { tab: 'open' }, 4, 'after-b');
+
+        await openDialog();
+        await click(await screen.findByTestId('confirm-archive-all'));
+        view.rerender(queue([decision('a')], { tab: 'open' }, 3, 'after-a'));
+
+        expect(screen.getAllByTestId('decision-row')).toHaveLength(1);
     });
 
     it('never offers to archive a number it could not read', async () => {

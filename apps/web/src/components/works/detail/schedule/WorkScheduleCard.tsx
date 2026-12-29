@@ -17,9 +17,13 @@ import { runWorkSchedule, updateWorkSchedule } from '@/app/actions/dashboard/wor
 import { ShowDateTime } from '@/components/ui/show-datetime';
 import { useWorkDetail } from '../WorkDetailContext';
 import { ActiveProvidersBar, FieldCard, HelperPill, type ResolvedProvider } from '../shared';
+import { WhyStopped } from './WhyStopped';
 import { ROUTES } from '@/lib/constants';
 import type { FieldNumber } from '@/lib/hooks/use-number-value';
 import { useNumbersToSave } from '@/lib/hooks/use-numbers-to-save';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { useLostStartToast } from '@/lib/hooks/use-lost-start-toast';
+import { isLostAnswer } from '@/lib/lost-answer';
 import { useRouter } from '@/i18n/navigation';
 import { AccountRequiredNote } from '@/components/anonymous/AccountRequiredNote';
 
@@ -270,6 +274,8 @@ function ScheduleFormContent({
     t: ReturnType<typeof useTranslations<'dashboard.workDetail.schedule.card'>>;
     router: ReturnType<typeof useRouter>;
 }) {
+    const answerOf = useAnswerOf();
+    const tellLostStart = useLostStartToast();
     const [form, setForm] = useState<ScheduleValues>(initialForm);
     const [dirty, setDirty] = useState(false);
     const numbersToSave = useNumbersToSave();
@@ -316,7 +322,7 @@ function ScheduleFormContent({
             const providerOverrides =
                 form.pipelineOverride !== undefined ? { pipeline: form.pipelineOverride } : null;
 
-            const result = await updateWorkSchedule(workId, {
+            const answer = updateWorkSchedule(workId, {
                 enable: !form.enable,
                 runImmediately: !form.enable,
                 cadence: form.cadence,
@@ -325,17 +331,32 @@ function ScheduleFormContent({
                 alwaysCreatePullRequest: form.alwaysCreatePullRequest,
                 providerOverrides,
             });
+            // Starting twice would run twice; stopping twice does no harm.
+            const result = await answerOf(answer, { canRepeat: !isStarting });
 
             if (!result.success) {
                 // Revert on failure without marking dirty
                 setForm((prev) => ({ ...prev, enable: form.enable }));
                 setDirty(false);
+                if (isStarting && isLostAnswer(result)) {
+                    tellLostStart(result.error, () => router.refresh());
+                    return;
+                }
                 toast.error(result.error || t('errors.updateFailed'));
                 return;
             }
 
-            const nextForm = { ...form, enable: !form.enable };
-            setForm(nextForm);
+            const notStarted = isLostAnswer(result) ? undefined : result.notStarted;
+            if (notStarted) {
+                // The plan switched the schedule off again; otherwise it stays on.
+                const isOn = notStarted.reason !== 'plan';
+                setForm({ ...form, enable: isOn });
+                if (isOn) toast.success(t('success.started'));
+                toast.error(notStarted.text);
+                router.refresh();
+                return;
+            }
+            setForm({ ...form, enable: !form.enable });
             toast.success(form.enable ? t('success.stopped') : t('success.started'));
 
             if (!form.enable) {
@@ -389,7 +410,7 @@ function ScheduleFormContent({
             const providerOverrides =
                 form.pipelineOverride !== undefined ? { pipeline: form.pipelineOverride } : null;
 
-            const result = await updateWorkSchedule(workId, {
+            const answer = updateWorkSchedule(workId, {
                 enable: form.enable,
                 cadence: form.cadence,
                 billingMode: form.billingMode,
@@ -397,6 +418,7 @@ function ScheduleFormContent({
                 alwaysCreatePullRequest: form.alwaysCreatePullRequest,
                 providerOverrides,
             });
+            const result = await answerOf(answer, { canRepeat: true });
 
             if (!result.success) {
                 toast.error(result.error || t('errors.updateFailed'));
@@ -411,10 +433,17 @@ function ScheduleFormContent({
 
     const runNow = () => {
         startRunning(async () => {
-            const result = await runWorkSchedule(workId);
+            const result = await answerOf(runWorkSchedule(workId));
 
+            if (isLostAnswer(result)) {
+                tellLostStart(result.error, () => router.refresh());
+                return;
+            }
             if (!result.success) {
                 toast.error(result.error || t('errors.runFailed'));
+                const hasPlanStoppedIt =
+                    !isLostAnswer(result) && result.notStarted?.reason === 'plan';
+                if (hasPlanStoppedIt) router.refresh();
                 return;
             }
 
@@ -497,6 +526,8 @@ function ScheduleFormContent({
                     <SummaryChip key={item.label} label={item.label} value={item.value} />
                 ))}
             </div>
+
+            <WhyStopped schedule={schedule} />
 
             {activeProviders.length > 0 && (
                 <ActiveProvidersBar providers={activeProviders} sessionBudget={sessionBudget} />

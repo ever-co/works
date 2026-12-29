@@ -91,11 +91,48 @@ export function skillRequirementStatusKey(
     }
 }
 
+/** Every binding of the Skill is switched off for the runs of Agents. */
+export function isSkillMuted(
+    state: SkillCardState,
+    detail: SkillReadinessDetail | null | undefined,
+): boolean {
+    const boundCount = detail?.boundTargetCount ?? 0;
+    const areAllMuted = boundCount > 0 && detail?.mutedBindingCount === boundCount;
+    return state === 'needs_setup' && areAllMuted;
+}
+
+/** The Skill is attached to nothing. */
+export function isSkillUnattached(
+    state: SkillCardState,
+    detail: SkillReadinessDetail | null | undefined,
+): boolean {
+    return state === 'needs_setup' && !isSkillMuted(state, detail);
+}
+
 /** Requirements that ask something of a person (everything but `met`). */
 export function unmetSkillRequirements(
     detail: SkillReadinessDetail | null | undefined,
 ): SkillRequirement[] {
     return (detail?.requirements ?? []).filter((requirement) => requirement.status !== 'met');
+}
+
+/** How many requirements are missing: the number the badge and the repair dialog both show. */
+export function missingRequirementCount(detail: SkillReadinessDetail | null | undefined): number {
+    const requirements = detail?.requirements ?? [];
+    return requirements.filter((requirement) => requirement.status === 'missing').length;
+}
+
+/**
+ * How many requirements that did not fit can still ask something of a person. The met ones come
+ * last, so once one of them is shown nothing else was cut.
+ */
+export function hiddenUnmetRequirementCount(
+    detail: SkillReadinessDetail | null | undefined,
+): number {
+    const shownCount = detail?.requirements.length ?? 0;
+    const isEveryShownOneUnmet = unmetSkillRequirements(detail).length === shownCount;
+    if (!isEveryShownOneUnmet) return 0;
+    return detail?.truncatedCount ?? 0;
 }
 
 /**
@@ -115,6 +152,31 @@ export function skillRequirementFixHref(requirement: SkillRequirement): string |
             return target.ref ? ROUTES.DASHBOARD_PLUGIN_DETAIL(target.ref) : null;
         default:
             return null;
+    }
+}
+
+/** The `id` of a tool's row on the capabilities page of an Agent. */
+export function agentToolRowId(toolName: string): string {
+    return `tool-${toolName}`;
+}
+
+/** The `id` of a connection's row on the Connections page. */
+export function connectionRowId(connectionName: string): string {
+    return `connection-${connectionName}`;
+}
+
+/** Like `skillRequirementFixHref`, and down to the row the requirement is about. */
+export function skillRequirementRowHref(requirement: SkillRequirement): string | null {
+    const target = requirement.fixTarget;
+    const href = skillRequirementFixHref(requirement);
+    if (!target || !href) return null;
+    switch (target.surface) {
+        case 'connections':
+            return `${href}#${encodeURIComponent(connectionRowId(target.ref))}`;
+        case 'access':
+            return `${href}#${encodeURIComponent(agentToolRowId(requirement.id))}`;
+        default:
+            return href;
     }
 }
 

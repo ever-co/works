@@ -33,6 +33,7 @@ vi.mock('../WorkDetailContext', () => ({
 }));
 
 import { toast } from 'sonner';
+import { onWorkGone } from '@/components/works/work-gone';
 import { DeleteComponent } from './DeleteComponent';
 import { deleteWork, getAppDeleteTarget, getAppDeletionPreview } from '@/app/actions/dashboard';
 import type { AppDeletionPreviewResponse } from '@/lib/api/work';
@@ -355,6 +356,21 @@ describe('DeleteComponent — the name of each repository a box deletes', () => 
         await deleteRecipes();
 
         expect(toast.success).toHaveBeenCalledWith('Work deleted');
+    });
+
+    it.each([
+        ['tells the Work menu that the Work is gone', false, 1],
+        ['keeps a Work in the menu while its app is still being removed', true, 0],
+    ])('%s', async (_case, deleting, times) => {
+        vi.mocked(deleteWork).mockResolvedValue({ success: true, deleting } as never);
+        const heardGone = vi.fn();
+        const stopHearing = onWorkGone(heardGone);
+
+        await deleteRecipes();
+
+        await waitFor(() => expect(toast.success).toHaveBeenCalled());
+        stopHearing();
+        expect(heardGone).toHaveBeenCalledTimes(times);
     });
 });
 

@@ -11,6 +11,7 @@ import { runTaskAction, type RunTaskActionResult } from '@/app/actions/tasks';
 import { runNowSkipMessageKey } from '@/components/agents/agent-run-now';
 import { isRunRefused, runRefusalKey, runRefusalText } from '@/components/tasks/run-refusal';
 import { RUN_AGENT_AMBIGUOUS, RUN_ALREADY_IN_FLIGHT, RUN_NO_AGENT } from '@/lib/api/tasks.shared';
+import { queuedReasonKey } from '@/lib/runs/queued-reason';
 import type { PaletteStatefulCommandId, PaletteTranslator } from './types';
 
 /**
@@ -75,8 +76,8 @@ async function runTask(t: PaletteTranslator, id: string): Promise<PaletteCommand
         return refused(runRefusalText(run.error, t(`${RUN_MENU}.refusedFallback`)));
     }
     if (run.parked) {
-        const reason = run.queuedReason ?? t(`${RUN_MENU}.queuedDefaultReason`);
-        return { kind: 'done', notice: t(`${RUN_MENU}.queued`, { reason }) };
+        const reason = queuedReasonKey(run.queuedReason);
+        return { kind: 'done', notice: t(`dashboard.queuedReason.${reason}`) };
     }
     return DONE;
 }

@@ -15,6 +15,7 @@ import {
     DialogTitle,
 } from '@/components/ui/dialog';
 import type { FleetNodeView } from '@/lib/api/fleet';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { cancelFleetInFlightAction, drainAllFleetNodesAction } from '@/app/actions/settings/fleet';
 
 /** Lets a long label take a second line instead of leaving its card. */
@@ -49,6 +50,7 @@ interface FleetPanicControlsProps {
  */
 export function FleetPanicControls({ nodes, onNodesDrained }: FleetPanicControlsProps) {
     const t = useTranslations('dashboard.settings.fleet.panic');
+    const answerOf = useAnswerOf();
     const [isPending, startTransition] = useTransition();
     const [drainOpen, setDrainOpen] = useState(false);
     const [cancelOpen, setCancelOpen] = useState(false);
@@ -65,7 +67,7 @@ export function FleetPanicControls({ nodes, onNodesDrained }: FleetPanicControls
 
     const handleDrainAll = () => {
         startTransition(async () => {
-            const result = await drainAllFleetNodesAction();
+            const result = await answerOf(drainAllFleetNodesAction());
             if (result.success) {
                 onNodesDrained(result.data.nodes);
                 setDrainOpen(false);
@@ -89,7 +91,7 @@ export function FleetPanicControls({ nodes, onNodesDrained }: FleetPanicControls
 
     const handleCancelInFlight = () => {
         startTransition(async () => {
-            const result = await cancelFleetInFlightAction({ includeQueued });
+            const result = await answerOf(cancelFleetInFlightAction({ includeQueued }));
             if (result.success) {
                 closeCancel();
                 toast.success(

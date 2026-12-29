@@ -377,6 +377,7 @@ describe('NotificationService — silent records and budget alert routing', () =
         currentSpendCents: 900,
         capCents: 1000,
         currency: 'usd',
+        periodStart: new Date('2026-10-01T00:00:00.000Z'),
     };
 
     it('writes the row silently when the user turned in-app off for its event', async () => {
@@ -459,7 +460,7 @@ describe('NotificationService — silent records and budget alert routing', () =
                 eventKey,
                 category: NotificationCategory.AI_CREDITS,
                 actionUrl: '/works/w1/settings/budgets-usage',
-                deduplicationKey: `budget_b1_${threshold}`,
+                deduplicationKey: `budget_b1_${threshold}_2026-10`,
             });
             const [name, payload] = emitter.emit.mock.calls[0];
             expect(name).toBe(NOTIFICATION_FANOUT_EVENT);

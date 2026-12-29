@@ -11,6 +11,8 @@ import type { TermsAcceptanceDocument } from '@/lib/api/types-only';
 import { COMPANY_OWNER_WEBSITE, ROUTES } from '@/lib/constants';
 import { useEarlyInput } from '@/lib/hooks/use-early-input';
 import { useMounted } from '@/lib/hooks/use-mounted';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 
 interface EverIdCreateAccountClientProps {
     /** The Ever ID identity from the pending cookie; `null` when it expired or is missing. */
@@ -37,6 +39,7 @@ export function EverIdCreateAccountClient({
     linkedHandle = null,
 }: EverIdCreateAccountClientProps) {
     const t = useTranslations('auth.everId');
+    const answerOf = useAnswerOf();
     const router = useRouter();
     const checkboxId = useId();
     const [accepted, setAccepted] = useState(false);
@@ -93,16 +96,19 @@ export function EverIdCreateAccountClient({
 
         startCreate(async () => {
             // Success signs the new account in and navigates away.
-            const result = await confirmEverIdSignUp(
-                termsDocuments.map(({ documentId, version, sha256, locale }) => ({
-                    documentId,
-                    version,
-                    sha256,
-                    locale,
-                })),
+            const result = await answerOf(
+                confirmEverIdSignUp(
+                    termsDocuments.map(({ documentId, version, sha256, locale }) => ({
+                        documentId,
+                        version,
+                        sha256,
+                        locale,
+                    })),
+                ),
+                { canRepeat: true },
             );
             if (result && !result.success) {
-                if (result.code === 'pending_expired') {
+                if (!isLostAnswer(result) && result.code === 'pending_expired') {
                     setExpired(true);
                     return;
                 }
@@ -114,7 +120,8 @@ export function EverIdCreateAccountClient({
     const cancel = () => {
         if (busy) return;
         startCancel(async () => {
-            await cancelEverIdSignUp();
+            const result = await answerOf(cancelEverIdSignUp(), { canRepeat: true });
+            if (isLostAnswer(result)) setError(result.error);
         });
     };
 

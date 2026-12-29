@@ -70,6 +70,10 @@ The bell sits in the dashboard header on every page.
   the title, a two-line message, a relative timestamp, and an action link when the producer set one.
 - **Clicking a row** marks it read and follows its action link. Navigation is restricted to
   same-origin paths, so a notification can never bounce you to an external site.
+- **Your language.** Notifications are written in the language you use the app in, with amounts,
+  numbers and dates the way that language writes them. In English stay: what an Agent asks you,
+  digests, entries of your Inbox, the reasons of a Goal, the notices of App Works, the error text of a
+  provider, and notifications from before this existed.
 - **All notifications**, at the foot of the dropdown, opens the page with every one of them (below).
 - **Mark all as read** appears in the dropdown header while anything is unread.
 - **Muted**, in the dropdown header, shows the 20 most recent notifications of events whose
@@ -79,6 +83,8 @@ The bell sits in the dashboard header on every page.
   the critical ones, such as an exhausted credit balance — deliberately have no dismiss button and
   stay until the underlying condition is fixed.
 - **Empty state** reads _"No new notifications"_.
+- **When the list could not be loaded**, a line in the dropdown says so and offers **Try again**. What
+  was loaded before stays below it.
 - **Credit alerts also toast.** When a new `ai_credits` notification arrives between polls, it
   surfaces as a toast even if you never open the dropdown, so a depleted provider is hard to miss.
 
@@ -140,6 +146,9 @@ curl "http://localhost:3100/api/notifications?unreadOnly=true&limit=5&category=g
   -H "x-api-key: ew_live_your_key_here"
 ```
 
+`title`, `message` and `actionLabel` are always in English. `metadata.text` names the sentences they are
+and the values in them, for a program that writes them in another language.
+
 Full request and response shapes live in the [Notifications API reference](../api/notifications.md).
 
 ### The Novu inbox embed
@@ -167,7 +176,8 @@ inbox, the channel _delivers_ Ever Works events into a Novu workflow.
 push a notification. The page lists your channels with **Name**, **Provider**, **Verified**, and a
 per-row **Test**, **Edit**, **Pause**, **Recent deliveries** and **Remove**; **Add channel** opens
 the wizard. Paused channels stay in the list with a **Paused** badge. A channel whose last message
-did not arrive says **Last message failed** under its name.
+did not arrive says **Last message failed** under its name. The line **Last message** there says when
+the channel was last used, also when the message arrived.
 
 ### The five providers
 
@@ -195,6 +205,11 @@ A newly created channel shows **Verified** as `—`. Press **Test** on its row: 
 _"Ever Works notification channel test message ✓"_ through the plugin and prints the outcome inline —
 `✓ Sent` with the delivery status, or `✗` with the provider's error message. That is the fastest way
 to prove a webhook URL or bot token before you subscribe any real event to it.
+
+A test message that the provider accepted turns the `—` into `✓`. The mark says only that: nobody
+checks whether a person read the message. It goes away when you change the provider fields, and when
+a later test fails. A new name keeps it. So does a failed notification, which **Last message
+failed** shows. A channel without the mark works like any other.
 
 **Edit** changes the name and the provider fields, for example after a webhook address was replaced.
 A saved token is never shown: leave its field empty to keep it. The event switches of the channel
@@ -240,7 +255,7 @@ Delivery details worth knowing:
 | `POST`   | `/api/notification-channels`                | Create one — `pluginId`, `name`, `targetConfig`.                                                       |
 | `PATCH`  | `/api/notification-channels/:id`            | Rename, re-target, or set `disabled`.                                                                  |
 | `DELETE` | `/api/notification-channels/:id`            | Remove it.                                                                                             |
-| `POST`   | `/api/notification-channels/:id/test`       | Send the test message.                                                                                 |
+| `POST`   | `/api/notification-channels/:id/test`       | Send the test message. `verified` says whether the channel carries the mark afterwards.                |
 | `GET`    | `/api/notification-channels/:id/deliveries` | List the last 20 delivery attempts, newest first.                                                      |
 
 ```bash
@@ -319,8 +334,9 @@ email follows **Email me budget alerts** under **Budget alert emails** in your p
 so you never get the same alert twice.
 
 Each email's subject is `[<app name>] <title>`. When the notification points at a page, its button opens that page in the web app,
-and every email links to **Settings → Notifications**. The email is written in the language you chose for Ever Works; the title
-and message of the notification itself stay in English.
+and every email links to **Settings → Notifications**. The email is written in the language you chose for Ever Works, and so are the
+title and message of the notifications that [the bell](#in-app-the-bell) writes in your language. Messages to your chat channels
+use the same language.
 
 ## Event subscriptions: which event goes where
 
@@ -441,10 +457,18 @@ their own notifications. A run you cancelled says nothing. While the same Work k
 told once: again after you dismissed the notification, or after a run that worked in between. An account
 problem names its cause, and comes through even while a notification without a cause is still open.
 
+What can happen again is told again after you dismissed the notification: `budget_threshold_warning` and
+`budget_threshold_reached` once in each month (for the cap of your account also when you changed it),
+`schedule_paused` for each new pause, and
+`ai_provider_error` at the earliest a day after the last one, so that a provider that fails on every call
+does not send an e-mail each time. While the notification is still open, the same thing is not told twice.
+
 `work_generation_finished` and `agent_run_finished` are **off** until you switch on In-app, Email or one
 of your channels for them in **Settings → Notifications**. Until then they write nothing, not even in
 the bell: the same runs are already in the Live Feed and on the Work or Agent. The Agent event covers
-runs an Agent works on by itself; its answers in a chat stay in that chat.
+runs an Agent works on by itself; its answers in a chat stay in that chat. A run that ends with a question
+for you is not finished: you get the question (`inbox_question`), and `agent_run_finished` when the run
+that takes your answer is done.
 
 `work_published` comes once for each deployment, when the site of a Work is live, and names its address.
 The owner of the Work gets it, and the person who started the deployment. A preview says nothing, and

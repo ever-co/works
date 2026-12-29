@@ -526,6 +526,46 @@ describe('TaskPrStatusService', () => {
         );
     });
 
+    it("reads a colleague's look at the changes with the colleague's own connection", async () => {
+        tasks.findByIdAndUser.mockResolvedValue(makeTask());
+
+        await service.getDiffForTask(USER, 'task-1', { readerId: 'colleague' });
+
+        expect(tasks.findByIdAndUser).toHaveBeenCalledWith('task-1', USER);
+        const [, , , , options] = git.getPullRequestDiff.mock.calls[0];
+        expect(options).toMatchObject({ userId: 'colleague', workId: WORK });
+    });
+
+    it.each([
+        ['has no account at the git provider', { name: 'NoGitCredentialsError' }],
+        ['has one that cannot open the repository', { status: 404 }],
+    ])('says so when the colleague %s', async (_, failure) => {
+        tasks.findByIdAndUser.mockResolvedValue(makeTask());
+        git.getPullRequestDiff.mockRejectedValue(Object.assign(new Error('refused'), failure));
+
+        const look = service.getDiffForTask(USER, 'task-1', { readerId: 'colleague' });
+
+        await expect(look).rejects.toMatchObject({
+            status: 403,
+            response: { code: 'TASK_REPOSITORY_CLOSED' },
+        });
+    });
+
+    it('hands the owner, and an outage, the failure of the provider as before', async () => {
+        tasks.findByIdAndUser.mockResolvedValue(makeTask());
+        const closed = Object.assign(new Error('gone'), { status: 404 });
+        git.getPullRequestDiff.mockRejectedValue(closed);
+        await expect(service.getDiffForTask(USER, 'task-1', { readerId: USER })).rejects.toBe(
+            closed,
+        );
+
+        const outage = Object.assign(new Error('down'), { status: 502 });
+        git.getPullRequestDiff.mockRejectedValue(outage);
+        await expect(
+            service.getDiffForTask(USER, 'task-1', { readerId: 'colleague' }),
+        ).rejects.toBe(outage);
+    });
+
     it('404s when the Task has neither a branch nor a PR', async () => {
         tasks.findByIdAndUser.mockResolvedValue(
             makeTask({ prNumber: null, branchRef: null, branchState: null }),

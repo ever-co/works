@@ -1,5 +1,5 @@
-import { notFound } from 'next/navigation';
 import { emailAddressesAPI } from '@/lib/api/email-addresses';
+import { notFoundOrThrow } from '@/lib/api/not-found-or-throw';
 import { MessageDetail } from '@/components/agents/MessageDetail';
 
 /**
@@ -11,6 +11,6 @@ export default async function AgentInboxMessagePage({
     params: Promise<{ id: string; messageId: string }>;
 }) {
     const { id, messageId } = await params;
-    const message = await emailAddressesAPI.getMessage(messageId).catch(() => notFound());
+    const message = await emailAddressesAPI.getMessage(messageId).catch(notFoundOrThrow);
     return <MessageDetail agentId={id} message={message} />;
 }

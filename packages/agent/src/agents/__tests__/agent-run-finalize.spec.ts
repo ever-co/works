@@ -170,6 +170,7 @@ describe('AgentRunService.finalize()', () => {
         expect(taskFinisher.finishTask).toHaveBeenCalledWith({
             userId: 'u1',
             taskId: 't1',
+            agentId: 'a1',
             to: 'done',
             force: false,
         });

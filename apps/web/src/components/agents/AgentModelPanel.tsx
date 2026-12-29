@@ -2,8 +2,9 @@
 
 import { useId, useState, useTransition, type ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
-import type { ModelSelection } from '@ever-works/contracts';
+import type { ModelProviderView, ModelSelection } from '@ever-works/contracts';
 import { PluginModelSelect } from '@/components/plugins/form/PluginModelSelect';
+import { ModelKeyNotice } from '@/components/settings/models/ModelKeyNotice';
 import { Button } from '@/components/ui/button';
 import { SearchableSelect, type SearchableSelectOption } from '@/components/ui/searchable-select';
 import { useRouter } from '@/i18n/navigation';
@@ -29,7 +30,12 @@ interface AgentModelPanelProps {
     workspaceModel?: ModelSelection | null;
     /** A Work with an AI provider of its own keeps that provider ahead of the workspace default. */
     belongsToWork: boolean;
+    /** Which AI providers have a key. Without them nothing is said about keys. */
+    modelProviders?: readonly ModelProviderView[];
+    canManageModels?: boolean;
 }
+
+const NOT_KNOWN: readonly ModelProviderView[] = [];
 
 /**
  * Where an Agent's model comes from: the workspace default, or a choice of its
@@ -41,11 +47,15 @@ export function AgentModelPanel({
     providers,
     workspaceModel,
     belongsToWork,
+    modelProviders = NOT_KNOWN,
+    canManageModels = false,
 }: AgentModelPanelProps) {
     const t = useTranslations('dashboard.agentsPage.settings.modelPanel');
     const groupName = useId();
     const [isOwn, setIsOwn] = useState(hasOwnChoice(pair));
     const [ownPair, setOwnPair] = useState(pair);
+
+    const usedProviderId = isOwn ? pair.aiProviderId : (workspaceModel?.providerPluginId ?? '');
 
     const followDefault = () => {
         setIsOwn(false);
@@ -85,6 +95,12 @@ export function AgentModelPanel({
             </div>
             {workspaceModel === undefined && <WorkspaceModelRetry />}
             {isOwn && <OwnModelFields pair={pair} onChange={onChange} providers={providers} />}
+            <ModelKeyNotice
+                providerPluginId={usedProviderId}
+                providers={modelProviders}
+                canManage={canManageModels}
+                opensInNewTab
+            />
             {isOwn && !hasOwnChoice(pair) && (
                 <p className="text-xs text-text-muted dark:text-text-muted-dark">
                     {t('nothingChosen')}

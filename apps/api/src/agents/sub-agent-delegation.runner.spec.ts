@@ -116,6 +116,15 @@ describe('SubAgentDelegationRunnerService', () => {
         expect(result.childRunId).toBe('run-child');
     });
 
+    it('answers a caller that waits itself as soon as the child run is made', async () => {
+        const answer = await runner.start(request({ childAgentId: CHILD_AGENT }));
+
+        expect(answer).toEqual({
+            started: { runId: 'run-child', taskId: 'task-child', childAgentId: CHILD_AGENT },
+        });
+        expect(runs.findById).not.toHaveBeenCalledWith('run-child');
+    });
+
     it('propagates the persisted parent Agent scope into the child Task and dispatched run', async () => {
         await runner.run(request({ childAgentId: CHILD_AGENT, parentTaskId: 'task-parent' }));
 

@@ -186,7 +186,10 @@ export class TaskAppChecksService implements TaskAppChecks {
         if (!this.transitions) return;
         if (task.status !== TaskStatus.IN_PROGRESS && task.status !== TaskStatus.IN_REVIEW) return;
         try {
-            await this.transitions.transition(task, TaskStatus.BLOCKED, { actorType: 'agent' });
+            await this.transitions.transition(task, TaskStatus.BLOCKED, {
+                actorType: 'agent',
+                byPlatform: true,
+            });
         } catch (error) {
             this.logger.warn(
                 `Task ${task.id}: could not be blocked after its CI budget was spent (${

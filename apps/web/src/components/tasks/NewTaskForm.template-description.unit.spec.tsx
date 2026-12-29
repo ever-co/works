@@ -19,10 +19,16 @@ vi.mock('@/lib/api/agent-templates', () => ({ listAstTemplates: vi.fn(async () =
 vi.mock('@/app/actions/task-templates', () => ({
     instantiateTaskTemplateAction,
     listTaskTemplatesAction: vi.fn(async () => [
-        { id: 'tpl-1', name: 'Compound workflow', slug: 'compound', steps: [] },
+        {
+            id: 'tpl-1',
+            name: 'Compound workflow',
+            slug: 'compound',
+            steps: [{ id: 'step-1', position: 0, title: 'Plan the work' }],
+        },
     ]),
 }));
 // The pickers load their own data; they play no part in the description.
+vi.mock('./TaskStepAgents', () => ({ TaskStepAgents: () => null }));
 vi.mock('./WorkSelect', () => ({ WorkSelect: () => null }));
 vi.mock('./TaskExtraReposPicker', () => ({ TaskExtraReposPicker: () => null }));
 vi.mock('./ChecksEditor', () => ({ ChecksEditor: () => null }));
@@ -54,6 +60,17 @@ import { MARKDOWN_FIELD_MODE_STORAGE_KEY } from '@/lib/markdown/use-markdown-fie
 // These specs type into the Markdown source of `MarkdownField`; the rich
 // editor has its own spec (`markdown/MarkdownField.unit.spec.tsx`).
 beforeEach(() => window.localStorage.setItem(MARKDOWN_FIELD_MODE_STORAGE_KEY, 'markdown'));
+
+describe('NewTaskForm — the start of a workflow is refused', () => {
+    it('names the step whose chosen Agent can no longer be used', async () => {
+        instantiateTaskTemplateAction.mockReset().mockResolvedValue({ refusedStep: 0 });
+        await renderInTemplateMode();
+        fireEvent.click(submitButton('createFromTemplate'));
+
+        const text = `agentGone:${JSON.stringify({ step: 'Plan the work' })}`;
+        expect(await screen.findByText(text)).toBeTruthy();
+    });
+});
 
 describe('NewTaskForm — template mode keeps the description within 8000 characters', () => {
     beforeEach(() => {

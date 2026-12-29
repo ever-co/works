@@ -68,6 +68,22 @@ describe('feed narration', () => {
             expect(narrate(inherited, 'Ivy').key).not.toBe('appSpecNewerAccepted');
         });
 
+        it('never says that an update ran which did not start', () => {
+            const notStarted = {
+                ...row(ActivityActionType.SCHEDULE_EXECUTED, {
+                    status: ActivityStatus.CANCELLED,
+                    work: { name: 'Tools' },
+                }),
+                action: 'schedule.not_started',
+            };
+            expect(narrate(notStarted, 'Ivy')).toEqual({
+                key: 'scheduleNotStarted',
+                params: { actor: 'Ivy', work: 'Tools', hasWork: 'yes' },
+            });
+            const ran = { ...notStarted, action: 'schedule.executed' };
+            expect(narrate(ran, 'Ivy').key).toBe('scheduleExecuted');
+        });
+
         it('uses camelCase message keys', () => {
             for (const entry of Object.values(FEED_ACTION_NARRATORS)) {
                 expect(entry.key).toMatch(/^[a-z][a-zA-Z0-9]*$/);

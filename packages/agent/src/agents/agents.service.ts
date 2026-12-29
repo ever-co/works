@@ -40,6 +40,7 @@ import { WorkProposal } from '../entities/work-proposal.entity';
 import { UserUpload } from '../entities/user-upload.entity';
 import { Environment } from '../entities/environment.entity';
 import { AgentRepository, type ListAgentsFilter } from '../database/repositories/agent.repository';
+import { membershipRowsOf } from './agent-target-memberships';
 import { AgentMembershipRepository } from '../database/repositories/agent-membership.repository';
 import { AgentBudgetRepository } from '../database/repositories/agent-budget.repository';
 import { addInsertionOrderTieBreak } from '../database/insertion-order';
@@ -122,6 +123,8 @@ export interface CreateAgentInput {
      * Agent, exactly as before.
      */
     lane?: string | null;
+    /** The ready-made Agent it is made from. Set by `AgentTemplatesService`, never by a request. */
+    templateSlug?: string | null;
     aiProviderId?: string | null;
     modelId?: string | null;
     maxSkillContextTokens?: number;
@@ -502,11 +505,7 @@ export class AgentsService {
                     ? this.agents.findRecurringTaskDrivers(userId, ids, ownershipScope)
                     : undefined,
             ),
-            this.readListFact('latest-run', () =>
-                typeof this.agents.findLatestEndedRuns === 'function'
-                    ? this.agents.findLatestEndedRuns(ids)
-                    : undefined,
-            ),
+            this.readLatestRuns(ids),
         ]);
         return rows.map((row) => {
             const next: AgentDto = { ...row };
@@ -523,6 +522,23 @@ export class AgentsService {
             }
             return next;
         });
+    }
+
+    private readLatestRuns(ids: string[]) {
+        return this.readListFact('latest-run', () => {
+            const canRead = typeof this.agents.findLatestEndedRuns === 'function';
+            if (!canRead) return undefined;
+            return this.agents.findLatestEndedRuns(ids);
+        });
+    }
+
+    /** One Agent with the last run its card in the list shows. A failed read leaves it out. */
+    private async withLatestRun(agent: AgentDto): Promise<AgentDto> {
+        const latest = await this.readLatestRuns([agent.id]);
+        if (!latest) return agent;
+        const run = latest.get(agent.id);
+        if (!run) return { ...agent, latestRun: null };
+        return { ...agent, latestRun: { status: run.status, finishedAt: run.finishedAt } };
     }
 
     private async readListFact<T>(
@@ -558,7 +574,8 @@ export class AgentsService {
         ownershipScope?: OwnershipScope,
     ): Promise<AgentDto> {
         try {
-            return await this.getOne(userId, id, ownershipScope);
+            const own = await this.getOne(userId, id, ownershipScope);
+            return await this.withLatestRun({ ...own, viewerCanManage: true });
         } catch (error) {
             if (
                 !(error instanceof NotFoundException) ||
@@ -578,7 +595,7 @@ export class AgentsService {
                 ownershipScope,
             );
             if (!shared) throw error;
-            return toAgentDto(shared);
+            return this.withLatestRun({ ...toAgentDto(shared), viewerCanManage: false });
         }
     }
 
@@ -648,6 +665,7 @@ export class AgentsService {
                 // and provisioning treats that rejection as "this lane is
                 // already filled" rather than as an error.
                 lane: input.lane ?? null,
+                templateSlug: input.templateSlug ?? null,
                 aiProviderId: input.aiProviderId ?? null,
                 modelId: input.modelId ?? null,
                 maxSkillContextTokens: input.maxSkillContextTokens ?? 4000,
@@ -691,15 +709,7 @@ export class AgentsService {
         // Agent pinned to one Work can be lent to another (see
         // `addTarget`), and the index is what those surfaces read.
         if (input.targets && input.targets.length > 0) {
-            await this.memberships.replaceForAgent(
-                created.id,
-                input.targets
-                    .filter((t) => t.type !== 'wildcard')
-                    .map((t) => ({
-                        targetType: t.type,
-                        targetId: t.id ?? null,
-                    })),
-            );
+            await this.memberships.replaceForAgent(created.id, membershipRowsOf(input.targets));
         }
 
         await this.recordAgentEvent(created.id, 'agent.created');
@@ -926,12 +936,7 @@ export class AgentsService {
         // Reconcile memberships if targets changed — every scope, for the
         // same reason `create` materializes them for every scope.
         if (input.targets !== undefined) {
-            await this.memberships.replaceForAgent(
-                id,
-                (input.targets ?? [])
-                    .filter((t) => t.type !== 'wildcard')
-                    .map((t) => ({ targetType: t.type, targetId: t.id ?? null })),
-            );
+            await this.memberships.replaceForAgent(id, membershipRowsOf(input.targets));
         }
 
         const refreshed = await this.agents.findById(id);

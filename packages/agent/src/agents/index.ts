@@ -3,7 +3,9 @@
 export * from './agents.module';
 export * from './agents.service';
 export * from './agent-templates';
+export * from './ready-made-agents';
 export * from './agent-templates.service';
+export * from './agent-template-setup-error';
 export * from './role-seeding';
 export * from './role-seeding.service';
 // AW-20 P1 — the roster: blueprints (build-time content), the seam that
@@ -61,12 +63,15 @@ export * from './workflow-ai-decision.adapter';
 // Trigger.dev worker that executes a saved graph has to bind
 // WORKFLOW_NODE_RUNNER too, and a worker cannot import from apps/api.
 export * from './workflow-node.runner';
+export * from './workflow-step-agent';
+export * from './workflow-step-agent.service';
 // What of a run is worth persisting — the cap that keeps a run row from
 // scaling with the size of the data the graph touched.
 export * from './workflow-run-trace';
 // Judgment layer G9 — scoped sub-agent delegation with a typed result.
 export * from './sub-agent-delegation.port';
 export * from './sub-agent-delegation.service';
+export * from './sub-agent-run-wait';
 export * from './run-steering.service';
 export * from './run-credits-precheck';
 // Panic controls (EW-778) — the global stop flag port the gate consults.
@@ -83,6 +88,7 @@ export * from './agent-brake.service';
 export * from './agent-halt.service';
 export * from './agent-halt-classifier';
 export * from './agent-status-reason';
+export * from './agent-live-block.service';
 export * from './agent-notes-preview.port';
 export * from './seat-guard';
 export * from './run-plan-limits';
@@ -113,6 +119,7 @@ export { isOutsideOwnWork } from './own-work-run';
 export * from './person-files.service';
 export * from './person-files.module';
 export * from './run-task-works';
+export * from './memory-fact-run-log';
 export * from './run-scope-description.service';
 export * from './agent-tools-activity';
 export * from './agent-tool.service';

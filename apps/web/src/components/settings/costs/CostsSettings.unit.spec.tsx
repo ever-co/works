@@ -210,6 +210,14 @@ describe('CostsSettings', () => {
         expect(scroller?.parentElement).toHaveClass('min-w-0');
     });
 
+    it('sets the two breakdowns side by side only where the tab itself has the room', () => {
+        render(<CostsSettings initialWindowDays={30} initialSnapshot={snapshot()} />);
+
+        // The chat beside the page takes width from the tab, which the main area does not tell.
+        expect(screen.getByTestId('costs-settings')).toHaveClass('@container');
+        expect(screen.getByTestId('costs-breakdowns')).toHaveClass('@4xl:grid-cols-2');
+    });
+
     it('links each agent and task row to its detail page', () => {
         render(<CostsSettings initialWindowDays={30} initialSnapshot={snapshot()} />);
 

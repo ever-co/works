@@ -14,7 +14,7 @@ A **recurring Task** is a template: on the schedule you give it, it starts a fre
 It is the **Recurring** mode of the [Schedule panel](./tasks.md#scheduling-a-task-run-once-scheduled-recurring) — on a Task that does not repeat yet, click **Recurring** in the right rail to reveal it.
 :::
 
-The **Recurring schedule** panel in the detail page's right rail turns a Task into a template. **Promote to recurring** opens the picker: a frequency of Daily, Weekly, Monthly, a custom RRULE or a **Cron expression** (five fields, in UTC), an optional end date, and an optional maximum number of occurrences (1–9999). It shows the rule it will send as a preview, and refuses to save an invalid one — or one that yields no future occurrence.
+The **Recurring schedule** panel in the detail page's right rail turns a Task into a template. **Promote to recurring** opens the picker: a frequency of Daily, Weekly, Monthly, a custom RRULE or a **Cron expression** (five fields, in UTC), an optional end date, and an optional maximum number of occurrences (1–9999). It shows the rule it will send as a preview, and refuses to save an invalid one — or one that yields no future occurrence. The times are in the time zone you chose in **Settings**, or in the one of your browser when you chose none; you can type another one.
 
 The platform then spawns instances on that schedule, each pointing back at the template. **Demote to one-off** turns the template back into a plain Task, behind a browser confirmation; existing instances stay, and no new ones spawn.
 
@@ -54,13 +54,17 @@ API: `POST /api/tasks/:id/recurring` takes `recurrenceMaxOpenInstances` (a whole
 
 ## When it keeps failing
 
-A recurring Task counts the fires that **failed in a row**. A fire counts once, however often its run was tried, and a fire that works sets the count back to zero. A run somebody cancelled counts as neither. A schedule that starts Agent sessions on a computer counts the same way; a session that could not start because the computer was offline is not counted.
+A recurring Task counts the fires that **failed in a row**. A fire counts once, however often its run was tried, and a fire that works sets the count back to zero. A run somebody cancelled counts as neither. When a Task starts more than one Agent, the fire has failed if one of them failed, whichever ended last, and it has worked once all of them are done and none ended with a failure. A schedule that paused itself keeps its count and its last error until somebody resumes it, also when the failed run is tried again and works. A schedule that starts Agent sessions on a computer counts the same way; a session that could not start because the computer was offline is not counted.
 
 - **After 2 failures in a row** you get one notification with the name of the schedule and the last error. It opens the Task of the failed run.
 - **After 5 failures in a row** the schedule **pauses itself**, so it stops starting runs that cost credits and fail. You get a second notification, and the template's activity gets a `schedule_auto_paused` row.
-- **Resuming.** In **Activity → Schedules** the row says _"Paused after 5 failures in a row"_, shows the last error and has a **Resume** button. Fix the cause first: resuming sets the count back to zero, keeps the cadence, and starts at the next time that is due.
+- **Resuming.** In **Activity → Schedules** the row says _"Paused after 5 failures in a row"_, shows the last error and has a **Resume** button. The **Recurring schedule** panel on the page of the Task shows the same. Fix the cause first: resuming sets the count back to zero, keeps the cadence, and starts at the next time that is due.
 
 You can turn these notifications off, or send them to another channel, under [Notifications](./notifications.md): they are the event **Recurring Task keeps failing**.
+
+## Pausing it yourself
+
+The owner of the Task finds **Pause** in the **Recurring schedule** panel and in the menu of its row in **Activity → Schedules**. While it is paused, the panel says since when and shows no next date. **Resume** starts it again at the next time that is due; the times that passed in between are not made up for.
 
 ## Copying it or giving it to another Agent
 

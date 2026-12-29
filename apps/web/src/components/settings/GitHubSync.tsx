@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useTransition } from 'react';
+import { LoadFailedNotice } from '@/components/common/LoadFailedNotice';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { toast } from 'sonner';
@@ -14,14 +15,17 @@ import {
     removeSyncConfig,
 } from '@/app/actions/account-transfer';
 import type { SyncStatus, ImportPreview } from '@/lib/api/account-transfer.types';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { ImportFlow } from './ImportFlow';
 import { useDateTimeText } from '@/components/ui/show-datetime';
 
 export function GitHubSync() {
     const t = useTranslations('dashboard.settings.data.sync');
+    const answerOf = useAnswerOf();
     const dateTimeText = useDateTimeText();
     const tSections = useTranslations('dashboard.settings.data.sections');
     const [status, setStatus] = useState<SyncStatus | null>(null);
+    const [loadError, setLoadError] = useState<string | null>(null);
     const [isPending, startTransition] = useTransition();
     const [repoName, setRepoName] = useState('');
     const [showConfigure, setShowConfigure] = useState(false);
@@ -38,13 +42,14 @@ export function GitHubSync() {
     const [includeTaskChat, setIncludeTaskChat] = useState(false);
 
     const loadStatus = () => {
-        startTransition(() => {
-            void (async () => {
-                const result = await getSyncStatus();
-                if (result.success && result.data) {
-                    setStatus(result.data);
-                }
-            })();
+        startTransition(async () => {
+            const result = await answerOf(getSyncStatus(), { canRepeat: true });
+            if (result.success && result.data) {
+                setStatus(result.data);
+                setLoadError(null);
+                return;
+            }
+            setLoadError(result.error);
         });
     };
 
@@ -55,7 +60,7 @@ export function GitHubSync() {
     const handleCreateNew = () => {
         startTransition(() => {
             void (async () => {
-                const result = await configureSyncRepo({ createNew: true });
+                const result = await answerOf(configureSyncRepo({ createNew: true }));
                 if (result.success && result.data) {
                     setStatus(result.data);
                     setShowConfigure(false);
@@ -75,7 +80,7 @@ export function GitHubSync() {
 
         startTransition(() => {
             void (async () => {
-                const result = await configureSyncRepo({ repoFullName: repoName.trim() });
+                const result = await answerOf(configureSyncRepo({ repoFullName: repoName.trim() }));
                 if (result.success && result.data) {
                     setStatus(result.data);
                     setShowConfigure(false);
@@ -91,15 +96,18 @@ export function GitHubSync() {
     const handlePush = () => {
         startTransition(() => {
             void (async () => {
-                const result = await pushToGitHub({
-                    includeSecrets,
-                    includeAgents,
-                    includeSkills,
-                    includeTasks,
-                    // Chat threads bloat the payload — gate on includeTasks too
-                    // so toggling Tasks off doesn't leak the chat-only setting.
-                    includeTaskChat: includeTasks && includeTaskChat,
-                });
+                const result = await answerOf(
+                    pushToGitHub({
+                        includeSecrets,
+                        includeAgents,
+                        includeSkills,
+                        includeTasks,
+                        // Chat threads bloat the payload — gate on includeTasks too
+                        // so toggling Tasks off doesn't leak the chat-only setting.
+                        includeTaskChat: includeTasks && includeTaskChat,
+                    }),
+                    { canRepeat: true },
+                );
                 if (result.success) {
                     toast.success(t('pushSuccess'));
                     loadStatus();
@@ -113,7 +121,7 @@ export function GitHubSync() {
     const handlePull = () => {
         startTransition(() => {
             void (async () => {
-                const result = await pullFromGitHub();
+                const result = await answerOf(pullFromGitHub(), { canRepeat: true });
                 if (result.success && result.data) {
                     setPullPreview(result.data);
                     setShowPullImport(true);
@@ -127,7 +135,7 @@ export function GitHubSync() {
     const handleDisconnect = () => {
         startTransition(() => {
             void (async () => {
-                const result = await removeSyncConfig();
+                const result = await answerOf(removeSyncConfig());
                 if (result.success) {
                     setStatus({ configured: false, hasOAuth: status?.hasOAuth || false });
                     toast.success(t('disconnectSuccess'));
@@ -137,6 +145,10 @@ export function GitHubSync() {
             })();
         });
     };
+
+    if (!status && loadError) {
+        return <LoadFailedNotice text={loadError} onRetry={loadStatus} isRetrying={isPending} />;
+    }
 
     if (!status) {
         return (

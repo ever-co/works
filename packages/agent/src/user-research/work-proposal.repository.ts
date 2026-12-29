@@ -522,7 +522,7 @@ export class WorkProposalRepository {
                 suggestedFields: [],
                 recommendedPlugins: [],
                 generatedPrompt: input.description,
-                reasoning: 'Manually entered by user via +Add (spec §3.4).',
+                reasoning: '',
                 source: WorkProposalSource.USER_MANUAL,
                 status: WorkProposalStatus.PENDING,
             }),

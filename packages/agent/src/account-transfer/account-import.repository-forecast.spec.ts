@@ -61,6 +61,9 @@ describe('AccountImportService preview, the repositories the import creates', ()
                     existingWorks.find((row) => row.owner === owner && row.slug === slug) ?? null,
             ),
             findMovedByImport: jest.fn().mockResolvedValue([]),
+            findAllByUserAndSlug: jest.fn(async (_userId: string, slug: string) =>
+                existingWorks.filter((row) => row.slug === slug),
+            ),
             findImportedFromOwner: jest.fn(async () => importedFromOwner),
         };
     });

@@ -6,6 +6,7 @@ import type { Skill } from '@/lib/api/skills';
 vi.mock('next-intl', () => ({
     useTranslations: () => (key: string, params?: Record<string, string | number>) =>
         params ? `${key}(${Object.values(params).join(',')})` : key,
+    useFormatter: () => ({ relativeTime: () => '4 minutes ago' }),
 }));
 
 vi.mock('@/i18n/navigation', () => ({
@@ -92,7 +93,7 @@ describe('SkillShelfCard', () => {
     });
 
     it.each([
-        ['needs_setup', 'skill-card-attach'],
+        ['needs_setup', 'skill-repair-here'],
         ['disabled', 'skill-card-switch-on'],
         ['unknown', 'skill-card-recheck'],
     ] as const)('a %s card shows its badge and repair action', (state, actionId) => {
@@ -127,15 +128,29 @@ describe('SkillShelfCard', () => {
         expect(screen.getByTestId('skill-card-recheck')).toBeTruthy();
     });
 
-    it('the attach action links to the bindings section of the Skill', () => {
+    it('a card an Agent repairs links to the Task instead of its repair buttons', () => {
         render(
             <SkillShelfCard
-                skill={makeSkill({ cardState: 'needs_setup', readiness: 'needs_setup' })}
+                skill={makeSkill({
+                    cardState: 'needs_setup',
+                    readiness: 'needs_setup',
+                    openRepair: {
+                        taskId: 'task-1',
+                        taskSlug: 'T-1',
+                        agentId: 'agent-1',
+                        agentName: 'Wren',
+                        openedAt: '2026-12-28T11:00:00.000Z',
+                        openedById: 'u1',
+                    },
+                })}
             />,
         );
-        expect(screen.getByTestId('skill-card-attach').getAttribute('href')).toBe(
-            '/skills/sk-1#skill-bindings',
+        expect(screen.getByTestId('skill-open-repair').textContent).toContain('fixing(Wren)');
+        expect(screen.getByRole('link', { name: 'openTask' }).getAttribute('href')).toBe(
+            '/tasks/task-1',
         );
+        expect(screen.queryByTestId('skill-repair-here')).toBeNull();
+        expect(screen.queryByTestId('skill-repair-ask')).toBeNull();
     });
 
     it('toggles off optimistically and keeps the server result', async () => {

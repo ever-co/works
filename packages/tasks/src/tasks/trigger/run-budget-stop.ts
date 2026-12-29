@@ -11,25 +11,41 @@ import {
     taskThreadPost,
     TaskWorkspaceService,
     type ProvisionedTaskWorkspace,
+    type TaskThreadPost,
     type TaskThreadPostLeaf,
     type UnfinishedRunWork,
 } from '@ever-works/agent/tasks-domain';
 
-/** A Task run that reached its own spend cap. */
-export interface RunBudgetStop {
+/** A Task run that ended before its work was done. */
+export interface UnfinishedRun {
     runId: string;
     agentId: string;
     userId: string;
-    capCents: number;
     task: Task;
     /** Null when the run had no workspace of its own. */
     workspace: ProvisionedTaskWorkspace | null;
 }
 
+/** A Task run that reached its own spend cap. */
+export interface RunBudgetStop extends UnfinishedRun {
+    capCents: number;
+}
+
+/** Why a run ended early, as its Task's thread says it. */
+export type EarlyRunEnd = 'interrupted' | 'failed';
+
+/** A push that never answers must not keep the run from being recorded as ended. */
+const SAVE_LIMIT_MS = 5 * 60_000;
+
 const THREAD_POSTS: Record<UnfinishedRunWork, TaskThreadPostLeaf> = {
     saved: 'runBudgetReachedSaved',
     'no-changes': 'runBudgetReached',
     'not-saved': 'runBudgetReachedNotSaved',
+};
+
+const EARLY_END_POSTS: Record<EarlyRunEnd, TaskThreadPostLeaf> = {
+    interrupted: 'runInterruptedSaved',
+    failed: 'runFailedSaved',
 };
 
 const WORK_NOTES: Record<UnfinishedRunWork, string | null> = {
@@ -43,26 +59,58 @@ export function describeUnfinishedWork(work: UnfinishedRunWork): string | null {
     return WORK_NOTES[work];
 }
 
-/** Save what the stopped run changed on the Task's branch. Never throws. */
-export async function keepWorkOfStoppedRun(
+/** The answer of `work`, or an error once `limitMs` have passed. */
+async function withinLimit<T>(work: Promise<T>, limitMs: number): Promise<T> {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const limit = new Promise<never>((_resolve, reject) => {
+        timer = setTimeout(() => {
+            reject(new Error(`no answer after ${limitMs / 1000} seconds`));
+        }, limitMs);
+    });
+    try {
+        return await Promise.race([work, limit]);
+    } finally {
+        clearTimeout(timer);
+    }
+}
+
+/**
+ * Save what a run changed on the Task's branch, where the next run of the Task
+ * goes on from it. Opens no pull request and does not move the Task. Never throws.
+ */
+export async function keepWorkOfRun(
     appContext: INestApplicationContext,
-    stop: RunBudgetStop,
+    run: UnfinishedRun,
     warn: (message: string) => void,
 ): Promise<UnfinishedRunWork> {
-    if (!stop.workspace) return 'no-changes';
+    if (!run.workspace) return 'no-changes';
     try {
-        return await appContext.get(TaskWorkspaceService).keepUnfinishedRun({
-            task: stop.task,
-            userId: stop.userId,
-            agentId: stop.agentId,
-            workspace: stop.workspace,
-            runId: stop.runId,
+        const saving = appContext.get(TaskWorkspaceService).keepUnfinishedRun({
+            task: run.task,
+            userId: run.userId,
+            agentId: run.agentId,
+            workspace: run.workspace,
+            runId: run.runId,
         });
+        return await withinLimit(saving, SAVE_LIMIT_MS);
     } catch (error) {
         const reason = error instanceof Error ? error.message : String(error);
-        warn(`Run ${stop.runId}: its unfinished work could not be saved: ${reason}`);
+        warn(`Run ${run.runId}: its unfinished work could not be saved: ${reason}`);
         return 'not-saved';
     }
+}
+
+/** Tell the Task's thread what became of the changes of a run that ended early. */
+export async function postEarlyRunEnd(
+    appContext: INestApplicationContext,
+    run: UnfinishedRun,
+    end: EarlyRunEnd,
+    work: UnfinishedRunWork,
+): Promise<void> {
+    if (work === 'no-changes') return;
+    const savedPost = taskThreadPost(EARLY_END_POSTS[end], { branch: run.workspace?.branch });
+    const post = work === 'saved' ? savedPost : taskThreadPost('runEndedNotSaved');
+    await postAsAgent(appContext, run, post);
 }
 
 /** Tell the Task's thread that the run stopped at its cap, and what became of its changes. */
@@ -72,10 +120,18 @@ export async function postRunBudgetStop(
     work: UnfinishedRunWork,
 ): Promise<void> {
     const post = taskThreadPost(THREAD_POSTS[work], { cap: formatRunBudgetCap(stop.capCents) });
-    await appContext.get(TaskChatService).post(stop.userId, {
-        taskId: stop.task.id,
+    await postAsAgent(appContext, stop, post);
+}
+
+async function postAsAgent(
+    appContext: INestApplicationContext,
+    run: UnfinishedRun,
+    post: TaskThreadPost,
+): Promise<void> {
+    await appContext.get(TaskChatService).post(run.userId, {
+        taskId: run.task.id,
         authorType: 'agent',
-        authorId: stop.agentId,
+        authorId: run.agentId,
         body: renderTaskThreadPost(post),
         messageKey: post.key,
         messageParams: post.params ?? null,

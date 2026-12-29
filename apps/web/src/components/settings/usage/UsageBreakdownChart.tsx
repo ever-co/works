@@ -1,6 +1,6 @@
 'use client';
 
-import { useLocale } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import type { UsageSummaryGroupRow } from '@/lib/api/credits.shared';
 import { formatMoneyCents, WHOLE_AMOUNT } from '@/lib/utils/money';
@@ -29,6 +29,7 @@ export function UsageBreakdownChart({
     testId,
     maxRows = 8,
 }: UsageBreakdownChartProps) {
+    const t = useTranslations('dashboard.budgets');
     const locale = useLocale();
     const chartData = rows.slice(0, maxRows).map((row) => ({
         label: row.key === null ? unattributedLabel : row.label,
@@ -85,7 +86,13 @@ export function UsageBreakdownChart({
                         labelStyle={{ color: '#cbd5e1' }}
                         itemStyle={{ color: '#f1f5f9' }}
                     />
-                    <Bar dataKey="costCents" fill="#3b82f6" radius={[0, 2, 2, 0]} barSize={18} />
+                    <Bar
+                        dataKey="costCents"
+                        name={t('spend')}
+                        fill="#3b82f6"
+                        radius={[0, 2, 2, 0]}
+                        barSize={18}
+                    />
                 </BarChart>
             </ResponsiveContainer>
         </div>

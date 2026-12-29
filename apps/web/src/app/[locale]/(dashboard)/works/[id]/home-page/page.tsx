@@ -7,6 +7,7 @@ import { loadSiteContent } from '@/app/actions/dashboard/site-content';
 import { HomePageEditor } from '@/components/works/detail/home-page/HomePageEditor';
 import { HomePageSkeleton } from '@/components/works/detail/home-page/HomePageSkeleton';
 import { workAPI } from '@/lib/api';
+import { notFoundOrThrow } from '@/lib/api/not-found-or-throw';
 
 export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations('dashboard.workDetail.homePage');
@@ -23,8 +24,8 @@ async function StoredHomePage({ workId }: { workId: string }) {
 /** The home page copy lives in the Work's repository, so reading it can take a while. */
 export default async function WorkHomePagePage({ params }: Params) {
     const { id } = await params;
-    const answer = await workAPI.get(id).catch(() => null);
-    if (!answer || !getWorkCapabilities(answer.work.kind).homePageCopy) {
+    const answer = await workAPI.get(id).catch(notFoundOrThrow);
+    if (!getWorkCapabilities(answer.work.kind).homePageCopy) {
         notFound();
     }
 

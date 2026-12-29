@@ -95,7 +95,7 @@ function MarkedText({ skipped, read }: { skipped: string; read: string }) {
             className="relative max-h-80 overflow-auto rounded-md border border-border/60 bg-card font-mono text-xs text-text dark:border-border-dark/60 dark:bg-card-primary-dark dark:text-text-dark"
             data-testid="agent-file-marked"
         >
-            <p className="sticky top-0 border-b border-danger/40 bg-card px-3 py-1 font-sans font-medium text-danger dark:bg-card-primary-dark">
+            <p className="sticky top-0 border-b border-danger/40 bg-card px-3 py-1 font-sans font-medium text-danger dark:bg-surface-dark">
                 {t('skippedLabel')}
             </p>
             <del

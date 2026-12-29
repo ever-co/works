@@ -55,6 +55,7 @@ import {
     makeDuplicatePath,
     renameErrorKey,
 } from './KbDocumentContextMenu';
+import { takeReaderStateChange } from '@/components/knowledge/reader-state-signal';
 import { BROWSER_WORKSPACE_SCOPE_HEADER } from '@/lib/workspace-scope';
 import type { KbDocumentDto } from '@ever-works/contracts';
 
@@ -449,10 +450,12 @@ describe('KbDocumentContextMenu', () => {
             const onRenamed = vi.fn();
             const onPatched = vi.fn();
             const input = renderRename({ onRenamed, onPatched });
+            takeReaderStateChange();
 
             submit(input, '  brand/tone.md ');
 
             await waitFor(() => expect(onRenamed).toHaveBeenCalledWith(moved));
+            expect(takeReaderStateChange()).toBe(true);
             const [url, init] = fetchSpy.mock.calls[0] as [string, RequestInit];
             expect(url).toBe('/api/works/work-1/kb/documents/doc-1/move');
             expect(init.method).toBe('POST');

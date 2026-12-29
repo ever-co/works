@@ -410,7 +410,7 @@ describe('AgentTemplatesService.createFromDefinition (GAP-14)', () => {
             setGuardrails: jest.fn(async () => ({ id: 'new', status: 'draft' })),
             resume: jest.fn(async () => ({ id: 'new', status: 'active' })),
         };
-        const files = { write: jest.fn(async () => undefined) };
+        const files = { write: jest.fn(async () => ({ newHash: 'hash' })) };
         const service = new AgentTemplatesService(agents as never, files as never);
         const dto = await service.createFromDefinition('owner', EVOLVE_APP_AGENT_TEMPLATE, {
             scope: 'work',

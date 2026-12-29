@@ -87,4 +87,19 @@ describe('AgentsList without an Agent to show', () => {
         expect(screen.getByText('title', { selector: 'p' })).toBeInTheDocument();
         expect(screen.queryByRole('alert')).toBeNull();
     });
+
+    it('says that nobody shared one, without asking for a first Agent', () => {
+        render(<AgentsList agents={[]} view="shared" />);
+
+        expect(screen.getByText('emptyShared.title')).toBeInTheDocument();
+        expect(screen.getByText('emptyShared.subtitle')).toBeInTheDocument();
+        expect(screen.queryByText('empty.title')).toBeNull();
+    });
+
+    it('does not say that nobody shared one when the list could not be read', () => {
+        render(<AgentsList agents={[]} view="shared" failed />);
+
+        expect(screen.getByRole('alert')).toBeInTheDocument();
+        expect(screen.queryByText('emptyShared.title')).toBeNull();
+    });
 });

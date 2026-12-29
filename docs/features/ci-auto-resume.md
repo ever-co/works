@@ -110,7 +110,7 @@ A comment is only a doorbell — it carries no link to the row it is meant to an
 - a `gate` row (this loop's own record of a CI failure) is never cashed in by a comment — the CI half owns those;
 - the row has to be about **this** pull request, and less than a week old. A rejection nobody consumed for a week was handled by a human or abandoned.
 
-A rejection this loop does not resume for — the budget is spent, a run is in flight, the doorbell never rang — is not lost: the next run of the Task (**Run**, `POST /api/tasks/:id/reject` with `runNow`, a recurring re-run) carries it as review feedback to fix on the same branch and pull request. See [When a reviewer rejects the work](./tasks.md#when-a-reviewer-rejects-the-work).
+A rejection this loop does not resume for — the budget is spent, a run is in flight, the doorbell never rang — is not lost: the next run of the Task (**Run**, `POST /api/tasks/:id/reject` with `runNow`, a recurring re-run) carries it as review feedback to fix on the same branch and pull request. See [When a reviewer rejects the work](./task-runs.md#when-a-reviewer-rejects-the-work).
 
 ## When the budget is spent
 

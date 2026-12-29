@@ -13,6 +13,7 @@ import type {
     EverIdSettingSource,
 } from '@/lib/api/ever-id';
 import { EVER_ID_CHECK_IDS } from '@/lib/auth/ever-id';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { EverIdAdminSettingsForm } from './ever-id-admin-settings-form';
 
 interface EverIdAdminClientProps {
@@ -80,6 +81,7 @@ function toDate(value: string | null | undefined): Date | null {
  */
 export function EverIdAdminClient({ initialStatus, initialHealth }: EverIdAdminClientProps) {
     const t = useTranslations('dashboard.settings.admin.everId');
+    const answerOf = useAnswerOf();
     const format = useFormatter();
     const relativeTimeText = useRelativeTimeText();
     const statusHeadingId = useId();
@@ -110,7 +112,7 @@ export function EverIdAdminClient({ initialStatus, initialHealth }: EverIdAdminC
     const runTest = () => {
         setTestError(null);
         startTest(async () => {
-            const result = await testEverIdConnection();
+            const result = await answerOf(testEverIdConnection(), { canRepeat: true });
             if (result.success) {
                 setChecks(result.checks);
             } else {
@@ -123,14 +125,16 @@ export function EverIdAdminClient({ initialStatus, initialHealth }: EverIdAdminC
     const toggle = () => {
         setToggleError(null);
         startToggle(async () => {
-            const result = status.enabled ? await disableEverId() : await enableEverId();
+            const result = status.enabled
+                ? await answerOf(disableEverId(), { canRepeat: true })
+                : await answerOf(enableEverId(), { canRepeat: true });
             if (result.success) {
                 setStatus(result.status);
                 toast.success(result.status.enabled ? t('enabledToast') : t('disabledToast'));
                 return;
             }
             setToggleError(result.error);
-            if (result.checks && result.checks.length > 0) {
+            if ('checks' in result && result.checks && result.checks.length > 0) {
                 setChecks(result.checks);
             }
         });

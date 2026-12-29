@@ -94,6 +94,23 @@ describe('the start page of a Knowledge Base', () => {
         expect(screen.getByText('company documents')).toBeTruthy();
     });
 
+    it('tells a viewer what they can do, never to drag a file', async () => {
+        await open('viewer');
+        expect(screen.getByText('workbench.forViewers.empty')).toBeTruthy();
+        expect(screen.queryByText('workbench.empty')).toBeNull();
+    });
+
+    it('tells a viewer to select a document once there is one', async () => {
+        listDocuments.mockResolvedValueOnce({ items: [{ id: 'd1' }], total: 1 });
+        await open('viewer');
+        expect(screen.getByText('workbench.forViewers.select')).toBeTruthy();
+    });
+
+    it('keeps telling an editor that a file can be dragged', async () => {
+        await open('editor');
+        expect(screen.getByText('workbench.empty')).toBeTruthy();
+    });
+
     it('shows no starter cards once there is a document, or when the list failed', async () => {
         listDocuments.mockResolvedValueOnce({ items: [{ id: 'd1' }], total: 1 });
         await open('owner');

@@ -66,6 +66,12 @@ function namesParam(msg: string, param: string): boolean {
 	return [`'${param}'`, `"${param}"`, `\`${param}\``].some((quoted) => msg.includes(quoted));
 }
 
+/** The HTTP status the provider answered with, when it answered at all. */
+function httpStatusOf(error: unknown): number | undefined {
+	const status = (error as { status?: unknown } | null)?.status;
+	return typeof status === 'number' ? status : undefined;
+}
+
 export interface AiOperationsConfig {
 	apiKey: string;
 	model: string;
@@ -367,7 +373,8 @@ export class AiOperations {
 			: await safeFetchWithDnsPin(modelsUrl, { headers });
 
 		if (!response.ok) {
-			throw new Error(`Failed to list models: ${response.status} ${response.statusText}`);
+			const reason = new Error(`Failed to list models: ${response.status} ${response.statusText}`);
+			throw Object.assign(reason, { status: response.status });
 		}
 
 		const data = (await response.json()) as { data?: Array<Record<string, unknown>> };
@@ -402,7 +409,7 @@ export class AiOperations {
 	async testConnection(
 		configOverrides?: Partial<AiOperationsConfig>,
 		modelOverride?: string
-	): Promise<{ success: boolean; responseTime: number; error?: string }> {
+	): Promise<{ success: boolean; responseTime: number; error?: string; status?: number }> {
 		const startTime = Date.now();
 		const TIMEOUT_MS = 15_000;
 
@@ -439,7 +446,8 @@ export class AiOperations {
 			return {
 				success: false,
 				responseTime: Date.now() - startTime,
-				error: error instanceof Error ? error.message : String(error)
+				error: error instanceof Error ? error.message : String(error),
+				status: httpStatusOf(error)
 			};
 		}
 	}

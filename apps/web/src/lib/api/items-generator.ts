@@ -14,6 +14,7 @@ import type {
     ExtractItemDetailsDto,
     FillItemRelationsDto,
     FillItemRelationsResponseDto,
+    ItemRefusalCode,
 } from '@ever-works/contracts/api';
 
 // Re-export types from @ever-works/plugin for use in the web app
@@ -49,7 +50,11 @@ export interface ItemsGeneratorResponse {
     slug: string;
     status: 'success' | 'error' | 'pending' | 'skipped';
     message?: string;
+    /** Why a scheduled update started nothing, with the status `skipped`. */
+    reason?: ScheduledRunSkipReason;
 }
+
+export type ScheduledRunSkipReason = 'work_paused' | 'plan' | 'account_cap';
 
 export interface ItemResponse {
     status: 'success' | 'error' | 'pending';
@@ -57,6 +62,8 @@ export interface ItemResponse {
     item_name: string;
     item_slug?: string;
     message: string;
+    /** On a refusal the pages have a text for. `message` says the same in English. */
+    refusal_code?: ItemRefusalCode;
     pr_number?: number;
     pr_url?: string;
     pr_title?: string;
@@ -65,6 +72,8 @@ export interface ItemResponse {
     auto_merged?: boolean;
     /** The created/updated item data (available on success) */
     item?: ItemData;
+    /** After an update: the fields of the item that were changed by hand and that runs leave alone. */
+    edited_fields?: string[];
 }
 
 /** What can be done with several items together. */

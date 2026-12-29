@@ -1,6 +1,10 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { EVER_GAUZY_PRESET_SCOPES, type IntegrationKeySummary } from '@ever-works/contracts';
+import {
+    EVER_GAUZY_PRESET_SCOPES,
+    INTEGRATION_OPT_IN_SCOPES,
+    type IntegrationKeySummary,
+} from '@ever-works/contracts';
 
 const page = vi.hoisted(() => ({ locale: 'en' }));
 const createIntegrationKey = vi.fn();
@@ -116,6 +120,8 @@ describe('IntegrationKeysSection', () => {
         const emailWrite = screen.getByLabelText('email:write') as HTMLInputElement;
         expect(orgWrite.checked).toBe(false);
         expect(emailWrite.checked).toBe(false);
+        const hint = screen.getByText(/^dialog\.presetHint/);
+        for (const scope of INTEGRATION_OPT_IN_SCOPES) expect(hint).toHaveTextContent(scope);
     });
 
     it.each([
@@ -126,7 +132,7 @@ describe('IntegrationKeysSection', () => {
     ])('writes how long a key lasts in the language of the page: %s', (locale, text) => {
         page.locale = locale;
         render(<IntegrationKeysSection initialKeys={[]} organizations={ORGS} openOnArrival />);
-        fireEvent.click(screen.getByRole('button', { name: '∞' }));
+        fireEvent.click(screen.getByRole('button', { name: 'neverExpires' }));
         page.locale = 'en';
 
         expect(screen.getByRole('option', { name: text })).toHaveAttribute('data-value', '30');

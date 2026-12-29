@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useTransition, useCallback, useId, useMemo } from 'react';
+import { useState, useTransition, useCallback, useEffect, useId, useMemo, useRef } from 'react';
 import { TextArrow } from '@/components/ui/text-arrow';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
@@ -19,6 +19,7 @@ import type {
     AccountExportPayload,
     ImportPreview,
     ConflictResolution,
+    ImportConflict,
     ImportResult,
 } from '@/lib/api/account-transfer.types';
 import { ImportRenameField } from './ImportRenameField';
@@ -62,6 +63,14 @@ export function ImportFlow({ onClose, initialPreview, isPullMode }: ImportFlowPr
         createdAsIs,
     );
     const otherNameId = useId();
+    const resultHeading = useRef<HTMLHeadingElement>(null);
+
+    // A long list of slug conflicts leaves the page scrolled below the result, which is short.
+    useEffect(() => {
+        if (step !== 'result') return;
+        resultHeading.current?.scrollIntoView?.({ block: 'center' });
+        resultHeading.current?.focus({ preventScroll: true });
+    }, [step]);
 
     const handleFile = useCallback(
         (file: File) => {
@@ -377,13 +386,24 @@ export function ImportFlow({ onClose, initialPreview, isPullMode }: ImportFlowPr
                                                 className="max-w-full text-sm rounded-lg border border-border dark:border-border-dark bg-surface dark:bg-surface-dark px-2.5 py-1.5 transition-colors duration-150"
                                             >
                                                 <option value="skip">{t('strategySkip')}</option>
-                                                <option value="overwrite">
-                                                    {t('strategyOverwrite')}
-                                                </option>
+                                                {!conflict.notOverwritable && (
+                                                    <option value="overwrite">
+                                                        {t('strategyOverwrite')}
+                                                    </option>
+                                                )}
                                                 <option value="rename">
                                                     {t('strategyRename')}
                                                 </option>
                                             </select>
+                                            {conflict.notOverwritable && (
+                                                <p className="mt-2 text-xs text-text-muted dark:text-text-muted-dark leading-relaxed">
+                                                    {t(
+                                                        NOT_OVERWRITABLE_TEXTS[
+                                                            conflict.notOverwritable
+                                                        ],
+                                                    )}
+                                                </p>
+                                            )}
                                             <ImportRenameField
                                                 rename={renameOf(conflict.slug)}
                                                 isDisabled={isPending}
@@ -492,7 +512,13 @@ export function ImportFlow({ onClose, initialPreview, isPullMode }: ImportFlowPr
                         >
                             <ResultIcon className={`w-4 h-4 ${look.icon}`} />
                         </div>
-                        <h3 className="font-semibold text-sm">{t(look.title)}</h3>
+                        <h3
+                            ref={resultHeading}
+                            tabIndex={-1}
+                            className="font-semibold text-sm outline-none"
+                        >
+                            {t(look.title)}
+                        </h3>
                     </div>
 
                     {counts.length > 0 && (
@@ -590,6 +616,11 @@ export function ImportFlow({ onClose, initialPreview, isPullMode }: ImportFlowPr
 
     return null;
 }
+
+const NOT_OVERWRITABLE_TEXTS = {
+    'other-owner': 'notOverwritable.otherOwner',
+    'several-works': 'notOverwritable.severalWorks',
+} as const satisfies Record<NonNullable<ImportConflict['notOverwritable']>, string>;
 
 /** The frame, header, badge, icon and title of each way an import can end. */
 const RESULT_LOOKS: Record<

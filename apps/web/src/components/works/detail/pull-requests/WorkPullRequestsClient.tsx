@@ -9,6 +9,8 @@ import type { PullRequestView, WorkRepoPullRequestsView } from '@/lib/api/pull-r
 import { PullRequestReviewPill, PullRequestStatePill } from './pull-request-pills';
 import { PullRequestDiffPanel } from './PullRequestDiffPanel';
 import { safeHttpsUrl } from '@/lib/utils/safe-link';
+import { LoadFailedNotice } from '@/components/common/LoadFailedNotice';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 
 /**
  * Wave 7 feature h — the Work "Pull requests" tab.
@@ -47,6 +49,7 @@ export function WorkPullRequestsClient({
     initialError = null,
 }: WorkPullRequestsClientProps) {
     const t = useTranslations('dashboard.workDetail.pullRequests');
+    const answerOf = useAnswerOf();
     const [repos, setRepos] = useState<WorkRepoPullRequestsView[]>(initialRepos ?? []);
     const [loading, setLoading] = useState(initialRepos === undefined);
     const [error, setError] = useState<string | null>(initialError);
@@ -54,7 +57,7 @@ export function WorkPullRequestsClient({
 
     const load = useCallback(async () => {
         setLoading(true);
-        const result = await listWorkPullRequestsAction(workId);
+        const result = await answerOf(listWorkPullRequestsAction(workId), { canRepeat: true });
         if (result.success && result.data) {
             setRepos(result.data.repos ?? []);
             setError(null);
@@ -62,7 +65,7 @@ export function WorkPullRequestsClient({
             setError(result.error ?? t('errors.list'));
         }
         setLoading(false);
-    }, [workId, t]);
+    }, [answerOf, workId, t]);
 
     useEffect(() => {
         if (initialRepos === undefined) void load();
@@ -87,11 +90,8 @@ export function WorkPullRequestsClient({
 
     if (error) {
         return (
-            <div
-                className="rounded-lg border border-danger/40 bg-danger/5 p-4 text-sm text-danger"
-                data-testid="pull-requests-error"
-            >
-                {error}
+            <div data-testid="pull-requests-error">
+                <LoadFailedNotice text={error} onRetry={() => void load()} />
             </div>
         );
     }

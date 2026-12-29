@@ -142,7 +142,7 @@ export function AppHistoryTable({ workId, refreshKey }: AppHistoryTableProps) {
                                                         ? 'text-emerald-700 dark:text-emerald-400'
                                                         : leaf === 'failed' || leaf === 'timedOut'
                                                           ? 'text-red-700 dark:text-red-400'
-                                                          : 'text-text',
+                                                          : 'text-text dark:text-text-dark',
                                                 )}
                                             >
                                                 {t(`states.${leaf}`)}

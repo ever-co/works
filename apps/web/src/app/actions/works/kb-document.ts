@@ -3,12 +3,11 @@
 import { revalidatePath } from 'next/cache';
 import { kbAPI } from '@/lib/api/kb';
 import { slugFromName } from '@/lib/works/work-slug.shared';
-import type { ActionResult } from '@/app/actions/plugins';
 // Security (EW-718): route every caught error through the co-located pure
 // mapper so raw backend strings (internal paths, DB detail, upstream provider
 // messages) are never forwarded to the browser. The mapper lives in its own
 // module because a `'use server'` file may only export async server actions.
-import { toSafeActionError } from './kb-document-error';
+import { kbActionFailure, type KbActionResult } from './kb-document-error';
 import type {
     KbDocumentBodyDto,
     KbDocumentClass,
@@ -35,7 +34,7 @@ export async function updateKbDocumentAction(args: {
     body: UpdateKbDocumentInput;
     /** The body fingerprint the edit was made on (the workbench editor's autosave); see `kbAPI.updateDocument`. */
     baseContentHash?: string;
-}): Promise<ActionResult<KbDocumentBodyDto>> {
+}): Promise<KbActionResult<KbDocumentBodyDto>> {
     const { workId, docId, body, baseContentHash } = args;
     try {
         const doc = await kbAPI.updateDocument(
@@ -49,10 +48,7 @@ export async function updateKbDocumentAction(args: {
         return { success: true, data: doc };
     } catch (error) {
         console.error('[kb-editor] failed to update KB document:', error);
-        return {
-            success: false,
-            error: toSafeActionError(error, 'Failed to save document'),
-        };
+        return kbActionFailure(error, 'Failed to save document');
     }
 }
 
@@ -82,7 +78,7 @@ export async function createKbDocumentAction(args: {
     tags?: string[];
     /** The Markdown the document opens with. Without it the document starts empty. */
     body?: string;
-}): Promise<ActionResult<{ id: string; path: string }>> {
+}): Promise<KbActionResult<{ id: string; path: string }>> {
     const { workId, class: docClass, title, description, tags, body = '' } = args;
     try {
         const trimmedTitle = title.trim();
@@ -111,10 +107,7 @@ export async function createKbDocumentAction(args: {
         return { success: true, data: { id: created.id, path: created.path } };
     } catch (error) {
         console.error('[kb-add-doc] failed to create KB document:', error);
-        return {
-            success: false,
-            error: toSafeActionError(error, 'Failed to create document'),
-        };
+        return kbActionFailure(error, 'Failed to create document');
     }
 }
 
@@ -144,7 +137,7 @@ export async function deleteKbDocumentAction(args: {
     docId: string;
     /** Optional doc path — used purely to bust the detail-page route cache. */
     path?: string;
-}): Promise<ActionResult<{ id: string }>> {
+}): Promise<KbActionResult<{ id: string }>> {
     const { workId, docId, path } = args;
     try {
         await kbAPI.deleteDocument(workId, docId);
@@ -155,10 +148,7 @@ export async function deleteKbDocumentAction(args: {
         return { success: true, data: { id: docId } };
     } catch (error) {
         console.error('[kb-delete] failed to delete KB document:', error);
-        return {
-            success: false,
-            error: toSafeActionError(error, 'Failed to delete document'),
-        };
+        return kbActionFailure(error, 'Failed to delete document');
     }
 }
 
@@ -203,7 +193,7 @@ export async function overrideInheritedKbDocumentAction(args: {
     workId: string;
     orgId: string;
     idOrPath: string;
-}): Promise<ActionResult<{ path: string; id: string }>> {
+}): Promise<KbActionResult<{ path: string; id: string }>> {
     const { workId, orgId, idOrPath } = args;
     try {
         // Step 1 — read the inherited body (row 38c-2 endpoint).
@@ -238,9 +228,6 @@ export async function overrideInheritedKbDocumentAction(args: {
         return { success: true, data: { path: cloned.path, id: cloned.id } };
     } catch (error) {
         console.error('[kb-inherited] failed to override inherited doc:', error);
-        return {
-            success: false,
-            error: toSafeActionError(error, 'Failed to override inherited document'),
-        };
+        return kbActionFailure(error, 'Failed to override inherited document');
     }
 }

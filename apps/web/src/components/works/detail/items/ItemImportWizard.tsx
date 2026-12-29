@@ -67,6 +67,7 @@ interface ImportResult {
     updated: number;
     skipped: number;
     errors: { rowIndex: number; message: string }[];
+    pages_not_renewed?: number;
     pr_url?: string;
     pr_number?: number;
     direct_commit?: boolean;
@@ -869,6 +870,7 @@ interface ResultsStepProps {
 
 function ResultsStep({ result }: ResultsStepProps) {
     const t = useTranslations('dashboard.workDetail.items.import');
+    const pagesNotRenewed = result.pages_not_renewed ?? 0;
     return (
         <div className="space-y-4">
             <div className="flex items-center gap-2 rounded-md border border-success/30 bg-success/10 px-3 py-2 text-sm text-success">
@@ -908,6 +910,11 @@ function ResultsStep({ result }: ResultsStepProps) {
                     {t('results.directCommit')}
                 </p>
             ) : null}
+            {pagesNotRenewed > 0 && (
+                <p className="text-sm text-warning">
+                    {t('results.pagesNotRenewed', { count: pagesNotRenewed })}
+                </p>
+            )}
             {result.errors.length > 0 ? (
                 <div className="space-y-2">
                     <p className="text-sm font-medium text-danger">{t('results.rowErrors')}</p>

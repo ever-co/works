@@ -52,6 +52,8 @@ export function AgentFileVersionsDialog({
     const load = useCallback(
         async (offset: number) => {
             setState('loading');
+            // The list of the last time can miss the newest versions and mark an old one as current.
+            if (offset === 0) setVersions([]);
             const result = await listAgentFileVersionsAction(agentId, file, offset).catch(
                 () => null,
             );
@@ -223,6 +225,8 @@ function VersionRow({
                         </Button>
                         <Button
                             size="sm"
+                            variant="ghost"
+                            className="border border-border dark:border-border-dark"
                             loading={restoring}
                             disabled={restoreDisabled}
                             onClick={onRestore}

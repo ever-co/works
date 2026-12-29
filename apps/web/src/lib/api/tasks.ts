@@ -250,6 +250,13 @@ export interface Task {
     recurrenceMaxOpenInstances?: number | null;
     /** When the latest scheduled fire was skipped by that limit (cleared by the next spawn). */
     recurrenceSkippedAt?: string | null;
+    /** Set while the recurring template is paused. Its cadence is kept, so `nextOccurrenceAt` stays. */
+    recurrencePausedAt?: string | null;
+    /** Set when the platform paused it after too many failures in a row, not a person. */
+    recurrenceAutoPausedAt?: string | null;
+    recurrenceFailureStreak?: number;
+    /** Why the latest failed run of the template failed, without credentials. */
+    recurrenceLastError?: string | null;
     parentRecurringTaskId: string | null;
     /** Schedule mode "Scheduled" — run once at this instant. */
     scheduledAt?: string | null;
@@ -993,6 +1000,8 @@ export type TaskAttachmentRole = 'initial' | 'result';
  */
 export interface TaskSubtaskRow extends Task {
     agentAssigneeIds: string[];
+    /** Their names by id, sent to a reader who does not own the parent Task. */
+    agentAssigneeNames?: Record<string, string>;
     userAssigneeIds: string[];
     approverCount: number;
     approvedCount: number;
@@ -1015,6 +1024,15 @@ export interface TaskActivityRow {
     summary: string;
     details?: Record<string, unknown> | null;
     createdAt: string;
+    /** Who did it. Absent from an API that does not name them yet. */
+    actor?: TaskActivityActor | null;
+}
+
+/** Who did what a row of a Task's activity says. */
+export interface TaskActivityActor {
+    kind: 'agent' | 'user' | 'external' | 'system';
+    /** `null` when there is no name to show. */
+    name: string | null;
 }
 
 export interface TaskAttachmentRow {
@@ -1026,6 +1044,8 @@ export interface TaskAttachmentRow {
     /** `initial` (input, default) | `result` (agent/human output). */
     role?: TaskAttachmentRole;
     createdAt: string;
+    /** Sent to a reader who does not own the Task: whether its Work lets them open the file. */
+    canOpen?: boolean;
     upload?: {
         id: string;
         filename: string;

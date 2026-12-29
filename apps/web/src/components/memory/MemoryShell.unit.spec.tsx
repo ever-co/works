@@ -105,6 +105,24 @@ describe('MemoryShell — company documents', () => {
         updatedAt: '2026-08-01T10:00:00.000Z',
     } as unknown as MemoryResponse['documents'][number];
 
+    it.each([
+        [
+            'links a document of a Work the person may open',
+            true,
+            '/works/work-1/kb/legal/privacy.md',
+        ],
+        ['shows a document of any other Work as plain text', false, null],
+    ])('%s', (_name, canOpen, href) => {
+        const workDocument = {
+            ...companyDocument,
+            workId: 'work-1',
+            workName: 'Shop',
+            canOpen,
+        };
+        render(<MemoryShell initial={{ ...initial, documents: [workDocument] }} />);
+        expect(screen.getByText('Privacy text').getAttribute('href')).toBe(href);
+    });
+
     it('opens a company document from its title', () => {
         render(<MemoryShell initial={{ ...initial, documents: [companyDocument] }} />);
         const title = screen.getByText('Privacy text');

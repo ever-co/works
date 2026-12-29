@@ -16,6 +16,7 @@ import {
     DialogTitle,
 } from '@/components/ui/dialog';
 import { pauseWorkAction, resumeWorkAction } from '@/app/actions/dashboard/works';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 
 /** Mirrors `works.pauseReason varchar(500)`. */
 const PAUSE_REASON_MAX = 500;
@@ -35,6 +36,7 @@ interface WorkPauseControlProps {
  */
 export function WorkPauseControl({ workId, workName, paused }: WorkPauseControlProps) {
     const t = useTranslations('dashboard.workDetail.pause');
+    const answerOf = useAnswerOf();
     const router = useRouter();
     const [open, setOpen] = useState(false);
     const [reason, setReason] = useState('');
@@ -44,7 +46,9 @@ export function WorkPauseControl({ workId, workName, paused }: WorkPauseControlP
         if (busy) return;
         setBusy(true);
         try {
-            const res = await pauseWorkAction(workId, reason.trim() || undefined);
+            const res = await answerOf(pauseWorkAction(workId, reason.trim() || undefined), {
+                canRepeat: true,
+            });
             if (!res.success) {
                 toast.error(res.error || t('pauseError'));
                 return;
@@ -62,7 +66,7 @@ export function WorkPauseControl({ workId, workName, paused }: WorkPauseControlP
         if (busy) return;
         setBusy(true);
         try {
-            const res = await resumeWorkAction(workId);
+            const res = await answerOf(resumeWorkAction(workId), { canRepeat: true });
             if (!res.success) {
                 toast.error(res.error || t('resumeError'));
                 return;

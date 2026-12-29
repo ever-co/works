@@ -91,6 +91,22 @@ describe('MessageRetryBar', () => {
         expect(screen.queryByRole('link', { name: 'openCaps' })).toBeNull();
     });
 
+    it('names the Work, not the Agent, when a cap of the Work refused the reply', () => {
+        render(
+            <MessageRetryBar
+                failureCode="work_budget_exceeded"
+                agentName="Nova"
+                agentId="agent-1"
+                onRetry={vi.fn()}
+                onDiscard={vi.fn()}
+            />,
+        );
+        expect(screen.getByRole('alert')).toHaveTextContent(
+            'noReply:{"agent":"Nova","page":"title"}',
+        );
+        expect(screen.queryByRole('link')).toBeNull();
+    });
+
     it('states the actual size of a body that is too long and offers attaching it', () => {
         const onAttachInstead = vi.fn();
         render(

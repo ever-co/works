@@ -34,6 +34,8 @@ export interface SpendBreakdownRow {
     costCents: number;
     /** Share of the window, 0–100 with one decimal, of credits (or of cost when no credits). */
     sharePercent: number;
+    /** How many runs made these calls. Absent on a folded row: one run can be in several of its keys. */
+    runs?: number;
 }
 
 export interface FoldedBreakdown<Row extends SpendBreakdownRow = SpendBreakdownRow> {
@@ -80,6 +82,7 @@ export function foldBreakdown(
         credits: row.credits,
         costCents: row.costCents,
         sharePercent: share(row),
+        runs: row.runs,
     }));
 
     if (folded.length > 0) {

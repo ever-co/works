@@ -10,8 +10,7 @@ import { getWorkStats } from '@/app/actions/dashboard/works';
 import { pluginsAPI } from '@/lib/api/plugins';
 import { onboardingAPI } from '@/lib/api/onboarding';
 import { changelogAPI } from '@/lib/api/changelog';
-import { ONBOARDING_DEFAULT_STATE } from '@ever-works/contracts/api';
-import type { OnboardingCatalogResponse, OnboardingStateResponse } from '@ever-works/contracts/api';
+import type { OnboardingCatalogResponse } from '@ever-works/contracts/api';
 import type { OAuthConnectionInfo } from '@/lib/api/plugins-capabilities/oauth';
 import type { GitProviderConnectionInfo } from '@/lib/api/plugins-capabilities/git-providers';
 import type { PluginDeviceAuthStatus } from '@/lib/api/plugins-capabilities/device-auth';
@@ -37,12 +36,6 @@ const FALLBACK_CATALOG: OnboardingCatalogResponse = {
     deploy: [],
     desktop: [],
     plugins: [],
-};
-
-const FALLBACK_STATE: OnboardingStateResponse = {
-    completedAt: null,
-    dismissedAt: null,
-    state: ONBOARDING_DEFAULT_STATE,
 };
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
@@ -87,7 +80,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
             totalWorks: 0,
         })),
         pluginsAPI.list().catch(() => ({ plugins: [] as UserPlugin[], total: 0 })),
-        onboardingAPI.getState().catch(() => FALLBACK_STATE),
+        onboardingAPI.getState().catch(() => null),
         onboardingAPI.getCatalog().catch(() => FALLBACK_CATALOG),
         // Build/release identity of the API — fetched once here (cached
         // 5 min) and surfaced in the footer. Returns null on failure;
@@ -115,7 +108,10 @@ export default async function DashboardLayout({ children }: { children: React.Re
 
     const hasGithubConnected =
         profile?.oauthTokens?.some((token) => token.provider === 'github') ?? false;
-    const onboardingTotalWorks = statsResponse.success ? statsResponse.totalWorks : 0;
+    let onboardingTotalWorks: number | null = null;
+    if (statsResponse.success) {
+        onboardingTotalWorks = statsResponse.totalWorks;
+    }
     const onboardingPlugins = pluginsResponse.plugins
         .filter((plugin) => plugin.uiHints?.includeInOnboarding)
         .sort(
