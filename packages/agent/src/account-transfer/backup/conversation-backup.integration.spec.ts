@@ -9,7 +9,7 @@ import { TypeOrmBackupRowSource } from './backup-row-source';
 import { BACKUP_COLLECTORS } from './collectors';
 import type { BackupCollectContext, BackupEntityQuery } from './collectors/collector.types';
 
-async function withConversations(test: (dataSource: DataSource) => Promise<void>): Promise<void> {
+async function withConversations(test: (...args: [DataSource]) => Promise<void>): Promise<void> {
     const dataSource = new DataSource({
         type: 'better-sqlite3',
         database: ':memory:',

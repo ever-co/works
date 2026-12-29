@@ -211,7 +211,7 @@ export class TypeOrmBackupRowSource implements BackupRowSource {
     /** Match the ordinary list before pagination, including legacy personal conversations. */
     private applyConversationOwnership(
         builder: SelectQueryBuilder<Record<string, unknown>>,
-        equals: ReadonlyArray<[string, string | null]>,
+        equals: readonly [string, string | null][],
         tenantId: BackupEntityQuery['conversationTenantId'],
     ): void {
         // Validate the same entries that will be bound to the SQL query.
