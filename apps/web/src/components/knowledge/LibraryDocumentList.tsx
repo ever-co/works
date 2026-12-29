@@ -95,7 +95,7 @@ export function LibraryDocumentList({
             {selectedCount > 0 ? (
                 <div
                     data-testid="library-selection-bar"
-                    className="sticky top-0 z-10 flex flex-wrap items-center gap-3 rounded-lg border border-primary/30 bg-primary/5 px-3 py-2 text-sm"
+                    className="sticky top-0 z-10 flex flex-wrap items-center gap-3 rounded-lg border border-primary/30 bg-background bg-linear-to-r from-primary/5 to-primary/5 px-3 py-2 text-sm dark:bg-background-dark"
                 >
                     <span className="font-medium text-text dark:text-text-dark">
                         {t('selectedCount', { count: selectedCount })}

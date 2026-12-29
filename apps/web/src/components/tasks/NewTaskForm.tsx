@@ -481,7 +481,7 @@ export function NewTaskForm({ createTask }: { createTask: CreateTaskFn }) {
                                 'px-3 py-1.5 text-xs font-medium rounded border transition-colors',
                                 mode === value
                                     ? 'border-primary bg-primary/10 text-primary'
-                                    : 'border-border/60 dark:border-border-dark/60 text-text-secondary hover:text-text dark:hover:text-text-dark',
+                                    : 'border-border/60 dark:border-border-dark/60 text-text-secondary hover:text-text dark:text-text-secondary-dark dark:hover:text-text-dark',
                             )}
                         >
                             {value === 'blank' ? t('modeBlank') : t('modeTemplate')}
@@ -492,7 +492,7 @@ export function NewTaskForm({ createTask }: { createTask: CreateTaskFn }) {
                 {mode === 'template' && (
                     <div className="space-y-3 rounded-md border border-border/60 dark:border-border-dark/60 p-3">
                         <div>
-                            <label className="block text-xs text-text-secondary mb-1">
+                            <label className="block text-xs text-text-secondary dark:text-text-secondary-dark mb-1">
                                 {t('template')}
                             </label>
                             <Select
@@ -525,7 +525,7 @@ export function NewTaskForm({ createTask }: { createTask: CreateTaskFn }) {
                             )}
                         </div>
                         <div>
-                            <label className="block text-xs text-text-secondary mb-1">
+                            <label className="block text-xs text-text-secondary dark:text-text-secondary-dark mb-1">
                                 {t('branchName')}
                             </label>
                             <input
@@ -557,7 +557,7 @@ export function NewTaskForm({ createTask }: { createTask: CreateTaskFn }) {
                     </div>
                 )}
                 <div>
-                    <label className="block text-xs text-text-secondary mb-1">
+                    <label className="block text-xs text-text-secondary dark:text-text-secondary-dark mb-1">
                         {mode === 'template' ? t('featureName') : t('name')}
                     </label>
                     <input
@@ -592,7 +592,9 @@ export function NewTaskForm({ createTask }: { createTask: CreateTaskFn }) {
                     data-testid="new-task-description"
                 />
                 <div>
-                    <label className="block text-xs text-text-secondary mb-1">{t('work')}</label>
+                    <label className="block text-xs text-text-secondary dark:text-text-secondary-dark mb-1">
+                        {t('work')}
+                    </label>
                     <WorkSelect
                         value={workChoice}
                         onValueChange={setWorkChoice}
@@ -609,7 +611,7 @@ export function NewTaskForm({ createTask }: { createTask: CreateTaskFn }) {
                 </div>
                 {mode === 'blank' && (
                     <div>
-                        <label className="block text-xs text-text-secondary mb-1">
+                        <label className="block text-xs text-text-secondary dark:text-text-secondary-dark mb-1">
                             {t('extraRepos')}
                         </label>
                         <TaskExtraReposPicker
@@ -629,7 +631,7 @@ export function NewTaskForm({ createTask }: { createTask: CreateTaskFn }) {
                 {mode === 'blank' && (
                     <div className="grid grid-cols-2 gap-4">
                         <div>
-                            <label className="block text-xs text-text-secondary mb-1">
+                            <label className="block text-xs text-text-secondary dark:text-text-secondary-dark mb-1">
                                 {t('priority')}
                             </label>
                             <Select
@@ -651,7 +653,7 @@ export function NewTaskForm({ createTask }: { createTask: CreateTaskFn }) {
                             </Select>
                         </div>
                         <div>
-                            <label className="block text-xs text-text-secondary mb-1">
+                            <label className="block text-xs text-text-secondary dark:text-text-secondary-dark mb-1">
                                 {t('labels')}
                             </label>
                             <input
@@ -684,7 +686,7 @@ export function NewTaskForm({ createTask }: { createTask: CreateTaskFn }) {
                     <div className="grid grid-cols-[repeat(auto-fit,minmax(min(9rem,100%),1fr))] gap-4">
                         <div>
                             <label
-                                className="block text-xs text-text-secondary mb-1"
+                                className="block text-xs text-text-secondary dark:text-text-secondary-dark mb-1"
                                 htmlFor="new-task-due"
                             >
                                 {t('dueDate')}
@@ -701,7 +703,7 @@ export function NewTaskForm({ createTask }: { createTask: CreateTaskFn }) {
                         </div>
                         <div>
                             <label
-                                className="block text-xs text-text-secondary mb-1"
+                                className="block text-xs text-text-secondary dark:text-text-secondary-dark mb-1"
                                 htmlFor="new-task-start"
                             >
                                 {t('startDate')}
@@ -718,7 +720,7 @@ export function NewTaskForm({ createTask }: { createTask: CreateTaskFn }) {
                         </div>
                         <div>
                             <label
-                                className="block text-xs text-text-secondary mb-1"
+                                className="block text-xs text-text-secondary dark:text-text-secondary-dark mb-1"
                                 htmlFor="new-task-estimate"
                             >
                                 {t('estimateMinutes')}

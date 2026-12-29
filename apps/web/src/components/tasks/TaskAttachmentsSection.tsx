@@ -123,7 +123,7 @@ export function TaskAttachmentsSection({
                                 'px-2 py-0.5 text-[11px] font-medium rounded border transition-colors',
                                 role === value
                                     ? 'border-primary bg-primary/10 text-primary'
-                                    : 'border-border/60 dark:border-border-dark/60 text-text-secondary hover:text-text dark:hover:text-text-dark',
+                                    : 'border-border/60 dark:border-border-dark/60 text-text-secondary hover:text-text dark:text-text-secondary-dark dark:hover:text-text-dark',
                             )}
                         >
                             {ROLE_LABEL[value]}

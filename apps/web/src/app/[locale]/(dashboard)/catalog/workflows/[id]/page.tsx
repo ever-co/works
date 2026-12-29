@@ -126,7 +126,7 @@ export default async function CatalogWorkflowPage({
                 <WorkflowStepAgents workflowId={workflow.id} steps={agentSteps} />
             )}
 
-            <div className="grid gap-6 lg:grid-cols-[18rem_1fr]">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-[18rem_minmax(0,1fr)]">
                 <section aria-labelledby="workflow-run-history" className="space-y-2">
                     <h2 id="workflow-run-history" className="text-sm font-semibold">
                         {t('history')}
