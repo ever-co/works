@@ -75,7 +75,10 @@ export class WorkSiRuntime {
         readonly registry: SiteRegistry,
         private readonly store: Pick<ReleaseStore, 'read' | 'publish' | 'reserve' | 'knowledge'>,
         private readonly gateway: ModelGateway,
-        private readonly load: DirectoryLoader,
+        private readonly load: (
+            workId: string,
+            publication: { workSiRevision: number } | undefined,
+        ) => Promise<Directory | null>,
         private readonly loadManager: (workId: string, actor: string) => Promise<Directory>,
         private readonly routing: WorkSiRouter = { planWorkSi },
     ) {}
@@ -265,8 +268,12 @@ export class WorkSiRuntime {
         return { status: 'revoked' as const };
     }
 
-    private async current(binding: Binding, visitor = false) {
-        const work = await this.load(binding.workId);
+    private async current(
+        binding: Binding,
+        visitor: boolean,
+        publication: { workSiRevision: number } | undefined,
+    ) {
+        const work = await this.load(binding.workId, publication);
         if (!work || this.binding(work).scope !== binding.scope) throw missing();
         if (visitor && !publicEnabled(work, binding)) throw missing();
         return work;
@@ -308,7 +315,7 @@ export class WorkSiRuntime {
         send: () => Promise<T>,
     ) {
         const recheck = this.dispatchGuard(binding, head, schema);
-        await this.current(binding, visitor);
+        await this.current(binding, visitor, undefined);
         if (recheckAccess) await recheckAccess();
         recheck();
         await this.store.reserve(binding, head.revision);
@@ -324,8 +331,8 @@ export class WorkSiRuntime {
     }
 
     private async checkRelease(binding: Binding, head: Head, visitor: boolean) {
-        await this.current(binding, visitor);
-        await this.verifyDelivery(binding, head, visitor);
+        await this.current(binding, visitor, undefined);
+        return this.verifyDelivery(binding, head, visitor);
     }
 
     private async verifyDelivery(binding: Binding, head: Head, visitor: boolean) {
@@ -338,8 +345,9 @@ export class WorkSiRuntime {
             !isDeepStrictEqual(current.release, head.release)
         )
             throw missing();
-        // A signed snapshot survives a transfer or pause. Recheck the live Work after that read.
-        await this.current(binding, visitor);
+        // Check the Work and the expected publication together. A withdrawal or replacement
+        // during the signed read advances the revision even when the Work has not changed.
+        return this.current(binding, visitor, { workSiRevision: head.revision });
     }
 
     async catalogItem(work: Directory, slug: string) {
@@ -353,7 +361,7 @@ export class WorkSiRuntime {
 
     async publicEvidence(authorization: string, input: unknown) {
         const id = this.registry.workForEvidence(authorization);
-        const work = id && (await this.load(id));
+        const work = id && (await this.load(id, undefined));
         if (!work || !this.registry.allowsEvidence(work, authorization)) throw missing();
         const binding = this.binding(work);
         const fields = record(input, ['release', 'question']);
@@ -379,8 +387,7 @@ export class WorkSiRuntime {
             text: title + ' — ' + description,
             url: '/item/' + slug,
         }));
-        await this.checkRelease(binding, head, true);
-        const current = await this.current(binding, true);
+        const current = await this.checkRelease(binding, head, true);
         if (!this.registry.allowsEvidence(current, authorization)) throw missing();
         return { release: head.release.id, audience: 'public', evidence };
     }
@@ -482,7 +489,7 @@ export class WorkSiRuntime {
 
     private async visitorBinding(origin: string) {
         const workId = this.registry.workForOrigin(origin);
-        const work = workId && (await this.load(workId));
+        const work = workId && (await this.load(workId, undefined));
         if (!work) throw missing();
         const binding = this.binding(work);
         if (binding.origin !== origin || !publicEnabled(work, binding)) throw missing();

@@ -37,7 +37,8 @@ export class WorkSiService {
             this.registry,
             store,
             new HostedModelGateway(this.registry),
-            async (id) => this.directory(await this.works.findByIdForAccess(id)),
+            async (id, publication) =>
+                this.directory(await this.works.findByIdForAccess(id, publication)),
             (id, actor) => this.manager(id, actor),
             routing,
         );

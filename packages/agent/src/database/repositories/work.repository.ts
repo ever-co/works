@@ -15,6 +15,7 @@ import {
     type SelectQueryBuilder,
 } from 'typeorm';
 import { Work } from '../../entities/work.entity';
+import { WorkSiRelease } from '../../entities/work-si-release.entity';
 import { Mission } from '../../entities/mission.entity';
 import { User } from '../../entities/user.entity';
 import { WorkProposal } from '../../entities/work-proposal.entity';
@@ -176,13 +177,28 @@ export class WorkRepository {
         });
     }
 
-    async findByIdForAccess(id: string): Promise<Work | null> {
-        return this.repository
+    async findByIdForAccess(
+        id: string,
+        publication?: { workSiRevision: number },
+    ): Promise<Work | null> {
+        const query = this.repository
             .createQueryBuilder('work')
             .leftJoin('work.user', 'user')
             .addSelect(WORK_ACCESS_USER_SELECT)
-            .where({ id })
-            .getOne();
+            .where({ id });
+        if (publication !== undefined) {
+            const { workSiRevision } = publication;
+            if (!Number.isSafeInteger(workSiRevision) || workSiRevision < 1) return null;
+            // Each Work has one head. Bind the same ID separately for the UUID and varchar
+            // columns so PostgreSQL never needs a cross-type comparison or an index cast.
+            query.innerJoin(
+                WorkSiRelease,
+                'publication',
+                'publication.workId = :releaseWork AND publication.revision = :workSiRevision',
+                { releaseWork: id, workSiRevision },
+            );
+        }
+        return query.getOne();
     }
 
     /**
