@@ -204,7 +204,7 @@ const PRIORITY_TONES: Record<TaskPriority, string> = {
     p0: 'bg-danger/20 text-danger',
     p1: 'bg-danger/10 text-danger',
     p2: 'bg-warning/10 text-warning',
-    p3: 'bg-surface-secondary text-text-secondary',
+    p3: 'bg-surface-secondary text-text-secondary dark:bg-surface-secondary-dark dark:text-text-secondary-dark',
     p4: 'bg-text-muted/10 text-text-muted',
 };
 
@@ -387,7 +387,7 @@ function TaskKanbanCard({
                     {(task.labels ?? []).slice(0, 3).map((label) => (
                         <span
                             key={label}
-                            className="text-[10px] px-1.5 py-0.5 rounded bg-surface-secondary dark:bg-surface-secondary-dark text-text-secondary"
+                            className="text-[10px] px-1.5 py-0.5 rounded bg-surface-secondary dark:bg-surface-secondary-dark text-text-secondary dark:text-text-secondary-dark"
                         >
                             {label}
                         </span>

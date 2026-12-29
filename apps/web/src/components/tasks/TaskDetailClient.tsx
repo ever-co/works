@@ -56,7 +56,8 @@ import { readableErrorMessage } from '@/lib/readable-error-message';
 // Status tones + dots mirror /tasks (TasksList) so colours stay
 // consistent across the list filter and the detail workflow buttons.
 const STATUS_TONES: Record<TaskStatus, string> = {
-    backlog: 'bg-surface-secondary text-text-secondary',
+    backlog:
+        'bg-surface-secondary text-text-secondary dark:bg-surface-secondary-dark dark:text-text-secondary-dark',
     todo: 'bg-info/10 text-info',
     in_progress: 'bg-warning/10 text-warning',
     in_review: 'bg-warning/10 text-warning',
@@ -821,12 +822,12 @@ export function TaskDetailClient({
                                 </div>
                             </DetailRow>
                             <DetailRow label={t('created')}>
-                                <span className="text-xs text-text-secondary">
+                                <span className="text-xs text-text-secondary dark:text-text-secondary-dark">
                                     {dateTimeText(task.createdAt, SHORT_DATE)}
                                 </span>
                             </DetailRow>
                             <DetailRow label={t('updated')}>
-                                <span className="text-xs text-text-secondary">
+                                <span className="text-xs text-text-secondary dark:text-text-secondary-dark">
                                     {dateTimeText(task.updatedAt, SHORT_DATE)}
                                 </span>
                             </DetailRow>

@@ -50,7 +50,8 @@ import { LayoutGrid, ListTree, Table2, Kanban, type LucideIcon } from 'lucide-re
 import { markdownExcerpt } from '@/lib/markdown/markdown-excerpt';
 
 const STATUS_TONES: Record<TaskStatus, string> = {
-    backlog: 'bg-surface-secondary text-text-secondary',
+    backlog:
+        'bg-surface-secondary text-text-secondary dark:bg-surface-secondary-dark dark:text-text-secondary-dark',
     todo: 'bg-info/10 text-info',
     in_progress: 'bg-warning/10 text-warning',
     in_review: 'bg-warning/10 text-warning',
@@ -63,7 +64,7 @@ const PRIORITY_TONES: Record<TaskPriority, string> = {
     p0: 'bg-danger/20 text-danger',
     p1: 'bg-danger/10 text-danger',
     p2: 'bg-warning/10 text-warning',
-    p3: 'bg-surface-secondary text-text-secondary',
+    p3: 'bg-surface-secondary text-text-secondary dark:bg-surface-secondary-dark dark:text-text-secondary-dark',
     p4: 'bg-text-muted/10 text-text-muted',
 };
 
@@ -675,7 +676,7 @@ function TaskCard({ task, scope }: { task: Task; scope?: TaskScopeRef }) {
                 {(task.labels ?? []).slice(0, 3).map((label) => (
                     <span
                         key={label}
-                        className="text-[10px] px-1.5 py-0.5 rounded bg-surface-secondary dark:bg-surface-secondary-dark text-text-secondary"
+                        className="text-[10px] px-1.5 py-0.5 rounded bg-surface-secondary dark:bg-surface-secondary-dark text-text-secondary dark:text-text-secondary-dark"
                     >
                         {label}
                     </span>
@@ -711,7 +712,7 @@ function TaskTable({ tasks, scope }: { tasks: Task[]; scope?: TaskScopeRef }) {
     return (
         <div className="rounded-xl border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark overflow-hidden">
             <table className="w-full text-sm">
-                <thead className="bg-surface-secondary/50 dark:bg-surface-secondary-dark/50 text-xs text-text-secondary">
+                <thead className="bg-surface-secondary/50 dark:bg-surface-secondary-dark/50 text-xs text-text-secondary dark:text-text-secondary-dark">
                     <tr>
                         <th className="text-start px-4 py-2.5 font-medium">{t('columns.slug')}</th>
                         <th className="text-start px-4 py-2.5 font-medium">{t('columns.title')}</th>
