@@ -18,8 +18,11 @@ export const MISSION_ACTIVITY_ACTION_TYPES: readonly ActivityActionType[] = [
 export const MISSION_ACTIVITY_PAGE_SIZE = 25;
 export const MISSION_ACTIVITY_MAX_PAGE_SIZE = 100;
 
+/** What started a run, stored with it: the Mission's own type may change afterwards. */
+export type MissionRunTrigger = 'schedule' | 'manual';
+
 /** The details the page writes its sentences from. Anything else a record stores stays out. */
-const MISSION_ACTIVITY_TEXTS = ['outcome', 'reason', 'message'] as const;
+const MISSION_ACTIVITY_TEXTS = ['outcome', 'reason', 'message', 'trigger'] as const;
 const MISSION_ACTIVITY_COUNTS = [
     'count',
     'ideasCreated',

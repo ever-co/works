@@ -646,7 +646,11 @@ describe('MissionTickService', () => {
                     actionType: ActivityActionType.MISSION_TICK,
                     action: 'mission.tick',
                     status: ActivityStatus.COMPLETED,
-                    details: expect.objectContaining({ missionId: 'm1', outcome: 'spawned' }),
+                    details: expect.objectContaining({
+                        missionId: 'm1',
+                        outcome: 'spawned',
+                        trigger: 'schedule',
+                    }),
                 }),
             );
         });
