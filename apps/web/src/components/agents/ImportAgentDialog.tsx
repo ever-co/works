@@ -100,11 +100,17 @@ export function ImportAgentDialog({ onClose }: { onClose: () => void }) {
             const message = result.replaced
                 ? t('replaced', { name: result.name })
                 : t('imported', { name: result.name });
-            let description: string | undefined;
+            const notes: string[] = [];
             if (result.scheduleLeftOut) {
                 // A replaced Agent keeps its own schedule, a new one starts without any.
-                description = result.replaced ? t('scheduleKept') : t('scheduleLeftOut');
+                notes.push(result.replaced ? t('scheduleKept') : t('scheduleLeftOut'));
             }
+            if (result.teamsNotUpdated) {
+                // For a renamed copy, replacing would overwrite the Agent that has the name.
+                const teamsNote = result.renamed ? 'teamsNotUpdatedCopy' : 'teamsNotUpdated';
+                notes.push(t(teamsNote));
+            }
+            const description = notes.length > 0 ? notes.join(' ') : undefined;
             toast.success(message, { description });
             onClose();
             router.push(ROUTES.DASHBOARD_AGENT(result.agentId));

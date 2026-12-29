@@ -3247,6 +3247,8 @@
                 "replaced": "Zastąpiono {name} zawartością pliku.",
                 "scheduleLeftOut": "Harmonogramu nie dało się użyć, więc został pominięty. Ustaw nowy w ustawieniach Agenta.",
                 "scheduleKept": "Harmonogramu z pliku nie dało się użyć, więc harmonogram Agenta pozostaje bez zmian.",
+                "teamsNotUpdated": "Zespoły, do których należy, nie zostały zaktualizowane. Zaimportuj plik jeszcze raz i wybierz zastąpienie agenta.",
+                "teamsNotUpdatedCopy": "Zespoły, do których należy, nie zostały zaktualizowane. Usuń tego agenta, a potem zaimportuj plik jeszcze raz.",
                 "refusal": {
                     "nameTaken": "Agent o tej nazwie już tam jest, więc nic nie zaimportowano. Wybierz, co zrobić z zajętą nazwą.",
                     "placeMissing": "Nie znaleziono tej Misji, Pomysłu lub Work albo nie należy do Ciebie. Wybierz inne miejsce.",

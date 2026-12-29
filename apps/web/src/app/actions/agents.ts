@@ -17,6 +17,7 @@ import {
     type AgentPickerOption,
     type AgentGuardrails,
     type AgentImportOptions,
+    type AgentImportResult,
     type CreateAgentInput,
     type UpdateAgentInput,
     type AgentFileName,
@@ -293,7 +294,17 @@ export type ImportAgentRefusal =
     'nameTaken' | 'placeMissing' | 'looksSecret' | 'refused' | 'failed';
 
 export type ImportAgentResult =
-    | { ok: true; agentId: string; name: string; replaced: boolean; scheduleLeftOut: boolean }
+    | {
+          ok: true;
+          agentId: string;
+          name: string;
+          replaced: boolean;
+          scheduleLeftOut: boolean;
+          /** The teams of its Missions, Ideas and Works do not list the Agent as the file says. */
+          teamsNotUpdated?: boolean;
+          /** The name was taken, so this is a second Agent beside the one that has it. */
+          renamed?: boolean;
+      }
     | { ok: false; reason: ImportAgentRefusal };
 
 const IMPORT_REFUSAL_OF_STATUS: Record<number, ImportAgentRefusal | undefined> = {
@@ -307,6 +318,11 @@ function importRefusalOf(error: unknown): ImportAgentRefusal {
     if (isSecretRefusal(error)) return 'looksSecret';
     if (!(error instanceof ApiResponseError)) return 'failed';
     return IMPORT_REFUSAL_OF_STATUS[error.statusCode] ?? 'failed';
+}
+
+function isScheduleLeftOut(result: AgentImportResult): boolean {
+    if (result.leftOut) return result.leftOut.includes('schedule');
+    return (result.warnings ?? []).length > 0;
 }
 
 export async function importAgentAction(
@@ -323,7 +339,9 @@ export async function importAgentAction(
             agentId: result.created.id,
             name: result.created.name,
             replaced: result.conflictResolution === 'overwritten',
-            scheduleLeftOut: (result.warnings ?? []).length > 0,
+            scheduleLeftOut: isScheduleLeftOut(result),
+            teamsNotUpdated: result.leftOut?.includes('memberships') ?? false,
+            renamed: result.conflictResolution === 'renamed',
         };
     } catch (error) {
         return { ok: false, reason: importRefusalOf(error) };
