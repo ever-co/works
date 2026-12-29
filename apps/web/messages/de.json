@@ -4440,6 +4440,9 @@
                 "runBudgetReachedSaved": "An der Obergrenze von {cap} für eine Ausführung gestoppt. Die bisherigen Änderungen sind im Branch dieser Aufgabe gespeichert. Setzen Sie die Ausführung fort, um mit derselben Obergrenze weiterzumachen.",
                 "runBudgetReached": "An der Obergrenze von {cap} für eine Ausführung gestoppt. Setzen Sie die Ausführung fort, um mit derselben Obergrenze weiterzumachen.",
                 "runBudgetReachedNotSaved": "An der Obergrenze von {cap} für eine Ausführung gestoppt. Die Änderungen dieser Ausführung konnten nicht im Branch dieser Aufgabe gespeichert werden. Setzen Sie die Ausführung fort, um mit derselben Obergrenze weiterzumachen.",
+                "runInterruptedSaved": "Die Ausführung wurde unterbrochen. Was bisher geändert wurde, ist im Branch {branch} gespeichert. Die nächste Ausführung dieser Aufgabe macht dort weiter.",
+                "runFailedSaved": "Die Ausführung ist fehlgeschlagen. Was bisher geändert wurde, ist im Branch {branch} gespeichert. Die nächste Ausführung dieser Aufgabe macht dort weiter.",
+                "runEndedNotSaved": "Die Ausführung endete vorzeitig, und ihre Änderungen konnten nicht gespeichert werden.",
                 "answerRoutingFailed": "Gespeichert, konnte aber nicht als Antwort auf die Frage an die Ausführung gesendet werden. Sehen Sie sich die Frage im Posteingang an und antworten Sie dort, falls sie noch offen ist.",
                 "answerTooLong": "Gespeichert, aber nicht als Antwort auf die Frage gesendet: Der Text ist länger als {limit} Zeichen. Kürzen Sie ihn und senden Sie ihn erneut, oder antworten Sie im Posteingang.",
                 "answerWithdrawn": "Die frühere Antwort auf „{question}“ wurde zurückgenommen. Eine neue steht noch aus."

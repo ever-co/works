@@ -4440,6 +4440,9 @@
                 "runBudgetReachedSaved": "Detenida en el límite de {cap} para una ejecución. Los cambios hechos hasta ahora están guardados en la rama de esta Tarea. Reanuda la ejecución para seguir con el mismo límite.",
                 "runBudgetReached": "Detenida en el límite de {cap} para una ejecución. Reanuda la ejecución para seguir con el mismo límite.",
                 "runBudgetReachedNotSaved": "Detenida en el límite de {cap} para una ejecución. No se pudieron guardar los cambios de esta ejecución en la rama de esta Tarea. Reanuda la ejecución para seguir con el mismo límite.",
+                "runInterruptedSaved": "La ejecución se interrumpió. Lo que se había cambiado hasta ahora está guardado en la rama {branch}. La próxima ejecución de esta Tarea continúa desde ahí.",
+                "runFailedSaved": "La ejecución falló. Lo que se había cambiado hasta ahora está guardado en la rama {branch}. La próxima ejecución de esta Tarea continúa desde ahí.",
+                "runEndedNotSaved": "La ejecución terminó antes de tiempo y no se pudieron guardar sus cambios.",
                 "answerRoutingFailed": "Guardado, pero no se pudo enviar a la ejecución como respuesta a la pregunta. Revisa la pregunta en la Bandeja de entrada y responde allí si sigue abierta.",
                 "answerTooLong": "Guardado, pero no enviado como respuesta a la pregunta: el texto supera los {limit} caracteres. Acórtalo y envíalo de nuevo, o responde en la Bandeja de entrada.",
                 "answerWithdrawn": "La respuesta anterior a «{question}» se retiró. Falta una nueva."

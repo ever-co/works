@@ -4409,6 +4409,9 @@
                 "runBudgetReachedSaved": "Gestopt bij de limiet van {cap} voor één uitvoering. De wijzigingen tot nu toe zijn opgeslagen in de branch van deze Taak. Hervat de uitvoering om met dezelfde limiet door te gaan.",
                 "runBudgetReached": "Gestopt bij de limiet van {cap} voor één uitvoering. Hervat de uitvoering om met dezelfde limiet door te gaan.",
                 "runBudgetReachedNotSaved": "Gestopt bij de limiet van {cap} voor één uitvoering. De wijzigingen van deze uitvoering konden niet worden opgeslagen in de branch van deze Taak. Hervat de uitvoering om met dezelfde limiet door te gaan.",
+                "runInterruptedSaved": "De uitvoering is onderbroken. Wat tot nu toe is gewijzigd, is opgeslagen in de branch {branch}. De volgende uitvoering van deze Taak gaat daar verder.",
+                "runFailedSaved": "De uitvoering is mislukt. Wat tot nu toe is gewijzigd, is opgeslagen in de branch {branch}. De volgende uitvoering van deze Taak gaat daar verder.",
+                "runEndedNotSaved": "De uitvoering eindigde voortijdig en de wijzigingen konden niet worden opgeslagen.",
                 "answerRoutingFailed": "Opgeslagen, maar het kon niet als antwoord op de vraag naar de uitvoering worden gestuurd. Bekijk de vraag in de Inbox en antwoord daar als die nog openstaat.",
                 "answerTooLong": "Opgeslagen, maar niet verstuurd als antwoord op de vraag: de tekst is langer dan {limit} tekens. Maak hem korter en verstuur hem opnieuw, of antwoord in de Inbox.",
                 "answerWithdrawn": "Het eerdere antwoord op \"{question}\" is ingetrokken. Er is een nieuw antwoord nodig."

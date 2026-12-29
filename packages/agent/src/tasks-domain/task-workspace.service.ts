@@ -43,6 +43,7 @@ import { RepoConnectionRepository } from '../database/repositories/repo-connecti
 import type { AgentRepoAttachment } from '../entities/agent-repo-attachment.entity';
 import type { RepoConnectionProvider } from '../entities/repo-connection.entity';
 import { WorkspaceFacadeService } from '../facades/workspace.facade';
+import type { WorkspaceHandle } from '@ever-works/plugin';
 import { GitFacadeService, MergePolicyRefusedError } from '../facades/git.facade';
 import { TASK_STATUS_TRANSITIONS, TaskTransitionService } from './task-transition.service';
 import { TaskChatService } from './task-chat.service';
@@ -1846,15 +1847,9 @@ export class TaskWorkspaceService {
             (work.taskIsolationBaseBranch && work.taskIsolationBaseBranch.trim()) ||
             repository.defaultBranch;
 
-        const handle = {
-            path: workspace.cwd,
-            baseSha: workspace.baseSha,
-            reused: workspace.reused,
-            branch: workspace.branch,
-            bindingKey: task.id,
-        };
+        const handle = workspaceHandleOf(task, workspace);
         const facadeOptions = { userId, workId: work.id };
-        const commitMessage = `feat(task): ${task.slug} agent run output`;
+        const commitMessage = runCommitMessage(task);
 
         // APW-08 T17 — an App Work whose change gate is bound is JUDGED BEFORE
         // anything is pushed: commit locally, judge that exact commit, then
@@ -2098,16 +2093,66 @@ export class TaskWorkspaceService {
         workspace: ProvisionedTaskWorkspace;
         runId?: string;
     }): Promise<UnfinishedRunWork> {
-        const mayPush = await this.unfinishedWorkMayBePushed(input.task, input.agentId);
+        const run = { ...input, task: await this.currentTask(input.task) };
+        // Thrown away by a person while the run was still ending: a push would bring it back.
+        const isBranchDiscarded = run.task.branchState === 'discarded' && !run.task.branchRef;
+        if (isBranchDiscarded) return 'not-saved';
+        const isOnBranchAlready = await this.isWorkOnBranchAlready(run);
+        if (isOnBranchAlready) return 'no-changes';
+        const mayPush = await this.unfinishedWorkMayBePushed(run.task, run.agentId);
         if (!mayPush) return 'not-saved';
         const { outcome } = await this.finalizeRun({
-            ...input,
+            ...run,
             agentCanOpenPullRequests: false,
             unfinished: true,
         });
         if (outcome === 'pushed-no-pr') return 'saved';
         if (outcome === 'no-changes') return 'no-changes';
         return 'not-saved';
+    }
+
+    /**
+     * A workspace cut from the branch of an earlier run is never empty against the base, so
+     * the commit of this run is compared with the branch itself. Commits here, pushes nothing.
+     */
+    private async isWorkOnBranchAlready(run: {
+        task: Task;
+        userId: string;
+        workspace: ProvisionedTaskWorkspace;
+        runId?: string;
+    }): Promise<boolean> {
+        const { task, userId, workspace } = run;
+        if (!workspace.reused || !task.workId) return false;
+        if (!this.workspaceFacade || !this.gitFacade) return false;
+        const work = await this.works.findById(task.workId);
+        const target = work ? resolveTaskRepository(work) : null;
+        if (!work || !target) return false;
+
+        const committed = await this.workspaceFacade.finalize(
+            workspaceHandleOf(task, workspace),
+            { commitMessage: runCommitMessage(task), push: false },
+            { userId, workId: work.id },
+        );
+        await this.stampChangedFiles(run.runId, committed.changedFiles);
+        if (committed.empty) return true;
+        const branchSha = await this.gitFacade
+            .getCommitShaForRef(target.owner, target.repo, `heads/${workspace.branch}`, {
+                userId,
+                providerId: work.gitProvider,
+                workId: work.id,
+            })
+            .catch(() => null);
+        return branchSha !== null && branchSha === committed.headSha;
+    }
+
+    /** The Task as it is NOW. The row a run started with can be an hour old. */
+    private async currentTask(task: Task): Promise<Task> {
+        try {
+            return (await this.tasks.findById(task.id)) ?? task;
+        } catch {
+            // The row the run started with is the best record there is.
+            return task;
+        }
     }
 
     /**
@@ -2152,13 +2197,7 @@ export class TaskWorkspaceService {
         repo: string,
         gitOptions: { userId: string; providerId: string; workId: string },
     ): Promise<{ number: number; url: string } | undefined> {
-        let current: Task = task;
-        try {
-            current = (await this.tasks.findById(task.id)) ?? task;
-        } catch {
-            // The row the run started with is the best record there is.
-        }
-        const recorded = openPullRequestOf(current);
+        const recorded = openPullRequestOf(await this.currentTask(task));
         if (!recorded || !this.gitFacade || typeof this.gitFacade.getPullRequest !== 'function') {
             return recorded;
         }
@@ -4571,6 +4610,21 @@ export class TaskWorkspaceService {
             );
         }
     }
+}
+
+/** The workspace of a run, as the workspace provider knows it. */
+function workspaceHandleOf(task: Task, workspace: ProvisionedTaskWorkspace): WorkspaceHandle {
+    return {
+        path: workspace.cwd,
+        baseSha: workspace.baseSha,
+        reused: workspace.reused,
+        branch: workspace.branch,
+        bindingKey: task.id,
+    };
+}
+
+function runCommitMessage(task: Task): string {
+    return `feat(task): ${task.slug} agent run output`;
 }
 
 /**

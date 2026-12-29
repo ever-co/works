@@ -4409,6 +4409,9 @@
                 "runBudgetReachedSaved": "Đã dừng ở hạn mức {cap} cho một lượt chạy. Các thay đổi đến lúc này đã được lưu trên nhánh của Task này. Hãy tiếp tục lượt chạy để làm tiếp với cùng hạn mức.",
                 "runBudgetReached": "Đã dừng ở hạn mức {cap} cho một lượt chạy. Hãy tiếp tục lượt chạy để làm tiếp với cùng hạn mức.",
                 "runBudgetReachedNotSaved": "Đã dừng ở hạn mức {cap} cho một lượt chạy. Không thể lưu các thay đổi của lượt chạy này trên nhánh của Task này. Hãy tiếp tục lượt chạy để làm tiếp với cùng hạn mức.",
+                "runInterruptedSaved": "Lượt chạy đã bị gián đoạn. Những gì đã thay đổi đến lúc này được lưu trong nhánh {branch}. Lượt chạy tiếp theo của Tác vụ này sẽ tiếp tục từ đó.",
+                "runFailedSaved": "Lượt chạy đã thất bại. Những gì đã thay đổi đến lúc này được lưu trong nhánh {branch}. Lượt chạy tiếp theo của Tác vụ này sẽ tiếp tục từ đó.",
+                "runEndedNotSaved": "Lượt chạy kết thúc sớm và không thể lưu các thay đổi của nó.",
                 "answerRoutingFailed": "Đã lưu, nhưng không thể gửi đến lượt chạy làm câu trả lời cho câu hỏi. Hãy xem câu hỏi trong Hộp thư đến và trả lời ở đó nếu câu hỏi vẫn còn mở.",
                 "answerTooLong": "Đã lưu, nhưng không gửi làm câu trả lời cho câu hỏi: nội dung dài hơn {limit} ký tự. Hãy rút ngắn rồi gửi lại, hoặc trả lời trong Hộp thư đến.",
                 "answerWithdrawn": "Câu trả lời trước cho \"{question}\" đã được rút lại. Đang chờ câu trả lời mới."
