@@ -155,6 +155,7 @@ When a row of **Settings → Safety** stands on **Ask** or **Draft**, an Agent t
 | Line                                                        | Meaning                                                                                                               |
 | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
 | _Waits for your yes until 16 March._                        | Nothing has happened yet. After that day it is dropped.                                                               |
+| _This has waited for a week. Without your answer it is dropped on 16 March._ | Seven days have passed. The decision is unread again and you got one more notification. |
 | _This has changed since. Look again and confirm._           | The branch got new commits after the Agent wrote this. Nothing was done; the button now says **Confirm and publish**. |
 | _Approved. It is being done now._                           | The action is on its way. The line changes by itself.                                                                 |
 | _Done, 2 March._                                            | It was sent or published. The Task of the Agent has a line about it too.                                              |
