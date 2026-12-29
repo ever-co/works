@@ -11,6 +11,7 @@ import {
 } from '@/app/actions/workspace-backup';
 import type {
     CreateWorkspaceBackupOutcome,
+    CurrentWorkspaceBackup,
     WorkspaceBackup,
     WorkspaceBackupOverview,
 } from '@/lib/api/workspace-backup.types';
@@ -54,25 +55,56 @@ export function useWorkspaceBackup() {
     const [finished, setFinished] = useState<WorkspaceBackup | null>(null);
     const scope = useWorkspaceScope();
     const isMounted = useRef(true);
+    const nextRead = useRef(0);
+    const firstValidRead = useRef(0);
 
     useEffect(() => {
         isMounted.current = true;
+        // A remount starts a fresh read even when React preserves these refs.
+        firstValidRead.current = nextRead.current;
         return () => {
             isMounted.current = false;
         };
     }, []);
 
-    const reload = useCallback(async (): Promise<WorkspaceBackupOverview | null> => {
+    // Only a successful reply supersedes older reads. A network failure says
+    // nothing about ownership, even if its request started more recently.
+    const beginRead = useCallback((isActive: () => boolean) => {
+        const id = nextRead.current++;
+        const isCurrent = () => isActive() && id >= firstValidRead.current;
+        const acceptOwner = (data: CurrentWorkspaceBackup) => {
+            if (!isCurrent()) return false;
+            if (data.isOwner) {
+                firstValidRead.current = id;
+                return true;
+            }
+
+            // No overview or progress request already in flight can restore the old history.
+            firstValidRead.current = nextRead.current;
+            setOverview({ ...data, backup: null, history: [], hasOlderHistory: false });
+            setFinished(null);
+            setLoadFailed(false);
+            return false;
+        };
+        return { isCurrent, acceptOwner };
+    }, []);
+
+    const loadOverview = useCallback(async (read: ReturnType<typeof beginRead>) => {
         const result = await call(getWorkspaceBackupOverview);
-        if (!isMounted.current) return null;
         if (!result.ok) {
-            setLoadFailed(true);
+            if (read.isCurrent()) setLoadFailed(true);
             return null;
         }
+        if (!read.acceptOwner(result.data)) return null;
         setLoadFailed(false);
         setOverview(result.data);
         return result.data;
     }, []);
+
+    const reload = useCallback(
+        () => loadOverview(beginRead(() => isMounted.current)),
+        [beginRead, loadOverview],
+    );
 
     useEffect(() => {
         void reload();
@@ -83,9 +115,10 @@ export function useWorkspaceBackup() {
     const runningId = isRunning ? current.id : null;
 
     const pollOnce = useCallback(
-        async (id: string) => {
+        async (id: string, isActive: () => boolean) => {
+            const read = beginRead(isActive);
             const result = await call(getCurrentWorkspaceBackup);
-            if (!isMounted.current || !result.ok) return;
+            if (!result.ok || !read.acceptOwner(result.data)) return;
 
             const answered = result.data.backup;
             const isStillRunning = answered?.id === id && isBackupActive(answered);
@@ -93,11 +126,12 @@ export function useWorkspaceBackup() {
                 setOverview((before) => (before ? { ...before, ...result.data } : before));
                 return;
             }
-            const next = await reload();
+            const next = await loadOverview(read);
+            if (!read.isCurrent()) return;
             const ended = next?.history.find((backup) => backup.id === id);
             if (ended && !isBackupActive(ended)) setFinished(ended);
         },
-        [reload],
+        [beginRead, loadOverview],
     );
 
     useEffect(() => {
@@ -106,6 +140,7 @@ export function useWorkspaceBackup() {
         const watchedSince = Date.now();
         let timer: ReturnType<typeof setTimeout> | undefined;
         let isStopped = false;
+        let latestPoll = 0;
 
         const scheduleNext = () => {
             clearTimeout(timer);
@@ -113,8 +148,10 @@ export function useWorkspaceBackup() {
             timer = setTimeout(ask, backupPollDelay(Date.now() - watchedSince));
         };
         const ask = async () => {
-            await pollOnce(runningId);
-            scheduleNext();
+            // Returning to the tab can start another poll before this one finishes.
+            const poll = ++latestPoll;
+            await pollOnce(runningId, () => !isStopped);
+            if (!isStopped && poll === latestPoll) scheduleNext();
         };
         const onVisibilityChange = () => {
             clearTimeout(timer);
