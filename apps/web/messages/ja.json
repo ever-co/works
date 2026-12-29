@@ -17382,7 +17382,8 @@
                 "runsOnComputer": "コンピューター上のセッションとして実行されるため、そのコンピューターのエージェントのままです",
                 "resumeFirst": "一時停止中です。先に再開してください",
                 "workPaused": "Work が一時停止中です。先に Work を再開してください",
-                "workReadOnly": "この Work は表示できますが、変更はできません"
+                "workReadOnly": "この Work は表示できますが、変更はできません",
+                "updatesSwitchedOff": "このサーバーではスケジュールされた更新が無効になっています"
             },
             "nextReasons": {
                 "paused": "一時停止中: 間隔は保持されます",

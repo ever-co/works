@@ -204,7 +204,9 @@ export type ScheduleControlReasonKey =
     /** The whole Work is paused, so nothing of it runs until the Work is resumed. */
     | 'workPaused'
     /** The person may look at this Work, but not change it. */
-    | 'workReadOnly';
+    | 'workReadOnly'
+    /** The deployment runs no scheduled updates (`SCHEDULED_UPDATES_ENABLED=false`). */
+    | 'updatesSwitchedOff';
 
 export interface ScheduleControls {
     runNow: boolean;

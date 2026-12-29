@@ -226,5 +226,34 @@ describe('buildScheduleControls', () => {
                 resume: 'workReadOnly',
             });
         });
+
+        it('offers nothing that can only fail where the updates are switched off', () => {
+            const off = { updatesSwitchedOff: true };
+            const active = buildScheduleControls(row({ sourceType: 'work_schedule', ...off }));
+            expect(active).toMatchObject({ runNow: false, pause: false, resume: false });
+            expect(active.disabledReasons).toMatchObject({
+                runNow: 'updatesSwitchedOff',
+                pause: 'updatesSwitchedOff',
+                resume: 'notPaused',
+            });
+
+            const paused = buildScheduleControls(
+                row({ sourceType: 'work_schedule', status: 'paused', ...off }),
+            );
+            expect(paused).toMatchObject({ runNow: false, pause: false, resume: false });
+            expect(paused.disabledReasons).toMatchObject({
+                runNow: 'updatesSwitchedOff',
+                pause: 'alreadyPaused',
+                resume: 'updatesSwitchedOff',
+            });
+        });
+
+        it.each(['mission_tick', 'recurring_task', 'data_sync'] as const)(
+            'leaves a %s as it is where the updates are switched off',
+            (sourceType) => {
+                const off = buildScheduleControls(row({ sourceType, updatesSwitchedOff: true }));
+                expect(off).toEqual(buildScheduleControls(row({ sourceType })));
+            },
+        );
     });
 });

@@ -17382,7 +17382,8 @@
                 "runsOnComputer": "Bir bilgisayarda oturum olarak çalışır, bu yüzden o bilgisayarın ajanında kalır",
                 "resumeFirst": "Duraklatıldı. Önce sürdürün",
                 "workPaused": "Work duraklatıldı. Önce Work’ü sürdürün",
-                "workReadOnly": "Bu Work’ü görüntüleyebilirsiniz, ancak değiştiremezsiniz"
+                "workReadOnly": "Bu Work’ü görüntüleyebilirsiniz, ancak değiştiremezsiniz",
+                "updatesSwitchedOff": "Planlanmış güncellemeler bu sunucuda kapalı"
             },
             "nextReasons": {
                 "paused": "Duraklatıldı: sıklık korunuyor",

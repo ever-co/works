@@ -17382,7 +17382,8 @@
                 "runsOnComputer": "Działa jako sesja na komputerze, więc pozostaje przy agencie tego komputera",
                 "resumeFirst": "Wstrzymany. Najpierw go wznów",
                 "workPaused": "Work jest wstrzymany. Najpierw wznów Work",
-                "workReadOnly": "Możesz przeglądać ten Work, ale nie możesz go zmieniać"
+                "workReadOnly": "Możesz przeglądać ten Work, ale nie możesz go zmieniać",
+                "updatesSwitchedOff": "Planowane aktualizacje są wyłączone na tym serwerze"
             },
             "nextReasons": {
                 "paused": "Wstrzymany: interwał jest zachowany",

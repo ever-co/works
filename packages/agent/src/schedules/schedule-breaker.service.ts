@@ -442,8 +442,11 @@ function canBePaused(row: ScheduleView): boolean {
     return row.enabled && row.controls?.pause === true;
 }
 
+/** A schedule that goes on running, so not one whose updates the deployment has switched off. */
 function isLeftOut(row: ScheduleView): boolean {
-    return row.enabled && row.controls?.pause !== true;
+    const isSwitchedOff = row.controls?.disabledReasons.pause === 'updatesSwitchedOff';
+    const cannotBePaused = row.controls?.pause !== true;
+    return row.enabled && cannotBePaused && !isSwitchedOff;
 }
 
 function isPaused(row: ScheduleView): boolean {

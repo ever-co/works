@@ -6576,7 +6576,8 @@
                 "runsOnComputer": "It runs as a session on a computer, so it stays with that computer's agent",
                 "resumeFirst": "Paused. Resume it first",
                 "workPaused": "The Work is paused. Resume the Work first",
-                "workReadOnly": "You can view this Work, but not change it"
+                "workReadOnly": "You can view this Work, but not change it",
+                "updatesSwitchedOff": "Scheduled updates are switched off on this server"
             },
             "nextReasons": {
                 "paused": "Paused — the cadence is kept",

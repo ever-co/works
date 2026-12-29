@@ -17382,7 +17382,8 @@
                 "runsOnComputer": "Berjalan sebagai sesi di sebuah komputer, jadi tetap bersama agen komputer itu",
                 "resumeFirst": "Dijeda. Lanjutkan dulu",
                 "workPaused": "Work sedang dijeda. Lanjutkan Work dulu",
-                "workReadOnly": "Anda dapat melihat Work ini, tetapi tidak dapat mengubahnya"
+                "workReadOnly": "Anda dapat melihat Work ini, tetapi tidak dapat mengubahnya",
+                "updatesSwitchedOff": "Pembaruan terjadwal dinonaktifkan di server ini"
             },
             "nextReasons": {
                 "paused": "Dijeda: frekuensinya tetap disimpan",

@@ -6175,7 +6175,8 @@
                 "runsOnComputer": "הוא רץ כסשן על מחשב, ולכן הוא נשאר אצל הסוכן של אותו מחשב",
                 "resumeFirst": "מושהה. חדש אותו תחילה",
                 "workPaused": "ה-Work מושהה. חדש תחילה את ה-Work",
-                "workReadOnly": "אפשר לצפות ב-Work הזה, אבל לא לשנות אותו"
+                "workReadOnly": "אפשר לצפות ב-Work הזה, אבל לא לשנות אותו",
+                "updatesSwitchedOff": "העדכונים המתוזמנים מושבתים בשרת הזה"
             },
             "nextReasons": {
                 "paused": "מושהה: הקצב נשמר",

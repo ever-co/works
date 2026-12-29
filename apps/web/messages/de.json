@@ -6175,7 +6175,8 @@
                 "runsOnComputer": "Er läuft als Sitzung auf einem Computer und bleibt deshalb beim Agenten dieses Computers",
                 "resumeFirst": "Pausiert. Setzen Sie ihn zuerst fort",
                 "workPaused": "Das Work ist pausiert. Setzen Sie zuerst das Work fort",
-                "workReadOnly": "Sie können dieses Work ansehen, aber nicht ändern"
+                "workReadOnly": "Sie können dieses Work ansehen, aber nicht ändern",
+                "updatesSwitchedOff": "Geplante Updates sind auf diesem Server ausgeschaltet"
             },
             "nextReasons": {
                 "paused": "Pausiert: Das Intervall bleibt erhalten",

@@ -17382,7 +17382,8 @@
                 "runsOnComputer": "Viene eseguita come sessione su un computer, quindi resta con l’agente di quel computer",
                 "resumeFirst": "In pausa. Riprendila prima",
                 "workPaused": "Il Work è in pausa. Riprendi prima il Work",
-                "workReadOnly": "Puoi vedere questo Work, ma non modificarlo"
+                "workReadOnly": "Puoi vedere questo Work, ma non modificarlo",
+                "updatesSwitchedOff": "Gli aggiornamenti programmati sono disattivati su questo server"
             },
             "nextReasons": {
                 "paused": "In pausa: la cadenza viene mantenuta",
