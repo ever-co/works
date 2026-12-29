@@ -3,12 +3,14 @@ import { agentsAPI } from '@/lib/api/agents';
 import { teamsAPI } from '@/lib/api/teams';
 import { pluginsAPI } from '@/lib/api/plugins';
 import { environmentsAPI } from '@/lib/api/environments';
+import { modelAccountsAPI } from '@/lib/api/model-accounts';
 import { modelPoliciesAPI } from '@/lib/api/model-policies';
 import {
     AgentSettingsClient,
     type AgentSettingsOrganization,
 } from '@/components/agents/AgentSettingsClient';
 import { AgentReposCard } from '@/components/agents/AgentReposCard';
+import { agentAiProviders } from '@/components/agents/agent-ai-providers';
 import { repoConnectionsAPI } from '@/lib/api/repo-connections';
 import { requestBrowserTimezone } from '@/lib/request-browser-timezone';
 import type { Agent } from '@/lib/api/agents';
@@ -38,13 +40,19 @@ export default async function AgentSettingsPage({ params }: { params: Promise<{ 
     // Runtime picker options. A failed read degrades to an empty list: the
     // picker still accepts a typed provider id, so a flaky plugins API never
     // blocks the settings page.
-    const [aiPlugins, workspaceModel] = await Promise.all([
+    const [aiPlugins, installedProviders, workspaceModel] = await Promise.all([
         pluginsAPI.listByCategory('ai-provider').catch(() => []),
+        modelAccountsAPI.providers().catch(() => []),
         readWorkspaceModel(),
     ]);
-    const aiProviders = aiPlugins
-        .map((plugin) => ({ id: plugin.id, name: plugin.name ?? plugin.id }))
-        .sort((a, b) => a.name.localeCompare(b.name));
+    const switchedOn = aiPlugins.map((plugin) => ({
+        id: plugin.id,
+        name: plugin.name ?? plugin.id,
+    }));
+    const aiProviders = agentAiProviders(switchedOn, installedProviders, [
+        agent.aiProviderId,
+        workspaceModel?.providerPluginId,
+    ]);
 
     // Environments — published rows only for the Runtime "Environment"
     // picker (server refuses draft assignment with a 422; this filter is
