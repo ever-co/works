@@ -31,6 +31,7 @@ describe('runFailureCodeOf', () => {
         ['app_work_tool_policy: this Task may not deploy', 'guardrail-refusal'],
         ['stuck-timeout: no worker checkpoint for 360m', 'swept-stale'],
         ['Lease expired', 'swept-stale'],
+        ['The server restarted while the Agent was working.', 'swept-stale'],
         ['Workspace provisioning failed: clone refused', 'tool-error'],
         ['Quality gate execution failed: no such file', 'tool-error'],
         ['429 insufficient_quota', 'provider-error'],

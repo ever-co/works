@@ -55,6 +55,12 @@ Once a Task has a branch, the panel replaces the selector with the branch cockpi
 
 The same branch state appears as a chip on the Task's card on the [board](../api/tasks.md).
 
+## When a run is finished
+
+A run is _Running_ until its checks are done and its pull request is open, not only while the Agent works. Its second line says which step it is at. When the pull request cannot be opened, for example because the access to the repository has run out, the run is _Failed_ and names the reason.
+
+While the checks run and the pull request is opened, the Agent itself is done. It reads what you write to it by then, or your answer to its question, when it tries again after red checks. Otherwise its next run starts with it, as soon as this one is over.
+
 ## When a run does not end well
 
 A cloud run can end before its work is done: the acceptance checks stay red, somebody stops or cancels it, an AI call fails, or it reaches its [cap for one run](./budgets-and-usage.md#the-cap-for-one-run). What it had changed is then saved on the Task's branch, and the Task's thread names the branch. No pull request is opened and the Task does not move to _In review_. The next run of the Task goes on from there; **Discard branch** throws the work away.
