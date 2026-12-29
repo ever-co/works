@@ -325,8 +325,10 @@ The same report is available at `GET /api/tasks/:id/decision-conflicts`, which a
 Type `@` in the chat of a Task and pick a name: people who can already read this Task and, on your own Tasks, your Agents. Go through the list with the arrow keys, pick with Enter or Tab, close it with Escape. The message then carries the short name, such as `@paul-martin`.
 
 - A **person** you mention gets a notification that links to the Task. You get none for mentioning yourself, and correcting a message only tells the people you add.
-- An **Agent** you mention answers in the chat.
+- An **Agent** you mention answers in the chat. The answer appears by itself while the page is open.
 - A name of somebody who cannot read the Task stays plain text, and that person is not told. Share the Task with them first.
+
+The page opens with the newest 50 messages. **Show earlier messages** above them brings the ones before.
 
 ### Sending files in the chat {#files-in-the-chat}
 
