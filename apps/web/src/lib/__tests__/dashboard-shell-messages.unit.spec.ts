@@ -86,8 +86,9 @@ describeAreaStrings({
     root: 'dashboard.approvals',
     sameAsEnglishIn: {
         'actionType.other': ['fr'],
+        'held.line.branch': ['de', 'it', 'nl', 'pt'],
     },
-    leafCount: 24,
+    leafCount: 61,
 });
 
 describeAreaStrings({
