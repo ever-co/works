@@ -73,7 +73,7 @@ export function MessageDetail({ agentId, message }: Props) {
                     title={t('bodyTitle')}
                     sandbox=""
                     srcDoc={message.bodyHtml}
-                    className="h-[60vh] w-full rounded-md border"
+                    className="h-[60vh] w-full rounded-md border bg-white"
                 />
             ) : (
                 <pre dir="auto" className="whitespace-pre-wrap break-words text-sm leading-relaxed">
