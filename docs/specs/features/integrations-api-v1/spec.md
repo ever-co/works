@@ -655,6 +655,7 @@ organization:
 
 1. The message is stored as `email_messages(direction=inbound)` on the **agent's own inbound address**: its first
    inbound assignment, the same choice the provider path makes.
+   `replyTo` (optional) keeps where the sender wants answers to go. Without it an answer goes to `from`.
 2. It goes through the **same dispatcher as provider mail**:
     - the assignment's mode decides between task-spawn and conversation;
     - `In-Reply-To` / `References` join an existing thread.
