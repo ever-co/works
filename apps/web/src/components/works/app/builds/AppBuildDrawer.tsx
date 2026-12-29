@@ -469,15 +469,21 @@ export function AppBuildDrawer({
 
                         <div className="mt-4 flex flex-wrap justify-end gap-2">
                             {safeHttpsUrl(view.logsUrl) && (
-                                <a
-                                    href={safeHttpsUrl(view.logsUrl) ?? undefined}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-1 rounded-md border border-border px-3 py-1.5 text-sm text-text hover:bg-surface dark:border-border-dark dark:text-text-dark dark:hover:bg-surface-dark"
+                                <Button
+                                    asChild
+                                    variant="ghost"
+                                    size="sm"
+                                    className="border border-border dark:border-border-dark"
                                 >
-                                    {t('detail.viewLogs')}
-                                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                                </a>
+                                    <a
+                                        href={safeHttpsUrl(view.logsUrl) ?? undefined}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
+                                        {t('detail.viewLogs')}
+                                        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                                    </a>
+                                </Button>
                             )}
                             {onRebuild && (
                                 <Button
