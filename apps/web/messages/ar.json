@@ -19820,6 +19820,7 @@
                 "verified": "تم التحقق"
             },
             "paused": "متوقفة مؤقتًا",
+            "lastMessage": "آخر رسالة: {when}",
             "lastFailed": "فشلت آخر رسالة",
             "verifiedHint": "تم قبول رسالة الاختبار.",
             "actions": {

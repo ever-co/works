@@ -176,7 +176,8 @@ inbox, the channel _delivers_ Ever Works events into a Novu workflow.
 push a notification. The page lists your channels with **Name**, **Provider**, **Verified**, and a
 per-row **Test**, **Edit**, **Pause**, **Recent deliveries** and **Remove**; **Add channel** opens
 the wizard. Paused channels stay in the list with a **Paused** badge. A channel whose last message
-did not arrive says **Last message failed** under its name.
+did not arrive says **Last message failed** under its name. The line **Last message** there says when
+the channel was last used, also when the message arrived.
 
 ### The five providers
 

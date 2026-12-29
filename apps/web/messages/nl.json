@@ -19821,6 +19821,7 @@
                 "verified": "Geverifieerd"
             },
             "paused": "Gepauzeerd",
+            "lastMessage": "Laatste bericht: {when}",
             "lastFailed": "Laatste bericht mislukt",
             "verifiedHint": "Het testbericht is geaccepteerd.",
             "actions": {

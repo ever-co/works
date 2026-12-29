@@ -19821,6 +19821,7 @@
                 "verified": "已验证"
             },
             "paused": "已暂停",
+            "lastMessage": "上一条消息：{when}",
             "lastFailed": "上一条消息投递失败",
             "verifiedHint": "测试消息已被接受。",
             "actions": {

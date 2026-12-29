@@ -19821,6 +19821,7 @@
                 "verified": "Verificado"
             },
             "paused": "Pausado",
+            "lastMessage": "Última mensagem: {when}",
             "lastFailed": "A última mensagem falhou",
             "verifiedHint": "A mensagem de teste foi aceita.",
             "actions": {

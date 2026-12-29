@@ -293,6 +293,30 @@ describe('what can be done with a channel after it was added', () => {
         expect(await screen.findByText(/no_service/)).toHaveClass('basis-full');
     });
 
+    it('says below its name when a channel was last used', async () => {
+        const anHourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();
+        const lastDelivery = {
+            id: 'attempt-1',
+            status: 'delivered' as const,
+            error: null,
+            createdAt: anHourAgo,
+        };
+        actions.sendNotificationChannelTest.mockResolvedValue({
+            success: false,
+            error: 'no_service',
+        });
+        renderPage([TEAM_CHANNEL, { ...TEAM_CHANNEL, id: 'channel-2', lastDelivery }]);
+
+        const [, neverUsed, used] = screen.getAllByRole('row');
+        expect(within(neverUsed).queryByText(/^Last message/)).toBeNull();
+        expect(within(used).getByText('Last message: 1 hour ago')).toBeVisible();
+
+        fireEvent.click(within(used).getByRole('button', { name: 'Test' }));
+
+        // What the test says about the channel is newer.
+        await waitFor(() => expect(within(used).queryByText(/^Last message/)).toBeNull());
+    });
+
     it('offers another try when the deliveries could not be loaded', async () => {
         actions.listNotificationChannelDeliveries.mockResolvedValueOnce({ success: false });
         actions.listNotificationChannelDeliveries.mockResolvedValueOnce({

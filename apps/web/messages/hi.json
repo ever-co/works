@@ -19821,6 +19821,7 @@
                 "verified": "सत्यापित"
             },
             "paused": "रोका गया",
+            "lastMessage": "पिछला संदेश: {when}",
             "lastFailed": "पिछला संदेश नहीं पहुँचा",
             "verifiedHint": "टेस्ट संदेश स्वीकार कर लिया गया।",
             "actions": {

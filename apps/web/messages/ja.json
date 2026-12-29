@@ -19821,6 +19821,7 @@
                 "verified": "検証済み"
             },
             "paused": "一時停止中",
+            "lastMessage": "最後のメッセージ: {when}",
             "lastFailed": "最後のメッセージは配信できませんでした",
             "verifiedHint": "テストメッセージは受け付けられました。",
             "actions": {

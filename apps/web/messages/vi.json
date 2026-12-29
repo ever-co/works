@@ -19821,6 +19821,7 @@
                 "verified": "Đã xác minh"
             },
             "paused": "Đã tạm dừng",
+            "lastMessage": "Tin nhắn gần nhất: {when}",
             "lastFailed": "Tin nhắn gần nhất gửi thất bại",
             "verifiedHint": "Tin nhắn thử đã được chấp nhận.",
             "actions": {

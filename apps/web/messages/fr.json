@@ -19820,6 +19820,7 @@
                 "verified": "Vérifié"
             },
             "paused": "En pause",
+            "lastMessage": "Dernier message : {when}",
             "lastFailed": "Échec du dernier message",
             "verifiedHint": "Le message de test a été accepté.",
             "actions": {

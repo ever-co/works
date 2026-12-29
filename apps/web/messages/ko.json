@@ -19821,6 +19821,7 @@
                 "verified": "확인됨"
             },
             "paused": "일시중지됨",
+            "lastMessage": "마지막 메시지: {when}",
             "lastFailed": "마지막 메시지 전송 실패",
             "verifiedHint": "테스트 메시지가 수락되었습니다.",
             "actions": {

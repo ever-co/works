@@ -19998,6 +19998,7 @@
                 "verified": "Verified"
             },
             "paused": "Paused",
+            "lastMessage": "Last message: {when}",
             "lastFailed": "Last message failed",
             "verifiedHint": "The test message was accepted.",
             "actions": {

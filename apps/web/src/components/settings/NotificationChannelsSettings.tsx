@@ -15,6 +15,7 @@ import { Tooltip } from '@/components/ui/tooltip';
 import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import type { LostAnswer } from '@/lib/lost-answer';
 import { EditNotificationChannelDialog } from './EditNotificationChannelDialog';
+import { ChannelLastMessage } from './ChannelLastMessage';
 import { NotificationChannelDeliveriesDialog } from './NotificationChannelDeliveriesDialog';
 import { NotificationChannelFields } from './NotificationChannelFields';
 import { isFailure } from './notification-channel-deliveries';
@@ -195,7 +196,7 @@ export function NotificationChannelsSettings({ initialChannels }: Props) {
                 </div>
                 <button
                     type="button"
-                    className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
+                    className="shrink-0 whitespace-nowrap rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
                     onClick={() => setWizardOpen(true)}
                 >
                     {t('addChannel')}
@@ -243,6 +244,9 @@ export function NotificationChannelsSettings({ initialChannels }: Props) {
                                                 <span className="block text-xs font-normal text-red-600 dark:text-red-400">
                                                     {t('lastFailed')}
                                                 </span>
+                                            )}
+                                            {!test && c.lastDelivery && (
+                                                <ChannelLastMessage delivery={c.lastDelivery} />
                                             )}
                                         </td>
                                         <td className="py-2 pe-4">{providerLabel(c.pluginId)}</td>

@@ -19820,6 +19820,7 @@
                 "verified": "מאומת"
             },
             "paused": "מושהה",
+            "lastMessage": "ההודעה האחרונה: {when}",
             "lastFailed": "ההודעה האחרונה נכשלה",
             "verifiedHint": "הודעת הבדיקה התקבלה.",
             "actions": {

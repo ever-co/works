@@ -19821,6 +19821,7 @@
                 "verified": "Doğrulandı"
             },
             "paused": "Duraklatıldı",
+            "lastMessage": "Son mesaj: {when}",
             "lastFailed": "Son mesaj iletilemedi",
             "verifiedHint": "Test mesajı kabul edildi.",
             "actions": {
