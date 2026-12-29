@@ -78,6 +78,7 @@ import {
     type OwnershipScope,
 } from '../database/ownership-scope';
 import { ActivityLogService } from '../activity-log/activity-log.service';
+import { agentActivitySummary } from '../activity-log/agent-activity-summary';
 import { ActivityActionType, ActivityStatus } from '../entities/activity-log.types';
 
 // Upload IDs are SHA-256 hex strings (the `id` field returned by
@@ -384,7 +385,7 @@ export class AgentsService {
                 action: actionType,
                 actionType,
                 status: ActivityStatus.COMPLETED,
-                summary: `agent ${agent.id} — ${actionType}`,
+                summary: agentActivitySummary(actionType, agent.name),
                 actorLabel: agent.name,
                 details: { ...details, resourceType: 'agent', resourceId: agent.id },
             });

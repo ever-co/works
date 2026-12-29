@@ -36,6 +36,7 @@ import { AgentBudgetRepository } from '../database/repositories/agent-budget.rep
 import { AgentMembershipRepository } from '../database/repositories/agent-membership.repository';
 import { ContextFileHistoryService } from './context-file-history.service';
 import { ActivityLogService } from '../activity-log/activity-log.service';
+import { agentActivitySummary } from '../activity-log/agent-activity-summary';
 import { ActivityActionType, ActivityStatus } from '../entities/activity-log.types';
 import { createHash } from 'crypto';
 import { losesLettersInSlug, slugifyOrHash, slugifyText } from '../utils/text.utils';
@@ -458,6 +459,7 @@ export class AgentExportService {
         await this.logActivity({
             userId,
             agentId,
+            agentName: agent.name,
             actionType: ActivityActionType.AGENT_EXPORTED,
         });
 
@@ -632,6 +634,7 @@ export class AgentExportService {
                 await this.logActivity({
                     userId,
                     agentId: conflict.id,
+                    agentName: refreshed.name,
                     actionType: ActivityActionType.AGENT_IMPORTED,
                 });
                 return {
@@ -737,6 +740,7 @@ export class AgentExportService {
         await this.logActivity({
             userId,
             agentId: created.id,
+            agentName: created.name,
             actionType: ActivityActionType.AGENT_IMPORTED,
         });
 
@@ -1082,6 +1086,8 @@ export class AgentExportService {
     private async logActivity(args: {
         userId: string;
         agentId: string;
+        /** Kept on the row: the person is its actor, so nothing else names the Agent later. */
+        agentName: string;
         actionType: ActivityActionType;
     }): Promise<void> {
         if (!this.activityLog) return;
@@ -1094,8 +1100,12 @@ export class AgentExportService {
                 action: args.actionType,
                 actionType: args.actionType,
                 status: ActivityStatus.COMPLETED,
-                summary: `Agent ${args.agentId} — ${args.actionType}`,
-                details: { resourceType: 'agent', resourceId: args.agentId },
+                summary: agentActivitySummary(args.actionType, args.agentName),
+                details: {
+                    agentName: args.agentName,
+                    resourceType: 'agent',
+                    resourceId: args.agentId,
+                },
             });
         } catch (err) {
             this.logger.warn(`Failed to log activity ${args.actionType}: ${err}`);

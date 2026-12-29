@@ -77,7 +77,7 @@ describe('AgentsService activity rows', () => {
             action: ActivityActionType.AGENT_CREATED,
             actionType: ActivityActionType.AGENT_CREATED,
             status: ActivityStatus.COMPLETED,
-            summary: `agent ${dto.id} — ${ActivityActionType.AGENT_CREATED}`,
+            summary: 'Agent Scout: created',
             actorLabel: 'Scout',
             details: {
                 status: AgentStatus.DRAFT,
