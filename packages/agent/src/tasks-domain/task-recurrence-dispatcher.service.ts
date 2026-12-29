@@ -6,7 +6,10 @@ import {
 } from '@ever-works/contracts';
 import { TaskRepository } from '../database/repositories/task.repository';
 import {
+    TaskApproverRepository,
     TaskAssigneeRepository,
+    TaskAttachmentRepository,
+    TaskReviewerRepository,
     UserTaskCounterRepository,
 } from '../database/repositories/task-side.repositories';
 import { computeNextTemplateOccurrence, cloneRecurringTaskAsInstance } from './recurrence';
@@ -26,6 +29,11 @@ import {
     type OpenRecurrenceInstances,
 } from './recurrence-overlap';
 import { freeFailedInstanceSlots } from './recurrence-failed-slots';
+import {
+    copyReviewersAndFiles,
+    createCopyWithApprovers,
+    type TaskSideTables,
+} from './copy-task-people-and-files';
 import { withTaskTitle } from './task-activity-details';
 import { AgentRunRepository } from '../database/repositories/agent-run.repository';
 
@@ -127,7 +135,7 @@ export interface ScheduleDispatchSummary {
  *  1. `dispatchDue` — recurring Task templates whose
  *     `nextOccurrenceAt <= now` (RRULE or cron cadence). CAS-claims each
  *     one, clones a fresh instance (KEEPING the owner tuple incl.
- *     agentId/teamId/goalId), COPIES the template's assignee rows, and
+ *     agentId/teamId/goalId), COPIES the template's people and files, and
  *     dispatches the instance through the same gated path a board "Run"
  *     uses. Previously spawned instances carried no agent binding at all
  *     and sat inert — that is the defect this upgrade fixes.
@@ -184,6 +192,11 @@ export class TaskRecurrenceDispatcherService {
         // (`recurrence-failed-slots.ts`). Appended LAST + Optional for the same positional
         // reason; unbound, every instance keeps today's 7-day rule.
         @Optional() private readonly agentRuns?: AgentRunRepository,
+        // Who approves and reviews an instance, and the files it works with. Appended LAST +
+        // Optional for the same positional reason; unbound, an instance has none of them.
+        @Optional() private readonly approvers?: TaskApproverRepository,
+        @Optional() private readonly reviewers?: TaskReviewerRepository,
+        @Optional() private readonly attachments?: TaskAttachmentRepository,
     ) {}
 
     /** Per-process fire claims, used only when `fireLock` is unbound. */
@@ -488,7 +501,7 @@ export class TaskRecurrenceDispatcherService {
 
     /**
      * One scheduled occurrence: CAS-claim the slot (advances `nextOccurrenceAt` and the
-     * occurred count), spawn the instance, copy the assignees, dispatch it and notify. The
+     * occurred count), spawn the instance, copy its people and files, dispatch it and notify. The
      * whole of a fire for a template with no overlap limit, the same steps as before the limit
      * existed; the tail of one under a limit.
      *
@@ -542,12 +555,21 @@ export class TaskRecurrenceDispatcherService {
             ...cloneRecurringTaskAsInstance(template),
             slug,
         };
-        const instance = await this.tasks.create(instanceData);
+        const instance = await createCopyWithApprovers(
+            this.tasks,
+            this.approvers,
+            template.id,
+            instanceData,
+        );
 
         // Copy the template's assignee rows so the instance is
         // runnable by the same actors. Best-effort: a copy failure
         // must not fail the spawn (the instance still exists).
         await this.copyAssignees(template.id, instance.id);
+        // Before the dispatch: the run reads the files when it starts.
+        await copyReviewersAndFiles(this.sideTables(), template.id, instance.id, (message) =>
+            this.logger.warn(message),
+        );
 
         // Dispatch through THE gated path (concurrency valve,
         // credits precheck, denorm — all apply unchanged).
@@ -797,6 +819,10 @@ export class TaskRecurrenceDispatcherService {
         } finally {
             this.fireInFlight.delete(templateId);
         }
+    }
+
+    private sideTables(): TaskSideTables {
+        return { reviewers: this.reviewers, attachments: this.attachments };
     }
 
     private async copyAssignees(templateTaskId: string, instanceTaskId: string): Promise<void> {

@@ -97,8 +97,8 @@ function build(task: Task, open: OpenRecurrenceInstances = openInstances(0)) {
     const service = new TasksService(
         repos.tasks as never,
         repos.assignees as never,
-        {} as never,
-        {} as never,
+        { findByTaskId: async () => [] } as never,
+        { findByTaskId: async () => [] } as never,
         {} as never,
         {} as never,
         repos.counter as never,
@@ -217,8 +217,8 @@ describe('TasksService — recurring overlap limit', () => {
             const service = new TasksService(
                 repos.tasks as never,
                 repos.assignees as never,
-                {} as never,
-                {} as never,
+                { findByTaskId: async () => [] } as never,
+                { findByTaskId: async () => [] } as never,
                 {} as never,
                 {} as never,
                 repos.counter as never,

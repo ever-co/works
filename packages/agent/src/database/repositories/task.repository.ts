@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import { serializeOnSingleConnection } from './single-connection-write-queue';
 import { notInPausedWorkSql } from './work-pause.sql';
 import { InjectRepository } from '@nestjs/typeorm';
 import {
@@ -915,6 +916,21 @@ export class TaskRepository {
         const repository = manager ? manager.getRepository(Task) : this.repository;
         const entity = repository.create(withStorableTexts(data));
         return repository.save(entity);
+    }
+
+    /** A Task and the rows `addRows` writes for it: either all of them or none. */
+    async createWith(
+        data: Partial<Task>,
+        addRows: (task: Task, manager: EntityManager) => Promise<void>,
+    ): Promise<Task> {
+        const { manager: outer } = this.repository;
+        return serializeOnSingleConnection(outer, () =>
+            outer.transaction(async (manager) => {
+                const task = await this.create(data, manager);
+                await addRows(task, manager);
+                return task;
+            }),
+        );
     }
 
     async updateById(id: string, data: Partial<Task>, manager?: EntityManager): Promise<void> {

@@ -126,8 +126,8 @@ describe('TasksService — recurrence pause / resume / run-now', () => {
         const service = new TasksService(
             repos.tasks as never,
             repos.assignees as never,
-            {} as never,
-            {} as never,
+            { findByTaskId: async () => [] } as never,
+            { findByTaskId: async () => [] } as never,
             {} as never,
             {} as never,
             repos.counter as never,

@@ -393,9 +393,9 @@ function copyJsonList<T>(list: readonly T[] | null | undefined): T[] | null {
  *
  * Schedule-modes fix: previously the clone dropped teamId/agentId/goalId
  * (and the dispatcher copied no assignees), so spawned instances sat
- * inert with nothing to run them. Assignee rows are copied by the
- * dispatcher (`TaskRecurrenceDispatcherService`) since they live in a
- * side table this pure function cannot reach.
+ * inert with nothing to run them. Assignees, reviewers, approvers and
+ * files are copied by the callers (`copy-task-people-and-files.ts`)
+ * since they live in side tables this pure function cannot reach.
  *
  * Record visibility (review 2026-10-17 F1): the instance carries the
  * template's title and description, so it keeps the template's
