@@ -290,7 +290,7 @@ export function HelpDrawer({
                                 <DialogPanel className="pointer-events-auto w-screen min-w-0 max-w-md">
                                     <div
                                         className={cn(
-                                            'flex h-full flex-col overflow-y-auto',
+                                            'flex h-full flex-col',
                                             'bg-white dark:bg-surface-dark',
                                             'shadow-xl',
                                         )}
@@ -298,9 +298,8 @@ export function HelpDrawer({
                                         {/* Header */}
                                         <div
                                             className={cn(
-                                                'sticky top-0 z-10 px-6 pt-4',
+                                                'shrink-0 px-6 pt-4',
                                                 'border-b border-border dark:border-border-dark',
-                                                'bg-white/90 dark:bg-surface-dark/90 backdrop-blur',
                                             )}
                                         >
                                             <div className="flex items-center justify-between">
@@ -361,8 +360,9 @@ export function HelpDrawer({
                                             </div>
                                         </div>
 
-                                        {/* Content */}
-                                        <div className="flex-1 px-6 py-6 space-y-7">
+                                        {/* Content. It scrolls below the header, so an article that
+                                            scrolls to its start or a heading is never covered. */}
+                                        <div className="min-h-0 flex-1 overflow-y-auto px-6 py-6 space-y-7">
                                             {activeTab === 'manual' && (
                                                 <HelpCenterPanel
                                                     key={articleRequest}

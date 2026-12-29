@@ -71,6 +71,17 @@ describe('HelpDrawer — the Manual tab (AW-25) beside the existing four', () =>
         );
     });
 
+    it('scrolls an article below its header, never under it', () => {
+        render(<HelpDrawer open onClose={vi.fn()} initialTarget="teams" />);
+
+        const scrolled = screen.getByTestId('help-center-panel').closest('.overflow-y-auto');
+        const title = screen.getByRole('heading', { name: 'dashboard.header.help.title' });
+
+        expect(scrolled).not.toBeNull();
+        expect(scrolled).not.toContainElement(title);
+        expect(scrolled).not.toContainElement(screen.getByRole('tablist'));
+    });
+
     it('fits a phone in a language with long tab names', () => {
         render(<HelpDrawer open onClose={vi.fn()} />);
         const panel = screen.getByRole('dialog').querySelector('.w-screen');
