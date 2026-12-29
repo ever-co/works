@@ -45,6 +45,18 @@ const buttonVariants = {
     unstyled: '',
 };
 
+/**
+ * A ghost button that deletes or disables gets a red `className`, which holds the red of both
+ * themes. The dark text colour of the variant would win over it and make the button look like
+ * any other, so the red is said again for the dark theme.
+ */
+function redInTheDark(className = ''): string | undefined {
+    const names = className.split(/\s+/);
+    if (names.includes('text-danger')) return 'dark:text-danger';
+    if (names.includes('text-destructive')) return 'dark:text-destructive';
+    return undefined;
+}
+
 /** Control heights aligned with the Input (h-8/h-9) and Select (h-8/h-9) primitives. */
 const buttonSizes = {
     sm: 'h-8 px-3 text-xs in-data-dialog-footer:min-h-8',
@@ -94,6 +106,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
                       '[&_svg]:shrink-0',
                       IN_DIALOG_FOOTER,
                       buttonVariants[variant],
+                      variant === 'ghost' && redInTheDark(className),
                       buttonSizes[size],
                       fullWidth && 'w-full',
                       className,
