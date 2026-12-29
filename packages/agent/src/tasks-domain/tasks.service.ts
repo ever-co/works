@@ -95,6 +95,13 @@ import {
     recurrenceFireLockKey,
 } from './recurrence-overlap';
 import { freeFailedInstanceSlots } from './recurrence-failed-slots';
+import {
+    addPeopleAndFiles,
+    copyReviewersAndFiles,
+    createCopyWithApprovers,
+    readPeopleAndFiles,
+    type TaskSideTables,
+} from './copy-task-people-and-files';
 import { RecordAccessPolicy } from '../record-visibility/record-access-policy.service';
 import {
     RecordVisibilityService,
@@ -1905,7 +1912,7 @@ export class TasksService {
 
     /**
      * AW-10 FR-20: copy a recurring template. The copy is paused, has no history and keeps the
-     * people and Agents assigned to the original.
+     * people and Agents assigned to the original, its reviewers, its approvers and its files.
      */
     async duplicateRecurrence(
         userId: string,
@@ -1914,6 +1921,7 @@ export class TasksService {
     ): Promise<Task> {
         const template = await this.getRecurringTemplate(userId, id, ownershipScope);
         const assigned = await this.assignees.findByTaskId(template.id);
+        const peopleAndFiles = await readPeopleAndFiles(this.sideTables(), template.id);
         const nextNumber = await this.counter.nextSlug(template.userId);
         const draft: Partial<Task> = {
             ...cloneRecurringTaskAsCopy(template, { createdById: userId, now: new Date() }),
@@ -1930,12 +1938,22 @@ export class TasksService {
                         ...managerArg(manager),
                     );
                 }
+                await addPeopleAndFiles(this.sideTables(), row.id, peopleAndFiles, manager);
                 return row;
             },
             (publisher, manager, row) => publisher.created(manager, 'task', row.id, 'task.created'),
         );
         await this.copyExtraTeams(userId, template.id, copy.id);
         return copy;
+    }
+
+    /** The tables a copy of a recurring Task takes rows over from. */
+    private sideTables(): TaskSideTables {
+        return {
+            approvers: this.approvers,
+            reviewers: this.reviewers,
+            attachments: this.attachments,
+        };
     }
 
     /** The first Team of a Task is on its row, which the copy already has; the others are not. */
@@ -2065,7 +2083,7 @@ export class TasksService {
      *
      * Spawns one instance exactly the way the recurrence dispatcher does
      * (`cloneRecurringTaskAsInstance`, a fresh per-user slug, the template's
-     * assignee rows copied) and dispatches it through
+     * people and files copied) and dispatches it through
      * `TaskTransitionService.dispatchAgentRun` — the single gated path, so
      * the concurrency valve, the credits precheck and the configured job
      * runtime apply unchanged.
@@ -2262,7 +2280,7 @@ export class TasksService {
         }
 
         const nextNumber = await this.counter.nextSlug(template.userId);
-        const instance = await this.tasks.create({
+        const instance = await createCopyWithApprovers(this.tasks, this.approvers, template.id, {
             ...cloneRecurringTaskAsInstance(template),
             slug: `T-${nextNumber}`,
         });
@@ -2287,7 +2305,10 @@ export class TasksService {
         } catch (err) {
             this.logger.warn(`Run-now: assignee lookup failed for ${template.id}: ${err}`);
         }
-        // Recorded once the copied assignees are in place, so the snapshot
+        await copyReviewersAndFiles(this.sideTables(), template.id, instance.id, (message) =>
+            this.logger.warn(message),
+        );
+        // Recorded once the copied people and files are in place, so the snapshot
         // carries them (the copies swallow their own failures, which a single
         // transaction could not).
         await this.recordTaskEventAfter(instance.id, 'task.created');
