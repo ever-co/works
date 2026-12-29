@@ -1,9 +1,11 @@
+import { readFileSync } from 'node:fs';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import {
 	NotionConnectorPlugin,
 	clampBackfillDays,
 	extractPageTitle,
-	NOTION_BACKFILL_MAX_PAGES
+	NOTION_BACKFILL_MAX_PAGES,
+	NOTION_PULL_PAGE_SIZE
 } from './notion-connector-plugin.js';
 import { supportsEventSourceBackfill } from '@ever-works/plugin';
 
@@ -80,6 +82,10 @@ describe('NotionConnectorPlugin', () => {
 		expect(plugin.settingsSchema.required).toContain('apiKey');
 		expect(props.backfillDays.default).toBe(0);
 		expect(props.backfillDays.maximum).toBe(90);
+		const limit = String(NOTION_PULL_PAGE_SIZE * NOTION_BACKFILL_MAX_PAGES);
+		expect(props.backfillDays.description).toContain(`at most the ${limit} `);
+		const manifest = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+		expect(manifest.everworks.plugin.settings.properties.backfillDays).toEqual(props.backfillDays);
 		expect(clampBackfillDays(120)).toBe(90);
 		expect(clampBackfillDays(-1)).toBe(0);
 	});
@@ -283,6 +289,29 @@ describe('NotionConnectorPlugin', () => {
 			expect(args.start_cursor).toBe('db-page-2');
 			expect(args.filter.last_edited_time.on_or_after).toBe('2026-07-20T00:00:00.000Z');
 			expect(second.nextCursor).toBeUndefined();
+		});
+
+		it('reads a database newest change first for the days before the connection only', async () => {
+			dataSourcesQueryMock.mockResolvedValue({ results: [], has_more: true, next_cursor: 'page-2' });
+			const settings = { ...SETTINGS, databaseIds: 'db-a', backfillDays: 30 };
+			const epoch = new Date(0).toISOString();
+			const begunBefore = JSON.stringify({
+				m: 'db',
+				d: 'db-a',
+				ds: 'db-a-source',
+				n: 'page-2',
+				s: '2026-07-01T00:00:00.000Z',
+				f: 1,
+				b: 1
+			});
+
+			const first = await plugin.pullEvents({ since: epoch, settings });
+			await plugin.pullEvents({ since: epoch, settings, cursor: first.nextCursor });
+			await plugin.pullEvents({ since: epoch, settings, cursor: begunBefore });
+			await plugin.pullEvents({ since: '2026-07-20T00:00:00.000Z', settings });
+
+			const orders = dataSourcesQueryMock.mock.calls.map(([query]) => query.sorts[0].direction);
+			expect(orders).toEqual(['descending', 'descending', 'ascending', 'ascending']);
 		});
 
 		it('bounds backfill sweeps to the per-phase page budget', async () => {
