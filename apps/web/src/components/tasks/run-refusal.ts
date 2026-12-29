@@ -31,6 +31,18 @@ const TRANSLATED_REFUSALS: ReadonlyMap<string, RunRefusalKey> = new Map([
     ['mission_repo_work_unreadable', 'missionWorkUnreadable'],
 ]);
 
+/** The refusals whose own sentence says that nothing started. The others only name a rule or a state. */
+const SAY_NOTHING_STARTED: ReadonlySet<RunRefusalKey> = new Set<RunRefusalKey>([
+    'jobRuntimeNotConfigured',
+    'agentNotFound',
+    'missionAgentsMayMerge',
+    'missionWorkUnreadable',
+]);
+
+export function saysNothingStarted(key: RunRefusalKey): boolean {
+    return SAY_NOTHING_STARTED.has(key);
+}
+
 /** A refusal thrown while the run was handed over carries its own code behind this one. */
 const DISPATCH_FAILED_PREFIX = /^dispatch-failed:\s*/;
 

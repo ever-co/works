@@ -3891,7 +3891,8 @@
                 "sentSaved": "已退回。此任务的下一次运行会收到您的反馈。",
                 "sentNotStarted": "已退回，但智能体没有开始。{reason} 此任务的下一次运行会收到您的反馈。",
                 "failed": "无法退回任务。您输入的文字仍在这里。请重试。",
-                "cancel": "取消"
+                "cancel": "取消",
+                "sentWithReason": "已退回。{reason} 此任务的下一次运行会收到您的反馈。"
             },
             "chatFiles": {
                 "list": "此消息的文件",

@@ -3891,7 +3891,8 @@
                 "sentSaved": "Đã gửi trả lại. Lượt chạy tiếp theo của Task này sẽ nhận góp ý của bạn.",
                 "sentNotStarted": "Đã gửi trả lại, nhưng Agent chưa bắt đầu. {reason} Lượt chạy tiếp theo của Task này sẽ nhận góp ý của bạn.",
                 "failed": "Không thể gửi trả lại Task. Nội dung của bạn vẫn còn ở đây. Hãy thử lại.",
-                "cancel": "Hủy"
+                "cancel": "Hủy",
+                "sentWithReason": "Đã gửi trả lại. {reason} Lượt chạy tiếp theo của Task này sẽ nhận góp ý của bạn."
             },
             "chatFiles": {
                 "list": "Tệp của tin nhắn này",

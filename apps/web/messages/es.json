@@ -3922,7 +3922,8 @@
                 "sentSaved": "Devuelta. La próxima ejecución de esta Tarea recibe tus comentarios.",
                 "sentNotStarted": "Devuelta, pero el Agente no ha empezado. {reason} La próxima ejecución de esta Tarea recibe tus comentarios.",
                 "failed": "No se pudo devolver la Tarea. Tu texto sigue aquí. Inténtalo de nuevo.",
-                "cancel": "Cancelar"
+                "cancel": "Cancelar",
+                "sentWithReason": "Devuelta. {reason} La próxima ejecución de esta Tarea recibe tus comentarios."
             },
             "chatFiles": {
                 "list": "Archivos de este mensaje",
