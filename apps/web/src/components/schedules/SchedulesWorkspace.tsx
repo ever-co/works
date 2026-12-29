@@ -38,6 +38,8 @@ import {
     type SchedulesLayout,
 } from './schedules-layout.shared';
 
+type SchedulePageAnswer = Awaited<ReturnType<typeof getSchedulePage>>;
+
 /** Re-read the list at least this often while the list is open (FR-10). */
 const REFRESH_MS = 60_000;
 /** Never re-read more pages than this on a background refresh. */
@@ -183,7 +185,7 @@ export function SchedulesWorkspace({
             let loaded = 0;
             try {
                 do {
-                    const response = await answerOrNone(
+                    const response: SchedulePageAnswer = await answerOrNone(
                         getSchedulePage({ ...pageParamsFor(filters), cursor }),
                     );
                     if (!isCurrent()) return;
