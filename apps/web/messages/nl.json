@@ -3078,7 +3078,8 @@
             },
             "instructions": {
                 "conflict": "Dit bestand is gewijzigd terwijl je aan het schrijven was. Je tekst staat er nog, maar is nog niet opgeslagen.",
-                "saveFailed": "Opslaan mislukt. Controleer de tekst op geheimen (wachtwoorden, sleutels), de grootte (maximaal 64 KB) en je netwerkverbinding, en probeer het opnieuw."
+                "saveFailed": "Opslaan mislukt. Controleer de tekst op geheimen (wachtwoorden, sleutels), de grootte (maximaal 64 KB) en je netwerkverbinding, en probeer het opnieuw.",
+                "loadFailed": "{file} kon niet worden geladen."
             },
             "instructionVersions": {
                 "open": "Eerdere versies",

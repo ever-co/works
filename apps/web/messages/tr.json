@@ -3078,7 +3078,8 @@
             },
             "instructions": {
                 "conflict": "Siz yazarken bu dosya değişti. Metniniz hâlâ burada ama henüz kaydedilmedi.",
-                "saveFailed": "Kaydedilemedi. Metinde parola veya anahtar bulunmadığını, boyutun 64 KB sınırını aşmadığını ve ağ bağlantınızı kontrol edip tekrar deneyin."
+                "saveFailed": "Kaydedilemedi. Metinde parola veya anahtar bulunmadığını, boyutun 64 KB sınırını aşmadığını ve ağ bağlantınızı kontrol edip tekrar deneyin.",
+                "loadFailed": "{file} yüklenemedi."
             },
             "instructionVersions": {
                 "open": "Önceki sürümler",

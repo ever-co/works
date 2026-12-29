@@ -3078,7 +3078,8 @@
             },
             "instructions": {
                 "conflict": "Ten plik zmienił się, gdy pisałeś. Twój tekst nadal tu jest, ale nie jest jeszcze zapisany.",
-                "saveFailed": "Nie udało się zapisać. Sprawdź, czy tekst nie zawiera haseł ani kluczy (skanowanie sekretów), czy nie przekracza limitu 64 KB i czy działa sieć, a potem spróbuj ponownie."
+                "saveFailed": "Nie udało się zapisać. Sprawdź, czy tekst nie zawiera haseł ani kluczy (skanowanie sekretów), czy nie przekracza limitu 64 KB i czy działa sieć, a potem spróbuj ponownie.",
+                "loadFailed": "Nie udało się wczytać pliku {file}."
             },
             "instructionVersions": {
                 "open": "Wcześniejsze wersje",

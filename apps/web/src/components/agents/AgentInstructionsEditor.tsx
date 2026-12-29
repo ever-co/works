@@ -8,6 +8,7 @@ import { AgentContextReport } from '@/components/memory/AgentContextReport';
 import type { AgentFileBody, AgentFileName } from '@/lib/api/agents';
 import { AgentFileConflict } from './AgentFileConflict';
 import { AgentFileLoad } from './AgentFileLoad';
+import { AgentFileUnread } from './AgentFileUnread';
 import { AgentFileVersionsDialog } from './AgentFileVersionsDialog';
 import { AgentFleetActionsSection } from './AgentFleetActionsSection';
 import { useAgentContextLoad, type AgentFileTexts } from './use-agent-context-load';
@@ -38,7 +39,8 @@ function savedTextsOf(drafts: AgentFileDrafts): AgentFileTexts {
  * once when the person opens another file or leaves the page. A file
  * that changed elsewhere shows both texts to choose from, and
  * "Earlier versions" brings back an older one (AW-07). Below the
- * text a meter says how much of it a run reads.
+ * text a meter says how much of it a run reads. A file that could
+ * not be read has no field until it is read.
  *
  * v1 uses textarea — Tiptap reuse of `KbEditor.tsx` lands in a
  * later sub-tick once the shared editor toolbar is extracted.
@@ -49,16 +51,15 @@ export function AgentInstructionsEditor({
     fleetActions = false,
 }: {
     agentId: string;
+    /** The files that were read. One that is missing here could not be read. */
     files: AgentFileBody[];
     /** FL-06 P3: show the Fleet actions section under agent.yml (while sessions are on). */
     fleetActions?: boolean;
 }) {
     const t = useTranslations('dashboard.agentsPage.instructions');
     const tVersions = useTranslations('dashboard.agentsPage.instructionVersions');
-    const { drafts, edit, save, savedElsewhere, keepMine, takeOther, restore } = useAgentFileDrafts(
-        agentId,
-        files,
-    );
+    const { drafts, readAgain, edit, save, savedElsewhere, keepMine, takeOther, restore } =
+        useAgentFileDrafts(agentId, files);
     const [active, setActive] = useState<AgentFileName>('SOUL.md');
     const [versionsOpen, setVersionsOpen] = useState(false);
     const [choosing, setChoosing] = useState(false);
@@ -67,6 +68,9 @@ export function AgentInstructionsEditor({
     const measured = useAgentContextLoad(agentId, savedTextsOf(drafts), savedVersion);
 
     const activeDraft = drafts[active];
+    const isUnread = activeDraft === undefined;
+    const isSettingsFile = active === 'agent.yml';
+    const showsFleetActions = isSettingsFile && fleetActions && !isUnread;
     const activeBody = activeDraft?.text ?? '';
     const activeStatus = activeDraft?.status ?? 'idle';
     const otherText = activeDraft?.otherText ?? null;
@@ -90,7 +94,7 @@ export function AgentInstructionsEditor({
             <div className="flex items-center gap-2 flex-wrap">
                 {FILE_TABS.map((name) => {
                     const isActive = active === name;
-                    const s = drafts[name]?.status ?? 'idle';
+                    const s = drafts[name]?.status ?? 'error';
                     return (
                         <button
                             key={name}
@@ -110,16 +114,18 @@ export function AgentInstructionsEditor({
                         </button>
                     );
                 })}
-                <Button
-                    size="sm"
-                    variant="ghost"
-                    className="ms-auto"
-                    onClick={() => setVersionsOpen(true)}
-                    data-testid="agent-file-versions-open"
-                >
-                    <History aria-hidden="true" className="h-3.5 w-3.5" />
-                    {tVersions('open')}
-                </Button>
+                {!isUnread && (
+                    <Button
+                        size="sm"
+                        variant="ghost"
+                        className="ms-auto"
+                        onClick={() => setVersionsOpen(true)}
+                        data-testid="agent-file-versions-open"
+                    >
+                        <History aria-hidden="true" className="h-3.5 w-3.5" />
+                        {tVersions('open')}
+                    </Button>
+                )}
             </div>
 
             {otherText !== null && (
@@ -144,15 +150,20 @@ export function AgentInstructionsEditor({
                 </div>
             )}
 
-            <textarea
-                dir="auto"
-                value={activeBody}
-                onChange={(e) => edit(active, e.target.value)}
-                readOnly={choosing}
-                className="w-full min-h-[480px] rounded-lg border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark p-4 font-mono text-xs text-text dark:text-text-dark"
-                spellCheck={false}
-                aria-label={active}
-            />
+            {isUnread && (
+                <AgentFileUnread key={active} name={active} onRetry={() => readAgain(active)} />
+            )}
+            {!isUnread && (
+                <textarea
+                    dir="auto"
+                    value={activeBody}
+                    onChange={(e) => edit(active, e.target.value)}
+                    readOnly={choosing}
+                    className="w-full min-h-[480px] rounded-lg border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark p-4 font-mono text-xs text-text dark:text-text-dark"
+                    spellCheck={false}
+                    aria-label={active}
+                />
+            )}
             {measured.load ? (
                 <AgentFileLoad
                     name={active}
@@ -161,7 +172,7 @@ export function AgentInstructionsEditor({
                 />
             ) : null}
             {/* FL-06 P3 (spec FR-27): the Fleet actions section over agent.yml's `fleet` block. */}
-            {active === 'agent.yml' && fleetActions ? (
+            {showsFleetActions ? (
                 <AgentFleetActionsSection
                     agentId={agentId}
                     expectedHash={drafts['agent.yml']?.hash}
@@ -175,16 +186,18 @@ export function AgentInstructionsEditor({
                 onRetry={measured.retry}
             />
 
-            <AgentFileVersionsDialog
-                key={`versions-${active}`}
-                agentId={agentId}
-                file={active}
-                currentText={activeBody}
-                open={versionsOpen}
-                onOpenChange={setVersionsOpen}
-                saveTyped={saveActive}
-                onRestore={(versionId) => restore(active, versionId)}
-            />
+            {!isUnread && (
+                <AgentFileVersionsDialog
+                    key={`versions-${active}`}
+                    agentId={agentId}
+                    file={active}
+                    currentText={activeBody}
+                    open={versionsOpen}
+                    onOpenChange={setVersionsOpen}
+                    saveTyped={saveActive}
+                    onRestore={(versionId) => restore(active, versionId)}
+                />
+            )}
         </div>
     );
 }
