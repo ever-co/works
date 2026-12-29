@@ -1,6 +1,7 @@
 import { useCallback } from 'react';
 import { toast } from 'sonner';
 import { logout } from '@/app/actions/auth';
+import { forgetKeptTexts } from '@/lib/kb/use-kept-text';
 import { isLostAnswer } from '@/lib/lost-answer';
 import { useAnswerOf } from './use-answer-of';
 
@@ -13,8 +14,15 @@ export function useSignOut() {
 
     return useCallback(
         async (signOut: () => Promise<unknown> = logout): Promise<void> => {
-            const answer = await answerOf(signOut(), { canRepeat: true });
-            if (isLostAnswer(answer)) toast.error(answer.error);
+            let isStillSignedIn = false;
+            try {
+                const answer = await answerOf(signOut(), { canRepeat: true });
+                isStillSignedIn = isLostAnswer(answer);
+                if (isLostAnswer(answer)) toast.error(answer.error);
+            } finally {
+                // The redirect to the login page arrives as an error, which passes through here.
+                if (!isStillSignedIn) forgetKeptTexts();
+            }
         },
         [answerOf],
     );

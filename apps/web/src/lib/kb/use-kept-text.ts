@@ -9,21 +9,35 @@ export interface KeptText<Fields> {
     baseContentHash?: string;
 }
 
-function read<Fields>(key: string): KeptText<Fields> | null {
+/** Every kept text is found by this beginning when the person signs out. */
+const KEY_PREFIX = 'kept-text:';
+
+export function readKeptText<Fields>(key: string): KeptText<Fields> | null {
     try {
-        const stored = window.sessionStorage.getItem(key);
+        const stored = window.sessionStorage.getItem(KEY_PREFIX + key);
         return stored ? (JSON.parse(stored) as KeptText<Fields>) : null;
     } catch {
         return null;
     }
 }
 
-function write<Fields>(key: string, value: KeptText<Fields> | null): void {
+export function writeKeptText<Fields>(key: string, value: KeptText<Fields> | null): void {
     try {
-        if (value) window.sessionStorage.setItem(key, JSON.stringify(value));
-        else window.sessionStorage.removeItem(key);
+        if (value) window.sessionStorage.setItem(KEY_PREFIX + key, JSON.stringify(value));
+        else window.sessionStorage.removeItem(KEY_PREFIX + key);
     } catch {
         // Storage is blocked or full: the warning before the tab closes is what is left.
+    }
+}
+
+/** After a sign-out: the next person in this tab does not get the texts of the one before. */
+export function forgetKeptTexts(): void {
+    try {
+        const keys = Object.keys(window.sessionStorage);
+        const keptKeys = keys.filter((key) => key.startsWith(KEY_PREFIX));
+        keptKeys.forEach((key) => window.sessionStorage.removeItem(key));
+    } catch {
+        // Storage is blocked: nothing was kept.
     }
 }
 
@@ -41,7 +55,7 @@ export function useKeptText<Fields>(
     const onFoundRef = useLatestRef(onFound);
 
     useEffect(() => {
-        const kept = read<Fields>(key);
+        const kept = readKeptText<Fields>(key);
         if (kept) onFoundRef.current(kept);
         setReady(true);
     }, [key, onFoundRef]);
@@ -49,7 +63,7 @@ export function useKeptText<Fields>(
     useEffect(() => {
         // Not before the earlier text was read: a page that opens has nothing
         // unsaved yet, and writing that would remove it.
-        if (ready) write(key, unsaved);
+        if (ready) writeKeptText(key, unsaved);
     }, [key, ready, unsaved]);
 
     useEffect(() => {
