@@ -173,8 +173,8 @@ function isRefusalBySlack(err: unknown): boolean {
 
 /** After its last try at a limit the client throws an error without a code. This one can be told apart. */
 function rateLimitError(cause: unknown): Error {
-	const error = new Error('Slack limits how often this app may ask', { cause });
-	return Object.assign(error, { code: ErrorCode.RateLimitedError });
+	const error = new Error('Slack limits how often this app may ask');
+	return Object.assign(error, { code: ErrorCode.RateLimitedError, cause });
 }
 
 /**
