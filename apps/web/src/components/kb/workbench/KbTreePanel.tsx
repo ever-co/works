@@ -273,7 +273,7 @@ export function KbTreePanel({
                         'ms-auto inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium transition-colors',
                         proposedCount > 0
                             ? 'text-amber-700 hover:bg-amber-500/10 dark:text-amber-300'
-                            : 'text-text-muted hover:bg-card-hover hover:text-text dark:text-text-muted-dark/70 dark:hover:bg-card-primary-dark/40',
+                            : 'text-text-muted hover:bg-card-hover hover:text-text dark:text-text-secondary-dark dark:hover:bg-card-primary-dark/40',
                     )}
                 >
                     <ShieldQuestion className="h-3.5 w-3.5" aria-hidden="true" />
@@ -427,7 +427,7 @@ function KbTab({
         return (
             <p
                 data-testid="kb-workbench-tree-loading"
-                className="px-2 py-1 text-xs text-text-muted dark:text-text-muted-dark/60"
+                className="px-2 py-1 text-xs text-text-muted dark:text-text-secondary-dark"
             >
                 …
             </p>
@@ -448,7 +448,7 @@ function KbTab({
         return (
             <p
                 data-testid="kb-workbench-tree-empty"
-                className="px-2 py-1 text-sm text-text-muted dark:text-text-muted-dark/60"
+                className="px-2 py-1 text-sm text-text-muted dark:text-text-secondary-dark"
             >
                 {emptyLabel}
             </p>
@@ -519,7 +519,7 @@ function KbTreeGroup({
                 className={cn(
                     'flex w-full items-center gap-1.5 rounded px-2 py-1 text-start',
                     'text-[11px] font-semibold uppercase tracking-wider',
-                    'text-text-muted hover:bg-card-hover dark:text-text-muted-dark/70',
+                    'text-text-muted hover:bg-card-hover dark:text-text-secondary-dark',
                     'dark:hover:bg-card-primary-dark/40',
                 )}
             >
@@ -583,7 +583,7 @@ function KbTreeGroup({
                                                 className={cn(
                                                     'rounded-full px-1.5 py-0.5 text-[10px] uppercase',
                                                     doc.status === 'draft'
-                                                        ? 'bg-card-hover text-text-muted dark:bg-card-primary-dark/40 dark:text-text-muted-dark/70'
+                                                        ? 'bg-card-hover text-text-muted dark:bg-card-primary-dark/40 dark:text-text-secondary-dark'
                                                         : 'bg-amber-500/10 text-amber-700 dark:text-amber-300',
                                                 )}
                                             >
@@ -620,7 +620,7 @@ function TreeTab({ label, active, onClick, testId }: TreeTabProps) {
                 'rounded-md px-2.5 py-1 text-xs font-medium transition-colors',
                 active
                     ? 'bg-primary/10 text-text dark:bg-primary/20 dark:text-text-dark'
-                    : 'text-text-muted hover:bg-card-hover hover:text-text dark:text-text-muted-dark/70 dark:hover:bg-card-primary-dark/40 dark:hover:text-text-dark',
+                    : 'text-text-muted hover:bg-card-hover hover:text-text dark:text-text-secondary-dark dark:hover:bg-card-primary-dark/40 dark:hover:text-text-dark',
             )}
         >
             {label}
@@ -747,7 +747,7 @@ function KbFacetBar({
                 <div className="flex items-center gap-2">
                     <span
                         data-testid="kb-workbench-facet-count"
-                        className="text-[11px] text-text-muted dark:text-text-muted-dark/60"
+                        className="text-[11px] text-text-muted dark:text-text-secondary-dark"
                     >
                         {labels.activeCount(matchCount)}
                     </span>
@@ -791,7 +791,7 @@ function FacetChipGroup({ testId, label, options }: FacetChipGroupProps) {
                         'rounded-full px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide transition-colors',
                         option.active
                             ? 'bg-primary/15 text-primary'
-                            : 'bg-card-hover text-text-muted hover:text-text dark:bg-card-primary-dark/40 dark:text-text-muted-dark/70 dark:hover:text-text-dark',
+                            : 'bg-card-hover text-text-muted hover:text-text dark:bg-card-primary-dark/40 dark:text-text-secondary-dark dark:hover:text-text-dark',
                     )}
                 >
                     {option.label}

@@ -127,7 +127,7 @@ export function KbInheritedGroup({
                 className={cn(
                     'flex w-full items-center gap-1.5 rounded px-2 py-1 text-start',
                     'text-[11px] font-semibold uppercase tracking-wider',
-                    'text-text-muted hover:bg-card-hover dark:text-text-muted-dark/70',
+                    'text-text-muted hover:bg-card-hover dark:text-text-secondary-dark',
                     'dark:hover:bg-card-primary-dark/40',
                 )}
             >
@@ -184,7 +184,7 @@ function InheritedRow({ workId, doc, isActive }: InheritedRowProps) {
                 </span>
                 <span
                     title={t('panes.tree.inheritedSection.lockedLabel')}
-                    className="ms-auto shrink-0 rounded-full bg-card-hover px-1.5 py-0.5 text-[10px] text-text-muted dark:bg-card-primary-dark/40 dark:text-text-muted-dark/70"
+                    className="ms-auto shrink-0 rounded-full bg-card-hover px-1.5 py-0.5 text-[10px] text-text-muted dark:bg-card-primary-dark/40 dark:text-text-secondary-dark"
                 >
                     {t('inherited.badge')}
                 </span>

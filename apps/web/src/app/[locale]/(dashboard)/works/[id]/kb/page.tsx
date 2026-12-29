@@ -86,7 +86,7 @@ export default async function WorkKnowledgeBasePage({ params }: Params) {
                 center={
                     <div
                         data-testid="kb-workbench-empty"
-                        className="flex flex-1 items-center justify-center p-8 text-center text-sm text-text-muted dark:text-text-muted-dark/70"
+                        className="flex flex-1 items-center justify-center p-8 text-center text-sm text-text-muted dark:text-text-secondary-dark"
                     >
                         <div className="flex w-full flex-col items-center gap-3">
                             {showStarters ? <KbStarterCards workId={id} /> : null}

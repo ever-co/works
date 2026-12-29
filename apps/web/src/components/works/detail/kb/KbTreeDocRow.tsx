@@ -82,7 +82,7 @@ export function KbTreeDocRow({ workId, doc, href, isActive }: KbTreeDocRowProps)
                 {doc.locked ? (
                     <span
                         aria-label="locked"
-                        className="ms-auto text-xs text-text-muted dark:text-text-muted-dark/60"
+                        className="ms-auto text-xs text-text-muted dark:text-text-secondary-dark"
                     >
                         🔒
                     </span>
@@ -101,7 +101,7 @@ export function KbTreeDocRow({ workId, doc, href, isActive }: KbTreeDocRowProps)
                 }}
                 className={cn(
                     'absolute end-1 flex h-6 w-6 items-center justify-center rounded',
-                    'text-text-muted dark:text-text-muted-dark/70',
+                    'text-text-muted dark:text-text-secondary-dark',
                     'hover:bg-red-500/10 hover:text-red-600 dark:hover:text-red-400',
                     // Stay visible while the dialog is open so the user
                     // can re-trigger if they dismiss + re-confirm.

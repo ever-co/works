@@ -131,7 +131,7 @@ export function KbDocumentHeader({ workId, document }: KbDocumentHeaderProps) {
                         ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
                         : document.status === 'archived'
                           ? 'bg-amber-500/10 text-amber-700 dark:text-amber-300'
-                          : 'bg-card-hover text-text-muted dark:bg-card-primary-dark/40 dark:text-text-muted-dark/70',
+                          : 'bg-card-hover text-text-muted dark:bg-card-primary-dark/40 dark:text-text-secondary-dark',
                 )}
             >
                 {t(`status.${document.status}`)}
@@ -156,7 +156,7 @@ export function KbDocumentHeader({ workId, document }: KbDocumentHeaderProps) {
                 data-testid="kb-workbench-language-badge"
                 className={cn(
                     'rounded-full px-2 py-0.5 text-[10px] font-mono uppercase',
-                    'bg-card-hover text-text-muted dark:bg-card-primary-dark/40 dark:text-text-muted-dark/70',
+                    'bg-card-hover text-text-muted dark:bg-card-primary-dark/40 dark:text-text-secondary-dark',
                 )}
             >
                 {document.language || 'en'}
