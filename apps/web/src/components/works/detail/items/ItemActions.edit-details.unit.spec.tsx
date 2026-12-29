@@ -46,7 +46,7 @@ const post = {
 } as unknown as ItemData;
 const onUpdate = vi.fn();
 
-function openDetails(item: ItemData = post, collections: Collection[] = []) {
+function openDetails(item: ItemData = post, collections: Collection[] = [], more = {}) {
     const context = {
         workId: 'work-1',
         canEdit: true,
@@ -54,6 +54,7 @@ function openDetails(item: ItemData = post, collections: Collection[] = []) {
         collections,
         screenshotAvailable: false,
         screenshotProviders: [],
+        ...more,
     };
     render(
         <NextIntlClientProvider locale="en" messages={messages} timeZone="UTC">
@@ -113,6 +114,14 @@ describe('the details of an item that is there already', () => {
                 edited_fields: ['name', 'description'],
             }),
         );
+    });
+
+    it('speaks of a post in a blog, and shows the link of a post as the example', () => {
+        const dialog = openDetails(post, [], { itemsName: 'posts' });
+
+        expect(dialog.getByLabelText(`${texts.addEntry.titleLabel} *`)).toHaveValue('Cornre Cafe');
+        expect(dialog.getByLabelText(`${texts.addEntry.shortDescription} *`)).toBeInTheDocument();
+        expect(dialog.getByPlaceholderText('https://example.com/my-post')).toBeInTheDocument();
     });
 
     it('says what is missing instead of sending it', () => {

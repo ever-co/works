@@ -10512,6 +10512,34 @@
                         "title": "Dodaj nowy artykuł",
                         "submit": "Dodaj artykuł",
                         "titlePlaceholder": "Wpisz tytuł artykułu"
+                    },
+                    "products": {
+                        "title": "Dodaj nowy produkt",
+                        "submit": "Dodaj produkt",
+                        "titlePlaceholder": "Wpisz nazwę produktu"
+                    }
+                },
+                "byKind": {
+                    "subtitle": "Dodawaj, edytuj i porządkuj to, co ten Work pokazuje w swojej witrynie.",
+                    "showing": "Wyświetlono {current} z {total}",
+                    "noMatch": "Nic nie pasuje do wyszukiwania.",
+                    "emptyDescription": "Ten Work nie ma jeszcze treści. Napisz ją samodzielnie albo ją wygeneruj.",
+                    "generate": "Generuj treść",
+                    "posts": {
+                        "search": "Szukaj wpisów...",
+                        "emptyTitle": "Nie ma jeszcze wpisów"
+                    },
+                    "pages": {
+                        "search": "Szukaj stron...",
+                        "emptyTitle": "Nie ma jeszcze stron"
+                    },
+                    "articles": {
+                        "search": "Szukaj artykułów...",
+                        "emptyTitle": "Nie ma jeszcze artykułów"
+                    },
+                    "products": {
+                        "search": "Szukaj produktów...",
+                        "emptyTitle": "Nie ma jeszcze produktów"
                     }
                 },
                 "price": {

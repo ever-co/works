@@ -10512,6 +10512,34 @@
                         "title": "添加新文章",
                         "submit": "添加文章",
                         "titlePlaceholder": "输入文章标题"
+                    },
+                    "products": {
+                        "title": "添加新商品",
+                        "submit": "添加商品",
+                        "titlePlaceholder": "输入商品名称"
+                    }
+                },
+                "byKind": {
+                    "subtitle": "添加、编辑和整理此 Work 在其网站上展示的内容。",
+                    "showing": "显示 {total} 个中的 {current} 个",
+                    "noMatch": "没有与搜索匹配的内容。",
+                    "emptyDescription": "此 Work 还没有内容。您可以自己撰写，也可以让系统生成。",
+                    "generate": "生成内容",
+                    "posts": {
+                        "search": "搜索文章...",
+                        "emptyTitle": "还没有文章"
+                    },
+                    "pages": {
+                        "search": "搜索页面...",
+                        "emptyTitle": "还没有页面"
+                    },
+                    "articles": {
+                        "search": "搜索文章...",
+                        "emptyTitle": "还没有文章"
+                    },
+                    "products": {
+                        "search": "搜索商品...",
+                        "emptyTitle": "还没有商品"
                     }
                 },
                 "price": {

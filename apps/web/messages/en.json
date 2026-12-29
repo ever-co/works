@@ -11224,6 +11224,34 @@
                         "title": "Add New Article",
                         "submit": "Add Article",
                         "titlePlaceholder": "Enter the title of the article"
+                    },
+                    "products": {
+                        "title": "Add New Product",
+                        "submit": "Add Product",
+                        "titlePlaceholder": "Enter the name of the product"
+                    }
+                },
+                "byKind": {
+                    "subtitle": "Add, edit and arrange what this Work shows on its site.",
+                    "showing": "Showing {current} of {total}",
+                    "noMatch": "Nothing matches your search.",
+                    "emptyDescription": "This Work has no content yet. Write it yourself or let it be generated.",
+                    "generate": "Generate content",
+                    "posts": {
+                        "search": "Search posts...",
+                        "emptyTitle": "No posts yet"
+                    },
+                    "pages": {
+                        "search": "Search pages...",
+                        "emptyTitle": "No pages yet"
+                    },
+                    "articles": {
+                        "search": "Search articles...",
+                        "emptyTitle": "No articles yet"
+                    },
+                    "products": {
+                        "search": "Search products...",
+                        "emptyTitle": "No products yet"
                     }
                 },
                 "price": {

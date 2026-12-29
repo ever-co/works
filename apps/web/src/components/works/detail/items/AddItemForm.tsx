@@ -12,6 +12,7 @@ import { toast } from 'sonner';
 import { CategoriesField } from './CategoriesField';
 import { CollectionField } from './CollectionField';
 import { ImagesField } from './ImagesField';
+import { useItemFieldWords } from './item-words';
 import { useItemsContext } from './ItemsContext';
 import { ScreenshotProviderDialog } from './ScreenshotProviderDialog';
 import { MarkdownBodyField } from './MarkdownBodyField';
@@ -49,30 +50,6 @@ interface AddItemFormProps {
     isPending: boolean;
 }
 
-function useTextLabels(entry: SiteEntry | null) {
-    const tItem = useTranslations('dashboard.workDetail.items.addModal');
-    const tEntry = useTranslations('dashboard.workDetail.items.addEntry');
-    if (entry === null) {
-        return {
-            name: tItem('name'),
-            namePlaceholder: tItem('namePlaceholder'),
-            description: tItem('description'),
-            descriptionPlaceholder: tItem('descriptionPlaceholder'),
-            link: `${tItem('sourceUrl')} *`,
-            linkHelp: tItem('sourceUrlHelp'),
-        };
-    }
-    return {
-        name: tEntry('titleLabel'),
-        namePlaceholder: tEntry(`${entry}.titlePlaceholder`),
-        description: tEntry('shortDescription'),
-        descriptionPlaceholder: tEntry('shortDescriptionPlaceholder'),
-        link: tEntry('link'),
-        linkHelp: tEntry('linkHelp'),
-        bodyHelp: tEntry('bodyHelp'),
-    };
-}
-
 export const AddItemForm = memo(function AddItemForm({
     entry = null,
     categories,
@@ -84,8 +61,14 @@ export const AddItemForm = memo(function AddItemForm({
 }: AddItemFormProps) {
     const t = useTranslations('dashboard.workDetail.items.addModal');
     const itemsT = useTranslations('dashboard.workDetail.items');
-    const labels = useTextLabels(entry);
-    const { workId, screenshotProviders, activeScreenshotProvider, hasPrice } = useItemsContext();
+    const {
+        workId,
+        screenshotProviders,
+        activeScreenshotProvider,
+        hasPrice,
+        itemsName = 'items',
+    } = useItemsContext();
+    const labels = useItemFieldWords(entry ?? itemsName);
     const [isExtracting, setIsExtracting] = useState(false);
     const [isCapturingScreenshot, setIsCapturingScreenshot] = useState(false);
     const [isScreenshotDialogOpen, setIsScreenshotDialogOpen] = useState(false);
@@ -297,7 +280,7 @@ export const AddItemForm = memo(function AddItemForm({
                         type="url"
                         value={formData.source_url}
                         onChange={(e) => setFormData({ ...formData, source_url: e.target.value })}
-                        placeholder={t('sourceUrlPlaceholder')}
+                        placeholder={labels.linkExample}
                         variant="form"
                         className="flex-1"
                         disabled={isPending}

@@ -86,7 +86,7 @@ You need the **editor** role or higher on the Work — viewers see the list with
 
 ### Posts, pages and articles
 
-In a Blog, Website or Knowledge base Work the button reads **Add Post**, **Add Page** or **Add Article**, and the form starts with the title, the short description, the category and the text. The **Source link** is optional there. Leave it empty for something you wrote yourself: the item then links to its own page on the site, `/blog/<slug>` for a post and `/pages/<slug>` for a page or an article. **Retrieve** and **Capture Screenshot** show up once you enter a link. The API works the same way: `source_url` can be left out in these three kinds, and every other kind answers with an error without it.
+The page uses the word of the Work: **Posts** in a Blog, **Pages** in a Website, **Articles** in a Knowledge base, **Products** in a Store, and items everywhere else. In a Blog, Website or Knowledge base Work the button reads **Add Post**, **Add Page** or **Add Article**, in a Store **Add Product**. In the first three the form starts with the title, the short description, the category and the text. The **Source link** is optional there. Leave it empty for something you wrote yourself: the item then links to its own page on the site, `/blog/<slug>` for a post and `/pages/<slug>` for a page or an article. **Retrieve** and **Capture Screenshot** show up once you enter a link. The API works the same way: `source_url` can be left out in these three kinds, and every other kind answers with an error without it.
 
 ### Fields the Add Item form accepts
 

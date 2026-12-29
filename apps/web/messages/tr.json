@@ -10512,6 +10512,34 @@
                         "title": "Yeni Makale Ekle",
                         "submit": "Makale Ekle",
                         "titlePlaceholder": "Makalenin başlığını girin"
+                    },
+                    "products": {
+                        "title": "Yeni Ürün Ekle",
+                        "submit": "Ürün Ekle",
+                        "titlePlaceholder": "Ürünün adını girin"
+                    }
+                },
+                "byKind": {
+                    "subtitle": "Bu Work'ün sitesinde gösterdiklerini ekleyin, düzenleyin ve sıralayın.",
+                    "showing": "{total} kayıttan {current} tanesi gösteriliyor",
+                    "noMatch": "Aramanızla eşleşen bir şey yok.",
+                    "emptyDescription": "Bu Work'te henüz içerik yok. Kendiniz yazın veya oluşturulmasını sağlayın.",
+                    "generate": "İçerik oluştur",
+                    "posts": {
+                        "search": "Gönderi ara...",
+                        "emptyTitle": "Henüz gönderi yok"
+                    },
+                    "pages": {
+                        "search": "Sayfa ara...",
+                        "emptyTitle": "Henüz sayfa yok"
+                    },
+                    "articles": {
+                        "search": "Makale ara...",
+                        "emptyTitle": "Henüz makale yok"
+                    },
+                    "products": {
+                        "search": "Ürün ara...",
+                        "emptyTitle": "Henüz ürün yok"
                     }
                 },
                 "price": {

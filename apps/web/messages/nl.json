@@ -10512,6 +10512,34 @@
                         "title": "Nieuw artikel toevoegen",
                         "submit": "Artikel toevoegen",
                         "titlePlaceholder": "Voer de titel van het artikel in"
+                    },
+                    "products": {
+                        "title": "Nieuw product toevoegen",
+                        "submit": "Product toevoegen",
+                        "titlePlaceholder": "Voer de naam van het product in"
+                    }
+                },
+                "byKind": {
+                    "subtitle": "Voeg toe, bewerk en orden wat dit Work op zijn site toont.",
+                    "showing": "{current} van {total} getoond",
+                    "noMatch": "Niets komt overeen met je zoekopdracht.",
+                    "emptyDescription": "Dit Work heeft nog geen inhoud. Schrijf die zelf of laat die genereren.",
+                    "generate": "Inhoud genereren",
+                    "posts": {
+                        "search": "Zoek berichten…",
+                        "emptyTitle": "Nog geen berichten"
+                    },
+                    "pages": {
+                        "search": "Zoek pagina's…",
+                        "emptyTitle": "Nog geen pagina's"
+                    },
+                    "articles": {
+                        "search": "Zoek artikelen…",
+                        "emptyTitle": "Nog geen artikelen"
+                    },
+                    "products": {
+                        "search": "Zoek producten…",
+                        "emptyTitle": "Nog geen producten"
                     }
                 },
                 "price": {

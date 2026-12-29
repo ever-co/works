@@ -10895,6 +10895,34 @@
                         "title": "הוסף מאמר חדש",
                         "submit": "הוסף מאמר",
                         "titlePlaceholder": "הזינו את כותרת המאמר"
+                    },
+                    "products": {
+                        "title": "הוסף מוצר חדש",
+                        "submit": "הוסף מוצר",
+                        "titlePlaceholder": "הזינו את שם המוצר"
+                    }
+                },
+                "byKind": {
+                    "subtitle": "הוסיפו, ערכו וסדרו את מה שה-Work הזה מציג באתר שלו.",
+                    "showing": "מוצגים {current} מתוך {total}",
+                    "noMatch": "לא נמצאו תוצאות לחיפוש שלך.",
+                    "emptyDescription": "ל-Work הזה עדיין אין תוכן. כתבו אותו בעצמכם או צרו אותו אוטומטית.",
+                    "generate": "יצירת תוכן",
+                    "posts": {
+                        "search": "חיפוש פוסטים...",
+                        "emptyTitle": "אין עדיין פוסטים"
+                    },
+                    "pages": {
+                        "search": "חיפוש עמודים...",
+                        "emptyTitle": "אין עדיין עמודים"
+                    },
+                    "articles": {
+                        "search": "חיפוש מאמרים...",
+                        "emptyTitle": "אין עדיין מאמרים"
+                    },
+                    "products": {
+                        "search": "חיפוש מוצרים...",
+                        "emptyTitle": "אין עדיין מוצרים"
                     }
                 },
                 "price": {

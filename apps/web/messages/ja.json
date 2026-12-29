@@ -10512,6 +10512,34 @@
                         "title": "新しい記事を追加",
                         "submit": "記事を追加",
                         "titlePlaceholder": "記事のタイトルを入力"
+                    },
+                    "products": {
+                        "title": "新しい商品を追加",
+                        "submit": "商品を追加",
+                        "titlePlaceholder": "商品名を入力"
+                    }
+                },
+                "byKind": {
+                    "subtitle": "この Work がサイトに表示する内容を追加、編集、整理します。",
+                    "showing": "{total} 件中 {current} 件を表示",
+                    "noMatch": "検索に一致するものはありません。",
+                    "emptyDescription": "この Work にはまだコンテンツがありません。自分で書くか、生成してください。",
+                    "generate": "コンテンツを生成",
+                    "posts": {
+                        "search": "投稿を検索...",
+                        "emptyTitle": "投稿はまだありません"
+                    },
+                    "pages": {
+                        "search": "ページを検索...",
+                        "emptyTitle": "ページはまだありません"
+                    },
+                    "articles": {
+                        "search": "記事を検索...",
+                        "emptyTitle": "記事はまだありません"
+                    },
+                    "products": {
+                        "search": "商品を検索...",
+                        "emptyTitle": "商品はまだありません"
                     }
                 },
                 "price": {
