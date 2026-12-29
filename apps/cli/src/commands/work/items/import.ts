@@ -26,7 +26,7 @@ import {
     type FileCheck,
     type RowRemark,
 } from './import-check';
-import { refuseSwitchedOff } from './switches';
+import { refuseSwitchedOff, unreadableRepository } from './switches';
 
 interface ImportOptions extends ScriptOptions {
     file?: string;
@@ -76,6 +76,9 @@ async function checkFile(workId: string, file: File): Promise<ItemImportCheckRes
         failed: `Failed to check ${file.name}`,
     };
     const settings = await getApiService().getItemImportSettings(workId);
+    if (settings.unavailable) {
+        throw unreadableRepository('settings');
+    }
     if (!settings.import_enabled) {
         await refuseSwitchedOff('import', workId);
     }

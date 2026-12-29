@@ -11008,7 +11008,8 @@
                         "execute": "İçe aktarma çalıştırılamadı",
                         "sample": "Örnek dosya indirilemedi",
                         "sampleReason": "Örnek dosya indirilemedi: {reason}",
-                        "request": "İstek başarısız oldu ({status})"
+                        "request": "İstek başarısız oldu ({status})",
+                        "unavailable": "Öğeler okunamadı. Hiçbir şey içe aktarılmadı. Tekrar deneyin veya bu Work'ün Git bağlantısını kontrol edin."
                     },
                     "upload": {
                         "checking": "Dosya okunuyor ve kontrol ediliyor…",
@@ -11083,7 +11084,8 @@
                     "downloadingCsv": "CSV indiriliyor…",
                     "downloadingExcel": "Excel indiriliyor…",
                     "failed": "Dışa aktarma başarısız",
-                    "failedWith": "Dışa aktarma başarısız: {reason}"
+                    "failedWith": "Dışa aktarma başarısız: {reason}",
+                    "unavailable": "Öğeler okunamadı. Hiçbir şey dışa aktarılmadı. Tekrar deneyin veya bu Work'ün Git bağlantısını kontrol edin."
                 }
             },
             "generator": {

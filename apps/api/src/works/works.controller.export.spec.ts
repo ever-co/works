@@ -36,7 +36,11 @@ jest.mock('../auth', () => ({
     CurrentUser: () => () => undefined,
 }));
 
-import { BadRequestException, NotFoundException } from '@nestjs/common';
+import {
+    BadRequestException,
+    NotFoundException,
+    ServiceUnavailableException,
+} from '@nestjs/common';
 import { WorksController } from './works.controller';
 import type { AuthenticatedUser } from '../auth/types/auth.types';
 
@@ -283,6 +287,83 @@ describe('WorksController — item export endpoints (EW-533 Phase 1)', () => {
             const res = makeResponse();
             await controller.exportWorkItems(auth, 'w-1', 'csv', res);
             expect(s.itemExportService.exportItems).toHaveBeenCalledWith([], 'csv', 'store');
+        });
+    });
+
+    describe('while the repository of the Work can not be read', () => {
+        const unread = { status: 'success', config: null, unavailable: true };
+        const file = {
+            buffer: Buffer.from('name'),
+            originalname: 'items.csv',
+            mimetype: 'text/csv',
+        } as Express.Multer.File;
+
+        it.each([
+            ['export', () => controller.exportWorkItems(auth, 'w-1', 'csv', makeResponse())],
+            ['template', () => controller.getImportItemsSample(auth, 'w-1', 'csv', makeResponse())],
+            ['check', () => controller.validateImportItems(auth, 'w-1', file, undefined)],
+            ['import', () => controller.executeImportItems(auth, 'w-1', { rows: [] } as any)],
+        ])('does not say of the %s that it is switched off', async (_route, ask) => {
+            s.workQueryService.workConfig.mockResolvedValue(unread);
+
+            const refusal = await ask().catch((error: unknown) => error);
+
+            expect(refusal).toBeInstanceOf(ServiceUnavailableException);
+            expect((refusal as ServiceUnavailableException).getResponse()).toMatchObject({
+                code: 'items_unavailable',
+            });
+            expect(s.itemImportExecutor.executeImport).not.toHaveBeenCalled();
+        });
+
+        it('says that the switches are not known', async () => {
+            s.workQueryService.workConfig.mockResolvedValue(unread);
+
+            await expect(controller.getExportItemsSettings(auth, 'w-1')).resolves.toEqual({
+                export_enabled: false,
+                unavailable: true,
+            });
+            await expect(controller.getImportItemsSettings(auth, 'w-1')).resolves.toEqual({
+                import_enabled: false,
+                import_max_rows: 500,
+                unavailable: true,
+            });
+        });
+
+        it('sends no empty file and records no export', async () => {
+            const res = makeResponse();
+            s.workQueryService.workConfig.mockResolvedValue({
+                status: 'success',
+                config: { settings: { export_enabled: true } },
+            });
+            s.workQueryService.workItems.mockResolvedValue({
+                status: 'success',
+                items: [],
+                unavailable: true,
+            });
+
+            await expect(
+                controller.exportWorkItems(auth, 'w-1', 'csv', res),
+            ).rejects.toBeInstanceOf(ServiceUnavailableException);
+            expect(res.send).not.toHaveBeenCalled();
+            expect(s.activityLogService.log).not.toHaveBeenCalled();
+        });
+
+        it('compares no file with items it could not read', async () => {
+            s.workQueryService.workConfig.mockResolvedValue({
+                status: 'success',
+                config: { settings: { import_enabled: true } },
+            });
+            s.itemImportService.parseCSV.mockReturnValue({ headers: ['name'], rows: [] });
+            s.workQueryService.workItems.mockResolvedValue({
+                status: 'success',
+                items: [],
+                unavailable: true,
+            });
+
+            await expect(
+                controller.validateImportItems(auth, 'w-1', file, undefined),
+            ).rejects.toBeInstanceOf(ServiceUnavailableException);
+            expect(s.itemImportService.validateRows).not.toHaveBeenCalled();
         });
     });
 

@@ -11720,7 +11720,8 @@
                         "execute": "Failed to execute import",
                         "sample": "Sample download failed",
                         "sampleReason": "Sample download failed: {reason}",
-                        "request": "Request failed ({status})"
+                        "request": "Request failed ({status})",
+                        "unavailable": "The items could not be read. Nothing was imported. Try again, or check the Git connection of this Work."
                     },
                     "upload": {
                         "checking": "Reading and checking the file…",
@@ -11795,7 +11796,8 @@
                     "downloadingCsv": "Downloading CSV…",
                     "downloadingExcel": "Downloading Excel…",
                     "failed": "Export failed",
-                    "failedWith": "Export failed: {reason}"
+                    "failedWith": "Export failed: {reason}",
+                    "unavailable": "The items could not be read. Nothing was exported. Try again, or check the Git connection of this Work."
                 }
             },
             "generator": {

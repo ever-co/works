@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { API_URL } from '@/lib/constants';
 import { getAuthAccessCookie } from '@/lib/auth/cookies';
+import { ITEMS_UNAVAILABLE, readItemFileRefusal } from '@/lib/works/items-unavailable.shared';
 
 type RouteContext = { params: Promise<{ id: string }> };
 
@@ -29,8 +30,13 @@ export async function GET(request: NextRequest, { params }: RouteContext) {
 
     if (!upstream.ok) {
         const detail = await upstream.text().catch(() => '');
+        const { code } = readItemFileRefusal(detail);
         return NextResponse.json(
-            { error: 'Import sample download failed', detail },
+            {
+                error: 'Import sample download failed',
+                detail,
+                code: code === ITEMS_UNAVAILABLE ? code : undefined,
+            },
             { status: upstream.status || 500 },
         );
     }

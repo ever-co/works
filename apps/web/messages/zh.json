@@ -11008,7 +11008,8 @@
                         "execute": "无法执行导入",
                         "sample": "示例下载失败",
                         "sampleReason": "示例下载失败：{reason}",
-                        "request": "请求失败（{status}）"
+                        "request": "请求失败（{status}）",
+                        "unavailable": "无法读取项目。未导入任何内容。请重试，或检查此 Work 的 Git 连接。"
                     },
                     "upload": {
                         "checking": "正在读取并检查文件…",
@@ -11083,7 +11084,8 @@
                     "downloadingCsv": "正在下载 CSV…",
                     "downloadingExcel": "正在下载 Excel…",
                     "failed": "导出失败",
-                    "failedWith": "导出失败：{reason}"
+                    "failedWith": "导出失败：{reason}",
+                    "unavailable": "无法读取项目。未导出任何内容。请重试，或检查此 Work 的 Git 连接。"
                 }
             },
             "generator": {

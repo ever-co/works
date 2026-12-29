@@ -1,3 +1,5 @@
+import { DownloadRefusedError, readItemFileRefusal } from '@/lib/works/items-unavailable.shared';
+
 /**
  * Shared helper for browser-side file downloads with proper loading + error
  * UX. Replaces the brittle `window.location.href = url` pattern: that variant
@@ -19,16 +21,8 @@ export async function downloadFromUrl(url: string): Promise<void> {
     const response = await fetch(url, { credentials: 'include' });
     if (!response.ok) {
         const detail = await response.text().catch(() => '');
-        let message = `Server responded ${response.status}`;
-        try {
-            const parsed = JSON.parse(detail) as { message?: unknown };
-            if (typeof parsed.message === 'string') {
-                message = parsed.message;
-            }
-        } catch {
-            // Non-JSON body — keep the status-only message.
-        }
-        throw new Error(message);
+        const { message, code } = readItemFileRefusal(detail);
+        throw new DownloadRefusedError(message ?? `Server responded ${response.status}`, code);
     }
     const blob = await response.blob();
     const objectUrl = URL.createObjectURL(blob);

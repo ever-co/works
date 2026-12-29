@@ -219,6 +219,19 @@ describe('work items', () => {
             expect(failed).toContain('could not be read');
             expect(failed).not.toContain('switched off');
         });
+
+        it('keeps the last good file when the switch is not known', async () => {
+            const last = join(folder, 'last-good.csv');
+            writeFileSync(last, 'name\nLamp\n');
+            api.getItemExportSettings.mockResolvedValue({
+                export_enabled: false,
+                unavailable: true,
+            });
+
+            expect(await run(exportItemsCommand, '--output', last, '--force')).toBe(1);
+            expect(failed).toContain('could not be read');
+            expect(readFileSync(last, 'utf8')).toBe('name\nLamp\n');
+        });
     });
 
     describe('import', () => {

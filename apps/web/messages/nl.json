@@ -11008,7 +11008,8 @@
                         "execute": "De import kon niet worden uitgevoerd",
                         "sample": "Het voorbeeldbestand kon niet worden gedownload",
                         "sampleReason": "Het voorbeeldbestand kon niet worden gedownload: {reason}",
-                        "request": "Verzoek mislukt ({status})"
+                        "request": "Verzoek mislukt ({status})",
+                        "unavailable": "De items konden niet worden gelezen. Er is niets geïmporteerd. Probeer het opnieuw of controleer de Git-verbinding van dit Work."
                     },
                     "upload": {
                         "checking": "Bestand wordt gelezen en gecontroleerd…",
@@ -11083,7 +11084,8 @@
                     "downloadingCsv": "CSV wordt gedownload…",
                     "downloadingExcel": "Excel wordt gedownload…",
                     "failed": "Exporteren mislukt",
-                    "failedWith": "Exporteren mislukt: {reason}"
+                    "failedWith": "Exporteren mislukt: {reason}",
+                    "unavailable": "De items konden niet worden gelezen. Er is niets geëxporteerd. Probeer het opnieuw of controleer de Git-verbinding van dit Work."
                 }
             },
             "generator": {

@@ -17,6 +17,7 @@ import { cn } from '@/lib/utils/cn';
 import { downloadFromUrl } from './downloadFromUrl';
 import { safeHttpsUrl } from '@/lib/utils/safe-link';
 import { readableErrorMessage } from '@/lib/readable-error-message';
+import { isItemsUnavailable, ITEMS_UNAVAILABLE } from '@/lib/works/items-unavailable.shared';
 import { TextArrow } from '@/components/ui/text-arrow';
 import { useItemsContext } from './ItemsContext';
 
@@ -153,6 +154,20 @@ export function ItemImportWizard({ workId, isOpen, onClose }: ItemImportWizardPr
         };
     }, [isOpen, workId, reset]);
 
+    const explainRefusal = useCallback(
+        async (response: Response): Promise<string> => {
+            const refusal = await readRefusal(response);
+            if (refusal?.code === ITEMS_UNAVAILABLE) {
+                return t('errors.unavailable');
+            }
+            if (refusal?.message === undefined) {
+                return t('errors.request', { status: response.status });
+            }
+            return String(refusal.message);
+        },
+        [t],
+    );
+
     const runValidate = useCallback(
         async (chosenFile: File, currentMapping: Record<string, string>) => {
             setIsWorking(true);
@@ -168,8 +183,7 @@ export function ItemImportWizard({ workId, isOpen, onClose }: ItemImportWizardPr
                     credentials: 'include',
                 });
                 if (!response.ok) {
-                    const detail = await readErrorDetail(response);
-                    setError(detail ?? t('errors.request', { status: response.status }));
+                    setError(await explainRefusal(response));
                     return null;
                 }
                 const data = (await response.json()) as ImportValidationResponse;
@@ -185,7 +199,7 @@ export function ItemImportWizard({ workId, isOpen, onClose }: ItemImportWizardPr
                 setIsWorking(false);
             }
         },
-        [workId, t],
+        [workId, t, explainRefusal],
     );
 
     const handleFileSelected = async (chosenFile: File) => {
@@ -216,7 +230,9 @@ export function ItemImportWizard({ workId, isOpen, onClose }: ItemImportWizardPr
             await downloadFromUrl(`/api/works/${workId}/import-items/sample?format=${format}`);
         } catch (e) {
             const reason = readableErrorMessage(e, '');
-            if (reason) {
+            if (isItemsUnavailable(e)) {
+                toast.error(t('errors.unavailable'));
+            } else if (reason) {
                 toast.error(t('errors.sampleReason', { reason }));
             } else {
                 toast.error(t('errors.sample'));
@@ -243,8 +259,7 @@ export function ItemImportWizard({ workId, isOpen, onClose }: ItemImportWizardPr
                 }),
             });
             if (!response.ok) {
-                const detail = await readErrorDetail(response);
-                setError(detail ?? t('errors.request', { status: response.status }));
+                setError(await explainRefusal(response));
                 return;
             }
             const result = (await response.json()) as ImportResult;
@@ -987,6 +1002,16 @@ function ErrorBanner({ message, onDismiss }: { message: string; onDismiss: () =>
     );
 }
 
+async function readRefusal(
+    response: Response,
+): Promise<{ message?: unknown; code?: unknown } | null> {
+    try {
+        return await response.json();
+    } catch {
+        return null;
+    }
+}
+
 function stripSkippedFields(mapping: Record<string, string>): Record<string, string> {
     const out: Record<string, string> = {};
     for (const [key, value] of Object.entries(mapping)) {
@@ -995,16 +1020,4 @@ function stripSkippedFields(mapping: Record<string, string>): Record<string, str
         }
     }
     return out;
-}
-
-async function readErrorDetail(response: Response): Promise<string | null> {
-    try {
-        const data = await response.json();
-        if (data && typeof data === 'object' && 'message' in data) {
-            return String((data as { message: unknown }).message);
-        }
-    } catch {
-        // fall through
-    }
-    return null;
 }
