@@ -184,10 +184,21 @@ By default a connector's first sweep starts from the epoch watermark and each co
 | Setting       | Behaviour                                                                                                         |
 | ------------- | ----------------------------------------------------------------------------------------------------------------- |
 | `0` (default) | Backfill off.                                                                                                     |
-| `1`–`90`      | The first pull reaches that many days back.                                                                       |
+| `1`–`90`      | The first pull reaches that many days back, up to the limit below.                                                |
 | Anything else | Clamped. Negatives, `NaN` and unparseable values all resolve to `0` — a garbage window can never widen the sweep. |
 
 The ceiling is **90 days**, shared by every connector so the answer to "how far back can I go?" is the same everywhere. Slack has no `backfillDays` setting; Discord has no ingest leg at all.
+
+The first pull stops after ten pages, so a large account does not get everything. Tom's team changed 1,400 issues in 30 days: he gets the 500 that changed last, and **Bring in older items** gets the rest.
+
+| Connector            | Limit of the first pull                                                                                            |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| **Jira**             | The 500 issues that changed last.                                                                                  |
+| **Notion**           | The 500 pages that changed last, of the workspace or of each database you named.                                   |
+| **Google Workspace** | The 500 Drive files that changed last, and 500 events of each calendar. Google can't list a calendar newest first. |
+| **HubSpot**          | The 500 records of each object type that changed last. It can't bring in older items.                              |
+
+The other connectors have such a limit too, and read in the order in which their service answers.
 
 ### Bringing in older items later
 
@@ -294,7 +305,7 @@ Reference details live in [Twenty CRM API](../api/twenty-crm.md) and [Integratio
 | Nothing from Discord ever appears          | Expected. Discord is outbound only.                                                                                                                                                                  |
 | The same event appears twice               | It should not — dedupe is on `(source, sourceEventId)` per owner. Two _different accounts_ legitimately ingesting the same source event is a separate row for each, by design.                       |
 | A Slack delivery is rejected with `401`    | The receiver fails closed. Either no install is configured, the signing secret does not match, or the delivery came from a workspace no account has connected.                                       |
-| History is missing after enabling          | `backfillDays` only widens the **first** pull. Later, use [Bring in older items](#bringing-in-older-items-later).                                                                                    |
+| History is missing after enabling          | `backfillDays` only widens the **first** pull, which has [a limit](#historical-backfill). Later, use [Bring in older items](#bringing-in-older-items-later).                                         |
 | Only some Drive files or calendars show up | Check `surfaces`, `driveFolderIds` and `calendarIds` — the connector ingests exactly what they scope it to.                                                                                          |
 
 ## Related
