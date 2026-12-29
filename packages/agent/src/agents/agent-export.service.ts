@@ -78,6 +78,10 @@ export const SCHEDULE_TOO_LONG_KEPT_WARNING =
 export const MEMBERSHIPS_NOT_SAVED_WARNING =
     'The teams of the Missions, Ideas and Works the Agent belongs to were not updated. Import the file again and replace the Agent.';
 
+/** A renamed copy: importing the file again to replace would overwrite the Agent it was kept apart from. */
+export const COPY_MEMBERSHIPS_NOT_SAVED_WARNING =
+    'The teams of the Missions, Ideas and Works the Agent belongs to were not updated. Delete this Agent, then import the file again.';
+
 /** The longest schedule an Agent stores, as a save allows. */
 const CADENCE_MAX_LENGTH = 64;
 
@@ -721,7 +725,11 @@ export class AgentExportService {
         ) {
             const saved = await this.saveMemberships(created.id, envelope.runtime.targets);
             if (!saved) {
-                warnings.push(MEMBERSHIPS_NOT_SAVED_WARNING);
+                const isRenamedCopy = conflictResolution === 'renamed';
+                const warning = isRenamedCopy
+                    ? COPY_MEMBERSHIPS_NOT_SAVED_WARNING
+                    : MEMBERSHIPS_NOT_SAVED_WARNING;
+                warnings.push(warning);
                 leftOut.push('memberships');
             }
         }

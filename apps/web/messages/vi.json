@@ -3223,6 +3223,7 @@
                 "scheduleLeftOut": "Lịch của Agent không dùng được nên đã bị bỏ qua. Hãy đặt lịch mới trong cài đặt.",
                 "scheduleKept": "Lịch trong tệp không dùng được nên lịch của Agent vẫn giữ nguyên.",
                 "teamsNotUpdated": "Các nhóm mà Agent này thuộc về chưa được cập nhật. Hãy nhập lại tệp và chọn thay thế Agent.",
+                "teamsNotUpdatedCopy": "Các nhóm mà Agent này thuộc về chưa được cập nhật. Hãy xóa Agent này rồi nhập lại tệp.",
                 "refusal": {
                     "nameTaken": "Đã có Agent trùng tên nên không có gì được nhập. Hãy chọn cách xử lý khi tên đã được dùng.",
                     "placeMissing": "Không tìm thấy Sứ mệnh, Ý tưởng hoặc Work này, hoặc nó không phải của bạn. Hãy chọn nơi khác.",

@@ -302,6 +302,8 @@ export type ImportAgentResult =
           scheduleLeftOut: boolean;
           /** The teams of its Missions, Ideas and Works do not list the Agent as the file says. */
           teamsNotUpdated?: boolean;
+          /** The name was taken, so this is a second Agent beside the one that has it. */
+          renamed?: boolean;
       }
     | { ok: false; reason: ImportAgentRefusal };
 
@@ -339,6 +341,7 @@ export async function importAgentAction(
             replaced: result.conflictResolution === 'overwritten',
             scheduleLeftOut: isScheduleLeftOut(result),
             teamsNotUpdated: result.leftOut?.includes('memberships') ?? false,
+            renamed: result.conflictResolution === 'renamed',
         };
     } catch (error) {
         return { ok: false, reason: importRefusalOf(error) };

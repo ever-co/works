@@ -3223,6 +3223,7 @@
                 "scheduleLeftOut": "Zamanlaması kullanılamadı ve atlandı. Ayarlarından yeni bir tane belirleyin.",
                 "scheduleKept": "Dosyadaki zamanlama kullanılamadı, bu yüzden Ajanın zamanlaması olduğu gibi kaldı.",
                 "teamsNotUpdated": "Ait olduğu ekipler güncellenmedi. Dosyayı yeniden içe aktarın ve ajanı değiştirmeyi seçin.",
+                "teamsNotUpdatedCopy": "Ait olduğu ekipler güncellenmedi. Bu ajanı silin, sonra dosyayı yeniden içe aktarın.",
                 "refusal": {
                     "nameTaken": "Bu adda bir Ajan zaten var, bu yüzden hiçbir şey içe aktarılmadı. Ad kullanılıyorsa ne olacağını seçin.",
                     "placeMissing": "Bu Misyon, Fikir veya Work bulunamadı ya da size ait değil. Başka bir yer seçin.",
