@@ -1,7 +1,7 @@
 # Feature Specification: Integration API v1
 
 **Feature ID**: `integrations-api-v1`
-**Status**: `Draft` — contract `v1-draft.18`; P1 resources live, P2 Ideas (EW-P2-1), Goals (EW-P2-2), Project Works (EW-P2-4), Missions (EW-P2-5) and organization create (EW-P2-6), P3 inbox (+ the integration inbox push, CR-15), P4 email
+**Status**: `Draft` — contract `v1-draft.19`; P1 resources live, P2 Ideas (EW-P2-1), Goals (EW-P2-2), Project Works (EW-P2-4), Missions (EW-P2-5) and organization create (EW-P2-6), P3 inbox (+ the integration inbox push, CR-15), P4 email
 **Created**: 2026-10-15
 **Last updated**: 2026-12-20
 **Owner**: Product (Ruslan); contract owner: the Ever Works integration lane
@@ -809,3 +809,14 @@ Both routes require current approval and return `Cache-Control: no-store` on suc
 method or operation returns `403 never_for_ever_si`. Missing or withdrawn approval returns `403 consent_missing`.
 If the service cannot verify approval, it returns `503 consent_unavailable`. Stop the operation until current
 permission can be verified. No scopes or operations change for other integration keys.
+
+## 21. Changes in `v1-draft.19` (CR-17, answer address of an email)
+
+Additive. An email can ask for answers at another address than its sender's (`Reply-To`), and an integration can now
+pass that address on.
+
+- **New optional field**: `message.replyTo` of `POST /email/inbound`
+  ([`InboundEmail`](./contract/schemas/requests.schema.json)), up to 100 bare addresses of at most 254 characters.
+- An answer to that email goes to these addresses. Without the field, or with an empty list, it goes to `from` as
+  before: a client that does not send `replyTo` gets what it got before.
+- The email message DTO does not show the field. No route, scope, event or error changes.
