@@ -6988,7 +6988,8 @@
                     "generating": "In Bearbeitung",
                     "completed": "Abgeschlossen",
                     "failed": "Fehlgeschlagen",
-                    "cancelled": "Abgebrochen"
+                    "cancelled": "Abgebrochen",
+                    "projects": "Projekte"
                 },
                 "status": {
                     "notStarted": "Nicht begonnen",

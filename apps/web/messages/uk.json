@@ -6604,7 +6604,8 @@
                     "generating": "У процесі",
                     "completed": "Завершено",
                     "failed": "Помилка",
-                    "cancelled": "Скасовано"
+                    "cancelled": "Скасовано",
+                    "projects": "Проєкти"
                 },
                 "status": {
                     "notStarted": "Не розпочато",

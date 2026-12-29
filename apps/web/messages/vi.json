@@ -6604,7 +6604,8 @@
                     "generating": "Đang tiến hành",
                     "completed": "Hoàn thành",
                     "failed": "Thất bại",
-                    "cancelled": "Đã hủy"
+                    "cancelled": "Đã hủy",
+                    "projects": "Dự án"
                 },
                 "status": {
                     "notStarted": "Chưa bắt đầu",

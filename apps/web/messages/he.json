@@ -6988,7 +6988,8 @@
                     "generating": "בתהליך",
                     "completed": "הושלם",
                     "failed": "נכשל",
-                    "cancelled": "בוטל"
+                    "cancelled": "בוטל",
+                    "projects": "פרויקטים"
                 },
                 "status": {
                     "notStarted": "לא התחיל",

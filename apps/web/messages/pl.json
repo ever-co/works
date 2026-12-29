@@ -6604,7 +6604,8 @@
                     "generating": "W toku",
                     "completed": "Ukończone",
                     "failed": "Nieudane",
-                    "cancelled": "Anulowane"
+                    "cancelled": "Anulowane",
+                    "projects": "Projekty"
                 },
                 "status": {
                     "notStarted": "Nie rozpoczęto",

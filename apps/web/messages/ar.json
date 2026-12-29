@@ -6988,7 +6988,8 @@
                     "generating": "قيد التنفيذ",
                     "completed": "مكتمل",
                     "failed": "فشل",
-                    "cancelled": "ملغي"
+                    "cancelled": "ملغي",
+                    "projects": "المشاريع"
                 },
                 "status": {
                     "notStarted": "لم يبدأ",

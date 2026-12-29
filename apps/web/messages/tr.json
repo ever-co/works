@@ -6604,7 +6604,8 @@
                     "generating": "Devam Ediyor",
                     "completed": "Tamamlandı",
                     "failed": "Başarısız",
-                    "cancelled": "İptal edildi"
+                    "cancelled": "İptal edildi",
+                    "projects": "Projeler"
                 },
                 "status": {
                     "notStarted": "Başlamadı",

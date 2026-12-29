@@ -6604,7 +6604,8 @@
                     "generating": "กำลังดำเนินการ",
                     "completed": "เสร็จสิ้น",
                     "failed": "ล้มเหลว",
-                    "cancelled": "ยกเลิก"
+                    "cancelled": "ยกเลิก",
+                    "projects": "โปรเจกต์"
                 },
                 "status": {
                     "notStarted": "ยังไม่เริ่ม",

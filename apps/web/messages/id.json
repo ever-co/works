@@ -6604,7 +6604,8 @@
                     "generating": "Sedang Berjalan",
                     "completed": "Selesai",
                     "failed": "Gagal",
-                    "cancelled": "Dibatalkan"
+                    "cancelled": "Dibatalkan",
+                    "projects": "Proyek"
                 },
                 "status": {
                     "notStarted": "Belum dimulai",

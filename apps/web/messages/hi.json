@@ -6604,7 +6604,8 @@
                     "generating": "प्रगति में",
                     "completed": "पूर्ण",
                     "failed": "विफल",
-                    "cancelled": "रद्द"
+                    "cancelled": "रद्द",
+                    "projects": "परियोजनाएँ"
                 },
                 "status": {
                     "notStarted": "शुरू नहीं",

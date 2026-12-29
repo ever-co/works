@@ -5,6 +5,7 @@ import { cn } from '@/lib/utils/cn';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { useTranslations } from 'next-intl';
+import { workKindHasRepository } from '@ever-works/contracts';
 import type { Work } from '@/lib/api/work';
 import { GenerateStatusType, WorkScheduleStatus } from '@/lib/api/enums';
 import {
@@ -16,17 +17,20 @@ import {
     OctagonMinus,
     AlertTriangle,
     ChevronDown,
+    ClipboardList,
     type LucideIcon,
 } from 'lucide-react';
 import { ShowDateTime } from '@/components/ui/show-datetime';
 import { markdownExcerpt } from '@/lib/markdown/markdown-excerpt';
 import { workAccount } from '@/lib/works/work-account.shared';
+import { WorkKindBadge } from './shared/WorkKindBadge';
 
 const MAX_VISIBLE = 15;
 
 // ─── Column definitions ────────────────────────────────────────────────────
 
-type ColumnKey = 'not_started' | 'scheduled' | 'generating' | 'completed' | 'failed' | 'cancelled';
+type ColumnKey =
+    'projects' | 'not_started' | 'scheduled' | 'generating' | 'completed' | 'failed' | 'cancelled';
 
 interface ColumnDef {
     key: ColumnKey;
@@ -37,6 +41,18 @@ interface ColumnDef {
     cardBorderClass: string;
     iconColorClass: string;
 }
+
+/** Nothing is generated for a Project, so it has no place among the other columns. */
+const PROJECTS_COLUMN: ColumnDef = {
+    key: 'projects',
+    icon: ClipboardList,
+    dotClass: 'bg-lime-500 dark:bg-lime-400',
+    headerClass: 'bg-lime-50 dark:bg-lime-950/30 border-lime-200 dark:border-lime-800/40',
+    countClass: 'bg-lime-100 dark:bg-lime-900/40 text-lime-700 dark:text-lime-300',
+    cardBorderClass:
+        'border-lime-200/60 dark:border-lime-800/30 hover:border-lime-300 dark:hover:border-lime-700/50',
+    iconColorClass: 'text-lime-500 dark:text-lime-400',
+};
 
 const COLUMNS: ColumnDef[] = [
     {
@@ -106,6 +122,8 @@ const COLUMNS: ColumnDef[] = [
 // ─── Work → column assignment ──────────────────────────────────────────────
 
 function getWorkColumn(work: Work): ColumnKey {
+    if (!workKindHasRepository(work.kind)) return 'projects';
+
     const status = work.generateStatus?.status;
 
     if (status === GenerateStatusType.GENERATING) return 'generating';
@@ -138,7 +156,7 @@ function KanbanCard({ work, col }: KanbanCardProps) {
     const account = workAccount(work);
     const status = work.generateStatus?.status;
     const isGenerating = status === GenerateStatusType.GENERATING;
-    const hasWarnings = !!work.generateStatus?.warnings?.length;
+    const isProject = col.key === 'projects';
 
     return (
         <Link
@@ -171,9 +189,11 @@ function KanbanCard({ work, col }: KanbanCardProps) {
                         </p>
                     )}
                 </div>
-                <span className="shrink-0 text-[10px] font-medium text-text-muted dark:text-text-muted-dark bg-surface dark:bg-white/5 px-1.5 py-0.5 rounded-full">
-                    {t('items', { count: work.itemsCount || 0 })}
-                </span>
+                {!isProject && (
+                    <span className="shrink-0 text-[10px] font-medium text-text-muted dark:text-text-muted-dark bg-surface dark:bg-white/5 px-1.5 py-0.5 rounded-full">
+                        {t('items', { count: work.itemsCount || 0 })}
+                    </span>
+                )}
             </div>
 
             {/* Description */}
@@ -192,7 +212,11 @@ function KanbanCard({ work, col }: KanbanCardProps) {
 
             {/* Footer */}
             <div className="flex items-center justify-between pt-2 border-t border-border dark:border-border-dark mt-auto">
-                <StatusBadge work={work} col={col} />
+                {isProject ? (
+                    <WorkKindBadge kind={work.kind} />
+                ) : (
+                    <StatusBadge work={work} col={col} />
+                )}
                 {work.updatedAt && (
                     <span className="text-[10px] text-text-muted dark:text-text-muted-dark shrink-0 ms-2">
                         <ShowDateTime value={work.updatedAt} customFormatter={formatDate} />
@@ -356,18 +380,25 @@ interface WorksKanbanViewProps {
 
 export function WorksKanbanView({ works }: WorksKanbanViewProps) {
     const grouped = useMemo(() => {
-        const map = new Map<ColumnKey, Work[]>(COLUMNS.map((c) => [c.key, []]));
+        const map = new Map<ColumnKey, Work[]>();
         for (const work of works) {
-            map.get(getWorkColumn(work))!.push(work);
+            const key = getWorkColumn(work);
+            const inColumn = map.get(key);
+            if (inColumn) {
+                inColumn.push(work);
+            } else {
+                map.set(key, [work]);
+            }
         }
         return map;
     }, [works]);
+    const columns = grouped.has('projects') ? [PROJECTS_COLUMN, ...COLUMNS] : COLUMNS;
 
     return (
         <div className="w-full overflow-x-auto pb-2">
             <div className="flex gap-3 min-w-[900px]">
-                {COLUMNS.map((col) => (
-                    <KanbanColumn key={col.key} col={col} works={grouped.get(col.key)!} />
+                {columns.map((col) => (
+                    <KanbanColumn key={col.key} col={col} works={grouped.get(col.key) ?? []} />
                 ))}
             </div>
         </div>
