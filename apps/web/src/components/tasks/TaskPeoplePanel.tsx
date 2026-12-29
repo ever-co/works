@@ -6,11 +6,13 @@ import { Bot, Loader2, Plus, User, X } from 'lucide-react';
 import {
     decideTaskApprovalAction,
     removeTaskPersonAction,
+    retryAgentReviewAction,
     type TaskPeopleResult,
 } from '@/app/actions/task-people';
 import { Button } from '@/components/ui/button';
 import { useRouter } from '@/i18n/navigation';
 import type {
+    TaskAgentLastReview,
     TaskApprovalDecision,
     TaskApprovingPerson,
     TaskPeople,
@@ -21,6 +23,7 @@ import type {
 import { taskRefusalText } from '@/lib/tasks/task-refusal-text.shared';
 import { useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
+import { TaskAgentReview } from './TaskAgentReview';
 import { TaskOwnReview } from './TaskOwnReview';
 import { TaskPersonDialog } from './TaskPersonDialog';
 
@@ -70,6 +73,13 @@ function reviewOf(person: AnyPerson): { answeredAt: string | null; feedback: str
     const answeredAt = 'decidedAt' in person ? person.decidedAt : null;
     const feedback = 'feedback' in person ? person.feedback : null;
     return { answeredAt: answeredAt ?? null, feedback: feedback ?? null };
+}
+
+/** The review by an Agent the Task waits for. An answered one says it in the Agent's state. */
+function awaitedAgentReview(person: AnyPerson, inReview: boolean): TaskAgentLastReview | null {
+    const review = 'lastReview' in person ? person.lastReview : null;
+    const isAwaited = inReview && 'state' in person && person.state === 'pending';
+    return isAwaited ? (review ?? null) : null;
 }
 
 export function TaskPeopleLoading() {
@@ -133,6 +143,8 @@ export function TaskPeoplePanel({
         void change(person.id, () => removeTaskPersonAction(taskId, role, person.id));
     const decide = (decision: TaskApprovalDecision) =>
         void change(decision, () => decideTaskApprovalAction(taskId, decision));
+    const askAgain = (review: TaskAgentLastReview) =>
+        void change(review.id, () => retryAgentReviewAction(taskId, review.id));
 
     if (!people) {
         return (
@@ -212,10 +224,13 @@ export function TaskPeoplePanel({
                                         person={person}
                                         role={role}
                                         state={stateToShow(role, person, inReview)}
+                                        agentReview={awaitedAgentReview(person, inReview)}
+                                        busy={busy}
                                         isMe={isMe(person)}
                                         removing={busy === person.id}
                                         locked={locked}
                                         onRemove={canChange ? () => remove(role, person) : null}
+                                        onAskAgain={canChange ? askAgain : null}
                                     />
                                 ))}
                             </ul>
@@ -299,18 +314,24 @@ function PersonRow({
     person,
     role,
     state,
+    agentReview,
     isMe,
+    busy,
     removing,
     locked,
     onRemove,
+    onAskAgain,
 }: {
     person: AnyPerson;
     role: TaskRole;
     state: PersonState | null;
+    agentReview: TaskAgentLastReview | null;
     isMe: boolean;
+    busy: string | null;
     removing: boolean;
     locked: boolean;
     onRemove: (() => void) | null;
+    onAskAgain: ((review: TaskAgentLastReview) => void) | null;
 }) {
     const t = useTranslations('dashboard.tasksPage.people');
     const Icon = person.type === 'agent' ? Bot : User;
@@ -353,6 +374,14 @@ function PersonRow({
                 )}
             </div>
             {role === 'reviewers' && <ReviewAnswer person={person} />}
+            {agentReview && (
+                <TaskAgentReview
+                    review={agentReview}
+                    sending={busy === agentReview.id}
+                    locked={locked}
+                    onAskAgain={onAskAgain && (() => onAskAgain(agentReview))}
+                />
+            )}
         </li>
     );
 }

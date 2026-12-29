@@ -4196,6 +4196,20 @@
                     "hint": "Tulis apa yang belum benar. Pemiliknya diberi tahu, dan eksekusi berikutnya dari Tugas ini menerima masukan Anda.",
                     "send": "Kirim",
                     "advice": "Jawaban Anda adalah saran. Hanya pemberi persetujuan yang dapat menahan Tugas."
+                },
+                "agentReview": {
+                    "running": "Peninjauan sedang berjalan.",
+                    "agentGone": "Peninjauan tidak berjalan: Agen ini sudah tidak ada. Pilih yang lain.",
+                    "ownWork": "Peninjauan tidak berjalan: Agen ini sendiri mengerjakan Tugas ini. Pilih yang lain.",
+                    "noRuntime": "Peninjauan tidak berjalan: di sini belum ada yang disiapkan untuk menjalankan Agen.",
+                    "ownComputer": "Peninjauan tidak berjalan: Agen ini bekerja di komputer pribadi, dan peninjauan tidak dapat berjalan di sana.",
+                    "notStarted": "Peninjauan tidak berjalan: tidak dapat dimulai.",
+                    "runFailed": "Peninjauan berhenti karena kesalahan sebelum ada jawaban.",
+                    "stopped": "Seseorang menghentikan peninjauan sebelum ada jawaban.",
+                    "noAnswer": "Peninjauan berakhir tanpa jawaban.",
+                    "newCommit": "Ada commit baru selama peninjauan, jadi jawabannya tidak dihitung.",
+                    "limitReached": "Tugas ini sudah memakai semua peninjauan otomatisnya.",
+                    "askAgain": "Minta lagi"
                 }
             },
             "activity": {
@@ -4509,7 +4523,10 @@
                 "notPermitted": "Hanya pemilik, penerima tugas, pemberi persetujuan, dan peninjau Tugas ini yang dapat memindahkannya. Mintalah kepada salah satu dari mereka.",
                 "approvalNotAsked": "Hanya orang yang dimintai persetujuan yang dapat menyetujui atau menolak Tugas ini. Mintalah pemiliknya menambahkan Anda sebagai pemberi persetujuan.",
                 "reviewNotAsked": "Hanya orang yang diminta meninjau Tugas ini yang dapat menjawab. Mintalah pemiliknya menambahkan Anda sebagai peninjau.",
-                "notInReview": "Tugas ini tidak sedang diperiksa. Pindahkan ke Diperiksa, lalu setujui atau tolak."
+                "notInReview": "Tugas ini tidak sedang diperiksa. Pindahkan ke Diperiksa, lalu setujui atau tolak.",
+                "reviewLimitReached": "Tugas ini sudah memakai semua peninjauan otomatisnya. Minta seseorang untuk menyetujuinya.",
+                "reviewNotPossible": "Agen tidak dapat meninjau Tugas ini dalam keadaan sekarang. Pastikan pull request-nya terbuka dan tidak terlalu besar, atau pilih yang lain.",
+                "reviewTryLater": "Peninjauan tidak dapat dimulai saat ini. Coba lagi dalam beberapa menit."
             }
         },
         "workflowEditor": {

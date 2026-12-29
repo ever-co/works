@@ -8,17 +8,19 @@ const removeTaskPersonAction = vi.fn();
 const decideTaskApprovalAction = vi.fn();
 const answerTaskReviewAction = vi.fn();
 const listPeopleToAddAction = vi.fn();
+const retryAgentReviewAction = vi.fn();
 vi.mock('@/app/actions/task-people', () => ({
     addTaskPersonAction: (...args: unknown[]) => addTaskPersonAction(...args),
     removeTaskPersonAction: (...args: unknown[]) => removeTaskPersonAction(...args),
     decideTaskApprovalAction: (...args: unknown[]) => decideTaskApprovalAction(...args),
     answerTaskReviewAction: (...args: unknown[]) => answerTaskReviewAction(...args),
     listPeopleToAddAction: (...args: unknown[]) => listPeopleToAddAction(...args),
+    retryAgentReviewAction: (...args: unknown[]) => retryAgentReviewAction(...args),
 }));
 const refresh = vi.fn();
 vi.mock('@/i18n/navigation', () => ({ Link: 'a', useRouter: () => ({ refresh }) }));
 
-import type { TaskPeople } from '@/lib/api/task-people.shared';
+import type { TaskAgentLastReview, TaskPeople } from '@/lib/api/task-people.shared';
 import { TaskPeoplePanel } from './TaskPeoplePanel';
 
 const PEOPLE: TaskPeople = {
@@ -29,6 +31,20 @@ const PEOPLE: TaskPeople = {
     ],
     approvers: [{ id: 'row-4', type: 'user', actorId: 'marie', name: 'Marie', state: 'pending' }],
 };
+
+/** The Task waits for the approval of the Agent Critic. */
+function waitingForCritic(review: Partial<TaskAgentLastReview>): TaskPeople {
+    const lastReview: TaskAgentLastReview = {
+        id: 'review-1',
+        status: 'not-run',
+        reason: 'not-started',
+        at: '2026-12-28T09:00:00.000Z',
+        askAgain: 'yes',
+        ...review,
+    };
+    const critic = { id: 'row-5', type: 'agent', actorId: 'agent-2', name: 'Critic' } as const;
+    return { ...PEOPLE, approvers: [{ ...critic, state: 'pending', lastReview }] };
+}
 
 function show(given: {
     people?: TaskPeople | null;
@@ -84,6 +100,38 @@ describe('TaskPeoplePanel', () => {
 
         expect(decideTaskApprovalAction).toHaveBeenCalledWith('t-1', 'approved');
         expect(refresh).toHaveBeenCalled();
+    });
+
+    it('says why an Agent did not review, and lets the owner ask again', async () => {
+        show({ people: waitingForCritic({}), canChange: true });
+        retryAgentReviewAction.mockResolvedValue({ ok: false, code: 'TASK_REVIEW_TRY_LATER' });
+        expect(
+            screen.getByText('The review did not run: it could not be started.'),
+        ).toBeInTheDocument();
+
+        await click(screen.getByRole('button', { name: 'Ask again' }));
+
+        expect(retryAgentReviewAction).toHaveBeenCalledWith('t-1', 'review-1');
+        expect(screen.getByRole('alert')).toHaveTextContent(
+            messages.dashboard.tasksPage.refusal.reviewTryLater,
+        );
+    });
+
+    it.each([
+        ['the limit is reached', { askAgain: 'limit' }, true, 'used all its automatic reviews'],
+        [
+            'the Agent is gone',
+            { reason: 'agent-gone', askAgain: 'no' },
+            true,
+            'Choose somebody else',
+        ],
+        ['the reader does not own the Task', {}, false, 'could not be started'],
+        ['the review runs', { status: 'running', askAgain: 'no' }, true, 'The review is running.'],
+    ] as const)('offers no new review when %s', (_when, review, canChange, words) => {
+        show({ people: waitingForCritic(review), canChange });
+
+        expect(screen.getByText(new RegExp(words))).toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: 'Ask again' })).not.toBeInTheDocument();
     });
 
     it('offers the other answer to a person who already gave one', () => {

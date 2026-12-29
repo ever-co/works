@@ -4196,6 +4196,20 @@
                     "hint": "Hãy viết điều gì chưa đúng. Chủ sở hữu sẽ được thông báo, và lượt chạy tiếp theo của Task này sẽ nhận góp ý của bạn.",
                     "send": "Gửi",
                     "advice": "Câu trả lời của bạn là lời khuyên. Chỉ người phê duyệt mới có thể giữ Task lại."
+                },
+                "agentReview": {
+                    "running": "Đang xem xét.",
+                    "agentGone": "Lượt xem xét không chạy: Agent này không còn tồn tại. Hãy chọn người khác.",
+                    "ownWork": "Lượt xem xét không chạy: chính Agent này đã làm Task. Hãy chọn người khác.",
+                    "noRuntime": "Lượt xem xét không chạy: ở đây chưa thiết lập gì để chạy Agent.",
+                    "ownComputer": "Lượt xem xét không chạy: Agent này làm việc trên máy tính cá nhân, và không thể chạy xem xét ở đó.",
+                    "notStarted": "Lượt xem xét không chạy: không thể bắt đầu.",
+                    "runFailed": "Lượt xem xét dừng vì lỗi trước khi có câu trả lời.",
+                    "stopped": "Có người đã dừng lượt xem xét trước khi có câu trả lời.",
+                    "noAnswer": "Lượt xem xét kết thúc mà không có câu trả lời.",
+                    "newCommit": "Có commit mới trong lúc xem xét nên câu trả lời không được tính.",
+                    "limitReached": "Task này đã dùng hết các lượt xem xét tự động.",
+                    "askAgain": "Yêu cầu lại"
                 }
             },
             "activity": {
@@ -4509,7 +4523,10 @@
                 "notPermitted": "Chỉ chủ sở hữu, người được giao, người phê duyệt và người xem xét của Task này mới có thể di chuyển nó. Hãy nhờ một người trong số họ.",
                 "approvalNotAsked": "Chỉ người được yêu cầu phê duyệt mới có thể phê duyệt hoặc từ chối Task này. Hãy nhờ chủ sở hữu thêm bạn làm người phê duyệt.",
                 "reviewNotAsked": "Chỉ người được nhờ xem xét Task này mới có thể trả lời. Hãy nhờ chủ sở hữu thêm bạn làm người xem xét.",
-                "notInReview": "Task này không ở trạng thái xem xét. Hãy chuyển nó sang Đang xem xét, rồi phê duyệt hoặc từ chối."
+                "notInReview": "Task này không ở trạng thái xem xét. Hãy chuyển nó sang Đang xem xét, rồi phê duyệt hoặc từ chối.",
+                "reviewLimitReached": "Task này đã dùng hết các lượt xem xét tự động. Hãy nhờ một người phê duyệt.",
+                "reviewNotPossible": "Agent không thể xem xét Task này như hiện tại. Hãy kiểm tra xem pull request có đang mở và không quá lớn, hoặc chọn người khác.",
+                "reviewTryLater": "Hiện không thể bắt đầu xem xét. Hãy thử lại sau vài phút."
             }
         },
         "workflowEditor": {

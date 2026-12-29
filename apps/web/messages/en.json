@@ -4441,6 +4441,20 @@
                     "hint": "Write what is not right yet. The owner is told, and the next run of this Task gets your words.",
                     "send": "Send",
                     "advice": "Your answer is advice. Only approvers can hold the Task."
+                },
+                "agentReview": {
+                    "running": "The review is running.",
+                    "agentGone": "The review did not run: this Agent no longer exists. Choose somebody else.",
+                    "ownWork": "The review did not run: this Agent worked on the Task itself. Choose somebody else.",
+                    "noRuntime": "The review did not run: nothing is set up here to run Agents.",
+                    "ownComputer": "The review did not run: this Agent works on a personal computer, and reviews cannot run there.",
+                    "notStarted": "The review did not run: it could not be started.",
+                    "runFailed": "The review stopped with an error before it had an answer.",
+                    "stopped": "Somebody stopped the review before it had an answer.",
+                    "noAnswer": "The review ended without an answer.",
+                    "newCommit": "A new commit came during the review, so its answer did not count.",
+                    "limitReached": "This Task has used all its automatic reviews.",
+                    "askAgain": "Ask again"
                 }
             },
             "activity": {
@@ -4754,7 +4768,10 @@
                 "notPermitted": "Only the owner, assignees, approvers and reviewers of this Task can move it. Ask one of them.",
                 "approvalNotAsked": "Only a person asked to approve this Task can approve or reject it. Ask the owner to add you as an approver.",
                 "reviewNotAsked": "Only a person asked to review this Task can answer the review. Ask the owner to add you as a reviewer.",
-                "notInReview": "This Task is not in review. Move it to In review, then approve or reject it."
+                "notInReview": "This Task is not in review. Move it to In review, then approve or reject it.",
+                "reviewLimitReached": "This Task has used all its automatic reviews. Ask a person to approve it.",
+                "reviewNotPossible": "An Agent cannot review this Task as it is now. Check that its pull request is open and not too large, or choose somebody else.",
+                "reviewTryLater": "The review could not be started right now. Try again in a few minutes."
             }
         },
         "workflowEditor": {

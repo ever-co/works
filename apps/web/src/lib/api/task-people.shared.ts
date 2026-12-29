@@ -24,8 +24,31 @@ export interface TaskReviewingPerson extends TaskPerson {
     feedback?: string | null;
 }
 
+/** Why an Agent gave no answer about the work it was asked to review. */
+export type AgentReviewProblem =
+    | 'agent-gone'
+    | 'own-work'
+    | 'no-runtime'
+    | 'own-computer'
+    | 'not-started'
+    | 'run-failed'
+    | 'stopped'
+    | 'no-answer'
+    | 'new-commit';
+
+/** The newest review of a Task by one Agent. */
+export interface TaskAgentLastReview {
+    id: string;
+    status: 'running' | 'answered' | 'not-run';
+    reason: AgentReviewProblem | null;
+    at: string;
+    /** `limit` = the Task has used all its automatic reviews. */
+    askAgain: 'yes' | 'limit' | 'no';
+}
+
 export interface TaskApprovingPerson extends TaskPerson {
     state: 'pending' | TaskApprovalDecision;
+    lastReview?: TaskAgentLastReview | null;
 }
 
 /** `GET /api/tasks/:id/people`. */

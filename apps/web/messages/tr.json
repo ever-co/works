@@ -4196,6 +4196,20 @@
                     "hint": "Neyin henüz doğru olmadığını yazın. Sahibine bildirim gider ve bu Görevin sonraki çalıştırması yazdıklarınızı alır.",
                     "send": "Gönder",
                     "advice": "Yanıtınız bir öneridir. Görevi yalnızca onaylayanlar bekletebilir."
+                },
+                "agentReview": {
+                    "running": "Gözden geçirme sürüyor.",
+                    "agentGone": "Gözden geçirme yapılmadı: bu Ajan artık yok. Başka birini seçin.",
+                    "ownWork": "Gözden geçirme yapılmadı: bu Ajan Görev üzerinde kendisi çalıştı. Başka birini seçin.",
+                    "noRuntime": "Gözden geçirme yapılmadı: burada Ajanları çalıştıracak bir şey ayarlanmamış.",
+                    "ownComputer": "Gözden geçirme yapılmadı: bu Ajan kişisel bir bilgisayarda çalışıyor ve orada gözden geçirme yapılamıyor.",
+                    "notStarted": "Gözden geçirme yapılmadı: başlatılamadı.",
+                    "runFailed": "Gözden geçirme, yanıt vermeden önce bir hatayla durdu.",
+                    "stopped": "Birisi gözden geçirmeyi yanıt vermeden önce durdurdu.",
+                    "noAnswer": "Gözden geçirme yanıtsız sona erdi.",
+                    "newCommit": "Gözden geçirme sırasında yeni bir commit geldi, bu yüzden yanıtı sayılmadı.",
+                    "limitReached": "Bu Görev tüm otomatik gözden geçirmelerini kullandı.",
+                    "askAgain": "Tekrar iste"
                 }
             },
             "activity": {
@@ -4509,7 +4523,10 @@
                 "notPermitted": "Bu Görevi yalnızca sahibi, atananlar, onaylayanlar ve gözden geçirenler taşıyabilir. Onlardan birinden isteyin.",
                 "approvalNotAsked": "Bu Görevi yalnızca onayı istenen bir kişi onaylayabilir veya reddedebilir. Sahibinden sizi onaylayan olarak eklemesini isteyin.",
                 "reviewNotAsked": "Yalnızca bu Görevi gözden geçirmesi istenen bir kişi yanıt verebilir. Sahibinden sizi gözden geçiren olarak eklemesini isteyin.",
-                "notInReview": "Bu Görev incelemede değil. Önce İncelemede durumuna taşıyın, sonra onaylayın veya reddedin."
+                "notInReview": "Bu Görev incelemede değil. Önce İncelemede durumuna taşıyın, sonra onaylayın veya reddedin.",
+                "reviewLimitReached": "Bu Görev tüm otomatik gözden geçirmelerini kullandı. Onaylaması için bir kişiden isteyin.",
+                "reviewNotPossible": "Bir Ajan bu Görevi şu haliyle gözden geçiremez. Pull request'inin açık ve çok büyük olmadığını kontrol edin ya da başka birini seçin.",
+                "reviewTryLater": "Gözden geçirme şu anda başlatılamadı. Birkaç dakika sonra yeniden deneyin."
             }
         },
         "workflowEditor": {

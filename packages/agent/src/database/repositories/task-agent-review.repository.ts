@@ -7,7 +7,6 @@ import {
     type TaskAgentReviewState,
 } from '../../entities/task-agent-review.entity';
 import { TaskApprover } from '../../entities/task-approver.entity';
-import { agentReviewClaimKey } from '../../tasks-domain/task-agent-review';
 import { serializeOnSingleConnection } from './single-connection-write-queue';
 
 export interface ClaimAgentReviewInput {
@@ -249,6 +248,31 @@ export class TaskAgentReviewRepository {
     async findByClaimKey(taskId: string, claimKey: string): Promise<TaskAgentReview | null> {
         return this.repository.findOne({
             where: { taskId, claimKey: claimKey.slice(0, TASK_AGENT_REVIEW_CLAIM_KEY_MAX_CHARS) },
+        });
+    }
+
+    /** THROWS on a read failure. */
+    async findById(id: string): Promise<TaskAgentReview | null> {
+        return this.repository.findOne({ where: { id } });
+    }
+
+    /** The review a run was started for, whatever its state. THROWS on a read failure. */
+    async findByRunId(runId: string): Promise<TaskAgentReview | null> {
+        return this.repository.findOne({ where: { runId } });
+    }
+
+    /**
+     * Every review of one commit by one Agent, the first one first: more than one when a person
+     * asked for it again. THROWS on a read failure.
+     */
+    async listForReviewerHead(
+        taskId: string,
+        reviewerAgentId: string,
+        headSha: string,
+    ): Promise<TaskAgentReview[]> {
+        return this.repository.find({
+            where: { taskId, reviewerAgentId, headSha },
+            order: { slot: 'ASC' },
         });
     }
 
@@ -563,14 +587,14 @@ export class TaskAgentReviewRepository {
         const priorHead = (current.decidedHeadSha ?? '').trim();
         if (!priorHead || priorHead === input.approver.decidedHeadSha) return false;
         const mine = await reviews.findOne({ where: { id: input.reviewId } });
+        // The newest review of that head: a person can ask for a further one.
         const prior = await reviews.findOne({
             where: {
                 taskId: input.approver.taskId,
-                claimKey: agentReviewClaimKey(input.approver.reviewerAgentId, priorHead).slice(
-                    0,
-                    TASK_AGENT_REVIEW_CLAIM_KEY_MAX_CHARS,
-                ),
+                reviewerAgentId: input.approver.reviewerAgentId,
+                headSha: priorHead,
             },
+            order: { slot: 'DESC' },
         });
         if (!mine || !prior) return false;
         return Number(prior.slot) > Number(mine.slot);

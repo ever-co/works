@@ -62,37 +62,41 @@ cancelled → backlog / todo  (reopen)
 A refused move or edit carries a `code` next to `statusCode`, `error` and
 `message`:
 
-| `code`                    | Status | When                                                                                                                |
-| ------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------- |
-| `TASK_MOVE_NOT_ALLOWED`   | 400    | No move leads from the Task's status to the one asked for, or somebody else moved the Task first: load it again.    |
-| `TASK_NOT_PERMITTED`      | 403    | Moves only. The caller sees the Task but is not its owner, an assignee, an approver or a reviewer.                  |
-| `TASK_BLOCKERS_OPEN`      | 409    | The move to `in_progress` or `done` waits for open blockers.                                                        |
-| `TASK_APPROVAL_NOT_ASKED` | 403    | Approvals only. Nobody asked the caller to approve the Task.                                                        |
-| `TASK_NOT_IN_REVIEW`      | 409    | Approvals only. The Task is not `in_review`.                                                                        |
-| `TASK_BLOCK_CYCLE`        | 409    | The blocking Task asked for in `POST /api/tasks/:id/blocks` already waits for this one, directly or through others. |
-| `TASK_PARENT_CYCLE`       | 409    | The parent asked for in `PATCH /api/tasks/:id` is the Task itself or one of its sub-tasks.                          |
+| `code`                      | Status | When                                                                                                                |
+| --------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------- |
+| `TASK_MOVE_NOT_ALLOWED`     | 400    | No move leads from the Task's status to the one asked for, or somebody else moved the Task first: load it again.    |
+| `TASK_NOT_PERMITTED`        | 403    | Moves only. The caller sees the Task but is not its owner, an assignee, an approver or a reviewer.                  |
+| `TASK_BLOCKERS_OPEN`        | 409    | The move to `in_progress` or `done` waits for open blockers.                                                        |
+| `TASK_APPROVAL_NOT_ASKED`   | 403    | Approvals only. Nobody asked the caller to approve the Task.                                                        |
+| `TASK_NOT_IN_REVIEW`        | 409    | Approvals only. The Task is not `in_review`.                                                                        |
+| `TASK_REVIEW_LIMIT_REACHED` | 409    | An Agent is asked to review again, and the Task has used all its automatic reviews.                                 |
+| `TASK_REVIEW_NOT_POSSIBLE`  | 409    | An Agent is asked to review again what no Agent can review: a merged pull request, or a change too large to read.   |
+| `TASK_REVIEW_TRY_LATER`     | 409    | An Agent is asked to review again, and the pull request could not be read right now.                                |
+| `TASK_BLOCK_CYCLE`          | 409    | The blocking Task asked for in `POST /api/tasks/:id/blocks` already waits for this one, directly or through others. |
+| `TASK_PARENT_CYCLE`         | 409    | The parent asked for in `PATCH /api/tasks/:id` is the Task itself or one of its sub-tasks.                          |
 
 Other refusals have no `code`: a missing approval, for example, or the `404` that `PATCH /api/tasks/:id`
 answers to everybody but the owner.
 
 ## Members
 
-| Method | Path                                   | Description                                                                                      |
-| ------ | -------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| POST   | `/api/tasks/:id/assignees`             | Add `{assigneeType, assigneeId}`. (60/min)                                                       |
-| DELETE | `/api/tasks/:id/assignees/:assigneeId` | Remove one.                                                                                      |
-| POST   | `/api/tasks/:id/reviewers`             | Add a reviewer.                                                                                  |
-| DELETE | `/api/tasks/:id/reviewers/:reviewerId` | Remove one, by the `id` of its entry.                                                            |
-| POST   | `/api/tasks/:id/approvers`             | Add an approver.                                                                                 |
-| DELETE | `/api/tasks/:id/approvers/:approverId` | Remove one, by the `id` of its entry. The Task no longer waits for their approval.               |
-| POST   | `/api/tasks/:id/approval`              | Body: `{decision}`, `approved` or `rejected`: the caller's own answer. (60/min)                  |
-| POST   | `/api/tasks/:id/review`                | Body: `{state, feedback?}`, `approved` or `requested-changes`: the caller's own review. (60/min) |
-| GET    | `/api/tasks/:id/people`                | Assignees, reviewers and approvers with their names and what each reviewer and approver decided. |
-| POST   | `/api/tasks/:id/blocks`                | Add `{blockedByTaskId}`.                                                                         |
-| DELETE | `/api/tasks/:id/blocks/:blockId`       | Remove a blocker.                                                                                |
-| POST   | `/api/tasks/:id/relations`             | Add `{relatedTaskId, kind}` — `related` / `duplicates` / `follow-up`.                            |
-| DELETE | `/api/tasks/:id/relations/:relationId` | Remove a relation.                                                                               |
-| GET    | `/api/tasks/:id/links`                 | Blockers and relations in both directions, for everyone who may read the Task.                   |
+| Method | Path                                           | Description                                                                                      |
+| ------ | ---------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| POST   | `/api/tasks/:id/assignees`                     | Add `{assigneeType, assigneeId}`. (60/min)                                                       |
+| DELETE | `/api/tasks/:id/assignees/:assigneeId`         | Remove one.                                                                                      |
+| POST   | `/api/tasks/:id/reviewers`                     | Add a reviewer.                                                                                  |
+| DELETE | `/api/tasks/:id/reviewers/:reviewerId`         | Remove one, by the `id` of its entry.                                                            |
+| POST   | `/api/tasks/:id/approvers`                     | Add an approver.                                                                                 |
+| DELETE | `/api/tasks/:id/approvers/:approverId`         | Remove one, by the `id` of its entry. The Task no longer waits for their approval.               |
+| POST   | `/api/tasks/:id/approval`                      | Body: `{decision}`, `approved` or `rejected`: the caller's own answer. (60/min)                  |
+| POST   | `/api/tasks/:id/review`                        | Body: `{state, feedback?}`, `approved` or `requested-changes`: the caller's own review. (60/min) |
+| POST   | `/api/tasks/:id/agent-reviews/:reviewId/retry` | The owner asks an Agent once more for a review that gave no answer. (10/min)                     |
+| GET    | `/api/tasks/:id/people`                        | Assignees, reviewers and approvers with their names and what each reviewer and approver decided. |
+| POST   | `/api/tasks/:id/blocks`                        | Add `{blockedByTaskId}`.                                                                         |
+| DELETE | `/api/tasks/:id/blocks/:blockId`               | Remove a blocker.                                                                                |
+| POST   | `/api/tasks/:id/relations`                     | Add `{relatedTaskId, kind}` — `related` / `duplicates` / `follow-up`.                            |
+| DELETE | `/api/tasks/:id/relations/:relationId`         | Remove a relation.                                                                               |
+| GET    | `/api/tasks/:id/links`                         | Blockers and relations in both directions, for everyone who may read the Task.                   |
 
 An approval belongs to the person who was asked: `POST /api/tasks/:id/approval` answers the entry of the
 signed-in person and nobody else's, also not for the Task's owner. It needs the person's own session, so an API
@@ -104,6 +108,13 @@ A review works the same way with `POST /api/tasks/:id/review`, and holds no gate
 entry. The answers of people go back to `pending` when the Task enters `in_review` again.
 
 `GET /api/tasks/:id/people` answers everyone who may read the Task. `name` is `null` for a deleted account.
+
+An approver that is an Agent has a `lastReview` there, `{id, status, reason, at, askAgain}`, or `null` before its
+first review. `status` is `running`, `answered` or `not-run`, and `reason` says why it did not run: `agent-gone`,
+`own-work`, `no-runtime`, `own-computer`, `not-started`, `run-failed`, `stopped`, `no-answer` or `new-commit`.
+With `askAgain: 'yes'` the owner can send its `id` to `POST /api/tasks/:id/agent-reviews/:reviewId/retry`. That
+starts one review of the newest commit, which counts among the automatic reviews of the Task, and answers with the
+approver. A second request while that review runs starts nothing. Like an approval, it needs a person's session.
 
 `GET /api/tasks/:id/links` answers `{links, hiddenBlockers, canAdd}`. A link is `{id, kind, heldByTaskId, task, canRemove}`:
 `kind` is `blocked-by`, `blocks`, `related`, `duplicates`, `duplicated-by`, `follow-up-of` or `followed-up-by`, seen from

@@ -18,6 +18,12 @@ export const TASK_REFUSAL_CODES = [
 	'TASK_REVIEW_NOT_ASKED',
 	/** An approval, a rejection or a review of a Task that is not in review. */
 	'TASK_NOT_IN_REVIEW',
+	/** An Agent is asked to review again, and the Task has used all its automatic reviews. */
+	'TASK_REVIEW_LIMIT_REACHED',
+	/** An Agent is asked to review again what no Agent can review, for example a merged pull request. */
+	'TASK_REVIEW_NOT_POSSIBLE',
+	/** An Agent is asked to review again, and what it needs could not be read right now. */
+	'TASK_REVIEW_TRY_LATER',
 	/** The parent asked for is the Task itself or one of its sub-tasks. */
 	'TASK_PARENT_CYCLE'
 ] as const;

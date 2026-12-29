@@ -4196,6 +4196,20 @@
                     "hint": "Napisz, co jeszcze jest nie tak. Właściciel dostanie powiadomienie, a następne uruchomienie tego zadania dostanie Twoje uwagi.",
                     "send": "Wyślij",
                     "advice": "Twoja odpowiedź jest radą. Tylko zatwierdzający mogą wstrzymać zadanie."
+                },
+                "agentReview": {
+                    "running": "Recenzja trwa.",
+                    "agentGone": "Recenzja się nie odbyła: tego Agenta już nie ma. Wybierz kogoś innego.",
+                    "ownWork": "Recenzja się nie odbyła: ten Agent sam pracował nad zadaniem. Wybierz kogoś innego.",
+                    "noRuntime": "Recenzja się nie odbyła: nie skonfigurowano tu niczego do uruchamiania Agentów.",
+                    "ownComputer": "Recenzja się nie odbyła: ten Agent pracuje na prywatnym komputerze, a tam nie da się uruchomić recenzji.",
+                    "notStarted": "Recenzja się nie odbyła: nie udało się jej uruchomić.",
+                    "runFailed": "Recenzja zatrzymała się z powodu błędu, zanim dała odpowiedź.",
+                    "stopped": "Ktoś zatrzymał recenzję, zanim dała odpowiedź.",
+                    "noAnswer": "Recenzja zakończyła się bez odpowiedzi.",
+                    "newCommit": "W trakcie recenzji pojawił się nowy commit, więc jej odpowiedź się nie liczyła.",
+                    "limitReached": "To zadanie wykorzystało wszystkie automatyczne recenzje.",
+                    "askAgain": "Poproś ponownie"
                 }
             },
             "activity": {
@@ -4509,7 +4523,10 @@
                 "notPermitted": "Tylko właściciel, osoby przypisane, zatwierdzający i recenzenci tego zadania mogą je przenosić. Poproś jedną z tych osób.",
                 "approvalNotAsked": "Tylko osoba poproszona o zatwierdzenie może zatwierdzić lub odrzucić to zadanie. Poproś właściciela o dodanie Cię jako zatwierdzającego.",
                 "reviewNotAsked": "Odpowiedzieć może tylko osoba poproszona o recenzję tego zadania. Poproś właściciela o dodanie Cię jako recenzenta.",
-                "notInReview": "To zadanie nie jest w recenzji. Przenieś je do „W recenzji”, a potem zatwierdź lub odrzuć."
+                "notInReview": "To zadanie nie jest w recenzji. Przenieś je do „W recenzji”, a potem zatwierdź lub odrzuć.",
+                "reviewLimitReached": "To zadanie wykorzystało wszystkie automatyczne recenzje. Poproś człowieka o zatwierdzenie.",
+                "reviewNotPossible": "Agent nie może zrecenzować tego zadania w obecnym stanie. Sprawdź, czy pull request jest otwarty i nie za duży, albo wybierz kogoś innego.",
+                "reviewTryLater": "Nie udało się teraz uruchomić recenzji. Spróbuj ponownie za kilka minut."
             }
         },
         "workflowEditor": {

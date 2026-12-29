@@ -1698,6 +1698,40 @@ export class TasksController {
         );
     }
 
+    /** A further review is a further run the owner pays for, so a run cannot ask for one. */
+    @Post(':id/agent-reviews/:reviewId/retry')
+    @ApiOperation({
+        summary:
+            'Ask an Agent once more for a review that gave no answer. It is about the newest commit and counts among the automatic reviews of the Task.',
+    })
+    @HttpCode(HttpStatus.OK)
+    @Throttle({ long: { limit: 10, ttl: 60_000 } })
+    async retryAgentReview(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', ParseUUIDPipe) id: string,
+        @Param('reviewId', ParseUUIDPipe) reviewId: string,
+        @Req() req?: MachinePrincipalRequest,
+    ) {
+        requireHumanSession(auth, 'ask an Agent to review a Task again');
+        refuseMachinePrincipalAction(
+            auth,
+            req,
+            'ask an Agent to review a Task again',
+            'the owner of the Task asks in the app.',
+        );
+        if (isAiRelayedRequest(req)) {
+            throw new ForbiddenException(
+                'An assistant cannot ask an Agent to review a Task again; the owner of the Task asks in the app.',
+            );
+        }
+        return this.service.retryAgentReview(
+            auth.userId,
+            id,
+            reviewId,
+            this.scopeContext.getScope(),
+        );
+    }
+
     @Get(':id/people')
     @ApiOperation({
         summary:

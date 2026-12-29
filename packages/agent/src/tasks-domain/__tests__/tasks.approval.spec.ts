@@ -137,6 +137,7 @@ describe('TasksService.decideApproval', () => {
             name: 'Marie Laurent',
             state: decision,
             decidedAt: expect.any(Date),
+            lastReview: null,
         });
         expect(approvers.setState).toHaveBeenCalledWith(
             'row-1',

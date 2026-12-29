@@ -347,6 +347,8 @@ The Task's owner adds somebody with the **+** next to a list and takes them off 
 
 When you are asked for your approval and the Task is **In review**, the panel opens with **Approve** and **Reject**. You can change your answer for as long as the Task stays in review. Nobody sees these buttons for somebody else.
 
+An Agent asked to approve reviews each new commit of the pull request by itself. When it gives no answer, for example because it could not be started, the Task's owner gets a notice, and the panel says beside its name why. **Ask again** starts one new review of the newest commit. It counts among the automatic reviews of the Task, and once those are used up, the panel says so: ask a person to approve then.
+
 When you are asked for a review, the panel opens with **Looks good** and **Ask for changes** in the same way. Asking for changes needs a text: the Task's owner is notified, and the next run of the Task gets it. It starts no run and moves nothing. A review is advice, so a Task moves to **Done** with or without it. Saying **Looks good** later takes your request back, unless a run already works on it. When the Task goes back to work and returns to review, you are asked again.
 
 In the API the panel is `GET /api/tasks/:id/people`. Add with `POST /api/tasks/:id/assignees` (`assigneeType`: `user` or `agent`, and `assigneeId`), `/reviewers` or `/approvers`, and remove with `DELETE` on the same address followed by the id of the entry. A reviewer answers with `POST /api/tasks/:id/review` (`state`: `approved`, or `requested-changes` with `feedback`), always for the person who is signed in.
