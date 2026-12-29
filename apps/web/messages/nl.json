@@ -4799,7 +4799,7 @@
                 "alreadyAttached": "Deze vaardigheid is daar al gekoppeld.",
                 "contentUse": "Ook gebruiken wanneer content wordt geschreven",
                 "contentUseTooLong": "Te lang voor runs die content schrijven: ze zou worden weggelaten.",
-                "attachedTimes": "{count, plural, =2 {Twee keer gekoppeld} other {# keer gekoppeld}}",
+                "attachedTimes": "{count, plural, =2 {Twee keer gekoppeld} one {Eén keer gekoppeld} other {# keer gekoppeld}}",
                 "removeOne": "Eén verwijderen",
                 "bindingChangeFailed": "De wijziging is niet opgeslagen. Probeer het opnieuw."
             },

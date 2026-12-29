@@ -4877,7 +4877,7 @@
                 "alreadyAttached": "Cette compétence y est déjà associée.",
                 "contentUse": "L’utiliser aussi quand du contenu est rédigé",
                 "contentUseTooLong": "Trop longue pour la rédaction de contenu : elle serait laissée de côté.",
-                "attachedTimes": "{count, plural, =2 {Associée deux fois} other {Associée # fois}}",
+                "attachedTimes": "{count, plural, =2 {Associée deux fois} one {Associée # fois} other {Associée # fois}}",
                 "removeOne": "En retirer une",
                 "bindingChangeFailed": "La modification n’a pas été enregistrée. Réessayez."
             },

@@ -4799,7 +4799,7 @@
                 "alreadyAttached": "Ta umiejętność jest już tam dołączona.",
                 "contentUse": "Używaj też przy pisaniu treści",
                 "contentUseTooLong": "Za długa dla uruchomień piszących treści: zostałaby pominięta.",
-                "attachedTimes": "{count, plural, =2 {Dołączona dwa razy} few {Dołączona # razy} many {Dołączona # razy} other {Dołączona # razy}}",
+                "attachedTimes": "{count, plural, =2 {Dołączona dwa razy} one {Dołączona raz} few {Dołączona # razy} many {Dołączona # razy} other {Dołączona # razy}}",
                 "removeOne": "Usuń jedną",
                 "bindingChangeFailed": "Zmiana nie została zapisana. Spróbuj ponownie."
             },

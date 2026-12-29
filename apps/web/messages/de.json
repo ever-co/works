@@ -4877,7 +4877,7 @@
                 "alreadyAttached": "Diese Fähigkeit ist dort schon angehängt.",
                 "contentUse": "Auch verwenden, wenn Inhalte geschrieben werden",
                 "contentUseTooLong": "Zu lang für das Schreiben von Inhalten: Sie würde weggelassen.",
-                "attachedTimes": "{count, plural, =2 {Zweimal angehängt} other {#-mal angehängt}}",
+                "attachedTimes": "{count, plural, =2 {Zweimal angehängt} one {Einmal angehängt} other {#-mal angehängt}}",
                 "removeOne": "Eine entfernen",
                 "bindingChangeFailed": "Die Änderung wurde nicht gespeichert. Versuchen Sie es erneut."
             },

@@ -4877,7 +4877,7 @@
                 "alreadyAttached": "המיומנות הזו כבר מצורפת שם.",
                 "contentUse": "להשתמש בה גם כשנכתב תוכן",
                 "contentUseTooLong": "ארוכה מדי להרצות של כתיבת תוכן: היא תושמט.",
-                "attachedTimes": "{count, plural, =2 {צורפה פעמיים} other {צורפה # פעמים}}",
+                "attachedTimes": "{count, plural, =2 {צורפה פעמיים} one {צורפה פעם אחת} other {צורפה # פעמים}}",
                 "removeOne": "הסרת אחת",
                 "bindingChangeFailed": "השינוי לא נשמר. נסו שוב."
             },

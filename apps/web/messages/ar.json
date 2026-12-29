@@ -4877,7 +4877,7 @@
                 "alreadyAttached": "هذه المهارة مرفقة هناك بالفعل.",
                 "contentUse": "استخدامها أيضًا عند كتابة المحتوى",
                 "contentUseTooLong": "أطول من أن تتسع لها عمليات كتابة المحتوى: ستُترك جانبًا.",
-                "attachedTimes": "{count, plural, =2 {مرفقة مرتين} few {مرفقة # مرات} many {مرفقة # مرة} other {مرفقة # مرة}}",
+                "attachedTimes": "{count, plural, =2 {مرفقة مرتين} zero {غير مرفقة} one {مرفقة مرة واحدة} few {مرفقة # مرات} many {مرفقة # مرة} other {مرفقة # مرة}}",
                 "removeOne": "إزالة واحدة",
                 "bindingChangeFailed": "لم يُحفظ التغيير. حاول مرة أخرى."
             },

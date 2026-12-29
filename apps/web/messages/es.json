@@ -4877,7 +4877,7 @@
                 "alreadyAttached": "Esta habilidad ya está vinculada ahí.",
                 "contentUse": "Usarla también al escribir contenido",
                 "contentUseTooLong": "Demasiado larga para escribir contenido: se dejaría fuera.",
-                "attachedTimes": "{count, plural, =2 {Vinculada dos veces} other {Vinculada # veces}}",
+                "attachedTimes": "{count, plural, =2 {Vinculada dos veces} one {Vinculada una vez} other {Vinculada # veces}}",
                 "removeOne": "Quitar una",
                 "bindingChangeFailed": "El cambio no se guardó. Inténtalo de nuevo."
             },
