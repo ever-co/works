@@ -17,10 +17,6 @@ import {
 type Feedback = { tone: 'ok' | 'error'; text: string };
 type Refusal = Extract<SaveStepAgentsActionResult, { success: false }>;
 
-function savedChoices(steps: readonly WorkflowAgentStep[]): StepAgentChoices {
-    return Object.fromEntries(steps.map((step) => [step.id, step.agentId]));
-}
-
 /**
  * Who does the steps of a saved workflow that give work to an Agent. A step without an Agent
  * says so and cannot run, so all of them are chosen before they are saved together.
@@ -35,13 +31,15 @@ export function WorkflowStepAgents({
     const t = useTranslations('dashboard.catalogPage.workflows.stepAgents');
     const router = useRouter();
     const headingId = useId();
-    const [choices, setChoices] = useState<StepAgentChoices>(() => savedChoices(steps));
+    /** Only what the person chose here: every other step keeps what is saved, also if that changes. */
+    const [choices, setChoices] = useState<StepAgentChoices>({});
     const [feedback, setFeedback] = useState<Feedback | null>(null);
     const [saving, startTransition] = useTransition();
 
-    const isComplete = steps.every((step) => choices[step.id]);
-    const hasChanged = steps.some((step) => choices[step.id] !== step.agentId);
-    const canSave = isComplete && hasChanged && !saving;
+    const agentIdOf = (step: WorkflowAgentStep): string => choices[step.id] ?? step.agentId;
+    const changedSteps = steps.filter((step) => agentIdOf(step) !== step.agentId);
+    const isComplete = steps.every((step) => agentIdOf(step) !== '');
+    const canSave = isComplete && changedSteps.length > 0 && !saving;
 
     const choose = (stepId: string, agentId: string) => {
         setFeedback(null);
@@ -56,8 +54,9 @@ export function WorkflowStepAgents({
     };
 
     const save = () => {
+        const changes = Object.fromEntries(changedSteps.map((step) => [step.id, agentIdOf(step)]));
         startTransition(async () => {
-            const result = await saveStepAgentsAction(workflowId, choices);
+            const result = await saveStepAgentsAction(workflowId, changes);
             if (!result.success) {
                 setFeedback({ tone: 'error', text: refusalText(result) });
                 return;
@@ -84,7 +83,7 @@ export function WorkflowStepAgents({
                     <StepRow
                         key={step.id}
                         step={step}
-                        agentId={choices[step.id] ?? ''}
+                        agentId={agentIdOf(step)}
                         disabled={saving}
                         onChoose={(agentId) => choose(step.id, agentId)}
                     />
