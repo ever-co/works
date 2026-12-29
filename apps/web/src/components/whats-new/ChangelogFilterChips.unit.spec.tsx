@@ -91,4 +91,23 @@ describe('ChangelogFilterChips', () => {
         fireEvent.click(screen.getByTestId('whats-new-filter-costs'));
         expect(onChange).toHaveBeenCalledWith('costs');
     });
+
+    it('scrolls sideways in the side panel and wraps where the page has room', () => {
+        const chips = (
+            <ChangelogFilterChips value={null} onChange={vi.fn()} categoriesWithEntries={null} />
+        );
+        const { unmount } = render(chips);
+        expect(screen.getByTestId('whats-new-filters')).not.toHaveClass('sm:flex-wrap');
+        unmount();
+
+        render(
+            <ChangelogFilterChips
+                value={null}
+                onChange={vi.fn()}
+                categoriesWithEntries={null}
+                hasRoomToWrap
+            />,
+        );
+        expect(screen.getByTestId('whats-new-filters')).toHaveClass('sm:flex-wrap');
+    });
 });
