@@ -191,10 +191,11 @@ export class HeldActionService {
      */
     async sweepWaiting(now: Date = new Date()): Promise<HeldActionSweep> {
         const done: HeldActionSweep = { expired: 0, discarded: 0, reminded: 0 };
+        const ladders: LadderReads = new Map();
         let rows = await this.findWaitingAfter(null);
         while (rows.length > 0) {
             for (const row of rows) {
-                const step = await this.sweepOne(row, now);
+                const step = await this.sweepOne(row, now, ladders);
                 if (step) done[step] += 1;
             }
             const isLastPage = rows.length < SWEEP_BATCH;
@@ -219,12 +220,13 @@ export class HeldActionService {
     private async sweepOne(
         row: AgentActionProposal,
         now: Date,
+        ladders: LadderReads,
     ): Promise<keyof HeldActionSweep | null> {
         try {
             if (isOverdueHeldAction(row, now)) {
                 return (await this.drop(row, 'expired', now)) ? 'expired' : null;
             }
-            if (await this.isSwitchedOff(row)) {
+            if (await this.isSwitchedOff(row, ladders)) {
                 return (await this.drop(row, 'discarded', now)) ? 'discarded' : null;
             }
             if (!needsHeldActionReminder(row, now)) return null;

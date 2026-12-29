@@ -215,6 +215,17 @@ describe('HeldActionService', () => {
         expect(table.rows[0].status).toBe('pending');
     });
 
+    it('reads the levels of an Agent once in a pass over all that waits', async () => {
+        const { hold, ladder, service } = setup();
+        await hold();
+        await hold({ ...EMAIL, subject: 'Offer for April' });
+        ladder.resolve.mockClear();
+
+        await service.sweepWaiting(afterDays(1));
+
+        expect(ladder.resolve).toHaveBeenCalledTimes(1);
+    });
+
     it('looks at the other rows when one can not be written', async () => {
         const { hold, service, table } = setup();
         await hold();
