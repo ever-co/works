@@ -119,12 +119,43 @@ One. Set them in your shell. Works excludes its own tokens and ignores project
 `.env` values when launching One. Use `--target tgt_…` for a public digest-pinned
 container and review its plan with `--dry-run`.
 
-For public static files, choose an existing non-production App resource with
+The published `one-app-example` release omits the public policy and stays local.
+Use your own signed public release and trusted key for either static deployment below.
+
+### Create a static App in an existing One project
+
+Select an App project with an unprotected development environment and a healthy
+workspace target (node, Kubernetes or GitOps). Use `--project` with `--target`.
+One prepares a **public HTTP route on port 8080** and a static build of `public/`.
+This command does not create projects or provision capacity.
+
+```bash
+repo=https://github.com/OWNER/paper/releases/tag/v1.0.0
+project=my-project
+target=tgt_ID
+works apps install "$repo" --via one --publisher-key publisher.pem \
+  --project "$project" --target "$target" --dry-run --json
+```
+
+Review the publisher, package, project, development environment, target and public
+route. Set `planHash` to the exact hash returned in this plan. A plan for a
+different destination cannot approve this deployment.
+
+```bash
+works apps install "$repo" --via one --publisher-key publisher.pem \
+  --project "$project" --target "$target" --approve-plan "$planHash" --json
+```
+
+Repeating a successful install reuses the matching resource. If the name is
+already taken by a different App or the resource has custom settings, One
+stops for review. Inspect that resource before considering an explicit update.
+
+### Update an existing static App
+
+Choose an existing non-production App resource with
 the same App name, an assigned target, static build strategy and output
 directory `public`. It must have no custom build commands, Git source or image
-source. The published `one-app-example` release omits the public policy and
-stays local.
-Use your public release, trusted key and the resource ID from your One server.
+source. Use its resource ID from your One server.
 
 ```bash
 repo=https://github.com/OWNER/paper/releases/tag/v1.0.0
@@ -139,7 +170,7 @@ the shell variable `planHash` to the exact `planHash` from this response.
 works apps install "$repo" --via one --publisher-key publisher.pem --resource "$resource" --approve-plan "$planHash" --json
 ```
 
-You can omit both `--approve-plan` and `--json` to confirm interactively. A
+For either static deployment, omit both `--approve-plan` and `--json` to confirm interactively. A
 changed plan requires a fresh review. One submits only the signed files, then
 waits up to five minutes for the deployment. `ready` confirms the current release
 is running at the requested generation. A repeat can return `unchanged` after
@@ -199,7 +230,9 @@ The test uses an isolated home directory.
 On Linux or WSL, run `python3 apps/cli/test/apps-resource-smoke.py` as a regular
 user with Node, Git, zstd, PostgreSQL's `initdb` and `pg_ctl`, and `ever-one` on
 PATH. It starts a disposable database and One server, signs the Works static
-starter, checks approvals and confirms one ready release with test executors.
+starter and checks both an existing resource and a new development placement.
+It verifies that missing or mismatched approvals write nothing, then checks the
+uploaded bytes, release status and replay behavior with test executors.
 No external provider account is used.
 
 Documentation: [docs.ever.works/cli](https://docs.ever.works/cli/)

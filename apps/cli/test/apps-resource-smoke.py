@@ -150,8 +150,9 @@ def scenario(root, env, origin, binary):
         ".works/works.yml", "public/index.html", "public/healthz",
     )}
     (app / "public/index.html").write_text("Local edit after signing")
-    install = ["install", repo, "--via", "one", "--resource", resource,
-               "--publisher-key", "publisher.pem", "--release-file", "ever-app-release.json"]
+    release = ["install", repo, "--via", "one", "--publisher-key", "publisher.pem",
+               "--release-file", "ever-app-release.json"]
+    install = [*release, "--resource", resource]
     plan = works(*install, "--dry-run")
     assert plan["status"] == "planned" and plan["target"] == target["id"]
     assert plan["resource"] == resource and plan["generation"] == created["generation"]
@@ -171,23 +172,58 @@ def scenario(root, env, origin, binary):
     assert live["ready"] and live["state"] == "running"
     assert live["generation"] == live["observedGeneration"] == plan["generation"] + 1
     assert live["release"] == result["release"]
-    deployments = json.loads(run(binary, "deployments", "list", "--resource", resource, "--json"))
-    builds = json.loads(run(binary, "builds", "list", "--resource", resource, "--json"))
-    assert len(deployments["items"]) == len(builds["builds"]) == 1
-    assert deployments["items"][0]["id"] == result["deployment"]
-    rows = api(uploads)["uploads"]
-    assert len(rows) == 1 and rows[0]["status"] == "ready"
-    build = api("/v1/builds/" + result["build"])
-    assert build["status"] == "succeeded" and build["source"]["upload_id"] == rows[0]["id"]
-    archive = list((root / "storage").rglob(rows[0]["id"].lower() + ".tar.zst"))
-    assert len(archive) == 1
-    decoded = subprocess.run(["zstd", "-d", "-q", "-c", archive[0]], env=env,
-                             capture_output=True, check=True, timeout=10)
-    with tarfile.open(fileobj=io.BytesIO(decoded.stdout)) as uploaded:
-        assert sorted(uploaded.getnames()) == sorted(expected_files)
-        for name, content in expected_files.items():
-            assert uploaded.extractfile(name).read() == content
+
+    def verify_deployment(report):
+        rid = report["resource"]
+        deployments = json.loads(run(binary, "deployments", "list", "--resource", rid, "--json"))
+        builds = json.loads(run(binary, "builds", "list", "--resource", rid, "--json"))
+        assert len(deployments["items"]) == len(builds["builds"]) == 1
+        assert deployments["items"][0]["id"] == report["deployment"]
+        rows = api(f"/v1/sources/resources/{rid}/uploads")["uploads"]
+        assert len(rows) == 1 and rows[0]["status"] == "ready"
+        build = api("/v1/builds/" + report["build"])
+        assert build["status"] == "succeeded" and build["source"]["upload_id"] == rows[0]["id"]
+        archive = list((root / "storage").rglob(rows[0]["id"].lower() + ".tar.zst"))
+        assert len(archive) == 1
+        decoded = subprocess.run(["zstd", "-d", "-q", "-c", archive[0]], env=env,
+                                 capture_output=True, check=True, timeout=10)
+        with tarfile.open(fileobj=io.BytesIO(decoded.stdout)) as uploaded:
+            assert sorted(uploaded.getnames()) == sorted(expected_files)
+            for name, content in expected_files.items():
+                assert uploaded.extractfile(name).read() == content
+
+    verify_deployment(result)
     print("Signed Works files matched. One test deployment reached ready. Replay reused it.")
+
+    other = api("/v1/projects", {"name": "new-destination", "kind": "app"})
+    placement = [*release, "--project", other["slug"], "--target", target["id"]]
+
+    def resources():
+        return json.loads(run(binary, "resources", "list", "--project", other["slug"],
+                              "--env", "development", "--json"))
+
+    proposal = works(*placement, "--dry-run")
+    assert proposal["status"] == "planned" and proposal["environment"] == "development"
+    assert proposal["projectSlug"] == other["slug"] and proposal["target"] == target["id"]
+    assert proposal["create"]["placement"]["target"] == target["id"]
+    assert proposal["create"]["spec"]["processes"][0]["ports"][0]["expose"] == "public"
+    assert proposal["package"] == plan["package"] and proposal["planHash"] != plan["planHash"]
+    assert works(*placement, expected=3)["status"] == "approval_required"
+    assert works(*placement, "--approve-plan", plan["planHash"], expected=2)["status"] == "refused"
+    assert resources() == []
+    print("New resource plan reviewed. Missing and cross-project approvals wrote nothing.")
+    confirm = [*placement, "--approve-plan", proposal["planHash"]]
+    placed = works(*confirm)
+    assert placed["status"] == "ready" and placed["ready"] and placed["resource"] != resource
+    assert placed["target"] == target["id"] and placed["environment"] == "development"
+    repeated = works(*confirm)
+    assert repeated["status"] == "unchanged" and repeated["deployment"] == placed["deployment"]
+    rows = resources()
+    assert len(rows) == 1 and rows[0]["id"] == placed["resource"]
+    assert rows[0]["current_release_id"] == placed["release"]
+    assert rows[0]["generation"] == rows[0]["observed_generation"] == placed["generation"]
+    verify_deployment(placed)
+    print("New project resource reached ready with signed Works files. Replay created no duplicates.")
 
 
 if __name__ == "__main__":

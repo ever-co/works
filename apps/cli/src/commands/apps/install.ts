@@ -38,6 +38,7 @@ interface Options {
     requireAssetDigest?: boolean;
     releaseFile?: string;
     target?: string;
+    project?: string;
     dryRun?: boolean;
     local?: boolean;
     json?: boolean;
@@ -89,6 +90,12 @@ export async function installRelease(url: string, options: Options): Promise<voi
         usage('GitHub asset verification requires an online release. Omit --release-file.');
     if ((remote && options.local) || (options.target && options.resource))
         usage('Choose only one of --local, --target or --resource.');
+    if (options.project !== undefined) {
+        if (!options.target)
+            usage('Use --project with an explicit One --target for a public static App.');
+        if (!/^[a-z0-9][a-z0-9-]{0,99}$/.test(options.project))
+            usage('Supply the existing One App project slug in lowercase.');
+    }
     if (
         options.resource !== undefined &&
         !/^res_[0-7][0-9A-HJKMNP-TV-Z]{25}$/.test(options.resource)
@@ -96,9 +103,13 @@ export async function installRelease(url: string, options: Options): Promise<voi
         usage('Supply the exact One resource ID starting with res_.');
     if (
         options.approvePlan !== undefined &&
-        (!options.resource || options.dryRun || !/^sha256:[a-f0-9]{64}$/.test(options.approvePlan))
+        (!(options.resource || options.project) ||
+            options.dryRun ||
+            !/^sha256:[a-f0-9]{64}$/.test(options.approvePlan))
     )
-        usage('Use --approve-plan with --resource and the planHash from a previous dry run.');
+        usage(
+            'Use --approve-plan with --resource or --project and the planHash from a previous dry run.',
+        );
     if (options.target !== undefined && !/^tgt_[a-zA-Z0-9_-]{1,124}$/.test(options.target))
         usage('Supply a One target ID starting with tgt_.');
     const args = ['install', releaseUrl(url)];
@@ -113,6 +124,7 @@ export async function installRelease(url: string, options: Options): Promise<voi
     }
     if (options.releaseFile) args.push('--release-file', resolve(options.releaseFile));
     if (options.target) args.push('--target', options.target);
+    if (options.project) args.push('--project', options.project);
     if (options.resource) args.push('--resource', options.resource);
     if (options.approvePlan) args.push('--approve-plan', options.approvePlan);
     if (options.local) args.push('--local');
