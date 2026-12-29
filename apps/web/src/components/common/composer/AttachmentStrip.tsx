@@ -488,7 +488,7 @@ function FolderFileList({
                                     {relative}
                                 </span>
                             )}
-                            <span className="shrink-0 text-[10px] tabular-nums text-text-muted/80 dark:text-text-muted-dark/80">
+                            <span className="shrink-0 text-[10px] tabular-nums text-text-muted/80 dark:text-text-secondary-dark">
                                 {formatBytes(f.file.size, locale)}
                             </span>
                             {f.error ? (
