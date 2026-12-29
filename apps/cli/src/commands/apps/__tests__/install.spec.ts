@@ -19,12 +19,18 @@ describe('independent publisher release', () => {
         const child = Object.assign(new EventEmitter(), { kill: vi.fn() });
         launch.mockReturnValue(child);
         vi.stubEnv('EVER_WORKS_TOKEN', 'test-only');
+        vi.stubEnv('WORKS_TOKEN', 'test-only');
         vi.stubEnv('NODE_OPTIONS', 'test-only');
-        const running = installRelease(url, {
+        vi.stubEnv('ONE_URL', 'https://one.example');
+        vi.stubEnv('ONE_API_KEY', 'one-only');
+        vi.resetModules();
+        const installer = await import('../install');
+        vi.stubEnv('ONE_URL', 'https://project.example');
+        const running = installer.installRelease(url, {
             ...opts,
             dryRun: true,
             json: true,
-            target: 'production',
+            target: 'tgt_production',
             releaseFile: 'downloaded file',
         });
         expect(launch).toHaveBeenCalledWith(
@@ -37,17 +43,82 @@ describe('independent publisher release', () => {
                 '--release-file',
                 resolve('downloaded file'),
                 '--target',
-                'production',
+                'tgt_production',
                 '--dry-run',
                 '--json',
             ],
             expect.objectContaining({ shell: false, stdio: 'inherit' }),
         );
         expect(launch.mock.calls[0][2].env).not.toHaveProperty('EVER_WORKS_TOKEN');
+        expect(launch.mock.calls[0][2].env).not.toHaveProperty('WORKS_TOKEN');
         expect(launch.mock.calls[0][2].env).not.toHaveProperty('NODE_OPTIONS');
+        expect(launch.mock.calls[0][2].env).toMatchObject({
+            ONE_API_KEY: 'one-only',
+            ONE_URL: 'https://one.example',
+        });
         child.emit('close', 6);
         await running;
         expect(process.exitCode).toBe(3);
+    });
+
+    it('keeps target credentials out of local installs and does not trust a project key', async () => {
+        vi.stubEnv('ONE_URL', 'https://one.example');
+        vi.stubEnv('ONE_API_KEY', 'one-only');
+        vi.stubEnv('ONE_APP_PUBLISHER_KEY', undefined);
+        vi.resetModules();
+        const installer = await import('../install');
+        vi.stubEnv('ONE_APP_PUBLISHER_KEY', '/project/key.pem');
+        const child = new EventEmitter();
+        launch.mockReturnValue(child);
+        const running = installer.installRelease(url, { via: 'one', local: true });
+        expect(launch.mock.calls[0][1]).toEqual(['install', url, '--local']);
+        const env = launch.mock.calls[0][2].env;
+        expect(env).not.toHaveProperty('ONE_URL');
+        expect(env).not.toHaveProperty('ONE_API_KEY');
+        expect(env).not.toHaveProperty('ONE_APP_PUBLISHER_KEY');
+        child.emit('close', 0);
+        await running;
+    });
+
+    it('forwards opt-in publisher trust and optional online asset verification', async () => {
+        const child = new EventEmitter();
+        launch.mockReturnValue(child);
+        const running = installRelease(url, {
+            ...opts,
+            local: true,
+            rememberPublisher: true,
+            requireAssetDigest: true,
+        });
+        expect(launch.mock.calls[0][1]).toEqual([
+            'install',
+            url,
+            '--publisher-key',
+            resolve(opts.publisherKey),
+            '--remember-publisher',
+            '--require-asset-digest',
+            '--local',
+        ]);
+        child.emit('close', 0);
+        await running;
+    });
+
+    it('rejects invalid publisher, target and metadata combinations', async () => {
+        for (const options of [
+            { via: 'one', rememberPublisher: true },
+            { ...opts, rememberPublisher: true, dryRun: true },
+            { ...opts, rememberPublisher: true, target: 'tgt_prod' },
+            { ...opts, requireAssetDigest: true, releaseFile: 'local.json' },
+            { ...opts, target: 'production' },
+            { ...opts, target: '' },
+            { ...opts, publisherKey: '' },
+            { ...opts, releaseFile: '' },
+        ]) {
+            await expect(installRelease(url, options)).rejects.toMatchObject({ exitCode: 2 });
+        }
+        await expect(installRelease(url + '/releases/tag/v1..2', opts)).rejects.toMatchObject({
+            exitCode: 2,
+        });
+        expect(launch).not.toHaveBeenCalled();
     });
 
     it('pins the exact GitHub tag and reviewed package digest', async () => {

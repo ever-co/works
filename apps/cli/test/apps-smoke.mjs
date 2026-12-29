@@ -12,7 +12,12 @@ import { test } from 'node:test';
 
 const cli = fileURLToPath(new URL('../dist/cli.js', import.meta.url));
 const root = await mkdtemp(join(tmpdir(), 'works-app-smoke-'));
-const env = { ...process.env, HOME: root, USERPROFILE: root };
+const env = {
+    ...process.env,
+    HOME: root,
+    USERPROFILE: root,
+    EVER_WORKS_SCOPE_SLUG: 'invalid scope',
+};
 const run = async (cwd, ...args) => {
     const { stdout } = await promisify(execFile)(
         process.execPath,

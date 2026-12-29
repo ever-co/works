@@ -57,21 +57,33 @@ aliases or custom tags. Deployment readiness depends on the selected server and 
 
 ## Install a signed release
 
-Use a public GitHub repository and a publisher key you obtained independently.
-No catalog entry or Git connection is needed. The installed `ever-one` program
-verifies the package and handles deployment. It must be on your PATH.
+Use a public GitHub repository and a publisher's P-256 public key obtained through
+a trusted channel. No catalog entry or Git connection is needed. Install a version
+of `ever-one` that supports `install` on your PATH. With the example publisher's
+trusted key in `publisher.pem`, verify the release before starting it on loopback.
 
 ```bash
-works apps install https://github.com/example/notes --via one --publisher-key /path/to/author.pub --dry-run
-works apps install https://github.com/example/notes --via one --publisher-key /path/to/author.pub --local
+works apps install https://github.com/ever-co/one-app-example/releases/tag/v1.0.0 --via one --publisher-key publisher.pem --dry-run
+works apps install https://github.com/ever-co/one-app-example/releases/tag/v1.0.0 --via one --publisher-key publisher.pem --local --digest sha256:d27e82d8a6dc2fa06e46de109a163f8606c46f6dec1ff10dceff7b77aa200e8f
 ```
 
-Replace the example URL and key path. To select a version, append
-`/releases/tag/v1.0.0` to the URL. Pass the reviewed `--digest sha256:…`
-from the verification result to pin the same bytes. For a downloaded package add
-`--release-file /path/to/release`. Use `--target <name>` in place of `--local` for
-a configured One target. The installer uses its own credentials. It never switches
-to a source build if the release is missing or rejected.
+Use the reviewed package digest to pin the exact bytes. To trust the same key for
+future installs of this repository, add `--remember-publisher` to the local install
+with `--publisher-key`. Then `works apps install https://github.com/ever-co/one-app-example --via one`
+checks the latest signed release against the saved key. Without a trusted key the
+installer requests approval. An absolute path in the shell's `ONE_APP_PUBLISHER_KEY`
+can also supply a trusted PEM when no repository key has been saved.
+
+For offline verification add `--release-file /path/to/ever-app-release.json`.
+For online verification, `--require-asset-digest` additionally checks the GitHub
+asset metadata and SHA-256 using REST API quota. If verification fails the
+installer stops. It never switches to a source build.
+
+For a public digest-pinned container, replace `--local` with `--target tgt_…`
+and supply `ONE_URL` and `ONE_API_KEY` in the calling shell. Use `--dry-run` to
+review the One deployment plan. A local static install receives neither variable.
+Works excludes its own credentials and ignores project `.env` settings when
+launching One.
 
 ## Deploy trusted source with Works
 
@@ -114,8 +126,9 @@ After building the CLI, run `node --test apps/cli/test/apps-smoke.mjs` from the
 repository root to check both starters. On POSIX (including WSL), with a build
 of `ever-one` that supports `app pack` and `install` on PATH, run
 `node --test apps/cli/test/apps-release-smoke.mjs` to sign a temporary App,
-verify it offline, reject a different digest and compare the loopback response
-with the signed file. The test uses an isolated home directory.
+verify it offline, reject a project-supplied key and a different digest, compare
+the loopback response with the signed file and check saved publisher trust.
+The test uses an isolated home directory.
 
 Documentation: [docs.ever.works/cli](https://docs.ever.works/cli/)
 

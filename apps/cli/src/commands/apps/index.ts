@@ -64,13 +64,21 @@ command(
     'Install a signed GitHub release with Ever One. Never builds source.',
 )
     .option('--via <product>', 'Explicit installer: one')
-    .option('--publisher-key <file>', 'Public key from a trusted source')
+    .option(
+        '--publisher-key <file>',
+        'Trusted public PEM, optional after remembering the publisher',
+    )
+    .option('--remember-publisher', 'Trust the supplied key for future installs of this repository')
     .option('--release-file <file>', 'Use a downloaded release for offline verification')
+    .option('--require-asset-digest', 'Also verify GitHub release metadata and asset digest')
     .option('--digest <sha256>', 'Require this reviewed package digest')
-    .option('--target <name>', 'Ever One deployment target')
+    .option('--target <id>', 'Ever One container target (tgt_…, uses ONE_URL and ONE_API_KEY)')
     .option('--local', 'Run on loopback in the foreground')
     .option('--dry-run', 'Verify and plan without deploying')
     .action((url, options) => runApp(options.json, () => installRelease(url, options)));
+
+// Only the remaining commands talk to a Works organization.
+export const unscopedAppCommands = [...apps.commands];
 
 command(
     'inspect <github-url>',

@@ -6,7 +6,7 @@ import { authCommand } from './commands/auth';
 import { orgCommand } from './commands/org';
 import { addOrganizationOption } from './commands/org/organization-option';
 import { workCommand } from './commands/work';
-import { apps } from './commands/apps';
+import { apps, unscopedAppCommands } from './commands/apps';
 import { registerCommand } from './commands/work/register';
 import { pluginsCommand } from './commands/plugins';
 import { registerKbCommands } from './commands/kb';
@@ -50,6 +50,7 @@ addOrganizationOption(program, [
     completionCommand,
     registerCommand,
     toolsCommand,
+    ...unscopedAppCommands,
 ]);
 addVersionToCommands(program, packageJson.version);
 

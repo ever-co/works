@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { execFile, spawn } from 'node:child_process';
 import { once } from 'node:events';
-import { mkdtemp, readFile } from 'node:fs/promises';
+import { mkdtemp, readFile, writeFile } from 'node:fs/promises';
 import { get } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -44,7 +44,7 @@ function readLoopback(address) {
 test(
     'install an independent signed release, reject a changed digest and serve the approved bytes',
     {
-        timeout: 180000,
+        timeout: 300000,
         skip: process.platform === 'win32' && 'Run in WSL for POSIX interrupt forwarding.',
     },
     async () => {
@@ -53,6 +53,7 @@ test(
             PATH: process.env.PATH,
             HOME: cwd,
             USERPROFILE: cwd,
+            EVER_WORKS_SCOPE_SLUG: 'invalid scope',
             SystemRoot: process.env.SystemRoot,
             TEMP: cwd,
             TMP: cwd,
@@ -82,12 +83,21 @@ test(
             repository + '/releases/tag/' + tag,
             '--via',
             'one',
-            '--publisher-key',
-            'publisher.pem',
             '--release-file',
             'ever-app-release.json',
             '--json',
         ];
+        // A downloaded project cannot choose the publisher just by setting a variable.
+        await writeFile(
+            join(cwd, '.env'),
+            'ONE_APP_PUBLISHER_KEY=' + join(cwd, 'publisher.pem') + '\n',
+        );
+        const noKey = [...install, '--dry-run'];
+        await assert.rejects(
+            run(process.execPath, noKey),
+            (error) => error.code === 3 && JSON.parse(error.stdout).status === 'approval_required',
+        );
+        install.push('--publisher-key', 'publisher.pem');
         const preview = JSON.parse((await run(process.execPath, [...install, '--dry-run'])).stdout);
         assert.equal(preview.status, 'verified');
         assert.equal(preview.commit, commit);
@@ -102,7 +112,7 @@ test(
 
         const child = spawn(
             process.execPath,
-            [...install, '--digest', preview.package, '--local'],
+            [...install, '--digest', preview.package, '--local', '--remember-publisher'],
             { cwd, env, stdio: ['ignore', 'pipe', 'inherit'] },
         );
         const done = once(child, 'exit');
@@ -125,5 +135,8 @@ test(
             const [exitCode] = await done;
             assert.equal(exitCode, 0, 'Installer should exit cleanly after SIGINT');
         }
+        const trusted = JSON.parse((await run(process.execPath, noKey)).stdout);
+        assert.equal(trusted.status, 'verified');
+        assert.equal(trusted.package, preview.package);
     },
 );
