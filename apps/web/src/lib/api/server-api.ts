@@ -127,6 +127,11 @@ interface ServerFetchOptions extends RequestInit {
      * comes, they are only asked to try again. Leave it out when in doubt.
      */
     changesNothing?: boolean;
+    /**
+     * Refusal codes that are a normal answer to this question, like "this Work is no App". The
+     * caller still gets the error, but the log is kept for what went wrong.
+     */
+    expectedCodes?: readonly string[];
 }
 
 const READING_METHODS = ['GET', 'HEAD'];
@@ -192,6 +197,7 @@ async function callApi<T>(
         publicRouteScope,
         organizationSlug,
         authToken: credentialOverride,
+        expectedCodes = [],
         ...fetchOptions
     } = options;
     const selectedScope = scopeOfRequest(requestHeaders, { publicRouteScope, organizationSlug });
@@ -252,7 +258,8 @@ async function callApi<T>(
             }
 
             // Only log unexpected errors — 404s are expected for missing resources
-            if (response.status !== 404 && hasStructuredError) {
+            const isExpected = response.status === 404 || expectedCodes.includes(errorData?.code);
+            if (hasStructuredError && !isExpected) {
                 console.error('API Error:', errorData);
             }
 
