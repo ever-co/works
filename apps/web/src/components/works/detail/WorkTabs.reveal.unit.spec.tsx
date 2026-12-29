@@ -25,6 +25,7 @@ vi.mock('./WorkDetailContext', () => ({
 }));
 
 import { WorkTabs } from './WorkTabs';
+import { STRIP_FADE_CLASSES } from './shared/strip-fade';
 
 const SETTINGS_LABEL = 'dashboard.workDetail.tabs.settings';
 
@@ -179,6 +180,23 @@ describe('WorkTabs keeps the active tab readable in a strip that overflows', () 
 
         const activeTab = screen.getByText(SETTINGS_LABEL).closest('a');
         expect(observedElements).toContain(activeTab);
+    });
+
+    it('fades the side that has more, and keeps the active tab clear of the fade', () => {
+        vi.spyOn(Element.prototype, 'clientWidth', 'get').mockReturnValue(600);
+        vi.spyOn(Element.prototype, 'scrollWidth', 'get').mockReturnValue(900);
+        // A browser moves the tab as the strip scrolls.
+        vi.spyOn(prototypeOf('a'), 'getBoundingClientRect').mockImplementation(() => {
+            const scrolled = findStrip().scrollLeft;
+            return rect({ left: 480 - scrolled, right: 620 - scrolled });
+        });
+
+        render(<WorkTabs work={makeWork()} />);
+
+        expect(findStrip()).toHaveClass(...STRIP_FADE_CLASSES.split(' '));
+        expect(findStrip()).toHaveAttribute('data-more-right');
+        // 20px to show it whole, and the 32px the fade takes.
+        expect(findStrip().scrollLeft).toBe(52);
     });
 
     it('marks only the active tab as the current page', () => {

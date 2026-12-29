@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
+import { STRIP_FADE_CLASSES } from '@/components/works/detail/shared/strip-fade';
 import { useActiveTabInView } from '@/components/works/detail/shared/use-active-tab-in-view';
 
 /**
@@ -92,7 +93,10 @@ export function AgentDetailTabs({
 
     return (
         <nav className="border-b border-border/60 dark:border-border-dark/60 px-6">
-            <ul ref={stripRef} className="flex items-center gap-1 overflow-x-auto">
+            <ul
+                ref={stripRef}
+                className={cn('flex items-center gap-1 overflow-x-auto', STRIP_FADE_CLASSES)}
+            >
                 {tabs.map((tab) => {
                     const isActive = isActiveTab(tab);
                     return (
