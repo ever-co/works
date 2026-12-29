@@ -134,7 +134,7 @@ export function FleetComputersTable({
                             {favorites && (
                                 <td className="ps-4 pe-0 py-3">{favorites.renderToggle(node)}</td>
                             )}
-                            <td className="px-4 py-3 font-medium text-text dark:text-text-dark">
+                            <td className="px-4 py-3 min-w-[12rem] font-medium text-text dark:text-text-dark">
                                 {favorites?.renderName ? favorites.renderName(node) : node.name}
                             </td>
                             <td className="px-4 py-3">
