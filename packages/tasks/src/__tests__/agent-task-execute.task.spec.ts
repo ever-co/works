@@ -977,6 +977,58 @@ describe('agentTaskExecuteTask — Task ownership IDOR guard', () => {
             );
         });
 
+        describe('the last step of a run', () => {
+            beforeEach(() => {
+                useWorkTask();
+                resolveChecksPolicyMock.mockReturnValue('off');
+            });
+
+            it.each([
+                ['budget-blocked', 'failed'],
+                ['dispatch-failed', 'failed'],
+                ['agent-not-found', 'failed'],
+                ['cancelled', 'cancelled'],
+                ['interrupted', 'completed'],
+                ['run-budget-reached', 'completed'],
+                ['assembled', 'completed'],
+                ['dispatched', 'completed'],
+            ])('%s: the end is recorded once and one waiting run starts', async (status, end) => {
+                runner.execute.mockResolvedValue({ status });
+
+                await registeredConfig.run(basePayload(OWNED_TASK_ID));
+
+                expect(runDenorm.recordTerminal.mock.calls).toEqual([
+                    [OWNED_TASK_ID, 'run-1', end],
+                ]);
+                expect(dispatchGate.drainForWork.mock.calls).toEqual([[WORK_ID]]);
+                expect(runDenorm.recordTerminal.mock.invocationCallOrder[0]).toBeLessThan(
+                    dispatchGate.drainForWork.mock.invocationCallOrder[0],
+                );
+            });
+
+            it('starts the next waiting run even when the end cannot be recorded', async () => {
+                runner.execute.mockResolvedValue({ status: 'budget-blocked' });
+                runDenorm.recordTerminal.mockRejectedValue(new Error('rpc down'));
+
+                await registeredConfig.run(basePayload(OWNED_TASK_ID));
+
+                expect(dispatchGate.drainForWork.mock.calls).toEqual([[WORK_ID]]);
+            });
+
+            it('starts the next waiting run when the pull request of a finished run fails', async () => {
+                runner.execute.mockResolvedValue({ status: 'dispatched' });
+                taskWorkspace.provisionForRun.mockResolvedValue(WORKSPACE);
+                taskWorkspace.finalizeRun.mockRejectedValue(new Error('push refused'));
+
+                await registeredConfig.run(basePayload(OWNED_TASK_ID));
+
+                expect(runDenorm.recordTerminal.mock.calls).toEqual([
+                    [OWNED_TASK_ID, 'run-1', 'failed'],
+                ]);
+                expect(dispatchGate.drainForWork.mock.calls).toEqual([[WORK_ID]]);
+            });
+        });
+
         it("red gate + policy 'required' → NO finalize/PR, run completes naming the failing check, task chat notified", async () => {
             useWorkTask();
             taskWorkspace.provisionForRun.mockResolvedValue(WORKSPACE);
