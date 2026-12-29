@@ -7,6 +7,7 @@ import { TASK_LIFECYCLE_POSTER, type TaskLifecyclePoster } from './task-lifecycl
 import { runStartedPost } from './task-lifecycle-posts';
 import { APP_WORK_RUN_STOP_HANDLER, type AppWorkRunStopHandler } from './task-run-stop.port';
 import { TaskReviewRejectionService } from './task-review-rejection.service';
+import { UnreadRunMessagesService } from './unread-run-messages.service';
 
 /**
  * Statuses `TaskRunDenormService` mirrors onto the Task row. Matches the
@@ -80,6 +81,9 @@ export class TaskRunDenormService {
         // Told when a run is over, after its Task was moved. Appended LAST + @Optional()
         // (positional-spec arity rule). Absent = nobody is told about a finished Task run.
         @Optional() private readonly agentTaskNotices?: AgentTaskNoticeService,
+        // Asked when a run is over. Appended LAST + @Optional() (positional-spec arity rule).
+        // Absent = what a person wrote too late for the run stays unread on its row.
+        @Optional() private readonly unreadMessages?: UnreadRunMessagesService,
     ) {}
 
     /** New run dispatched for the Task — unconditional pointer install. */
@@ -158,6 +162,7 @@ export class TaskRunDenormService {
         }
         if (status === 'completed') {
             void this.agentTaskNotices?.tellRunOver(runId);
+            void this.unreadMessages?.passOn(runId);
         }
         return applied;
     }
