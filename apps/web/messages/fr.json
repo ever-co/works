@@ -2114,7 +2114,7 @@
             },
             "emptyShared": {
                 "title": "Personne n’a encore partagé d’Agent avec vous.",
-                "subtitle": "Un Agent apparaît ici quand un collègue le partage avec vous. Vos propres Agents se trouvent sous « {tab} »."
+                "subtitle": "Un Agent apparaît ici quand un collègue le partage avec vous. Vos propres Agents se trouvent sous « {tab} »."
             },
             "card": {
                 "scopeTenant": "Espace de travail",
@@ -2748,7 +2748,7 @@
                 "failing": "Les dernières exécutions échouent",
                 "errorCount": "{count, plural, one {# erreur} other {# erreurs}}",
                 "pausesAfter": "{count, plural, one {se met en pause après # échec} other {se met en pause après # échecs consécutifs}}",
-                "lastRunStatus": "dernière exécution par battement : {status}",
+                "lastRunStatus": "dernière exécution par battement : {status}",
                 "capabilities": "Capacités",
                 "capabilitiesEmpty": "Aucune capacité définie pour l'instant."
             },
@@ -2839,7 +2839,7 @@
                 "pausedHint": "Il ne prend rien de nouveau tant que vous ne le reprenez pas.",
                 "blockedOnCredentialBy": "{subject} a refusé le compte de cet agent.",
                 "blockedOnCredentialHint": "Un service a refusé le compte de cet agent.",
-                "aiKeyRefusedHint": "Le compte « {subject} » ne fonctionne plus : le fournisseur refuse sa clé, ou elle a expiré. L’agent reprend dès que la clé fonctionne à nouveau.",
+                "aiKeyRefusedHint": "Le compte « {subject} » ne fonctionne plus : le fournisseur refuse sa clé, ou elle a expiré. L’agent reprend dès que la clé fonctionne à nouveau.",
                 "stoppedByFailuresHint": "{count, plural, one {# exécution a échoué.} other {# exécutions ont échoué d'affilée.}}",
                 "stoppedAtACapHint": "Son budget est épuisé.",
                 "stoppedAtTheAccountCapHint": "Votre compte a atteint son plafond de dépenses mensuel. Aucun agent ne démarre avant le mois prochain, ou avant que vous releviez le plafond.",
@@ -3494,7 +3494,7 @@
                 "windowBody": "Vos agents sont restés inactifs pendant toute cette période. Reculez ou avancez pour voir d’autres exécutions.",
                 "filtersTitle": "Aucune exécution de cette période ne correspond à ces filtres",
                 "lastDaysTitle": "Rien n’a été exécuté au cours des {days} derniers jours",
-                "lastDaysBody": "Vos agents sont restés inactifs tout ce temps. Choisissez « Mois » et reculez pour voir des exécutions plus anciennes."
+                "lastDaysBody": "Vos agents sont restés inactifs tout ce temps. Choisissez « Mois » et reculez pour voir des exécutions plus anciennes."
             },
             "errors": {
                 "loadWindow": "Impossible de charger les exécutions de cette période.",
@@ -3925,7 +3925,7 @@
                 "saveError": "Impossible d'enregistrer le calendrier",
                 "pausedSince": "En pause depuis le {date}.",
                 "pausedAfterFailures": "{count, plural, one {En pause après # échec, depuis le {date}.} other {En pause après # échecs consécutifs, depuis le {date}.}}",
-                "runningAgain": "De nouveau active. Prochaine exécution : {date}"
+                "runningAgain": "De nouveau active. Prochaine exécution : {date}"
             },
             "status": {
                 "backlog": "En attente",
@@ -4276,11 +4276,11 @@
                 },
                 "agentReview": {
                     "running": "La relecture est en cours.",
-                    "agentGone": "La relecture n'a pas eu lieu : cet Agent n'existe plus. Choisissez quelqu'un d'autre.",
-                    "ownWork": "La relecture n'a pas eu lieu : cet Agent a lui-même travaillé sur la Tâche. Choisissez quelqu'un d'autre.",
-                    "noRuntime": "La relecture n'a pas eu lieu : rien n'est configuré ici pour exécuter des Agents.",
-                    "ownComputer": "La relecture n'a pas eu lieu : cet Agent travaille sur un ordinateur personnel, et une relecture ne peut pas s'y faire.",
-                    "notStarted": "La relecture n'a pas eu lieu : elle n'a pas pu démarrer.",
+                    "agentGone": "La relecture n'a pas eu lieu : cet Agent n'existe plus. Choisissez quelqu'un d'autre.",
+                    "ownWork": "La relecture n'a pas eu lieu : cet Agent a lui-même travaillé sur la Tâche. Choisissez quelqu'un d'autre.",
+                    "noRuntime": "La relecture n'a pas eu lieu : rien n'est configuré ici pour exécuter des Agents.",
+                    "ownComputer": "La relecture n'a pas eu lieu : cet Agent travaille sur un ordinateur personnel, et une relecture ne peut pas s'y faire.",
+                    "notStarted": "La relecture n'a pas eu lieu : elle n'a pas pu démarrer.",
                     "runFailed": "La relecture s'est arrêtée sur une erreur avant de donner une réponse.",
                     "stopped": "Quelqu'un a arrêté la relecture avant qu'elle donne une réponse.",
                     "noAnswer": "La relecture s'est terminée sans réponse.",
@@ -5012,13 +5012,13 @@
                 "fixHere": "Corriger ici",
                 "ask": "Demander à un Agent de corriger",
                 "askNamed": "Demander à {agentName} de corriger",
-                "dialogTitle": "Corriger « {title} »",
+                "dialogTitle": "Corriger « {title} »",
                 "missingCount": "{count, plural, =1 {Il manque un élément.} other {Il manque # éléments.}}",
                 "unmute": "Les réactiver",
                 "attachOpen": "Associer à…",
-                "attachTitle": "Associer « {title} »",
+                "attachTitle": "Associer « {title} »",
                 "attachBody": "Les exécutions de cette cible pourront alors utiliser cette compétence.",
-                "attached": "« {title} » est associée.",
+                "attached": "« {title} » est associée.",
                 "setIt": "Définir",
                 "noPage": "Aucune page ne permet de définir cela. Un Agent peut trouver ce qu’il faut.",
                 "orHand": "Ou le confier à quelqu’un",
@@ -7271,7 +7271,7 @@
                     "strategyOverwrite": "Remplacer l’existant",
                     "strategyRename": "Importer avec un nouveau slug",
                     "notOverwritable": {
-                        "otherOwner": "C’est un autre Work : son propriétaire n’est pas celui du Work du fichier, l’importation ne peut donc pas l’écraser. Ignorez-le, ou importez le Work du fichier avec un nouveau slug.",
+                        "otherOwner": "C’est un autre Work : son propriétaire n’est pas celui du Work du fichier, l’importation ne peut donc pas l’écraser. Ignorez-le, ou importez le Work du fichier avec un nouveau slug.",
                         "severalWorks": "Une importation précédente a créé plusieurs de vos Works à partir de cette entrée, on ne sait donc pas lequel écraser. Ignorez-la, ou importez-la avec un nouveau slug."
                     },
                     "secretsIncluded": "Cette exportation inclut des paramètres secrets qui seront importés.",
@@ -8957,8 +8957,8 @@
                     "checkRefused": "{provider} a refusé la clé de {name}. Remplacez la clé pour utiliser à nouveau ce compte.",
                     "checkExpired": "La clé de {name} a expiré. Remplacez la clé pour utiliser à nouveau ce compte.",
                     "checkUnknown": "{provider} n’a pas pu être vérifié pour le moment. Réessayez dans quelques minutes.",
-                    "addedUnchecked": "{name} est ajouté. Sa clé n’est pas encore vérifiée : {provider} sera interrogé de nouveau plus tard.",
-                    "replacedUnchecked": "Clé remplacée. Elle n’est pas encore vérifiée : {provider} sera interrogé de nouveau plus tard."
+                    "addedUnchecked": "{name} est ajouté. Sa clé n’est pas encore vérifiée : {provider} sera interrogé de nouveau plus tard.",
+                    "replacedUnchecked": "Clé remplacée. Elle n’est pas encore vérifiée : {provider} sera interrogé de nouveau plus tard."
                 },
                 "errors": {
                     "keyRefused": "{provider} n’a pas accepté cette clé. Rien n’a été enregistré. Vérifiez la clé et réessayez.",
@@ -8969,7 +8969,7 @@
                     "missingName": "Donnez un nom au compte.",
                     "providerGone": "Ce fournisseur n’est plus installé.",
                     "generic": "Cela n’a pas fonctionné. Réessayez.",
-                    "keyNotChecked": "{provider} n’a pas pu vérifier cette clé pour le moment. Rien n’a été enregistré. Réessayez, ou enregistrez-la quand même : elle sera vérifiée de nouveau plus tard."
+                    "keyNotChecked": "{provider} n’a pas pu vérifier cette clé pour le moment. Rien n’a été enregistré. Réessayez, ou enregistrez-la quand même : elle sera vérifiée de nouveau plus tard."
                 }
             },
             "modelDefaults": {
@@ -9964,8 +9964,8 @@
             "alsoBroken": "Également en panne",
             "stopped": {
                 "failures": "“{name}” s’est arrêtée après {count, plural, one {# échec} other {# échecs d’affilée}}",
-                "plan": "“{name}” s’est arrêtée : votre plan n’inclut pas cette planification",
-                "source": "“{name}” s’est arrêtée : ses paramètres n’ont pas pu être lus"
+                "plan": "“{name}” s’est arrêtée : votre plan n’inclut pas cette planification",
+                "source": "“{name}” s’est arrêtée : ses paramètres n’ont pas pu être lus"
             },
             "allPaused": "Afficher toutes les planifications en pause"
         },
@@ -10488,8 +10488,8 @@
                     },
                     "stopped": {
                         "failures": "Arrêtée après {count, plural, one {# échec} other {# échecs d’affilée}}. Regardez les dernières exécutions, puis redémarrez-la.",
-                        "plan": "Arrêtée : votre plan n’inclut pas cette programmation. Choisissez une autre cadence ou la facturation à l’usage, puis redémarrez-la.",
-                        "source": "Arrêtée : les paramètres de ce Work n’ont pas pu être lus. Lancez une mise à jour à la main, puis redémarrez-la."
+                        "plan": "Arrêtée : votre plan n’inclut pas cette programmation. Choisissez une autre cadence ou la facturation à l’usage, puis redémarrez-la.",
+                        "source": "Arrêtée : les paramètres de ce Work n’ont pas pu être lus. Lancez une mise à jour à la main, puis redémarrez-la."
                     }
                 },
                 "actions": {
@@ -10502,9 +10502,9 @@
                     "cancelFailed": "Échec de l'annulation de la programmation."
                 },
                 "notStarted": {
-                    "workPaused": "Non démarré : ce Work est en pause. Reprenez d’abord le Work.",
-                    "plan": "Non démarré : le forfait ne couvre pas cette planification, elle est donc maintenant en pause. Changez la planification ou le forfait pour continuer.",
-                    "accountCap": "Non démarré : le compte a atteint son plafond de dépenses pour ce mois. Le plafond peut être relevé dans les Paramètres.",
+                    "workPaused": "Non démarré : ce Work est en pause. Reprenez d’abord le Work.",
+                    "plan": "Non démarré : le forfait ne couvre pas cette planification, elle est donc maintenant en pause. Changez la planification ou le forfait pour continuer.",
+                    "accountCap": "Non démarré : le compte a atteint son plafond de dépenses pour ce mois. Le plafond peut être relevé dans les Paramètres.",
                     "other": "La mise à jour n’a pas démarré."
                 }
             },
@@ -11081,7 +11081,7 @@
                     "edit": "Modifier le prix",
                     "editDescription": "La boutique affiche ce prix sur le produit. Laissez le champ vide pour retirer le prix.",
                     "refused": {
-                        "notValid": "Ce n’est pas un prix. Écrivez un nombre ou un symbole monétaire, sans lien, par exemple {amount}. « Price on request » est aussi accepté.",
+                        "notValid": "Ce n’est pas un prix. Écrivez un nombre ou un symbole monétaire, sans lien, par exemple {amount}. « Price on request » est aussi accepté.",
                         "onlyInStore": "Seul un produit d’une boutique peut avoir un prix. Laissez le prix vide ici."
                     }
                 },
@@ -11360,7 +11360,7 @@
                         "skip": "Ignorer les doublons (recommandé)",
                         "update": "Mettre à jour les éléments existants",
                         "skipHint": "Lignes en double à ignorer : {count}",
-                        "updateHint": "Éléments existants à mettre à jour : {count}",
+                        "updateHint": "Éléments existants à mettre à jour : {count}",
                         "updateKeeps": "Ce qui n’a pas de colonne dans le fichier reste tel quel. Une cellule vide retire la valeur.",
                         "status": "Statut par défaut des nouveaux éléments",
                         "pending": "En attente",
@@ -12986,7 +12986,7 @@
                     "viewerDescription": "Ce document appartient à votre organisation et est en lecture seule ici.",
                     "badge": "Hérité",
                     "loadFailed": "Les documents de votre organisation n'ont pas pu être chargés. Rechargez la page pour réessayer.",
-                    "titlesOnly": "Documents de l'entreprise : seuls les titres ont été parcourus."
+                    "titlesOnly": "Documents de l'entreprise : seuls les titres ont été parcourus."
                 },
                 "status": {
                     "draft": "Brouillon",
@@ -15750,13 +15750,13 @@
                 "sessionFailed": "{who} a échoué sur {node}",
                 "agentNeedsDecision": "Un agent a besoin d’une décision",
                 "sharedViewOpened": "Vue partagée ouverte",
-                "taskAssigned": "Tâche attribuée : {slug}",
+                "taskAssigned": "Tâche attribuée : {slug}",
                 "taskMentioned": "Mention dans {slug}",
                 "taskMoved": "{slug} → {status}",
                 "taskApproval": "{slug} attend votre approbation",
                 "taskBlocked": "{slug} est bloquée",
                 "taskDueSoon": "{slug} arrive bientôt à échéance",
-                "taskRecurrence": "Nouvelle récurrence : {slug}",
+                "taskRecurrence": "Nouvelle récurrence : {slug}",
                 "taskNeedsAgent": "{slug} a besoin d’un agent",
                 "taskStalled": "{slug} n’a pas avancé depuis {days} jours",
                 "repeatFailing": "Une planification échoue sans cesse",
@@ -15764,66 +15764,66 @@
             },
             "messages": {
                 "aiCreditsDepleted": "Vos crédits {provider} sont épuisés. Ajoutez des crédits pour continuer.",
-                "aiProviderError": "Erreur avec {provider} : {error}",
-                "gitAuthExpired": "Votre connexion a expiré : {provider}. Veuillez vous reconnecter.",
-                "generationFailedCause": "La génération de « {work} » a échoué : {error}",
-                "generationFailed": "La génération de « {work} » s’est arrêtée à cause d’une erreur. Ouvrez le Work pour voir ce qui s’est passé et réessayer.",
-                "importFailed": "L’importation dans « {work} » s’est arrêtée à cause d’une erreur. Ouvrez le Work pour voir ce qui s’est passé et réessayer.",
-                "updateFailed": "La mise à jour planifiée de « {work} » depuis son dépôt source s’est arrêtée à cause d’une erreur. Ouvrez le Work pour voir ce qui s’est passé et réessayer.",
-                "schedulePaused": "Les mises à jour planifiées de « {work} » sont en pause : {reason}",
+                "aiProviderError": "Erreur avec {provider} : {error}",
+                "gitAuthExpired": "Votre connexion a expiré : {provider}. Veuillez vous reconnecter.",
+                "generationFailedCause": "La génération de « {work} » a échoué : {error}",
+                "generationFailed": "La génération de « {work} » s’est arrêtée à cause d’une erreur. Ouvrez le Work pour voir ce qui s’est passé et réessayer.",
+                "importFailed": "L’importation dans « {work} » s’est arrêtée à cause d’une erreur. Ouvrez le Work pour voir ce qui s’est passé et réessayer.",
+                "updateFailed": "La mise à jour planifiée de « {work} » depuis son dépôt source s’est arrêtée à cause d’une erreur. Ouvrez le Work pour voir ce qui s’est passé et réessayer.",
+                "schedulePaused": "Les mises à jour planifiées de « {work} » sont en pause : {reason}",
                 "budgetWork": "Ce Work a utilisé {spent} sur son budget de {cap} ce mois-ci.",
-                "budgetPlugin": "Le plugin « {plugin} » a utilisé {spent} sur son budget de {cap} ce mois-ci.",
+                "budgetPlugin": "Le plugin « {plugin} » a utilisé {spent} sur son budget de {cap} ce mois-ci.",
                 "accountBudgetNear": "Votre compte a dépensé {spent} sur son plafond mensuel de {cap}. Une fois le plafond atteint, les nouveaux appels à l’IA et les exécutions d’agents dans le cloud s’arrêtent jusqu’au mois prochain ou jusqu’à ce que vous le releviez.",
                 "accountBudgetReached": "Votre compte a dépensé {spent} sur son plafond mensuel de {cap}. Les nouveaux appels à l’IA et les exécutions d’agents dans le cloud sont arrêtés jusqu’au mois prochain. Relevez le plafond ou autorisez le dépassement pour continuer maintenant.",
                 "accountBudgetOverage": "Votre compte a dépensé {spent} sur son plafond mensuel de {cap}. Le dépassement est autorisé, donc rien ne s’arrête.",
-                "agentTaskCompleted": "Un agent a terminé la tâche « {task} ».",
-                "agentTaskForReview": "Un agent a terminé son travail sur la tâche « {task} ». Elle attend votre relecture.",
-                "agentTaskFailed": "{agent} n’a pas pu terminer la tâche « {task} » : {reason}.",
-                "workPublished": "« {work} » est en ligne.",
-                "workPublishedAt": "« {work} » est en ligne : {url}",
-                "missionBlocked": "La Mission « {mission} » s’est arrêtée : {cause}. Plus rien ne se passe tant que vous ne la reprenez pas.",
-                "creditsBalanceExhausted": "La consommation mesurée d’une exécution demandait {needed} crédits, mais votre solde est de {balance}. L’exécution s’est terminée normalement ; le reste non couvert n’a pas été débité. Rechargez vos crédits pour que la facturation continue normalement.",
+                "agentTaskCompleted": "Un agent a terminé la tâche « {task} ».",
+                "agentTaskForReview": "Un agent a terminé son travail sur la tâche « {task} ». Elle attend votre relecture.",
+                "agentTaskFailed": "{agent} n’a pas pu terminer la tâche « {task} » : {reason}.",
+                "workPublished": "« {work} » est en ligne.",
+                "workPublishedAt": "« {work} » est en ligne : {url}",
+                "missionBlocked": "La Mission « {mission} » s’est arrêtée : {cause}. Plus rien ne se passe tant que vous ne la reprenez pas.",
+                "creditsBalanceExhausted": "La consommation mesurée d’une exécution demandait {needed} crédits, mais votre solde est de {balance}. L’exécution s’est terminée normalement ; le reste non couvert n’a pas été débité. Rechargez vos crédits pour que la facturation continue normalement.",
                 "paygNear": "Votre facturation à l’usage est à {used} crédits sur {cap} pour ce cycle ({percent}). Relevez le plafond dans Facturation si vous voulez continuer au-delà.",
                 "paygNearUntil": "Votre facturation à l’usage est à {used} crédits sur {cap} pour ce cycle ({percent}). Relevez le plafond dans Facturation si vous voulez continuer au-delà. Le cycle recommence le {date}.",
                 "paygReached": "Votre facturation à l’usage a atteint votre plafond mensuel ({used} crédits sur {cap}). Les nouvelles exécutions qui demandent des crédits sont suspendues jusqu’à ce que vous releviez le plafond, achetiez un pack de crédits ou que le cycle recommence.",
                 "paygReachedUntil": "Votre facturation à l’usage a atteint votre plafond mensuel ({used} crédits sur {cap}). Les nouvelles exécutions qui demandent des crédits sont suspendues jusqu’à ce que vous releviez le plafond, achetiez un pack de crédits ou que le cycle recommence. Le cycle recommence le {date}.",
-                "paygPastDue": "Nous n’avons pas pu encaisser votre dernière facture à l’usage. La facturation à l’usage est suspendue jusqu’à son règlement ; les crédits prépayés continuent de fonctionner. Mettez à jour votre carte ou relancez le paiement depuis Facturation.",
-                "paygPastDueAmount": "Nous n’avons pas pu encaisser votre dernière facture à l’usage ({amount}). La facturation à l’usage est suspendue jusqu’à son règlement ; les crédits prépayés continuent de fonctionner. Mettez à jour votre carte ou relancez le paiement depuis Facturation.",
+                "paygPastDue": "Nous n’avons pas pu encaisser votre dernière facture à l’usage. La facturation à l’usage est suspendue jusqu’à son règlement ; les crédits prépayés continuent de fonctionner. Mettez à jour votre carte ou relancez le paiement depuis Facturation.",
+                "paygPastDueAmount": "Nous n’avons pas pu encaisser votre dernière facture à l’usage ({amount}). La facturation à l’usage est suspendue jusqu’à son règlement ; les crédits prépayés continuent de fonctionner. Mettez à jour votre carte ou relancez le paiement depuis Facturation.",
                 "trialEnding": "Votre essai gratuit de {plan} se termine le {date}. Votre carte sera alors débitée, sauf si vous annulez depuis Facturation avant cette date.",
-                "generationFinished": "La génération de « {work} » est terminée.",
-                "importFinished": "L’importation dans « {work} » est terminée.",
-                "updateFinished": "La mise à jour planifiée de « {work} » depuis son dépôt source est terminée.",
+                "generationFinished": "La génération de « {work} » est terminée.",
+                "importFinished": "L’importation dans « {work} » est terminée.",
+                "updateFinished": "La mise à jour planifiée de « {work} » depuis son dépôt source est terminée.",
                 "runQueuedTooLong": "Une exécution d’agent attend depuis {minutes} minutes sans démarrer. Elle n’a PAS été annulée.",
-                "runQueuedFor": "Une exécution d’agent attend depuis {minutes} minutes sans démarrer (en attente de : {reason}). Elle n’a PAS été annulée.",
+                "runQueuedFor": "Une exécution d’agent attend depuis {minutes} minutes sans démarrer (en attente de : {reason}). Elle n’a PAS été annulée.",
                 "agentRunFinished": "{agent} a terminé une exécution. Ouvrez-la pour voir ce qui a été fait.",
-                "missionCompleted": "{by} a terminé la mission « {mission} ».",
+                "missionCompleted": "{by} a terminé la mission « {mission} ».",
                 "agentEmail": "Un e-mail de {sender} est arrivé pour {agent}.",
                 "sharedViewOpened": "Votre vue partagée a été ouverte pour la première fois.",
-                "taskAssigned": "{actor} vous a attribué « {task} ».",
-                "taskMentioned": "{actor} vous a mentionné dans « {task} ».",
-                "taskMoved": "{actor} a déplacé « {task} » de {from} vers {to}.",
-                "taskApproval": "« {task} » est en revue et attend que vous l’approuviez ou la refusiez.",
-                "taskBlocked": "« {task} » est bloquée.",
-                "taskMovedByYou": "Vous avez déplacé « {task} » de {from} vers {to}.",
-                "taskMovedAutomatically": "« {task} » a été déplacée automatiquement de {from} vers {to}.",
-                "taskBlockedBy": "{actor} a déplacé « {task} » vers Bloqué.",
-                "taskBlockedByYou": "Vous avez déplacé « {task} » vers Bloqué.",
-                "taskApprovalBy": "{actor} a mis « {task} » en revue. La tâche attend que vous l’approuviez ou la refusiez.",
-                "taskApprovalByYou": "Vous avez mis « {task} » en revue. La tâche attend que vous l’approuviez ou la refusiez.",
-                "taskDueSoon": "« {task} » arrive bientôt à échéance.",
-                "taskRecurrence": "Une nouvelle occurrence de la tâche récurrente « {task} » a été créée.",
-                "taskNeedsAgent": "La tâche planifiée « {task} » s’est déclenchée, mais aucun agent ne peut l’exécuter. Attribuez-en un pour la lancer.",
-                "taskStalled": "« {task} » est en cours, mais rien ne tourne pour elle. Ouvrez-la pour voir où elle s’est arrêtée.",
+                "taskAssigned": "{actor} vous a attribué « {task} ».",
+                "taskMentioned": "{actor} vous a mentionné dans « {task} ».",
+                "taskMoved": "{actor} a déplacé « {task} » de {from} vers {to}.",
+                "taskApproval": "« {task} » est en revue et attend que vous l’approuviez ou la refusiez.",
+                "taskBlocked": "« {task} » est bloquée.",
+                "taskMovedByYou": "Vous avez déplacé « {task} » de {from} vers {to}.",
+                "taskMovedAutomatically": "« {task} » a été déplacée automatiquement de {from} vers {to}.",
+                "taskBlockedBy": "{actor} a déplacé « {task} » vers Bloqué.",
+                "taskBlockedByYou": "Vous avez déplacé « {task} » vers Bloqué.",
+                "taskApprovalBy": "{actor} a mis « {task} » en revue. La tâche attend que vous l’approuviez ou la refusiez.",
+                "taskApprovalByYou": "Vous avez mis « {task} » en revue. La tâche attend que vous l’approuviez ou la refusiez.",
+                "taskDueSoon": "« {task} » arrive bientôt à échéance.",
+                "taskRecurrence": "Une nouvelle occurrence de la tâche récurrente « {task} » a été créée.",
+                "taskNeedsAgent": "La tâche planifiée « {task} » s’est déclenchée, mais aucun agent ne peut l’exécuter. Attribuez-en un pour la lancer.",
+                "taskStalled": "« {task} » est en cours, mais rien ne tourne pour elle. Ouvrez-la pour voir où elle s’est arrêtée.",
                 "sessionNeedsYou": "{who} a besoin de vous sur {node}",
-                "sessionNeedsYouText": "{who} a besoin de vous sur {node} : {text}",
+                "sessionNeedsYouText": "{who} a besoin de vous sur {node} : {text}",
                 "sessionFinished": "{who} a terminé sur {node}",
-                "sessionFinishedText": "{who} a terminé sur {node} : {text}",
+                "sessionFinishedText": "{who} a terminé sur {node} : {text}",
                 "sessionFailed": "{who} a échoué sur {node}",
-                "sessionFailedText": "{who} a échoué sur {node} : {text}",
-                "repeatFailing": "« {schedule} » a échoué {failures} fois de suite. Elle se met en pause d’elle-même après {limit} échecs consécutifs.",
-                "repeatFailingError": "« {schedule} » a échoué {failures} fois de suite. Dernière erreur : {error} Elle se met en pause d’elle-même après {limit} échecs consécutifs.",
-                "repeatPaused": "« {schedule} » a échoué {failures} fois de suite et est en pause. Corrigez la cause, puis reprenez-la dans Planifications.",
-                "repeatPausedError": "« {schedule} » a échoué {failures} fois de suite et est en pause. Dernière erreur : {error} Corrigez la cause, puis reprenez-la dans Planifications."
+                "sessionFailedText": "{who} a échoué sur {node} : {text}",
+                "repeatFailing": "« {schedule} » a échoué {failures} fois de suite. Elle se met en pause d’elle-même après {limit} échecs consécutifs.",
+                "repeatFailingError": "« {schedule} » a échoué {failures} fois de suite. Dernière erreur : {error} Elle se met en pause d’elle-même après {limit} échecs consécutifs.",
+                "repeatPaused": "« {schedule} » a échoué {failures} fois de suite et est en pause. Corrigez la cause, puis reprenez-la dans Planifications.",
+                "repeatPausedError": "« {schedule} » a échoué {failures} fois de suite et est en pause. Dernière erreur : {error} Corrigez la cause, puis reprenez-la dans Planifications."
             },
             "actions": {
                 "addCredits": "Ajouter des crédits",
@@ -16848,12 +16848,12 @@
                 "failed": "Impossible de charger les conversations plus anciennes."
             },
             "workBudget": {
-                "stopped": "Le Work « {work} » a atteint son plafond de {cap} pour ce mois-ci : ses appels à l’IA sont arrêtés.",
-                "stoppedPlugin": "Le Work « {work} » a atteint son plafond de {cap} pour {plugin} ce mois-ci : ces appels sont arrêtés.",
-                "general": "Un plafond de dépenses a été atteint : les appels à l’IA sont arrêtés.",
+                "stopped": "Le Work « {work} » a atteint son plafond de {cap} pour ce mois-ci : ses appels à l’IA sont arrêtés.",
+                "stoppedPlugin": "Le Work « {work} » a atteint son plafond de {cap} pour {plugin} ce mois-ci : ces appels sont arrêtés.",
+                "general": "Un plafond de dépenses a été atteint : les appels à l’IA sont arrêtés.",
                 "resets": "Ils reprennent le {date}.",
                 "raise": "Relever le plafond",
-                "noReply": "{agent} n’a pas répondu : son Work a atteint son plafond de dépenses mensuel. Le plafond se relève dans les paramètres du Work, sous « {page} »."
+                "noReply": "{agent} n’a pas répondu : son Work a atteint son plafond de dépenses mensuel. Le plafond se relève dans les paramètres du Work, sous « {page} »."
             }
         },
         "plugins": {
@@ -19089,13 +19089,13 @@
             }
         },
         "queuedReason": {
-            "concurrency": "En attente d’une place libre : d’autres exécutions sont encore en cours.",
-            "credits": "En attente : il ne reste plus de crédits.",
-            "allStopped": "En attente : tous les agents sont arrêtés pour le moment.",
-            "agentPaused": "En attente : cet agent est en pause.",
-            "workPaused": "En attente : ce Work est en pause.",
-            "workBudget": "En attente : ce Work a atteint son plafond de dépenses.",
-            "appChangesPaused": "En attente : les modifications de cette app sont suspendues.",
+            "concurrency": "En attente d’une place libre : d’autres exécutions sont encore en cours.",
+            "credits": "En attente : il ne reste plus de crédits.",
+            "allStopped": "En attente : tous les agents sont arrêtés pour le moment.",
+            "agentPaused": "En attente : cet agent est en pause.",
+            "workPaused": "En attente : ce Work est en pause.",
+            "workBudget": "En attente : ce Work a atteint son plafond de dépenses.",
+            "appChangesPaused": "En attente : les modifications de cette app sont suspendues.",
             "other": "L’exécution démarre dès que possible.",
             "links": {
                 "buyCredits": "Acheter des crédits",
