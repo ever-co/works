@@ -98,6 +98,16 @@ describe('createProjectWork', () => {
         });
     });
 
+    it('keeps the text of a server fault in the console', async () => {
+        const fault = new ApiResponseError('SqliteError: no such column: work.website', 500);
+        createProject.mockRejectedValueOnce(fault);
+
+        const result = await createProjectWork({ name: 'Move' });
+
+        expect(result).toEqual({ success: false, isDisabled: false });
+        expect(console.error).toHaveBeenCalledWith('Failed to create project:', fault);
+    });
+
     it.each([
         ['no answer', new NoAnswerError('Look first', new TypeError('fetch failed'))],
         ['a failure of the server', new ApiResponseError('Look first', 502)],

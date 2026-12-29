@@ -59,6 +59,10 @@ export async function createProjectWork(input: {
         if (!(error instanceof ApiResponseError)) {
             return { success: false, isDisabled: false };
         }
+        const isRefusal = error.statusCode < 500;
+        if (!isRefusal) {
+            return { success: false, isDisabled: false };
+        }
         return {
             success: false,
             isDisabled: error.code === PROJECT_WORKS_DISABLED,
