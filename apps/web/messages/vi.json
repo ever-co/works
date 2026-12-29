@@ -1205,6 +1205,7 @@
                 "send_message": "Gửi tin nhắn",
                 "budget_override": "Ghi đè ngân sách",
                 "merge_pull_request": "Hợp nhất pull request",
+                "publish": "Đăng",
                 "other": "Hành động"
             },
             "riskFlags": {
@@ -1225,6 +1226,49 @@
             "proposal": {
                 "fileEdit": "Nội dung mới được đề xuất cho {file} ({bytes} byte): sẽ được ghi đúng như hiển thị nếu bạn phê duyệt",
                 "escalation": "Đóng yêu cầu chuyển cấp {id}. Việc phê duyệt không khởi động lại công việc đang chờ yêu cầu này."
+            },
+            "held": {
+                "heading": "Việc tác nhân muốn làm",
+                "waiting": "Chờ bạn đồng ý đến {date}.",
+                "running": "Đã duyệt. Đang được thực hiện.",
+                "done": "Đã xong, {date}.",
+                "failed": "Không thực hiện được: {reason}",
+                "expired": "Không ai trả lời kịp nên đã bị bỏ và không có gì xảy ra.",
+                "switchedOff": "Loại công việc này đang tắt nên đã bị bỏ và không có gì xảy ra.",
+                "rejected": "Đã từ chối. Không có gì xảy ra.",
+                "changed": "Từ đó đến nay đã có thay đổi. Hãy xem lại và xác nhận.",
+                "change": {
+                    "branchMoved": "Nhánh có commit mới kể từ khi tác nhân viết nội dung này."
+                },
+                "approveSend": "Duyệt và gửi",
+                "approvePublish": "Duyệt và đăng",
+                "confirmSend": "Xác nhận và gửi",
+                "confirmPublish": "Xác nhận và đăng",
+                "approved": "Đã duyệt. Đang được thực hiện.",
+                "unreadable": "Không đọc được quyết định này sẽ làm gì. Hãy đọc trước khi trả lời.",
+                "readAgain": "Đọc lại",
+                "rest": "Gửi kèm ({count})",
+                "line": {
+                    "to": "Đến",
+                    "cc": "Đồng gửi",
+                    "bcc": "Đồng gửi ẩn",
+                    "subject": "Chủ đề",
+                    "channelId": "Kênh",
+                    "branch": "Nhánh",
+                    "message": "Thông điệp commit",
+                    "title": "Tiêu đề",
+                    "head": "Từ nhánh",
+                    "base": "Vào nhánh"
+                },
+                "problem": {
+                    "contentChanged": "Nội dung đã bị sửa sau khi bị dừng. Hãy yêu cầu tác nhân lần nữa.",
+                    "switchedOff": "Loại công việc này đang tắt. Bạn có thể đổi mức trong Cài đặt → An toàn.",
+                    "paused": "Công việc đang tạm dừng. Hãy chạy lại và yêu cầu tác nhân thêm lần nữa.",
+                    "checkedByInbox": "Hộp thư của tác nhân kiểm tra mọi tin nhắn, nên tin này chờ ở đó như một quyết định riêng.",
+                    "agentGone": "Tác nhân đã bị xóa.",
+                    "toolGone": "Tác nhân không còn được phép làm việc này. Hãy kiểm tra quyền rồi yêu cầu lại.",
+                    "interrupted": "Máy chủ dừng giữa chừng. Hãy kiểm tra việc đã xong chưa trước khi yêu cầu lại."
+                }
             }
         },
         "inbox": {
@@ -3280,7 +3324,7 @@
                 "subtitle": "Ở đây bạn chỉ có thể thu hẹp. Để Agent làm được nhiều hơn, hãy thay đổi thang của không gian làm việc.",
                 "openLadder": "Mở thang của không gian làm việc",
                 "startingNote": "Khi cài đặt ban đầu chưa được áp dụng, {agent} vẫn làm loại việc đó như hiện nay. Hãy chọn một bậc ở đây để chỉ áp dụng cho {agent}.",
-                "heldNote": "Hành động bị dừng trên một máy tính của bạn sẽ chờ trong Quyết định của tôi và chạy khi bạn phê duyệt. Mọi hành động bị dừng khác được ghi lại trong Cài đặt → An toàn và không tự chạy về sau.",
+                "heldNote": "Tin nhắn ra bên ngoài, commit hoặc pull request bị dừng sẽ chờ 14 ngày trong “Quyết định của tôi” với đúng nội dung đó. Nếu bạn duyệt, đúng việc đó được làm, một lần. Hành động bị dừng trên một máy tính của bạn cũng chờ ở đó. Mọi hành động bị dừng khác, như xóa hoặc tiêu tín dụng, được ghi lại trong Cài đặt → An toàn và không tự chạy về sau.",
                 "guardrails": "Những gì Agent này đề xuất cũng tuân theo rào chắn an toàn của nó. Khi hai bên khác nhau, quy tắc chặt hơn được áp dụng.",
                 "openGuardrails": "Mở rào chắn an toàn",
                 "count": "Đã đặt cho Agent này: {count} trên {total} loại việc",
@@ -9210,7 +9254,7 @@
                     "title": "Thang tin cậy",
                     "subtitle": "Mỗi lần một bậc. Không có gì tự lên bậc.",
                     "notEnforcedNote": "Cài đặt ban đầu chưa được áp dụng. Cho đến khi bạn tự chọn một bậc, Agent của bạn vẫn làm loại việc này như hiện nay.",
-                    "heldNote": "Hành động bị dừng trên một máy tính của bạn sẽ chờ trong Quyết định của tôi và chạy khi bạn phê duyệt. Mọi hành động bị dừng khác được ghi lại bên dưới và không tự chạy về sau.",
+                    "heldNote": "Tin nhắn ra bên ngoài, commit hoặc pull request bị dừng sẽ chờ 14 ngày trong “Quyết định của tôi” với đúng nội dung đó. Nếu bạn duyệt, đúng việc đó được làm, một lần. Hành động bị dừng trên một máy tính của bạn cũng chờ ở đó. Mọi hành động bị dừng khác, như xóa hoặc tiêu tín dụng, được ghi lại bên dưới và không tự chạy về sau.",
                     "loadError": "Chúng tôi không tải được thang tin cậy.",
                     "columnWork": "Việc Agent muốn làm",
                     "columnStatus": "Trạng thái",

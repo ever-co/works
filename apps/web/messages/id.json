@@ -1205,6 +1205,7 @@
                 "send_message": "Kirim pesan",
                 "budget_override": "Penggantian anggaran",
                 "merge_pull_request": "Gabungkan pull request",
+                "publish": "Terbitkan",
                 "other": "Tindakan"
             },
             "riskFlags": {
@@ -1225,6 +1226,49 @@
             "proposal": {
                 "fileEdit": "Usulan {file} baru ({bytes} byte): ditulis persis seperti yang ditampilkan jika Anda menyetujui",
                 "escalation": "Menutup eskalasi {id}. Menyetujui tidak memulai ulang pekerjaan yang menunggunya."
+            },
+            "held": {
+                "heading": "Yang ingin dilakukan Agen",
+                "waiting": "Menunggu persetujuan Anda hingga {date}.",
+                "running": "Disetujui. Sedang dijalankan.",
+                "done": "Selesai, {date}.",
+                "failed": "Tidak dapat dijalankan: {reason}",
+                "expired": "Tidak ada yang menjawab tepat waktu, jadi dibatalkan dan tidak terjadi apa-apa.",
+                "switchedOff": "Jenis pekerjaan ini kini dimatikan, jadi dibatalkan dan tidak terjadi apa-apa.",
+                "rejected": "Ditolak. Tidak terjadi apa-apa.",
+                "changed": "Ini sudah berubah sejak itu. Lihat lagi dan konfirmasi.",
+                "change": {
+                    "branchMoved": "Branch ini punya commit baru sejak Agen menulis ini."
+                },
+                "approveSend": "Setujui dan kirim",
+                "approvePublish": "Setujui dan terbitkan",
+                "confirmSend": "Konfirmasi dan kirim",
+                "confirmPublish": "Konfirmasi dan terbitkan",
+                "approved": "Disetujui. Sedang dijalankan.",
+                "unreadable": "Isi keputusan ini tidak dapat dibaca. Bacalah sebelum Anda menjawab.",
+                "readAgain": "Baca lagi",
+                "rest": "Ikut dikirim ({count})",
+                "line": {
+                    "to": "Kepada",
+                    "cc": "Tembusan",
+                    "bcc": "Tembusan tersembunyi",
+                    "subject": "Subjek",
+                    "channelId": "Kanal",
+                    "branch": "Branch",
+                    "message": "Pesan commit",
+                    "title": "Judul",
+                    "head": "Dari branch",
+                    "base": "Ke branch"
+                },
+                "problem": {
+                    "contentChanged": "Isinya diubah setelah dihentikan. Minta Agen sekali lagi.",
+                    "switchedOff": "Jenis pekerjaan ini kini dimatikan. Tingkatnya dapat diubah di Pengaturan → Keamanan agen.",
+                    "paused": "Pekerjaan sedang dijeda. Jalankan lagi dan minta Agen sekali lagi.",
+                    "checkedByInbox": "Kotak masuk Agen memeriksa setiap pesan, jadi pesan ini menunggu di sana sebagai keputusan tersendiri.",
+                    "agentGone": "Agen sudah dihapus.",
+                    "toolGone": "Agen tidak lagi diizinkan melakukan ini. Periksa izinnya dan minta lagi.",
+                    "interrupted": "Server berhenti di tengah jalan. Periksa apakah sudah selesai sebelum meminta Agen lagi."
+                }
             }
         },
         "inbox": {
@@ -3280,7 +3324,7 @@
                 "subtitle": "Di sini Anda hanya dapat membatasi. Agar agen dapat berbuat lebih, ubah tangga ruang kerja.",
                 "openLadder": "Buka tangga ruang kerja",
                 "startingNote": "Jika pengaturan awal belum diterapkan, {agent} tetap melakukan jenis pekerjaan itu seperti sekarang. Pilih tingkat di sini agar berlaku hanya untuk {agent}.",
-                "heldNote": "Tindakan yang dihentikan di salah satu komputer Anda menunggu di Keputusan Saya dan berjalan setelah Anda setujui. Tindakan lain yang dihentikan dicatat di Pengaturan → Keamanan agen dan tidak berjalan sendiri nanti.",
+                "heldNote": "Pesan ke orang luar, commit, atau pull request yang dihentikan menunggu di “Keputusan Saya” selama 14 hari dengan isi persisnya. Jika Anda setujui, persis itulah yang dijalankan, satu kali. Tindakan yang dihentikan di salah satu komputer Anda juga menunggu di sana. Tindakan lain yang dihentikan, seperti menghapus sesuatu atau memakai kredit, dicatat di Pengaturan → Keamanan agen dan tidak berjalan sendiri nanti.",
                 "guardrails": "Usulan agen ini juga mengikuti pagar pengamannya. Jika keduanya berbeda, yang lebih ketat yang berlaku.",
                 "openGuardrails": "Buka pagar pengaman",
                 "count": "Ditetapkan untuk agen ini: {count} dari {total} jenis pekerjaan",
@@ -9210,7 +9254,7 @@
                     "title": "Tangga kepercayaan",
                     "subtitle": "Satu tingkat setiap kali. Tidak ada yang naik sendiri.",
                     "notEnforcedNote": "Pengaturan awal belum diterapkan. Sampai Anda memilih tingkat sendiri, agen Anda tetap melakukan jenis pekerjaan ini seperti sekarang.",
-                    "heldNote": "Tindakan yang dihentikan di salah satu komputer Anda menunggu di Keputusan Saya dan berjalan setelah Anda setujui. Tindakan lain yang dihentikan dicatat di bawah dan tidak berjalan sendiri nanti.",
+                    "heldNote": "Pesan ke orang luar, commit, atau pull request yang dihentikan menunggu di “Keputusan Saya” selama 14 hari dengan isi persisnya. Jika Anda setujui, persis itulah yang dijalankan, satu kali. Tindakan yang dihentikan di salah satu komputer Anda juga menunggu di sana. Tindakan lain yang dihentikan, seperti menghapus sesuatu atau memakai kredit, dicatat di bawah dan tidak berjalan sendiri nanti.",
                     "loadError": "Kami tidak dapat memuat tangga kepercayaan.",
                     "columnWork": "Yang ingin dilakukan agen",
                     "columnStatus": "Status",
