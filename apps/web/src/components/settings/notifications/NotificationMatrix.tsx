@@ -454,7 +454,7 @@ export function NotificationMatrix({ initialMatrix }: { initialMatrix: Notificat
                 aria-colcount={visible.length + 1}
                 onKeyDown={onGridKeyDown}
                 onFocus={onGridFocus}
-                className="overflow-x-auto"
+                className="@container overflow-x-auto"
             >
                 <div role="rowgroup">
                     <div role="row" className="flex flex-wrap items-end gap-3 pb-2">

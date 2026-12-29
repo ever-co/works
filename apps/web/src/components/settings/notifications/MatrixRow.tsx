@@ -6,10 +6,25 @@ import type {
     NotificationMatrixColumnDto,
     NotificationMatrixEventDto,
 } from '@ever-works/contracts';
+import { cn } from '@/lib/utils/cn';
 import { cellFor, type MatrixCellLock, type MatrixEmailContext } from './matrix-model';
 import { MatrixSwitch } from './MatrixSwitch';
 import { MatrixOverflowPicker } from './MatrixOverflowPicker';
 import { useColumnLabel } from './MatrixColumnHeader';
+
+/**
+ * From this width of the grid, the row and that many switches fit on one line, so each
+ * switch stands under the heading of its column. Below it the switches wrap under the text of the
+ * row, and each one says what it is for itself.
+ */
+const NAME_HIDDEN_FROM: Readonly<Record<number, string>> = {
+    1: '@sm:hidden',
+    2: '@md:hidden',
+    3: '@xl:hidden',
+    4: '@2xl:hidden',
+    5: '@3xl:hidden',
+    6: '@4xl:hidden',
+};
 
 export type RowSaveStatus = 'idle' | 'saving' | 'saved' | 'failed';
 
@@ -76,6 +91,7 @@ export function MatrixRow({
         }
     };
 
+    const headingCount = visibleColumns.length + (overflowColumns.length > 0 ? 1 : 0);
     const cells = visibleColumns.map((column) => cellFor(event, selected, column, email));
     const locked = cells.some((c) => c.lock === 'in-app-locked');
     const emailProfile = cells.some((c) => c.lock === 'email-profile');
@@ -162,7 +178,11 @@ export function MatrixRow({
             {visibleColumns.map((column, colIndex) => {
                 const cell = cells[colIndex];
                 return (
-                    <div key={column.id} role="gridcell" className="flex w-24 justify-center pt-1">
+                    <div
+                        key={column.id}
+                        role="gridcell"
+                        className="flex w-24 flex-col items-center gap-1 pt-1 text-center"
+                    >
                         <MatrixSwitch
                             label={t('switchLabel', {
                                 event: event.title,
@@ -176,6 +196,15 @@ export function MatrixRow({
                             tabIndex={focus.row === rowIndex && focus.col === colIndex ? 0 : -1}
                             onToggle={() => onToggle(event, column.id, !cell.checked)}
                         />
+                        <span
+                            aria-hidden="true"
+                            className={cn(
+                                'max-w-full break-words text-[11px] text-text-muted dark:text-text-muted-dark',
+                                NAME_HIDDEN_FROM[headingCount],
+                            )}
+                        >
+                            {columnLabel(column)}
+                        </span>
                     </div>
                 );
             })}

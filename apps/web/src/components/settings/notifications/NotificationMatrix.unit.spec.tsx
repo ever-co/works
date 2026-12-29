@@ -156,6 +156,16 @@ describe('NotificationMatrix', () => {
         expect(heading.parentElement).toHaveClass('min-w-0');
     });
 
+    it('names the column under each switch until the switches fit beside the text', () => {
+        const { container } = render(<NotificationMatrix initialMatrix={matrix()} />);
+        const row = container.querySelector('[data-event-key="generation_error"]');
+        const names = [...(row?.querySelectorAll('[role="gridcell"] > span') ?? [])];
+
+        expect(names.map((name) => name.textContent)).toEqual(['In-app', 'Email']);
+        for (const name of names) expect(name).toHaveClass('@md:hidden');
+        expect(screen.getByRole('grid')).toHaveClass('@container');
+    });
+
     it('offers a test email only where one can arrive', () => {
         const { rerender } = render(<NotificationMatrix initialMatrix={matrix()} />);
         expect(screen.getByRole('button', { name: 'button' })).toBeTruthy();
