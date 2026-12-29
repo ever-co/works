@@ -136,6 +136,17 @@ export class ReplyInboxItemDto {
     @IsOptional()
     @IsBoolean()
     requireReason?: boolean;
+
+    @ApiProperty({
+        required: false,
+        maxLength: 120,
+        description:
+            'Approving a stopped action that changed since: the `staleReason` of the 409 the person has seen.',
+    })
+    @IsOptional()
+    @IsString()
+    @MaxLength(120)
+    confirmedChange?: string;
 }
 
 /**
