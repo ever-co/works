@@ -29,6 +29,7 @@ import {
     resolveTasksBoardSort,
     resolveTasksView,
     setTasksBoardSwitch,
+    TASKS_BOARD_HIDDEN_PARAM,
     TASKS_BOARD_SUBTASKS_PARAM,
     TASKS_BOARD_SWITCH_ON,
     TASKS_BOARD_TEMPLATES_PARAM,
@@ -68,7 +69,8 @@ export async function generateMetadata(): Promise<Metadata> {
  *
  * A sub-task is counted on its parent's card and a recurring Task is named in
  * the strip above the columns; `?subtasks=1` and `?templates=1` give them
- * cards of their own.
+ * cards of their own. `?hidden=1` shows the Tasks a trigger keeps off the board,
+ * in every view.
  *
  * The filter form below drives every view; it carries the view (and any
  * chosen board options) through hidden fields, so applying a filter never
@@ -100,6 +102,7 @@ type TasksSearchParams = Promise<{
     waiting?: string;
     subtasks?: string;
     templates?: string;
+    hidden?: string;
 }>;
 
 function firstParam(value: string | string[] | undefined): string | undefined {
@@ -117,6 +120,7 @@ function buildTasksHref(input: {
     done?: TasksBoardDoneWindow;
     subtasks?: boolean;
     templates?: boolean;
+    hidden?: boolean;
     tab?: RecordListView;
 }): string {
     const params = new URLSearchParams();
@@ -130,6 +134,7 @@ function buildTasksHref(input: {
     if (input.done !== undefined) params.set('done', String(input.done));
     setTasksBoardSwitch(params, TASKS_BOARD_SUBTASKS_PARAM, input.subtasks === true);
     setTasksBoardSwitch(params, TASKS_BOARD_TEMPLATES_PARAM, input.templates === true);
+    setTasksBoardSwitch(params, TASKS_BOARD_HIDDEN_PARAM, input.hidden === true);
     if (input.tab && input.tab !== 'mine') params.set(RECORD_TAB_PARAM, input.tab);
     const qs = params.toString();
     return qs ? `${ROUTES.DASHBOARD_TASKS}?${qs}` : ROUTES.DASHBOARD_TASKS;
@@ -158,6 +163,7 @@ export default async function TasksPage({ searchParams }: { searchParams: TasksS
     const waitingOnYou = view === 'board' && isTasksBoardSwitchOn(params.waiting);
     const showSubtasks = isTasksBoardSwitchOn(params.subtasks);
     const showTemplates = isTasksBoardSwitchOn(params.templates);
+    const showHidden = isTasksBoardSwitchOn(params.hidden);
     const limit = 50;
     const query = {
         status: TASK_STATUSES.includes(status as TaskStatus) ? (status as TaskStatus) : undefined,
@@ -172,6 +178,7 @@ export default async function TasksPage({ searchParams }: { searchParams: TasksS
         // Kanban run cockpit (Wave 2) — embed each row's latest AgentRun so
         // the board chips render on first paint (polling takes over after).
         includeRun: true,
+        includeHidden: showHidden,
     };
     const baseHrefInput = {
         tab,
@@ -179,6 +186,7 @@ export default async function TasksPage({ searchParams }: { searchParams: TasksS
         priority: query.priority,
         search: query.search,
         label: query.label,
+        hidden: showHidden,
     };
     const boardOptionsHrefInput = {
         sort: sortParam,
@@ -202,6 +210,7 @@ export default async function TasksPage({ searchParams }: { searchParams: TasksS
         includeSubtasks: showSubtasks || 'orphans',
         includeTemplates: showTemplates,
         includeRecurring: true,
+        includeHidden: showHidden,
         sort: boardSort,
         terminalWindowDays: boardDone,
         waitingOnYou,
@@ -287,6 +296,13 @@ export default async function TasksPage({ searchParams }: { searchParams: TasksS
                     <input
                         type="hidden"
                         name={TASKS_BOARD_TEMPLATES_PARAM}
+                        value={TASKS_BOARD_SWITCH_ON}
+                    />
+                )}
+                {showHidden && (
+                    <input
+                        type="hidden"
+                        name={TASKS_BOARD_HIDDEN_PARAM}
                         value={TASKS_BOARD_SWITCH_ON}
                     />
                 )}

@@ -490,6 +490,64 @@ describe('TasksList — sub-tasks and recurring Tasks on the /tasks board', () =
     });
 });
 
+describe('TasksList — the Tasks a trigger keeps off the board', () => {
+    const hiddenTask = () => task({ title: 'Mail from the form', hiddenFromBoard: true });
+    const showHidden = () => screen.getByRole('button', { name: 'Show trigger Tasks' });
+
+    beforeEach(() => {
+        replace.mockReset();
+    });
+
+    it('writes the choice to the address of the board and takes it off again', () => {
+        search = 'view=board&subtasks=1';
+        const { rerender } = render(
+            wrap(
+                <TasksList tasks={[]} view="board" board={boardData({ includeSubtasks: true })} />,
+            ),
+        );
+        expect(showHidden()).toHaveAttribute('aria-pressed', 'false');
+        fireEvent.click(showHidden());
+        expect(showHidden()).toHaveAttribute('aria-pressed', 'true');
+        expect(lastReplaceUrl().search).toBe('?view=board&subtasks=1&hidden=1');
+
+        search = 'view=board&subtasks=1&hidden=1';
+        const shown = boardData({ includeSubtasks: true, includeHidden: true }, [hiddenTask()]);
+        rerender(wrap(<TasksList tasks={[]} view="board" board={shown} />));
+        const chip = screen.getByTestId('task-hidden-chip');
+        expect(chip).toHaveTextContent('Hidden');
+        expect(chip).toHaveAttribute('title', 'A trigger keeps this off the board.');
+        fireEvent.click(showHidden());
+        expect(lastReplaceUrl().search).toBe('?view=board&subtasks=1');
+    });
+
+    it('stays in the table, on its first page', () => {
+        search = 'view=table&search=form&offset=100';
+        const { rerender } = render(wrap(<TasksList tasks={[task()]} view="table" />));
+        expect(screen.queryByTestId('task-hidden-chip')).toBeNull();
+        fireEvent.click(showHidden());
+        expect(lastReplaceUrl().search).toBe('?view=table&search=form&hidden=1');
+
+        search = 'view=table&search=form&hidden=1';
+        rerender(wrap(<TasksList tasks={[task(), hiddenTask()]} view="table" />));
+        expect(showHidden()).toHaveAttribute('aria-pressed', 'true');
+        const row = screen.getByRole('row', { name: /Mail from the form/ });
+        expect(within(row).getByTestId('task-hidden-chip')).toBeTruthy();
+        expect(screen.getAllByTestId('task-hidden-chip')).toHaveLength(1);
+    });
+
+    it('marks a card in the Cards view', () => {
+        search = 'view=cards&hidden=1';
+        render(wrap(<TasksList tasks={[hiddenTask()]} view="cards" />));
+        expect(screen.getByTestId('task-hidden-chip')).toBeTruthy();
+    });
+
+    it('is not offered on the list of a Mission, Work or Idea', () => {
+        search = '';
+        render(wrap(<TasksList tasks={[task()]} />));
+        expect(screen.queryByRole('button', { name: 'Show trigger Tasks' })).toBeNull();
+    });
+});
+
 describe('TasksList — board order on a scoped Mission / Work / Idea list', () => {
     beforeEach(() => {
         replace.mockReset();

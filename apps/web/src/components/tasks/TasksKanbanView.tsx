@@ -34,7 +34,12 @@ import {
 import { TaskBranchChip } from './TaskBranchChip';
 import { TaskRunChip } from './TaskRunChip';
 import { isTaskCardStalled, TaskStallFlag, TaskWaitingChip } from './TaskAttentionChips';
-import { TaskParentChip, TaskRecurringChip, TaskSubtasksChip } from './TaskFamilyChips';
+import {
+    TaskHiddenChip,
+    TaskParentChip,
+    TaskRecurringChip,
+    TaskSubtasksChip,
+} from './TaskFamilyChips';
 import { GateChip } from './GateChip';
 import { TaskDeliveryChips } from './TaskDeliveryChips';
 import { TaskPrPill } from './TaskPrPill';
@@ -250,6 +255,8 @@ function TaskKanbanCard({
     const [runMessageSlot, setRunMessageSlot] = useState<HTMLDivElement | null>(null);
     const changedFiles = task.run?.changedFilesCount ?? null;
     const stalled = isTaskCardStalled(task, now);
+    const isFamilyMember = Boolean(task.parent || task.subtasks);
+    const hasOriginChips = isFamilyMember || task.isRecurring || task.hiddenFromBoard === true;
     // FL-15 P1 (T-06): "Fix with an agent on this computer" beside Run, when the server allows it.
     const fleetHandoff = useFleetTaskHandoffEnabled();
 
@@ -333,11 +340,12 @@ function TaskKanbanCard({
                 {task.title}
             </Link>
 
-            {(task.parent || task.subtasks || task.isRecurring) && (
+            {hasOriginChips && (
                 <div className="flex flex-wrap gap-1">
                     <TaskParentChip task={task} />
                     <TaskSubtasksChip task={task} />
                     {task.isRecurring && <TaskRecurringChip />}
+                    <TaskHiddenChip task={task} />
                 </div>
             )}
 

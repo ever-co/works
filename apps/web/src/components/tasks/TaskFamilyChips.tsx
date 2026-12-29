@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { CornerLeftUp, ListTree, Repeat } from 'lucide-react';
+import { CornerLeftUp, EyeOff, ListTree, Repeat } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import type { Task } from '@/lib/api/tasks';
@@ -60,6 +60,19 @@ export function TaskRecurringChip() {
     return (
         <span data-testid="task-recurring-chip" title={t('chipTitle')} className={CHIP}>
             <Repeat className="h-3 w-3 shrink-0" aria-hidden="true" />
+            <span className="truncate">{t('chip')}</span>
+        </span>
+    );
+}
+
+/** Marks a Task that a trigger keeps off the board, wherever it is shown all the same. */
+export function TaskHiddenChip({ task }: { task: Pick<Task, 'hiddenFromBoard'> }) {
+    const t = useTranslations('dashboard.tasksPage.boardHidden');
+    if (!task.hiddenFromBoard) return null;
+
+    return (
+        <span data-testid="task-hidden-chip" title={t('chipTitle')} className={CHIP}>
+            <EyeOff className="h-3 w-3 shrink-0" aria-hidden="true" />
             <span className="truncate">{t('chip')}</span>
         </span>
     );
