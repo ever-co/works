@@ -35,6 +35,16 @@ describe('ApiKeysSettings: a table wider than the page', () => {
     });
 });
 
+describe('ApiKeysSettings: the table on a phone', () => {
+    it('has narrower columns there, so the last heading stays inside the frame', () => {
+        render(<ApiKeysSettings initialKeys={[KEY]} />);
+        for (const heading of screen.getAllByRole('columnheader')) {
+            expect(heading).toHaveClass('px-2', '@sm/main:px-4');
+        }
+        expect(screen.getByRole('cell', { name: 'Garden import' })).toHaveClass('wrap-anywhere');
+    });
+});
+
 describe('ApiKeysSettings: the head on a phone', () => {
     it('moves the button under the text instead of off the page', () => {
         render(<ApiKeysSettings initialKeys={[KEY]} />);
