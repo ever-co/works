@@ -41,7 +41,11 @@ vi.mock('@/components/works/RepositoryWorkForm', () => ({
         repositoryUrl: 'https://github.com/a/b',
     }),
 }));
-vi.mock('@/components/works/WorkImportForm', () => ({ WorkImportForm: () => null }));
+vi.mock('@/components/works/WorkImportForm', () => ({
+    WorkImportForm: draftFormProbe('work-import-form', {
+        sourceUrl: 'https://github.com/a/list',
+    }),
+}));
 vi.mock('@/components/works/app/AppWorkForm', () => ({ AppWorkForm: () => null }));
 vi.mock('./deploy-provider-selector', () => ({ DeployProviderSelector: () => null }));
 vi.mock('./git-provider-selector', () => ({
@@ -159,14 +163,36 @@ describe('NewWorkClient — the form survives the Connect sign-in', () => {
         });
     });
 
+    it('keeps the Import form’s own fields and opens it with them on the return', () => {
+        window.sessionStorage.setItem(
+            CREATE_WORK_DRAFT_STORAGE_KEY,
+            JSON.stringify({ form: 'import', fields: { sourceUrl: 'https://github.com/a/old' } }),
+        );
+        render(
+            <NewWorkClient
+                {...BASE_PROPS}
+                initialMode="import"
+                initialKind="repo"
+                returnedFromConnect
+            />,
+        );
+
+        expect(draftShown('work-import-form')).toEqual({ sourceUrl: 'https://github.com/a/old' });
+        expect(pressConnect()).toBe('/works/new?mode=import&kind=repo');
+        expect(storedDraft()).toEqual({
+            form: 'import',
+            fields: { sourceUrl: 'https://github.com/a/list' },
+        });
+    });
+
     it('keeps no draft for a form that has none, and still comes back to it', () => {
         window.sessionStorage.setItem(
             CREATE_WORK_DRAFT_STORAGE_KEY,
             JSON.stringify({ form: 'ai-creator', fields: { workName: 'Old draft' } }),
         );
-        render(<NewWorkClient {...BASE_PROPS} initialMode="import" initialKind="website" />);
+        render(<NewWorkClient {...BASE_PROPS} initialMode="manual" initialKind="app" />);
 
-        expect(pressConnect()).toBe('/works/new?mode=import&kind=website');
+        expect(pressConnect()).toBe('/works/new?mode=manual&kind=app');
         expect(storedDraft()).toBeNull();
     });
 });

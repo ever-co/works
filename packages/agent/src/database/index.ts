@@ -71,6 +71,7 @@ export * from './repositories/agent-run.repository';
 export * from './repositories/agent-run-log.repository';
 export * from './repositories/agent-budget.repository';
 export * from './repositories/agent-membership.repository';
+export * from './repositories/context-file-revision.repository';
 export * from './repositories/agent-collaborator.repository';
 // Agents/Skills/Tasks PR #1017 — Phase 8. Skill catalog repositories.
 export * from './repositories/skill.repository';
@@ -106,6 +107,7 @@ export * from './repositories/notification-channel-delivery-log.repository';
 export * from './repositories/notification-event-type.repository';
 export * from './repositories/user-notification-subscription.repository';
 export * from './repositories/user-notification-preference.repository';
+export * from './repositories/user-home-preference.repository';
 export * from './repositories/user-notification-category-mute.repository';
 export * from './repositories/organization-notification-default.repository';
 export * from './repositories/organization-onboarding-profile.repository';

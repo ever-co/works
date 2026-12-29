@@ -57,9 +57,20 @@ describe('ModelPoliciesController', () => {
     });
 
     it('reads as a member and returns null when nothing is set', async () => {
-        await expect(controller.getWorkspace(auth)).resolves.toEqual({ policy: null });
+        membership.ensureAdmin.mockRejectedValue(new ForbiddenException());
+        await expect(controller.getWorkspace(auth)).resolves.toEqual({
+            policy: null,
+            canManage: false,
+        });
         expect(membership.ensureMember).toHaveBeenCalledWith('org-1', 'user-1');
         expect(service.get).toHaveBeenCalledWith(orgScope, { type: 'workspace' });
+    });
+
+    it('tells an admin that they may change the workspace defaults', async () => {
+        await expect(controller.getWorkspace(auth)).resolves.toEqual({
+            policy: null,
+            canManage: true,
+        });
     });
 
     it('requires an admin to change any scope', async () => {

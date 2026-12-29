@@ -611,9 +611,10 @@ export class JiraConnectorPlugin implements IConnectorPlugin, IEventSourcePlugin
 	 * over-wide window costs duplicate deliveries, which the pipeline
 	 * drops — never wrong data.
 	 *
-	 * The page bound (`JIRA_BACKFILL_MAX_PAGES`) applies here too: one
-	 * call fetches ONE page and hands back a cursor, so a large project
-	 * can never turn a backfill into an unbounded crawl.
+	 * One call fetches ONE page and hands back a cursor. The caller decides how
+	 * many pages it asks for, so the page bound of the first pull
+	 * (`JIRA_BACKFILL_MAX_PAGES`) does not apply: it would end the sweep early
+	 * and call it complete.
 	 */
 	async backfill(input: EventSourceBackfillInput): Promise<EventSourceBackfillResult> {
 		const sinceMs = Date.parse(input.since);
@@ -624,13 +625,11 @@ export class JiraConnectorPlugin implements IConnectorPlugin, IEventSourcePlugin
 		}
 
 		// Resume the caller's cursor, or open the sweep at the requested
-		// window start. `f: 1` marks it a backfill sweep so the page bound
-		// engages.
+		// window start.
 		const cursor =
 			input.cursor ??
 			JSON.stringify({
 				s: new Date(sinceMs).toISOString(),
-				f: 1 as const,
 				b: 0
 			} satisfies JiraPullCursor);
 

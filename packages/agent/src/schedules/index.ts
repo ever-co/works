@@ -1,5 +1,7 @@
 export { SchedulesService, SCHEDULE_PAGE_SIZE } from './schedules.service';
 export { SchedulesModule } from './schedules.module';
+export { ScheduleOccurrenceService } from './schedule-occurrence.service';
+export * from './schedule-calendar.types';
 export { ScheduleControlsModule } from './schedule-controls.module';
 export {
     ScheduleControlService,
@@ -9,6 +11,8 @@ export {
     type ScheduleDuplicateResult,
     type ScheduleRunNowResult,
 } from './schedule-control.service';
+export { ScheduleBreakerService } from './schedule-breaker.service';
+export * from './schedule-breaker.types';
 export {
     ScheduleHealthService,
     evaluateScheduleHealth,
@@ -23,6 +27,8 @@ export { buildScheduleControls } from './schedule-controls';
 export * from './recurring-task-failures';
 // Schedules on computers (FL-13) — the port the `node_schedule` source reads and controls through.
 export * from './node-schedule.port';
+// The port the Work-owned schedules (content update, data sync) are controlled through.
+export * from './work-schedule.port';
 export * from './schedule-control.codes';
 export {
     describeCron,

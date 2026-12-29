@@ -48,6 +48,24 @@ export const FEED_NARRATION_PARAM_MAX_CHARS = 120;
 export const FEED_ACTORS_WINDOW_HOURS_DEFAULT = 168;
 export const FEED_ACTORS_WINDOW_HOURS_MAX = 720;
 
+/** The unseen count stops here: a larger number is reported as this one. */
+export const FEED_UNSEEN_COUNT_MAX = 1000;
+
+/** How long a person must have been away before the feed sums up what happened. */
+export const FEED_AWAY_MIN_MS = 30 * 60 * 1000;
+
+/** An away summary looks back at most this many days. */
+export const FEED_AWAY_WINDOW_DAYS = 7;
+
+/** An away summary counts at most this many of the newest entries. */
+export const FEED_AWAY_SCAN_MAX = 1000;
+
+/** An away summary that takes longer than this is given up on. */
+export const FEED_AWAY_BUDGET_MS = 3000;
+
+/** How many agents an away summary names before "and N others". */
+export const FEED_AWAY_TOP_AGENTS = 5;
+
 export interface FeedActorDto {
 	kind: FeedActorKind;
 	/** Set when `kind === 'agent'`. */
@@ -117,9 +135,37 @@ export interface FeedPageDto {
 	hasMore: boolean;
 	/** Oldest point the feed reads back to (ISO). Paging stops here. */
 	historyFloor: string;
-	/** Populated once per-user seen state is available. */
+	/** When this page was read (ISO). "Mark all seen" moves the mark up to here. */
+	asOf?: string;
+	/** Entries the person has not seen yet. First page only, see {@link FeedSeenDto}. */
 	unseenCount?: number;
+	/** First page only, see {@link FeedSeenDto}. */
 	lastSeenAt?: string | null;
+	/** First page only, see {@link FeedSeenDto}. */
+	lastSeenEntryId?: string | null;
+}
+
+/**
+ * How far one person has seen the feed of the active scope. One mark per
+ * person and scope, never a flag per entry, so two tabs always agree.
+ */
+export interface FeedSeenDto {
+	/**
+	 * Entries newer than the mark, without what the person did themself. At
+	 * most {@link FEED_UNSEEN_COUNT_MAX}. 0 for a person who never opened the
+	 * feed: their whole history is not news.
+	 */
+	unseenCount: number;
+	/** When the newest entry already seen happened (ISO), or `null` when the feed was never opened. */
+	lastSeenAt: string | null;
+	/** The newest entry already seen. "New" begins right above it. */
+	lastSeenEntryId: string | null;
+}
+
+/** Moves the mark up to an entry or up to a moment. An older point succeeds and changes nothing. */
+export interface FeedSeenRequestDto {
+	upToActivityId?: string;
+	upToCreatedAt?: string;
 }
 
 export interface FeedActorSummaryDto {
@@ -139,21 +185,37 @@ export interface FeedActorsDto {
 	windowHours: number;
 }
 
-/** Computed while-you-were-away payload. Never stored. */
+/**
+ * Computed while-you-were-away payload. Never stored. Like the unseen count,
+ * it leaves out what the person did themself.
+ */
 export interface FeedAwaySummaryDto {
 	awayForMs: number;
 	windowStart: string;
 	windowEnd: string;
+	/** The person was away for longer than {@link FEED_AWAY_WINDOW_DAYS} days. */
 	truncatedToWindow: boolean;
+	/** More happened than {@link FEED_AWAY_SCAN_MAX} entries; only the newest were counted. */
 	truncatedToScanCap: boolean;
 	total: number;
 	byKind: Record<FeedKind, number>;
 	topActors: FeedActorSummaryDto[];
+	/** Agents that did something and are not in `topActors`. */
 	otherActorCount: number;
+	/** Decision entries counted here. Answering one later does not lower this number. */
 	decisionsWaiting: number;
 	failures: number;
+	/** Opaque. Passed as `window` to the feed, it lists exactly the entries counted here. */
+	window: string;
 	narrative?: { text: string; model: string; tokens: number } | null;
 }
+
+/**
+ * `none`: the person was not away long enough, nothing happened, or the card
+ * was dismissed. `failed`: they were away, but the counts could not be made.
+ */
+export type FeedAwaySummaryResponseDto =
+	{ state: 'none' } | { state: 'ready'; summary: FeedAwaySummaryDto } | { state: 'failed'; awayForMs: number };
 
 /** Stable error codes the feed endpoints answer with. */
 export type FeedErrorCode = 'invalid-cursor' | 'too-many-agents';

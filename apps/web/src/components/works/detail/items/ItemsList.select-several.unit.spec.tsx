@@ -135,6 +135,25 @@ describe('selecting several items', () => {
         expect(mocks.success).toHaveBeenCalledWith(filled(texts.featured, { count: 1 }));
     });
 
+    it('stops telling about a failed item that is no longer selected', async () => {
+        const failures = ['herb-box', 'tea-tin'].map((item_slug) => ({ item_slug, message: 'No' }));
+        mocks.changeItemsTogether.mockResolvedValue({ failures });
+        renderList();
+        click(texts.start);
+        selectAllShown(3);
+        click(texts.feature);
+
+        const alert = await screen.findByRole('alert');
+        expect(alert).toHaveTextContent(filled(texts.failed, { count: 2 }));
+        fireEvent.click(box('Herb Box'));
+        expect(alert).toHaveTextContent(filled(texts.failed, { count: 1 }));
+        expect(alert).not.toHaveTextContent('Herb Box');
+
+        click(texts.clear);
+        fireEvent.click(box('Clay Pot'));
+        expect(screen.queryByRole('alert')).toBeNull();
+    });
+
     it('tells about items that failed after somebody left the list', async () => {
         let answer: (result: object) => void = () => {};
         mocks.changeItemsTogether.mockReturnValue(new Promise((resolve) => (answer = resolve)));

@@ -6,6 +6,11 @@ export * from './skill-files.service';
 export * from './skill-invocation';
 export * from './skill-readiness.service';
 export * from './generator-skills.service';
+export * from './skill-capture.module';
+export * from './skill-capture.service';
+export { isUnwrittenDraft } from './skill-capture-mark';
+export { skillConflict } from './skill-refusals';
+export { changedSinceInstall, isNewerCatalogVersion } from './catalog-update';
 export {
     carryRunSuppressions,
     decideSkillReadiness,

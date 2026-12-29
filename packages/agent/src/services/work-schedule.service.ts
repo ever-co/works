@@ -10,6 +10,7 @@ import { WorkSchedule } from '@src/entities/work-schedule.entity';
 import { WorkScheduleRepository } from '@src/database/repositories/work-schedule.repository';
 import { WorkRepository } from '@src/database/repositories/work.repository';
 import { WorkOwnershipService } from './work-ownership.service';
+import { nextWorkCadenceRun } from './work-schedule-cadence';
 import { SubscriptionService } from '@src/subscriptions/subscription.service';
 import { WorkScheduleDto, WorkScheduleAllowedCadence, UpdateWorkScheduleDto } from '@src/dto';
 import { User } from '@src/entities/user.entity';
@@ -693,38 +694,7 @@ export class WorkScheduleService {
             next.setMinutes(next.getMinutes() + delayMinutes);
         }
 
-        switch (cadence) {
-            case WorkScheduleCadence.HOURLY:
-                // Snap to the start of the current hour, then advance by one hour.
-                // This prevents drift when generation time varies and keeps runs
-                // aligned to clean hour boundaries (e.g. 14:00, 15:00, 16:00).
-                next.setMinutes(0, 0, 0);
-                next.setHours(next.getHours() + 1);
-                break;
-            case WorkScheduleCadence.EVERY_3_HOURS:
-                next.setMinutes(0, 0, 0);
-                next.setHours(next.getHours() + 3);
-                break;
-            case WorkScheduleCadence.EVERY_8_HOURS:
-                next.setMinutes(0, 0, 0);
-                next.setHours(next.getHours() + 8);
-                break;
-            case WorkScheduleCadence.EVERY_12_HOURS:
-                next.setMinutes(0, 0, 0);
-                next.setHours(next.getHours() + 12);
-                break;
-            case WorkScheduleCadence.DAILY:
-                next.setDate(next.getDate() + 1);
-                break;
-            case WorkScheduleCadence.WEEKLY:
-                next.setDate(next.getDate() + 7);
-                break;
-            case WorkScheduleCadence.MONTHLY:
-                next.setMonth(next.getMonth() + 1);
-                break;
-        }
-
-        return next;
+        return nextWorkCadenceRun(cadence, next);
     }
 
     private toDto(

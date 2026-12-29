@@ -9,6 +9,7 @@ import type { Agent } from '../entities/agent.entity';
 import { AgentHaltService } from './agent-halt.service';
 import { computeNextHeartbeat, isScheduledCadence } from './heartbeat-cron';
 import { RunDispatchGateService } from './run-dispatch-gate.service';
+import { agentStuckAfterMs } from './run-time-limit';
 
 export interface AgentDispatchEntry {
     agentId: string;
@@ -645,13 +646,20 @@ export class AgentScheduleDispatcherService {
 
     private async recoverStuckRunning(): Promise<number> {
         const stuckTimeoutMinutes = config.agents.getStuckTimeoutMinutes();
-        const cutoff = new Date(Date.now() - stuckTimeoutMinutes * 60_000);
-        const stuck = await this.agentRepository.findStuckRunning(cutoff);
+        const now = Date.now();
+        const cutoff = new Date(now - stuckTimeoutMinutes * 60_000);
+        const silent = await this.agentRepository.findStuckRunning(cutoff);
         let count = 0;
-        for (const agent of stuck) {
+        for (const agent of silent) {
+            const ownCutoff = new Date(now - agentStuckAfterMs(agent));
+            const hasOwnLimit = Boolean(agent.maxRunDurationSeconds);
+            const isStillAllowedToRun = hasOwnLimit && agent.lastRunAt > ownCutoff;
+            if (isStillAllowedToRun) {
+                continue;
+            }
             const cadence = agent.heartbeatCadence;
             const next = computeNextHeartbeat(cadence);
-            const recovered = await this.agentRepository.recoverStuckRun(agent.id, cutoff, next);
+            const recovered = await this.agentRepository.recoverStuckRun(agent.id, ownCutoff, next);
             if (!recovered) {
                 continue;
             }

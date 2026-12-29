@@ -281,6 +281,21 @@ describe('AgentScheduleDispatcherService', () => {
         );
     });
 
+    it('leaves an Agent alone whose own time limit lets its run take longer', async () => {
+        const hoursIn = (hours: number) => new Date(Date.now() - hours * 60 * 60_000);
+        const running = { status: AgentStatus.RUNNING, maxRunDurationSeconds: 4 * 3600 };
+        const stillAllowed = makeAgent({ ...running, id: 'a2', lastRunAt: hoursIn(3) });
+        const lost = makeAgent({ ...running, id: 'a3', lastRunAt: hoursIn(5) });
+        agentRepo.findStuckRunning.mockResolvedValueOnce([stillAllowed, lost]);
+
+        const summary = await svc.dispatchDue(trigger);
+
+        expect(summary.recoveredStuck).toBe(1);
+        const [agentId, cutoff] = agentRepo.recoverStuckRun.mock.calls[0];
+        expect(agentId).toBe('a3');
+        expect(cutoff.getTime()).toBeLessThan(hoursIn(4).getTime());
+    });
+
     describe('idle behavior (agents/spec.md §5.2)', () => {
         beforeEach(() => {
             agentRepo.hasOpenAssignedTasks = jest.fn().mockResolvedValue(false);

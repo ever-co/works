@@ -8,6 +8,7 @@ import {
     type ActionResult,
 } from '@/app/actions/notifications';
 import type { Notification } from '@/lib/api/notifications';
+import { countsAsUnread } from './counts-as-unread';
 import {
     announceNotificationsChange,
     onNotificationsChange,
@@ -141,14 +142,14 @@ export function useNotificationList(
         setRows((current) =>
             current.map((known) => (known.id === row.id ? { ...known, isRead: true } : known)),
         );
-        setUnreadCount(oneLess);
+        if (countsAsUnread(row)) setUnreadCount(oneLess);
     };
 
     const applyDismiss = (row: Notification) => {
         const wasInServerList = !view.unreadOnly || !row.isRead;
         if (wasInServerList) nextOffset.current -= 1;
         setRows((current) => current.filter((known) => known.id !== row.id));
-        if (!row.isRead) setUnreadCount(oneLess);
+        if (countsAsUnread(row)) setUnreadCount(oneLess);
     };
 
     const applyAllRead = () => {

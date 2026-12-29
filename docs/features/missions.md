@@ -30,7 +30,9 @@ From `/new`:
 2. Pick the **Mission** chip.
 3. Submit.
 
-The Mission is created as **one-shot** by default — it runs once and stops. To make it recurring, use **Create manually** on `/missions` (`/missions/new`), set the type to **Scheduled — run repeatedly** and give a cron expression (e.g. `0 9 * * *` = every day at 09:00 UTC). The detail page edits the schedule of a scheduled Mission. To turn an existing one-shot Mission into a scheduled one, send `type: "scheduled"` and a `schedule` to `PATCH /api/me/missions/:id`.
+The Mission is created as **one-shot** by default — it runs once and stops. To make it recurring, use **Create manually** on `/missions` (`/missions/new`), set the type to **Scheduled — run repeatedly** and give a cron expression (e.g. `0 9 * * *` = every day at 09:00 UTC). The detail page edits the schedule of a scheduled Mission.
+
+You can change your mind later. Under **Settings** on the Mission page, **Type** switches between **One-shot** and **Scheduled**, and the Mission keeps its Ideas, Works and history. A scheduled Mission needs a schedule, so the page asks for one before it saves. Going back to one-shot removes the schedule, and the page says so before you save. Only an ACTIVE Mission follows its schedule: a paused one starts again with **Resume**, and a completed one has to be saved and then cloned. The same change through the API is `type` together with `schedule` on `PATCH /api/me/missions/:id`.
 
 You can also land on `/new` pre-filled by clicking **Use this Template** on any [Mission Template](./mission-templates.md) — the template's name + description seed the prompt and the spawned Mission carries a back-link to the source template.
 
@@ -53,12 +55,12 @@ stateDiagram-v2
     FAILED --> [*]: delete
 ```
 
-| Status        | What it means                                                                                                                                                        |
-| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **ACTIVE**    | The tick worker considers this Mission on every cron match.                                                                                                          |
-| **PAUSED**    | The tick worker skips it. Existing Ideas + Works stay untouched.                                                                                                     |
-| **COMPLETED** | Terminal. Existing Ideas + Works stay; the Mission itself stops spawning. Not reversible without delete + recreate.                                                  |
-| **FAILED**    | Terminal. Set by the tick worker (not the user) when the generation loop hits a fatal, non-transient error. Existing Ideas + Works stay; tick worker stops spawning. |
+| Status        | What it means                                                                                                                                                                                                                                        |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **ACTIVE**    | The tick worker considers this Mission on every cron match.                                                                                                                                                                                          |
+| **PAUSED**    | The tick worker skips it. Existing Ideas + Works stay untouched.                                                                                                                                                                                     |
+| **COMPLETED** | Terminal. Existing Ideas + Works stay; the Mission itself stops spawning. Not reversible without delete + recreate.                                                                                                                                  |
+| **FAILED**    | Terminal. Set by the tick worker (not the user) when the generation loop hits a fatal, non-transient error. Existing Ideas + Works stay; tick worker stops spawning. The owner gets the **Mission blocked** notification with a link to the Mission. |
 
 Every transition is gated by the source status — you can't `resume` an already-ACTIVE Mission or `pause` a COMPLETED one.
 

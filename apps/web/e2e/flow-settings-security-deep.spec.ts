@@ -20,7 +20,7 @@ import { loginViaUI } from './helpers/auth';
  *
  * ROUTES (next-intl, /en prefix; unprefixed also resolves):
  *   /settings           → ProfileSettings  (settings index, NOT a dashboard)
- *   /settings/security   → <SecuritySettings/>  — ONLY a change-password form today.
+ *   /settings/security   → <SecuritySettings/>  — change-password form + signed-in places.
  *   /settings/api-keys   → <ApiKeysSettings initialKeys={…}/> — table + create/revoke dialogs.
  *   /settings/danger     → <DangerZone/> — disabled data-export + the (real, #2986) delete-account gate.
  *
@@ -50,13 +50,13 @@ import { loginViaUI } from './helpers/auth';
  *   /api/auth/profile and /api/works); after DELETE the same key → 401 immediately.
  *   API keys are SESSION-INDEPENDENT: a session logout / logout-all does NOT kill a key.
  *
- * 2FA + ACTIVE SESSIONS — "Coming Soon". The i18n keys
- *   dashboard.settings.security.{twoFactor,sessions} EXIST but are NOT wired into the
- *   rendered SecuritySettings component, and the API exposes NO 2FA / session-list
- *   surface — PROBED 404 (authed) on /api/auth/{sessions,sessions/list,two-factor/status,
- *   2fa/status,two-factor/enable,totp/setup}. So those legs assert the truthful CURRENT
- *   state (no enroll / no session-list control surface) and skip-up the moment a real
- *   endpoint lands — never a fictional contract.
+ * 2FA — "Coming Soon". The i18n keys dashboard.settings.security.twoFactor EXIST but are
+ *   NOT wired into the rendered SecuritySettings component, and the API exposes NO 2FA
+ *   surface — PROBED 404 (authed) on /api/auth/{two-factor/status,2fa/status,
+ *   two-factor/enable,totp/setup}. So those legs assert the truthful CURRENT state (no
+ *   enroll control) and skip-up the moment a real endpoint lands — never a fictional
+ *   contract. The page also lists where the person is signed in (`SignedInPlacesCard`);
+ *   ending sessions is covered in flow-session-multi-device-revocation.
  *
  * DANGER ZONE — since #2986 the confirm calls the real `POST /api/account-deletion/me`
  *   (`deleteMyAccount` server action; it used to be a no-op answering "Account deletion
@@ -75,7 +75,7 @@ import { loginViaUI } from './helpers/auth';
  *     lifecycle, expiry, isolation, scope, header precedence, masking. This file is
  *     the UI-DRIVEN create-dialog/reveal-once/revoke-dialog management + the cap UI.
  *   - flow-2fa-state-machine / security-2fa / recovery-codes → 2FA endpoint probes.
- *     This file asserts the security-PAGE's absence of a 2FA/session control surface.
+ *     This file asserts the security-PAGE's absence of a 2FA control surface.
  *   - flow-account-deletion-deep / account-deletion-flow → the deletion API/flow.
  *     This file is the danger-zone UI GATING state machine (disabled-action contract).
  *
@@ -578,25 +578,22 @@ test.describe('flow-settings-security-deep', () => {
     });
 
     /**
-     * FLOW 5 — The 2FA + ACTIVE-SESSIONS "Coming Soon" reality, asserted truthfully.
+     * FLOW 5 — The 2FA "Coming Soon" reality, and the list of signed-in places.
      *
-     * The /settings/security PAGE renders ONLY a password form: no 2FA enroll control
-     * and no active-sessions list/revoke control are wired in, and the API exposes no
-     * 2FA or session-list endpoint. We assert the current absence on BOTH surfaces and
-     * skip-up the moment a real control/endpoint appears, so this flow auto-upgrades
-     * to a genuine enroll/list assertion without ever encoding a fictional contract.
+     * The /settings/security PAGE has no 2FA enroll control and the API exposes no 2FA
+     * endpoint. We assert the current absence on BOTH surfaces and skip-up the moment a
+     * real control/endpoint appears, so this flow auto-upgrades to a genuine enroll
+     * assertion without ever encoding a fictional contract.
      */
-    test('security page exposes no live 2FA-enroll or session-list control, mirroring the absent API surface', async ({
+    test('security page names this device and exposes no live 2FA-enroll control, mirroring the absent API surface', async ({
         page,
         request,
         baseURL,
     }) => {
-        // --- API surface: every 2FA / session candidate path 404s for a valid bearer.
+        // --- API surface: every 2FA candidate path 404s for a valid bearer.
         const fresh = await registerUserViaAPI(request, { email: makeTestUser('sec-2fa').email });
         const tok = fresh.access_token;
         const candidates = [
-            '/api/auth/sessions',
-            '/api/auth/sessions/list',
             '/api/auth/two-factor/status',
             '/api/auth/2fa/status',
             '/api/auth/two-factor/enable',
@@ -615,10 +612,10 @@ test.describe('flow-settings-security-deep', () => {
         }
         test.skip(
             anyExists,
-            'A 2FA/session API surface now resolves — upgrade this flow to assert the real enroll/list contract.',
+            'A 2FA API surface now resolves — upgrade this flow to assert the real enroll contract.',
         );
 
-        // --- UI surface: the security page is just the change-password form.
+        // --- UI surface: the change-password form and the signed-in places.
         await gotoSettings(page, '/en/settings/security');
         await expect(page.locator('input[type="password"]').first()).toBeVisible({ timeout: T });
 
@@ -628,14 +625,8 @@ test.describe('flow-settings-security-deep', () => {
         });
         expect(await enable2fa.count(), 'no live 2FA-enroll control on the security page').toBe(0);
 
-        // No active-session list / revoke control (only logout exists, elsewhere).
-        const sessionRevoke = page.getByRole('button', {
-            name: /revoke session|sign out device|revoke all sessions|end session/i,
-        });
-        expect(
-            await sessionRevoke.count(),
-            'no active-session revoke control on the security page',
-        ).toBe(0);
+        const thisDevice = page.getByTestId('signed-in-place').filter({ hasText: 'This device' });
+        await expect(thisDevice, 'the page names the place it is open in').toHaveCount(1);
 
         // Anchor: the page is reachable and stable (no hard error), not a 404/login bounce.
         expect(webOrigin(baseURL)).toContain('http');

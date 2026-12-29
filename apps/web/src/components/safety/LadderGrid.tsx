@@ -11,7 +11,7 @@ import {
 import { localeDirection } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
 import { nextCell, RUNG_CELL_STATES, rungCellState, type RungCellState } from './ladder.shared';
-import { RUNG_CELL_STYLE, RungCell } from './RungCell';
+import { RUNG_CELL_STYLE, RungCell, RungMark } from './RungCell';
 import { useSafetyNames } from './use-safety-names';
 
 /** Wide: name, four rungs, status in one line. Narrow: the same parts as a card. */
@@ -82,7 +82,7 @@ export function LadderGrid({
                     role="row"
                     className={cn(
                         ROW_LAYOUT,
-                        'sr-only px-4 py-2 text-xs text-text-muted dark:text-text-muted-dark @3xl/ladder:not-sr-only @3xl/ladder:grid @3xl/ladder:px-4 @3xl/ladder:py-2',
+                        'sr-only px-4 py-2 text-xs text-text-muted dark:text-text-muted-dark @3xl/ladder:not-sr-only @3xl/ladder:grid @3xl/ladder:border-b @3xl/ladder:px-4 @3xl/ladder:py-2',
                     )}
                 >
                     <span role="columnheader">{t('columnWork')}</span>
@@ -152,13 +152,29 @@ function LadderLegend({ states }: { states: readonly RungCellState[] }) {
         <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-xs text-text-muted dark:text-text-muted-dark">
             {states.map((state) => (
                 <li key={state} className="flex items-center gap-1.5">
-                    <span
-                        aria-hidden
-                        className={cn('h-3 w-5 shrink-0 rounded-sm border', RUNG_CELL_STYLE[state])}
-                    />
+                    <LegendSwatch state={state} />
                     {t(state)}
                 </li>
             ))}
         </ul>
+    );
+}
+
+/** An empty outline this small needs a stronger line than the cell it stands for. */
+const OUTLINE_ONLY: readonly RungCellState[] = ['available', 'narrowOnly'];
+
+function LegendSwatch({ state }: { state: RungCellState }) {
+    return (
+        <span
+            aria-hidden
+            className={cn(
+                'inline-flex h-4 w-6 shrink-0 items-center justify-center rounded-sm border',
+                RUNG_CELL_STYLE[state],
+                OUTLINE_ONLY.includes(state) && 'border-border-secondary dark:border-white/30',
+            )}
+        >
+            <RungMark state={state} />
+            {state === 'notOffered' && <span className="h-px w-4 bg-current" />}
+        </span>
     );
 }

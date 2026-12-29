@@ -78,6 +78,21 @@ describe('AgentIdentityCard', () => {
         expect(await screen.findByRole('dialog')).toBeTruthy();
     });
 
+    it('keeps the title with the name, the buttons follow', () => {
+        show(identityOf('active', { reason: 'idle' }));
+
+        const title = screen.getByText('Writer');
+        const pause = screen.getByTestId('agent-card-pause');
+        const order = title.compareDocumentPosition(pause);
+        expect(order & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    });
+
+    it('breaks a word of the title that is wider than a phone', () => {
+        show(identityOf('active', { reason: 'idle' }));
+
+        expect(screen.getByText('Writer')).toHaveClass('break-words', 'sm:truncate');
+    });
+
     it('says that Level and Personality are not set', () => {
         show(identityOf('active', {}));
 

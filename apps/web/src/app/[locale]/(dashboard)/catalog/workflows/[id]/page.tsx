@@ -114,6 +114,7 @@ export default async function CatalogWorkflowPage({
                         nodeCount: workflow.graph?.nodes?.length ?? 0,
                         runCount: workflow.runCount ?? 0,
                         lastRunAt: workflow.lastRunAt ?? null,
+                        activeRun: workflow.activeRun ?? null,
                     },
                 ]}
             />

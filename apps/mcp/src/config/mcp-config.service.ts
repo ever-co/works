@@ -42,13 +42,16 @@ export class McpConfigService {
 	 * rows only. The API still authorises the caller against the slug
 	 * (`ScopeOwnershipGuard` / `SessionScopeGuard`), so this selects a scope
 	 * — it cannot widen one. See EVER_WORKS_SCOPE_SLUG.
+	 *
+	 * When it is set it wins over the caller's own `x-ever-works-scope` header
+	 * (`ApiKeyGuard`), so a server pinned to one Organization stays pinned.
 	 */
 	readonly scopeSlug: string | null;
 
 	constructor() {
 		this.authMode = parseAuthMode(process.env.EVER_WORKS_MCP_AUTH_MODE);
 		this.specPath = process.env.EVER_WORKS_OPENAPI_SPEC_PATH?.trim() || null;
-		this.scopeSlug = parseScopeSlug(process.env.EVER_WORKS_SCOPE_SLUG);
+		this.scopeSlug = parseScopeSlug(process.env.EVER_WORKS_SCOPE_SLUG, 'EVER_WORKS_SCOPE_SLUG');
 
 		// H-21: the shared API key is OPTIONAL in `per-user-jwt` mode. In any
 		// mode that may accept it (`shared-key`, `shared-key-jwt`, `hybrid`)
@@ -103,13 +106,18 @@ const PERSONAL_SCOPE_SENTINEL = '@personal';
 /**
  * Shape of every allocated slug (`UsernameAllocatorService.normalize` emits
  * lower-case `[a-z0-9]` runs joined by single dashes). Anything else cannot
- * resolve upstream, and refusing it at boot keeps a mistyped value from
- * silently degrading every tool to a 404.
+ * resolve upstream, and refusing it at once (at boot for the server's own
+ * value, before the call for a caller's) keeps a mistyped value from silently
+ * degrading every tool to a 404.
  */
 const SCOPE_SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const SCOPE_SLUG_MAX_LENGTH = 128;
 
-function parseScopeSlug(raw: string | undefined): string | null {
+/**
+ * Reads an Organization choice: a slug, `@personal`, or `null` when nothing was
+ * given. `source` names where the value came from, for the error text.
+ */
+export function parseScopeSlug(raw: string | undefined, source: string): string | null {
 	const value = raw?.trim() ?? '';
 	if (value.length === 0) {
 		return null;
@@ -119,7 +127,7 @@ function parseScopeSlug(raw: string | undefined): string | null {
 	}
 	if (value.length > SCOPE_SLUG_MAX_LENGTH || !SCOPE_SLUG_PATTERN.test(value)) {
 		throw new Error(
-			'EVER_WORKS_SCOPE_SLUG must be an Organization slug (lower-case letters, digits and single dashes, ' +
+			`${source} must be an Organization slug (lower-case letters, digits and single dashes, ` +
 				`at most ${SCOPE_SLUG_MAX_LENGTH} characters) or "${PERSONAL_SCOPE_SENTINEL}".`
 		);
 	}

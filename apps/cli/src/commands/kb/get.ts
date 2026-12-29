@@ -3,7 +3,8 @@ import chalk from 'chalk';
 import ora from 'ora';
 import { requireAuth } from '../auth';
 import { getHttpClient } from '../../services/http-client';
-import { handleCliError } from '../../utils/error';
+import { failCommand } from '../../utils/script-command';
+import { resolveWorkId } from '../work/works';
 
 /**
  * Shape returned by `GET /api/works/:id/kb/documents/:docIdOrPath` —
@@ -27,12 +28,13 @@ interface KbDocumentBody {
 
 export const getCommand = new Command('get')
     .description('Fetch a Knowledge Base document (markdown body + metadata)')
-    .argument('<workId>', 'Work UUID')
+    .argument('<work>', 'Short name or id of the Work')
     .argument('<idOrPath>', 'KB document UUID or path (e.g. "runbooks/deploy.md")')
     .option('--json', 'Emit the raw JSON DTO instead of rendered markdown')
-    .action(async (workId: string, idOrPath: string, options) => {
+    .action(async (reference: string, idOrPath: string, options) => {
         try {
             await requireAuth();
+            const workId = await resolveWorkId(reference);
             const http = getHttpClient();
             const spinner = ora('Fetching KB document...').start();
 
@@ -86,7 +88,6 @@ export const getCommand = new Command('get')
                 throw error;
             }
         } catch (error) {
-            handleCliError(error);
-            process.exit(1);
+            failCommand(error);
         }
     });

@@ -163,6 +163,12 @@ export const DASHBOARD_SCREENS: readonly PaletteScreen[] = [
         title: (t) => t('dashboard.sidebar.navigation.activity'),
     },
     {
+        id: 'whatsNew',
+        href: ROUTES.DASHBOARD_WHATS_NEW,
+        icon: Sparkles,
+        title: (t) => t('dashboard.whatsNew.title'),
+    },
+    {
         id: 'settings.profile',
         href: ROUTES.DASHBOARD_SETTINGS_PROFILE,
         icon: Settings,
@@ -703,6 +709,11 @@ const WORK_SUBPAGES: readonly WorkScreenBuilder[] = [
         id: 'deploy',
         href: ROUTES.DASHBOARD_WORK_DEPLOY,
         title: (t) => t('dashboard.workDetail.tabs.deploy'),
+    },
+    {
+        id: 'skills',
+        href: ROUTES.DASHBOARD_WORK_SKILLS,
+        title: (t) => t('dashboard.workDetail.tabs.skills'),
     },
     {
         id: 'plugins',

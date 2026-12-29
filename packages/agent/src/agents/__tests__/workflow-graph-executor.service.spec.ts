@@ -54,6 +54,28 @@ describe('WorkflowGraphExecutorService', () => {
             expect(result.output).toEqual({ value: 2 });
         });
 
+        it('asks no paid decision once the run was stopped', async () => {
+            const graph: WorkflowGraph = {
+                id: 'g',
+                entryNodeId: 'a',
+                nodes: [node('a'), node('b')],
+                edges: [{ id: 'e1', kind: 'llm_decide', from: 'a', to: 'b', choice: 'go' }],
+            };
+            const decider: WorkflowDecisionPort = {
+                decide: jest.fn().mockResolvedValue({ choice: 'go' }),
+            };
+            const isStopped = jest.fn().mockResolvedValueOnce(false).mockResolvedValue(true);
+
+            const result = await new WorkflowGraphExecutorService(
+                scriptedRunner({}),
+                decider,
+            ).execute(graph, { isStopped });
+
+            expect(result.status).toBe('cancelled');
+            expect(result.visited).toEqual(['a']);
+            expect(decider.decide).not.toHaveBeenCalled();
+        });
+
         it('passes the source output straight through when the edge has no mapping', async () => {
             const graph: WorkflowGraph = {
                 id: 'g',

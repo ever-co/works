@@ -465,7 +465,22 @@ asks })`: validates each ask's kind↔question pairing, applies `capAsks`,
 
 ## P2.C — Undo
 
-- [ ] **T29. Add `DecisionUndoService`.**
+> **As built (FR-37 to FR-42).** An answer belongs to an Inbox item, so undo
+> extends the Inbox: `InboxAnswerUndoService`, `POST /api/inbox/:id/undo`, the
+> shared rule `inboxAnswerUndo` in `packages/contracts/src/inbox`, and two new
+> nullable columns, `inbox_items.answerEffect` (which run an answer started, and
+> whether it set something off at once) and `inbox_items.withdrawnAnswers`. Three
+> deliberate differences from the plan:
+>
+> - **An answer a live run already read cannot be undone.** It counts as `acted`,
+>   so there is never a live run to inject a withdrawal into. The withdrawal goes
+>   to the Task's thread.
+> - **The thread names the question, not the answer.** Everybody on the Task reads
+>   it, and the answer is still on the item for its owner.
+> - **An approval that sets something off at once is `acted` right away**: a merge,
+>   or a proposal whose payload names a kind, such as an email draft.
+
+- [x] **T29. Add `DecisionUndoService`.**
     - Create `packages/agent/src/decisions/decision-undo.service.ts` with
       `undo({ userId, decisionId, askId, note, scope })`:
         - refuse when `Date.now() - answeredAt >= DECISION_UNDO_WINDOW_MS`
@@ -514,7 +529,7 @@ asks })`: validates each ask's kind↔question pairing, applies `capAsks`,
     - **Done when**: the suite passes and `archiveAll` issues one bulk update, not
       one per row.
 
-- [ ] **T31. Add the P2 endpoints.** (archive-all built; undo open)
+- [x] **T31. Add the P2 endpoints.**
     - Extend `apps/api/src/decisions/decisions.controller.ts` with
       `POST …/asks/:askId/undo`, `POST …/archive`, `POST …/restore` and
       `POST /api/decisions/archive-all` (throttled **5/min**), plus their DTOs in
@@ -545,7 +560,7 @@ asks })`: validates each ask's kind↔question pairing, applies `capAsks`,
 
 ## P2.F — Web and tests
 
-- [ ] **T33. Build the undo and archive UI.** (archive built; undo open)
+- [x] **T33. Build the undo and archive UI.**
     - Create `apps/web/src/components/decisions/DecisionUndoMenu.tsx` (the `⋯` menu
       with both disabled-undo explanations, driven by the shared `canUndo` rule) and
       `DecisionArchiveAllDialog.tsx` (the confirmation naming the count, the filter

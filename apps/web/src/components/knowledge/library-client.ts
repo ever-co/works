@@ -1,3 +1,4 @@
+import { KB_LIBRARY_READ_UNDO_BATCH_MAX } from '@ever-works/contracts';
 import { browserApiFetch } from '@/lib/api/browser-api';
 import {
     KNOWLEDGE_LIBRARY_BFF,
@@ -7,6 +8,10 @@ import {
     type KbLibraryListQuery,
     type KbLibraryTreeDto,
     type KbLibraryUnarchiveResultDto,
+    type KbMarkFolderReadResultDto,
+    type KbReadMarkUndoEntryDto,
+    type KbReaderStateDto,
+    type KbUndoFolderReadResultDto,
 } from '@/lib/api/knowledge-library-types';
 
 /**
@@ -60,17 +65,20 @@ async function requestJson<T>(url: string, init: RequestInit = {}): Promise<T> {
     return (await res.json()) as T;
 }
 
+const ENCODED_FILENAME = /filename\*=(?:[A-Za-z0-9._-]+'[^']*')?(?:"([^"]+)"|([^;\s]+))/i;
+const PLAIN_FILENAME = /filename=(?:[A-Za-z0-9._-]+'[^']*')?(?:"([^"]+)"|([^;\s]+))/i;
+
 /**
  * `attachment; filename="voice.md"` → `voice.md`, stripped of path characters.
  *
  * An RFC 5987 `filename*` carries `<charset>'<language>'<percent-encoded>`,
  * and the language half is optional — `UTF-8''caf%C3%A9.md` and
- * `UTF-8'en'caf%C3%A9.md` both have to yield `café.md`.
+ * `UTF-8'en'caf%C3%A9.md` both have to yield `café.md`. It wins over a plain
+ * `filename` next to it, which has `_` where the name is not ASCII.
  */
 export function filenameFromDisposition(disposition: string | null, fallback: string): string {
-    const match = disposition
-        ? /filename\*?=(?:[A-Za-z0-9._-]+'[^']*')?(?:"([^"]+)"|([^;\s]+))/i.exec(disposition)
-        : null;
+    const header = disposition ?? '';
+    const match = ENCODED_FILENAME.exec(header) ?? PLAIN_FILENAME.exec(header);
     const raw = match?.[1] ?? match?.[2];
     let name = fallback;
     if (raw) {
@@ -82,6 +90,32 @@ export function filenameFromDisposition(disposition: string | null, fallback: st
     }
     // Strip path separators and control characters from a header-supplied name.
     return name.replace(/[/\\?\x00-\x1f]/g, '_').slice(0, 255) || fallback;
+}
+
+/** Hand a fetched file to the browser's save dialog through a transient object URL. */
+async function saveResponse(res: Response, fallbackName: string): Promise<void> {
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    try {
+        const anchor = document.createElement('a');
+        anchor.href = url;
+        anchor.download = filenameFromDisposition(
+            res.headers.get('content-disposition'),
+            fallbackName,
+        );
+        document.body.appendChild(anchor);
+        anchor.click();
+        anchor.remove();
+    } finally {
+        // Let the browser start the download before revoking the blob URL.
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+}
+
+/** What one archive holds: the documents picked, or a shared folder with its subfolders. */
+export interface LibraryArchiveRequest {
+    documentIds?: string[];
+    folderId?: string;
 }
 
 export const knowledgeLibraryClient = {
@@ -118,6 +152,49 @@ export const knowledgeLibraryClient = {
         });
     },
 
+    /** Mark the document read for yourself, at the revision you saw. */
+    markRead(docId: string, revision?: number): Promise<KbReaderStateDto> {
+        return requestJson<KbReaderStateDto>(KNOWLEDGE_LIBRARY_BFF.markRead(docId), {
+            method: 'POST',
+            body: JSON.stringify({ revision }),
+        });
+    },
+
+    markUnread(docId: string): Promise<KbReaderStateDto> {
+        return requestJson<KbReaderStateDto>(KNOWLEDGE_LIBRARY_BFF.markUnread(docId), {
+            method: 'POST',
+        });
+    },
+
+    pin(docId: string): Promise<KbReaderStateDto> {
+        return requestJson<KbReaderStateDto>(KNOWLEDGE_LIBRARY_BFF.pin(docId), { method: 'POST' });
+    },
+
+    unpin(docId: string): Promise<KbReaderStateDto> {
+        return requestJson<KbReaderStateDto>(KNOWLEDGE_LIBRARY_BFF.pin(docId), {
+            method: 'DELETE',
+        });
+    },
+
+    /** A folder id, `unfiled`, or `null` for the whole library. */
+    markFolderRead(folderId: string | null): Promise<KbMarkFolderReadResultDto> {
+        return requestJson<KbMarkFolderReadResultDto>(KNOWLEDGE_LIBRARY_BFF.markFolderRead, {
+            method: 'POST',
+            body: JSON.stringify(folderId ? { folderId } : {}),
+        });
+    },
+
+    /** Take a folder mark back, in as many calls as the API's batch limit asks for. */
+    async undoFolderRead(entries: KbReadMarkUndoEntryDto[]): Promise<void> {
+        for (let start = 0; start < entries.length; start += KB_LIBRARY_READ_UNDO_BATCH_MAX) {
+            const batch = entries.slice(start, start + KB_LIBRARY_READ_UNDO_BATCH_MAX);
+            await requestJson<KbUndoFolderReadResultDto>(KNOWLEDGE_LIBRARY_BFF.undoFolderRead, {
+                method: 'POST',
+                body: JSON.stringify({ entries: batch }),
+            });
+        }
+    },
+
     createFolder(name: string, parentId: string | null): Promise<SharedFolderRow> {
         const body: Record<string, string> = { name, scope: 'organization' };
         if (parentId) body.parentId = parentId;
@@ -148,24 +225,51 @@ export const knowledgeLibraryClient = {
             cache: 'no-store',
         });
         if (!res.ok) throw await toRequestError(res);
-        const blob = await res.blob();
-        const url = URL.createObjectURL(blob);
-        try {
-            const anchor = document.createElement('a');
-            anchor.href = url;
-            anchor.download = filenameFromDisposition(
-                res.headers.get('content-disposition'),
-                fallbackName,
-            );
-            document.body.appendChild(anchor);
-            anchor.click();
-            anchor.remove();
-        } finally {
-            // Let the browser start the download before revoking the blob URL.
-            setTimeout(() => URL.revokeObjectURL(url), 1000);
-        }
+        await saveResponse(res, fallbackName);
+    },
+
+    /** Download several documents, or a folder, as one `.zip`. */
+    async exportArchive(request: LibraryArchiveRequest): Promise<{ missingCount: number }> {
+        const res = await browserApiFetch(KNOWLEDGE_LIBRARY_BFF.exportArchive, {
+            method: 'POST',
+            cache: 'no-store',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(request),
+        });
+        if (!res.ok) throw await toRequestError(res);
+        await saveResponse(res, 'knowledge-documents.zip');
+        const missingCount = Number(res.headers.get('x-export-missing') ?? 0);
+        return { missingCount };
     },
 };
+
+/** Text key for an archive the API refused. */
+export type DownloadErrorKey =
+    | 'downloadTooMany'
+    | 'downloadTooLarge'
+    | 'downloadFolderEmpty'
+    | 'downloadNothing'
+    | 'downloadTooOften'
+    | 'downloadFailed';
+
+const DOWNLOAD_ERROR_KEYS: ReadonlyMap<string | null, DownloadErrorKey> = new Map([
+    ['ExportTooManyDocuments', 'downloadTooMany'],
+    ['ExportTooLarge', 'downloadTooLarge'],
+    ['ExportEmptyFolder', 'downloadFolderEmpty'],
+    ['ExportNothingReadable', 'downloadNothing'],
+]);
+
+export function downloadErrorKey(error: unknown): DownloadErrorKey {
+    if (!(error instanceof LibraryRequestError)) return 'downloadFailed';
+    if (error.status === 429) return 'downloadTooOften';
+    return DOWNLOAD_ERROR_KEYS.get(error.code) ?? 'downloadFailed';
+}
+
+/** Text key for a pin or an unpin the API refused. */
+export function pinErrorKey(error: unknown): 'pinLimit' | 'pinFailed' {
+    const isAtLimit = error instanceof LibraryRequestError && error.code === 'PinLimitReached';
+    return isAtLimit ? 'pinLimit' : 'pinFailed';
+}
 
 /** i18n leaf (under `dashboard.memoryPage.library`) for a failed folder write. */
 export type FolderErrorKey =

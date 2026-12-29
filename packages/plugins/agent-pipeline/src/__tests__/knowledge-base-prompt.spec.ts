@@ -4,7 +4,7 @@ import { AgentPipelinePlugin } from '../agent-pipeline.plugin';
 const KB_BLOCK = '<kb>\n## Voice (kb:brand/voice)\nCall every reader {workName}, never "user".\n</kb>';
 
 /** Runs the generation up to its first model request, which is refused, and returns that request. */
-async function firstModelRequest(kbPrompt: string | undefined) {
+async function firstModelRequest(kbPrompt: string | undefined, skillsPrompt?: string) {
 	const fetch = vi.fn().mockResolvedValue(new Response('{"error":{"message":"stop here"}}', { status: 400 }));
 	const plugin = new AgentPipelinePlugin();
 	const run = (plugin as unknown as { runAgentGeneration: (...args: unknown[]) => Promise<unknown> })
@@ -25,7 +25,8 @@ async function firstModelRequest(kbPrompt: string | undefined) {
 			aiFacade: { resolveModelContextLength: vi.fn().mockResolvedValue(128_000) },
 			searchFacade: {},
 			contentExtractorFacade: {},
-			kbPrompt
+			kbPrompt,
+			skillsPrompt
 		},
 		facadeOptions: { userId: 'user-1', workId: 'work-1' },
 		work: { id: 'work-1', name: 'Balcony pots', slug: 'balcony-pots' },
@@ -57,5 +58,15 @@ describe('agent pipeline and the Knowledge Base of the Work', () => {
 		const [without] = await firstModelRequest(undefined);
 
 		expect(withText.content).toBe(`${without.content}\n\n${KB_BLOCK}`);
+	});
+});
+
+describe('agent pipeline and the Skills switched on for the generation', () => {
+	it('sends the Skills to the model before the Knowledge Base text', async () => {
+		const skills = '<skill slug="house-style">Short sentences.</skill>';
+		const [withSkills] = await firstModelRequest(KB_BLOCK, skills);
+		const [without] = await firstModelRequest(undefined);
+
+		expect(withSkills.content).toBe(`${without.content}\n\n${skills}\n\n${KB_BLOCK}`);
 	});
 });

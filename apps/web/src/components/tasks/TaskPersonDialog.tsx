@@ -27,8 +27,8 @@ const keyOf = (type: string, id: string) => `${type}:${id}`;
 
 function matches(person: TaskPersonToAdd, search: string): boolean {
     const wanted = search.trim().toLocaleLowerCase();
-    const text = `${person.name} ${person.detail ?? ''}`.toLocaleLowerCase();
-    return text.includes(wanted);
+    const names = [person.name, person.username, person.detail];
+    return names.some((name) => name?.toLocaleLowerCase().includes(wanted));
 }
 
 /** What the role means here. A Task that needs no approval does not wait for its approvers. */

@@ -1,10 +1,12 @@
 import {
     isRunLedgerCalendarDate,
+    RUN_FAILURE_CODES,
     RUN_LEDGER_GRANULARITIES,
     RUN_LEDGER_SEARCH_MAX_LENGTH,
     RUN_LEDGER_SEARCH_MIN_LENGTH,
     RUN_LEDGER_STATUSES,
     RUN_LEDGER_TRIGGER_KINDS,
+    type RunFailureCode,
     type RunLedgerFilters,
     type RunLedgerGranularity,
     type RunLedgerRow,
@@ -12,6 +14,7 @@ import {
     type RunLedgerTriggerKind,
     type RunLedgerWindow,
 } from '@ever-works/contracts';
+import { ROUTES } from '@/lib/constants';
 import type { DurationUnitText } from '@/lib/hooks/use-duration-unit-text';
 import { formatMoneyCents } from '@/lib/utils/money';
 
@@ -61,6 +64,16 @@ function isGranularity(value: unknown): value is RunLedgerGranularity {
     return (RUN_LEDGER_GRANULARITIES as readonly unknown[]).includes(value);
 }
 
+/** False for a reason that came after this page was built. */
+export function isKnownFailureCode(value: string): value is RunFailureCode {
+    return (RUN_FAILURE_CODES as readonly string[]).includes(value);
+}
+
+/** The reasons to filter by. A run a person cancelled has its own outcome, never this reason. */
+export const FAILURE_CODES_TO_FILTER = RUN_FAILURE_CODES.filter(
+    (code) => code !== 'cancelled-by-user',
+);
+
 /** Read the view state from URL search params, dropping anything invalid. */
 export function parseRunsViewState(
     source: ParamSource,
@@ -82,6 +95,8 @@ export function parseRunsViewState(
         (RUN_LEDGER_STATUSES as readonly string[]).includes(status),
     );
     if (statuses.length > 0) filters.statuses = statuses;
+    const reasons = list(source, 'reason').filter(isKnownFailureCode);
+    if (reasons.length > 0) filters.failureCodes = reasons;
     const work = source.get('work');
     if (work && UUID_PATTERN.test(work)) filters.workId = work;
     const mission = source.get('mission');
@@ -108,11 +123,22 @@ export function buildRunsSearch(state: RunsViewState): string {
     if (filters.agentIds?.length) params.set('agent', filters.agentIds.join(','));
     if (filters.triggerKinds?.length) params.set('kind', filters.triggerKinds.join(','));
     if (filters.statuses?.length) params.set('status', filters.statuses.join(','));
+    if (filters.failureCodes?.length) params.set('reason', filters.failureCodes.join(','));
     if (filters.workId) params.set('work', filters.workId);
     if (filters.missionId) params.set('mission', filters.missionId);
     if (filters.search) params.set('q', filters.search);
     if (state.runId) params.set('run', state.runId);
     return params.toString();
+}
+
+/** A run's receipt in the Runs ledger — the Activity page's `Runs` view. */
+export function runReceiptHref(runId: string): string {
+    return `${ROUTES.DASHBOARD_ACTIVITY_RUNS}&${buildRunsSearch({
+        granularity: 'day',
+        date: null,
+        filters: {},
+        runId,
+    })}`;
 }
 
 /** A search the API accepts: at least 2 and at most 200 characters. */
@@ -130,6 +156,7 @@ export function countActiveFilters(filters: RunLedgerFilters): number {
         filters.agentIds?.length,
         filters.triggerKinds?.length,
         filters.statuses?.length,
+        filters.failureCodes?.length,
         filters.workId,
         filters.missionId,
         filters.search,

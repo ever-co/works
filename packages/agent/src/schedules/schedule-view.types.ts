@@ -195,7 +195,13 @@ export type ScheduleControlReasonKey =
     /** FL-13: the computer was not started with `--manage`. */
     | 'consentMissing'
     /** FL-13: it runs as a session on the computer its Agent is pinned to. */
-    | 'runsOnComputer';
+    | 'runsOnComputer'
+    /** A paused content update of a Work does not run, not even by hand. */
+    | 'resumeFirst'
+    /** The whole Work is paused, so nothing of it runs until the Work is resumed. */
+    | 'workPaused'
+    /** The person may look at this Work, but not change it. */
+    | 'workReadOnly';
 
 export interface ScheduleControls {
     runNow: boolean;

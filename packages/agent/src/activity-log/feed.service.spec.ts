@@ -108,6 +108,7 @@ describe('FeedService', () => {
                 nextCursor: null,
                 hasMore: false,
                 historyFloor: '2026-06-15T12:00:00.000Z',
+                asOf: NOW.toISOString(),
             });
         });
 

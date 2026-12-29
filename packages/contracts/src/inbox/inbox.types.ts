@@ -21,6 +21,8 @@
  * the deliberately smaller shape the founder screenshots show.
  */
 
+import type { InboxAnswerUndo, InboxWithdrawnAnswer } from './inbox-answer-undo.js';
+
 export type InboxItemKind =
 	| 'question'
 	| 'approval'
@@ -304,6 +306,13 @@ export interface InboxItemDto {
 	 * item archived before this was recorded. Optional: an older API omits it.
 	 */
 	archivedReason?: InboxArchivedReason | null;
+	/**
+	 * On an ANSWERED item: whether the answer can still be taken back, and if
+	 * not, why. Absent when undo is not a question for the item.
+	 */
+	undo?: InboxAnswerUndo | null;
+	/** The answers the owner took back, oldest first. Absent when there is none. */
+	withdrawnAnswers?: InboxWithdrawnAnswer[];
 }
 
 // ── My Decisions — the decision view of the Inbox ──────────────────────

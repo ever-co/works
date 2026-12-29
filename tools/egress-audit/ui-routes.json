@@ -498,6 +498,11 @@
 			"source": "router"
 		},
 		{
+			"path": "/:locale/settings/billing/price-list",
+			"file": "apps/web/src/app/[locale]/(dashboard)/settings/billing/price-list/page.tsx",
+			"source": "router"
+		},
+		{
 			"path": "/:locale/settings/connections",
 			"file": "apps/web/src/app/[locale]/(dashboard)/settings/connections/page.tsx",
 			"source": "router"
@@ -673,6 +678,16 @@
 			"source": "router"
 		},
 		{
+			"path": "/:locale/tasks/templates/:id",
+			"file": "apps/web/src/app/[locale]/(dashboard)/tasks/templates/[id]/page.tsx",
+			"source": "router"
+		},
+		{
+			"path": "/:locale/tasks/templates/new",
+			"file": "apps/web/src/app/[locale]/(dashboard)/tasks/templates/new/page.tsx",
+			"source": "router"
+		},
+		{
 			"path": "/:locale/tasks/triggers",
 			"file": "apps/web/src/app/[locale]/(dashboard)/tasks/triggers/page.tsx",
 			"source": "router"
@@ -710,6 +725,11 @@
 		{
 			"path": "/:locale/templates",
 			"file": "apps/web/src/app/[locale]/(dashboard)/templates/page.tsx",
+			"source": "router"
+		},
+		{
+			"path": "/:locale/whats-new",
+			"file": "apps/web/src/app/[locale]/(dashboard)/whats-new/page.tsx",
 			"source": "router"
 		},
 		{
@@ -833,6 +853,11 @@
 			"source": "router"
 		},
 		{
+			"path": "/:locale/works/:id/skills",
+			"file": "apps/web/src/app/[locale]/(dashboard)/works/[id]/skills/page.tsx",
+			"source": "router"
+		},
+		{
 			"path": "/:locale/works/:id/tasks",
 			"file": "apps/web/src/app/[locale]/(dashboard)/works/[id]/tasks/page.tsx",
 			"source": "router"
@@ -850,6 +875,11 @@
 		{
 			"path": "/:locale/works/new/campaign",
 			"file": "apps/web/src/app/[locale]/(dashboard)/works/new/campaign/page.tsx",
+			"source": "router"
+		},
+		{
+			"path": "/:locale/works/new/project",
+			"file": "apps/web/src/app/[locale]/(dashboard)/works/new/project/page.tsx",
 			"source": "router"
 		}
 	],

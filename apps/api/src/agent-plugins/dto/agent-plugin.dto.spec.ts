@@ -1,6 +1,6 @@
 import { plainToInstance } from 'class-transformer';
 import { validate } from 'class-validator';
-import { DescriptorQueryDto } from './agent-plugin.dto';
+import { DescriptorQueryDto, ExportSkillPackageDto } from './agent-plugin.dto';
 
 async function urlErrors(url: unknown): Promise<string[]> {
     const errors = await validate(plainToInstance(DescriptorQueryDto, { url }));
@@ -65,5 +65,26 @@ describe('DescriptorQueryDto', () => {
         for (const raw of refusedBySpec) {
             expect(await urlErrors(raw)).toEqual(['isUrl']);
         }
+    });
+});
+
+describe('ExportSkillPackageDto', () => {
+    const SKILL_ID = '11111111-1111-4111-8111-111111111111';
+
+    async function refusedFields(body: Record<string, unknown>): Promise<string[]> {
+        const dto = plainToInstance(ExportSkillPackageDto, body);
+        const errors = await validate(dto, { whitelist: true, forbidNonWhitelisted: true });
+        return errors.map((error) => error.property);
+    }
+
+    it('accepts a package name with chosen skills, one of them under another name', async () => {
+        const skills = [{ id: SKILL_ID }, { id: SKILL_ID, name: 'brand-voice' }];
+        expect(await refusedFields({ name: 'acme.writing', skills })).toEqual([]);
+    });
+
+    it('refuses an empty choice, a wrong id and a missing name', async () => {
+        expect(await refusedFields({ name: 'acme', skills: [] })).toEqual(['skills']);
+        expect(await refusedFields({ name: 'acme', skills: [{ id: 'nope' }] })).toEqual(['skills']);
+        expect(await refusedFields({ skills: [{ id: SKILL_ID }] })).toEqual(['name']);
     });
 });

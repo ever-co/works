@@ -362,14 +362,29 @@ describe('TeamsService', () => {
                     email: 'ruslan@ever.co',
                     avatar: 'https://cdn/av.png',
                 },
+                {
+                    id: 'u2',
+                    username: 'priya-raman',
+                    displayName: 'Priya Raman',
+                    email: null,
+                    avatar: null,
+                },
             ]);
 
             await expect(service.listOrgUsers('org-1')).resolves.toEqual([
                 {
                     id: 'u1',
                     username: 'ruslan',
+                    displayName: null,
                     email: 'ruslan@ever.co',
                     avatar: 'https://cdn/av.png',
+                },
+                {
+                    id: 'u2',
+                    username: 'priya-raman',
+                    displayName: 'Priya Raman',
+                    email: null,
+                    avatar: null,
                 },
             ]);
         });
@@ -395,7 +410,7 @@ describe('TeamsService', () => {
             await service.listOrgUsers('org-1');
 
             const select = users.find.mock.calls[0][0].select;
-            expect(select).toEqual(['id', 'username', 'email', 'avatar']);
+            expect(select).toEqual(['id', 'username', 'displayName', 'email', 'avatar']);
             for (const secret of [
                 'password',
                 'emailVerificationToken',

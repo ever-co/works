@@ -10,6 +10,8 @@ import {
 } from '@/app/actions/fleet/virtual';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 import { Button } from '@/components/ui/button';
 import { ConfirmActionDialog } from '../machine/ConfirmActionDialog';
 import type { ConfirmDialogModel } from '../machine/machine-actions.shared';
@@ -40,6 +42,7 @@ export function VirtualRunsHereRows({
         null,
     );
     const [pending, startTransition] = useTransition();
+    const answerOf = useAnswerOf();
 
     const load = useCallback(async () => {
         const result = await listFleetVirtualChildrenAction(hostNodeId);
@@ -57,12 +60,17 @@ export function VirtualRunsHereRows({
 
     const power = (childId: string, action: 'start' | 'stop', confirm: boolean) =>
         startTransition(async () => {
-            const result = await fleetVirtualPowerAction(
+            const answer = fleetVirtualPowerAction(
                 hostNodeId,
                 childId,
                 action,
                 confirm ? { confirm: true } : {},
             );
+            const result = await answerOf(answer);
+            if (isLostAnswer(result)) {
+                toast.error(result.error);
+                return;
+            }
             setStopping(null);
             if (result.ok) void load();
             else toast.error(result.error.hint || t('power.failed'));

@@ -23,7 +23,18 @@ export type IdeaFailureKind =
 export interface WorkProposalsRefreshStatus {
     researching: boolean;
     canRefresh: boolean;
-    refreshDisabledReason?: 'rate-limited' | 'at-limit';
+    refreshDisabledReason?: 'rate-limited' | 'at-limit' | 'research-off';
+}
+
+/** What `POST /me/work-proposals/refresh` answers. */
+export interface WorkProposalsRefreshResult {
+    status: 'queued' | 'rate-limited' | 'at-limit' | 'research-off';
+    error?: string;
+}
+
+/** Whether the platform may look up public information about the person. */
+export interface IdeaResearchPreference {
+    optOut: boolean;
 }
 
 export interface WorkProposal {
@@ -221,12 +232,24 @@ export const workProposalsAPI = {
         });
     },
 
-    async refresh(): Promise<{ status: 'queued' | 'rate-limited' | 'at-limit'; error?: string }> {
+    async researchPreference(): Promise<IdeaResearchPreference> {
+        return serverFetch<IdeaResearchPreference>(`/me/work-proposals/preferences`, {
+            method: 'GET',
+        });
+    },
+
+    async updateResearchPreference(optOut: boolean): Promise<IdeaResearchPreference> {
+        return serverMutation<IdeaResearchPreference>({
+            endpoint: '/me/work-proposals/preferences',
+            data: { optOut },
+            method: 'PUT',
+            wrapInData: false,
+        });
+    },
+
+    async refresh(): Promise<WorkProposalsRefreshResult> {
         try {
-            return await serverMutation<{
-                status: 'queued' | 'rate-limited' | 'at-limit';
-                error?: string;
-            }>({
+            return await serverMutation<WorkProposalsRefreshResult>({
                 endpoint: '/me/work-proposals/refresh',
                 data: {},
                 method: 'POST',

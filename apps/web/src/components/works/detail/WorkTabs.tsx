@@ -1,6 +1,5 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
 import { cn } from '@/lib/utils/cn';
 import { ROUTES } from '@/lib/constants';
 import { getWorkPart } from '@/lib/utils/work-route';
@@ -9,11 +8,12 @@ import { useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/i18n/navigation';
 import { Work } from '@/lib/api';
 import { useWorkDetail, useWorkPermissions } from './WorkDetailContext';
-import { revealInStrip } from './shared/reveal-in-strip';
+import { useActiveTabInView } from './shared/use-active-tab-in-view';
 import {
     getWorkCapabilities,
     isAppWorkKind,
     isRepositoryWorkKind,
+    workKindHasRepository,
     type AppRepositoryMode,
 } from '@ever-works/contracts';
 
@@ -32,13 +32,6 @@ interface WorkTabsProps {
     appRelation?: AppRepositoryMode | null;
 }
 
-function revealActiveTab(strip: HTMLElement) {
-    const activeTab = strip.querySelector('[aria-current="page"]');
-    if (activeTab) {
-        revealInStrip(strip, activeTab);
-    }
-}
-
 function currentPageMarker(isActive: boolean): 'page' | undefined {
     if (isActive) {
         return 'page';
@@ -54,7 +47,9 @@ export function WorkTabs({ work, appRelation }: WorkTabsProps) {
     const openPart = getWorkPart(pathname);
     const { config } = useWorkDetail();
     const permissions = useWorkPermissions();
-    const itemsCapability = getWorkCapabilities(work.kind).items;
+    const { items: itemsCapability, kb: hasKnowledgeBase } = getWorkCapabilities(work.kind);
+    // A Project has none: nothing to generate, and no pull request to show.
+    const hasRepository = workKindHasRepository(work.kind);
 
     const tabs = [
         {
@@ -178,6 +173,7 @@ export function WorkTabs({ work, appRelation }: WorkTabsProps) {
             name: t('pullRequests'),
             tooltip: tTooltip('pullRequests'),
             href: ROUTES.DASHBOARD_WORK_PULL_REQUESTS(work.id),
+            visible: hasRepository,
             icon: (
                 <svg
                     className="w-4 h-4 shrink-0"
@@ -199,6 +195,7 @@ export function WorkTabs({ work, appRelation }: WorkTabsProps) {
             name: t('kb'),
             tooltip: tTooltip('kb'),
             href: ROUTES.DASHBOARD_WORK_KB(work.id),
+            visible: hasKnowledgeBase,
             icon: (
                 <svg
                     className="w-4 h-4 shrink-0"
@@ -229,6 +226,7 @@ export function WorkTabs({ work, appRelation }: WorkTabsProps) {
             // its code is somebody else's repository, built and deployed as is.
             visible:
                 permissions.canGenerate &&
+                hasRepository &&
                 !isRepositoryWorkKind(work.kind) &&
                 !isAppWorkKind(work.kind),
             icon: (
@@ -300,6 +298,29 @@ export function WorkTabs({ work, appRelation }: WorkTabsProps) {
                 </svg>
             ),
             isActive: openPart === 'builds',
+        },
+        {
+            name: t('skills'),
+            tooltip: undefined as string | undefined,
+            href: ROUTES.DASHBOARD_WORK_SKILLS(work.id),
+            // The API lets only the owner of a Work attach Skills to it.
+            visible: permissions.isOwner,
+            icon: (
+                <svg
+                    className="w-4 h-4 shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                >
+                    <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M12 3l1.9 5.1a3 3 0 001.8 1.8L21 12l-5.3 2.1a3 3 0 00-1.8 1.8L12 21l-1.9-5.1a3 3 0 00-1.8-1.8L3 12l5.3-2.1a3 3 0 001.8-1.8L12 3z"
+                    />
+                </svg>
+            ),
+            isActive: openPart === 'skills',
         },
         {
             name: t('plugins'),
@@ -377,38 +398,12 @@ export function WorkTabs({ work, appRelation }: WorkTabsProps) {
         },
     ].filter((tab) => tab.visible !== false);
 
-    const stripRef = useRef<HTMLDivElement>(null);
-    const activeHref = tabs.find((tab) => tab.isActive)?.href;
-    const visibleTabsKey = tabs.map((tab) => tab.href).join(' ');
-
     // The strip scrolls sideways with its scrollbar hidden, so a tab past its
     // edge shows only what fits: a long label, a narrow window or the docked
-    // chat panel can leave the active tab as a bare icon at the end. Keep the
-    // active tab inside the visible part on every route change, when a tab
-    // comes or goes, and whenever the strip or the active tab changes width
-    // (the chat panel docking, a font that finishes loading). The row itself
-    // shrinks to the strip, so its own width says nothing about the tabs.
-    useEffect(() => {
-        const strip = stripRef.current;
-        if (!strip) {
-            return undefined;
-        }
-        revealActiveTab(strip);
-        if (typeof ResizeObserver === 'undefined') {
-            return undefined;
-        }
-        const observer = new ResizeObserver(() => {
-            revealActiveTab(strip);
-        });
-        observer.observe(strip);
-        const activeTab = strip.querySelector('[aria-current="page"]');
-        if (activeTab) {
-            observer.observe(activeTab);
-        }
-        return () => {
-            observer.disconnect();
-        };
-    }, [activeHref, visibleTabsKey]);
+    // chat panel can leave the active tab as a bare icon at the end.
+    const activeHref = tabs.find((tab) => tab.isActive)?.href;
+    const visibleTabsKey = tabs.map((tab) => tab.href).join(' ');
+    const stripRef = useActiveTabInView<HTMLDivElement>(activeHref, visibleTabsKey);
 
     return (
         <nav className="border-b border-border dark:border-border-dark">

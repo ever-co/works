@@ -68,6 +68,7 @@ jest.mock('./work-claim-transfer-follow.service', () => ({
 }));
 jest.mock('./work-generation.service', () => ({ WorkGenerationService: class {} }));
 jest.mock('./work-memory.service', () => ({ WorkMemoryService: class {} }));
+jest.mock('./work-published-notice.service', () => ({ WorkPublishedNoticeService: class {} }));
 jest.mock('./work-schedule.service', () => ({ WorkScheduleService: class {} }));
 jest.mock('./work-schedule-dispatcher.service', () => ({
     WorkScheduleDispatcherService: class {},
@@ -90,6 +91,7 @@ jest.mock('./item-source-validation-scheduler.service', () => ({
     ItemSourceValidationSchedulerService: class {},
 }));
 jest.mock('./item-relations-fill.service', () => ({ ItemRelationsFillService: class {} }));
+jest.mock('./item-pictures-capture.service', () => ({ ItemPicturesCaptureService: class {} }));
 jest.mock('../cache/distributed-task-lock.service', () => ({
     DistributedTaskLockService: class {},
 }));
@@ -177,6 +179,7 @@ import { WorkWebsiteRepositoryStateService } from './work-website-repository-sta
 import { ItemHealthService } from './item-health.service';
 import { ItemSourceValidationSchedulerService } from './item-source-validation-scheduler.service';
 import { ItemRelationsFillService } from './item-relations-fill.service';
+import { ItemPicturesCaptureService } from './item-pictures-capture.service';
 import { DistributedTaskLockService } from '../cache/distributed-task-lock.service';
 import { RepositoryManagementService } from './repository-management.service';
 import { WorksConfigImportApplierService } from '@src/works-config/services/works-config-import-applier.service';
@@ -192,6 +195,7 @@ import { SettingsSchemaValidatorService } from '../plugins/services/settings-sch
 import { PlatformSyncSecretService } from './platform-sync-secret.service';
 import { WebhookSecretService } from './webhook-secret.service';
 import { WorkRuntimeEnvService } from './work-runtime-env.service';
+import { WorkPublishedNoticeService } from './work-published-notice.service';
 import { ZeroFrictionFunnelService } from './zero-friction-funnel.service';
 import { DeployReadyPollerService } from './deploy-ready-poller.service';
 import { CommunityPrModule } from '../community-pr/community-pr.module';
@@ -284,7 +288,9 @@ describe('WorkModule', () => {
             ItemSourceValidationSchedulerService,
             // Fills item relations without a regeneration; exported for the API's Works controller.
             ItemRelationsFillService,
-            // Its one-fill-per-Work lock (internal, not exported).
+            // Captures item pictures in the background; exported for the API's Works controller.
+            ItemPicturesCaptureService,
+            // The one-run-per-Work lock of both (internal, not exported).
             DistributedTaskLockService,
             RepositoryManagementService,
             GeneratorFormSchemaService,
@@ -306,6 +312,7 @@ describe('WorkModule', () => {
             EverWorksK8sDeployProvider,
             EverWorksDnsService,
             ZeroFrictionFunnelService,
+            WorkPublishedNoticeService,
             DeployReadyPollerService,
             // The Work's default Agent is validated against it (`WorkLifecycleService`).
             AgentRepository,
@@ -384,8 +391,10 @@ describe('WorkModule', () => {
                 AnonymousUserWorkCleanupService,
                 // Only WorkQueryService follows claim transfers.
                 WorkClaimTransferFollowService,
-                // Only ItemRelationsFillService takes this lock.
+                // Only ItemRelationsFillService and ItemPicturesCaptureService take this lock.
                 DistributedTaskLockService,
+                // Listens to finished deployments. DeployReadyPollerService is its only caller.
+                WorkPublishedNoticeService,
             ]);
             for (const provider of providers) {
                 // Check classes here. The quota factory and cleanup alias have separate checks.
@@ -426,7 +435,8 @@ describe('WorkModule', () => {
             // WorkSiService is public. ReleaseStore belongs to this module only.
             // Bumped to 39 with ItemRelationsFillService (fill item relations on demand).
             // Bumped to 40 with WorkSiteContentService (the home page copy of a Work).
-            expect(meta('exports')).toHaveLength(40);
+            // Bumped to 41 with ItemPicturesCaptureService (capture item pictures in the background).
+            expect(meta('exports')).toHaveLength(41);
         });
 
         it('does NOT re-export DatabaseModule (callers must import it explicitly when they need entities/repositories)', () => {

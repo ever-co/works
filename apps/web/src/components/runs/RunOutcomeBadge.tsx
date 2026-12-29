@@ -8,6 +8,7 @@ import {
     type RunLedgerTriggerKind,
 } from '@ever-works/contracts';
 import { cn } from '@/lib/utils/cn';
+import { isKnownFailureCode } from './runs.shared';
 
 const ICONS: Record<RunLedgerStatus, LucideIcon> = {
     queued: Clock,
@@ -47,6 +48,18 @@ export function RunOutcomeBadge({ status }: { status: RunLedgerStatus }) {
                 aria-hidden
             />
             {ICONS[status] ? t(status) : status}
+        </span>
+    );
+}
+
+/** Why a run failed, in two or three words; nothing when that is not known. */
+export function RunFailureLabel({ code }: { code: string | null | undefined }) {
+    const t = useTranslations('dashboard.runsPage.failureReason');
+    if (!code || code === 'unknown') return null;
+    if (!isKnownFailureCode(code)) return null;
+    return (
+        <span className="block mt-0.5 text-[11px] text-text-muted" data-testid="run-failure-label">
+            {t(code)}
         </span>
     );
 }

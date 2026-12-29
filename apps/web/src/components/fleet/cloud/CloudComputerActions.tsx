@@ -7,7 +7,9 @@ import { toast } from 'sonner';
 import type { FleetLinkError, FleetNodeCloudView, FleetNodeView } from '@ever-works/contracts';
 import { useRouter } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { useLatestRef } from '@/lib/hooks/use-latest-ref';
+import { isLostAnswer } from '@/lib/lost-answer';
 import { Button } from '@/components/ui/button';
 import { destroyFleetCloudAction, fleetCloudPowerAction } from '@/app/actions/fleet/cloud';
 import { ConfirmActionDialog } from '../machine/ConfirmActionDialog';
@@ -93,6 +95,7 @@ export default function CloudComputerActions({ node, allowed = true }: FleetComp
     const router = useRouter();
     const [dialog, setDialog] = useState<CloudDialog | null>(null);
     const [pending, startTransition] = useTransition();
+    const answerOf = useAnswerOf();
     const params = useSearchParams();
     const opened = useRef(false);
     const cloud = node.cloud;
@@ -133,7 +136,11 @@ export default function CloudComputerActions({ node, allowed = true }: FleetComp
         if (!current) return;
         startTransition(async () => {
             if (current.act === 'destroy') {
-                const result = await destroyFleetCloudAction(node.id, typed);
+                const result = await answerOf(destroyFleetCloudAction(node.id, typed));
+                if (isLostAnswer(result)) {
+                    toast.error(result.error);
+                    return;
+                }
                 setDialog(null);
                 if (result.ok) {
                     toast.success(
@@ -146,7 +153,11 @@ export default function CloudComputerActions({ node, allowed = true }: FleetComp
                 } else fail(result.error, t('destroy.failed'));
                 return;
             }
-            const result = await fleetCloudPowerAction(node.id, current.act, true);
+            const result = await answerOf(fleetCloudPowerAction(node.id, current.act, true));
+            if (isLostAnswer(result)) {
+                toast.error(result.error);
+                return;
+            }
             setDialog(null);
             if (result.ok) {
                 toast.success(

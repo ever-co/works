@@ -1,6 +1,7 @@
 import { BaseAiProvider } from '@ever-works/plugin/abstract';
 import { AiOperations } from '@ever-works/plugin/ai';
 import type {
+	AiCredentialCheckResult,
 	AiModel,
 	AiModelCapabilities,
 	AiProviderCallScope,
@@ -41,6 +42,7 @@ import {
 	createFreeFallbackFetch,
 	freeFallbackModels
 } from './free-fallback';
+import { checkOpenRouterKey } from './key-check';
 
 const OPENROUTER_BASE_URL = 'https://openrouter.ai/api/v1';
 const PLATFORM_KEY_ENV = 'PLUGIN_OPENROUTER_API_KEY';
@@ -330,6 +332,17 @@ export class OpenRouterPlugin extends BaseAiProvider {
 		} catch {
 			return false;
 		}
+	}
+
+	/** Another address may have no page about the key, so there a test answer decides as before. */
+	async checkCredential(settings: PluginSettings): Promise<AiCredentialCheckResult> {
+		const { apiKey } = settings;
+		const isOpenRouter = (settings.baseUrl || OPENROUTER_BASE_URL) === OPENROUTER_BASE_URL;
+		const hasKey = typeof apiKey === 'string' && apiKey !== '';
+		if (isOpenRouter && hasKey) return checkOpenRouterKey(OPENROUTER_BASE_URL, apiKey);
+
+		const ok = await this.isAvailable(settings);
+		return { ok, rejected: false };
 	}
 
 	getCapabilities(): AiModelCapabilities {

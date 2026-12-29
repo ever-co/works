@@ -19,6 +19,7 @@ import {
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { updatePluginSettings } from '@/app/actions/plugins';
+import { BringInOlderItems } from './BringInOlderItems';
 import { EventSourceFailureNotice } from './EventSourceFailure';
 import { PluginIcon } from './PluginIcon';
 import { PluginSettingsFormFields } from './PluginSettingsFormFields';
@@ -31,7 +32,7 @@ import { PluginOAuthConnection } from '@/components/settings/PluginOAuthConnecti
 import { GitHubOrganizationsSettings } from '@/components/settings/GitHubOrganizationsSettings';
 import { PluginOnboardingWizard } from '@/components/settings/PluginOnboardingWizard';
 import { ComposioConnectionsPanel } from './composio/ComposioConnectionsPanel';
-import { ComposioTriggersPanel } from './composio/ComposioTriggersPanel';
+import { COMPOSIO_CONNECTIONS_ID, ComposioTriggersPanel } from './composio/ComposioTriggersPanel';
 import { usePluginNames } from './use-plugin-names';
 import { usePluginSettings } from '@/lib/hooks/use-plugin-settings';
 import { usePluginToggle } from '@/lib/hooks/use-plugin-toggle';
@@ -42,6 +43,8 @@ interface PluginSettingsProps {
     plugin: UserPlugin;
     oauthConnection?: OAuthConnectionInfo | null;
     deviceAuthStatus?: PluginDeviceAuthStatus | null;
+    /** Where the API can be reached from outside, for the webhook address of a plugin. */
+    apiBaseUrl?: string;
 }
 
 // Security: `plugin.uiHints.setupLink.url` originates from an untrusted
@@ -66,12 +69,20 @@ function isSafeSetupLinkUrl(value: string | undefined | null): boolean {
     }
 }
 
-export function PluginSettings({ plugin, oauthConnection, deviceAuthStatus }: PluginSettingsProps) {
+export function PluginSettings({
+    plugin,
+    oauthConnection,
+    deviceAuthStatus,
+    apiBaseUrl,
+}: PluginSettingsProps) {
     const t = useTranslations('dashboard.plugins');
     const tOnboarding = useTranslations('onboarding.plugins');
     const { categoryName, capabilityName } = usePluginNames();
     const byokTrigger = plugin.uiHints?.byok?.triggerField;
     const displaySettings = plugin.resolvedSettings || plugin.settings || {};
+    // `resolvedSettings` leaves out the secrets a person saved, `settings` those of the installation.
+    const isSet = (key: string) =>
+        Boolean(plugin.settings?.[key] || plugin.resolvedSettings?.[key]);
     const [byokRevealed, setByokRevealed] = useState(
         !plugin.uiHints?.byok || Boolean(byokTrigger && displaySettings[byokTrigger]),
     );
@@ -337,14 +348,17 @@ export function PluginSettings({ plugin, oauthConnection, deviceAuthStatus }: Pl
                 />
             )}
 
-            {plugin.pluginId === 'composio' &&
-                optimisticEnabled &&
-                Boolean(displaySettings.apiKey) && (
-                    <>
+            {plugin.pluginId === 'composio' && optimisticEnabled && isSet('apiKey') && (
+                <>
+                    <div id={COMPOSIO_CONNECTIONS_ID} className="scroll-mt-20">
                         <ComposioConnectionsPanel />
-                        <ComposioTriggersPanel />
-                    </>
-                )}
+                    </div>
+                    <ComposioTriggersPanel
+                        apiBaseUrl={apiBaseUrl}
+                        hasWebhookSecret={isSet('webhookSecret')}
+                    />
+                </>
+            )}
 
             {/* Settings Form */}
             {hasSettings ? (
@@ -462,6 +476,8 @@ export function PluginSettings({ plugin, oauthConnection, deviceAuthStatus }: Pl
             ) : null}
 
             {!hasSettings && plugin.state === 'error' && <PluginLoadFailure />}
+
+            <BringInOlderItems plugin={plugin} />
 
             {/* Readme Section */}
             {plugin.readme && (

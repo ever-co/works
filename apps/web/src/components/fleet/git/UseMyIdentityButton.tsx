@@ -12,6 +12,7 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
+import { useCheckoutAnswerOf } from '../use-fleet-answer-of';
 
 interface Proposal {
     summary: string;
@@ -57,11 +58,14 @@ export function UseMyIdentityButton({
     const [pending, setPending] = useState(false);
     const [proposal, setProposal] = useState<Proposal | null>(null);
     const [error, setError] = useState<string | null>(null);
+    const answerOf = useCheckoutAnswerOf();
 
     const ask = async () => {
         setPending(true);
         setError(null);
-        const result = await setGitIdentityAction(nodeId, false);
+        const result = await answerOf(setGitIdentityAction(nodeId, false), {
+            canRepeat: true,
+        });
         setPending(false);
         if (!result.success && result.code === 'confirmation_required') {
             const read = readProposal(result.details);
@@ -76,7 +80,9 @@ export function UseMyIdentityButton({
     const confirm = async () => {
         setPending(true);
         setError(null);
-        const result = await setGitIdentityAction(nodeId, true);
+        const result = await answerOf(setGitIdentityAction(nodeId, true), {
+            canRepeat: true,
+        });
         setPending(false);
         if (!result.success) {
             setError(result.hint ?? t('errors.failed'));

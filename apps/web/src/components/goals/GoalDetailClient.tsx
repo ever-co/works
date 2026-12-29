@@ -21,6 +21,11 @@ import {
 } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
+import {
+    WORK_METRICS_SOURCE_ID,
+    getWorkMetricDefinition,
+    type WorkMetricsSourceStatus,
+} from '@ever-works/contracts';
 import { Link, useRouter } from '@/i18n/navigation';
 import { GoalStatusPill } from './GoalStatusPill';
 import { Select } from '@/components/ui/select';
@@ -44,6 +49,7 @@ import { Sparkline } from './Sparkline';
 import { GoalDodPanel } from './GoalDodPanel';
 import { GoalLimitsDialog, type GoalAgentOption } from './GoalLimitsDialog';
 import { GoalOrchestratorLog } from './GoalOrchestratorLog';
+import { GoalMetricSourceNotice } from './GoalMetricSourceNotice';
 import { GoalWorkSection } from './GoalWorkSection';
 import { GoalSessionsPanel } from './GoalSessionsPanel';
 import { GoalResultsPanel } from './GoalResultsPanel';
@@ -80,6 +86,11 @@ export interface GoalDetailClientProps {
      * longer the viewer's): shown as a deleted Agent, which the owner can unpin.
      */
     missingAgentId?: string | null;
+    /**
+     * Whether the number of the Goal's Work can be read. `null` for a Goal that measures something
+     * else, and when the server could not tell.
+     */
+    metricSource?: WorkMetricsSourceStatus | null;
     /**
      * Whether the viewer may change this Goal (the owner — the API's
      * record-visibility answer). Gates the Edit action; defaults to `true`
@@ -150,9 +161,11 @@ export function GoalDetailClient({
     sessions,
     agents = [],
     missingAgentId = null,
+    metricSource = null,
     canEdit = true,
 }: GoalDetailClientProps) {
     const t = useTranslations('dashboard.goalDetail');
+    const tWorkMetric = useTranslations('dashboard.workDetail.stats');
     const dateTimeText = useDateTimeText();
     const locale = useLocale();
     const router = useRouter();
@@ -194,6 +207,10 @@ export function GoalDetailClient({
     const canEvaluate = goal.status === 'active';
     const isDelivery = goal.goalKind === 'delivery';
     const unit = goal.unit ?? undefined;
+    const measuresWork = goal.metricSource?.pluginId === WORK_METRICS_SOURCE_ID;
+    const workMetric = measuresWork
+        ? getWorkMetricDefinition(goal.metricSource?.metricId ?? '')
+        : undefined;
     const loopRunning = goal.loopStatus === 'running';
     const loopStartable = !loopRunning && goal.loopStatus !== 'cancelled' && !goal.archivedAt;
 
@@ -234,6 +251,11 @@ export function GoalDetailClient({
         startEvaluate(async () => {
             try {
                 const result = await evaluateGoalNowAction(goal.id);
+                if ('problem' in result) {
+                    toast.error(t(`workMetrics.${result.problem}.title`));
+                    router.refresh();
+                    return;
+                }
                 setGoal(result.goal);
                 toast.success(t('toasts.evaluated'));
                 router.refresh();
@@ -550,6 +572,8 @@ export function GoalDetailClient({
                 ) : null}
             </div>
 
+            <GoalMetricSourceNotice goal={goal} source={metricSource} />
+
             {/* Tab strip */}
             <div
                 role="tablist"
@@ -673,10 +697,19 @@ export function GoalDetailClient({
                                 {!isDelivery ? (
                                     <>
                                         <DetailRow label={t('details.plugin')}>
-                                            {goal.metricSource?.pluginId ?? '—'}
+                                            {measuresWork
+                                                ? t('workMetrics.source')
+                                                : (goal.metricSource?.pluginId ?? '—')}
                                         </DetailRow>
+                                        {metricSource?.providerName ? (
+                                            <DetailRow label={t('workMetrics.countedBy')}>
+                                                {metricSource.providerName}
+                                            </DetailRow>
+                                        ) : null}
                                         <DetailRow label={t('details.metric')}>
-                                            {goal.metricSource?.metricId ?? '—'}
+                                            {workMetric
+                                                ? tWorkMetric(workMetric.labelKey)
+                                                : (goal.metricSource?.metricId ?? '—')}
                                         </DetailRow>
                                         <DetailRow label={t('details.window')}>
                                             {t(`window.${goal.window}`)}

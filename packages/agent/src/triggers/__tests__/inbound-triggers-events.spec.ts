@@ -591,6 +591,7 @@ describe('TriggerEventFiringService', () => {
     it('registers a wildcard processor that forwards drained events to fireForEvent', async () => {
         const registered: {
             kinds: readonly string[];
+            skipsHistory?: boolean;
             process: (e: IngestedEvent) => Promise<void>;
         }[] = [];
         const eventIngest = {
@@ -605,6 +606,7 @@ describe('TriggerEventFiringService', () => {
 
         expect(registered).toHaveLength(1);
         expect(registered[0].kinds).toEqual(['*']);
+        expect(registered[0].skipsHistory).toBe(true);
 
         const event = makeEvent();
         await registered[0].process(event);

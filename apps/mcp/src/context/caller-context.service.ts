@@ -17,6 +17,8 @@ import { Injectable } from '@nestjs/common';
 interface CallerHolder {
 	/** The caller's per-user JWT, or `null` if this request has no verified caller identity. */
 	current: string | null;
+	/** The Organization the caller chose for this request (`x-ever-works-scope`), or `null` for none. */
+	scopeSlug: string | null;
 }
 
 /**
@@ -83,7 +85,7 @@ export class CallerContextService {
 	 * (a guard's `canActivate` returns a boolean and cannot).
 	 */
 	run<T>(fn: () => T): T {
-		return this.storage.run({ current: null }, fn);
+		return this.storage.run({ current: null, scopeSlug: null }, fn);
 	}
 
 	/**
@@ -108,5 +110,22 @@ export class CallerContextService {
 	 */
 	getCallerJwt(): string | null {
 		return this.storage.getStore()?.current ?? null;
+	}
+
+	/**
+	 * Record the Organization the caller chose for this request. Lives in the
+	 * same per-request frame as the JWT, so two overlapping callers never run
+	 * under each other's Organization. A no-op outside a `run()` frame, for
+	 * the reason given on {@link setCallerJwt}.
+	 */
+	setCallerScopeSlug(scopeSlug: string): void {
+		const holder = this.storage.getStore();
+		if (!holder) return;
+		holder.scopeSlug = scopeSlug;
+	}
+
+	/** The Organization the caller chose for the request in flight, or `null` when there is none. */
+	getCallerScopeSlug(): string | null {
+		return this.storage.getStore()?.scopeSlug ?? null;
 	}
 }

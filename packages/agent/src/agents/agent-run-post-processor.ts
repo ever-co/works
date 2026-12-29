@@ -1,3 +1,5 @@
+import type { RunFailureCode } from '@ever-works/contracts';
+
 /**
  * Agents/Skills/Tasks PR #1017 — Phase 15.5.
  *
@@ -94,5 +96,7 @@ export interface AgentRunOutcome {
     force?: boolean;
     errored?: boolean;
     errorMessage?: string;
+    /** Why the run failed, when the place it failed at knows. */
+    failureCode?: RunFailureCode;
     awaitingInput?: boolean;
 }

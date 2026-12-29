@@ -3,9 +3,13 @@ import { assertNoSecrets } from '../utils/secret-scan';
 
 const MAX_CHAT_BYTES = 16 * 1024;
 
-/** Refuses a Task comment that is empty, longer than the cap or carries a secret. */
-export function assertTaskChatBody(body: string): void {
-    if (!body || body.trim().length === 0) {
+/**
+ * Refuses a Task comment that is empty, longer than the cap or carries a secret. A comment with
+ * files may come without a text (`hasFiles`).
+ */
+export function assertTaskChatBody(body: string, hasFiles = false): void {
+    const isEmpty = !body || body.trim().length === 0;
+    if (isEmpty && !hasFiles) {
         throw new BadRequestException('Chat body is required.');
     }
     // Review 2026-10-17 F40: counted in characters (code points), as the integration

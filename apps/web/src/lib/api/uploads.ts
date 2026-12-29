@@ -111,8 +111,61 @@ function refusalError(rawText: string, status: number): UploadError {
  * 400 / 413 / 415 messaging from the server.
  */
 export function uploadFile(file: File, opts?: UploadFileOptions): Promise<UploadResult> {
-    const { onProgress, workId, signal } = opts ?? {};
+    const { workId, ...sending } = opts ?? {};
+    const url = workId
+        ? `/api/uploads/file?workId=${encodeURIComponent(workId)}`
+        : '/api/uploads/file';
+    return sendFile(url, file, sending, readUploadResult);
+}
 
+/** A file stored with a Work: everybody who may view the Work opens it at `url`. */
+export interface WorkUploadResult {
+    readonly id: string;
+    readonly url: string;
+    readonly mimeType: string;
+}
+
+/**
+ * Upload a file to a Work. The rules of the Work's own files apply: who may add one, its size and
+ * its type. Throws `UploadError` like {@link uploadFile}.
+ */
+export function uploadWorkFile(
+    workId: string,
+    file: File,
+    opts: Omit<UploadFileOptions, 'workId'> = {},
+): Promise<WorkUploadResult> {
+    const uploads = `/api/works/${encodeURIComponent(workId)}/kb/uploads`;
+    return sendFile(uploads, file, opts, (answer) => {
+        const stored = storedWorkFile(answer);
+        if (typeof stored.id !== 'string') return null;
+        const mimeType = typeof stored.mimeType === 'string' ? stored.mimeType : file.type;
+        return { id: stored.id, url: `${uploads}/${stored.id}/download`, mimeType };
+    });
+}
+
+interface StoredWorkFile {
+    id?: unknown;
+    mimeType?: unknown;
+}
+
+function storedWorkFile(answer: unknown): StoredWorkFile {
+    const body = (answer ?? {}) as StoredWorkFile & { upload?: StoredWorkFile };
+    return body.upload ?? body;
+}
+
+function readUploadResult(answer: unknown): UploadResult | null {
+    const result = answer as UploadResult | null;
+    if (typeof result?.id !== 'string') return null;
+    return result;
+}
+
+/** Sends one file as a form. `read` answers null when the server's answer is not usable. */
+function sendFile<T>(
+    url: string,
+    file: File,
+    { onProgress, signal }: Omit<UploadFileOptions, 'workId'>,
+    read: (answer: unknown) => T | null,
+): Promise<T> {
     return new Promise((resolve, reject) => {
         if (signal?.aborted) {
             reject(new UploadError('Upload aborted', 0, 'aborted'));
@@ -132,10 +185,6 @@ export function uploadFile(file: File, opts?: UploadFileOptions): Promise<Upload
 
         const form = new FormData();
         form.append('file', file, file.name);
-
-        const url = workId
-            ? `/api/uploads/file?workId=${encodeURIComponent(workId)}`
-            : '/api/uploads/file';
 
         // eslint-disable-next-line no-restricted-syntax -- selector set below via applyBrowserWorkspaceScope + setRequestHeader (EW-788)
         const xhr = new XMLHttpRequest();
@@ -166,8 +215,8 @@ export function uploadFile(file: File, opts?: UploadFileOptions): Promise<Upload
                 return;
             }
             try {
-                const body = JSON.parse(rawText) as UploadResult;
-                if (!body || typeof body.id !== 'string') {
+                const result = read(JSON.parse(rawText));
+                if (result === null) {
                     reject(
                         new UploadError(
                             'Upload succeeded but response was malformed',
@@ -177,7 +226,7 @@ export function uploadFile(file: File, opts?: UploadFileOptions): Promise<Upload
                     );
                     return;
                 }
-                resolve(body);
+                resolve(result);
             } catch {
                 reject(
                     new UploadError(

@@ -18,6 +18,7 @@ describeAreaStrings({
         'agentInbox',
         'skillBindings',
         'instructions',
+        'instructionVersions',
         'createAgent',
         'scorecardEditor',
         'templatesPage',

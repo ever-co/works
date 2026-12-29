@@ -2,7 +2,11 @@
 // not pull in the agent's NestJS DI graph.
 jest.mock('@ever-works/agent/dto', () => ({}));
 jest.mock('@ever-works/agent/items-generator', () => ({}));
-jest.mock('@ever-works/agent/services', () => ({}));
+jest.mock('@ever-works/agent/services', () => ({
+    describeCapturedPictures: jest.requireActual(
+        '../../../../packages/agent/src/services/item-pictures-report',
+    ).describeCapturedPictures,
+}));
 jest.mock('@ever-works/agent/comparison-generator', () => ({}));
 jest.mock('@ever-works/agent/template-catalog', () => ({}));
 jest.mock('@ever-works/agent/generators', () => ({
@@ -30,7 +34,11 @@ jest.mock('../auth', () => ({
     CurrentUser: () => () => undefined,
 }));
 
-import { BadRequestException, ForbiddenException } from '@nestjs/common';
+import {
+    BadRequestException,
+    ForbiddenException,
+    ServiceUnavailableException,
+} from '@nestjs/common';
 import { WorksController } from './works.controller';
 import { WORK_CACHE_TTL_MS, getWorkFreshReadsCacheKey } from './work-cache.constants';
 import type { AuthenticatedUser } from '../auth/types/auth.types';
@@ -518,28 +526,88 @@ describe('WorksController — items mutation endpoints', () => {
     // bulkCaptureImages
     // -----------------------------------------------------------------------
     describe('bulkCaptureImages', () => {
-        it('forwards args and logs ITEM_UPDATED with images_captured action — no cache invalidation', async () => {
+        const capturedImage = {
+            itemSlug: 'a',
+            primaryImage: 'https://cdn.example/a.png',
+            source: 'screenshot',
+            saved: true,
+        };
+        const failedImage = {
+            itemSlug: 'b',
+            primaryImage: null,
+            source: 'screenshot',
+            error: 'timeout',
+        };
+
+        it('forwards args, invalidates caches, and logs what was saved', async () => {
             const dto: any = { itemSlugs: ['a', 'b'] };
-            s.workGenerationService.bulkCaptureImages.mockResolvedValue({ captured: 2 });
+            const captured = {
+                status: 'partial',
+                results: [capturedImage, failedImage],
+                totalProcessed: 2,
+                successCount: 1,
+                errorCount: 1,
+                savedCount: 1,
+            };
+            s.workGenerationService.bulkCaptureImages.mockResolvedValue(captured);
 
             const result = await controller.bulkCaptureImages(auth, 'w-1', dto);
 
             expect(s.workGenerationService.bulkCaptureImages).toHaveBeenCalledWith('w-1', dto, {
                 id: 'user-1',
             });
-            // Note: bulkCaptureImages does NOT call invalidateWorkCaches.
             expect(
                 s.cacheEntryRepository.typeormAdapter.deleteUnscopedEntriesLike,
-            ).not.toHaveBeenCalled();
+            ).toHaveBeenCalledWith('w-1');
             expect(s.activityLogService.log).toHaveBeenCalledWith({
                 userId: 'auth-1',
                 workId: 'w-1',
                 actionType: 'ITEM_UPDATED',
                 action: 'items.images_captured',
                 status: 'COMPLETED',
-                summary: 'Captured item images',
+                summary: '1 picture added, 1 page could not be captured',
             });
-            expect(result).toEqual({ captured: 2 });
+            expect(result).toBe(captured);
+        });
+
+        it('neither logs nor invalidates when no image was saved', async () => {
+            s.workGenerationService.bulkCaptureImages.mockResolvedValue({
+                status: 'error',
+                results: [failedImage],
+                totalProcessed: 1,
+                successCount: 0,
+                errorCount: 1,
+                savedCount: 0,
+            });
+
+            await controller.bulkCaptureImages(auth, 'w-1', { mode: 'missing' });
+
+            expect(s.activityLogService.log).not.toHaveBeenCalled();
+            expect(
+                s.cacheEntryRepository.typeormAdapter.deleteUnscopedEntriesLike,
+            ).not.toHaveBeenCalled();
+        });
+
+        it('answers 202 for a capture in the background', async () => {
+            const start = jest.fn().mockResolvedValue({ status: 'started', message: 'Running' });
+            Object.assign(controller, { picturesCapture: { start } });
+            const res = { status: jest.fn() };
+            const dto = { mode: 'missing' as const, background: true };
+
+            const result = await controller.bulkCaptureImages(auth, 'w-1', dto, res);
+
+            expect(start).toHaveBeenCalledWith('w-1', { id: 'user-1' }, dto);
+            expect(res.status).toHaveBeenCalledWith(202);
+            expect(result).toEqual({ status: 'started', message: 'Running' });
+            expect(s.workGenerationService.bulkCaptureImages).not.toHaveBeenCalled();
+        });
+
+        it('answers 503 for a capture in the background on a server without it', async () => {
+            const dto = { mode: 'missing' as const, background: true };
+
+            await expect(controller.bulkCaptureImages(auth, 'w-1', dto)).rejects.toThrow(
+                ServiceUnavailableException,
+            );
         });
 
         it('does not log when bulkCaptureImages rejects', async () => {

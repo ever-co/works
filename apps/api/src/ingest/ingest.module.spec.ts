@@ -23,8 +23,12 @@ jest.mock('@ever-works/agent/database', () => ({
     // Issue + incident intake (§6): the triage filer's Work lookup.
     WorkRepository: class WorkRepository {},
 }));
+jest.mock('@ever-works/agent/cache', () => ({
+    DistributedTaskLockService: class DistributedTaskLockService {},
+}));
 jest.mock('@ever-works/agent/ingest', () => ({
     EventIngestModule: class EventIngestModule {},
+    EventSourcePullService: class EventSourcePullService {},
     EventIngestService: class EventIngestService {},
     IngestedEventRepository: class IngestedEventRepository {},
     IngestInstallBindingRepository: class IngestInstallBindingRepository {},

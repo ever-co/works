@@ -58,6 +58,17 @@ A new account sees a **Get set up** card above everything else, with five steps:
 
 The card looks again once a minute while the page is open. When the server cannot tell in time, the rest of the page is shown and the card fills in on its own. A step that could not be checked says _Couldn't check_ and stays open.
 
+### Hide the blocks you do not use
+
+**Needs you**, **Working now**, **Today**, **This week** and **Recent activity** each have a **⋯** menu in their heading with **Hide this**. A hidden block leaves the page and is no longer loaded.
+
+- At the end of the page, **Show hidden blocks (N)** lists what you have hidden. **Show** brings one block back, **Show all** brings back every one.
+- The prompt box and the **Your workspace** card cannot be hidden. Its **Today** counters keep counting the decisions that wait for you, also when **Needs you** is hidden, and anything broken then shows under **Needs attention**.
+- The choice belongs to your account: it is the same on every device and in every Organization, and nobody else sees it. It also works before you have saved an account.
+- When your choice cannot be read, the page shows every block and offers no **⋯** menu until it can.
+
+Over the API, `GET /api/home/preferences` answers `{ "hiddenBlocks": ["today"] }` for the signed-in person. `PUT /api/home/preferences` with the same body replaces the whole list. The names are `needsYou`, `workingNow`, `today`, `thisWeek` and `recentActivity`; an unknown name is left out, and an empty list shows everything.
+
 ### Which "today" the page uses
 
 The morning read at the top of the page (**Today**, **Needs you**, **Working now**, the done / failed today counters) is computed for one local calendar day, read from `GET /api/home/summary`. The day's timezone is chosen in this order:
@@ -149,13 +160,13 @@ See [Missions](./missions.md).
 
 The **Ideas** block is the home-page window onto the Idea queue described in [Ideas](./ideas.md). It shows up to three Idea cards — each with **Build** (it opens the **Build this Idea** dialog: a new Work of the suggested type or another type, or an existing Work to improve, plus the plugins to turn on), **View Work** (once built) and **Dismiss** — and a header row of controls:
 
-| Control                                | What it does                                                                                                                                                                                                                                           |
-| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Show accepted** / **Show dismissed** | Toggles that filter the preview exactly like the `/ideas` page. On the home page both start **on**, so an Idea you created by hand is visible whatever its status.                                                                                     |
-| **+ Add**                              | Opens an inline text box. Describe the Idea (at least 10 characters) and press **Add** — the prompt is handed to the platform chat, which creates the Idea for you. **Create manually** beside it opens the deterministic form at `/ideas/new`.        |
-| **Settings** (gear)                    | Shortcuts into Settings → Work Agent: **Auto-generate Ideas…**, **Auto-build Works…**, **Auto-retry policy…**, **Account-wide budgets…**.                                                                                                              |
-| **Suggest more** (refresh icon)        | Asks the platform to research new Ideas for you. The block shows _"Generating ideas…"_ and polls every 2.5 seconds (for up to ten minutes) until the research run finishes. Hitting the daily limit shows _"Daily limit reached. Try again tomorrow."_ |
-| **View all (N) →**                     | Opens `/ideas`; `N` is the real total across every status, the same number as the Total Ideas tile.                                                                                                                                                    |
+| Control                                | What it does                                                                                                                                                                                                                                                                                                                                                                       |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Show accepted** / **Show dismissed** | Toggles that filter the preview exactly like the `/ideas` page. On the home page both start **on**, so an Idea you created by hand is visible whatever its status.                                                                                                                                                                                                                 |
+| **+ Add**                              | Opens an inline text box. Describe the Idea (at least 10 characters) and press **Add** — the prompt is handed to the platform chat, which creates the Idea for you. **Create manually** beside it opens the deterministic form at `/ideas/new`.                                                                                                                                    |
+| **Settings** (gear)                    | Shortcuts into Settings → Work Agent: **Auto-generate Ideas…**, **Auto-build Works…**, **Auto-retry policy…**, **Account-wide budgets…**.                                                                                                                                                                                                                                          |
+| **Suggest more** (refresh icon)        | Asks the platform to research new Ideas for you. The block shows _"Generating ideas…"_ and polls every 2.5 seconds (for up to ten minutes) until the research run finishes. Hitting the daily limit shows _"Daily limit reached. Try again tomorrow."_ If you [turned off the research about you](./ideas.md#turn-off-the-research-about-you), it says so and links to the switch. |
+| **View all (N) →**                     | Opens `/ideas`; `N` is the real total across every status, the same number as the Total Ideas tile.                                                                                                                                                                                                                                                                                |
 
 Over the API, **Suggest more** is `POST /api/me/work-proposals/refresh`; `GET /api/me/work-proposals/status` reports whether research is running and whether another refresh is allowed, and `GET /api/me/work-proposals` lists the Ideas.
 

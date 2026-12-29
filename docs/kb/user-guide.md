@@ -214,7 +214,7 @@ regeneration or autonomous runs. Two modes:
 | `additions-only` | New content may only be **appended** after the existing body (typically new research notes). The server refuses an edit or removal of existing text, a delete and a restore of an earlier version. Title, description and tags stay editable. |
 
 Lock / unlock is exposed in the workbench (the padlock icon), via the
-CLI (`ever-works kb lock <workId> <idOrPath> --mode=full`), and via
+CLI (`ever-works kb lock <work> <idOrPath> --mode=full`), and via
 the MCP `kb.lock` tool (there is no MCP unlock: unlocking is a person's
 decision, in the workbench, the CLI or the API). Every lock change is recorded
 as a `kb-document-locked` / `kb-document-unlocked` activity-log event
@@ -261,6 +261,15 @@ organization. The pattern:
    that Work; the org-scoped version still applies everywhere else.
 4. Locks set at the org scope cascade — a `full`-locked org doc is
    never overridable until the org admin unlocks it.
+
+The AI reads the `legal` and `style` ones whenever a Work generates
+content or a pull request of it is reviewed, after the Work's own
+documents and up to 8,000 characters.
+
+A Work can say no. **Company documents** on its Knowledge Base page has
+one choice per type: use the company's documents, use only those of this
+Work, or give the AI no document of the type. The company's documents
+themselves stay as they are, for every other Work too.
 
 This is how a single, lawyer-approved disclaimer or a single house
 style guide spans dozens of Works without copy-paste drift. See

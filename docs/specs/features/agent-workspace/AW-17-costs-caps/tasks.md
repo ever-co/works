@@ -290,7 +290,7 @@ the truth about money without stopping anything new._
       tab test, or add `UsageTabs.unit.spec.tsx`.
       **Done when**: opening `?tab=breakdown` issues none of the Overview or Costs requests.
 
-- [ ] **T22. Price-list page.**
+- [x] **T22. Price-list page.**
       **Create** `apps/web/src/app/[locale]/(dashboard)/settings/billing/price-list/page.tsx` and
       `apps/web/src/components/settings/billing/CreditPriceList.tsx` per
       [spec §6.4](./spec.md#64-billing--the-credit-price-list), with the grouped table, the version

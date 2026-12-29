@@ -3,29 +3,29 @@ id: index
 title: CLI Overview
 sidebar_label: Overview
 sidebar_position: 1
-description: The Ever Works CLI at a glance, the seven command groups (auth, org, work, plugins, fleet, completion, kb), the published version and Node requirement, and how the API URL is actually resolved.
+description: The Ever Works CLI at a glance, its command groups (auth, org, work, task, agent, inbox, mission, idea, plugins, fleet, completion, kb), the published version and Node requirement, and how the API URL is actually resolved.
 ---
 
 # Ever Works CLI
 
-The **Ever Works CLI** (`ever-works-cli`) is a command-line interface that allows you to interact with the Ever Works Platform directly from your terminal. It provides commands for managing Works, authentication, content generation, the Knowledge Base, and the computers you enrolled in Fleet.
+The **Ever Works CLI** (`ever-works-cli`) is a command-line interface that allows you to interact with the Ever Works Platform directly from your terminal. It provides commands for managing Works, Tasks, Agents, your Inbox, Missions, Ideas, authentication, content generation, the Knowledge Base, and the computers you enrolled in Fleet.
 
-It installs one program under two names, `works` and `ever-works`, and talks to the same REST API the dashboard uses, signed in as you. Seven command groups are wired in `apps/cli/src/main.ts`: **`auth`**, **`org`**, **`work`**, **`plugins`**, **`fleet`**, **`completion`** and **`kb`**. Anything the CLI has not grown a command for is still reachable over the [API](../api/index.md), the [MCP server](../features/mcp-server.md), or the dashboard.
+It installs one program under two names, `works` and `ever-works`, and talks to the same REST API the dashboard uses, signed in as you. These command groups are wired in `apps/cli/src/main.ts`: **`auth`**, **`org`**, **`work`**, **`task`**, **`agent`**, **`inbox`**, **`mission`**, **`idea`**, **`plugins`**, **`fleet`**, **`completion`** and **`kb`**. Anything the CLI has not grown a command for is still reachable over the [API](../api/index.md), the [MCP server](../features/mcp-server.md), or the dashboard.
 
 For a step-by-step walkthrough from install to a deployed site, follow the [CLI Quickstart](../guides/cli-quickstart.md).
 
 ## At a glance
 
-| Item             | Value                                                             |
-| ---------------- | ----------------------------------------------------------------- |
-| npm package      | `ever-works-cli`                                                  |
-| Version          | `0.1.5`                                                           |
-| Commands         | `works` and `ever-works`, the same program                        |
-| Node.js          | `>=20.0.0` (the bundle is built for the `node20` target)          |
-| License          | MIT                                                               |
-| Command groups   | `auth`, `org`, `work`, `plugins`, `fleet`, `completion`, `kb`     |
-| Credentials file | `~/.ever-works/.credentials.json` (file `0600`, directory `0700`) |
-| Source           | `apps/cli` in the Ever Works monorepo                             |
+| Item             | Value                                                                                                      |
+| ---------------- | ---------------------------------------------------------------------------------------------------------- |
+| npm package      | `ever-works-cli`                                                                                           |
+| Version          | `0.1.5`                                                                                                    |
+| Commands         | `works` and `ever-works`, the same program                                                                 |
+| Node.js          | `>=20.0.0` (the bundle is built for the `node20` target)                                                   |
+| License          | MIT                                                                                                        |
+| Command groups   | `auth`, `org`, `work`, `task`, `agent`, `inbox`, `mission`, `idea`, `plugins`, `fleet`, `completion`, `kb` |
+| Credentials file | `~/.ever-works/.credentials.json` (file `0600`, directory `0700`)                                          |
+| Source           | `apps/cli` in the Ever Works monorepo                                                                      |
 
 ## Installation
 
@@ -72,6 +72,11 @@ Commands:
   auth                Authentication commands
   org                 Choose the organization you work in (list, use)
   work                Work management commands
+  task                Tasks: list, show, create, comment, run, move, diff, open
+  agent               Agents: list, show, runs, run, follow, stop, steer, pause, resume, budget
+  inbox               Inbox: list, show, reply, read, archive
+  mission             Missions: list, show, create, run, pause, resume, complete
+  idea                Ideas: list, add, show, build, dismiss
   plugins [options]   Manage plugins
   fleet               Your computers
   completion <shell>  Print a shell completion script (bash, zsh or fish)
@@ -81,7 +86,7 @@ Commands:
 `ever-works ...` does the same.
 ```
 
-Running `works` with no arguments prints the same help on stdout and exits `0`, like `works --help`. Running `works work` with no subcommand prints that group's own menu of thirteen commands and exits `0`; the other groups (`auth`, `org`, `plugins agent-plugins`, `fleet` and its families, `kb`) print their help and exit `1`. Every group accepts `--help`, and so does every subcommand: `works kb upload --help`.
+Running `works` with no arguments prints the same help on stdout and exits `0`, like `works --help`. Running `works work` with no subcommand prints that group's own menu of fifteen commands and exits `0`; the other groups (`auth`, `org`, `task`, `agent`, `inbox`, `mission`, `idea`, `plugins agent-plugins`, `fleet` and its families, `kb`) print their help and exit `1`. Every group accepts `--help`, and so does every subcommand: `works kb upload --help`.
 
 ## Command groups
 
@@ -90,12 +95,17 @@ Running `works` with no arguments prints the same help on stdout and exits `0`, 
 | `auth`       | `works auth …`                       | Browser (OAuth), manual or Ever ID login, session status, logout                                                                                            | [Auth Commands](./auth-commands.md)                            |
 | `org`        | `works org …`                        | The organization your commands work in: list yours, choose one                                                                                              | [Command Reference](./commands.md#organizations-org)           |
 | `work`       | `works work …`                       | Create, generate, update, deploy and delete a Work; submit and remove items; register a repository                                                          | [Work Commands](./work-commands.md)                            |
+| `task`       | `works task …`                       | List, open, write, comment on, start and move your Tasks                                                                                                    | [Task Commands](./task-commands.md)                            |
+| `agent`      | `works agent …`                      | See what your Agents do, start, follow, steer, stop, pause and resume them                                                                                  | [Agent Commands](./agent-commands.md)                          |
+| `inbox`      | `works inbox …`                      | Read what your Agents ask you and answer it                                                                                                                 | [Inbox Commands](./inbox-commands.md)                          |
+| `mission`    | `works mission …`                    | Create, run, pause and complete Missions                                                                                                                    | [Mission and Idea Commands](./mission-and-idea-commands.md)    |
+| `idea`       | `works idea …`                       | Write down Ideas and build them into Works                                                                                                                  | [Mission and Idea Commands](./mission-and-idea-commands.md)    |
 | `plugins`    | `works plugins …`                    | Browse, enable and configure plugins; distribution and Agent Plugins subcommands                                                                            | [Plugin Commands](./plugin-commands.md)                        |
 | `kb`         | `works kb …`                         | List, read, upload and lock Knowledge Base documents on a Work                                                                                              | [MCP & CLI Reference](../kb/mcp-cli-reference.md)              |
 | `fleet`      | `works fleet …`                      | Your computers: status, nodes, sessions, commands, checkouts, logs, services, Docker, ports, schedules, virtual and cloud computers, usage, Actions runners | [Command Reference](./commands.md#fleet-fleet)                 |
 | `completion` | `works completion <bash\|zsh\|fish>` | Shell completion for every command above                                                                                                                    | [Command Reference](./commands.md#shell-completion-completion) |
 
-Most `work` and `plugins` commands are **interactive**: they prompt with a searchable list instead of taking flags, so they will hang on a non-TTY. The non-interactive subset (`org`, `work list`, `work register`, all of `kb`, `fleet` except `session attach`, `completion`, `auth status`, `auth logout`) is the part you can safely put in a script; see [Scripting the CLI](../guides/cli-quickstart.md#scripting-the-cli). A `fleet` command that takes `--yes` asks for its confirmation only on a terminal; in a script, pass the confirmation flag (`--yes`, `--confirm-name`, or `--confirm` for checkouts), or the command exits without doing anything.
+Most `work` and `plugins` commands are **interactive** at a terminal: they ask for what you leave out. The commands you can safely put in a script are `org`, `work list`, `work register`, `work create`, `work import` with `--yes`, the `work` commands that take `[work]` in the table below (name the Work and add `--yes`), all of `task` and `agent`, `inbox` except the answer to an approval or an escalation, all of `mission` and `idea` (add `--yes` where a command asks), all of `kb`, `fleet` except `session attach`, `completion`, `auth status` and `auth logout`; see [Scripting the CLI](../guides/cli-quickstart.md#scripting-the-cli). A `fleet` command that takes `--yes` asks for its confirmation only on a terminal; in a script, pass the confirmation flag (`--yes`, `--confirm-name`, or `--confirm` for checkouts), or the command exits without doing anything.
 
 ### `auth`
 
@@ -117,21 +127,27 @@ Most `work` and `plugins` commands are **interactive**: they prompt with a searc
 
 | Command                          | Arguments and options                                                                                                                          | What it does                                                       |
 | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| `works work create`              | interactive                                                                                                                                    | Creates a Work and its repository                                  |
-| `works work list`                | `--limit <limit>` (default `20`)                                                                                                               | Lists the Works you own or share                                   |
-| `works work generate`            | interactive                                                                                                                                    | Starts the content-generation pipeline for a Work                  |
-| `works work status`              | interactive                                                                                                                                    | Shows the current pipeline state for a Work                        |
-| `works work update`              | interactive                                                                                                                                    | Updates a Work and syncs its repository                            |
-| `works work update-website`      | interactive                                                                                                                                    | Updates only the website repository                                |
-| `works work deploy`              | interactive                                                                                                                                    | Triggers a deployment of the Work's website                        |
-| `works work submit-item`         | interactive                                                                                                                                    | Submits a single item to a Work                                    |
-| `works work remove-item`         | interactive                                                                                                                                    | Removes an item from a Work                                        |
-| `works work regenerate-markdown` | interactive                                                                                                                                    | Regenerates the Work's readme markdown                             |
-| `works work plugins`             | interactive                                                                                                                                    | Enables, disables and configures plugins for one Work              |
-| `works work delete`              | interactive                                                                                                                                    | Deletes a Work                                                     |
+| `works work create`              | `--name`, `--slug`, `--description`, `--git-provider`, `--deploy-provider`, `--owner`, `--yes`, `--json`                                       | Creates a Work and its repository                                  |
+| `works work import`              | `<repository>`, `--name`, `--link`, `--owner`, `--git-provider`, `--yes`, `--json`                                                             | Makes a Work from a repository you already have                    |
+| `works work list`                | `--limit <limit>` (default `20`), `--search`, `--all`, `--json`                                                                                | Lists the Works you own or share                                   |
+| `works work generate`            | `[work]`, `--prompt`, `--prompt-file`, `--method`, `--provider`, `--field`, `--pull-request`, `--wait`, `--yes`, `--json`                      | Starts the content-generation pipeline for a Work                  |
+| `works work status`              | `[work]`, `--wait`, `--json`                                                                                                                   | Shows the current pipeline state for a Work                        |
+| `works work update`              | `[work]`, `--yes`, `--json`, `--method`, `--pull-request`                                                                                      | Updates a Work and syncs its repository                            |
+| `works work update-website`      | `[work]`, `--yes`, `--json`                                                                                                                    | Updates only the website repository                                |
+| `works work deploy`              | `[work]`, `--yes`, `--json`, `--provider`, `--team`                                                                                            | Triggers a deployment of the Work's website                        |
+| `works work items list`          | `[work]`, `--search`, `--category`, `--limit`, `--all`, `--json`                                                                               | Lists the items of a Work                                          |
+| `works work items export`        | `[work]`, `--output`, `--format`, `--force`, `--json`                                                                                          | Writes the items of a Work to a CSV or Excel file                  |
+| `works work items import`        | `[work]`, `--file`, `--update-existing`, `--check`, `--yes`, `--json`                                                                          | Checks a CSV or Excel file, then imports its items                 |
+| `works work submit-item`         | `[work]`, `--name`, `--url`, `--description`, `--category` and more, `--file`, `--replace-existing`, `--yes`, `--json`                         | Submits an item, or the items of a file, to a Work                 |
+| `works work remove-item`         | `[work]`, `--yes`, `--json`, `--item`, `--reason`                                                                                              | Removes an item from a Work                                        |
+| `works work regenerate-markdown` | `[work]`, `--yes`, `--json`                                                                                                                    | Regenerates the Work's readme markdown                             |
+| `works work plugins`             | `[work]`, `--yes`, `--json`, `--enable`, `--capability`, `--disable`                                                                           | Enables, disables and configures plugins for one Work              |
+| `works work delete`              | `[work]`, `--yes`, `--json`, repository options, `--force`, `--reason`                                                                         | Deletes a Work                                                     |
 | `works work register`            | `--repo <url>` (required), `--github-token <token>`, `--email`, `--agent-id`, `--webhook-url`, `--subdomain`, `--idempotency-key`, `--api-url` | Zero-friction registration from a repo carrying `.works/works.yml` |
 
-`work register` is the only fully non-interactive `work` command. It falls back to `$GITHUB_TOKEN` when `--github-token` is omitted, and refuses to send that token over plain `http:` to anything but a loopback host.
+`[work]` is the short name or the id of a Work. Without it you pick the Work from a list you can search. [Use the commands from a script](./work-commands.md#use-the-commands-from-a-script) explains `--yes`, `--json` and the exit codes.
+
+`work register` never asks anything. It falls back to `$GITHUB_TOKEN` when `--github-token` is omitted, and refuses to send that token over plain `http:` to anything but a loopback host.
 
 ### `plugins`
 
@@ -151,13 +167,13 @@ The distribution subcommands only find plugins to install when the platform runs
 
 ### `kb`
 
-| Command                               | Arguments and options                                                                                       | What it does                                           |
-| ------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| `works kb list <workId>`              | `--class <class>`, `--tag <tag>`, `--q <query>`, `--limit <n>` (default `20`), `--offset <n>` (default `0`) | Lists Knowledge Base documents, with blended search    |
-| `works kb get <workId> <idOrPath>`    | `--json`                                                                                                    | Prints a document as rendered markdown, or the raw DTO |
-| `works kb upload <workId> <filePath>` | `--title <title>`, `--class <class>`                                                                        | Uploads a local file into the Work's Knowledge Base    |
-| `works kb lock <workId> <idOrPath>`   | `--mode <full\|additions-only>` (required)                                                                  | Locks a document, fully or for additions only          |
-| `works kb unlock <workId> <idOrPath>` | none                                                                                                        | Removes the lock                                       |
+| Command                             | Arguments and options                                                                                       | What it does                                           |
+| ----------------------------------- | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| `works kb list <work>`              | `--class <class>`, `--tag <tag>`, `--q <query>`, `--limit <n>` (default `20`), `--offset <n>` (default `0`) | Lists Knowledge Base documents, with blended search    |
+| `works kb get <work> <idOrPath>`    | `--json`                                                                                                    | Prints a document as rendered markdown, or the raw DTO |
+| `works kb upload <work> <filePath>` | `--title <title>`, `--class <class>`                                                                        | Uploads a local file into the Work's Knowledge Base    |
+| `works kb lock <work> <idOrPath>`   | `--mode <full\|additions-only>` (required)                                                                  | Locks a document, fully or for additions only          |
+| `works kb unlock <work> <idOrPath>` | none                                                                                                        | Removes the lock                                       |
 
 `<idOrPath>` accepts either the document UUID or its path, for example `runbooks/deploy.md`.
 
@@ -207,7 +223,7 @@ The `WEB_URL` compiled into the build decides which web app the OAuth page opens
 
 - **Node.js** v20 or higher: the published package declares `engines.node: ">=20.0.0"` and the bundle targets `node20`
 - A running instance of the **Ever Works Platform API** (locally or remote)
-- A **git provider** connected in the dashboard at `/settings/plugins/git-provider` before `work create` or `work generate`
+- A **git provider** connected in the dashboard at `/settings/plugins/git-provider` before `work create`, `work import` or `work generate`
 - An **AI provider** connected at `/settings/plugins/ai-provider` before `work generate`
 - The **editor** role or higher on a Work for write commands; `work delete` is owner-only
 
@@ -221,11 +237,11 @@ The `WEB_URL` compiled into the build decides which web app the OAuth page opens
 6. Create a Work: `works work create`, answering the prompts for name, slug and repository.
 7. Generate its content: `works work generate`, then poll with `works work status` or watch the run at `/works/:id` in the dashboard.
 8. Publish it: `works work deploy`.
-9. Optionally seed its Knowledge Base: `works kb upload <workId> ./brand/voice.md --class brand`.
+9. Optionally seed its Knowledge Base: `works kb upload <work> ./brand/voice.md --class brand`.
 
 ## What the CLI does not cover yet
 
-The command tree is `auth`, `org`, `work`, `plugins`, `kb`, `fleet` and `completion`. There are no commands to manage Agents, Missions, Ideas, Teams or Memory; Tasks appear only where Fleet hands one to a computer (`fleet tasks handoff-options`, `fleet session start --task`). There is no `work import`, and no `kb create` / `kb update`. Drive those from the dashboard, the [API](../api/index.md), or the [MCP server](../features/mcp-server.md). `auth login --manual` accepts a session token or a platform API key. The full list of gaps, each with its supported alternative, is in [CLI Quickstart](../guides/cli-quickstart.md#what-the-cli-cannot-do-yet).
+There are no commands to manage Teams or Memory. There is no `work import`, and no `kb create` / `kb update`. Drive those from the dashboard, the [API](../api/index.md), or the [MCP server](../features/mcp-server.md). `auth login --manual` accepts a session token or a platform API key. The full list of gaps, each with its supported alternative, is in [CLI Quickstart](../guides/cli-quickstart.md#what-the-cli-cannot-do-yet).
 
 ## Related
 

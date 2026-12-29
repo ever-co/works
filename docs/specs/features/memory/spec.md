@@ -205,6 +205,12 @@ MemoryItem {
 
 ### 2.4 Critical prerequisites for the Mission and Team facets
 
+> **Built.** Both prerequisites exist now, and both chips are on the Memory page. Prerequisite A
+> landed as the link table `mission_works` (option b, without the hop over Ideas), prerequisite B
+> as `team_resources`. A Mission or a Team stands for the documents of its Works. Missions are
+> only those the person may read (`RecordAccessPolicy`), Teams are those of the organization, and
+> an id outside these lists matches nothing. The text below is the original analysis.
+
 Two facets **cannot be built on today's schema** and are therefore deferred to P3, gated behind
 prerequisites that live in _other_ features. Calling them out loudly so they are not discovered
 mid-implementation:
@@ -654,10 +660,10 @@ distilled/graph layer and the two facets that need cross-feature prerequisites.
 1. **Org-level tag taxonomy.** `work_knowledge_tags` is a **per-Work** catalog today (comment:
    "No org-level tag taxonomy in v1"). The Tag chip in P1 shows raw per-Work tags rolled up — do
    we want a real org-tag rollup / merge in P3? (Owner: KB.)
-2. **Work→Mission linkage ownership.** Prerequisite A — denormalized `works.missionId` (option a)
+2. **Work→Mission linkage ownership.** _Answered: `mission_works` (§2.4)._ Prerequisite A — denormalized `works.missionId` (option a)
    vs. resolved join (option b). Recommend (a); needs a decision from the Missions/Ideas/Works
    owner since the column lives on `works`.
-3. **Teams feature timing.** Prerequisite B (`team_resources`) is owned by Teams. If Teams ships
+3. **Teams feature timing.** _Answered: `team_resources` shipped (§2.4)._ Prerequisite B (`team_resources`) is owned by Teams. If Teams ships
    after P3, the Team chip is feature-detected/hidden until then. Confirm the Teams spec adopts
    the polymorphic `team_resources` shape in §2.4 rather than per-resource join tables.
 4. **Concept storage location.** `memory_concept.body` in Postgres vs. mirrored to the org's Git

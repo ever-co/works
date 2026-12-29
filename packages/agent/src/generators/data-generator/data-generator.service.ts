@@ -36,7 +36,7 @@ import { getWorkOwner } from '../../utils/work.utils';
 import pMap from 'p-map';
 import { config } from '../../config';
 import { PipelineOrchestratorService } from '../../pipeline';
-import { buildWorkChangelog } from '../../utils/work-changelog.utils';
+import { buildWorkChangelog, withChangelogNote } from '../../utils/work-changelog.utils';
 import { cloneFreshRepository } from '../../utils/fresh-repository-clone.utils';
 import {
     assertContentRepositoryTarget,
@@ -83,6 +83,23 @@ import { SITE_CONTENT_OUTPUT_KEY, type SiteContent } from '../site-content/site-
 import type { SiteContentEdit, StoredSiteCopy } from '../site-content/site-content.edit';
 import { STORE_DATA_CONFIG, withStoreCatalogBrief, withStorePrices } from './store-catalog';
 import { assignItemSlugs, slugOfItem } from './item-slugs';
+import {
+    changedParts,
+    keptPartsOf,
+    markSiteCopy,
+    marksAfter,
+    mergeKeptParts,
+    namePartsForPeople,
+    type KeptSiteCopy,
+    type SiteCopy,
+    type SiteCopyMarks,
+} from '../site-content/site-copy-marks';
+import {
+    FIRST_RUN_COMMIT,
+    lastGeneratedSiteCopy,
+    LATER_RUN_COMMIT,
+    RUN_PULL_REQUEST_TITLE,
+} from './generated-site-copy';
 import { keepSavedEntries, keepSavedSettings, savedItemSlugs } from './saved-meanwhile';
 import { indexRelationTargets, mergeItemRelations, withItemRelations } from './item-relations';
 
@@ -253,6 +270,12 @@ export class PullRequestWithheldError extends Error {
     }
 }
 
+/** A picture for one item, taken of the page its source address opened at that moment. */
+export type ItemPicture = { slug: string; sourceUrl: string; image: string };
+
+/** Which items a picture goes onto: only those without one, or also those that have some. */
+export type ItemPictureTarget = 'without-picture' | 'every-item';
+
 /** What a save of the website settings changes in `.works/works.yml`. */
 type WebsiteSettingsChange = {
     settings: WebsiteSettings;
@@ -342,6 +365,8 @@ export type InitializeResult =
            * orchestrators its website needs generating.
            */
           siteContentWritten?: boolean;
+          /** The parts of the site copy a person changed, which the run left as they were. */
+          keptSiteSections?: string[];
       }
     | {
           success: false;
@@ -359,6 +384,11 @@ type StoredData = {
     existingReferences: ReferenceEntry[];
     existingConfig: (IDataConfig & EntriesPerRunSource) | null;
     hasSiteContent?: boolean;
+    /** The site copy of a content kind, and what the run that wrote it remembered. */
+    siteCopy?: SiteCopy | null;
+    siteCopyMarks?: SiteCopyMarks | null;
+    /** The parts of the site copy a person changed: the run writes the others to go with them. */
+    keptSiteCopy?: SiteCopy;
     /** The repository could not be read, so this is not what it holds. */
     isUnread?: boolean;
 };
@@ -398,7 +428,15 @@ type GenerationRun = {
     createdRepository: GitRepository;
     warnings?: string[];
     worksConfig?: ResolvedWorksConfig | null;
+    logCollector?: GenerationLogCollector;
     throwIfCancelled: () => void;
+};
+
+/** The site copy a run puts into the repository. */
+type SiteCopyToWrite = {
+    /** Null when the stored copy stays as it is. */
+    copy: SiteCopy | null;
+    kept: KeptSiteCopy | null;
 };
 
 /** What a run wrote, committed and pushed. */
@@ -410,6 +448,7 @@ type WrittenGeneration = {
     prBody: string;
     mayOpenPullRequest: boolean;
     stats: GenerationStats;
+    keptSiteSections: string[];
 };
 
 type UpdateMarkdownTemplateResult = {
@@ -417,6 +456,21 @@ type UpdateMarkdownTemplateResult = {
     reason?: 'not_initialized' | 'no_changes';
     message?: string;
 };
+
+/** Says what a run left of the stored copy, for its log and its result; null when nothing. */
+function keptSiteCopyNote(siteCopy: SiteCopyToWrite | null): string | null {
+    if (!siteCopy?.kept) {
+        return null;
+    }
+    if (!siteCopy.copy) {
+        return (
+            'Nothing tells which sections of the stored copy a person changed, so this run left ' +
+            'all of it as it was. Recreate the Work to have the copy written new.'
+        );
+    }
+    const sections = namePartsForPeople(siteCopy.kept.parts).join(', ');
+    return `Kept the sections a person changed: ${sections}`;
+}
 
 @Injectable()
 export class DataGeneratorService {
@@ -607,6 +661,16 @@ export class DataGeneratorService {
         }
         throwIfCancelled();
 
+        // A landing page is written anew by every run, except for what a person changed on it.
+        const isRecreate = createItemsGeneratorDto.generation_method === GenerationMethod.RECREATE;
+        if (profile === 'landing-page' && !isRecreate) {
+            const kept = await this.findKeptSiteCopy(work, before);
+            if (kept) {
+                before = { ...before, siteCopyMarks: kept.marks };
+                existingData = { ...existingData, keptSiteCopy: keptPartsOf(kept) };
+            }
+        }
+
         // Execute pipeline to generate items
         const pipelineResult = await this.executePipeline(
             work,
@@ -767,6 +831,7 @@ export class DataGeneratorService {
                 createdRepository,
                 warnings,
                 worksConfig: options?.worksConfig,
+                logCollector,
                 throwIfCancelled,
             }),
         );
@@ -847,6 +912,9 @@ export class DataGeneratorService {
             };
             if (siteContent) {
                 result.siteContentWritten = true;
+            }
+            if (written.keptSiteSections.length > 0) {
+                result.keptSiteSections = written.keptSiteSections;
             }
             return result;
         } catch (err) {
@@ -929,6 +997,7 @@ export class DataGeneratorService {
             // Without a reading of the run's start to compare with, nothing counts as saved since.
             const now = before.isUnread ? before : await this.readStored(data, before);
             const savedItems = savedItemSlugs(before.existingItems, now.existingItems);
+            const siteCopy = siteContent ? await this.siteCopyToWrite(run, data) : null;
 
             // Name of the new branch if we are in update mode
             let newBranchName: string | null = null;
@@ -1015,8 +1084,8 @@ export class DataGeneratorService {
                 );
             }
 
-            if (siteContent) {
-                promises.push(data.writeSiteContent(this.redactSiteContent(work, siteContent)));
+            if (siteCopy?.copy) {
+                promises.push(this.writeSiteCopy(data, siteCopy.copy, siteCopy.kept));
             } else {
                 // A run that keeps the stored copy (an update of a blog, website or
                 // knowledge base) still keeps its `kind` in step with the Work.
@@ -1094,7 +1163,7 @@ export class DataGeneratorService {
             await this.gitFacade.commit(
                 provider,
                 data.dir,
-                existed ? 'update items' : 'init repository',
+                existed ? LATER_RUN_COMMIT : FIRST_RUN_COMMIT,
                 work.resolveCommitter(user),
             );
 
@@ -1254,7 +1323,10 @@ export class DataGeneratorService {
                 updatedItemsCount,
                 totalItemsCount: newItems.length,
                 metrics: this.convertPipelineMetrics(pipelineResult),
-                changelog: buildWorkChangelog(changelogEntries),
+                changelog: withChangelogNote(
+                    buildWorkChangelog(changelogEntries),
+                    keptSiteCopyNote(siteCopy),
+                ),
             };
 
             // The gate runs in the copy, so it needs the run's branch to be the one checked out.
@@ -1269,11 +1341,103 @@ export class DataGeneratorService {
                 prBody,
                 mayOpenPullRequest,
                 stats,
+                keptSiteSections: namePartsForPeople(siteCopy?.kept?.parts ?? []),
             };
         } catch (err) {
             this.logger.error('Failed to initialize data repository', err);
             return this.generationFailure(err, warnings);
         }
+    }
+
+    /**
+     * The copy a run writes: its own, and what a person changed as it stands right now. So a save
+     * made while the AI was at work stays too.
+     */
+    private async siteCopyToWrite(
+        run: GenerationRun,
+        data: DataRepository,
+    ): Promise<SiteCopyToWrite> {
+        const { work, before, logCollector } = run;
+        const generated = this.redactSiteContent(work, run.siteContent) as SiteCopy;
+        const stored = await this.readSiteCopy(work, data);
+        const kept = await this.findKeptSiteCopyOfRun(run, stored);
+        if (!kept) {
+            return { copy: generated, kept: null };
+        }
+
+        const siteCopy: SiteCopyToWrite = { copy: null, kept };
+        const profile = resolveGenerationProfile(work.kind);
+        if (kept.marks && isSiteContentProfile(profile)) {
+            siteCopy.copy = mergeKeptParts(generated, kept, profile);
+        }
+        const note = keptSiteCopyNote(siteCopy);
+        this.logger.log(`Site copy of "${work.slug}": ${note}`);
+        logCollector?.message(note, siteCopy.copy ? 'info' : 'warn');
+        return siteCopy;
+    }
+
+    /** What this run leaves of the copy in the repository; null when it writes all of it. */
+    private async findKeptSiteCopyOfRun(
+        run: GenerationRun,
+        stored: Pick<StoredData, 'siteCopy' | 'siteCopyMarks'>,
+    ): Promise<KeptSiteCopy | null> {
+        const { work, before, dto } = run;
+        if (dto.generation_method !== GenerationMethod.RECREATE) {
+            const siteCopyMarks = stored.siteCopyMarks ?? before.siteCopyMarks;
+            return this.findKeptSiteCopy(work, { ...stored, siteCopyMarks });
+        }
+
+        // A recreate writes everything new, except for what was saved after it started.
+        if (!stored.siteCopy || before.isUnread) {
+            return null;
+        }
+        const parts = changedParts(stored.siteCopy, markSiteCopy(before.siteCopy ?? {}));
+        return parts.length > 0 ? { copy: stored.siteCopy, parts, marks: {} } : null;
+    }
+
+    /**
+     * The parts of the stored copy a person changed after the run that wrote it, or null when there
+     * are none. Without marks of that run, the history of the file tells what it wrote; when that
+     * says nothing either, all of the copy is kept.
+     */
+    private async findKeptSiteCopy(
+        work: Work,
+        stored: Pick<StoredData, 'siteCopy' | 'siteCopyMarks'>,
+    ): Promise<KeptSiteCopy | null> {
+        const { siteCopy } = stored;
+        if (!siteCopy) {
+            return null;
+        }
+        const marks = stored.siteCopyMarks ?? (await this.marksFromHistory(work));
+        const parts = changedParts(siteCopy, marks ?? {});
+        return parts.length > 0 ? { copy: siteCopy, parts, marks } : null;
+    }
+
+    private async marksFromHistory(work: Work): Promise<SiteCopyMarks | null> {
+        const repository = { owner: work.getRepoOwner(), repo: work.getDataRepo() };
+        try {
+            const generated = await lastGeneratedSiteCopy(this.gitFacade, repository, {
+                userId: this.getWorkOwner(work).id,
+                providerId: work.gitProvider,
+                workId: work.id,
+            });
+            return generated ? markSiteCopy(generated) : null;
+        } catch (error) {
+            const reason = error instanceof Error ? error.message : String(error);
+            this.logger.warn(
+                `The history of ${SITE_CONTENT_FILE} of "${work.slug}" cannot be read: ${reason}`,
+            );
+            return null;
+        }
+    }
+
+    private async writeSiteCopy(
+        data: DataRepository,
+        copy: SiteCopy,
+        kept: KeptSiteCopy | null,
+    ): Promise<void> {
+        await data.writeSiteContent(copy);
+        await data.writeSiteContentMarks(marksAfter(copy, kept));
     }
 
     private generationFailure(
@@ -1616,6 +1780,68 @@ export class DataGeneratorService {
         const parts = changed.map((part) => `- ${part}`).join('\n');
         const platform = `[${config.branding.getAppName()}](${config.branding.getPlatformWebsite()})`;
         return `Update the home page copy in \`${SITE_CONTENT_FILE}\`:\n\n${parts}\n\nGenerated by ${platform}`;
+    }
+
+    /**
+     * Put pictures on the items they were taken for, in one commit, and answer the slugs of the
+     * items that got theirs. Taking them lasts minutes, so each item is looked at again as the
+     * repository holds it now: one that was removed, that got another source address or, for
+     * `without-picture`, that somebody gave a picture meanwhile stays as it is. A new picture goes
+     * in front of the ones an item has.
+     */
+    async saveItemPictures(
+        work: Work,
+        user: User,
+        pictures: readonly ItemPicture[],
+        target: ItemPictureTarget,
+    ): Promise<string[]> {
+        try {
+            return await this.commitDataChange(
+                work,
+                user,
+                'add item pictures',
+                async (data, touched) => {
+                    const saved: string[] = [];
+                    for (const picture of pictures) {
+                        const isSaved = await this.writeItemPicture(data, picture, target, touched);
+                        if (isSaved) {
+                            saved.push(picture.slug);
+                        }
+                    }
+                    if (saved.length === 0) {
+                        throw new NothingToCommitError();
+                    }
+                    return saved;
+                },
+            );
+        } catch (error) {
+            if (error instanceof NothingToCommitError) {
+                return [];
+            }
+            throw error;
+        }
+    }
+
+    private async writeItemPicture(
+        data: DataRepository,
+        picture: ItemPicture,
+        target: ItemPictureTarget,
+        touched: string[],
+    ): Promise<boolean> {
+        const item = await data.getItem(picture.slug).catch(() => null);
+        if (item === null || item.source_url !== picture.sourceUrl) {
+            return false;
+        }
+        const images = item.images ?? [];
+        const keepsItsPictures = target === 'without-picture' && images.length > 0;
+        const hasItAlready = images[0] === picture.image;
+        if (keepsItsPictures || hasItAlready) {
+            return false;
+        }
+        touched.push(data.getItemFolder(picture.slug));
+        const others = images.filter((image) => image !== picture.image);
+        await data.updateItem(picture.slug, { images: [picture.image, ...others] });
+        return true;
     }
 
     /**
@@ -2043,6 +2269,7 @@ export class DataGeneratorService {
             existingReferences: ReferenceEntry[];
             existingConfig: any;
             hasSiteContent?: boolean;
+            keptSiteCopy?: SiteCopy;
         },
         onProgress?: (progress: PipelineProgress) => void,
         tryResume?: boolean,
@@ -2138,6 +2365,7 @@ export class DataGeneratorService {
             );
             return this.siteContentGenerator.generate(profile, workRef, request, pluginExisting, {
                 hasSiteContent: existing.hasSiteContent,
+                keptCopy: existing.keptSiteCopy,
                 entriesPerRun,
                 onProgress,
                 onLogEntry,
@@ -2294,23 +2522,34 @@ export class DataGeneratorService {
 
         const stored = await this.readStored(data, nothingStored());
 
-        // A content kind writes its copy on an update run when `site.yml`
-        // is missing (or no longer parses). Never read for a directory.
-        const hasSiteContent = isSiteContentProfile(resolveGenerationProfile(work.kind))
-            ? await data.getSiteContent().then(
-                  (site) => site !== null,
-                  (error: unknown) => {
-                      // Treated as missing so this run writes a fresh copy over it.
-                      this.logger.warn(
-                          `${SITE_CONTENT_FILE} of "${work.slug}" cannot be read, so this run ` +
-                              `rewrites it: ${error instanceof Error ? error.message : String(error)}`,
-                      );
-                      return false;
-                  },
-              )
-            : undefined;
+        return { ...stored, ...(await this.readSiteCopy(work, data)) };
+    }
 
-        return { ...stored, hasSiteContent };
+    /** The stored copy of a content kind. Never read for a directory. */
+    private async readSiteCopy(
+        work: Work,
+        data: DataRepository,
+    ): Promise<Pick<StoredData, 'hasSiteContent' | 'siteCopy' | 'siteCopyMarks'>> {
+        if (!isSiteContentProfile(resolveGenerationProfile(work.kind))) {
+            return {};
+        }
+        let siteCopy: SiteCopy | null;
+        try {
+            siteCopy = await data.getSiteContent<SiteCopy>();
+        } catch (error) {
+            // Treated as missing so this run writes a fresh copy over it: a content kind writes
+            // its copy on an update run too when `site.yml` is missing or no longer parses.
+            this.logger.warn(
+                `${SITE_CONTENT_FILE} of "${work.slug}" cannot be read, so this run ` +
+                    `rewrites it: ${error instanceof Error ? error.message : String(error)}`,
+            );
+            siteCopy = null;
+        }
+        if (!siteCopy) {
+            return { hasSiteContent: false, siteCopy: null };
+        }
+        const siteCopyMarks = await data.getSiteContentMarks();
+        return { hasSiteContent: true, siteCopy, siteCopyMarks };
     }
 
     /**
@@ -2547,7 +2786,7 @@ export class DataGeneratorService {
     }
 
     private getPRDetails(work: Work) {
-        const title = `Update data - ${format(new Date(), 'MM/dd/yyyy HH:mm')}`;
+        const title = `${RUN_PULL_REQUEST_TITLE}${format(new Date(), 'MM/dd/yyyy HH:mm')}`;
         const appName = config.branding.getAppName();
         const platformWebsite = config.branding.getPlatformWebsite();
         const body = `Update data for ${work.slug}\n\nGenerated by [${appName}](${platformWebsite})`;

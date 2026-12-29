@@ -24,4 +24,13 @@ export interface RunCostBreakdownReader {
     ): Promise<RunCostBreakdown>;
 }
 
+/**
+ * The model behind each run, for the ledger export. Bound under the same
+ * token: the producer of a run's cost lines also knows which model they name.
+ */
+export interface RunModelReader {
+    /** The model that cost most per run; a run without a recorded model call is absent. */
+    getRunModels(runIds: string[]): Promise<Map<string, string>>;
+}
+
 export const RUN_COST_BREAKDOWN_READER = 'RUN_COST_BREAKDOWN_READER' as const;

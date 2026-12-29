@@ -86,6 +86,13 @@ async function refuseReservedTaskLabelChange(
 	throw new ApiError(403, reservedTaskLabelRefusal('An MCP tool call', change));
 }
 
+function callApi(apiClient: ApiClientService, entry: WhitelistEntry, path: string, body: unknown): Promise<unknown> {
+	if (entry.withoutCallerScope) {
+		return apiClient.request(entry.method, path, body, { withoutCallerScope: true });
+	}
+	return apiClient.request(entry.method, path, body);
+}
+
 @Injectable()
 export class ToolRegistrationService {
 	private readonly logger = new Logger(ToolRegistrationService.name);
@@ -277,7 +284,7 @@ export class ToolRegistrationService {
 				}
 
 				const hasBody = Object.keys(bodyParams).length > 0;
-				const result = await apiClient.request(entry.method, requestPath, hasBody ? bodyParams : undefined);
+				const result = await callApi(apiClient, entry, requestPath, hasBody ? bodyParams : undefined);
 
 				// Security: fence the (already secret-stripped) upstream payload as
 				// untrusted data before it reaches the client's LLM, so embedded

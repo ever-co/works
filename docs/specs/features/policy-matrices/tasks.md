@@ -126,7 +126,11 @@ Principle VI — tests are a prerequisite, not a follow-up).
       Shipped 2026-08-23: the signature is now `(value: unknown): value is string`
       with an explicit `typeof` guard, and the spec that pinned the coercion hole
       was flipped into an 11-case regression matrix.
-- [ ] **T36** Settings UI for editing both matrices (spec §6 defers this).
+- [x] **T36** Settings UI for editing both matrices (spec §6 defers this). The
+      merge policy has its card on the Organization, the Work and the Agent. Tool
+      grants have the **Tool access** card on the Organization and the Work, read
+      through `GET /api/tool-grants/tools`, and the Agent's Capabilities tab. The
+      tenant level is still API-only.
 - [ ] **T37** Integration test against a real Postgres covering the full
       four-scope load path (today's coverage is unit-level plus controller-level).
 - [ ] **T38** End-to-end test asserting an agent is actually blocked from merging

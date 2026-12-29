@@ -78,7 +78,7 @@ export function validateRecurrenceCron(
 }
 
 /** The zone to evaluate a cadence in, or null for UTC (also for an unknown zone). */
-function cadenceTimeZone(timezone: string | null | undefined): string | null {
+export function cadenceTimeZone(timezone: string | null | undefined): string | null {
     if (!timezone || timezone === 'UTC' || timezone === 'Etc/UTC') return null;
     try {
         new Intl.DateTimeFormat('en-US', { timeZone: timezone });
@@ -337,6 +337,29 @@ export function computeNextTemplateOccurrence(ctx: TemplateCadenceContext): Date
         return null;
     }
     return next;
+}
+
+export type RecurrenceState = 'active' | 'paused' | 'ended';
+
+/** Whether a recurring Task will run again, is paused, or has made its last Task. */
+export function recurrenceState(
+    task: {
+        nextOccurrenceAt?: Date | null;
+        recurrencePausedAt?: Date | null;
+        recurrenceEndsAt?: Date | null;
+        recurrenceMaxOccurrences?: number | null;
+        recurrenceOccurredCount?: number;
+    },
+    now: Date,
+): RecurrenceState {
+    const maxOccurrences = task.recurrenceMaxOccurrences ?? null;
+    const occurred = task.recurrenceOccurredCount ?? 0;
+    const isExhausted = maxOccurrences !== null && occurred >= maxOccurrences;
+    const isPastItsEnd = task.recurrenceEndsAt != null && task.recurrenceEndsAt <= now;
+    const hasNoNextRun = !task.nextOccurrenceAt;
+    if (isExhausted || isPastItsEnd || hasNoNextRun) return 'ended';
+    if (task.recurrencePausedAt) return 'paused';
+    return 'active';
 }
 
 /** A deep copy of a `simple-json` list column (plain JSON by construction); null when absent or empty. */

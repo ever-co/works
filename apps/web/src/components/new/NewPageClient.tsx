@@ -8,11 +8,15 @@ import { useRouter } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { useChatPanel } from '@/lib/hooks/use-chat-panel';
 import { RegisterCompanyDialog } from '@/components/organizations/RegisterCompanyDialog';
+import { CreateProjectButton } from '@/components/works/CreateProjectButton';
 import { NewMissionForm, type NewMissionFormTemplate } from '@/components/missions/NewMissionForm';
 import { templateTakesAppWork } from '@/components/missions/BuildOnAppTemplateFields';
 import { createMissionAction } from '@/app/actions/dashboard/missions';
 import { ALL_NEW_CHIP_VALUES, type ChipType } from './new-prompt.shared';
 import { useNewPrompt } from './use-new-prompt';
+import { useWorkTemplateChoices } from './use-work-template-choices';
+import { WorkTemplateLine } from './WorkTemplateLine';
+import type { PickerOption } from '@/components/works/shared/work-template-picker-options';
 
 // Public surface kept where it has always been exported from — `/new`'s page
 // and the sidebar read `ALL_NEW_CHIP_VALUES` / `ChipType` off this module.
@@ -71,6 +75,8 @@ export interface NewPageClientProps {
      * `[]` → everything enabled (fail-open).
      */
     disabledKinds?: string[];
+    /** Whether this installation creates Projects; only then the way to one is there. */
+    projectWorksEnabled?: boolean;
 }
 
 const PROMPT_INPUT_ID = 'new-prompt';
@@ -82,8 +88,10 @@ export function NewPageClient({
     missionTemplate = null,
     missionTemplateDescription = '',
     disabledKinds = [],
+    projectWorksEnabled = false,
 }: NewPageClientProps) {
     const t = useTranslations('dashboard.newPage');
+    const tProject = useTranslations('dashboard.workCreation.project');
     const router = useRouter();
 
     // EW-662 Phase 10 — Company chip is a special chip whose submit
@@ -117,6 +125,9 @@ export function NewPageClient({
         selectedChip,
         pickChip,
         setAttachments,
+        workKind,
+        workTemplate,
+        setWorkTemplate,
         submitting,
         submit,
         placeholderExamples,
@@ -137,6 +148,15 @@ export function NewPageClient({
             router.push(ROUTES.DASHBOARD_MISSION(mission.id));
         },
     });
+
+    const templateChoices = useWorkTemplateChoices(workKind);
+    const pickTemplate = (option: PickerOption | null) => {
+        if (!option) {
+            setWorkTemplate(null);
+            return;
+        }
+        setWorkTemplate({ id: option.value, slug: option.slug, name: option.name });
+    };
 
     // APW-08 T40 — "Use this Template" on a template about an App Work: the shared Mission form.
     if (
@@ -189,9 +209,26 @@ export function NewPageClient({
                         <p className="px-1 text-xs text-text-muted dark:text-text-muted-dark">
                             {chipDescription}
                         </p>
+                        <WorkTemplateLine
+                            key={workKind}
+                            choices={templateChoices}
+                            selectedSlug={workTemplate?.slug ?? null}
+                            onSelect={pickTemplate}
+                        />
                     </div>
                 }
             />
+
+            {/* A Project is filled in by hand, never written from a prompt, so it is
+                a button beside the chips and not one of them. */}
+            {projectWorksEnabled && (
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border/60 dark:border-border-dark/60 bg-surface/60 dark:bg-surface-dark/60 px-4 py-3">
+                    <p className="text-sm text-text-secondary dark:text-text-secondary-dark">
+                        {tProject('hint')}
+                    </p>
+                    <CreateProjectButton />
+                </div>
+            )}
 
             {/* EW-662 Phase 10 — Register-Company dialog. Opens when the
                 user submits the Company chip or lands on

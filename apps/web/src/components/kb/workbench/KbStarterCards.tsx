@@ -30,7 +30,7 @@ export function KbStarterCards({ workId }: { workId: string }) {
                 <h3 className="text-base font-semibold text-text dark:text-text-dark">
                     {t('heading')}
                 </h3>
-                <p>{t('lead')}</p>
+                <p className="text-text-secondary dark:text-text-secondary-dark/80">{t('lead')}</p>
             </header>
             <ul className="grid gap-3 text-start sm:grid-cols-2 xl:grid-cols-3">
                 {STARTER_CLASSES.map((cls) => (
@@ -55,7 +55,9 @@ function StarterCard({ workId, cls }: { workId: string; cls: StarterClass }) {
             <h4 id={headingId} className="text-sm font-medium text-text dark:text-text-dark">
                 {t(`${cls}.title`)}
             </h4>
-            <p className="flex-1 text-xs">{t(`${cls}.text`)}</p>
+            <p className="flex-1 text-xs text-text-secondary dark:text-text-secondary-dark/80">
+                {t(`${cls}.text`)}
+            </p>
             <KbAddDocButton
                 workId={workId}
                 starter={starter}

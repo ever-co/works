@@ -52,6 +52,8 @@ export interface ParentToolContext {
 	tokenAccumulator?: TokenUsageAccumulator;
 	signal?: AbortSignal;
 	promptFacade?: IPromptFacade;
+	/** The Skills block of the run: the workers write the texts, so they get it too. */
+	skillsPrompt?: string;
 	onLogEntry?: PipelineExecutionOptions['onLogEntry'];
 	referenceTtlDays?: number;
 	onReferenceProcessed?: (reference: ReferenceEntry) => void;
@@ -170,6 +172,7 @@ export function createParentTools(ctx: ParentToolContext): ParentToolsResult {
 				tokenAccumulator: ctx.tokenAccumulator,
 				signal: ctx.signal,
 				promptFacade: ctx.promptFacade,
+				skillsPrompt: ctx.skillsPrompt,
 				onLogEntry: ctx.onLogEntry
 			};
 
@@ -235,6 +238,7 @@ export function createParentTools(ctx: ParentToolContext): ParentToolsResult {
 				tokenAccumulator: ctx.tokenAccumulator,
 				signal: ctx.signal,
 				promptFacade: ctx.promptFacade,
+				skillsPrompt: ctx.skillsPrompt,
 				facadeOptions: ctx.facadeOptions,
 				onLogEntry: ctx.onLogEntry
 			});

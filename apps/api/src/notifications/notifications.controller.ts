@@ -80,6 +80,13 @@ export class NotificationsController {
         description:
             'Include notifications written silently because in-app is off for their event (default false)',
     })
+    @ApiQuery({
+        name: 'silentOnly',
+        required: false,
+        type: Boolean,
+        description:
+            'Return only the notifications written silently; implies includeSilent (default false)',
+    })
     @ApiResponse({ status: 200, description: 'List of notifications' })
     async getNotifications(
         @CurrentUser() auth: AuthenticatedUser,
@@ -89,6 +96,8 @@ export class NotificationsController {
         @Query('category') category?: string,
         @Query('includeSilent', new DefaultValuePipe(false), ParseBoolPipe)
         includeSilent?: boolean,
+        @Query('silentOnly', new DefaultValuePipe(false), ParseBoolPipe)
+        silentOnly?: boolean,
     ) {
         const validCategory =
             category !== undefined &&
@@ -107,6 +116,9 @@ export class NotificationsController {
         // below never includes them.
         if (includeSilent === true) {
             options.includeSilent = true;
+        }
+        if (silentOnly === true) {
+            options.silentOnly = true;
         }
         const notifications = await this.notificationService.getNotifications(auth.userId, options);
 

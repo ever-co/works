@@ -1,6 +1,7 @@
 import { cleanup, render, screen } from '@testing-library/react';
 import { Command } from 'cmdk';
 import { CircleCheck } from 'lucide-react';
+import { NextIntlClientProvider } from 'next-intl';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { PaletteRow } from './PaletteRow';
 import type { PaletteRow as PaletteRowModel } from './registry/sections';
@@ -25,11 +26,13 @@ function renderRow(row: Partial<PaletteRowModel>) {
     };
 
     render(
-        <Command>
-            <Command.List>
-                <PaletteRow row={session} onActivate={vi.fn()} />
-            </Command.List>
-        </Command>,
+        <NextIntlClientProvider locale="en" messages={{}}>
+            <Command>
+                <Command.List>
+                    <PaletteRow row={session} onActivate={vi.fn()} />
+                </Command.List>
+            </Command>
+        </NextIntlClientProvider>,
     );
 }
 
@@ -44,5 +47,18 @@ describe('the title of a palette row', () => {
         renderRow({ title: 'Work جديد' });
 
         expect(screen.getByText('Work جديد')).not.toHaveAttribute('dir');
+    });
+});
+
+describe('the start of a meeting', () => {
+    it('is written like every other date of the app, on the clock of the reader', () => {
+        const startsAt = '2026-12-21T17:05Z';
+        renderRow({ title: 'Weekly check', subtitle: 'Meetings', startsAt });
+
+        const onMyClock = new Date(startsAt).toLocaleString('en', {
+            dateStyle: 'medium',
+            timeStyle: 'short',
+        });
+        expect(screen.getByText(`Meetings · ${onMyClock}`)).toBeInTheDocument();
     });
 });

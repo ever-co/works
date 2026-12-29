@@ -31,6 +31,8 @@ import {
     WorkspaceBackupDispatcher,
     MemoryFactEmbedPayload,
     MemoryFactEmbedDispatcher,
+    SkillCapturePayload,
+    SkillCaptureDispatcher,
     AppDependencyProvisionPayload,
     AppDependencyProvisionDispatcher,
     // APW-03 T13 — the `app-spec-evaluate` payload, re-exported by the agent
@@ -74,6 +76,7 @@ import { kbNormalizeAudioTask } from '../tasks/trigger/kb-normalize-audio.task';
 import { kbTranscribeTask } from '../tasks/trigger/kb-transcribe.task';
 import { kbReembedWorkTask } from '../tasks/trigger/kb-reembed-work.task';
 import { memoryFactEmbedTask } from '../tasks/trigger/memory-fact-embed.task';
+import { skillCaptureFromRunTask } from '../tasks/trigger/skill-capture-from-run.task';
 import { notificationChannelDeliveryTask } from '../tasks/trigger/notification-channel-delivery.task';
 import { workspaceBackupTask } from '../tasks/trigger/workspace-backup.task';
 import { appDependencyProvisionTask } from '../tasks/trigger/app-dependency-provision.task';
@@ -192,6 +195,7 @@ export class TriggerService
         KbReembedWorkDispatcher,
         WorkspaceBackupDispatcher,
         MemoryFactEmbedDispatcher,
+        SkillCaptureDispatcher,
         AppDependencyProvisionDispatcher,
         AppBuildPrepareDispatcher,
         AppBuildWatchDispatcher
@@ -1035,6 +1039,35 @@ export class TriggerService
             }),
         );
         return handle.id;
+    }
+
+    /**
+     * AW-08: enqueue one `skill-capture-from-run` run.
+     *
+     * Returns `null` when Trigger.dev is disabled or unreachable: the caller
+     * then drafts the Skill in its own process. A double enqueue is harmless,
+     * the consumer claims the placeholder before it asks the model.
+     */
+    async dispatchSkillCapture(payload: SkillCapturePayload): Promise<string | null> {
+        if (!this.ensureConfigured()) {
+            return null;
+        }
+
+        try {
+            const handle = await skillCaptureFromRunTask.trigger(
+                payload,
+                this.stampTenantOptions({
+                    tags: ['skill-capture-from-run', `skill:${payload.skillId}`],
+                }),
+            );
+            return handle.id;
+        } catch (error) {
+            const reason = error instanceof Error ? error.message : String(error);
+            this.logger.warn(
+                `skill-capture-from-run dispatch failed (skillId=${payload.skillId}): ${reason}`,
+            );
+            return null;
+        }
     }
 
     /**

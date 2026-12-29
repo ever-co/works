@@ -172,13 +172,13 @@ describe('the metadata of a plugin and its writers (better-sqlite3)', () => {
         expect((await stored()).metadata).toEqual({ version: 1, eventSourceFailure: FAILURE });
     });
 
-    it('does not take an old copy of the failure back from a request', async () => {
+    it('does not take an old copy of what the pull keeps back from a request', async () => {
         const response = await service.updateUserPluginSettings(
             PLUGIN,
             USER,
             { project: 'new' },
             undefined,
-            { version: 3, eventSourceFailure: FAILURE },
+            { version: 3, eventSourceFailure: FAILURE, eventSourceUnreadParts: [FAILURE] },
         );
 
         expect(await stored()).toMatchObject({
@@ -186,6 +186,7 @@ describe('the metadata of a plugin and its writers (better-sqlite3)', () => {
             metadata: { version: 3 },
         });
         expect((await stored()).metadata).not.toHaveProperty('eventSourceFailure');
+        expect((await stored()).metadata).not.toHaveProperty('eventSourceUnreadParts');
         expect(response.metadata).toEqual({ version: 3 });
     });
 });

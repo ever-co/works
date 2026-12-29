@@ -91,7 +91,7 @@ Everything else is enqueued by something you — or an Agent — did. The API re
 | `work-import`                   | You [import](./work-import.md) an existing repository or dataset.                   | 2 hours              |
 | `work-onboarding`               | The zero-friction onboarding flow finishes registration.                            | 2 hours              |
 | `kb-backfill-skeleton`          | An operator backfills the Knowledge Base skeleton for a list of Works.              | 2 hours              |
-| `agent-task-execute`            | A Task is assigned to an Agent.                                                     | 60 minutes           |
+| `agent-task-execute`            | A Task is assigned to an Agent.                                                     | 60 minutes (default) |
 | `idea-build-execute`            | An Idea is built into a Work, retried or rebuilt.                                   | 60 minutes           |
 | `run-plugin-operation`          | A [plugin](./plugins.md) operation is declared or called `long-running`.            | 60 minutes           |
 | `terminal-session`              | You open an [Agent Terminal](./agent-terminals.md).                                 | 60 minutes           |
@@ -112,8 +112,9 @@ Everything else is enqueued by something you — or an Agent — did. The API re
 | `notification-channel-delivery` | A [notification](./notifications.md) has to reach a channel.                        | 5 minutes            |
 | `roster-provision`              | The **Your agents** [onboarding](./onboarding.md) step creates a starting team.     | 3 minutes            |
 | `memory-fact-embed`             | A memory fact is created, edited, restored or accepted.                             | 2 minutes            |
+| `skill-capture-from-run`        | A finished run is saved as a [Skill](./skills-catalog.md).                          | 5 minutes            |
 
-Two of those limits are configurable rather than fixed: `agent-heartbeat` uses `AGENT_MAX_RUN_DURATION_SECONDS` (default `1800`), and the platform-wide ceiling for any single job is five hours.
+Two of those limits are configurable rather than fixed: `agent-heartbeat` uses `AGENT_MAX_RUN_DURATION_SECONDS` (default `1800`), and the platform-wide ceiling for any single job is five hours. An Agent with [its own time limit](./agents.md#budgets--guardrails) uses that one for its heartbeats and Task runs instead.
 
 ## How Workers behave
 

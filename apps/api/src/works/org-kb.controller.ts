@@ -22,6 +22,7 @@ import {
     CreateKbDocumentDto,
     KbDocumentQueryDto,
     UpdateKbDocumentDto,
+    UpdateKbInheritanceDto,
 } from '@ever-works/agent/dto';
 import { KB_BASE_CONTENT_HASH_HEADER } from '@ever-works/contracts';
 import { OrganizationMembershipService } from '../organizations/organization-membership.service';
@@ -264,12 +265,52 @@ export class OrgKbController {
         return new NotFoundException(`KB document not found: ${idOrPath}`);
     }
 
+    @Get('works/:id/kb/inheritance')
+    @HttpCode(HttpStatus.OK)
+    @ApiOperation({
+        summary: 'Which documents of the organization a Work uses',
+        description:
+            'One mode per class (legal / style / seo): `inherit` uses the documents of the organization next to those of the Work, `override` only those of the Work, `disabled` puts no document of the class into a prompt. `companyDocuments` counts what the organization has published; it is null for a Work without an organization.',
+    })
+    @ApiResponse({ status: 200, description: 'The mode of each class' })
+    async getInheritance(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', new ParseUUIDPipe()) workId: string,
+    ) {
+        return this.kb.getInheritanceSettings(workId, auth.userId);
+    }
+
+    @Patch('works/:id/kb/inheritance')
+    @HttpCode(HttpStatus.OK)
+    @ApiOperation({
+        summary: 'Choose which documents of the organization a Work uses',
+        description: 'For people who may edit the Work. A class that is left out keeps its mode.',
+    })
+    @ApiResponse({ status: 200, description: 'The mode of each class after the change' })
+    @ApiResponse({ status: 400, description: 'Not one of the three modes' })
+    @ApiResponse({ status: 403, description: 'The Work is read-only for the caller' })
+    @ApiResponse({ status: 409, description: 'The Work has no organization' })
+    async updateInheritance(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', new ParseUUIDPipe()) workId: string,
+        @Body() body: UpdateKbInheritanceDto,
+        @Req() req?: MachinePrincipalRequest,
+    ) {
+        refuseMachinePrincipalAction(
+            auth,
+            req,
+            'choose which company documents a Work uses',
+            'every later run of the Work is written with them; a person changes it in the app.',
+        );
+        return this.kb.updateInheritanceSettings(workId, auth.userId, body);
+    }
+
     @Get('works/:id/kb/inheritable')
     @HttpCode(HttpStatus.OK)
     @ApiOperation({
         summary: 'Resolve effective inheritable documents for a Work',
         description:
-            'Returns the merged set of org-level + Work-override documents for the legal/style/seo classes. Used by agent context formatting and by the workbench overlay tab.',
+            'Returns the merged set of org-level + Work-override documents for the legal/style/seo classes, without those `GET works/:id/kb/inheritance` leaves out. Used by agent context formatting and by the workbench overlay tab.',
     })
     @ApiQuery({ name: 'orgId', required: true })
     @ApiResponse({ status: 200, description: 'Effective inheritable documents' })

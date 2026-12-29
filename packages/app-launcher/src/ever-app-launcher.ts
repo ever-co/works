@@ -522,18 +522,13 @@ export class EverAppLauncher extends LitElement {
 
 	/**
 	 * What happens under **Your apps** (spec §6.2): the failure message and a
-	 * retry, or S8's empty state, or nothing.
-	 *
-	 * The "All hidden" row of spec §6.2 is deliberately **not** rendered: the
-	 * host-fed payload of FR-33 carries only the listed items, so from inside
-	 * the element "the person hid everything" and "the person has no apps" look
-	 * identical. Guessing would show the wrong copy on one of the two; the host
-	 * owns that distinction.
+	 * retry, S13's "all hidden" line, S8's empty state, or nothing.
 	 */
 	private _renderWorksExtra(workTileCount: number): TemplateResult | typeof nothing {
 		if (this.error === 'apps') return this._renderError('works', 'works', this._strings.worksError);
 		if (this._isColdLoading()) return nothing;
 		if (workTileCount > 0) return this._renderOverflow(workTileCount);
+		if (this._areAllWorksHidden()) return this._renderAllHidden();
 
 		const action: AppLauncherEmptyAction = this._appWorksAvailable() ? 'createAppWork' : 'goToWorks';
 		return html`
@@ -547,6 +542,34 @@ export class EverAppLauncher extends LitElement {
 				@click=${() => this._emitEmptyAction(action)}
 			>
 				${action === 'createAppWork' ? this._strings.emptyWorksCreateApp : this._strings.emptyWorksGoToWorks}
+			</button>
+		`;
+	}
+
+	/**
+	 * The list carries only what is shown, so the hidden Works are known by their number alone.
+	 * Without it (an older API) the person gets S8's empty state, as before.
+	 */
+	private _areAllWorksHidden(): boolean {
+		const meta = this.data?.meta;
+		const shown = meta?.worksTotal ?? 0;
+		const hidden = meta?.worksHidden ?? 0;
+		return shown === 0 && hidden > 0;
+	}
+
+	/** S13: the way back is **Manage apps**, reported like the overflow row and the footer link. */
+	private _renderAllHidden(): TemplateResult {
+		return html`
+			<p class="empty" role="presentation">${this._strings.allHidden}</p>
+			<button
+				class="empty-action"
+				part="empty-action"
+				type="button"
+				role="menuitem"
+				data-action="manageApps"
+				@click=${this._onManageWorks}
+			>
+				${this._strings.manageLink}
 			</button>
 		`;
 	}
@@ -577,7 +600,7 @@ export class EverAppLauncher extends LitElement {
 				type="button"
 				role="menuitem"
 				data-count=${total}
-				@click=${this._onViewAll}
+				@click=${this._onManageWorks}
 			>
 				${label}
 			</button>
@@ -585,7 +608,7 @@ export class EverAppLauncher extends LitElement {
 	}
 
 	/** See {@link _renderOverflow} — one report, the host's existing handler. */
-	private _onViewAll = (): void => {
+	private _onManageWorks = (): void => {
 		this.dispatchEvent(
 			new CustomEvent<LauncherManageDetail>('ever-app-launcher:manage', {
 				detail: { section: 'works' },

@@ -86,6 +86,31 @@ describe('UpstreamPullRequestsSection (APW-09)', () => {
         expect(screen.queryByRole('link')).toBeNull();
     });
 
+    it('says how the checks of an open pull request are doing, and when it is no longer checked', () => {
+        renderSection({
+            rows: [
+                row({
+                    id: 'watched',
+                    checksSummary: 'waiting_for_maintainers',
+                    nextCheckAt: '2026-10-27T10:30:00.000Z',
+                }),
+                row({ id: 'silent', checksSummary: 'unknown' }),
+                row({ id: 'done', state: 'merged', checksSummary: 'passing' }),
+            ],
+            relation: 'fork',
+            upstream: 'acme/bookings',
+        });
+        const [watched, silent, done] = screen.getAllByTestId('upstream-pull-request-row');
+        const stopped = 'No longer checked: nothing happened here for 90 days.';
+
+        expect(watched).toHaveTextContent('Waiting for a maintainer to start the checks');
+        expect(watched).not.toHaveTextContent(stopped);
+        expect(silent).toHaveTextContent(stopped);
+        expect(within(silent).queryByTestId('upstream-pull-request-checks')).toBeNull();
+        expect(done).not.toHaveTextContent('Checks passed');
+        expect(done).not.toHaveTextContent(stopped);
+    });
+
     it('renders only an https URL as a link', () => {
         expect(safeUpstreamUrl('https://github.com/acme/bookings/pull/12')).toBe(
             'https://github.com/acme/bookings/pull/12',

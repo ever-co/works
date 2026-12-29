@@ -53,7 +53,7 @@ import { createAgentViaAPI } from './helpers/agents-tasks';
  *   UI: /agents/:id/instructions renders AgentInstructionsEditor — 5 pills +
  *       one controlled textarea (aria-label === active file). 800ms autosave;
  *       'saved' stamps ✓, 'conflict' stamps ! and shows a role="alert" banner
- *       ("Another edit happened in parallel."). The existing UI spec only edits
+ *       ("This file changed while you were writing."). The existing UI spec only edits
  *       SOUL.md; here we round-trip a NON-SOUL file (agent.yml) and drive the
  *       conflict banner by mutating the file underneath the editor's stale hash.
  *
@@ -586,26 +586,18 @@ test.describe('Agent instruction files (deep) — caps, secret-scan, export/impo
             .toBe(editedYml);
 
         // ── Drive the CONFLICT banner ────────────────────────────────────────
-        // The editor still holds the hash it knew at the last save. Mutate the
-        // agent's content hash OUT-OF-BAND via the API (edit a DIFFERENT file —
-        // the shared content hash advances, invalidating the editor's stored
-        // agent.yml hash). The editor only re-sends on a fresh keystroke, so its
-        // expectedHash is now stale → the next autosave conflicts.
+        // The editor still holds the hash it knew at the last save. Change
+        // agent.yml OUT-OF-BAND via the API, so the editor's next save meets a
+        // text it has not seen. (A change of ANOTHER file only moves the shared
+        // hash; the editor saves again with the new one and shows no conflict.)
         //
         // Capture the hash the editor is holding RIGHT NOW (== the live hash
         // after its last successful save) so we can prove the conflict window is
         // genuinely armed below, independent of UI copy.
         const editorHeldHash = (await readFile(request, token, agent.id, 'agent.yml')).hash;
         expect(editorHeldHash).toMatch(HEX64);
-        const apiSoul = await readFile(request, token, agent.id, 'SOUL.md');
-        await writeFile(
-            request,
-            token,
-            agent.id,
-            'SOUL.md',
-            `# out of band ${stamp}`,
-            apiSoul.hash,
-        );
+        const outOfBandYml = `name: ui-deep-${stamp}\nmodel: out-of-band`;
+        await writeFile(request, token, agent.id, 'agent.yml', outOfBandYml, editorHeldHash);
 
         // Deterministic conflict-RESPONSE contract (prebuilt-web/prod next start
         // safe — asserted at the API layer where nothing masks the message):
@@ -640,15 +632,18 @@ test.describe('Agent instruction files (deep) — caps, secret-scan, export/impo
         // The conflict surfaces two ways: the role="alert" banner AND a '!' marker
         // on the pill. Assert either (resilient to copy tweaks) — and confirm the
         // editor never falsely claims a save by stamping ✓ for this attempt.
-        const banner = page.getByRole('alert').filter({ hasText: /parallel|refresh/i });
+        const banner = page
+            .getByRole('alert')
+            .filter({ hasText: /changed while you were writing/i });
         await expect(banner.or(ymlPill.filter({ hasText: '!' })).first()).toBeVisible({
             timeout: 30_000,
         });
 
         // The conflicting body was rejected by the API — agent.yml still holds the
-        // last SUCCESSFULLY-saved version, not the conflicting one.
+        // out-of-band version, and the person's own text is still in the editor.
         const ymlAfterConflict = await readFile(request, token, agent.id, 'agent.yml');
-        expect(ymlAfterConflict.body).toBe(editedYml);
+        expect(ymlAfterConflict.body).toBe(outOfBandYml);
+        await expect(ymlTextarea).toHaveValue(conflictingYml);
         expect(ymlAfterConflict.body).not.toBe(conflictingYml);
     });
 });

@@ -6,6 +6,7 @@ vi.mock('@/app/[locale]/(dashboard)/agents/[id]/inbox/compose/actions', () => ({
     sendAgentEmailAction,
 }));
 vi.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }));
+vi.mock('@/i18n/navigation', () => ({ Link: () => null }));
 
 import { Composer } from './Composer';
 

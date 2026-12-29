@@ -1,13 +1,19 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import type { FleetNodeHealthView } from '@ever-works/contracts';
+import type {
+    FleetNodeHealthView,
+    FleetNodeWakeResult,
+    FleetNodeWakeStatus,
+} from '@ever-works/contracts';
 import {
     fetchFleetNodeHealthAction,
     fetchFleetNodeWakeStatusAction,
     refreshFleetNodeHealthAction,
     wakeFleetNodeAction,
 } from '@/app/actions/fleet-health';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { useLatestRef } from '@/lib/hooks/use-latest-ref';
 import type { FleetOverviewBlockProps } from '../../registry';
 import { HealthMetrics, type HealthMetricsStatus, type HealthRefreshState } from './HealthMetrics';
 import { WakePanel, type WakeOutcome } from './WakePanel';
@@ -54,11 +60,13 @@ export default function HealthMetricsBlock({ nodes, flags }: FleetOverviewBlockP
     // Bumped by Try again / a completed fix; each bump is one read.
     const [attempt, setAttempt] = useState(0);
     const [refresh, setRefresh] = useState<RefreshRun | null>(null);
+    const answerOf = useLatestRef(useAnswerOf());
 
     useEffect(() => {
         if (!nodeId) return;
         let cancelled = false;
-        void fetchFleetNodeHealthAction(nodeId).then((result) => {
+        const load = answerOf.current(fetchFleetNodeHealthAction(nodeId), { canRepeat: true });
+        void load.then((result) => {
             if (cancelled) return;
             setRead(
                 result.success
@@ -69,12 +77,14 @@ export default function HealthMetricsBlock({ nodes, flags }: FleetOverviewBlockP
         return () => {
             cancelled = true;
         };
-    }, [nodeId, attempt]);
+    }, [nodeId, attempt, answerOf]);
 
     const runRefresh = useCallback(async () => {
         if (!nodeId) return;
         setRefresh({ nodeId, state: 'refreshing', error: null });
-        const result = await refreshFleetNodeHealthAction(nodeId);
+        const result = await answerOf.current(refreshFleetNodeHealthAction(nodeId), {
+            canRepeat: true,
+        });
         if (result.success) {
             setRead({ nodeId, status: 'ready', view: result.data });
             setRefresh({ nodeId, state: 'done', error: null });
@@ -82,21 +92,26 @@ export default function HealthMetricsBlock({ nodes, flags }: FleetOverviewBlockP
             // The cards keep the last snapshot (U3); the hint says why.
             setRefresh({ nodeId, state: 'failed', error: result.error });
         }
-    }, [nodeId]);
+    }, [nodeId, answerOf]);
 
-    const sendWake = useCallback(async (id: string) => {
-        const result = await wakeFleetNodeAction(id);
-        return (
-            result.success ? { ok: true, data: result.data } : { ok: false, error: result.error }
-        ) as WakeOutcome<NonNullable<typeof result.data>>;
-    }, []);
+    const sendWake = useCallback(
+        async (id: string): Promise<WakeOutcome<FleetNodeWakeResult>> => {
+            const result = await answerOf.current(wakeFleetNodeAction(id), { canRepeat: true });
+            if (!result.success) return { ok: false, error: result.error };
+            return { ok: true, data: result.data };
+        },
+        [answerOf],
+    );
 
-    const readWakeStatus = useCallback(async (id: string) => {
-        const result = await fetchFleetNodeWakeStatusAction(id);
-        return (
-            result.success ? { ok: true, data: result.data } : { ok: false, error: result.error }
-        ) as WakeOutcome<NonNullable<typeof result.data>>;
-    }, []);
+    const readWakeStatus = useCallback(
+        async (id: string): Promise<WakeOutcome<FleetNodeWakeStatus>> => {
+            const answer = fetchFleetNodeWakeStatusAction(id);
+            const result = await answerOf.current(answer, { canRepeat: true });
+            if (!result.success) return { ok: false, error: result.error };
+            return { ok: true, data: result.data };
+        },
+        [answerOf],
+    );
 
     if (!node) return null;
 

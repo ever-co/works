@@ -9,6 +9,7 @@ import type {
 } from '@ever-works/contracts';
 import { Button } from '@/components/ui/button';
 import { createCheckoutAction } from '@/app/actions/fleet-checkouts';
+import { useCheckoutAnswerOf } from '../use-fleet-answer-of';
 import { formatCheckoutSize, homeRelativePath, isComputerOnline } from './checkouts.shared';
 
 /**
@@ -42,6 +43,7 @@ export function NewCheckoutDialog({
     const [shared, setShared] = useState('');
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState<string | null>(null);
+    const answerOf = useCheckoutAnswerOf();
 
     const node = nodes.find((candidate) => candidate.id === nodeId) ?? null;
     const parents = rows.filter(
@@ -80,7 +82,7 @@ export function NewCheckoutDialog({
             .map((folder) => folder.trim())
             .filter((folder) => folder.length > 0);
         if (how === 'worktree' && folders.length > 0) request.sharedFolders = folders;
-        const result = await createCheckoutAction(request);
+        const result = await answerOf(createCheckoutAction(request));
         setBusy(false);
         if (result.success) {
             onCreated(result.data.checkout);

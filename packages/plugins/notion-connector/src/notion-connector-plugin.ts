@@ -9,6 +9,8 @@ import type {
 	ChannelSendResult,
 	ChannelTargetConfig,
 	ChannelVerification,
+	EventSourceFailedPart,
+	EventSourcePartStart,
 	EventSourcePullInput,
 	EventSourcePullResult,
 	EventSourceBackfillInput,
@@ -18,7 +20,12 @@ import type {
 	PluginSettings,
 	JsonSchema
 } from '@ever-works/plugin';
-import { PLUGIN_CAPABILITIES, EventSourceNotConfiguredError, clampEventSourceBackfillDays } from '@ever-works/plugin';
+import {
+	PLUGIN_CAPABILITIES,
+	EventSourceNotConfiguredError,
+	clampEventSourceBackfillDays,
+	eventSourcePartStart
+} from '@ever-works/plugin';
 import type { IngestedEventEnvelope } from '@ever-works/contracts';
 
 /**
@@ -203,6 +210,18 @@ interface SkippedDatabase {
 	databaseId: string;
 	dataSourceId?: string;
 	reason: string;
+	error: unknown;
+	start: EventSourcePartStart;
+}
+
+/** One entry per database, also when Notion refuses several of its data sources. */
+function failedPartsOf(skipped: SkippedDatabase[]): Pick<EventSourcePullResult, 'failedParts'> {
+	const parts = new Map<string, EventSourceFailedPart>();
+	for (const { databaseId, error, start } of skipped) {
+		parts.set(databaseId, { part: databaseId, error, start });
+	}
+	if (parts.size === 0) return {};
+	return { failedParts: [...parts.values()] };
 }
 
 function skippedLabel(skipped: SkippedDatabase): string {
@@ -511,7 +530,7 @@ export class NotionConnectorPlugin implements IConnectorPlugin, IEventSourcePlug
 		let stopSweep = false;
 
 		if (mode === 'db') {
-			return this.pullDatabases(client, databaseIds, cursor, { since, backfill, after, pagesUsed });
+			return this.pullDatabases(client, databaseIds, cursor, { since, backfill, after, pagesUsed }, input);
 		}
 
 		// Workspace-wide search sweep. The search API cannot filter by
@@ -568,9 +587,10 @@ export class NotionConnectorPlugin implements IConnectorPlugin, IEventSourcePlug
 	 * (`last_edited_time on_or_after`). An over-wide window costs
 	 * duplicate deliveries, which the pipeline drops — never wrong data.
 	 *
-	 * The per-phase page bound (`NOTION_BACKFILL_MAX_PAGES`) applies here
-	 * too: one call fetches ONE page and hands back a cursor, so a large
-	 * workspace can never turn a backfill into an unbounded crawl.
+	 * One call fetches ONE page and hands back a cursor. The caller decides how
+	 * many pages it asks for, so the page bound of the first pull
+	 * (`NOTION_BACKFILL_MAX_PAGES`) does not apply: it would end the sweep early
+	 * and call it complete.
 	 */
 	async backfill(input: EventSourceBackfillInput): Promise<EventSourceBackfillResult> {
 		const sinceMs = Date.parse(input.since);
@@ -582,8 +602,7 @@ export class NotionConnectorPlugin implements IConnectorPlugin, IEventSourcePlug
 
 		// Resume the caller's cursor, or open the sweep the same way a
 		// first pull does: configured databases when present, otherwise
-		// the workspace search. `f: 1` marks it a backfill sweep so the
-		// page bound engages.
+		// the workspace search.
 		const databaseIds = resolveDatabaseIds(input.settings);
 		const cursor =
 			input.cursor ??
@@ -591,7 +610,6 @@ export class NotionConnectorPlugin implements IConnectorPlugin, IEventSourcePlug
 				m: databaseIds.length > 0 ? 'db' : 'search',
 				...(databaseIds[0] ? { d: databaseIds[0] } : {}),
 				s: new Date(sinceMs).toISOString(),
-				f: 1 as const,
 				b: 0
 			} satisfies NotionPullCursor);
 
@@ -601,9 +619,7 @@ export class NotionConnectorPlugin implements IConnectorPlugin, IEventSourcePlug
 			...(input.settings ? { settings: input.settings } : {})
 		});
 
-		return page.nextCursor
-			? { events: page.events, nextCursor: page.nextCursor }
-			: { events: page.events, complete: true };
+		return page.nextCursor ? page : { ...page, complete: true };
 	}
 
 	/**
@@ -616,7 +632,8 @@ export class NotionConnectorPlugin implements IConnectorPlugin, IEventSourcePlug
 		client: NotionClientLike,
 		databaseIds: string[],
 		cursor: NotionPullCursor | undefined,
-		sweep: { since: string; backfill: boolean; after: string | undefined; pagesUsed: number }
+		sweep: { since: string; backfill: boolean; after: string | undefined; pagesUsed: number },
+		input: EventSourcePullInput
 	): Promise<EventSourcePullResult> {
 		// A database dropped from settings mid-sweep restarts at the first.
 		let dbIndex = 0;
@@ -637,10 +654,12 @@ export class NotionConnectorPlugin implements IConnectorPlugin, IEventSourcePlug
 		};
 		for (; dbIndex < databaseIds.length; dbIndex += 1) {
 			const databaseId = databaseIds[dbIndex];
-			const read = await this.readDatabase(client, databaseId, resume, sweep.since, skipped);
+			const start = eventSourcePartStart(input, databaseId, { since: sweep.since, backfill: sweep.backfill });
+			const read = await this.readDatabase(client, databaseId, resume, start, skipped);
 			if (read) {
 				this.warnSkipped(skipped);
-				return this.databasePageResult(read, databaseId, databaseIds[dbIndex + 1], sweep);
+				const page = this.databasePageResult(read, databaseId, databaseIds[dbIndex + 1], sweep, start);
+				return { ...page, ...failedPartsOf(skipped) };
 			}
 			resume = { dataSourceId: undefined, after: undefined, pagesUsed: 0 };
 		}
@@ -648,7 +667,7 @@ export class NotionConnectorPlugin implements IConnectorPlugin, IEventSourcePlug
 			throw noReadableDatabaseError(skipped);
 		}
 		this.warnSkipped(skipped);
-		return { events: [] };
+		return { events: [], ...failedPartsOf(skipped) };
 	}
 
 	/**
@@ -660,7 +679,7 @@ export class NotionConnectorPlugin implements IConnectorPlugin, IEventSourcePlug
 		client: NotionClientLike,
 		databaseId: string,
 		resume: DatabaseResume,
-		since: string,
+		start: EventSourcePartStart,
 		skipped: SkippedDatabase[]
 	): Promise<DatabaseRead | undefined> {
 		let dataSourceIds: string[];
@@ -668,11 +687,12 @@ export class NotionConnectorPlugin implements IConnectorPlugin, IEventSourcePlug
 			dataSourceIds = await dataSourceIdsOf(client, databaseId);
 		} catch (err) {
 			if (!isUnreadableDatabaseError(err)) throw err;
-			skipped.push({ databaseId, reason: notionErrorMessage(err) });
+			skipped.push({ databaseId, reason: notionErrorMessage(err), error: err, start });
 			return undefined;
 		}
 		if (dataSourceIds.length === 0) {
-			skipped.push({ databaseId, reason: 'no data source to read' });
+			const reason = 'no data source to read';
+			skipped.push({ databaseId, reason, error: new Error(reason), start });
 			return undefined;
 		}
 		let sourceIndex = -1;
@@ -690,11 +710,11 @@ export class NotionConnectorPlugin implements IConnectorPlugin, IEventSourcePlug
 		for (; sourceIndex < dataSourceIds.length; sourceIndex += 1) {
 			const dataSourceId = dataSourceIds[sourceIndex];
 			try {
-				const page = await queryDataSource(client, dataSourceId, since, after);
+				const page = await queryDataSource(client, dataSourceId, start.since, after);
 				return { dataSourceIds, sourceIndex, page, pagesUsed };
 			} catch (err) {
 				if (!isUnreadableDatabaseError(err)) throw err;
-				skipped.push({ databaseId, dataSourceId, reason: notionErrorMessage(err) });
+				skipped.push({ databaseId, dataSourceId, reason: notionErrorMessage(err), error: err, start });
 			}
 			after = undefined;
 			pagesUsed = 0;
@@ -707,19 +727,20 @@ export class NotionConnectorPlugin implements IConnectorPlugin, IEventSourcePlug
 		read: DatabaseRead,
 		databaseId: string,
 		nextDatabaseId: string | undefined,
-		sweep: { since: string; backfill: boolean }
+		sweep: EventSourcePartStart,
+		start: EventSourcePartStart
 	): EventSourcePullResult {
 		const { since, backfill } = sweep;
 		const events: IngestedEventEnvelope[] = [];
 		for (const result of read.page.results ?? []) {
-			const envelope = this.normalizePage(result, since, databaseId);
+			const envelope = this.normalizePage(result, start.since, databaseId);
 			if (envelope) events.push(envelope);
 		}
 		const hasMore = read.page.has_more === true && typeof read.page.next_cursor === 'string';
 		const nextNotionCursor = typeof read.page.next_cursor === 'string' ? read.page.next_cursor : undefined;
 
 		const pagesUsed = read.pagesUsed + 1;
-		const budgetExhausted = backfill && pagesUsed >= NOTION_BACKFILL_MAX_PAGES;
+		const budgetExhausted = start.backfill && pagesUsed >= NOTION_BACKFILL_MAX_PAGES;
 		const dataSourceId = read.dataSourceIds[read.sourceIndex];
 		const nextDataSourceId = read.dataSourceIds[read.sourceIndex + 1];
 		let next: NotionPullCursor | undefined;

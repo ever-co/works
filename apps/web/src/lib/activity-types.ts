@@ -139,6 +139,7 @@ export const ACTIVITY_TYPE_KEYS: Record<string, string> = {
     agent_paused: 'agentPaused',
     agent_resumed: 'agentResumed',
     agent_unarchived: 'agentUnarchived',
+    agent_updated: 'agentUpdated',
     agent_heartbeat_started: 'agentHeartbeatStarted',
     agent_heartbeat_completed: 'agentHeartbeatCompleted',
     agent_heartbeat_failed: 'agentHeartbeatFailed',

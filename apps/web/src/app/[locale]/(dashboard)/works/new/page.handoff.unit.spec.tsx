@@ -52,6 +52,7 @@ vi.mock('@/lib/api/work-proposals', () => ({ workProposalsAPI: { get: getProposa
 vi.mock('@/lib/feature-flags/work-kinds', () => ({
     getDisabledWorkKinds: async () => new Set(disabledKinds.current),
 }));
+vi.mock('@/lib/feature-flags/project-works', () => ({ isProjectWorksEnabled: async () => false }));
 vi.mock('@/lib/works/managed-storage', () => ({
     resolveManagedStorageStatus: async () => ({ managedGitActive: false }),
 }));

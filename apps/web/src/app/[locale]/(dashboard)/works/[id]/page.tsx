@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
-import { workAPI } from '@/lib/api';
+import { workAPI, type Work } from '@/lib/api';
 import { missionsAPI } from '@/lib/api/missions';
 import { WorkStatusCard } from '@/components/works/detail/WorkStatusCard';
 import { WorkInfo } from '@/components/works/detail/overview/WorkInfo';
 import { WorkStats } from '@/components/works/detail/overview/WorkStats';
 import { WorkConfig } from '@/components/works/detail/overview/WorkConfig';
 import { WorkMissions } from '@/components/works/detail/overview/WorkMissions';
+import { AppHealthSection } from '@/components/works/detail/overview/AppHealthSection';
 import { AppLauncherExposureCard } from '@/components/works/detail/overview/AppLauncherExposureCard';
 import { AppUpstreamCard } from '@/components/works/app/AppUpstreamCard';
 import { AppSourceStatusCard } from '@/components/works/app/AppSourceStatusCard';
@@ -16,8 +17,14 @@ import { AppProvisioningCard } from '@/components/works/app/AppProvisioningCard'
 import { appProvisioningAPI } from '@/lib/api/app-provisioning';
 import { workAppSpecAPI } from '@/lib/api/work-app-spec';
 import { listLatestAppBuilds } from '@/lib/api/app-builds';
-import { canEdit } from '@/lib/permissions';
-import { isAppWorkKind } from '@ever-works/contracts';
+import { canDeploy, canEdit } from '@/lib/permissions';
+import {
+    isAppWorkKind,
+    workKindHasRepository,
+    getWorkCapabilities,
+    isServerWorkMetricId,
+    type WorkMetricsResponse,
+} from '@ever-works/contracts';
 // The predicate is CALLED in this page's render body, so it must come from a
 // module a server component may import: `AppUpstreamCard` is a client module
 // (`'use client'`), and importing the function through it handed this page a
@@ -39,6 +46,13 @@ export async function generateMetadata(): Promise<Metadata> {
 
 type Params = { params: Promise<{ id: string }> };
 
+/** A failed read leaves the tiles without a number, never the page without its tiles. */
+async function readServerMetrics(work: Work): Promise<WorkMetricsResponse | null> {
+    const showsServerMetric = getWorkCapabilities(work.kind).metrics.some(isServerWorkMetricId);
+    if (!showsServerMetric) return null;
+    return workAPI.getMetrics(work.id).catch(() => null);
+}
+
 export default async function WorkOverviewPage({ params }: Params) {
     const { id } = await params;
 
@@ -55,7 +69,10 @@ export default async function WorkOverviewPage({ params }: Params) {
     // `mission_works` edges. Defensive .catch: a flaky endpoint (or a
     // stale environment missing the migration) simply hides the panel
     // — WorkMissions also renders nothing when the list is empty.
-    const missionRelations = await missionsAPI.listMissionsForWork(id).catch(() => []);
+    const [missionRelations, serverMetrics] = await Promise.all([
+        missionsAPI.listMissionsForWork(id).catch(() => []),
+        readServerMetrics(work),
+    ]);
 
     // Counts + config come straight off the Work payload. The API
     // populates `configCache` / `*Count` from the data repo at
@@ -110,9 +127,10 @@ export default async function WorkOverviewPage({ params }: Params) {
 
     // An App Work has nothing to generate, so the generation status card —
     // which would read "not generated yet" forever — is replaced by the App
-    // source status card below.
+    // source status card below. A Project has nothing to generate either.
+    const canBeGenerated = !isApp && workKindHasRepository(work.kind);
     const showStatusCard =
-        !isApp &&
+        canBeGenerated &&
         (!work.generateStatus?.status ||
             work.generateStatus?.status === GenerateStatusType.ERROR ||
             work.generateStatus?.status === GenerateStatusType.GENERATING ||
@@ -137,6 +155,9 @@ export default async function WorkOverviewPage({ params }: Params) {
                     }
                 />
             )}
+
+            {/* APW-06 T40 (spec §6.6): is the App live, healthy, and where. */}
+            {isApp && <AppHealthSection workId={id} canDeploy={canDeploy(work.userRole)} />}
 
             {isApp && (
                 <div className="grid @3xl/main:grid-cols-2 gap-6">
@@ -167,6 +188,7 @@ export default async function WorkOverviewPage({ params }: Params) {
                 tagsCount={work.tagsCount ?? 0}
                 comparisonsCount={work.comparisonsCount ?? 0}
                 work={work}
+                serverMetrics={serverMetrics}
             />
 
             {/* EW-602: per-Work budget overview + top plugins + spend trend */}

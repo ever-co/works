@@ -218,5 +218,11 @@
         "paidPlan": "paket berbayar",
         "eventTitle": "Penagihan",
         "action": "Kelola penagihan"
+    },
+    "test-email": {
+        "title": "Email uji coba",
+        "message": "Email berfungsi. Pemberitahuan yang Anda aktifkan untuk Email akan tiba di alamat ini.",
+        "reason": "Anda menerima ini karena Anda meminta email uji coba di pengaturan notifikasi.",
+        "action": "Buka pengaturan notifikasi"
     }
 }

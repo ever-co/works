@@ -25,6 +25,7 @@ import {
     useCommandPalette,
 } from '@/components/command-palette/CommandPaletteProvider';
 import { WhatsNewPanel } from '@/components/whats-new/WhatsNewPanel';
+import { WhatsNewUnreadContext } from '@/components/whats-new/whats-new-unread-context';
 import { ChatProvider } from '@/components/ai/ChatProvider';
 import {
     ChatPanel,
@@ -72,6 +73,7 @@ import { AccountRequiredToaster } from '@/components/anonymous/AccountRequiredTo
 import type { SaveAccountStripProps } from '@/lib/anonymous/types';
 import { JobRuntimeDegradedBanner } from '@/components/dashboard/JobRuntimeDegradedBanner';
 import { LicenceMembersNotice } from '@/components/dashboard/LicenceMembersNotice';
+import { ModelAccountHealthBanner } from '@/components/dashboard/ModelAccountHealthBanner';
 import { connectSuggestionOf } from '@/lib/ever-platform/licence-suggestions';
 import type { EverLicenceSummaryView } from '@ever-works/contracts';
 import { ScrollTopOnNavigate } from '@/components/dashboard/ScrollTopOnNavigate';
@@ -207,11 +209,16 @@ export function DashboardLayoutClient({
     const [helpTab, setHelpTab] = useState<HelpDrawerTab | undefined>(undefined);
     // Help centre (AW-25): the manual article a help link asked for, if any.
     const [helpTarget, setHelpTarget] = useState<string | null>(null);
+    const [helpArticleRequest, setHelpArticleRequest] = useState(0);
     // What's new (AW-14): the panel's open state mirrors `helpOpen`; the count
     // is seeded once from the server layout and then only updated from the
     // panel's own responses — no polling (spec FR-31).
     const [whatsNewOpen, setWhatsNewOpen] = useState(false);
     const [whatsNewUnread, setWhatsNewUnread] = useState<number | null>(changelogUnreadCount);
+    const whatsNewUnreadShared = useMemo(
+        () => ({ unreadCount: whatsNewUnread, setUnreadCount: setWhatsNewUnread }),
+        [whatsNewUnread],
+    );
     const [onboardingOpenManually, setOnboardingOpenManually] = useState(false);
     // Server and first client render agree on "open" when there is no choice
     // yet; the effect below then closes it in a window too narrow for it.
@@ -401,6 +408,16 @@ export function DashboardLayoutClient({
             openHelpAt(tab);
         },
         [openHelpAt, reportHelpOpened],
+    );
+    const openHelpArticleFromPalette = useCallback(
+        (target: string) => {
+            reportHelpOpened('palette');
+            setHelpTab(undefined);
+            setHelpTarget(target);
+            setHelpArticleRequest((count) => count + 1);
+            setHelpOpen(true);
+        },
+        [reportHelpOpened],
     );
     // A help link: open the drawer on its Manual tab at one article, in place.
     const openHelpArticle = useCallback(
@@ -771,6 +788,7 @@ export function DashboardLayoutClient({
                                             <JobRuntimeDegradedBanner
                                                 configured={jobRuntimeConfigured}
                                             />
+                                            <ModelAccountHealthBanner />
                                             <LicenceMembersNotice
                                                 summary={licenceSummary}
                                                 userId={user.id}
@@ -783,7 +801,11 @@ export function DashboardLayoutClient({
                                                     <AnonymousAccountContext
                                                         value={saveAccountStrip}
                                                     >
-                                                        {children}
+                                                        <WhatsNewUnreadContext
+                                                            value={whatsNewUnreadShared}
+                                                        >
+                                                            {children}
+                                                        </WhatsNewUnreadContext>
                                                     </AnonymousAccountContext>
                                                 </ChatPanelProvider>
                                             </div>
@@ -804,6 +826,7 @@ export function DashboardLayoutClient({
                                 onClose={closeHelp}
                                 initialTab={helpTab}
                                 initialTarget={helpTarget}
+                                articleRequest={helpArticleRequest}
                                 onboarding={{
                                     currentStep: onboardingCurrentStep,
                                     totalSteps: onboardingTotalSteps,
@@ -821,6 +844,7 @@ export function DashboardLayoutClient({
                             <CommandPalette
                                 userId={user.id}
                                 onOpenHelp={openHelpFromPalette}
+                                onOpenHelpArticle={openHelpArticleFromPalette}
                                 sidebarCollapsed={sidebarCollapsed}
                                 onSidebarCollapsedChange={handleSidebarCollapsedChange}
                                 chatOpen={chatOpen}

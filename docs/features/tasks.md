@@ -61,68 +61,7 @@ Below 768px — phones and split-screen — the AI chat stops being a side panel
 
 ### Starting from a template
 
-`/tasks/templates` lists pre-built Task shapes. **Use template** lands you on `/tasks/new?from=<slug>` with the title, description and the template's tags pre-filled into Labels (which counts as "touched", so the title no longer drives them). The form shows a notice whenever it was pre-filled from a URL — read the content before creating.
-
-### Building a task tree from a workflow template
-
-That catalog produces **one** Task. The other kind of template produces a whole tree.
-
-`/tasks/new` opens on **Blank task**; the second radio, **From template**, swaps the form over to a _workflow_ template — a named, ordered list of steps that expands into a parent Task plus one sub-task per step, in a single transaction.
-
-1. Go to `/tasks/new` and click **From template**. The template list loads on that first switch, so the blank path never pays for the round-trip.
-2. Pick one in the **Workflow template** dropdown. Each option reads `<name> — <n> steps`.
-3. Optionally set a **Branch name** (`feat/my-feature`, up to 200 characters) — it is stamped on the parent Task.
-4. Fill **Feature name** and **Feature description** — the same two inputs the blank form calls Title and Description — and pick a **Work** if the tree should be filed under one.
-5. **Create workflow** expands the tree and lands you on the parent Task's detail page.
-
-Under the dropdown, **Will create a parent Task plus N sub-tasks** previews the steps in order and marks each one carrying an _approval_ gate.
-
-What each step turns into:
-
-| The step carries        | The created sub-task gets                                                                                                      |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| A **prompt**            | Your feature description, then an `## Agent prompt` heading holding the step's prompt — which is what the Agent actually reads |
-| A **`dependsOn`** entry | A blocker row pointing at that step's sub-task, so this step cannot reach In progress or Done while the one it needs is open   |
-| A bound **Agent**       | An Agent assignee row — the kind of assignment no other screen creates                                                         |
-| **`requiresApproval`**  | An approver row for you, plus _require all approvers_, so the step cannot reach Done unapproved                                |
-
-Parent and children are all created in **To do** (not Backlog), at **P2** unless the caller sends another priority, carrying the template's labels and the Work / Mission / Idea you chose on the form. The parent's description records `Instantiated from template: <name> (<slug>)`.
-
-Your workflow templates live under **My workflows**, at the top of `/tasks/templates` and above the single-Task catalog. Each card lists the steps in order, flags the ones that require approval, names the agent template a step is bound to, and carries a delete button — deleting a template keeps every Task already created from it. The first time that list is ever read, the platform seeds one for you: **Compound Engineering Workflow** (`compound-engineering-workflow`), nine steps — _Write spec → Plan implementation → Plan review → Revise plan from review → Implement → AI review → Apply review fixes → Update wiki → Review & Deploy_, the last one deliberately a human step with no agent.
-
-Authoring and editing workflow templates is API-only today:
-
-| Endpoint                                   | What it does                                                                                                          |
-| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
-| `GET /api/task-templates`                  | Your templates with their steps embedded. Seeds the default template on your first call.                              |
-| `POST /api/task-templates`                 | Create one: `name`, optional `slug` / `description` / `labels`, and **1–30** `steps`.                                 |
-| `PATCH /api/task-templates/:id`            | Update. A supplied `steps` array **replaces** the step list wholesale.                                                |
-| `DELETE /api/task-templates/:id`           | Delete the template. Tasks already instantiated from it are untouched.                                                |
-| `POST /api/task-templates/:id/instantiate` | The expansion above: `title`, plus optional `description`, `workId`, `missionId`, `ideaId`, `branchName`, `priority`. |
-
-A step that depends on a position which does not exist, on itself, or on a cycle is rejected at write time — so a stored template is always one that can actually expand.
-
-:::note Saved workflow _graphs_ are a separate, API-only feature
-`/api/workflows` stores executable graphs — nodes, edges, `llm_decide` branches, `agent.delegate` steps — validated on every write so a saved graph is a runnable one. `POST /api/workflows/:id/run` answers **202** with a run id and does not wait (a large graph walks for far longer than any HTTP timeout); poll `GET /api/workflows/runs/:runId` for the trace, or `GET /api/workflows/:id/runs` for history. No dashboard screen reads or writes them yet, and Agents can run or check an inline graph through their `run_workflow_graph` / `validate_workflow_graph` tools. Graphs are not Task templates and do not create Tasks.
-:::
-
-### A template step can live in another repository
-
-Instantiating a template normally files the parent Task and every sub-task against the same Work. A
-step may instead name its **own Work** and its **own extra repositories**, so one template expresses
-"write the spec in the platform, update the docs in the website, publish the announcement in the
-marketing repo". A step that names neither inherits the tree's Work, which is what every template
-written before this did.
-
-Both are checked against you — the person instantiating — twice: when the template is saved, and again
-when it is instantiated. A step naming a Work you do not own, or a repository connection that has since
-been disabled, **refuses the whole instantiation** and names the step. It never quietly falls back to
-the parent's Work: a sub-task silently re-homed onto another repository files work, and pushes
-branches, in the wrong place.
-
-Extra repositories on a step obey exactly the rules a Task's own extra repositories obey — the
-connection must be yours and enabled, mount directories must be single safe names and unique, and a
-Task mounts at most eight of them.
+**Use template** on `/tasks/templates` fills in the form for one Task. **From template** on `/tasks/new` creates a parent Task with one sub-task per step. See [Task Templates](./task-templates.md) for both, for writing your own workflow, and for steps that live in another repository.
 
 ## Priorities
 
@@ -136,7 +75,7 @@ The five levels also do not read the same everywhere. What each surface renders:
 | ------------------------------------------------------------- | ------------------------------------------------------------------------------ |
 | Cards, Table, Kanban cards, and Recent Tasks on the dashboard | `P0`–`P4` — the stored value, upper-cased by CSS                               |
 | The **Priority** dropdown in the `/tasks` filter bar          | `P0`–`P4`                                                                      |
-| The **Details** rail on a Task's detail page                  | **Urgent · High · Medium · Normal · Low**                                      |
+| The **Details** rail on a Task's detail page                  | **Urgent · High · Medium · Normal · Low**, as a picker for the Task's owner    |
 | The **Add existing Task** picker on a scope's Tasks tab       | **URGENT · HIGH · MEDIUM · NORMAL · LOW** — the same words, upper-cased by CSS |
 | The **Priority** picker on `/tasks/new`                       | `P0 — urgent`, `P1`, `P2`, `P3 — default`, `P4 — low`                          |
 
@@ -149,6 +88,8 @@ There are three ways a Task ends up under a scope:
 - **At create time** — the **Work** picker on `/tasks/new`. Mission and Idea have no picker on the form; they are set only by the `?missionId=` / `?ideaId=` the Tasks tab on a Mission or Idea adds for you.
 - **From the scope's Tasks tab** — **New Task** carries the scope through, and **Add existing** opens a picker of your other Tasks. The picker reads up to 200 of your most recently updated Tasks, drops cancelled ones and any already on this scope, and has its own search box.
 - **On the Task detail page**: the **Work**, **Mission** and **Idea** rows in the right rail are editable pickers. Changing one re-files the Task immediately.
+
+With more than 100 entries, the Work, Idea and **Agent** pickers have a search field on top of the list: type part of a name and the server looks through all of them, also the ones the list does not show. The arrow keys, **Enter** and **Escape** work as in the list itself, and the entry you chose keeps its name in the field wherever it stands.
 
 Each per-row overflow menu on a scoped Tasks tab also offers a detach, behind a confirmation dialog. It clears just that one owner and leaves the others alone; the Task itself survives and returns to the global list.
 
@@ -177,7 +118,7 @@ Two structural rules protect the tree:
 - **A parent with children cannot be re-filed.** Changing its owners is refused until you move or detach the children — the caution under [Scoping a Task](#scoping-a-task-to-a-work-mission-or-idea) is the same rule seen from the parent's side.
 - **Chains deeper than 64 are refused** on create: _"Parent Task chain exceeds depth 64; refusing to add child for safety."_ Re-anchor the chain closer to its root instead.
 
-The checklist reads `GET /api/tasks/:id/subtasks`, which returns `{ data, meta: { total, doneCount } }` — the children together with their agent assignees and approval state in one call, rather than a request per row. To create a child from the API, `POST /api/tasks` with `parentTaskId` plus the parent's owners. A whole tree at once is what [workflow templates](#building-a-task-tree-from-a-workflow-template) instantiate.
+The checklist reads `GET /api/tasks/:id/subtasks`, which returns `{ data, meta: { total, doneCount } }` — the children together with their agent assignees and approval state in one call, rather than a request per row. To create a child from the API, `POST /api/tasks` with `parentTaskId` plus the parent's owners. A whole tree at once is what [workflow templates](./task-templates.md#building-a-task-tree-from-a-workflow-template) instantiate.
 
 ## Linked Tasks
 
@@ -229,6 +170,9 @@ Columns read **Backlog · To do · In progress · In review · Blocked · Done �
 - **Run all** appears in the Backlog, Todo and In Progress column headers only, and only while that column holds at least one card. It runs at most **20** Tasks from the top of that column. Each one reports its own outcome — one failing never stops the others — and the column prints a `started/total` summary underneath its header.
 - **Waiting for you** on a card means that a question, an approval or an escalation about that Task is open in your Inbox. Click it to answer the one that has waited longest. A run that stopped on a question reads **Waiting** on its chip instead of Completed.
 - **N waiting on you** above the `/tasks` board counts the Tasks with such an open decision, across all columns and under your filters. Click it to see only those, and again to see all of them. Only your own decisions count, on the Shared and Organization tabs too.
+- **2 of 6 done** on a card counts its direct sub-tasks and opens their list. A sub-task has no card of its own while its parent is on the board. It gets one when your filters leave the parent out, and when it waits for you and you show only those.
+- **Show sub-tasks** gives every sub-task a card, with a chip that names its parent and opens it. The choice is part of the page address (`?subtasks=1`), so a link keeps it.
+- **Recurring Tasks** stand in one line above the columns: how many there are and when the next one runs. **Show** lists each with its rhythm and its next run, or says that it is paused or has ended. **Show as cards** puts them into the columns too (`?templates=1`), where they move from their **Move →** menu and cannot be dragged.
 - **No movement for N days** marks a Task that is In progress while nothing is running for it and nothing about it changed for two days. The owner, the people assigned to it and its watchers also get one notification for each standstill.
 - Cards carrying a branch, a pull request or a change count show a **± diff** affordance that opens a preview of the branch's changes.
 
@@ -352,7 +296,9 @@ Other things that happen around a run:
 
 ### When a reviewer rejects the work
 
-When a run's work has problems, record them on the Task. One finding per rejection reads best:
+When a run's work has problems, send the Task back. While it is **In review**, its owner has **Send back** next to **Run**: write what should change and press **Send back**. With **Run again now** ticked, as it is at first, the Agent starts right away; without it, the feedback waits for the next run. The page then says whether the Agent started, waits in the queue or could not start, and why. The feedback is kept in every case. If the Task could not be sent back at all, the window stays open with your text.
+
+The same in the API. One finding per rejection reads best:
 
 ```http
 POST /api/tasks/:id/reject
@@ -444,7 +390,7 @@ The full model — how a Task's checks merge over the Work's defaults, what `off
 
 Task detail carries one panel you never configure: an amber banner, between the status row and the description, listing the **accepted decisions** in the Work's Knowledge Base that this Task appears to re-litigate. It renders only when there is something to say — on the overwhelming majority of Tasks it is silent.
 
-The check is deterministic: a term-overlap heuristic (`term-overlap/v1`, no model call, no embeddings) run over the Task's title and description against the `class: decision`, `status: accepted` documents in that Task's Work KB. Each hit is tagged **Strong match** or **Possible match**, shows the terms it shares with the decision and the decision's rationale, and links straight to the document so you can read the call before spending a run re-arguing it. The banner re-runs whenever you save the description.
+The check is deterministic: a term-overlap heuristic (`term-overlap/v1`, no model call, no embeddings) run over the Task's title and description against the `class: decision`, `status: accepted` documents in that Task's Work KB. Each hit is tagged **Strong match** or **Possible match**, shows the terms it shares with the decision and the decision's rationale, and links straight to the document so you can read the call before spending a run re-arguing it. The banner re-runs whenever you save the title or the description.
 
 :::note Advisory only — nothing is blocked
 No Task action is gated, disabled or refused by this panel; it exists so you learn the question is already settled _before_ the work starts. If the call genuinely has changed, supersede the decision rather than working around it — see [Decisions & the Memory Review Queue](./memory-decisions.md).
@@ -460,13 +406,29 @@ Type `@` in the chat of a Task and pick a name: people who can already read this
 - An **Agent** you mention answers in the chat.
 - A name of somebody who cannot read the Task stays plain text, and that person is not told. Share the Task with them first.
 
+### Sending files in the chat {#files-in-the-chat}
+
+On a Task that is filed under a Work you can send files with a message: pick them with the paperclip, drop them on the message field or paste a screenshot. A file needs no text beside it. Its name and size stand below the message, a picture shows small, and everybody who can view the Work opens it with a click.
+
+- The files are stored with the Work, under the same rules as the **Attachments** of the Task: adding one takes the right to edit the Work, and the same sizes and types are allowed. They do not appear in the list of attachments.
+- When a file is refused, it stays above the button with the reason and is not sent. When the message itself cannot be sent, its text and files stay, so you can send it again.
+- An Agent you mention, also one that is at work on the Task right now, and an Agent that waits for your answer are told the name, type and size of each file, and open the ones they need [in the same way](#files-for-the-agent). A file that is gone is still named to them.
+- A question of an Agent is answered by a text, not by a file alone.
+- In the API, `attachments` of `POST /api/tasks/:id/chat` takes the ids of uploads of that Work.
+
+### Correcting your message
+
+For 5 minutes after you sent it, your own message has **Edit** below it. Change the text and press **Save**: the message then says _edited_, and its files stay. When the 5 minutes run out while you type, your text stays in the field, so you can copy it into a new message. A correction starts nothing: an Agent you add while correcting does not answer, mention it in a new message. In the API it is `PATCH /api/task-chat-messages/:id`.
+
 ## Editing a Task afterwards
 
-The detail page can edit the **description** (inline, with Save/Cancel), the **Work**, the **Mission**, the **Idea**, the extra repositories (**Also in**), the **Agent**, the **acceptance checks** and attempt budget, the **Task isolation** override, and the **recurring** schedule.
+The detail page can edit the **title**, the **priority**, the **labels**, the **description** (inline, with Save/Cancel), the **Work**, the **Mission**, the **Idea**, the extra repositories (**Also in**), the **Agent**, the **acceptance checks** and attempt budget, the **Task isolation** override, and the **recurring** schedule.
 
-:::caution The detail page shows title, priority and labels read-only
-No form on the Task detail page changes a Task's title, its priority or its labels once it exists. The API supports changing all three via `PATCH /api/tasks/:id`.
-:::
+- **Title**: click it, type, and press `Enter` or **Save**. `Escape` or **Cancel** brings the old title back. A title is one line of up to 200 characters and cannot be empty.
+- **Priority**: pick another one in the **Details** panel. It is saved at once.
+- **Labels**: type one in the **Details** panel and press `Enter` or **Add**, or several with commas between them. The cross on a label removes it. A label another person or an Agent added in the meantime stays.
+
+When a change is refused, the page says why and shows the old value again; a refused title stays in the field, so you can correct it. Only the Task's owner has these controls, everybody else who can open the Task reads the three as text. In the API it is `PATCH /api/tasks/:id`, where `labels` replaces the whole list.
 
 Attachments require a Work: the upload control is disabled on a Task that is not filed under one, and the API refuses the attach.
 
@@ -476,7 +438,7 @@ An Agent that works on the Task is told the name, type and size of each file att
 
 - It reads the text of PDF, Word, Excel, PowerPoint, CSV, HTML, Markdown, JSON, YAML, XML and plain text files, up to 25 MB each. A long file comes in parts of 20,000 characters. Of a document, table or page with more than 1 MB of text it gets the beginning, and the last part says that the rest is missing.
 - A picture or a scan has no text to read. The Agent says so: paste the part that matters into the description or the chat.
-- It opens the files of the Task it works on only while the person the run belongs to can see the Task and view its Work.
+- It opens the files of the Task it works on, and those sent in its chat, only while the person the run belongs to can see the Task and view its Work.
 - It is also told of the files of the Task's [Mission](./missions.md#attachments) and Idea, and of the ones on its own page, and opens them in the same way.
 - A run on one of your own computers still gets the names only.
 
@@ -567,6 +529,7 @@ next tick, never consumed. While the global stop flag is set the fan-out starts 
 - [Quality Gates](./quality-gates.md) — the acceptance checks a Task declares.
 - [Task Isolation](./task-isolation.md) — the per-Task branch an agent run works on.
 - [Merge Policy](./merge-policy.md) — what happens to that branch afterwards.
+- [Task Templates](./task-templates.md): start one Task or a whole tree from a template.
 - [Recurring Tasks](./recurring-tasks.md) — a Task that repeats on a schedule.
 - [Inbound Triggers](./inbound-triggers.md) — the Triggers tab: rules that create a Task every time something outside the platform happens.
 - [Decisions & the Memory Review Queue](./memory-decisions.md) — the accepted decisions the Task detail banner checks against.

@@ -17,11 +17,13 @@ import {
     AgentScope,
     AgentStatus,
     type AgentHaltDetail,
+    type AgentScorecardSource,
     type AgentTarget,
 } from '../../entities/agent.entity';
 import { AgentMembership } from '../../entities/agent-membership.entity';
 import { Task, TaskStatus } from '../../entities/task.entity';
 import { TaskAssignee } from '../../entities/task-assignee.entity';
+import { countForScorecards } from './agent-scorecard-counts.query';
 import { findLatestEndedRunsByAgent, type LatestEndedAgentRun } from './latest-agent-run.query';
 import { recurringTaskDriverIds, whereActiveRecurringTemplate } from './recurring-task-drivers';
 import { buildCaseInsensitiveLikeClause, prepareCaseInsensitiveContainsPattern } from '../utils';
@@ -427,7 +429,9 @@ export class AgentRepository {
         }
 
         const total = await qb.getCount();
-        qb.orderBy('agent.updatedAt', 'DESC')
+        // Agents saved in the same moment need the id as well: without it one of them can
+        // be on two pages of "Load more" and another on none.
+        qb.orderBy({ 'agent.updatedAt': 'DESC', 'agent.id': 'DESC' })
             .take(filter.limit ?? 50)
             .skip(filter.offset ?? 0);
         const rows = await qb.getMany();
@@ -570,6 +574,15 @@ export class AgentRepository {
         agentIds: readonly string[],
     ): Promise<Map<string, LatestEndedAgentRun>> {
         return findLatestEndedRunsByAgent(this.repository.manager, agentIds);
+    }
+
+    /** The numbers behind the counted metrics of Agent scorecards. See {@link countForScorecards}. */
+    async countForScorecards(
+        source: AgentScorecardSource,
+        agentIds: readonly string[],
+        window: { from: Date; to: Date },
+    ): Promise<Map<string, number>> {
+        return countForScorecards(this.repository.manager, source, agentIds, window);
     }
 
     async save(agent: Agent): Promise<Agent> {

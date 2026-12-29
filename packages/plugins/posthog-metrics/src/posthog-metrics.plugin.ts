@@ -44,6 +44,8 @@ import { PLUGIN_CAPABILITIES } from '@ever-works/plugin';
  *   day/week/month UTC window (params: `{ event: string }`).
  * - `active_users` — `count(DISTINCT person_id)` over a day/week/month
  *   UTC window.
+ * - `conversions`  — `count()` of the event named in the `conversionEvent`
+ *   setting; listed only once that setting is filled in.
  *
  * Pair it with a **personal API key scoped to `Query: Read`** only —
  * see the README for how to create one.
@@ -58,7 +60,8 @@ export const REQUEST_TIMEOUT_MS = 15_000;
 /** Metric ids served by this provider. */
 export const POSTHOG_METRIC_IDS = {
 	EVENT_COUNT: 'event_count',
-	ACTIVE_USERS: 'active_users'
+	ACTIVE_USERS: 'active_users',
+	CONVERSIONS: 'conversions'
 } as const;
 
 /** Windows that map to a `[from, to)` HogQL timestamp range filter. */
@@ -241,6 +244,13 @@ export class PostHogMetricsPlugin implements IMetricsProviderPlugin {
 				'x-secret': true,
 				'x-envVar': 'POSTHOG_PERSONAL_API_KEY',
 				'x-scope': 'user'
+			},
+			conversionEvent: {
+				type: 'string',
+				title: 'Conversion event',
+				description:
+					"Name of the event that counts as a conversion (e.g. 'demo_booked'). " +
+					'Fill it in to let Goals measure conversions; leave it empty otherwise.'
 			}
 		},
 		required: ['projectId', 'personalApiKey']
@@ -259,8 +269,8 @@ export class PostHogMetricsPlugin implements IMetricsProviderPlugin {
 		this.context = undefined;
 	}
 
-	async listMetrics(_settings?: PluginSettings): Promise<MetricDescriptor[]> {
-		return [
+	async listMetrics(settings?: PluginSettings): Promise<MetricDescriptor[]> {
+		const metrics: MetricDescriptor[] = [
 			{
 				id: POSTHOG_METRIC_IDS.EVENT_COUNT,
 				label: 'Event count',
@@ -288,6 +298,15 @@ export class PostHogMetricsPlugin implements IMetricsProviderPlugin {
 				supportedWindows: [...RANGE_WINDOWS]
 			}
 		];
+		if (this.resolveConversionEvent(settings)) {
+			metrics.push({
+				id: POSTHOG_METRIC_IDS.CONVERSIONS,
+				label: 'Conversions',
+				unit: 'count',
+				supportedWindows: [...RANGE_WINDOWS]
+			});
+		}
+		return metrics;
 	}
 
 	async getMetricValue(query: MetricQuery, settings?: PluginSettings): Promise<MetricSample> {
@@ -296,6 +315,8 @@ export class PostHogMetricsPlugin implements IMetricsProviderPlugin {
 				return this.readEventCount(query, settings);
 			case POSTHOG_METRIC_IDS.ACTIVE_USERS:
 				return this.readActiveUsers(query, settings);
+			case POSTHOG_METRIC_IDS.CONVERSIONS:
+				return this.readConversions(query, settings);
 			default:
 				throw new PostHogMetricsError(
 					'unknown_metric',
@@ -377,6 +398,7 @@ export class PostHogMetricsPlugin implements IMetricsProviderPlugin {
 				'',
 				'- **Event count** (`event_count`) — how many times a given event (e.g. `$pageview`, `signup`) occurred over a day, week, or month (UTC). Takes a `{ event }` parameter.',
 				'- **Active users** (`active_users`) — unique persons (`count(DISTINCT person_id)`) with at least one event over a day, week, or month (UTC).',
+				'- **Conversions** (`conversions`) — how many times the event in the **Conversion event** setting occurred. Offered once that setting is filled in.',
 				'',
 				'## Read-only by design',
 				'',
@@ -404,6 +426,27 @@ export class PostHogMetricsPlugin implements IMetricsProviderPlugin {
 			);
 		}
 
+		return this.countEvent(event, window, query, settings);
+	}
+
+	private async readConversions(query: MetricQuery, settings?: PluginSettings): Promise<MetricSample> {
+		const window = this.assertRangeWindow(query);
+		const event = this.resolveConversionEvent(settings);
+		if (!event) {
+			throw new PostHogMetricsError(
+				'invalid_settings',
+				`Metric '${POSTHOG_METRIC_IDS.CONVERSIONS}' needs the 'Conversion event' setting: the name of the event that counts as a conversion.`
+			);
+		}
+		return this.countEvent(event, window, query, settings);
+	}
+
+	private async countEvent(
+		event: string,
+		window: RangeWindow,
+		query: MetricQuery,
+		settings?: PluginSettings
+	): Promise<MetricSample> {
 		const { dateFrom, dateTo } = resolveWindowRange(window, query.windowAnchor);
 		return this.readScalarMetric(
 			query.metricId,
@@ -572,6 +615,12 @@ export class PostHogMetricsPlugin implements IMetricsProviderPlugin {
 			'PostHog project id not configured. ' +
 				'Set it in plugin settings or via the POSTHOG_PROJECT_ID environment variable.'
 		);
+	}
+
+	private resolveConversionEvent(settings?: PluginSettings): string | undefined {
+		const event = settings?.conversionEvent;
+		if (typeof event !== 'string') return undefined;
+		return event.trim() || undefined;
 	}
 
 	private resolvePersonalApiKey(settings?: PluginSettings, opts?: { optional: boolean }): string | undefined {

@@ -45,14 +45,14 @@ import { AgentBudgetRepository } from '../database/repositories/agent-budget.rep
 import { addInsertionOrderTieBreak } from '../database/insertion-order';
 import type { AgentBudget, AgentBudgetIntervalUnit } from '../entities/agent-budget.entity';
 import { AgentAttachmentRepository } from '../database/repositories/attachment.repositories';
-import { config } from '../config';
 import { findFreeSlug, isSameEntryName } from '../utils/free-slug';
 import { AGENT_SLUG_PREFIX } from './agent-slug';
 import { hasLetterOrDigit, slugifyOrHash } from '../utils/text.utils';
 import { isUniqueConstraintError } from '../utils/db-error.utils';
 import { toAgentDto, type AgentDto } from './types';
 import { computeNextHeartbeat } from './heartbeat-cron';
-import { validateScorecard } from './scorecard';
+import { agentStuckAfterMs } from './run-time-limit';
+import { toStoredScorecard, validateScorecard } from './scorecard';
 import { validateGuardrails, type AgentGuardrails } from './guardrails';
 // Merge-policy matrix (Wave 3, D4). The sanitizer is a pure contracts
 // helper (no Nest graph, no DB), so the agents module gains no runtime
@@ -60,6 +60,8 @@ import { validateGuardrails, type AgentGuardrails } from './guardrails';
 import {
     AGENT_BUDGET_CAP_CENTS_MAX,
     AGENT_INIT_SCRIPT_MAX_BYTES,
+    AGENT_RUN_TIME_LIMIT_MAX_SECONDS,
+    AGENT_RUN_TIME_LIMIT_MIN_SECONDS,
     sanitizeMergePolicyOverride,
     type MergePolicyOverride,
 } from '@ever-works/contracts';
@@ -226,6 +228,8 @@ export interface UpdateAgentInput {
      * (hard-reject) on write.
      */
     initScript?: string | null;
+    /** How long a run of this Agent may take, in seconds; `null` uses the deployment's limit. */
+    maxRunDurationSeconds?: number | null;
 }
 
 /**
@@ -384,6 +388,23 @@ export class AgentsService {
         } catch (err) {
             this.logger.warn(`Could not log ${actionType} for agent ${agent.id}: ${err}`);
         }
+    }
+
+    /** FR-44: a changed time limit is an Agent settings change in the activity log. */
+    private async logTimeLimitChange(
+        userId: string,
+        before: Agent,
+        patch: Partial<Agent>,
+    ): Promise<void> {
+        if (patch.maxRunDurationSeconds === undefined) return;
+        const from = before.maxRunDurationSeconds ?? null;
+        const to = patch.maxRunDurationSeconds;
+        if (from === to) return;
+        await this.logLifecycle(userId, before, ActivityActionType.AGENT_UPDATED, {
+            changedFields: ['maxRunDurationSeconds'],
+            from,
+            to,
+        });
     }
 
     /**
@@ -849,8 +870,9 @@ export class AgentsService {
                 const problem = validateScorecard(input.scorecard);
                 if (problem) throw new BadRequestException(problem);
             }
-            patch.scorecard =
-                input.scorecard && input.scorecard.length > 0 ? input.scorecard : null;
+            const scorecard = input.scorecard;
+            const hasMetrics = scorecard !== null && scorecard.length > 0;
+            patch.scorecard = hasMetrics ? toStoredScorecard(scorecard) : null;
         }
 
         // Merge-policy matrix (Wave 3, D4) — whole-object replace at THIS
@@ -890,10 +912,16 @@ export class AgentsService {
             }
         }
 
+        if (input.maxRunDurationSeconds !== undefined) {
+            assertValidTimeLimit(input.maxRunDurationSeconds);
+            patch.maxRunDurationSeconds = input.maxRunDurationSeconds;
+        }
+
         await this.agents.updateById(id, patch);
         await this.recordAgentEvent(id, 'agent.updated', {
             changedFields: agentDtoFieldsOf(patch),
         });
+        await this.logTimeLimitChange(userId, agent, patch);
 
         // Reconcile memberships if targets changed — every scope, for the
         // same reason `create` materializes them for every scope.
@@ -1314,9 +1342,8 @@ export class AgentsService {
      */
     private async isHeldByRun(agent: Agent): Promise<boolean> {
         if (!this.agentRunRepo || !agent.lastRunAt) return false;
-        const stuckTimeoutMs = config.agents.getStuckTimeoutMinutes() * 60_000;
         const claimAgeMs = Date.now() - agent.lastRunAt.getTime();
-        if (claimAgeMs >= stuckTimeoutMs) return false;
+        if (claimAgeMs >= agentStuckAfterMs(agent)) return false;
         const latestRun = await this.findLatestClaimingRun(this.agentRunRepo, agent.id);
         if (!latestRun) return false;
         const isUnfinished = UNFINISHED_RUN_STATUSES.includes(latestRun.status);
@@ -1934,6 +1961,19 @@ function agentDtoFieldsOf(patch: object): string[] {
                 .filter((field): field is string => Boolean(field)),
         ),
     ];
+}
+
+/** Defense in depth for non-HTTP callers: the API DTO already refuses these. */
+function assertValidTimeLimit(seconds: number | null): void {
+    if (seconds === null) return;
+    const isLongEnough = seconds >= AGENT_RUN_TIME_LIMIT_MIN_SECONDS;
+    const isShortEnough = seconds <= AGENT_RUN_TIME_LIMIT_MAX_SECONDS;
+    const isInRange = isLongEnough && isShortEnough;
+    if (!Number.isInteger(seconds) || !isInRange) {
+        throw new BadRequestException(
+            `maxRunDurationSeconds must be a whole number from ${AGENT_RUN_TIME_LIMIT_MIN_SECONDS} to ${AGENT_RUN_TIME_LIMIT_MAX_SECONDS}, or null for the default.`,
+        );
+    }
 }
 
 /** Defense in depth for non-HTTP callers: the API DTO already refuses these. */

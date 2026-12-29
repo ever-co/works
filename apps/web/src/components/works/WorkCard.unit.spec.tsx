@@ -89,6 +89,21 @@ describe('WorkCard status projection', () => {
     });
 });
 
+describe('WorkCard of a Project', () => {
+    const card = { id: 'w7', slug: 'office-move', name: 'Office move', gitProvider: 'github' };
+
+    it.each([
+        ['project', 0],
+        ['website', 1],
+    ])('shows a repository name and an item count for kind %s: %i', (kind, shown) => {
+        render(<WorkCard work={{ ...card, kind } as unknown as Work} />);
+
+        expect(screen.getByText('Office move')).toBeInTheDocument();
+        expect(screen.queryAllByText('office-move')).toHaveLength(shown);
+        expect(screen.queryAllByText('items')).toHaveLength(shown);
+    });
+});
+
 describe('WorkCard: the account before the slug', () => {
     it('is the one of the Work when its data was imported from another one', () => {
         const work = {

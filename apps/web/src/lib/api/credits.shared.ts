@@ -101,6 +101,20 @@ export function estimatePaygCents(credits: number, tiers: readonly PaygTier[]): 
     return Math.round(total);
 }
 
+/**
+ * Whole credits taken for what a provider charged, margin included (same
+ * arithmetic as the API's `creditsForProviderCostCents`).
+ */
+export function creditsForProviderCents(
+    costCents: number,
+    pricing: Pick<CreditsPricing, 'creditsPerDollar' | 'marginPercent'>,
+): number {
+    if (!Number.isFinite(costCents) || costCents <= 0) return 0;
+    const creditsPerCent = pricing.creditsPerDollar / 100;
+    const margin = 1 + pricing.marginPercent / 100;
+    return Math.ceil(costCents * creditsPerCent * margin);
+}
+
 export interface CreditLedgerRow {
     id: string;
     kind: CreditLedgerKind;

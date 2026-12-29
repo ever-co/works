@@ -11,6 +11,7 @@ import { ALL_NEW_CHIP_VALUES, type ChipType } from '@/lib/work-kinds/chip-values
 import { templatesAPI } from '@/lib/api/templates';
 import { missionsAPI, type MissionTemplateManifestView } from '@/lib/api/missions';
 import { getDisabledWorkKinds } from '@/lib/feature-flags/work-kinds';
+import { isProjectWorksEnabled } from '@/lib/feature-flags/project-works';
 import {
     blueprintHandoffFormHref,
     readEnabledBlueprintHandoff,
@@ -104,7 +105,10 @@ export default async function NewPage({ searchParams }: { searchParams: SearchPa
     // Fail-open: no PostHog config / errors / missing flags → everything
     // enabled. No cheap user id is available on this page, so we evaluate
     // against the 'anonymous' distinct id (fine for global on/off flags).
-    const disabledSet = await getDisabledWorkKinds(ALL_NEW_CHIP_VALUES);
+    const [disabledSet, projectWorksEnabled] = await Promise.all([
+        getDisabledWorkKinds(ALL_NEW_CHIP_VALUES),
+        isProjectWorksEnabled(),
+    ]);
     const disabledKinds = Array.from(disabledSet);
 
     // A kind disabled by a feature flag must not be preselectable via the
@@ -157,6 +161,7 @@ export default async function NewPage({ searchParams }: { searchParams: SearchPa
             missionTemplate={missionTemplate}
             missionTemplateDescription={missionTemplateDescription}
             disabledKinds={disabledKinds}
+            projectWorksEnabled={projectWorksEnabled}
         />
     );
 }

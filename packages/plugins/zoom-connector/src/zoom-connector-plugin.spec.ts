@@ -358,6 +358,21 @@ describe('ZoomConnectorPlugin', () => {
 			expect(second.nextCursor).toBeDefined();
 		});
 
+		it('pages on past the bound of the first pull', async () => {
+			listAllRecordingsMock.mockResolvedValue({ meetings: [], next_page_token: 'more' });
+			const window = { since: '2026-05-01T00:00:00.000Z', until: '2026-05-10T00:00:00.000Z' };
+
+			const first = await plugin.backfill({ ...window, settings: SETTINGS });
+			const position = JSON.parse(first.nextCursor as string);
+			const later = await plugin.backfill({
+				...window,
+				cursor: JSON.stringify({ ...position, b: ZOOM_BACKFILL_MAX_PAGES }),
+				settings: SETTINGS
+			});
+
+			expect(JSON.parse(later.nextCursor as string)).toMatchObject({ from: window.since, n: 'more' });
+		});
+
 		it('defaults `until` to now and normalizes an inverted window to a no-op', async () => {
 			listAllRecordingsMock.mockResolvedValue(emptyPage());
 

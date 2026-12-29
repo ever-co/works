@@ -380,6 +380,38 @@ describe('MissionsService', () => {
             return m.id;
         }
 
+        it('tells the owner only when somebody else completes the Mission', async () => {
+            const notifyMissionCompleted = jest.fn().mockResolvedValue(undefined);
+            Object.assign(service, { notifications: { notifyMissionCompleted } });
+            const byOwner = await seedActive();
+            const byIntegration = await seedActive();
+
+            await service.complete('u1', byOwner);
+            await service.complete('u1', byIntegration, null, undefined, 'Office sync');
+
+            expect(notifyMissionCompleted.mock.calls).toEqual([
+                [
+                    {
+                        userId: 'u1',
+                        missionId: byIntegration,
+                        missionTitle: 't',
+                        completedBy: 'Office sync',
+                    },
+                ],
+            ]);
+        });
+
+        it('completes the Mission when the owner cannot be told', async () => {
+            const notifyMissionCompleted = jest.fn().mockRejectedValue(new Error('no database'));
+            Object.assign(service, { notifications: { notifyMissionCompleted } });
+            jest.spyOn(service['logger'], 'warn').mockImplementation(() => undefined);
+            const id = await seedActive();
+
+            const dto = await service.complete('u1', id, null, undefined, 'Office sync');
+
+            expect(dto.status).toBe(MissionStatus.COMPLETED);
+        });
+
         /** Filter log() calls by actionType so these tests stay green if
          *  more lifecycle emits (e.g. mission_created) get wired later. */
         function logCalls(type: ActivityActionType) {

@@ -443,9 +443,10 @@ export class LinearConnectorPlugin implements IConnectorPlugin, IEventSourcePlug
 	 * over-wide window costs duplicate deliveries, which the pipeline
 	 * drops — never wrong data.
 	 *
-	 * The per-phase page bound (`LINEAR_BACKFILL_MAX_PAGES`) applies here
-	 * too: one call fetches ONE page and hands back a cursor, so a large
-	 * workspace can never turn a backfill into an unbounded crawl.
+	 * One call fetches ONE page and hands back a cursor. The caller decides how
+	 * many pages it asks for, so the page bound of the first pull
+	 * (`LINEAR_BACKFILL_MAX_PAGES`) does not apply: it would end the sweep early
+	 * and call it complete.
 	 */
 	async backfill(input: EventSourceBackfillInput): Promise<EventSourceBackfillResult> {
 		const sinceMs = Date.parse(input.since);
@@ -456,14 +457,12 @@ export class LinearConnectorPlugin implements IConnectorPlugin, IEventSourcePlug
 		}
 
 		// Resume the caller's cursor, or open the sweep on the issues
-		// phase. `f: 1` marks it a backfill sweep so the page bound
-		// engages.
+		// phase.
 		const cursor =
 			input.cursor ??
 			JSON.stringify({
 				p: 'issues',
 				s: new Date(sinceMs).toISOString(),
-				f: 1 as const,
 				b: 0
 			} satisfies LinearPullCursor);
 

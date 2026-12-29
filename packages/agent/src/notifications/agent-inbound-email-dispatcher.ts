@@ -98,6 +98,8 @@ export interface InboundEmailAttachment {
     /** Base64-encoded content. */
     readonly content: string;
     readonly cid?: string;
+    /** Set for a file the platform could not keep: its `content` is empty, and it is listed only. */
+    readonly leftOut?: { readonly size: number; readonly reason: string };
 }
 
 /** EW-P4-3 — what the attachment store is asked to keep. */
@@ -204,10 +206,16 @@ export interface InboundEmailTaskAppendInput extends InboundEmailTaskSpawnerInpu
     taskId: string;
 }
 
+export interface InboundEmailTaskResult {
+    taskId: string;
+    /** The spawner told the owner about this email itself, so nobody else does. */
+    ownerTold?: boolean;
+}
+
 export interface InboundEmailTaskSpawner {
     spawnTaskForInboundEmail(
         input: InboundEmailTaskSpawnerInput,
-    ): Promise<{ taskId: string } | null>;
+    ): Promise<InboundEmailTaskResult | null>;
     /**
      * EW-P4-3 — optional: hand a threaded reply to the Task it belongs to
      * instead of spawning a new one. Answers the Task id when the reply was
@@ -217,7 +225,7 @@ export interface InboundEmailTaskSpawner {
      */
     appendInboundEmailToTask?(
         input: InboundEmailTaskAppendInput,
-    ): Promise<{ taskId: string } | null>;
+    ): Promise<InboundEmailTaskResult | null>;
 }
 
 export const INBOUND_EMAIL_TASK_SPAWNER = 'INBOUND_EMAIL_TASK_SPAWNER' as const;

@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Brackets, Repository, type SelectQueryBuilder } from 'typeorm';
+import { Brackets, LessThan, Like, Repository, type SelectQueryBuilder } from 'typeorm';
 import {
     SKILL_CARD_STATES,
     SKILL_CARD_STATES_NEEDING_ATTENTION,
@@ -581,5 +581,49 @@ export class SkillRepository {
     // skill (cross-user IDOR). Additive: `deleteById` is retained.
     async deleteByIdAndUser(id: string, userId: string): Promise<void> {
         await this.repository.delete({ id, userId });
+    }
+
+    /** The Skill drafted from this run, if there is one. */
+    async findByCapturedRun(runId: string, userId: string): Promise<Skill | null> {
+        return this.repository.findOne({ where: { capturedFromRunId: runId, userId } });
+    }
+
+    /**
+     * Write to a draft that has no text yet, and only while its `contentHash`
+     * is still the mark the caller read. Returns false when somebody else
+     * wrote to it, took it over or deleted it in the meantime.
+     */
+    async updateUnwrittenDraft(
+        id: string,
+        userId: string,
+        mark: string,
+        data: Partial<Skill>,
+    ): Promise<boolean> {
+        const result = await this.repository.update(
+            { id, userId, contentHash: mark, reviewState: SKILL_REVIEW_STATE_PROPOSED },
+            data,
+        );
+        return (result.affected ?? 0) > 0;
+    }
+
+    /** Delete a draft that has no text yet, under the same condition. */
+    async deleteUnwrittenDraft(id: string, userId: string, mark: string): Promise<boolean> {
+        const result = await this.repository.delete({
+            id,
+            userId,
+            contentHash: mark,
+            reviewState: SKILL_REVIEW_STATE_PROPOSED,
+        });
+        return (result.affected ?? 0) > 0;
+    }
+
+    /** Delete the drafts nobody ever wrote a text for, asked for before `before`. */
+    async deleteForgottenDrafts(before: Date): Promise<number> {
+        const result = await this.repository.delete({
+            reviewState: SKILL_REVIEW_STATE_PROPOSED,
+            contentHash: Like('draft:%'),
+            createdAt: LessThan(before),
+        });
+        return result.affected ?? 0;
     }
 }

@@ -21,10 +21,40 @@ export interface CreateComposioTriggerInput {
     config?: Record<string, unknown>;
 }
 
+export type ComposioTriggerFieldKind =
+    'text' | 'integer' | 'number' | 'boolean' | 'choice' | 'list' | 'json';
+
+/** One setting of an event. The names and descriptions come from Composio, in English. */
+export interface ComposioTriggerField {
+    name: string;
+    label: string;
+    description?: string;
+    kind: ComposioTriggerFieldKind;
+    required: boolean;
+    choices?: Array<string | number>;
+    defaultValue?: string | number | boolean | string[];
+}
+
+/** An event of a toolkit that a trigger can wait for. */
+export interface ComposioTriggerType {
+    slug: string;
+    name: string;
+    description?: string;
+    needsWebhookSetup: boolean;
+    fields: ComposioTriggerField[];
+}
+
 export const composioTriggersAPI = {
     list: async (): Promise<ComposioTrigger[]> => {
         const response = await serverFetch<{ items: ComposioTrigger[] }>(
             '/plugins/composio/triggers',
+        );
+        return response.items ?? [];
+    },
+
+    listTypes: async (toolkitSlug: string): Promise<ComposioTriggerType[]> => {
+        const response = await serverFetch<{ items: ComposioTriggerType[] }>(
+            `/plugins/composio/trigger-types?toolkit=${encodeURIComponent(toolkitSlug)}`,
         );
         return response.items ?? [];
     },

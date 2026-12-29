@@ -102,6 +102,24 @@ describe('KbInheritedOverrideButton (row 38d)', () => {
         expect(pushMock).not.toHaveBeenCalled();
     });
 
+    it('says so and stays usable when the server cannot be reached', async () => {
+        actionMock.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+
+        render(
+            <KbInheritedOverrideButton workId="work-1" orgId="org-1" idOrPath="legal/privacy.md" />,
+        );
+
+        fireEvent.click(screen.getByTestId('kb-inherited-override-cta'));
+
+        const err = await screen.findByTestId('kb-inherited-override-error');
+        expect(err.textContent).toBe('inherited.overrideErrorFallback');
+        await waitFor(() =>
+            expect(screen.getByTestId('kb-inherited-override-cta').hasAttribute('disabled')).toBe(
+                false,
+            ),
+        );
+    });
+
     it('falls back to the i18n error key when the action returns no error message', async () => {
         actionMock.mockResolvedValueOnce({ success: false, error: '' });
 
