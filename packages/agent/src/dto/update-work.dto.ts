@@ -26,7 +26,7 @@ import { AcceptanceCheckDto } from './acceptance-check.dto';
 import { WorkRepoDeclaredCommandsDto } from './repo-declared-commands.dto';
 import { MergePolicyDto } from './merge-policy.dto';
 import { MarkdownReadmeConfigDto } from './create-work.dto';
-import { sanitizeName, sanitizeDescription } from '../utils/sanitize.util';
+import { sanitizeName } from '../utils/sanitize.util';
 
 export class UpdateWorkDto {
     @ApiPropertyOptional({ description: 'Display name for the work', maxLength: 100 })
@@ -36,11 +36,15 @@ export class UpdateWorkDto {
     @Transform(({ value }) => (typeof value === 'string' ? sanitizeName(value, 100) : value))
     name?: string;
 
-    @ApiPropertyOptional({ description: 'Brief description of the work', maxLength: 500 })
+    // The limit depends on the kind of the Work: `storableWorkDescription`, in the service.
+    @ApiPropertyOptional({
+        description:
+            'Brief description of the work: one line, cut at 500 characters. ' +
+            'A Project keeps up to 2,000 characters with its line breaks.',
+        maxLength: 2000,
+    })
     @IsString()
     @IsOptional()
-    @MaxLength(500)
-    @Transform(({ value }) => (typeof value === 'string' ? sanitizeDescription(value, 500) : value))
     description?: string;
 
     @ApiPropertyOptional({ description: 'Username or organization for repository ownership' })

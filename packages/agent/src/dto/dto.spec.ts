@@ -525,7 +525,7 @@ describe('agent/dto submodule', () => {
             expect(dto.websiteTemplateId).toBe('classic');
         });
 
-        it('Transform truncates name to 100 + description to 500 BEFORE validation (no MaxLength trip)', () => {
+        it('Transform truncates name to 100 BEFORE validation, and leaves the description to the service', () => {
             const dto = plainToInstance(UpdateWorkDto, {
                 name: 'a'.repeat(150),
                 description: 'b'.repeat(700),
@@ -533,7 +533,8 @@ describe('agent/dto submodule', () => {
             // Same sanitize pipeline as CreateWorkDto: oversized input is
             // silently truncated, so MaxLength never trips.
             expect((dto.name ?? '').length).toBeLessThanOrEqual(100);
-            expect((dto.description ?? '').length).toBeLessThanOrEqual(500);
+            // How much of it is kept depends on the kind of the Work (`storableWorkDescription`).
+            expect(dto.description).toHaveLength(700);
         });
     });
 
