@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { SafetyModule as AgentSafetyModule } from '@ever-works/agent/safety';
+import { AgentApprovalsModule } from '@ever-works/agent/agent-approvals';
 import { DatabaseModule } from '@ever-works/agent/database';
 import { DistributedTaskLockService } from '@ever-works/agent/cache';
 import { SafetyController } from './safety.controller';
@@ -24,7 +25,7 @@ import { HumanActorGuard } from './guards/human-actor.guard';
  * imported `DatabaseModule`, so the nightly prune needs its own binding.
  */
 @Module({
-    imports: [AgentSafetyModule, DatabaseModule],
+    imports: [AgentSafetyModule, AgentApprovalsModule, DatabaseModule],
     controllers: [SafetyController],
     providers: [HumanActorGuard, SafetyRefusalPruneService, DistributedTaskLockService],
     exports: [AgentSafetyModule],
