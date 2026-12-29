@@ -2517,6 +2517,24 @@ describe('TriggerInternalController', () => {
             expect(answer.prompt).toBeUndefined();
         });
 
+        it('names the turn of a run, so that a job that began again gets its result', async () => {
+            agentRunService.execute = jest.fn().mockResolvedValue({ status: 'dispatched' });
+            controller.onModuleInit();
+            const askForTurn = async (turn: unknown) => {
+                await controller.startOrAskRemote(VALID_SECRET, {
+                    name: 'AgentRunService',
+                    method: 'execute',
+                    args: superjson.serialize([{ runId: RUN_ID, turn }]) as any,
+                    callId: CALL_ID,
+                });
+                return ask.mock.calls.at(-1)[0].resultKey;
+            };
+
+            await expect(askForTurn(2)).resolves.toBe('turn-2');
+            await expect(askForTurn(undefined)).resolves.toBeUndefined();
+            await expect(askForTurn('2:other')).resolves.toBeUndefined();
+        });
+
         it.each([
             ['a wrong secret', 'nope', echo, 'Invalid trigger secret'],
             [

@@ -282,14 +282,27 @@ function isAgentRunExecute(body: RemoteCallDto): boolean {
     return body.name === 'AgentRunService' && body.method === 'execute';
 }
 
+/** What the worker says about the run it asks for. Read from the wire, so nothing is certain. */
+function agentRunContextOf(body: RemoteCallDto): { runId?: unknown; turn?: unknown } {
+    if (!isAgentRunExecute(body)) return {};
+    const [context] = Array.isArray(body.args.json) ? body.args.json : [];
+    const isContext = typeof context === 'object' && context !== null;
+    return isContext ? context : {};
+}
+
 /** One loop at a time for a run, whichever job asks for it. Any other call is on its own. */
 function backgroundLockKey(body: RemoteBackgroundCallDto): string {
-    const ownKey = `${body.name}.${body.method}:${body.callId}`;
-    if (!isAgentRunExecute(body)) return ownKey;
-    const [context] = Array.isArray(body.args.json) ? body.args.json : [];
-    const runId = (context as { runId?: unknown } | undefined)?.runId;
+    const { runId } = agentRunContextOf(body);
     const isRunId = typeof runId === 'string' && CALL_ID_RE.test(runId);
-    return isRunId ? `agent-run:${runId}` : ownKey;
+    if (isRunId) return `agent-run:${runId}`;
+    return `${body.name}.${body.method}:${body.callId}`;
+}
+
+/** A job that began again asks for the same turn of its run, and must not pay for it twice. */
+function backgroundResultKey(body: RemoteBackgroundCallDto): string | undefined {
+    const { turn } = agentRunContextOf(body);
+    const isTurn = typeof turn === 'number' && Number.isInteger(turn) && turn > 0;
+    return isTurn ? `turn-${turn}` : undefined;
 }
 
 /** The assembled prompt can be very long, no job reads it, and the outcome is stored. */
@@ -1484,6 +1497,7 @@ export class TriggerInternalController implements OnModuleInit {
         return this.backgroundCalls.ask({
             callId: body.callId,
             lockKey: backgroundLockKey(body),
+            resultKey: backgroundResultKey(body),
             startsAgain: false,
             run: async () => {
                 const result = await invoke();

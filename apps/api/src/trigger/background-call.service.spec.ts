@@ -252,6 +252,24 @@ describe('BackgroundCallService', () => {
             expect(run).toHaveBeenCalledTimes(1);
         });
 
+        it('gives a finished result to a job that began again, and runs again after a failure', async () => {
+            const askFor = (callId: string, resultKey: string) =>
+                service.ask({ callId, lockKey: LOCK_KEY, run, startsAgain: false, resultKey });
+            run.mockResolvedValue('nine files changed');
+
+            await askFor('attempt-1', 'turn-1');
+            const again = await askFor('attempt-2', 'turn-1');
+
+            expect(again).toEqual({ status: 'done', result: 'nine files changed' });
+            expect(run).toHaveBeenCalledTimes(1);
+
+            run.mockRejectedValueOnce(new Error('the provider answered 503'));
+            await askFor('attempt-2', 'turn-2');
+            await askFor('attempt-3', 'turn-2');
+
+            expect(run).toHaveBeenCalledTimes(3);
+        });
+
         it('starts the next call once the one before it has ended', async () => {
             await startAndWait('attempt-1');
             await finishWith('written');

@@ -33,6 +33,12 @@ export interface BackgroundCall<T> {
      * answers `lost`, and an ask with another id is told the id of the call that is at work.
      */
     readonly startsAgain?: boolean;
+    /**
+     * The name of what this work makes. A finished result is kept under it as well, so a job
+     * that began again, and asks with an id of its own, gets the result instead of the work.
+     * A failure is not kept: the job's next attempt may do better.
+     */
+    readonly resultKey?: string;
 }
 
 /**
@@ -105,7 +111,12 @@ export class BackgroundCallService {
     }
 
     private async outcomeOf<T>(call: BackgroundCall<T>): Promise<BackgroundCallState<T> | null> {
-        const key = outcomeKey(call.lockKey, call.callId);
+        const own = await this.readOutcome<T>(outcomeKey(call.lockKey, call.callId));
+        if (own || !call.resultKey) return own;
+        return this.readOutcome<T>(outcomeKey(call.lockKey, call.resultKey));
+    }
+
+    private async readOutcome<T>(key: string): Promise<BackgroundCallState<T> | null> {
         const unstored = this.unstored.get(key) as BackgroundCallState<T> | undefined;
         if (unstored) return unstored;
         const outcome = await this.cache.get<BackgroundCallState<T>>(key);
@@ -120,13 +131,24 @@ export class BackgroundCallService {
         const key = outcomeKey(call.lockKey, call.callId);
         for (let attempt = 1; attempt <= STORE_ATTEMPTS; attempt++) {
             const isStored = await this.store(key, outcome, OUTCOME_TTL_MS);
-            if (isStored) return true;
+            if (isStored) {
+                await this.keepForTheNextJob(call, outcome);
+                return true;
+            }
             await pause(STORE_AGAIN_AFTER_MS);
         }
         this.logger.warn(`The outcome of ${call.lockKey} is kept in this process only`);
         this.unstored.set(key, outcome);
         setTimeout(() => this.unstored.delete(key), OUTCOME_TTL_MS).unref?.();
         return false;
+    }
+
+    private async keepForTheNextJob<T>(
+        call: BackgroundCall<T>,
+        outcome: BackgroundCallState<T>,
+    ): Promise<void> {
+        if (!call.resultKey || outcome.status !== 'done') return;
+        await this.store(outcomeKey(call.lockKey, call.resultKey), outcome, OUTCOME_TTL_MS);
     }
 
     /** The database cache swallows its own errors, so what was written is read back. */
