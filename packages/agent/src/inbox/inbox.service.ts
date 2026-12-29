@@ -35,7 +35,10 @@ import { AgentRunRepository } from '../database/repositories/agent-run.repositor
 import { RunSteeringService } from '../agents/run-steering.service';
 import { AgentApprovalsService } from '../agent-approvals/agent-approvals.service';
 import { approvalDecisionIsFinal } from '../agent-approvals/final-decision';
-import { HeldActionChangedException } from '../agent-approvals/held-action-check.service';
+import {
+    HeldActionChangedException,
+    HeldActionOverdueException,
+} from '../agent-approvals/held-action-check.service';
 import { AgentEscalationService } from '../agents/agent-escalation.service';
 import { NotificationService } from '../notifications/notification.service';
 import { ActivityLogService } from '../activity-log/activity-log.service';
@@ -1424,6 +1427,8 @@ export class InboxService implements InboxProducer {
         } catch (err) {
             // Not decided yet: the person has to look at what changed first.
             if (err instanceof HeldActionChangedException) throw err;
+            // Not decided and not decided elsewhere: the item must not read as answered.
+            if (err instanceof HeldActionOverdueException) throw err;
             if (err instanceof ConflictException) {
                 // Decided elsewhere (queue UI, chat tool) — the item is
                 // stale, not the human wrong. Record and move on.

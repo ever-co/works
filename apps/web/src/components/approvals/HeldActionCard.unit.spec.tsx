@@ -116,6 +116,15 @@ describe('HeldActionCard', () => {
 describe('ApprovalsQueue with a stopped action', () => {
     beforeEach(() => vi.clearAllMocks());
 
+    it('can not be approved after its last day', () => {
+        show(
+            <ApprovalsQueue initialApprovals={[held({ expiresAt: '2026-03-02T08:00:00.000Z' })]} />,
+        );
+
+        expect(screen.getByTestId('approval-approve-p1').hasAttribute('disabled')).toBe(true);
+        expect(screen.getByText(/^Nobody answered in time/)).toBeTruthy();
+    });
+
     it('asks to look again when something changed, then sends that change back', async () => {
         actions.approveHeldActionAction
             .mockResolvedValueOnce({ ok: false, staleReason: 'branchMoved:sha-2' })

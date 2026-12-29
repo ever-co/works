@@ -120,6 +120,20 @@ describe('My Decisions with a stopped action', () => {
         });
     });
 
+    it('offers no answer once the last day is over', async () => {
+        mocks.getApprovalAction.mockResolvedValue(PROPOSAL);
+        mocks.replyToHeldActionAction.mockRejectedValue(new Error('too late'));
+        const onReplied = show();
+        fireEvent.click(await screen.findByLabelText('Approve and publish'));
+
+        vi.setSystemTime(new Date('2026-03-16T09:00:00.000Z'));
+        fireEvent.click(screen.getByTestId('inbox-send-reply'));
+
+        expect(await screen.findByText(/^Nobody answered in time/)).toBeTruthy();
+        expect(screen.queryByTestId('inbox-send-reply')).toBeNull();
+        expect(onReplied).not.toHaveBeenCalled();
+    });
+
     it('says when the content could not be read, and reads it again', async () => {
         mocks.getApprovalAction.mockResolvedValueOnce(null).mockResolvedValue(PROPOSAL);
         show();

@@ -1,5 +1,8 @@
 import { fitsItsFingerprint, HELD_ACTION_MAX_BYTES } from '../held-action';
-import { HeldActionChangedException } from '../held-action-check.service';
+import {
+    HeldActionChangedException,
+    HeldActionOverdueException,
+} from '../held-action-check.service';
 import { requiresIndividualDecision } from '../individual-decision';
 import { COMMIT, EMAIL, heldActionBench as setup, NOW, pinToday } from './held-action.fixture';
 
@@ -192,8 +195,7 @@ describe('HeldActionService', () => {
                 'p1',
                 {
                     title: 'Still waiting for your answer: Send "Offer for March" to ann@example.com',
-                    message:
-                        'Without an answer it is dropped on 2026-03-16 and nothing happens.',
+                    message: 'Without an answer it is dropped on 2026-03-16 and nothing happens.',
                 },
             ],
         ]);
@@ -210,7 +212,9 @@ describe('HeldActionService', () => {
         const id = (await hold())?.decisionId ?? '';
         jest.setSystemTime(afterDays(14));
 
-        await expect(approvals.decide('u1', id, 'approved')).rejects.toThrow('in time');
+        await expect(approvals.decide('u1', id, 'approved')).rejects.toBeInstanceOf(
+            HeldActionOverdueException,
+        );
 
         expect(table.rows[0].status).toBe('pending');
     });

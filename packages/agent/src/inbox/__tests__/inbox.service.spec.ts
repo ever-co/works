@@ -1,6 +1,7 @@
 import { BadRequestException, ConflictException, NotFoundException } from '@nestjs/common';
 import type { InboxAnswerEffect } from '@ever-works/contracts';
 import { resolveFeedActor, withDerivedActor } from '../../activity-log/feed-actor';
+import { HeldActionOverdueException } from '../../agent-approvals/held-action-check.service';
 import { composeFleetAnswerMessage, InboxService } from '../inbox.service';
 import type { InboxItem } from '../../entities/inbox-item.entity';
 import type { CreateInboxItemInput } from '../../database/repositories/inbox-item.repository';
@@ -777,6 +778,32 @@ describe('InboxService', () => {
 
             expect(approvals.decide).toHaveBeenCalledWith('u1', 'p1', 'rejected');
             expect(outcome.routed).toBe('rejected');
+        });
+
+        it('stays open when a stopped action is approved after its last day', async () => {
+            const store = makeStore([
+                makeRow({
+                    id: 'i1',
+                    kind: 'approval',
+                    proposalId: 'p1',
+                    options: [
+                        { id: 'approve', label: 'Approve' },
+                        { id: 'reject', label: 'Reject' },
+                    ],
+                }),
+            ]);
+            const approvals = {
+                decide: jest.fn(async () => {
+                    throw new HeldActionOverdueException();
+                }),
+            };
+            const { service } = build({ store, approvals });
+
+            await expect(service.reply('u1', 'i1', { optionId: 'approve' })).rejects.toBeInstanceOf(
+                HeldActionOverdueException,
+            );
+
+            expect((await store.findByProposalId('p1'))?.status).toBe('open');
         });
 
         it('reports already-decided (not a 409) when the proposal was decided elsewhere', async () => {

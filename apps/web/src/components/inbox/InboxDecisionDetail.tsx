@@ -24,6 +24,7 @@ import {
 import type { AgentActionRiskFlag } from '@/lib/api/agent-approvals';
 import { replyToHeldActionAction } from '@/app/actions/dashboard/inbox';
 import { HeldActionCard, useHeldActionApproveLabel } from '@/components/approvals/HeldActionCard';
+import { isHeldActionOver } from '@/components/approvals/held-action.shared';
 import type { ReplyInboxInput } from '@/lib/api/inbox';
 import { InboxAnswerSummary } from './InboxAnswerSummary';
 import { InboxAnswerUndo } from './InboxAnswerUndo';
@@ -111,13 +112,19 @@ export function InboxDecisionDetail({
     const sendHeldAnswer = async (answer: ReplyInboxInput) => {
         const isApproval = answer.optionId === 'approve';
         const confirmedChange = isApproval ? held?.staleReason : null;
-        const reply = await replyToHeldActionAction(decision.id, {
-            ...answer,
-            ...(confirmedChange ? { confirmedChange } : {}),
-        });
-        reload();
-        return reply.ok ? reply.outcome : null;
+        try {
+            const reply = await replyToHeldActionAction(decision.id, {
+                ...answer,
+                ...(confirmedChange ? { confirmedChange } : {}),
+            });
+            return reply.ok ? reply.outcome : null;
+        } finally {
+            reload();
+        }
     };
+
+    // Its card says that nobody answered in time, so there is nothing left to choose.
+    const isAnswerable = !held || !isHeldActionOver(held);
 
     const heldAnswer = held && {
         send: sendHeldAnswer,
@@ -371,14 +378,16 @@ export function InboxDecisionDetail({
                                 : tDecisions('detail.pendingOneUnnamed')}
                         </p>
                     )}
-                    <InboxReplyComposer
-                        key={decision.id}
-                        item={decision}
-                        requireReason
-                        onSendingChange={onSendingChange}
-                        onReplied={onReplied}
-                        {...heldAnswer}
-                    />
+                    {isAnswerable && (
+                        <InboxReplyComposer
+                            key={decision.id}
+                            item={decision}
+                            requireReason
+                            onSendingChange={onSendingChange}
+                            onReplied={onReplied}
+                            {...heldAnswer}
+                        />
+                    )}
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-border dark:border-border-dark pt-4">
                         <Button
                             variant="secondary"

@@ -21,7 +21,11 @@ import {
 import { Agent } from '../entities/agent.entity';
 import { approvalDecisionIsFinal } from './final-decision';
 import { isOverdueHeldAction, isWaitingHeldAction, type HeldActionColumns } from './held-action';
-import { HeldActionChangedException, HeldActionCheckService } from './held-action-check.service';
+import {
+    HeldActionChangedException,
+    HeldActionCheckService,
+    HeldActionOverdueException,
+} from './held-action-check.service';
 import { requiresIndividualDecision } from './individual-decision';
 // Leaf token file — no runtime graph (see inbox-producer.port.ts).
 import { INBOX_PRODUCER, type InboxProducer } from '../inbox/inbox-producer.port';
@@ -375,11 +379,7 @@ export class AgentApprovalsService {
         }
         const row = await this.requireOwned(userId, id);
         if (decision === 'approved' && isWaitingHeldAction(row)) {
-            if (isOverdueHeldAction(row)) {
-                throw new ConflictException(
-                    'Nobody decided about this in time, so it is dropped. Ask the Agent again.',
-                );
-            }
+            if (isOverdueHeldAction(row)) throw new HeldActionOverdueException();
             await this.requireUnchanged(row, options.confirmedChange ?? null);
         }
         if (row.status !== 'pending' || !(await this.claimDecision(row, userId, decision))) {
