@@ -1367,7 +1367,7 @@ describe('agentTaskExecuteTask — Task ownership IDOR guard', () => {
                 gateRunner.runChecks.mockResolvedValue(RED_RESULT);
                 runner.execute
                     .mockResolvedValueOnce({ status: 'dispatched' }) // initial loop
-                    .mockResolvedValueOnce({ status: 'cancelled' }); // iterate attempt
+                    .mockResolvedValueOnce({ status: 'dispatch-failed' }); // iterate attempt
 
                 const result = await registeredConfig.run(basePayload(OWNED_TASK_ID));
 
@@ -1394,6 +1394,135 @@ describe('agentTaskExecuteTask — Task ownership IDOR guard', () => {
                 expect(runner.checkBudget).not.toHaveBeenCalled();
                 expect(gateRunner.runChecks).toHaveBeenCalledTimes(1);
                 expect(result).toMatchObject({ status: 'completed', reason: 'gate-red' });
+            });
+        });
+
+        describe('the one end of a run with a workspace', () => {
+            const RED = {
+                gateStatus: 'red',
+                results: [{ id: 'build', status: 'red', exitCode: 1, durationMs: 12 }],
+            };
+            let row: { id: string; status: string; summary: string | null; error: string | null };
+            let ends: string[];
+
+            const end = (status: string, patch: Partial<typeof row>) => {
+                if (row.status !== 'running') return;
+                row = { ...row, ...patch, status };
+                ends.push(status);
+            };
+            /** The Agent's part in the API: it writes the end, unless the job said it will. */
+            const agentAnswers = (status: string, summary = 'Changed nine files') =>
+                runner.execute.mockImplementationOnce(
+                    async (context: { hostEndsRun?: boolean }) => {
+                        const isGood = status === 'dispatched';
+                        if (isGood && !context.hostEndsRun) end('completed', { summary });
+                        if (status === 'interrupted') end('completed', { summary: 'Interrupted' });
+                        if (status === 'cancelled') end('cancelled', {});
+                        if (status === 'dispatch-failed') end('failed', { error: 'model down' });
+                        return { status, outcome: { summary } };
+                    },
+                );
+            const start = () => registeredConfig.run(basePayload(OWNED_TASK_ID));
+
+            beforeEach(() => {
+                useWorkTask();
+                taskWorkspace.provisionForRun.mockResolvedValue(WORKSPACE);
+                taskWorkspace.finalizeRun.mockResolvedValue({ outcome: 'pr-opened', prNumber: 7 });
+                resolveAcceptanceChecksMock.mockReturnValue([BUILD_CHECK]);
+                resolveChecksPolicyMock.mockReturnValue('required');
+                resolveMaxGateAttemptsMock.mockReturnValue(2);
+                gateRunner.runChecks.mockResolvedValue({ gateStatus: 'green', results: [] });
+                row = { id: 'run-1', status: 'running', summary: null, error: null };
+                ends = [];
+                runs.findById.mockImplementation(async () => row);
+                runs.markCompleted.mockImplementation(async (_id: string, summary: string) =>
+                    end('completed', { summary }),
+                );
+                runs.markFailed.mockImplementation(async (_id: string, error: string) =>
+                    end('failed', { error }),
+                );
+            });
+
+            it('is written once the pull request is open', async () => {
+                agentAnswers('dispatched');
+                taskWorkspace.finalizeRun.mockImplementation(async () => {
+                    expect(row.status).toBe('running');
+                    return { outcome: 'pr-opened', prNumber: 7 };
+                });
+
+                await start();
+
+                expect(ends).toEqual(['completed']);
+                expect(row.summary).toBe('Changed nine files');
+                expect(runs.updateTelemetry).toHaveBeenLastCalledWith('run-1', {
+                    currentActivity: 'Opening the pull request',
+                });
+            });
+
+            it('is a failure with its reason when the pull request could not be opened', async () => {
+                agentAnswers('dispatched');
+                taskWorkspace.finalizeRun.mockRejectedValue(new Error('push refused'));
+
+                await start();
+
+                expect(ends).toEqual(['failed']);
+                expect(row.error).toBe('Workspace finalize failed: push refused');
+            });
+
+            it('is a failure with its reason when the checks could not run', async () => {
+                agentAnswers('dispatched');
+                gateRunner.runChecks.mockRejectedValue(new Error('rpc down'));
+
+                await start();
+
+                expect(ends).toEqual(['failed']);
+                expect(row.error).toBe('Quality gate execution failed: rpc down');
+            });
+
+            it('says what the checks said, after both tries of the one run', async () => {
+                agentAnswers('dispatched');
+                agentAnswers('dispatched', 'Tried again');
+                gateRunner.runChecks.mockResolvedValue(RED);
+
+                await start();
+
+                const turns = runner.execute.mock.calls.map(([context]) => context.turn);
+                expect(turns).toEqual([1, 2]);
+                expect(ends).toEqual(['completed']);
+                expect(row.summary).toContain('Quality gate red after 2 attempts: build');
+            });
+
+            it('is a failure on the Task too when the second try fails', async () => {
+                agentAnswers('dispatched');
+                agentAnswers('dispatch-failed');
+                gateRunner.runChecks.mockResolvedValue(RED);
+
+                await start();
+
+                expect(row).toMatchObject({ status: 'failed', error: 'model down' });
+                expect(runDenorm.recordTerminal.mock.calls).toEqual([
+                    [OWNED_TASK_ID, 'run-1', 'failed'],
+                ]);
+            });
+
+            it.each([
+                ['cancelled', 'cancelled'],
+                ['interrupted', 'completed'],
+            ])('asks nobody to decide when the second try was %s', async (status, expected) => {
+                agentAnswers('dispatched');
+                agentAnswers(status);
+                gateRunner.runChecks.mockResolvedValue(RED);
+
+                const result = await start();
+
+                expect(result).toMatchObject({ status });
+                expect(runDenorm.recordTerminal.mock.calls).toEqual([
+                    [OWNED_TASK_ID, 'run-1', expected],
+                ]);
+                expect(escalations.record).not.toHaveBeenCalled();
+                expect(taskChat.post.mock.calls[0][1]).toMatchObject({
+                    messageKey: 'deliveryPosts.runInterruptedSaved',
+                });
             });
         });
 
