@@ -44,7 +44,7 @@ export function ItemPicturesDialog({ workId, missingCount, run }: ItemPicturesDi
                 <PicturesProgressNote progress={progress} workId={workId} />
 
                 <DialogFooter>
-                    <Button variant="secondary" onClick={run.close}>
+                    <Button variant="ghost" onClick={run.close}>
                         {tRuns('close')}
                     </Button>
                     {canStart && (
