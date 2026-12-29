@@ -195,8 +195,8 @@ export function PluginSettings({
                         />
 
                         <div className="flex-1 min-w-0">
-                            <div className="flex items-start justify-between gap-4">
-                                <div>
+                            <div className="flex flex-col items-start gap-3 sm:flex-row sm:justify-between sm:gap-4">
+                                <div className="min-w-0 max-w-full">
                                     <div className="flex items-center gap-2.5 flex-wrap">
                                         <h1
                                             dir="auto"
