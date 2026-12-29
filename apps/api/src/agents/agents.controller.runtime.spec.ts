@@ -169,6 +169,7 @@ describe('AgentsController — runtime endpoints (FU-2)', () => {
         tasks = { getOne: jest.fn().mockResolvedValue({ id: taskId }) };
         activityLog = {
             log: jest.fn().mockResolvedValue(undefined),
+            logRunEnd: jest.fn().mockResolvedValue(undefined),
             findAgentEvents: jest.fn().mockResolvedValue({ activities: [], total: 0 }),
         };
         heartbeatTrigger = { enqueue: jest.fn() };
@@ -693,7 +694,8 @@ describe('AgentsController — runtime endpoints (FU-2)', () => {
 
         it('interrupt records an activity row for the acting user', async () => {
             await controller.interruptRun(auth, agentId, runId);
-            expect(activityLog.log).toHaveBeenCalledWith(
+            expect(activityLog.logRunEnd).toHaveBeenCalledWith(
+                runId,
                 expect.objectContaining({
                     userId: 'u1',
                     details: expect.objectContaining({ runId, control: 'interrupt' }),
@@ -970,7 +972,8 @@ describe('AgentsController — runtime endpoints (FU-2)', () => {
             agentRuns.cancel.mockResolvedValueOnce({ found: true, previousStatus: 'queued' });
             const result = await controller.cancelRun(auth, agentId, runId);
             expect(result.cancelled).toBe(true);
-            expect(activityLog.log).toHaveBeenCalledWith(
+            expect(activityLog.logRunEnd).toHaveBeenCalledWith(
+                runId,
                 expect.objectContaining({ actionType: 'agent_run_cancelled' }),
             );
         });
@@ -983,6 +986,7 @@ describe('AgentsController — runtime endpoints (FU-2)', () => {
             const result = await controller.cancelRun(auth, agentId, runId);
             expect(result.cancelled).toBe(false);
             expect(activityLog.log).not.toHaveBeenCalled();
+            expect(activityLog.logRunEnd).not.toHaveBeenCalled();
         });
 
         it('throws 404 when run-id not found', async () => {

@@ -71,6 +71,7 @@ import {
 } from '@ever-works/agent/tasks-domain';
 import {
     ActivityLogService,
+    type CreateActivityLogDto,
     ActivityActionType,
     ActivityStatus,
 } from '@ever-works/agent/activity-log';
@@ -312,6 +313,28 @@ function parseTimelineCursor(cursor?: string): AgentRunTimelineCursor | undefine
 
 function timelineCursorOf(log: AgentRunLog, tieBreak?: string): string {
     return `${log.createdAt.getTime()}_${tieBreak ?? log.id}`;
+}
+
+interface AgentActivity {
+    userId: string;
+    agentId: string;
+    actionType: ActivityActionType;
+    details?: Record<string, unknown>;
+}
+
+function agentActivityEntry(args: AgentActivity): CreateActivityLogDto {
+    return {
+        userId: args.userId,
+        action: args.actionType,
+        actionType: args.actionType,
+        status: ActivityStatus.COMPLETED,
+        summary: `agent ${args.agentId} — ${args.actionType}`,
+        details: {
+            ...(args.details ?? {}),
+            resourceType: 'agent',
+            resourceId: args.agentId,
+        },
+    };
 }
 
 @ApiTags('agents')
@@ -1323,11 +1346,9 @@ export class AgentsController {
             await (scope
                 ? this.steering.interrupt(runId, userId, scope)
                 : this.steering.interrupt(runId, userId));
-            void this.tryLog({
-                userId,
-                agentId,
-                actionType: ActivityActionType.AGENT_RUN_CANCELLED,
-                details: { runId, control: 'interrupt', source: 'pause' },
+            void this.tryLogRunStop(userId, agentId, runId, {
+                control: 'interrupt',
+                source: 'pause',
             });
         } catch (err) {
             this.logger.warn(`Agent ${agentId}: stop request for run ${runId} failed: ${err}`);
@@ -1818,11 +1839,8 @@ export class AgentsController {
             }
         }
         if (wasOpen) {
-            void this.tryLog({
-                userId: auth.userId,
-                agentId: id,
-                actionType: ActivityActionType.AGENT_RUN_CANCELLED,
-                details: { runId, previousStatus: result.previousStatus },
+            void this.tryLogRunStop(auth.userId, id, runId, {
+                previousStatus: result.previousStatus,
             });
             // Run orchestration (Wave 4 M2) — the cancel freed a concurrency
             // slot; promote the oldest parked run for the same Work. Fire-
@@ -1909,12 +1927,7 @@ export class AgentsController {
         const outcome = scope
             ? await steering.interrupt(runId, auth.userId, scope)
             : await steering.interrupt(runId, auth.userId);
-        void this.tryLog({
-            userId: auth.userId,
-            agentId: id,
-            actionType: ActivityActionType.AGENT_RUN_CANCELLED,
-            details: { runId, control: 'interrupt' },
-        });
+        void this.tryLogRunStop(auth.userId, id, runId, { control: 'interrupt' });
         return outcome;
     }
 
@@ -2291,26 +2304,31 @@ export class AgentsController {
         };
     }
 
-    private async tryLog(args: {
-        userId: string;
-        agentId: string;
-        actionType: ActivityActionType;
-        details?: Record<string, unknown>;
-    }): Promise<void> {
+    private async tryLog(args: AgentActivity): Promise<void> {
         if (!this.activityLog) return;
         try {
-            await this.activityLog.log({
-                userId: args.userId,
-                action: args.actionType,
-                actionType: args.actionType,
-                status: ActivityStatus.COMPLETED,
-                summary: `agent ${args.agentId} — ${args.actionType}`,
-                details: {
-                    ...(args.details ?? {}),
-                    resourceType: 'agent',
-                    resourceId: args.agentId,
-                },
-            });
+            await this.activityLog.log(agentActivityEntry(args));
+        } catch {
+            // best-effort — log failure should never break the request.
+        }
+    }
+
+    /** A run has one entry for how it ended: this adds how the person stopped it. */
+    private async tryLogRunStop(
+        userId: string,
+        agentId: string,
+        runId: string,
+        details: Record<string, unknown>,
+    ): Promise<void> {
+        if (!this.activityLog) return;
+        const entry = agentActivityEntry({
+            userId,
+            agentId,
+            actionType: ActivityActionType.AGENT_RUN_CANCELLED,
+            details: { runId, ...details },
+        });
+        try {
+            await this.activityLog.logRunEnd(runId, entry);
         } catch {
             // best-effort — log failure should never break the request.
         }

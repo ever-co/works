@@ -1,7 +1,6 @@
 import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
 import { AgentIdleBehavior, type Agent } from '../entities/agent.entity';
 import type { AgentRun } from '../entities/agent-run.entity';
-import { ownershipScopeOf, type OwnershipScope } from '../database/ownership-scope';
 import { AgentRepository } from '../database/repositories/agent.repository';
 import { AgentRunRepository } from '../database/repositories/agent-run.repository';
 import { AgentRunLogRepository } from '../database/repositories/agent-run-log.repository';
@@ -17,7 +16,9 @@ import { SkillRepository } from '../database/repositories/skill.repository';
 import { SkillFileRepository } from '../database/repositories/skill-file.repository';
 import { buildInvokedSkillBlock, parseSlashInvocation } from '../skills/skill-invocation';
 import { ActivityLogService } from '../activity-log/activity-log.service';
+import { runActivityKey } from '../activity-log/run-activity-key';
 import { ActivityActionType, ActivityStatus } from '../entities/activity-log.types';
+import { earliestEntryOf, runActivityEntry } from './agent-run-activity';
 import {
     PromptAssemblerService,
     estimateTokens,
@@ -540,7 +541,6 @@ export class AgentRunService {
                     },
                 })
                 .catch(() => undefined);
-            await this.logRunEnded(context, agent, message);
             return {
                 runId: context.runId,
                 status: 'dispatch-failed',
@@ -571,13 +571,7 @@ export class AgentRunService {
                 .catch(() => undefined);
             // The feed line says the AGENT reached its limit: untrue for the account's cap,
             // which its owner is told about once by a notification.
-            if (!isAccountStop) {
-                await this.logActivity({
-                    userId: agent.userId,
-                    agentId: agent.id,
-                    actionType: ActivityActionType.AGENT_BUDGET_EXCEEDED,
-                });
-            }
+            if (!isAccountStop) await this.logBudgetStop(context.runId, agent);
             return { runId: context.runId, status: 'budget-blocked', budgetCheck };
         }
 
@@ -2341,7 +2335,6 @@ export class AgentRunService {
         if (outcome.errored) {
             await this.writeFailure(context.runId, outcome).catch(() => undefined);
             await this.tryCloseMemorySession(memorySessionId, context, agent ?? null);
-            await this.logRunEnded(context, agent, outcome.errorMessage ?? 'Agent run errored');
             return { runId: context.runId, status: 'failed' };
         }
 
@@ -2385,11 +2378,6 @@ export class AgentRunService {
                     .markFailed(context.runId, 'The reply could not be stored in the Conversation')
                     .catch(() => undefined);
                 await this.tryCloseMemorySession(memorySessionId, context, agent ?? null);
-                await this.logRunEnded(
-                    context,
-                    agent,
-                    'The reply could not be stored in the Conversation',
-                );
                 return { runId: context.runId, status: 'failed' };
             }
         }
@@ -2405,8 +2393,6 @@ export class AgentRunService {
             await this.markAwaitingInput(context.runId, true);
         }
         await this.tryCloseMemorySession(memorySessionId, context, agent ?? null);
-
-        await this.logRunEnded(context, agent, null, summary);
 
         let finishedTaskStatus: string | undefined;
 
@@ -3339,86 +3325,53 @@ export class AgentRunService {
         await this.logRunEntry(context, agent, run, 'started');
     }
 
-    /** AW-04 FR-53 and FR-54: `errorMessage` is `null` for a run that did its work. */
-    private async logRunEnded(
-        context: AgentRunContext,
-        agent: Agent | null | undefined,
-        errorMessage: string | null,
-        summary: string | null = null,
-    ): Promise<void> {
-        const run = await this.readRunForActivity(context.runId);
-        const reason = errorMessage ?? failureOfStoppedRun(run);
-        const failed = reason !== null;
-        if (isScheduledRun(context, run)) {
-            await this.logActivity({
-                userId: context.userId,
-                agentId: context.agentId,
-                actionType: failed
-                    ? ActivityActionType.AGENT_HEARTBEAT_FAILED
-                    : ActivityActionType.AGENT_HEARTBEAT_COMPLETED,
-                status: failed ? ActivityStatus.FAILED : ActivityStatus.COMPLETED,
-                ownership: agent ? ownershipScopeOf(agent) : undefined,
-                details: {
-                    runId: context.runId,
-                    ...(failed ? { errorMessage: reason } : { summary }),
-                },
-            });
-            return;
-        }
-        if (!agent) return;
-        // Cancelled while the last answer was on its way: the person stopped it, it did not finish.
-        if (run?.status === 'cancelled') return;
-        if (failed) {
-            await this.logRunEntry(context, agent, run, 'failed', { errorMessage: reason });
-            return;
-        }
-        await this.logRunEntry(context, agent, run, 'completed');
-    }
-
     /**
      * One entry when a run starts and one when it ends. A job that is retried,
      * and a run that executes again after a red quality gate, reach this twice
-     * for the same run: the key keeps the first entry (AW-04 FR-56). The person
-     * and the Organization come from the Agent, since a run has no request
-     * (FR-55).
+     * for the same run: the key keeps the first entry (AW-04 FR-56). How a run
+     * ended is written by `AgentRunActivityListener`, from the run's own row;
+     * here only what that row does not say.
      */
     private async logRunEntry(
         context: AgentRunContext,
         agent: Agent,
         run: AgentRun | null,
-        phase: RunActivityPhase,
+        phase: 'started' | 'failed',
         details: Record<string, unknown> = {},
     ): Promise<void> {
         if (!this.activityLog) return;
-        const { actionType, words } = RUN_ACTIVITY[phase];
         const moment = phase === 'started' ? 'started' : 'ended';
+        const subject = {
+            id: context.runId,
+            triggerKind: run?.triggerKind ?? context.kind,
+            taskId: context.taskId,
+        };
+        const entry = {
+            ...runActivityEntry(agent, subject, phase, details),
+            ingestEventId: runActivityKey(context.runId, moment),
+        };
         try {
-            await this.activityLog.logOnce(
-                {
-                    userId: agent.userId,
-                    tenantId: agent.tenantId ?? null,
-                    organizationId: agent.organizationId ?? null,
-                    actorKind: 'agent',
-                    actorAgentId: agent.id,
-                    actorLabel: agent.name,
-                    action: actionType,
-                    actionType,
-                    status: phase === 'failed' ? ActivityStatus.FAILED : ActivityStatus.COMPLETED,
-                    summary: `${agent.name} ${words}`,
-                    details: {
-                        ...details,
-                        runId: context.runId,
-                        triggerKind: run?.triggerKind ?? context.kind,
-                        ...(context.taskId ? { taskId: context.taskId } : {}),
-                        resourceType: 'agent',
-                        resourceId: agent.id,
-                    },
-                    ingestEventId: `run:${context.runId}:${moment}`,
-                },
-                earliestEntryOf(run),
-            );
+            await this.activityLog.logOnce(entry, earliestEntryOf(run));
         } catch (err) {
-            this.logger.warn(`Run ${context.runId}: "${words}" was not logged: ${err}`);
+            this.logger.warn(`Run ${context.runId}: that it ${moment} was not logged: ${err}`);
+        }
+    }
+
+    /** A refused run ends as "reached its budget limit", in place of a plain failure. */
+    private async logBudgetStop(runId: string, agent: Agent): Promise<void> {
+        if (!this.activityLog) return;
+        const actionType = ActivityActionType.AGENT_BUDGET_EXCEEDED;
+        try {
+            await this.activityLog.logRunEnd(runId, {
+                userId: agent.userId,
+                action: actionType,
+                actionType,
+                status: ActivityStatus.COMPLETED,
+                summary: `agent ${agent.id} — ${actionType}`,
+                details: { runId, resourceType: 'agent', resourceId: agent.id },
+            });
+        } catch (err) {
+            this.logger.warn(`Run ${runId}: its budget stop was not logged: ${err}`);
         }
     }
 
@@ -3437,13 +3390,6 @@ export class AgentRunService {
         skillId?: string;
         actionType: ActivityActionType;
         details?: Record<string, unknown>;
-        // Schedules P2 — heartbeat-run coverage needs a FAILED variant so a
-        // failed scheduled run doesn't masquerade as COMPLETED in the
-        // Activity status summary cards. Defaults to COMPLETED so every
-        // existing caller is unchanged.
-        status?: ActivityStatus;
-        /** AW-04 FR-55: a worker has no request that says whose Organization this is. */
-        ownership?: OwnershipScope;
     }): Promise<void> {
         if (!this.activityLog) return;
         try {
@@ -3454,10 +3400,9 @@ export class AgentRunService {
             const resourceId = args.skillId ?? args.agentId;
             await this.activityLog.log({
                 userId: args.userId,
-                ...(args.ownership ?? {}),
                 action: args.actionType,
                 actionType: args.actionType,
-                status: args.status ?? ActivityStatus.COMPLETED,
+                status: ActivityStatus.COMPLETED,
                 summary: `${resourceType} ${resourceId} — ${args.actionType}`,
                 details: { ...(args.details ?? {}), resourceType, resourceId },
             });
@@ -3469,34 +3414,10 @@ export class AgentRunService {
 
 // ── Helpers ────────────────────────────────────────────────────────
 
-type RunActivityPhase = 'started' | 'completed' | 'failed';
-
-const RUN_ACTIVITY: Record<RunActivityPhase, { actionType: ActivityActionType; words: string }> = {
-    started: { actionType: ActivityActionType.AGENT_RUN_STARTED, words: 'started a run' },
-    completed: { actionType: ActivityActionType.AGENT_RUN_COMPLETED, words: 'finished a run' },
-    failed: { actionType: ActivityActionType.AGENT_RUN_FAILED, words: 'had a run fail' },
-};
-
-/** Room for a database that rounds the times it stores. */
-const RUN_ENTRY_SLACK_MS = 60_000;
-
 /** Run now sends the same message as the schedule: only the run itself says who asked for it. */
 function isScheduledRun(context: AgentRunContext, run: AgentRun | null): boolean {
     if (context.kind !== 'heartbeat') return false;
     return !run?.triggerKind || run.triggerKind === 'heartbeat';
-}
-
-/** Why a run failed that was stopped, at its time limit for one, while its last answer came in. */
-function failureOfStoppedRun(run: AgentRun | null): string | null {
-    if (run?.status !== 'failed') return null;
-    return run.errorMessage ?? 'Agent run errored';
-}
-
-/** No entry of a run is older than the run. */
-function earliestEntryOf(run: AgentRun | null): Date | undefined {
-    if (!run?.createdAt) return undefined;
-    const created = new Date(run.createdAt).getTime();
-    return new Date(created - RUN_ENTRY_SLACK_MS);
 }
 
 /** The line a caller sends comes first and stays as it is: the tools use its ids. */

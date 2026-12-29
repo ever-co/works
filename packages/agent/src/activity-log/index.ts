@@ -1,5 +1,6 @@
 export { ActivityLogModule } from './activity-log.module';
 export { ActivityLogService } from './activity-log.service';
+export { runActivityKey, type RunActivityMoment } from './run-activity-key';
 export * from './activity-log-analytics-dispatcher';
 export {
     ActivityActionType,

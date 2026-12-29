@@ -22,6 +22,7 @@ import { Mission } from '../../entities/mission.entity';
 import { Task } from '../../entities/task.entity';
 import { Work } from '../../entities/work.entity';
 import { RUN_COST_SETTLER, type RunCostSettler } from '../run-cost-settler';
+import { AGENT_RUN_STARTED_EVENT, type AgentRunStartedEvent } from '../agent-run-started.event';
 import { AGENT_RUN_TERMINAL_EVENT, type AgentRunTerminalEvent } from '../agent-run-terminal.event';
 import { ownershipSqlPredicate, ownershipWhereWith, type OwnershipScope } from '../ownership-scope';
 import { databaseClockOffsetMs } from '../database-clock';
@@ -1065,13 +1066,25 @@ export class AgentRunRepository {
             .andWhere('status IN (:...statuses)', { statuses: NON_TERMINAL })
             .execute();
         const ok = (result.affected ?? 0) > 0;
-        if (!ok) await this.warnTerminalNoOp(runId, 'markStarted');
+        if (ok) await this.emitStarted(runId);
+        else await this.warnTerminalNoOp(runId, 'markStarted');
         return ok;
     }
 
     /** Keep the time limit a run starts with, so its receipt can name it afterwards. */
     async recordTimeLimit(runId: string, limitSeconds: number): Promise<void> {
         await this.repository.update(runId, { effectiveTimeoutSeconds: limitSeconds });
+    }
+
+    private async emitStarted(runId: string): Promise<void> {
+        if (!this.events) return;
+        const event: AgentRunStartedEvent = { runId };
+        try {
+            await this.events.emitAsync(AGENT_RUN_STARTED_EVENT, event);
+        } catch (err) {
+            const reason = err instanceof Error ? err.message : String(err);
+            this.logger.warn(`AgentRun ${runId}: started event listener failed: ${reason}`);
+        }
     }
 
     /**
