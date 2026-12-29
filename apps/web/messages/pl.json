@@ -7344,7 +7344,7 @@
                 "signedInPlaces": {
                     "title": "Gdzie jesteś zalogowany",
                     "subtitle": "Te przeglądarki i aplikacje są zalogowane na Twoim koncie. Wyloguj te, których już nie używasz.",
-                    "browserOnSystem": "{browser} w systemie {system}",
+                    "browserOnSystem": "{browser}, {system}",
                     "unknownPlace": "Nieznana przeglądarka lub aplikacja",
                     "thisDevice": "To urządzenie",
                     "signedInOn": "Zalogowano {date}",

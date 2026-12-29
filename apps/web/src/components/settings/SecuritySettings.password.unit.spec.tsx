@@ -64,6 +64,17 @@ describe('the password part of the security settings', () => {
         expect(screen.getByRole('button', { name: 'Send me a link' })).toBeInTheDocument();
     });
 
+    it('keeps the page and the button when the connection is lost', async () => {
+        mocks.sendMyPasswordLink.mockRejectedValue(new TypeError('Failed to fetch'));
+        renderSettings('missing');
+
+        fireEvent.click(screen.getByRole('button', { name: 'Send me a link' }));
+
+        const tryAgain = expect.stringMatching(/try again/i);
+        await vi.waitFor(() => expect(mocks.toastError).toHaveBeenCalledWith(tryAgain));
+        expect(await screen.findByRole('button', { name: 'Send me a link' })).toBeEnabled();
+    });
+
     it('sends a temporary account to the page where it is saved', () => {
         renderSettings('temporary');
 

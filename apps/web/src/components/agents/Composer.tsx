@@ -139,7 +139,7 @@ function ComposerForm({ agentId, sender, senderChoices = [], answered, start }: 
         <div
             ref={resultRef}
             role="status"
-            className="scroll-mt-20 rounded-md border border-green-300 bg-green-50 p-3 text-sm text-green-800"
+            className="scroll-mt-20 rounded-md border border-green-300 bg-green-50 p-3 text-sm text-green-800 dark:border-green-500/25 dark:bg-green-500/10 dark:text-green-300"
         >
             {tInbox('sent', { id: result.providerMessageId ?? '—' })}
         </div>
@@ -162,7 +162,7 @@ function ComposerForm({ agentId, sender, senderChoices = [], answered, start }: 
             {result && !result.ok ? (
                 <div
                     ref={resultRef}
-                    className="scroll-mt-20 rounded-md border border-red-300 bg-red-50 p-3 text-sm text-red-800"
+                    className="scroll-mt-20 rounded-md border border-red-300 bg-red-50 p-3 text-sm text-red-800 dark:border-red-500/25 dark:bg-red-500/10 dark:text-red-300"
                 >
                     {result.error}
                     {/* AW-05 — say which send limit refused the message and when it frees up. */}

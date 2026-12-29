@@ -7727,7 +7727,7 @@
                 "signedInPlaces": {
                     "title": "Wo Sie angemeldet sind",
                     "subtitle": "Diese Browser und Apps sind in Ihrem Konto angemeldet. Melden Sie die ab, die Sie nicht mehr benutzen.",
-                    "browserOnSystem": "{browser} unter {system}",
+                    "browserOnSystem": "{browser} auf {system}",
                     "unknownPlace": "Unbekannter Browser oder unbekannte App",
                     "thisDevice": "Dieses Gerät",
                     "signedInOn": "Angemeldet am {date}",

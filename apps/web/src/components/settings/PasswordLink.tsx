@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { sendMyPasswordLink } from '@/app/actions/password-link';
 import { Button } from '@/components/ui/button';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 
 /**
  * A sentence with the button that mails the person a link to choose a password. Once the link is
@@ -12,12 +13,13 @@ import { Button } from '@/components/ui/button';
  */
 export function PasswordLink({ text }: { text: string }) {
     const t = useTranslations('dashboard.settings.security.firstPassword');
+    const answerOf = useAnswerOf();
     const [isSending, startSending] = useTransition();
     const [sentTo, setSentTo] = useState<string | null>(null);
 
     const send = () => {
         startSending(async () => {
-            const result = await sendMyPasswordLink();
+            const result = await answerOf(sendMyPasswordLink(), { canRepeat: true });
             if (!result.success) {
                 toast.error(result.error);
                 return;

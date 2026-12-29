@@ -102,7 +102,7 @@ export function AgentInboxPanel({ agentId, initialMessages, initialTotal }: Prop
                     )}
                     {waitingDrafts > 0 ? (
                         <p
-                            className="text-sm font-medium text-amber-700"
+                            className="text-sm font-medium text-amber-700 dark:text-amber-300"
                             data-testid="agent-inbox-waiting-drafts"
                         >
                             {t('drafts.waiting', { count: waitingDrafts })}
@@ -130,11 +130,11 @@ export function AgentInboxPanel({ agentId, initialMessages, initialTotal }: Prop
                 <table className="w-full text-sm max-md:block">
                     <thead className="border-b text-start text-muted-foreground max-md:sr-only">
                         <tr>
-                            <th className="py-2">{tInbox('direction')}</th>
-                            <th className="py-2">{tInbox('from')}</th>
-                            <th className="py-2">{tInbox('subject')}</th>
-                            <th className="py-2">{tInbox('when')}</th>
-                            <th className="py-2">{tInbox('status')}</th>
+                            <th className="py-2 pe-3">{tInbox('direction')}</th>
+                            <th className="py-2 pe-3">{tInbox('from')}</th>
+                            <th className="py-2 pe-3">{tInbox('subject')}</th>
+                            <th className="py-2 pe-3">{tInbox('when')}</th>
+                            <th className="py-2 pe-3">{tInbox('status')}</th>
                             <th className="py-2">
                                 <span className="sr-only">{t('drafts.approve')}</span>
                             </th>

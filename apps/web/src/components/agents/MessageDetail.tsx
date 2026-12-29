@@ -41,7 +41,9 @@ export function MessageDetail({ agentId, message }: Props) {
                 <div className="text-sm text-muted-foreground">
                     <span
                         className={
-                            message.direction === 'inbound' ? 'text-green-700' : 'text-blue-700'
+                            message.direction === 'inbound'
+                                ? 'text-green-700 dark:text-green-300'
+                                : 'text-blue-700 dark:text-blue-300'
                         }
                     >
                         {message.direction === 'inbound'
@@ -74,7 +76,7 @@ export function MessageDetail({ agentId, message }: Props) {
                     title={t('bodyTitle')}
                     sandbox=""
                     srcDoc={message.bodyHtml}
-                    className="h-[60vh] w-full rounded-md border"
+                    className="h-[60vh] w-full rounded-md border bg-white"
                 />
             ) : (
                 <pre dir="auto" className="whitespace-pre-wrap break-words text-sm leading-relaxed">
