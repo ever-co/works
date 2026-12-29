@@ -3826,6 +3826,18 @@
                 "add": "Ekle",
                 "saveFailed": "İşlem başarısız oldu ve hiçbir şey değişmedi. Yeniden deneyin."
             },
+            "cancelRuns": {
+                "title": "Çalıştırma da durdurulsun mu?",
+                "working": "{count, plural, one {{agents} bu görev üzerinde çalışıyor.} other {{agents} bu görev üzerinde çalışıyor.}}",
+                "stopToo": "Görevi iptal et ve çalıştırmayı durdur",
+                "taskOnly": "Yalnızca görevi iptal et",
+                "stillWorking": "{count, plural, one {{agents} hâlâ üzerinde çalışıyor.} other {{agents} hâlâ üzerinde çalışıyor.}}",
+                "stopRun": "Çalıştırmayı durdur",
+                "stopped": "{count, plural, one {Çalıştırma durduruldu.} other {Çalıştırmalar durduruldu.}}",
+                "stopFailed": "Çalıştırma durdurulamadı. Tekrar deneyin.",
+                "takenOut": "{count, plural, one {Bekleyen çalıştırma kuyruktan çıkarıldı.} other {Bekleyen çalıştırmalar kuyruktan çıkarıldı.}}",
+                "someAgent": "Bir Ajan"
+            },
             "sendBack": {
                 "action": "Geri gönder",
                 "title": "Bu Görevi geri gönder",

@@ -529,6 +529,26 @@ function buildBoardQuery(q: TaskBoardQuery = {}, extra: Record<string, string> =
     return s ? `?${s}` : '';
 }
 
+/** Which runs end with the Task: those that wait for their turn, or also those that work on it. */
+export type TaskStopRuns = 'waiting' | 'all';
+
+/** A run that works on a Task, with the name of its Agent (empty when that is unknown). */
+export interface WorkingTaskRun {
+    id: string;
+    agentId: string;
+    agentName: string;
+}
+
+export interface CancelledTask extends Task {
+    stoppedRuns?: number;
+    liveRuns?: WorkingTaskRun[];
+}
+
+function refusesStopRuns(err: unknown): boolean {
+    if (!(err instanceof ApiResponseError)) return false;
+    return err.statusCode === 400 && err.message.includes('stopRuns');
+}
+
 export const tasksAPI = {
     async list(query: ListTasksQuery = {}) {
         return serverFetch<{
@@ -776,6 +796,25 @@ export const tasksAPI = {
             method: 'POST',
             wrapInData: false,
         });
+    },
+
+    /**
+     * Cancel a Task and end its runs. An API from before `stopRuns` refuses the
+     * field; the Task is then cancelled as it always was, and the answer says
+     * nothing about runs.
+     */
+    async cancelWithRuns(id: string, stopRuns: TaskStopRuns): Promise<CancelledTask> {
+        try {
+            return await serverMutation<CancelledTask>({
+                endpoint: `/tasks/${id}/transition`,
+                data: { to: 'cancelled', force: false, stopRuns },
+                method: 'POST',
+                wrapInData: false,
+            });
+        } catch (err) {
+            if (!refusesStopRuns(err)) throw err;
+            return tasksAPI.transition(id, 'cancelled');
+        }
     },
 
     async listChat(id: string, opts: { limit?: number; offset?: number } = {}) {

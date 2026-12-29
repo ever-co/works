@@ -3826,6 +3826,18 @@
                 "add": "जोड़ें",
                 "saveFailed": "यह नहीं हो पाया और कुछ नहीं बदला। फिर से कोशिश करें।"
             },
+            "cancelRuns": {
+                "title": "रन भी रोकें?",
+                "working": "{count, plural, one {{agents} इस टास्क पर काम कर रहा है।} other {{agents} इस टास्क पर काम कर रहे हैं।}}",
+                "stopToo": "टास्क रद्द करें और रन रोकें",
+                "taskOnly": "केवल टास्क रद्द करें",
+                "stillWorking": "{count, plural, one {{agents} अब भी इस पर काम कर रहा है।} other {{agents} अब भी इस पर काम कर रहे हैं।}}",
+                "stopRun": "रन रोकें",
+                "stopped": "{count, plural, one {रन रोक दिया गया।} other {सभी रन रोक दिए गए।}}",
+                "stopFailed": "रन को रोका नहीं जा सका। फिर से कोशिश करें।",
+                "takenOut": "{count, plural, one {इंतज़ार कर रहे रन को कतार से हटा दिया गया।} other {इंतज़ार कर रहे सभी रन कतार से हटा दिए गए।}}",
+                "someAgent": "एक एजेंट"
+            },
             "sendBack": {
                 "action": "वापस भेजें",
                 "title": "यह टास्क वापस भेजें",

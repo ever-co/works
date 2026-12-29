@@ -84,15 +84,15 @@ Steering and a terminal answer different questions. Steering hands the Agent a m
 
 ### The queued reasons
 
-| `queuedReason`         | Written when                                                                                                     | What clears it                                                                                                                                                                                                      |
-| ---------------------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `concurrency-limit`    | A concurrency valve is saturated for this Work, organization or user.                                            | The gate promotes the oldest parked run for that Work as soon as a slot frees. On screen: **Waits for a free place: other runs are still going.**                                                                   |
-| `insufficient-credits` | The owner's plan is credit-limited and the balance is exhausted, with credits enforcement enabled.               | A top-up. This reason is deliberately **not** promoted by the capacity drain — a credits-parked run waits for money, not for a slot, so it stays visibly queued. See [Credits & Billing](./credits-and-billing.md). |
-| `kill-switch`          | An operator set the global stop flag: no new run starts.                                                         | Clearing the flag. The held runs are then promoted.                                                                                                                                                                 |
-| `agent-paused`         | The run's Agent is paused or stopped.                                                                            | Resuming the Agent releases the runs it held.                                                                                                                                                                       |
-| `work-paused`          | The run's Work is paused.                                                                                        | Resuming the Work.                                                                                                                                                                                                  |
-| `work-budget`          | An App Work's own monthly budget is used up.                                                                     | A new budget period, a raised cap, or removing the budget.                                                                                                                                                          |
-| `app-changes-paused`   | An App Work Task was started while the operator has app changes switched off (`EVER_WORKS_APP_CHANGES_ENABLED`). | The operator switching app changes back on.                                                                                                                                                                         |
+| `queuedReason`         | Written when                                                                                                     | What clears it                                                                                                                                                                                                               |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `concurrency-limit`    | A concurrency valve is saturated for this Work, organization or user.                                            | The end of any run starts the oldest run that waits for its place: in the same Work first, then in the same organization, then among your own runs. On screen: **Waits for a free place: other runs are still going.**       |
+| `insufficient-credits` | The owner's plan is credit-limited and the balance is exhausted, with credits enforcement enabled.               | New credits: a purchase, a plan allowance or the daily credits start the waiting runs, oldest first, until the balance is used up. A free place alone doesn't start them. See [Credits & Billing](./credits-and-billing.md). |
+| `kill-switch`          | An operator set the global stop flag: no new run starts.                                                         | Clearing the flag. The held runs are then promoted.                                                                                                                                                                          |
+| `agent-paused`         | The run's Agent is paused or stopped.                                                                            | Resuming the Agent releases the runs it held.                                                                                                                                                                                |
+| `work-paused`          | The run's Work is paused.                                                                                        | Resuming the Work.                                                                                                                                                                                                           |
+| `work-budget`          | An App Work's own monthly budget is used up.                                                                     | A new budget period, a raised cap, or removing the budget.                                                                                                                                                                   |
+| `app-changes-paused`   | An App Work Task was started while the operator has app changes switched off (`EVER_WORKS_APP_CHANGES_ENABLED`). | The operator switching app changes back on.                                                                                                                                                                                  |
 
 Any reason the dashboard has no phrase for is printed verbatim, so a token added server-side is legible the day it ships.
 
@@ -131,10 +131,10 @@ flowchart TD
     C -- saturated --> P
     D -- balance ok, or disabled --> E[Enqueued on the job runtime]
     D -- exhausted --> Q[Row created queued<br/>insufficient-credits]
-    F[A run for this Work goes terminal] --> G[Drain: promote the OLDEST<br/>concurrency-parked run]
+    F[Any run goes terminal] --> G[Drain: promote the OLDEST<br/>concurrency-parked run<br/>of its Work, else of its account]
     P --> G
     G --> E
-    Q --> R[Waits for a top-up]
+    Q --> R[New credits re-admit it]
     KS --> KR[Clearing the flag re-admits it]
     AP --> AR[Resuming the Agent re-admits it]
     WPQ --> WR[Resuming the Work re-admits it]
@@ -142,7 +142,7 @@ flowchart TD
 
 Three checks come before the valves: a run is parked as `kill-switch` while the platform's stop flag is set, as `agent-paused` while its Agent is paused, and as `work-paused` while its Work is paused. None of them uses a concurrency slot.
 
-The drain fires on every terminal transition for the Work — a worker finishing, a failure, your **Cancel** — and promotes exactly **one** run per call, because each terminal frees exactly one slot. The stuck-run sweeper runs it again as a safety net. A chat-triggered run is put back on the chat path rather than the task path, so the message it was meant to answer is never dropped, and the whole drain is best-effort by contract: a hiccup is logged and reported, never allowed to fail the transition that hosted it.
+The drain fires on every terminal transition: a worker finishing, a failure, your **Cancel**, and also the end of a chat reply, a Conversation or a heartbeat, which take a place too. It looks in the Work of the run that ended, then in its organization, then among the person's own runs, and promotes **one** run, because each terminal frees one slot. A run that can't start for a reason of its own (its Work is full, its Agent is paused) doesn't hold the ones behind it. A waiting run is never ended because it waited long, and one whose Task was deleted is ended instead of started. The stuck-run sweeper runs the drain again as a safety net, for places and for credits. A chat-triggered run is put back on the chat path rather than the task path, so the message it was meant to answer is never dropped, and the whole drain is best-effort by contract: a hiccup is logged and reported, never allowed to fail the transition that hosted it.
 
 On PostgreSQL the count and the row insert happen inside one critical section — an advisory lock keyed narrowest-wins, on the Work, else the organization, else the user — so a parallel burst cannot walk past a valve.
 
@@ -155,7 +155,7 @@ A run still `queued` after **60 minutes** (`AGENT_RUN_QUEUED_TOO_LONG_MINUTES`; 
 1. Open **Sidebar → Teams → Agents → Activity** (`/agents/activity`) and set the status filter to **Queued**.
 2. Read the second line under each row. It says why the run waits, with a link where you can change something. **Waits for a free place** means a valve is saturated: look at what is `Running` above it. **There are no credits left** means the balance, not the queue, is the blocker. A reason the page has no words for reads **It starts as soon as it can.** The run's own page says the same.
 3. A rose `queued-too-long` badge means the platform already noticed. Check that a [job runtime](./workers.md) is configured and healthy: a parked run needs a terminal transition (or the sweeper) to promote it, and neither happens on an install with no worker.
-4. To free capacity by hand, open a running session and press **Cancel**. The cancel is itself a terminal transition, so it drains the next parked run for that Work.
+4. To free capacity by hand, open a running session and press **Cancel**. The cancel is itself a terminal transition, so it starts the next parked run.
 5. To list every run that wants a human — parked questions and platform flags together — call `GET /api/agents/runs?attention=1`.
 
 ## Steering a live run

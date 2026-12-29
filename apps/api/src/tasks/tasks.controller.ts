@@ -261,6 +261,25 @@ function refuseRunTokenSchedule(
 }
 
 /**
+ * `stopRuns` belongs to a person's cancellation. A run may not end the runs of
+ * other Agents by moving its Task, nor itself.
+ */
+function refuseStopRunsWhereItCannotBe(
+    body: TransitionTaskDto,
+    req: MachinePrincipalRequest | undefined,
+): void {
+    if (isFleetRunRequest(req)) {
+        throw new ForbiddenException('A fleet-run credential cannot stop the runs of a Task.');
+    }
+    if (body.to !== TaskStatus.CANCELLED) {
+        throw new BadRequestException("stopRuns is only allowed with to: 'cancelled'.");
+    }
+    if (body.mode === 'sync') {
+        throw new BadRequestException("stopRuns cannot be combined with mode 'sync'.");
+    }
+}
+
+/**
  * EW-P1-2 — what an integration key may NOT ask for when it creates a Task.
  *
  * Spend safety (plan decision D9): an integration write never starts Ever
@@ -1186,6 +1205,9 @@ export class TasksController {
             }
             await this.refuseIntegrationPrivateTask(auth, id);
         }
+        if (body.stopRuns !== undefined) {
+            refuseStopRunsWhereItCannotBe(body, req);
+        }
         // Works-security lane 3a — a fleet run's `→ in_progress` never fans out
         // to another Agent's run (`suppressAgentFanOut`). Everything else a move
         // triggers stays: the `→ in_review` reviewer stage (a review must still
@@ -1210,6 +1232,16 @@ export class TasksController {
                 this.scopeContext.getScope(),
             );
             return result.task;
+        }
+        if (body.stopRuns) {
+            const { task, stoppedRuns, liveRuns } = await this.service.cancelWithRuns(
+                auth.userId,
+                id,
+                body.stopRuns,
+                { force: body.force === true },
+                this.scopeContext.getScope(),
+            );
+            return Object.assign(task, { stoppedRuns, liveRuns });
         }
         return this.service.transition(
             auth.userId,

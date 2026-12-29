@@ -62,6 +62,7 @@ import {
     PluginUsageRepository,
     getCurrentPeriodStart,
     getNextPeriodStart,
+    stopAgentRun,
     type AgentBudgetRead,
 } from '@ever-works/agent/agents';
 import {
@@ -1811,47 +1812,24 @@ export class AgentsController {
         @Param('runId', ParseUUIDPipe) runId: string,
     ): Promise<{ cancelled: boolean; previousStatus?: string }> {
         await this.requireScopedRun(auth.userId, id, runId);
-        const scope = this.scopeContext?.getScope();
-        const result = scope
-            ? await this.agentRuns.cancel(runId, auth.userId, scope)
-            : await this.agentRuns.cancel(runId, auth.userId);
+        const result = await stopAgentRun(
+            {
+                runs: this.agentRuns,
+                canceller: this.runCanceller,
+                gate: this.dispatchGate,
+                logger: this.logger,
+            },
+            { runId, userId: auth.userId, scope: this.scopeContext?.getScope() },
+        );
         if (!result.found) {
             throw new NotFoundException(`AgentRun not found.`);
         }
-        const wasOpen = result.previousStatus === 'queued' || result.previousStatus === 'running';
-        // DB first, then the remote run. The reverse order risks a cancelled
-        // Trigger.dev run behind a row still reading `running`, which nothing
-        // would ever reap — there is no agent_runs sweeper. This way the worst
-        // case is wasted compute, and the worker cannot resurrect the row
-        // because markCompleted/markFailed are CAS-guarded.
-        //
-        // Awaited, not fire-and-forget: the port cannot throw by contract, so
-        // awaiting costs nothing and keeps the endpoint deterministic to test.
-        if (wasOpen && result.triggerRunId && this.runCanceller) {
-            const outcome = await this.runCanceller.cancel(result.triggerRunId);
-            if (outcome !== 'cancelled') {
-                // Deliberately not an error response — the run IS cancelled as
-                // far as the platform is concerned. Logged with both ids so an
-                // operator seeing a wall of 'not-configured' can tell a missing
-                // TRIGGER_SECRET_KEY from the benign already-terminal race.
-                this.logger.warn(
-                    `AgentRun ${runId}: DB cancel committed but Trigger.dev cancel of ${result.triggerRunId} returned '${outcome}'.`,
-                );
-            }
-        }
-        if (wasOpen) {
+        if (result.wasOpen) {
             void this.tryLogRunStop(auth.userId, id, runId, {
                 previousStatus: result.previousStatus,
             });
-            // Run orchestration (Wave 4 M2) — the cancel freed a concurrency
-            // slot; promote the oldest parked run for the same Work. Fire-
-            // and-forget: drainForWork never throws by contract, and the
-            // cancel response must not wait on a fresh dispatch.
-            if (result.workId && this.dispatchGate) {
-                void this.dispatchGate.drainForWork(result.workId).catch(() => undefined);
-            }
         }
-        return { cancelled: wasOpen, previousStatus: result.previousStatus };
+        return { cancelled: result.wasOpen, previousStatus: result.previousStatus };
     }
 
     /**

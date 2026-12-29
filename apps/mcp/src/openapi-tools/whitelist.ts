@@ -614,11 +614,13 @@ export const WHITELIST: WhitelistEntry[] = [
 	// `mode` (works-security lane 3a): `sync` is the integrations' mirror walk,
 	// which starts no agent work at all — for an agent's move that would also
 	// cancel the reviewer stage. The tool moves one status at a time.
+	// `stopRuns` ends the runs of a cancelled Task, also those of other Agents.
+	// A person decides that in the app.
 	{
 		method: 'POST',
 		path: '/api/tasks/{id}/transition',
 		toolName: 'transition_task',
-		omitArgs: ['force', 'mode']
+		omitArgs: ['force', 'mode', 'stopRuns']
 	},
 	{
 		method: 'GET',

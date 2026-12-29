@@ -32,6 +32,7 @@ export * from './billing/seats.service';
 export * from './billing/trial-reminder.service';
 // Credits ledger + plan entitlements (pricing Wave 9 M1)
 export * from './credits/credit-ledger.service';
+export * from './credits/credits-added.event';
 export * from './credits/entitlements.service';
 export * from './credits/plan-run-limits.service';
 // Monthly plan-allowance grants + daily sweep orchestrator (billing spec §3.2)

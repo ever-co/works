@@ -3,6 +3,7 @@ import { config } from '../config';
 import {
     AgentRunRepository,
     type PassedOverRuns,
+    type WaitingRunsAccount,
 } from '../database/repositories/agent-run.repository';
 import type { AgentRun } from '../entities/agent-run.entity';
 import {
@@ -51,9 +52,8 @@ export { QUEUED_REASON_CONCURRENCY };
  * (credit-limited plan + exhausted balance, `CREDITS_ENFORCEMENT=on`).
  * Deliberately NOT drained by {@link RunDispatchGateService.drainForWork}
  * (that promotes concurrency-parked rows only): a credits-parked run
- * waits for a top-up, not for capacity. Promotion-on-top-up is a
- * documented Wave 9 follow-up; until then the run stays visibly queued
- * with this reason in the Sessions view.
+ * waits for a top-up, not for capacity. New credits release it through
+ * {@link RunDispatchGateService.promoteParkedForCredits}.
  */
 export { QUEUED_REASON_INSUFFICIENT_CREDITS };
 
@@ -92,9 +92,11 @@ export const PROMOTE_PARKED_MAX_PROMOTIONS = 200;
  * back on. In each case a run the chain still refuses —
  * because its Work is saturated, or credits ran out — must be handed to
  * the reason that will actually drain it, or it stays parked under a
- * label nothing is looking for. `concurrency-limit` is deliberately
- * absent: its own drain re-runs on every terminal transition, so there is
- * nothing to hand it to.
+ * label nothing is looking for.
+ *
+ * `concurrency-limit` and `insufficient-credits` are here because their
+ * release goes oldest first: a run that now waits for its Agent, its Work or
+ * its person's credits would otherwise be asked first every time.
  */
 const RELABELLABLE_PARK_REASONS: ReadonlySet<string> = new Set<string>([
     QUEUED_REASON_KILL_SWITCH,
@@ -103,6 +105,18 @@ const RELABELLABLE_PARK_REASONS: ReadonlySet<string> = new Set<string>([
     // Work pause — a resumed Work's run that is still held elsewhere (its
     // Agent is paused, the Work is saturated) goes to that reason's drain.
     QUEUED_REASON_WORK_PAUSED,
+    QUEUED_REASON_CONCURRENCY,
+    QUEUED_REASON_INSUFFICIENT_CREDITS,
+]);
+
+/**
+ * Park reasons that the end of any run, new credits and every sweep try again.
+ * A run keeps them while the global stop flag is set: the release after the flag
+ * goes Work by Work and would never find a run without a Work.
+ */
+const RETRIED_PARK_REASONS: ReadonlySet<string> = new Set<string>([
+    QUEUED_REASON_CONCURRENCY,
+    QUEUED_REASON_INSUFFICIENT_CREDITS,
 ]);
 
 /**
@@ -116,24 +130,16 @@ const WORK_SCOPED_PARK_REASONS: ReadonlySet<string> = new Set<string>([
     QUEUED_REASON_APP_CHANGES_PAUSED,
 ]);
 
-/**
- * Park reasons whose runs the stuck sweep ends once they are old enough,
- * counted from the day the run was created and not from the day it got the
- * reason. A run that waited through a pause keeps `agent-paused` instead,
- * which the sweep leaves alone and tries again on every tick.
- */
-const PARK_REASONS_ENDED_WITH_AGE: ReadonlySet<string> = new Set<string>([
-    QUEUED_REASON_CONCURRENCY,
-    QUEUED_REASON_INSUFFICIENT_CREDITS,
-]);
-
-/** Which other held runs of an Agent a refused run speaks for. */
+/** Which other waiting runs a refused run speaks for. */
 type RefusalReach = 'this-run' | 'its-work' | 'its-user' | 'every-run';
 
 /** Runs one release may look at without starting them; the sweep looks at the rest. */
 export const AGENT_RELEASE_MAX_REFUSALS = 25;
 
-/** Written on a held run whose Task was deleted during the pause. */
+/** Runs that new credits start at once; the end of a run and the sweep start the rest. */
+export const CREDITS_PROMOTION_BUDGET = 25;
+
+/** Written on a held run whose Task was deleted while it waited. */
 export const HELD_RUN_TASK_DELETED_NOTE = 'The Task of this run was deleted while it waited.';
 
 export interface RunDispatchAdmitInput {
@@ -171,6 +177,21 @@ interface PromotionOutcome extends RunDispatchDrainResult {
     refusedAs?: string;
     /** True when the run now carries `refusedAs` as its own reason. */
     relabelled?: boolean;
+}
+
+/** The runs one release goes through, oldest first. */
+interface WaitingRuns {
+    readonly queuedReason: string;
+    /** Whom the release is for, as the log says it. */
+    readonly subject: string;
+    readonly findNext: (passedOver: PassedOverRuns) => Promise<AgentRun | null>;
+}
+
+interface ReleasedRuns {
+    readonly runIds: string[];
+    budgetExhausted: boolean;
+    /** True when at least one run was asked and could not start. */
+    refused: boolean;
 }
 
 function toDrainResult(outcome: PromotionOutcome): RunDispatchDrainResult {
@@ -452,7 +473,7 @@ export class RunDispatchGateService {
         queuedReason: string = QUEUED_REASON_CONCURRENCY,
     ): Promise<RunDispatchDrainResult> {
         try {
-            const candidate = await this.runs.findOldestQueuedForConcurrency(workId, queuedReason);
+            const candidate = await this.oldestWithATask(workId, queuedReason);
             if (!candidate) return { dispatched: false, reason: 'no-candidate' };
             const outcome = await this.promoteCandidate(candidate, queuedReason, `Work ${workId}`);
             return toDrainResult(outcome);
@@ -496,39 +517,21 @@ export class RunDispatchGateService {
         if (!agentId || max === 0) return result;
         if (typeof this.runs.findOldestQueuedForAgent !== 'function') return result;
         try {
-            const passedOver: Required<{ [K in keyof PassedOverRuns]: string[] }> = {
-                runIds: [],
-                workIds: [],
-                userIds: [],
-            };
-            while (passedOver.runIds.length < AGENT_RELEASE_MAX_REFUSALS) {
-                if (result.promoted >= max) {
-                    result.budgetExhausted = true;
-                    break;
-                }
-                const candidate = await this.nextHeldRun(agentId, passedOver);
-                if (!candidate) break;
-                if (await this.endIfTaskDeleted(candidate, QUEUED_REASON_AGENT_PAUSED)) {
-                    passedOver.runIds.push(candidate.id);
-                    continue;
-                }
-                const outcome = await this.promoteCandidate(
-                    candidate,
-                    QUEUED_REASON_AGENT_PAUSED,
-                    `Agent ${agentId}`,
-                );
-                if (outcome.dispatched) {
-                    result.promoted += 1;
-                    continue;
-                }
-                const reach = await this.whatARefusalHolds(outcome, candidate);
-                if (reach === 'every-run') break;
-                passedOver.runIds.push(candidate.id);
-                if (reach === 'its-user') passedOver.userIds.push(candidate.userId);
-                const keptItsReason = !outcome.relabelled;
-                const isWorkHeld = reach === 'its-work' && keptItsReason;
-                if (isWorkHeld && candidate.workId) passedOver.workIds.push(candidate.workId);
-            }
+            const released = await this.startOldestFirst(
+                {
+                    queuedReason: QUEUED_REASON_AGENT_PAUSED,
+                    subject: `Agent ${agentId}`,
+                    findNext: (passedOver) =>
+                        this.runs.findOldestQueuedForAgent(
+                            agentId,
+                            QUEUED_REASON_AGENT_PAUSED,
+                            passedOver,
+                        ),
+                },
+                max,
+            );
+            result.promoted = released.runIds.length;
+            result.budgetExhausted = released.budgetExhausted;
             this.logger.log(
                 `Dispatch gate: released ${result.promoted} run(s) held for agent ${agentId}.`,
             );
@@ -538,28 +541,186 @@ export class RunDispatchGateService {
         return result;
     }
 
-    /** The Agent's oldest held run behind the ones this release has looked at. */
-    private async nextHeldRun(
-        agentId: string,
-        passedOver: PassedOverRuns,
-    ): Promise<AgentRun | null> {
-        const candidate = await this.runs.findOldestQueuedForAgent(
-            agentId,
-            QUEUED_REASON_AGENT_PAUSED,
-            passedOver,
-        );
-        const alreadySeen = Boolean(candidate && passedOver.runIds?.includes(candidate.id));
-        if (alreadySeen) return null;
-        return candidate;
+    /**
+     * Start the next run that waits for a place of this account, whatever Work
+     * it is for. The limit of an account parks runs in Works where nothing runs,
+     * and {@link drainForWork} finds none of those. One start for each call, like
+     * there: the end of a run frees one place.
+     *
+     * Best-effort by contract and never throws.
+     */
+    async drainForAccount(
+        account: WaitingRunsAccount,
+        queuedReason: string = QUEUED_REASON_CONCURRENCY,
+    ): Promise<RunDispatchDrainResult> {
+        if (typeof this.runs.findOldestQueuedForAccount !== 'function') {
+            return { dispatched: false, reason: 'no-candidate' };
+        }
+        try {
+            const released = await this.releaseForAccount(account, queuedReason, 1);
+            const runId = released.runIds[0];
+            if (runId) return { dispatched: true, runId };
+            const reason = released.refused ? 'over-limit' : 'no-candidate';
+            return { dispatched: false, reason };
+        } catch (err) {
+            this.logger.warn(`Dispatch gate: drainForAccount failed: ${err}`);
+            return { dispatched: false, reason: 'dispatch-failed' };
+        }
     }
 
     /**
-     * Which of the Agent's other runs would be refused as well, now that this
+     * Start the runs of a person that wait for credits, oldest first, now that
+     * the person has some. It ends at the first run the credits don't cover.
+     *
+     * Best-effort by contract and never throws.
+     */
+    async promoteParkedForCredits(
+        userId: string,
+        budget: number = CREDITS_PROMOTION_BUDGET,
+    ): Promise<RunDispatchPromoteResult> {
+        return this.promoteForAccounts(
+            QUEUED_REASON_INSUFFICIENT_CREDITS,
+            async () => [{ userId }],
+            budget,
+        );
+    }
+
+    /**
+     * Start what can start of the runs that wait for a free place or for
+     * credits, for every account. The sweeper calls it on each tick, for the
+     * ends of runs and the credits that no event told about.
+     *
+     * Best-effort, bounded in total and never throws.
+     */
+    async promoteParkedForAllAccounts(
+        maxPromotions: number = PROMOTE_PARKED_MAX_PROMOTIONS,
+    ): Promise<RunDispatchPromoteResult> {
+        const places = await this.promoteForAccounts(
+            QUEUED_REASON_CONCURRENCY,
+            (limit) => this.runs.findAccountsWithQueuedRuns(QUEUED_REASON_CONCURRENCY, limit),
+            maxPromotions,
+        );
+        const credits = await this.promoteForAccounts(
+            QUEUED_REASON_INSUFFICIENT_CREDITS,
+            (limit) => this.findPeopleWaitingForCredits(limit),
+            maxPromotions - places.promoted,
+        );
+        return {
+            promoted: places.promoted + credits.promoted,
+            works: 0,
+            budgetExhausted: places.budgetExhausted || credits.budgetExhausted,
+        };
+    }
+
+    private async findPeopleWaitingForCredits(limit: number): Promise<WaitingRunsAccount[]> {
+        const userIds = await this.runs.findUserIdsWithQueuedRuns(
+            QUEUED_REASON_INSUFFICIENT_CREDITS,
+            limit,
+        );
+        return userIds.map((userId) => ({ userId }));
+    }
+
+    private async promoteForAccounts(
+        queuedReason: string,
+        findAccounts: (limit: number) => Promise<WaitingRunsAccount[]>,
+        maxPromotions: number,
+    ): Promise<RunDispatchPromoteResult> {
+        const budget = Math.max(0, Math.trunc(maxPromotions));
+        const result: RunDispatchPromoteResult = { promoted: 0, works: 0, budgetExhausted: false };
+        if (budget === 0) return result;
+        if (typeof this.runs.findOldestQueuedForAccount !== 'function') return result;
+        try {
+            for (const account of await findAccounts(budget)) {
+                const left = budget - result.promoted;
+                if (left <= 0) {
+                    result.budgetExhausted = true;
+                    break;
+                }
+                const released = await this.releaseForAccount(account, queuedReason, left);
+                result.promoted += released.runIds.length;
+                if (released.budgetExhausted) result.budgetExhausted = true;
+            }
+        } catch (err) {
+            this.logger.warn(`Dispatch gate: releasing '${queuedReason}' runs failed: ${err}`);
+        }
+        return result;
+    }
+
+    private async releaseForAccount(
+        account: WaitingRunsAccount,
+        queuedReason: string,
+        max: number,
+    ): Promise<ReleasedRuns> {
+        return this.startOldestFirst(
+            {
+                queuedReason,
+                subject: `account ${Object.values(account).join()}`,
+                findNext: (passedOver) =>
+                    this.runs.findOldestQueuedForAccount(account, queuedReason, passedOver),
+            },
+            max,
+        );
+    }
+
+    /**
+     * Start waiting runs oldest first, up to `max`, passing over the ones that
+     * can't start and those that would be refused for the same thing.
+     */
+    private async startOldestFirst(waiting: WaitingRuns, max: number): Promise<ReleasedRuns> {
+        const { queuedReason, subject } = waiting;
+        const released: ReleasedRuns = { runIds: [], budgetExhausted: false, refused: false };
+        const passedOver: Required<{ [K in keyof PassedOverRuns]: string[] }> = {
+            runIds: [],
+            workIds: [],
+            userIds: [],
+        };
+        while (passedOver.runIds.length < AGENT_RELEASE_MAX_REFUSALS) {
+            if (released.runIds.length >= max) {
+                released.budgetExhausted = true;
+                break;
+            }
+            const candidate = await waiting.findNext(passedOver);
+            if (!candidate || passedOver.runIds.includes(candidate.id)) break;
+            if (await this.endIfTaskDeleted(candidate, queuedReason)) {
+                passedOver.runIds.push(candidate.id);
+                continue;
+            }
+            const outcome = await this.promoteCandidate(candidate, queuedReason, subject);
+            if (outcome.dispatched) {
+                released.runIds.push(candidate.id);
+                continue;
+            }
+            released.refused = true;
+            const reach = await this.whatARefusalHolds(outcome, candidate, queuedReason);
+            if (reach === 'every-run') break;
+            passedOver.runIds.push(candidate.id);
+            if (reach === 'its-user') passedOver.userIds.push(candidate.userId);
+            const keptItsReason = !outcome.relabelled;
+            const isWorkHeld = reach === 'its-work' && keptItsReason;
+            if (isWorkHeld && candidate.workId) passedOver.workIds.push(candidate.workId);
+        }
+        return released;
+    }
+
+    /** The Work's oldest waiting run whose Task still exists; the ones without are ended. */
+    private async oldestWithATask(workId: string, queuedReason: string): Promise<AgentRun | null> {
+        for (let ended = 0; ended < AGENT_RELEASE_MAX_REFUSALS; ended += 1) {
+            const candidate = await this.runs.findOldestQueuedForConcurrency(workId, queuedReason);
+            if (!candidate) return null;
+            const isGone = await this.endIfTaskDeleted(candidate, queuedReason);
+            if (!isGone) return candidate;
+        }
+        return null;
+    }
+
+    /**
+     * Which of the other waiting runs would be refused as well, now that this
      * one did not start, so the release does not ask for those.
      */
     private async whatARefusalHolds(
         outcome: PromotionOutcome,
         candidate: AgentRun,
+        queuedReason: string,
     ): Promise<RefusalReach> {
         // The job runtime refused the run and the run is now failed: trying
         // the next one would fail them all.
@@ -567,6 +728,8 @@ export class RunDispatchGateService {
         if (!outcome.refusedAs) return 'this-run';
         if (WORK_SCOPED_PARK_REASONS.has(outcome.refusedAs)) return 'its-work';
         if (outcome.refusedAs === QUEUED_REASON_INSUFFICIENT_CREDITS) return 'its-user';
+        const isOneAgentPaused = outcome.refusedAs === QUEUED_REASON_AGENT_PAUSED;
+        if (isOneAgentPaused && queuedReason !== QUEUED_REASON_AGENT_PAUSED) return 'this-run';
         if (outcome.refusedAs !== QUEUED_REASON_CONCURRENCY) return 'every-run';
         const isWorkFull = await this.isWorkFull(candidate.workId);
         if (isWorkFull) return 'its-work';
@@ -853,8 +1016,8 @@ export class RunDispatchGateService {
         if (!refusedAs || refusedAs === queuedReason) return false;
         if (!RELABELLABLE_PARK_REASONS.has(queuedReason)) return false;
         if (typeof this.runs.relabelQueuedReason !== 'function') return false;
-        const isTriedAgain = queuedReason === QUEUED_REASON_AGENT_PAUSED;
-        if (isTriedAgain && this.wouldSoonBeEnded(candidate, refusedAs)) return false;
+        const isEverythingStopped = refusedAs === QUEUED_REASON_KILL_SWITCH;
+        if (isEverythingStopped && RETRIED_PARK_REASONS.has(queuedReason)) return false;
         try {
             await this.runs.relabelQueuedReason(candidate.id, queuedReason, refusedAs);
             return true;
@@ -864,19 +1027,6 @@ export class RunDispatchGateService {
             );
             return false;
         }
-    }
-
-    /**
-     * Whether the stuck sweep would end this run soon after it got
-     * `refusedAs`: it has spent more than half of the time a parked run gets.
-     */
-    private wouldSoonBeEnded(candidate: AgentRun, refusedAs: string): boolean {
-        if (!PARK_REASONS_ENDED_WITH_AGE.has(refusedAs)) return false;
-        const createdAt = candidate.createdAt?.getTime?.();
-        if (typeof createdAt !== 'number') return false;
-        const allowedMs = config.agents.getRunStuckSweepMinutes() * 60_000;
-        const ageMs = Date.now() - createdAt;
-        return ageMs > allowedMs / 2;
     }
 
     /**

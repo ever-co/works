@@ -3857,6 +3857,18 @@
                 "add": "Hinzufügen",
                 "saveFailed": "Das hat nicht geklappt, und es wurde nichts geändert. Versuchen Sie es noch einmal."
             },
+            "cancelRuns": {
+                "title": "Auch die Ausführung stoppen?",
+                "working": "{count, plural, one {{agents} arbeitet an dieser Aufgabe.} other {{agents} arbeiten an dieser Aufgabe.}}",
+                "stopToo": "Aufgabe abbrechen und Ausführung stoppen",
+                "taskOnly": "Nur die Aufgabe abbrechen",
+                "stillWorking": "{count, plural, one {{agents} arbeitet noch daran.} other {{agents} arbeiten noch daran.}}",
+                "stopRun": "Ausführung stoppen",
+                "stopped": "{count, plural, one {Die Ausführung wurde gestoppt.} other {Die Ausführungen wurden gestoppt.}}",
+                "stopFailed": "Die Ausführung konnte nicht gestoppt werden. Versuchen Sie es noch einmal.",
+                "takenOut": "{count, plural, one {Die wartende Ausführung wurde aus der Warteschlange genommen.} other {Die wartenden Ausführungen wurden aus der Warteschlange genommen.}}",
+                "someAgent": "Ein Agent"
+            },
             "sendBack": {
                 "action": "Zurückgeben",
                 "title": "Diese Aufgabe zurückgeben",

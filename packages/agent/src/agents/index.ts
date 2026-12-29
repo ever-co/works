@@ -54,6 +54,7 @@ export {
     type RunAdmissionVerdict,
 } from './run-admission-chain';
 export * from './run-dispatch-gate.service';
+export * from './stop-agent-run';
 // Judgment layer G5 — workflow graph edges (on_failure / conditional /
 // llm_decide) + input mapping, and the AI-facade-backed decider.
 export * from './workflow-graph.ports';

@@ -3826,6 +3826,18 @@
                 "add": "追加",
                 "saveFailed": "うまくいかず、何も変更されていません。もう一度お試しください。"
             },
+            "cancelRuns": {
+                "title": "実行も停止しますか？",
+                "working": "{count, plural, one {{agents}がこのタスクに取り組んでいます。} other {{agents}がこのタスクに取り組んでいます。}}",
+                "stopToo": "タスクをキャンセルして実行を停止",
+                "taskOnly": "タスクだけをキャンセル",
+                "stillWorking": "{count, plural, one {{agents}がまだ作業中です。} other {{agents}がまだ作業中です。}}",
+                "stopRun": "実行を停止",
+                "stopped": "{count, plural, one {実行を停止しました。} other {すべての実行を停止しました。}}",
+                "stopFailed": "実行を停止できませんでした。もう一度お試しください。",
+                "takenOut": "{count, plural, one {待機中の実行をキューから外しました。} other {待機中の実行をすべてキューから外しました。}}",
+                "someAgent": "エージェント"
+            },
             "sendBack": {
                 "action": "差し戻す",
                 "title": "このタスクを差し戻す",

@@ -3826,6 +3826,18 @@
                 "add": "Thêm",
                 "saveFailed": "Thao tác không thành công và không có gì thay đổi. Hãy thử lại."
             },
+            "cancelRuns": {
+                "title": "Dừng cả lượt chạy?",
+                "working": "{count, plural, one {{agents} đang làm Task này.} other {{agents} đang làm Task này.}}",
+                "stopToo": "Hủy Task và dừng lượt chạy",
+                "taskOnly": "Chỉ hủy Task",
+                "stillWorking": "{count, plural, one {{agents} vẫn đang làm Task đó.} other {{agents} vẫn đang làm Task đó.}}",
+                "stopRun": "Dừng lượt chạy",
+                "stopped": "{count, plural, one {Đã dừng lượt chạy.} other {Đã dừng các lượt chạy.}}",
+                "stopFailed": "Không thể dừng lượt chạy. Hãy thử lại.",
+                "takenOut": "{count, plural, one {Đã đưa lượt chạy đang chờ ra khỏi hàng đợi.} other {Đã đưa các lượt chạy đang chờ ra khỏi hàng đợi.}}",
+                "someAgent": "Một Agent"
+            },
             "sendBack": {
                 "action": "Gửi trả lại",
                 "title": "Gửi trả lại Task này",

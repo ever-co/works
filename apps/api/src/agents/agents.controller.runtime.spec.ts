@@ -31,6 +31,9 @@ jest.mock('@ever-works/agent/agents', () => ({
     AgentRunLogRepository: class {},
     // Wave 4 M2/M3 — dispatch gate injected for cancel-path draining.
     RunDispatchGateService: class {},
+    stopAgentRun: jest.requireActual<
+        typeof import('../../../../packages/agent/src/agents/stop-agent-run')
+    >('../../../../packages/agent/src/agents/stop-agent-run').stopAgentRun,
     // Wave 4 M5 — steer / interrupt / resume run controls.
     RunSteeringService: class {},
     SkillBindingRepository: class {},

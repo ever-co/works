@@ -29,6 +29,7 @@ import {
     type TaskApprovalDecision,
     type TaskReviewDecision,
     type TaskIsolationMode,
+    type TaskStopRuns,
 } from '@ever-works/agent/tasks-domain';
 import { AcceptanceCheckDto, TaskExtraRepoDto } from '@ever-works/agent/dto';
 import { SentFileName } from '../common/sent-file-name.decorator';
@@ -568,6 +569,17 @@ export class TransitionTaskDto {
     @IsOptional()
     @IsIn(['sync'])
     mode?: 'sync';
+
+    /** Omitted, no run is touched. */
+    @ApiProperty({
+        required: false,
+        enum: ['waiting', 'all'] satisfies TaskStopRuns[],
+        description:
+            "Only with to: 'cancelled'. 'waiting' ends this Task's runs that wait for their turn; 'all' also stops the ones that work on it. The answer then has stoppedRuns and liveRuns. Omitted = every run goes on.",
+    })
+    @IsOptional()
+    @IsIn(['waiting', 'all'] satisfies TaskStopRuns[])
+    stopRuns?: TaskStopRuns;
 }
 
 export class AddAssigneeDto {
