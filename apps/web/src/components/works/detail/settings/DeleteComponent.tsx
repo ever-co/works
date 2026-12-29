@@ -12,6 +12,7 @@ import { useTranslations } from 'next-intl';
 import { deleteWork, getAppDeleteTarget, getAppDeletionPreview } from '@/app/actions/dashboard';
 import type { AppDeletionPreviewEntry, AppDeletionPreviewResponse } from '@/lib/api/work';
 import { ROUTES } from '@/lib/constants';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import {
     Dialog,
     DialogContent,
@@ -93,6 +94,7 @@ export function DeleteComponent({ work }: { work: Work }) {
     const t = useTranslations('dashboard.workDetail.settings');
     const router = useRouter();
     const [isPending, startTransition] = useTransition();
+    const answerOf = useAnswerOf();
     const [showDeleteDialog, setShowDeleteDialog] = useState(false);
     const [confirmationName, setConfirmationName] = useState('');
     const [deleteOptions, setDeleteOptions] = useState<DeleteWorkDto>({
@@ -282,7 +284,7 @@ export function DeleteComponent({ work }: { work: Work }) {
             : deleteOptions;
 
         startTransition(async () => {
-            const result = await deleteWork(work.id, payload);
+            const result = await answerOf(deleteWork(work.id, payload));
 
             if (result.success) {
                 const message = result.message || t('deleteSuccess');

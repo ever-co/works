@@ -167,6 +167,18 @@ describe('DeleteComponent — repository options per Work kind', () => {
             }),
         );
     });
+
+    it('keeps the dialog and the typed name when no answer arrives', async () => {
+        vi.mocked(deleteWork).mockRejectedValueOnce(new TypeError('Failed to fetch'));
+        render(<DeleteComponent work={makeWork('repo')} />);
+        await openDeleteDialog();
+        confirmWorkName('Platform');
+
+        fireEvent.click(screen.getByText('deleteConfirmButton'));
+
+        await waitFor(() => expect(toast.error).toHaveBeenCalledWith('noAnswerToChange'));
+        expect(screen.getByPlaceholderText('Platform')).toHaveValue('Platform');
+    });
 });
 
 describe('DeleteComponent — the name of each repository a box deletes', () => {
