@@ -3,6 +3,7 @@
 import { cn } from '@/lib/utils/cn';
 import { ROUTES } from '@/lib/constants';
 import { getWorkPart } from '@/lib/utils/work-route';
+import { workKindHasGeneration } from '@/lib/works/work-generation.shared';
 import { withoutWorkspacePrefix } from '@/lib/workspace-scope';
 import { useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/i18n/navigation';
@@ -12,7 +13,6 @@ import { useActiveTabInView } from './shared/use-active-tab-in-view';
 import {
     getWorkCapabilities,
     isAppWorkKind,
-    isRepositoryWorkKind,
     workKindHasRepository,
     type AppRepositoryMode,
 } from '@ever-works/contracts';
@@ -224,11 +224,7 @@ export function WorkTabs({ work, appRelation }: WorkTabsProps) {
             // generates its pages.
             // An App Work (APW-01 T24, spec S10) has nothing to generate either:
             // its code is somebody else's repository, built and deployed as is.
-            visible:
-                permissions.canGenerate &&
-                hasRepository &&
-                !isRepositoryWorkKind(work.kind) &&
-                !isAppWorkKind(work.kind),
+            visible: permissions.canGenerate && workKindHasGeneration(work.kind),
             icon: (
                 <svg
                     className="w-4 h-4 shrink-0"
@@ -420,7 +416,7 @@ export function WorkTabs({ work, appRelation }: WorkTabsProps) {
                                 'flex items-center gap-1 @sm/main:gap-1.5 py-3 px-2 @2xl/main:px-2.5 border-b-2 font-medium text-sm whitespace-nowrap transition-colors',
                                 tab.isActive
                                     ? 'border-primary dark:border-gray-100 dark:text-text-dark text-primary'
-                                    : 'border-transparent text-text-secondary dark:text-text-secondary-dark/70 hover:text-text dark:hover:text-text-dark hover:border-border-hover dark:hover:border-border-hover-dark',
+                                    : 'border-transparent text-text-secondary dark:text-text-secondary-dark hover:text-text dark:hover:text-text-dark hover:border-border-hover dark:hover:border-border-hover-dark',
                             )}
                         >
                             {tab.icon}

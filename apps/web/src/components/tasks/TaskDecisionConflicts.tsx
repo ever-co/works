@@ -120,13 +120,13 @@ export function TaskDecisionConflicts({
                                 {conflict.rationale ? (
                                     <p
                                         dir="auto"
-                                        className="mt-0.5 text-xs text-text-secondary dark:text-text-secondary-dark/80"
+                                        className="mt-0.5 text-xs text-text-secondary dark:text-text-secondary-dark"
                                     >
                                         {conflict.rationale}
                                     </p>
                                 ) : null}
                                 {conflict.overlapTerms.length > 0 ? (
-                                    <p className="mt-0.5 text-[11px] text-text-muted dark:text-text-muted-dark/70">
+                                    <p className="mt-0.5 text-[11px] text-text-muted dark:text-text-secondary-dark">
                                         {t('overlap', {
                                             terms: conflict.overlapTerms.slice(0, 6).join(', '),
                                         })}

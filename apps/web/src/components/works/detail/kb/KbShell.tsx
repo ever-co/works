@@ -44,7 +44,7 @@ export function KbShell({ workId, treeSlot, editorSlot, asideSlot }: KbShellProp
                 <h1 className="text-xl font-semibold text-text dark:text-text-dark">
                     {t('title')}
                 </h1>
-                <p className="text-sm text-text-secondary dark:text-text-secondary-dark/70">
+                <p className="text-sm text-text-secondary dark:text-text-secondary-dark">
                     {t('subtitle')}
                 </p>
             </header>
@@ -105,7 +105,7 @@ function KbPanePlaceholder({ testId, title, body, minHeightClass }: KbPanePlaceh
             )}
         >
             <h2 className="text-sm font-medium text-text dark:text-text-dark">{title}</h2>
-            <p className="text-sm text-text-muted dark:text-text-muted-dark/60">{body}</p>
+            <p className="text-sm text-text-muted dark:text-text-secondary-dark">{body}</p>
         </section>
     );
 }

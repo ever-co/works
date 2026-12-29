@@ -133,10 +133,10 @@ export function UploadClassificationModal({
                                 <span dir="auto" className="truncate text-text dark:text-text-dark">
                                     {file.name}
                                 </span>
-                                <span className="text-text-muted dark:text-text-muted-dark/70">
+                                <span className="text-text-muted dark:text-text-secondary-dark">
                                     {file.type || 'application/octet-stream'}
                                 </span>
-                                <span className="ms-auto text-text-muted dark:text-text-muted-dark/70">
+                                <span className="ms-auto text-text-muted dark:text-text-secondary-dark">
                                     {formatBytes(file.size, locale)}
                                 </span>
                             </li>
@@ -168,7 +168,7 @@ export function UploadClassificationModal({
                                             'rounded-full px-2.5 py-1 text-xs font-medium transition-colors',
                                             active
                                                 ? 'bg-primary text-button-primary-foreground dark:bg-primary dark:text-button-primary-foreground-dark'
-                                                : 'bg-card-hover text-text-secondary hover:bg-card-hover/80 dark:bg-card-primary-dark/40 dark:text-text-secondary-dark/80',
+                                                : 'bg-card-hover text-text-secondary hover:bg-card-hover/80 dark:bg-card-primary-dark/40 dark:text-text-secondary-dark',
                                         )}
                                     >
                                         {tClass(cls)}
@@ -216,7 +216,7 @@ export function UploadClassificationModal({
                                     if (tagDraft.trim().length > 0) addTag(tagDraft);
                                 }}
                                 placeholder={t('modal.tagsPlaceholder')}
-                                className="min-w-[8ch] flex-1 bg-transparent text-xs outline-none placeholder:text-text-muted dark:placeholder:text-text-muted-dark/60"
+                                className="min-w-[8ch] flex-1 bg-transparent text-xs outline-none placeholder:text-text-muted dark:placeholder:text-text-secondary-dark/80"
                             />
                         </div>
                     </div>

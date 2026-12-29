@@ -219,7 +219,7 @@ function StatView({ artifact }: { artifact: StatArtifact }) {
                         {s.label}
                     </p>
                     {s.hint ? (
-                        <p className="mt-0.5 text-[10px] text-text-muted/70 dark:text-text-muted-dark/70">
+                        <p className="mt-0.5 text-[10px] text-text-muted/70 dark:text-text-secondary-dark">
                             {s.hint}
                         </p>
                     ) : null}

@@ -294,7 +294,7 @@ export function KbEditor({
                             ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
                             : doc.status === 'archived'
                               ? 'bg-amber-500/10 text-amber-700 dark:text-amber-300'
-                              : 'bg-card-hover text-text-muted dark:bg-card-primary-dark/40 dark:text-text-muted-dark/70',
+                              : 'bg-card-hover text-text-muted dark:bg-card-primary-dark/40 dark:text-text-secondary-dark',
                     )}
                     data-kb-status={doc.status}
                 >
@@ -309,7 +309,7 @@ export function KbEditor({
                         🔒 {t(`lock.${doc.lockMode ?? 'full'}`)}
                     </span>
                 ) : null}
-                <span className="ms-auto font-mono text-[11px] text-text-muted dark:text-text-muted-dark/60">
+                <span className="ms-auto font-mono text-[11px] text-text-muted dark:text-text-secondary-dark">
                     {doc.path}
                 </span>
             </header>
@@ -387,7 +387,7 @@ function EditorSurface({ editor, readOnly, placeholder }: EditorSurfaceProps) {
                 className={cn(
                     'min-h-[16rem] rounded-md border border-border/60 dark:border-border-dark/60',
                     'bg-card/70 dark:bg-card-primary-dark/10 px-4 py-3',
-                    'text-sm italic text-text-muted dark:text-text-muted-dark/60',
+                    'text-sm italic text-text-muted dark:text-text-secondary-dark',
                 )}
             >
                 {placeholder}
@@ -456,7 +456,7 @@ function SaveStatusPill({ status, error, labels }: SaveStatusPillProps) {
                     : status === 'error'
                       ? 'text-red-600 dark:text-red-400'
                       : status === 'saving'
-                        ? 'text-text-muted dark:text-text-muted-dark/70'
+                        ? 'text-text-muted dark:text-text-secondary-dark'
                         : status === 'dirty'
                           ? 'text-amber-700 dark:text-amber-300'
                           : 'sr-only',

@@ -182,7 +182,7 @@ function RepoItem({
                             'mt-1 text-[11px] leading-relaxed truncate',
                             repo.description
                                 ? 'text-text-secondary dark:text-text-secondary-dark'
-                                : 'italic text-text-muted/50 dark:text-text-muted-dark/40',
+                                : 'italic text-text-muted/50 dark:text-text-secondary-dark',
                         )}
                     >
                         {repo.description ?? t('noDescription')}

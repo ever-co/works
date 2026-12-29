@@ -126,7 +126,7 @@ export function KbXlsxViewerCanvas({
                 className={cn(
                     'flex h-48 items-center justify-center rounded-md border',
                     'border-border bg-card/30 text-sm text-text-muted',
-                    'dark:border-border-dark dark:bg-card-primary-dark/20 dark:text-text-muted-dark/70',
+                    'dark:border-border-dark dark:bg-card-primary-dark/20 dark:text-text-secondary-dark',
                 )}
             >
                 {t('loading')}
@@ -180,7 +180,7 @@ export function KbXlsxViewerCanvas({
                                 'rounded-t border-b-2 px-2 py-1 text-xs',
                                 idx === activeIndex
                                     ? 'border-primary bg-primary/10 text-primary'
-                                    : 'border-transparent text-text-muted hover:text-text dark:text-text-muted-dark/70 dark:hover:text-text-dark',
+                                    : 'border-transparent text-text-muted hover:text-text dark:text-text-secondary-dark dark:hover:text-text-dark',
                             )}
                         >
                             {sheet.name}

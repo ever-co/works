@@ -187,7 +187,7 @@ export function LibraryDocumentRow({
                 <div className="mt-1.5 flex flex-wrap items-center gap-3 text-xs text-text-muted dark:text-text-muted-dark">
                     <span
                         data-testid={`library-doc-folder-${document.id}`}
-                        className="inline-flex max-w-full items-center gap-1"
+                        className="inline-flex min-w-0 max-w-full items-center gap-1"
                     >
                         <FolderClosed
                             className="h-3 w-3 shrink-0"
@@ -198,7 +198,7 @@ export function LibraryDocumentRow({
                             {folder}
                         </span>
                     </span>
-                    <span className="inline-flex max-w-full items-center gap-1">
+                    <span className="inline-flex min-w-0 max-w-full items-center gap-1">
                         <Building2
                             className="h-3 w-3 shrink-0"
                             strokeWidth={1.5}

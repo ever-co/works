@@ -87,7 +87,7 @@ export function KbAskWhyPanel({
                 className={cn(
                     'flex w-full items-center gap-1.5 rounded-md px-3 py-2 text-start text-xs font-medium',
                     'text-text-secondary transition-colors hover:bg-card-hover',
-                    'dark:text-text-secondary-dark/80 dark:hover:bg-card-primary-dark/40',
+                    'dark:text-text-secondary-dark dark:hover:bg-card-primary-dark/40',
                 )}
             >
                 <Chevron className="h-3.5 w-3.5 rtl:-scale-x-100" aria-hidden="true" />
@@ -97,14 +97,14 @@ export function KbAskWhyPanel({
 
             {open ? (
                 <div className="border-t border-border px-3 py-2 dark:border-border-dark">
-                    <p className="text-[11px] text-text-muted dark:text-text-muted-dark/70">
+                    <p className="text-[11px] text-text-muted dark:text-text-secondary-dark">
                         {t('subtitle')}
                     </p>
 
                     {loading ? (
                         <p
                             data-testid="kb-ask-why-loading"
-                            className="mt-2 text-xs text-text-muted dark:text-text-muted-dark/60"
+                            className="mt-2 text-xs text-text-muted dark:text-text-secondary-dark"
                         >
                             {t('loading')}
                         </p>
@@ -123,7 +123,7 @@ export function KbAskWhyPanel({
                         trail.entries.length === 0 ? (
                             <p
                                 data-testid="kb-ask-why-empty"
-                                className="mt-2 text-xs text-text-muted dark:text-text-muted-dark/60"
+                                className="mt-2 text-xs text-text-muted dark:text-text-secondary-dark"
                             >
                                 {t('empty', { days: trail.windowDays })}
                             </p>
@@ -139,7 +139,7 @@ export function KbAskWhyPanel({
                                             <span className="text-xs text-text dark:text-text-dark">
                                                 {entry.query ?? t('alwaysInjected')}
                                             </span>
-                                            <span className="text-[11px] text-text-muted dark:text-text-muted-dark/60">
+                                            <span className="text-[11px] text-text-muted dark:text-text-secondary-dark">
                                                 {dateTimeText(entry.at)} ·{' '}
                                                 {t('resultCount', { count: entry.resultCount })}
                                                 {entry.consumerKind
@@ -151,7 +151,7 @@ export function KbAskWhyPanel({
                                 </ul>
                                 <p
                                     data-testid="kb-ask-why-summary"
-                                    className="mt-2 text-[11px] text-text-muted dark:text-text-muted-dark/60"
+                                    className="mt-2 text-[11px] text-text-muted dark:text-text-secondary-dark"
                                 >
                                     {t('total', {
                                         count: trail.totalRetrievals,

@@ -95,7 +95,7 @@ export function KbDocxViewerCanvas({
                 className={cn(
                     'flex h-48 items-center justify-center rounded-md border',
                     'border-border bg-card/30 text-sm text-text-muted',
-                    'dark:border-border-dark dark:bg-card-primary-dark/20 dark:text-text-muted-dark/70',
+                    'dark:border-border-dark dark:bg-card-primary-dark/20 dark:text-text-secondary-dark',
                 )}
             >
                 {t('loading')}

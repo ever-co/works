@@ -91,7 +91,7 @@ export function MentionSuggestionList({ items, query, onSelect, ref }: MentionSu
             {items.length === 0 ? (
                 <p
                     data-testid="kb-mention-suggestion-empty"
-                    className="px-3 py-2 text-xs text-text-muted dark:text-text-muted-dark/70"
+                    className="px-3 py-2 text-xs text-text-muted dark:text-text-secondary-dark"
                 >
                     {query.trim().length === 0 ? t('hint') : t('empty', { query: query.trim() })}
                 </p>
@@ -140,7 +140,7 @@ function DocSection({ title, rows, activeIndex, onSelect, setActiveIndex }: DocS
             <h3
                 className={cn(
                     'px-3 pt-2 text-[10px] font-semibold uppercase tracking-wider',
-                    'text-text-muted dark:text-text-muted-dark/70',
+                    'text-text-muted dark:text-text-secondary-dark',
                 )}
             >
                 {title}
@@ -166,7 +166,7 @@ function DocSection({ title, rows, activeIndex, onSelect, setActiveIndex }: DocS
                                     'flex w-full items-center gap-2 rounded px-3 py-1.5 text-start text-sm',
                                     isActive
                                         ? 'bg-primary/10 text-primary dark:bg-primary/20'
-                                        : 'text-text-secondary hover:bg-card-hover dark:text-text-secondary-dark/80 dark:hover:bg-card-primary-dark/40',
+                                        : 'text-text-secondary hover:bg-card-hover dark:text-text-secondary-dark dark:hover:bg-card-primary-dark/40',
                                 )}
                             >
                                 <span dir="auto" className="grow truncate">
@@ -180,7 +180,7 @@ function DocSection({ title, rows, activeIndex, onSelect, setActiveIndex }: DocS
                                 >
                                     {item.class}
                                 </span>
-                                <span className="shrink-0 font-mono text-[10px] text-text-muted dark:text-text-muted-dark/60">
+                                <span className="shrink-0 font-mono text-[10px] text-text-muted dark:text-text-secondary-dark">
                                     {item.path}
                                 </span>
                             </button>
@@ -212,7 +212,7 @@ function AgentSection({ title, rows, activeIndex, onSelect, setActiveIndex }: Ag
             <h3
                 className={cn(
                     'px-3 pt-2 text-[10px] font-semibold uppercase tracking-wider',
-                    'text-text-muted dark:text-text-muted-dark/70',
+                    'text-text-muted dark:text-text-secondary-dark',
                 )}
             >
                 {title}
@@ -236,13 +236,13 @@ function AgentSection({ title, rows, activeIndex, onSelect, setActiveIndex }: Ag
                                     'flex w-full items-center gap-2 rounded px-3 py-1.5 text-start text-sm',
                                     isActive
                                         ? 'bg-primary/10 text-primary dark:bg-primary/20'
-                                        : 'text-text-secondary hover:bg-card-hover dark:text-text-secondary-dark/80 dark:hover:bg-card-primary-dark/40',
+                                        : 'text-text-secondary hover:bg-card-hover dark:text-text-secondary-dark dark:hover:bg-card-primary-dark/40',
                                 )}
                             >
                                 <span dir="auto" className="grow truncate">
                                     {item.name}
                                 </span>
-                                <span className="shrink-0 font-mono text-[10px] text-text-muted dark:text-text-muted-dark/60">
+                                <span className="shrink-0 font-mono text-[10px] text-text-muted dark:text-text-secondary-dark">
                                     @{item.id}
                                 </span>
                             </button>

@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
-import { isAppWorkKind, isRepositoryWorkKind } from '@ever-works/contracts';
 import { WorkSkillsClient } from '@/components/works/detail/skills/WorkSkillsClient';
 import { workAPI } from '@/lib/api';
 import { loadErrorText } from '@/lib/api/load-error-text';
 import { notFoundOrThrow } from '@/lib/api/not-found-or-throw';
 import { loadWorkSkills, type WorkSkills } from '@/lib/api/work-skills';
 import { isOwner } from '@/lib/permissions';
+import { workKindHasGeneration } from '@/lib/works/work-generation.shared';
 
 export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations('metadata.pages');
@@ -40,12 +40,10 @@ export default async function WorkSkillsPage({ params }: Params) {
         loadError = await loadErrorText(error);
     }
 
-    const hasGeneration = !isRepositoryWorkKind(work.kind) && !isAppWorkKind(work.kind);
-
     return (
         <WorkSkillsClient
             workId={id}
-            hasGeneration={hasGeneration}
+            hasGeneration={workKindHasGeneration(work.kind)}
             initialSkills={skills}
             initialError={loadError}
         />

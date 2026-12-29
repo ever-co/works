@@ -133,7 +133,7 @@ export function KbReviewQueue({
         return (
             <div
                 data-testid="kb-review-queue-loading"
-                className="flex flex-1 items-center justify-center gap-2 p-8 text-sm text-text-muted dark:text-text-muted-dark/70"
+                className="flex flex-1 items-center justify-center gap-2 p-8 text-sm text-text-muted dark:text-text-secondary-dark"
             >
                 <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
                 {t('review.loading')}
@@ -169,11 +169,11 @@ export function KbReviewQueue({
                 </h2>
                 <span
                     data-testid="kb-review-queue-count"
-                    className="rounded-full bg-card-hover px-2 py-0.5 text-[11px] font-medium text-text-muted dark:bg-card-primary-dark/40 dark:text-text-muted-dark/80"
+                    className="rounded-full bg-card-hover px-2 py-0.5 text-[11px] font-medium text-text-muted dark:bg-card-primary-dark/40 dark:text-text-secondary-dark"
                 >
                     {documents.length}
                 </span>
-                <p className="ms-auto max-w-md text-end text-[11px] text-text-muted dark:text-text-muted-dark/60">
+                <p className="ms-auto max-w-md text-end text-[11px] text-text-muted dark:text-text-secondary-dark">
                     {t('review.subtitle')}
                 </p>
             </header>
@@ -181,7 +181,7 @@ export function KbReviewQueue({
             {documents.length === 0 ? (
                 <div
                     data-testid="kb-review-queue-empty"
-                    className="flex flex-1 items-center justify-center p-8 text-center text-sm text-text-muted dark:text-text-muted-dark/70"
+                    className="flex flex-1 items-center justify-center p-8 text-center text-sm text-text-muted dark:text-text-secondary-dark"
                 >
                     <p className="max-w-md">{t('review.empty')}</p>
                 </div>
@@ -314,7 +314,7 @@ function KbReviewRow({ workId, document: doc, onResolved }: KbReviewRowProps) {
                     >
                         {doc.title || doc.path}
                     </Link>
-                    <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-text-muted dark:text-text-muted-dark/70">
+                    <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-text-muted dark:text-text-secondary-dark">
                         <span
                             data-testid={`kb-review-row-${doc.id}-class`}
                             className="rounded-full bg-card-hover px-1.5 py-0.5 uppercase tracking-wide dark:bg-card-primary-dark/40"
@@ -329,7 +329,7 @@ function KbReviewRow({ workId, document: doc, onResolved }: KbReviewRowProps) {
                     {doc.description ? (
                         <p
                             dir="auto"
-                            className="mt-1 line-clamp-2 text-xs text-text-secondary dark:text-text-secondary-dark/80"
+                            className="mt-1 line-clamp-2 text-xs text-text-secondary dark:text-text-secondary-dark"
                         >
                             {doc.description}
                         </p>
@@ -352,7 +352,7 @@ function KbReviewRow({ workId, document: doc, onResolved }: KbReviewRowProps) {
                     <Link
                         href={`${ROUTES.DASHBOARD_WORK_KB(workId)}/${encodeAddressPath(doc.path)}`}
                         data-testid={`kb-review-row-${doc.id}-edit`}
-                        className="inline-flex items-center gap-1 rounded-md border border-border px-2 py-1 text-xs font-medium text-text-secondary hover:bg-card-hover dark:border-border-dark dark:text-text-secondary-dark/80 dark:hover:bg-card-primary-dark/40"
+                        className="inline-flex items-center gap-1 rounded-md border border-border px-2 py-1 text-xs font-medium text-text-secondary hover:bg-card-hover dark:border-border-dark dark:text-text-secondary-dark dark:hover:bg-card-primary-dark/40"
                     >
                         <Pencil className="h-3 w-3" aria-hidden="true" />
                         {t('review.editThenAccept')}
@@ -389,7 +389,7 @@ function KbReviewRow({ workId, document: doc, onResolved }: KbReviewRowProps) {
                 >
                     <label
                         htmlFor={`kb-review-survivor-${doc.id}`}
-                        className="text-[11px] text-text-muted dark:text-text-muted-dark/70"
+                        className="text-[11px] text-text-muted dark:text-text-secondary-dark"
                     >
                         {t('review.supersedePrompt')}
                     </label>
@@ -439,7 +439,7 @@ function KbReviewRow({ workId, document: doc, onResolved }: KbReviewRowProps) {
             {expanded ? (
                 <div
                     data-testid={`kb-review-row-${doc.id}-preview`}
-                    className="mt-2 whitespace-pre-wrap rounded-md bg-card-hover/50 p-2 text-xs text-text-secondary dark:bg-card-primary-dark/30 dark:text-text-secondary-dark/80"
+                    className="mt-2 whitespace-pre-wrap rounded-md bg-card-hover/50 p-2 text-xs text-text-secondary dark:bg-card-primary-dark/30 dark:text-text-secondary-dark"
                 >
                     {previewLoading
                         ? t('review.previewLoading')
@@ -479,7 +479,7 @@ function RowAction({ testId, label, icon: Icon, busy, disabled, onClick }: RowAc
             className={cn(
                 'inline-flex items-center gap-1 rounded-md border border-border px-2 py-1 text-xs font-medium',
                 'text-text-secondary hover:bg-card-hover disabled:opacity-50',
-                'dark:border-border-dark dark:text-text-secondary-dark/80 dark:hover:bg-card-primary-dark/40',
+                'dark:border-border-dark dark:text-text-secondary-dark dark:hover:bg-card-primary-dark/40',
             )}
         >
             {busy ? (

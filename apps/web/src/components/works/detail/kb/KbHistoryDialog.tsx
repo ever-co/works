@@ -148,7 +148,7 @@ export function KbHistoryDialog({ workId, docId, path, open, onClose }: KbHistor
                         data-testid="kb-history-close"
                         onClick={onClose}
                         aria-label={t('close')}
-                        className="rounded p-1 text-text-muted hover:bg-card-hover dark:text-text-muted-dark/70 dark:hover:bg-card-primary-dark/40"
+                        className="rounded p-1 text-text-muted hover:bg-card-hover dark:text-text-secondary-dark dark:hover:bg-card-primary-dark/40"
                     >
                         ✕
                     </button>
@@ -158,7 +158,7 @@ export function KbHistoryDialog({ workId, docId, path, open, onClose }: KbHistor
                     {state.status === 'loading' ? (
                         <p
                             data-testid="kb-history-loading"
-                            className="px-3 py-6 text-center text-xs text-text-muted dark:text-text-muted-dark/70"
+                            className="px-3 py-6 text-center text-xs text-text-muted dark:text-text-secondary-dark"
                         >
                             {t('loading')}
                         </p>
@@ -176,7 +176,7 @@ export function KbHistoryDialog({ workId, docId, path, open, onClose }: KbHistor
                     {state.status === 'ready' && state.items.length === 0 ? (
                         <p
                             data-testid="kb-history-empty"
-                            className="px-3 py-6 text-center text-xs text-text-muted dark:text-text-muted-dark/70"
+                            className="px-3 py-6 text-center text-xs text-text-muted dark:text-text-secondary-dark"
                         >
                             {t('empty')}
                         </p>
@@ -200,18 +200,18 @@ export function KbHistoryDialog({ workId, docId, path, open, onClose }: KbHistor
                                                 'flex w-full flex-col items-start gap-1 rounded px-3 py-2 text-start text-sm',
                                                 isActive
                                                     ? 'bg-primary/10 text-primary dark:bg-primary/20'
-                                                    : 'text-text-secondary hover:bg-card-hover dark:text-text-secondary-dark/80 dark:hover:bg-card-primary-dark/40',
+                                                    : 'text-text-secondary hover:bg-card-hover dark:text-text-secondary-dark dark:hover:bg-card-primary-dark/40',
                                             )}
                                         >
                                             <div className="flex w-full items-center gap-2">
-                                                <span className="font-mono text-[11px] text-text-muted dark:text-text-muted-dark/60">
+                                                <span className="font-mono text-[11px] text-text-muted dark:text-text-secondary-dark">
                                                     {shortSha}
                                                 </span>
                                                 <span dir="auto" className="grow truncate">
                                                     {commit.message}
                                                 </span>
                                             </div>
-                                            <div className="flex items-center gap-2 text-[11px] text-text-muted dark:text-text-muted-dark/60">
+                                            <div className="flex items-center gap-2 text-[11px] text-text-muted dark:text-text-secondary-dark">
                                                 <span>{commit.authorName}</span>
                                                 <span>·</span>
                                                 <span>{relativeTimeText(commit.authoredAt)}</span>

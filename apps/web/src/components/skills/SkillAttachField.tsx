@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import { Select } from '@/components/ui/select';
 import { SkillBindingTargetPicker } from '@/components/skills/SkillBindingTargetPicker';
 import type { SkillBindingTargetType } from '@/lib/api/skills';
+import { cn } from '@/lib/utils';
 
 export interface SkillAttachTarget {
     targetType: SkillBindingTargetType;
@@ -50,11 +51,11 @@ export function SkillAttachField({
         <div>
             <label
                 htmlFor={id}
-                className="mb-1 block text-xs text-text-secondary dark:text-text-secondary-dark"
+                className="mb-2 block text-xs font-medium text-text dark:text-text-dark"
             >
                 {label}
             </label>
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <div className={cn('grid grid-cols-1 gap-2', !isThisAgent && 'sm:grid-cols-2')}>
                 <Select
                     id={id}
                     size="xs"

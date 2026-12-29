@@ -146,7 +146,7 @@ export function KbLockControls({ doc }: KbLockControlsProps) {
                     'inline-flex w-fit items-center gap-1 rounded-full px-2 py-0.5 text-xs',
                     state.locked
                         ? 'bg-amber-500/10 text-amber-700 dark:text-amber-300'
-                        : 'bg-card-hover text-text-muted dark:bg-card-primary-dark/40 dark:text-text-muted-dark/70',
+                        : 'bg-card-hover text-text-muted dark:bg-card-primary-dark/40 dark:text-text-secondary-dark',
                 )}
             >
                 {lockLabel}

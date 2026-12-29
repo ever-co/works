@@ -204,7 +204,7 @@ export function DocumentShelfControls({ workId, document }: DocumentShelfControl
                 <span
                     data-testid="kb-workbench-folder-breadcrumb"
                     title={t('breadcrumbLabel')}
-                    className="inline-flex max-w-[16rem] items-center gap-1 rounded-full bg-card-hover px-2 py-0.5 text-[11px] text-text-muted dark:bg-card-primary-dark/40 dark:text-text-muted-dark/70"
+                    className="inline-flex max-w-[16rem] items-center gap-1 rounded-full bg-card-hover px-2 py-0.5 text-[11px] text-text-muted dark:bg-card-primary-dark/40 dark:text-text-secondary-dark"
                 >
                     <FolderClosed className="h-3 w-3 shrink-0" aria-hidden="true" />
                     <span dir="auto" className="truncate">
@@ -303,7 +303,7 @@ function ShelfButton({
             }}
             className={cn(
                 'inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px]',
-                'text-text-muted hover:bg-card-hover hover:text-text dark:text-text-muted-dark/80 dark:hover:bg-card-primary-dark/40 dark:hover:text-text-dark',
+                'text-text-muted hover:bg-card-hover hover:text-text dark:text-text-secondary-dark dark:hover:bg-card-primary-dark/40 dark:hover:text-text-dark',
                 blocked && 'cursor-not-allowed opacity-50',
             )}
         >

@@ -51,7 +51,7 @@ function lineTone(line: string): 'add' | 'del' | 'meta' | 'context' {
 const TONE_CLASSES: Record<ReturnType<typeof lineTone>, string> = {
     add: 'bg-success/10 text-success',
     del: 'bg-danger/10 text-danger',
-    meta: 'text-text-muted dark:text-text-muted-dark/70',
+    meta: 'text-text-muted dark:text-text-secondary-dark',
     context: 'text-text-secondary dark:text-text-secondary-dark',
 };
 
@@ -228,7 +228,7 @@ export function PullRequestDiffPanel({
             ) : null}
 
             <section aria-label={t('detail.reviews')}>
-                <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-text-muted dark:text-text-muted-dark/70">
+                <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-text-muted dark:text-text-secondary-dark">
                     {t('detail.reviews')}
                 </h4>
                 {diff.reviews.length === 0 ? (
@@ -246,7 +246,7 @@ export function PullRequestDiffPanel({
                                 className="rounded-lg border border-border dark:border-border-dark p-3"
                                 data-testid="pr-review-item"
                             >
-                                <div className="flex flex-wrap items-center gap-2 text-xs text-text-muted dark:text-text-muted-dark/70">
+                                <div className="flex flex-wrap items-center gap-2 text-xs text-text-muted dark:text-text-secondary-dark">
                                     <time dateTime={review.occurredAt}>
                                         {dateTimeText(review.occurredAt)}
                                     </time>
@@ -277,7 +277,7 @@ export function PullRequestDiffPanel({
 
             <section aria-label={t('detail.diff')}>
                 <div className="mb-2 flex items-center justify-between">
-                    <h4 className="text-xs font-semibold uppercase tracking-wide text-text-muted dark:text-text-muted-dark/70">
+                    <h4 className="text-xs font-semibold uppercase tracking-wide text-text-muted dark:text-text-secondary-dark">
                         {t('detail.diff')}
                     </h4>
                     {diff.truncated ? (

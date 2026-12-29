@@ -298,7 +298,7 @@ function DropTarget({
             )}
         >
             <p className="text-sm font-medium text-text dark:text-text-dark">{title}</p>
-            <p className="mt-1 text-xs text-text-muted dark:text-text-muted-dark/60">{hint}</p>
+            <p className="mt-1 text-xs text-text-muted dark:text-text-secondary-dark">{hint}</p>
             <div className="mt-3">
                 <Button type="button" size="sm" onClick={onBrowseClick}>
                     {browseLabel}
@@ -354,7 +354,7 @@ function UploadEntryRow({ entry, labels, onDismiss }: UploadEntryRowProps) {
                           ? 'bg-red-500/10 text-red-700 dark:text-red-400'
                           : entry.status === 'uploading'
                             ? 'bg-primary/10 text-primary'
-                            : 'bg-card-hover text-text-muted dark:bg-card-primary-dark/40 dark:text-text-muted-dark/70',
+                            : 'bg-card-hover text-text-muted dark:bg-card-primary-dark/40 dark:text-text-secondary-dark',
                 )}
             >
                 {statusLabel}
@@ -364,7 +364,7 @@ function UploadEntryRow({ entry, labels, onDismiss }: UploadEntryRowProps) {
                     type="button"
                     aria-label={labels.dismiss}
                     onClick={() => onDismiss(entry.id)}
-                    className="text-text-muted hover:text-text dark:text-text-muted-dark/60 dark:hover:text-text-dark"
+                    className="text-text-muted hover:text-text dark:text-text-secondary-dark dark:hover:text-text-dark"
                 >
                     ×
                 </button>

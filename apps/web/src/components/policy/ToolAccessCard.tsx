@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Loader2, RotateCcw, Wrench } from 'lucide-react';
+import { toast } from 'sonner';
 import {
     changeToolAccessAction,
     clearToolAccessAction,
@@ -50,7 +51,6 @@ export function ToolAccessCard({
     const t = useTranslations('dashboard.toolAccessCard');
     const [view, setView] = useState<ToolAccessView | null>(null);
     const [hasLoadFailed, setHasLoadFailed] = useState(false);
-    const [hasSaveFailed, setHasSaveFailed] = useState(false);
     const [isBusy, setIsBusy] = useState(true);
     const [isClearing, setIsClearing] = useState(false);
     const latestRead = useRef(0);
@@ -77,14 +77,14 @@ export function ToolAccessCard({
     ): Promise<ToolAccessResult> => {
         if (isBusy) return NOT_SAVED;
         setIsBusy(true);
-        setHasSaveFailed(false);
         const result = await write({ scopeType, scopeId }).catch(() => NOT_SAVED);
         setIsBusy(false);
         if (result.success) {
             setView(result.view);
             setHasLoadFailed(result.view === null);
-        } else {
-            setHasSaveFailed(result.reason === 'failed');
+        } else if (result.reason === 'failed') {
+            // An open group is many screens long, so a line at one end of the card would go unseen.
+            toast.error(t('errors.saveFailed'));
         }
         return result;
     };
@@ -95,8 +95,8 @@ export function ToolAccessCard({
     };
 
     const clear = async () => {
-        await save(clearToolAccessAction);
-        setIsClearing(false);
+        const result = await save(clearToolAccessAction);
+        if (result.success) setIsClearing(false);
     };
 
     const canClear = view !== null && hasOwnRules(view.access.grantRow);
@@ -132,15 +132,6 @@ export function ToolAccessCard({
                             {t('errors.tryAgain')}
                         </Button>
                     </div>
-                )}
-                {hasSaveFailed && (
-                    <p
-                        role="alert"
-                        className="text-xs text-red-600 dark:text-red-400"
-                        data-testid={`${testIdPrefix}-save-error`}
-                    >
-                        {t('errors.saveFailed')}
-                    </p>
                 )}
 
                 {view && (

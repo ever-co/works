@@ -111,22 +111,24 @@ export function LibraryArchivedPanel({
                                 data-testid={`library-archived-doc-${doc.id}`}
                                 className="flex flex-wrap items-center gap-3 rounded-lg border border-card-border bg-card p-3 dark:border-white/9 dark:bg-card-primary-dark"
                             >
-                                <div className="min-w-0 flex-1">
+                                <div className="min-w-0 grow basis-60">
                                     <Link
                                         dir="auto"
                                         href={href}
-                                        className="truncate text-sm font-medium text-text hover:underline dark:text-text-dark"
+                                        className="block truncate text-sm font-medium text-text hover:underline dark:text-text-dark"
                                     >
                                         {doc.title}
                                     </Link>
                                     <div className="mt-1 flex flex-wrap items-center gap-3 text-xs text-text-muted dark:text-text-muted-dark">
-                                        <span className="inline-flex items-center gap-1">
+                                        <span className="inline-flex min-w-0 max-w-full items-center gap-1">
                                             <FolderClosed
-                                                className="h-3 w-3"
+                                                className="h-3 w-3 shrink-0"
                                                 strokeWidth={1.5}
                                                 aria-hidden="true"
                                             />
-                                            {formatFolderPath(doc.folderPath) ?? t('unfiled')}
+                                            <span dir="auto" className="truncate">
+                                                {formatFolderPath(doc.folderPath) ?? t('unfiled')}
+                                            </span>
                                         </span>
                                         {doc.archivedAt ? (
                                             <span>
@@ -137,7 +139,7 @@ export function LibraryArchivedPanel({
                                         ) : null}
                                     </div>
                                 </div>
-                                <div className="flex items-center gap-2">
+                                <div className="flex flex-wrap items-center gap-2">
                                     {onUnpin && doc.pinnedAt ? (
                                         <button
                                             type="button"

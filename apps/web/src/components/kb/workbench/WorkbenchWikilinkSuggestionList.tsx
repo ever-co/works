@@ -86,14 +86,14 @@ export function WorkbenchWikilinkSuggestionList({
             {loading ? (
                 <p
                     data-testid="kb-workbench-wikilink-suggestion-loading"
-                    className="px-3 py-2 text-xs italic text-text-muted dark:text-text-muted-dark/70"
+                    className="px-3 py-2 text-xs italic text-text-muted dark:text-text-secondary-dark"
                 >
                     {t('wikilink.searching')}
                 </p>
             ) : items.length === 0 ? (
                 <p
                     data-testid="kb-workbench-wikilink-suggestion-empty"
-                    className="px-3 py-2 text-xs text-text-muted dark:text-text-muted-dark/70"
+                    className="px-3 py-2 text-xs text-text-muted dark:text-text-secondary-dark"
                 >
                     {query.trim().length === 0
                         ? t('wikilink.searching')
@@ -120,7 +120,7 @@ export function WorkbenchWikilinkSuggestionList({
                                         'flex w-full items-center gap-2 rounded px-3 py-1.5 text-start text-sm',
                                         isActive
                                             ? 'bg-primary/10 text-primary dark:bg-primary/20'
-                                            : 'text-text-secondary hover:bg-card-hover dark:text-text-secondary-dark/80 dark:hover:bg-card-primary-dark/40',
+                                            : 'text-text-secondary hover:bg-card-hover dark:text-text-secondary-dark dark:hover:bg-card-primary-dark/40',
                                     )}
                                 >
                                     <span dir="auto" className="grow truncate rtl:text-right">

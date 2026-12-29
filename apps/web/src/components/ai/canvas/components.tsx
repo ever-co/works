@@ -429,7 +429,7 @@ function Kpi({ props }: { props: Record<string, unknown> }) {
                 {str(props.label)}
             </span>
             {props.caption ? (
-                <span className="mt-0.5 text-[10px] text-text-muted/70 dark:text-text-muted-dark/70">
+                <span className="mt-0.5 text-[10px] text-text-muted/70 dark:text-text-secondary-dark">
                     {str(props.caption)}
                 </span>
             ) : null}
@@ -678,7 +678,7 @@ function HitlQuestionView({ props }: { props: Record<string, unknown> }) {
                 ) : null}
             </div>
             <HitlQuestionBody question={question} />
-            <p className="text-[10px] text-text-muted/70 dark:text-text-muted-dark/70">
+            <p className="text-[10px] text-text-muted/70 dark:text-text-secondary-dark">
                 {describeQuestion(question, t)}
             </p>
         </div>
@@ -837,7 +837,7 @@ function HitlAnswerView({ props }: { props: Record<string, unknown> }) {
                     {answer.note}
                 </p>
             ) : null}
-            <p className="text-[10px] text-text-muted/70 dark:text-text-muted-dark/70">
+            <p className="text-[10px] text-text-muted/70 dark:text-text-secondary-dark">
                 {t('answer.to', { question: answer.questionId })}
                 {answer.answeredAt ? ` · ${answer.answeredAt}` : ''}
             </p>

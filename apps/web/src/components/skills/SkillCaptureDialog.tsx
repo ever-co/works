@@ -160,7 +160,7 @@ export function SkillCaptureDialog({
                     ) : null}
                     <DialogFooter>
                         <Button
-                            variant="secondary"
+                            variant="ghost"
                             size="sm"
                             onClick={() => onOpenChange(false)}
                             disabled={isStarting}

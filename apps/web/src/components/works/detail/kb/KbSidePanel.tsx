@@ -57,7 +57,7 @@ export async function KbSidePanel({ doc }: KbSidePanelProps) {
                 <h2 className="text-sm font-semibold text-text dark:text-text-dark">
                     {t('sidePanel.title')}
                 </h2>
-                <p className="text-xs text-text-muted dark:text-text-muted-dark/60">
+                <p className="text-xs text-text-muted dark:text-text-secondary-dark">
                     {t('sidePanel.subtitle')}
                 </p>
             </header>
@@ -85,7 +85,7 @@ export async function KbSidePanel({ doc }: KbSidePanelProps) {
                             ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
                             : doc.status === 'archived'
                               ? 'bg-amber-500/10 text-amber-700 dark:text-amber-300'
-                              : 'bg-card-hover dark:bg-card-primary-dark/40 text-text-muted dark:text-text-muted-dark/70',
+                              : 'bg-card-hover dark:bg-card-primary-dark/40 text-text-muted dark:text-text-secondary-dark',
                     )}
                 >
                     {t(`status.${doc.status}`)}
@@ -119,7 +119,7 @@ export async function KbSidePanel({ doc }: KbSidePanelProps) {
                     <p
                         data-testid="kb-side-panel-tags"
                         data-empty="true"
-                        className="text-xs italic text-text-muted dark:text-text-muted-dark/60"
+                        className="text-xs italic text-text-muted dark:text-text-secondary-dark"
                     >
                         {t('sidePanel.emptyTags')}
                     </p>
@@ -136,7 +136,7 @@ export async function KbSidePanel({ doc }: KbSidePanelProps) {
                                 className={cn(
                                     'inline-flex px-2 py-0.5 rounded-full text-xs',
                                     'bg-card-hover dark:bg-card-primary-dark/40',
-                                    'text-text-secondary dark:text-text-secondary-dark/80',
+                                    'text-text-secondary dark:text-text-secondary-dark',
                                 )}
                             >
                                 {tag}
@@ -151,7 +151,7 @@ export async function KbSidePanel({ doc }: KbSidePanelProps) {
                     <p
                         dir="auto"
                         data-testid="kb-side-panel-description"
-                        className="text-xs text-text-secondary dark:text-text-secondary-dark/80 leading-relaxed"
+                        className="text-xs text-text-secondary dark:text-text-secondary-dark leading-relaxed"
                     >
                         {doc.description}
                     </p>
@@ -159,7 +159,7 @@ export async function KbSidePanel({ doc }: KbSidePanelProps) {
                     <p
                         data-testid="kb-side-panel-description"
                         data-empty="true"
-                        className="text-xs italic text-text-muted dark:text-text-muted-dark/60"
+                        className="text-xs italic text-text-muted dark:text-text-secondary-dark"
                     >
                         {t('sidePanel.emptyDescription')}
                     </p>
@@ -171,7 +171,7 @@ export async function KbSidePanel({ doc }: KbSidePanelProps) {
                     <span
                         data-testid="kb-side-panel-language"
                         data-kb-language={doc.language}
-                        className="font-mono text-xs text-text-secondary dark:text-text-secondary-dark/80"
+                        className="font-mono text-xs text-text-secondary dark:text-text-secondary-dark"
                     >
                         {doc.language}
                     </span>
@@ -180,7 +180,7 @@ export async function KbSidePanel({ doc }: KbSidePanelProps) {
                     <span
                         data-testid="kb-side-panel-source"
                         data-kb-source={doc.source}
-                        className="text-xs text-text-secondary dark:text-text-secondary-dark/80"
+                        className="text-xs text-text-secondary dark:text-text-secondary-dark"
                     >
                         {t(`sidePanel.sources.${doc.source}`)}
                     </span>
@@ -193,7 +193,7 @@ export async function KbSidePanel({ doc }: KbSidePanelProps) {
                         data-testid="kb-side-panel-counts"
                         data-word-count={doc.wordCount ?? undefined}
                         data-token-count={doc.tokenCount ?? undefined}
-                        className="text-xs text-text-secondary dark:text-text-secondary-dark/80"
+                        className="text-xs text-text-secondary dark:text-text-secondary-dark"
                     >
                         {doc.wordCount !== null
                             ? t('sidePanel.wordCount', { count: doc.wordCount })
@@ -247,7 +247,7 @@ function Section({ title, children }: SectionProps) {
             <h3
                 className={cn(
                     'text-[11px] font-semibold uppercase tracking-wider',
-                    'text-text-muted dark:text-text-muted-dark/70',
+                    'text-text-muted dark:text-text-secondary-dark',
                 )}
             >
                 {title}

@@ -1045,7 +1045,7 @@ export function PromptComposer({
                     disabled={inputDisabled}
                     aria-label={ariaLabel}
                     data-testid={testId}
-                    className="block w-full resize-none bg-transparent px-4 pb-3 pt-4 text-base leading-relaxed text-text placeholder:text-text-muted/50 focus:outline-none dark:text-text-dark dark:placeholder:text-text-muted-dark/50"
+                    className="block w-full resize-none bg-transparent px-4 pb-3 pt-4 text-base leading-relaxed text-text placeholder:text-text-muted/50 focus:outline-none dark:text-text-dark dark:placeholder:text-text-secondary-dark/80"
                 />
 
                 <AttachmentStrip
@@ -1220,7 +1220,7 @@ export function PromptComposer({
                                                                   }
                                                               }}
                                                               placeholder="https://github.com/owner/repo"
-                                                              className="w-full rounded-lg border border-border/60 bg-foreground/[0.03] px-2.5 py-1.5 text-[13px] text-text transition-colors placeholder:text-text-muted/50 focus:border-border-secondary focus:outline-none focus:ring-1 focus:ring-foreground/10 dark:border-white/10 dark:bg-white/[0.03] dark:text-text-dark dark:placeholder:text-text-muted-dark/50 dark:focus:border-white/25"
+                                                              className="w-full rounded-lg border border-border/60 bg-foreground/[0.03] px-2.5 py-1.5 text-[13px] text-text transition-colors placeholder:text-text-muted/50 focus:border-border-secondary focus:outline-none focus:ring-1 focus:ring-foreground/10 dark:border-white/10 dark:bg-white/[0.03] dark:text-text-dark dark:placeholder:text-text-secondary-dark/80 dark:focus:border-white/25"
                                                           />
                                                           {githubError ? (
                                                               <p
@@ -1337,7 +1337,7 @@ export function PromptComposer({
                                             ? 'text-danger'
                                             : trimmed.length > maxLength * 0.9
                                               ? 'text-warning'
-                                              : 'text-text-muted/60 dark:text-text-muted-dark/60',
+                                              : 'text-text-muted/60 dark:text-text-secondary-dark',
                                     )}
                                 >
                                     {trimmed.length}/{maxLength}

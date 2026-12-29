@@ -588,7 +588,7 @@ function ScheduleFormContent({
                                         'rounded-full border px-2 py-0.5',
                                         item.allowed
                                             ? 'border-success/40 text-success'
-                                            : 'border-border dark:border-border-dark text-text-secondary/70 dark:text-text-secondary-dark/70',
+                                            : 'border-border dark:border-border-dark text-text-secondary/70 dark:text-text-secondary-dark',
                                     )}
                                 >
                                     {getCadenceLabel(item.cadence)}

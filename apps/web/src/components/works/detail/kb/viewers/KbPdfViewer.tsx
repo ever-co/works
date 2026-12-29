@@ -127,7 +127,7 @@ function KbPdfDownloadFallback({
             )}
         >
             <p className="text-sm font-medium text-text dark:text-text-dark">{title}</p>
-            <p className="text-xs text-text-muted dark:text-text-muted-dark/70">{body}</p>
+            <p className="text-xs text-text-muted dark:text-text-secondary-dark">{body}</p>
             <div>
                 <Button asChild type="button" size="sm" variant="secondary">
                     <a
