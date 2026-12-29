@@ -43,7 +43,7 @@ You can also run an update now, pause the schedule and resume it from the row me
 | `weekly`         | Every 7 days   |
 | `monthly`        | Every month    |
 
-Available cadences may depend on your subscription plan. Cadences not included in your plan can still be used with pay-per-use billing.
+Available cadences may depend on your subscription plan. Cadences not included in your plan can still be used with pay-per-use billing. A schedule can always be paused, also when your plan no longer includes its cadence; to resume it, choose an included cadence or pay-per-use.
 
 ### Billing Modes
 
