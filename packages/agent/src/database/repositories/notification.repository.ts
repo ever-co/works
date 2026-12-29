@@ -1,8 +1,15 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { type FindOptionsWhere, Repository } from 'typeorm';
+import { type FindOptionsWhere, Raw, Repository } from 'typeorm';
 import { Notification } from '../../entities/notification.entity';
 import { CreateNotificationDto, NotificationQueryOptions } from '../../entities/notification.types';
+
+/** A `_` in a key is an ordinary character, never "any character". */
+function startsWith(keyStart: string) {
+    const start = keyStart.replace(/[!%_]/g, '!$&');
+    return Raw((column) => `${column} LIKE :keyStart ESCAPE '!'`, { keyStart: `${start}%` });
+}
+
 @Injectable()
 export class NotificationRepository {
     constructor(
@@ -185,6 +192,30 @@ export class NotificationRepository {
 
     async clearDeduplicationKey(userId: string, deduplicationKey: string): Promise<void> {
         await this.repository.update({ userId, deduplicationKey }, { isDismissed: true });
+    }
+
+    /** Puts the notification away and frees its key in one step: the next one is a new row. */
+    async settleDeduplicationKey(userId: string, deduplicationKey: string): Promise<void> {
+        await this.repository.update(
+            { userId, deduplicationKey },
+            { isDismissed: true, deduplicationKey: null },
+        );
+    }
+
+    /** {@link settleDeduplicationKey} for every key of the person that starts like this. */
+    async settleDeduplicationKeysFrom(userId: string, keyStart: string): Promise<void> {
+        await this.repository.update(
+            { userId, deduplicationKey: startsWith(keyStart) },
+            { isDismissed: true, deduplicationKey: null },
+        );
+    }
+
+    /** {@link settleDeduplicationKeysFrom} for a problem several people were told about. */
+    async settleDeduplicationKeysOfEverybodyFrom(keyStart: string): Promise<void> {
+        await this.repository.update(
+            { deduplicationKey: startsWith(keyStart) },
+            { isDismissed: true, deduplicationKey: null },
+        );
     }
 
     /**

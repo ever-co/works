@@ -10,6 +10,7 @@ import { DistributedTaskLockService } from '@ever-works/agent/cache';
 import { IsPlatformAdminGuard } from '@src/auth/guards/platform-admin.guard';
 import { AccountBudgetNoticeHandler } from './account-budget-notice.handler';
 import { BudgetAlertHandler } from './budget-alert.handler';
+import { BudgetAlertRestartService } from './budget-alert-restart.service';
 import { UsageController } from './usage.controller';
 import { BudgetsController } from './budgets.controller';
 import { AdminUsageController } from './admin-usage.controller';
@@ -44,6 +45,7 @@ import { PluginUsageCleanupService } from './plugin-usage-cleanup.service';
     controllers: [UsageController, BudgetsController, AdminUsageController, AccountUsageController],
     providers: [
         BudgetAlertHandler,
+        BudgetAlertRestartService,
         AccountBudgetNoticeHandler,
         PluginUsageCleanupService,
         DistributedTaskLockService,

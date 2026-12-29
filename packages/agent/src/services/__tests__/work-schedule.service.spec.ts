@@ -88,6 +88,7 @@ describe('WorkScheduleService', () => {
         };
         notificationService = {
             notifySchedulePaused: jest.fn(),
+            settleSchedulePaused: jest.fn(),
         };
 
         service = new WorkScheduleService(
@@ -865,6 +866,20 @@ describe('WorkScheduleService', () => {
                 pausedReason: null,
                 pausedAt: null,
             });
+        });
+
+        it('takes the notice from the one who got it, once somebody lets the schedule run', async () => {
+            const ofSomebodyElse = { ...stoppedByPlan, userId: 'earlier-owner' };
+
+            await save(ofSomebodyElse, { enable: false });
+            expect(notificationService.settleSchedulePaused).not.toHaveBeenCalled();
+
+            scheduleRepository.upsert.mockClear();
+            await save(ofSomebodyElse, { enable: true });
+            expect(notificationService.settleSchedulePaused).toHaveBeenCalledWith(
+                'earlier-owner',
+                work.id,
+            );
         });
 
         it('stays the plan when somebody only changes a setting of the paused schedule', async () => {

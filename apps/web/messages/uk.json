@@ -15473,6 +15473,7 @@
             "messages": {
                 "aiCreditsDepleted": "Ваші кошти закінчилися: {provider}. Поповніть баланс, щоб продовжити.",
                 "aiProviderError": "Помилка ({provider}): {error}",
+                "aiProviderBusy": "{provider} обмежує частоту запитів. Спробуйте ще раз за кілька хвилин.",
                 "gitAuthExpired": "Термін дії входу минув: {provider}. Підключіться знову.",
                 "generationFailedCause": "Не вдалося виконати генерацію для «{work}»: {error}",
                 "generationFailed": "Генерація для «{work}» зупинилася через помилку. Відкрийте Work, щоб дізнатися, що сталося, і спробувати знову.",
@@ -15565,6 +15566,7 @@
                 "gitProvider": "Постачальник Git",
                 "noAiCredits": "у постачальника ШІ закінчилися кошти",
                 "aiProviderFailed": "постачальник ШІ повернув помилку",
+                "aiProviderBusy": "постачальник ШІ обмежує частоту запитів",
                 "gitSignInExpired": "вхід у Git більше не дійсний",
                 "budgetUsedUp": "бюджет вичерпано",
                 "noSignOfLife": "запуск надто довго не подавав ознак життя",

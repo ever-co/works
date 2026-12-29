@@ -1,4 +1,4 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger, Optional } from '@nestjs/common';
 import {
     CreditLedgerQuery,
     CreditLedgerRepository,
@@ -9,6 +9,7 @@ import { CreditLedgerEntry, CreditLedgerKind } from '@src/entities/credit-ledger
 import type { SubscriptionPlan } from '@src/entities/subscription-plan.entity';
 import type { ClassToObject } from '@src/entities/types';
 import { config } from '@src/config';
+import { NotificationService } from '@src/notifications/notification.service';
 import { creditsForProviderCostCents } from '../billing/credit-pricebook';
 import { ENTITLEMENT_KEYS, EntitlementsService } from './entitlements.service';
 
@@ -141,6 +142,7 @@ export class CreditLedgerService {
         private readonly creditLedgerRepository: CreditLedgerRepository,
         private readonly entitlementsService: EntitlementsService,
         private readonly userRepository: UserRepository,
+        @Optional() private readonly notificationService?: NotificationService,
     ) {}
 
     /**
@@ -196,6 +198,10 @@ export class CreditLedgerService {
 
         switch (result.status) {
             case 'created':
+                if (options.amountCredits > 0 && result.entry.balanceAfter > 0) {
+                    await this.notificationService?.settleCreditsBalanceExhausted(options.userId);
+                }
+                return result.entry;
             case 'idempotent':
                 return result.entry;
             case 'skipped':

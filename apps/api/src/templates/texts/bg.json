@@ -275,6 +275,7 @@
     "notification-messages": {
         "aiCreditsDepleted": "Кредитите ви за {provider} са изчерпани. Добавете кредити, за да продължите.",
         "aiProviderError": "Грешка при {provider}: {error}",
+        "aiProviderBusy": "{provider} ограничава колко често може да бъде запитван. Опитайте отново след няколко минути.",
         "gitAuthExpired": "Входът ви е изтекъл: {provider}. Свържете се отново.",
         "generationFailedCause": "Генерирането за „{work}“ беше неуспешно: {error}",
         "generationFailed": "Генерирането за „{work}“ спря с грешка. Отворете Work, за да видите какво се е случило и да опитате отново.",
@@ -367,6 +368,7 @@
         "gitProvider": "Доставчик на Git",
         "noAiCredits": "доставчикът на ИИ няма повече кредити",
         "aiProviderFailed": "доставчикът на ИИ върна грешка",
+        "aiProviderBusy": "доставчикът на ИИ ограничава колко често може да бъде запитван",
         "gitSignInExpired": "входът в Git вече не е валиден",
         "budgetUsedUp": "бюджетът му е изчерпан",
         "noSignOfLife": "изпълнението твърде дълго не даде признак на живот",

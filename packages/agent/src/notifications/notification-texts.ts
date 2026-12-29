@@ -63,6 +63,7 @@ export const NOTIFICATION_TEXTS = {
         aiCreditsDepleted:
             'Your {provider} credits have been exhausted. Please add more credits to continue.',
         aiProviderError: 'Error with {provider}: {error}',
+        aiProviderBusy: '{provider} limits how often it can be asked. Try again in a few minutes.',
         gitAuthExpired: 'Your {provider} authentication has expired. Please reconnect.',
         generationFailedCause: 'Generation for "{work}" failed: {error}',
         generationFailed:
@@ -182,6 +183,7 @@ export const NOTIFICATION_TEXTS = {
         gitProvider: 'Git Provider',
         noAiCredits: 'the AI provider has no credits left',
         aiProviderFailed: 'the AI provider returned an error',
+        aiProviderBusy: 'the AI provider limits how often it can be asked',
         gitSignInExpired: 'the Git sign-in is no longer valid',
         budgetUsedUp: 'its budget is used up',
         noSignOfLife: 'the run gave no sign of life for too long',

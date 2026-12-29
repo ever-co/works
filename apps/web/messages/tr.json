@@ -15473,6 +15473,7 @@
             "messages": {
                 "aiCreditsDepleted": "{provider} krediniz bitti. Devam etmek için kredi ekleyin.",
                 "aiProviderError": "{provider} hatası: {error}",
+                "aiProviderBusy": "{provider} ne sıklıkla sorgulanabileceğini sınırlıyor. Birkaç dakika sonra tekrar deneyin.",
                 "gitAuthExpired": "Oturumunuzun süresi doldu: {provider}. Lütfen yeniden bağlanın.",
                 "generationFailedCause": "“{work}” için içerik üretimi başarısız oldu: {error}",
                 "generationFailed": "“{work}” için içerik üretimi bir hata nedeniyle durdu. Ne olduğunu görmek ve yeniden denemek için Work’ü açın.",
@@ -15565,6 +15566,7 @@
                 "gitProvider": "Git sağlayıcısı",
                 "noAiCredits": "yapay zekâ sağlayıcısında kredi kalmadı",
                 "aiProviderFailed": "yapay zekâ sağlayıcısı bir hata döndürdü",
+                "aiProviderBusy": "yapay zekâ sağlayıcısı ne sıklıkla sorgulanabileceğini sınırlıyor",
                 "gitSignInExpired": "Git oturumu artık geçerli değil",
                 "budgetUsedUp": "bütçesi bitti",
                 "noSignOfLife": "çalıştırma çok uzun süre yaşam belirtisi vermedi",

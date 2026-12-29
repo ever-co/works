@@ -145,6 +145,7 @@ describe('What the owner of a Work can know about its community pull requests', 
     it.each([
         ['Not Found - https://docs.github.com/rest', 'repository_access', null],
         ['insufficient_quota', 'ai_credits', null],
+        ['429 Too Many Requests', 'ai_credits', null],
         ['Incorrect API key provided', 'ai_provider', null],
         ['The model answered nothing', 'unknown', 'The model answered nothing'],
         ['Refused: Bearer abc123def456', 'unknown', 'Refused: Bearer [redacted secret]'],

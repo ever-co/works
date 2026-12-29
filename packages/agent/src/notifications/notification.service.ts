@@ -17,6 +17,11 @@ import {
 import { sanitizeName, sanitizeDescription } from '@src/utils/sanitize.util';
 import { redactSecrets } from '@src/utils/secret-scan';
 import {
+    detectGitProvider,
+    UNNAMED_GIT_PROVIDER,
+} from '@src/services/utils/error-classification.utils';
+import { AI_SETTINGS_PATH, BILLING_SETTINGS_PATH, GIT_SETTINGS_PATH } from './notification-paths';
+import {
     NOTIFICATION_TEXTS,
     phrase,
     writeNotification,
@@ -92,6 +97,7 @@ const GENERATION_FINISHED_SENTENCES: Record<
 /** The causes a person can act on. Any other one is told without its raw text. */
 const MISSION_BLOCKED_CAUSES: Readonly<Record<string, NotificationPhrase>> = {
     ai_credits: 'noAiCredits',
+    ai_busy: 'aiProviderBusy',
     ai_provider: 'aiProviderFailed',
     git_auth: 'gitSignInExpired',
 };
@@ -127,6 +133,31 @@ function generationCauseKey(workId: string): string {
 /** Without a cause it has a key of its own, so an open one never hides the cause when it is known. */
 function generationFailureKey(workId: string): string {
     return `generation_failed_${workId}`;
+}
+
+const CREDITS_BALANCE_KEY = 'credits_balance_exhausted';
+
+/** The end of the unpaid period follows. */
+const PAYG_PAST_DUE_KEYS = 'payg_past_due_';
+
+function schedulePausedKey(workId: string): string {
+    return `schedule_paused_${workId}`;
+}
+
+type WorkBudgetThreshold = '75' | '90' | '100' | 'overage';
+
+function workBudgetKeys(budgetId: string): string {
+    return `budget_${budgetId}_`;
+}
+
+/** The month and the amount of the cap follow. */
+function workBudgetThresholdKeys(budgetId: string, threshold: WorkBudgetThreshold): string {
+    return `${workBudgetKeys(budgetId)}${threshold}_`;
+}
+
+/** `provider`: its name for people, as {@link detectGitProvider} answers it. */
+function gitAuthExpiredKey(provider: string): string {
+    return `git_auth_expired_${provider.toLowerCase()}`;
 }
 
 /**
@@ -471,6 +502,66 @@ export class NotificationService {
         );
     }
 
+    /** A new connection or a new token: the sign-in works again, also of a notice without a name. */
+    async settleGitAuthExpired(userId: string, providerId: string): Promise<void> {
+        await this.settle(userId, gitAuthExpiredKey(detectGitProvider(providerId)));
+        await this.settle(userId, gitAuthExpiredKey(UNNAMED_GIT_PROVIDER));
+    }
+
+    /** The balance is above zero again. */
+    async settleCreditsBalanceExhausted(userId: string): Promise<void> {
+        await this.settle(userId, CREDITS_BALANCE_KEY);
+    }
+
+    /** An invoice was paid. The period may have moved on since the payment failed, so any period. */
+    async settlePaygPastDue(userId: string): Promise<void> {
+        await this.settleQuietly(PAYG_PAST_DUE_KEYS, () =>
+            this.repository.settleDeduplicationKeysFrom(userId, PAYG_PAST_DUE_KEYS),
+        );
+    }
+
+    /** A person resumed or cancelled the schedule. */
+    async settleSchedulePaused(userId: string, workId: string): Promise<void> {
+        await this.settle(userId, schedulePausedKey(workId));
+    }
+
+    /** Under the new cap of a Work these thresholds are no longer reached, whoever was told. */
+    async settleWorkBudgetThresholds(
+        budgetId: string,
+        thresholds: readonly WorkBudgetThreshold[],
+    ): Promise<void> {
+        for (const threshold of thresholds) {
+            await this.settleForEverybody(workBudgetThresholdKeys(budgetId, threshold));
+        }
+    }
+
+    /** The budget was deleted. */
+    async settleWorkBudget(budgetId: string): Promise<void> {
+        await this.settleForEverybody(workBudgetKeys(budgetId));
+    }
+
+    private async settleForEverybody(keyStart: string): Promise<void> {
+        await this.settleQuietly(keyStart, () =>
+            this.repository.settleDeduplicationKeysOfEverybodyFrom(keyStart),
+        );
+    }
+
+    /** The problem is solved: its notification leaves the bell, and the next case is told as new. */
+    private async settle(userId: string, deduplicationKey: string): Promise<void> {
+        await this.settleQuietly(deduplicationKey, () =>
+            this.repository.settleDeduplicationKey(userId, deduplicationKey),
+        );
+    }
+
+    /** Never throws: what solved the problem has happened, and must not fail over a notification. */
+    private async settleQuietly(key: string, settle: () => Promise<void>): Promise<void> {
+        try {
+            await settle();
+        } catch (error) {
+            this.logger.warn(`The solved notification ${key} stays open: ${String(error)}`);
+        }
+    }
+
     async notifyAiCreditsDepleted(
         userId: string,
         provider: string,
@@ -485,26 +576,29 @@ export class NotificationService {
         if (errorMessage) {
             words = writeNotification(sentences, errorMessage);
         }
-        const inApp = await this.writeInApp({
-            eventKey: 'ai_credits_depleted',
-            userId,
-            type: NotificationType.ERROR,
-            category: NotificationCategory.AI_CREDITS,
-            title: words.title,
-            message: words.message,
-            actionUrl: '/settings',
-            actionLabel: words.actionLabel,
-            isPersistent: true,
-            metadata: { text: words.text },
-            deduplicationKey: `ai_credits_depleted_${provider.toLowerCase()}`,
-        });
+        // Nobody tells the platform that credits were bought at the provider, so the person puts it away.
+        const inApp = await this.writeInApp(
+            {
+                eventKey: 'ai_credits_depleted',
+                userId,
+                type: NotificationType.ERROR,
+                category: NotificationCategory.AI_CREDITS,
+                title: words.title,
+                message: words.message,
+                actionUrl: AI_SETTINGS_PATH,
+                actionLabel: words.actionLabel,
+                metadata: { text: words.text },
+                deduplicationKey: `ai_credits_depleted_${provider.toLowerCase()}`,
+            },
+            { renewWhenDismissed: true, restMs: PROVIDER_ERROR_REST_MS },
+        );
         await this.dispatchFanout({
             userId,
             eventKey: 'ai_credits_depleted',
             deduplicated: !inApp.created,
             title: words.title,
             message: words.message,
-            actionUrl: '/settings',
+            actionUrl: AI_SETTINGS_PATH,
             actionLabel: words.actionLabel,
             text: words.text,
             urgent: true,
@@ -542,7 +636,7 @@ export class NotificationService {
             category: NotificationCategory.AI_CREDITS,
             title: words.title,
             message: words.message,
-            actionUrl: '/settings',
+            actionUrl: BILLING_SETTINGS_PATH,
             actionLabel: words.actionLabel,
             isPersistent: true,
             metadata: {
@@ -551,7 +645,7 @@ export class NotificationService {
                 balanceCredits: balance,
                 text: words.text,
             },
-            deduplicationKey: 'credits_balance_exhausted',
+            deduplicationKey: CREDITS_BALANCE_KEY,
         });
         await this.dispatchFanout({
             userId: args.userId,
@@ -559,7 +653,7 @@ export class NotificationService {
             deduplicated: !inApp.created,
             title: words.title,
             message: words.message,
-            actionUrl: '/settings',
+            actionUrl: BILLING_SETTINGS_PATH,
             actionLabel: words.actionLabel,
             text: words.text,
             urgent: true,
@@ -676,7 +770,7 @@ export class NotificationService {
             actionLabel: words.actionLabel,
             isPersistent: true,
             metadata: { amountCents: args.amountCents, text: words.text },
-            deduplicationKey: `payg_past_due_${
+            deduplicationKey: `${PAYG_PAST_DUE_KEYS}${
                 args.periodEnd?.toISOString().slice(0, 10) ?? 'unknown-period'
             }`,
         });
@@ -755,6 +849,32 @@ export class NotificationService {
                 error: this.sanitizeErrorMessage(errorMessage),
             },
         });
+        await this.tellAiProviderError(
+            userId,
+            words,
+            `ai_provider_error_${provider.toLowerCase()}`,
+        );
+    }
+
+    /**
+     * The provider answers again by itself, so there is nothing to buy or to mend. A key of its own:
+     * an open one never hides that the provider refuses the person's key later on.
+     */
+    async notifyAiProviderBusy(userId: string, provider: string): Promise<void> {
+        const words = writeNotification({
+            title: 'aiProviderError',
+            message: 'aiProviderBusy',
+            action: 'checkSettings',
+            values: { provider: providerValue(provider, 'aiProvider') },
+        });
+        await this.tellAiProviderError(userId, words, `ai_provider_busy_${provider.toLowerCase()}`);
+    }
+
+    private async tellAiProviderError(
+        userId: string,
+        words: WrittenNotification,
+        deduplicationKey: string,
+    ): Promise<void> {
         const inApp = await this.writeInApp(
             {
                 eventKey: 'ai_provider_error',
@@ -763,10 +883,10 @@ export class NotificationService {
                 category: NotificationCategory.AI_CREDITS,
                 title: words.title,
                 message: words.message,
-                actionUrl: '/settings',
+                actionUrl: AI_SETTINGS_PATH,
                 actionLabel: words.actionLabel,
                 metadata: { text: words.text },
-                deduplicationKey: `ai_provider_error_${provider.toLowerCase()}`,
+                deduplicationKey,
             },
             { renewWhenDismissed: true, restMs: PROVIDER_ERROR_REST_MS },
         );
@@ -776,7 +896,7 @@ export class NotificationService {
             deduplicated: !inApp.created,
             title: words.title,
             message: words.message,
-            actionUrl: '/settings',
+            actionUrl: AI_SETTINGS_PATH,
             actionLabel: words.actionLabel,
             text: words.text,
             urgent: false,
@@ -949,7 +1069,7 @@ export class NotificationService {
                 actionUrl: `/works/${workId}/generator/schedule`,
                 actionLabel: words.actionLabel,
                 metadata: { workId, workName, text: words.text },
-                deduplicationKey: `schedule_paused_${workId}`,
+                deduplicationKey: schedulePausedKey(workId),
             },
             { renewWhenDismissed: true },
         );
@@ -970,7 +1090,7 @@ export class NotificationService {
         userId: string;
         workId: string;
         budgetId: string;
-        threshold: '75' | '90' | '100' | 'overage';
+        threshold: WorkBudgetThreshold;
         scope: 'global' | 'plugin';
         pluginId?: string | null;
         currentSpendCents: number;
@@ -1028,7 +1148,7 @@ export class NotificationService {
                 pluginId: args.pluginId,
                 text: words.text,
             },
-            deduplicationKey: `budget_${args.budgetId}_${args.threshold}_${month}`,
+            deduplicationKey: `${workBudgetThresholdKeys(args.budgetId, args.threshold)}${month}_${args.capCents}`,
         });
         await this.dispatchFanout({
             userId: args.userId,
@@ -1879,11 +1999,11 @@ export class NotificationService {
             category: NotificationCategory.SECURITY,
             title: words.title,
             message: words.message,
-            actionUrl: '/settings/oauth',
+            actionUrl: GIT_SETTINGS_PATH,
             actionLabel: words.actionLabel,
             isPersistent: true,
             metadata: { text: words.text },
-            deduplicationKey: `git_auth_expired_${provider.toLowerCase()}`,
+            deduplicationKey: gitAuthExpiredKey(provider),
         });
         await this.dispatchFanout({
             userId,
@@ -1891,7 +2011,7 @@ export class NotificationService {
             deduplicated: !inApp.created,
             title: words.title,
             message: words.message,
-            actionUrl: '/settings/oauth',
+            actionUrl: GIT_SETTINGS_PATH,
             actionLabel: words.actionLabel,
             text: words.text,
             urgent: true,

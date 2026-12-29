@@ -20,6 +20,7 @@ import {
 import { WorkBudgetScope, WorkMemberRole } from '@ever-works/agent/entities';
 import { CurrentUser } from '@src/auth/decorators/user.decorator';
 import type { AuthenticatedUser } from '@src/auth/types/auth.types';
+import { BudgetAlertRestartService } from './budget-alert-restart.service';
 import { CreateBudgetDto, UpdateBudgetDto } from './dto/budget.dto';
 
 /**
@@ -40,6 +41,7 @@ export class BudgetsController {
         private readonly budgetRepository: WorkBudgetRepository,
         private readonly workRepository: WorkRepository,
         private readonly workMemberRepository: WorkMemberRepository,
+        private readonly alertRestart: BudgetAlertRestartService,
     ) {}
 
     @Get()
@@ -114,6 +116,9 @@ export class BudgetsController {
         }
 
         const updated = await this.budgetRepository.update(budgetId, patch);
+        if (updated) {
+            await this.alertRestart.afterChange(updated);
+        }
         return { budget: updated };
     }
 
@@ -132,6 +137,7 @@ export class BudgetsController {
         }
 
         await this.budgetRepository.delete(budgetId);
+        await this.alertRestart.afterDelete(budgetId);
         return { deletedId: budgetId };
     }
 

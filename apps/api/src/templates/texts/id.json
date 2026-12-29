@@ -275,6 +275,7 @@
     "notification-messages": {
         "aiCreditsDepleted": "Kredit {provider} Anda telah habis. Tambahkan kredit untuk melanjutkan.",
         "aiProviderError": "Kesalahan pada {provider}: {error}",
+        "aiProviderBusy": "{provider} membatasi seberapa sering dapat dihubungi. Coba lagi dalam beberapa menit.",
         "gitAuthExpired": "Login Anda telah kedaluwarsa: {provider}. Silakan hubungkan ulang.",
         "generationFailedCause": "Pembuatan untuk “{work}” gagal: {error}",
         "generationFailed": "Pembuatan untuk “{work}” terhenti karena kesalahan. Buka Work untuk melihat apa yang terjadi dan mencoba lagi.",
@@ -367,6 +368,7 @@
         "gitProvider": "Penyedia Git",
         "noAiCredits": "kredit di penyedia AI telah habis",
         "aiProviderFailed": "penyedia AI mengembalikan kesalahan",
+        "aiProviderBusy": "penyedia AI membatasi seberapa sering dapat dihubungi",
         "gitSignInExpired": "login Git tidak lagi berlaku",
         "budgetUsedUp": "anggarannya telah habis",
         "noSignOfLife": "eksekusi terlalu lama tidak memberi tanda aktivitas",

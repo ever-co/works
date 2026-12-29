@@ -275,6 +275,7 @@
     "notification-messages": {
         "aiCreditsDepleted": "आपके {provider} क्रेडिट समाप्त हो गए हैं। जारी रखने के लिए और क्रेडिट जोड़ें।",
         "aiProviderError": "{provider} में त्रुटि: {error}",
+        "aiProviderBusy": "{provider} सीमित करता है कि उससे कितनी बार पूछा जा सकता है। कुछ मिनट बाद फिर से कोशिश करें।",
         "gitAuthExpired": "आपके साइन-इन की अवधि समाप्त हो गई है: {provider}। कृपया फिर से कनेक्ट करें।",
         "generationFailedCause": "“{work}” का जनरेशन विफल रहा: {error}",
         "generationFailed": "“{work}” का जनरेशन एक त्रुटि के कारण रुक गया। क्या हुआ यह देखने और फिर से प्रयास करने के लिए Work खोलें।",
@@ -367,6 +368,7 @@
         "gitProvider": "Git प्रदाता",
         "noAiCredits": "AI प्रदाता के पास कोई क्रेडिट नहीं बचा",
         "aiProviderFailed": "AI प्रदाता ने त्रुटि लौटाई",
+        "aiProviderBusy": "AI प्रदाता सीमित करता है कि उससे कितनी बार पूछा जा सकता है",
         "gitSignInExpired": "Git साइन-इन अब मान्य नहीं है",
         "budgetUsedUp": "इसका बजट समाप्त हो गया है",
         "noSignOfLife": "रन ने बहुत देर तक कोई गतिविधि नहीं दिखाई",

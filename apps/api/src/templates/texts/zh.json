@@ -275,6 +275,7 @@
     "notification-messages": {
         "aiCreditsDepleted": "您的 {provider} 额度已用尽。请增加额度以继续。",
         "aiProviderError": "{provider} 出错：{error}",
+        "aiProviderBusy": "{provider} 限制了查询频率。请在几分钟后重试。",
         "gitAuthExpired": "您的登录已过期：{provider}。请重新连接。",
         "generationFailedCause": "“{work}”生成失败：{error}",
         "generationFailed": "“{work}”的生成因错误而停止。打开该 Work 可查看发生了什么并重试。",
@@ -367,6 +368,7 @@
         "gitProvider": "Git 提供商",
         "noAiCredits": "AI 提供商已没有可用额度",
         "aiProviderFailed": "AI 提供商返回了错误",
+        "aiProviderBusy": "AI 提供商限制了查询频率",
         "gitSignInExpired": "Git 登录已失效",
         "budgetUsedUp": "其预算已用尽",
         "noSignOfLife": "运行长时间没有任何响应",

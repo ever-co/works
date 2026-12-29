@@ -15473,6 +15473,7 @@
             "messages": {
                 "aiCreditsDepleted": "Je tegoed bij {provider} is op. Voeg tegoed toe om door te gaan.",
                 "aiProviderError": "Fout bij {provider}: {error}",
+                "aiProviderBusy": "{provider} beperkt hoe vaak er iets gevraagd mag worden. Probeer het over een paar minuten opnieuw.",
                 "gitAuthExpired": "Je aanmelding is verlopen: {provider}. Maak opnieuw verbinding.",
                 "generationFailedCause": "De generatie voor “{work}” is mislukt: {error}",
                 "generationFailed": "De generatie voor “{work}” is gestopt door een fout. Open de Work om te zien wat er is gebeurd en het opnieuw te proberen.",
@@ -15565,6 +15566,7 @@
                 "gitProvider": "Git-provider",
                 "noAiCredits": "de AI-provider heeft geen tegoed meer",
                 "aiProviderFailed": "de AI-provider gaf een fout terug",
+                "aiProviderBusy": "de AI-provider beperkt hoe vaak er iets gevraagd mag worden",
                 "gitSignInExpired": "de Git-aanmelding is niet meer geldig",
                 "budgetUsedUp": "het budget is op",
                 "noSignOfLife": "de run gaf te lang geen teken van leven",

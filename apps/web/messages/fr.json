@@ -15855,6 +15855,7 @@
             "messages": {
                 "aiCreditsDepleted": "Vos crédits {provider} sont épuisés. Ajoutez des crédits pour continuer.",
                 "aiProviderError": "Erreur avec {provider} : {error}",
+                "aiProviderBusy": "{provider} limite la fréquence des requêtes. Réessayez dans quelques minutes.",
                 "gitAuthExpired": "Votre connexion a expiré : {provider}. Veuillez vous reconnecter.",
                 "generationFailedCause": "La génération de « {work} » a échoué : {error}",
                 "generationFailed": "La génération de « {work} » s’est arrêtée à cause d’une erreur. Ouvrez le Work pour voir ce qui s’est passé et réessayer.",
@@ -15947,6 +15948,7 @@
                 "gitProvider": "Fournisseur Git",
                 "noAiCredits": "le fournisseur d’IA n’a plus de crédits",
                 "aiProviderFailed": "le fournisseur d’IA a renvoyé une erreur",
+                "aiProviderBusy": "le fournisseur d’IA limite la fréquence des requêtes",
                 "gitSignInExpired": "la connexion Git n’est plus valide",
                 "budgetUsedUp": "son budget est épuisé",
                 "noSignOfLife": "l’exécution n’a pas donné signe de vie depuis trop longtemps",

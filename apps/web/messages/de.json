@@ -15855,6 +15855,7 @@
             "messages": {
                 "aiCreditsDepleted": "Ihr Guthaben bei {provider} ist aufgebraucht. Laden Sie Guthaben auf, um fortzufahren.",
                 "aiProviderError": "Fehler bei {provider}: {error}",
+                "aiProviderBusy": "{provider} begrenzt, wie oft angefragt werden darf. Versuchen Sie es in ein paar Minuten erneut.",
                 "gitAuthExpired": "Ihre Anmeldung ist abgelaufen: {provider}. Bitte verbinden Sie sich erneut.",
                 "generationFailedCause": "Die Generierung für „{work}“ ist fehlgeschlagen: {error}",
                 "generationFailed": "Die Generierung für „{work}“ wurde wegen eines Fehlers gestoppt. Öffnen Sie das Work, um zu sehen, was passiert ist, und um es erneut zu versuchen.",
@@ -15947,6 +15948,7 @@
                 "gitProvider": "Git-Anbieter",
                 "noAiCredits": "beim KI-Anbieter ist kein Guthaben mehr vorhanden",
                 "aiProviderFailed": "der KI-Anbieter hat einen Fehler gemeldet",
+                "aiProviderBusy": "der KI-Anbieter begrenzt, wie oft er angefragt werden darf",
                 "gitSignInExpired": "die Git-Anmeldung ist nicht mehr gültig",
                 "budgetUsedUp": "das Budget ist aufgebraucht",
                 "noSignOfLife": "der Lauf hat zu lange kein Lebenszeichen gegeben",

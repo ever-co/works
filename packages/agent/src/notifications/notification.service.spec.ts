@@ -535,7 +535,7 @@ describe('NotificationService', () => {
     });
 
     describe('notifyAiCreditsDepleted', () => {
-        it('emits a persistent ERROR notification with the default templated message and stable dedup key', async () => {
+        it('emits an ERROR notification that can be put away, with the default message and stable dedup key', async () => {
             const created = { id: 'created' };
             const { service, repository } = makeService({
                 findByDeduplicationKey: jest.fn().mockResolvedValue(null),
@@ -552,12 +552,13 @@ describe('NotificationService', () => {
                     title: 'AI Credits Depleted',
                     message:
                         'Your OpenAI credits have been exhausted. Please add more credits to continue.',
-                    actionUrl: '/settings',
+                    actionUrl: '/settings/plugins/ai-provider',
                     actionLabel: 'Add Credits',
-                    isPersistent: true,
                     deduplicationKey: 'ai_credits_depleted_openai',
                 }),
             );
+            const written = (repository.create as jest.Mock).mock.calls[0][0];
+            expect(written.isPersistent).toBeUndefined();
         });
 
         it('uses the explicit errorMessage override over the default template', async () => {
@@ -586,6 +587,44 @@ describe('NotificationService', () => {
         });
     });
 
+    describe('notifyCreditsBalanceExhausted', () => {
+        it('leads to the page where credits of the platform are bought', async () => {
+            const { service, repository } = makeService({
+                findByDeduplicationKey: jest.fn().mockResolvedValue(null),
+                create: jest.fn().mockResolvedValue({ id: 'c' }),
+            });
+
+            await service.notifyCreditsBalanceExhausted({
+                userId: 'u',
+                runId: 'run-1',
+                requiredCredits: 40,
+                balanceCredits: 0,
+            });
+
+            const args = (repository.create as jest.Mock).mock.calls[0][0];
+            expect(args.actionUrl).toBe('/settings/billing');
+        });
+    });
+
+    describe('notifyAiProviderBusy', () => {
+        it('writes a notice that can be put away, with a key of its own', async () => {
+            const { service, repository } = makeService({
+                findByDeduplicationKey: jest.fn().mockResolvedValue(null),
+                create: jest.fn().mockResolvedValue({ id: 'c' }),
+            });
+
+            await service.notifyAiProviderBusy('u', 'Anthropic');
+
+            const args = (repository.create as jest.Mock).mock.calls[0][0];
+            expect(args.message).toBe(
+                'Anthropic limits how often it can be asked. Try again in a few minutes.',
+            );
+            expect(args.eventKey).toBe('ai_provider_error');
+            expect(args.deduplicationKey).toBe('ai_provider_busy_anthropic');
+            expect(args.isPersistent).toBeUndefined();
+        });
+    });
+
     describe('notifyAiProviderError', () => {
         it('emits a NON-persistent ERROR notification with provider+error in message', async () => {
             const { service, repository } = makeService({
@@ -598,7 +637,7 @@ describe('NotificationService', () => {
             const args = (repository.create as jest.Mock).mock.calls[0][0];
             expect(args.title).toBe('AI Provider Error');
             expect(args.message).toBe('Error with Anthropic: Bad request');
-            expect(args.actionUrl).toBe('/settings');
+            expect(args.actionUrl).toBe('/settings/plugins/ai-provider');
             expect(args.actionLabel).toBe('Check Settings');
             expect(args.deduplicationKey).toBe('ai_provider_error_anthropic');
             // No `isPersistent: true` for this convenience method
@@ -1090,7 +1129,7 @@ describe('NotificationService', () => {
     });
 
     describe('notifyGitAuthExpired', () => {
-        it('emits a persistent ERROR notification routed to /settings/oauth', async () => {
+        it('emits a persistent ERROR notification routed to the Git settings', async () => {
             const { service, repository } = makeService({
                 findByDeduplicationKey: jest.fn().mockResolvedValue(null),
                 create: jest.fn().mockResolvedValue({ id: 'c' }),
@@ -1103,7 +1142,7 @@ describe('NotificationService', () => {
             expect(args.category).toBe(NotificationCategory.SECURITY);
             expect(args.title).toBe('Git Authentication Expired');
             expect(args.message).toBe('Your GitHub authentication has expired. Please reconnect.');
-            expect(args.actionUrl).toBe('/settings/oauth');
+            expect(args.actionUrl).toBe('/settings/plugins/git-provider');
             expect(args.actionLabel).toBe('Reconnect');
             expect(args.isPersistent).toBe(true);
             expect(args.deduplicationKey).toBe('git_auth_expired_github');
