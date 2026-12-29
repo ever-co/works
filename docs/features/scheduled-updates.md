@@ -17,7 +17,7 @@ Enable scheduled updates on works where the underlying data changes frequently â
 
 - The work must have completed at least one generation (initial setup must be done first).
 - At least one AI provider plugin must be active.
-- Scheduled updates must be enabled globally (`SCHEDULED_UPDATES_ENABLED` environment variable, defaults to `true`).
+- Scheduled updates must be enabled globally (`SCHEDULED_UPDATES_ENABLED` environment variable, defaults to `true`). Where they are switched off, the Schedules view still lists them, with **Run now**, **Pause** and **Resume** off and the reason on them.
 
 ## How It Works
 
