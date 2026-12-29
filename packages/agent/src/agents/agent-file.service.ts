@@ -12,6 +12,7 @@ import { AgentRepository } from '../database/repositories/agent.repository';
 import type { ContextFileTarget } from '../database/repositories/context-file-revision.repository';
 import type { ContextFileAuthorKind } from '../entities/context-file-revision.entity';
 import { ActivityLogService } from '../activity-log/activity-log.service';
+import { agentSummaryLine } from '../activity-log/agent-activity-summary';
 import { isUuid } from '../activity-log/feed-actor';
 import {
     ActivityActionType,
@@ -182,10 +183,14 @@ export class AgentFileService {
                 actionType: ActivityActionType.AGENT_FILE_REVERTED,
                 action: 'agent_file_reverted',
                 status: ActivityStatus.FAILED,
-                summary: `Concurrent edit on ${name} for agent ${agent.slug}`,
+                summary: agentSummaryLine(
+                    agent.name,
+                    `${name} not saved, it was changed elsewhere`,
+                ),
                 ...actor.fields,
                 details: {
                     agentId: agent.id,
+                    agentName: agent.name,
                     name,
                     expectedHash,
                     currentHash: agent.contentHash ?? null,
@@ -243,10 +248,11 @@ export class AgentFileService {
                 actionType: ActivityActionType.AGENT_FILE_EDITED,
                 action: 'agent_file_edited',
                 status: ActivityStatus.COMPLETED,
-                summary: `Edited ${name} for agent ${agent.slug}`,
+                summary: agentSummaryLine(agent.name, `${name} edited`),
                 ...actor.fields,
                 details: {
                     agentId: agent.id,
+                    agentName: agent.name,
                     name,
                     prevHash,
                     newHash,

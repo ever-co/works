@@ -15,6 +15,8 @@ export interface ActivityLogEntry {
     userAgent?: string;
     /** The Organization of the row: `null` for the personal workspace. */
     organizationId?: string | null;
+    /** The Agent the row is about, by the name it had then, or has today. */
+    agentName?: string;
     createdAt: string;
     updatedAt: string;
     work?: {

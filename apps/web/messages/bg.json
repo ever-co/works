@@ -3117,20 +3117,7 @@
                 "skillsLeftOut": "Оставени настрана, защото не се побират: {names}",
                 "loading": "Измерва се какво чете агентът…",
                 "loadFailed": "Не можа да се измери какво чете агентът. Самите файлове не са засегнати.",
-                "retry": "Опитайте отново",
-                "sections": {
-                    "identity": "Идентичност (SOUL.md)",
-                    "role": "Роля (AGENTS.md)",
-                    "capabilities": "Възможности",
-                    "operating-loop": "Работен цикъл (HEARTBEAT.md)",
-                    "tools": "Инструменти (TOOLS.md и разрешения)",
-                    "skills": "Умения",
-                    "scope-advanced-prompts": "Указания на Work",
-                    "scope-context": "Мисия, идея или Work",
-                    "recent-activity": "Скорошна активност",
-                    "recent-runs": "Скорошни изпълнения",
-                    "output-contract": "Формат на отговора"
-                }
+                "retry": "Опитайте отново"
             },
             "createAgent": {
                 "titlePlaceholder": "Длъжност (по избор)",
@@ -3195,13 +3182,13 @@
                         "role": "Роля (AGENTS.md)",
                         "capabilities": "Възможности",
                         "operating-loop": "Работен цикъл (HEARTBEAT.md)",
-                        "tools": "Бележки за инструментите и разрешения (TOOLS.md)",
+                        "tools": "Инструменти (TOOLS.md и разрешения)",
                         "skills": "Умения",
-                        "scope-advanced-prompts": "Промптове на Work",
-                        "scope-context": "Мисия, идея или Work на агента",
-                        "recent-activity": "Последна активност",
-                        "recent-runs": "Последни изпълнения",
-                        "output-contract": "Форма на отговора",
+                        "scope-advanced-prompts": "Указания на Work",
+                        "scope-context": "Мисия, идея или Work",
+                        "recent-activity": "Скорошна активност",
+                        "recent-runs": "Скорошни изпълнения",
+                        "output-contract": "Формат на отговора",
                         "company-vision": "Визия на компанията",
                         "memory-facts": "Запомнени факти",
                         "files": "Файлове"
@@ -6743,6 +6730,25 @@
                     "pausedTogether": "{count, plural, one {Поставен на пауза # график на работното пространство} other {Поставени на пауза # графика на работното пространство}}",
                     "pausedTogetherOfAgent": "{count, plural, one {Поставен на пауза # график на {agent}} other {Поставени на пауза # графика на {agent}}}",
                     "resumedTogether": "Възобновени са {restored} от {total} графика, поставени на пауза заедно"
+                },
+                "agents": {
+                    "deleted": "Изтрит",
+                    "runStarted": "Изпълнението е стартирано",
+                    "runFinished": "Изпълнението е завършено",
+                    "runFailed": "Неуспешно изпълнение",
+                    "scheduledRunFinished": "Планираното изпълнение е завършено",
+                    "scheduledRunFailed": "Неуспешно планирано изпълнение",
+                    "schedulePaused": "Графикът е на пауза",
+                    "scheduleResumed": "Графикът е възобновен",
+                    "fileEdited": "Редактиран файл {file}",
+                    "fileNotSaved": "Файлът {file} не е запазен, защото е променен другаде",
+                    "skillUsed": "Използвано умение {skill}"
+                },
+                "records": {
+                    "line": "{name}: {what}",
+                    "unnamedAgent": "Агент",
+                    "fileAdded": "Добавен файл {file}",
+                    "fileRemoved": "Премахнат файл {file}"
                 }
             },
             "pagination": {

@@ -3086,20 +3086,7 @@
                 "skillsLeftOut": "入りきらないため省かれたもの: {names}",
                 "loading": "エージェントが読む量を計測しています…",
                 "loadFailed": "エージェントが読む量を計測できませんでした。ファイル自体に影響はありません。",
-                "retry": "もう一度試す",
-                "sections": {
-                    "identity": "アイデンティティ (SOUL.md)",
-                    "role": "役割 (AGENTS.md)",
-                    "capabilities": "機能",
-                    "operating-loop": "作業ループ (HEARTBEAT.md)",
-                    "tools": "ツール (TOOLS.md と権限)",
-                    "skills": "スキル",
-                    "scope-advanced-prompts": "Work の指示",
-                    "scope-context": "ミッション、アイデア、または Work",
-                    "recent-activity": "最近のアクティビティ",
-                    "recent-runs": "最近の実行",
-                    "output-contract": "回答の形式"
-                }
+                "retry": "もう一度試す"
             },
             "createAgent": {
                 "titlePlaceholder": "役職（任意）",
@@ -3163,11 +3150,11 @@
                         "identity": "アイデンティティ (SOUL.md)",
                         "role": "役割 (AGENTS.md)",
                         "capabilities": "機能",
-                        "operating-loop": "作業の流れ (HEARTBEAT.md)",
-                        "tools": "ツールのメモと権限 (TOOLS.md)",
+                        "operating-loop": "作業ループ (HEARTBEAT.md)",
+                        "tools": "ツール (TOOLS.md と権限)",
                         "skills": "スキル",
-                        "scope-advanced-prompts": "Work のプロンプト",
-                        "scope-context": "エージェントのミッション、アイデアまたは Work",
+                        "scope-advanced-prompts": "Work の指示",
+                        "scope-context": "ミッション、アイデア、または Work",
                         "recent-activity": "最近のアクティビティ",
                         "recent-runs": "最近の実行",
                         "output-contract": "回答の形式",
@@ -6360,6 +6347,25 @@
                     "pausedTogether": "{count, plural, other {ワークスペースのスケジュール # 件を一時停止}}",
                     "pausedTogetherOfAgent": "{count, plural, other {{agent} のスケジュール # 件を一時停止}}",
                     "resumedTogether": "まとめて一時停止した {total} 件のスケジュールのうち {restored} 件を再開"
+                },
+                "agents": {
+                    "deleted": "削除",
+                    "runStarted": "実行を開始",
+                    "runFinished": "実行が完了",
+                    "runFailed": "実行に失敗",
+                    "scheduledRunFinished": "スケジュール実行が完了",
+                    "scheduledRunFailed": "スケジュール実行に失敗",
+                    "schedulePaused": "スケジュールを一時停止",
+                    "scheduleResumed": "スケジュールを再開",
+                    "fileEdited": "{file} を編集",
+                    "fileNotSaved": "{file} は別の場所で変更されたため保存されませんでした",
+                    "skillUsed": "スキル {skill} を使用"
+                },
+                "records": {
+                    "line": "{name}: {what}",
+                    "unnamedAgent": "エージェント",
+                    "fileAdded": "ファイル {file} を追加",
+                    "fileRemoved": "ファイル {file} を削除"
                 }
             },
             "pagination": {

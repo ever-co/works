@@ -3086,20 +3086,7 @@
                 "skillsLeftOut": "Lasciate fuori perché non c'è spazio: {names}",
                 "loading": "Misurazione di ciò che l'agente legge…",
                 "loadFailed": "Non è stato possibile misurare ciò che l'agente legge. I file non sono coinvolti.",
-                "retry": "Riprova",
-                "sections": {
-                    "identity": "Identità (SOUL.md)",
-                    "role": "Ruolo (AGENTS.md)",
-                    "capabilities": "Capacità",
-                    "operating-loop": "Ciclo di lavoro (HEARTBEAT.md)",
-                    "tools": "Strumenti (TOOLS.md e autorizzazioni)",
-                    "skills": "Competenze",
-                    "scope-advanced-prompts": "Istruzioni del Work",
-                    "scope-context": "Missione, idea o Work",
-                    "recent-activity": "Attività recente",
-                    "recent-runs": "Esecuzioni recenti",
-                    "output-contract": "Formato della risposta"
-                }
+                "retry": "Riprova"
             },
             "createAgent": {
                 "titlePlaceholder": "Ruolo (facoltativo)",
@@ -3164,13 +3151,13 @@
                         "role": "Ruolo (AGENTS.md)",
                         "capabilities": "Capacità",
                         "operating-loop": "Ciclo di lavoro (HEARTBEAT.md)",
-                        "tools": "Note sugli strumenti e autorizzazioni (TOOLS.md)",
+                        "tools": "Strumenti (TOOLS.md e autorizzazioni)",
                         "skills": "Competenze",
-                        "scope-advanced-prompts": "Prompt del Work",
-                        "scope-context": "Missione, idea o Work dell'agente",
+                        "scope-advanced-prompts": "Istruzioni del Work",
+                        "scope-context": "Missione, idea o Work",
                         "recent-activity": "Attività recente",
                         "recent-runs": "Esecuzioni recenti",
-                        "output-contract": "Forma della risposta",
+                        "output-contract": "Formato della risposta",
                         "company-vision": "Visione dell'azienda",
                         "memory-facts": "Fatti memorizzati",
                         "files": "File"
@@ -6360,6 +6347,25 @@
                     "pausedTogether": "{count, plural, one {# pianificazione dello spazio di lavoro messa in pausa} other {# pianificazioni dello spazio di lavoro messe in pausa}}",
                     "pausedTogetherOfAgent": "{count, plural, one {# pianificazione di {agent} messa in pausa} other {# pianificazioni di {agent} messe in pausa}}",
                     "resumedTogether": "Riprese {restored} pianificazioni su {total} messe in pausa insieme"
+                },
+                "agents": {
+                    "deleted": "Eliminato",
+                    "runStarted": "Esecuzione avviata",
+                    "runFinished": "Esecuzione completata",
+                    "runFailed": "Esecuzione non riuscita",
+                    "scheduledRunFinished": "Esecuzione programmata completata",
+                    "scheduledRunFailed": "Esecuzione programmata non riuscita",
+                    "schedulePaused": "Programma sospeso",
+                    "scheduleResumed": "Programma ripreso",
+                    "fileEdited": "{file} modificato",
+                    "fileNotSaved": "{file} non salvato, perché è stato modificato altrove",
+                    "skillUsed": "Competenza {skill} usata"
+                },
+                "records": {
+                    "line": "{name}: {what}",
+                    "unnamedAgent": "Un agente",
+                    "fileAdded": "File {file} aggiunto",
+                    "fileRemoved": "File {file} rimosso"
                 }
             },
             "pagination": {

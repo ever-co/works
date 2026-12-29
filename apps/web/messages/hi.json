@@ -3086,20 +3086,7 @@
                 "skillsLeftOut": "जगह न होने से छोड़े गए: {names}",
                 "loading": "एजेंट क्या पढ़ता है, यह मापा जा रहा है…",
                 "loadFailed": "एजेंट क्या पढ़ता है, यह मापा नहीं जा सका। फ़ाइलों पर कोई असर नहीं पड़ा है।",
-                "retry": "फिर से कोशिश करें",
-                "sections": {
-                    "identity": "पहचान (SOUL.md)",
-                    "role": "भूमिका (AGENTS.md)",
-                    "capabilities": "क्षमताएँ",
-                    "operating-loop": "कार्य चक्र (HEARTBEAT.md)",
-                    "tools": "टूल (TOOLS.md और अनुमतियाँ)",
-                    "skills": "कौशल",
-                    "scope-advanced-prompts": "Work के निर्देश",
-                    "scope-context": "मिशन, आइडिया या Work",
-                    "recent-activity": "हाल की गतिविधि",
-                    "recent-runs": "हाल के रन",
-                    "output-contract": "उत्तर का प्रारूप"
-                }
+                "retry": "फिर से कोशिश करें"
             },
             "createAgent": {
                 "titlePlaceholder": "पदनाम (वैकल्पिक)",
@@ -3163,14 +3150,14 @@
                         "identity": "पहचान (SOUL.md)",
                         "role": "भूमिका (AGENTS.md)",
                         "capabilities": "क्षमताएँ",
-                        "operating-loop": "काम का चक्र (HEARTBEAT.md)",
-                        "tools": "टूल के नोट और अनुमतियाँ (TOOLS.md)",
+                        "operating-loop": "कार्य चक्र (HEARTBEAT.md)",
+                        "tools": "टूल (TOOLS.md और अनुमतियाँ)",
                         "skills": "कौशल",
-                        "scope-advanced-prompts": "Work के प्रॉम्प्ट",
-                        "scope-context": "एजेंट का मिशन, आइडिया या Work",
+                        "scope-advanced-prompts": "Work के निर्देश",
+                        "scope-context": "मिशन, आइडिया या Work",
                         "recent-activity": "हाल की गतिविधि",
                         "recent-runs": "हाल के रन",
-                        "output-contract": "उत्तर का रूप",
+                        "output-contract": "उत्तर का प्रारूप",
                         "company-vision": "कंपनी का विज़न",
                         "memory-facts": "सहेजे गए तथ्य",
                         "files": "फ़ाइलें"
@@ -6360,6 +6347,25 @@
                     "pausedTogether": "{count, plural, one {वर्कस्पेस का # शेड्यूल रोका गया} other {वर्कस्पेस के # शेड्यूल रोके गए}}",
                     "pausedTogetherOfAgent": "{count, plural, one {{agent} का # शेड्यूल रोका गया} other {{agent} के # शेड्यूल रोके गए}}",
                     "resumedTogether": "साथ रोके गए {total} शेड्यूल में से {restored} फिर शुरू किए गए"
+                },
+                "agents": {
+                    "deleted": "हटाया गया",
+                    "runStarted": "रन शुरू हुआ",
+                    "runFinished": "रन पूरा हुआ",
+                    "runFailed": "रन विफल हुआ",
+                    "scheduledRunFinished": "शेड्यूल किया गया रन पूरा हुआ",
+                    "scheduledRunFailed": "शेड्यूल किया गया रन विफल हुआ",
+                    "schedulePaused": "शेड्यूल रोका गया",
+                    "scheduleResumed": "शेड्यूल फिर शुरू किया गया",
+                    "fileEdited": "{file} संपादित की गई",
+                    "fileNotSaved": "{file} सहेजी नहीं गई, क्योंकि इसे कहीं और बदला गया था",
+                    "skillUsed": "कौशल {skill} का उपयोग किया गया"
+                },
+                "records": {
+                    "line": "{name}: {what}",
+                    "unnamedAgent": "एक एजेंट",
+                    "fileAdded": "फ़ाइल {file} जोड़ी गई",
+                    "fileRemoved": "फ़ाइल {file} निकाली गई"
                 }
             },
             "pagination": {

@@ -197,7 +197,8 @@ export class AgentCollaboratorsController {
      * Best-effort activity row for one allow-list edit. Mirrors
      * `AgentsController.tryLog`: `details.resourceId` is the PARENT
      * agent, which is what the per-Agent events feed matches on, and the
-     * collaborator id rides in `details` so the pair is recoverable.
+     * collaborator id rides in `details` so the pair is recoverable. The
+     * activity log writes the summary, with the parent's name.
      * A logging failure must never fail the edit itself.
      */
     private async tryLog(args: {
@@ -213,7 +214,6 @@ export class AgentCollaboratorsController {
                 action: args.actionType,
                 actionType: args.actionType,
                 status: ActivityStatus.COMPLETED,
-                summary: `agent ${args.agentId} — ${args.actionType}`,
                 details: {
                     collaboratorAgentId: args.collaboratorAgentId,
                     resourceType: 'agent',

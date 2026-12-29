@@ -3086,20 +3086,7 @@
                 "skillsLeftOut": "Weggelaten omdat ze niet passen: {names}",
                 "loading": "Meten wat de agent leest…",
                 "loadFailed": "Wat de agent leest kon niet worden gemeten. De bestanden zelf zijn niet geraakt.",
-                "retry": "Opnieuw proberen",
-                "sections": {
-                    "identity": "Identiteit (SOUL.md)",
-                    "role": "Rol (AGENTS.md)",
-                    "capabilities": "Mogelijkheden",
-                    "operating-loop": "Werkcyclus (HEARTBEAT.md)",
-                    "tools": "Tools (TOOLS.md en machtigingen)",
-                    "skills": "Vaardigheden",
-                    "scope-advanced-prompts": "Instructies van de Work",
-                    "scope-context": "Missie, idee of Work",
-                    "recent-activity": "Recente activiteit",
-                    "recent-runs": "Recente runs",
-                    "output-contract": "Antwoordformaat"
-                }
+                "retry": "Opnieuw proberen"
             },
             "createAgent": {
                 "titlePlaceholder": "Functie (optioneel)",
@@ -3164,13 +3151,13 @@
                         "role": "Rol (AGENTS.md)",
                         "capabilities": "Mogelijkheden",
                         "operating-loop": "Werkcyclus (HEARTBEAT.md)",
-                        "tools": "Notities over tools en machtigingen (TOOLS.md)",
+                        "tools": "Tools (TOOLS.md en machtigingen)",
                         "skills": "Vaardigheden",
-                        "scope-advanced-prompts": "Prompts van het Work",
-                        "scope-context": "Missie, idee of Work van de agent",
+                        "scope-advanced-prompts": "Instructies van de Work",
+                        "scope-context": "Missie, idee of Work",
                         "recent-activity": "Recente activiteit",
                         "recent-runs": "Recente runs",
-                        "output-contract": "Vorm van het antwoord",
+                        "output-contract": "Antwoordformaat",
                         "company-vision": "Visie van het bedrijf",
                         "memory-facts": "Opgeslagen feiten",
                         "files": "Bestanden"
@@ -6360,6 +6347,25 @@
                     "pausedTogether": "{count, plural, one {# planning van de werkruimte gepauzeerd} other {# planningen van de werkruimte gepauzeerd}}",
                     "pausedTogetherOfAgent": "{count, plural, one {# planning van {agent} gepauzeerd} other {# planningen van {agent} gepauzeerd}}",
                     "resumedTogether": "{restored} van {total} samen gepauzeerde planningen hervat"
+                },
+                "agents": {
+                    "deleted": "Verwijderd",
+                    "runStarted": "Run gestart",
+                    "runFinished": "Run voltooid",
+                    "runFailed": "Run mislukt",
+                    "scheduledRunFinished": "Geplande run voltooid",
+                    "scheduledRunFailed": "Geplande run mislukt",
+                    "schedulePaused": "Schema gepauzeerd",
+                    "scheduleResumed": "Schema hervat",
+                    "fileEdited": "{file} bewerkt",
+                    "fileNotSaved": "{file} niet opgeslagen, omdat het elders is gewijzigd",
+                    "skillUsed": "Vaardigheid {skill} gebruikt"
+                },
+                "records": {
+                    "line": "{name}: {what}",
+                    "unnamedAgent": "Een agent",
+                    "fileAdded": "Bestand {file} toegevoegd",
+                    "fileRemoved": "Bestand {file} verwijderd"
                 }
             },
             "pagination": {

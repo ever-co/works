@@ -3086,20 +3086,7 @@
                 "skillsLeftOut": "Не вошли, потому что не хватило места: {names}",
                 "loading": "Измеряем, что читает агент…",
                 "loadFailed": "Не удалось измерить, что читает агент. Сами файлы не затронуты.",
-                "retry": "Повторить",
-                "sections": {
-                    "identity": "Личность (SOUL.md)",
-                    "role": "Роль (AGENTS.md)",
-                    "capabilities": "Возможности",
-                    "operating-loop": "Рабочий цикл (HEARTBEAT.md)",
-                    "tools": "Инструменты (TOOLS.md и разрешения)",
-                    "skills": "Навыки",
-                    "scope-advanced-prompts": "Указания Work",
-                    "scope-context": "Миссия, идея или Work",
-                    "recent-activity": "Недавняя активность",
-                    "recent-runs": "Недавние запуски",
-                    "output-contract": "Формат ответа"
-                }
+                "retry": "Повторить"
             },
             "createAgent": {
                 "titlePlaceholder": "Должность (необязательно)",
@@ -3164,13 +3151,13 @@
                         "role": "Роль (AGENTS.md)",
                         "capabilities": "Возможности",
                         "operating-loop": "Рабочий цикл (HEARTBEAT.md)",
-                        "tools": "Заметки об инструментах и разрешения (TOOLS.md)",
+                        "tools": "Инструменты (TOOLS.md и разрешения)",
                         "skills": "Навыки",
-                        "scope-advanced-prompts": "Промпты Work",
-                        "scope-context": "Миссия, идея или Work агента",
+                        "scope-advanced-prompts": "Указания Work",
+                        "scope-context": "Миссия, идея или Work",
                         "recent-activity": "Недавняя активность",
                         "recent-runs": "Недавние запуски",
-                        "output-contract": "Форма ответа",
+                        "output-contract": "Формат ответа",
                         "company-vision": "Видение компании",
                         "memory-facts": "Факты из памяти",
                         "files": "Файлы"
@@ -6360,6 +6347,25 @@
                     "pausedTogether": "{count, plural, one {Приостановлено # расписание рабочего пространства} few {Приостановлены # расписания рабочего пространства} many {Приостановлено # расписаний рабочего пространства} other {Приостановлено # расписания рабочего пространства}}",
                     "pausedTogetherOfAgent": "{count, plural, one {Приостановлено # расписание агента {agent}} few {Приостановлены # расписания агента {agent}} many {Приостановлено # расписаний агента {agent}} other {Приостановлено # расписания агента {agent}}}",
                     "resumedTogether": "Возобновлено {restored} из {total} расписаний, приостановленных вместе"
+                },
+                "agents": {
+                    "deleted": "Удалён",
+                    "runStarted": "Запуск начат",
+                    "runFinished": "Запуск завершён",
+                    "runFailed": "Сбой запуска",
+                    "scheduledRunFinished": "Запуск по расписанию завершён",
+                    "scheduledRunFailed": "Сбой запуска по расписанию",
+                    "schedulePaused": "Расписание приостановлено",
+                    "scheduleResumed": "Расписание возобновлено",
+                    "fileEdited": "Файл {file} изменён",
+                    "fileNotSaved": "Файл {file} не сохранён, потому что его изменили в другом месте",
+                    "skillUsed": "Использован навык {skill}"
+                },
+                "records": {
+                    "line": "{name}: {what}",
+                    "unnamedAgent": "Агент",
+                    "fileAdded": "Файл {file} добавлен",
+                    "fileRemoved": "Файл {file} убран"
                 }
             },
             "pagination": {

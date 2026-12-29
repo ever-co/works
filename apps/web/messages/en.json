@@ -3330,20 +3330,7 @@
                 "skillsLeftOut": "Left out because they do not fit: {names}",
                 "loading": "Measuring what the Agent reads…",
                 "loadFailed": "What the Agent reads could not be measured. The files themselves are not affected.",
-                "retry": "Try again",
-                "sections": {
-                    "identity": "Identity (SOUL.md)",
-                    "role": "Role (AGENTS.md)",
-                    "capabilities": "Capabilities",
-                    "operating-loop": "Operating loop (HEARTBEAT.md)",
-                    "tools": "Tools (TOOLS.md and permissions)",
-                    "skills": "Skills",
-                    "scope-advanced-prompts": "Instructions of the Work",
-                    "scope-context": "Mission, Idea or Work",
-                    "recent-activity": "Recent activity",
-                    "recent-runs": "Recent runs",
-                    "output-contract": "Answer format"
-                }
+                "retry": "Try again"
             },
             "createAgent": {
                 "titlePlaceholder": "Title (optional)",
@@ -3408,13 +3395,13 @@
                         "role": "Role (AGENTS.md)",
                         "capabilities": "Capabilities",
                         "operating-loop": "Operating loop (HEARTBEAT.md)",
-                        "tools": "Tool notes and permissions (TOOLS.md)",
+                        "tools": "Tools (TOOLS.md and permissions)",
                         "skills": "Skills",
-                        "scope-advanced-prompts": "Prompts of the Work",
-                        "scope-context": "Mission, Idea or Work of the Agent",
+                        "scope-advanced-prompts": "Instructions of the Work",
+                        "scope-context": "Mission, Idea or Work",
                         "recent-activity": "Recent activity",
                         "recent-runs": "Recent runs",
-                        "output-contract": "Form of the answer",
+                        "output-contract": "Answer format",
                         "company-vision": "Company vision",
                         "memory-facts": "Memory facts",
                         "files": "Files"
@@ -7146,6 +7133,25 @@
                     "pausedTogether": "{count, plural, one {Paused # schedule of the workspace} other {Paused # schedules of the workspace}}",
                     "pausedTogetherOfAgent": "{count, plural, one {Paused # schedule of {agent}} other {Paused # schedules of {agent}}}",
                     "resumedTogether": "Resumed {restored} of {total} schedules that were paused together"
+                },
+                "agents": {
+                    "deleted": "Deleted",
+                    "runStarted": "Run started",
+                    "runFinished": "Run finished",
+                    "runFailed": "Run failed",
+                    "scheduledRunFinished": "Scheduled run finished",
+                    "scheduledRunFailed": "Scheduled run failed",
+                    "schedulePaused": "Schedule paused",
+                    "scheduleResumed": "Schedule resumed",
+                    "fileEdited": "{file} edited",
+                    "fileNotSaved": "{file} not saved, because it was changed elsewhere",
+                    "skillUsed": "Used the skill {skill}"
+                },
+                "records": {
+                    "line": "{name}: {what}",
+                    "unnamedAgent": "An Agent",
+                    "fileAdded": "File {file} added",
+                    "fileRemoved": "File {file} removed"
                 }
             },
             "pagination": {

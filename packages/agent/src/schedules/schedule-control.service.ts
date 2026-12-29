@@ -128,6 +128,15 @@ const SOURCE_TYPES: readonly ScheduleSourceType[] = [
     'app_upstream_sync',
 ];
 
+/** What the stored English summary of a control says after the name of what the schedule runs. */
+const CONTROL_WORDS: Readonly<Partial<Record<ActivityActionType, string>>> = {
+    [ActivityActionType.SCHEDULE_EXECUTED]: 'run requested',
+    [ActivityActionType.SCHEDULE_PAUSED]: 'paused',
+    [ActivityActionType.SCHEDULE_RESUMED]: 'resumed',
+    [ActivityActionType.SCHEDULE_DUPLICATED]: 'duplicated',
+    [ActivityActionType.SCHEDULE_REASSIGNED]: 'given to another Agent',
+};
+
 /** Split `${sourceType}:${ownerKey}`; null when the shape is wrong. */
 export function parseScheduleId(id: string): ParsedScheduleId | null {
     if (typeof id !== 'string') return null;
@@ -611,7 +620,7 @@ export class ScheduleControlService {
             {
                 action: 'schedule.not_started',
                 status: ActivityStatus.CANCELLED,
-                summary: `Schedule ${row.id}: ${skip.message}`,
+                summary: `Schedule of ${row.ownerName}: ${skip.message}`,
             },
         );
         const isPausedNow = skip.reason === 'plan';
@@ -633,7 +642,7 @@ export class ScheduleControlService {
         entry: { action: string; status: ActivityStatus; summary: string } = {
             action: actionType,
             status: ActivityStatus.COMPLETED,
-            summary: `Schedule ${row.id} — ${actionType}`,
+            summary: `Schedule of ${row.ownerName}: ${CONTROL_WORDS[actionType] ?? 'changed'}`,
         },
     ): Promise<void> {
         if (!this.activityLog) return;

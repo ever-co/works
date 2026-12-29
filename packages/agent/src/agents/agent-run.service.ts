@@ -20,6 +20,7 @@ import { SkillRepository } from '../database/repositories/skill.repository';
 import { SkillFileRepository } from '../database/repositories/skill-file.repository';
 import { buildInvokedSkillBlock, parseSlashInvocation } from '../skills/skill-invocation';
 import { ActivityLogService } from '../activity-log/activity-log.service';
+import { agentActivitySummary, agentSummaryLine } from '../activity-log/agent-activity-summary';
 import { runActivityKey } from '../activity-log/run-activity-key';
 import { ActivityActionType, ActivityStatus } from '../entities/activity-log.types';
 import { earliestEntryOf, runActivityEntry } from './agent-run-activity';
@@ -898,6 +899,7 @@ export class AgentRunService {
                         void this.logActivity({
                             userId: agent.userId,
                             agentId: agent.id,
+                            summary: skillUsedSummary(agent, invoked.slug),
                             actionType: ActivityActionType.SKILL_INVOKED,
                             details: {
                                 skillSlug: invoked.slug,
@@ -943,6 +945,7 @@ export class AgentRunService {
                 userId: agent.userId,
                 agentId: agent.id,
                 skillId: undefined,
+                summary: skillUsedSummary(agent, s.slug),
                 actionType: ActivityActionType.SKILL_INVOKED,
                 details: { skillSlug: s.slug, priority: s.priority, runId: context.runId },
             });
@@ -3361,7 +3364,7 @@ export class AgentRunService {
                 action: actionType,
                 actionType,
                 status: ActivityStatus.COMPLETED,
-                summary: `agent ${agent.id} — ${actionType}`,
+                summary: agentActivitySummary(actionType, agent.name),
                 details: { runId, resourceType: 'agent', resourceId: agent.id },
             });
         } catch (err) {
@@ -3382,6 +3385,7 @@ export class AgentRunService {
         userId: string;
         agentId: string;
         skillId?: string;
+        summary: string;
         actionType: ActivityActionType;
         details?: Record<string, unknown>;
     }): Promise<void> {
@@ -3397,7 +3401,7 @@ export class AgentRunService {
                 action: args.actionType,
                 actionType: args.actionType,
                 status: ActivityStatus.COMPLETED,
-                summary: `${resourceType} ${resourceId} — ${args.actionType}`,
+                summary: args.summary,
                 details: { ...(args.details ?? {}), resourceType, resourceId },
             });
         } catch (err) {
@@ -3407,6 +3411,10 @@ export class AgentRunService {
 }
 
 // ── Helpers ────────────────────────────────────────────────────────
+
+function skillUsedSummary(agent: Agent, skillSlug: string): string {
+    return agentSummaryLine(agent.name, `used the skill ${skillSlug}`);
+}
 
 /** Run now sends the same message as the schedule: only the run itself says who asked for it. */
 function isScheduledRun(context: AgentRunContext, run: AgentRun | null): boolean {

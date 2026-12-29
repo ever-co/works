@@ -3086,20 +3086,7 @@
                 "skillsLeftOut": "Sığmadığı için dışarıda kalanlar: {names}",
                 "loading": "Ajanın ne okuduğu ölçülüyor…",
                 "loadFailed": "Ajanın ne okuduğu ölçülemedi. Dosyaların kendisi etkilenmedi.",
-                "retry": "Yeniden dene",
-                "sections": {
-                    "identity": "Kimlik (SOUL.md)",
-                    "role": "Rol (AGENTS.md)",
-                    "capabilities": "Yetkinlikler",
-                    "operating-loop": "Çalışma döngüsü (HEARTBEAT.md)",
-                    "tools": "Araçlar (TOOLS.md ve izinler)",
-                    "skills": "Yetenekler",
-                    "scope-advanced-prompts": "Work yönergeleri",
-                    "scope-context": "Misyon, fikir veya Work",
-                    "recent-activity": "Son etkinlik",
-                    "recent-runs": "Son çalıştırmalar",
-                    "output-contract": "Yanıt biçimi"
-                }
+                "retry": "Yeniden dene"
             },
             "createAgent": {
                 "titlePlaceholder": "Unvan (isteğe bağlı)",
@@ -3164,13 +3151,13 @@
                         "role": "Rol (AGENTS.md)",
                         "capabilities": "Yetkinlikler",
                         "operating-loop": "Çalışma döngüsü (HEARTBEAT.md)",
-                        "tools": "Araç notları ve izinler (TOOLS.md)",
+                        "tools": "Araçlar (TOOLS.md ve izinler)",
                         "skills": "Yetenekler",
-                        "scope-advanced-prompts": "Work istemleri",
-                        "scope-context": "Ajanın misyonu, fikri veya Work'ü",
+                        "scope-advanced-prompts": "Work yönergeleri",
+                        "scope-context": "Misyon, fikir veya Work",
                         "recent-activity": "Son etkinlik",
                         "recent-runs": "Son çalıştırmalar",
-                        "output-contract": "Yanıtın biçimi",
+                        "output-contract": "Yanıt biçimi",
                         "company-vision": "Şirket vizyonu",
                         "memory-facts": "Kayıtlı bilgiler",
                         "files": "Dosyalar"
@@ -6360,6 +6347,25 @@
                     "pausedTogether": "{count, plural, one {Çalışma alanının # zamanlaması duraklatıldı} other {Çalışma alanının # zamanlaması duraklatıldı}}",
                     "pausedTogetherOfAgent": "{count, plural, one {{agent} ajanının # zamanlaması duraklatıldı} other {{agent} ajanının # zamanlaması duraklatıldı}}",
                     "resumedTogether": "Birlikte duraklatılan {total} zamanlamadan {restored} tanesi sürdürüldü"
+                },
+                "agents": {
+                    "deleted": "Silindi",
+                    "runStarted": "Çalıştırma başladı",
+                    "runFinished": "Çalıştırma tamamlandı",
+                    "runFailed": "Çalıştırma başarısız oldu",
+                    "scheduledRunFinished": "Zamanlanmış çalıştırma tamamlandı",
+                    "scheduledRunFailed": "Zamanlanmış çalıştırma başarısız oldu",
+                    "schedulePaused": "Zamanlama duraklatıldı",
+                    "scheduleResumed": "Zamanlama sürdürüldü",
+                    "fileEdited": "{file} düzenlendi",
+                    "fileNotSaved": "{file} başka bir yerde değiştirildiği için kaydedilmedi",
+                    "skillUsed": "{skill} yeteneği kullanıldı"
+                },
+                "records": {
+                    "line": "{name}: {what}",
+                    "unnamedAgent": "Bir ajan",
+                    "fileAdded": "{file} dosyası eklendi",
+                    "fileRemoved": "{file} dosyası kaldırıldı"
                 }
             },
             "pagination": {

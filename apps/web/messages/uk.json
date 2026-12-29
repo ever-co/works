@@ -3086,20 +3086,7 @@
                 "skillsLeftOut": "Не увійшли, бо забракло місця: {names}",
                 "loading": "Вимірюємо, що читає агент…",
                 "loadFailed": "Не вдалося виміряти, що читає агент. Самі файли не зачеплено.",
-                "retry": "Спробувати ще раз",
-                "sections": {
-                    "identity": "Особистість (SOUL.md)",
-                    "role": "Роль (AGENTS.md)",
-                    "capabilities": "Можливості",
-                    "operating-loop": "Робочий цикл (HEARTBEAT.md)",
-                    "tools": "Інструменти (TOOLS.md і дозволи)",
-                    "skills": "Навички",
-                    "scope-advanced-prompts": "Вказівки Work",
-                    "scope-context": "Місія, ідея або Work",
-                    "recent-activity": "Нещодавня активність",
-                    "recent-runs": "Нещодавні запуски",
-                    "output-contract": "Формат відповіді"
-                }
+                "retry": "Спробувати ще раз"
             },
             "createAgent": {
                 "titlePlaceholder": "Посада (необов’язково)",
@@ -3164,13 +3151,13 @@
                         "role": "Роль (AGENTS.md)",
                         "capabilities": "Можливості",
                         "operating-loop": "Робочий цикл (HEARTBEAT.md)",
-                        "tools": "Нотатки про інструменти й дозволи (TOOLS.md)",
+                        "tools": "Інструменти (TOOLS.md і дозволи)",
                         "skills": "Навички",
-                        "scope-advanced-prompts": "Промпти Work",
-                        "scope-context": "Місія, ідея або Work агента",
-                        "recent-activity": "Недавня активність",
-                        "recent-runs": "Недавні запуски",
-                        "output-contract": "Форма відповіді",
+                        "scope-advanced-prompts": "Вказівки Work",
+                        "scope-context": "Місія, ідея або Work",
+                        "recent-activity": "Нещодавня активність",
+                        "recent-runs": "Нещодавні запуски",
+                        "output-contract": "Формат відповіді",
                         "company-vision": "Візія компанії",
                         "memory-facts": "Факти з пам'яті",
                         "files": "Файли"
@@ -6360,6 +6347,25 @@
                     "pausedTogether": "{count, plural, one {Призупинено # розклад робочого простору} few {Призупинено # розклади робочого простору} many {Призупинено # розкладів робочого простору} other {Призупинено # розкладу робочого простору}}",
                     "pausedTogetherOfAgent": "{count, plural, one {Призупинено # розклад агента {agent}} few {Призупинено # розклади агента {agent}} many {Призупинено # розкладів агента {agent}} other {Призупинено # розкладу агента {agent}}}",
                     "resumedTogether": "Відновлено {restored} із {total} розкладів, призупинених разом"
+                },
+                "agents": {
+                    "deleted": "Видалено",
+                    "runStarted": "Запуск розпочато",
+                    "runFinished": "Запуск завершено",
+                    "runFailed": "Запуск не вдався",
+                    "scheduledRunFinished": "Запуск за розкладом завершено",
+                    "scheduledRunFailed": "Запуск за розкладом не вдався",
+                    "schedulePaused": "Розклад призупинено",
+                    "scheduleResumed": "Розклад відновлено",
+                    "fileEdited": "Файл {file} змінено",
+                    "fileNotSaved": "Файл {file} не збережено, бо його змінили в іншому місці",
+                    "skillUsed": "Використано навичку {skill}"
+                },
+                "records": {
+                    "line": "{name}: {what}",
+                    "unnamedAgent": "Агент",
+                    "fileAdded": "Файл {file} додано",
+                    "fileRemoved": "Файл {file} вилучено"
                 }
             },
             "pagination": {

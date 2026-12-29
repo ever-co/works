@@ -3086,20 +3086,7 @@
                 "skillsLeftOut": "Bị bỏ ra vì không đủ chỗ: {names}",
                 "loading": "Đang đo những gì Agent đọc…",
                 "loadFailed": "Không đo được những gì Agent đọc. Các tệp không bị ảnh hưởng.",
-                "retry": "Thử lại",
-                "sections": {
-                    "identity": "Danh tính (SOUL.md)",
-                    "role": "Vai trò (AGENTS.md)",
-                    "capabilities": "Khả năng",
-                    "operating-loop": "Vòng làm việc (HEARTBEAT.md)",
-                    "tools": "Công cụ (TOOLS.md và quyền)",
-                    "skills": "Skill",
-                    "scope-advanced-prompts": "Hướng dẫn của Work",
-                    "scope-context": "Sứ mệnh, Ý tưởng hoặc Work",
-                    "recent-activity": "Hoạt động gần đây",
-                    "recent-runs": "Lượt chạy gần đây",
-                    "output-contract": "Định dạng câu trả lời"
-                }
+                "retry": "Thử lại"
             },
             "createAgent": {
                 "titlePlaceholder": "Chức danh (không bắt buộc)",
@@ -3163,14 +3150,14 @@
                         "identity": "Danh tính (SOUL.md)",
                         "role": "Vai trò (AGENTS.md)",
                         "capabilities": "Khả năng",
-                        "operating-loop": "Chu trình làm việc (HEARTBEAT.md)",
-                        "tools": "Ghi chú về công cụ và quyền (TOOLS.md)",
+                        "operating-loop": "Vòng làm việc (HEARTBEAT.md)",
+                        "tools": "Công cụ (TOOLS.md và quyền)",
                         "skills": "Skill",
-                        "scope-advanced-prompts": "Prompt của Work",
-                        "scope-context": "Sứ mệnh, ý tưởng hoặc Work của Agent",
+                        "scope-advanced-prompts": "Hướng dẫn của Work",
+                        "scope-context": "Sứ mệnh, Ý tưởng hoặc Work",
                         "recent-activity": "Hoạt động gần đây",
-                        "recent-runs": "Các lượt chạy gần đây",
-                        "output-contract": "Dạng câu trả lời",
+                        "recent-runs": "Lượt chạy gần đây",
+                        "output-contract": "Định dạng câu trả lời",
                         "company-vision": "Tầm nhìn công ty",
                         "memory-facts": "Dữ kiện đã lưu",
                         "files": "Tệp"
@@ -6360,6 +6347,25 @@
                     "pausedTogether": "{count, plural, other {Đã tạm dừng # lịch trình của không gian làm việc}}",
                     "pausedTogetherOfAgent": "{count, plural, other {Đã tạm dừng # lịch trình của {agent}}}",
                     "resumedTogether": "Đã tiếp tục {restored} trên {total} lịch trình được tạm dừng cùng lúc"
+                },
+                "agents": {
+                    "deleted": "Đã xóa",
+                    "runStarted": "Lượt chạy đã bắt đầu",
+                    "runFinished": "Lượt chạy đã hoàn tất",
+                    "runFailed": "Lượt chạy thất bại",
+                    "scheduledRunFinished": "Lượt chạy theo lịch đã hoàn tất",
+                    "scheduledRunFailed": "Lượt chạy theo lịch thất bại",
+                    "schedulePaused": "Đã tạm dừng lịch",
+                    "scheduleResumed": "Đã tiếp tục lịch",
+                    "fileEdited": "Đã chỉnh sửa {file}",
+                    "fileNotSaved": "Chưa lưu {file} vì tệp đã được thay đổi ở nơi khác",
+                    "skillUsed": "Đã dùng Skill {skill}"
+                },
+                "records": {
+                    "line": "{name}: {what}",
+                    "unnamedAgent": "Một Agent",
+                    "fileAdded": "Đã thêm tệp {file}",
+                    "fileRemoved": "Đã gỡ tệp {file}"
                 }
             },
             "pagination": {

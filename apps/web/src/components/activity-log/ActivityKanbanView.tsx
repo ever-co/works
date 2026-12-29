@@ -18,7 +18,7 @@ import { ActivityStatusBadge } from './ActivityStatusBadge';
 import { ActivityTypeBadge } from './ActivityTypeBadge';
 import { ActivitySummaryText } from './ActivitySummaryText';
 import { ActivityDetailModal } from './ActivityDetailModal';
-import { formatActivitySummary } from './activity-summary';
+import { useActivitySummary } from './use-activity-summary';
 
 const MAX_VISIBLE = 15;
 
@@ -118,8 +118,8 @@ interface ActivityCardProps {
 
 function ActivityCard({ entry, col, onSelect }: ActivityCardProps) {
     const t = useTranslations('dashboard.activity.kanban');
-    const tSummary = useTranslations('dashboard.activity.summary');
-    const summary = formatActivitySummary(entry, tSummary);
+    const summaryOf = useActivitySummary();
+    const summary = summaryOf(entry);
     const isInProgress = entry.status === 'in_progress';
     const Icon = col.icon;
 

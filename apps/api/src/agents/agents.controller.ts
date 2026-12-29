@@ -323,13 +323,13 @@ interface AgentActivity {
     details?: Record<string, unknown>;
 }
 
+/** Without a summary: the activity log writes it, with the Agent's name. */
 function agentActivityEntry(args: AgentActivity): CreateActivityLogDto {
     return {
         userId: args.userId,
         action: args.actionType,
         actionType: args.actionType,
         status: ActivityStatus.COMPLETED,
-        summary: `agent ${args.agentId} — ${args.actionType}`,
         details: {
             ...(args.details ?? {}),
             resourceType: 'agent',

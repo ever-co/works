@@ -595,7 +595,11 @@ export interface CreateActivityLogDto {
     actionType: ActivityActionType;
     action: string;
     status: ActivityStatus;
-    summary: string;
+    /**
+     * A writer that knows an Agent only by its id leaves it out:
+     * `ActivityLogService.log()` then writes it with the Agent's name.
+     */
+    summary?: string;
     details?: Record<string, any>;
     metadata?: Record<string, any>;
     ipAddress?: string;

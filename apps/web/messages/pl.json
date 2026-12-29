@@ -3086,20 +3086,7 @@
                 "skillsLeftOut": "Pominięte, bo się nie mieszczą: {names}",
                 "loading": "Mierzenie tego, co czyta agent…",
                 "loadFailed": "Nie udało się zmierzyć, co czyta agent. Same pliki nie zostały naruszone.",
-                "retry": "Spróbuj ponownie",
-                "sections": {
-                    "identity": "Tożsamość (SOUL.md)",
-                    "role": "Rola (AGENTS.md)",
-                    "capabilities": "Możliwości",
-                    "operating-loop": "Cykl pracy (HEARTBEAT.md)",
-                    "tools": "Narzędzia (TOOLS.md i uprawnienia)",
-                    "skills": "Umiejętności",
-                    "scope-advanced-prompts": "Instrukcje Work",
-                    "scope-context": "Misja, pomysł lub Work",
-                    "recent-activity": "Ostatnia aktywność",
-                    "recent-runs": "Ostatnie uruchomienia",
-                    "output-contract": "Format odpowiedzi"
-                }
+                "retry": "Spróbuj ponownie"
             },
             "createAgent": {
                 "titlePlaceholder": "Stanowisko (opcjonalnie)",
@@ -3163,14 +3150,14 @@
                         "identity": "Tożsamość (SOUL.md)",
                         "role": "Rola (AGENTS.md)",
                         "capabilities": "Możliwości",
-                        "operating-loop": "Pętla pracy (HEARTBEAT.md)",
-                        "tools": "Uwagi o narzędziach i uprawnienia (TOOLS.md)",
+                        "operating-loop": "Cykl pracy (HEARTBEAT.md)",
+                        "tools": "Narzędzia (TOOLS.md i uprawnienia)",
                         "skills": "Umiejętności",
-                        "scope-advanced-prompts": "Prompty Work",
-                        "scope-context": "Misja, pomysł lub Work agenta",
+                        "scope-advanced-prompts": "Instrukcje Work",
+                        "scope-context": "Misja, pomysł lub Work",
                         "recent-activity": "Ostatnia aktywność",
                         "recent-runs": "Ostatnie uruchomienia",
-                        "output-contract": "Forma odpowiedzi",
+                        "output-contract": "Format odpowiedzi",
                         "company-vision": "Wizja firmy",
                         "memory-facts": "Zapisane fakty",
                         "files": "Pliki"
@@ -6360,6 +6347,25 @@
                     "pausedTogether": "{count, plural, one {Wstrzymano # harmonogram obszaru roboczego} few {Wstrzymano # harmonogramy obszaru roboczego} many {Wstrzymano # harmonogramów obszaru roboczego} other {Wstrzymano # harmonogramu obszaru roboczego}}",
                     "pausedTogetherOfAgent": "{count, plural, one {Wstrzymano # harmonogram agenta {agent}} few {Wstrzymano # harmonogramy agenta {agent}} many {Wstrzymano # harmonogramów agenta {agent}} other {Wstrzymano # harmonogramu agenta {agent}}}",
                     "resumedTogether": "Wznowiono {restored} z {total} harmonogramów wstrzymanych razem"
+                },
+                "agents": {
+                    "deleted": "Usunięty",
+                    "runStarted": "Uruchomienie rozpoczęte",
+                    "runFinished": "Uruchomienie zakończone",
+                    "runFailed": "Uruchomienie nie powiodło się",
+                    "scheduledRunFinished": "Zaplanowane uruchomienie zakończone",
+                    "scheduledRunFailed": "Zaplanowane uruchomienie nie powiodło się",
+                    "schedulePaused": "Harmonogram wstrzymany",
+                    "scheduleResumed": "Harmonogram wznowiony",
+                    "fileEdited": "Edytowano plik {file}",
+                    "fileNotSaved": "Nie zapisano pliku {file}, ponieważ zmieniono go gdzie indziej",
+                    "skillUsed": "Użyto umiejętności {skill}"
+                },
+                "records": {
+                    "line": "{name}: {what}",
+                    "unnamedAgent": "Agent",
+                    "fileAdded": "Dodano plik {file}",
+                    "fileRemoved": "Usunięto plik {file}"
                 }
             },
             "pagination": {

@@ -1,3 +1,4 @@
+import { agentActivitySummary } from '../activity-log/agent-activity-summary';
 import { ATTENTION_REASON_STALE_PARKED } from '../database/repositories/agent-run.repository';
 import {
     ActivityActionType,
@@ -77,7 +78,7 @@ export function scheduledRunEndEntry(
         action: actionType,
         actionType,
         status: failed ? ActivityStatus.FAILED : ActivityStatus.COMPLETED,
-        summary: `agent ${agent.id} — ${actionType}`,
+        summary: agentActivitySummary(actionType, agent.name),
         details: { runId: run.id, ...outcome, resourceType: 'agent', resourceId: agent.id },
     };
 }

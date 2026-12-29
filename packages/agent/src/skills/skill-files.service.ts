@@ -86,6 +86,10 @@ export class SkillFilesService {
 
     async getOne(userId: string, skillId: string, fileId: string): Promise<SkillFile> {
         await this.assertOwnedSkill(userId, skillId);
+        return this.fileOf(userId, skillId, fileId);
+    }
+
+    private async fileOf(userId: string, skillId: string, fileId: string): Promise<SkillFile> {
         const file = await this.files.findByIdAndUser(fileId, userId);
         if (!file || file.skillId !== skillId) {
             throw new NotFoundException(`Skill file ${fileId} not found.`);
@@ -157,16 +161,17 @@ export class SkillFilesService {
             tenantId: skill.tenantId ?? null,
             organizationId: skill.organizationId ?? null,
         });
-        await this.logActivity(userId, input.skillId, filename, 'added');
+        await this.logActivity(userId, skill, filename, 'added');
         return created;
     }
 
     async remove(userId: string, skillId: string, fileId: string): Promise<{ deleted: true }> {
-        const file = await this.getOne(userId, skillId, fileId);
+        const skill = await this.assertOwnedSkill(userId, skillId);
+        const file = await this.fileOf(userId, skillId, fileId);
         // Row only — the bytes stay in the uploads spine (they are
         // content-addressed and possibly shared with other references).
         await this.files.deleteByIdAndUser(fileId, userId);
-        await this.logActivity(userId, skillId, file.filename, 'removed');
+        await this.logActivity(userId, skill, file.filename, 'removed');
         return { deleted: true };
     }
 
@@ -178,7 +183,7 @@ export class SkillFilesService {
      */
     private async logActivity(
         userId: string,
-        skillId: string,
+        skill: Skill,
         filename: string,
         verb: 'added' | 'removed',
     ): Promise<void> {
@@ -189,8 +194,14 @@ export class SkillFilesService {
                 action: ActivityActionType.SKILL_FILE_EDITED,
                 actionType: ActivityActionType.SKILL_FILE_EDITED,
                 status: ActivityStatus.COMPLETED,
-                summary: `Skill ${skillId} — file "${filename}" ${verb}`,
-                details: { resourceType: 'skill', resourceId: skillId, filename, change: verb },
+                summary: `Skill ${skill.title}: file "${filename}" ${verb}`,
+                details: {
+                    skillTitle: skill.title,
+                    resourceType: 'skill',
+                    resourceId: skill.id,
+                    filename,
+                    change: verb,
+                },
             });
         } catch (err) {
             this.logger.warn(`Failed to log skill-file activity (${verb} ${filename}): ${err}`);

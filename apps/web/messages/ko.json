@@ -3086,20 +3086,7 @@
                 "skillsLeftOut": "공간이 부족해 빠진 항목: {names}",
                 "loading": "에이전트가 읽는 양을 측정하는 중…",
                 "loadFailed": "에이전트가 읽는 양을 측정하지 못했습니다. 파일 자체에는 영향이 없습니다.",
-                "retry": "다시 시도",
-                "sections": {
-                    "identity": "정체성 (SOUL.md)",
-                    "role": "역할 (AGENTS.md)",
-                    "capabilities": "기능",
-                    "operating-loop": "작업 루프 (HEARTBEAT.md)",
-                    "tools": "도구 (TOOLS.md 및 권한)",
-                    "skills": "스킬",
-                    "scope-advanced-prompts": "Work의 지침",
-                    "scope-context": "미션, 아이디어 또는 Work",
-                    "recent-activity": "최근 활동",
-                    "recent-runs": "최근 실행",
-                    "output-contract": "답변 형식"
-                }
+                "retry": "다시 시도"
             },
             "createAgent": {
                 "titlePlaceholder": "직함(선택 사항)",
@@ -3163,11 +3150,11 @@
                         "identity": "정체성 (SOUL.md)",
                         "role": "역할 (AGENTS.md)",
                         "capabilities": "기능",
-                        "operating-loop": "작업 순환 (HEARTBEAT.md)",
-                        "tools": "도구 메모와 권한 (TOOLS.md)",
+                        "operating-loop": "작업 루프 (HEARTBEAT.md)",
+                        "tools": "도구 (TOOLS.md 및 권한)",
                         "skills": "스킬",
-                        "scope-advanced-prompts": "Work의 프롬프트",
-                        "scope-context": "에이전트의 미션, 아이디어 또는 Work",
+                        "scope-advanced-prompts": "Work의 지침",
+                        "scope-context": "미션, 아이디어 또는 Work",
                         "recent-activity": "최근 활동",
                         "recent-runs": "최근 실행",
                         "output-contract": "답변 형식",
@@ -6360,6 +6347,25 @@
                     "pausedTogether": "{count, plural, other {워크스페이스의 일정 #개를 일시중지함}}",
                     "pausedTogetherOfAgent": "{count, plural, other {{agent}의 일정 #개를 일시중지함}}",
                     "resumedTogether": "함께 일시중지한 일정 {total}개 중 {restored}개를 재개함"
+                },
+                "agents": {
+                    "deleted": "삭제됨",
+                    "runStarted": "실행이 시작됨",
+                    "runFinished": "실행이 완료됨",
+                    "runFailed": "실행이 실패함",
+                    "scheduledRunFinished": "예약된 실행이 완료됨",
+                    "scheduledRunFailed": "예약된 실행이 실패함",
+                    "schedulePaused": "스케줄이 일시중지됨",
+                    "scheduleResumed": "스케줄이 재개됨",
+                    "fileEdited": "{file} 편집됨",
+                    "fileNotSaved": "다른 곳에서 변경되어 {file}이(가) 저장되지 않음",
+                    "skillUsed": "스킬 {skill} 사용됨"
+                },
+                "records": {
+                    "line": "{name}: {what}",
+                    "unnamedAgent": "에이전트",
+                    "fileAdded": "파일 {file} 추가됨",
+                    "fileRemoved": "파일 {file} 제거됨"
                 }
             },
             "pagination": {

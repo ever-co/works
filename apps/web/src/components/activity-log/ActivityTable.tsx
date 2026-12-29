@@ -3,7 +3,7 @@
 import { Fragment, useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import type { ActivityLogEntry } from '@/lib/api/activity-log';
-import { formatActivitySummary } from './activity-summary';
+import { useActivitySummary } from './use-activity-summary';
 import { ActivitySummaryText } from './ActivitySummaryText';
 import { ActivityStatusBadge } from './ActivityStatusBadge';
 import { ActivityTimestamp } from './ActivityTimestamp';
@@ -126,7 +126,7 @@ function RawJsonPanel({
 
 export function ActivityTable({ activities, loading, onStopRequested }: ActivityTableProps) {
     const t = useTranslations('dashboard.activity');
-    const tSummary = useTranslations('dashboard.activity.summary');
+    const summaryOf = useActivitySummary();
     const [expandedIds, setExpandedIds] = useState<string[]>([]);
     const [hydratedActivities, setHydratedActivities] = useState<Record<string, ActivityLogEntry>>(
         {},
@@ -270,10 +270,7 @@ export function ActivityTable({ activities, loading, onStopRequested }: Activity
                             const hydratedActivity = hydratedActivities[activity.id] ?? activity;
                             const liveLogs = hydratedActivity.details?.liveLogs as
                                 GenerationStepLog[] | undefined;
-                            const resolvedSummary = formatActivitySummary(
-                                hydratedActivity,
-                                tSummary,
-                            );
+                            const resolvedSummary = summaryOf(hydratedActivity);
                             const detailsWithoutLiveLogs = hydratedActivity.details
                                 ? Object.fromEntries(
                                       Object.entries(hydratedActivity.details).filter(

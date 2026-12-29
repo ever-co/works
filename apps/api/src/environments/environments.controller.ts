@@ -28,6 +28,14 @@ import {
     UpdateEnvironmentDto,
 } from './dto/environment.dto';
 
+/** What the stored English summary of an activity row says after the Environment's name. */
+const ENVIRONMENT_ACTIVITY_WORDS: Readonly<Partial<Record<ActivityActionType, string>>> = {
+    [ActivityActionType.ENVIRONMENT_CREATED]: 'created',
+    [ActivityActionType.ENVIRONMENT_UPDATED]: 'changed',
+    [ActivityActionType.ENVIRONMENT_PUBLISHED]: 'published',
+    [ActivityActionType.ENVIRONMENT_DELETED]: 'deleted',
+};
+
 /**
  * Environments (Settings → Environments) — CRUD + publish lifecycle for
  * the user's named runtime Environments.
@@ -123,15 +131,16 @@ export class EnvironmentsController {
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id', ParseUUIDPipe) id: string,
     ): Promise<void> {
+        const { name } = await this.service.getOne(auth.userId, id);
         await this.service.remove(auth.userId, id);
-        void this.tryLog(auth.userId, id, ActivityActionType.ENVIRONMENT_DELETED, {});
+        void this.tryLog(auth.userId, id, ActivityActionType.ENVIRONMENT_DELETED, { name });
     }
 
     private async tryLog(
         userId: string,
         environmentId: string,
         actionType: ActivityActionType,
-        details: Record<string, unknown>,
+        details: { name: string },
     ): Promise<void> {
         if (!this.activityLog) return;
         try {
@@ -140,7 +149,7 @@ export class EnvironmentsController {
                 action: actionType,
                 actionType,
                 status: ActivityStatus.COMPLETED,
-                summary: `environment ${environmentId} — ${actionType}`,
+                summary: `Environment ${details.name}: ${ENVIRONMENT_ACTIVITY_WORDS[actionType]}`,
                 details: {
                     ...details,
                     resourceType: 'environment',

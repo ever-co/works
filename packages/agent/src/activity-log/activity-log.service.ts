@@ -5,7 +5,9 @@ import { WorkRepository } from '../database/repositories/work.repository';
 import { AgentRepository } from '../database/repositories/agent.repository';
 import type { OwnershipScope } from '../database/ownership-scope';
 import { formatGenerationCountsSummary, formatStoredActivitySummary } from './activity-log-summary';
-import { isUuid, storableActorLabel, withDerivedActor } from './feed-actor';
+import { agentActivitySummary, storedAgentName } from './agent-activity-summary';
+import { isUuid, referencedAgentId, storableActorLabel, withDerivedActor } from './feed-actor';
+import { humanizeActionType } from './feed-narration';
 import { analyticsActivityOf } from './analytics-activity';
 import { runActivityKey } from './run-activity-key';
 import {
@@ -21,6 +23,9 @@ import {
     ACTIVITY_LOG_ANALYTICS_DISPATCHER,
     type ActivityLogAnalyticsDispatcher,
 } from './activity-log-analytics-dispatcher';
+
+/** A record with the name of the Agent it is about: the one it kept, else the one of today. */
+export type ActivityLogWithAgentName = ActivityLog & { agentName?: string };
 
 @Injectable()
 export class ActivityLogService {
@@ -112,11 +117,11 @@ export class ActivityLogService {
         // agent's name as it is now, so a later rename or deletion does not
         // rewrite what already happened. A payload with nothing to derive is
         // passed through as the same object.
-        const withActor = await this.withActorLabel(withDerivedActor(entry));
-        const activity = await this.repository.create(withActor, overrides);
+        const completed = await this.withActorAndSummary(entry);
+        const activity = await this.repository.create(completed, overrides);
         this.dispatchAnalytics(activity);
         this.logger.debug(
-            `Activity logged: [${entry.actionType}] ${entry.summary} (user: ${entry.userId})`,
+            `Activity logged: [${entry.actionType}] ${completed.summary} (user: ${entry.userId})`,
         );
         return activity;
     }
@@ -159,12 +164,73 @@ export class ActivityLogService {
             const details = { ...existing.details, ...entry.details };
             return (await this.repository.update(existing.id, { details })) ?? existing;
         }
-        const latest = await this.withActorLabel(withDerivedActor(entry));
+        const latest = await this.withActorAndSummary(entry);
         const moved = { ...latest, createdAt: new Date() };
         const replaced = await this.repository.update(existing.id, moved);
         if (!replaced) return existing;
         this.dispatchAnalytics(replaced);
         return replaced;
+    }
+
+    private async withActorAndSummary(entry: CreateActivityLogDto): Promise<CreateActivityLogDto> {
+        const withActor = await this.withActorLabel(withDerivedActor(entry));
+        return this.withWrittenSummary(withActor);
+    }
+
+    /**
+     * Write the summary a writer left out, because it knew only the id of the
+     * Agent. A name the record does not keep as its actor's stays in `details`,
+     * so it still has one when the Agent is deleted.
+     */
+    private async withWrittenSummary(entry: CreateActivityLogDto): Promise<CreateActivityLogDto> {
+        if (entry.summary) return entry;
+        const agentId = referencedAgentId(entry.details);
+        if (agentId === null) {
+            return { ...entry, summary: humanizeActionType(entry.actionType) };
+        }
+        const stored = storedAgentName(entry);
+        if (stored !== null) {
+            return { ...entry, summary: agentActivitySummary(entry.actionType, stored) };
+        }
+        const names = await this.agentNamesOf(entry.userId, [agentId]);
+        const agentName = names.get(agentId);
+        const summary = agentActivitySummary(entry.actionType, agentName);
+        if (!agentName) return { ...entry, summary };
+        return { ...entry, summary, details: { ...entry.details, agentName } };
+    }
+
+    /** The names these Agents of the person have today. A failed read names none of them. */
+    private async agentNamesOf(userId: string, agentIds: string[]): Promise<Map<string, string>> {
+        const names = new Map<string, string>();
+        if (!this.agentRepository || agentIds.length === 0) return names;
+        try {
+            const agents = await this.agentRepository.findManyByIdsForUser(userId, agentIds);
+            for (const agent of agents ?? []) {
+                names.set(agent.id, agent.name);
+            }
+        } catch (error) {
+            const message = error instanceof Error ? error.message : String(error);
+            this.logger.warn(`Could not read the names of ${agentIds.length} Agents: ${message}`);
+        }
+        return names;
+    }
+
+    /** Records written before they kept the Agent's name get the one it has today. */
+    private async withAgentNames(
+        userId: string,
+        activities: ActivityLog[],
+    ): Promise<ActivityLogWithAgentName[]> {
+        const nameless = activities
+            .filter((activity) => storedAgentName(activity) === null)
+            .map((activity) => referencedAgentId(activity.details))
+            .filter((agentId): agentId is string => agentId !== null);
+        const today = await this.agentNamesOf(userId, [...new Set(nameless)]);
+        return activities.map((activity) => {
+            const agentId = referencedAgentId(activity.details);
+            if (agentId === null) return activity;
+            const agentName = storedAgentName(activity) ?? today.get(agentId);
+            return agentName ? { ...activity, agentName } : activity;
+        });
     }
 
     /**
@@ -409,8 +475,9 @@ export class ActivityLogService {
 
     async findAll(
         query: ActivityLogQueryOptions,
-    ): Promise<{ activities: ActivityLog[]; total: number }> {
-        return this.repository.findByUserId(query);
+    ): Promise<{ activities: ActivityLogWithAgentName[]; total: number }> {
+        const { activities, total } = await this.repository.findByUserId(query);
+        return { activities: await this.withAgentNames(query.userId, activities), total };
     }
 
     /**
@@ -535,8 +602,11 @@ export class ActivityLogService {
         return this.repository.update(id, data);
     }
 
-    async findByIdAndUserId(id: string, userId: string): Promise<ActivityLog | null> {
-        return this.repository.findByIdAndUserId(id, userId);
+    async findByIdAndUserId(id: string, userId: string): Promise<ActivityLogWithAgentName | null> {
+        const activity = await this.repository.findByIdAndUserId(id, userId);
+        if (!activity) return null;
+        const [named] = await this.withAgentNames(userId, [activity]);
+        return named;
     }
 
     async findLatestByUserWorkActionStatus(params: {

@@ -54,6 +54,8 @@ export const AGENT_HEARTBEAT_TRIGGER = 'AGENT_HEARTBEAT_TRIGGER' as const;
 /** The Agent whose cadence produced no next heartbeat, and the run it last finished. */
 export interface UnschedulableCadenceInput {
     agentId: string;
+    /** For its activity row. Without it the row names the Agent by what the log can look up. */
+    agentName?: string;
     userId: string;
     cadence: string;
     runId?: string | null;
@@ -177,7 +179,7 @@ export class AgentScheduleDispatcherService {
                 action: ActivityActionType.AGENT_PAUSED,
                 actionType: ActivityActionType.AGENT_PAUSED,
                 status: ActivityStatus.COMPLETED,
-                summary: `agent ${input.agentId} — ${ActivityActionType.AGENT_PAUSED}`,
+                actorLabel: input.agentName ?? null,
                 details: {
                     status: AgentStatus.PAUSED,
                     reason: AgentHaltReason.SCHEDULE,
@@ -668,6 +670,7 @@ export class AgentScheduleDispatcherService {
             if (scheduleLost) {
                 await this.pauseForUnschedulableCadence({
                     agentId: agent.id,
+                    agentName: agent.name,
                     userId: agent.userId,
                     cadence,
                 });
@@ -728,6 +731,7 @@ export class AgentScheduleDispatcherService {
         try {
             await this.pauseForUnschedulableCadence({
                 agentId: agent.id,
+                agentName: agent.name,
                 userId: agent.userId,
                 cadence,
             });

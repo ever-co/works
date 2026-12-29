@@ -3117,20 +3117,7 @@
                 "skillsLeftOut": "הושארו בחוץ כי אין להם מקום: {names}",
                 "loading": "מודד מה הסוכן קורא…",
                 "loadFailed": "לא ניתן היה למדוד מה הסוכן קורא. הקבצים עצמם לא הושפעו.",
-                "retry": "נסה שוב",
-                "sections": {
-                    "identity": "זהות (SOUL.md)",
-                    "role": "תפקיד (AGENTS.md)",
-                    "capabilities": "יכולות",
-                    "operating-loop": "לולאת עבודה (HEARTBEAT.md)",
-                    "tools": "כלים (TOOLS.md והרשאות)",
-                    "skills": "מיומנויות",
-                    "scope-advanced-prompts": "ההוראות של ה-Work",
-                    "scope-context": "יוזמה, רעיון או Work",
-                    "recent-activity": "פעילות אחרונה",
-                    "recent-runs": "הרצות אחרונות",
-                    "output-contract": "מבנה התשובה"
-                }
+                "retry": "נסה שוב"
             },
             "createAgent": {
                 "titlePlaceholder": "תפקיד (אופציונלי)",
@@ -3194,14 +3181,14 @@
                         "identity": "זהות (SOUL.md)",
                         "role": "תפקיד (AGENTS.md)",
                         "capabilities": "יכולות",
-                        "operating-loop": "מחזור העבודה (HEARTBEAT.md)",
-                        "tools": "הערות על כלים והרשאות (TOOLS.md)",
+                        "operating-loop": "לולאת עבודה (HEARTBEAT.md)",
+                        "tools": "כלים (TOOLS.md והרשאות)",
                         "skills": "מיומנויות",
-                        "scope-advanced-prompts": "הפרומפטים של ה-Work",
-                        "scope-context": "היוזמה, הרעיון או ה-Work של הסוכן",
+                        "scope-advanced-prompts": "ההוראות של ה-Work",
+                        "scope-context": "יוזמה, רעיון או Work",
                         "recent-activity": "פעילות אחרונה",
                         "recent-runs": "הרצות אחרונות",
-                        "output-contract": "צורת התשובה",
+                        "output-contract": "מבנה התשובה",
                         "company-vision": "חזון החברה",
                         "memory-facts": "עובדות שמורות",
                         "files": "קבצים"
@@ -6743,6 +6730,25 @@
                     "pausedTogether": "{count, plural, one {תזמון אחד של סביבת העבודה הושהה} two {# תזמונים של סביבת העבודה הושהו} other {# תזמונים של סביבת העבודה הושהו}}",
                     "pausedTogetherOfAgent": "{count, plural, one {תזמון אחד של {agent} הושהה} two {# תזמונים של {agent} הושהו} other {# תזמונים של {agent} הושהו}}",
                     "resumedTogether": "חודשו {restored} מתוך {total} תזמונים שהושהו יחד"
+                },
+                "agents": {
+                    "deleted": "נמחק",
+                    "runStarted": "ההרצה התחילה",
+                    "runFinished": "ההרצה הושלמה",
+                    "runFailed": "ההרצה נכשלה",
+                    "scheduledRunFinished": "ההרצה המתוזמנת הושלמה",
+                    "scheduledRunFailed": "ההרצה המתוזמנת נכשלה",
+                    "schedulePaused": "לוח הזמנים הושהה",
+                    "scheduleResumed": "לוח הזמנים חודש",
+                    "fileEdited": "הקובץ {file} נערך",
+                    "fileNotSaved": "הקובץ {file} לא נשמר כי הוא שונה במקום אחר",
+                    "skillUsed": "נעשה שימוש במיומנות {skill}"
+                },
+                "records": {
+                    "line": "{name}: {what}",
+                    "unnamedAgent": "סוכן",
+                    "fileAdded": "הקובץ {file} נוסף",
+                    "fileRemoved": "הקובץ {file} הוסר"
                 }
             },
             "pagination": {
