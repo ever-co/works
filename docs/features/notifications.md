@@ -343,7 +343,9 @@ use the same language.
 :::info The preferences grid saves as you go
 **Settings → Notifications** (`/settings/notifications`) renders the full event × channel matrix:
 every registered event type as a row, and `In-app`, `Email` and each of your channels as columns
-(extra channels go into an overflow picker). Each switch saves on its own. The page also has
+(extra channels go into an overflow picker). Each switch saves on its own. The events of the platform
+are named in the language of the page; an event of a plugin keeps the words of its plugin. On a narrow
+screen each switch carries the name of its column. The page also has
 **Reset to recommended**, quiet hours and **Unmute**. The REST API documented below does the same
 from a script, and the grid is the fastest way to see the exact event keys and channel ids it needs.
 :::
