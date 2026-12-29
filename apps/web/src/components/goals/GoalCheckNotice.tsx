@@ -18,7 +18,7 @@ type PlaceLabel =
 
 interface Place {
     readonly href: string;
-    readonly label: PlaceLabel;
+    readonly labelKey: PlaceLabel;
 }
 
 /** Where the person puts it right: the spending limit, the plugins of the Work, or the source itself. */
@@ -28,19 +28,19 @@ function placeToRepair(
     source: WorkMetricsSourceStatus | null,
 ): Place | null {
     if (problem === 'capReached') {
-        return { href: ROUTES.DASHBOARD_USAGE, label: 'check.openUsage' };
+        return { href: ROUTES.DASHBOARD_USAGE, labelKey: 'check.openUsage' };
     }
     const pluginId = goal.metricSource?.pluginId;
     if (pluginId === WORK_METRICS_SOURCE_ID) {
         const workId = source?.workId;
         if (!workId) return null;
-        return { href: ROUTES.DASHBOARD_WORK_PLUGINS(workId), label: 'workMetrics.openPlugins' };
+        return { href: ROUTES.DASHBOARD_WORK_PLUGINS(workId), labelKey: 'workMetrics.openPlugins' };
     }
     if (!pluginId) return null;
     if (problem === 'notConnected') {
-        return { href: ROUTES.DASHBOARD_PLUGINS, label: 'check.openPlugins' };
+        return { href: ROUTES.DASHBOARD_PLUGINS, labelKey: 'check.openPlugins' };
     }
-    return { href: ROUTES.DASHBOARD_PLUGIN_DETAIL(pluginId), label: 'check.openSource' };
+    return { href: ROUTES.DASHBOARD_PLUGIN_DETAIL(pluginId), labelKey: 'check.openSource' };
 }
 
 /**
@@ -88,7 +88,7 @@ export function GoalCheckNotice({
                         href={place.href}
                         className="mt-2 inline-flex font-medium text-primary hover:underline dark:text-primary-dark"
                     >
-                        {t(place.label)}
+                        {t(place.labelKey)}
                     </Link>
                 ) : null}
             </div>
