@@ -36,16 +36,19 @@ function currentReceipt(result: Reply) {
 // and release the pending answer on clear, expiry or an unavailable authority.
 async function mayDisplay(orgId: string, receipt: Reply['receipt'], signal: AbortSignal) {
     const until = Math.min(receipt.expiresAt, Date.now() + CHECK_MS);
-    if (signal.aborted || until <= Date.now()) return false;
+    const active = () => !signal.aborted && Date.now() < until;
+    if (!active()) return false;
     let stop!: () => void;
     const interrupted = new Promise<undefined>((resolve) => {
-        stop = () => resolve(undefined);
+        stop = () => {
+            resolve(undefined);
+        };
     });
     const timer = window.setTimeout(stop, until - Date.now());
     signal.addEventListener('abort', stop, { once: true });
     try {
         const result = await Promise.race([checkCompanyReply(orgId, receipt), interrupted]);
-        return result?.current === true && !signal.aborted && Date.now() < until;
+        return result?.current === true && active();
     } catch {
         return false;
     } finally {
@@ -59,7 +62,8 @@ export function CompanyConsultation({ orgId }: { orgId: string }) {
     const t = useTranslations('organizations.settings.companySi');
     const [question, setQuestion] = useState('');
     const [busy, setBusy] = useState(false);
-    const [reply, setReply] = useState<Reply & { displayUntil: number }>();
+    const [display, setDisplay] = useState<{ reply: Reply; displayUntil: number }>();
+    const reply = display?.reply;
     const [error, setError] = useState<'askError' | 'expired'>();
     const sequence = useRef(0);
     const pending = useRef<AbortController | null>(null);
@@ -72,7 +76,7 @@ export function CompanyConsultation({ orgId }: { orgId: string }) {
     const reset = useCallback(() => {
         cancel();
         setBusy(false);
-        setReply(undefined);
+        setDisplay(undefined);
         setQuestion('');
         setError(undefined);
     }, [cancel]);
@@ -94,26 +98,33 @@ export function CompanyConsultation({ orgId }: { orgId: string }) {
         reset();
         setError('expired');
     }, [reset]);
-    useDisplayPermission(orgId, reply?.receipt, reply?.displayUntil, expire);
+    useDisplayPermission(orgId, reply?.receipt, display?.displayUntil, expire);
 
     async function ask() {
         if (busy || !question.trim()) return;
         if (pending.current) return;
         const request = ++sequence.current;
+        const isCurrent = () => request === sequence.current && !document.hidden;
         const controller = new AbortController();
         pending.current = controller;
         setBusy(true);
-        setReply(undefined);
+        setDisplay(undefined);
         setError(undefined);
         try {
             const result = await consult(orgId, question.trim(), controller.signal);
-            if (request !== sequence.current || document.hidden) return;
-            if (!currentReceipt(result)) return expire();
+            if (!isCurrent()) return;
+            if (!currentReceipt(result)) {
+                expire();
+                return;
+            }
             const displayUntil = Math.min(result.receipt.expiresAt, Date.now() + MAX_DISPLAY_MS);
             const allowed = await mayDisplay(orgId, result.receipt, controller.signal);
-            if (request !== sequence.current || document.hidden) return;
-            if (!allowed || Date.now() >= displayUntil) return expire();
-            setReply({ ...result, displayUntil });
+            if (!isCurrent()) return;
+            if (!allowed || Date.now() >= displayUntil) {
+                expire();
+                return;
+            }
+            setDisplay({ reply: result, displayUntil });
         } catch {
             if (request === sequence.current) setError('askError');
         } finally {
@@ -141,7 +152,7 @@ export function CompanyConsultation({ orgId }: { orgId: string }) {
                     spellCheck={false}
                     onChange={(event) => {
                         setQuestion(event.target.value);
-                        setReply(undefined);
+                        setDisplay(undefined);
                         setError(undefined);
                     }}
                 />

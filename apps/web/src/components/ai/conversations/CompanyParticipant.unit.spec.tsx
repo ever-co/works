@@ -69,6 +69,12 @@ it('does not contact the service in a personal tab or while hidden', async () =>
     expect(mocks.ask).not.toHaveBeenCalled();
 });
 
+function deferPermission() {
+    const pending = Promise.withResolvers<{ current: boolean }>();
+    mocks.check.mockReturnValueOnce(pending.promise);
+    return pending;
+}
+
 it.each(['action', 'http'])(
     'waits for the receipt before first display via %s',
     async (transport) => {
@@ -78,12 +84,7 @@ it.each(['action', 'http'])(
             vi.stubEnv('NEXT_PUBLIC_COMPANY_SI_CANCEL_ENABLED', 'true');
             vi.stubGlobal('fetch', send);
         } else mocks.ask.mockResolvedValueOnce(value);
-        let resolve!: (value: { current: boolean }) => void;
-        mocks.check.mockReturnValueOnce(
-            new Promise((done) => {
-                resolve = done;
-            }),
-        );
+        const pending = deferPermission();
         await open();
         await act(async () => {
             fireEvent.click(screen.getByText('ask'));
@@ -91,7 +92,10 @@ it.each(['action', 'http'])(
         expect(screen.queryByText('Approved answer')).toBeNull();
         expect(mocks.check).toHaveBeenCalledWith('org-a', value.receipt);
         expect(screen.getByLabelText('question')).toBeDisabled();
-        await act(async () => resolve({ current: true }));
+        await act(async () => {
+            pending.resolve({ current: true });
+            await pending.promise;
+        });
         expect(screen.getByText('Approved answer')).toBeTruthy();
         expect(mocks.check).toHaveBeenCalledTimes(1);
         expect(send).toHaveBeenCalledTimes(transport === 'http' ? 1 : 0);
@@ -108,8 +112,7 @@ it.each(['withdrawn', 'malformed', 'unavailable', 'stalled', 'expired'])(
         if (outcome === 'malformed') mocks.check.mockResolvedValueOnce({ current: 'false' });
         if (outcome === 'unavailable')
             mocks.check.mockRejectedValueOnce(new Error('private reason'));
-        if (outcome === 'stalled' || outcome === 'expired')
-            mocks.check.mockReturnValueOnce(new Promise(() => {}));
+        if (outcome === 'stalled' || outcome === 'expired') deferPermission();
         if (outcome === 'expired')
             mocks.ask.mockResolvedValueOnce({
                 ...reply(),
@@ -132,12 +135,7 @@ it.each(['withdrawn', 'malformed', 'unavailable', 'stalled', 'expired'])(
 );
 
 it('ignores a late permission result after clearing and asking another question', async () => {
-    let finish!: (value: { current: boolean }) => void;
-    mocks.check.mockReturnValueOnce(
-        new Promise((done) => {
-            finish = done;
-        }),
-    );
+    const pending = deferPermission();
     await open();
     await act(async () => {
         fireEvent.click(screen.getByText('ask'));
@@ -147,7 +145,10 @@ it('ignores a late permission result after clearing and asking another question'
     mocks.ask.mockResolvedValueOnce({ ...reply(), answer: 'Second answer' });
     fireEvent.click(screen.getByText('ask'));
     await screen.findByText('Second answer');
-    await act(async () => finish({ current: false }));
+    await act(async () => {
+        pending.resolve({ current: false });
+        await pending.promise;
+    });
     expect(screen.queryByRole('alert')).toBeNull();
     expect(screen.getByText('Second answer')).toBeTruthy();
     expect(mocks.ask).toHaveBeenCalledTimes(2);
@@ -157,12 +158,7 @@ it('ignores a late permission result after clearing and asking another question'
 it.each(['organization', 'hide'])(
     'discards a late first permission check on %s',
     async (action) => {
-        let finish!: (value: { current: boolean }) => void;
-        mocks.check.mockReturnValueOnce(
-            new Promise((done) => {
-                finish = done;
-            }),
-        );
+        const pending = deferPermission();
         const view = await open();
         await act(async () => {
             fireEvent.click(screen.getByText('ask'));
@@ -173,7 +169,10 @@ it.each(['organization', 'hide'])(
             view.rerender(<CompanyParticipant className="row" />);
             fireEvent.click(await screen.findByText('Team B'));
         } else fireEvent(window, new Event('pagehide'));
-        await act(async () => finish({ current: true }));
+        await act(async () => {
+            pending.resolve({ current: true });
+            await pending.promise;
+        });
         expect(screen.queryByText('Approved answer')).toBeNull();
         expect(screen.queryByRole('alert')).toBeNull();
         expect(screen.getByLabelText('question')).toHaveValue('');
@@ -186,18 +185,14 @@ it('counts the first permission wait against the original five-minute display li
     vi.useFakeTimers();
     const receipt = { ...reply().receipt, expiresAt: Date.now() + 600000 };
     mocks.ask.mockResolvedValueOnce({ ...reply(), receipt });
-    let finish!: (value: { current: boolean }) => void;
-    mocks.check.mockReturnValueOnce(
-        new Promise((done) => {
-            finish = done;
-        }),
-    );
+    const pending = deferPermission();
     await act(async () => {
         fireEvent.click(screen.getByText('ask'));
     });
     await act(async () => {
         await vi.advanceTimersByTimeAsync(12000);
-        finish({ current: true });
+        pending.resolve({ current: true });
+        await pending.promise;
     });
     expect(screen.getByText('Approved answer')).toBeTruthy();
     await act(async () => {
