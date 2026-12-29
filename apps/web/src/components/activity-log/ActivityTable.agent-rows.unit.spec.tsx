@@ -134,4 +134,22 @@ describe('Rows of other records', () => {
         });
         expect(shown).toHaveTextContent(summary);
     });
+
+    it.each([
+        ['schedule_auto_paused', 'Paused T-3 after 3 failures in a row'],
+        ['schedule_skipped', 'Skipped T-3: 2 earlier Tasks are still open'],
+        ['task_recurrence_fired', 'Created T-14 from the recurring task T-3'],
+    ])('keeps what a %s row of a recurring Task says', (actionType, summary) => {
+        const shown = show({
+            actionType,
+            summary,
+            details: {
+                scheduleId: `recurring_task:${ID}`,
+                title: 'Weekly report',
+                resourceType: 'task',
+                resourceId: ID,
+            },
+        });
+        expect(shown).toHaveTextContent(summary);
+    });
 });

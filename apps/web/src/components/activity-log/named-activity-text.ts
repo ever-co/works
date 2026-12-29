@@ -81,7 +81,10 @@ function saysOnlyWhat(row: NamedActivityRow): boolean {
     if (resourceType === 'skill' || resourceType === 'environment') {
         return true;
     }
-    const isScheduleControl = filledText(row.details?.scheduleId) !== null;
+    // The Task writers store a schedule's id too, but their summary says why or how often.
+    const hasSchedule = filledText(row.details?.scheduleId) !== null;
+    const hasOwner = filledText(row.details?.ownerName) !== null;
+    const isScheduleControl = hasSchedule && hasOwner;
     return isScheduleControl && row.action === row.actionType;
 }
 
