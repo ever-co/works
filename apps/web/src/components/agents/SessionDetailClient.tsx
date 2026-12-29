@@ -26,6 +26,7 @@ import type {
     AgentRunTimelineEntry,
 } from '@/lib/api/agents.shared';
 import { timelineEntryCursor } from '@/lib/api/agents.shared';
+import type { WorkMemberRole } from '@/lib/api/enums';
 import {
     cancelAgentRunAction,
     getRunSessionDetailAction,
@@ -36,6 +37,7 @@ import { useSessionDetailPolling } from '@/lib/hooks/use-session-detail-polling'
 import { readableErrorMessage } from '@/lib/readable-error-message';
 import { formatCompactTokens } from '@/components/tasks/TaskRunChip';
 import { GateChip } from '@/components/tasks/GateChip';
+import { QueuedReason } from '@/components/runs/QueuedReason';
 import { SaveRunAsSkill } from '@/components/skills/SaveRunAsSkill';
 import { countFailedRequired } from '@/components/tasks/TaskChecksSection';
 import { useRunDurationText } from './use-run-duration-text';
@@ -197,6 +199,8 @@ export function SessionDetailClient({
     agentName,
     taskTitle,
     skillCapture = null,
+    isAgentPaused,
+    workRole,
 }: {
     initialDetail: AgentRunSessionDetail;
     agentName: string;
@@ -204,6 +208,10 @@ export function SessionDetailClient({
     taskTitle: string | null;
     /** Where the Skill drafted from this run stands, if one was asked for. */
     skillCapture?: SkillCaptureStatus | null;
+    /** Unknown when the Agent could not be read. */
+    isAgentPaused?: boolean;
+    /** The person's own role in the run's Work, for what they may change there. */
+    workRole?: WorkMemberRole;
 }) {
     const t = useTranslations('dashboard.agentsPage.sessions');
     const dateTimeText = useDateTimeText();
@@ -442,6 +450,21 @@ export function SessionDetailClient({
                     <span className="ms-1">{td('refresh')}</span>
                 </Button>
             </div>
+
+            {run.status === 'queued' && run.queuedReason ? (
+                <p
+                    className="text-xs text-text-secondary dark:text-text-secondary-dark"
+                    data-testid="session-detail-queued-reason"
+                >
+                    <QueuedReason
+                        code={run.queuedReason}
+                        agentId={run.agentId}
+                        isAgentPaused={isAgentPaused}
+                        workId={run.workId}
+                        workRole={workRole}
+                    />
+                </p>
+            ) : null}
 
             {/* Live current-activity line — plain text by contract. */}
             {(run.currentActivity || run.summary || run.errorMessage) && (

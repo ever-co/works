@@ -30,9 +30,12 @@ import {
     type TaskScopeKey,
     type TaskStatus,
 } from '@/lib/api/tasks';
+import type { WorkMemberRole } from '@/lib/api/enums';
 import { ApiResponseError } from '@/lib/api/server-api';
+import { workAPI } from '@/lib/api/work';
 import { getAuthFromCookie } from '@/lib/auth';
 import { ROUTES } from '@/lib/constants';
+import { isWorkReason } from '@/lib/runs/queued-reason';
 import { taskLabelsAfter, type TaskLabelChange } from '@/lib/tasks/task-labels.shared';
 
 export async function createTaskAction(input: {
@@ -476,7 +479,12 @@ export async function unassignTaskFromScopeAction(
  * live run, report a park — travels in the return value.
  */
 export type RunTaskActionResult =
-    | { ok: true; run: RunTaskResult }
+    | {
+          ok: true;
+          run: RunTaskResult;
+          /** For a run its Work holds back: that Work, and what this person may do in it. */
+          work?: { id: string; role?: WorkMemberRole };
+      }
     | {
           ok: false;
           /** Machine code; `RUN_*` for the handled cases, `RUN_FAILED` otherwise. */
@@ -487,6 +495,22 @@ export type RunTaskActionResult =
           /** Present on RUN_ALREADY_IN_FLIGHT. */
           runId?: string;
       };
+
+/** Only for the link beside the reason, so a read that fails just leaves the link out. */
+async function workThatHolds(
+    run: RunTaskResult,
+): Promise<{ id: string; role?: WorkMemberRole } | null> {
+    const isHeldByWork = run.parked && isWorkReason(run.queuedReason);
+    if (!isHeldByWork) return null;
+    try {
+        const task = await tasksAPI.get(run.taskId);
+        if (!task?.workId) return null;
+        const { work } = await workAPI.get(task.workId);
+        return { id: work.id, role: work.userRole };
+    } catch {
+        return null;
+    }
+}
 
 function toRunFailure(err: unknown): RunTaskActionResult {
     if (err instanceof ApiResponseError) {
@@ -527,7 +551,8 @@ export async function runTaskAction(
         const run = await tasksAPI.run(id, agentId ?? null);
         revalidatePath('/tasks');
         revalidatePath(`/tasks/${id}`);
-        return { ok: true, run };
+        const work = await workThatHolds(run);
+        return { ok: true, run, ...(work ? { work } : {}) };
     } catch (err) {
         return toRunFailure(err);
     }

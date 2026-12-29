@@ -2458,7 +2458,6 @@
                     "cancelled": "Anulowana"
                 },
                 "awaitingInput": "Czeka na odpowiedź",
-                "queuedConcurrency": "Czeka na wolne miejsce wśród równoczesnych uruchomień",
                 "tokens": "Tokeny: {count}",
                 "attach": "Dołącz do terminala",
                 "notStarted": "Nie rozpoczęto",
@@ -4379,8 +4378,6 @@
                 "sourceTask": "Agent zadania",
                 "sourceWorkDefault": "Domyślny w Work",
                 "runStarted": "Rozpoczęto uruchomienie.",
-                "queued": "W kolejce: oczekiwanie na wolne zasoby ({reason}).",
-                "queuedDefaultReason": "w kolejce",
                 "noAgentAssigned": "Do tego zadania nie przypisano agenta, a jego Work nie ma domyślnego agenta.",
                 "pickAgent": "Wybierz, który agent ma wykonać to zadanie.",
                 "alreadyInFlight": "Dla tego agenta trwa już inne uruchomienie.",
@@ -18712,6 +18709,22 @@
                 "save": "Nie udało się zapisać zmiany. Spróbuj ponownie.",
                 "preview": "Nie udało się wczytać podglądu.",
                 "outOfDate": "Link został już zastąpiony w innym oknie. To jest aktualny link."
+            }
+        },
+        "queuedReason": {
+            "concurrency": "Czeka na wolne miejsce: inne uruchomienia wciąż trwają.",
+            "credits": "Czeka: nie ma już kredytów.",
+            "allStopped": "Czeka: wszyscy agenci są w tej chwili zatrzymani.",
+            "agentPaused": "Czeka: ten agent jest wstrzymany.",
+            "workPaused": "Czeka: ten Work jest wstrzymany.",
+            "workBudget": "Czeka: ten Work osiągnął swój limit wydatków.",
+            "appChangesPaused": "Czeka: zmiany w tej aplikacji są wstrzymane.",
+            "other": "Ruszy, gdy tylko będzie to możliwe.",
+            "links": {
+                "buyCredits": "Kup kredyty",
+                "openTheAgent": "Otwórz agenta",
+                "openTheWork": "Otwórz Work",
+                "changeTheCap": "Zmień limit"
             }
         }
     },

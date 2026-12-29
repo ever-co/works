@@ -17,7 +17,13 @@ describeAreaStrings({
 describeAreaStrings({
     name: 'Task run menu',
     root: 'dashboard.tasksPage.runMenu',
-    leafCount: 29,
+    leafCount: 27,
+});
+
+describeAreaStrings({
+    name: 'Reason of a waiting run',
+    root: 'dashboard.queuedReason',
+    leafCount: 12,
 });
 
 describeAreaStrings({
