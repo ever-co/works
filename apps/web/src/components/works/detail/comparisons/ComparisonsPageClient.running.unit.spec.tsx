@@ -114,3 +114,29 @@ describe('ComparisonsPageClient while another comparison is running', () => {
         );
     });
 });
+
+describe('ComparisonsPageClient when the connection is lost', () => {
+    const NO_ANSWER =
+        'The server did not answer. Check whether your change is there before you try again.';
+
+    it('says so for one comparison, and the button works again', async () => {
+        generateNextComparison.mockRejectedValue(new TypeError('Failed to fetch'));
+        renderPage('en');
+
+        await pressWhenReady('Generate Next');
+
+        await waitFor(() => expect(toast.error).toHaveBeenCalledWith(NO_ANSWER));
+        expect(screen.getByRole('button', { name: 'Generate Next' })).toBeEnabled();
+    });
+
+    it('stops Generate All after one try and never says "Done"', async () => {
+        generateNextComparison.mockRejectedValue(new TypeError('Failed to fetch'));
+        renderPage('en');
+
+        await generateAll();
+
+        await waitFor(() => expect(toast.error).toHaveBeenCalledWith(NO_ANSWER));
+        expect(generateNextComparison).toHaveBeenCalledTimes(1);
+        expect(toast.success).not.toHaveBeenCalled();
+    });
+});

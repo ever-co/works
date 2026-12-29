@@ -303,6 +303,7 @@ Mail you write yourself from the Inbox is never held, since you are the one appr
 - **The most specific setting wins, limit by limit:** the Agent's own settings, then the organization's policy, then the deployment. An Agent's own settings cover the first four limits only; the two account limits come from the organization or the deployment.
 - **A blank field inherits, and `0` means no limit.** Once an Agent has settings of its own, a per-Agent limit that nothing sets uses the recommended number.
 - **A send over a limit is refused** with `429`, naming the limit. When the 24-hour limit is reached, the panel shows the inbox as paused and the time it resumes on its own.
+- **If the connection is lost while you save**, the limits you typed and the address you picked stay in the panel, and a line there says that no answer came.
 
 ### Rules for a whole organization
 

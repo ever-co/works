@@ -27,6 +27,8 @@ import {
     type EverIdSecurityNotice,
 } from '@/lib/auth/ever-id';
 import { ROUTES } from '@/lib/constants';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 
 export interface ConnectedIdentitiesCardProps {
     /** `GET /auth/ever-id/identities`, or `null` when it could not be read. */
@@ -109,6 +111,7 @@ export function ConnectedIdentitiesCard({
     const headingId = useId();
     const blockedId = useId();
 
+    const answerOf = useAnswerOf();
     const [isConnecting, startConnect] = useTransition();
     const [isSigningInAgain, startSignInAgain] = useTransition();
     const [isDisconnecting, startDisconnect] = useTransition();
@@ -174,7 +177,11 @@ export function ConnectedIdentitiesCard({
         setConnectError(null);
         startConnect(async () => {
             // Only a failure comes back: success navigates away to Ever ID.
-            const result = await startEverIdConnect();
+            const result = await answerOf(startEverIdConnect(), { canRepeat: true });
+            if (isLostAnswer(result)) {
+                setConnectError({ message: result.error, code: 'no_answer' });
+                return;
+            }
             if (result && !result.success) {
                 setConnectError({ message: result.error, code: result.code });
             }
@@ -183,7 +190,8 @@ export function ConnectedIdentitiesCard({
 
     const signInAgain = () => {
         startSignInAgain(async () => {
-            await signInAgainToConnectEverId();
+            const result = await answerOf(signInAgainToConnectEverId(), { canRepeat: true });
+            if (isLostAnswer(result)) toast.error(result.error);
         });
     };
 
@@ -198,7 +206,7 @@ export function ConnectedIdentitiesCard({
         const target = disconnectTarget;
         setDisconnectError(null);
         startDisconnect(async () => {
-            const result = await disconnectEverId(target.id);
+            const result = await answerOf(disconnectEverId(target.id));
             if (result.success) {
                 setDisconnectedIds((previous) => new Set(previous).add(target.id));
                 setDisconnectTarget(null);
