@@ -878,6 +878,29 @@ describe('DeployService — server-side deploy for managed cluster tiers', () =>
         expect(plugin.deploy.mock.calls[0][0].options.imageCommit).toBe('b'.repeat(40));
     });
 
+    it('managed tier → an earlier commit of a website whose image holds its texts is not deployed', async () => {
+        const plugin = managedPlugin();
+        const { service, deploymentRepository, websiteTemplateResolver } = buildService({
+            plugin,
+            settings: { clusterSource: 'k8s-works-shared' },
+        });
+        websiteTemplateResolver.resolveForWork.mockResolvedValue({
+            id: 'web',
+            repo: 'web-template',
+            branch: 'main',
+        });
+
+        const result = await service.deploy('work-1', 'user-1', { commitSha: 'b'.repeat(40) });
+
+        expect(result.dispatched).toBe(false);
+        expect(plugin.deploy).not.toHaveBeenCalled();
+        expect(deploymentRepository.markTerminal).toHaveBeenCalledWith(
+            'deployment-1',
+            'ERROR',
+            expect.objectContaining({ lastError: expect.stringContaining('texts of that day') }),
+        );
+    });
+
     it('managed tier → the commit is recorded only when the image is the one of that commit', async () => {
         const newest = 'c'.repeat(40);
         const plugin = managedPlugin();

@@ -2300,6 +2300,12 @@ export class DeployService {
             ? await this.readNewestCommit(work, targetBranch)
             : undefined;
         try {
+            // A provider that builds with today's texts may have recorded the commit before the move.
+            if (revision && !isNamedByCommit) {
+                throw new Error(
+                    'The image of this version holds the texts of that day as well, so the website was left as it is.',
+                );
+            }
             // ALWAYS the branch alias here — never a commit SHA; going back to an
             // earlier commit is `imageCommit` below. `k8s-build.yml`
             // (the workflow that actually publishes these images) pushes exactly
