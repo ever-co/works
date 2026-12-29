@@ -310,6 +310,56 @@ describe('Citation passage selection', () => {
         expect(slices(answer, [source(description)])).toEqual([expected]);
     });
 
+    it.each([
+        [' ', ' ', ''],
+        [' · ', ' ', '🧭 Overview. '],
+        ['  ', '  ', '🧭 Overview. '],
+        ['\t\r\n  ', '\t\r\n  ', '🧭 Overview. '],
+    ])('cites all complete passages including the condition across %j', (join, after, prefix) => {
+        const excerpt = 'Basic export supports PDF and CSV files.' + join + 'Paid only.';
+        const row = source(prefix + excerpt + after + 'Contact us.');
+        const output = JSON.stringify({ answer: '  ' + excerpt + '\n', sources: [row.slug] });
+        const { claims } = groundedAnswer('test', 'v1', [row], output);
+        expect(claims).toEqual([
+            {
+                source: row.slug,
+                path: '/item/clock',
+                digest: digest(row),
+                span: {
+                    field: 'description',
+                    start: prefix.length,
+                    end: prefix.length + excerpt.length,
+                },
+            },
+        ]);
+    });
+
+    it('matches consecutive full-width sentences after a supplementary character', () => {
+        const excerpt = '可导出 CSV。仅限付费用户。';
+        expect(slices(excerpt, [source('🧭。' + excerpt + '联系我们。')])).toEqual([excerpt]);
+    });
+
+    it('keeps the whole description across normalized line endings', () => {
+        const description = 'Basic export supports PDF and CSV files.\nPaid only.';
+        expect(slices(description.replace('\n', '\r\n'), [source(description)])).toEqual([
+            description,
+        ]);
+    });
+
+    it('does not join partial or noncontiguous passages', () => {
+        const policy = source('Free trials unavailable. Annual subscriptions renew automatically.');
+        expect(slices('unavailable. Annual subscriptions renew automatically.', [policy])).toEqual([
+            'Annual subscriptions renew automatically.',
+        ]);
+        expect(slices('Free trials unavailable. Annual', [policy])).toEqual([
+            'Free trials unavailable.',
+        ]);
+        const split = source('Basic export supports PDF and CSV files. Contact us. Paid only.');
+        expect(slices('Basic export supports PDF and CSV files. Paid only.', [split])).toEqual([
+            'Basic export supports PDF and CSV files.',
+        ]);
+    });
+
     it('keeps the complete description when several sentences are quoted', () => {
         const description = 'Runs offline. Tracks time.';
         const clock = source(description);

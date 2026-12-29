@@ -211,15 +211,24 @@ function passageScore(part: string, excerpt: string, terms: Set<string>) {
     return matches;
 }
 
+function trimmedLines(text: string) {
+    return text
+        .split(/\r\n?|[\n\u2028\u2029]/)
+        .map((line) => line.trim())
+        .join('\n');
+}
+
 /** UTF-16 offsets into the approved description. A span identifies evidence,
  * not a claim that the model quoted the source verbatim. */
 export function citationSpan(source: WorkSiSource, answer: string) {
     const text = source.description;
-    const excerpt = answer.trim();
+    const quote = answer.trim();
+    const excerpt = trimmedLines(quote);
     if (!excerpt || withoutPeriod(text) === withoutPeriod(excerpt)) return wholeDescription(text);
     const terms = words(excerpt);
     let chosen = wholeDescription(text);
     let best = 0;
+    const starts = new Set<number>();
     let from = 0;
     // Keep decimals inside a phrase, and separate a KB
     // summary from the directory entry that precedes it. A full-width stop
@@ -229,6 +238,11 @@ export function citationSpan(source: WorkSiSource, answer: string) {
     )) {
         const part = text.slice(from, boundary.index);
         const passage = { field: 'description' as const, start: from, end: boundary.index };
+        // An exact quote can include a condition in the next sentence. Require
+        // both ends to be passage boundaries before preferring it to word overlap.
+        starts.add(from);
+        const start = boundary.index - quote.length;
+        if (starts.has(start) && text.startsWith(quote, start)) return { ...passage, start };
         if (part === excerpt) return passage;
         const matches = passageScore(part, excerpt, terms);
         // Keep all the context instead of guessing between tied statements.
@@ -254,13 +268,7 @@ const publicQuote = (row: WorkSiSource) => row.title + ' — ' + row.description
 // Preserve paraphrases and translated answers. A quoted line may itself appear
 // verbatim inside a different approved description.
 function citationContext(answer: string, selected: WorkSiSource[], evidence: WorkSiSource[]) {
-    const block = (text: string) =>
-        '\n' +
-        text
-            .split(/\r\n?|[\n\u2028\u2029]/)
-            .map((line) => line.trim())
-            .join('\n') +
-        '\n';
+    const block = (text: string) => '\n' + trimmedLines(text) + '\n';
     const body = block(answer);
     const quotes = evidence
         .map((row) => block(publicQuote(row)))
@@ -276,7 +284,8 @@ function citationContext(answer: string, selected: WorkSiSource[], evidence: Wor
     }
     // Complete listing quotes describe their own rows. Other citations use
     // only the remaining prose, even when a quote appears more than once.
-    let prose = body;
+    // Preserve original line separators for exact excerpts without listing quotes.
+    let prose = quotes.length ? body : answer;
     for (const quote of quotes.sort((a, b) => b.length - a.length)) {
         while (prose.includes(quote)) prose = prose.replace(quote, '\n');
     }
