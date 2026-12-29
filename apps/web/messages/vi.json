@@ -7276,11 +7276,12 @@
                     "title": "Thay đổi mật khẩu",
                     "currentPassword": "Mật khẩu hiện tại",
                     "newPassword": "Mật khẩu mới",
+                    "newPasswordRule": "Ít nhất 8 ký tự",
                     "confirmPassword": "Xác nhận mật khẩu mới",
                     "showPasswords": "Hiển thị mật khẩu",
                     "placeholders": {
                         "current": "Nhập mật khẩu hiện tại",
-                        "new": "Nhập mật khẩu mới (tối thiểu 8 ký tự)",
+                        "new": "Nhập mật khẩu mới",
                         "confirm": "Xác nhận mật khẩu mới"
                     },
                     "actions": {
@@ -8559,6 +8560,7 @@
                 "secretHelp": "Được lưu ở dạng mã hóa. Không ai đọc lại được, kể cả bạn.",
                 "actions": {
                     "add": "Thêm tài khoản",
+                    "addProvider": "Thêm nhà cung cấp khác",
                     "check": "Kiểm tra ngay",
                     "rename": "Đổi tên",
                     "replaceKey": "Thay khóa",

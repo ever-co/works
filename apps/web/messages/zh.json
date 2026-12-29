@@ -7276,11 +7276,12 @@
                     "title": "更改密码",
                     "currentPassword": "当前密码",
                     "newPassword": "新密码",
+                    "newPasswordRule": "至少 8 个字符",
                     "confirmPassword": "确认新密码",
                     "showPasswords": "显示密码",
                     "placeholders": {
                         "current": "输入当前密码",
-                        "new": "输入新密码（至少 8 个字符）",
+                        "new": "输入新密码",
                         "confirm": "确认新密码"
                     },
                     "actions": {
@@ -8559,6 +8560,7 @@
                 "secretHelp": "加密存储。任何人都无法再次读取，包括您自己。",
                 "actions": {
                     "add": "添加账户",
+                    "addProvider": "添加其他提供商",
                     "check": "立即检查",
                     "rename": "重命名",
                     "replaceKey": "更换密钥",

@@ -7276,11 +7276,12 @@
                     "title": "パスワードを変更",
                     "currentPassword": "現在のパスワード",
                     "newPassword": "新しいパスワード",
+                    "newPasswordRule": "8 文字以上",
                     "confirmPassword": "新しいパスワードを確認",
                     "showPasswords": "パスワードを表示",
                     "placeholders": {
                         "current": "現在のパスワードを入力",
-                        "new": "新しいパスワードを入力（最小 8 文字）",
+                        "new": "新しいパスワードを入力",
                         "confirm": "新しいパスワードを確認"
                     },
                     "actions": {
@@ -8559,6 +8560,7 @@
                 "secretHelp": "暗号化して保存されます。あなたを含め、誰も読み出すことはできません。",
                 "actions": {
                     "add": "アカウントを追加",
+                    "addProvider": "別のプロバイダーを追加",
                     "check": "今すぐ確認",
                     "rename": "名前を変更",
                     "replaceKey": "キーを交換",

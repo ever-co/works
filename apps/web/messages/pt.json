@@ -7276,11 +7276,12 @@
                     "title": "Alterar Senha",
                     "currentPassword": "Senha Atual",
                     "newPassword": "Nova Senha",
+                    "newPasswordRule": "Pelo menos 8 caracteres",
                     "confirmPassword": "Confirmar Nova Senha",
                     "showPasswords": "Mostrar senhas",
                     "placeholders": {
                         "current": "Digite a senha atual",
-                        "new": "Digite a nova senha (mín. 8 caracteres)",
+                        "new": "Digite a nova senha",
                         "confirm": "Confirme a nova senha"
                     },
                     "actions": {
@@ -8559,6 +8560,7 @@
                 "secretHelp": "Armazenada com criptografia. Ninguém pode lê-la de novo, nem você.",
                 "actions": {
                     "add": "Adicionar conta",
+                    "addProvider": "Adicionar outro provedor",
                     "check": "Verificar agora",
                     "rename": "Renomear",
                     "replaceKey": "Substituir chave",

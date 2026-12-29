@@ -31,6 +31,39 @@ describe('Settings, Usage on a German page', () => {
         expect(screen.getByTestId('usage-export-csv').title).toContain('März 2026');
     });
 
+    it.each([
+        ['2026-03', 'März 2026'],
+        ['7d', '7 T'],
+    ] as const)('names the period %s in the note as its choice does', (period, name) => {
+        const totals = {
+            status: 'success',
+            period,
+            from: '2026-03-01T00:00:00.000Z',
+            to: '2026-03-08T00:00:00.000Z',
+            balanceCredits: 100,
+            creditsConsumed: 0,
+            creditsAdded: 0,
+            spendCents: 0,
+            tasksCompleted: 0,
+            worksActive: 0,
+            agentRuns: 0,
+        };
+        render(
+            <NextIntlClientProvider locale="de" messages={localeMessages('de')}>
+                <UsageCreditsSettings
+                    initialPeriod={period}
+                    initialTotals={totals}
+                    initialByDay={null}
+                    initialByModel={null}
+                    initialByAgent={null}
+                    initialByWork={null}
+                    accountWide={null}
+                />
+            </NextIntlClientProvider>,
+        );
+        expect(screen.getByText(`Angezeigter Zeitraum: ${name}`)).toBeInTheDocument();
+    });
+
     it('writes in German what the credits are worth', () => {
         render(
             <NextIntlClientProvider locale="de" messages={localeMessages('de')}>

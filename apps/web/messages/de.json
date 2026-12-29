@@ -7659,11 +7659,12 @@
                     "title": "Passwort ändern",
                     "currentPassword": "Aktuelles Passwort",
                     "newPassword": "Neues Passwort",
+                    "newPasswordRule": "Mindestens 8 Zeichen",
                     "confirmPassword": "Neues Passwort bestätigen",
                     "showPasswords": "Passwörter anzeigen",
                     "placeholders": {
                         "current": "Aktuelles Passwort eingeben",
-                        "new": "Neues Passwort eingeben (min. 8 Zeichen)",
+                        "new": "Neues Passwort eingeben",
                         "confirm": "Neues Passwort bestätigen"
                     },
                     "actions": {
@@ -8942,6 +8943,7 @@
                 "secretHelp": "Wird verschlüsselt gespeichert. Niemand kann den Wert wieder lesen, auch Sie nicht.",
                 "actions": {
                     "add": "Konto hinzufügen",
+                    "addProvider": "Weiteren Anbieter hinzufügen",
                     "check": "Jetzt prüfen",
                     "rename": "Umbenennen",
                     "replaceKey": "Schlüssel ersetzen",

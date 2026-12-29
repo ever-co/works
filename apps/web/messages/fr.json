@@ -7659,11 +7659,12 @@
                     "title": "Changer le mot de passe",
                     "currentPassword": "Mot de passe actuel",
                     "newPassword": "Nouveau mot de passe",
+                    "newPasswordRule": "Au moins 8 caractères",
                     "confirmPassword": "Confirmer le nouveau mot de passe",
                     "showPasswords": "Afficher les mots de passe",
                     "placeholders": {
                         "current": "Entrez le mot de passe actuel",
-                        "new": "Entrez un nouveau mot de passe (min 8 caractères)",
+                        "new": "Entrez un nouveau mot de passe",
                         "confirm": "Confirmez le nouveau mot de passe"
                     },
                     "actions": {
@@ -8942,6 +8943,7 @@
                 "secretHelp": "Enregistrée chiffrée. Personne ne peut la relire, pas même vous.",
                 "actions": {
                     "add": "Ajouter un compte",
+                    "addProvider": "Ajouter un autre fournisseur",
                     "check": "Vérifier maintenant",
                     "rename": "Renommer",
                     "replaceKey": "Remplacer la clé",

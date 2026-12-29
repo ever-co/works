@@ -7276,11 +7276,12 @@
                     "title": "Ubah Kata Sandi",
                     "currentPassword": "Kata Sandi Saat Ini",
                     "newPassword": "Kata Sandi Baru",
+                    "newPasswordRule": "Minimal 8 karakter",
                     "confirmPassword": "Konfirmasi Kata Sandi Baru",
                     "showPasswords": "Tampilkan kata sandi",
                     "placeholders": {
                         "current": "Masukkan kata sandi saat ini",
-                        "new": "Masukkan kata sandi baru (min 8 karakter)",
+                        "new": "Masukkan kata sandi baru",
                         "confirm": "Konfirmasi kata sandi baru"
                     },
                     "actions": {
@@ -8559,6 +8560,7 @@
                 "secretHelp": "Disimpan terenkripsi. Tidak seorang pun dapat membacanya lagi, termasuk Anda.",
                 "actions": {
                     "add": "Tambah akun",
+                    "addProvider": "Tambah penyedia lain",
                     "check": "Periksa sekarang",
                     "rename": "Ganti nama",
                     "replaceKey": "Ganti kunci",

@@ -251,6 +251,23 @@ describe('NotificationDropdown — EW-602 auto-toast', () => {
         unmount();
     });
 
+    it('shows its hint under the pointer, and not while the list is open', async () => {
+        getUnreadNotificationCount.mockResolvedValue({ success: true, count: 0 });
+        const { container, getByRole, unmount } = render(<NotificationDropdown />);
+        const bell = container.querySelector('button') as HTMLButtonElement;
+        const hint = getByRole('tooltip');
+
+        fireEvent.mouseEnter(bell.parentElement as HTMLElement);
+        expect(hint).toHaveClass('opacity-100');
+
+        fireEvent.click(bell);
+        expect(hint).toHaveClass('opacity-0');
+
+        fireEvent.click(bell);
+        expect(hint).toHaveClass('opacity-100');
+        unmount();
+    });
+
     it('links from the open bell to the page of all notifications', async () => {
         getUnreadNotificationCount.mockResolvedValue({ success: true, count: 0 });
         const { container, getByText, unmount } = render(<NotificationDropdown />);

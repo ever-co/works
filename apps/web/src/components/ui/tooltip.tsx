@@ -12,9 +12,17 @@ interface TooltipProps {
      * a centred one makes a page with hidden overflow wider, and the next focus moves that page sideways.
      */
     align?: 'center' | 'end';
+    /** True while the button shows something of its own there: a hint would lie half behind it. */
+    isOff?: boolean;
 }
 
-export function Tooltip({ content, children, position = 'top', align = 'center' }: TooltipProps) {
+export function Tooltip({
+    content,
+    children,
+    position = 'top',
+    align = 'center',
+    isOff = false,
+}: TooltipProps) {
     const [visible, setVisible] = useState(false);
     const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -28,6 +36,7 @@ export function Tooltip({ content, children, position = 'top', align = 'center' 
         setVisible(false);
     };
 
+    const isShown = visible && !isOff;
     const isAboveOrBelow = position === 'top' || position === 'bottom';
 
     return (
@@ -43,7 +52,7 @@ export function Tooltip({ content, children, position = 'top', align = 'center' 
                     'px-2 py-1 rounded-sm text-xs leading-tight max-w-56 w-max text-center',
                     'bg-gray-900 text-white dark:bg-gray-100 dark:text-gray-900',
                     'transition-opacity duration-150',
-                    visible ? 'opacity-100' : 'opacity-0',
+                    isShown ? 'opacity-100' : 'opacity-0',
                     position === 'top' && 'bottom-full mb-2',
                     position === 'bottom' && 'top-full mt-2',
                     isAboveOrBelow && align === 'center' && 'left-1/2 -translate-x-1/2',

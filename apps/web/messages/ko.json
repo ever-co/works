@@ -7276,11 +7276,12 @@
                     "title": "비밀번호 변경",
                     "currentPassword": "현재 비밀번호",
                     "newPassword": "새 비밀번호",
+                    "newPasswordRule": "최소 8자",
                     "confirmPassword": "새 비밀번호 확인",
                     "showPasswords": "비밀번호 표시",
                     "placeholders": {
                         "current": "현재 비밀번호 입력",
-                        "new": "새 비밀번호 입력(최소 8자)",
+                        "new": "새 비밀번호 입력",
                         "confirm": "새 비밀번호 확인"
                     },
                     "actions": {
@@ -8559,6 +8560,7 @@
                 "secretHelp": "암호화되어 저장됩니다. 본인을 포함해 아무도 다시 읽을 수 없습니다.",
                 "actions": {
                     "add": "계정 추가",
+                    "addProvider": "다른 제공자 추가",
                     "check": "지금 확인",
                     "rename": "이름 변경",
                     "replaceKey": "키 교체",

@@ -7276,11 +7276,12 @@
                     "title": "Wachtwoord wijzigen",
                     "currentPassword": "Huidig wachtwoord",
                     "newPassword": "Nieuw wachtwoord",
+                    "newPasswordRule": "Minimaal 8 tekens",
                     "confirmPassword": "Nieuw wachtwoord bevestigen",
                     "showPasswords": "Wachtwoorden tonen",
                     "placeholders": {
                         "current": "Voer huidig wachtwoord in",
-                        "new": "Voer nieuw wachtwoord in (min. 8 tekens)",
+                        "new": "Voer nieuw wachtwoord in",
                         "confirm": "Bevestig nieuw wachtwoord"
                     },
                     "actions": {
@@ -8559,6 +8560,7 @@
                 "secretHelp": "Wordt versleuteld opgeslagen. Niemand kan de waarde teruglezen, jij ook niet.",
                 "actions": {
                     "add": "Account toevoegen",
+                    "addProvider": "Andere provider toevoegen",
                     "check": "Nu controleren",
                     "rename": "Naam wijzigen",
                     "replaceKey": "Sleutel vervangen",

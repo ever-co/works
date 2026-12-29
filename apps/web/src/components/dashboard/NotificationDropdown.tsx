@@ -266,7 +266,7 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
 
     return (
         <div className={cn('relative', className)} ref={dropdownRef}>
-            <Tooltip content={t('notifications.title')} position="bottom">
+            <Tooltip content={t('notifications.title')} position="bottom" isOff={isOpen}>
                 <button
                     type="button"
                     onClick={toggleOpen}

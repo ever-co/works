@@ -96,6 +96,7 @@ export function ChangePasswordForm() {
                         value={newPassword}
                         onChange={(e) => setNewPassword(e.target.value)}
                         placeholder={t('changePassword.placeholders.new')}
+                        helperText={t('changePassword.newPasswordRule')}
                     />
                 </div>
 

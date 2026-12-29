@@ -122,6 +122,9 @@ export function ModelSettings({ list, providers, addForProvider }: ModelSettings
     const groups = groupAccountsByProvider(accounts, providers ?? []);
     const isAddBlocked = !canManage || addable.length === 0;
     const readOnlyTitle = readOnlyHint(canManage, t('readOnly'));
+    const listedIds = groups.map((group) => group.providerPluginId);
+    // A provider in the list has its own button, which knows it already.
+    const hasUnlistedProvider = addable.some((one) => !listedIds.includes(one.providerPluginId));
 
     const replaceAccount = (changed: ModelAccountView) => {
         setAccounts((current) =>
@@ -292,7 +295,7 @@ export function ModelSettings({ list, providers, addForProvider }: ModelSettings
     return (
         <div className="space-y-6 scroll-mt-20" id={MODEL_ACCOUNTS_ANCHOR}>
             <ModelSettingsHeader>
-                {accounts.length > 0 && (
+                {accounts.length > 0 && hasUnlistedProvider && (
                     <Button
                         onClick={() => setDialog({ kind: 'add', providerPluginId: null })}
                         disabled={isAddBlocked}
@@ -300,7 +303,7 @@ export function ModelSettings({ list, providers, addForProvider }: ModelSettings
                         data-testid="model-accounts-add"
                     >
                         <Plus className="h-4 w-4" />
-                        {t('actions.add')}
+                        {t('actions.addProvider')}
                     </Button>
                 )}
             </ModelSettingsHeader>
