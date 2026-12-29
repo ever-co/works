@@ -93,6 +93,7 @@ export const notificationPreferencesAPI = {
             method: 'POST',
             endpoint: '/notifications/test-email',
             data: {},
+            changesNothing: true,
             wrapInData: false,
         });
     },

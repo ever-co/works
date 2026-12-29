@@ -592,6 +592,8 @@ export const BACKUP_BENIGN_COLUMNS: Readonly<Record<string, string>> = Object.fr
     maxSkillContextTokens: 'A configured ceiling on context size.',
     tokenType: 'The OAuth token TYPE (e.g. "bearer"), never the token.',
     contentHash: 'A content digest used to detect drift in a file we wrote.',
+    sourceContentHash:
+        'A digest of the public catalog text a Skill was installed from, used to tell an edited Skill from an untouched one.',
     credentialMode: 'Which KIND of credential a repo connection uses — never a credential.',
     credentialVersion: 'A monotonic version number for credential rotation.',
     credentialIssuedAt: 'A timestamp.',
