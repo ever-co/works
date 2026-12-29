@@ -5481,7 +5481,12 @@
                 "tasksFiled": "{count, plural, one {# Aufgabe angelegt} other {# Aufgaben angelegt}}",
                 "ideasAdded": "{count, plural, one {# neue Idee} other {# neue Ideen}}",
                 "capped": "Keine neuen Ideen: Die Obergrenze offener Ideen ist erreicht ({outstanding} von {cap})",
-                "nothingToFile": "Keine Aufgaben angelegt"
+                "nothingToFile": "Keine Aufgaben angelegt",
+                "otherRun": {
+                    "ran": "Gelaufen",
+                    "noIdeas": "Gelaufen, keine neuen Ideen",
+                    "noTasks": "Gelaufen, keine neuen Aufgaben"
+                }
             },
             "clone": {
                 "title": "Diese Mission klonen",

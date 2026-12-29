@@ -5450,7 +5450,12 @@
                 "tasksFiled": "บันทึกงาน {count, plural, other {# รายการ}}แล้ว",
                 "ideasAdded": "ไอเดียใหม่ {count, plural, other {# รายการ}}",
                 "capped": "ไม่มีไอเดียใหม่: ถึงขีดจำกัดไอเดียที่ค้างอยู่แล้ว ({outstanding} จาก {cap})",
-                "nothingToFile": "ไม่มีการบันทึกงาน"
+                "nothingToFile": "ไม่มีการบันทึกงาน",
+                "otherRun": {
+                    "ran": "รันแล้ว",
+                    "noIdeas": "รันแล้ว ไม่มีไอเดียใหม่",
+                    "noTasks": "รันแล้ว ไม่มีงานใหม่"
+                }
             },
             "clone": {
                 "title": "โคลนภารกิจนี้",

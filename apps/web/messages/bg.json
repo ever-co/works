@@ -5481,7 +5481,12 @@
                 "tasksFiled": "{count, plural, one {Заведена е # задача} other {Заведени са # задачи}}",
                 "ideasAdded": "{count, plural, one {# нова Идея} other {# нови Идеи}}",
                 "capped": "Няма нови Идеи: достигнат е лимитът на отворени Идеи ({outstanding} от {cap})",
-                "nothingToFile": "Няма заведени задачи"
+                "nothingToFile": "Няма заведени задачи",
+                "otherRun": {
+                    "ran": "Изпълнена",
+                    "noIdeas": "Изпълнена, няма нови Идеи",
+                    "noTasks": "Изпълнена, няма нови задачи"
+                }
             },
             "clone": {
                 "title": "Клониране на тази Мисия",

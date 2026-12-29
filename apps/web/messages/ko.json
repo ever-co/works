@@ -5450,7 +5450,12 @@
                 "tasksFiled": "작업 {count, plural, other {#개}} 등록됨",
                 "ideasAdded": "새 아이디어 {count, plural, other {#개}}",
                 "capped": "새 아이디어 없음: 미처리 아이디어 한도에 도달했습니다({cap}개 중 {outstanding}개)",
-                "nothingToFile": "등록된 작업 없음"
+                "nothingToFile": "등록된 작업 없음",
+                "otherRun": {
+                    "ran": "실행됨",
+                    "noIdeas": "실행됨, 새 아이디어 없음",
+                    "noTasks": "실행됨, 새 작업 없음"
+                }
             },
             "clone": {
                 "title": "이 미션 복제",

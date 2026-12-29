@@ -5481,7 +5481,12 @@
                 "tasksFiled": "{count, plural, one {תויקה משימה אחת} two {תויקו שתי משימות} other {תויקו # משימות}}",
                 "ideasAdded": "{count, plural, one {רעיון חדש אחד} two {שני רעיונות חדשים} other {# רעיונות חדשים}}",
                 "capped": "אין רעיונות חדשים: מכסת הרעיונות הממתינים מלאה ({outstanding} מתוך {cap})",
-                "nothingToFile": "לא תויקו משימות"
+                "nothingToFile": "לא תויקו משימות",
+                "otherRun": {
+                    "ran": "רצה",
+                    "noIdeas": "רצה, אין רעיונות חדשים",
+                    "noTasks": "רצה, אין משימות חדשות"
+                }
             },
             "clone": {
                 "title": "שכפול היוזמה הזו",

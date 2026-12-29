@@ -5450,7 +5450,12 @@
                 "tasksFiled": "{count, plural, one {# task registrato} other {# task registrati}}",
                 "ideasAdded": "{count, plural, one {# nuova Idea} other {# nuove Idee}}",
                 "capped": "Nessuna nuova Idea: il limite di Idee in sospeso è stato raggiunto ({outstanding} su {cap})",
-                "nothingToFile": "Nessun task registrato"
+                "nothingToFile": "Nessun task registrato",
+                "otherRun": {
+                    "ran": "Eseguita",
+                    "noIdeas": "Eseguita, nessuna nuova Idea",
+                    "noTasks": "Eseguita, nessun nuovo task"
+                }
             },
             "clone": {
                 "title": "Clona questa Missione",

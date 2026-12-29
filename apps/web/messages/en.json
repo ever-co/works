@@ -5695,7 +5695,12 @@
                 "tasksFiled": "{count, plural, one {# Task filed} other {# Tasks filed}}",
                 "ideasAdded": "{count, plural, one {# new Idea} other {# new Ideas}}",
                 "capped": "No new Ideas: the limit of open Ideas is reached ({outstanding} of {cap})",
-                "nothingToFile": "No Tasks filed"
+                "nothingToFile": "No Tasks filed",
+                "otherRun": {
+                    "ran": "Ran",
+                    "noIdeas": "Ran, no new Ideas",
+                    "noTasks": "Ran, no new Tasks"
+                }
             },
             "clone": {
                 "title": "Clone this Mission",

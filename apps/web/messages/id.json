@@ -5450,7 +5450,12 @@
                 "tasksFiled": "{count, plural, other {# tugas dicatat}}",
                 "ideasAdded": "{count, plural, other {# Ide baru}}",
                 "capped": "Tidak ada Ide baru: batas Ide terbuka tercapai ({outstanding} dari {cap})",
-                "nothingToFile": "Tidak ada tugas yang dicatat"
+                "nothingToFile": "Tidak ada tugas yang dicatat",
+                "otherRun": {
+                    "ran": "Sudah berjalan",
+                    "noIdeas": "Sudah berjalan, tidak ada Ide baru",
+                    "noTasks": "Sudah berjalan, tidak ada tugas baru"
+                }
             },
             "clone": {
                 "title": "Kloning Misi ini",

@@ -5481,7 +5481,12 @@
                 "tasksFiled": "{count, plural, one {# tâche créée} other {# tâches créées}}",
                 "ideasAdded": "{count, plural, one {# nouvelle Idée} other {# nouvelles Idées}}",
                 "capped": "Aucune nouvelle Idée : le plafond d’Idées en attente est atteint ({outstanding} sur {cap})",
-                "nothingToFile": "Aucune tâche créée"
+                "nothingToFile": "Aucune tâche créée",
+                "otherRun": {
+                    "ran": "Exécutée",
+                    "noIdeas": "Exécutée, aucune nouvelle Idée",
+                    "noTasks": "Exécutée, aucune nouvelle tâche"
+                }
             },
             "clone": {
                 "title": "Cloner cette Mission",

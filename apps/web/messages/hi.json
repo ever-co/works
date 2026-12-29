@@ -5450,7 +5450,12 @@
                 "tasksFiled": "{count, plural, one {# टास्क दर्ज हुआ} other {# टास्क दर्ज हुए}}",
                 "ideasAdded": "{count, plural, one {# नया आइडिया} other {# नए आइडिया}}",
                 "capped": "कोई नया आइडिया नहीं: लंबित आइडिया की सीमा पूरी हो गई ({cap} में से {outstanding})",
-                "nothingToFile": "कोई टास्क दर्ज नहीं हुआ"
+                "nothingToFile": "कोई टास्क दर्ज नहीं हुआ",
+                "otherRun": {
+                    "ran": "चला",
+                    "noIdeas": "चला, कोई नया आइडिया नहीं",
+                    "noTasks": "चला, कोई नया टास्क नहीं"
+                }
             },
             "clone": {
                 "title": "इस मिशन को क्लोन करें",

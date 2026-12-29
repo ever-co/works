@@ -5450,7 +5450,12 @@
                 "tasksFiled": "{count, plural, one {# taak aangemaakt} other {# taken aangemaakt}}",
                 "ideasAdded": "{count, plural, one {# nieuw Idee} other {# nieuwe Ideeën}}",
                 "capped": "Geen nieuwe Ideeën: de limiet voor openstaande Ideeën is bereikt ({outstanding} van {cap})",
-                "nothingToFile": "Geen taken aangemaakt"
+                "nothingToFile": "Geen taken aangemaakt",
+                "otherRun": {
+                    "ran": "Uitgevoerd",
+                    "noIdeas": "Uitgevoerd, geen nieuwe Ideeën",
+                    "noTasks": "Uitgevoerd, geen nieuwe taken"
+                }
             },
             "clone": {
                 "title": "Deze Missie klonen",

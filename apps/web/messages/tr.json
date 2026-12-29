@@ -5450,7 +5450,12 @@
                 "tasksFiled": "{count, plural, one {# görev kaydedildi} other {# görev kaydedildi}}",
                 "ideasAdded": "{count, plural, one {# yeni Fikir} other {# yeni Fikir}}",
                 "capped": "Yeni Fikir yok: açık Fikir sınırına ulaşıldı ({outstanding}/{cap})",
-                "nothingToFile": "Kaydedilen görev yok"
+                "nothingToFile": "Kaydedilen görev yok",
+                "otherRun": {
+                    "ran": "Çalıştı",
+                    "noIdeas": "Çalıştı, yeni Fikir yok",
+                    "noTasks": "Çalıştı, yeni görev yok"
+                }
             },
             "clone": {
                 "title": "Bu Misyonu klonla",

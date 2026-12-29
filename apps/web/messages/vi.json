@@ -5450,7 +5450,12 @@
                 "tasksFiled": "{count, plural, other {Đã ghi # Task}}",
                 "ideasAdded": "{count, plural, other {# Ý tưởng mới}}",
                 "capped": "Không có Ý tưởng mới: đã đạt giới hạn Ý tưởng chờ xử lý ({outstanding} trên {cap})",
-                "nothingToFile": "Không ghi Task nào"
+                "nothingToFile": "Không ghi Task nào",
+                "otherRun": {
+                    "ran": "Đã chạy",
+                    "noIdeas": "Đã chạy, không có Ý tưởng mới",
+                    "noTasks": "Đã chạy, không có Task mới"
+                }
             },
             "clone": {
                 "title": "Nhân bản Sứ mệnh này",
