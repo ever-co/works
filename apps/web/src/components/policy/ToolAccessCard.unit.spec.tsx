@@ -137,6 +137,15 @@ describe('ToolAccessCard', () => {
         expect(screen.getByTestId('tools-tool-searchWeb')).toBeChecked();
     });
 
+    it('counts the whole group while a search shows only a part of it', async () => {
+        await showCard([]);
+
+        fireEvent.click(screen.getByTestId('tools-blocked-only'));
+
+        expect(screen.queryByTestId('tools-tool-searchWeb')).not.toBeInTheDocument();
+        expect(screen.getByTestId('tools-group-facade')).toHaveTextContent('Blocked: 1 of 2');
+    });
+
     it('adds a rule for the tools of an MCP server and keeps a wrong name in the field', async () => {
         await showCard([]);
         const field = screen.getByTestId('tools-rule');
