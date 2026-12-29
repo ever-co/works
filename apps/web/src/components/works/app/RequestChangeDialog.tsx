@@ -242,7 +242,7 @@ export function RequestChangeDialog({
                                     <>
                                         <Button
                                             type="button"
-                                            variant="secondary"
+                                            variant="ghost"
                                             onClick={close}
                                             disabled={pending}
                                         >

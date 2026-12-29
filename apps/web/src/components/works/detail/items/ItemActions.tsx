@@ -492,7 +492,7 @@ const DisplayDialog = ({ open, onOpenChange, item, workId, onUpdate }: DisplayDi
 
                 <DialogFooter>
                     <Button
-                        variant="secondary"
+                        variant="ghost"
                         onClick={() => onOpenChange(false)}
                         disabled={isSubmitting}
                     >
@@ -614,7 +614,7 @@ const TagsDialog = ({ onClose, item, workId, onUpdate }: TagsDialogProps) => {
                 </div>
 
                 <DialogFooter>
-                    <Button variant="secondary" onClick={onClose} disabled={isSubmitting}>
+                    <Button variant="ghost" onClick={onClose} disabled={isSubmitting}>
                         {t('addModal.cancel')}
                     </Button>
                     <Button onClick={handleSubmit} disabled={isSubmitting} loading={isSubmitting}>
@@ -697,7 +697,7 @@ const PriceDialog = ({ onClose, item, workId, onUpdate }: PriceDialogProps) => {
                 </div>
 
                 <DialogFooter>
-                    <Button variant="secondary" onClick={onClose} disabled={isSubmitting}>
+                    <Button variant="ghost" onClick={onClose} disabled={isSubmitting}>
                         {t('addModal.cancel')}
                     </Button>
                     <Button onClick={handleSubmit} disabled={isSubmitting} loading={isSubmitting}>
@@ -814,7 +814,7 @@ const EditContentDialogInner = ({
 
                 <DialogFooter>
                     <Button
-                        variant="secondary"
+                        variant="ghost"
                         onClick={() => onOpenChange(false)}
                         disabled={isSubmitting}
                     >
@@ -906,7 +906,7 @@ const DeleteDialog = ({ open, onOpenChange, item, workId, onDeleted }: DeleteDia
 
                 <DialogFooter>
                     <Button
-                        variant="secondary"
+                        variant="ghost"
                         onClick={() => onOpenChange(false)}
                         disabled={isDeleting}
                     >

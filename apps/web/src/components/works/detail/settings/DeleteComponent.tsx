@@ -695,7 +695,7 @@ export function DeleteComponent({ work }: { work: Work }) {
                         <Button
                             onClick={handleCloseDialog}
                             disabled={isPending}
-                            variant="secondary"
+                            variant="ghost"
                             size="sm"
                         >
                             {t('cancel')}
