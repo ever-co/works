@@ -1,3 +1,5 @@
+'use client';
+
 import { useLocale, useTranslations } from 'next-intl';
 import { usePageTimeZone } from '@/components/time-zone/PageTimeZone';
 import {
