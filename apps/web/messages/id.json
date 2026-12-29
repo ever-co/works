@@ -16385,6 +16385,14 @@
             "olderChats": {
                 "show": "Tampilkan percakapan lama",
                 "failed": "Percakapan lama tidak dapat dimuat."
+            },
+            "workBudget": {
+                "stopped": "Work “{work}” mencapai batasnya sebesar {cap} untuk bulan ini, jadi panggilan AI di dalamnya dihentikan.",
+                "stoppedPlugin": "Work “{work}” mencapai batasnya sebesar {cap} untuk {plugin} bulan ini, jadi panggilan ke sana dihentikan.",
+                "general": "Sebuah batas pengeluaran tercapai, jadi panggilan AI dihentikan.",
+                "resets": "Panggilan dimulai lagi pada {date}.",
+                "raise": "Naikkan batas",
+                "noReply": "{agent} tidak membalas: Work-nya mencapai batas pengeluaran bulanan. Batas ini dapat dinaikkan di pengaturan Work, di bawah “{page}”."
             }
         },
         "plugins": {

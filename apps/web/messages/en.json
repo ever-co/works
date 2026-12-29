@@ -17373,6 +17373,14 @@
             "olderChats": {
                 "show": "Show older chats",
                 "failed": "Older chats could not be loaded."
+            },
+            "workBudget": {
+                "stopped": "The Work “{work}” has reached its cap of {cap} for this month, so AI calls in it are stopped.",
+                "stoppedPlugin": "The Work “{work}” has reached its cap of {cap} for {plugin} this month, so calls to it are stopped.",
+                "general": "A spending cap was reached, so AI calls are stopped.",
+                "resets": "They start again on {date}.",
+                "raise": "Raise the cap",
+                "noReply": "{agent} did not reply: its Work reached its monthly spending cap. The cap can be raised in the settings of the Work, under “{page}”."
             }
         },
         "plugins": {

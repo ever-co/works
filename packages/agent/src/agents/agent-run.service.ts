@@ -8,6 +8,10 @@ import {
     AccountBudgetGuardService,
     toAccountBudgetExceeded,
 } from '../budgets/account-budget-guard.service';
+import {
+    BudgetExceededException,
+    type BudgetExceededDetails,
+} from '../budgets/budget-exceeded.exception';
 import type { UserBudgetSummary } from '../budgets/budget.service';
 import { AgentBudgetRepository } from '../database/repositories/agent-budget.repository';
 import { PluginUsageRepository } from '../database/repositories/plugin-usage.repository';
@@ -313,6 +317,8 @@ export interface AgentRunExecuteResult {
     };
     /** Number of model round-trips the tool loop performed (1 = no tool calls). */
     toolLoopIterations?: number;
+    /** The spending cap that refused a model call after the run had started. */
+    budgetStop?: BudgetExceededDetails;
 }
 
 /**
@@ -1076,6 +1082,7 @@ export class AgentRunService {
                 },
                 finalizeResult,
                 toolLoopIterations: dispatchResult.iterations,
+                budgetStop: dispatchResult.budgetStop,
             };
         }
 
@@ -1238,6 +1245,8 @@ export class AgentRunService {
         failureCode?: RunFailureCode;
         outcome: AgentRunOutcome;
         iterations: number;
+        /** Set when a spending cap refused the call that failed. */
+        budgetStop?: BudgetExceededDetails;
     }> {
         const TOOL_LOOP_MAX_ITERATIONS = 10;
         const abort = createAgentRunAbortSource({
@@ -1649,6 +1658,7 @@ export class AgentRunService {
                 failureCode: isCallingModel ? modelCallFailureCode(errorMessage) : undefined,
                 outcome: { errored: true, errorMessage },
                 iterations,
+                budgetStop: err instanceof BudgetExceededException ? err.details : undefined,
             };
         } finally {
             // Session detail (Feature K) — persist the touched-file list on

@@ -16385,6 +16385,14 @@
             "olderChats": {
                 "show": "显示更早的对话",
                 "failed": "无法加载更早的对话。"
+            },
+            "workBudget": {
+                "stopped": "Work“{work}”已达到本月上限 {cap}，其中的 AI 调用已停止。",
+                "stoppedPlugin": "Work“{work}”本月用于 {plugin} 的支出已达到上限 {cap}，相关调用已停止。",
+                "general": "已达到支出上限，AI 调用已停止。",
+                "resets": "将于{date}恢复。",
+                "raise": "提高上限",
+                "noReply": "{agent} 未回复：其所属的 Work 已达到每月支出上限。可在 Work 设置的“{page}”中提高上限。"
             }
         },
         "plugins": {

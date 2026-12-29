@@ -16385,6 +16385,14 @@
             "olderChats": {
                 "show": "Hiển thị các cuộc trò chuyện cũ hơn",
                 "failed": "Không thể tải các cuộc trò chuyện cũ hơn."
+            },
+            "workBudget": {
+                "stopped": "Work “{work}” đã chạm hạn mức {cap} của tháng này, nên các lệnh gọi AI trong đó đã dừng.",
+                "stoppedPlugin": "Work “{work}” đã chạm hạn mức {cap} cho {plugin} trong tháng này, nên các lệnh gọi đó đã dừng.",
+                "general": "Một hạn mức chi tiêu đã bị chạm, nên các lệnh gọi AI đã dừng.",
+                "resets": "Chúng bắt đầu lại vào {date}.",
+                "raise": "Tăng hạn mức",
+                "noReply": "{agent} không trả lời: Work của nó đã chạm hạn mức chi tiêu hằng tháng. Có thể tăng hạn mức trong phần cài đặt của Work, tại “{page}”."
             }
         },
         "plugins": {

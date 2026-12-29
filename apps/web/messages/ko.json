@@ -16385,6 +16385,14 @@
             "olderChats": {
                 "show": "이전 대화 보기",
                 "failed": "이전 대화를 불러올 수 없습니다."
+            },
+            "workBudget": {
+                "stopped": "Work “{work}”이(가) 이번 달 한도 {cap}에 도달하여 이 Work의 AI 호출이 중지되었습니다.",
+                "stoppedPlugin": "Work “{work}”이(가) 이번 달 {plugin} 한도 {cap}에 도달하여 해당 호출이 중지되었습니다.",
+                "general": "지출 한도에 도달하여 AI 호출이 중지되었습니다.",
+                "resets": "{date}에 다시 시작됩니다.",
+                "raise": "한도 올리기",
+                "noReply": "{agent}이(가) 답하지 않았습니다: 해당 Work가 월간 지출 한도에 도달했습니다. 한도는 Work 설정의 “{page}”에서 올릴 수 있습니다."
             }
         },
         "plugins": {

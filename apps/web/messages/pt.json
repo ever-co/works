@@ -16385,6 +16385,14 @@
             "olderChats": {
                 "show": "Mostrar conversas mais antigas",
                 "failed": "Não foi possível carregar as conversas mais antigas."
+            },
+            "workBudget": {
+                "stopped": "O Work “{work}” atingiu o limite de {cap} para este mês, por isso as chamadas de IA nele estão paradas.",
+                "stoppedPlugin": "O Work “{work}” atingiu o limite de {cap} para {plugin} neste mês, por isso essas chamadas estão paradas.",
+                "general": "Um limite de gasto foi atingido, por isso as chamadas de IA estão paradas.",
+                "resets": "Elas voltam em {date}.",
+                "raise": "Aumentar o limite",
+                "noReply": "{agent} não respondeu: o Work dele atingiu o limite de gasto mensal. O limite pode ser aumentado nas configurações do Work, em “{page}”."
             }
         },
         "plugins": {

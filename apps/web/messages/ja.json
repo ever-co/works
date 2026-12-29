@@ -16385,6 +16385,14 @@
             "olderChats": {
                 "show": "以前の会話を表示",
                 "failed": "以前の会話を読み込めませんでした。"
+            },
+            "workBudget": {
+                "stopped": "Work「{work}」が今月の上限の {cap} に達したため、この Work での AI の呼び出しは停止しています。",
+                "stoppedPlugin": "Work「{work}」が今月の {plugin} の上限の {cap} に達したため、{plugin} の呼び出しは停止しています。",
+                "general": "支出上限に達したため、AI の呼び出しは停止しています。",
+                "resets": "{date}に再開します。",
+                "raise": "上限を引き上げる",
+                "noReply": "{agent} は返信しませんでした: Work が月間支出上限に達しました。上限は Work の設定の「{page}」で引き上げられます。"
             }
         },
         "plugins": {
