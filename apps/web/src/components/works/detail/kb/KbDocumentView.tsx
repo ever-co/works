@@ -102,7 +102,7 @@ export async function KbDocumentView({
                     >
                         🔒
                     </span>
-                    <div className="flex flex-col gap-0.5 min-w-0">
+                    <div className="flex min-w-0 grow basis-60 flex-col gap-0.5">
                         <span data-testid="kb-inherited-banner-title" className="font-medium">
                             {t('inherited.bannerTitle')}
                         </span>
