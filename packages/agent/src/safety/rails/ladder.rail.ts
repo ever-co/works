@@ -78,6 +78,8 @@ export const ladderRail: SafetyRailMiddleware = async (context, next) => {
         });
     }
 
+    if (context.approvedByPerson) return next();
+
     if (entry.rung === 'draft' || entry.rung === 'ask') {
         return buildVerdict({
             decision: 'held',
