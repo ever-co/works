@@ -211,6 +211,7 @@ On the Task detail page every status is rendered as a button: the current one is
 Side effects worth knowing:
 
 - Moving to **In progress** stamps the start time the first time it happens, and dispatches an Agent run (see [Running a Task](#running-a-task-with-an-agent)).
+- Cancelling a Task in the app takes its waiting run out of the queue. When an Agent is working on the Task, the Task page asks whether to stop that run too, and the board offers **Stop the run**. An answer in the Task chat is still written.
 - Moving to **Blocked** stashes the status the Task came from. When the last blocking Task reaches Done or Cancelled, the platform moves the blocked Task back to that stashed status — or to **To do** if nothing was stashed.
 - Moving to **Done** stamps a completion time.
 
@@ -388,7 +389,7 @@ A time that is not in the future is refused twice over — _"Pick a time in the 
 
 A dispatcher runs every minute, scans the Tasks whose `scheduledAt` is due, claims each slot exactly once — so two workers can never double-fire it — and dispatches the Task through the same gated path a board **Run** uses. Agent resolution matches the move-to-In-progress fan-out: the Task's **Agent assignee** rows when it has any, otherwise the Task's own **Agent**. With neither, nothing runs and you get a `task_run_no_agent` notification instead of a silent skip.
 
-A **Cancelled** or **Done** Task is never dispatched: its slot is ignored when it comes due, so cancelling a scheduled Task really stops the run. The slot itself is left in place, so a Task you reopen after its time has passed is picked up on the next tick; use **Remove schedule** first if you do not want that.
+A **Cancelled** or **Done** Task is never dispatched: its slot is ignored when it comes due, so cancelling a scheduled Task means its run never starts. The slot itself is left in place, so a Task you reopen after its time has passed is picked up on the next tick; use **Remove schedule** first if you do not want that.
 
 :::caution One-shot and recurring are mutually exclusive
 Scheduling a one-shot run on a recurring template is refused — _"This Task is a recurring template — stop the recurrence before scheduling a one-shot run."_ The panel says so before you try. Demote the recurrence first.
