@@ -197,9 +197,8 @@ export const DOMAIN_EVENT_ROUTE_COVERAGE: Readonly<Record<string, RouteCoverage>
     'POST /api/agents/:id/runs/:runId/resume': {
         exempt: 'Writes agent_runs (runtime), not the agent aggregate.',
     },
-    'POST /api/agents/:id/assign-task': {
-        exempt: 'Queues an agent run for a task (agent_runs); the task records task.runtime_updated when the run is dispatched.',
-    },
+    // The run it queues records task.runtime_updated when it is dispatched.
+    'POST /api/agents/:id/assign-task': { events: ['task.assignee.added'] },
     'POST /api/agents/:id/attachments': {
         exempt: 'Agent attachments are not part of the agent integration DTO.',
     },
