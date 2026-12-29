@@ -176,7 +176,9 @@ export function HomeMorningStack({
                     onRetry={retry}
                 />
             )}
-            {brokenOnItsOwn && <AttentionSection items={attentionItems} />}
+            {brokenOnItsOwn && (
+                <AttentionSection items={attentionItems} stoppedSchedules={stoppedSchedules} />
+            )}
             {isShown('workingNow') && (
                 <WorkingNowPanel block={summary.workingNow} onRetry={retry} />
             )}
