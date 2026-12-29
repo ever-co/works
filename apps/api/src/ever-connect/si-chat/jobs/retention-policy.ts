@@ -2,15 +2,18 @@ import { type ChatMember, identifier } from '../result-policy';
 
 type Organization = Pick<ChatMember, 'tenantId' | 'organizationId'>;
 
+interface ConversationActivity extends Organization {
+    lastMessageAt: number | null;
+    /** Maximum stored message creation time for this conversation, in epoch milliseconds. */
+    latestMessageAt: number | null;
+}
+
 export interface RetentionCheck {
     readonly operatorDays?: number;
     /** A missing settings row is unresolved. Only an explicit null retentionDays inherits. */
     readonly settings?: (Organization & { retentionDays: number | null }) | null;
-    readonly conversation: Organization & {
-        lastMessageAt: number | null;
-        /** Maximum stored message creation time for this conversation, in epoch milliseconds. */
-        latestMessageAt: number | null;
-    };
+    /** A missing conversation row never establishes eligibility. */
+    readonly conversation?: ConversationActivity | null;
     /** Server clock around the snapshot read, in epoch milliseconds. */
     readonly startedAt: number;
     readonly finishedAt: number;
@@ -41,12 +44,12 @@ function sameOrganization(conversation: Organization, settings: Organization) {
     );
 }
 
-function retentionDays({
-    conversation,
-    settings,
+function retentionDays(
+    conversation: Organization,
+    settings: RetentionCheck['settings'],
     operatorDays = defaultOperatorDays,
-}: RetentionCheck) {
-    if (!conversation || !settings) return undefined;
+) {
+    if (!settings) return undefined;
     if (!sameOrganization(conversation, settings)) return undefined;
     if (!validDays(operatorDays)) return undefined;
     const days = settings.retentionDays;
@@ -55,7 +58,7 @@ function retentionDays({
     return days;
 }
 
-function latestActivity({ latestMessageAt, lastMessageAt }: RetentionCheck['conversation']) {
+function latestActivity({ latestMessageAt, lastMessageAt }: ConversationActivity) {
     if (!validTime(latestMessageAt)) return undefined;
     if (lastMessageAt === null) return latestMessageAt;
     if (!validTime(lastMessageAt)) return undefined;
@@ -74,11 +77,12 @@ function validReadWindow(start: number, finish: number) {
  * same transaction as any future removal. Never infer activity from updatedAt.
  */
 export function conversationRetention(check: RetentionCheck): 'undetermined' | 'retain' | 'due' {
-    const { startedAt, finishedAt } = check;
+    const { conversation, startedAt, finishedAt } = check;
+    if (!conversation) return 'undetermined';
     if (!validReadWindow(startedAt, finishedAt)) return 'undetermined';
-    const days = retentionDays(check);
+    const days = retentionDays(conversation, check.settings, check.operatorDays);
     if (days === undefined) return 'undetermined';
-    const last = latestActivity(check.conversation);
+    const last = latestActivity(conversation);
     if (last === undefined || last > finishedAt) return 'undetermined';
     const deadline = last + days * dayMs;
     if (!validTime(deadline)) return 'undetermined';

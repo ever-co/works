@@ -9,7 +9,9 @@ function storedField<T extends object>(row: T, field: keyof T, value: unknown) {
     return { ...row, [field]: value };
 }
 
-function snapshot(elapsed = 365 * day): RetentionCheck {
+type PresentActivity = NonNullable<RetentionCheck['conversation']>;
+
+function snapshot(elapsed = 365 * day): RetentionCheck & { conversation: PresentActivity } {
     return {
         settings: { ...scope, retentionDays: null },
         conversation: { ...scope, lastMessageAt: start, latestMessageAt: start },
@@ -96,6 +98,18 @@ describe('SI conversation retention eligibility', () => {
         expect(conversationRetention({ ...missing, settings: inherited })).toBe('due');
     });
 
+    it('requires a conversation row even when the policy and clocks are valid', () => {
+        const { settings, startedAt, finishedAt } = snapshot();
+        const missing = { settings, startedAt, finishedAt };
+        expect(conversationRetention(missing)).toBe('undetermined');
+        expect(conversationRetention({ ...missing, conversation: null })).toBe('undetermined');
+        expect(conversationRetention({ ...missing, conversation: undefined })).toBe('undetermined');
+        for (const value of [42, {}, 'invalid']) {
+            const malformed = storedField(snapshot(), 'conversation', value);
+            expect(conversationRetention(malformed)).toBe('undetermined');
+        }
+    });
+
     it('uses the last stored message when the activity column is null', () => {
         const check = snapshot();
         check.conversation.lastMessageAt = null;
@@ -139,10 +153,7 @@ describe('SI conversation retention eligibility', () => {
             expect(conversationRetention(storedField(check, 'finishedAt', input))).toBe(
                 'undetermined',
             );
-            const fields: (keyof RetentionCheck['conversation'])[] = [
-                'lastMessageAt',
-                'latestMessageAt',
-            ];
+            const fields: (keyof PresentActivity)[] = ['lastMessageAt', 'latestMessageAt'];
             for (const field of fields) {
                 const conversation = storedField(check.conversation, field, input);
                 expect(conversationRetention({ ...check, conversation })).toBe('undetermined');
