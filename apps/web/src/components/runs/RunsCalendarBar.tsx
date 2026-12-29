@@ -120,6 +120,8 @@ export function RunsCalendarBar({
     );
 }
 
+const THIN_SPACES = /\u2009/g;
+
 /**
  * "Monday, 8 September 2026" / "7 – 13 September 2026" / "September 2026",
  * formatted from the calendar dates so the label never shifts with the
@@ -141,12 +143,14 @@ export function formatWindowLabel(
         const weekday = (anchor.getUTCDay() + 6) % 7;
         const start = new Date(anchor.getTime() - weekday * 86_400_000);
         const end = new Date(start.getTime() + 6 * 86_400_000);
-        return new Intl.DateTimeFormat(locale, {
+        const range = new Intl.DateTimeFormat(locale, {
             timeZone: 'UTC',
             day: 'numeric',
             month: 'long',
             year: 'numeric',
         }).formatRange(start, end);
+        // The server writes thin spaces around the dash and a browser may write normal ones.
+        return range.replace(THIN_SPACES, ' ');
     }
     return new Intl.DateTimeFormat(locale, {
         timeZone: 'UTC',

@@ -115,5 +115,14 @@ describe('RunsCalendarBar', () => {
                 'September 2026',
             );
         });
+
+        it('writes a week with normal spaces, as a browser does, where the server has thin ones', () => {
+            const range = vi
+                .spyOn(Intl.DateTimeFormat.prototype, 'formatRange')
+                .mockReturnValue('7\u2009–\u200913 September 2026');
+            const week = window({ granularity: 'week', anchorDate: '2026-09-10' });
+            expect(formatWindowLabel(week, 'en-GB')).toBe('7 – 13 September 2026');
+            range.mockRestore();
+        });
     });
 });
