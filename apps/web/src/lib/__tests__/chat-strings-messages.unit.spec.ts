@@ -74,7 +74,7 @@ const enLeaves = PATHS.flatMap((path) => leaves(en, path));
 describe('chat tool result strings', () => {
     it('covers every path in en.json', () => {
         expect(localeNames()).toHaveLength(21);
-        expect(enLeaves).toHaveLength(54);
+        expect(enLeaves).toHaveLength(56);
     });
 
     it.each(localeNames())('is complete, valid and translated in %s', (locale) => {
