@@ -161,13 +161,14 @@ export function ComposioTriggerFields({
     return (
         <div className="space-y-4">
             {fields.map((field) => (
-                <TriggerField
-                    key={field.name}
-                    field={field}
-                    value={draft[field.name]}
-                    problem={problems[field.name]}
-                    onChange={(value) => onChange(field.name, value)}
-                />
+                <div key={field.name} data-problem={problems[field.name]}>
+                    <TriggerField
+                        field={field}
+                        value={draft[field.name]}
+                        problem={problems[field.name]}
+                        onChange={(value) => onChange(field.name, value)}
+                    />
+                </div>
             ))}
         </div>
     );

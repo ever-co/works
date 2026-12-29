@@ -98,6 +98,7 @@ describe('adding a Composio trigger', () => {
 
         fireEvent.click(dialog.getByRole('button', { name: texts.dialog.save }));
         expect(dialog.getByText(texts.dialog.missing)).toBeInTheDocument();
+        expect(dialog.getByLabelText('Channel')).toHaveFocus();
         expect(actions.createComposioTrigger).not.toHaveBeenCalled();
 
         fireEvent.change(dialog.getByLabelText('Channel'), { target: { value: 'C123' } });
