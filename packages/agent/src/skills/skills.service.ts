@@ -136,6 +136,20 @@ const MAX_BODY_BYTES = 64 * 1024;
 /** What the slug starts with when the title has no Latin letter or digit. */
 const SKILL_SLUG_PREFIX = 'skill';
 
+type SkillActivityType =
+    | ActivityActionType.SKILL_INSTALLED
+    | ActivityActionType.SKILL_ENABLED
+    | ActivityActionType.SKILL_DISABLED
+    | ActivityActionType.SKILL_ATTACHED_TO_AGENT;
+
+/** What the stored English summary of an activity row says after the Skill's title. */
+const SKILL_ACTIVITY_WORDS: Readonly<Record<SkillActivityType, string>> = {
+    [ActivityActionType.SKILL_INSTALLED]: 'installed',
+    [ActivityActionType.SKILL_ENABLED]: 'switched on',
+    [ActivityActionType.SKILL_DISABLED]: 'switched off',
+    [ActivityActionType.SKILL_ATTACHED_TO_AGENT]: 'attached',
+};
+
 /** The slug a new Skill takes: the one it asks for, else the one its title gives. */
 function skillSlugOf(input: { slug?: string; title: string }): string {
     if (input.slug !== undefined && input.slug !== null) {
@@ -425,7 +439,7 @@ export class SkillsService {
         await this.skills.updateByIdAndUser(skill.id, userId, { reviewState: null });
         await this.logActivity({
             userId,
-            skillId: skill.id,
+            skill,
             actionType: ActivityActionType.SKILL_ENABLED,
         });
         await this.refreshReadiness(userId, skill.id);
@@ -504,7 +518,7 @@ export class SkillsService {
 
         await this.logActivity({
             userId,
-            skillId: created.id,
+            skill: created,
             actionType: ActivityActionType.SKILL_INSTALLED,
         });
         await this.afterSkillWrite(created);
@@ -544,7 +558,7 @@ export class SkillsService {
         const updated = await this.getOne(userId, id);
         await this.logActivity({
             userId,
-            skillId: id,
+            skill: updated,
             actionType: ActivityActionType.SKILL_INSTALLED,
         });
         await this.afterSkillWrite(updated);
@@ -582,7 +596,7 @@ export class SkillsService {
     }
 
     async createBinding(userId: string, input: CreateBindingInput): Promise<SkillBinding> {
-        await this.getOne(userId, input.skillId);
+        const skill = await this.getOne(userId, input.skillId);
         if (input.targetType !== 'tenant' && !input.targetId) {
             throw new BadRequestException(
                 `targetId is required when targetType=${input.targetType}.`,
@@ -602,7 +616,7 @@ export class SkillsService {
 
         await this.logActivity({
             userId,
-            skillId: input.skillId,
+            skill,
             actionType: ActivityActionType.SKILL_ATTACHED_TO_AGENT,
         });
         await this.refreshReadiness(userId, input.skillId);
@@ -692,7 +706,7 @@ export class SkillsService {
         await this.skills.updateByIdAndUser(id, userId, { disabledAt });
         await this.logActivity({
             userId,
-            skillId: id,
+            skill,
             actionType: on ? ActivityActionType.SKILL_ENABLED : ActivityActionType.SKILL_DISABLED,
         });
         return {
@@ -847,8 +861,8 @@ export class SkillsService {
 
     private async logActivity(args: {
         userId: string;
-        skillId: string;
-        actionType: ActivityActionType;
+        skill: Pick<Skill, 'id' | 'title'>;
+        actionType: SkillActivityType;
     }): Promise<void> {
         if (!this.activityLog) return;
         try {
@@ -859,8 +873,12 @@ export class SkillsService {
                 action: args.actionType,
                 actionType: args.actionType,
                 status: ActivityStatus.COMPLETED,
-                summary: `Skill ${args.skillId} — ${args.actionType}`,
-                details: { resourceType: 'skill', resourceId: args.skillId },
+                summary: `Skill ${args.skill.title}: ${SKILL_ACTIVITY_WORDS[args.actionType]}`,
+                details: {
+                    skillTitle: args.skill.title,
+                    resourceType: 'skill',
+                    resourceId: args.skill.id,
+                },
             });
         } catch (err) {
             this.logger.warn(`Failed to log activity ${args.actionType}: ${err}`);
