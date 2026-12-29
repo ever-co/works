@@ -2801,6 +2801,8 @@ export class AgentRunService {
     ): Promise<string | null> {
         return this.describeStandingFiles(tools, {
             agentId: agent.id,
+            agentMissionId: agent.missionId,
+            agentIdeaId: agent.ideaId,
             userId: agent.userId,
             workId: agent.workId,
             taskId: context.taskId,

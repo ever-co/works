@@ -123,7 +123,7 @@ If that Mission has [auto-build Works](./missions.md#auto-build-works) on, its I
 
 ## Files on an Idea
 
-Files in the **Attachments** section of an Idea reach the Agents that work on a Task of that Idea. They are told the name, type and size of each file and open the ones they need, just as with the [files of a Mission](./missions.md#attachments).
+Files in the **Attachments** section of an Idea reach the Agents that work on a Task of that Idea, and an Agent that belongs to the Idea on its own runs. They are told the name, type and size of each file and open the ones they need, just as with the [files of a Mission](./missions.md#attachments).
 
 ## Cost & budget
 

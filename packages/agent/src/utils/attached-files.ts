@@ -15,8 +15,11 @@ const MAX_LISTED_FILES = 25;
 const PLACE_LEADS = {
     message: 'The files below were sent with this message.',
     task: 'The files below belong to this Task.',
+    taskAbove: 'The files below come from the Task above: this Task is a part of it.',
     mission: 'The files below belong to the Mission of this Task.',
     idea: 'The files below belong to the Idea of this Task.',
+    agentMission: 'The files below belong to the Mission you work for.',
+    agentIdea: 'The files below belong to the Idea you work for.',
     agent: 'The files below are on your own page: a person gave them to you for all of your work.',
 } as const;
 
