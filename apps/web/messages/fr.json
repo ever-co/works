@@ -2085,7 +2085,8 @@
                 "errorMissing": "Ce document n'existe plus. Copiez votre texte et créez un nouveau document.",
                 "errorInvalid": "Ce n'est pas enregistré. Vérifiez le titre et le texte, puis réessayez.",
                 "errorFailed": "Cela n'a pas fonctionné. Réessayez dans un instant.",
-                "typeInherited": "Chaque Work de l'entreprise hérite des documents de ce type dès leur publication."
+                "typeInherited": "Chaque Work de l'entreprise hérite des documents de ce type dès leur publication.",
+                "errorSignedOut": "Non enregistré, car vous êtes déconnecté. Reconnectez-vous dans un nouvel onglet, puis enregistrez. Votre texte reste ici."
             }
         },
         "agentsPage": {
@@ -13188,6 +13189,14 @@
                         "failed": "Échec de la restauration",
                         "loadFailed": "L'historique n'a pas pu être chargé. Fermez cette fenêtre et rouvrez-la pour réessayer.",
                         "close": "Fermer"
+                    },
+                    "notSaved": {
+                        "message": "Non enregistré. Ce que vous avez écrit est toujours ici.",
+                        "forbidden": "Non enregistré. Vous pouvez lire ce document, mais pas le modifier.",
+                        "signedOut": "Non enregistré, car vous êtes déconnecté. Ce que vous avez écrit est toujours ici.",
+                        "signIn": "Se reconnecter",
+                        "retry": "Réessayer",
+                        "leaveBody": "Ce que vous avez écrit dans ce document n’est pas enregistré."
                     }
                 },
                 "facets": {

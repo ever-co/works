@@ -2054,7 +2054,8 @@
                 "errorMissing": "Dokumen ini sudah tidak ada. Salin teks Anda dan buat dokumen baru.",
                 "errorInvalid": "Itu tidak tersimpan. Periksa judul dan teksnya, lalu coba lagi.",
                 "errorFailed": "Itu tidak berhasil. Coba lagi sebentar lagi.",
-                "typeInherited": "Setiap Work perusahaan mewarisi dokumen tipe ini begitu diterbitkan."
+                "typeInherited": "Setiap Work perusahaan mewarisi dokumen tipe ini begitu diterbitkan.",
+                "errorSignedOut": "Tidak tersimpan karena Anda sudah keluar. Masuk lagi di tab baru, lalu simpan. Teks Anda tetap di sini."
             }
         },
         "agentsPage": {
@@ -12805,6 +12806,14 @@
                         "failed": "Gagal memulihkan",
                         "loadFailed": "Riwayat tidak dapat dimuat. Tutup jendela ini lalu buka kembali untuk mencoba lagi.",
                         "close": "Tutup"
+                    },
+                    "notSaved": {
+                        "message": "Tidak tersimpan. Yang Anda ketik masih ada di sini.",
+                        "forbidden": "Tidak tersimpan. Anda bisa membaca dokumen ini, tetapi tidak bisa mengubahnya.",
+                        "signedOut": "Tidak tersimpan karena Anda sudah keluar. Yang Anda ketik masih ada di sini.",
+                        "signIn": "Masuk lagi",
+                        "retry": "Coba lagi",
+                        "leaveBody": "Yang Anda ketik di dokumen ini belum tersimpan."
                     }
                 },
                 "facets": {

@@ -2085,7 +2085,8 @@
                 "errorMissing": "Este documento ya no existe. Copia tu texto y crea un documento nuevo.",
                 "errorInvalid": "No se ha guardado. Revisa el título y el texto, y vuelve a intentarlo.",
                 "errorFailed": "No ha funcionado. Vuelve a intentarlo en un momento.",
-                "typeInherited": "Todos los Works de la empresa heredan los documentos de este tipo en cuanto se publican."
+                "typeInherited": "Todos los Works de la empresa heredan los documentos de este tipo en cuanto se publican.",
+                "errorSignedOut": "No se guardó porque tu sesión está cerrada. Vuelve a iniciar sesión en una pestaña nueva y guarda después. Tu texto se queda aquí."
             }
         },
         "agentsPage": {
@@ -13188,6 +13189,14 @@
                         "failed": "Error al restaurar",
                         "loadFailed": "No se pudo cargar el historial. Cierra esta ventana y vuelve a abrirla para intentarlo de nuevo.",
                         "close": "Cerrar"
+                    },
+                    "notSaved": {
+                        "message": "No se guardó. Lo que escribiste sigue aquí.",
+                        "forbidden": "No se guardó. Puedes leer este documento, pero no cambiarlo.",
+                        "signedOut": "No se guardó porque tu sesión está cerrada. Lo que escribiste sigue aquí.",
+                        "signIn": "Volver a iniciar sesión",
+                        "retry": "Intentar de nuevo",
+                        "leaveBody": "Lo que escribiste en este documento no está guardado."
                     }
                 },
                 "facets": {

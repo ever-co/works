@@ -2054,7 +2054,8 @@
                 "errorMissing": "此文档已不存在。请复制您的正文并新建一份文档。",
                 "errorInvalid": "未能保存。请检查标题和正文，然后重试。",
                 "errorFailed": "未能完成。请稍后重试。",
-                "typeInherited": "此类型的文档一经发布，公司的每个 Work 都会继承。"
+                "typeInherited": "此类型的文档一经发布，公司的每个 Work 都会继承。",
+                "errorSignedOut": "未保存，因为您已退出登录。请在新标签页中重新登录，然后保存。您的正文仍在这里。"
             }
         },
         "agentsPage": {
@@ -12805,6 +12806,14 @@
                         "failed": "恢复失败",
                         "loadFailed": "无法加载历史记录。请关闭此窗口并重新打开以重试。",
                         "close": "关闭"
+                    },
+                    "notSaved": {
+                        "message": "未保存。您输入的内容仍在这里。",
+                        "forbidden": "未保存。您可以阅读此文档，但不能更改它。",
+                        "signedOut": "未保存，因为您已退出登录。您输入的内容仍在这里。",
+                        "signIn": "重新登录",
+                        "retry": "重试",
+                        "leaveBody": "您在此文档中输入的内容尚未保存。"
                     }
                 },
                 "facets": {

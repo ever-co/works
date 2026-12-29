@@ -2054,7 +2054,8 @@
                 "errorMissing": "Bu belge artık yok. Metninizi kopyalayın ve yeni bir belge oluşturun.",
                 "errorInvalid": "Bu kaydedilmedi. Başlığı ve metni kontrol edip yeniden deneyin.",
                 "errorFailed": "Olmadı. Birazdan yeniden deneyin.",
-                "typeInherited": "Şirketin her Work'ü bu türdeki belgeleri yayımlandıkları anda devralır."
+                "typeInherited": "Şirketin her Work'ü bu türdeki belgeleri yayımlandıkları anda devralır.",
+                "errorSignedOut": "Oturumunuz kapalı olduğu için kaydedilmedi. Yeni bir sekmede tekrar oturum açın, sonra kaydedin. Metniniz burada kalır."
             }
         },
         "agentsPage": {
@@ -12805,6 +12806,14 @@
                         "failed": "Geri yükleme başarısız",
                         "loadFailed": "Geçmiş yüklenemedi. Yeniden denemek için bu pencereyi kapatıp tekrar açın.",
                         "close": "Kapat"
+                    },
+                    "notSaved": {
+                        "message": "Kaydedilmedi. Yazdıklarınız hâlâ burada.",
+                        "forbidden": "Kaydedilmedi. Bu belgeyi okuyabilirsiniz ama değiştiremezsiniz.",
+                        "signedOut": "Oturumunuz kapalı olduğu için kaydedilmedi. Yazdıklarınız hâlâ burada.",
+                        "signIn": "Tekrar oturum aç",
+                        "retry": "Tekrar dene",
+                        "leaveBody": "Bu belgeye yazdıklarınız kaydedilmedi."
                     }
                 },
                 "facets": {

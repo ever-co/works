@@ -2298,7 +2298,8 @@
                 "errorMissing": "This document no longer exists. Copy your text and create a new document.",
                 "errorInvalid": "That was not saved. Check the title and the text, then try again.",
                 "errorFailed": "That did not work. Try again in a moment.",
-                "typeInherited": "Every Work of the company inherits documents of this type once they are published."
+                "typeInherited": "Every Work of the company inherits documents of this type once they are published.",
+                "errorSignedOut": "Not saved, because you are signed out. Sign in again in a new tab, then save. Your text stays here."
             }
         },
         "agentsPage": {
@@ -13589,6 +13590,14 @@
                         "failed": "Restore failed",
                         "loadFailed": "The history couldn't be loaded. Close this window and open it again to retry.",
                         "close": "Close"
+                    },
+                    "notSaved": {
+                        "message": "Not saved. What you typed is still here.",
+                        "forbidden": "Not saved. You can read this document, but not change it.",
+                        "signedOut": "Not saved, because you are signed out. What you typed is still here.",
+                        "signIn": "Sign in again",
+                        "retry": "Try again",
+                        "leaveBody": "What you typed in this document is not saved."
                     }
                 },
                 "facets": {

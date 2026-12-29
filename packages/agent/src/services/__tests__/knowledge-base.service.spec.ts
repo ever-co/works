@@ -1114,6 +1114,9 @@ describe('KnowledgeBaseService', () => {
 
             expect(error).toBeInstanceOf(ForbiddenException);
             expect((error as ForbiddenException).message).toContain('locked (mode=additions-only)');
+            expect((error as ForbiddenException).getResponse()).toMatchObject({
+                code: 'KbDocumentLocked',
+            });
             expect(docRepo.update).not.toHaveBeenCalled();
         });
 

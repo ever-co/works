@@ -2054,7 +2054,8 @@
                 "errorMissing": "Este documento não existe mais. Copie seu texto e crie um novo documento.",
                 "errorInvalid": "Isso não foi salvo. Confira o título e o texto e tente de novo.",
                 "errorFailed": "Isso não funcionou. Tente de novo em instantes.",
-                "typeInherited": "Todos os Works da empresa herdam os documentos deste tipo assim que são publicados."
+                "typeInherited": "Todos os Works da empresa herdam os documentos deste tipo assim que são publicados.",
+                "errorSignedOut": "Não foi salvo porque sua sessão foi encerrada. Entre novamente em uma nova aba e depois salve. Seu texto continua aqui."
             }
         },
         "agentsPage": {
@@ -12805,6 +12806,14 @@
                         "failed": "Falha ao restaurar",
                         "loadFailed": "Não foi possível carregar o histórico. Feche esta janela e abra-a novamente para tentar de novo.",
                         "close": "Fechar"
+                    },
+                    "notSaved": {
+                        "message": "Não foi salvo. O que você digitou continua aqui.",
+                        "forbidden": "Não foi salvo. Você pode ler este documento, mas não alterá-lo.",
+                        "signedOut": "Não foi salvo porque sua sessão foi encerrada. O que você digitou continua aqui.",
+                        "signIn": "Entrar novamente",
+                        "retry": "Tentar novamente",
+                        "leaveBody": "O que você digitou neste documento não foi salvo."
                     }
                 },
                 "facets": {

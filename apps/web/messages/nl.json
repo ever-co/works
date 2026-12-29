@@ -2054,7 +2054,8 @@
                 "errorMissing": "Dit document bestaat niet meer. Kopieer je tekst en maak een nieuw document.",
                 "errorInvalid": "Dat is niet opgeslagen. Controleer de titel en de tekst en probeer het opnieuw.",
                 "errorFailed": "Dat is niet gelukt. Probeer het zo nog eens.",
-                "typeInherited": "Elk Work van het bedrijf neemt documenten van dit type over zodra ze gepubliceerd zijn."
+                "typeInherited": "Elk Work van het bedrijf neemt documenten van dit type over zodra ze gepubliceerd zijn.",
+                "errorSignedOut": "Niet opgeslagen, omdat je bent uitgelogd. Log opnieuw in op een nieuw tabblad en sla dan op. Je tekst blijft hier staan."
             }
         },
         "agentsPage": {
@@ -12805,6 +12806,14 @@
                         "failed": "Herstellen mislukt",
                         "loadFailed": "De geschiedenis kon niet worden geladen. Sluit dit venster en open het opnieuw om het nog eens te proberen.",
                         "close": "Sluiten"
+                    },
+                    "notSaved": {
+                        "message": "Niet opgeslagen. Wat je hebt getypt, staat er nog.",
+                        "forbidden": "Niet opgeslagen. Je kunt dit document lezen, maar niet wijzigen.",
+                        "signedOut": "Niet opgeslagen, omdat je bent uitgelogd. Wat je hebt getypt, staat er nog.",
+                        "signIn": "Opnieuw inloggen",
+                        "retry": "Opnieuw proberen",
+                        "leaveBody": "Wat je in dit document hebt getypt, is niet opgeslagen."
                     }
                 },
                 "facets": {
