@@ -42,7 +42,7 @@ function show(fireCount: number, showOnBoard: boolean) {
         description: null,
         kind: 'webhook',
         status: 'active',
-        sourceType: 'generic',
+        sourceType: 'webhook',
         mode: 'single-task',
         showOnBoard,
         defaultVariables: null,
