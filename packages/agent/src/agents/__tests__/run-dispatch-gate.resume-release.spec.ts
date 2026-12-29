@@ -197,9 +197,12 @@ describe('RunDispatchGateService: a Resume starts all runs that wait', () => {
         await seedHeld(3, WORK_B, { createdAt: new Date(yesterday.getTime() + 1000) });
 
         await makeGate().promoteParkedForAgent(AGENT);
+        await dataSource.getRepository(AgentRun).update(uuid(2), { startedAt: new Date() });
+        await new AgentRunSweeperService(runs, makeGate()).sweepStuckRuns();
 
         expect((await runNumber(2)).queuedReason).toBeNull();
-        expect((await runNumber(3)).queuedReason).toBe(QUEUED_REASON_AGENT_PAUSED);
+        expect((await runNumber(3)).status).toBe('queued');
+        expect((await runNumber(3)).queuedReason).toBe(QUEUED_REASON_CONCURRENCY);
     });
 
     it('ends a held run whose Task was deleted instead of starting it', async () => {

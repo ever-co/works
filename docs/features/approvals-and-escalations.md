@@ -182,7 +182,7 @@ A `queued-too-long` card asks whether to raise the concurrency limit, cancel the
 - the escalation is resolved with **no user** recorded (`resolvedByUserId` stays empty) and a fixed note such as _"Closed automatically: the run ended (failed) at 2026-11-10T21:04:00.000Z."_;
 - its Inbox item (the **Needs you** row on the dashboard) closes with it; nothing is resumed or steered, and it does not count as you having looked at the item. The Live Feed shows the platform closing it, not you.
 
-One exception stays with a person: a run that ended while still **parked for capacity** (`queuedReason = concurrency-limit` — reaped or cancelled before a slot freed). Its card's question, "raise the limit?", still stands. A run that waited with no parking reason (for example a fleet run whose computer is gone: the fleet job, not the run, carries `waiting-for-runner`) closes like any other.
+One exception stays with a person: a run that ended while still **parked for capacity** (`queuedReason = concurrency-limit`, cancelled before a slot freed). Its card's question, "raise the limit?", still stands. A run that waited with no parking reason (for example a fleet run whose computer is gone: the fleet job, not the run, carries `waiting-for-runner`) closes like any other.
 
 The sweeper also only flags a run that is **still** queued when it writes the flag, so a card is never filed for a wait that already ended.
 
