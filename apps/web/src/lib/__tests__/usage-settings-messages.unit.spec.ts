@@ -7,5 +7,5 @@ import { describeAreaStrings } from './area-strings';
 describeAreaStrings({
     name: 'Usage and credits settings',
     root: 'dashboard.settings.usage',
-    leafCount: 32,
+    leafCount: 33,
 });

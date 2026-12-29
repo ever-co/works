@@ -14,7 +14,7 @@ describeAreaStrings({
         'header.title': ['es'],
         'header.titleWithName': ['es'],
     },
-    leafCount: 21,
+    leafCount: 23,
 });
 
 /** Dismissing an Idea rejects it, so the button says the verb of the Ideas page's Dismissed filter. */

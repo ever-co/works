@@ -3891,7 +3891,7 @@
                 "columnErrorTitle": "Não foi possível carregar esta coluna.",
                 "transitionFailed": "Não foi possível mover esta tarefa.",
                 "dropRefusedCancelled": "Uma tarefa cancelada só pode ser reaberta em “Backlog” ou “A fazer”.",
-                "waitingForYou": "{count, plural, =1 {Esperando por você} other {Esperando por você (#)}}",
+                "waitingForYou": "{count, plural, =1 {Esperando por você} one {Esperando por você (#)} other {Esperando por você (#)}}",
                 "waitingForYouTitle": "Abrir na caixa de entrada a decisão que espera há mais tempo",
                 "stalled": "Sem movimento há {days, plural, one {# dia} other {# dias}}",
                 "stalledTitle": "Em andamento, mas nada está em execução. Última alteração: {date}.",

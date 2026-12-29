@@ -15,5 +15,5 @@ describeAreaStrings({
         'summary.totalWorks': ['id'],
         'viewMode.kanban': ['de', 'es', 'fr', 'id', 'it', 'nl', 'pl', 'pt', 'tr', 'vi'],
     },
-    leafCount: 39,
+    leafCount: 46,
 });

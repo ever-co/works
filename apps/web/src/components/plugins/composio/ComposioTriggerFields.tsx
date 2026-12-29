@@ -63,7 +63,7 @@ function ChoiceField({ field, value, problem, onChange }: TriggerFieldProps) {
             </Select>
             {error && <p className="mt-1.5 text-sm text-danger">{error}</p>}
             {!error && field.description && (
-                <p className="mt-1.5 text-xs text-text-muted dark:text-text-muted-dark">
+                <p dir="auto" className="mt-1.5 text-xs text-text-muted dark:text-text-muted-dark">
                     {field.description}
                 </p>
             )}
