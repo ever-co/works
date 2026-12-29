@@ -8942,6 +8942,7 @@
                 "secretHelp": "Wird verschlüsselt gespeichert. Niemand kann den Wert wieder lesen, auch Sie nicht.",
                 "actions": {
                     "add": "Konto hinzufügen",
+                    "addProvider": "Weiteren Anbieter hinzufügen",
                     "check": "Jetzt prüfen",
                     "rename": "Umbenennen",
                     "replaceKey": "Schlüssel ersetzen",

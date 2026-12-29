@@ -8559,6 +8559,7 @@
                 "secretHelp": "Armazenada com criptografia. Ninguém pode lê-la de novo, nem você.",
                 "actions": {
                     "add": "Adicionar conta",
+                    "addProvider": "Adicionar outro provedor",
                     "check": "Verificar agora",
                     "rename": "Renomear",
                     "replaceKey": "Substituir chave",

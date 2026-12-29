@@ -8559,6 +8559,7 @@
                 "secretHelp": "Được lưu ở dạng mã hóa. Không ai đọc lại được, kể cả bạn.",
                 "actions": {
                     "add": "Thêm tài khoản",
+                    "addProvider": "Thêm nhà cung cấp khác",
                     "check": "Kiểm tra ngay",
                     "rename": "Đổi tên",
                     "replaceKey": "Thay khóa",

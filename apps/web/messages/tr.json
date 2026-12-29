@@ -8559,6 +8559,7 @@
                 "secretHelp": "Şifrelenerek saklanır. Onu bir daha kimse okuyamaz, siz bile.",
                 "actions": {
                     "add": "Hesap ekle",
+                    "addProvider": "Başka sağlayıcı ekle",
                     "check": "Şimdi denetle",
                     "rename": "Yeniden adlandır",
                     "replaceKey": "Anahtarı değiştir",

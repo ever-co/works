@@ -8559,6 +8559,7 @@
                 "secretHelp": "암호화되어 저장됩니다. 본인을 포함해 아무도 다시 읽을 수 없습니다.",
                 "actions": {
                     "add": "계정 추가",
+                    "addProvider": "다른 제공자 추가",
                     "check": "지금 확인",
                     "rename": "이름 변경",
                     "replaceKey": "키 교체",

@@ -8559,6 +8559,7 @@
                 "secretHelp": "加密存储。任何人都无法再次读取，包括您自己。",
                 "actions": {
                     "add": "添加账户",
+                    "addProvider": "添加其他提供商",
                     "check": "立即检查",
                     "rename": "重命名",
                     "replaceKey": "更换密钥",

@@ -8942,6 +8942,7 @@
                 "secretHelp": "Se guarda cifrada. Nadie puede volver a leerla, ni siquiera tú.",
                 "actions": {
                     "add": "Añadir cuenta",
+                    "addProvider": "Añadir otro proveedor",
                     "check": "Comprobar ahora",
                     "rename": "Cambiar nombre",
                     "replaceKey": "Sustituir clave",

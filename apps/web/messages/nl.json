@@ -8559,6 +8559,7 @@
                 "secretHelp": "Wordt versleuteld opgeslagen. Niemand kan de waarde teruglezen, jij ook niet.",
                 "actions": {
                     "add": "Account toevoegen",
+                    "addProvider": "Andere provider toevoegen",
                     "check": "Nu controleren",
                     "rename": "Naam wijzigen",
                     "replaceKey": "Sleutel vervangen",

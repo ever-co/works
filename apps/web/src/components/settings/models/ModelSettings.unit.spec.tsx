@@ -32,6 +32,13 @@ const PROVIDER: ModelProviderView = {
     isUsable: true,
 };
 
+const OTHER_PROVIDER: ModelProviderView = {
+    ...PROVIDER,
+    providerPluginId: 'provider-b',
+    providerName: 'Provider B',
+    accountCount: 0,
+};
+
 function account(overrides: Partial<ModelAccountView>): ModelAccountView {
     return {
         id: 'personal',
@@ -241,12 +248,27 @@ describe('ModelSettings', () => {
     });
 
     it('lets a member look and change nothing', () => {
-        show([PERSONAL, COMPANY], { canManage: false });
+        show([PERSONAL, COMPANY], { canManage: false, providers: [PROVIDER, OTHER_PROVIDER] });
 
         expect(screen.getByTestId('model-accounts-read-only')).toBeInTheDocument();
         expect(screen.getByTestId('model-accounts-add')).toBeDisabled();
         expect(screen.getByTestId('model-accounts-add-provider-a')).toBeDisabled();
         expect(screen.getByRole('button', { name: 'Actions for Company key' })).toBeDisabled();
+    });
+
+    it('leaves adding to the provider in the list when there is no other one', () => {
+        show([PERSONAL, COMPANY]);
+
+        expect(screen.getByTestId('model-accounts-add-provider-a')).toBeEnabled();
+        expect(screen.getAllByRole('button', { name: /^Add/ })).toHaveLength(1);
+    });
+
+    it('offers a provider that has no account yet above the list', () => {
+        show([PERSONAL, COMPANY], { providers: [PROVIDER, OTHER_PROVIDER] });
+
+        fireEvent.click(screen.getByRole('button', { name: 'Add another provider' }));
+
+        expect(screen.getByTestId('model-account-provider')).toHaveTextContent('Provider B');
     });
 
     it('stops at eight accounts for one provider and says so', () => {

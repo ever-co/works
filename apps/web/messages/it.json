@@ -8559,6 +8559,7 @@
                 "secretHelp": "Salvata in forma cifrata. Nessuno può rileggerla, nemmeno tu.",
                 "actions": {
                     "add": "Aggiungi account",
+                    "addProvider": "Aggiungi un altro provider",
                     "check": "Verifica ora",
                     "rename": "Rinomina",
                     "replaceKey": "Sostituisci chiave",

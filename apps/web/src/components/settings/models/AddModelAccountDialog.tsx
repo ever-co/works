@@ -35,6 +35,17 @@ interface AddModelAccountDialogProps {
     onClose: () => void;
 }
 
+/** Who comes without a provider looks for one that isn't in the list yet. */
+function firstChoice(
+    providers: readonly ModelProviderView[],
+    accounts: readonly ModelAccountView[],
+): string {
+    const listedIds = new Set(accounts.map((account) => account.providerPluginId));
+    const unlisted = providers.find((one) => !listedIds.has(one.providerPluginId));
+    const choice = unlisted ?? providers[0];
+    return choice.providerPluginId;
+}
+
 export function AddModelAccountDialog({
     providers,
     accounts,
@@ -45,7 +56,9 @@ export function AddModelAccountDialog({
     const t = useTranslations('dashboard.settings.models');
     const refusalMessage = useRefusalMessage();
     const providerFieldId = useId();
-    const [selectedId, setSelectedId] = useState(providerPluginId ?? providers[0].providerPluginId);
+    const [selectedId, setSelectedId] = useState(
+        () => providerPluginId ?? firstChoice(providers, accounts),
+    );
     const [label, setLabel] = useState('');
     const [credentials, setCredentials] = useState<Record<string, string>>({});
     const [position, setPosition] = useState<ModelAccountPosition>('last');

@@ -8559,6 +8559,7 @@
                 "secretHelp": "Przechowywany w postaci zaszyfrowanej. Nikt nie może go ponownie odczytać, nawet Ty.",
                 "actions": {
                     "add": "Dodaj konto",
+                    "addProvider": "Dodaj innego dostawcę",
                     "check": "Sprawdź teraz",
                     "rename": "Zmień nazwę",
                     "replaceKey": "Wymień klucz",

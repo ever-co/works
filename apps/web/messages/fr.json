@@ -8942,6 +8942,7 @@
                 "secretHelp": "Enregistrée chiffrée. Personne ne peut la relire, pas même vous.",
                 "actions": {
                     "add": "Ajouter un compte",
+                    "addProvider": "Ajouter un autre fournisseur",
                     "check": "Vérifier maintenant",
                     "rename": "Renommer",
                     "replaceKey": "Remplacer la clé",

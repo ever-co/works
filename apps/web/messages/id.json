@@ -8559,6 +8559,7 @@
                 "secretHelp": "Disimpan terenkripsi. Tidak seorang pun dapat membacanya lagi, termasuk Anda.",
                 "actions": {
                     "add": "Tambah akun",
+                    "addProvider": "Tambah penyedia lain",
                     "check": "Periksa sekarang",
                     "rename": "Ganti nama",
                     "replaceKey": "Ganti kunci",
