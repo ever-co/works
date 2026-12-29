@@ -223,6 +223,8 @@ function VersionRow({
                         </Button>
                         <Button
                             size="sm"
+                            variant="ghost"
+                            className="border border-border dark:border-border-dark"
                             loading={restoring}
                             disabled={restoreDisabled}
                             onClick={onRestore}
