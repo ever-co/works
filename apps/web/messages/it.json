@@ -17246,7 +17246,8 @@
             "integrationKeys": "Impossibile caricare le chiavi di integrazione.",
             "organizations": "Impossibile caricare le tue organizzazioni.",
             "hint": "Non è andato perso nulla. Riprova tra un momento.",
-            "tasks": "Impossibile caricare i tuoi Task."
+            "tasks": "Impossibile caricare i tuoi Task.",
+            "memoryDocuments": "Impossibile caricare questi documenti."
         },
         "orgChartPage": {
             "title": "Organigramma",

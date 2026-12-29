@@ -17246,7 +17246,8 @@
             "integrationKeys": "Nie udało się wczytać kluczy integracji.",
             "organizations": "Nie udało się wczytać Twoich organizacji.",
             "hint": "Nic nie zostało utracone. Spróbuj ponownie za chwilę.",
-            "tasks": "Nie udało się wczytać Twoich Zadań."
+            "tasks": "Nie udało się wczytać Twoich Zadań.",
+            "memoryDocuments": "Nie udało się wczytać tych dokumentów."
         },
         "orgChartPage": {
             "title": "Schemat organizacyjny",

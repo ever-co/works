@@ -21,7 +21,8 @@ export type NamedList =
     | 'connections'
     | 'apiKeys'
     | 'integrationKeys'
-    | 'organizations';
+    | 'organizations'
+    | 'memoryDocuments';
 
 interface ListLoadFailedProps {
     list: NamedList;
