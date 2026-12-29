@@ -4,6 +4,8 @@ import { useCallback, useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
 import { useRouter } from '@/i18n/navigation';
 import { cn } from '@/lib/utils/cn';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 import { deleteKbDocumentAction } from '@/app/actions/works/kb-document';
 import { noteLibraryChange } from '@/components/knowledge/reader-state-signal';
 import { KbDeleteConfirmDialog } from './KbDeleteConfirmDialog';
@@ -35,6 +37,7 @@ export function KbTreeClassDeleteButton({
     docs,
 }: KbTreeClassDeleteButtonProps) {
     const t = useTranslations('dashboard.workDetail.kb.delete');
+    const answerOf = useAnswerOf();
     const router = useRouter();
     const [confirmOpen, setConfirmOpen] = useState(false);
     const [error, setError] = useState<string | null>(null);
@@ -45,13 +48,21 @@ export function KbTreeClassDeleteButton({
         startTransition(async () => {
             const results = await Promise.all(
                 docs.map((doc) =>
-                    deleteKbDocumentAction({
-                        workId,
-                        docId: doc.id,
-                        path: doc.path,
-                    }),
+                    answerOf(
+                        deleteKbDocumentAction({
+                            workId,
+                            docId: doc.id,
+                            path: doc.path,
+                        }),
+                    ),
                 ),
             );
+            const lost = results.find(isLostAnswer);
+            if (lost) {
+                setError(lost.error);
+                router.refresh();
+                return;
+            }
             const failures = results.filter((r) => !r.success).length;
             const successes = results.length - failures;
             if (successes > 0) noteLibraryChange();
@@ -68,7 +79,7 @@ export function KbTreeClassDeleteButton({
                 router.refresh();
             }
         });
-    }, [docs, router, t, workId]);
+    }, [answerOf, docs, router, t, workId]);
 
     if (docs.length === 0) return null;
 

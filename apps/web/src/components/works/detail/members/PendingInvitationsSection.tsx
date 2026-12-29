@@ -5,6 +5,8 @@ import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
 import { revokeInvitation } from '@/app/actions/invitations';
 import type { InvitationRole, WorkInvitation } from '@/lib/api/invitations';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 import { useDateTimeText } from '@/components/ui/show-datetime';
 
 const ROLE_LABEL_KEYS = {
@@ -26,6 +28,7 @@ export function PendingInvitationsSection({
     canManage,
 }: PendingInvitationsSectionProps) {
     const t = useTranslations('dashboard.workDetail.members');
+    const answerOf = useAnswerOf();
     const dateTimeText = useDateTimeText();
     const [invitations, setInvitations] = useState<WorkInvitation[]>(initial);
     const [pending, setPending] = useState<string | null>(null);
@@ -38,8 +41,12 @@ export function PendingInvitationsSection({
         setError(null);
         setPending(invitationId);
         startTransition(async () => {
-            const outcome = await revokeInvitation(workId, invitationId);
+            const outcome = await answerOf(revokeInvitation(workId, invitationId));
             setPending(null);
+            if (isLostAnswer(outcome)) {
+                setError(outcome.error);
+                return;
+            }
             if (outcome.ok) {
                 setInvitations((prev) => prev.filter((i) => i.id !== invitationId));
             } else {

@@ -23,6 +23,7 @@ import {
     DialogClose,
 } from '@/components/ui/dialog';
 import { GenerateStatusType } from '@/lib/api/enums';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { useWorkPermissions } from '../WorkDetailContext';
 import { TriangleAlertIcon } from 'lucide-react';
 import { getWorkCapabilities, isRepositoryWorkKind } from '@ever-works/contracts';
@@ -92,6 +93,7 @@ function RepositoryBoxDescription({ text, fullName }: { text: string; fullName: 
 export function DeleteComponent({ work }: { work: Work }) {
     const permissions = useWorkPermissions();
     const t = useTranslations('dashboard.workDetail.settings');
+    const answerOf = useAnswerOf();
     const router = useRouter();
     const [isPending, startTransition] = useTransition();
     const [showDeleteDialog, setShowDeleteDialog] = useState(false);
@@ -283,7 +285,7 @@ export function DeleteComponent({ work }: { work: Work }) {
             : deleteOptions;
 
         startTransition(async () => {
-            const result = await deleteWork(work.id, payload);
+            const result = await answerOf(deleteWork(work.id, payload));
 
             if (result.success) {
                 const message = result.message || t('deleteSuccess');
