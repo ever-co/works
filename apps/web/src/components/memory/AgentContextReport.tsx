@@ -3,7 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
 import { CollapsibleCard } from '@/components/ui/collapsible-card';
-import type { AgentContextLoad, AgentContextSectionName } from '@/lib/api/agents';
+import type { AgentContextLoad } from '@/lib/api/agents';
 import { LoadMeter } from './LoadMeter';
 
 /**
@@ -62,7 +62,7 @@ export function AgentContextReport({
 
 function SectionList({ load }: { load: AgentContextLoad }) {
     const t = useTranslations('dashboard.agentsPage.instructionLoad');
-    const nameOf = (name: AgentContextSectionName) => t(`sections.${name}`);
+    const nameOf = useTranslations('dashboard.agentsPage.promptPreview.parts.names');
     const filled = load.sections.filter((section) => section.usedTokens > 0);
     const empty = load.sections.filter((section) => section.usedTokens === 0);
 

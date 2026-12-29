@@ -3086,20 +3086,7 @@
                 "skillsLeftOut": "Pominięte, bo się nie mieszczą: {names}",
                 "loading": "Mierzenie tego, co czyta agent…",
                 "loadFailed": "Nie udało się zmierzyć, co czyta agent. Same pliki nie zostały naruszone.",
-                "retry": "Spróbuj ponownie",
-                "sections": {
-                    "identity": "Tożsamość (SOUL.md)",
-                    "role": "Rola (AGENTS.md)",
-                    "capabilities": "Możliwości",
-                    "operating-loop": "Cykl pracy (HEARTBEAT.md)",
-                    "tools": "Narzędzia (TOOLS.md i uprawnienia)",
-                    "skills": "Umiejętności",
-                    "scope-advanced-prompts": "Instrukcje Work",
-                    "scope-context": "Misja, pomysł lub Work",
-                    "recent-activity": "Ostatnia aktywność",
-                    "recent-runs": "Ostatnie uruchomienia",
-                    "output-contract": "Format odpowiedzi"
-                }
+                "retry": "Spróbuj ponownie"
             },
             "createAgent": {
                 "titlePlaceholder": "Stanowisko (opcjonalnie)",
@@ -3163,14 +3150,14 @@
                         "identity": "Tożsamość (SOUL.md)",
                         "role": "Rola (AGENTS.md)",
                         "capabilities": "Możliwości",
-                        "operating-loop": "Pętla pracy (HEARTBEAT.md)",
-                        "tools": "Uwagi o narzędziach i uprawnienia (TOOLS.md)",
+                        "operating-loop": "Cykl pracy (HEARTBEAT.md)",
+                        "tools": "Narzędzia (TOOLS.md i uprawnienia)",
                         "skills": "Umiejętności",
-                        "scope-advanced-prompts": "Prompty Work",
-                        "scope-context": "Misja, pomysł lub Work agenta",
+                        "scope-advanced-prompts": "Instrukcje Work",
+                        "scope-context": "Misja, pomysł lub Work",
                         "recent-activity": "Ostatnia aktywność",
                         "recent-runs": "Ostatnie uruchomienia",
-                        "output-contract": "Forma odpowiedzi",
+                        "output-contract": "Format odpowiedzi",
                         "company-vision": "Wizja firmy",
                         "memory-facts": "Zapisane fakty",
                         "files": "Pliki"

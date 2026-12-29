@@ -3086,20 +3086,7 @@
                 "skillsLeftOut": "Tidak disertakan karena tidak muat: {names}",
                 "loading": "Mengukur apa yang dibaca Agen…",
                 "loadFailed": "Apa yang dibaca Agen tidak dapat diukur. File-nya sendiri tidak terpengaruh.",
-                "retry": "Coba lagi",
-                "sections": {
-                    "identity": "Identitas (SOUL.md)",
-                    "role": "Peran (AGENTS.md)",
-                    "capabilities": "Kemampuan",
-                    "operating-loop": "Siklus kerja (HEARTBEAT.md)",
-                    "tools": "Alat (TOOLS.md dan izin)",
-                    "skills": "Keterampilan",
-                    "scope-advanced-prompts": "Instruksi dari Work",
-                    "scope-context": "Misi, Ide, atau Work",
-                    "recent-activity": "Aktivitas terbaru",
-                    "recent-runs": "Eksekusi terbaru",
-                    "output-contract": "Format jawaban"
-                }
+                "retry": "Coba lagi"
             },
             "createAgent": {
                 "titlePlaceholder": "Jabatan (opsional)",
@@ -3164,13 +3151,13 @@
                         "role": "Peran (AGENTS.md)",
                         "capabilities": "Kemampuan",
                         "operating-loop": "Siklus kerja (HEARTBEAT.md)",
-                        "tools": "Catatan alat dan izin (TOOLS.md)",
+                        "tools": "Alat (TOOLS.md dan izin)",
                         "skills": "Keterampilan",
-                        "scope-advanced-prompts": "Prompt milik Work",
-                        "scope-context": "Misi, ide, atau Work milik agen",
+                        "scope-advanced-prompts": "Instruksi dari Work",
+                        "scope-context": "Misi, Ide, atau Work",
                         "recent-activity": "Aktivitas terbaru",
-                        "recent-runs": "Proses terbaru",
-                        "output-contract": "Bentuk jawaban",
+                        "recent-runs": "Eksekusi terbaru",
+                        "output-contract": "Format jawaban",
                         "company-vision": "Visi perusahaan",
                         "memory-facts": "Fakta tersimpan",
                         "files": "Berkas"

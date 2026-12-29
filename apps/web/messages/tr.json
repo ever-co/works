@@ -3086,20 +3086,7 @@
                 "skillsLeftOut": "Sığmadığı için dışarıda kalanlar: {names}",
                 "loading": "Ajanın ne okuduğu ölçülüyor…",
                 "loadFailed": "Ajanın ne okuduğu ölçülemedi. Dosyaların kendisi etkilenmedi.",
-                "retry": "Yeniden dene",
-                "sections": {
-                    "identity": "Kimlik (SOUL.md)",
-                    "role": "Rol (AGENTS.md)",
-                    "capabilities": "Yetkinlikler",
-                    "operating-loop": "Çalışma döngüsü (HEARTBEAT.md)",
-                    "tools": "Araçlar (TOOLS.md ve izinler)",
-                    "skills": "Yetenekler",
-                    "scope-advanced-prompts": "Work yönergeleri",
-                    "scope-context": "Misyon, fikir veya Work",
-                    "recent-activity": "Son etkinlik",
-                    "recent-runs": "Son çalıştırmalar",
-                    "output-contract": "Yanıt biçimi"
-                }
+                "retry": "Yeniden dene"
             },
             "createAgent": {
                 "titlePlaceholder": "Unvan (isteğe bağlı)",
@@ -3164,13 +3151,13 @@
                         "role": "Rol (AGENTS.md)",
                         "capabilities": "Yetkinlikler",
                         "operating-loop": "Çalışma döngüsü (HEARTBEAT.md)",
-                        "tools": "Araç notları ve izinler (TOOLS.md)",
+                        "tools": "Araçlar (TOOLS.md ve izinler)",
                         "skills": "Yetenekler",
-                        "scope-advanced-prompts": "Work istemleri",
-                        "scope-context": "Ajanın misyonu, fikri veya Work'ü",
+                        "scope-advanced-prompts": "Work yönergeleri",
+                        "scope-context": "Misyon, fikir veya Work",
                         "recent-activity": "Son etkinlik",
                         "recent-runs": "Son çalıştırmalar",
-                        "output-contract": "Yanıtın biçimi",
+                        "output-contract": "Yanıt biçimi",
                         "company-vision": "Şirket vizyonu",
                         "memory-facts": "Kayıtlı bilgiler",
                         "files": "Dosyalar"

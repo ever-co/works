@@ -3086,20 +3086,7 @@
                 "skillsLeftOut": "因放不下而未包含：{names}",
                 "loading": "正在测量智能体读取的内容…",
                 "loadFailed": "无法测量智能体读取的内容。文件本身不受影响。",
-                "retry": "重试",
-                "sections": {
-                    "identity": "身份（SOUL.md）",
-                    "role": "角色（AGENTS.md）",
-                    "capabilities": "能力",
-                    "operating-loop": "工作循环（HEARTBEAT.md）",
-                    "tools": "工具（TOOLS.md 和权限）",
-                    "skills": "技能",
-                    "scope-advanced-prompts": "Work 的指示",
-                    "scope-context": "使命、想法或 Work",
-                    "recent-activity": "最近的活动",
-                    "recent-runs": "最近的运行",
-                    "output-contract": "回答格式"
-                }
+                "retry": "重试"
             },
             "createAgent": {
                 "titlePlaceholder": "职位（可选）",
@@ -3160,17 +3147,17 @@
                     "message": "消息",
                     "toolDescriptions": "工具说明",
                     "names": {
-                        "identity": "身份 (SOUL.md)",
-                        "role": "角色 (AGENTS.md)",
+                        "identity": "身份（SOUL.md）",
+                        "role": "角色（AGENTS.md）",
                         "capabilities": "能力",
-                        "operating-loop": "工作循环 (HEARTBEAT.md)",
-                        "tools": "工具备注和权限 (TOOLS.md)",
+                        "operating-loop": "工作循环（HEARTBEAT.md）",
+                        "tools": "工具（TOOLS.md 和权限）",
                         "skills": "技能",
-                        "scope-advanced-prompts": "Work 的提示词",
-                        "scope-context": "智能体的使命、想法或 Work",
-                        "recent-activity": "最近活动",
-                        "recent-runs": "最近运行",
-                        "output-contract": "回答的形式",
+                        "scope-advanced-prompts": "Work 的指示",
+                        "scope-context": "使命、想法或 Work",
+                        "recent-activity": "最近的活动",
+                        "recent-runs": "最近的运行",
+                        "output-contract": "回答格式",
                         "company-vision": "公司愿景",
                         "memory-facts": "已保存的事实",
                         "files": "文件"

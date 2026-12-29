@@ -3086,20 +3086,7 @@
                 "skillsLeftOut": "ไม่ได้รวมไว้เพราะที่ไม่พอ: {names}",
                 "loading": "กำลังวัดสิ่งที่เอเจนต์อ่าน…",
                 "loadFailed": "วัดสิ่งที่เอเจนต์อ่านไม่ได้ ตัวไฟล์เองไม่ได้รับผลกระทบ",
-                "retry": "ลองอีกครั้ง",
-                "sections": {
-                    "identity": "ตัวตน (SOUL.md)",
-                    "role": "บทบาท (AGENTS.md)",
-                    "capabilities": "ความสามารถ",
-                    "operating-loop": "วงจรการทำงาน (HEARTBEAT.md)",
-                    "tools": "เครื่องมือ (TOOLS.md และสิทธิ์)",
-                    "skills": "ทักษะ",
-                    "scope-advanced-prompts": "คำสั่งของ Work",
-                    "scope-context": "ภารกิจ ไอเดีย หรือ Work",
-                    "recent-activity": "กิจกรรมล่าสุด",
-                    "recent-runs": "การรันล่าสุด",
-                    "output-contract": "รูปแบบคำตอบ"
-                }
+                "retry": "ลองอีกครั้ง"
             },
             "createAgent": {
                 "titlePlaceholder": "ตำแหน่ง (ไม่บังคับ)",
@@ -3163,11 +3150,11 @@
                         "identity": "ตัวตน (SOUL.md)",
                         "role": "บทบาท (AGENTS.md)",
                         "capabilities": "ความสามารถ",
-                        "operating-loop": "รอบการทำงาน (HEARTBEAT.md)",
-                        "tools": "หมายเหตุเครื่องมือและสิทธิ์ (TOOLS.md)",
+                        "operating-loop": "วงจรการทำงาน (HEARTBEAT.md)",
+                        "tools": "เครื่องมือ (TOOLS.md และสิทธิ์)",
                         "skills": "ทักษะ",
-                        "scope-advanced-prompts": "พรอมต์ของ Work",
-                        "scope-context": "ภารกิจ ไอเดีย หรือ Work ของเอเจนต์",
+                        "scope-advanced-prompts": "คำสั่งของ Work",
+                        "scope-context": "ภารกิจ ไอเดีย หรือ Work",
                         "recent-activity": "กิจกรรมล่าสุด",
                         "recent-runs": "การรันล่าสุด",
                         "output-contract": "รูปแบบคำตอบ",

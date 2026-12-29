@@ -3117,20 +3117,7 @@
                 "skillsLeftOut": "Оставени настрана, защото не се побират: {names}",
                 "loading": "Измерва се какво чете агентът…",
                 "loadFailed": "Не можа да се измери какво чете агентът. Самите файлове не са засегнати.",
-                "retry": "Опитайте отново",
-                "sections": {
-                    "identity": "Идентичност (SOUL.md)",
-                    "role": "Роля (AGENTS.md)",
-                    "capabilities": "Възможности",
-                    "operating-loop": "Работен цикъл (HEARTBEAT.md)",
-                    "tools": "Инструменти (TOOLS.md и разрешения)",
-                    "skills": "Умения",
-                    "scope-advanced-prompts": "Указания на Work",
-                    "scope-context": "Мисия, идея или Work",
-                    "recent-activity": "Скорошна активност",
-                    "recent-runs": "Скорошни изпълнения",
-                    "output-contract": "Формат на отговора"
-                }
+                "retry": "Опитайте отново"
             },
             "createAgent": {
                 "titlePlaceholder": "Длъжност (по избор)",
@@ -3195,13 +3182,13 @@
                         "role": "Роля (AGENTS.md)",
                         "capabilities": "Възможности",
                         "operating-loop": "Работен цикъл (HEARTBEAT.md)",
-                        "tools": "Бележки за инструментите и разрешения (TOOLS.md)",
+                        "tools": "Инструменти (TOOLS.md и разрешения)",
                         "skills": "Умения",
-                        "scope-advanced-prompts": "Промптове на Work",
-                        "scope-context": "Мисия, идея или Work на агента",
-                        "recent-activity": "Последна активност",
-                        "recent-runs": "Последни изпълнения",
-                        "output-contract": "Форма на отговора",
+                        "scope-advanced-prompts": "Указания на Work",
+                        "scope-context": "Мисия, идея или Work",
+                        "recent-activity": "Скорошна активност",
+                        "recent-runs": "Скорошни изпълнения",
+                        "output-contract": "Формат на отговора",
                         "company-vision": "Визия на компанията",
                         "memory-facts": "Запомнени факти",
                         "files": "Файлове"

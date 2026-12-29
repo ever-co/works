@@ -3117,20 +3117,7 @@
                 "skillsLeftOut": "Quedaron fuera porque no caben: {names}",
                 "loading": "Midiendo lo que lee el agente…",
                 "loadFailed": "No se pudo medir lo que lee el agente. Los archivos no se ven afectados.",
-                "retry": "Intentar de nuevo",
-                "sections": {
-                    "identity": "Identidad (SOUL.md)",
-                    "role": "Rol (AGENTS.md)",
-                    "capabilities": "Capacidades",
-                    "operating-loop": "Ciclo de trabajo (HEARTBEAT.md)",
-                    "tools": "Herramientas (TOOLS.md y permisos)",
-                    "skills": "Habilidades",
-                    "scope-advanced-prompts": "Instrucciones del Work",
-                    "scope-context": "Misión, idea o Work",
-                    "recent-activity": "Actividad reciente",
-                    "recent-runs": "Ejecuciones recientes",
-                    "output-contract": "Formato de la respuesta"
-                }
+                "retry": "Intentar de nuevo"
             },
             "createAgent": {
                 "titlePlaceholder": "Cargo (opcional)",
@@ -3195,13 +3182,13 @@
                         "role": "Rol (AGENTS.md)",
                         "capabilities": "Capacidades",
                         "operating-loop": "Ciclo de trabajo (HEARTBEAT.md)",
-                        "tools": "Notas sobre herramientas y permisos (TOOLS.md)",
+                        "tools": "Herramientas (TOOLS.md y permisos)",
                         "skills": "Habilidades",
-                        "scope-advanced-prompts": "Prompts del Work",
-                        "scope-context": "Misión, idea o Work del agente",
+                        "scope-advanced-prompts": "Instrucciones del Work",
+                        "scope-context": "Misión, idea o Work",
                         "recent-activity": "Actividad reciente",
                         "recent-runs": "Ejecuciones recientes",
-                        "output-contract": "Forma de la respuesta",
+                        "output-contract": "Formato de la respuesta",
                         "company-vision": "Visión de la empresa",
                         "memory-facts": "Datos guardados",
                         "files": "Archivos"

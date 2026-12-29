@@ -3117,20 +3117,7 @@
                 "skillsLeftOut": "Weggelassen, weil kein Platz mehr ist: {names}",
                 "loading": "Es wird gemessen, was der Agent liest…",
                 "loadFailed": "Es konnte nicht gemessen werden, was der Agent liest. Die Dateien selbst sind nicht betroffen.",
-                "retry": "Erneut versuchen",
-                "sections": {
-                    "identity": "Identität (SOUL.md)",
-                    "role": "Rolle (AGENTS.md)",
-                    "capabilities": "Funktionen",
-                    "operating-loop": "Arbeitsablauf (HEARTBEAT.md)",
-                    "tools": "Werkzeuge (TOOLS.md und Berechtigungen)",
-                    "skills": "Fähigkeiten",
-                    "scope-advanced-prompts": "Anweisungen des Works",
-                    "scope-context": "Mission, Idee oder Work",
-                    "recent-activity": "Letzte Aktivität",
-                    "recent-runs": "Letzte Ausführungen",
-                    "output-contract": "Antwortformat"
-                }
+                "retry": "Erneut versuchen"
             },
             "createAgent": {
                 "titlePlaceholder": "Position (optional)",
@@ -3195,13 +3182,13 @@
                         "role": "Rolle (AGENTS.md)",
                         "capabilities": "Funktionen",
                         "operating-loop": "Arbeitsablauf (HEARTBEAT.md)",
-                        "tools": "Hinweise zu Werkzeugen und Berechtigungen (TOOLS.md)",
+                        "tools": "Werkzeuge (TOOLS.md und Berechtigungen)",
                         "skills": "Fähigkeiten",
-                        "scope-advanced-prompts": "Prompts des Works",
-                        "scope-context": "Mission, Idee oder Work des Agenten",
-                        "recent-activity": "Letzte Aktivitäten",
-                        "recent-runs": "Letzte Läufe",
-                        "output-contract": "Form der Antwort",
+                        "scope-advanced-prompts": "Anweisungen des Works",
+                        "scope-context": "Mission, Idee oder Work",
+                        "recent-activity": "Letzte Aktivität",
+                        "recent-runs": "Letzte Ausführungen",
+                        "output-contract": "Antwortformat",
                         "company-vision": "Unternehmensvision",
                         "memory-facts": "Gespeicherte Fakten",
                         "files": "Dateien"

@@ -3086,20 +3086,7 @@
                 "skillsLeftOut": "Bị bỏ ra vì không đủ chỗ: {names}",
                 "loading": "Đang đo những gì Agent đọc…",
                 "loadFailed": "Không đo được những gì Agent đọc. Các tệp không bị ảnh hưởng.",
-                "retry": "Thử lại",
-                "sections": {
-                    "identity": "Danh tính (SOUL.md)",
-                    "role": "Vai trò (AGENTS.md)",
-                    "capabilities": "Khả năng",
-                    "operating-loop": "Vòng làm việc (HEARTBEAT.md)",
-                    "tools": "Công cụ (TOOLS.md và quyền)",
-                    "skills": "Skill",
-                    "scope-advanced-prompts": "Hướng dẫn của Work",
-                    "scope-context": "Sứ mệnh, Ý tưởng hoặc Work",
-                    "recent-activity": "Hoạt động gần đây",
-                    "recent-runs": "Lượt chạy gần đây",
-                    "output-contract": "Định dạng câu trả lời"
-                }
+                "retry": "Thử lại"
             },
             "createAgent": {
                 "titlePlaceholder": "Chức danh (không bắt buộc)",
@@ -3163,14 +3150,14 @@
                         "identity": "Danh tính (SOUL.md)",
                         "role": "Vai trò (AGENTS.md)",
                         "capabilities": "Khả năng",
-                        "operating-loop": "Chu trình làm việc (HEARTBEAT.md)",
-                        "tools": "Ghi chú về công cụ và quyền (TOOLS.md)",
+                        "operating-loop": "Vòng làm việc (HEARTBEAT.md)",
+                        "tools": "Công cụ (TOOLS.md và quyền)",
                         "skills": "Skill",
-                        "scope-advanced-prompts": "Prompt của Work",
-                        "scope-context": "Sứ mệnh, ý tưởng hoặc Work của Agent",
+                        "scope-advanced-prompts": "Hướng dẫn của Work",
+                        "scope-context": "Sứ mệnh, Ý tưởng hoặc Work",
                         "recent-activity": "Hoạt động gần đây",
-                        "recent-runs": "Các lượt chạy gần đây",
-                        "output-contract": "Dạng câu trả lời",
+                        "recent-runs": "Lượt chạy gần đây",
+                        "output-contract": "Định dạng câu trả lời",
                         "company-vision": "Tầm nhìn công ty",
                         "memory-facts": "Dữ kiện đã lưu",
                         "files": "Tệp"
