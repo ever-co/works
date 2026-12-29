@@ -66,7 +66,7 @@ Every transition is gated by the source status — you can't `resume` an already
 
 ### Run-now
 
-The **Run now** button on a Mission's detail page triggers a tick immediately, bypassing the cron schedule. For one-shot Missions this is the primary way to spawn Ideas; for scheduled Missions it does an out-of-band run while still honoring the [outstanding-Ideas cap](#outstanding-ideas-cap).
+The **Run now** button on a Mission's detail page triggers a tick immediately, bypassing the cron schedule. For one-shot Missions this is the primary way to spawn Ideas; for scheduled Missions it does an out-of-band run while still honoring the [outstanding-Ideas cap](#outstanding-ideas-cap). If the server does not answer, press **Check now** in the message and look at **Activity** before you run it again.
 
 ## Auto-build Works
 

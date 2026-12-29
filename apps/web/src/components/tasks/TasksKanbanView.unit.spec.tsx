@@ -5,6 +5,7 @@ import { NextIntlClientProvider } from 'next-intl';
 import messages from '../../../messages/en.json';
 import { runTaskAction } from '@/app/actions/tasks';
 import type { Task, TaskStatus } from '@/lib/api/tasks';
+import { lostConnection, noAnswerToChange } from '@/lib/__tests__/lost-connection';
 import { TasksKanbanView, type TasksKanbanViewProps } from './TasksKanbanView';
 
 /**
@@ -80,6 +81,21 @@ describe('TasksKanbanView', () => {
         listTaskRunCandidatesAction.mockReset().mockResolvedValue([{ source: 'task' }]);
         runTasksBatchAction.mockReset();
         toastError.mockReset();
+    });
+
+    it('says that the runs may have started when "Run all" gets no answer', async () => {
+        runTasksBatchAction.mockRejectedValue(lostConnection());
+        renderBoard({ tasks: [task()] });
+        const runAll = within(column('todo')).getByRole('button', { name: 'Run all' });
+        fireEvent.click(runAll);
+
+        await waitFor(() =>
+            expect(toastError).toHaveBeenCalledWith(
+                noAnswerToChange,
+                expect.objectContaining({ description: 'It may have started all the same.' }),
+            ),
+        );
+        expect(runTasksBatchAction).toHaveBeenCalledTimes(1);
     });
 
     describe('with server totals', () => {

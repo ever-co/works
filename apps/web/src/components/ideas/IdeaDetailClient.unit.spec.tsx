@@ -78,6 +78,8 @@ vi.mock('./BuildIdeaDialog', () => ({
         ) : null,
 }));
 
+import { lostConnection } from '@/lib/__tests__/lost-connection';
+import { getProposalAction } from '@/app/actions/dashboard/work-proposals';
 import { IdeaDetailClient } from './IdeaDetailClient';
 import type { IdeaWorkLink, WorkProposal } from '@/lib/api/work-proposals';
 import type { Agent } from '@/lib/api/agents';
@@ -300,6 +302,22 @@ describe('IdeaDetailClient', () => {
         expect(screen.getByTestId('idea-retry-button')).toBeInTheDocument();
         expect(screen.queryByTestId('idea-build-button')).not.toBeInTheDocument();
         expect(screen.getByTestId('idea-failure')).toHaveTextContent('Upstream 429');
+    });
+
+    it('offers to look, not to build again, when a retry gets no answer', async () => {
+        retryIdeaMock.mockRejectedValue(lostConnection());
+        vi.mocked(getProposalAction).mockResolvedValue({ ...baseIdea, status: 'building' });
+        render(<IdeaDetailClient idea={{ ...baseIdea, status: 'failed' }} />);
+        fireEvent.click(screen.getByTestId('idea-retry-button'));
+
+        await waitFor(() => expect(toastErrorMock).toHaveBeenCalled());
+        const [text, options] = toastErrorMock.mock.calls[0];
+        expect(text).toBe('noAnswerToChange');
+        expect(options.description).toBe('mayHaveStarted');
+
+        options.action.onClick();
+        expect(await screen.findByTestId('idea-live-cta')).toBeInTheDocument();
+        expect(retryIdeaMock).toHaveBeenCalledTimes(1);
     });
 
     it('hides build actions while a build is in flight', () => {

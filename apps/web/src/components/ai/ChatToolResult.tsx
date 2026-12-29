@@ -5,6 +5,7 @@ import { getPathname, Link, usePathname } from '@/i18n/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { useRouter } from 'nextjs-toploader/app';
 import { cn } from '@/lib/utils/cn';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import {
     ExternalLink,
     FolderOpen,
@@ -737,6 +738,7 @@ function Stats({ output }: { output: unknown }) {
 
 function GitConnection({ output }: { output: unknown }) {
     const t = useTranslations('dashboard.aiChat');
+    const answerOf = useAnswerOf();
     const data = output as GitConnectionOutput;
     const pathname = usePathname();
     const [pendingId, setPendingId] = useState<string | null>(null);
@@ -761,7 +763,9 @@ function GitConnection({ output }: { output: unknown }) {
     const handleConnect = (providerId: string) => {
         setPendingId(providerId);
         startTransition(async () => {
-            const result = await connectOAuthProvider(providerId, pathname);
+            const result = await answerOf(connectOAuthProvider(providerId, pathname), {
+                canRepeat: true,
+            });
             if (result.success && result.url) {
                 window.location.href = result.url;
             } else {

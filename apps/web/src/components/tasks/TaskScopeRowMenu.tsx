@@ -7,6 +7,8 @@ import { toast } from 'sonner';
 import { useRouter } from '@/i18n/navigation';
 import { cn } from '@/lib/utils/cn';
 import type { TaskScopeKey } from '@/lib/api/tasks.shared';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 import { unassignTaskFromScopeAction } from '@/app/actions/tasks';
 import { Button } from '@/components/ui/button';
 import {
@@ -54,6 +56,7 @@ export function TaskScopeRowMenu({
     className?: string;
 }) {
     const t = useTranslations('dashboard.tasksPage.scopedSection');
+    const answerOf = useAnswerOf();
     const router = useRouter();
     const [confirmOpen, setConfirmOpen] = useState(false);
     const [error, setError] = useState<string | null>(null);
@@ -71,7 +74,13 @@ export function TaskScopeRowMenu({
     const confirmRemove = () => {
         setError(null);
         startTransition(async () => {
-            const result = await unassignTaskFromScopeAction(taskId, scopeKey, scopeId);
+            const result = await answerOf(unassignTaskFromScopeAction(taskId, scopeKey, scopeId), {
+                canRepeat: true,
+            });
+            if (isLostAnswer(result)) {
+                setError(result.error);
+                return;
+            }
             if (!result.ok) {
                 setError(result.message || t('removeFailed'));
                 return;

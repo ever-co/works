@@ -50,6 +50,9 @@ import type {
     UpdateMissionInput,
 } from '@/lib/api/missions';
 import type { WorkProposal } from '@/lib/api/work-proposals';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { useLostStartToast } from '@/lib/hooks/use-lost-start-toast';
+import { isLostAnswer } from '@/lib/lost-answer';
 import { readableErrorMessage } from '@/lib/readable-error-message';
 import { IdeaCard } from '@/components/ideas';
 import { MissionAttachedWorksPanel, type AttachableWorkOption } from './MissionAttachedWorksPanel';
@@ -210,6 +213,8 @@ export function MissionDetailClient({
     canEdit = true,
 }: MissionDetailClientProps) {
     const t = useTranslations('dashboard.missionDetail');
+    const answerOf = useAnswerOf();
+    const tellLostStart = useLostStartToast();
     const router = useRouter();
 
     const [mission, setMission] = useState<Mission>(initial);
@@ -319,7 +324,11 @@ export function MissionDetailClient({
     const transition = (verb: 'pause' | 'resume' | 'complete', action: () => Promise<Mission>) => {
         startLifecycle(async () => {
             try {
-                const updated = await action();
+                const updated = await answerOf(action(), { canRepeat: true });
+                if (isLostAnswer(updated)) {
+                    toast.error(updated.error);
+                    return;
+                }
                 setMission(updated);
                 noteNewActivity();
                 toast.success(t(`toasts.${verb}d`));
@@ -358,10 +367,19 @@ export function MissionDetailClient({
         });
     };
 
+    const lookForRun = () => {
+        noteNewActivity();
+        router.refresh();
+    };
+
     const runNow = () => {
         startRunNow(async () => {
             try {
-                const result = await runMissionNowAction(mission.id);
+                const result = await answerOf(runMissionNowAction(mission.id));
+                if (isLostAnswer(result)) {
+                    tellLostStart(result.error, lookForRun);
+                    return;
+                }
                 noteNewActivity();
                 // APW-08 (review of #3061) — a `both` Mission that spawned Ideas AND filed Tasks
                 // says so, instead of naming only the Ideas half.
