@@ -285,7 +285,9 @@ A **Project** is a Work for tasks and people only, such as an office move: it ha
 | **Project name**           | Yes      | `Office move`        |
 | **Description (optional)** | No       | `Done by 31 January` |
 
-Pressing **Create project** opens the new Project. Its pages leave out what needs a repository: the Items, Pull requests, Knowledge base, Generator and Deploy tabs, and the matching settings. To see your Projects together, choose **Project** in the type filter on `/works`.
+The description can have up to 2,000 characters and keeps its line breaks, also when you change it later in the settings of the Project. Other Works have one line of up to 500 characters.
+
+Pressing **Create project** opens the new Project. Its pages leave out what needs a repository: the Items, Pull requests, Knowledge base, Generator and Deploy tabs, and the matching settings. To see your Projects together, choose **Project** in the type filter on `/works`. The board shows them in a column of their own, **Projects**, which is there only when you have one.
 
 The button and the page are there only when the API runs with `EVER_WORKS_PROJECT_WORKS_ENABLED=true`. Without it, `/works/new/project` answers "not found".
 
