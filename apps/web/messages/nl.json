@@ -1205,6 +1205,7 @@
                 "send_message": "Bericht versturen",
                 "budget_override": "Budgetoverschrijving",
                 "merge_pull_request": "Pull request samenvoegen",
+                "publish": "Publiceren",
                 "other": "Actie"
             },
             "riskFlags": {
@@ -1225,6 +1226,49 @@
             "proposal": {
                 "fileEdit": "Voorgestelde nieuwe versie van {file} ({bytes} bytes): wordt precies zo opgeslagen als hier getoond wanneer je goedkeurt",
                 "escalation": "Sluit escalatie {id}. Door goed te keuren start het werk dat erop wachtte niet opnieuw."
+            },
+            "held": {
+                "heading": "Wat de agent wil doen",
+                "waiting": "Wacht op je ja tot {date}.",
+                "running": "Goedgekeurd. Het wordt nu gedaan.",
+                "done": "Gedaan, {date}.",
+                "failed": "Het kon niet worden gedaan: {reason}",
+                "expired": "Niemand antwoordde op tijd. Het is vervallen en er is niets gebeurd.",
+                "switchedOff": "Dit soort werk staat nu uit. Het is vervallen en er is niets gebeurd.",
+                "rejected": "Afgewezen. Er is niets gebeurd.",
+                "changed": "Dit is sindsdien veranderd. Kijk nog eens en bevestig.",
+                "change": {
+                    "branchMoved": "De branch heeft nieuwe commits sinds de agent dit schreef."
+                },
+                "approveSend": "Goedkeuren en versturen",
+                "approvePublish": "Goedkeuren en publiceren",
+                "confirmSend": "Bevestigen en versturen",
+                "confirmPublish": "Bevestigen en publiceren",
+                "approved": "Goedgekeurd. Het wordt nu gedaan.",
+                "unreadable": "Wat deze beslissing doet kon niet worden gelezen. Lees het voordat je antwoordt.",
+                "readAgain": "Opnieuw lezen",
+                "rest": "Gaat ook mee ({count})",
+                "line": {
+                    "to": "Aan",
+                    "cc": "Kopie",
+                    "bcc": "Blinde kopie",
+                    "subject": "Onderwerp",
+                    "channelId": "Kanaal",
+                    "branch": "Branch",
+                    "message": "Commitbericht",
+                    "title": "Titel",
+                    "head": "Van branch",
+                    "base": "Naar branch"
+                },
+                "problem": {
+                    "contentChanged": "De inhoud is gewijzigd nadat het was gestopt. Vraag het de agent opnieuw.",
+                    "switchedOff": "Dit soort werk staat nu uit. Je wijzigt het niveau in Instellingen → Veiligheid.",
+                    "paused": "Het werk is gepauzeerd. Start het weer en vraag het de agent nog een keer.",
+                    "checkedByInbox": "De inbox van de agent controleert elk bericht. Dit bericht wacht daar als eigen beslissing.",
+                    "agentGone": "De agent is verwijderd.",
+                    "toolGone": "De agent mag dit niet meer. Controleer de rechten en vraag het opnieuw.",
+                    "interrupted": "De server stopte halverwege. Controleer of het is gedaan voordat je de agent opnieuw vraagt."
+                }
             }
         },
         "inbox": {
@@ -3280,7 +3324,7 @@
                 "subtitle": "Hier kun je alleen beperken. Mag een agent meer doen, wijzig dan de ladder van de werkruimte.",
                 "openLadder": "Ladder van de werkruimte openen",
                 "startingNote": "Waar een startinstelling nog niet wordt afgedwongen, doet {agent} dat soort werk zoals nu. Kies hier een trede om die alleen voor {agent} te laten gelden.",
-                "heldNote": "Een gestopte actie op een van je computers wacht in Mijn beslissingen en wordt uitgevoerd zodra je haar goedkeurt. Elke andere gestopte actie staat in Instellingen → Veiligheid en wordt later niet vanzelf uitgevoerd.",
+                "heldNote": "Een gestopt bericht naar buiten, een commit of een pull request wacht 14 dagen in ‘Mijn beslissingen’ met precies die inhoud. Keur je het goed, dan gebeurt precies dat, één keer. Een gestopte actie op een van je computers wacht daar ook. Elke andere gestopte actie, zoals iets verwijderen of tegoed uitgeven, wordt genoteerd in Instellingen → Veiligheid en loopt later niet vanzelf.",
                 "guardrails": "Wat deze agent voorstelt volgt ook zijn vangrails. Spreken ze elkaar tegen, dan geldt de strengste regel.",
                 "openGuardrails": "Vangrails openen",
                 "count": "Ingesteld voor deze agent: {count} van {total} soorten werk",
@@ -9210,7 +9254,7 @@
                     "title": "De vertrouwensladder",
                     "subtitle": "Eén trede tegelijk. Niets klimt vanzelf.",
                     "notEnforcedNote": "Een startinstelling wordt nog niet afgedwongen. Tot je zelf een trede kiest, doen je agenten dit soort werk zoals nu.",
-                    "heldNote": "Een gestopte actie op een van je computers wacht in Mijn beslissingen en wordt uitgevoerd zodra je haar goedkeurt. Elke andere gestopte actie staat hieronder en wordt later niet vanzelf uitgevoerd.",
+                    "heldNote": "Een gestopt bericht naar buiten, een commit of een pull request wacht 14 dagen in ‘Mijn beslissingen’ met precies die inhoud. Keur je het goed, dan gebeurt precies dat, één keer. Een gestopte actie op een van je computers wacht daar ook. Elke andere gestopte actie, zoals iets verwijderen of tegoed uitgeven, wordt hieronder genoteerd en loopt later niet vanzelf.",
                     "loadError": "We konden de vertrouwensladder niet laden.",
                     "columnWork": "Wat de agent wil doen",
                     "columnStatus": "Status",

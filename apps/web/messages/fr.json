@@ -1205,6 +1205,7 @@
                 "send_message": "Envoyer un message",
                 "budget_override": "Dépassement de budget",
                 "merge_pull_request": "Fusionner la pull request",
+                "publish": "Publier",
                 "other": "Action"
             },
             "riskFlags": {
@@ -1225,6 +1226,49 @@
             "proposal": {
                 "fileEdit": "Nouvelle version proposée de {file} ({bytes} octets) : enregistrée exactement telle qu’affichée si vous approuvez",
                 "escalation": "Clôt l’escalade {id}. L’approbation ne relance pas le travail qui l’attendait."
+            },
+            "held": {
+                "heading": "Ce que l’agent veut faire",
+                "waiting": "Attend votre accord jusqu’au {date}.",
+                "running": "Approuvé. C’est en cours.",
+                "done": "Fait, {date}.",
+                "failed": "Cela n’a pas pu être fait : {reason}",
+                "expired": "Personne n’a répondu à temps : l’action a été abandonnée et rien ne s’est passé.",
+                "switchedOff": "Ce type de travail est désactivé : l’action a été abandonnée et rien ne s’est passé.",
+                "rejected": "Refusé. Rien ne s’est passé.",
+                "changed": "Cela a changé depuis. Regardez à nouveau et confirmez.",
+                "change": {
+                    "branchMoved": "La branche a de nouveaux commits depuis que l’agent a écrit ceci."
+                },
+                "approveSend": "Approuver et envoyer",
+                "approvePublish": "Approuver et publier",
+                "confirmSend": "Confirmer et envoyer",
+                "confirmPublish": "Confirmer et publier",
+                "approved": "Approuvé. C’est en cours.",
+                "unreadable": "Impossible de lire ce que ferait cette décision. Lisez-la avant de répondre.",
+                "readAgain": "Relire",
+                "rest": "Part aussi avec ({count})",
+                "line": {
+                    "to": "À",
+                    "cc": "Copie",
+                    "bcc": "Copie cachée",
+                    "subject": "Objet",
+                    "channelId": "Canal",
+                    "branch": "Branche",
+                    "message": "Message du commit",
+                    "title": "Titre",
+                    "head": "Depuis la branche",
+                    "base": "Vers la branche"
+                },
+                "problem": {
+                    "contentChanged": "Le contenu a été modifié après l’arrêt. Redemandez à l’agent.",
+                    "switchedOff": "Ce type de travail est désactivé. Le niveau se change dans Paramètres → Sécurité des agents.",
+                    "paused": "Le travail est en pause. Relancez-le et redemandez à l’agent.",
+                    "checkedByInbox": "La boîte de l’agent vérifie chaque message : celui-ci y attend comme une décision à part.",
+                    "agentGone": "L’agent a été supprimé.",
+                    "toolGone": "L’agent n’a plus ce droit. Vérifiez ses autorisations et redemandez-lui.",
+                    "interrupted": "Le serveur s’est arrêté en plein milieu. Vérifiez si c’est fait avant de redemander à l’agent."
+                }
             }
         },
         "inbox": {
@@ -3311,7 +3355,7 @@
                 "subtitle": "Ici, vous pouvez seulement restreindre. Pour qu’un agent puisse en faire plus, modifiez l’échelle de l’espace de travail.",
                 "openLadder": "Ouvrir l’échelle de l’espace de travail",
                 "startingNote": "Quand un réglage de départ n’est pas encore appliqué, {agent} fait ce type de travail comme aujourd’hui. Choisissez un échelon ici pour l’appliquer seulement à {agent}.",
-                "heldNote": "Une action arrêtée sur l’un de vos ordinateurs attend dans Mes décisions et s’exécute dès que vous l’approuvez. Toute autre action arrêtée est notée dans Paramètres → Sécurité des agents et ne s’exécute pas d’elle-même plus tard.",
+                "heldNote": "Un message arrêté vers l’extérieur, un commit ou une pull request attend 14 jours dans « Mes décisions » avec son contenu exact. Si vous l’approuvez, c’est exactement cela qui est fait, une seule fois. Une action arrêtée sur l’un de vos ordinateurs y attend aussi. Toute autre action arrêtée, comme supprimer quelque chose ou dépenser des crédits, est notée dans Paramètres → Sécurité des agents et ne s’exécute pas plus tard d’elle-même.",
                 "guardrails": "Ce que propose cet agent suit aussi ses garde-fous. En cas de désaccord, la règle la plus stricte l’emporte.",
                 "openGuardrails": "Ouvrir les garde-fous",
                 "count": "Défini pour cet agent : {count} types de travail sur {total}",
@@ -9593,7 +9637,7 @@
                     "title": "L’échelle de confiance",
                     "subtitle": "Un échelon à la fois. Rien ne monte tout seul.",
                     "notEnforcedNote": "Un réglage de départ n’est pas encore appliqué. Tant que vous n’avez pas choisi vous-même un échelon, vos agents font ce type de travail comme aujourd’hui.",
-                    "heldNote": "Une action arrêtée sur l’un de vos ordinateurs attend dans Mes décisions et s’exécute dès que vous l’approuvez. Toute autre action arrêtée est notée ci-dessous et ne s’exécute pas d’elle-même plus tard.",
+                    "heldNote": "Un message arrêté vers l’extérieur, un commit ou une pull request attend 14 jours dans « Mes décisions » avec son contenu exact. Si vous l’approuvez, c’est exactement cela qui est fait, une seule fois. Une action arrêtée sur l’un de vos ordinateurs y attend aussi. Toute autre action arrêtée, comme supprimer quelque chose ou dépenser des crédits, est notée ci-dessous et ne s’exécute pas plus tard d’elle-même.",
                     "loadError": "Nous n’avons pas pu charger l’échelle de confiance.",
                     "columnWork": "Ce que l’agent veut faire",
                     "columnStatus": "État",

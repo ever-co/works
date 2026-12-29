@@ -1205,6 +1205,7 @@
                 "send_message": "Invia messaggio",
                 "budget_override": "Sostituzione del budget",
                 "merge_pull_request": "Unisci la pull request",
+                "publish": "Pubblica",
                 "other": "Azione"
             },
             "riskFlags": {
@@ -1225,6 +1226,49 @@
             "proposal": {
                 "fileEdit": "Nuova versione proposta di {file} ({bytes} byte): se approvi, viene scritta esattamente come mostrato",
                 "escalation": "Chiude la richiesta di intervento {id}. L’approvazione non riavvia il lavoro che era in attesa."
+            },
+            "held": {
+                "heading": "Cosa vuole fare l’agente",
+                "waiting": "Attende il tuo sì fino al {date}.",
+                "running": "Approvato. È in corso.",
+                "done": "Fatto, {date}.",
+                "failed": "Non è stato possibile farlo: {reason}",
+                "expired": "Nessuno ha risposto in tempo: è stato scartato e non è successo nulla.",
+                "switchedOff": "Questo tipo di lavoro ora è disattivato: è stato scartato e non è successo nulla.",
+                "rejected": "Rifiutato. Non è successo nulla.",
+                "changed": "Da allora è cambiato. Guarda di nuovo e conferma.",
+                "change": {
+                    "branchMoved": "Il branch ha nuovi commit da quando l’agente ha scritto questo."
+                },
+                "approveSend": "Approva e invia",
+                "approvePublish": "Approva e pubblica",
+                "confirmSend": "Conferma e invia",
+                "confirmPublish": "Conferma e pubblica",
+                "approved": "Approvato. È in corso.",
+                "unreadable": "Non è stato possibile leggere cosa farebbe questa decisione. Leggila prima di rispondere.",
+                "readAgain": "Leggi di nuovo",
+                "rest": "Va insieme anche questo ({count})",
+                "line": {
+                    "to": "A",
+                    "cc": "Copia",
+                    "bcc": "Copia nascosta",
+                    "subject": "Oggetto",
+                    "channelId": "Canale",
+                    "branch": "Branch",
+                    "message": "Messaggio del commit",
+                    "title": "Titolo",
+                    "head": "Dal branch",
+                    "base": "Nel branch"
+                },
+                "problem": {
+                    "contentChanged": "Il contenuto è stato modificato dopo il blocco. Chiedi di nuovo all’agente.",
+                    "switchedOff": "Questo tipo di lavoro ora è disattivato. Il livello si cambia in Impostazioni → Sicurezza degli agenti.",
+                    "paused": "Il lavoro è in pausa. Riavvialo e chiedi ancora una volta all’agente.",
+                    "checkedByInbox": "La casella dell’agente controlla ogni messaggio, quindi questo attende lì come decisione a sé.",
+                    "agentGone": "L’agente è stato eliminato.",
+                    "toolGone": "L’agente non può più farlo. Controlla le sue autorizzazioni e chiedi di nuovo.",
+                    "interrupted": "Il server si è fermato a metà. Verifica se è stato fatto prima di chiedere di nuovo all’agente."
+                }
             }
         },
         "inbox": {
@@ -3280,7 +3324,7 @@
                 "subtitle": "Qui puoi solo restringere. Per permettere di più a un agente, modifica la scala del workspace.",
                 "openLadder": "Apri la scala del workspace",
                 "startingNote": "Dove un’impostazione iniziale non è ancora applicata, {agent} continua a fare quel tipo di lavoro come oggi. Scegli qui un livello per applicarlo solo a {agent}.",
-                "heldNote": "Un’azione fermata su uno dei tuoi computer aspetta in Le mie decisioni e viene eseguita appena la approvi. Ogni altra azione fermata è annotata in Impostazioni → Sicurezza degli agenti e non viene eseguita da sola in seguito.",
+                "heldNote": "Un messaggio fermato verso l’esterno, un commit o una pull request attende 14 giorni in “Le mie decisioni” con il suo contenuto esatto. Se lo approvi, viene fatto esattamente quello, una volta. Anche un’azione fermata su uno dei tuoi computer attende lì. Ogni altra azione fermata, come eliminare qualcosa o spendere crediti, viene annotata in Impostazioni → Sicurezza degli agenti e non parte più tardi da sola.",
                 "guardrails": "Anche ciò che questo agente propone segue i suoi guardrail. Se non concordano, vale la regola più severa.",
                 "openGuardrails": "Apri i guardrail",
                 "count": "Impostati per questo agente: {count} tipi di lavoro su {total}",
@@ -9210,7 +9254,7 @@
                     "title": "La scala della fiducia",
                     "subtitle": "Un livello alla volta. Nulla sale da solo.",
                     "notEnforcedNote": "Un’impostazione iniziale non è ancora applicata. Finché non scegli tu un livello, i tuoi agenti continuano a fare questo tipo di lavoro come oggi.",
-                    "heldNote": "Un’azione fermata su uno dei tuoi computer aspetta in Le mie decisioni e viene eseguita appena la approvi. Ogni altra azione fermata è annotata qui sotto e non viene eseguita da sola in seguito.",
+                    "heldNote": "Un messaggio fermato verso l’esterno, un commit o una pull request attende 14 giorni in “Le mie decisioni” con il suo contenuto esatto. Se lo approvi, viene fatto esattamente quello, una volta. Anche un’azione fermata su uno dei tuoi computer attende lì. Ogni altra azione fermata, come eliminare qualcosa o spendere crediti, viene annotata qui sotto e non parte più tardi da sola.",
                     "loadError": "Non siamo riusciti a caricare la scala della fiducia.",
                     "columnWork": "Che cosa vuole fare l’agente",
                     "columnStatus": "Stato",
