@@ -31,6 +31,9 @@ interface Options {
     digest?: string;
     via?: string;
     publisherKey?: string;
+    publisherSha256?: string;
+    resource?: string;
+    approvePlan?: string;
     rememberPublisher?: boolean;
     requireAssetDigest?: boolean;
     releaseFile?: string;
@@ -70,15 +73,37 @@ export async function installRelease(url: string, options: Options): Promise<voi
     if (options.via !== 'one') usage('Select the release installer explicitly with --via one.');
     if (options.publisherKey === '' || options.releaseFile === '')
         usage('Supply a nonempty file path.');
-    if (options.rememberPublisher && (!options.publisherKey || options.target || options.dryRun))
-        usage('Use --remember-publisher with --publisher-key on a local install only.');
+    const remote = options.resource !== undefined || options.target !== undefined;
+    if (options.publisherSha256 !== undefined) {
+        if (!/^(?:sha256:)?[a-fA-F0-9]{64}$/.test(options.publisherSha256))
+            usage('Supply the full 64-digit SHA-256 of the publisher DER public key.');
+        if (options.publisherKey || options.releaseFile)
+            usage('Use --publisher-sha256 online without --publisher-key or --release-file.');
+    }
+    if (
+        options.rememberPublisher &&
+        (!(options.publisherKey || options.publisherSha256) || remote || options.dryRun)
+    )
+        usage('Remember a publisher only on a local install with an explicit key or fingerprint.');
     if (options.requireAssetDigest && options.releaseFile)
         usage('GitHub asset verification requires an online release. Omit --release-file.');
-    if (options.target && options.local) usage('Choose one of --local or --target.');
+    if ((remote && options.local) || (options.target && options.resource))
+        usage('Choose only one of --local, --target or --resource.');
+    if (
+        options.resource !== undefined &&
+        !/^res_[0-7][0-9A-HJKMNP-TV-Z]{25}$/.test(options.resource)
+    )
+        usage('Supply the exact One resource ID starting with res_.');
+    if (
+        options.approvePlan !== undefined &&
+        (!options.resource || options.dryRun || !/^sha256:[a-f0-9]{64}$/.test(options.approvePlan))
+    )
+        usage('Use --approve-plan with --resource and the planHash from a previous dry run.');
     if (options.target !== undefined && !/^tgt_[a-zA-Z0-9_-]{1,124}$/.test(options.target))
         usage('Supply a One target ID starting with tgt_.');
     const args = ['install', releaseUrl(url)];
     if (options.publisherKey) args.push('--publisher-key', resolve(options.publisherKey));
+    if (options.publisherSha256) args.push('--publisher-sha256', options.publisherSha256);
     if (options.rememberPublisher) args.push('--remember-publisher');
     if (options.requireAssetDigest) args.push('--require-asset-digest');
     if (options.digest !== undefined) {
@@ -88,6 +113,8 @@ export async function installRelease(url: string, options: Options): Promise<voi
     }
     if (options.releaseFile) args.push('--release-file', resolve(options.releaseFile));
     if (options.target) args.push('--target', options.target);
+    if (options.resource) args.push('--resource', options.resource);
+    if (options.approvePlan) args.push('--approve-plan', options.approvePlan);
     if (options.local) args.push('--local');
     if (options.dryRun) args.push('--dry-run');
     if (options.json) args.push('--json');
@@ -95,7 +122,7 @@ export async function installRelease(url: string, options: Options): Promise<voi
     const exit = await new Promise<number>((resolveExit, reject) => {
         const child = spawn('ever-one', args, {
             cwd: workingDirectory,
-            env: options.target ? targetEnvironment : environment,
+            env: remote ? targetEnvironment : environment,
             shell: false,
             stdio: 'inherit',
         });

@@ -7,6 +7,9 @@ const launch = vi.hoisted(() => vi.fn());
 vi.mock('node:child_process', () => ({ spawn: launch }));
 const url = 'https://github.com/example/notes';
 const opts = { via: 'one', publisherKey: 'key with spaces.pub' };
+const resource = 'res_01ARZ3NDEKTSV4RRFFQ69G5FAV';
+const approvePlan = 'sha256:' + 'b'.repeat(64);
+const publisherSha256 = 'a'.repeat(64);
 const exit = process.exitCode;
 afterEach(() => {
     launch.mockReset();
@@ -102,6 +105,73 @@ describe('independent publisher release', () => {
         await running;
     });
 
+    it('sends a trusted fingerprint locally without forwarding platform credentials', async () => {
+        vi.stubEnv('ONE_API_KEY', 'one-only');
+        vi.stubEnv('ONE_URL', 'https://one.example');
+        vi.resetModules();
+        const installer = await import('../install');
+        const child = new EventEmitter();
+        launch.mockReturnValue(child);
+        const running = installer.installRelease(url, {
+            via: 'one',
+            publisherSha256,
+            rememberPublisher: true,
+            local: true,
+        });
+        expect(launch.mock.calls[0][1]).toEqual([
+            'install',
+            url,
+            '--publisher-sha256',
+            publisherSha256,
+            '--remember-publisher',
+            '--local',
+        ]);
+        expect(launch.mock.calls[0][2].env).not.toHaveProperty('ONE_API_KEY');
+        expect(launch.mock.calls[0][2].env).not.toHaveProperty('ONE_URL');
+        child.emit('close', 0);
+        await running;
+    });
+
+    it('plans and confirms a single One resource with the exact returned hash', async () => {
+        vi.stubEnv('ONE_API_KEY', 'one-only');
+        vi.stubEnv('ONE_URL', 'https://one.example');
+        vi.stubEnv('EVER_WORKS_TOKEN', 'never-forward');
+        vi.resetModules();
+        const installer = await import('../install');
+        const options = {
+            via: 'one',
+            publisherSha256: 'sha256:' + publisherSha256,
+            resource,
+            json: true,
+        };
+        const args = [
+            'install',
+            url,
+            '--publisher-sha256',
+            options.publisherSha256,
+            '--resource',
+            resource,
+        ];
+        const checking = new EventEmitter();
+        launch.mockReturnValue(checking);
+        const dry = installer.installRelease(url, { ...options, dryRun: true });
+        expect(launch.mock.calls[0][1]).toEqual([...args, '--dry-run', '--json']);
+        expect(launch.mock.calls[0][2].env).toMatchObject({
+            ONE_API_KEY: 'one-only',
+            ONE_URL: 'https://one.example',
+        });
+        expect(launch.mock.calls[0][2].env).not.toHaveProperty('EVER_WORKS_TOKEN');
+        checking.emit('close', 0);
+        await dry;
+        const confirming = new EventEmitter();
+        launch.mockReturnValue(confirming);
+        const applied = installer.installRelease(url, { ...options, approvePlan });
+        expect(launch.mock.calls[1][1]).toEqual([...args, '--approve-plan', approvePlan, '--json']);
+        confirming.emit('close', 1);
+        await applied;
+        expect(process.exitCode).toBe(1);
+    });
+
     it('rejects invalid publisher, target and metadata combinations', async () => {
         for (const options of [
             { via: 'one', rememberPublisher: true },
@@ -112,6 +182,19 @@ describe('independent publisher release', () => {
             { ...opts, target: '' },
             { ...opts, publisherKey: '' },
             { ...opts, releaseFile: '' },
+            { ...opts, resource: '' },
+            { ...opts, resource: 'res_short' },
+            { ...opts, resource: 'res_8' + 'A'.repeat(25) },
+            { ...opts, resource, target: 'tgt_prod' },
+            { ...opts, resource, local: true },
+            { ...opts, resource, rememberPublisher: true },
+            { ...opts, resource, approvePlan, dryRun: true },
+            { ...opts, resource, approvePlan: 'wrong' },
+            { ...opts, approvePlan },
+            { ...opts, publisherSha256 },
+            { via: 'one', publisherSha256, releaseFile: 'offline.json' },
+            { via: 'one', publisherSha256: publisherSha256.slice(0, 16) },
+            { via: 'one', publisherSha256: 'x'.repeat(64) },
         ]) {
             await expect(installRelease(url, options)).rejects.toMatchObject({ exitCode: 2 });
         }

@@ -61,18 +61,21 @@ command('dev', 'Serve public/ on loopback without executing project scripts')
 
 command(
     'install <github-url>',
-    'Install a signed GitHub release with Ever One. Never builds source.',
+    'Install a signed GitHub release through Ever One without checking out its repository.',
 )
     .option('--via <product>', 'Explicit installer: one')
     .option(
         '--publisher-key <file>',
         'Trusted public PEM, optional after remembering the publisher',
     )
+    .option('--publisher-sha256 <fingerprint>', 'Full SHA-256 of the publisher DER public key')
     .option('--remember-publisher', 'Trust the supplied key for future installs of this repository')
     .option('--release-file <file>', 'Use a downloaded release for offline verification')
     .option('--require-asset-digest', 'Also verify GitHub release metadata and asset digest')
     .option('--digest <sha256>', 'Require this reviewed package digest')
     .option('--target <id>', 'Ever One container target (tgt_…, uses ONE_URL and ONE_API_KEY)')
+    .option('--resource <id>', 'Existing One static resource (res_…, uses ONE_URL and ONE_API_KEY)')
+    .option('--approve-plan <sha256>', 'Approve exactly the planHash from a resource dry run')
     .option('--local', 'Run on loopback in the foreground')
     .option('--dry-run', 'Verify and plan without deploying')
     .action((url, options) => runApp(options.json, () => installRelease(url, options)));

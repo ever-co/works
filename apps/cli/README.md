@@ -57,33 +57,99 @@ aliases or custom tags. Deployment readiness depends on the selected server and 
 
 ## Install a signed release
 
-Use a public GitHub repository and a publisher's P-256 public key obtained through
-a trusted channel. No catalog entry or Git connection is needed. Install a version
-of `ever-one` that supports `install` on your PATH. With the example publisher's
-trusted key in `publisher.pem`, verify the release before starting it on loopback.
+Install a version of `ever-one` that supports `install` on your PATH.
+Use a public GitHub repository and the publisher's full public key fingerprint
+obtained independently. Local installation needs no catalog entry, login or Git
+connection. For the example release, One reads `publisher.pem` from the exact tag
+and checks its DER SHA-256 fingerprint before verifying the signed files.
 
 ```bash
-works apps install https://github.com/ever-co/one-app-example/releases/tag/v1.0.0 --via one --publisher-key publisher.pem --dry-run
-works apps install https://github.com/ever-co/one-app-example/releases/tag/v1.0.0 --via one --publisher-key publisher.pem --local --digest sha256:d27e82d8a6dc2fa06e46de109a163f8606c46f6dec1ff10dceff7b77aa200e8f
+repo=https://github.com/ever-co/one-app-example/releases/tag/v1.0.0
+key=361043043e1dc834192949c2151d35fba68c982c7670fa8eda163de73a571454
+works apps install "$repo" --via one --publisher-sha256 "$key" --dry-run
+works apps install "$repo" --via one --publisher-sha256 "$key" --local --digest sha256:d27e82d8a6dc2fa06e46de109a163f8606c46f6dec1ff10dceff7b77aa200e8f
 ```
 
-Use the reviewed package digest to pin the exact bytes. To trust the same key for
-future installs of this repository, add `--remember-publisher` to the local install
-with `--publisher-key`. Then `works apps install https://github.com/ever-co/one-app-example --via one`
+Use the reviewed package digest to pin the exact bytes. If you have the trusted
+P-256 public key locally, replace `--publisher-sha256 "$key"` with
+`--publisher-key publisher.pem`. To trust the same key for future installs of this
+repository, add `--remember-publisher` to the local install with either form
+of publisher identification.
+Then `works apps install https://github.com/ever-co/one-app-example --via one`
 checks the latest signed release against the saved key. Without a trusted key the
 installer requests approval. An absolute path in the shell's `ONE_APP_PUBLISHER_KEY`
 can also supply a trusted PEM when no repository key has been saved.
 
-For offline verification add `--release-file /path/to/ever-app-release.json`.
+For offline verification, supply a trusted PEM or a previously saved key and
+add `--release-file /path/to/ever-app-release.json`.
 For online verification, `--require-asset-digest` additionally checks the GitHub
 asset metadata and SHA-256 using REST API quota. If verification fails the
 installer stops. It never switches to a source build.
 
-For a public digest-pinned container, replace `--local` with `--target tgt_…`
-and supply `ONE_URL` and `ONE_API_KEY` in the calling shell. Use `--dry-run` to
-review the One deployment plan. A local static install receives neither variable.
-Works excludes its own credentials and ignores project `.env` settings when
-launching One.
+## Publish a static App without an agent
+
+Use `--public` only for files intended for everyone. Run these commands from a
+parent directory outside the repository. Keep the signing key private.
+
+```bash
+works apps new paper --starter static --public
+cd paper
+works apps check
+ever-one app keygen --out ../publisher.der
+```
+
+Edit `public/index.html` and review the shared `.works/works.yml` file.
+Initialize a Git repository in `paper`. To support fingerprint verification,
+copy the generated **public** key from `../publisher.pem` to `publisher.pem`
+before committing. Share its fingerprint independently. Commit your changes,
+replace the repository URL and sign the reviewed revision.
+
+```bash
+ever-one app pack --repository https://github.com/OWNER/paper --tag v1.0.0 \
+  --commit "$(git rev-parse HEAD)" --key ../publisher.der
+```
+
+Attach `ever-app-release.json` to the GitHub release for that tag and revision.
+The signature covers the package. The publisher supplies the commit identifier.
+
+## Deploy a signed release with One
+
+Only `--resource` and `--target` pass the caller's `ONE_URL` and `ONE_API_KEY` to
+One. Set them in your shell. Works excludes its own tokens and ignores project
+`.env` values when launching One. Use `--target tgt_…` for a public digest-pinned
+container and review its plan with `--dry-run`.
+
+For public static files, choose an existing non-production App resource with
+the same App name, an assigned target, static build strategy and output
+directory `public`. It must have no custom build commands, Git source or image
+source. The published `one-app-example` release omits the public policy and
+stays local.
+Use your public release, trusted key and the resource ID from your One server.
+
+```bash
+repo=https://github.com/OWNER/paper/releases/tag/v1.0.0
+resource=res_ID
+works apps install "$repo" --via one --publisher-key publisher.pem --resource "$resource" --dry-run --json
+```
+
+Review the publisher, package, placement and generation. For automation, set
+the shell variable `planHash` to the exact `planHash` from this response.
+
+```bash
+works apps install "$repo" --via one --publisher-key publisher.pem --resource "$resource" --approve-plan "$planHash" --json
+```
+
+You can omit both `--approve-plan` and `--json` to confirm interactively. A
+changed plan requires a fresh review. One submits only the signed files, then
+waits up to five minutes for the deployment. `ready` confirms the current release
+is running at the requested generation. A repeat can return `unchanged` after
+checking the previous deployment. Inspect `source_updated` or `unconfirmed`
+before retrying. Neither confirms a running release.
+
+For local source, use `ever-one link res_ID` in the App folder to bind that
+folder to the existing resource. Review `ever-one deploy --plan` and run
+`ever-one deploy` and `ever-one status` there. A signed installation can run
+from any directory and does not change the folder link.
 
 ## Deploy trusted source with Works
 
@@ -129,6 +195,12 @@ of `ever-one` that supports `app pack` and `install` on PATH, run
 verify it offline, reject a project-supplied key and a different digest, compare
 the loopback response with the signed file and check saved publisher trust.
 The test uses an isolated home directory.
+
+On Linux or WSL, run `python3 apps/cli/test/apps-resource-smoke.py` as a regular
+user with Node, Git, zstd, PostgreSQL's `initdb` and `pg_ctl`, and `ever-one` on
+PATH. It starts a disposable database and One server, signs the Works static
+starter, checks approvals and confirms one ready release with test executors.
+No external provider account is used.
 
 Documentation: [docs.ever.works/cli](https://docs.ever.works/cli/)
 
