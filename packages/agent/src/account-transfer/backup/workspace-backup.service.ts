@@ -21,6 +21,10 @@ import {
 } from '../../tasks/workspace-backup-dispatcher';
 import { BACKUP_STORAGE, type BackupStorage } from './backup-storage';
 
+function nonBlankId(value: unknown): value is string {
+    return typeof value === 'string' && value.trim().length > 0;
+}
+
 /**
  * Workspace backup (AW-22) — the lifecycle everything else asks about.
  *
@@ -140,13 +144,13 @@ export class WorkspaceBackupService {
      * row or failed lookup cannot establish ownership.
      */
     async isWorkspaceOwner(scope: WorkspaceBackupScope): Promise<boolean> {
-        if (!scope.userId?.trim()) {
+        if (!nonBlankId(scope.userId)) {
             return false;
         }
         if (scope.tenantId === null || scope.tenantId === undefined) {
             return scope.organizationId === null || scope.organizationId === undefined;
         }
-        if (!this.tenants || !scope.tenantId.trim()) {
+        if (!this.tenants || !nonBlankId(scope.tenantId)) {
             return false;
         }
         try {

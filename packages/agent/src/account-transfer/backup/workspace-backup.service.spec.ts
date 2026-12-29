@@ -150,6 +150,19 @@ describe('WorkspaceBackupService owner eligibility (spec FR-10, S-8)', () => {
         await expect(service.isWorkspaceOwner(SCOPE)).resolves.toBe(false);
     });
 
+    it.each(['userId', 'tenantId'])(
+        'rejects malformed %s before the tenant lookup',
+        async (field) => {
+            const findTenant = jest.fn();
+            const { service } = build({ findTenant });
+            for (const value of [null, undefined, '   ', 42, false, {}]) {
+                const scope = { ...SCOPE, [field]: value };
+                await expect(service.isWorkspaceOwner(scope)).resolves.toBe(false);
+            }
+            expect(findTenant).not.toHaveBeenCalled();
+        },
+    );
+
     it('does not treat incomplete scope as a personal workspace', async () => {
         const findTenant = jest.fn();
         const { service } = build({ findTenant });
