@@ -5705,7 +5705,8 @@
                     "actionError": "ดำเนินการไม่สำเร็จ กรุณาลองใหม่"
                 }
             },
-            "loadFailed": "โหลดไอเดียไม่สำเร็จ"
+            "loadFailed": "โหลดไอเดียไม่สำเร็จ",
+            "addedByHand": "เพิ่มด้วยตนเอง"
         },
         "header": {
             "welcome": "ยินดีต้อนรับกลับ, {username}!",
@@ -7271,7 +7272,7 @@
                             "ever-gauzy": "Ever Gauzy",
                             "custom": "กำหนดเอง"
                         },
-                        "presetHint": "ค่าที่ตั้งไว้ล่วงหน้า Ever Gauzy ให้ทุกขอบเขต ยกเว้นการสร้างองค์กร (org:write) และการส่งอีเมล (email:write) เลือกสองรายการนี้เฉพาะเมื่อคุณต้องการ",
+                        "presetHint": "ค่าที่ตั้งไว้ล่วงหน้า Ever Gauzy ให้ทุกขอบเขต ยกเว้น {scopes} เลือกรายการเหล่านี้เฉพาะเมื่อคุณต้องการ",
                         "organizationsLabel": "องค์กร",
                         "organizationsHint": "คีย์นี้ใช้งานได้เฉพาะภายในองค์กรที่คุณเลือก",
                         "noOrganizations": "สร้างองค์กรก่อน: คีย์การผสานรวมจะผูกกับองค์กร",
@@ -9474,6 +9475,9 @@
             "nothingElse": "วันนี้ไม่มีอะไรกำหนดไว้อีก",
             "statusPaused": "หยุดชั่วคราว",
             "statusError": "ข้อผิดพลาด",
+            "outcomeFailed": "ล้มเหลว",
+            "outcomeSkipped": "ข้ามแล้ว",
+            "outcomeCancelled": "ยกเลิกแล้ว",
             "ranLabel": "รันแล้ววันนี้"
         },
         "adminUsage": {

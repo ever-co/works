@@ -5705,7 +5705,8 @@
                     "actionError": "İşlem tamamlanamadı. Lütfen tekrar deneyin."
                 }
             },
-            "loadFailed": "Fikirler yüklenemedi."
+            "loadFailed": "Fikirler yüklenemedi.",
+            "addedByHand": "Elle eklendi"
         },
         "header": {
             "welcome": "Tekrar hoş geldiniz, {username}!",
@@ -7271,7 +7272,7 @@
                             "ever-gauzy": "Ever Gauzy",
                             "custom": "Özel"
                         },
-                        "presetHint": "Ever Gauzy ön ayarı, kuruluş oluşturma (org:write) ve e-posta gönderme (email:write) dışındaki tüm kapsamları verir. Bu ikisini yalnızca ihtiyacınız varsa işaretleyin.",
+                        "presetHint": "Ever Gauzy ön ayarı, {scopes} dışındaki tüm kapsamları verir. Bunlardan birini yalnızca ihtiyacınız varsa işaretleyin.",
                         "organizationsLabel": "Kuruluşlar",
                         "organizationsHint": "Anahtar yalnızca seçtiğiniz kuruluşların içinde çalışır.",
                         "noOrganizations": "Önce bir kuruluş oluşturun: entegrasyon anahtarları kuruluşlara sabitlenir.",
@@ -9474,6 +9475,9 @@
             "nothingElse": "Bugün için planlanmış başka bir şey yok.",
             "statusPaused": "duraklatıldı",
             "statusError": "hata",
+            "outcomeFailed": "başarısız",
+            "outcomeSkipped": "atlandı",
+            "outcomeCancelled": "iptal edildi",
             "ranLabel": "Bugün çalışmış olanlar"
         },
         "adminUsage": {

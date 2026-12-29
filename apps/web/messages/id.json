@@ -5705,7 +5705,8 @@
                     "actionError": "Tindakan gagal. Silakan coba lagi."
                 }
             },
-            "loadFailed": "Ide tidak dapat dimuat."
+            "loadFailed": "Ide tidak dapat dimuat.",
+            "addedByHand": "Ditambahkan secara manual"
         },
         "header": {
             "welcome": "Selamat datang kembali, {username}!",
@@ -7271,7 +7272,7 @@
                             "ever-gauzy": "Ever Gauzy",
                             "custom": "Kustom"
                         },
-                        "presetHint": "Prasetel Ever Gauzy memberikan semua cakupan kecuali membuat organisasi (org:write) dan mengirim email (email:write). Centang keduanya hanya jika Anda membutuhkannya.",
+                        "presetHint": "Prasetel Ever Gauzy memberikan semua cakupan kecuali {scopes}. Centang salah satunya hanya jika Anda membutuhkannya.",
                         "organizationsLabel": "Organisasi",
                         "organizationsHint": "Kunci hanya berfungsi di dalam organisasi yang Anda pilih.",
                         "noOrganizations": "Buat organisasi terlebih dahulu: kunci integrasi terikat pada organisasi.",
@@ -9474,6 +9475,9 @@
             "nothingElse": "Tidak ada lagi yang dijadwalkan hari ini.",
             "statusPaused": "dijeda",
             "statusError": "kesalahan",
+            "outcomeFailed": "gagal",
+            "outcomeSkipped": "dilewati",
+            "outcomeCancelled": "dibatalkan",
             "ranLabel": "Sudah berjalan hari ini"
         },
         "adminUsage": {

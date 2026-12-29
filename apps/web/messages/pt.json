@@ -5705,7 +5705,8 @@
                     "actionError": "Não foi possível concluir a ação. Tente novamente."
                 }
             },
-            "loadFailed": "Não foi possível carregar as Ideias."
+            "loadFailed": "Não foi possível carregar as Ideias.",
+            "addedByHand": "Adicionada manualmente"
         },
         "header": {
             "welcome": "Bem-vindo de volta, {username}!",
@@ -7271,7 +7272,7 @@
                             "ever-gauzy": "Ever Gauzy",
                             "custom": "Personalizada"
                         },
-                        "presetHint": "A predefinição Ever Gauzy concede todos os escopos, exceto criar organizações (org:write) e enviar e-mails (email:write). Marque esses dois apenas se precisar deles.",
+                        "presetHint": "A predefinição Ever Gauzy concede todos os escopos, exceto {scopes}. Marque um deles apenas se precisar.",
                         "organizationsLabel": "Organizações",
                         "organizationsHint": "A chave funciona apenas dentro das organizações que você escolher.",
                         "noOrganizations": "Crie uma organização primeiro: as chaves de integração ficam vinculadas a organizações.",
@@ -9474,6 +9475,9 @@
             "nothingElse": "Nada mais agendado para hoje.",
             "statusPaused": "pausado",
             "statusError": "erro",
+            "outcomeFailed": "falhou",
+            "outcomeSkipped": "ignorada",
+            "outcomeCancelled": "cancelada",
             "ranLabel": "Já executado hoje"
         },
         "adminUsage": {
@@ -18574,7 +18578,7 @@
             "hidden": "Oculto. Você pode trazer de volta pela Ajuda.",
             "actionFailed": "Não funcionou. Tente novamente.",
             "counter": "{done} de {total}",
-            "counterSkipped": "{done} de {total} · {skipped} ignorados",
+            "counterSkipped": "{done} de {total} · {skipped, plural, one {# ignorado} other {# ignorados}}",
             "allDone": "Tudo feito",
             "completedLine": "Muito bem, está tudo pronto.",
             "dismiss": "Fechar",

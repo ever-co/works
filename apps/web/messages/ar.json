@@ -5736,7 +5736,8 @@
                     "actionError": "تعذّر إتمام الإجراء. حاول مرة أخرى."
                 }
             },
-            "loadFailed": "تعذّر تحميل الأفكار."
+            "loadFailed": "تعذّر تحميل الأفكار.",
+            "addedByHand": "أُضيفت يدويًا"
         },
         "header": {
             "welcome": "مرحباً بعودتك، {username}!",
@@ -7654,7 +7655,7 @@
                             "ever-gauzy": "Ever Gauzy",
                             "custom": "مخصص"
                         },
-                        "presetHint": "يمنح الإعداد المسبق Ever Gauzy كل النطاقات باستثناء إنشاء المؤسسات (org:write) وإرسال البريد الإلكتروني (email:write). حدّد هذين النطاقين فقط إذا كنت تحتاج إليهما.",
+                        "presetHint": "يمنح الإعداد المسبق Ever Gauzy كل النطاقات باستثناء {scopes}. حدّد أيًا منها فقط إذا كنت تحتاج إليه.",
                         "organizationsLabel": "المؤسسات",
                         "organizationsHint": "يعمل المفتاح فقط داخل المؤسسات التي تختارها.",
                         "noOrganizations": "أنشئ مؤسسة أولًا: مفاتيح التكامل ترتبط بالمؤسسات.",
@@ -9857,6 +9858,9 @@
             "nothingElse": "لا شيء آخر مجدول اليوم.",
             "statusPaused": "متوقّف مؤقتًا",
             "statusError": "خطأ",
+            "outcomeFailed": "فشل",
+            "outcomeSkipped": "تم التخطي",
+            "outcomeCancelled": "ملغى",
             "ranLabel": "ما تم تشغيله اليوم بالفعل"
         },
         "adminUsage": {

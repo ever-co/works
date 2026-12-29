@@ -62,6 +62,7 @@ import {
 import { SHORT_DATE, ShowDateTime, useDateTimeText } from '@/components/ui/show-datetime';
 import { BUILT_BADGE_STYLE, STATUS_STYLES, deriveIdeaBadge } from './idea-status';
 import { deriveIdeaBuiltState } from './idea-built';
+import { isAddedByHand } from './idea-origin';
 import { AssignIdeaAgentDialog } from './AssignIdeaAgentDialog';
 import { BuildIdeaDialog } from './BuildIdeaDialog';
 import { CollapsibleMarkdown } from '@/components/markdown/CollapsibleMarkdown';
@@ -809,6 +810,11 @@ export function IdeaDetailClient({
                         {idea.reasoning && (
                             <p className="mt-5 border-s-2 border-border/60 dark:border-border-dark/60 ps-3 text-xs italic text-text-secondary dark:text-text-secondary-dark">
                                 &quot;{idea.reasoning}&quot;
+                            </p>
+                        )}
+                        {isAddedByHand(idea) && (
+                            <p className="mt-5 text-xs text-text-secondary dark:text-text-secondary-dark">
+                                {tPage('addedByHand')}
                             </p>
                         )}
                     </section>

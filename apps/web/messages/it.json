@@ -5705,7 +5705,8 @@
                     "actionError": "Azione non riuscita. Riprova."
                 }
             },
-            "loadFailed": "Impossibile caricare le Idee."
+            "loadFailed": "Impossibile caricare le Idee.",
+            "addedByHand": "Aggiunta a mano"
         },
         "header": {
             "welcome": "Bentornato, {username}!",
@@ -7271,7 +7272,7 @@
                             "ever-gauzy": "Ever Gauzy",
                             "custom": "Personalizzata"
                         },
-                        "presetHint": "La preimpostazione Ever Gauzy concede tutti gli ambiti tranne la creazione di organizzazioni (org:write) e l'invio di email (email:write). Seleziona questi due solo se ti servono.",
+                        "presetHint": "La preimpostazione Ever Gauzy concede tutti gli ambiti tranne {scopes}. Seleziona uno di questi soltanto se ti serve.",
                         "organizationsLabel": "Organizzazioni",
                         "organizationsHint": "La chiave funziona solo all'interno delle organizzazioni che scegli.",
                         "noOrganizations": "Crea prima un'organizzazione: le chiavi di integrazione sono vincolate alle organizzazioni.",
@@ -9474,6 +9475,9 @@
             "nothingElse": "Nient'altro in programma per oggi.",
             "statusPaused": "in pausa",
             "statusError": "errore",
+            "outcomeFailed": "non riuscita",
+            "outcomeSkipped": "saltata",
+            "outcomeCancelled": "annullata",
             "ranLabel": "Già eseguito oggi"
         },
         "adminUsage": {
@@ -18574,7 +18578,7 @@
             "hidden": "Nascosto. Puoi ritrovarlo dall'aiuto.",
             "actionFailed": "Non ha funzionato. Riprova.",
             "counter": "{done} di {total}",
-            "counterSkipped": "{done} di {total} · {skipped} saltati",
+            "counterSkipped": "{done} di {total} · {skipped, plural, one {# saltato} other {# saltati}}",
             "allDone": "Tutto fatto",
             "completedLine": "Bene, sei pronto.",
             "dismiss": "Chiudi",

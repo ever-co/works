@@ -5736,7 +5736,8 @@
                     "actionError": "הפעולה נכשלה. נסה שוב."
                 }
             },
-            "loadFailed": "לא ניתן היה לטעון את הרעיונות."
+            "loadFailed": "לא ניתן היה לטעון את הרעיונות.",
+            "addedByHand": "נוסף ידנית"
         },
         "header": {
             "welcome": "ברוך שובך, {username}!",
@@ -7654,7 +7655,7 @@
                             "ever-gauzy": "Ever Gauzy",
                             "custom": "מותאם אישית"
                         },
-                        "presetHint": "ההגדרה הקבועה מראש Ever Gauzy מעניקה את כל ההיקפים מלבד יצירת ארגונים (org:write) ושליחת אימייל (email:write). סמן את שני אלה רק אם אתה צריך אותם.",
+                        "presetHint": "ההגדרה הקבועה מראש Ever Gauzy מעניקה את כל ההיקפים מלבד {scopes}. סמן אחד מהם רק אם אתה צריך אותו.",
                         "organizationsLabel": "ארגונים",
                         "organizationsHint": "המפתח פועל רק בתוך הארגונים שתבחר.",
                         "noOrganizations": "צור קודם ארגון: מפתחות אינטגרציה מוצמדים לארגונים.",
@@ -9857,6 +9858,9 @@
             "nothingElse": "שום דבר נוסף לא מתוזמן להיום.",
             "statusPaused": "מושהה",
             "statusError": "שגיאה",
+            "outcomeFailed": "נכשלה",
+            "outcomeSkipped": "דולגה",
+            "outcomeCancelled": "בוטלה",
             "ranLabel": "כבר רצו היום"
         },
         "adminUsage": {
@@ -18573,7 +18577,7 @@
             "hidden": "הוסתר. אפשר להחזיר דרך העזרה.",
             "actionFailed": "זה לא הצליח. נסו שוב.",
             "counter": "{done} מתוך {total}",
-            "counterSkipped": "{done} מתוך {total} · {skipped} דולגו",
+            "counterSkipped": "{done} מתוך {total} · {skipped, plural, one {# דולג} other {# דולגו}}",
             "allDone": "הכול בוצע",
             "completedLine": "יפה, הכול מוכן.",
             "dismiss": "סגירה",

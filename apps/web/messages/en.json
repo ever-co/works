@@ -5950,7 +5950,8 @@
                     "actionError": "Couldn't complete that action. Please try again."
                 }
             },
-            "loadFailed": "Could not load Ideas."
+            "loadFailed": "Could not load Ideas.",
+            "addedByHand": "Added by hand"
         },
         "header": {
             "welcome": "Welcome back, {username}!",
@@ -8057,7 +8058,7 @@
                             "ever-gauzy": "Ever Gauzy",
                             "custom": "Custom"
                         },
-                        "presetHint": "The Ever Gauzy preset grants every scope except creating organizations (org:write) and sending email (email:write). Tick those two only if you need them.",
+                        "presetHint": "The Ever Gauzy preset grants every scope except {scopes}. Tick any of these only if you need it.",
                         "organizationsLabel": "Organizations",
                         "organizationsHint": "The key works only inside the organizations you pick.",
                         "noOrganizations": "Create an organization first: integration keys are pinned to organizations.",
@@ -10260,6 +10261,9 @@
             "nothingElse": "Nothing else scheduled today.",
             "statusPaused": "paused",
             "statusError": "error",
+            "outcomeFailed": "failed",
+            "outcomeSkipped": "skipped",
+            "outcomeCancelled": "cancelled",
             "ranLabel": "Already ran today"
         },
         "adminUsage": {

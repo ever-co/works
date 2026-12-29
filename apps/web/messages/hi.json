@@ -5705,7 +5705,8 @@
                     "actionError": "कार्रवाई पूरी नहीं हो सकी। कृपया पुनः प्रयास करें।"
                 }
             },
-            "loadFailed": "आइडिया लोड नहीं हो सके।"
+            "loadFailed": "आइडिया लोड नहीं हो सके।",
+            "addedByHand": "हाथ से जोड़ा गया"
         },
         "header": {
             "welcome": "स्वागत है वापस, {username}!",
@@ -7271,7 +7272,7 @@
                             "ever-gauzy": "Ever Gauzy",
                             "custom": "कस्टम"
                         },
-                        "presetHint": "Ever Gauzy प्रीसेट संगठन बनाने (org:write) और ईमेल भेजने (email:write) को छोड़कर हर स्कोप देता है। इन दोनों को केवल तभी चुनें जब आपको इनकी ज़रूरत हो।",
+                        "presetHint": "Ever Gauzy प्रीसेट {scopes} को छोड़कर हर स्कोप देता है। इनमें से किसी को केवल तभी चुनें जब आपको उसकी ज़रूरत हो।",
                         "organizationsLabel": "संगठन",
                         "organizationsHint": "यह कुंजी केवल आपके चुने गए संगठनों के भीतर काम करती है।",
                         "noOrganizations": "पहले एक संगठन बनाएँ: इंटीग्रेशन कुंजियाँ संगठनों से बंधी होती हैं।",
@@ -9474,6 +9475,9 @@
             "nothingElse": "आज और कुछ शेड्यूल नहीं है।",
             "statusPaused": "रोका गया",
             "statusError": "त्रुटि",
+            "outcomeFailed": "विफल",
+            "outcomeSkipped": "छोड़ा गया",
+            "outcomeCancelled": "रद्द किया गया",
             "ranLabel": "आज पहले ही चल चुके"
         },
         "adminUsage": {
@@ -18574,7 +18578,7 @@
             "hidden": "छिपा दिया गया। आप इसे सहायता से वापस ला सकते हैं।",
             "actionFailed": "यह नहीं हो पाया। फिर से कोशिश करें।",
             "counter": "{total} में से {done}",
-            "counterSkipped": "{total} में से {done} · {skipped} छोड़े गए",
+            "counterSkipped": "{total} में से {done} · {skipped, plural, one {# छोड़ा गया} other {# छोड़े गए}}",
             "allDone": "सब हो गया",
             "completedLine": "बढ़िया, सब तैयार है।",
             "dismiss": "बंद करें",

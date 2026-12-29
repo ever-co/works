@@ -5736,7 +5736,8 @@
                     "actionError": "No se pudo completar la acción. Inténtalo de nuevo."
                 }
             },
-            "loadFailed": "No se pudieron cargar las Ideas."
+            "loadFailed": "No se pudieron cargar las Ideas.",
+            "addedByHand": "Añadida a mano"
         },
         "header": {
             "welcome": "¡Bienvenido de nuevo, {username}!",
@@ -7654,7 +7655,7 @@
                             "ever-gauzy": "Ever Gauzy",
                             "custom": "Personalizado"
                         },
-                        "presetHint": "El ajuste predefinido Ever Gauzy concede todos los ámbitos excepto crear organizaciones (org:write) y enviar correos electrónicos (email:write). Marca esos dos solo si los necesitas.",
+                        "presetHint": "El ajuste predefinido Ever Gauzy concede todos los ámbitos excepto {scopes}. Marca alguno de ellos solo si lo necesitas.",
                         "organizationsLabel": "Organizaciones",
                         "organizationsHint": "La clave solo funciona dentro de las organizaciones que elijas.",
                         "noOrganizations": "Crea primero una organización: las claves de integración están vinculadas a organizaciones.",
@@ -9857,6 +9858,9 @@
             "nothingElse": "No hay nada más programado para hoy.",
             "statusPaused": "en pausa",
             "statusError": "error",
+            "outcomeFailed": "fallida",
+            "outcomeSkipped": "omitida",
+            "outcomeCancelled": "cancelada",
             "ranLabel": "Ya ejecutado hoy"
         },
         "adminUsage": {
@@ -18573,7 +18577,7 @@
             "hidden": "Oculto. Puedes recuperarlo desde la ayuda.",
             "actionFailed": "No ha funcionado. Inténtalo de nuevo.",
             "counter": "{done} de {total}",
-            "counterSkipped": "{done} de {total} · {skipped} omitidos",
+            "counterSkipped": "{done} de {total} · {skipped, plural, one {# omitido} other {# omitidos}}",
             "allDone": "Todo hecho",
             "completedLine": "Muy bien, ya está todo listo.",
             "dismiss": "Cerrar",

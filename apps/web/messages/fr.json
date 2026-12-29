@@ -5736,7 +5736,8 @@
                     "actionError": "Action impossible. Veuillez réessayer."
                 }
             },
-            "loadFailed": "Impossible de charger les Idées."
+            "loadFailed": "Impossible de charger les Idées.",
+            "addedByHand": "Ajoutée à la main"
         },
         "header": {
             "welcome": "Bienvenue de retour, {username} !",
@@ -7654,7 +7655,7 @@
                             "ever-gauzy": "Ever Gauzy",
                             "custom": "Personnalisé"
                         },
-                        "presetHint": "Le préréglage Ever Gauzy accorde toutes les permissions sauf la création d’organisations (org:write) et l’envoi d’e-mails (email:write). Ne cochez ces deux permissions que si vous en avez besoin.",
+                        "presetHint": "Le préréglage Ever Gauzy accorde toutes les permissions sauf {scopes}. Ne cochez l’une d’elles que si vous en avez besoin.",
                         "organizationsLabel": "Organisations",
                         "organizationsHint": "La clé ne fonctionne que dans les organisations que vous choisissez.",
                         "noOrganizations": "Créez d’abord une organisation : les clés d’intégration sont liées à des organisations.",
@@ -9857,6 +9858,9 @@
             "nothingElse": "Rien d'autre de planifié aujourd'hui.",
             "statusPaused": "en pause",
             "statusError": "erreur",
+            "outcomeFailed": "échouée",
+            "outcomeSkipped": "ignorée",
+            "outcomeCancelled": "annulée",
             "ranLabel": "Déjà exécuté aujourd'hui"
         },
         "adminUsage": {
@@ -18573,7 +18577,7 @@
             "hidden": "Masqué. Vous pouvez le retrouver depuis l'aide.",
             "actionFailed": "Cela n'a pas fonctionné. Réessayez.",
             "counter": "{done} sur {total}",
-            "counterSkipped": "{done} sur {total} · ignorées : {skipped}",
+            "counterSkipped": "{done} sur {total} · {skipped, plural, one {# ignorée} other {# ignorées}}",
             "allDone": "Tout est fait",
             "completedLine": "C'est bon, vous êtes prêt.",
             "dismiss": "Fermer",

@@ -53,6 +53,9 @@ import {
 const GENERIC_PROPOSAL_PROMPT =
     'Create a Work from this personalized idea. Research relevant items, categories, fields, and metadata based on the proposal details.';
 
+/** What an Idea typed by a person stored as its reasoning before it stored nothing. */
+const FORMER_MANUAL_REASONING = 'Manually entered by user via +Add (spec §3.4).';
+
 /**
  * Phase 1 PR FF — shared BuildWorkProposalResponseDto builder. The
  * /build, /retry, and /rebuild endpoints all return the same shape
@@ -92,7 +95,7 @@ function toResponseDto(proposal: WorkProposal): WorkProposalResponseDto {
         suggestedFields: proposal.suggestedFields,
         recommendedPlugins: proposal.recommendedPlugins,
         generatedPrompt: toProposalUserPrompt(proposal),
-        reasoning: proposal.reasoning,
+        reasoning: toReasoning(proposal.reasoning),
         source: proposal.source,
         status: proposal.status,
         acceptedWorkId: proposal.acceptedWorkId ?? null,
@@ -106,6 +109,11 @@ function toResponseDto(proposal: WorkProposal): WorkProposalResponseDto {
         failureKind: proposal.failureKind ?? null,
         generatedAt: proposal.generatedAt,
     };
+}
+
+function toReasoning(stored: string): string {
+    if (stored === FORMER_MANUAL_REASONING) return '';
+    return stored;
 }
 
 function toProposalUserPrompt(proposal: {

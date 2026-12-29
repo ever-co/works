@@ -127,7 +127,7 @@ A paused schedule whose last run was fine gets no card: it carries a paused badg
 
 ### Today {#coming-up}
 
-**Today** lists the schedules of your local day, of every kind (Work schedules, Mission ticks, recurring Tasks, Agent heartbeats and the rest). Up to three runs that already ran today come first, dimmed, then up to six runs still due today, soonest first. Each row shows the time, the name and its kind. When more runs are due, a **+N more** link opens the full Schedules view at `/activity?view=schedules`.
+**Today** lists the schedules of your local day, of every kind (Work schedules, Mission ticks, recurring Tasks, Agent heartbeats and the rest). Up to three runs that already ran today come first, dimmed, then up to six runs still due today, soonest first. Each row shows the time, the name and its kind. A run that worked has a green tick; one that failed, was skipped (for example because the Agent's spending cap refused it) or was cancelled has no tick and says so in a word. When more runs are due, a **+N more** link opens the full Schedules view at `/activity?view=schedules`.
 
 The rows come from the `today` block of `GET /api/home/summary`, built from the same schedule aggregation the Schedules view reads, so the two never disagree. A schedule with no computable next run is never due and is left out. A day with nothing scheduled shows _Nothing scheduled today._ with a **Set something up** link.
 

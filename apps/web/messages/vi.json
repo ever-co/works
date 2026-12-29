@@ -5705,7 +5705,8 @@
                     "actionError": "Không thực hiện được. Vui lòng thử lại."
                 }
             },
-            "loadFailed": "Không tải được các Ý tưởng."
+            "loadFailed": "Không tải được các Ý tưởng.",
+            "addedByHand": "Được thêm thủ công"
         },
         "header": {
             "welcome": "Chào mừng trở lại, {username}!",
@@ -7271,7 +7272,7 @@
                             "ever-gauzy": "Ever Gauzy",
                             "custom": "Tùy chỉnh"
                         },
-                        "presetHint": "Cấu hình sẵn Ever Gauzy cấp mọi phạm vi, trừ tạo tổ chức (org:write) và gửi email (email:write). Chỉ đánh dấu hai phạm vi này nếu bạn cần.",
+                        "presetHint": "Cấu hình sẵn Ever Gauzy cấp mọi phạm vi, trừ {scopes}. Chỉ đánh dấu phạm vi nào trong số này nếu bạn cần.",
                         "organizationsLabel": "Tổ chức",
                         "organizationsHint": "Khóa chỉ hoạt động trong các tổ chức bạn chọn.",
                         "noOrganizations": "Hãy tạo một tổ chức trước: khóa tích hợp được gắn với tổ chức.",
@@ -9474,6 +9475,9 @@
             "nothingElse": "Hôm nay không còn gì khác được lên lịch.",
             "statusPaused": "tạm dừng",
             "statusError": "lỗi",
+            "outcomeFailed": "thất bại",
+            "outcomeSkipped": "đã bỏ qua",
+            "outcomeCancelled": "đã hủy",
             "ranLabel": "Đã chạy hôm nay"
         },
         "adminUsage": {

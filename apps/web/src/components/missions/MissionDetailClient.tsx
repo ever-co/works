@@ -99,8 +99,9 @@ export interface MissionDetailClientProps {
     attachableGoals?: ReadonlyArray<AttachableGoalOption>;
     /**
      * Whether the viewer may change this Mission (the owner — the API's
-     * record-visibility answer). Gates Edit and the cap per run; defaults to `true`
-     * so the API stays the one that refuses when the answer is unknown.
+     * record-visibility answer). Gates every action of the head, the settings and the
+     * cap per run; defaults to `true` so the API stays the one that refuses when the
+     * answer is unknown.
      */
     canEdit?: boolean;
 }
@@ -425,10 +426,10 @@ export function MissionDetailClient({
         });
     };
 
-    const canPause = PAUSABLE_STATUSES.has(mission.status);
-    const canResume = RESUMABLE_STATUSES.has(mission.status);
-    const canComplete = COMPLETABLE_STATUSES.has(mission.status);
-    const canRunNow = RUNNABLE_STATUSES.has(mission.status);
+    const canPause = canEdit && PAUSABLE_STATUSES.has(mission.status);
+    const canResume = canEdit && RESUMABLE_STATUSES.has(mission.status);
+    const canComplete = canEdit && COMPLETABLE_STATUSES.has(mission.status);
+    const canRunNow = canEdit && RUNNABLE_STATUSES.has(mission.status);
     const isScheduled = mission.type === 'scheduled';
 
     return (
@@ -481,15 +482,17 @@ export function MissionDetailClient({
                                 {t('actions.edit')}
                             </button>
                         )}
-                        <button
-                            type="button"
-                            onClick={() => setCloneOpen(true)}
-                            disabled={pendingClone}
-                            className={cn(btn, 'shrink-0')}
-                        >
-                            <GitFork className="w-3.5 h-3.5" />
-                            {t('actions.clone')}
-                        </button>
+                        {canEdit && (
+                            <button
+                                type="button"
+                                onClick={() => setCloneOpen(true)}
+                                disabled={pendingClone}
+                                className={cn(btn, 'shrink-0')}
+                            >
+                                <GitFork className="w-3.5 h-3.5" />
+                                {t('actions.clone')}
+                            </button>
+                        )}
                         {canPause && (
                             <button
                                 type="button"
@@ -527,20 +530,24 @@ export function MissionDetailClient({
                                 {t('actions.complete')}
                             </button>
                         )}
-                        <span
-                            aria-hidden
-                            className="h-5 w-px shrink-0 bg-border dark:bg-border-dark"
-                        />
-                        <button
-                            type="button"
-                            data-testid="mission-delete-button"
-                            onClick={openDelete}
-                            disabled={pendingDelete}
-                            className={cn(btnDanger, 'shrink-0')}
-                        >
-                            <Trash2 className="w-3.5 h-3.5" />
-                            {t('actions.delete')}
-                        </button>
+                        {canEdit && (
+                            <>
+                                <span
+                                    aria-hidden
+                                    className="h-5 w-px shrink-0 bg-border dark:bg-border-dark"
+                                />
+                                <button
+                                    type="button"
+                                    data-testid="mission-delete-button"
+                                    onClick={openDelete}
+                                    disabled={pendingDelete}
+                                    className={cn(btnDanger, 'shrink-0')}
+                                >
+                                    <Trash2 className="w-3.5 h-3.5" />
+                                    {t('actions.delete')}
+                                </button>
+                            </>
+                        )}
                     </div>
                 </div>
 
@@ -827,7 +834,7 @@ export function MissionDetailClient({
                     {/* ── Settings ─────────────────────────────────────── */}
                     <section className={sectionCard}>
                         <SectionHeader icon={SettingsIcon} title={t('sections.settings')} />
-                        <div className="space-y-4">
+                        <fieldset disabled={!canEdit} className="min-w-0 space-y-4">
                             {/* Toggles — flex row above the inputs */}
                             <div className="flex items-center gap-2.5 flex-wrap">
                                 <Checkbox
@@ -864,16 +871,18 @@ export function MissionDetailClient({
                                     />
                                 )}
                             </div>
-                        </div>
-                        <div className="mt-5 pt-4 border-t border-border/60 dark:border-border-dark/60">
-                            <button
-                                onClick={saveSettings}
-                                disabled={pendingSettings}
-                                className={btn}
-                            >
-                                {t('actions.saveSettings')}
-                            </button>
-                        </div>
+                        </fieldset>
+                        {canEdit && (
+                            <div className="mt-5 pt-4 border-t border-border/60 dark:border-border-dark/60">
+                                <button
+                                    onClick={saveSettings}
+                                    disabled={pendingSettings}
+                                    className={btn}
+                                >
+                                    {t('actions.saveSettings')}
+                                </button>
+                            </div>
+                        )}
                     </section>
                 </aside>
             </div>

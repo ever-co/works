@@ -5705,7 +5705,8 @@
                     "actionError": "작업을 완료하지 못했습니다. 다시 시도하세요."
                 }
             },
-            "loadFailed": "아이디어를 불러오지 못했습니다."
+            "loadFailed": "아이디어를 불러오지 못했습니다.",
+            "addedByHand": "직접 추가함"
         },
         "header": {
             "welcome": "{username}님, 다시 오신 것을 환영합니다!",
@@ -7271,7 +7272,7 @@
                             "ever-gauzy": "Ever Gauzy",
                             "custom": "사용자 지정"
                         },
-                        "presetHint": "Ever Gauzy 프리셋은 조직 생성(org:write)과 이메일 전송(email:write)을 제외한 모든 권한 범위를 부여합니다. 이 두 가지는 필요한 경우에만 선택하세요.",
+                        "presetHint": "Ever Gauzy 프리셋은 다음을 제외한 모든 권한 범위를 부여합니다: {scopes}. 이 항목은 필요한 경우에만 선택하세요.",
                         "organizationsLabel": "조직",
                         "organizationsHint": "이 키는 선택한 조직 안에서만 작동합니다.",
                         "noOrganizations": "먼저 조직을 만드세요. 통합 키는 조직에 고정됩니다.",
@@ -9474,6 +9475,9 @@
             "nothingElse": "오늘 예약된 다른 항목이 없습니다.",
             "statusPaused": "일시중지",
             "statusError": "오류",
+            "outcomeFailed": "실패",
+            "outcomeSkipped": "건너뜀",
+            "outcomeCancelled": "취소됨",
             "ranLabel": "오늘 이미 실행됨"
         },
         "adminUsage": {

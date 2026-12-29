@@ -5705,7 +5705,8 @@
                     "actionError": "操作未完成，请重试。"
                 }
             },
-            "loadFailed": "无法加载想法。"
+            "loadFailed": "无法加载想法。",
+            "addedByHand": "手动添加"
         },
         "header": {
             "welcome": "欢迎回来，{username}！",
@@ -7271,7 +7272,7 @@
                             "ever-gauzy": "Ever Gauzy",
                             "custom": "自定义"
                         },
-                        "presetHint": "Ever Gauzy 预设会授予除创建组织 (org:write) 和发送电子邮件 (email:write) 之外的所有权限范围。仅在需要时才勾选这两项。",
+                        "presetHint": "Ever Gauzy 预设会授予除 {scopes} 之外的所有权限范围。仅在需要时才勾选其中某项。",
                         "organizationsLabel": "组织",
                         "organizationsHint": "此密钥仅在您选择的组织内有效。",
                         "noOrganizations": "请先创建组织：集成密钥需要绑定到组织。",
@@ -9474,6 +9475,9 @@
             "nothingElse": "今天没有其他计划任务。",
             "statusPaused": "已暂停",
             "statusError": "错误",
+            "outcomeFailed": "失败",
+            "outcomeSkipped": "已跳过",
+            "outcomeCancelled": "已取消",
             "ranLabel": "今天已运行"
         },
         "adminUsage": {
