@@ -9365,6 +9365,7 @@
                     "refused": "Geweigerd",
                     "openRun": "Uitvoering openen",
                     "openAgent": "Agent openen",
+                    "deletedAgent": "Verwijderde agent",
                     "many": "{count} keer gestopt op {day}",
                     "manyHint": "Dit lijkt op een verkeerde instelling of instructie.",
                     "showStops": "Tonen",

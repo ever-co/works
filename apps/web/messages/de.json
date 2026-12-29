@@ -9748,6 +9748,7 @@
                     "refused": "Abgelehnt",
                     "openRun": "Lauf öffnen",
                     "openAgent": "Agent öffnen",
+                    "deletedAgent": "Gelöschter Agent",
                     "many": "Am {day} {count}-mal gestoppt",
                     "manyHint": "Das sieht nach einer falschen Einstellung oder Anweisung aus.",
                     "showStops": "Anzeigen",

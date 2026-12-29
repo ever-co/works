@@ -122,6 +122,21 @@ export class AgentRepository {
     }
 
     /**
+     * The name and the owner of each of these Agents, whoever owns them: for rows that belong to the
+     * person who asks. An Agent that was deleted is left out.
+     */
+    async findNamesByIds(
+        ids: readonly string[],
+    ): Promise<Array<Pick<Agent, 'id' | 'name' | 'userId'>>> {
+        const unique = [...new Set(ids)];
+        if (unique.length === 0) return [];
+        return this.repository.find({
+            select: { id: true, name: true, userId: true },
+            where: { id: In(unique) },
+        });
+    }
+
+    /**
      * Live Feed actor roster — one keyset page of the agents in an ownership
      * scope, in id order, with only the columns the roster shows. Archived
      * agents are left out, as on every catalog surface.

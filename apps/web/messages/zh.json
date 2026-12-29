@@ -9365,6 +9365,7 @@
                     "refused": "已拒绝",
                     "openRun": "打开运行",
                     "openAgent": "打开智能体",
+                    "deletedAgent": "已删除的智能体",
                     "many": "{day} 停下 {count} 次",
                     "manyHint": "这看起来像是设置或指令有误。",
                     "showStops": "显示",

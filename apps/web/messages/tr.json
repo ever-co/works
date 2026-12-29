@@ -9365,6 +9365,7 @@
                     "refused": "Reddedildi",
                     "openRun": "Çalıştırmayı aç",
                     "openAgent": "Ajanı aç",
+                    "deletedAgent": "Silinmiş ajan",
                     "many": "{day} tarihinde {count} kez durduruldu",
                     "manyHint": "Bu, yanlış bir ayara veya talimata benziyor.",
                     "showStops": "Göster",

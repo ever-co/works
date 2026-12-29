@@ -9365,6 +9365,7 @@
                     "refused": "Odmowa",
                     "openRun": "Otwórz uruchomienie",
                     "openAgent": "Otwórz agenta",
+                    "deletedAgent": "Usunięty agent",
                     "many": "Liczba zatrzymań {day}: {count}",
                     "manyHint": "To wygląda na błędne ustawienie lub instrukcję.",
                     "showStops": "Pokaż je",

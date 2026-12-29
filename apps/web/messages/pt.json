@@ -9365,6 +9365,7 @@
                     "refused": "Recusado",
                     "openRun": "Abrir a execução",
                     "openAgent": "Abrir o agente",
+                    "deletedAgent": "Agente excluído",
                     "many": "Parado {count} vezes em {day}",
                     "manyHint": "Parece uma configuração ou instrução errada.",
                     "showStops": "Mostrar",

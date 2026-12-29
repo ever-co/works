@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
-import { RefusalLog, type AgentName } from '@/components/safety/RefusalLog';
+import { RefusalLog } from '@/components/safety/RefusalLog';
+import type { AgentName } from '@/components/safety/refusals.shared';
 import { SafeModeBanner } from '@/components/safety/SafeModeBanner';
 import { TRUST_LADDER_ANCHOR } from '@/components/safety/safety-anchors';
 import { SafetyGuarantees } from '@/components/safety/SafetyGuarantees';
@@ -10,8 +11,15 @@ import { agentsAPI } from '@/lib/api/agents';
 import { safetyAPI } from '@/lib/api/safety';
 import { DEFAULT_REFUSAL_FILTERS } from '@/lib/api/safety.shared';
 
-/** The most Agents the API lists at once. A stop of any other one still links to its Agent. */
+/** The most Agents the API lists at once. The filter of the log searches for any other one. */
 const AGENT_NAMES = 200;
+
+interface LoadedAgents {
+    agents: AgentName[];
+    hasMore: boolean;
+}
+
+const NO_AGENTS: LoadedAgents = { agents: [], hasMore: false };
 
 export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations('dashboard.settings.safety');
@@ -23,9 +31,10 @@ function loadedOrNull<T>(result: PromiseSettledResult<T>): T | null {
     return result.value;
 }
 
-async function agentNames(): Promise<AgentName[]> {
-    const { data } = await agentsAPI.list({ limit: AGENT_NAMES });
-    return data.map(({ id, name }) => ({ id, name }));
+async function loadAgents(): Promise<LoadedAgents> {
+    const { data, meta } = await agentsAPI.list({ limit: AGENT_NAMES });
+    const agents = data.map(({ id, name }) => ({ id, name }));
+    return { agents, hasMore: meta.total > agents.length };
 }
 
 /**
@@ -39,12 +48,12 @@ export default async function SafetySettingsPage() {
         safetyAPI.overview(),
         safetyAPI.readiness(),
         safetyAPI.refusals(DEFAULT_REFUSAL_FILTERS),
-        agentNames(),
+        loadAgents(),
     ]);
     const overview = loadedOrNull(results[0]);
     const readiness = loadedOrNull(results[1]);
     const refusals = loadedOrNull(results[2]);
-    const agents = loadedOrNull(results[3]) ?? [];
+    const { agents, hasMore } = loadedOrNull(results[3]) ?? NO_AGENTS;
     const ladder = overview?.ladder.data ?? null;
     const isReadOnly = overview !== null && !overview.canEdit;
 
@@ -95,7 +104,7 @@ export default async function SafetySettingsPage() {
                     <SafetyPanelError message={t('ladder.loadError')} />
                 )}
             </section>
-            <RefusalLog loaded={refusals} agents={agents} />
+            <RefusalLog loaded={refusals} agents={agents} hasMoreAgents={hasMore} />
         </div>
     );
 }

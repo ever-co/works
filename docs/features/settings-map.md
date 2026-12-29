@@ -83,9 +83,10 @@ last 30 days first; moving to **Auto** also asks you to type the name of the row
 A row marked **Not enforced yet** shows a starting setting: your Agents keep working as they do today until you choose a
 rung for that row, or press **Enforce**. **Back to the starting setting** takes your choice away again.
 
-**What was stopped** lists the last 7, 30 or 90 days, with filters by rule, kind of work and Agent. A day with many
-identical stops is one line you can open. A held action on one of your computers waits in **My Decisions** and runs once
-you approve it. Any other held action does not run later by itself: move the rung, then let the Agent do it again.
+**What was stopped** lists the last 7, 30 or 90 days, with filters by rule, kind of work and Agent. Every line names its
+Agent, or says **Deleted agent** when it is gone. With more than 200 Agents, the filter has a search field. A day with
+many identical stops is one line you can open. A held action on one of your computers waits in **My Decisions** and runs
+once you approve it. Any other held action does not run later by itself: move the rung, then let the Agent do it again.
 
 To make one Agent more careful than the rest, open its **Safety** tab (`/agents/:id/safety`). It shows the same rows,
 starting from the workspace ladder, and only goes down: choose a lower rung and it holds that Agent alone, at once.
