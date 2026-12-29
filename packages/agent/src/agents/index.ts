@@ -113,6 +113,7 @@ export { isOutsideOwnWork } from './own-work-run';
 export * from './person-files.service';
 export * from './person-files.module';
 export * from './run-task-works';
+export * from './memory-fact-run-log';
 export * from './run-scope-description.service';
 export * from './agent-tools-activity';
 export * from './agent-tool.service';
