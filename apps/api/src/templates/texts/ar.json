@@ -274,6 +274,7 @@
     "notification-messages": {
         "aiCreditsDepleted": "نفد رصيدك لدى ⁨{provider}⁩. أضف رصيدًا للمتابعة.",
         "aiProviderError": "خطأ من ⁨{provider}⁩: ⁨{error}⁩",
+        "aiProviderBusy": "يحدّ ⁨{provider}⁩ من عدد مرات الاستعلام. أعد المحاولة بعد بضع دقائق.",
         "gitAuthExpired": "انتهت صلاحية تسجيل دخولك: ⁨{provider}⁩. يُرجى إعادة الربط.",
         "generationFailedCause": "فشل التوليد لـ «⁨{work}⁩»: ⁨{error}⁩",
         "generationFailed": "توقّف التوليد لـ «⁨{work}⁩» بسبب خطأ. افتح الـ Work لمعرفة ما حدث والمحاولة مرة أخرى.",
@@ -364,6 +365,7 @@
         "gitProvider": "مزود Git",
         "noAiCredits": "لم يعد لدى مزود الذكاء الاصطناعي رصيد",
         "aiProviderFailed": "أعاد مزود الذكاء الاصطناعي خطأ",
+        "aiProviderBusy": "يحدّ مزود الذكاء الاصطناعي من عدد مرات الاستعلام",
         "gitSignInExpired": "لم يعد تسجيل الدخول إلى Git صالحًا",
         "budgetUsedUp": "نفدت الميزانية",
         "noSignOfLife": "لم يُظهر التشغيل أي نشاط لفترة طويلة جدًا",

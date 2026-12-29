@@ -15383,6 +15383,7 @@
             "messages": {
                 "aiCreditsDepleted": "เครดิต {provider} ของคุณหมดแล้ว โปรดเพิ่มเครดิตเพื่อดำเนินการต่อ",
                 "aiProviderError": "ข้อผิดพลาดจาก {provider}: {error}",
+                "aiProviderBusy": "{provider} จำกัดความถี่ในการเรียกใช้ ลองอีกครั้งในอีกไม่กี่นาที",
                 "gitAuthExpired": "การลงชื่อเข้าใช้ของคุณหมดอายุแล้ว: {provider} โปรดเชื่อมต่อใหม่",
                 "generationFailedCause": "การสร้างสำหรับ “{work}” ล้มเหลว: {error}",
                 "generationFailed": "การสร้างสำหรับ “{work}” หยุดลงเนื่องจากข้อผิดพลาด เปิด Work เพื่อดูว่าเกิดอะไรขึ้นและลองอีกครั้ง",
@@ -15473,6 +15474,7 @@
                 "gitProvider": "ผู้ให้บริการ Git",
                 "noAiCredits": "ผู้ให้บริการ AI ไม่มีเครดิตเหลือแล้ว",
                 "aiProviderFailed": "ผู้ให้บริการ AI ส่งข้อผิดพลาดกลับมา",
+                "aiProviderBusy": "ผู้ให้บริการ AI จำกัดความถี่ในการเรียกใช้",
                 "gitSignInExpired": "การลงชื่อเข้าใช้ Git ใช้ไม่ได้แล้ว",
                 "budgetUsedUp": "งบประมาณหมดแล้ว",
                 "noSignOfLife": "การรันไม่มีความเคลื่อนไหวนานเกินไป",
