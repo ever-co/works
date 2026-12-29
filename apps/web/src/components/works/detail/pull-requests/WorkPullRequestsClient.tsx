@@ -224,7 +224,7 @@ export function WorkPullRequestsClient({
                                                     href={prHref}
                                                     target="_blank"
                                                     rel="noopener noreferrer"
-                                                    className="text-text-muted hover:text-text dark:text-text-muted-dark/70 dark:hover:text-text-dark"
+                                                    className="text-text-muted hover:text-text dark:text-text-secondary-dark dark:hover:text-text-dark"
                                                     aria-label={t('openExternal', {
                                                         number: pr.number,
                                                     })}

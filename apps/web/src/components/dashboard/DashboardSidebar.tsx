@@ -492,7 +492,7 @@ export function DashboardSidebar({
                                                         : 'gap-3 px-4 py-2',
                                                     isActive
                                                         ? 'border bg-surface-secondary border-surface-tertiary dark:border-transparent dark:bg-card-secondary-dark text-text dark:text-text-dark'
-                                                        : 'text-text dark:text-text-secondary-dark/70 hover:bg-surface-secondary dark:hover:bg-card-primary-dark hover:text-text dark:hover:text-text-dark',
+                                                        : 'text-text dark:text-text-secondary-dark hover:bg-surface-secondary dark:hover:bg-card-primary-dark hover:text-text dark:hover:text-text-dark',
                                                 )}
                                             >
                                                 <span className="shrink-0 inline-flex">
@@ -556,7 +556,7 @@ export function DashboardSidebar({
                                                             : 'gap-3 px-4 py-2',
                                                         chatOpen
                                                             ? 'border bg-surface-secondary border-surface-tertiary dark:border-transparent dark:bg-card-secondary-dark text-text dark:text-text-dark'
-                                                            : 'text-text dark:text-text-secondary-dark/70 hover:bg-surface-secondary dark:hover:bg-card-primary-dark hover:text-text dark:hover:text-text-dark',
+                                                            : 'text-text dark:text-text-secondary-dark hover:bg-surface-secondary dark:hover:bg-card-primary-dark hover:text-text dark:hover:text-text-dark',
                                                     )}
                                                 >
                                                     <span className="shrink-0 inline-flex">

@@ -179,7 +179,7 @@ export function IngestedEventsPanel({
                             <span className="rounded-full border border-border dark:border-border-dark px-2 py-0.5 font-mono text-xs text-text-secondary dark:text-text-secondary-dark">
                                 {event.source}
                             </span>
-                            <span className="text-xs text-text-muted dark:text-text-muted-dark/70">
+                            <span className="text-xs text-text-muted dark:text-text-secondary-dark">
                                 {humanizeKind(event.kind)}
                             </span>
                             <span
@@ -196,7 +196,7 @@ export function IngestedEventsPanel({
                             </span>
                             <time
                                 dateTime={event.occurredAt}
-                                className="text-xs text-text-muted dark:text-text-muted-dark/70"
+                                className="text-xs text-text-muted dark:text-text-secondary-dark"
                             >
                                 {dateTimeText(event.occurredAt)}
                             </time>
@@ -211,7 +211,7 @@ export function IngestedEventsPanel({
                                     href={safeWebUrl(event.sourceUrl) ?? undefined}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="text-text-muted hover:text-text dark:text-text-muted-dark/70 dark:hover:text-text-dark"
+                                    className="text-text-muted hover:text-text dark:text-text-secondary-dark dark:hover:text-text-dark"
                                     aria-label={t('openSource')}
                                     data-testid="ingested-event-source-link"
                                 >

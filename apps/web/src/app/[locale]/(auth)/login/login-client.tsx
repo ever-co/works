@@ -90,7 +90,7 @@ function PasswordResetSuccessMessage() {
                     <p className="text-sm font-medium text-text dark:text-text-dark">
                         {t('passwordReset.success')}
                     </p>
-                    <p className="text-xs text-text-secondary/70 dark:text-text-secondary-dark/70 mt-1">
+                    <p className="text-xs text-text-secondary/70 dark:text-text-secondary-dark mt-1">
                         {t('passwordReset.canLogin')}
                     </p>
                 </div>
@@ -108,7 +108,7 @@ function MagicLinkSuccessMessage({ email, onResend }: { email: string; onResend:
             className="bg-success/10 border border-success/20 px-4 py-3 rounded-lg space-y-2"
         >
             <p className="text-sm font-medium text-text dark:text-text-dark">{t('title')}</p>
-            <p className="text-xs text-text-secondary/70 dark:text-text-secondary-dark/70">
+            <p className="text-xs text-text-secondary/70 dark:text-text-secondary-dark">
                 {t('message', { email })}
             </p>
             <button
