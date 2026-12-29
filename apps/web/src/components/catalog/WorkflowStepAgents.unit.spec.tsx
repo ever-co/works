@@ -21,6 +21,7 @@ vi.mock('@/components/tasks/AgentSelect', () => ({
         <select id={id} value={value} onChange={(event) => onValueChange(event.target.value)}>
             <option value="">{noneLabel}</option>
             <option value="agent-1">Iris</option>
+            <option value="agent-2">Theo</option>
         </select>
     ),
 }));
@@ -82,6 +83,22 @@ describe('the Agents of the steps of a saved workflow', () => {
 
         await waitFor(() => expect(refresh).toHaveBeenCalled());
         expect(saveStepAgentsAction).toHaveBeenCalledWith('wf-1', { n2: 'agent-1' });
+    });
+
+    it('sends only the step that was changed, so a change somebody made meanwhile stays', async () => {
+        const steps = [
+            { id: 'n1', name: 'Collect', agentId: 'agent-1' },
+            { id: 'n2', name: 'Write the summary', agentId: 'agent-1' },
+        ];
+        show(<WorkflowStepAgents workflowId="wf-1" steps={steps} />);
+
+        fireEvent.change(screen.getByLabelText('Write the summary'), {
+            target: { value: 'agent-2' },
+        });
+        fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+        await waitFor(() => expect(refresh).toHaveBeenCalled());
+        expect(saveStepAgentsAction).toHaveBeenCalledWith('wf-1', { n2: 'agent-2' });
     });
 
     it('names the step whose Agent is gone when saving is refused', async () => {
