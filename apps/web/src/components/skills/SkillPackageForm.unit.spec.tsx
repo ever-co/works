@@ -72,7 +72,9 @@ describe('SkillPackageForm', () => {
         expect(await screen.findByText('nameRefused:brand--voice')).toBeTruthy();
         expect(mocks.save).not.toHaveBeenCalled();
 
-        fireEvent.click(screen.getByRole('button', { name: 'useName:brand-voice' }));
+        const useName = screen.getByRole('button', { name: 'useName:brand-voice' });
+        expect(useName).toHaveClass('h-auto', 'max-w-full', 'whitespace-normal');
+        fireEvent.click(useName);
         expect(screen.queryByText('skillsRefused')).toBeNull();
         submit();
 

@@ -18,6 +18,7 @@ describe('IntegrationTaskSetsController', () => {
             addAssignee: jest.fn(),
             removeAssignee: jest.fn(),
             listWatchers: jest.fn().mockResolvedValue([{ userId: 'u-1' }, { userId: 'u-2' }]),
+            listWatchersByChoice: jest.fn().mockResolvedValue([]),
             addWatcher: jest.fn(),
             removeWatcher: jest.fn(),
             addBlocker: jest.fn(),
@@ -173,6 +174,18 @@ describe('IntegrationTaskSetsController', () => {
             'ag-2',
             expect.anything(),
         );
+    });
+
+    it('keeps the people who watch by their own choice, and changes nothing about them', async () => {
+        const { controller, tasks } = setup();
+        tasks.listWatchersByChoice.mockResolvedValue(['u-1']);
+
+        await controller.watchers(user, 'task-1', { userIds: ['u-2'] }, res());
+        expect(tasks.removeWatcher).not.toHaveBeenCalled();
+        expect(tasks.addWatcher).not.toHaveBeenCalled();
+
+        await controller.watchers(user, 'task-1', { userIds: [] }, res());
+        expect(tasks.removeWatcher.mock.calls.map(([, , userId]) => userId)).toEqual(['u-2']);
     });
 
     it('watchers, blocks and relations apply only the difference', async () => {

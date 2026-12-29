@@ -295,7 +295,7 @@ export const OPERATION_REGISTRY: OperationSpec[] = [
         toolName: 'assign_task_to_agent',
         method: 'POST',
         path: '/api/agents/{id}/assign-task',
-        summary: 'Assign a task to an agent.',
+        summary: 'Assign a task to an agent and start its run on it.',
         kind: 'action',
         params: [id('Agent id')],
         body: true,

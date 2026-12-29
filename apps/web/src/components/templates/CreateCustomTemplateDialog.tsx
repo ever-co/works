@@ -13,6 +13,7 @@ import type {
     TemplateCustomization,
     TemplateCustomizationSummary,
 } from '@/lib/api/templates';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -77,6 +78,7 @@ export function CreateCustomTemplateDialog({
     onCustomizationStarted,
 }: CreateCustomTemplateDialogProps) {
     const t = useTranslations('dashboard.templates.customizeDialog');
+    const answerOf = useAnswerOf();
     const enabledProviders = useMemo(() => providers.filter((p) => p.enabled), [providers]);
     const enabledAiProviders = useMemo(() => aiProviders.filter((p) => p.enabled), [aiProviders]);
     const defaultProviderId = useMemo(
@@ -176,11 +178,13 @@ export function CreateCustomTemplateDialog({
             if (!targetTemplate?.id) return;
             startSubmitting(() => {
                 void (async () => {
-                    const result = await iterateCustomTemplate(targetTemplate.id, {
-                        prompt: trimmedPrompt,
-                        providerId,
-                        aiProviderId: requiresAiProvider ? aiProviderId : undefined,
-                    });
+                    const result = await answerOf(
+                        iterateCustomTemplate(targetTemplate.id, {
+                            prompt: trimmedPrompt,
+                            providerId,
+                            aiProviderId: requiresAiProvider ? aiProviderId : undefined,
+                        }),
+                    );
                     if (!result.success || !result.customization) {
                         toast.error(result.error || t('toast.startFailed'));
                         return;
@@ -200,14 +204,16 @@ export function CreateCustomTemplateDialog({
 
         startSubmitting(() => {
             void (async () => {
-                const result = await customizeTemplateFromBase({
-                    baseTemplateId,
-                    name: trimmedName,
-                    prompt: trimmedPrompt,
-                    providerId,
-                    aiProviderId: requiresAiProvider ? aiProviderId : undefined,
-                    targetOwner: targetOwner || undefined,
-                });
+                const result = await answerOf(
+                    customizeTemplateFromBase({
+                        baseTemplateId,
+                        name: trimmedName,
+                        prompt: trimmedPrompt,
+                        providerId,
+                        aiProviderId: requiresAiProvider ? aiProviderId : undefined,
+                        targetOwner: targetOwner || undefined,
+                    }),
+                );
                 if (!result.success || !result.customization) {
                     toast.error(result.error || t('toast.startFailed'));
                     return;

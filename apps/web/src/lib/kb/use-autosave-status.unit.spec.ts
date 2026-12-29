@@ -131,6 +131,50 @@ describe('useAutosaveStatus', () => {
         expect(result.current.errorKind).toBe('conflict');
     });
 
+    it('takes the reason the answer names before the words of its message', async () => {
+        const save = vi
+            .fn<Save>()
+            .mockResolvedValue({ success: false, error: 'Request failed.', problem: 'conflict' });
+        const { result } = renderAutosave(save);
+
+        act(() => result.current.schedule('ab'));
+        await act(() => vi.advanceTimersByTimeAsync(100));
+        expect(result.current.errorKind).toBe('conflict');
+
+        act(() => result.current.schedule('abc'));
+        expect(result.current.errorKind).toBe('conflict');
+        expect(result.current.hasUnsaved()).toBe(true);
+    });
+
+    it('saves again after a save whose answer never came', async () => {
+        const save = vi
+            .fn<Save>()
+            .mockRejectedValueOnce(new Error('Failed to fetch'))
+            .mockResolvedValue({ success: true });
+        const { result } = renderAutosave(save);
+
+        act(() => result.current.schedule('ab'));
+        await act(() => vi.advanceTimersByTimeAsync(100));
+        expect(result.current.status).toBe('error');
+        expect(result.current.errorKind).toBe('generic');
+
+        await act(async () => result.current.retry());
+        expect(save).toHaveBeenLastCalledWith({ candidate: 'ab' });
+        expect(result.current.status).toBe('saved');
+        expect(result.current.errorKind).toBeNull();
+        expect(result.current.hasUnsaved()).toBe(false);
+    });
+
+    it('sends what was typed last when the editor closes within the debounce', async () => {
+        const save = vi.fn<Save>().mockResolvedValue({ success: true });
+        const { result, unmount } = renderAutosave(save);
+
+        act(() => result.current.schedule('ab'));
+        unmount();
+
+        expect(save).toHaveBeenCalledWith({ candidate: 'ab' });
+    });
+
     it('drops a pending save on reset', async () => {
         const save = vi.fn<Save>().mockResolvedValue({ success: true });
         const { result } = renderAutosave(save);

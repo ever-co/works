@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useTransition } from 'react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { cancelGeneration } from '@/app/actions/dashboard/generator';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 
 type CancelGenerationButtonLabels = {
     stop: string;
@@ -27,6 +28,7 @@ export function CancelGenerationButton({
     onAlreadyFinished,
     className,
 }: CancelGenerationButtonProps) {
+    const answerOf = useAnswerOf();
     const [isPending, startTransition] = useTransition();
     const [stopRequested, setStopRequested] = useState(false);
     const resetTimerRef = useRef<number | null>(null);
@@ -45,7 +47,7 @@ export function CancelGenerationButton({
         }
 
         startTransition(async () => {
-            const result = await cancelGeneration(workId);
+            const result = await answerOf(cancelGeneration(workId), { canRepeat: true });
 
             if (!result.success) {
                 toast.error(result.error || labels.stopFailed);

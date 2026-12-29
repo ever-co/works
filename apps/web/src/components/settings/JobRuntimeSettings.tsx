@@ -3,6 +3,7 @@
 import { useMemo, useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { AlertTriangle, Info, RotateCw, ShieldOff, Undo2, Save } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Select } from '@/components/ui/select';
@@ -85,6 +86,7 @@ export function JobRuntimeSettings({
     loadError,
 }: JobRuntimeSettingsProps) {
     const t = useTranslations('dashboard.settings.jobRuntime');
+    const answerOf = useAnswerOf();
     const dateTimeText = useDateTimeText();
     const [config, setConfig] = useState<TenantJobRuntimeConfigResponse>(initialConfig);
 
@@ -192,7 +194,9 @@ export function JobRuntimeSettings({
         }
 
         startTransition(async () => {
-            const result = await upsertJobRuntimeConfigAction(payload);
+            const result = await answerOf(upsertJobRuntimeConfigAction(payload), {
+                canRepeat: true,
+            });
             if (result.success) {
                 applyConfig(result.data);
                 setCredentialsSecretRef('');
@@ -206,7 +210,7 @@ export function JobRuntimeSettings({
 
     const handleRotate = () => {
         startTransition(async () => {
-            const result = await rotateJobRuntimeAction();
+            const result = await answerOf(rotateJobRuntimeAction());
             if (result.success) {
                 const { credentialVersion } = result.data;
                 setConfig((prev) => ({
@@ -222,7 +226,7 @@ export function JobRuntimeSettings({
 
     const handleForceInvalidate = () => {
         startTransition(async () => {
-            const result = await forceInvalidateJobRuntimeAction();
+            const result = await answerOf(forceInvalidateJobRuntimeAction());
             setConfirmInvalidate(false);
             if (result.success) {
                 const { credentialVersion } = result.data;
@@ -239,7 +243,9 @@ export function JobRuntimeSettings({
 
     const handleRevert = () => {
         startTransition(async () => {
-            const result = await revertJobRuntimeToInheritAction();
+            const result = await answerOf(revertJobRuntimeToInheritAction(), {
+                canRepeat: true,
+            });
             setConfirmRevert(false);
             if (result.success) {
                 applyConfig(result.data);

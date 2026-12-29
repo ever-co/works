@@ -50,7 +50,9 @@ export function AgentIdentityCard({ initial, avatar, actions, children }: Props)
     const [isChanging, startChanging] = useTransition();
 
     const { agent, status } = identity;
-    const isStopped = isAgentStopped(status);
+    // Nobody stopped it, so there is nothing to resume: a cap or a refused key fails its runs.
+    const isBlockedWhileActive = agent.status === 'active' && isAgentStopped(status);
+    const isStopped = isAgentStopped(status) && !isBlockedWhileActive;
     const isFinishing = isStopped && status.inFlightCount > 0;
     // A resume starts a limited number of runs: what it left behind waits for the next one.
     const canHoldWork = isStopped || canPauseAgent(agent.status as AgentStatus);
@@ -121,7 +123,9 @@ export function AgentIdentityCard({ initial, avatar, actions, children }: Props)
                                     >
                                         {agent.name}
                                     </h2>
-                                    <AgentLifecycleBadge status={agent.status as AgentStatus} />
+                                    {isBlockedWhileActive ? null : (
+                                        <AgentLifecycleBadge status={agent.status as AgentStatus} />
+                                    )}
                                 </div>
                                 <p
                                     dir="auto"

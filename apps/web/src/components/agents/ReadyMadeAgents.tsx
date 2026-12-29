@@ -1,23 +1,16 @@
 'use client';
 
-import { useState, useTransition } from 'react';
+import { useTransition } from 'react';
 import { useTranslations } from 'next-intl';
 import { Bot, Plus } from 'lucide-react';
-import { toast } from 'sonner';
-import { createReadyMadeAgentAction } from '@/app/actions/agent-templates';
+import {
+    useCreateReadyMadeAgent,
+    type ReadyMadeAgentRefusal,
+} from '@/components/agents/use-create-ready-made-agent';
 import { Button } from '@/components/ui/button';
 import { Link, useRouter } from '@/i18n/navigation';
 import type { AgentTemplateSummary } from '@/lib/api/agents';
 import { ROUTES } from '@/lib/constants';
-import { useAnswerOf } from '@/lib/hooks/use-answer-of';
-import { isLostAnswer } from '@/lib/lost-answer';
-
-interface Refusal {
-    slug: string;
-    text: string;
-    /** An Agent of that name exists: the person needs their own list to go on. */
-    isNameTaken: boolean;
-}
 
 const CARD_CLASS =
     'rounded-xl border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark p-5';
@@ -32,6 +25,12 @@ const DESCRIBED_SLUGS = [
     'social-scheduler',
     'competitive-analyst',
     'workspace-coordinator',
+    'starter-spec-writer',
+    'starter-planner',
+    'starter-review-coordinator',
+    'starter-plan-executor',
+    'starter-senior-dev',
+    'starter-librarian',
 ] as const;
 
 function isDescribed(slug: string): slug is (typeof DESCRIBED_SLUGS)[number] {
@@ -47,32 +46,10 @@ export function ReadyMadeAgents({
 }) {
     const t = useTranslations('dashboard.agentsPage.readyMade');
     const router = useRouter();
-    const answerOf = useAnswerOf();
-    const [pickedSlug, setPickedSlug] = useState<string | null>(null);
-    const [isCreating, startCreating] = useTransition();
-    const [refusal, setRefusal] = useState<Refusal | null>(null);
+    const { create, isCreating, creatingSlug, refusal } = useCreateReadyMadeAgent((agentId) =>
+        router.push(ROUTES.DASHBOARD_AGENT(agentId)),
+    );
     const [isRetrying, startRetry] = useTransition();
-
-    const create = (template: AgentTemplateSummary) => {
-        setPickedSlug(template.slug);
-        setRefusal(null);
-        startCreating(async () => {
-            const { slug, name } = template;
-            const answer = await answerOf(createReadyMadeAgentAction(slug));
-            if (isLostAnswer(answer)) {
-                setRefusal({ slug, text: answer.error, isNameTaken: false });
-                return;
-            }
-            if (!answer.success) {
-                const text = t(answer.reason, { name });
-                setRefusal({ slug, text, isNameTaken: answer.reason === 'nameTaken' });
-                return;
-            }
-            toast.success(t('created', { name }));
-            // Busy until the new Agent's page is there: a second click would only be refused.
-            startCreating(() => router.push(ROUTES.DASHBOARD_AGENT(answer.agentId)));
-        });
-    };
 
     if (templates === null) {
         return (
@@ -105,7 +82,7 @@ export function ReadyMadeAgents({
                 <ReadyMadeAgentCard
                     key={template.slug}
                     template={template}
-                    isCreating={isCreating && pickedSlug === template.slug}
+                    isCreating={creatingSlug === template.slug}
                     isDisabled={isCreating}
                     refusal={refusal?.slug === template.slug ? refusal : null}
                     onCreate={() => create(template)}
@@ -125,7 +102,7 @@ function ReadyMadeAgentCard({
     template: AgentTemplateSummary;
     isCreating: boolean;
     isDisabled: boolean;
-    refusal: Refusal | null;
+    refusal: ReadyMadeAgentRefusal | null;
     onCreate: () => void;
 }) {
     const t = useTranslations('dashboard.agentsPage.readyMade');
@@ -167,9 +144,9 @@ function ReadyMadeAgentCard({
             {refusal ? (
                 <p className="mt-3 text-xs text-danger" role="alert">
                     {refusal.text}{' '}
-                    {refusal.isNameTaken ? (
-                        <Link href={ROUTES.DASHBOARD_AGENTS} className="font-medium underline">
-                            {t('seeYourAgents')}
+                    {refusal.wayOut ? (
+                        <Link href={refusal.wayOut.href} className="font-medium underline">
+                            {t(refusal.wayOut.label, { name: template.name })}
                         </Link>
                     ) : null}
                 </p>

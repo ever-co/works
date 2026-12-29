@@ -172,6 +172,11 @@ describe('FeedRow', () => {
             'Ivy ran a scheduled update for “Tools”',
         ],
         [
+            'scheduleNotStarted',
+            { hasWork: 'yes', work: 'Tools' },
+            'Ivy asked for a scheduled update for “Tools”, but it did not start',
+        ],
+        [
             'deploymentCompleted',
             { status: 'in_progress', hasWork: 'yes', work: 'Tools' },
             'Ivy started deploying “Tools”',

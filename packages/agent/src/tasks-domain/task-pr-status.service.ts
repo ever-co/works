@@ -1,4 +1,11 @@
-import { Inject, Injectable, Logger, NotFoundException, Optional } from '@nestjs/common';
+import {
+    ForbiddenException,
+    Inject,
+    Injectable,
+    Logger,
+    NotFoundException,
+    Optional,
+} from '@nestjs/common';
 import { DomainEventPublisher } from '../domain-events/domain-event-publisher.service';
 import type { GitDiffResult, GitPullRequestStatus } from '@ever-works/plugin';
 import { DEFAULT_DIFF_MAX_BYTES, DEFAULT_DIFF_MAX_FILES, capChecks } from '@ever-works/plugin';
@@ -21,6 +28,7 @@ import {
     PROMOTION_LANE_WATCHER,
     type PromotionLaneWatcher,
 } from '../policy/promotion-merge-guard.port';
+import { taskRefusal } from './task-refusal';
 import { pickOwnerRepo, requireTaskRepository } from './task-repository';
 import { isWorkBaseBranch } from './task-pr-base-branch';
 import { TASK_DELIVERY_TRACKER, type TaskDeliveryTracker } from './task-delivery.port';
@@ -151,6 +159,15 @@ export interface PrStatusSyncSummary {
      * completed here (the Task closes when its change is live). Always `0` without the chain.
      */
     deliveryTracked: number;
+}
+
+/**
+ * Whether the reader has no account at the git provider, or one that cannot open the repository:
+ * a provider answers "not found" for a private repository it does not want to name.
+ */
+function isRepositoryClosed(error: unknown): boolean {
+    const { name, status } = (error ?? {}) as { name?: unknown; status?: unknown };
+    return name === 'NoGitCredentialsError' || status === 404;
 }
 
 /** Where a Task's pull request lives, and how to reach it (`TaskPrStatusService.resolveRepo`). */
@@ -311,7 +328,20 @@ export class TaskPrStatusService {
     }
 
     /**
-     * Owner-scoped capped diff for one Task.
+     * The stored PR status of a Task the caller was already allowed to read, without asking the
+     * provider: for a reader who does not own the Task, whose read must not use the owner's
+     * connection. The sync sweep keeps it fresh.
+     */
+    getCachedForTask(task: Task): TaskPrStatusView {
+        return this.toView(task, true);
+    }
+
+    /**
+     * Capped diff for one Task. The caller checks first who may see it.
+     *
+     * `readerId` names a colleague who reads the owner's Task: their own connection is used, as on
+     * the pull request page of the Work, so nobody sees code their account at the git provider
+     * cannot open.
      *
      * Prefers the PR (it is the reviewable unit); falls back to
      * `base...branch` compare for a pushed branch that has not opened one.
@@ -320,7 +350,7 @@ export class TaskPrStatusService {
     async getDiffForTask(
         userId: string,
         taskId: string,
-        opts: { maxBytes?: number; maxFiles?: number } = {},
+        opts: { maxBytes?: number; maxFiles?: number; readerId?: string } = {},
     ): Promise<TaskDiffView> {
         const task = await this.tasks.findByIdAndUser(taskId, userId);
         if (!task) throw new NotFoundException(`Task ${taskId} not found.`);
@@ -334,14 +364,35 @@ export class TaskPrStatusService {
             throw new NotFoundException(`Diffs are unavailable in this runtime.`);
         }
 
-        const target = await this.resolveRepo(task, userId);
+        const readerId = opts.readerId ?? userId;
+        const target = await this.resolveRepo(task, readerId);
         const diffOptions = {
             maxBytes: opts.maxBytes ?? DEFAULT_DIFF_MAX_BYTES,
             maxFiles: opts.maxFiles ?? DEFAULT_DIFF_MAX_FILES,
         };
+        try {
+            return await this.readDiff(this.gitFacade, task, target, diffOptions);
+        } catch (error) {
+            const isColleague = readerId !== task.userId;
+            if (isColleague && isRepositoryClosed(error)) {
+                throw taskRefusal(
+                    ForbiddenException,
+                    'TASK_REPOSITORY_CLOSED',
+                    'Your account at the git provider cannot open the repository of this Task.',
+                );
+            }
+            throw error;
+        }
+    }
 
+    private async readDiff(
+        git: GitFacadeService,
+        task: Task,
+        target: TaskPrRepoTarget,
+        diffOptions: { maxBytes: number; maxFiles: number },
+    ): Promise<TaskDiffView> {
         if (task.prNumber) {
-            const diff = await this.gitFacade.getPullRequestDiff(
+            const diff = await git.getPullRequestDiff(
                 target.owner,
                 target.repo,
                 task.prNumber,
@@ -359,7 +410,7 @@ export class TaskPrStatusService {
             };
         }
 
-        const diff = await this.gitFacade.getCompareDiff(
+        const diff = await git.getCompareDiff(
             target.owner,
             target.repo,
             target.baseRef,

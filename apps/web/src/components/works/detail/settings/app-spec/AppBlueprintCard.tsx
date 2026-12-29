@@ -12,6 +12,8 @@ import {
 } from '@/app/actions/dashboard/app-spec';
 import { AppBlueprintUpgradeDialog } from './AppBlueprintUpgradeDialog';
 import { safeHttpsUrl } from '@/lib/utils/safe-link';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer, type LostAnswer } from '@/lib/lost-answer';
 
 /**
  * APW-03 T31 (lane aw-blueprints) — the Blueprint card on the App spec settings tab
@@ -111,10 +113,11 @@ type DialogState =
 
 export function AppBlueprintCard({ workId, state, canEdit, onStateChange }: AppBlueprintCardProps) {
     const t = useTranslations('dashboard.workDetail.settings.appSpec.blueprint');
+    const answerOf = useAnswerOf();
     const inputId = useId();
     const [dialog, setDialog] = useState<DialogState>(null);
     const [busy, setBusy] = useState(false);
-    const [refusal, setRefusal] = useState<BlueprintRefusalCode | null>(null);
+    const [refusal, setRefusal] = useState<string | null>(null);
     const [chosenId, setChosenId] = useState('');
 
     const notice = blueprintUpgradeNotice(state);
@@ -123,7 +126,9 @@ export function AppBlueprintCard({ workId, state, canEdit, onStateChange }: AppB
     const running = blueprintRunActive(state);
 
     // Message leaves are camelCase (plan §8), so the API's `not_found` reads `notFound`.
-    const refusalText = (code: BlueprintRefusalCode) => {
+    const refusalText = (failed: { code: BlueprintRefusalCode } | LostAnswer) => {
+        if (isLostAnswer(failed)) return failed.error;
+        const { code } = failed;
         const leaf = code === 'not_found' ? 'notFound' : code;
         return t.has(`refusal.${leaf}`) ? t(`refusal.${leaf}`) : t('refusal.unknown');
     };
@@ -135,10 +140,10 @@ export function AppBlueprintCard({ workId, state, canEdit, onStateChange }: AppB
         try {
             const result =
                 dialog.variant === 'apply'
-                    ? await applyBlueprintAction(workId, dialog.blueprintId)
-                    : await upgradeBlueprintAction(workId, dialog.version);
+                    ? await answerOf(applyBlueprintAction(workId, dialog.blueprintId))
+                    : await answerOf(upgradeBlueprintAction(workId, dialog.version));
             if (!result.success) {
-                setRefusal(result.code);
+                setRefusal(refusalText(result));
                 return;
             }
             setDialog(null);
@@ -168,9 +173,11 @@ export function AppBlueprintCard({ workId, state, canEdit, onStateChange }: AppB
         setBusy(true);
         setRefusal(null);
         try {
-            const result = await dismissBlueprintUpgradeAction(workId, version);
+            const result = await answerOf(dismissBlueprintUpgradeAction(workId, version), {
+                canRepeat: true,
+            });
             if (!result.success) {
-                setRefusal(result.code);
+                setRefusal(refusalText(result));
                 return;
             }
             onStateChange({ blueprintUpgradeDismissedVersion: result.data.version });
@@ -391,7 +398,7 @@ export function AppBlueprintCard({ workId, state, canEdit, onStateChange }: AppB
                     data-testid="app-blueprint-refusal"
                     role="alert"
                 >
-                    {refusalText(refusal)}
+                    {refusal}
                 </p>
             )}
 

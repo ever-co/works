@@ -6,6 +6,7 @@ import { NextIntlClientProvider } from 'next-intl';
 import type { Work, WorkMember, WorkOwner } from '@/lib/api';
 import { WorkMemberRole } from '@/lib/api/enums';
 import { localeMessages } from '@/lib/__tests__/locale-messages';
+import { onWorkGone } from '@/components/works/work-gone';
 import { WorkHeader } from '../WorkHeader';
 import { MembersList } from './MembersList';
 
@@ -106,12 +107,16 @@ describe('Leave a Work from its header', () => {
 
     it('asks first, then leaves and opens the list of Works', async () => {
         mocks.leaveWork.mockResolvedValue({ status: 'success' });
+        const heardGone = vi.fn();
+        const stopHearing = onWorkGone(heardGone);
         const user = await openHeaderDialog();
         expect(mocks.leaveWork).not.toHaveBeenCalled();
 
         await user.click(screen.getByTestId('confirm-leave-work'));
 
         await waitFor(() => expect(mocks.push).toHaveBeenCalledWith('/works'));
+        stopHearing();
+        expect(heardGone).toHaveBeenCalledExactlyOnceWith('w1');
         expect(mocks.leaveWork).toHaveBeenCalledWith('w1');
         expect(mocks.toastSuccess).toHaveBeenCalledWith('You left Herbs.');
     });

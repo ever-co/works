@@ -132,3 +132,40 @@ describe('AgentsService.list — the card facts (recurring Tasks, latest run)', 
         }
     });
 });
+
+describe('AgentsService.getReadable, the last run of one Agent', () => {
+    const ENDED = new Date('2026-11-10T21:04:00.000Z');
+
+    function makeService(latest: jest.Mock) {
+        const repo = {
+            findByIdAndUser: jest.fn().mockResolvedValue(makeAgent('a1')),
+            findLatestEndedRuns: latest,
+        };
+        const service = new AgentsService(repo as never, {} as never, {} as never);
+        jest.spyOn(
+            (service as never as { logger: { warn: () => void } }).logger,
+            'warn',
+        ).mockImplementation(() => undefined);
+        return service;
+    }
+
+    afterEach(() => jest.restoreAllMocks());
+
+    it('is the same as on its card in the list', async () => {
+        const run = { runId: 'r9', status: 'completed', finishedAt: ENDED };
+        const latest = jest.fn().mockResolvedValue(new Map([['a1', run]]));
+
+        const agent = await makeService(latest).getReadable('u1', 'a1');
+
+        expect(latest).toHaveBeenCalledWith(['a1']);
+        expect(agent.latestRun).toEqual({ status: 'completed', finishedAt: ENDED });
+    });
+
+    it('is null when no run ever ended, and left out when it could not be read', async () => {
+        const never = makeService(jest.fn().mockResolvedValue(new Map()));
+        const unread = makeService(jest.fn().mockRejectedValue(new Error('db down')));
+
+        expect((await never.getReadable('u1', 'a1')).latestRun).toBeNull();
+        expect(await unread.getReadable('u1', 'a1')).not.toHaveProperty('latestRun');
+    });
+});

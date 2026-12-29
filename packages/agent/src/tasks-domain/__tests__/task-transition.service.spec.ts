@@ -139,7 +139,13 @@ describe('TaskTransitionService', () => {
             expect(requests).toEqual([
                 [
                     'task_approval_requested',
-                    { taskId: 't1', taskSlug: 'T-1', taskTitle: 'Write the migration' },
+                    {
+                        taskId: 't1',
+                        taskSlug: 'T-1',
+                        taskTitle: 'Write the migration',
+                        toStatus: 'in_review',
+                        isAutomatic: true,
+                    },
                     ['u-pending', 'u-rejected'],
                 ],
             ]);

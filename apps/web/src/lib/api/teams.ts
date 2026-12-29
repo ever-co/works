@@ -1,5 +1,6 @@
 import 'server-only';
 import { serverFetch, serverMutation } from './server-api';
+import { nullIfNotThere } from './not-found-or-throw';
 
 /**
  * Teams & Prebuilt Companies — web-side mirror of the api-side wire shapes
@@ -144,10 +145,15 @@ export const teamsAPI = {
      */
     async findOrganizations(): Promise<TeamsOrganization[] | null> {
         try {
-            return await serverFetch<TeamsOrganization[]>('/organizations', { method: 'GET' });
+            return await teamsAPI.readOrganizations();
         } catch {
             return null;
         }
+    },
+
+    /** {@link listOrganizations} for a page that cannot go on without the answer: a failure throws. */
+    async readOrganizations(): Promise<TeamsOrganization[]> {
+        return serverFetch<TeamsOrganization[]>('/organizations', { method: 'GET' });
     },
 
     async list(orgId: string): Promise<Team[]> {
@@ -173,13 +179,9 @@ export const teamsAPI = {
     },
 
     async get(orgId: string, teamId: string): Promise<TeamDetail | null> {
-        try {
-            return await serverFetch<TeamDetail>(`/organizations/${orgId}/teams/${teamId}`, {
-                method: 'GET',
-            });
-        } catch {
-            return null;
-        }
+        return nullIfNotThere(
+            serverFetch<TeamDetail>(`/organizations/${orgId}/teams/${teamId}`, { method: 'GET' }),
+        );
     },
 
     async create(orgId: string, input: CreateTeamInput): Promise<Team> {

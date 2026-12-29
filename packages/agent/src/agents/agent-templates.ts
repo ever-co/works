@@ -17,7 +17,7 @@ import type { AgentGuardrails } from './guardrails';
  * ready-to-activate presets with prompts and safe defaults.
  */
 
-export type AgentTemplateCategory = 'marketing' | 'sales' | 'ops';
+export type AgentTemplateCategory = 'marketing' | 'sales' | 'ops' | 'engineering';
 
 export interface AgentTemplate {
     /** Stable kebab-case identifier used by the from-template endpoint. */

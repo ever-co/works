@@ -47,6 +47,32 @@ describe('TasksService.syncTransition', () => {
         return { service, tasks, transitions, activityLog };
     }
 
+    it('keeps who the caller names, also when nobody stands behind the move', async () => {
+        const { service, transitions } = build();
+        await service.syncTransition('u1', 't1', TaskStatus.IN_PROGRESS, { actorUserId: null });
+        expect(transitions.transitionSync).toHaveBeenCalledWith(
+            task,
+            TaskStatus.IN_PROGRESS,
+            { actorUserId: null },
+            expect.any(Function),
+        );
+    });
+
+    it('files a move of nobody as one of the platform, not of the owner of the key', async () => {
+        const { service, activityLog } = build();
+        await service.syncTransition('u1', 't1', TaskStatus.IN_PROGRESS, { actorUserId: null });
+        const kinds = activityLog.log.mock.calls.map(
+            ([row]: [{ actorKind?: string }]) => row.actorKind,
+        );
+        expect(kinds).toEqual(['system', 'system']);
+
+        activityLog.log.mockClear();
+        await service.syncTransition('u1', 't1', TaskStatus.IN_PROGRESS);
+        expect(activityLog.log).toHaveBeenCalledWith(
+            expect.not.objectContaining({ actorKind: 'system' }),
+        );
+    });
+
     it('walks through TaskTransitionService and logs one row per hop', async () => {
         const { service, transitions, activityLog } = build();
         const result = await service.syncTransition('u1', 't1', TaskStatus.IN_PROGRESS);
@@ -54,7 +80,7 @@ describe('TasksService.syncTransition', () => {
         expect(transitions.transitionSync).toHaveBeenCalledWith(
             task,
             TaskStatus.IN_PROGRESS,
-            {},
+            { actorUserId: 'u1' },
             expect.any(Function),
         );
         expect(result.path).toEqual([TaskStatus.TODO, TaskStatus.IN_PROGRESS]);

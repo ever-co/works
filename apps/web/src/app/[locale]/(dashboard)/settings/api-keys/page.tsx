@@ -1,9 +1,12 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { apiKeysAPI } from '@/lib/api/api-keys';
-import { teamsAPI } from '@/lib/api/teams';
+import { teamsAPI, type TeamsOrganization } from '@/lib/api/teams';
 import { ApiKeysSettings } from '@/components/settings/ApiKeysSettings';
-import { IntegrationKeysSection } from '@/components/settings/IntegrationKeysSection';
+import {
+    IntegrationKeysSection,
+    type IntegrationKeyOrganizationOption,
+} from '@/components/settings/IntegrationKeysSection';
 
 export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations('metadata.pages');
@@ -25,28 +28,26 @@ async function readMcpServerUrl(): Promise<string | null> {
     }
 }
 
+function toKeyOrganization(organization: TeamsOrganization): IntegrationKeyOrganizationOption {
+    return {
+        id: organization.id,
+        slug: organization.slug,
+        displayName: organization.displayName,
+    };
+}
+
 export default async function ApiKeysSettingsPage({
     searchParams,
 }: {
     searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-    let initialKeys: Awaited<ReturnType<typeof apiKeysAPI.list>> = [];
-    try {
-        initialKeys = await apiKeysAPI.list();
-    } catch {
-        initialKeys = [];
-    }
+    const initialKeys = await apiKeysAPI.list().catch(() => null);
 
     // EW-P1-7 — integration keys (`ew_int_…`), listed apart from personal keys.
     // The workspace owner sees them; anyone else gets an empty list.
-    let integrationKeys: Awaited<ReturnType<typeof apiKeysAPI.listIntegration>> = [];
-    try {
-        integrationKeys = await apiKeysAPI.listIntegration();
-    } catch {
-        integrationKeys = [];
-    }
+    const integrationKeys = await apiKeysAPI.listIntegration().catch(() => null);
     const [organizations, mcpServerUrl] = await Promise.all([
-        teamsAPI.listOrganizations(),
+        teamsAPI.findOrganizations(),
         readMcpServerUrl(),
     ]);
 
@@ -60,11 +61,7 @@ export default async function ApiKeysSettingsPage({
             <ApiKeysSettings initialKeys={initialKeys} mcpServerUrl={mcpServerUrl} />
             <IntegrationKeysSection
                 initialKeys={integrationKeys}
-                organizations={organizations.map((org) => ({
-                    id: org.id,
-                    slug: org.slug,
-                    displayName: org.displayName,
-                }))}
+                organizations={organizations?.map(toKeyOrganization) ?? null}
                 openOnArrival={openIntegrationDialog}
                 initialPreset={preset}
             />

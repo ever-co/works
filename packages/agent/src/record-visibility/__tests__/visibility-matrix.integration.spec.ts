@@ -515,6 +515,18 @@ describe('record visibility matrix (visibleTo, better-sqlite3)', () => {
             expect(await visibleVisibilities(aggregate, context)).toEqual(EXPECTED[aggregate][who]);
         });
 
+        it.each(WHO)('%s finds the same rows among several ids, own ones aside', async (who) => {
+            const idOf = (visibility: RecordVisibility) => records.get(key(aggregate, visibility))!;
+            const found = await policy.visibleNotOwnedAmong({
+                aggregate,
+                userId: ids[who],
+                ids: [...VISIBILITIES.map(idOf), randomUUID()],
+                scope: { tenantId: ids.tenant, organizationId: ids.org },
+            });
+            const expected = who === 'owner' ? [] : EXPECTED[aggregate][who];
+            expect(found).toEqual(new Set(expected.map(idOf)));
+        });
+
         it('integration principal pinned to the org reads team + organization, never private', async () => {
             const context = await policy.contextFor(
                 { kind: 'integration', organizationIds: [ids.org] } as VisibilityPrincipal,

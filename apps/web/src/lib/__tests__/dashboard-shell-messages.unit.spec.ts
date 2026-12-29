@@ -93,7 +93,7 @@ describeAreaStrings({
 describeAreaStrings({
     name: 'Attention list',
     root: 'dashboard.attention',
-    leafCount: 14,
+    leafCount: 18,
 });
 
 describeAreaStrings({
@@ -107,7 +107,7 @@ describeAreaStrings({
 describeAreaStrings({
     name: 'Spend blocks',
     root: 'dashboard.budgets',
-    leafCount: 9,
+    leafCount: 10,
 });
 
 describeAreaStrings({

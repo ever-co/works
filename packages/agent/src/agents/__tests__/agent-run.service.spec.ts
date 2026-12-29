@@ -77,7 +77,10 @@ describe('AgentRunService', () => {
         runLogs = { append: jest.fn().mockResolvedValue(undefined) };
         budgets = { findByAgentId: jest.fn().mockResolvedValue(null) };
         skillBindings = { resolveActive: jest.fn().mockResolvedValue([]) };
-        activity = { log: jest.fn().mockResolvedValue(undefined) };
+        activity = {
+            log: jest.fn().mockResolvedValue(undefined),
+            logRunEnd: jest.fn().mockResolvedValue(undefined),
+        };
         assembler = new PromptAssemblerService();
         svc = new AgentRunService(
             agents,
@@ -313,7 +316,8 @@ describe('AgentRunService', () => {
         expect(runLogs.append).toHaveBeenCalledWith(
             expect.objectContaining({ level: 'ERROR', step: 'budget' }),
         );
-        expect(activity.log).toHaveBeenCalledWith(
+        expect(activity.logRunEnd).toHaveBeenCalledWith(
+            'r1',
             expect.objectContaining({ actionType: ActivityActionType.AGENT_BUDGET_EXCEEDED }),
         );
     });

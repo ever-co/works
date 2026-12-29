@@ -27,6 +27,7 @@ import { ItemImportExecutorService } from './item-import-executor.service';
 import { ItemImportService } from './item-import.service';
 import { DataRepository } from '../generators/data-generator/data-repository';
 import type { ImportRowValidation } from './item-import-export.types';
+import type { ItemData } from '@ever-works/contracts';
 import { dataCheckoutOf, inTurnOnSharedCheckout } from '../utils/shared-checkout.utils';
 
 const dataRepoCreateMock = DataRepository.create as jest.Mock;
@@ -97,8 +98,10 @@ function makeDataRepo(overrides: Partial<Record<string, jest.Mock>> = {}) {
     return {
         getConfig: jest.fn().mockResolvedValue({ autoapproval: false }),
         getItems: jest.fn().mockResolvedValue([]),
+        getItem: jest.fn().mockResolvedValue(null),
         createItemDir: jest.fn().mockResolvedValue(undefined),
         writeItem: jest.fn().mockResolvedValue(undefined),
+        writeItemMarkdown: jest.fn().mockResolvedValue(undefined),
         getItemFolder: jest.fn((slug: string) => `data/${slug}`),
         getConfigFile: jest.fn().mockReturnValue('.works/works.yml'),
         wroteDefaultConfig: false,
@@ -475,9 +478,80 @@ describe('ItemImportExecutorService', () => {
             duplicate_strategy: 'update',
         });
 
-        const update = { ...stored, description: 'New text', tags: [] };
+        const update = {
+            ...stored,
+            description: 'New text',
+            tags: [],
+            edited_fields: ['description', 'tags'],
+        };
         expect(repo.writeItem.mock.calls).toEqual([[update]]);
         expect(repo.getItems).toHaveBeenCalledWith({ articles: false });
+    });
+
+    describe('the page of an item it changes', () => {
+        const linkTo = (n: number) => `[https://row-${n}.test](https://row-${n}.test)`;
+
+        async function importNames(pages: Record<string, Partial<ItemData> | Error>) {
+            const slugs = Object.keys(pages);
+            const stored = slugs.map((slug, n) => ({
+                slug,
+                name: `Old ${n}`,
+                description: `Description ${n}`,
+                source_url: `https://row-${n}.test`,
+                category: 'Tools',
+                tags: [],
+            }));
+            const pageOf = (slug: string) => pages[slug];
+            const repo = makeDataRepo({
+                getItems: jest.fn().mockResolvedValue(stored),
+                getItem: jest.fn(async (slug: string) => {
+                    const item = stored.find((one) => one.slug === slug);
+                    return { ...item, ...pageOf(slug) };
+                }),
+                getMarkdown: jest.fn(async (slug: string) => {
+                    const page = pageOf(slug);
+                    if (page instanceof Error) {
+                        throw page;
+                    }
+                    return page.markdown ?? '# Old lines';
+                }),
+                writeItemMarkdown: jest.fn().mockResolvedValue(undefined),
+            });
+            dataRepoCreateMock.mockResolvedValue(repo);
+            const service = new ItemImportExecutorService(
+                makeGitFacade() as any,
+                itemImportService,
+            );
+            const result = await service.executeImport(makeWork() as any, { id: 'u-1' } as any, {
+                rows: slugs.map((slug, n) => row(n, { slug, name: `New ${n}` })),
+                duplicate_strategy: 'update',
+            });
+            return { repo, result };
+        }
+
+        it('says the new name, unless somebody wrote the page', async () => {
+            const { repo, result } = await importNames({
+                plain: {},
+                own: { markdown: 'A text of its own' },
+            });
+
+            expect(repo.writeItemMarkdown.mock.calls).toEqual([
+                [
+                    expect.objectContaining({ slug: 'plain', name: 'New 0' }),
+                    `# New 0\n\nDescription 0\n\n${linkTo(0)}`,
+                ],
+            ]);
+            expect(result).toMatchObject({ updated: 2, errors: [] });
+            expect(result).not.toHaveProperty('pages_not_renewed');
+        });
+
+        it('is counted when it cannot be read, and its item is imported all the same', async () => {
+            const { repo, result } = await importNames({ plain: {}, broken: new Error('no file') });
+
+            expect(repo.writeItem).toHaveBeenCalledTimes(2);
+            expect(repo.writeItemMarkdown).toHaveBeenCalledTimes(1);
+            expect(result).toMatchObject({ updated: 2, errors: [], pages_not_renewed: 1 });
+        });
     });
 
     it("rewrites slug to existing item's when matched only by source_url ('update' strategy)", async () => {

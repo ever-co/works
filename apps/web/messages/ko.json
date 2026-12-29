@@ -1439,6 +1439,15 @@
             "sessionSource": {
                 "badge": "세션에서",
                 "open": "세션 열기"
+            },
+            "linked": {
+                "mark": "링크에서 열림",
+                "answered": "이 결정은 {date}에 답변되었습니다.",
+                "decisionGone": "이 결정은 더 이상 여기에 없습니다.",
+                "decisionFailed": "이 결정을 불러오지 못했습니다.",
+                "messageGone": "이 메시지는 더 이상 여기에 없습니다.",
+                "messageFailed": "이 메시지를 불러오지 못했습니다.",
+                "show": "표시"
             }
         },
         "title": "대시보드",
@@ -1763,6 +1772,8 @@
                 "open": "열림",
                 "subtitle": "에이전트가 실행에서 기억한 내용 — 업로드된 문서와는 별개입니다.",
                 "title": "에이전트 메모리",
+                "notSetUp": "아직 설정된 에이전트 메모리 플러그인이 없습니다. 사용하려면 {plugins} 페이지에서 해당 설정을 입력하세요.",
+                "cannotList": "{provider}에는 에이전트가 기억한 내용이 저장되지만 세션 목록은 없습니다.",
                 "unavailable": "활성화된 에이전트 메모리 제공자가 없습니다.",
                 "unavailableHint": "사용하려면 {plugins} 페이지에서 에이전트 메모리 플러그인을 활성화하세요."
             },
@@ -1952,6 +1963,7 @@
                 "archiveFailed": "문서를 보관하지 못했습니다. 다시 시도하세요.",
                 "restoredToast": "\"{title}\" 문서를 {folder}(으)로 복원했습니다.",
                 "restoredToUnfiledToast": "\"{title}\" 문서를 미분류로 복원했습니다. 원래 폴더가 더 이상 존재하지 않습니다.",
+                "restoredAsDraft": "초안으로 복원했습니다.",
                 "restoreFailed": "문서를 복원하지 못했습니다. 다시 시도하세요.",
                 "archivedTitle": "보관됨",
                 "archivedSubtitle": "보관된 문서는 기록을 그대로 유지하면서 눈에 띄지 않는 곳에 있습니다. 언제든지 복원할 수 있으며, 복원하기 전까지 에이전트는 읽지 않습니다.",
@@ -2054,8 +2066,12 @@
                 "errorMissing": "이 문서는 더 이상 없습니다. 본문을 복사해 새 문서를 만드세요.",
                 "errorInvalid": "저장되지 않았습니다. 제목과 본문을 확인한 뒤 다시 시도하세요.",
                 "errorFailed": "처리하지 못했습니다. 잠시 후 다시 시도하세요.",
-                "typeInherited": "이 유형의 문서는 게시되면 회사의 모든 Work가 물려받습니다."
-            }
+                "typeInherited": "이 유형의 문서는 게시되면 회사의 모든 Work가 물려받습니다.",
+                "restoredAsDraft": "초안으로 복원했습니다.",
+                "restoredPublished": "복원하고 게시했습니다.",
+                "errorSignedOut": "로그아웃되어 저장되지 않았습니다. 새 탭에서 다시 로그인한 뒤 저장하세요. 작성한 본문은 여기에 남아 있습니다."
+            },
+            "openDocument": "{title} 열기"
         },
         "agentsPage": {
             "title": "에이전트",
@@ -2064,6 +2080,10 @@
             "empty": {
                 "title": "아직 에이전트가 없습니다.",
                 "subtitle": "첫 번째 에이전트를 만들어 반복되는 업무를 맡겨 보세요. 워크스페이스 범위 에이전트는 계정 전체에서 활동하고, 미션 또는 Work 범위 에이전트는 하나의 대상에 집중합니다."
+            },
+            "emptyShared": {
+                "title": "아직 아무도 에이전트를 공유하지 않았습니다.",
+                "subtitle": "동료가 에이전트를 공유하면 여기에 표시됩니다. 내 에이전트는 “{tab}”에 있습니다."
             },
             "card": {
                 "scopeTenant": "워크스페이스",
@@ -2454,7 +2474,6 @@
                     "cancelled": "취소됨"
                 },
                 "awaitingInput": "입력 필요",
-                "queuedConcurrency": "동시 실행 슬롯을 기다리는 중",
                 "tokens": "토큰 {count}개",
                 "attach": "터미널 참여",
                 "notStarted": "시작 안 됨",
@@ -2698,7 +2717,7 @@
                 "failing": "최근 실행이 실패하고 있습니다",
                 "errorCount": "{count, plural, other {오류 #개}}",
                 "pausesAfter": "{count, plural, other {연속 #회 실패하면 일시중지}}",
-                "lastRunStatus": "마지막 실행: {status}",
+                "lastRunStatus": "하트비트의 마지막 실행: {status}",
                 "capabilities": "기능",
                 "capabilitiesEmpty": "아직 설정된 기능이 없습니다."
             },
@@ -2771,11 +2790,13 @@
                 "waitingOnYou": "사용자를 기다리는 중",
                 "pausedByYou": "사용자가 일시중지함",
                 "blockedOnCredential": "자격 증명 때문에 멈춤",
+                "aiKeyRefused": "AI 키가 거부됨",
                 "stoppedByFailures": "오류 발생",
                 "stoppedAtACap": "지출 한도에서 멈춤",
                 "stoppedByThePlatform": "플랫폼이 중지함",
                 "blockedOnSchedule": "일정 때문에 멈춤",
                 "notStarted": "시작되지 않음",
+                "draft": "초안",
                 "archived": "보관됨",
                 "workingSince": "시작: {time}.",
                 "workingNow": "실행이 진행 중입니다.",
@@ -2787,8 +2808,10 @@
                 "pausedHint": "재개할 때까지 새 일을 시작하지 않습니다.",
                 "blockedOnCredentialBy": "{subject}에서 이 에이전트의 계정을 거부했습니다.",
                 "blockedOnCredentialHint": "어떤 서비스가 이 에이전트의 계정을 거부했습니다.",
+                "aiKeyRefusedHint": "계정 “{subject}”이(가) 더 이상 작동하지 않습니다. 제공자가 키를 거부하거나 키가 만료되었습니다. 키가 다시 작동하면 에이전트가 바로 계속합니다.",
                 "stoppedByFailuresHint": "{count, plural, =1 {실행 #개가 실패했습니다.} other {실행 #개가 연속으로 실패했습니다.}}",
                 "stoppedAtACapHint": "예산을 모두 사용했습니다.",
+                "stoppedAtTheAccountCapHint": "계정이 월간 지출 한도에 도달했습니다. 다음 달이 되거나 한도를 올릴 때까지 어떤 에이전트도 시작하지 않습니다.",
                 "stoppedByThePlatformHint": "이 플랫폼의 운영자가 모든 에이전트를 중지했습니다.",
                 "blockedOnScheduleHint": "일정에 예정된 시간이 없습니다.",
                 "notStartedHint": "이 에이전트는 아직 실행된 적이 없습니다.",
@@ -2800,7 +2823,9 @@
                 "seeTheFailingRun": "실패한 실행 보기",
                 "openTheDecisions": "내 결정 열기",
                 "fixTheConnection": "연결 고치기",
+                "checkTheKey": "키 확인",
                 "openTheBudget": "예산 열기",
+                "changeTheCap": "한도 변경",
                 "changeTheSchedule": "일정 변경",
                 "paused": "일시중지"
             },
@@ -2824,7 +2849,7 @@
                 "explainer": "재개하면 이 순서대로 시작됩니다. 사라지는 것은 없습니다.",
                 "limit": "한 번 재개하면 가장 오래된 {count}개가 시작됩니다. 나머지는 다음 재개를 기다립니다.",
                 "leftTitle": "지난 재개 뒤에도 기다리는 항목",
-                "leftExplainer": "재개하면 동시에 실행할 수 있는 만큼만 시작됩니다. 다음 항목을 시작하려면 {name}을(를) 일시중지한 뒤 재개하세요.",
+                "leftExplainer": "재개하면 동시에 실행할 수 있는 만큼만 시작됩니다. 나머지는 몇 시간 안에 저절로 시작됩니다. 지금 시작하려면 {name}을(를) 일시중지한 뒤 재개하세요.",
                 "kindTask": "작업",
                 "kindChat": "채팅 답변",
                 "kindEmail": "이메일",
@@ -3121,7 +3146,7 @@
                     "provider": "제공자",
                     "model": "모델",
                     "providerDefault": "제공자의 기본값",
-                    "cost": "첫 호출, 입력만",
+                    "cost": "첫 호출 비용, 입력만",
                     "costAbout": "약 {cost}",
                     "costUnknown": "알 수 없음",
                     "none": "AI 제공자가 설정되지 않아 실행이 실패합니다.",
@@ -3222,6 +3247,8 @@
                 "replaced": "{name}을(를) 파일 내용으로 교체했습니다.",
                 "scheduleLeftOut": "일정을 사용할 수 없어 제외했습니다. 설정에서 새 일정을 지정하세요.",
                 "scheduleKept": "파일의 일정을 사용할 수 없어 에이전트의 일정은 그대로 유지됩니다.",
+                "teamsNotUpdated": "이 에이전트가 속한 팀이 업데이트되지 않았습니다. 파일을 다시 가져오고 에이전트 바꾸기를 선택하세요.",
+                "teamsNotUpdatedCopy": "이 에이전트가 속한 팀이 업데이트되지 않았습니다. 이 에이전트를 삭제한 뒤 파일을 다시 가져오세요.",
                 "refusal": {
                     "nameTaken": "같은 이름의 에이전트가 이미 있어 아무것도 가져오지 않았습니다. 이름이 이미 있을 때의 동작을 선택하세요.",
                     "placeMissing": "이 미션, 아이디어 또는 Work를 찾을 수 없거나 내 것이 아닙니다. 다른 위치를 선택하세요.",
@@ -3240,6 +3267,9 @@
                 "nameTaken": "{name}(이)라는 에이전트가 이미 있습니다. 하나 더 만들려면 먼저 그 이름을 바꾸세요. 목록에 없다면 보관되었거나 다른 워크스페이스에 있습니다.",
                 "seeYourAgents": "내 에이전트 보기",
                 "createFailed": "{name}을(를) 만들지 못했습니다. 다시 시도하세요.",
+                "setupFailed": "{name}을(를) 설정하지 못했습니다. 아무것도 만들어지지 않았습니다. 다시 시도하세요.",
+                "setupLeft": "{name}의 설정이 끝나지 않았고, 다시 제거하지도 못했습니다. 삭제한 뒤 다시 시도하세요.",
+                "openLeft": "{name} 열기",
                 "loadFailed": "바로 쓰는 에이전트를 불러오지 못했습니다.",
                 "retry": "다시 시도",
                 "empty": "아직 바로 쓰는 에이전트가 없습니다.",
@@ -3272,6 +3302,30 @@
                     "workspace-coordinator": {
                         "title": "일을 알맞은 곳으로 전달",
                         "description": "맡긴 일을 받아 팀의 어느 부분이 담당하는지 알아내고 넘깁니다. 분명하지 않으면 먼저 물어봅니다."
+                    },
+                    "starter-spec-writer": {
+                        "title": "바로 만들 수 있는 명세",
+                        "description": "아이디어를 목표, 범위, 사용자 스토리, 데이터, 완료 조건이 담긴 명세로 바꿉니다. 정해지지 않은 부분은 질문합니다."
+                    },
+                    "starter-planner": {
+                        "title": "확인할 수 있는 단계로 나눈 계획",
+                        "description": "승인된 명세를 계획으로 바꿉니다. 어떤 파일을 어떤 순서로, 어떤 테스트와 위험을 고려해 바꿀지 정하고 검토 의견도 반영합니다."
+                    },
+                    "starter-review-coordinator": {
+                        "title": "계획과 변경 사항 검토",
+                        "description": "계획이나 변경 사항에서 실수, 빈틈, 보안 문제, 빠진 테스트를 확인하고 고쳐야 할 점을 심각한 순서로 나열합니다. 직접 바꾸지는 않습니다."
+                    },
+                    "starter-plan-executor": {
+                        "title": "승인된 계획대로 만듭니다",
+                        "description": "승인된 계획을 작업의 브랜치에서 첫 단계부터 마지막까지 테스트와 작은 커밋으로 진행합니다. 계획이 코드와 맞지 않으면 멈추고 질문합니다."
+                    },
+                    "starter-senior-dev": {
+                        "title": "확인된 문제 수정",
+                        "description": "검토에서 나온 문제를 확인해 실제 문제는 각각 테스트와 함께 고치고, 나머지는 바꾸지 않는 이유를 설명합니다."
+                    },
+                    "starter-librarian": {
+                        "title": "지식을 최신으로 유지합니다",
+                        "description": "무엇을 만들었고 어떤 결정을 했으며 무엇이 남았는지 적어 다음 사람이 찾을 수 있게 합니다. 맞지 않게 된 페이지는 고칩니다."
                     }
                 }
             },
@@ -3298,6 +3352,9 @@
                 "notice": "{work}의 에이전트",
                 "empty": "여기에는 {work}의 에이전트가 없습니다. 다른 탭을 확인하세요.",
                 "showAll": "모든 에이전트 보기"
+            },
+            "readOnly": {
+                "notice": "이 에이전트는 동료의 것입니다. 소유자만 변경할 수 있습니다."
             }
         },
         "runsPage": {
@@ -3391,7 +3448,9 @@
                 "clear": "필터 지우기",
                 "activeCount": "{count}개 적용 중",
                 "archivedSuffix": "{name}(보관됨)",
-                "searchTooShort": "2자 이상 입력하세요"
+                "searchTooShort": "2자 이상 입력하세요",
+                "toolAll": "모든 도구",
+                "tool": "도구"
             },
             "empty": {
                 "neverTitle": "아직 실행이 없습니다",
@@ -3402,7 +3461,9 @@
                 "weekTitle": "이 주에 실행된 것이 없습니다",
                 "monthTitle": "이 달에 실행된 것이 없습니다",
                 "windowBody": "이 기간 내내 에이전트가 쉬고 있었습니다. 앞뒤 기간으로 이동하면 다른 실행을 볼 수 있습니다.",
-                "filtersTitle": "이 기간에 필터와 일치하는 실행이 없습니다"
+                "filtersTitle": "이 기간에 필터와 일치하는 실행이 없습니다",
+                "lastDaysTitle": "최근 {days}일 동안 실행된 것이 없습니다",
+                "lastDaysBody": "이 기간 내내 에이전트가 쉬고 있었습니다. “월”을 선택하고 이전 기간으로 이동하면 더 오래된 실행을 볼 수 있습니다."
             },
             "errors": {
                 "loadWindow": "이 기간의 실행을 불러오지 못했습니다.",
@@ -3414,7 +3475,8 @@
             "loading": {
                 "day": "이날의 실행을 불러오는 중…",
                 "week": "이 주의 실행을 불러오는 중…",
-                "month": "이 달의 실행을 불러오는 중…"
+                "month": "이 달의 실행을 불러오는 중…",
+                "lastDays": "최근 {days}일의 실행을 불러오는 중…"
             },
             "table": {
                 "caption": "실행, {window}",
@@ -3514,7 +3576,9 @@
                 "close": "영수증 닫기",
                 "search": "검색",
                 "help": "이 목록"
-            }
+            },
+            "lastDaysLabel": "지금까지의 최근 일수",
+            "lastDays": "최근 {days}일"
         },
         "shownRows": {
             "tasks": "작업 {total, number}개 중 {shown, number}개",
@@ -3527,7 +3591,8 @@
             "empty": {
                 "title": "아직 작업이 없습니다.",
                 "noneLoaded": "{status}: 지금까지 불러온 작업 {count, number}개 중에는 없습니다.",
-                "subtitle": "작업은 에이전트/스킬/작업 롤아웃의 후반 단계에서 제공됩니다. 페이지는 사이드바 네비게이션 경로가 해결되도록 예약되어 있습니다."
+                "subtitle": "작업은 에이전트/스킬/작업 롤아웃의 후반 단계에서 제공됩니다. 페이지는 사이드바 네비게이션 경로가 해결되도록 예약되어 있습니다.",
+                "noneWithStatus": "상태가 {status}인 작업이 없습니다."
             },
             "scopedSection": {
                 "addExisting": "기존 작업 추가",
@@ -3826,7 +3891,10 @@
                 "lastSkipped": "마지막 건너뜀",
                 "stopConfirm": "반복 일정을 중지할까요? 기존 인스턴스는 유지되며 새 인스턴스는 생성되지 않습니다.",
                 "stopError": "반복 일정을 중지하지 못했습니다",
-                "saveError": "일정을 저장하지 못했습니다"
+                "saveError": "일정을 저장하지 못했습니다",
+                "pausedSince": "{date}부터 일시중지되었습니다.",
+                "pausedAfterFailures": "{count, plural, other {#회 연속 실패하여 {date}부터 일시중지되었습니다.}}",
+                "runningAgain": "다시 실행됩니다. 다음 실행: {date}"
             },
             "status": {
                 "backlog": "대기열",
@@ -4140,7 +4208,7 @@
                 },
                 "hints": {
                     "assignees": "추가한 사람은 알림을 받고, 이 작업이 비공개여도 열고 이동할 수 있습니다.",
-                    "reviewers": "추가한 사람은 이 작업이 비공개여도 열고 이동할 수 있습니다.",
+                    "reviewers": "추가한 사람은 이 작업이 비공개여도 열고 이동할 수 있습니다. 작업이 검토 중이 되면 요청을 받습니다.",
                     "approvers": "이 작업은 승인을 받아야 완료됨으로 이동할 수 있습니다. 추가한 사람은 비공개여도 이 작업을 열 수 있습니다.",
                     "agentApprovers": "에이전트는 풀 리퀘스트가 있는 작업만 승인할 수 있으며, 자신이 한 작업은 승인할 수 없습니다."
                 },
@@ -4164,6 +4232,30 @@
                     "none": "추가할 다른 사람이 없습니다.",
                     "noMatch": "검색과 일치하는 사람이 없습니다.",
                     "cancel": "취소"
+                },
+                "review": {
+                    "waiting": "이 작업의 검토를 요청받았습니다.",
+                    "approved": "좋아 보인다고 답했습니다.",
+                    "changesRequested": "변경을 요청했습니다.",
+                    "looksGood": "좋아 보임",
+                    "askForChanges": "변경 요청",
+                    "hint": "아직 맞지 않는 점을 적어 주세요. 소유자에게 알림이 가고, 이 작업의 다음 실행에 내용이 전달됩니다.",
+                    "send": "보내기",
+                    "advice": "답변은 조언입니다. 승인자만 작업을 보류할 수 있습니다."
+                },
+                "agentReview": {
+                    "running": "검토가 진행 중입니다.",
+                    "agentGone": "검토가 실행되지 않았습니다. 이 에이전트는 더 이상 존재하지 않습니다. 다른 담당자를 선택하세요.",
+                    "ownWork": "검토가 실행되지 않았습니다. 이 에이전트가 직접 이 작업을 했습니다. 다른 담당자를 선택하세요.",
+                    "noRuntime": "검토가 실행되지 않았습니다. 여기에는 에이전트를 실행할 환경이 설정되어 있지 않습니다.",
+                    "ownComputer": "검토가 실행되지 않았습니다. 이 에이전트는 개인 컴퓨터에서 일하며, 그곳에서는 검토를 실행할 수 없습니다.",
+                    "notStarted": "검토가 실행되지 않았습니다. 시작할 수 없었습니다.",
+                    "runFailed": "검토가 답변 전에 오류로 중단되었습니다.",
+                    "stopped": "답변이 나오기 전에 누군가 검토를 중지했습니다.",
+                    "noAnswer": "검토가 답변 없이 끝났습니다.",
+                    "newCommit": "검토 중에 새 커밋이 올라와 그 답변은 반영되지 않았습니다.",
+                    "limitReached": "이 작업의 자동 검토를 모두 사용했습니다.",
+                    "askAgain": "다시 요청"
                 }
             },
             "activity": {
@@ -4195,16 +4287,27 @@
                     "runNotStarted": "에이전트 실행이 시작되지 않음",
                     "assigneeAdded": "담당자 추가됨",
                     "assigneeRemoved": "담당자 제거됨",
+                    "askedToReview": "{name}에게 검토 요청됨",
+                    "askedToApprove": "{name}에게 승인 요청됨",
+                    "reviewAsked": "검토 요청됨",
+                    "approvalAsked": "승인 요청됨",
                     "blockerAdded": "다른 작업에 의해 차단됨",
                     "blockerRemoved": "더 이상 다른 작업에 의해 차단되지 않음",
                     "reviewerRemoved": "검토자 제거됨",
                     "approverRemoved": "승인자 제거됨",
                     "approved": "작업 승인됨",
                     "rejected": "작업 반려됨",
+                    "reviewApproved": "작업이 좋아 보인다고 답함",
+                    "changesRequested": "변경을 요청함",
                     "instanceCreated": "반복을 지금 시작함",
                     "commented": "댓글 추가됨",
                     "line": "<task>{name}</task>: {what}",
                     "unnamedTask": "작업"
+                },
+                "actor": {
+                    "agent": "에이전트",
+                    "unnamed": "누군가",
+                    "platform": "자동"
                 }
             },
             "templates": {
@@ -4360,8 +4463,6 @@
                 "sourceTask": "작업 에이전트",
                 "sourceWorkDefault": "Work 기본값",
                 "runStarted": "실행을 시작했습니다.",
-                "queued": "대기 중입니다. 여유 용량이 생기기를 기다리고 있습니다({reason}).",
-                "queuedDefaultReason": "대기 중",
                 "noAgentAssigned": "이 작업에 할당된 에이전트가 없고, 해당 Work에도 기본 에이전트가 없습니다.",
                 "pickAgent": "이 작업을 실행할 에이전트를 선택하세요.",
                 "alreadyInFlight": "이 에이전트의 실행이 이미 진행 중입니다.",
@@ -4409,6 +4510,9 @@
                 "runBudgetReachedSaved": "실행 1회 한도 {cap}에 도달하여 중지했습니다. 지금까지의 변경 사항은 이 작업의 브랜치에 저장되어 있습니다. 같은 한도로 계속하려면 실행을 재개하세요.",
                 "runBudgetReached": "실행 1회 한도 {cap}에 도달하여 중지했습니다. 같은 한도로 계속하려면 실행을 재개하세요.",
                 "runBudgetReachedNotSaved": "실행 1회 한도 {cap}에 도달하여 중지했습니다. 이 실행의 변경 사항을 이 작업의 브랜치에 저장하지 못했습니다. 같은 한도로 계속하려면 실행을 재개하세요.",
+                "runInterruptedSaved": "실행이 중단되었습니다. 지금까지 변경된 내용은 브랜치 {branch}에 저장되어 있습니다. 이 작업의 다음 실행은 거기서 이어집니다.",
+                "runFailedSaved": "실행에 실패했습니다. 지금까지 변경된 내용은 브랜치 {branch}에 저장되어 있습니다. 이 작업의 다음 실행은 거기서 이어집니다.",
+                "runEndedNotSaved": "실행이 예정보다 일찍 끝났으며 변경 사항을 저장하지 못했습니다.",
                 "answerRoutingFailed": "저장했지만 질문에 대한 답변으로 실행에 보낼 수 없었습니다. 받은편지함에서 질문을 확인하고, 아직 열려 있으면 그곳에서 답변하세요.",
                 "answerTooLong": "저장했지만 {limit}자를 초과하여 질문에 대한 답변으로 보내지 않았습니다. 내용을 줄여 다시 보내거나 받은편지함에서 답변하세요.",
                 "answerWithdrawn": "\"{question}\"에 대한 이전 답변이 철회되었습니다. 새 답변을 기다리고 있습니다."
@@ -4464,7 +4568,25 @@
                 "moveNotAllowed": "페이지를 불러온 뒤 이 작업이 변경되었습니다. 페이지를 새로 고친 다음 다시 이동하세요.",
                 "notPermitted": "이 작업의 소유자, 담당자, 승인자, 검토자만 이동할 수 있습니다. 그중 한 명에게 요청하세요.",
                 "approvalNotAsked": "승인을 요청받은 사람만 이 작업을 승인하거나 반려할 수 있습니다. 소유자에게 승인자로 추가해 달라고 요청하세요.",
-                "notInReview": "이 작업은 검토 중이 아닙니다. '검토 중'으로 이동한 다음 승인하거나 반려하세요."
+                "reviewNotAsked": "이 작업의 검토를 요청받은 사람만 답할 수 있습니다. 소유자에게 검토자로 추가해 달라고 요청하세요.",
+                "notInReview": "이 작업은 검토 중이 아닙니다. '검토 중'으로 이동한 다음 승인하거나 반려하세요.",
+                "reviewLimitReached": "이 작업의 자동 검토를 모두 사용했습니다. 사람에게 승인을 요청하세요.",
+                "reviewNotPossible": "에이전트는 지금 상태로는 이 작업을 검토할 수 없습니다. 풀 리퀘스트가 열려 있고 너무 크지 않은지 확인하거나 다른 담당자를 선택하세요.",
+                "reviewTryLater": "지금은 검토를 시작할 수 없었습니다. 몇 분 뒤에 다시 시도하세요."
+            },
+            "stepAgents": {
+                "title": "누가 무엇을 하나요",
+                "nobody": "아직 아무도 없음",
+                "add": "{name} 추가",
+                "loadFailed": "각 단계를 누가 하는지 불러오지 못했습니다. 시작하면 각 단계에 에이전트가 그대로 배정됩니다.",
+                "agentGone": "“{step}” 단계에 선택한 에이전트를 더 이상 사용할 수 없습니다. 다른 에이전트를 선택하세요."
+            },
+            "partAccess": {
+                "changes": "이 작업의 Work 구성원만 코드 변경 사항을 볼 수 있습니다.",
+                "repository": "코드 변경 사항은 Git 제공자의 본인 계정으로 표시됩니다. 이 저장소를 열 수 있는 계정을 연결하거나 작업 소유자에게 문의하세요.",
+                "delivery": "이 작업의 Work 구성원만 이 변경이 어디까지 진행되었는지 볼 수 있습니다.",
+                "fileNames": "파일 이름만 볼 수 있습니다. 이 작업의 Work 구성원만 파일을 열 수 있습니다.",
+                "noFiles": "아직 파일이 없습니다."
             }
         },
         "workflowEditor": {
@@ -4855,6 +4977,42 @@
                 "discardFailed": "초안을 버릴 수 없습니다. 다시 시도하세요.",
                 "cancel": "취소"
             },
+            "repair": {
+                "fixHere": "여기서 고치기",
+                "ask": "에이전트에게 수정 요청",
+                "askNamed": "{agentName}에게 수정 요청",
+                "dialogTitle": "“{title}” 고치기",
+                "missingCount": "{count, plural, =1 {한 가지가 없습니다.} other {#가지가 없습니다.}}",
+                "unmute": "다시 켜기",
+                "attachOpen": "연결할 대상…",
+                "attachTitle": "“{title}” 연결",
+                "attachBody": "이후 그곳의 실행에서 이 스킬을 사용할 수 있습니다.",
+                "attached": "“{title}”을(를) 연결했습니다.",
+                "setIt": "설정",
+                "noPage": "이 항목을 설정하는 페이지가 없습니다. 무엇이 필요한지 에이전트가 알아낼 수 있습니다.",
+                "orHand": "또는 맡기기",
+                "chooseAgent": "에이전트 선택",
+                "handBody": "에이전트는 빠진 것을 정확히 나열한 작업을 받습니다. 다른 일과 마찬가지로 작업 목록에서 볼 수 있습니다.",
+                "noAgents": "아직 에이전트가 없습니다.",
+                "createAgent": "에이전트 만들기",
+                "handedOver": "{agentName}이(가) 처리하고 있습니다.",
+                "queued": "{agentName}에게 작업을 전달했습니다. 가능한 한 빨리 시작합니다.",
+                "notStarted": "{agentName}에게 작업을 전달했지만 실행이 시작되지 않았습니다. 작업을 열어 실행하세요.",
+                "inProgress": "수정 진행 중",
+                "fixing": "{agentName}이(가) 고치고 있습니다.",
+                "fixingUnnamed": "에이전트가 고치고 있습니다.",
+                "openedAgo": "{ago}에 열림.",
+                "openTask": "작업 열기",
+                "alreadyOpen": "이 스킬은 이미 수정 중입니다. 페이지를 새로 고치면 작업이 보입니다.",
+                "startOver": "취소하고 다시 시작",
+                "startOverNote": "열려 있는 작업은 취소되고 {agentName}에게 새 작업이 전달됩니다.",
+                "failed": "잘 되지 않았습니다. 다시 시도하거나 에이전트에게 요청하세요.",
+                "notAllowed": "변경할 권한이 없습니다. 에이전트나 권한이 있는 사람에게 요청하세요.",
+                "notFound": "스킬 또는 선택한 대상이 더 이상 없습니다. 페이지를 새로 고치세요.",
+                "alreadyAttached": "이미 그곳에 연결되어 있습니다.",
+                "nothingToRepair": "지금 여기에는 에이전트가 고칠 것이 없습니다. 스킬을 다시 확인하세요.",
+                "tooMany": "1분 동안 수정이 너무 많았습니다. 잠시 기다린 후 다시 시도하세요."
+            },
             "update": {
                 "badge": "업데이트 있음",
                 "badgeHint": "카탈로그에 버전 {version}이(가) 있습니다",
@@ -5123,6 +5281,20 @@
                     "ended": "이 실행은 이미 끝나서 중지할 것이 없었습니다.",
                     "gone": "이 실행은 더 이상 없습니다. 페이지를 새로 고쳐 현재 실행을 확인하세요.",
                     "failed": "실행을 중지하지 못했습니다. 잠시 후 다시 시도하세요. 이유: {reason}"
+                },
+                "stepAgents": {
+                    "title": "단계별 에이전트",
+                    "hint": "이 단계들은 여기에서 선택한 에이전트가 허용된 범위 안에서 수행합니다.",
+                    "choose": "에이전트 선택",
+                    "save": "저장",
+                    "saving": "저장 중…",
+                    "saved": "저장했습니다. 다음 실행은 이 에이전트로 진행됩니다.",
+                    "saveFailed": "저장하지 못했습니다: {reason}",
+                    "notChosen": "“{step}” 단계는 에이전트에게 작업을 맡깁니다. 어떤 에이전트인지 선택하세요.",
+                    "notFound": "“{step}” 단계의 에이전트가 더 이상 없습니다.",
+                    "paused": "“{step}” 단계의 에이전트가 일시 중지되어 있습니다. 다시 일하게 한 다음 워크플로를 실행하세요.",
+                    "archived": "“{step}” 단계의 에이전트가 보관되어 있습니다. 다른 에이전트를 선택하세요.",
+                    "otherWork": "“{step}” 단계의 에이전트는 다른 Work에 속합니다. 다른 에이전트를 선택하세요."
                 }
             }
         },
@@ -5647,7 +5819,8 @@
                     "actionError": "작업을 완료하지 못했습니다. 다시 시도하세요."
                 }
             },
-            "loadFailed": "아이디어를 불러오지 못했습니다."
+            "loadFailed": "아이디어를 불러오지 못했습니다.",
+            "addedByHand": "직접 추가함"
         },
         "header": {
             "welcome": "{username}님, 다시 오신 것을 환영합니다!",
@@ -6353,6 +6526,7 @@
                 "gitMerged": "<b>{actor}</b> · {hasSubject, select, yes {{subject}} other {리포지토리}}의 풀 리퀘스트 병합함",
                 "externalEventIngested": "<b>{actor}</b> · {hasSubject, select, yes {“{subject}” 이벤트} other {이벤트}} 보냄",
                 "scheduleExecuted": "<b>{actor}</b> · 예약된 업데이트 실행함{hasWork, select, yes { (“{work}”)} other {}}",
+                "scheduleNotStarted": "<b>{actor}</b> · 예약된 업데이트가 시작되지 않음{hasWork, select, yes { (“{work}”)} other {}}",
                 "deploymentCompleted": "<b>{actor}</b> · {hasWork, select, yes {“{work}”} other {Work}} {status, select, pending {배포를 대기열에 추가함} in_progress {배포 시작함} failed {배포하지 못함} cancelled {배포 중지함} other {배포함}}",
                 "generationCompleted": "<b>{actor}</b> · {hasWork, select, yes {“{work}”} other {Work}} {status, select, pending {생성을 대기열에 추가함} in_progress {생성 시작함} failed {생성하지 못함} cancelled {생성 중지함} other {생성 완료함}}",
                 "memoryFolderSynced": "<b>{actor}</b> · {hasSubject, select, yes {Memory 폴더 “{subject}”} other {Memory 폴더}} 동기화함",
@@ -6713,6 +6887,10 @@
                     "strategySkip": "건너뛰기(기존 유지)",
                     "strategyOverwrite": "기존 덮어쓰기",
                     "strategyRename": "새 슬러그로 가져오기",
+                    "notOverwritable": {
+                        "otherOwner": "이것은 다른 Work입니다. 파일에 있는 Work와 소유자가 달라 가져오기로 덮어쓸 수 없습니다. 건너뛰거나 파일의 Work를 새 슬러그로 가져오세요.",
+                        "severalWorks": "이전 가져오기가 이 항목으로 Work를 여러 개 만들어 어느 것을 덮어써야 할지 알 수 없습니다. 건너뛰거나 새 슬러그로 가져오세요."
+                    },
                     "secretsIncluded": "이 내보내기는 가져올 비밀 설정을 포함합니다.",
                     "maskedSecretsWarning": "이 파일에는 마스킹된 비밀 값(MASKED:***)이 포함되어 있습니다. 가져오기 전에 JSON 파일을 열어 모든 마스킹된 값을 실제 API 키 및 자격 증명으로 교체하세요. 마스킹된 값은 가져오기 중 건너뜁니다.",
                     "repositoriesWillBeCreated": "Git 계정 {account}에 비공개 저장소 {count}개가 생성됩니다.",
@@ -7209,7 +7387,7 @@
                             "ever-gauzy": "Ever Gauzy",
                             "custom": "사용자 지정"
                         },
-                        "presetHint": "Ever Gauzy 프리셋은 조직 생성(org:write)과 이메일 전송(email:write)을 제외한 모든 권한 범위를 부여합니다. 이 두 가지는 필요한 경우에만 선택하세요.",
+                        "presetHint": "Ever Gauzy 프리셋은 다음을 제외한 모든 권한 범위를 부여합니다: {scopes}. 이 항목은 필요한 경우에만 선택하세요.",
                         "organizationsLabel": "조직",
                         "organizationsHint": "이 키는 선택한 조직 안에서만 작동합니다.",
                         "noOrganizations": "먼저 조직을 만드세요. 통합 키는 조직에 고정됩니다.",
@@ -8316,7 +8494,9 @@
                     "pause": "일시 중지",
                     "resume": "다시 시작",
                     "remove": "제거",
-                    "cancel": "취소"
+                    "cancel": "취소",
+                    "saveUnchecked": "그대로 저장",
+                    "tryAgain": "다시 시도"
                 },
                 "empty": {
                     "title": "아직 제공자 계정이 없습니다",
@@ -8393,17 +8573,20 @@
                     "checkWorking": "{name} 계정이 작동합니다.",
                     "checkRefused": "{provider}에서 {name} 키를 거부했습니다. 이 계정을 다시 사용하려면 키를 교체하세요.",
                     "checkExpired": "{name} 키가 만료되었습니다. 이 계정을 다시 사용하려면 키를 교체하세요.",
-                    "checkUnknown": "지금은 {provider} 계정을 확인할 수 없습니다. 몇 분 후 다시 시도하세요."
+                    "checkUnknown": "지금은 {provider} 계정을 확인할 수 없습니다. 몇 분 후 다시 시도하세요.",
+                    "addedUnchecked": "{name} 계정을 추가했습니다. 키는 아직 확인되지 않았으며, 나중에 {provider}에 다시 문의합니다.",
+                    "replacedUnchecked": "키를 교체했습니다. 아직 확인되지 않았으며, 나중에 {provider}에 다시 문의합니다."
                 },
                 "errors": {
-                    "keyRefused": "{provider}에서 이 키를 승인하지 않았거나 연결할 수 없습니다. 아무것도 저장되지 않았습니다. 키를 확인하고 다시 시도하세요.",
+                    "keyRefused": "{provider}에서 이 키를 승인하지 않았습니다. 아무것도 저장되지 않았습니다. 키를 확인하고 다시 시도하세요.",
                     "duplicateName": "이름이 {name}인 계정이 이미 있습니다. 다른 이름을 선택하세요.",
                     "staleOrder": "그사이 누군가 순서를 바꿨습니다. 목록이 다시 최신 상태이니 변경을 다시 해 주세요.",
                     "accountGone": "이 계정은 그사이 제거되었습니다.",
                     "missingKey": "키를 입력하세요.",
                     "missingName": "계정 이름을 입력하세요.",
                     "providerGone": "이 제공자는 더 이상 설치되어 있지 않습니다.",
-                    "generic": "처리하지 못했습니다. 다시 시도하세요."
+                    "generic": "처리하지 못했습니다. 다시 시도하세요.",
+                    "keyNotChecked": "{provider}에서 지금 이 키를 확인할 수 없습니다. 아무것도 저장되지 않았습니다. 다시 시도하거나 그대로 저장하세요. 키는 나중에 다시 확인됩니다."
                 }
             },
             "modelDefaults": {
@@ -8434,6 +8617,12 @@
                     "notAllowed": "저장되지 않았습니다. 워크스페이스 관리자만 기본 모델을 변경할 수 있습니다.",
                     "providerGone": "저장되지 않았습니다. 이 AI 제공자는 더 이상 설치되어 있지 않습니다. 다른 제공자를 선택하세요.",
                     "generic": "변경 사항을 저장할 수 없습니다. 선택한 내용은 그대로 있으니 다시 시도하세요."
+                },
+                "keyNotice": {
+                    "missing": "{provider} 키가 없습니다. 키를 추가할 때까지 이 모델을 사용하는 실행은 실패합니다.",
+                    "notWorking": "현재 작동하는 {provider} 키가 없습니다. 작동하는 키가 생길 때까지 이 모델을 사용하는 실행은 실패합니다.",
+                    "add": "키 추가",
+                    "open": "키 보기"
                 }
             },
             "repositories": {
@@ -8632,7 +8821,8 @@
                     "notMeasured": "측정되지 않음: 이 기간에 호출이 없습니다.",
                     "free": "캐시에서: {cached, number}. 실패: {failed, number}. 둘 다 크레딧을 사용하지 않습니다.",
                     "unconfirmed": "누가 결제했는지 확실하지 않은 호출: {count, number}."
-                }
+                },
+                "toolRuns": "이것을 사용한 실행 열기"
             },
             "agentPlugins": {
                 "title": "에이전트 플러그인",
@@ -9305,6 +9495,7 @@
                     "refused": "거부됨",
                     "openRun": "실행 열기",
                     "openAgent": "에이전트 열기",
+                    "deletedAgent": "삭제된 에이전트",
                     "many": "{day}에 {count}회 멈춤",
                     "manyHint": "설정이나 지침이 잘못된 것 같습니다.",
                     "showStops": "보기",
@@ -9387,7 +9578,13 @@
                     "subtitle": "계정 지출이 한도에 도달했습니다"
                 }
             },
-            "alsoBroken": "그 밖의 문제"
+            "alsoBroken": "그 밖의 문제",
+            "stopped": {
+                "failures": "“{name}”이(가) {count, plural, other {#회 연속 실패}} 후 중지되었습니다",
+                "plan": "“{name}”이(가) 중지되었습니다: 현재 요금제에 이 일정이 포함되어 있지 않습니다",
+                "source": "“{name}”이(가) 중지되었습니다: 설정을 읽을 수 없습니다"
+            },
+            "allPaused": "일시중지된 일정 모두 보기"
         },
         "soon": {
             "title": "예정됨",
@@ -9412,6 +9609,9 @@
             "nothingElse": "오늘 예약된 다른 항목이 없습니다.",
             "statusPaused": "일시중지",
             "statusError": "오류",
+            "outcomeFailed": "실패",
+            "outcomeSkipped": "건너뜀",
+            "outcomeCancelled": "취소됨",
             "ranLabel": "오늘 이미 실행됨"
         },
         "adminUsage": {
@@ -9436,7 +9636,8 @@
             "topPluginsEmpty": "이 기간에 아직 기록된 사용량이 없습니다.",
             "trendTitle": "일별 지출: {period}",
             "trendEmpty": "이 기간에 아직 기록된 사용량이 없습니다.",
-            "trendDayLabel": "{day}일"
+            "trendDayLabel": "{day}일",
+            "spend": "지출"
         },
         "workCard": {
             "status": {
@@ -9901,6 +10102,11 @@
                         "disabled": "예약된 업데이트가 현재 비활성화되어 있습니다.",
                         "setupRequired": "예약된 업데이트를 켜기 전에 Work의 초기 설정을 완료하세요.",
                         "checkFailed": "지금은 예약이 가능한지 확인할 수 없습니다. 잠시 후 다시 시도하세요."
+                    },
+                    "stopped": {
+                        "failures": "{count, plural, other {#회 연속 실패}} 후 중지되었습니다. 최근 실행을 확인한 다음 다시 시작하세요.",
+                        "plan": "중지됨: 현재 요금제에 이 일정이 포함되어 있지 않습니다. 다른 주기나 사용량 기반 결제를 선택한 다음 다시 시작하세요.",
+                        "source": "중지됨: 이 Work의 설정을 읽을 수 없습니다. 업데이트를 직접 한 번 실행한 다음 다시 시작하세요."
                     }
                 },
                 "actions": {
@@ -9911,6 +10117,12 @@
                     "runFailed": "실행 트리거 실패.",
                     "cancelled": "스케줄 취소됨.",
                     "cancelFailed": "스케줄 취소 실패."
+                },
+                "notStarted": {
+                    "workPaused": "시작되지 않음: 이 Work는 일시중지되어 있습니다. 먼저 Work를 재개하세요.",
+                    "plan": "시작되지 않음: 요금제에 이 일정이 포함되지 않아 일정이 일시중지되었습니다. 계속하려면 일정이나 요금제를 변경하세요.",
+                    "accountCap": "시작되지 않음: 계정이 이번 달 지출 한도에 도달했습니다. 한도는 설정에서 올릴 수 있습니다.",
+                    "other": "업데이트가 시작되지 않았습니다."
                 }
             },
             "statusCard": {
@@ -10355,10 +10567,12 @@
                 "editDetails": {
                     "title": "세부 정보 편집",
                     "description": "이름, 설명, 카테고리, 링크, 브랜드, 이미지를 고칠 수 있습니다. 페이지 주소는 그대로이므로 기존 링크는 계속 작동합니다.",
+                    "descriptionWithCollection": "이름, 설명, 카테고리, 컬렉션, 링크, 브랜드, 이미지를 고칠 수 있습니다. 페이지 주소는 그대로이므로 기존 링크는 계속 작동합니다.",
                     "required": "이 항목을 입력하세요.",
                     "addImage": "이미지 추가",
                     "removeImage": "이미지 {url} 제거"
                 },
+                "changedByHand": "직접 변경한 값입니다. 업데이트해도 그대로 유지됩니다.",
                 "collectionField": {
                     "label": "컬렉션",
                     "none": "컬렉션 없음"
@@ -10447,6 +10661,34 @@
                         "title": "새 문서 추가",
                         "submit": "문서 추가",
                         "titlePlaceholder": "문서 제목을 입력하세요"
+                    },
+                    "products": {
+                        "title": "새 상품 추가",
+                        "submit": "상품 추가",
+                        "titlePlaceholder": "상품 이름을 입력하세요"
+                    }
+                },
+                "byKind": {
+                    "subtitle": "이 Work가 사이트에 보여 주는 내용을 추가하고 편집하고 정리하세요.",
+                    "showing": "{total}개 중 {current}개 표시",
+                    "noMatch": "검색과 일치하는 내용이 없습니다.",
+                    "emptyDescription": "이 Work에는 아직 콘텐츠가 없습니다. 직접 작성하거나 생성하세요.",
+                    "generate": "콘텐츠 생성",
+                    "posts": {
+                        "search": "게시물 검색...",
+                        "emptyTitle": "아직 게시물이 없습니다"
+                    },
+                    "pages": {
+                        "search": "페이지 검색...",
+                        "emptyTitle": "아직 페이지가 없습니다"
+                    },
+                    "articles": {
+                        "search": "문서 검색...",
+                        "emptyTitle": "아직 문서가 없습니다"
+                    },
+                    "products": {
+                        "search": "상품 검색...",
+                        "emptyTitle": "아직 상품이 없습니다"
                     }
                 },
                 "price": {
@@ -10454,7 +10696,11 @@
                     "placeholder": "{amount}",
                     "help": "입력한 그대로 표시됩니다. 예: {amount}. “Price on request”도 사용할 수 있습니다. 최대 40자.",
                     "edit": "가격 편집",
-                    "editDescription": "스토어가 상품에 이 가격을 표시합니다. 가격을 없애려면 비워 두세요."
+                    "editDescription": "스토어가 상품에 이 가격을 표시합니다. 가격을 없애려면 비워 두세요.",
+                    "refused": {
+                        "notValid": "가격이 아닙니다. 링크 없이 숫자나 통화 기호를 입력하세요. 예: {amount}. “Price on request”도 사용할 수 있습니다.",
+                        "onlyInStore": "스토어의 상품에만 가격을 지정할 수 있습니다. 여기서는 가격을 비워 두세요."
+                    }
                 },
                 "editDisplay": "표시 편집",
                 "editDisplayDescription": "추천 상태를 토글하고 표시 순서를 설정하세요.",
@@ -10476,6 +10722,8 @@
                 "screenshot": {
                     "noSourceUrl": "이 항목에 사용할 소스 URL이 없습니다",
                     "success": "스크린샷이 성공적으로 캡처되었습니다",
+                    "notSaved": "이미지를 캡처했지만 저장하지 못했습니다.",
+                    "saveAgain": "다시 저장",
                     "failed": "스크린샷 캡처에 실패했습니다",
                     "error": "스크린샷 캡처 중 오류가 발생했습니다",
                     "notConfigured": "스크린샷 서비스가 구성되지 않았습니다",
@@ -10729,7 +10977,7 @@
                         "skip": "중복 건너뛰기(권장)",
                         "update": "기존 항목 업데이트",
                         "skipHint": "건너뛸 중복 행: {count}",
-                        "updateHint": "덮어쓸 기존 항목: {count}",
+                        "updateHint": "업데이트할 기존 항목: {count}",
                         "updateKeeps": "파일에 열이 없는 항목은 그대로 유지됩니다. 빈 셀은 값을 지웁니다.",
                         "status": "새 항목의 기본 상태",
                         "pending": "대기 중",
@@ -10751,6 +10999,7 @@
                         "prOpened": "풀 리퀘스트 #{number} 열림",
                         "prNote": "풀 리퀘스트가 병합되면 항목이 표시됩니다.",
                         "directCommit": "항목이 메인 브랜치에 바로 커밋되었습니다(자동 승인 켜짐).",
+                        "pagesNotRenewed": "{count, plural, other {페이지 #개를 새로 고치지 못했습니다}}.",
                         "rowErrors": "행별 오류",
                         "rowError": "<strong>{row}행:</strong> {message}"
                     }
@@ -12136,7 +12385,8 @@
                             "placeholder": "팀 선택",
                             "confirmButton": "팀으로 배포",
                             "cancelButton": "취소"
-                        }
+                        },
+                        "teamsNotLoaded": "{provider}의 팀을 불러오지 못해 배포할 위치를 묻지 않습니다."
                     },
                     "updateRepository": {
                         "title": "Work 저장소 업데이트",
@@ -12352,7 +12602,8 @@
                     "overrideErrorFallback": "문서를 이 Work에 복사할 수 없습니다. 다시 시도하거나 페이지를 새로 고치세요.",
                     "viewerDescription": "이 문서는 조직의 문서이며 여기서는 읽기만 할 수 있습니다.",
                     "badge": "상속됨",
-                    "loadFailed": "조직의 문서를 불러올 수 없습니다. 페이지를 새로 고쳐 다시 시도하세요."
+                    "loadFailed": "조직의 문서를 불러올 수 없습니다. 페이지를 새로 고쳐 다시 시도하세요.",
+                    "titlesOnly": "회사 문서: 제목만 검색했습니다."
                 },
                 "status": {
                     "draft": "초안",
@@ -12578,7 +12829,15 @@
                 "workbench": {
                     "title": "지식 베이스 워크벤치",
                     "metaTitle": "지식 베이스 워크벤치",
+                    "backToList": "모든 문서",
                     "empty": "트리에서 문서를 선택하거나, 파일을 트리로 끌어다 놓아 업로드하세요.",
+                    "forViewers": {
+                        "select": "트리에서 문서를 선택하면 읽을 수 있습니다. 문서를 추가하거나 변경하려면 이 Work의 관리자에게 편집자 역할을 요청하세요.",
+                        "empty": "이 Work에는 아직 자체 문서가 없습니다. 편집자가 문서를 추가하면 여기에서 읽을 수 있습니다. 직접 추가하려면 이 Work의 관리자에게 편집자 역할을 요청하세요.",
+                        "tree": "아직 문서가 없습니다. 편집자가 추가한 문서가 여기에 표시됩니다.",
+                        "originals": "아직 원본 파일이 없습니다. 편집자가 업로드한 파일이 여기에 표시됩니다.",
+                        "drop": "여기에서 읽을 수는 있지만 파일을 추가할 수는 없습니다. 이 Work의 관리자에게 편집자 역할을 요청하세요."
+                    },
                     "tab": {
                         "kb": "지식 베이스",
                         "originals": "원본",
@@ -12747,6 +13006,14 @@
                         "failed": "복원 실패",
                         "loadFailed": "기록을 불러오지 못했습니다. 이 창을 닫았다가 다시 열어 재시도하세요.",
                         "close": "닫기"
+                    },
+                    "notSaved": {
+                        "message": "저장되지 않았습니다. 입력한 내용은 여기에 그대로 있습니다.",
+                        "forbidden": "저장되지 않았습니다. 이 문서를 읽을 수는 있지만 변경할 수는 없습니다.",
+                        "signedOut": "로그아웃되어 저장되지 않았습니다. 입력한 내용은 여기에 그대로 있습니다.",
+                        "signIn": "다시 로그인",
+                        "retry": "다시 시도",
+                        "leaveBody": "이 문서에 입력한 내용이 저장되지 않았습니다."
                     }
                 },
                 "facets": {
@@ -15066,6 +15333,171 @@
                 "unexpectedError": "예상치 못한 오류가 발생했습니다"
             }
         },
+        "notificationTexts": {
+            "titles": {
+                "aiCreditsDepleted": "AI 크레딧 소진",
+                "aiProviderError": "AI 제공자 오류",
+                "gitAuthExpired": "Git 로그인 만료",
+                "generationFailed": "생성 실패",
+                "importFailed": "가져오기 실패",
+                "updateFailed": "업데이트 실패",
+                "schedulePaused": "예약이 일시중지됨",
+                "budgetNear": "예산 {percent} 사용",
+                "budgetReached": "예산 한도 도달",
+                "budgetOverage": "예산 초과 사용 중",
+                "accountBudgetNear": "월간 지출 한도 {percent} 도달",
+                "accountBudgetReached": "월간 지출 한도 도달",
+                "agentTaskCompleted": "에이전트가 작업을 완료함",
+                "agentTaskFailed": "에이전트 작업 실패",
+                "workPublished": "Work 게시됨",
+                "missionBlocked": "미션 중단됨",
+                "creditsBalanceExhausted": "크레딧 잔액 소진",
+                "paygNear": "종량제 한도 {percent} 도달",
+                "paygReached": "종량제 한도 도달",
+                "paygPastDue": "종량제 결제 실패",
+                "trialEnding": "무료 체험이 곧 종료됩니다",
+                "generationFinished": "생성 완료",
+                "importFinished": "가져오기 완료",
+                "updateFinished": "업데이트 완료",
+                "runQueuedTooLong": "에이전트 실행이 너무 오래 대기 중",
+                "agentRunFinished": "에이전트 실행 완료",
+                "missionCompleted": "미션 완료",
+                "agentEmail": "에이전트가 이메일을 받음",
+                "sessionNeedsYou": "{node}의 {who}에서 조치가 필요합니다",
+                "sessionFinished": "{node}의 {who} 완료",
+                "sessionFailed": "{node}의 {who} 실패",
+                "agentNeedsDecision": "에이전트에 결정이 필요합니다",
+                "sharedViewOpened": "공유 보기가 열림",
+                "taskAssigned": "배정됨: {slug}",
+                "taskMentioned": "{slug}에서 멘션됨",
+                "taskMoved": "{slug} → {status}",
+                "taskApproval": "{slug} 승인 대기 중",
+                "taskBlocked": "{slug} 차단됨",
+                "taskDueSoon": "{slug} 마감 임박",
+                "taskRecurrence": "새 반복: {slug}",
+                "taskNeedsAgent": "{slug}에 에이전트가 필요합니다",
+                "taskStalled": "{slug}이(가) {days}일 동안 움직이지 않았습니다",
+                "repeatFailing": "일정이 계속 실패합니다",
+                "repeatPaused": "일정이 일시 중지됨"
+            },
+            "messages": {
+                "aiCreditsDepleted": "{provider} 크레딧을 모두 사용했습니다. 계속하려면 크레딧을 추가하세요.",
+                "aiProviderError": "{provider} 오류: {error}",
+                "gitAuthExpired": "로그인이 만료되었습니다: {provider}. 다시 연결하세요.",
+                "generationFailedCause": "“{work}” 생성에 실패했습니다: {error}",
+                "generationFailed": "오류가 발생하여 “{work}” 생성이 중단되었습니다. Work를 열어 무슨 일이 있었는지 확인하고 다시 시도하세요.",
+                "importFailed": "오류가 발생하여 “{work}” 가져오기가 중단되었습니다. Work를 열어 무슨 일이 있었는지 확인하고 다시 시도하세요.",
+                "updateFailed": "오류가 발생하여 소스 저장소에서 “{work}” 예약 업데이트가 중단되었습니다. Work를 열어 무슨 일이 있었는지 확인하고 다시 시도하세요.",
+                "schedulePaused": "“{work}” 예약 업데이트가 일시중지되었습니다: {reason}",
+                "budgetWork": "이 Work는 이번 달 예산 {cap} 중 {spent}를 사용했습니다.",
+                "budgetPlugin": "플러그인 “{plugin}”은(는) 이번 달 예산 {cap} 중 {spent}를 사용했습니다.",
+                "accountBudgetNear": "계정이 월간 한도 {cap} 중 {spent}를 사용했습니다. 한도에 도달하면 다음 달까지 또는 한도를 올릴 때까지 새 AI 호출과 클라우드의 에이전트 실행이 중단됩니다.",
+                "accountBudgetReached": "계정이 월간 한도 {cap} 중 {spent}를 사용했습니다. 새 AI 호출과 클라우드의 에이전트 실행이 다음 달까지 중단되었습니다. 지금 계속하려면 한도를 올리거나 초과 사용을 허용하세요.",
+                "accountBudgetOverage": "계정이 월간 한도 {cap} 중 {spent}를 사용했습니다. 초과 사용이 허용되어 있어 아무것도 중단되지 않습니다.",
+                "agentTaskCompleted": "에이전트가 작업 “{task}”을(를) 완료했습니다.",
+                "agentTaskForReview": "에이전트가 작업 “{task}”에 대한 일을 마쳤습니다. 검토를 기다리고 있습니다.",
+                "agentTaskFailed": "{agent}이(가) 작업 “{task}”을(를) 완료하지 못했습니다: {reason}.",
+                "workPublished": "“{work}”이(가) 공개되었습니다.",
+                "workPublishedAt": "“{work}”이(가) 공개되었습니다: {url}",
+                "missionBlocked": "미션 “{mission}”이(가) 중단되었습니다: {cause}. 다시 시작할 때까지 더 이상 아무 일도 일어나지 않습니다.",
+                "creditsBalanceExhausted": "한 실행의 측정된 사용량에 {needed} 크레딧이 필요했지만 잔액은 {balance}입니다. 실행은 정상적으로 끝났으며, 충당되지 않은 나머지는 차감되지 않았습니다. 사용량 청구가 정상적으로 계속되도록 크레딧을 충전하세요.",
+                "paygNear": "이번 주기의 종량제 사용량은 {cap} 크레딧 중 {used} 크레딧입니다({percent}). 한도를 넘어 계속하려면 결제에서 한도를 올리세요.",
+                "paygNearUntil": "이번 주기의 종량제 사용량은 {cap} 크레딧 중 {used} 크레딧입니다({percent}). 한도를 넘어 계속하려면 결제에서 한도를 올리세요. 주기는 {date}에 다시 시작됩니다.",
+                "paygReached": "종량제 사용량이 월간 한도에 도달했습니다({cap} 크레딧 중 {used} 크레딧). 크레딧이 필요한 새 실행은 한도를 올리거나 크레딧 팩을 구매하거나 주기가 다시 시작될 때까지 일시중지됩니다.",
+                "paygReachedUntil": "종량제 사용량이 월간 한도에 도달했습니다({cap} 크레딧 중 {used} 크레딧). 크레딧이 필요한 새 실행은 한도를 올리거나 크레딧 팩을 구매하거나 주기가 다시 시작될 때까지 일시중지됩니다. 주기는 {date}에 다시 시작됩니다.",
+                "paygPastDue": "최근 종량제 청구 금액을 결제하지 못했습니다. 정산될 때까지 종량제가 일시중지되며, 선불 크레딧은 계속 사용할 수 있습니다. 결제에서 카드를 업데이트하거나 다시 시도하세요.",
+                "paygPastDueAmount": "최근 종량제 청구 금액({amount})을 결제하지 못했습니다. 정산될 때까지 종량제가 일시중지되며, 선불 크레딧은 계속 사용할 수 있습니다. 결제에서 카드를 업데이트하거나 다시 시도하세요.",
+                "trialEnding": "{plan} 무료 체험이 {date}에 종료됩니다. 그 전에 결제에서 취소하지 않으면 해당 날짜에 카드로 요금이 청구됩니다.",
+                "generationFinished": "“{work}” 생성이 완료되었습니다.",
+                "importFinished": "“{work}” 가져오기가 완료되었습니다.",
+                "updateFinished": "소스 저장소에서 “{work}” 예약 업데이트가 완료되었습니다.",
+                "runQueuedTooLong": "에이전트 실행이 {minutes}분 동안 시작되지 않고 대기 중입니다. 취소되지 않았습니다.",
+                "runQueuedFor": "에이전트 실행이 {minutes}분 동안 시작되지 않고 대기 중입니다(대기 이유: {reason}). 취소되지 않았습니다.",
+                "agentRunFinished": "{agent}이(가) 실행을 마쳤습니다. 열어서 무엇을 했는지 확인하세요.",
+                "missionCompleted": "{by}이(가) 미션 “{mission}”을(를) 완료했습니다.",
+                "agentEmail": "{sender}에서 {agent}에게 이메일이 도착했습니다.",
+                "sharedViewOpened": "공유 보기가 처음으로 열렸습니다.",
+                "taskAssigned": "{actor}이(가) “{task}”을(를) 회원님에게 배정했습니다.",
+                "taskMentioned": "{actor}이(가) “{task}”에서 회원님을 멘션했습니다.",
+                "taskMoved": "{actor}이(가) “{task}”을(를) {from}에서 {to}(으)로 옮겼습니다.",
+                "taskApproval": "“{task}”이(가) 검토 중이며 회원님의 승인 또는 거절을 기다리고 있습니다.",
+                "taskBlocked": "“{task}”이(가) 차단되었습니다.",
+                "taskMovedByYou": "회원님이 “{task}”을(를) {from}에서 {to}(으)로 옮겼습니다.",
+                "taskMovedAutomatically": "“{task}”이(가) {from}에서 {to}(으)로 자동으로 옮겨졌습니다.",
+                "taskBlockedBy": "{actor}이(가) “{task}”을(를) 차단됨으로 옮겼습니다.",
+                "taskBlockedByYou": "회원님이 “{task}”을(를) 차단됨으로 옮겼습니다.",
+                "taskApprovalBy": "{actor}이(가) “{task}”을(를) 검토로 옮겼습니다. 회원님의 승인 또는 거절을 기다리고 있습니다.",
+                "taskApprovalByYou": "회원님이 “{task}”을(를) 검토로 옮겼습니다. 회원님의 승인 또는 거절을 기다리고 있습니다.",
+                "taskDueSoon": "“{task}”의 마감이 다가옵니다.",
+                "taskRecurrence": "반복 작업 “{task}”의 새 회차가 만들어졌습니다.",
+                "taskNeedsAgent": "예약된 작업 “{task}”의 시간이 되었지만 실행할 에이전트가 없습니다. 시작하려면 에이전트를 배정하세요.",
+                "taskStalled": "“{task}”이(가) 진행 중이지만 실행 중인 것이 없습니다. 열어서 어디에서 멈췄는지 확인하세요.",
+                "sessionNeedsYou": "{node}의 {who}에서 조치가 필요합니다",
+                "sessionNeedsYouText": "{node}의 {who}에서 조치가 필요합니다: {text}",
+                "sessionFinished": "{node}의 {who} 완료",
+                "sessionFinishedText": "{node}의 {who} 완료: {text}",
+                "sessionFailed": "{node}의 {who} 실패",
+                "sessionFailedText": "{node}의 {who} 실패: {text}",
+                "repeatFailing": "“{schedule}” 일정이 {failures}회 연속 실패했습니다. {limit}회 연속 실패하면 자동으로 일시 중지됩니다.",
+                "repeatFailingError": "“{schedule}” 일정이 {failures}회 연속 실패했습니다. 마지막 오류: {error} {limit}회 연속 실패하면 자동으로 일시 중지됩니다.",
+                "repeatPaused": "“{schedule}” 일정이 {failures}회 연속 실패하여 일시 중지되었습니다. 원인을 해결한 다음 일정에서 다시 시작하세요.",
+                "repeatPausedError": "“{schedule}” 일정이 {failures}회 연속 실패하여 일시 중지되었습니다. 마지막 오류: {error} 원인을 해결한 다음 일정에서 다시 시작하세요."
+            },
+            "actions": {
+                "addCredits": "크레딧 추가",
+                "checkSettings": "설정 확인",
+                "reconnect": "재연결",
+                "viewWork": "Work 보기",
+                "viewSchedule": "예약 보기",
+                "manageBudgets": "예산 관리",
+                "openAccountBudgets": "계정 예산 열기",
+                "openTask": "작업 열기",
+                "viewDeployment": "배포 보기",
+                "viewMission": "미션 보기",
+                "topUpCredits": "크레딧 충전",
+                "managePayg": "종량제 관리",
+                "fixPayment": "결제 해결",
+                "manageBilling": "결제 관리",
+                "viewSessions": "세션 보기",
+                "viewRun": "실행 보기",
+                "readEmail": "이메일 읽기",
+                "openSession": "세션 열기",
+                "review": "검토",
+                "openSharing": "공유 열기",
+                "seeFailedRun": "실패한 실행 보기",
+                "openSchedules": "일정 열기"
+            },
+            "phrases": {
+                "anAgent": "에이전트",
+                "aiProvider": "AI 제공자",
+                "gitProvider": "Git 제공자",
+                "noAiCredits": "AI 제공자의 크레딧이 남아 있지 않습니다",
+                "aiProviderFailed": "AI 제공자가 오류를 반환했습니다",
+                "gitSignInExpired": "Git 로그인이 더 이상 유효하지 않습니다",
+                "budgetUsedUp": "예산을 모두 사용했습니다",
+                "noSignOfLife": "실행이 너무 오랫동안 반응이 없었습니다",
+                "notStarted": "실행을 시작할 수 없었습니다",
+                "stepsUsedUp": "작업이 끝나기 전에 모든 단계를 사용했습니다",
+                "noRepositoryCopy": "저장소 사본을 준비할 수 없었습니다",
+                "checksNotRun": "검사를 실행할 수 없었습니다",
+                "changesNotSaved": "변경 사항을 저장할 수 없었습니다",
+                "runFailed": "실행이 오류로 끝났습니다",
+                "lastRunFailed": "마지막 실행이 실패했습니다",
+                "anIntegration": "통합 앱",
+                "oneOfYourAgents": "회원님의 에이전트",
+                "unknownSender": "알 수 없는 발신자",
+                "aSession": "세션",
+                "aComputer": "컴퓨터",
+                "statusBacklog": "대기열",
+                "statusTodo": "할 일",
+                "statusInProgress": "진행 중",
+                "statusInReview": "검토 중",
+                "statusBlocked": "차단됨",
+                "statusDone": "완료됨",
+                "statusCancelled": "취소됨",
+                "someone": "누군가"
+            }
+        },
         "goalsPage": {
             "title": "목표",
             "subtitle": "지표 제공자의 수치를 기준으로 자동 평가되는 측정 가능한 목표입니다. 각 목표는 최신 지표를 목푯값과 비교해 추적합니다. 목표를 열면 진행 상황을 보고, 확인을 실행하고, 결과를 설정할 수 있습니다.",
@@ -15664,6 +16096,7 @@
                 "addItem": "항목 추가 중",
                 "removeItem": "항목 제거 중",
                 "updateItem": "항목 업데이트 중",
+                "putItemInCollection": "항목을 컬렉션에 넣는 중",
                 "generateItems": "생성 시작 중",
                 "checkItemHealth": "항목 상태 확인 중",
                 "regenerateMarkdown": "Markdown 다시 생성 중",
@@ -15686,6 +16119,7 @@
                 "title": "이 작업 확인",
                 "destructive": "이 작업은 되돌릴 수 없습니다.",
                 "privileged": "에이전트가 할 수 있는 일, 알고 있는 내용 또는 받는 지시가 바뀝니다.",
+                "change": "언제든지 다시 변경할 수 있습니다.",
                 "confirm": "확인",
                 "cancel": "취소",
                 "confirming": "확인 중…",
@@ -16030,6 +16464,14 @@
             "olderChats": {
                 "show": "이전 대화 보기",
                 "failed": "이전 대화를 불러올 수 없습니다."
+            },
+            "workBudget": {
+                "stopped": "Work “{work}”이(가) 이번 달 한도 {cap}에 도달하여 이 Work의 AI 호출이 중지되었습니다.",
+                "stoppedPlugin": "Work “{work}”이(가) 이번 달 {plugin} 한도 {cap}에 도달하여 해당 호출이 중지되었습니다.",
+                "general": "지출 한도에 도달하여 AI 호출이 중지되었습니다.",
+                "resets": "{date}에 다시 시작됩니다.",
+                "raise": "한도 올리기",
+                "noReply": "{agent}이(가) 답하지 않았습니다: 해당 Work가 월간 지출 한도에 도달했습니다. 한도는 Work 설정의 “{page}”에서 올릴 수 있습니다."
             }
         },
         "plugins": {
@@ -16797,7 +17239,14 @@
             "teams": "팀을 불러오지 못했습니다.",
             "orgChart": "조직도를 불러오지 못했습니다.",
             "templates": "템플릿을 불러오지 못했습니다.",
-            "hint": "사라진 데이터는 없습니다. 잠시 후 다시 시도하세요."
+            "channels": "알림 채널을 불러오지 못했습니다.",
+            "emailAddresses": "이메일 주소를 불러오지 못했습니다.",
+            "connections": "연결을 불러오지 못했습니다.",
+            "apiKeys": "API 키를 불러오지 못했습니다.",
+            "integrationKeys": "통합 키를 불러오지 못했습니다.",
+            "organizations": "조직을 불러오지 못했습니다.",
+            "hint": "사라진 데이터는 없습니다. 잠시 후 다시 시도하세요.",
+            "tasks": "작업을 불러오지 못했습니다."
         },
         "orgChartPage": {
             "title": "조직도",
@@ -18639,6 +19088,22 @@
                 "preview": "미리 보기를 불러오지 못했습니다.",
                 "outOfDate": "다른 창에서 이미 링크가 교체되었습니다. 이것이 현재 링크입니다."
             }
+        },
+        "queuedReason": {
+            "concurrency": "빈자리를 기다리는 중: 다른 실행이 아직 진행 중입니다.",
+            "credits": "대기 중: 남은 크레딧이 없습니다.",
+            "allStopped": "대기 중: 지금은 모든 에이전트가 중지되어 있습니다.",
+            "agentPaused": "대기 중: 이 에이전트는 일시중지되어 있습니다.",
+            "workPaused": "대기 중: 이 Work는 일시중지되어 있습니다.",
+            "workBudget": "대기 중: 이 Work가 지출 한도에 도달했습니다.",
+            "appChangesPaused": "대기 중: 이 앱의 변경이 일시중지되어 있습니다.",
+            "other": "가능해지는 대로 시작합니다.",
+            "links": {
+                "buyCredits": "크레딧 구매",
+                "openTheAgent": "에이전트 열기",
+                "openTheWork": "Work 열기",
+                "changeTheCap": "한도 변경"
+            }
         }
     },
     "layout": {
@@ -19125,6 +19590,10 @@
             "pick": "종류 선택",
             "previous": "이전 항목 보기",
             "next": "다음 항목 보기"
+        },
+        "lostStart": {
+            "mayHaveStarted": "그래도 시작되었을 수 있습니다.",
+            "look": "지금 확인"
         }
     },
     "organizations": {
@@ -19250,7 +19719,7 @@
                 "inviteSent": "{email} 주소로 초대를 보냈습니다.",
                 "addedDirectly": "{email} 사용자는 이미 여기에 계정이 있어 바로 추가되었습니다.",
                 "tenantWideNote": "초대한 사람은 이 조직뿐만 아니라 이 워크스페이스의 모든 조직을 볼 수 있습니다.",
-                "membersHeading": "멤버",
+                "membersHeading": "현재 멤버",
                 "pendingHeading": "대기 중인 초대",
                 "loading": "불러오는 중…",
                 "noMembers": "아직 멤버가 없습니다.",
@@ -19465,7 +19934,9 @@
                 "verified": "확인됨"
             },
             "paused": "일시중지됨",
+            "lastMessage": "마지막 메시지: {when}",
             "lastFailed": "마지막 메시지 전송 실패",
+            "verifiedHint": "테스트 메시지가 수락되었습니다.",
             "actions": {
                 "test": "테스트",
                 "testing": "테스트 중…",

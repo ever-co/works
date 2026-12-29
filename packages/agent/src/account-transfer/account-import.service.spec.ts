@@ -98,6 +98,7 @@ describe('AccountImportService', () => {
         const workRepository = {
             findByUser: jest.fn().mockResolvedValue([]),
             findByOwnerAndSlug: jest.fn().mockResolvedValue(null),
+            findAllByUserAndSlug: jest.fn().mockResolvedValue([]),
             findMovedByImport: jest.fn().mockResolvedValue([]),
             findImportedFromOwner: jest.fn().mockResolvedValue(null),
             existsByUserAndSlug: jest.fn().mockResolvedValue(false),
@@ -390,10 +391,12 @@ describe('AccountImportService', () => {
 
         it('detects per-slug conflicts and emits {slug, existingName, incomingName}', async () => {
             const { service, mocks } = makeService();
-            mocks.workRepository.findByUser.mockResolvedValue([
-                { slug: 'a', name: 'Existing A' },
-                { slug: 'c', name: 'Existing C' },
-            ]);
+            const existing = [
+                { slug: 'a', name: 'Existing A', owner: 'octocat' },
+                { slug: 'c', name: 'Existing C', owner: 'octocat' },
+            ];
+            mocks.workRepository.findByUser.mockResolvedValue(existing);
+            mocks.workRepository.findByOwnerAndSlug.mockResolvedValue(existing[0]);
 
             const payload = makePayload([
                 makeWork({ slug: 'a', name: 'Incoming A' }),

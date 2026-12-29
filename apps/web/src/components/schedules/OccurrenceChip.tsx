@@ -63,7 +63,7 @@ export function OccurrenceChip({ chip }: { chip: CalendarChip }) {
                     collisionPadding={16}
                     aria-label={chip.schedule.name}
                     data-testid="schedule-occurrence-panel"
-                    className="z-50 max-h-[var(--radix-popover-content-available-height)] w-72 max-w-[calc(100vw-2rem)] overflow-y-auto rounded-lg border border-card-border bg-card p-3 text-xs shadow-lg focus:outline-none dark:border-border-secondary-dark dark:bg-gray-900"
+                    className="z-50 max-h-[var(--radix-popover-content-available-height)] w-72 max-w-[calc(100vw-2rem)] overflow-y-auto rounded-lg border border-border bg-surface p-3 text-xs shadow-lg focus:outline-none dark:border-border-dark dark:bg-surface-dark"
                 >
                     <OccurrencePanel chip={chip} />
                 </Popover.Content>

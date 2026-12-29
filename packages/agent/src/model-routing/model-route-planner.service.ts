@@ -2,8 +2,13 @@ import { Injectable, Logger, Optional } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import type { Repository } from 'typeorm';
 import { MODEL_ROUTING_LIMITS, isModelAccountUsable } from '@ever-works/contracts';
-import type { AgentRunModelRouting } from '@ever-works/contracts';
+import type {
+    AgentRunModelRouting,
+    AgentRunModelRoutingAttempt,
+    ModelAttemptResult,
+} from '@ever-works/contracts';
 import { ModelAccountRepository } from '../database/repositories/model-account.repository';
+import type { ModelAccount } from '../entities/model-account.entity';
 import { ModelPolicyRepository } from '../database/repositories/model-policy.repository';
 import { AgentRun } from '../entities/agent-run.entity';
 import { Agent } from '../entities/agent.entity';
@@ -18,7 +23,7 @@ import type {
     ModelRoutePlanner,
     ModelRouteRequest,
 } from './model-route-planner.port';
-import { isCredentialRejection } from './model-routing.signals';
+import { accountRefusalOf, type AccountRefusalReason } from './model-routing.signals';
 import { modelWorkspaceKey, type ModelWorkspaceScope } from './model-workspace';
 
 type RunRow = Pick<
@@ -32,6 +37,13 @@ type AgentRow = Pick<
 type WorkRow = Pick<Work, 'id' | 'userId' | 'tenantId' | 'organizationId'>;
 
 const MINUTE_MS = 60_000;
+
+/** An account without money reads like one with too many requests: it answers again later. */
+const ATTEMPT_RESULT: Record<AccountRefusalReason, ModelAttemptResult> = {
+    credential: 'credential',
+    balance: 'rate_limited',
+    rate_limited: 'rate_limited',
+};
 
 /** A small TTL + size-bounded memo. The window is the "a change binds within 5 s" promise. */
 class TtlMemo<V> {
@@ -72,11 +84,12 @@ class TtlMemo<V> {
 /**
  * Model accounts (AW-16) — the planner the AI facade asks around every call.
  *
- * Phase 1 plans exactly ONE attempt: the ladder's primary (or the call's own
- * choice) on the provider's first usable account by position — or, when a
- * workspace has configured nothing, nothing at all, so the call runs exactly
- * as before. There is no failover yet; the facade's existing same-provider
- * tier escalation stays the only retry.
+ * It plans one model: the ladder's primary (or the call's own choice) on the
+ * provider's first usable account by position — or, when a workspace has
+ * configured nothing, nothing at all, so the call runs exactly as before. When
+ * the provider refuses that account, the facade asks for the next one of the
+ * same provider. There is no fallback to another model yet; the facade's
+ * same-provider tier escalation stays the only change of model.
  *
  * Reads are memoised for {@link MODEL_ROUTING_LIMITS.changePropagationMs}
  * (5 s), which is the promise that a policy or order change binds on the next
@@ -184,30 +197,20 @@ export class ModelRoutePlannerService implements ModelRoutePlanner {
     async selectAccount(
         plan: ModelRoutePlan,
         providerPluginId: string,
+        exceptAccountIds: readonly string[] = [],
     ): Promise<ModelAccountSelection | null> {
         if (!plan.accountsAvailable) return null;
         const rows = await this.accounts.listInWorkspace(plan.workspaceKey, providerPluginId);
         const now = new Date();
-        for (const row of rows) {
-            if (
-                !isModelAccountUsable(
-                    {
-                        health: row.health,
-                        enabled: row.enabled,
-                        credentialExpiresAt: row.credentialExpiresAt ?? null,
-                    },
-                    now,
-                )
-            ) {
-                continue;
-            }
-            if (row.cooldownUntil && new Date(row.cooldownUntil).getTime() > now.getTime())
-                continue;
-            const credentials = nonEmptyCredentials(row.credentials);
-            if (!credentials) continue;
-            return { accountId: row.id, label: row.label, credentials };
-        }
-        return null;
+        const usable = rows.filter(
+            (row) => !exceptAccountIds.includes(row.id) && canAnswer(row, now),
+        );
+        const ready = usable.find((row) => !isCoolingDown(row, now));
+        if (ready) return toSelection(ready);
+        // With every account passed over, the first one still answers better than
+        // the plugin's own key would: a workspace with one account keeps using it.
+        const isFirstTry = exceptAccountIds.length === 0;
+        return isFirstTry && usable.length > 0 ? toSelection(usable[0]) : null;
     }
 
     async recordAnswer(record: ModelAnswerRecord): Promise<void> {
@@ -224,6 +227,7 @@ export class ModelRoutePlannerService implements ModelRoutePlanner {
                     MODEL_ROUTING_LIMITS.runTimeoutSeconds.default,
                 outcome: 'answered',
                 attempts: [
+                    ...refusedAttempts(record),
                     {
                         provider: record.provider,
                         model: record.model,
@@ -270,12 +274,17 @@ export class ModelRoutePlannerService implements ModelRoutePlanner {
     }
 
     async reportFailure(accountId: string, error: unknown): Promise<void> {
-        if (!this.health || !isCredentialRejection(error)) return;
+        const refusal = accountRefusalOf(error);
+        if (!this.health || !refusal) return;
         try {
-            await this.health.applyLiveRejection(accountId);
+            if (refusal.reason === 'credential') {
+                await this.health.applyLiveRejection(accountId);
+                return;
+            }
+            await this.health.applyCooldown(accountId, refusal);
         } catch (writeError) {
             this.logger.debug(
-                `Could not mark model account ${accountId} invalid: ${
+                `Could not take model account ${accountId} out of service: ${
                     writeError instanceof Error ? writeError.message : String(writeError)
                 }`,
             );
@@ -356,6 +365,39 @@ export class ModelRoutePlannerService implements ModelRoutePlanner {
         }
         return { userId: request.userId, tenantId: null, organizationId: null };
     }
+}
+
+function refusedAttempts(record: ModelAnswerRecord): AgentRunModelRoutingAttempt[] {
+    const refused = record.refusedAccounts ?? [];
+    return refused.map((one) => ({
+        provider: record.provider,
+        model: record.model,
+        accountLabel: one.accountLabel,
+        result: ATTEMPT_RESULT[one.reason],
+        ms: Math.max(0, Math.round(one.durationMs)),
+    }));
+}
+
+function canAnswer(row: ModelAccount, now: Date): boolean {
+    const state = {
+        health: row.health,
+        enabled: row.enabled,
+        credentialExpiresAt: row.credentialExpiresAt ?? null,
+    };
+    return isModelAccountUsable(state, now) && nonEmptyCredentials(row.credentials) !== null;
+}
+
+function isCoolingDown(row: ModelAccount, now: Date): boolean {
+    if (!row.cooldownUntil) return false;
+    return new Date(row.cooldownUntil).getTime() > now.getTime();
+}
+
+function toSelection(row: ModelAccount): ModelAccountSelection {
+    return {
+        accountId: row.id,
+        label: row.label,
+        credentials: nonEmptyCredentials(row.credentials) ?? {},
+    };
 }
 
 function nonEmptyCredentials(

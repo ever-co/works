@@ -16,6 +16,7 @@ import {
 import { isolateLeftToRight } from '@/lib/utils/bidi';
 import { saveBlob } from '@/lib/utils/save-blob';
 import { SkillPackageRow } from './SkillPackageRow';
+import { UseSkillNameButton } from './UseSkillNameButton';
 
 const DEFAULT_NAME = 'my-skills';
 const MAX_SKILLS = 100;
@@ -172,15 +173,11 @@ export function SkillPackageForm({ skills, onClose }: SkillPackageFormProps) {
                     error={nameRefusal ? t('nameRefused') : undefined}
                 />
                 {nameRefusal?.suggestion && (
-                    <Button
-                        type="button"
-                        variant="secondary"
-                        size="sm"
+                    <UseSkillNameButton
+                        name={nameRefusal.suggestion}
+                        onUse={changeName}
                         className="mt-2"
-                        onClick={() => changeName(nameRefusal.suggestion ?? name)}
-                    >
-                        {t('useName', { name: isolateLeftToRight(nameRefusal.suggestion) })}
-                    </Button>
+                    />
                 )}
             </div>
 

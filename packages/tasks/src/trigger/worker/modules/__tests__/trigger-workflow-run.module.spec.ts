@@ -1,8 +1,13 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { NestFactory } from '@nestjs/core';
 import type { INestApplicationContext } from '@nestjs/common';
-import { WorkflowGraphExecutorService, WORKFLOW_NODE_RUNNER } from '@ever-works/agent/agents';
+import {
+    WorkflowGraphExecutorService,
+    WorkflowStepAgentService,
+    WORKFLOW_NODE_RUNNER,
+} from '@ever-works/agent/agents';
 import { KnowledgeBaseService, WorkflowRunExecutorService } from '@ever-works/agent/services';
+import { WorkflowStepDelegationRunner } from '../../services/workflow-step-delegation.runner';
 import { TriggerWorkflowRunModule } from '../trigger-workflow-run.module';
 
 /**
@@ -78,6 +83,15 @@ describe('TriggerWorkflowRunModule', () => {
             decider?: unknown;
         };
         expect(executor.runner).toBeDefined();
+    });
+
+    it('binds everything an Agent step needs: the lookup of the Agent, the rules and the run', () => {
+        const runner = context.get(WORKFLOW_NODE_RUNNER, { strict: false }) as unknown as {
+            stepAgents?: unknown;
+            delegation?: { runner?: unknown };
+        };
+        expect(runner.stepAgents).toBeInstanceOf(WorkflowStepAgentService);
+        expect(runner.delegation?.runner).toBeInstanceOf(WorkflowStepDelegationRunner);
     });
 
     it('binds the llm_decide decider, so a decision goes through the AI facade', () => {

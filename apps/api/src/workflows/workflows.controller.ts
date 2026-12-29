@@ -5,6 +5,7 @@ import {
     Get,
     HttpCode,
     HttpStatus,
+    Optional,
     Param,
     ParseUUIDPipe,
     Patch,
@@ -29,6 +30,7 @@ import {
 import { WorkflowRunsService, WorkflowsService } from '@ever-works/agent/services';
 import { WorkflowStatus, type Workflow } from '@ever-works/agent/entities';
 import { AuthSessionGuard, CurrentUser } from '../auth';
+import { ScopeContextService } from '../scope';
 import type { AuthenticatedUser } from '@src/auth/types/auth.types';
 
 const WORKFLOW_STATUSES: string[] = [
@@ -167,6 +169,7 @@ export class WorkflowsController {
     constructor(
         private readonly workflows: WorkflowsService,
         private readonly runs: WorkflowRunsService,
+        @Optional() private readonly scopeContext?: ScopeContextService,
     ) {}
 
     @Get()
@@ -248,18 +251,19 @@ export class WorkflowsController {
     @ApiOperation({
         summary: 'Save a workflow',
         description:
-            'The graph is validated on write, so a stored workflow is one that can actually be executed — a malformed graph is refused here rather than discovered mid-run. Returns 400 with the specific structural errors when it is not valid.',
+            'The graph is validated on write, so a stored workflow is one that can actually be executed — a malformed graph is refused here rather than discovered mid-run. Returns 400 with the specific structural errors when it is not valid. A step of kind `agent.delegate` names its Agent in `config.agentId`; without one, or with one the person cannot use, the answer is 400 with the name of the step.',
     })
     @ApiResponse({ status: 201, description: 'The created workflow' })
     @ApiResponse({ status: 400, description: 'The graph is not valid' })
     async create(@CurrentUser() auth: AuthenticatedUser, @Body() body: CreateWorkflowDto) {
-        return this.workflows.create(auth.userId, {
+        const request = {
             name: body.name,
             graph: body.graph,
             description: body.description ?? null,
             status: body.status,
             workId: body.workId ?? null,
-        });
+        };
+        return this.workflows.create(auth.userId, request, this.scopeContext?.getScope());
     }
 
     @Patch(':id')

@@ -103,6 +103,37 @@ describe('ModelAccountHealthService', () => {
         });
     });
 
+    describe('hasConfiguredCredential', () => {
+        const settingsSchema = {
+            type: 'object' as const,
+            properties: { apiKey: { type: 'string' as const, 'x-secret': true } },
+            required: ['apiKey'],
+        };
+
+        it('finds the key a call without an account would use', async () => {
+            const { service, descriptor } = serviceWith({ settingsSchema });
+            await expect(service.hasConfiguredCredential(descriptor, 'u1')).resolves.toBe(true);
+            expect(getSettings).toHaveBeenCalledWith('provider-a', {
+                userId: 'u1',
+                includeSecrets: true,
+            });
+
+            getSettings.mockResolvedValue({ apiKey: ' ' });
+            await expect(service.hasConfiguredCredential(descriptor, 'u1')).resolves.toBe(false);
+
+            getSettings.mockRejectedValue(new Error('no connection'));
+            await expect(service.hasConfiguredCredential(descriptor, 'u1')).resolves.toBeNull();
+        });
+
+        it('asks for nothing when the provider answers without a key', async () => {
+            const { service, descriptor } = serviceWith({
+                settingsSchema: { ...settingsSchema, required: [] },
+            });
+            await expect(service.hasConfiguredCredential(descriptor, 'u1')).resolves.toBe(true);
+            expect(getSettings).not.toHaveBeenCalled();
+        });
+    });
+
     describe('probe', () => {
         it('marks a working account expiring 14 days before a known expiry', async () => {
             const { service } = serviceWith({

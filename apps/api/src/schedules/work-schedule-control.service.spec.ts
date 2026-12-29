@@ -31,7 +31,10 @@ function build(options: { status?: string; work?: unknown } = {}) {
         getScheduleEntity: jest.fn().mockResolvedValue(schedule),
         updateSchedule: jest.fn().mockResolvedValue({}),
     };
-    const generation = { runScheduledUpdate: jest.fn().mockResolvedValue(undefined) };
+    const generation = {
+        runScheduledUpdate: jest.fn().mockResolvedValue(undefined),
+        skipOfManualRun: jest.fn().mockResolvedValue(null),
+    };
     const dataSync = {
         isLocked: jest.fn().mockResolvedValue(false),
         runDataSync: jest.fn().mockResolvedValue({ status: 'success', stats: {} }),
@@ -56,6 +59,14 @@ describe('WorkScheduleControlService', () => {
         const { service, schedule, generation } = build();
         await service.runUpdate('work-1', ACTOR);
         expect(generation.runScheduledUpdate).toHaveBeenCalledWith(schedule);
+    });
+
+    it('hands on why an update would start nothing', async () => {
+        const { service, generation } = build();
+        const skip = { reason: 'account_cap', record: 'Cap of $5.00', message: 'Not started' };
+        generation.skipOfManualRun.mockResolvedValue(skip);
+        await expect(service.runUpdate('work-1', ACTOR)).resolves.toEqual(skip);
+        expect(generation.runScheduledUpdate).not.toHaveBeenCalled();
     });
 
     it('starts nothing while the schedule is paused or the Work is being updated', async () => {

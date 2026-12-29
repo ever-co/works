@@ -81,6 +81,29 @@ describe('ReadyMadeAgents', () => {
         );
     });
 
+    it('says that nothing was created, or leads to the Agent that is still there', async () => {
+        createReadyMadeAgentAction.mockResolvedValueOnce({ success: false, reason: 'setupFailed' });
+        createReadyMadeAgentAction.mockResolvedValueOnce({
+            success: false,
+            reason: 'setupLeft',
+            agentId: 'half-1',
+        });
+        show([MARKETER]);
+        const create = screen.getByTestId('ready-made-create-content-marketer');
+
+        await userEvent.click(create);
+        const alert = await screen.findByRole('alert');
+        expect(alert).toHaveTextContent('Nothing was created. Try again.');
+        expect(within(alert).queryByRole('link')).toBeNull();
+
+        await waitFor(() => expect(create).toBeEnabled());
+        await userEvent.click(create);
+        expect(await screen.findByRole('link', { name: 'Open Content Marketer' })).toHaveAttribute(
+            'href',
+            '/agents/half-1/settings',
+        );
+    });
+
     it('asks to look first when no answer arrived, because the Agent may exist by now', async () => {
         createReadyMadeAgentAction.mockRejectedValue(new Error('Failed to fetch'));
         show([MARKETER]);

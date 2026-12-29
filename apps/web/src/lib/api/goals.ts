@@ -6,6 +6,7 @@ import {
     type WorkMetricsSourceStatus,
 } from '@ever-works/contracts';
 import { ApiResponseError, serverFetch, serverMutation } from './server-api';
+import { nullIfNotThere } from './not-found-or-throw';
 
 /**
  * Goals & Metrics — PR-8. Web-side mirror of the agent-side
@@ -307,11 +308,7 @@ export const goalsAPI = {
     },
 
     async get(id: string): Promise<Goal | null> {
-        try {
-            return await serverFetch<Goal>(`/me/goals/${id}`, { method: 'GET' });
-        } catch {
-            return null;
-        }
+        return nullIfNotThere(serverFetch<Goal>(`/me/goals/${id}`, { method: 'GET' }));
     },
 
     async samples(id: string, limit?: number): Promise<GoalMetricSample[]> {

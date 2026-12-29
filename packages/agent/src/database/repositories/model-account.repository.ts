@@ -56,6 +56,12 @@ export function modelAccountWriteLockKeys(
     return options.lockWorkspace ? [workspace, provider] : [provider];
 }
 
+/** What it takes to say whether an account works: never its credential. */
+export type ModelAccountHealthRow = Pick<
+    ModelAccount,
+    'id' | 'label' | 'health' | 'enabled' | 'credentialExpiresAt'
+>;
+
 /**
  * Model accounts (AW-16) — repository for `model_accounts`.
  *
@@ -175,6 +181,22 @@ export class ModelAccountRepository {
         });
     }
 
+    /** Whether these accounts work, without reading a credential. A deleted one is absent. */
+    async findHealthByIds(ids: readonly string[]): Promise<ModelAccountHealthRow[]> {
+        const candidates = [...new Set(ids)].filter((id) => UUID_PATTERN.test(id));
+        if (candidates.length === 0) return [];
+        return this.repository.find({
+            where: { id: In(candidates) },
+            select: {
+                id: true,
+                label: true,
+                health: true,
+                enabled: true,
+                credentialExpiresAt: true,
+            },
+        });
+    }
+
     /** True when any account exists anywhere — the call path's cheapest "is this feature in use" probe. */
     async anyExist(): Promise<boolean> {
         const row = await this.repository.findOne({ where: {}, select: { id: true } });
@@ -214,6 +236,14 @@ export class ModelAccountRepository {
         patch: Pick<Partial<ModelAccount>, 'health' | 'lastCheckedAt' | 'credentialExpiresAt'>,
     ): Promise<void> {
         await this.repository.update({ id }, patch);
+    }
+
+    /** Pass this account over until `cooldownUntil`. Its health and position stay. */
+    async startCooldown(
+        id: string,
+        cooldown: { cooldownReason: string; cooldownUntil: Date },
+    ): Promise<void> {
+        await this.repository.update({ id }, cooldown);
     }
 
     /**

@@ -306,17 +306,11 @@ describe('TasksService authorization guardrails', () => {
         const task = makeTask({ userId: taskOwnerId, ...personalScope });
         const { service, repos } = makeService();
         repos.tasks.findByIdAndUser.mockResolvedValue(task);
-        repos.users.findById
-            .mockResolvedValueOnce({
-                id: taskOwnerId,
-                tenantId: everScope.tenantId,
-                isActive: true,
-            })
-            .mockResolvedValueOnce({
-                id: everMemberId,
-                tenantId: everScope.tenantId,
-                isActive: true,
-            });
+        repos.users.findById.mockImplementation(async (id: string) => ({
+            id,
+            tenantId: everScope.tenantId,
+            isActive: true,
+        }));
 
         await expect(
             service.addReviewer(taskOwnerId, task.id, 'user', taskOwnerId, personalScope),

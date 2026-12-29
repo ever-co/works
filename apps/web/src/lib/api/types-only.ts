@@ -85,6 +85,7 @@ export type {
     BulkItemsChange,
     BulkItemsAnswer,
     BulkItemsFailure,
+    ScheduledRunSkipReason,
 } from './items-generator';
 
 export type {

@@ -178,6 +178,24 @@ describe('signup — the stated password rules match the enforced ones (EW-073)'
     });
 });
 
+describe('signup: the connection is lost', () => {
+    it('keeps every field and says that no answer came', async () => {
+        registerActionMock.mockRejectedValue(new TypeError('Failed to fetch'));
+        renderForm();
+        fillAndSubmit();
+
+        expect(await screen.findByText(en.api.errors.noAnswer)).toBeTruthy();
+        expect(screen.getByLabelText(en.auth.register.form.name.label)).toHaveValue('Jane Doe');
+        expect(screen.getByLabelText(en.auth.register.form.email.label)).toHaveValue(
+            'jane@example.com',
+        );
+        expect(screen.getByLabelText(en.auth.register.form.password.label)).toHaveValue(
+            'lowercase1',
+        );
+        expect(screen.getByRole('checkbox')).toBeChecked();
+    });
+});
+
 describe('signup — the client never rejects what the API accepts (EW-076)', () => {
     it('accepts a password whose only special character is an underscore', async () => {
         // `abcdefg_` satisfies the API's `/^(?=.*[a-z])(?=.*[\d\W_]).{8,}$/`.

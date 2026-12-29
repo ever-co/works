@@ -1,6 +1,8 @@
 import { Command } from 'commander';
 import { listCommand } from './list';
 import { getCommand } from './get';
+import { createCommand } from './create';
+import { updateCommand } from './update';
 import { uploadCommand } from './upload';
 import { lockCommand, unlockCommand } from './lock';
 
@@ -9,8 +11,8 @@ import { lockCommand, unlockCommand } from './lock';
  *
  * Wires the per-Work Knowledge Base REST surface
  * (`/api/works/:id/kb/...`) to a commander subtree so operators can
- * drive list / get / upload / lock / unlock from the terminal without
- * round-tripping through the web UI or hand-rolling `curl`.
+ * drive list / get / create / update / upload / lock / unlock from the
+ * terminal without round-tripping through the web UI or hand-rolling `curl`.
  *
  * The group is mounted under the existing `works` command in
  * `apps/cli/src/main.ts` via {@link registerKbCommands} so other
@@ -18,9 +20,11 @@ import { lockCommand, unlockCommand } from './lock';
  * the `pluginsCommand` group already mounted on `workCommand`).
  */
 export const kbCommand = new Command('kb')
-    .description('Knowledge Base commands (list, get, upload, lock, unlock)')
+    .description('Knowledge Base commands (list, get, create, update, upload, lock, unlock)')
     .addCommand(listCommand)
     .addCommand(getCommand)
+    .addCommand(createCommand)
+    .addCommand(updateCommand)
     .addCommand(uploadCommand)
     .addCommand(lockCommand)
     .addCommand(unlockCommand);

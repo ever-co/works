@@ -264,7 +264,9 @@ describe('MetricsFacadeService', () => {
             const result = await service.listMetrics(undefined, defaultFacadeOptions);
 
             expect(result).toEqual(mockDescriptors);
-            expect(registry.get).not.toHaveBeenCalled();
+            expect(registry.getByCapability).toHaveBeenCalledWith('metrics-provider');
+            // Asked only for the settings of the provider that was found.
+            expect(registry.get.mock.calls).toEqual([['custom-http']]);
             expect(plugin.listMetrics).toHaveBeenCalled();
         });
 

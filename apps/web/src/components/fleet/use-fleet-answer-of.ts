@@ -1,3 +1,5 @@
+'use client';
+
 import { useCallback } from 'react';
 import type { FleetLinkError } from '@ever-works/contracts';
 import { useAnswerOf, type AnswerOptions } from '@/lib/hooks/use-answer-of';

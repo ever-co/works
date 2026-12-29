@@ -14,6 +14,8 @@ interface ChangelogFilterChipsProps {
      * not hidden (spec FR-37). `null` while unknown — every chip is enabled.
      */
     categoriesWithEntries: readonly ChangelogCategory[] | null;
+    /** Puts the chips that do not fit in a second row, from the `sm` width on, instead of scrolling. */
+    hasRoomToWrap?: boolean;
 }
 
 type ChipValue = ChangelogCategory | null;
@@ -35,6 +37,7 @@ export function ChangelogFilterChips({
     value,
     onChange,
     categoriesWithEntries,
+    hasRoomToWrap = false,
 }: ChangelogFilterChipsProps) {
     const t = useTranslations('dashboard.whatsNew');
     const buttons = useRef(new Map<string, HTMLButtonElement>());
@@ -71,7 +74,10 @@ export function ChangelogFilterChips({
             role="radiogroup"
             aria-label={t('filters.label')}
             data-testid="whats-new-filters"
-            className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1"
+            className={cn(
+                '-mx-1 flex gap-2 overflow-x-auto px-1 pb-1',
+                hasRoomToWrap && 'sm:flex-wrap',
+            )}
         >
             {CHIPS.map((chip, index) => {
                 const selected = chip === value;

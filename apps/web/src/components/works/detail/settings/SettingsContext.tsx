@@ -16,6 +16,7 @@ import {
 } from 'react';
 import { toast } from 'sonner';
 import { mayChooseRepositoryOwner } from '@/lib/works/work-settings-update.shared';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 
 type SettingsContextType = {
     work: Work;
@@ -86,6 +87,7 @@ export const useSettings = () => {
 
     const router = useRouter();
     const t = useTranslations('dashboard.workDetail.settings');
+    const answerOf = useAnswerOf();
     const [isPending, startTransition] = useTransition();
 
     const { work, formData } = context;
@@ -100,7 +102,7 @@ export const useSettings = () => {
             e.preventDefault();
 
             startTransition(async () => {
-                const result = await updateWork(work.id, formData);
+                const result = await answerOf(updateWork(work.id, formData), { canRepeat: true });
 
                 if (result.success) {
                     toast.success(result.message || t('updateSuccess'));
@@ -110,7 +112,7 @@ export const useSettings = () => {
                 }
             });
         },
-        [formData, work, router, t],
+        [answerOf, formData, work, router, t],
     );
 
     return {

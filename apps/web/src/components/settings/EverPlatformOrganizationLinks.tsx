@@ -17,6 +17,8 @@ import { Button } from '@/components/ui/button';
 import { EverHostLink } from './EverHostLink';
 // A type only: nothing of the server-side API client reaches the browser.
 import type { EverPlatformOrganizationLinkItem } from '@/lib/api/ever-connect';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 import {
     EntitlementSummary,
     EVER_PLATFORM_APP_URL,
@@ -87,6 +89,7 @@ export function EverPlatformOrganizationLinks({
 function OrganizationLinkRow({ item }: { item: EverPlatformOrganizationLinkItem }) {
     const t = useTranslations('dashboard.settings.everPlatform.organizationLink');
     const tErrors = useTranslations('dashboard.settings.everPlatform.connection');
+    const answerOf = useAnswerOf();
     const format = useFormatter();
     const codeId = useId();
     const [view, setView] = useState<EverPlatformOrganizationLinkView | null>(item.view);
@@ -106,8 +109,12 @@ function OrganizationLinkRow({ item }: { item: EverPlatformOrganizationLinkItem 
         }
         setError(null);
         startTransition(async () => {
-            const result = await linkOrganizationAction(item.organizationId, code.trim());
-            // The code is used once: it is not kept in the page either way.
+            const result = await answerOf(linkOrganizationAction(item.organizationId, code.trim()));
+            if (isLostAnswer(result)) {
+                toast.error(result.error);
+                return;
+            }
+            // The code is used once: it is not kept in the page after an answer.
             setCode('');
             if (result.success) {
                 setView(result.data);
@@ -121,8 +128,12 @@ function OrganizationLinkRow({ item }: { item: EverPlatformOrganizationLinkItem 
     const remove = () => {
         setError(null);
         startTransition(async () => {
-            const result = await unlinkOrganizationAction(item.organizationId);
+            const result = await answerOf(unlinkOrganizationAction(item.organizationId));
             setConfirming(false);
+            if (isLostAnswer(result)) {
+                toast.error(result.error);
+                return;
+            }
             if (result.success) {
                 setView(result.data);
                 toast.success(t('unlinked'));

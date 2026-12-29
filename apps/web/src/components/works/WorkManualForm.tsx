@@ -18,6 +18,8 @@ import { WebsiteTemplateSelector } from './shared/WebsiteTemplateSelector';
 import { Plus, Sparkles } from 'lucide-react';
 import type { WebsiteTemplateOption } from '@/lib/api/work';
 import type { WorkProposal } from '@/lib/api/work-proposals';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 import { acceptProposalAction } from '@/app/actions/dashboard/work-proposals';
 
 interface WorkManualFormProps {
@@ -42,6 +44,7 @@ export function WorkManualForm({
     const [isPending, startTransition] = useTransition();
     const router = useRouter();
     const t = useTranslations('dashboard.workCreation.manual');
+    const answerOf = useAnswerOf();
 
     // Form state - gitProvider is determined automatically by backend
     const [formData, setFormData] = useState<CreateWorkDto>({
@@ -73,7 +76,7 @@ export function WorkManualForm({
         if (isOverMarkdownLimit(formData.description.trim(), WORK_DESCRIPTION_MAX_LENGTH)) return;
 
         startTransition(async () => {
-            const result = await createWork({ ...formData, gitProvider, deployProvider });
+            const result = await answerOf(createWork({ ...formData, gitProvider, deployProvider }));
 
             if (result.success) {
                 toast.success(result.message || t('success.created'));
@@ -87,6 +90,8 @@ export function WorkManualForm({
                 } else {
                     router.push(ROUTES.DASHBOARD_WORKS);
                 }
+            } else if (isLostAnswer(result)) {
+                toast.error(result.error);
             } else if (result.requiresGitProvider) {
                 toast.error(result.error || t('githubRequired'));
                 router.push(ROUTES.DASHBOARD_WORKS_NEW);

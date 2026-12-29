@@ -75,7 +75,7 @@ export function HomeBlockShell({
                     />
                     <h2
                         id={headingId}
-                        className="truncate text-sm font-semibold uppercase tracking-wide text-text dark:text-text-dark"
+                        className="text-sm font-semibold uppercase tracking-wide text-text dark:text-text-dark"
                     >
                         {title}
                     </h2>

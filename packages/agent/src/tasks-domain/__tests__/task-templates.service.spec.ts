@@ -57,7 +57,10 @@ describe('TaskTemplatesService', () => {
         templates = makeTemplatesRepo();
         let slug = 100;
         counter = { nextSlug: jest.fn().mockImplementation(async () => ++slug) };
-        agents = { findByIdAndUser: jest.fn().mockResolvedValue({ id: 'agent-1' }) };
+        agents = {
+            findByIdAndUser: jest.fn().mockResolvedValue({ id: 'agent-1' }),
+            findByUserAndTemplateSlugs: jest.fn().mockResolvedValue([]),
+        };
         works = { findById: jest.fn().mockResolvedValue({ id: 'work-1', userId: 'u1' }) };
         // Owner repositories resolve only rows the acting user owns —
         // the real ones filter on `userId`, so a foreign id comes back null.

@@ -32,3 +32,32 @@ export function skillCaptureRefused(
     if (status === undefined) return new UnprocessableEntityException(body);
     return new UnprocessableEntityException({ ...body, status });
 }
+
+/** Why a Skill was not repaired the way it was asked for. */
+export type SkillRepairRefusalCode = 'bindingExists' | 'repairInProgress' | 'nothingToRepair';
+
+/** `details` names what is in the way, so a page can link to it. */
+export function skillRepairConflict(
+    code: Exclude<SkillRepairRefusalCode, 'nothingToRepair'>,
+    message: string,
+    details: Record<string, unknown>,
+): ConflictException {
+    return new ConflictException({
+        ...details,
+        statusCode: 409,
+        error: 'Conflict',
+        message,
+        code,
+    });
+}
+
+export function nothingToRepair(cardState: string): UnprocessableEntityException {
+    const code: SkillRepairRefusalCode = 'nothingToRepair';
+    return new UnprocessableEntityException({
+        statusCode: 422,
+        error: 'Unprocessable Entity',
+        message: 'There is nothing about this Skill an Agent could fix right now.',
+        code,
+        cardState,
+    });
+}

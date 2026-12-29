@@ -137,6 +137,12 @@ Open **Settings → Security** on another device and look under **Where you are 
 
 A place is called "Unknown browser or app" when it did not say what it is, as scripts and older sign-ins do. API keys are not in this list. Revoke them under **Settings → API Keys**.
 
+## If the server does not answer
+
+When the connection drops while you create an account, sign in or ask for a reset link, the page
+stays and keeps what you typed. "The server did not answer" means that nothing is confirmed yet:
+press the button again when you are back online.
+
 ## Saving a temporary account
 
 If you started from the [onboarding page](./onboarding.md) without signing up, you are on a temporary account. A strip on every dashboard page says so, with **Save my account**. That opens **Save your account** (`/save-account`), where you add an email address and a password, or use GitHub or Google when your installation offers them. Your Works, their repositories and your settings stay where they are. Going to `/register` while on a temporary account brings you to the same page, so you never end up with a second account.

@@ -443,6 +443,9 @@ interface WrittenRun {
 
 const MINUTE_MS = 60_000;
 
+/** How long before their first recorded work the Goal and the Mission were set up. */
+const SETUP_MINUTES = 10;
+
 /** `modelRouting.runTimeoutSeconds`: the platform default (contracts `MODEL_ROUTING_LIMITS`). */
 const RUN_TIMEOUT_SECONDS = 900;
 
@@ -474,11 +477,22 @@ class RecordedExamplesWriter {
         const agents = await this.repo(Agent).findBy({ id: In([...this.input.agentIds.values()]) });
         this.agentNames = new Map(agents.map((agent) => [agent.id, agent.name]));
 
+        await this.backdateOrigins(goal, mission);
         await this.writeGoalLoop(goal);
         await this.writeMissionPlan(mission);
         await this.writeConversation();
         await this.writeActivity(goal, mission);
         return { goalId: goal.id };
+    }
+
+    /** The Goal and the Mission are older than the work recorded about them. */
+    private async backdateOrigins(goal: Goal, mission: Mission): Promise<void> {
+        const { loopStartedAtMinutes } = this.fixture.goal;
+        const { plannedAtMinutes } = this.fixture.mission;
+        const firstWorkAtMinutes = Math.min(loopStartedAtMinutes, plannedAtMinutes);
+        const createdAt = this.at(firstWorkAtMinutes - SETUP_MINUTES);
+        await this.repo(Mission).update({ id: mission.id }, { createdAt });
+        await this.repo(Goal).update({ id: goal.id }, { createdAt });
     }
 
     /** Two iteration Tasks with their runs, the orchestrator's log, and the finished loop. */

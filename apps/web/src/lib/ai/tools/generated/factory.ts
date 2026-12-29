@@ -20,10 +20,11 @@ export interface ConfirmationRequired {
     args: Record<string, unknown>;
     /**
      * `destructive` (irreversible) or `privileged` (changes what agents can
-     * do, know or are told — reversible, but must be the user's own call).
+     * do, know or are told — reversible, but must be the user's own call) or
+     * `change` (an ordinary edit the user can make again the other way).
      * Drives the card's wording only.
      */
-    confirmationKind?: 'destructive' | 'privileged';
+    confirmationKind?: 'destructive' | 'privileged' | 'change';
     /** Set when `confirmed: true` was passed but the user's turn did not confirm. */
     confirmationNote?: string;
     /**

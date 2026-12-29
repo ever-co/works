@@ -22,6 +22,8 @@ export interface WorkScheduleAllowedCadence {
 export interface WorkScheduleDto {
 	/** Current schedule status */
 	status: WorkScheduleStatus;
+	/** Why it is paused, null when it is not or when the reason was not recorded */
+	pausedReason?: 'person' | 'failures' | 'plan' | 'source' | null;
 	/** Whether the scheduled updates feature is currently available */
 	featureEnabled: boolean;
 	/** Whether this work is currently eligible to enable scheduled updates */

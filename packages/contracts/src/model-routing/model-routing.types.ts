@@ -121,6 +121,12 @@ export interface ModelProviderView {
 	/** False when the provider declares no secret field, so an account has nothing to hold. */
 	acceptsAccounts: boolean;
 	accountCount: number;
+	/**
+	 * Whether a call to the provider finds a key: an account that works, or one in the provider's
+	 * own settings (the reader's, or the installation's). True for a provider that needs none, and
+	 * null when it could not be found out.
+	 */
+	isUsable: boolean | null;
 }
 
 /** A stored Model Policy for one scope. `null` on a field means "inherit". */

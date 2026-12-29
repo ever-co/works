@@ -132,7 +132,10 @@ describe('AgentsController — pause is a real brake (AW-23)', () => {
             {} as any,
             {} as any,
             {} as any,
-            { getOne: jest.fn().mockResolvedValue({ id: taskId }) } as any,
+            {
+                getOne: jest.fn().mockResolvedValue({ id: taskId }),
+                addAssignee: jest.fn().mockResolvedValue({ id: 'assignee-1' }),
+            } as any,
             activityLog,
             { enqueue: jest.fn() } as any,
             { enqueue: jest.fn().mockResolvedValue({ runId: 'trd-1' }) } as any,
@@ -404,6 +407,8 @@ describe('AgentsController — pause is a real brake (AW-23)', () => {
             const result = await makeController().assignTask(auth, agentId, { taskId });
             expect(result).toEqual({
                 runId: 'run-1',
+                // The Agent is on the Task although its run waits.
+                assigned: true,
                 queued: true,
                 queuedReason: 'agent-paused',
             });

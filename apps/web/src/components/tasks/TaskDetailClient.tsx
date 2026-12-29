@@ -56,7 +56,7 @@ import { readableErrorMessage } from '@/lib/readable-error-message';
 // Status tones + dots mirror /tasks (TasksList) so colours stay
 // consistent across the list filter and the detail workflow buttons.
 const STATUS_TONES: Record<TaskStatus, string> = {
-    backlog: 'bg-surface-secondary text-text-secondary',
+    backlog: 'bg-surface-secondary text-text-secondary dark:bg-white/6',
     todo: 'bg-info/10 text-info',
     in_progress: 'bg-warning/10 text-warning',
     in_review: 'bg-warning/10 text-warning',
@@ -135,7 +135,7 @@ export function TaskDetailClient({
     peopleSection = null,
 }: {
     task: Task;
-    /** The Task's owner: only they may edit its title, priority and labels, or send it back. */
+    /** The person owns the Task: only they may change it and its parts, pause its repetition, or send it back. */
     canEdit?: boolean;
     /** The person looking at the page: they may change their own new messages. */
     meId?: string | null;
@@ -429,7 +429,11 @@ export function TaskDetailClient({
                                     caches its candidate list on first open,
                                     so re-assigning must remount it rather
                                     than leave a stale list behind. */}
-                                <RunWithAgentMenu key={agentId ?? 'no-agent'} taskId={task.id} />
+                                <RunWithAgentMenu
+                                    key={agentId ?? 'no-agent'}
+                                    taskId={task.id}
+                                    onLookForRun={() => router.refresh()}
+                                />
                                 {canSendBack && <TaskSendBackButton taskId={task.id} />}
                                 {fleetAction}
                                 {upstreamAction}
@@ -575,6 +579,7 @@ export function TaskDetailClient({
                         initial={initialSubtasks}
                         initialMeta={initialSubtasksMeta}
                         initialError={initialSubtasksError}
+                        canAdd={canEdit}
                     />
 
                     {linksSection}
@@ -596,11 +601,16 @@ export function TaskDetailClient({
                             taskId={task.id}
                             workId={task.workId ?? null}
                             initial={initialDelivery}
+                            canAct={canEdit}
                         />
                     )}
 
                     {/* Quality gates (Wave 3 M6) — Checks section */}
-                    <TaskChecksSection task={task} initialGateRun={initialGateRun} />
+                    <TaskChecksSection
+                        task={task}
+                        initialGateRun={initialGateRun}
+                        isOwner={canEdit}
+                    />
 
                     {/* Run-driven lifecycle (kanban M7) — every run this
                         Task has accrued, not just the latest. */}
@@ -613,6 +623,7 @@ export function TaskDetailClient({
                         workId={workId}
                         initial={initialAttachments}
                         initialError={initialAttachmentsError}
+                        canChange={canEdit}
                     />
 
                     {/* Tasks upgrades — audit trail for this Task (distinct
@@ -697,7 +708,11 @@ export function TaskDetailClient({
 
                     {/* APW-08 T27 — Cost, last: the Task's runs, their receipts and the total
                         (`GET /api/tasks/:id/cost`); an unpriced amount reads "unknown". */}
-                    <TaskCostSection taskId={task.id} workId={task.workId ?? null} />
+                    <TaskCostSection
+                        taskId={task.id}
+                        workId={task.workId ?? null}
+                        isOwner={canEdit}
+                    />
                 </div>
 
                 {/* ---- Right rail: Details + recurring -------------------- */}
@@ -840,7 +855,7 @@ export function TaskDetailClient({
                         Scheduled (one-shot) | Recurring (Phase 17.8 panel,
                         rendered by the section for the recurring mode). */}
                     <TaskPlanningSection task={task} />
-                    <TaskScheduleSection task={task} />
+                    <TaskScheduleSection task={task} canEdit={canEdit} />
                 </aside>
             </div>
         </div>

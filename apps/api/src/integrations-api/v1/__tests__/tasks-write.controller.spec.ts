@@ -489,7 +489,7 @@ describe('IntegrationTasksWriteController', () => {
             'owner-1',
             'task-1',
             'done',
-            { force: false },
+            { force: false, actorUserId: null },
             expect.anything(),
         );
         expect(dto).toMatchObject({ id: 'task-1' });

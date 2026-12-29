@@ -44,6 +44,8 @@ interface NeedsYouBlockProps {
     block: HomeBlock<HomeDecisions> | undefined;
     /** Failures the platform raised on its own — shown under `Also broken`, never counted. */
     alsoBroken: AttentionItem[];
+    /** Every schedule that stopped without a person, also those without a card. */
+    stoppedSchedules?: number;
     onRetry?: () => void;
 }
 
@@ -55,7 +57,12 @@ interface NeedsYouBlockProps {
  *
  * Titles are agent-authored and render as plain text.
  */
-export function NeedsYouBlock({ block, alsoBroken, onRetry }: NeedsYouBlockProps) {
+export function NeedsYouBlock({
+    block,
+    alsoBroken,
+    stoppedSchedules,
+    onRetry,
+}: NeedsYouBlockProps) {
     const t = useTranslations('dashboard.home');
     const tAttention = useTranslations('dashboard.attention');
     const [answeredIds, setAnsweredIds] = useState<ReadonlySet<string>>(new Set());
@@ -136,7 +143,11 @@ export function NeedsYouBlock({ block, alsoBroken, onRetry }: NeedsYouBlockProps
 
             {broken.length > 0 ? (
                 <div data-testid="home-also-broken">
-                    <AttentionSection items={broken} title={tAttention('alsoBroken')} />
+                    <AttentionSection
+                        items={broken}
+                        title={tAttention('alsoBroken')}
+                        stoppedSchedules={stoppedSchedules}
+                    />
                 </div>
             ) : null}
         </div>

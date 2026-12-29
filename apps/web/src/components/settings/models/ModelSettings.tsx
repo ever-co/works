@@ -14,6 +14,7 @@ import {
 } from '@/app/actions/settings/model-accounts';
 import { useRouter } from '@/i18n/navigation';
 import { Button } from '@/components/ui/button';
+import { ROUTES } from '@/lib/constants';
 import { readableErrorMessage } from '@/lib/readable-error-message';
 import type { ModelAccountList } from '@/lib/api/model-accounts';
 import { AddModelAccountDialog } from './AddModelAccountDialog';
@@ -23,6 +24,7 @@ import { RemoveModelAccountDialog } from './RemoveModelAccountDialog';
 import { RenameModelAccountDialog } from './RenameModelAccountDialog';
 import { ReplaceModelAccountKeyDialog } from './ReplaceModelAccountKeyDialog';
 import {
+    MODEL_ACCOUNTS_ANCHOR,
     groupAccountsByProvider,
     isOutdatedScreen,
     moveAccount,
@@ -38,6 +40,8 @@ interface ModelSettingsProps {
     list: ModelAccountList | null;
     /** Null when the installed providers could not be read. */
     providers: ModelProviderView[] | null;
+    /** A link on another part of the app asked to add a key for this AI provider. */
+    addForProvider?: string;
 }
 
 type OpenDialog =
@@ -48,15 +52,20 @@ type OpenDialog =
 
 const NO_ACCOUNTS: ModelAccountView[] = [];
 
+function addDialogFor(providerPluginId: string | undefined): OpenDialog | null {
+    if (!providerPluginId) return null;
+    return { kind: 'add', providerPluginId };
+}
+
 /**
  * Settings → Models: the workspace's accounts per AI provider, in the order
  * the agents use them, with the health of each one.
  */
-export function ModelSettings({ list, providers }: ModelSettingsProps) {
+export function ModelSettings({ list, providers, addForProvider }: ModelSettingsProps) {
     const t = useTranslations('dashboard.settings.models');
     const refusalMessage = useRefusalMessage();
     const router = useRouter();
-    const [dialog, setDialog] = useState<OpenDialog | null>(null);
+    const [dialog, setDialog] = useState(() => addDialogFor(addForProvider));
     const [pending, startTransition] = useTransition();
 
     const loaded = list?.accounts ?? NO_ACCOUNTS;
@@ -68,8 +77,19 @@ export function ModelSettings({ list, providers }: ModelSettingsProps) {
         setAccounts(loaded);
     }
 
+    const [openedFor, setOpenedFor] = useState(addForProvider);
+    // A link to this same page brings a provider without mounting the page again.
+    if (openedFor !== addForProvider) {
+        setOpenedFor(addForProvider);
+        if (addForProvider) setDialog(addDialogFor(addForProvider));
+    }
+
     const refresh = () => startTransition(() => router.refresh());
-    const closeDialog = () => setDialog(null);
+    const closeDialog = () => {
+        setDialog(null);
+        // Without the provider in the address, the same link opens the dialog again.
+        if (addForProvider) router.replace(ROUTES.DASHBOARD_SETTINGS_MODELS, { scroll: false });
+    };
 
     if (list === null) {
         return (
@@ -270,7 +290,7 @@ export function ModelSettings({ list, providers }: ModelSettingsProps) {
     };
 
     return (
-        <div className="space-y-6">
+        <div className="space-y-6 scroll-mt-20" id={MODEL_ACCOUNTS_ANCHOR}>
             <ModelSettingsHeader>
                 {accounts.length > 0 && (
                     <Button
@@ -355,11 +375,11 @@ export function ModelSettings({ list, providers }: ModelSettingsProps) {
                 />
             ))}
 
-            {dialog?.kind === 'add' && addable.length > 0 && (
+            {dialog?.kind === 'add' && !isAddBlocked && (
                 <AddModelAccountDialog
                     providers={addable}
                     accounts={accounts}
-                    providerPluginId={dialog.providerPluginId}
+                    providerPluginId={addableIdOf(dialog.providerPluginId, addable)}
                     onAdded={showAdded}
                     onClose={closeDialog}
                 />
@@ -392,6 +412,16 @@ export function ModelSettings({ list, providers }: ModelSettingsProps) {
             )}
         </div>
     );
+}
+
+/** A provider that takes no accounts (or is gone) leaves the choice to the person. */
+function addableIdOf(
+    providerPluginId: string | null,
+    addable: readonly ModelProviderView[],
+): string | null {
+    const isAddable = addable.some((one) => one.providerPluginId === providerPluginId);
+    if (!isAddable) return null;
+    return providerPluginId;
 }
 
 function ModelSettingsHeader({ children }: { children?: React.ReactNode }) {

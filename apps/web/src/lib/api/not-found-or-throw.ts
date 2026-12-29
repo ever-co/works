@@ -17,6 +17,19 @@ export function isNotThere(error: unknown): boolean {
 }
 
 /**
+ * For a read that answers `null` when there is nothing at this address for this person. A read that
+ * failed goes on as an error: `null` would make a page call the record deleted.
+ */
+export async function nullIfNotThere<Result>(read: Promise<Result>): Promise<Result | null> {
+    try {
+        return await read;
+    } catch (error) {
+        if (isNotThere(error)) return null;
+        throw error;
+    }
+}
+
+/**
  * For the `catch` around the read a page cannot do without. Only an answer that the record is not
  * there shows the "Page not found" page. Everything else (no answer, a failure of the API) goes on
  * to the error page, which says so and offers to try again.

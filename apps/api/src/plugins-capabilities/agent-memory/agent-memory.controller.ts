@@ -5,6 +5,7 @@ import {
     Delete,
     ForbiddenException,
     Get,
+    Logger,
     NotFoundException,
     Param,
     Post,
@@ -20,6 +21,7 @@ import { AuthenticatedUser } from '../../auth/types/auth.types';
 import {
     BuildContextDto,
     ListSessionsQueryDto,
+    MemoryAvailabilityQueryDto,
     MemoryScopeQueryDto,
     OpenSessionDto,
     SaveMemoryDto,
@@ -81,6 +83,8 @@ const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{
 @Controller('api/agent-memory')
 @UseGuards(AuthSessionGuard)
 export class AgentMemoryController {
+    private readonly logger = new Logger(AgentMemoryController.name);
+
     constructor(
         private readonly agentMemory: AgentMemoryFacadeService,
         private readonly ownership: WorkOwnershipService,
@@ -90,10 +94,14 @@ export class AgentMemoryController {
     @ApiOperation({
         summary: 'Check agent-memory availability',
         description:
-            'Returns whether an agent-memory provider is currently registered + loaded. The provider may still be unconfigured per-user (e.g. no API key), which would surface as a 4xx on the actual call.',
+            'Returns whether an agent-memory provider is currently registered + loaded. `activeProvider` is the one that serves the caller, or the Work given: null means that none is set up for them, and every other agent-memory call then answers 400. When the provider could not be read, `providerUnknown` is true and the null says nothing.',
     })
     @ApiResponse({ status: 200, description: 'Availability status' })
-    async checkAvailability(@CurrentUser() auth: AuthenticatedUser) {
+    async checkAvailability(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Query() query: MemoryAvailabilityQueryDto = {},
+    ) {
+        await this.assertWorkAccess(auth, query.workId);
         const configured = this.agentMemory.isConfigured();
         if (!configured) {
             return {
@@ -104,14 +112,21 @@ export class AgentMemoryController {
                     'No agent-memory provider is enabled. Install + enable an agent-memory plugin (e.g. `@ever-works/agentmemory-plugin`) in settings.',
             };
         }
-        const provider = await this.agentMemory
-            .getDefaultProvider(undefined, auth.userId)
-            .catch(() => null);
-        return {
-            status: 'success',
-            available: true,
-            activeProvider: provider,
-        };
+        try {
+            const activeProvider = await this.agentMemory.getDefaultProvider(
+                query.workId,
+                auth.userId,
+            );
+            return { status: 'success', available: true, activeProvider };
+        } catch (error) {
+            this.logger.warn(`Could not read the agent-memory provider: ${String(error)}`);
+            return {
+                status: 'success',
+                available: true,
+                activeProvider: null,
+                providerUnknown: true,
+            };
+        }
     }
 
     @Post('/sessions')

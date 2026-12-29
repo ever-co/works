@@ -27,6 +27,12 @@ async function loadCompanyDocumentsChoice(workId: string) {
     });
 }
 
+/** A Viewer reads documents and adds none, so nothing here tells them to drag a file. */
+function viewerHint(hasNoDocuments: boolean) {
+    if (hasNoDocuments) return 'workbench.forViewers.empty';
+    return 'workbench.forViewers.select';
+}
+
 /**
  * EW-641 slice A — KB workbench index page (no document selected).
  *
@@ -71,6 +77,7 @@ export default async function WorkKnowledgeBasePage({ params }: Params) {
     const hasNoDocuments = documents?.total === 0;
     const showStarters = hasNoDocuments && mayEdit;
     const companyDocumentsKey = Object.values(companyDocuments?.modes ?? {}).join('-');
+    const hint = mayEdit ? 'workbench.empty' : viewerHint(hasNoDocuments);
 
     return (
         <>
@@ -86,11 +93,11 @@ export default async function WorkKnowledgeBasePage({ params }: Params) {
                 center={
                     <div
                         data-testid="kb-workbench-empty"
-                        className="flex flex-1 items-center justify-center p-8 text-center text-sm text-text-muted dark:text-text-secondary-dark"
+                        className="flex flex-1 items-center justify-center p-8 text-center text-sm text-text-muted dark:text-text-secondary-dark/80"
                     >
                         <div className="flex w-full flex-col items-center gap-3">
                             {showStarters ? <KbStarterCards workId={id} /> : null}
-                            <p className="max-w-md">{t('workbench.empty')}</p>
+                            <p className="max-w-md">{t(hint)}</p>
                             <HelpLink
                                 target="knowledge-base#ingest-drop-a-file-get-usable-knowledge"
                                 variant="emptyState"

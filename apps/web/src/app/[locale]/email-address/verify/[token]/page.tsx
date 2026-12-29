@@ -30,7 +30,7 @@ export default async function ConfirmEmailAddressPage({ params }: Params) {
     return (
         <div className="min-h-screen flex items-center justify-center p-6">
             <div
-                className="max-w-md w-full rounded-lg border border-border bg-card p-6 space-y-4 text-center"
+                className="max-w-md w-full rounded-lg border border-border bg-card p-6 space-y-4 text-center dark:border-border-dark dark:bg-card-primary-dark"
                 data-testid="email-address-verify-card"
             >
                 <h1 className="text-2xl font-semibold">{t('title')}</h1>

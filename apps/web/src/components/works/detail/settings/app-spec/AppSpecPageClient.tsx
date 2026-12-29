@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { browserApiFetch } from '@/lib/api/browser-api';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { recheckAppSpecAction } from '@/app/actions/dashboard/app-spec';
 import type { WorkAppSpecStateDto } from '@ever-works/contracts';
 import { useWorkPermissions } from '../../WorkDetailContext';
@@ -71,6 +72,7 @@ export interface AppSpecPageClientProps {
 }
 
 export function AppSpecPageClient({ workId, initialState }: AppSpecPageClientProps) {
+    const answerOf = useAnswerOf();
     const permissions = useWorkPermissions();
 
     const [state, setState] = useState(initialState);
@@ -135,7 +137,7 @@ export function AppSpecPageClient({ workId, initialState }: AppSpecPageClientPro
         setRecheckStarting(true);
 
         try {
-            const result = await recheckAppSpecAction(workId);
+            const result = await answerOf(recheckAppSpecAction(workId), { canRepeat: true });
             if (result.success) {
                 // Optimistic for the button and the poll only (plan §5.3:633):
                 // the request is recorded, so the state reads as pending and the

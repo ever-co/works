@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Activity, Archive, Bot, BotOff, Pause, PencilLine, TriangleAlert } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
@@ -18,7 +18,7 @@ import { readableErrorMessage } from '@/lib/readable-error-message';
 /** Matches the bulk Agent read the Teams and Skills surfaces already do. */
 const AGENT_PICKER_LIMIT = 100;
 /** The one more tells whether the server has others than the ones shown. */
-const AGENT_READ_LIMIT = AGENT_PICKER_LIMIT + 1;
+export const AGENT_READ_LIMIT = AGENT_PICKER_LIMIT + 1;
 
 /**
  * How an Agent's status is PRESENTED in the picker — icon + badge tone,
@@ -109,6 +109,8 @@ export interface AgentSelectProps {
     readonly id?: string;
     /** Agents the page has read already: many pickers on one page then don't each read them again. */
     readonly preloadedAgents?: AgentPickerOption[];
+    /** Told once what the list offers, for a form that names the chosen Agent. */
+    readonly onAgentsLoaded?: (agents: AgentPickerOption[]) => void;
 }
 
 /**
@@ -133,6 +135,7 @@ export function AgentSelect({
     testId,
     id,
     preloadedAgents,
+    onAgentsLoaded,
 }: AgentSelectProps) {
     const [loadedAgents, setAgents] = useState<AgentPickerOption[]>([]);
     const isPreloaded = preloadedAgents !== undefined;
@@ -141,6 +144,10 @@ export function AgentSelect({
     const tUi = useTranslations('common.ui');
     /** Empty when the failure came without a text of its own. */
     const [loadError, setLoadError] = useState<string | null>(null);
+    const onAgentsLoadedRef = useRef(onAgentsLoaded);
+    useEffect(() => {
+        onAgentsLoadedRef.current = onAgentsLoaded;
+    }, [onAgentsLoaded]);
 
     useEffect(() => {
         if (isPreloaded) return;
@@ -148,7 +155,9 @@ export function AgentSelect({
         void (async () => {
             try {
                 const rows = await listAgentOptionsAction(AGENT_READ_LIMIT);
-                if (!cancelled) setAgents(rows);
+                if (cancelled) return;
+                setAgents(rows);
+                onAgentsLoadedRef.current?.(rows);
             } catch (err) {
                 if (!cancelled) {
                     setLoadError(readableErrorMessage(err, ''));

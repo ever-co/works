@@ -97,9 +97,20 @@ describe('UsageBreakdown', () => {
         expect(panel('tool').getByTestId('breakdown-total')).toHaveTextContent('Total1,000$10.00');
         expect(panel('mission').getByRole('link')).toHaveAttribute(
             'href',
-            `/runs?g=month&mission=${MISSION}`,
+            `/runs?g=day&days=30&mission=${MISSION}`,
         );
         expect(fetchMock).not.toHaveBeenCalled();
+    });
+
+    it('opens the runs of a tool over the same days, unless it was only used outside runs', () => {
+        const mostUsed = { ...row('search.query', 910, 910, 91), runs: 4 };
+        const chatOnly = { ...row('ai.managed', 90, 90, 9), runs: 0 };
+        show({ byTool: breakdown('tool', [mostUsed, chatOnly]) });
+
+        const links = panel('tool').getAllByRole('link');
+        expect(links.map((link) => [link.textContent, link.getAttribute('href')])).toEqual([
+            ['Web search', '/runs?g=day&days=30&tool=search.query'],
+        ]);
     });
 
     it('reads every row on "See all tools"', async () => {

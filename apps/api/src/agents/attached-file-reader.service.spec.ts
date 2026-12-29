@@ -162,6 +162,118 @@ describe('AttachedFileReaderService', () => {
         expect(getObject).toHaveBeenCalledWith('person-1/study.pdf');
     });
 
+    describe('the Tasks above', () => {
+        const upload = (id: string, filename: string) => ({
+            attachmentId: `row-${id}`,
+            uploadId: `upload-${id}`,
+            workId: 'work-1',
+            filename,
+            mimeType: 'application/pdf',
+            sizeBytes: 2048,
+            addedAt,
+        });
+        const place = { organizationId: 'org-1', workId: 'work-1' };
+        let tasks: Record<string, object>;
+        let uploads: Record<string, object[]>;
+
+        beforeEach(() => {
+            tasks = {
+                'task-1': { id: 'task-1', parentTaskId: 'task-0', ...place },
+                'task-0': { id: 'task-0', ...place },
+            };
+            uploads = { 'task-0': [upload('list', 'price list.pdf')] };
+            getOne.mockImplementation(async (_userId: string, id: string) => {
+                if (!tasks[id]) throw new NotFoundException();
+                return tasks[id];
+            });
+            listInputUploads.mockImplementation(
+                async (_userId: string, id: string) => uploads[id] ?? [],
+            );
+        });
+
+        const namesOf = async () => {
+            const files = await reader.filesOf(taskRun);
+            return files.map((file) => file.filename);
+        };
+
+        it('gives a part Task the files of the Task above', async () => {
+            const [above] = await reader.standingFilesOf(taskRun);
+            const files = await reader.filesOf(taskRun);
+
+            expect(above.place).toBe('taskAbove');
+            expect(files).toHaveLength(1);
+            expect(files[0]).toMatchObject({ id: 'row-list', filename: 'price list.pdf' });
+            await expect(files[0].readText()).resolves.toBe('Basic 10');
+        });
+
+        it('lists a file that is on both Tasks once, its own files first', async () => {
+            uploads['task-1'] = [upload('logo', 'logo.pdf'), upload('list', 'price list.pdf')];
+            uploads['task-0'].push(upload('terms', 'terms.pdf'));
+
+            await expect(namesOf()).resolves.toEqual(['logo.pdf', 'price list.pdf', 'terms.pdf']);
+        });
+
+        it('goes three Tasks up and stops there', async () => {
+            for (const level of [0, 1, 2, 3]) {
+                const id = level === 0 ? 'task-0' : `above-${level}`;
+                tasks[id] = { id, parentTaskId: `above-${level + 1}`, ...place };
+                uploads[id] = [upload(id, `${id}.pdf`)];
+            }
+
+            await expect(namesOf()).resolves.toEqual(['task-0.pdf', 'above-1.pdf', 'above-2.pdf']);
+        });
+
+        it('ends on a Task that is its own Task above', async () => {
+            tasks['task-0'] = { id: 'task-0', parentTaskId: 'task-0', ...place };
+
+            await expect(namesOf()).resolves.toEqual(['price list.pdf']);
+        });
+
+        it('reads nothing of a Task of somebody else or of another Organization', async () => {
+            tasks['task-0'] = { id: 'task-0', ...place, organizationId: 'org-2' };
+            await expect(namesOf()).resolves.toEqual([]);
+
+            delete tasks['task-0'];
+            await expect(namesOf()).resolves.toEqual([]);
+        });
+
+        it('keeps them out of a run on an App Work', async () => {
+            uploads['task-1'] = [upload('logo', 'logo.pdf')];
+
+            const files = await reader.filesOf({ ...taskRun, isAppWorkRun: true });
+
+            expect(files.map((file) => file.filename)).toEqual(['logo.pdf']);
+        });
+    });
+
+    describe('the Mission and the Idea of the Agent', () => {
+        const placedRun = {
+            agentId: 'agent-1',
+            userId: 'person-1',
+            workId: null,
+            agentMissionId: 'mission-2',
+            agentIdeaId: null,
+        };
+
+        it('gives their files to a run of the Agent without a Task', async () => {
+            ofPlaces.mockResolvedValue([{ place: 'mission', files: [] }]);
+
+            const [mission] = await reader.standingFilesOf(placedRun);
+
+            const ids = { missionId: 'mission-2', ideaId: null, agentId: 'agent-1' };
+            expect(ofPlaces).toHaveBeenCalledWith('person-1', ids);
+            expect(mission.place).toBe('agentMission');
+        });
+
+        it('goes by the Task when that belongs to a Work, a Mission or an Idea', async () => {
+            getOne.mockResolvedValue({ id: 'task-1', workId: 'work-1' });
+
+            await reader.standingFilesOf({ ...placedRun, taskId: 'task-1' });
+
+            expect(ofPlaces).toHaveBeenCalledWith('person-1', { agentId: 'agent-1' });
+        });
+    });
+
     it('keeps the files of the Agent out of a Task that is not part of its Work', async () => {
         await reader.standingFilesOf({ ...taskRun, taskWorkIds: ['work-2'] });
 

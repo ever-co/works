@@ -11,6 +11,7 @@ const SECRET = 'sk-live-0123456789abcdef';
 describe('ModelAccountService', () => {
     let store: InMemoryModelAccounts;
     let checkCredentials: jest.Mock;
+    let hasConfiguredCredential: jest.Mock;
     let log: jest.Mock;
     let service: ModelAccountService;
     const providerA = providerDescriptor('provider-a');
@@ -23,6 +24,7 @@ describe('ModelAccountService', () => {
         checkCredentials = jest
             .fn()
             .mockResolvedValue({ ok: true, rejected: false, expiresAt: null });
+        hasConfiguredCredential = jest.fn().mockResolvedValue(false);
         log = jest.fn().mockResolvedValue(undefined);
         const providers = {
             getProvider: jest.fn(
@@ -40,7 +42,11 @@ describe('ModelAccountService', () => {
         service = new ModelAccountService(
             store.asRepository(),
             providers,
-            { checkCredentials, probe: jest.fn() } as unknown as ModelAccountHealthService,
+            {
+                checkCredentials,
+                hasConfiguredCredential,
+                probe: jest.fn(),
+            } as unknown as ModelAccountHealthService,
             { log } as unknown as ActivityLogService,
         );
     });
@@ -99,6 +105,28 @@ describe('ModelAccountService', () => {
         });
         expect(store.rows).toHaveLength(0);
         expect(log).not.toHaveBeenCalled();
+    });
+
+    it('says that the key was not checked, and saves it only when asked to', async () => {
+        checkCredentials.mockResolvedValue({ ok: false, rejected: false, expiresAt: null });
+        await expect(add('Company key')).rejects.toMatchObject({
+            response: { code: 'credential_not_checked' },
+        });
+        expect(store.rows).toHaveLength(0);
+
+        const saved = await add('Company key', { saveUnchecked: true });
+
+        // No time of a check: the periodic check asks about this one first.
+        expect(saved).toMatchObject({ health: 'unknown', lastCheckedAt: null });
+        expect(store.rows[0].credentials).toEqual({ apiKey: SECRET });
+    });
+
+    it('never saves a refused key, whatever was asked', async () => {
+        checkCredentials.mockResolvedValue({ ok: false, rejected: true, expiresAt: null });
+        await expect(add('Company key', { saveUnchecked: true })).rejects.toMatchObject({
+            response: { code: 'credential_rejected' },
+        });
+        expect(store.rows).toHaveLength(0);
     });
 
     it('refuses a duplicate name on the same provider, case-insensitively, before checking the key', async () => {
@@ -364,6 +392,22 @@ describe('ModelAccountService', () => {
         expect(store.rows[0].credentials).toEqual({ apiKey: SECRET });
     });
 
+    it('keeps the old credential until an unchecked one is saved on purpose', async () => {
+        const created = await add('Company key');
+        checkCredentials.mockResolvedValue({ ok: false, rejected: false, expiresAt: null });
+        const next = { apiKey: 'sk-next' };
+        await expect(service.replaceCredentials(ORG, created.id, next)).rejects.toMatchObject({
+            response: { code: 'credential_not_checked' },
+        });
+        expect(store.rows[0].credentials).toEqual({ apiKey: SECRET });
+
+        const saved = await service.replaceCredentials(ORG, created.id, next, {
+            saveUnchecked: true,
+        });
+        expect(saved).toMatchObject({ id: created.id, position: 1, health: 'unknown' });
+        expect(store.rows[0].credentials).toEqual(next);
+    });
+
     it('closes the gap in the order when an account is removed', async () => {
         const first = await add('One');
         await add('Two');
@@ -387,5 +431,24 @@ describe('ModelAccountService', () => {
             }),
             expect.objectContaining({ providerPluginId: 'local-provider', acceptsAccounts: false }),
         ]);
+    });
+
+    it('says whether a call to a provider finds a key', async () => {
+        const isUsable = async () => {
+            const providers = await service.listProviders(ORG);
+            return providers.find((one) => one.providerPluginId === 'provider-a')?.isUsable;
+        };
+        await expect(isUsable()).resolves.toBe(false);
+
+        // Nobody added an account: the key in the provider's own settings answers.
+        hasConfiguredCredential.mockResolvedValue(true);
+        await expect(isUsable()).resolves.toBe(true);
+
+        hasConfiguredCredential.mockResolvedValue(false);
+        await add('Company key');
+        await expect(isUsable()).resolves.toBe(true);
+
+        store.rows[0].health = 'invalid';
+        await expect(isUsable()).resolves.toBe(false);
     });
 });

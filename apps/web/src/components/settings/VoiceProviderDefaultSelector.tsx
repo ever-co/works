@@ -7,6 +7,7 @@ import { Mic, Shuffle } from 'lucide-react';
 import { PluginIcon } from '@/components/plugins/PluginIcon';
 import { setGlobalVoiceDefault } from '@/app/actions/plugins';
 import type { UserPlugin, VoiceProvider } from '@/lib/api/plugins';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 
 /**
  * Which provider transcribes voice dictation, chosen once for the account.
@@ -38,6 +39,7 @@ export function VoiceProviderDefaultSelector({
     plugins,
 }: VoiceProviderDefaultSelectorProps) {
     const t = useTranslations('dashboard.settings.plugins.voiceDefault');
+    const answerOf = useAnswerOf();
     const [isPending, startTransition] = useTransition();
     const [selectedId, setSelectedId] = useState<string | null>(selectedDefault);
 
@@ -48,7 +50,7 @@ export function VoiceProviderDefaultSelector({
         const previous = selectedId;
         setSelectedId(pluginId);
         startTransition(async () => {
-            const result = await setGlobalVoiceDefault(pluginId);
+            const result = await answerOf(setGlobalVoiceDefault(pluginId), { canRepeat: true });
             if (!result.success) {
                 setSelectedId(previous);
                 toast.error(result.error ?? t('saveFailed'));

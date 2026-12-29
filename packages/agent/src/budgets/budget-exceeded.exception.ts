@@ -12,7 +12,7 @@ export interface BudgetExceededDetails {
     readonly currentSpendCents: number;
     readonly capCents: number;
     readonly currency: string;
-    /** When spending may start again by itself (ISO time). Set for the account's own cap. */
+    /** When spending may start again by itself (ISO time): the end of the cap's period. */
     readonly resetsAt?: string;
 }
 

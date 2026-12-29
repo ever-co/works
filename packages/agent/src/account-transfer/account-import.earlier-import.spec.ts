@@ -62,6 +62,12 @@ class WorkRows {
                 .map((row) => this.read(row)),
     );
 
+    findAllByUserAndSlug = jest.fn(async (userId: string, slug: string) =>
+        this.rows
+            .filter((row) => row.userId === userId && row.slug === slug)
+            .map((row) => this.read(row)),
+    );
+
     findImportedFromOwner = jest.fn(async (id: string) => {
         const row = this.rows.find((candidate) => candidate.id === id);
         return (row?.importedFromOwner as string | null | undefined) ?? null;

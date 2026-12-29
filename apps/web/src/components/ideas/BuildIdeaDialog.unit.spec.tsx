@@ -29,6 +29,7 @@ import {
 } from '@/app/actions/dashboard/work-proposals';
 import { IDEA_BUILDABLE_WORK_KINDS } from '@ever-works/contracts';
 import type { IdeaBuildOptions, WorkProposal } from '@/lib/api/work-proposals';
+import { lostConnection } from '@/lib/__tests__/lost-connection';
 import { BuildIdeaDialog } from './BuildIdeaDialog';
 
 const T = 'dashboard.ideasPage.buildDialog';
@@ -194,6 +195,21 @@ describe('BuildIdeaDialog', () => {
         );
         expect(onOpenChange).toHaveBeenCalledWith(false);
         expect(routerPushMock).not.toHaveBeenCalled();
+    });
+
+    it('stays open and offers to look when the queued build gets no answer', async () => {
+        answer({ automaticBuilds: true });
+        vi.mocked(chooseIdeaBuildAction).mockRejectedValue(lostConnection());
+        const { onOpenChange } = open();
+        await screen.findByTestId('build-idea-submit');
+        submit();
+
+        const alert = await screen.findByRole('alert');
+        expect(alert).toHaveTextContent('api.errors.noAnswerToChange');
+        expect(alert).toHaveTextContent('common.lostStart.mayHaveStarted');
+        const look = screen.getByText('common.lostStart.look');
+        expect(look).toHaveAttribute('href', '/ideas/i1');
+        expect(onOpenChange).not.toHaveBeenCalled();
     });
 
     it('does not queue an Idea the server would refuse to queue again', async () => {

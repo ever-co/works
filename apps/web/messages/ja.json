@@ -1439,6 +1439,15 @@
             "sessionSource": {
                 "badge": "セッションから",
                 "open": "セッションを開く"
+            },
+            "linked": {
+                "mark": "リンクから開きました",
+                "answered": "この判断には {date} に回答済みです。",
+                "decisionGone": "この判断はもうここにはありません。",
+                "decisionFailed": "この判断を読み込めませんでした。",
+                "messageGone": "このメッセージはもうここにはありません。",
+                "messageFailed": "このメッセージを読み込めませんでした。",
+                "show": "表示"
             }
         },
         "title": "ダッシュボード",
@@ -1763,6 +1772,8 @@
                 "open": "進行中",
                 "subtitle": "エージェントが実行から記憶した内容 — アップロード文書とは別です。",
                 "title": "エージェントメモリ",
+                "notSetUp": "エージェントメモリのプラグインはまだ設定されていません。使用するには、{plugins} ページで設定を入力してください。",
+                "cannotList": "{provider} はエージェントが記憶した内容を保存しますが、セッションの一覧はありません。",
                 "unavailable": "エージェントメモリのプロバイダーが有効になっていません。",
                 "unavailableHint": "使用するには、{plugins} ページでエージェントメモリのプラグインを有効にしてください。"
             },
@@ -1952,6 +1963,7 @@
                 "archiveFailed": "ドキュメントをアーカイブできませんでした。もう一度お試しください。",
                 "restoredToast": "「{title}」を {folder} に復元しました。",
                 "restoredToUnfiledToast": "「{title}」を未分類に復元しました。元のフォルダーはもう存在しません。",
+                "restoredAsDraft": "ドラフトとして復元しました。",
                 "restoreFailed": "ドキュメントを復元できませんでした。もう一度お試しください。",
                 "archivedTitle": "アーカイブ済み",
                 "archivedSubtitle": "アーカイブしたドキュメントは履歴を残したまま、邪魔にならない場所に置かれます。いつでも復元でき、復元するまでエージェントは読み取りません。",
@@ -2054,8 +2066,12 @@
                 "errorMissing": "このドキュメントはもう存在しません。本文をコピーして新しいドキュメントを作成してください。",
                 "errorInvalid": "保存されませんでした。タイトルと本文を確認して、もう一度お試しください。",
                 "errorFailed": "うまくいきませんでした。少し待ってからもう一度お試しください。",
-                "typeInherited": "このタイプのドキュメントは、公開されると会社のすべての Work に引き継がれます。"
-            }
+                "typeInherited": "このタイプのドキュメントは、公開されると会社のすべての Work に引き継がれます。",
+                "restoredAsDraft": "ドラフトとして復元しました。",
+                "restoredPublished": "復元して公開しました。",
+                "errorSignedOut": "サインアウトしているため保存されていません。新しいタブでもう一度サインインしてから保存してください。本文はここに残ります。"
+            },
+            "openDocument": "{title} を開く"
         },
         "agentsPage": {
             "title": "エージェント",
@@ -2064,6 +2080,10 @@
             "empty": {
                 "title": "まだエージェントがありません。",
                 "subtitle": "最初のエージェントを作成して、繰り返し発生する作業を任せましょう。ワークスペーススコープのエージェントはアカウント全体で動作し、ミッションまたは Work スコープのエージェントは 1 つの対象に集中します。"
+            },
+            "emptyShared": {
+                "title": "まだ誰からもエージェントが共有されていません。",
+                "subtitle": "同僚がエージェントを共有すると、ここに表示されます。自分のエージェントは「{tab}」にあります。"
             },
             "card": {
                 "scopeTenant": "ワークスペース",
@@ -2454,7 +2474,6 @@
                     "cancelled": "キャンセル済み"
                 },
                 "awaitingInput": "入力待ち",
-                "queuedConcurrency": "同時実行枠の空きを待っています",
                 "tokens": "{count} トークン",
                 "attach": "ターミナルに参加",
                 "notStarted": "未開始",
@@ -2698,7 +2717,7 @@
                 "failing": "最近の実行が失敗しています",
                 "errorCount": "{count, plural, other {エラー # 件}}",
                 "pausesAfter": "{count, plural, other {# 回連続で失敗すると一時停止}}",
-                "lastRunStatus": "最終実行: {status}",
+                "lastRunStatus": "ハートビートの最終実行: {status}",
                 "capabilities": "機能",
                 "capabilitiesEmpty": "機能はまだ設定されていません。"
             },
@@ -2771,11 +2790,13 @@
                 "waitingOnYou": "あなたの対応待ち",
                 "pausedByYou": "あなたが一時停止",
                 "blockedOnCredential": "認証情報が原因で停止",
+                "aiKeyRefused": "AI キーが拒否されました",
                 "stoppedByFailures": "エラーが発生",
                 "stoppedAtACap": "支出上限で停止",
                 "stoppedByThePlatform": "プラットフォームが停止",
                 "blockedOnSchedule": "スケジュールが原因で停止",
                 "notStarted": "未開始",
+                "draft": "ドラフト",
                 "archived": "アーカイブ済み",
                 "workingSince": "開始: {time}。",
                 "workingNow": "実行中です。",
@@ -2787,8 +2808,10 @@
                 "pausedHint": "再開するまで新しい仕事は始めません。",
                 "blockedOnCredentialBy": "{subject}がこのエージェントのアカウントを拒否しました。",
                 "blockedOnCredentialHint": "あるサービスがこのエージェントのアカウントを拒否しました。",
+                "aiKeyRefusedHint": "アカウント「{subject}」は使えなくなりました。プロバイダーがキーを拒否しているか、キーの期限が切れています。キーが再び使えるようになると、エージェントは続行します。",
                 "stoppedByFailuresHint": "{count, plural, =1 {#件の実行が失敗しました。} other {#件の実行が続けて失敗しました。}}",
                 "stoppedAtACapHint": "予算を使い切りました。",
+                "stoppedAtTheAccountCapHint": "アカウントが月間支出上限に達しました。来月になるか、上限を引き上げるまで、どのエージェントも開始しません。",
                 "stoppedByThePlatformHint": "このプラットフォームの運営者がすべてのエージェントを停止しました。",
                 "blockedOnScheduleHint": "スケジュールに今後の予定時刻がありません。",
                 "notStartedHint": "このエージェントはまだ一度も実行されていません。",
@@ -2800,7 +2823,9 @@
                 "seeTheFailingRun": "失敗した実行を見る",
                 "openTheDecisions": "あなたの判断を開く",
                 "fixTheConnection": "接続を直す",
+                "checkTheKey": "キーを確認",
                 "openTheBudget": "予算を開く",
+                "changeTheCap": "上限を変更",
                 "changeTheSchedule": "スケジュールを変更",
                 "paused": "一時停止"
             },
@@ -2824,7 +2849,7 @@
                 "explainer": "再開すると、この順番で始まります。失われるものはありません。",
                 "limit": "1回の再開で古いものから{count}件が始まります。残りは次の再開を待ちます。",
                 "leftTitle": "前回の再開後も待機しているもの",
-                "leftExplainer": "再開で始まるのは、同時に実行できる件数までです。次を始めるには、{name}を一時停止してから再開してください。",
+                "leftExplainer": "再開で始まるのは、同時に実行できる件数までです。残りは数時間以内に自動で始まります。今すぐ始めるには、{name}を一時停止してから再開してください。",
                 "kindTask": "タスク",
                 "kindChat": "チャットの返信",
                 "kindEmail": "メール",
@@ -3121,7 +3146,7 @@
                     "provider": "プロバイダー",
                     "model": "モデル",
                     "providerDefault": "プロバイダーの既定",
-                    "cost": "最初の呼び出し、入力のみ",
+                    "cost": "最初の呼び出しの費用、入力のみ",
                     "costAbout": "約 {cost}",
                     "costUnknown": "不明",
                     "none": "AI プロバイダーが設定されていないため、実行は失敗します。",
@@ -3222,6 +3247,8 @@
                 "replaced": "{name} をファイルの内容で置き換えました。",
                 "scheduleLeftOut": "スケジュールは使用できないため除外されました。設定で新しいスケジュールを指定してください。",
                 "scheduleKept": "ファイル内のスケジュールは使用できないため、エージェントのスケジュールは元のままです。",
+                "teamsNotUpdated": "所属するチームは更新されませんでした。ファイルをもう一度インポートし、エージェントの置き換えを選んでください。",
+                "teamsNotUpdatedCopy": "所属するチームは更新されませんでした。このエージェントを削除してから、ファイルをもう一度インポートしてください。",
                 "refusal": {
                     "nameTaken": "同じ名前のエージェントが既にあるため、何もインポートされませんでした。名前が使われている場合の動作を選択してください。",
                     "placeMissing": "このミッション、アイデア、または Work は見つからないか、あなたのものではありません。別の配置先を選択してください。",
@@ -3240,6 +3267,9 @@
                 "nameTaken": "{name}という名前のエージェントがすでにあります。もう1つ作るには、先にその名前を変更してください。一覧にない場合は、アーカイブ済みか、別のワークスペースにあります。",
                 "seeYourAgents": "自分のエージェントを見る",
                 "createFailed": "{name}を作成できませんでした。もう一度お試しください。",
+                "setupFailed": "{name}を設定できませんでした。何も作成されていません。もう一度お試しください。",
+                "setupLeft": "{name}の設定が完了せず、取り消すこともできませんでした。削除してから、もう一度お試しください。",
+                "openLeft": "{name}を開く",
                 "loadFailed": "すぐに使えるエージェントを読み込めませんでした。",
                 "retry": "もう一度試す",
                 "empty": "すぐに使えるエージェントはまだありません。",
@@ -3272,6 +3302,30 @@
                     "workspace-coordinator": {
                         "title": "仕事を適切な担当へ",
                         "description": "渡されたものを受け取り、チームのどこが担当かを調べて引き継ぎます。はっきりしないときは、先にあなたに確認します。"
+                    },
+                    "starter-spec-writer": {
+                        "title": "そのまま作り始められる仕様書",
+                        "description": "アイデアを、目的、範囲、ユーザーストーリー、データ、完了条件をそろえた仕様書にします。決まっていない点は質問します。"
+                    },
+                    "starter-planner": {
+                        "title": "確認できるステップに分けた計画",
+                        "description": "承認された仕様書を計画にします。どのファイルを、どの順番で、どのテストで変えるか、リスクは何かをまとめ、レビューの指摘も反映します。"
+                    },
+                    "starter-review-coordinator": {
+                        "title": "計画と変更のレビュー",
+                        "description": "計画や変更に、誤り、抜け、安全性の問題、足りないテストがないか調べ、直すべき点を重大な順に挙げます。自分では何も変更しません。"
+                    },
+                    "starter-plan-executor": {
+                        "title": "承認された計画どおりに作ります",
+                        "description": "承認された計画を、タスクのブランチで最初から最後まで、テストと小さなコミットで進めます。計画がコードに合わないときは止まって質問します。"
+                    },
+                    "starter-senior-dev": {
+                        "title": "確認された指摘の修正",
+                        "description": "レビューの指摘を確かめ、実際の問題はそれぞれテスト付きで直し、ほかの指摘は変えない理由を伝えます。"
+                    },
+                    "starter-librarian": {
+                        "title": "ナレッジを最新に保ちます",
+                        "description": "何を作り、何を決め、何が残っているかを書き残し、次の人が見つけられるようにします。合わなくなったページは直します。"
                     }
                 }
             },
@@ -3298,6 +3352,9 @@
                 "notice": "{work} のエージェント",
                 "empty": "ここには {work} のエージェントがありません。別のタブをお試しください。",
                 "showAll": "すべてのエージェントを表示"
+            },
+            "readOnly": {
+                "notice": "このエージェントは同僚のものです。変更できるのは所有者だけです。"
             }
         },
         "runsPage": {
@@ -3391,7 +3448,9 @@
                 "clear": "フィルターをクリア",
                 "activeCount": "{count} 件適用中",
                 "archivedSuffix": "{name}（アーカイブ済み）",
-                "searchTooShort": "2 文字以上入力してください"
+                "searchTooShort": "2 文字以上入力してください",
+                "toolAll": "すべてのツール",
+                "tool": "ツール"
             },
             "empty": {
                 "neverTitle": "まだ実行はありません",
@@ -3402,7 +3461,9 @@
                 "weekTitle": "この週に実行されたものはありません",
                 "monthTitle": "この月に実行されたものはありません",
                 "windowBody": "この期間中、エージェントは何も実行していません。前後の期間に移動すると、ほかの実行を確認できます。",
-                "filtersTitle": "この期間に、これらのフィルターに一致する実行はありません"
+                "filtersTitle": "この期間に、これらのフィルターに一致する実行はありません",
+                "lastDaysTitle": "過去 {days} 日間に実行されたものはありません",
+                "lastDaysBody": "この間、エージェントは何も実行していません。「月」を選んで前の期間に移動すると、古い実行を確認できます。"
             },
             "errors": {
                 "loadWindow": "この期間の実行を読み込めませんでした。",
@@ -3414,7 +3475,8 @@
             "loading": {
                 "day": "この日の実行を読み込み中…",
                 "week": "この週の実行を読み込み中…",
-                "month": "この月の実行を読み込み中…"
+                "month": "この月の実行を読み込み中…",
+                "lastDays": "過去 {days} 日間の実行を読み込み中…"
             },
             "table": {
                 "caption": "実行、{window}",
@@ -3514,7 +3576,9 @@
                 "close": "レシートを閉じる",
                 "search": "検索",
                 "help": "この一覧"
-            }
+            },
+            "lastDaysLabel": "現在までの直近の日数",
+            "lastDays": "過去 {days} 日間"
         },
         "shownRows": {
             "tasks": "タスク {total, number} 件中 {shown, number} 件",
@@ -3527,7 +3591,8 @@
             "empty": {
                 "title": "まだタスクがありません。",
                 "noneLoaded": "{status}: これまでに読み込んだ {count, number} 件のタスクにはありません。",
-                "subtitle": "タスクはエージェント/スキル/タスクロールアウトの後のフェーズで提供されます。サイドバーのナビゲーションルートが解決されるように、ページは予約されています。"
+                "subtitle": "タスクはエージェント/スキル/タスクロールアウトの後のフェーズで提供されます。サイドバーのナビゲーションルートが解決されるように、ページは予約されています。",
+                "noneWithStatus": "ステータスが「{status}」のタスクはありません。"
             },
             "scopedSection": {
                 "addExisting": "既存を追加",
@@ -3826,7 +3891,10 @@
                 "lastSkipped": "最後のスキップ",
                 "stopConfirm": "繰り返しスケジュールを停止しますか？既存のインスタンスは残り、新しいものは作成されません。",
                 "stopError": "繰り返しスケジュールを停止できませんでした",
-                "saveError": "スケジュールを保存できませんでした"
+                "saveError": "スケジュールを保存できませんでした",
+                "pausedSince": "{date} から一時停止中です。",
+                "pausedAfterFailures": "{count, plural, other {# 回連続で失敗したため、{date} から一時停止中です。}}",
+                "runningAgain": "再開しました。次回: {date}"
             },
             "status": {
                 "backlog": "バックログ",
@@ -4140,7 +4208,7 @@
                 },
                 "hints": {
                     "assignees": "追加した人には通知が届き、このタスクが非公開でも開いて移動できます。",
-                    "reviewers": "追加した人は、このタスクが非公開でも開いて移動できます。",
+                    "reviewers": "追加した人は、このタスクが非公開でも開いて移動できます。タスクがレビュー中になると依頼が届きます。",
                     "approvers": "このタスクは、承認者が承認するまで「完了」に移動できません。追加した人は、非公開でもこのタスクを開けます。",
                     "agentApprovers": "エージェントが承認できるのはプルリクエストのあるタスクだけで、自分の作業は承認できません。"
                 },
@@ -4164,6 +4232,30 @@
                     "none": "追加できる人はほかにいません。",
                     "noMatch": "この検索に一致する人はいません。",
                     "cancel": "キャンセル"
+                },
+                "review": {
+                    "waiting": "このタスクのレビューを依頼されています。",
+                    "approved": "問題なしと回答しました。",
+                    "changesRequested": "変更を依頼しました。",
+                    "looksGood": "問題なし",
+                    "askForChanges": "変更を依頼",
+                    "hint": "まだ直っていない点を書いてください。オーナーに通知され、このタスクの次の実行に内容が渡されます。",
+                    "send": "送信",
+                    "advice": "回答は助言です。タスクを止められるのは承認者だけです。"
+                },
+                "agentReview": {
+                    "running": "レビューを実行中です。",
+                    "agentGone": "レビューは実行されませんでした。このエージェントはもう存在しません。ほかの担当者を選んでください。",
+                    "ownWork": "レビューは実行されませんでした。このエージェントは自分でこのタスクの作業をしています。ほかの担当者を選んでください。",
+                    "noRuntime": "レビューは実行されませんでした。ここにはエージェントを実行する環境が設定されていません。",
+                    "ownComputer": "レビューは実行されませんでした。このエージェントは個人のコンピューターで動作しており、そこではレビューを実行できません。",
+                    "notStarted": "レビューは実行されませんでした。開始できませんでした。",
+                    "runFailed": "レビューは回答の前にエラーで停止しました。",
+                    "stopped": "回答の前に誰かがレビューを停止しました。",
+                    "noAnswer": "レビューは回答なしで終了しました。",
+                    "newCommit": "レビュー中に新しいコミットがあったため、その回答は無効になりました。",
+                    "limitReached": "このタスクの自動レビューはすべて使い切りました。",
+                    "askAgain": "もう一度依頼"
                 }
             },
             "activity": {
@@ -4195,16 +4287,27 @@
                     "runNotStarted": "エージェントでの実行は開始されませんでした",
                     "assigneeAdded": "担当者を追加",
                     "assigneeRemoved": "担当者を削除",
+                    "askedToReview": "{name} にレビューを依頼",
+                    "askedToApprove": "{name} に承認を依頼",
+                    "reviewAsked": "レビューを依頼",
+                    "approvalAsked": "承認を依頼",
                     "blockerAdded": "別のタスクでブロック中",
                     "blockerRemoved": "別のタスクによるブロックを解除",
                     "reviewerRemoved": "レビュアーを削除",
                     "approverRemoved": "承認者を削除",
                     "approved": "タスクを承認",
                     "rejected": "タスクを却下",
+                    "reviewApproved": "問題なしと回答",
+                    "changesRequested": "変更を依頼",
                     "instanceCreated": "繰り返しを今すぐ開始",
                     "commented": "コメントを追加",
                     "line": "<task>{name}</task>: {what}",
                     "unnamedTask": "タスク"
+                },
+                "actor": {
+                    "agent": "エージェント",
+                    "unnamed": "だれか",
+                    "platform": "自動"
                 }
             },
             "templates": {
@@ -4360,8 +4463,6 @@
                 "sourceTask": "タスクのエージェント",
                 "sourceWorkDefault": "Work のデフォルト",
                 "runStarted": "実行を開始しました。",
-                "queued": "キューに入りました。空きを待っています ({reason})。",
-                "queuedDefaultReason": "待機中",
                 "noAgentAssigned": "このタスクにはエージェントが割り当てられておらず、その Work にもデフォルトのエージェントがありません。",
                 "pickAgent": "このタスクを実行するエージェントを選んでください。",
                 "alreadyInFlight": "このエージェントはすでに実行中です。",
@@ -4409,6 +4510,9 @@
                 "runBudgetReachedSaved": "1 回の実行の上限 {cap} に達したため停止しました。ここまでの変更はこのタスクのブランチに保存されています。同じ上限で続けるには実行を再開してください。",
                 "runBudgetReached": "1 回の実行の上限 {cap} に達したため停止しました。同じ上限で続けるには実行を再開してください。",
                 "runBudgetReachedNotSaved": "1 回の実行の上限 {cap} に達したため停止しました。この実行の変更をこのタスクのブランチに保存できませんでした。同じ上限で続けるには実行を再開してください。",
+                "runInterruptedSaved": "実行は中断されました。ここまでの変更はブランチ {branch} に保存されています。このタスクの次の実行はそこから続きます。",
+                "runFailedSaved": "実行は失敗しました。ここまでの変更はブランチ {branch} に保存されています。このタスクの次の実行はそこから続きます。",
+                "runEndedNotSaved": "実行は途中で終了し、変更を保存できませんでした。",
                 "answerRoutingFailed": "保存しましたが、質問への回答として実行に送信できませんでした。受信トレイで質問を確認し、まだ未回答の場合はそこで回答してください。",
                 "answerTooLong": "保存しましたが、{limit} 文字を超えているため、質問への回答としては送信されませんでした。短くしてもう一度送信するか、受信トレイで回答してください。",
                 "answerWithdrawn": "「{question}」への以前の回答は取り消されました。新しい回答を待っています。"
@@ -4464,7 +4568,25 @@
                 "moveNotAllowed": "ページを読み込んだ後にこのタスクが変更されました。ページを再読み込みしてから、もう一度移動してください。",
                 "notPermitted": "このタスクを移動できるのは、オーナー、担当者、承認者、レビュアーだけです。いずれかの人に依頼してください。",
                 "approvalNotAsked": "このタスクを承認または却下できるのは、承認を依頼された人だけです。承認者として追加するようオーナーに依頼してください。",
-                "notInReview": "このタスクはレビュー中ではありません。「レビュー中」に移動してから、承認または却下してください。"
+                "reviewNotAsked": "レビューに回答できるのは、このタスクのレビューを依頼された人だけです。レビュアーとして追加するようオーナーに依頼してください。",
+                "notInReview": "このタスクはレビュー中ではありません。「レビュー中」に移動してから、承認または却下してください。",
+                "reviewLimitReached": "このタスクの自動レビューはすべて使い切りました。承認を人に依頼してください。",
+                "reviewNotPossible": "エージェントは今の状態ではこのタスクをレビューできません。プルリクエストが開いていて大きすぎないことを確認するか、ほかの担当者を選んでください。",
+                "reviewTryLater": "今はレビューを開始できませんでした。数分後にもう一度お試しください。"
+            },
+            "stepAgents": {
+                "title": "担当者",
+                "nobody": "まだ誰もいません",
+                "add": "{name}を追加",
+                "loadFailed": "各ステップの担当を読み込めませんでした。開始すると、各ステップにはそれぞれのエージェントが割り当てられます。",
+                "agentGone": "ステップ「{step}」に選んだエージェントはもう使えません。別のエージェントを選んでください。"
+            },
+            "partAccess": {
+                "changes": "コードの変更内容を見られるのは、このタスクの Work のメンバーだけです。",
+                "repository": "コードの変更内容は、Git プロバイダーのご自身のアカウントで表示されます。このリポジトリを開けるアカウントを接続するか、タスクの所有者に確認してください。",
+                "delivery": "この変更の進み具合を見られるのは、このタスクの Work のメンバーだけです。",
+                "fileNames": "表示されるのはファイル名だけです。ファイルを開けるのは、このタスクの Work のメンバーだけです。",
+                "noFiles": "ファイルはまだありません。"
             }
         },
         "workflowEditor": {
@@ -4855,6 +4977,42 @@
                 "discardFailed": "下書きを破棄できませんでした。もう一度お試しください。",
                 "cancel": "キャンセル"
             },
+            "repair": {
+                "fixHere": "ここで直す",
+                "ask": "エージェントに修正を頼む",
+                "askNamed": "{agentName} に修正を頼む",
+                "dialogTitle": "「{title}」を直す",
+                "missingCount": "{count, plural, =1 {1 件不足しています。} other {# 件不足しています。}}",
+                "unmute": "再びオンにする",
+                "attachOpen": "割り当て先…",
+                "attachTitle": "「{title}」を割り当てる",
+                "attachBody": "以後、そこでの実行でこのスキルを使えるようになります。",
+                "attached": "「{title}」を割り当てました。",
+                "setIt": "設定する",
+                "noPage": "これを設定できるページはありません。必要なものはエージェントが調べられます。",
+                "orHand": "または誰かに任せる",
+                "chooseAgent": "エージェントを選択",
+                "handBody": "エージェントには、不足しているものを正確に列挙したタスクが渡されます。ほかの作業と同じくタスク一覧に表示されます。",
+                "noAgents": "エージェントがまだありません。",
+                "createAgent": "エージェントを作成",
+                "handedOver": "{agentName} が対応しています。",
+                "queued": "{agentName} にタスクを渡しました。開始できるようになり次第始まります。",
+                "notStarted": "{agentName} にタスクを渡しましたが、実行が始まりませんでした。タスクを開いて実行してください。",
+                "inProgress": "修正中",
+                "fixing": "{agentName} が修正しています。",
+                "fixingUnnamed": "エージェントが修正しています。",
+                "openedAgo": "{ago}に開かれました。",
+                "openTask": "タスクを開く",
+                "alreadyOpen": "このスキルはすでに修正中です。ページを再読み込みするとタスクが表示されます。",
+                "startOver": "取り消してやり直す",
+                "startOverNote": "開いているタスクは取り消され、{agentName} に新しいタスクが渡されます。",
+                "failed": "うまくいきませんでした。もう一度試すか、エージェントに頼んでください。",
+                "notAllowed": "これを変更する権限がありません。エージェントか、権限のある人に頼んでください。",
+                "notFound": "スキル、またはそのために選んだものがもうありません。ページを再読み込みしてください。",
+                "alreadyAttached": "すでにそこに割り当てられています。",
+                "nothingToRepair": "今ここにエージェントが直せるものはありません。スキルをもう一度確認してください。",
+                "tooMany": "1 分間の修正が多すぎました。少し待ってからもう一度お試しください。"
+            },
             "update": {
                 "badge": "更新があります",
                 "badgeHint": "カタログにバージョン {version} があります",
@@ -5123,6 +5281,20 @@
                     "ended": "この実行はすでに終了していたため、停止するものはありませんでした。",
                     "gone": "この実行はもう存在しません。ページを再読み込みして現在の実行を確認してください。",
                     "failed": "実行を停止できませんでした。しばらくしてからもう一度お試しください。理由: {reason}"
+                },
+                "stepAgents": {
+                    "title": "ステップを担当するエージェント",
+                    "hint": "これらのステップは、ここで選んだエージェントが、そのエージェントに許可された範囲で実行します。",
+                    "choose": "エージェントを選択",
+                    "save": "保存",
+                    "saving": "保存中…",
+                    "saved": "保存しました。次の実行はこのエージェントで行われます。",
+                    "saveFailed": "保存できませんでした: {reason}",
+                    "notChosen": "ステップ「{step}」はエージェントに作業を任せます。どのエージェントかを選んでください。",
+                    "notFound": "ステップ「{step}」のエージェントはもう存在しません。",
+                    "paused": "ステップ「{step}」のエージェントは一時停止中です。再開させてからワークフローを実行してください。",
+                    "archived": "ステップ「{step}」のエージェントはアーカイブされています。別のエージェントを選んでください。",
+                    "otherWork": "ステップ「{step}」のエージェントは別の Work のものです。別のエージェントを選んでください。"
                 }
             }
         },
@@ -5647,7 +5819,8 @@
                     "actionError": "操作を完了できませんでした。もう一度お試しください。"
                 }
             },
-            "loadFailed": "アイデアを読み込めませんでした。"
+            "loadFailed": "アイデアを読み込めませんでした。",
+            "addedByHand": "手動で追加"
         },
         "header": {
             "welcome": "おかえりなさい、{username}！",
@@ -6353,6 +6526,7 @@
                 "gitMerged": "<b>{actor}</b> が{hasSubject, select, yes { {subject} } other {リポジトリ}}のプルリクエストをマージしました",
                 "externalEventIngested": "<b>{actor}</b> が{hasSubject, select, yes {「{subject}」イベント} other {イベント}}を送信しました",
                 "scheduleExecuted": "<b>{actor}</b> がスケジュールされた更新を実行しました{hasWork, select, yes {（「{work}」）} other {}}",
+                "scheduleNotStarted": "<b>{actor}</b> がスケジュールされた更新を求めましたが、開始されませんでした{hasWork, select, yes {（「{work}」）} other {}}",
                 "deploymentCompleted": "<b>{actor}</b> が{hasWork, select, yes {「{work}」} other { Work }}{status, select, pending {のデプロイをキューに追加しました} in_progress {のデプロイを開始しました} failed {をデプロイできませんでした} cancelled {のデプロイを中止しました} other {をデプロイしました}}",
                 "generationCompleted": "<b>{actor}</b> が{hasWork, select, yes {「{work}」} other { Work }}{status, select, pending {の生成をキューに追加しました} in_progress {の生成を開始しました} failed {を生成できませんでした} cancelled {の生成を中止しました} other {の生成を完了しました}}",
                 "memoryFolderSynced": "<b>{actor}</b> が{hasSubject, select, yes { Memory フォルダー「{subject}」} other { Memory フォルダー}}を同期しました",
@@ -6713,6 +6887,10 @@
                     "strategySkip": "スキップ（既存を保持）",
                     "strategyOverwrite": "既存を上書き",
                     "strategyRename": "新しいスラグでインポート",
+                    "notOverwritable": {
+                        "otherOwner": "これは別の Work です。ファイル内の Work とは所有者が異なるため、インポートでは上書きできません。スキップするか、ファイルの Work を新しいスラグでインポートしてください。",
+                        "severalWorks": "以前のインポートがこの項目から複数の Work を作成したため、どれを上書きすべきか判断できません。スキップするか、新しいスラグでインポートしてください。"
+                    },
                     "secretsIncluded": "このエクスポートにはインポートされるシークレット設定が含まれています。",
                     "maskedSecretsWarning": "このファイルにはマスクされたシークレット値（MASKED:***）が含まれています。インポート前に JSON ファイルを開き、全てのマスクされた値を実際の API キーおよび認証情報に置き換えてください。マスクされた値はインポート時にスキップされます。",
                     "repositoriesWillBeCreated": "Git アカウント {account} に非公開リポジトリが {count} 件作成されます。",
@@ -7209,7 +7387,7 @@
                             "ever-gauzy": "Ever Gauzy",
                             "custom": "カスタム"
                         },
-                        "presetHint": "Ever Gauzy プリセットは、組織の作成 (org:write) とメール送信 (email:write) を除くすべてのスコープを付与します。この2つは必要な場合にのみチェックしてください。",
+                        "presetHint": "Ever Gauzy プリセットは、{scopes} を除くすべてのスコープを付与します。これらは必要な場合にのみチェックしてください。",
                         "organizationsLabel": "組織",
                         "organizationsHint": "このキーは選択した組織の中でのみ機能します。",
                         "noOrganizations": "先に組織を作成してください。統合キーは組織に固定されます。",
@@ -8316,7 +8494,9 @@
                     "pause": "一時停止",
                     "resume": "再開",
                     "remove": "削除",
-                    "cancel": "キャンセル"
+                    "cancel": "キャンセル",
+                    "saveUnchecked": "このまま保存",
+                    "tryAgain": "もう一度試す"
                 },
                 "empty": {
                     "title": "プロバイダーのアカウントはまだありません",
@@ -8393,17 +8573,20 @@
                     "checkWorking": "{name} は正常です。",
                     "checkRefused": "{provider} が {name} のキーを拒否しました。このアカウントをまた使うには、キーを交換してください。",
                     "checkExpired": "{name} のキーは期限切れです。このアカウントをまた使うには、キーを交換してください。",
-                    "checkUnknown": "今は {provider} を確認できませんでした。数分後にもう一度お試しください。"
+                    "checkUnknown": "今は {provider} を確認できませんでした。数分後にもう一度お試しください。",
+                    "addedUnchecked": "{name} を追加しました。キーはまだ確認されていません。{provider} には後でもう一度問い合わせます。",
+                    "replacedUnchecked": "キーを交換しました。まだ確認されていません。{provider} には後でもう一度問い合わせます。"
                 },
                 "errors": {
-                    "keyRefused": "{provider} がこのキーを受け付けなかったか、接続できませんでした。何も保存されていません。キーを確認して、もう一度お試しください。",
+                    "keyRefused": "{provider} がこのキーを受け付けませんでした。何も保存されていません。キーを確認して、もう一度お試しください。",
                     "duplicateName": "{name} という名前のアカウントはすでにあります。別の名前を選んでください。",
                     "staleOrder": "その間にほかの人が順番を変更しました。一覧は最新の状態に戻ったので、もう一度変更してください。",
                     "accountGone": "このアカウントはその間に削除されました。",
                     "missingKey": "キーを入力してください。",
                     "missingName": "アカウントに名前を付けてください。",
                     "providerGone": "このプロバイダーはもうインストールされていません。",
-                    "generic": "うまくいきませんでした。もう一度お試しください。"
+                    "generic": "うまくいきませんでした。もう一度お試しください。",
+                    "keyNotChecked": "{provider} は現在このキーを確認できませんでした。何も保存されていません。もう一度試すか、このまま保存してください。キーは後でもう一度確認されます。"
                 }
             },
             "modelDefaults": {
@@ -8434,6 +8617,12 @@
                     "notAllowed": "何も保存されていません。デフォルトのモデルを変更できるのはワークスペースの管理者だけです。",
                     "providerGone": "何も保存されていません。この AI プロバイダーはもうインストールされていません。別のものを選択してください。",
                     "generic": "変更を保存できませんでした。選んだ内容は残っているので、もう一度お試しください。"
+                },
+                "keyNotice": {
+                    "missing": "{provider} のキーがありません。キーが追加されるまで、このモデルを使う実行は失敗します。",
+                    "notWorking": "現在、{provider} で使えるキーがありません。使えるキーができるまで、このモデルを使う実行は失敗します。",
+                    "add": "キーを追加",
+                    "open": "キーを表示"
                 }
             },
             "repositories": {
@@ -8632,7 +8821,8 @@
                     "notMeasured": "未計測: この期間に呼び出しはありません。",
                     "free": "キャッシュから: {cached, number}。失敗: {failed, number}。どちらもクレジットを使いません。",
                     "unconfirmed": "支払元がはっきりしない呼び出し: {count, number}。"
-                }
+                },
+                "toolRuns": "これを使った実行を開く"
             },
             "agentPlugins": {
                 "title": "エージェントプラグイン",
@@ -9305,6 +9495,7 @@
                     "refused": "拒否",
                     "openRun": "実行を開く",
                     "openAgent": "エージェントを開く",
+                    "deletedAgent": "削除されたエージェント",
                     "many": "{day} に {count} 回止まりました",
                     "manyHint": "設定または指示が間違っているようです。",
                     "showStops": "表示する",
@@ -9387,7 +9578,13 @@
                     "subtitle": "アカウントの支出が上限に達しました"
                 }
             },
-            "alsoBroken": "その他の問題"
+            "alsoBroken": "その他の問題",
+            "stopped": {
+                "failures": "“{name}” は {count, plural, other {# 回連続の失敗}}により停止しました",
+                "plan": "“{name}” は停止しました: ご利用のプランにこのスケジュールは含まれていません",
+                "source": "“{name}” は停止しました: 設定を読み取れませんでした"
+            },
+            "allPaused": "一時停止中のスケジュールをすべて表示"
         },
         "soon": {
             "title": "近日予定",
@@ -9412,6 +9609,9 @@
             "nothingElse": "今日はほかに何も予定されていません。",
             "statusPaused": "一時停止",
             "statusError": "エラー",
+            "outcomeFailed": "失敗",
+            "outcomeSkipped": "スキップ",
+            "outcomeCancelled": "キャンセル済み",
             "ranLabel": "今日すでに実行済み"
         },
         "adminUsage": {
@@ -9436,7 +9636,8 @@
             "topPluginsEmpty": "この期間の使用記録はまだありません。",
             "trendTitle": "日別の支出: {period}",
             "trendEmpty": "この期間の使用記録はまだありません。",
-            "trendDayLabel": "{day} 日"
+            "trendDayLabel": "{day} 日",
+            "spend": "支出"
         },
         "workCard": {
             "status": {
@@ -9901,6 +10102,11 @@
                         "disabled": "スケジュールされた更新は現在無効です。",
                         "setupRequired": "スケジュールされた更新を有効にする前に、Work の初期設定を完了してください。",
                         "checkFailed": "スケジュールを設定できるかどうかを確認できませんでした。しばらくしてからもう一度お試しください。"
+                    },
+                    "stopped": {
+                        "failures": "{count, plural, other {# 回連続の失敗}}により停止しました。直近の実行を確認してから、もう一度開始してください。",
+                        "plan": "停止しました: ご利用のプランにこのスケジュールは含まれていません。別の間隔か従量課金を選んでから、もう一度開始してください。",
+                        "source": "停止しました: この Work の設定を読み取れませんでした。手動で更新を実行してから、もう一度開始してください。"
                     }
                 },
                 "actions": {
@@ -9911,6 +10117,12 @@
                     "runFailed": "実行のトリガーに失敗しました。",
                     "cancelled": "スケジュールがキャンセルされました。",
                     "cancelFailed": "スケジュールのキャンセルに失敗しました。"
+                },
+                "notStarted": {
+                    "workPaused": "開始されませんでした: この Work は一時停止中です。先に Work を再開してください。",
+                    "plan": "開始されませんでした: プランがこのスケジュールに対応していないため、スケジュールを一時停止しました。続けるには、スケジュールまたはプランを変更してください。",
+                    "accountCap": "開始されませんでした: アカウントが今月の支出上限に達しています。上限は設定で引き上げられます。",
+                    "other": "更新は開始されませんでした。"
                 }
             },
             "statusCard": {
@@ -10355,10 +10567,12 @@
                 "editDetails": {
                     "title": "詳細を編集",
                     "description": "名前、説明、カテゴリ、リンク、ブランド、画像を修正できます。ページのアドレスは変わらないため、既存のリンクはそのまま使えます。",
+                    "descriptionWithCollection": "名前、説明、カテゴリ、コレクション、リンク、ブランド、画像を修正できます。ページのアドレスは変わらないため、既存のリンクはそのまま使えます。",
                     "required": "この項目を入力してください。",
                     "addImage": "画像を追加",
                     "removeImage": "画像 {url} を削除"
                 },
+                "changedByHand": "手動で変更されています。更新してもそのまま残ります。",
                 "collectionField": {
                     "label": "コレクション",
                     "none": "コレクションなし"
@@ -10447,6 +10661,34 @@
                         "title": "新しい記事を追加",
                         "submit": "記事を追加",
                         "titlePlaceholder": "記事のタイトルを入力"
+                    },
+                    "products": {
+                        "title": "新しい商品を追加",
+                        "submit": "商品を追加",
+                        "titlePlaceholder": "商品名を入力"
+                    }
+                },
+                "byKind": {
+                    "subtitle": "この Work がサイトに表示する内容を追加、編集、整理します。",
+                    "showing": "{total} 件中 {current} 件を表示",
+                    "noMatch": "検索に一致するものはありません。",
+                    "emptyDescription": "この Work にはまだコンテンツがありません。自分で書くか、生成してください。",
+                    "generate": "コンテンツを生成",
+                    "posts": {
+                        "search": "投稿を検索...",
+                        "emptyTitle": "投稿はまだありません"
+                    },
+                    "pages": {
+                        "search": "ページを検索...",
+                        "emptyTitle": "ページはまだありません"
+                    },
+                    "articles": {
+                        "search": "記事を検索...",
+                        "emptyTitle": "記事はまだありません"
+                    },
+                    "products": {
+                        "search": "商品を検索...",
+                        "emptyTitle": "商品はまだありません"
                     }
                 },
                 "price": {
@@ -10454,7 +10696,11 @@
                     "placeholder": "{amount}",
                     "help": "入力したとおりに表示されます（例：{amount}）。「Price on request」も使えます。40文字まで。",
                     "edit": "価格を編集",
-                    "editDescription": "ストアは商品にこの価格を表示します。空にすると価格が削除されます。"
+                    "editDescription": "ストアは商品にこの価格を表示します。空にすると価格が削除されます。",
+                    "refused": {
+                        "notValid": "価格として読み取れません。リンクを含めずに、数字か通貨記号を入力してください（例：{amount}）。「Price on request」も使えます。",
+                        "onlyInStore": "価格を設定できるのはストアの商品だけです。ここでは価格を空のままにしてください。"
+                    }
                 },
                 "editDisplay": "表示を編集",
                 "editDisplayDescription": "注目ステータスを切り替え、表示順序を設定。",
@@ -10476,6 +10722,8 @@
                 "screenshot": {
                     "noSourceUrl": "この項目にソース URL がありません",
                     "success": "スクリーンショットが正常にキャプチャされました",
+                    "notSaved": "画像は撮影されましたが、保存されていません。",
+                    "saveAgain": "もう一度保存",
                     "failed": "スクリーンショットのキャプチャに失敗しました",
                     "error": "スクリーンショットのキャプチャ中にエラーが発生しました",
                     "notConfigured": "スクリーンショットサービスが設定されていません",
@@ -10729,7 +10977,7 @@
                         "skip": "重複をスキップ（推奨）",
                         "update": "既存の項目を更新",
                         "skipHint": "スキップする重複行: {count}",
-                        "updateHint": "上書きする既存の項目: {count}",
+                        "updateHint": "更新する既存の項目: {count}",
                         "updateKeeps": "ファイルに列がない項目はそのまま残ります。空のセルは値を消します。",
                         "status": "新しい項目の既定ステータス",
                         "pending": "保留中",
@@ -10751,6 +10999,7 @@
                         "prOpened": "プルリクエスト #{number} を開きました",
                         "prNote": "項目は、プルリクエストがマージされると表示されます。",
                         "directCommit": "項目はメインブランチに直接コミットされました（自動承認がオンです）。",
+                        "pagesNotRenewed": "{count, plural, other {# ページを更新できませんでした}}。",
                         "rowErrors": "行ごとのエラー",
                         "rowError": "<strong>{row} 行目:</strong> {message}"
                     }
@@ -12136,7 +12385,8 @@
                             "placeholder": "チームを選択",
                             "confirmButton": "チームにデプロイ",
                             "cancelButton": "キャンセル"
-                        }
+                        },
+                        "teamsNotLoaded": "{provider} のチームを読み込めなかったため、デプロイ先は確認されません。"
                     },
                     "updateRepository": {
                         "title": "Work リポジトリを更新",
@@ -12352,7 +12602,8 @@
                     "overrideErrorFallback": "ドキュメントをこの Work にコピーできませんでした。もう一度試すか、ページを再読み込みしてください。",
                     "viewerDescription": "このドキュメントは組織のもので、ここでは読み取り専用です。",
                     "badge": "継承",
-                    "loadFailed": "組織のドキュメントを読み込めませんでした。ページを再読み込みしてもう一度お試しください。"
+                    "loadFailed": "組織のドキュメントを読み込めませんでした。ページを再読み込みしてもう一度お試しください。",
+                    "titlesOnly": "会社のドキュメント: タイトルだけを検索しました。"
                 },
                 "status": {
                     "draft": "ドラフト",
@@ -12578,7 +12829,15 @@
                 "workbench": {
                     "title": "ナレッジベースのワークベンチ",
                     "metaTitle": "ナレッジベースのワークベンチ",
+                    "backToList": "すべてのドキュメント",
                     "empty": "ツリーからドキュメントを選択するか、ツリーにファイルをドラッグしてアップロードしてください。",
+                    "forViewers": {
+                        "select": "ツリーからドキュメントを選択すると閲覧できます。ドキュメントを追加または変更するには、この Work の管理者に編集者の権限を依頼してください。",
+                        "empty": "この Work にはまだ独自のドキュメントがありません。編集者が追加すると、ここで閲覧できます。自分で追加するには、この Work の管理者に編集者の権限を依頼してください。",
+                        "tree": "ドキュメントはまだありません。編集者が追加したものがここに表示されます。",
+                        "originals": "元のファイルはまだありません。編集者がアップロードしたものがここに表示されます。",
+                        "drop": "ここでは閲覧できますが、ファイルは追加できません。この Work の管理者に編集者の権限を依頼してください。"
+                    },
                     "tab": {
                         "kb": "ナレッジベース",
                         "originals": "オリジナル",
@@ -12747,6 +13006,14 @@
                         "failed": "復元に失敗しました",
                         "loadFailed": "履歴を読み込めませんでした。このウィンドウを閉じて開き直し、もう一度お試しください。",
                         "close": "閉じる"
+                    },
+                    "notSaved": {
+                        "message": "保存されていません。入力した内容はここに残っています。",
+                        "forbidden": "保存されていません。このドキュメントは閲覧できますが、変更はできません。",
+                        "signedOut": "サインアウトしているため保存されていません。入力した内容はここに残っています。",
+                        "signIn": "もう一度サインイン",
+                        "retry": "もう一度試す",
+                        "leaveBody": "このドキュメントに入力した内容は保存されていません。"
                     }
                 },
                 "facets": {
@@ -15066,6 +15333,171 @@
                 "unexpectedError": "予期しないエラーが発生しました"
             }
         },
+        "notificationTexts": {
+            "titles": {
+                "aiCreditsDepleted": "AI クレジットを使い切りました",
+                "aiProviderError": "AI プロバイダーのエラー",
+                "gitAuthExpired": "Git のサインインの有効期限切れ",
+                "generationFailed": "生成に失敗しました",
+                "importFailed": "インポートに失敗しました",
+                "updateFailed": "更新に失敗しました",
+                "schedulePaused": "スケジュールを一時停止しました",
+                "budgetNear": "予算の {percent} に達しました",
+                "budgetReached": "予算の上限に達しました",
+                "budgetOverage": "予算を超過しています",
+                "accountBudgetNear": "月間支出上限の {percent} に達しました",
+                "accountBudgetReached": "月間支出上限に達しました",
+                "agentTaskCompleted": "エージェントがタスクを完了しました",
+                "agentTaskFailed": "エージェントのタスクが失敗しました",
+                "workPublished": "Work を公開しました",
+                "missionBlocked": "ミッションが停止しました",
+                "creditsBalanceExhausted": "クレジット残高を使い切りました",
+                "paygNear": "従量課金が上限の {percent} に達しました",
+                "paygReached": "従量課金の上限に達しました",
+                "paygPastDue": "従量課金の支払いに失敗しました",
+                "trialEnding": "無料トライアルがまもなく終了します",
+                "generationFinished": "生成が完了しました",
+                "importFinished": "インポートが完了しました",
+                "updateFinished": "更新が完了しました",
+                "runQueuedTooLong": "エージェントの実行が長時間待機しています",
+                "agentRunFinished": "エージェントの実行が完了しました",
+                "missionCompleted": "ミッションが完了しました",
+                "agentEmail": "エージェントがメールを受信しました",
+                "sessionNeedsYou": "{node} の {who} が対応を待っています",
+                "sessionFinished": "{node} の {who} が完了しました",
+                "sessionFailed": "{node} の {who} が失敗しました",
+                "agentNeedsDecision": "エージェントが判断を求めています",
+                "sharedViewOpened": "共有ビューが開かれました",
+                "taskAssigned": "割り当て: {slug}",
+                "taskMentioned": "{slug} でのメンション",
+                "taskMoved": "{slug} → {status}",
+                "taskApproval": "{slug} が承認を待っています",
+                "taskBlocked": "{slug} がブロックされました",
+                "taskDueSoon": "{slug} の期限が近づいています",
+                "taskRecurrence": "新しい繰り返し: {slug}",
+                "taskNeedsAgent": "{slug} にエージェントが必要です",
+                "taskStalled": "{slug} は {days} 日間動きがありません",
+                "repeatFailing": "スケジュールが失敗し続けています",
+                "repeatPaused": "スケジュールを一時停止しました"
+            },
+            "messages": {
+                "aiCreditsDepleted": "{provider} のクレジットを使い切りました。続けるにはクレジットを追加してください。",
+                "aiProviderError": "{provider} のエラー: {error}",
+                "gitAuthExpired": "サインインの有効期限が切れました: {provider}。もう一度接続してください。",
+                "generationFailedCause": "「{work}」の生成に失敗しました: {error}",
+                "generationFailed": "「{work}」の生成がエラーで停止しました。Work を開くと、何が起きたかを確認してやり直せます。",
+                "importFailed": "「{work}」へのインポートがエラーで停止しました。Work を開くと、何が起きたかを確認してやり直せます。",
+                "updateFailed": "ソースリポジトリからの「{work}」の定期更新がエラーで停止しました。Work を開くと、何が起きたかを確認してやり直せます。",
+                "schedulePaused": "「{work}」の定期更新を一時停止しました: {reason}",
+                "budgetWork": "この Work は今月、予算 {cap} のうち {spent} を使いました。",
+                "budgetPlugin": "プラグイン「{plugin}」は今月、予算 {cap} のうち {spent} を使いました。",
+                "accountBudgetNear": "アカウントは月間上限 {cap} のうち {spent} を使いました。上限に達すると、新しい AI の呼び出しとクラウドでのエージェントの実行は、来月まで、または上限を引き上げるまで停止します。",
+                "accountBudgetReached": "アカウントは月間上限 {cap} のうち {spent} を使いました。新しい AI の呼び出しとクラウドでのエージェントの実行は来月まで停止しています。今すぐ続けるには、上限を引き上げるか、超過を許可してください。",
+                "accountBudgetOverage": "アカウントは月間上限 {cap} のうち {spent} を使いました。超過が許可されているため、何も停止しません。",
+                "agentTaskCompleted": "エージェントがタスク「{task}」を完了しました。",
+                "agentTaskForReview": "エージェントがタスク「{task}」の作業を終えました。レビューをお待ちしています。",
+                "agentTaskFailed": "{agent} はタスク「{task}」を完了できませんでした: {reason}。",
+                "workPublished": "「{work}」が公開されました。",
+                "workPublishedAt": "「{work}」が公開されました: {url}",
+                "missionBlocked": "ミッション「{mission}」が停止しました: {cause}。再開するまで、これ以上は何も実行されません。",
+                "creditsBalanceExhausted": "ある実行の計測された使用量には {needed} クレジットが必要でしたが、残高は {balance} です。実行は正常に終了し、不足分は引き落とされていません。通常どおり課金を続けるには、クレジットを追加してください。",
+                "paygNear": "今期の従量課金は {cap} クレジット中 {used} クレジットです（{percent}）。上限を超えて続けたい場合は、「請求」で上限を引き上げてください。",
+                "paygNearUntil": "今期の従量課金は {cap} クレジット中 {used} クレジットです（{percent}）。上限を超えて続けたい場合は、「請求」で上限を引き上げてください。次の期間は {date} に始まります。",
+                "paygReached": "従量課金が月間上限に達しました（{cap} クレジット中 {used} クレジット）。クレジットが必要な新しい実行は、上限を引き上げるか、クレジットパックを購入するか、次の期間が始まるまで停止します。",
+                "paygReachedUntil": "従量課金が月間上限に達しました（{cap} クレジット中 {used} クレジット）。クレジットが必要な新しい実行は、上限を引き上げるか、クレジットパックを購入するか、次の期間が始まるまで停止します。次の期間は {date} に始まります。",
+                "paygPastDue": "前回の従量課金の請求を回収できませんでした。支払いが済むまで従量課金は停止しますが、前払いのクレジットは引き続き使えます。「請求」でカードを更新するか、支払いをやり直してください。",
+                "paygPastDueAmount": "前回の従量課金の請求（{amount}）を回収できませんでした。支払いが済むまで従量課金は停止しますが、前払いのクレジットは引き続き使えます。「請求」でカードを更新するか、支払いをやり直してください。",
+                "trialEnding": "{plan} の無料トライアルは {date} に終了します。それまでに「請求」で解約しない場合、その時点でカードに請求されます。",
+                "generationFinished": "「{work}」の生成が完了しました。",
+                "importFinished": "「{work}」へのインポートが完了しました。",
+                "updateFinished": "ソースリポジトリからの「{work}」の定期更新が完了しました。",
+                "runQueuedTooLong": "エージェントの実行が {minutes} 分間、開始されずに待機しています。キャンセルはされていません。",
+                "runQueuedFor": "エージェントの実行が {minutes} 分間、開始されずに待機しています（待機理由: {reason}）。キャンセルはされていません。",
+                "agentRunFinished": "{agent} が実行を完了しました。開くと、何が行われたかを確認できます。",
+                "missionCompleted": "{by} がミッション「{mission}」を完了しました。",
+                "agentEmail": "{sender} から {agent} 宛てにメールが届きました。",
+                "sharedViewOpened": "共有ビューが初めて開かれました。",
+                "taskAssigned": "{actor} が「{task}」をあなたに割り当てました。",
+                "taskMentioned": "{actor} が「{task}」であなたをメンションしました。",
+                "taskMoved": "{actor} が「{task}」を {from} から {to} に移動しました。",
+                "taskApproval": "「{task}」はレビュー中で、あなたの承認または却下を待っています。",
+                "taskBlocked": "「{task}」はブロックされています。",
+                "taskMovedByYou": "あなたが「{task}」を {from} から {to} に移動しました。",
+                "taskMovedAutomatically": "「{task}」は {from} から {to} に自動で移動されました。",
+                "taskBlockedBy": "{actor} が「{task}」をブロック中に移動しました。",
+                "taskBlockedByYou": "あなたが「{task}」をブロック中に移動しました。",
+                "taskApprovalBy": "{actor} が「{task}」をレビューに移動しました。あなたの承認または却下を待っています。",
+                "taskApprovalByYou": "あなたが「{task}」をレビューに移動しました。あなたの承認または却下を待っています。",
+                "taskDueSoon": "「{task}」の期限が近づいています。",
+                "taskRecurrence": "繰り返しタスク「{task}」の新しい回が作成されました。",
+                "taskNeedsAgent": "予定されたタスク「{task}」の時刻になりましたが、実行するエージェントがいません。開始するにはエージェントを割り当ててください。",
+                "taskStalled": "「{task}」は進行中ですが、何も実行されていません。開くと、どこで止まったかを確認できます。",
+                "sessionNeedsYou": "{node} の {who} が対応を待っています",
+                "sessionNeedsYouText": "{node} の {who} が対応を待っています: {text}",
+                "sessionFinished": "{node} の {who} が完了しました",
+                "sessionFinishedText": "{node} の {who} が完了しました: {text}",
+                "sessionFailed": "{node} の {who} が失敗しました",
+                "sessionFailedText": "{node} の {who} が失敗しました: {text}",
+                "repeatFailing": "「{schedule}」が {failures} 回連続で失敗しました。{limit} 回連続で失敗すると自動的に一時停止します。",
+                "repeatFailingError": "「{schedule}」が {failures} 回連続で失敗しました。 最後のエラー: {error} {limit} 回連続で失敗すると自動的に一時停止します。",
+                "repeatPaused": "「{schedule}」が {failures} 回連続で失敗したため、一時停止しました。原因を解決してから、「スケジュール」で再開してください。",
+                "repeatPausedError": "「{schedule}」が {failures} 回連続で失敗したため、一時停止しました。 最後のエラー: {error} 原因を解決してから、「スケジュール」で再開してください。"
+            },
+            "actions": {
+                "addCredits": "クレジットを追加",
+                "checkSettings": "設定を確認",
+                "reconnect": "再接続",
+                "viewWork": "Work を見る",
+                "viewSchedule": "スケジュールを見る",
+                "manageBudgets": "予算を管理",
+                "openAccountBudgets": "アカウント全体の予算を開く",
+                "openTask": "タスクを開く",
+                "viewDeployment": "デプロイを見る",
+                "viewMission": "ミッションを見る",
+                "topUpCredits": "クレジットを追加",
+                "managePayg": "従量課金を管理",
+                "fixPayment": "支払いを解決",
+                "manageBilling": "請求を管理",
+                "viewSessions": "セッションを見る",
+                "viewRun": "実行を見る",
+                "readEmail": "メールを読む",
+                "openSession": "セッションを開く",
+                "review": "確認する",
+                "openSharing": "共有設定を開く",
+                "seeFailedRun": "失敗した実行を見る",
+                "openSchedules": "スケジュールを開く"
+            },
+            "phrases": {
+                "anAgent": "エージェント",
+                "aiProvider": "AI プロバイダー",
+                "gitProvider": "Git プロバイダー",
+                "noAiCredits": "AI プロバイダーのクレジットが残っていません",
+                "aiProviderFailed": "AI プロバイダーがエラーを返しました",
+                "gitSignInExpired": "Git のサインインが無効になっています",
+                "budgetUsedUp": "予算を使い切りました",
+                "noSignOfLife": "実行から長い間応答がありませんでした",
+                "notStarted": "実行を開始できませんでした",
+                "stepsUsedUp": "作業が終わる前にすべてのステップを使い切りました",
+                "noRepositoryCopy": "リポジトリのコピーを準備できませんでした",
+                "checksNotRun": "チェックを実行できませんでした",
+                "changesNotSaved": "変更を保存できませんでした",
+                "runFailed": "実行がエラーで終了しました",
+                "lastRunFailed": "直近の実行が失敗しました",
+                "anIntegration": "連携アプリ",
+                "oneOfYourAgents": "あなたのエージェント",
+                "unknownSender": "不明な送信者",
+                "aSession": "セッション",
+                "aComputer": "コンピューター",
+                "statusBacklog": "バックログ",
+                "statusTodo": "未着手",
+                "statusInProgress": "進行中",
+                "statusInReview": "レビュー中",
+                "statusBlocked": "ブロック中",
+                "statusDone": "完了",
+                "statusCancelled": "キャンセル済み",
+                "someone": "誰か"
+            }
+        },
         "goalsPage": {
             "title": "ゴール",
             "subtitle": "指標プロバイダーの数値をもとに自動で評価される、測定可能な目標です。各ゴールは最新の指標を目標値に向けて追跡します。ゴールを開くと、進捗の確認、チェックの実行、結果の設定ができます。",
@@ -15664,6 +16096,7 @@
                 "addItem": "アイテムを追加中",
                 "removeItem": "アイテムを削除中",
                 "updateItem": "アイテムを更新中",
+                "putItemInCollection": "アイテムをコレクションに入れています",
                 "generateItems": "生成を開始中",
                 "checkItemHealth": "アイテムの状態を確認中",
                 "regenerateMarkdown": "Markdown を再生成中",
@@ -15686,6 +16119,7 @@
                 "title": "この操作を確認",
                 "destructive": "この操作は元に戻せません。",
                 "privileged": "エージェントができること、知っていること、指示される内容が変わります。",
+                "change": "これはいつでも変更し直せます。",
                 "confirm": "確認",
                 "cancel": "キャンセル",
                 "confirming": "確認中…",
@@ -16030,6 +16464,14 @@
             "olderChats": {
                 "show": "以前の会話を表示",
                 "failed": "以前の会話を読み込めませんでした。"
+            },
+            "workBudget": {
+                "stopped": "Work「{work}」が今月の上限の {cap} に達したため、この Work での AI の呼び出しは停止しています。",
+                "stoppedPlugin": "Work「{work}」が今月の {plugin} の上限の {cap} に達したため、{plugin} の呼び出しは停止しています。",
+                "general": "支出上限に達したため、AI の呼び出しは停止しています。",
+                "resets": "{date}に再開します。",
+                "raise": "上限を引き上げる",
+                "noReply": "{agent} は返信しませんでした: Work が月間支出上限に達しました。上限は Work の設定の「{page}」で引き上げられます。"
             }
         },
         "plugins": {
@@ -16797,7 +17239,14 @@
             "teams": "チームを読み込めませんでした。",
             "orgChart": "組織図を読み込めませんでした。",
             "templates": "テンプレートを読み込めませんでした。",
-            "hint": "データは失われていません。しばらくしてからもう一度お試しください。"
+            "channels": "通知チャンネルを読み込めませんでした。",
+            "emailAddresses": "メールアドレスを読み込めませんでした。",
+            "connections": "接続を読み込めませんでした。",
+            "apiKeys": "APIキーを読み込めませんでした。",
+            "integrationKeys": "統合キーを読み込めませんでした。",
+            "organizations": "組織を読み込めませんでした。",
+            "hint": "データは失われていません。しばらくしてからもう一度お試しください。",
+            "tasks": "タスクを読み込めませんでした。"
         },
         "orgChartPage": {
             "title": "組織図",
@@ -18639,6 +19088,22 @@
                 "preview": "プレビューを読み込めませんでした。",
                 "outOfDate": "リンクは別のウィンドウですでに置き換えられていました。こちらが現在のリンクです。"
             }
+        },
+        "queuedReason": {
+            "concurrency": "空きを待っています。ほかの実行がまだ続いています。",
+            "credits": "待機中: クレジットが残っていません。",
+            "allStopped": "待機中: 現在、すべてのエージェントが停止しています。",
+            "agentPaused": "待機中: このエージェントは一時停止中です。",
+            "workPaused": "待機中: この Work は一時停止中です。",
+            "workBudget": "待機中: この Work は支出上限に達しました。",
+            "appChangesPaused": "待機中: このアプリの変更は一時停止されています。",
+            "other": "開始できるようになり次第、開始します。",
+            "links": {
+                "buyCredits": "クレジットを購入",
+                "openTheAgent": "エージェントを開く",
+                "openTheWork": "Work を開く",
+                "changeTheCap": "上限を変更"
+            }
         }
     },
     "layout": {
@@ -19125,6 +19590,10 @@
             "pick": "種類を選択",
             "previous": "前の候補を表示",
             "next": "次の候補を表示"
+        },
+        "lostStart": {
+            "mayHaveStarted": "それでも開始されている可能性があります。",
+            "look": "今すぐ確認"
         }
     },
     "organizations": {
@@ -19250,7 +19719,7 @@
                 "inviteSent": "{email} に招待を送信しました。",
                 "addedDirectly": "{email} はすでにここにアカウントを持っていたため、すぐに追加されました。",
                 "tenantWideNote": "招待した人は、この組織だけでなく、このワークスペースのすべての組織を閲覧できます。",
-                "membersHeading": "メンバー",
+                "membersHeading": "現在のメンバー",
                 "pendingHeading": "保留中の招待",
                 "loading": "読み込み中…",
                 "noMembers": "メンバーはまだいません。",
@@ -19465,7 +19934,9 @@
                 "verified": "検証済み"
             },
             "paused": "一時停止中",
+            "lastMessage": "最後のメッセージ: {when}",
             "lastFailed": "最後のメッセージは配信できませんでした",
+            "verifiedHint": "テストメッセージは受け付けられました。",
             "actions": {
                 "test": "テスト",
                 "testing": "テスト中…",

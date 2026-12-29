@@ -508,6 +508,49 @@ describe('KnowledgeBaseService — knowledge library revisions and archive', () 
             );
         });
 
+        describe('a draft', () => {
+            let row: WorkKnowledgeDocument;
+
+            beforeEach(() => {
+                row = buildDocument({ status: KbDocumentStatus.DRAFT });
+                docRepo.findById.mockImplementation(async () => row);
+                docRepo.update.mockImplementation(async (_id, patch) => {
+                    row = buildDocument({ ...row, ...patch });
+                    return row;
+                });
+            });
+
+            it('comes back as a draft, also after it was archived twice', async () => {
+                await service.archiveDocument(WORK_ID, DOC_ID, USER_ID);
+                const archived = await service.archiveDocument(WORK_ID, DOC_ID, USER_ID);
+                expect(archived).toMatchObject({ status: 'archived', archivedFromStatus: 'draft' });
+
+                const { document } = await service.unarchiveDocument(WORK_ID, DOC_ID, USER_ID);
+                expect(document.status).toBe(KbDocumentStatus.DRAFT);
+                expect(row.metadata).toEqual({ body: BODY });
+            });
+
+            it('comes back as a draft when an edit of its status archived it', async () => {
+                await service.updateDocument(WORK_ID, DOC_ID, USER_ID, {
+                    status: KbDocumentStatus.ARCHIVED,
+                });
+                const { document } = await service.unarchiveDocument(WORK_ID, DOC_ID, USER_ID);
+                expect(document.status).toBe(KbDocumentStatus.DRAFT);
+            });
+
+            it('forgets that it was one once an edit publishes it', async () => {
+                await service.archiveDocument(WORK_ID, DOC_ID, USER_ID);
+                await service.updateDocument(WORK_ID, DOC_ID, USER_ID, {
+                    status: KbDocumentStatus.ACTIVE,
+                });
+                expect(row.status).toBe(KbDocumentStatus.ACTIVE);
+
+                await service.archiveDocument(WORK_ID, DOC_ID, USER_ID);
+                const { document } = await service.unarchiveDocument(WORK_ID, DOC_ID, USER_ID);
+                expect(document.status).toBe(KbDocumentStatus.ACTIVE);
+            });
+        });
+
         it('reports restoredToUnfiled when the folder it was archived from is gone', async () => {
             docRepo.findById.mockResolvedValue(
                 buildDocument({

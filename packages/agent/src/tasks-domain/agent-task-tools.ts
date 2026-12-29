@@ -282,6 +282,7 @@ export function buildAgentTaskTools(args: {
                             // Agent's behalf, so a red/skipped gate under a
                             // 'required' policy refuses → in_review here.
                             actorType: 'agent',
+                            actorAgentId: args.agent.id,
                         },
                     );
                     return { id: updated.id, status: updated.status };

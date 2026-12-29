@@ -133,6 +133,7 @@ export class RunsController {
             {
                 granularity: query.granularity,
                 date: query.date,
+                windowDays: query.windowDays,
                 timezone: query.timezone,
                 filters: toRunLedgerFilters(query),
             },
@@ -209,6 +210,7 @@ export class RunsController {
                 {
                     granularity: query.granularity,
                     date: query.date,
+                    windowDays: query.windowDays,
                     timezone: query.timezone,
                     filters: toRunLedgerFilters(query),
                 },
@@ -251,7 +253,8 @@ export class RunsController {
     @HttpCode(HttpStatus.OK)
     @Throttle({ long: { limit: 120, ttl: 60_000 } })
     @ApiOperation({
-        summary: 'One page of runs for a Day, Week or Month window, newest first.',
+        summary:
+            'One page of runs for a Day, Week or Month window or the last 7, 30 or 90 days, newest first.',
         description:
             'The window is resolved server-side from granularity + date + timezone and clamped ' +
             'to 12 months back / 7 days forward (`window.clamped`). `limit` defaults to 50, max 200.',
@@ -267,6 +270,7 @@ export class RunsController {
             {
                 granularity: query.granularity,
                 date: query.date,
+                windowDays: query.windowDays,
                 timezone: query.timezone,
                 filters: toRunLedgerFilters(query),
                 limit: query.limit,

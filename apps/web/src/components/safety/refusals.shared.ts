@@ -1,9 +1,15 @@
 import type {
+    RailRefusalAgent,
     RailRefusalDto,
     RailRefusalGroupDto,
     RailRefusalListDto,
     SafetyReasonCode,
 } from '@ever-works/contracts';
+
+export interface AgentName {
+    id: string;
+    name: string;
+}
 
 /** One line of the log: a single stop, or a day on which the same stop came again and again. */
 export type RefusalLine =
@@ -66,4 +72,24 @@ export function reasonDetail(stop: RailRefusalDto): string | null {
 export function waitsInDecisions(stop: RailRefusalDto): boolean {
     if (stop.verdict !== 'held') return false;
     return requestedTool(stop)?.startsWith(COMPUTER_TOOL_PREFIX) ?? false;
+}
+
+/** The Agent of a line as the screen shows it. `none`: the line is about no Agent. */
+export type AgentOfLine =
+    | { kind: 'none' }
+    | { kind: 'deleted' }
+    /** The API sent no name and this page has none either. */
+    | { kind: 'unnamed'; id: string }
+    | { kind: 'named'; id: string; name: string; canOpen: boolean };
+
+/** `loadedNames` serves an API that does not send the names with the log. */
+export function agentOfLine(
+    { agentId, agentName, canOpenAgent }: RailRefusalAgent,
+    loadedNames: ReadonlyMap<string, string>,
+): AgentOfLine {
+    if (agentId === null) return { kind: 'none' };
+    if (agentName === null) return { kind: 'deleted' };
+    const name = agentName ?? loadedNames.get(agentId);
+    if (name === undefined) return { kind: 'unnamed', id: agentId };
+    return { kind: 'named', id: agentId, name, canOpen: canOpenAgent !== false };
 }

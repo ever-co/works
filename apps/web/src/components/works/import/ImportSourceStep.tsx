@@ -136,7 +136,7 @@ export function ImportSourceStep({
                 </div>
             </div>
 
-            <div className="flex gap-3">
+            <div className="flex flex-col gap-3 @sm/main:flex-row">
                 <Button
                     onClick={onAnalyze}
                     disabled={!sourceUrl.trim() || isPending}

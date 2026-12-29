@@ -65,6 +65,12 @@ export const TASK_THREAD_POST_ENGLISH = Object.freeze({
     // My Decisions — the owner took back an answer (`InboxAnswerUndoService`). Names the question,
     // never the answer: the answer may be private to its owner, and everyone on the Task reads this.
     answerWithdrawn: 'The earlier answer to "{question}" was withdrawn. It waits for a new one.',
+    // The run ended before its work was done, and what it had changed is, or is not, on the branch.
+    runInterruptedSaved:
+        'The run was interrupted. What was changed so far is saved in the branch {branch}. The next run of this Task goes on from there.',
+    runFailedSaved:
+        'The run failed. What was changed so far is saved in the branch {branch}. The next run of this Task goes on from there.',
+    runEndedNotSaved: 'The run ended early and its changes could not be saved.',
 } as const);
 
 export type TaskThreadPostLeaf = keyof typeof TASK_THREAD_POST_ENGLISH;

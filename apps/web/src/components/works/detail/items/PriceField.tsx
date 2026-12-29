@@ -2,9 +2,7 @@
 
 import { useLocale, useTranslations } from 'next-intl';
 import { Input } from '@/components/ui/input';
-import { formatMoneyCents } from '@/lib/utils/money';
-
-const EXAMPLE_PRICE_CENTS = 2_400;
+import { examplePrice } from '@/lib/utils/example-price';
 
 interface PriceFieldProps {
     value: string;
@@ -16,7 +14,7 @@ interface PriceFieldProps {
 export function PriceField({ value, onChange, disabled }: PriceFieldProps) {
     const t = useTranslations('dashboard.workDetail.items.price');
     const locale = useLocale();
-    const amount = formatMoneyCents(EXAMPLE_PRICE_CENTS, 'usd', locale);
+    const amount = examplePrice(locale);
 
     return (
         <Input

@@ -133,6 +133,7 @@ describe('DocumentShelfControls', () => {
     });
 
     it('archives through the Work and then offers Restore', async () => {
+        takeReaderStateChange();
         actions.archive.mockResolvedValue({ success: true, data: { ...doc, status: 'archived' } });
         render(<DocumentShelfControls workId="work-1" document={doc} />);
         await screen.findByTestId('kb-workbench-folder-breadcrumb');
@@ -149,6 +150,8 @@ describe('DocumentShelfControls', () => {
         expect(await screen.findByTestId('kb-workbench-restore-button')).toBeTruthy();
         expect(toastMock.success).toHaveBeenCalledWith('archivedToast:{"title":"Refund policy"}');
         expect(routerRefresh).toHaveBeenCalled();
+        // A library the person goes back to loads itself again.
+        expect(takeReaderStateChange()).toBe(true);
     });
 
     it('restores an archived document and says it landed in Unfiled when its folder is gone', async () => {
@@ -170,7 +173,26 @@ describe('DocumentShelfControls', () => {
         expect(await screen.findByTestId('kb-workbench-archive-button')).toBeTruthy();
     });
 
+    it('says that a restored draft is still a draft', async () => {
+        actions.unarchive.mockResolvedValue({
+            success: true,
+            data: { document: { ...doc, status: 'draft' }, restoredToUnfiled: true },
+        });
+        const archived = { ...doc, status: 'archived' } as KbDocumentDto;
+        render(<DocumentShelfControls workId="work-1" document={archived} />);
+        await screen.findByTestId('kb-workbench-folder-breadcrumb');
+
+        fireEvent.click(screen.getByTestId('kb-workbench-restore-button'));
+
+        await waitFor(() =>
+            expect(toastMock.success).toHaveBeenCalledWith(
+                'restoredToUnfiledToast:{"title":"Refund policy"} restoredAsDraft',
+            ),
+        );
+    });
+
     it('reports a failed archive without changing the control', async () => {
+        takeReaderStateChange();
         actions.archive.mockResolvedValue({ success: false, error: 'nope' });
         render(<DocumentShelfControls workId="work-1" document={doc} />);
         await screen.findByTestId('kb-workbench-folder-breadcrumb');
@@ -179,6 +201,7 @@ describe('DocumentShelfControls', () => {
 
         await waitFor(() => expect(toastMock.error).toHaveBeenCalledWith('archiveFailed'));
         expect(screen.getByTestId('kb-workbench-archive-button')).toBeTruthy();
+        expect(takeReaderStateChange()).toBe(false);
     });
 
     it('reports an archive whose server action rejects and re-enables the control', async () => {

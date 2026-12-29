@@ -30,10 +30,14 @@ import {
     type TaskScopeKey,
     type TaskStatus,
 } from '@/lib/api/tasks';
+import type { WorkMemberRole } from '@/lib/api/enums';
 import { ApiResponseError } from '@/lib/api/server-api';
+import { workAPI } from '@/lib/api/work';
 import { getAuthFromCookie } from '@/lib/auth';
 import { ROUTES } from '@/lib/constants';
+import { isWorkReason } from '@/lib/runs/queued-reason';
 import { taskLabelsAfter, type TaskLabelChange } from '@/lib/tasks/task-labels.shared';
+import { isTaskPartRefusal, isTaskRepositoryRefusal } from '@/lib/tasks/task-refusal-text.shared';
 
 export async function createTaskAction(input: {
     title: string;
@@ -476,7 +480,12 @@ export async function unassignTaskFromScopeAction(
  * live run, report a park — travels in the return value.
  */
 export type RunTaskActionResult =
-    | { ok: true; run: RunTaskResult }
+    | {
+          ok: true;
+          run: RunTaskResult;
+          /** For a run its Work holds back: that Work, and what this person may do in it. */
+          work?: { id: string; role?: WorkMemberRole };
+      }
     | {
           ok: false;
           /** Machine code; `RUN_*` for the handled cases, `RUN_FAILED` otherwise. */
@@ -487,6 +496,22 @@ export type RunTaskActionResult =
           /** Present on RUN_ALREADY_IN_FLIGHT. */
           runId?: string;
       };
+
+/** Only for the link beside the reason, so a read that fails just leaves the link out. */
+async function workThatHolds(
+    run: RunTaskResult,
+): Promise<{ id: string; role?: WorkMemberRole } | null> {
+    const isHeldByWork = run.parked && isWorkReason(run.queuedReason);
+    if (!isHeldByWork) return null;
+    try {
+        const task = await tasksAPI.get(run.taskId);
+        if (!task?.workId) return null;
+        const { work } = await workAPI.get(task.workId);
+        return { id: work.id, role: work.userRole };
+    } catch {
+        return null;
+    }
+}
 
 function toRunFailure(err: unknown): RunTaskActionResult {
     if (err instanceof ApiResponseError) {
@@ -527,7 +552,8 @@ export async function runTaskAction(
         const run = await tasksAPI.run(id, agentId ?? null);
         revalidatePath('/tasks');
         revalidatePath(`/tasks/${id}`);
-        return { ok: true, run };
+        const work = await workThatHolds(run);
+        return { ok: true, run, ...(work ? { work } : {}) };
     } catch (err) {
         return toRunFailure(err);
     }
@@ -638,7 +664,15 @@ export async function getTaskPrStatusAction(
  */
 export type TaskDiffActionResult =
     | { ok: true; data: TaskDiff }
-    | { ok: false; code: 'NOT_FOUND' | 'PROVIDER_UNAVAILABLE' | 'DIFF_FAILED' };
+    | {
+          ok: false;
+          code:
+              | 'NOT_FOUND'
+              | 'NEEDS_WORK'
+              | 'REPOSITORY_CLOSED'
+              | 'PROVIDER_UNAVAILABLE'
+              | 'DIFF_FAILED';
+      };
 
 export async function getTaskDiffAction(
     id: string,
@@ -652,6 +686,8 @@ export async function getTaskDiffAction(
         return { ok: true, data: await tasksAPI.diff(id, opts) };
     } catch (err) {
         if (err instanceof ApiResponseError) {
+            if (isTaskPartRefusal(err.code)) return { ok: false, code: 'NEEDS_WORK' };
+            if (isTaskRepositoryRefusal(err.code)) return { ok: false, code: 'REPOSITORY_CLOSED' };
             if (err.statusCode === 404) return { ok: false, code: 'NOT_FOUND' };
             if (err.statusCode === 409) return { ok: false, code: 'PROVIDER_UNAVAILABLE' };
         }

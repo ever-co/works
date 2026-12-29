@@ -14,6 +14,8 @@ import {
     saveAgentActionTemplatesAction,
 } from '@/app/actions/fleet-session-git';
 import { Button } from '@/components/ui/button';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 
 /** The words a person writes in a template. The help text names them, so they stay as they are. */
 const PLACEHOLDERS = {
@@ -47,6 +49,7 @@ export function AgentFleetActionsSection({
 }) {
     const t = useTranslations('fleet.sessionGit.instructions');
     const tLabels = useTranslations('fleet.sessionGit.actions.labels');
+    const answerOf = useAnswerOf();
     const [data, setData] = useState<FleetAgentActionTemplates | null>(null);
     const [values, setValues] = useState<Record<FleetSessionActionId, string>>(
         {} as Record<FleetSessionActionId, string>,
@@ -78,12 +81,18 @@ export function AgentFleetActionsSection({
         const actions: Partial<Record<FleetSessionActionId, string | null>> = {};
         for (const id of FLEET_SESSION_ACTION_IDS)
             actions[id] = values[id]?.trim() ? values[id] : null;
-        const result = await saveAgentActionTemplatesAction(agentId, {
-            branchPrefix: prefix.trim() || null,
-            actions,
-            ...(expectedHash !== undefined ? { expectedHash } : {}),
-        });
+        const result = await answerOf(
+            saveAgentActionTemplatesAction(agentId, {
+                branchPrefix: prefix.trim() || null,
+                actions,
+                ...(expectedHash !== undefined ? { expectedHash } : {}),
+            }),
+        );
         setBusy(false);
+        if (isLostAnswer(result)) {
+            setMessage({ tone: 'error', text: result.error });
+            return;
+        }
         if (!result.success) {
             setMessage({ tone: 'error', text: result.hint ?? t('failed') });
             return;

@@ -61,7 +61,7 @@ When a build or deployment fails, the platform opens a **follow-up Task** on the
 
 ## Cost and budget
 
-Each Task's **Cost** section shows what its runs cost (an unpriced run reads _unknown_, never $0). The App Work's Overview shows this month's spend against the Work's own budget, with its costliest Tasks. Runs on an App Work are booked against that budget: when it is spent, a new run **waits** — it uses no gate attempt and opens no follow-up — and starts once the budget allows (a new period, a raised cap, or the budget removed).
+Each Task's **Cost** section shows what its runs cost (an unpriced run reads _unknown_, never $0), to the owner of the Task and to the members of its Work. The App Work's Overview shows this month's spend against the Work's own budget, with its costliest Tasks. Runs on an App Work are booked against that budget: when it is spent, a new run **waits** — it uses no gate attempt and opens no follow-up — and starts once the budget allows (a new period, a raised cap, or the budget removed).
 
 ## When the operator pauses changes
 

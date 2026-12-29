@@ -26,6 +26,7 @@ import {
     isSaveAccountOAuthProvider,
 } from '@/lib/anonymous/save-account-oauth';
 import { EVER_ID_SIGNED_OUT_PARAM, EVER_ID_SIGNED_OUT_VALUE } from '@/lib/auth/ever-id';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 
 interface LoginClientProps {
     availableSocialProviders: OAuthProvider[];
@@ -139,6 +140,7 @@ export function LoginClient({
     const t = useTranslations('auth.login');
     const tEverId = useTranslations('auth.everId');
     const tDemo = useTranslations('demo.login');
+    const answerOf = useAnswerOf();
     const [isPending, startTransition] = useTransition();
 
     // APW-12 — S7 ("Also sign out of Ever ID" came back) takes precedence over S6.
@@ -192,7 +194,10 @@ export function LoginClient({
         setShowResetSuccess(false);
 
         startTransition(async () => {
-            const response = await loginAction(formData.email, formData.password, redirectUrl);
+            const response = await answerOf(
+                loginAction(formData.email, formData.password, redirectUrl),
+                { canRepeat: true },
+            );
             if (response && !response.success) {
                 setError(response.error || t('errors.invalidCredentials'));
             }
@@ -207,7 +212,7 @@ export function LoginClient({
         setMagicLinkSentTo(null);
 
         startTransition(async () => {
-            const response = await issueMagicLink(magicLinkEmail);
+            const response = await answerOf(issueMagicLink(magicLinkEmail), { canRepeat: true });
             if (response.success) {
                 setMagicLinkSentTo(magicLinkEmail);
             } else {

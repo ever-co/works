@@ -14,8 +14,9 @@ Settings is laid out as a sidebar next to the page content. The sidebar has the 
 **Account**, **Organization**, **Ever Works** and **Integrations**, then a **Plugins** group, and **Safety** and
 **Danger Zone** pinned at the bottom.
 
-If the connection is lost while you save a webhook, an Environment, an e-mail address, a key or an invitation, the form
-keeps what you typed and a message says what to do: try again, or first check whether the change is already there.
+If the connection is lost while you save something in the settings, the page stays, the form keeps what you typed and a
+message says what to do: try again, or first check whether the change is already there. The same goes for the settings of
+a plugin, wherever its form opens.
 
 ## Account and platform
 
@@ -83,9 +84,10 @@ last 30 days first; moving to **Auto** also asks you to type the name of the row
 A row marked **Not enforced yet** shows a starting setting: your Agents keep working as they do today until you choose a
 rung for that row, or press **Enforce**. **Back to the starting setting** takes your choice away again.
 
-**What was stopped** lists the last 7, 30 or 90 days, with filters by rule, kind of work and Agent. A day with many
-identical stops is one line you can open. A held action on one of your computers waits in **My Decisions** and runs once
-you approve it. Any other held action does not run later by itself: move the rung, then let the Agent do it again.
+**What was stopped** lists the last 7, 30 or 90 days, with filters by rule, kind of work and Agent. Every line names its
+Agent, or says **Deleted agent** when it is gone. With more than 200 Agents, the filter has a search field. A day with
+many identical stops is one line you can open. A held action on one of your computers waits in **My Decisions** and runs
+once you approve it. Any other held action does not run later by itself: move the rung, then let the Agent do it again.
 
 To make one Agent more careful than the rest, open its **Safety** tab (`/agents/:id/safety`). It shows the same rows,
 starting from the workspace ladder, and only goes down: choose a lower rung and it holds that Agent alone, at once.
@@ -116,8 +118,18 @@ routing rules, per-Agent assignment — is described in
 numbered in the order they are used. Agents use the first account that works. When it is paused, has expired or its
 key was refused, the next calls use the one below it; the row marked **Used for the next call** is the one that answers now.
 
+A call doesn't have to fail for that. When the provider refuses the account in the middle of a run, because of its key,
+because no money is left on it or because it got too many requests, the same call is sent again with the next account of
+that provider, up to three accounts in all. An account without money is passed over for half an hour, one with too many
+requests for as long as the provider asks (a minute if it doesn't say), and then it is used first again. If no account
+answers, the run shows the first refusal.
+
 - **Add account** asks for a name and the provider's own secret fields, and checks the key with the provider before
   anything is saved. A stored key is never shown again, to anyone.
+- A key the provider refuses is never saved. When the provider gives no answer about it (it is down, busy or out of
+  money for this account), the dialog says so and offers **Try again** and **Save anyway**. A key saved that way reads
+  **Not checked yet**, agents use it, and it is checked again by itself within six hours, or at once with
+  **Check now**. **Replace key** works the same, and the old key stays in use until the new one is saved.
 - The menu of a row has **Move up**, **Move down**, **Check now**, **Rename**, **Replace key**, **Pause** and
   **Remove**. Replacing a key keeps the name, the place and the history of the account; removing one says first which
   account the calls use afterwards.
@@ -138,6 +150,10 @@ own settings under **Plugins**, as before.
 Choose both and click **Save default**; Agents use it from their next run. A model you type yourself is saved too, with
 a note when the provider doesn't list it. **Use the providers' own settings** removes the default, and each provider
 uses the model in its own settings under **Plugins** again.
+
+When the AI provider you choose has no key that works, the form says so and **Add a key** opens the dialog for it. You
+can save the default anyway. The model settings of an Agent show the same line, except for an Agent in a Work: the
+Work can hold a key of its own.
 
 An Agent with its own provider or model keeps it, and in a Work with its own AI provider that provider answers. Changing
 the default takes the same right as changing the accounts; everybody else in the workspace sees the value.
@@ -248,8 +264,9 @@ rather than guessed.
 | **By Mission**      | The spend of the Tasks each [Mission](./missions.md) raised. Everything else is **Not in a Mission**.         |
 | **By kind of cost** | Your own provider accounts, credits and add-ons. Every call belongs to exactly one of them.                   |
 
-The first two panels show the ten largest rows and an exact **Everything else** row; **See all** opens the full list. A
-Mission's name opens its runs in the run list. A kind of cost without a single call shows a dash and the reason, because
+The first two panels show the ten largest rows and an exact **Everything else** row; **See all** opens the full list. The
+name of a tool or a Mission opens its runs in the run list, over the same days. A tool without a link was only used
+outside runs, for example in a chat. A kind of cost without a single call shows a dash and the reason, because
 nothing was measured. Spend recorded before it was split this way is named apart under the last panel and is in none of
 the lists. When one panel cannot be read, it says so and is tried again alone.
 

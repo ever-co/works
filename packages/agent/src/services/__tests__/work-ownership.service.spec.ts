@@ -3,13 +3,13 @@ import { WorkOwnershipService } from '../work-ownership.service';
 import { WorkMemberRole } from '@src/entities/types';
 
 describe('WorkOwnershipService', () => {
-    let workRepository: { findByIdForAccess: jest.Mock };
-    let workMemberRepository: { findMember: jest.Mock };
+    let workRepository: { findByIdForAccess: jest.Mock; findIdsCreatedBy: jest.Mock };
+    let workMemberRepository: { findMember: jest.Mock; getAccessibleWorkIds: jest.Mock };
     let service: WorkOwnershipService;
 
     beforeEach(() => {
-        workRepository = { findByIdForAccess: jest.fn() };
-        workMemberRepository = { findMember: jest.fn() };
+        workRepository = { findByIdForAccess: jest.fn(), findIdsCreatedBy: jest.fn() };
+        workMemberRepository = { findMember: jest.fn(), getAccessibleWorkIds: jest.fn() };
         service = new WorkOwnershipService(workRepository as any, workMemberRepository as any);
     });
 
@@ -30,6 +30,20 @@ describe('WorkOwnershipService', () => {
                 jest.fn((r: WorkMemberRole) => hierarchy[role] >= hierarchy[r]),
         };
     };
+
+    it('lists the Works a person created or is a member of, and no other', async () => {
+        workRepository.findIdsCreatedBy.mockResolvedValue(['mine']);
+        workMemberRepository.getAccessibleWorkIds.mockResolvedValue(['joined', 'elsewhere']);
+
+        const viewable = await service.viewableWorkIds(['mine', 'joined', 'closed'], 'user-1');
+
+        expect([...viewable]).toEqual(['mine', 'joined']);
+        expect(workRepository.findIdsCreatedBy).toHaveBeenCalledWith('user-1', [
+            'mine',
+            'joined',
+            'closed',
+        ]);
+    });
 
     describe('ensureAccess', () => {
         it('throws NotFoundException with status:error envelope when work is missing', async () => {

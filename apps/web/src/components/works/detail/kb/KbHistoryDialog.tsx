@@ -8,6 +8,7 @@ import { useRouter } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
 import { useRelativeTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { Button } from '@/components/ui/button';
 import {
     getKbDocumentHistoryAction,
@@ -52,6 +53,7 @@ export function KbHistoryDialog({ workId, docId, path, open, onClose }: KbHistor
     const t = useTranslations('dashboard.workDetail.kb.history');
     const tKb = useTranslations('dashboard.workDetail.kb');
     const tUi = useTranslations('common.ui');
+    const answerOf = useAnswerOf();
     const relativeTimeText = useRelativeTimeText();
     const router = useRouter();
     const [state, setState] = useState<FetchState>({ status: 'idle' });
@@ -70,7 +72,9 @@ export function KbHistoryDialog({ workId, docId, path, open, onClose }: KbHistor
         let cancelled = false;
         setState({ status: 'loading' });
         void (async () => {
-            const result = await getKbDocumentHistoryAction({ workId, docId });
+            const result = await answerOf(getKbDocumentHistoryAction({ workId, docId }), {
+                canRepeat: true,
+            });
             if (cancelled) return;
             if (!result.success || !result.data) {
                 setState({
@@ -84,18 +88,20 @@ export function KbHistoryDialog({ workId, docId, path, open, onClose }: KbHistor
         return () => {
             cancelled = true;
         };
-    }, [open, workId, docId]);
+    }, [answerOf, open, workId, docId]);
 
     const onConfirmRestore = useCallback(() => {
         if (!activeSha) return;
         setRestoreError(null);
         startRestore(async () => {
-            const result = await restoreKbDocumentAction({
-                workId,
-                docId,
-                path,
-                commitSha: activeSha,
-            });
+            const result = await answerOf(
+                restoreKbDocumentAction({
+                    workId,
+                    docId,
+                    path,
+                    commitSha: activeSha,
+                }),
+            );
             if (!result.success) {
                 setRestoreError(result.error ?? tKb('workbench.history.failed'));
                 return;
@@ -103,7 +109,7 @@ export function KbHistoryDialog({ workId, docId, path, open, onClose }: KbHistor
             router.refresh();
             onClose();
         });
-    }, [activeSha, workId, docId, path, router, onClose, tKb]);
+    }, [answerOf, activeSha, workId, docId, path, router, onClose, tKb]);
 
     if (!open) return null;
 

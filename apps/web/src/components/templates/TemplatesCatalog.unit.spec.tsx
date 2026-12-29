@@ -1,5 +1,6 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
+import { lostConnection } from '@/lib/__tests__/lost-connection';
 import { TemplatesCatalog } from './TemplatesCatalog';
 
 /**
@@ -10,7 +11,10 @@ import { TemplatesCatalog } from './TemplatesCatalog';
 
 vi.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }));
 vi.mock('@/i18n/navigation', () => ({ Link: 'a', useRouter: () => ({ refresh: vi.fn() }) }));
-vi.mock('@/app/actions/dashboard/templates', () => ({}));
+const refreshTemplates = vi.hoisted(() => vi.fn());
+const toast = vi.hoisted(() => ({ success: vi.fn(), error: vi.fn() }));
+vi.mock('sonner', () => ({ toast }));
+vi.mock('@/app/actions/dashboard/templates', () => ({ refreshTemplates }));
 vi.mock('./CreateCustomTemplateDialog', () => ({ CreateCustomTemplateDialog: () => null }));
 
 describe('TemplatesCatalog on a phone', () => {
@@ -63,5 +67,13 @@ describe('TemplatesCatalog without a template to show', () => {
 
         expect(screen.getByText('empty.title')).toBeInTheDocument();
         expect(screen.queryByRole('alert')).toBeNull();
+    });
+
+    it('says so when the connection drops during a refresh', async () => {
+        refreshTemplates.mockRejectedValue(lostConnection());
+        renderEmptyCatalog(false);
+        fireEvent.click(screen.getByTitle('actions.refreshTemplates'));
+
+        await waitFor(() => expect(toast.error).toHaveBeenCalledWith('noAnswer'));
     });
 });

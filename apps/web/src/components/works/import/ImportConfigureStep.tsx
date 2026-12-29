@@ -574,7 +574,7 @@ export function ImportConfigureStep({
             </div>
 
             {/* Action Buttons */}
-            <div className="flex gap-3">
+            <div className="flex flex-col gap-3 @sm/main:flex-row">
                 <Button
                     onClick={onBack}
                     disabled={isPending}
