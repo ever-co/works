@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { updateItem } from '@/app/actions/dashboard/items';
 import type { ItemData } from '@/lib/api/types-only';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 import { fieldsSetByHandIn } from './FieldSetByHand';
 import { useItemsContext } from './ItemsContext';
 
@@ -56,7 +57,7 @@ export function useSavePicture(item: ItemData, onUpdate?: OnUpdate) {
             onUpdate?.({ images, ...fieldsSetByHandIn(result) });
             toast.success(successMessage);
         } catch (error) {
-            const reason = error instanceof Error ? error.message : t('updateError');
+            const reason = readableErrorMessage(error, t('updateError'));
             notSavedYet.current = picture;
             onUpdate?.({ images });
             sayNotSaved(picture, reason);

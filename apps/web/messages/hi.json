@@ -5043,7 +5043,7 @@
                 "ask": "किसी एजेंट से इसे ठीक करने को कहें",
                 "askNamed": "{agentName} से इसे ठीक करने को कहें",
                 "dialogTitle": "“{title}” ठीक करें",
-                "missingCount": "{count, plural, =1 {एक चीज़ नहीं है।} other {# चीज़ें नहीं हैं।}}",
+                "missingCount": "{count, plural, =1 {एक चीज़ नहीं है।} one {# चीज़ नहीं है।} other {# चीज़ें नहीं हैं।}}",
                 "unmute": "इन्हें फिर से चालू करें",
                 "attachOpen": "इससे जोड़ें…",
                 "attachTitle": "“{title}” जोड़ें",

@@ -12470,7 +12470,7 @@
                             "confirmButton": "Sebarkan ke tim terpilih",
                             "cancelButton": "Batal"
                         },
-                        "teamsNotLoaded": "Tim {provider} tidak dapat dimuat, jadi Anda tidak akan ditanya ke mana harus men-deploy."
+                        "teamsNotLoaded": "Tim {provider} tidak dapat dimuat, jadi Anda tidak akan ditanya ke mana Work ini akan disebarkan."
                     },
                     "updateRepository": {
                         "title": "Perbarui Repositori Work",

@@ -46,7 +46,7 @@ describeAreaStrings({
         ],
         'deliveryPosts.liveNoUrl': ['de', 'nl'],
     },
-    leafCount: 191,
+    leafCount: 197,
     numericValues: { count: 3 },
     requirePluralForms: true,
 });

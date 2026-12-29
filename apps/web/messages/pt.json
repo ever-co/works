@@ -5043,7 +5043,7 @@
                 "ask": "Pedir a um Agente que corrija",
                 "askNamed": "Pedir a {agentName} que corrija",
                 "dialogTitle": "Corrigir “{title}”",
-                "missingCount": "{count, plural, =1 {Falta uma coisa.} other {Faltam # coisas.}}",
+                "missingCount": "{count, plural, =1 {Falta uma coisa.} one {Falta # coisa.} other {Faltam # coisas.}}",
                 "unmute": "Voltar a ativá-los",
                 "attachOpen": "Vincular a…",
                 "attachTitle": "Vincular “{title}”",

@@ -168,7 +168,7 @@ export function MemoryReviewPanel() {
                                 // and every member may open those.
                                 document={{ ...doc, workId: doc.workId ?? null }}
                                 isOpenable
-                                className="block whitespace-normal wrap-break-word text-sm text-text dark:text-text-dark"
+                                className="block wrap-break-word text-sm text-text dark:text-text-dark"
                             />
                             <p
                                 dir="auto"

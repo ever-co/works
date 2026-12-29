@@ -7,6 +7,10 @@ vi.mock('next-intl/server', () => ({
     getTranslations: async (namespace: string) => (key: string) => `${namespace}.${key}`,
 }));
 
+vi.mock('next-intl', () => ({
+    useTranslations: (namespace: string) => (key: string) => `${namespace}.${key}`,
+}));
+
 vi.mock('@/i18n/navigation', () => ({
     Link: ({
         href,

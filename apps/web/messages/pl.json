@@ -10179,7 +10179,7 @@
                     "stopped": {
                         "failures": "Zatrzymano po {count, plural, one {# błędzie} few {# błędach z rzędu} many {# błędach z rzędu} other {# błędach z rzędu}}. Sprawdź ostatnie uruchomienia, a potem włącz harmonogram ponownie.",
                         "plan": "Zatrzymano: Twój plan nie obejmuje tego harmonogramu. Wybierz inny interwał albo płatność za użycie, a potem włącz go ponownie.",
-                        "source": "Zatrzymano: nie udało się odczytać ustawień tego Worka. Uruchom aktualizację ręcznie, a potem włącz harmonogram ponownie."
+                        "source": "Zatrzymano: nie udało się odczytać ustawień tego Work. Uruchom aktualizację ręcznie, a potem włącz harmonogram ponownie."
                     }
                 },
                 "actions": {

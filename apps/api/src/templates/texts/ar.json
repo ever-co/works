@@ -227,7 +227,7 @@
     },
     "notification-titles": {
         "aiCreditsDepleted": "نفد رصيد الذكاء الاصطناعي",
-        "aiProviderError": "خطأ من مزوّد الذكاء الاصطناعي",
+        "aiProviderError": "خطأ من مزود الذكاء الاصطناعي",
         "gitAuthExpired": "انتهت صلاحية تسجيل الدخول إلى Git",
         "generationFailed": "فشل التوليد",
         "importFailed": "فشل الاستيراد",
@@ -360,10 +360,10 @@
     },
     "notification-phrases": {
         "anAgent": "وكيل",
-        "aiProvider": "مزوّد الذكاء الاصطناعي",
-        "gitProvider": "مزوّد Git",
-        "noAiCredits": "لم يعد لدى مزوّد الذكاء الاصطناعي رصيد",
-        "aiProviderFailed": "أعاد مزوّد الذكاء الاصطناعي خطأ",
+        "aiProvider": "مزود الذكاء الاصطناعي",
+        "gitProvider": "مزود Git",
+        "noAiCredits": "لم يعد لدى مزود الذكاء الاصطناعي رصيد",
+        "aiProviderFailed": "أعاد مزود الذكاء الاصطناعي خطأ",
         "gitSignInExpired": "لم يعد تسجيل الدخول إلى Git صالحًا",
         "budgetUsedUp": "نفدت الميزانية",
         "noSignOfLife": "لم يُظهر التشغيل أي نشاط لفترة طويلة جدًا",

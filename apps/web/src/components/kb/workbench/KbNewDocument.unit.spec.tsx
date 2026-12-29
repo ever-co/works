@@ -79,7 +79,7 @@ describe('"New document" in the Knowledge Base of a Work', () => {
         fireEvent.change(title, { target: { value: 'Five rules' } });
         fireEvent.click(screen.getByTestId('kb-add-doc-confirm'));
 
-        expect(await screen.findByText('errorFallback')).toBeDefined();
+        expect(await screen.findByText('noAnswerToChange')).toBeDefined();
         expect(title.value).toBe('Five rules');
         expect(routerPush).not.toHaveBeenCalled();
     });

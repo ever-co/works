@@ -17,6 +17,7 @@ import {
 } from '../../database/repositories/task-side.repositories';
 import { GitFacadeService } from '../../facades/git.facade';
 import { TaskAgentReviewService } from '../task-agent-review.service';
+import { AgentReviewNotRunNotice } from '../agent-review-not-run.notice';
 import { agentReviewRunScope } from '../task-agent-review';
 import { TaskStatus, type Task } from '../../entities/task.entity';
 
@@ -334,8 +335,11 @@ describe('the reviewer stage cannot reach the merge-approval table', () => {
             AgentRunRepository.name,
             AgentRepository.name,
             GitFacadeService.name,
+            AgentReviewNotRunNotice.name,
         ]);
         expectNoMergeApprovalDependency(TaskAgentReviewService);
+        // The service it tells about a missing review must not reach that table either.
+        expectNoMergeApprovalDependency(AgentReviewNotRunNotice);
     });
 
     it('the dependency check above can actually fail — a forbidden dependency is detected', () => {
