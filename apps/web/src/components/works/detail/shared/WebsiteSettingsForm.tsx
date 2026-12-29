@@ -408,7 +408,7 @@ function CompactLayout({
     return (
         <div className="space-y-5">
             {/* Tabs */}
-            <div className="flex gap-1 p-1 bg-surface-secondary dark:bg-surface-secondary-dark rounded-lg">
+            <div className="grid grid-cols-2 sm:flex gap-1 p-1 bg-surface-secondary dark:bg-surface-secondary-dark rounded-lg">
                 {TABS.map(({ id, icon: Icon }) => (
                     <button
                         key={id}
