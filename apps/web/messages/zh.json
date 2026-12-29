@@ -4021,6 +4021,12 @@
                 "linkedPrNeedsAttention": "需要处理",
                 "guardRefusalTitle": "App Work 的变更防护阻止了此分支"
             },
+            "boardHidden": {
+                "show": "显示触发器任务",
+                "showTitle": "同时显示触发器未放到看板上的任务。",
+                "chip": "已隐藏",
+                "chipTitle": "触发器未将此任务放到看板上。"
+            },
             "boardSubtasks": {
                 "show": "显示子任务",
                 "showTitle": "每个子任务都有自己的卡片。关闭后，由父任务的卡片统计。",
@@ -17801,6 +17807,7 @@
                 "manual": "保留在积压任务中"
             },
             "detail": {
+                "olderTasks": "更早的任务在任务页面，打开“{name}”即可看到。",
                 "title": "触发器",
                 "fireNow": "立即触发",
                 "pause": "暂停",

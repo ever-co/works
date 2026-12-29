@@ -4052,6 +4052,12 @@
                 "linkedPrNeedsAttention": "à examiner",
                 "guardRefusalTitle": "La protection des modifications d’un App Work a bloqué cette branche"
             },
+            "boardHidden": {
+                "show": "Afficher les tâches des déclencheurs",
+                "showTitle": "Affiche aussi les tâches qu’un déclencheur garde hors du tableau.",
+                "chip": "Masquée",
+                "chipTitle": "Un déclencheur garde cette tâche hors du tableau."
+            },
             "boardSubtasks": {
                 "show": "Afficher les sous-tâches",
                 "showTitle": "Chaque sous-tâche a sa propre carte. Si l’option est désactivée, la carte de la tâche parente les compte.",
@@ -17831,6 +17837,7 @@
                 "manual": "Laisser en attente"
             },
             "detail": {
+                "olderTasks": "Les tâches plus anciennes sont sur la page Tâches quand « {name} » est activé.",
                 "title": "Déclencheur",
                 "fireNow": "Déclencher maintenant",
                 "pause": "Mettre en pause",

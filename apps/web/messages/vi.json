@@ -4021,6 +4021,12 @@
                 "linkedPrNeedsAttention": "cần chú ý",
                 "guardRefusalTitle": "Cơ chế bảo vệ thay đổi của một App Work đã chặn nhánh này"
             },
+            "boardHidden": {
+                "show": "Hiển thị Task từ trình kích hoạt",
+                "showTitle": "Hiện cả những Task mà trình kích hoạt không đưa lên bảng.",
+                "chip": "Đã ẩn",
+                "chipTitle": "Trình kích hoạt không đưa Task này lên bảng."
+            },
             "boardSubtasks": {
                 "show": "Hiển thị Task con",
                 "showTitle": "Mỗi Task con có thẻ riêng. Khi tắt, thẻ của Task cha sẽ đếm chúng.",
@@ -17801,6 +17807,7 @@
                 "manual": "Để lại trong Hàng đợi"
             },
             "detail": {
+                "olderTasks": "Các Task cũ hơn nằm ở trang Task khi bật “{name}”.",
                 "title": "Trình kích hoạt",
                 "fireNow": "Kích hoạt ngay",
                 "pause": "Tạm dừng",

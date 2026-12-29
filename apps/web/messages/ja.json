@@ -4021,6 +4021,12 @@
                 "linkedPrNeedsAttention": "要対応",
                 "guardRefusalTitle": "App Work の変更ガードがこのブランチをブロックしました"
             },
+            "boardHidden": {
+                "show": "トリガーのタスクを表示",
+                "showTitle": "トリガーがボードに載せていないタスクも表示します。",
+                "chip": "非表示",
+                "chipTitle": "トリガーがこのタスクをボードに載せていません。"
+            },
             "boardSubtasks": {
                 "show": "サブタスクを表示",
                 "showTitle": "サブタスクごとにカードを表示します。オフのときは、親タスクのカードに件数が表示されます。",
@@ -17801,6 +17807,7 @@
                 "manual": "バックログに残す"
             },
             "detail": {
+                "olderTasks": "古いタスクは、タスクページで「{name}」をオンにすると表示されます。",
                 "title": "トリガー",
                 "fireNow": "今すぐ発火",
                 "pause": "一時停止",

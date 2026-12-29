@@ -4021,6 +4021,12 @@
                 "linkedPrNeedsAttention": "richiede attenzione",
                 "guardRefusalTitle": "La protezione delle modifiche di un App Work ha bloccato questo branch"
             },
+            "boardHidden": {
+                "show": "Mostra i Task dei trigger",
+                "showTitle": "Mostra anche i Task che un trigger tiene fuori dalla bacheca.",
+                "chip": "Nascosto",
+                "chipTitle": "Un trigger tiene questo Task fuori dalla bacheca."
+            },
             "boardSubtasks": {
                 "show": "Mostra i sotto-task",
                 "showTitle": "Ogni sotto-task ha una scheda propria. Se è disattivato, li conta la scheda del task principale.",
@@ -17801,6 +17807,7 @@
                 "manual": "Lascia nel backlog"
             },
             "detail": {
+                "olderTasks": "I Task più vecchi sono nella pagina Task con «{name}» attivo.",
                 "title": "Trigger",
                 "fireNow": "Attiva ora",
                 "pause": "Metti in pausa",

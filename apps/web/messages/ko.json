@@ -4021,6 +4021,12 @@
                 "linkedPrNeedsAttention": "조치 필요",
                 "guardRefusalTitle": "App Work의 변경 가드가 이 브랜치를 차단했습니다"
             },
+            "boardHidden": {
+                "show": "트리거 작업 표시",
+                "showTitle": "트리거가 보드에 올리지 않은 작업도 표시합니다.",
+                "chip": "숨김",
+                "chipTitle": "트리거가 이 작업을 보드에 올리지 않습니다."
+            },
             "boardSubtasks": {
                 "show": "하위 작업 표시",
                 "showTitle": "하위 작업마다 카드를 따로 표시합니다. 끄면 상위 작업 카드에 개수가 표시됩니다.",
@@ -17801,6 +17807,7 @@
                 "manual": "대기열에 남겨두기"
             },
             "detail": {
+                "olderTasks": "이전 작업은 작업 페이지에서 ‘{name}’을(를) 켜면 볼 수 있습니다.",
                 "title": "트리거",
                 "fireNow": "지금 실행",
                 "pause": "일시중지",

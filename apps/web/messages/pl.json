@@ -4021,6 +4021,12 @@
                 "linkedPrNeedsAttention": "wymaga uwagi",
                 "guardRefusalTitle": "Ochrona zmian w App Work zablokowała tę gałąź"
             },
+            "boardHidden": {
+                "show": "Pokaż zadania z wyzwalaczy",
+                "showTitle": "Pokazuje też zadania, których wyzwalacz nie umieszcza na tablicy.",
+                "chip": "Ukryte",
+                "chipTitle": "Wyzwalacz nie umieszcza tego zadania na tablicy."
+            },
             "boardSubtasks": {
                 "show": "Pokaż podzadania",
                 "showTitle": "Każde podzadanie ma własną kartę. Gdy opcja jest wyłączona, liczy je karta zadania nadrzędnego.",
@@ -17801,6 +17807,7 @@
                 "manual": "Zostaw w backlogu"
             },
             "detail": {
+                "olderTasks": "Starsze zadania są na stronie Zadania, gdy włączysz „{name}”.",
                 "title": "Wyzwalacz",
                 "fireNow": "Uruchom teraz",
                 "pause": "Wstrzymaj",

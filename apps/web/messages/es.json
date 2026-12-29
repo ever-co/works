@@ -4052,6 +4052,12 @@
                 "linkedPrNeedsAttention": "requiere atención",
                 "guardRefusalTitle": "La protección de cambios de un App Work bloqueó esta rama"
             },
+            "boardHidden": {
+                "show": "Mostrar tareas de disparadores",
+                "showTitle": "Muestra también las tareas que un disparador deja fuera del tablero.",
+                "chip": "Oculta",
+                "chipTitle": "Un disparador deja esta tarea fuera del tablero."
+            },
             "boardSubtasks": {
                 "show": "Mostrar subtareas",
                 "showTitle": "Cada subtarea tiene su propia tarjeta. Si está desactivado, la tarjeta de la tarea principal las cuenta.",
@@ -17831,6 +17837,7 @@
                 "manual": "Dejar en Pendiente"
             },
             "detail": {
+                "olderTasks": "Las tareas más antiguas están en la página de Tareas con «{name}» activado.",
                 "title": "Disparador",
                 "fireNow": "Activar ahora",
                 "pause": "Pausar",

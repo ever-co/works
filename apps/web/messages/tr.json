@@ -4021,6 +4021,12 @@
                 "linkedPrNeedsAttention": "ilgi gerekiyor",
                 "guardRefusalTitle": "Bir App Work’ün değişiklik koruması bu dalı engelledi"
             },
+            "boardHidden": {
+                "show": "Tetikleyici görevlerini göster",
+                "showTitle": "Bir tetikleyicinin panoya koymadığı görevleri de gösterir.",
+                "chip": "Gizli",
+                "chipTitle": "Bir tetikleyici bu görevi panoya koymuyor."
+            },
             "boardSubtasks": {
                 "show": "Alt görevleri göster",
                 "showTitle": "Her alt görevin kendi kartı olur. Kapalıyken bunları üst görevin kartı sayar.",
@@ -17801,6 +17807,7 @@
                 "manual": "Bekleyenler’de bırak"
             },
             "detail": {
+                "olderTasks": "Daha eski görevler, “{name}” açıkken Görevler sayfasındadır.",
                 "title": "Tetikleyici",
                 "fireNow": "Şimdi tetikle",
                 "pause": "Duraklat",

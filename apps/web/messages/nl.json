@@ -4021,6 +4021,12 @@
                 "linkedPrNeedsAttention": "vraagt aandacht",
                 "guardRefusalTitle": "De wijzigingsbewaking van een App Work heeft deze branch geblokkeerd"
             },
+            "boardHidden": {
+                "show": "Taken van triggers tonen",
+                "showTitle": "Toont ook de taken die een trigger van het bord houdt.",
+                "chip": "Verborgen",
+                "chipTitle": "Een trigger houdt deze taak van het bord."
+            },
             "boardSubtasks": {
                 "show": "Subtaken tonen",
                 "showTitle": "Elke subtaak krijgt een eigen kaart. Staat dit uit, dan telt de kaart van de hoofdtaak ze.",
@@ -17801,6 +17807,7 @@
                 "manual": "In de backlog laten"
             },
             "detail": {
+                "olderTasks": "Oudere taken staan op de pagina Taken als “{name}” aan staat.",
                 "title": "Trigger",
                 "fireNow": "Nu activeren",
                 "pause": "Pauzeren",

@@ -4052,6 +4052,12 @@
                 "linkedPrNeedsAttention": "braucht Aufmerksamkeit",
                 "guardRefusalTitle": "Der Änderungsschutz eines App Works hat diesen Branch blockiert"
             },
+            "boardHidden": {
+                "show": "Trigger-Aufgaben anzeigen",
+                "showTitle": "Zeigt auch die Aufgaben, die ein Trigger vom Board fernhält.",
+                "chip": "Ausgeblendet",
+                "chipTitle": "Ein Trigger hält diese Aufgabe vom Board fern."
+            },
             "boardSubtasks": {
                 "show": "Unteraufgaben anzeigen",
                 "showTitle": "Jede Unteraufgabe bekommt eine eigene Karte. Ist das aus, zählt die Karte der übergeordneten Aufgabe sie.",
@@ -17831,6 +17837,7 @@
                 "manual": "Im Backlog lassen"
             },
             "detail": {
+                "olderTasks": "Ältere Aufgaben stehen auf der Aufgabenseite, wenn „{name}“ eingeschaltet ist.",
                 "title": "Trigger",
                 "fireNow": "Jetzt auslösen",
                 "pause": "Pausieren",
