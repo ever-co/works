@@ -2977,7 +2977,9 @@
                     "back": "Torna all'email",
                     "introduction": "Il {date}, {sender} ha scritto:",
                     "missing": "Non è stato possibile aprire l'email a cui vuoi rispondere. Aprila dalla posta in arrivo e premi di nuovo Rispondi.",
-                    "writeNew": "Scrivi una nuova email"
+                    "writeNew": "Scrivi una nuova email",
+                    "answersGoTo": "Le risposte vanno a {address}.",
+                    "answersCheck": "L’email è arrivata da {sender}, che è un altro dominio. Controlla che questo indirizzo sia giusto prima di rispondere."
                 },
                 "sender": {
                     "none": "Questo agente non ha ancora un indirizzo da cui inviare.",

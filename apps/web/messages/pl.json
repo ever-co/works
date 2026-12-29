@@ -2977,7 +2977,9 @@
                     "back": "Wróć do wiadomości",
                     "introduction": "{date} {sender} pisze:",
                     "missing": "Nie udało się otworzyć wiadomości, na którą chcesz odpowiedzieć. Otwórz ją ze skrzynki odbiorczej i ponownie kliknij „Odpowiedz”.",
-                    "writeNew": "Napisz nową wiadomość"
+                    "writeNew": "Napisz nową wiadomość",
+                    "answersGoTo": "Odpowiedzi trafiają na {address}.",
+                    "answersCheck": "Sam e-mail przyszedł z adresu {sender}, a to inna domena. Sprawdź, czy ten adres jest właściwy, zanim odpowiesz."
                 },
                 "sender": {
                     "none": "Ten agent nie ma jeszcze adresu, z którego może wysyłać.",

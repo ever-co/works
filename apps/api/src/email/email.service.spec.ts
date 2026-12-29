@@ -402,6 +402,8 @@ describe('EmailService.sendMessage pinned sending address (AW-05)', () => {
     const PINNED = { ...PRIMARY, id: 'addr-pinned', address: 'pinned@x.com', pluginId: 'resend' };
     const EXPLICIT = { ...PRIMARY, id: 'addr-explicit', address: 'explicit@x.com' };
     let owned: Record<string, Record<string, unknown>>;
+    let assigned: string[];
+    let answered: Record<string, unknown> | null;
     let inboxes: { findByAgentForUser: jest.Mock };
     let emailFacade: { send: jest.Mock };
     let drafts: { submit: jest.Mock };
@@ -417,8 +419,15 @@ describe('EmailService.sendMessage pinned sending address (AW-05)', () => {
                 findPrimaryOutboundForAgent: jest
                     .fn()
                     .mockResolvedValue({ emailAddressId: 'addr-primary' }),
+                findByAgent: jest.fn(async () =>
+                    assigned.map((emailAddressId) => ({ emailAddressId })),
+                ),
             } as never,
-            {} as never,
+            {
+                findByIdAndUserId: jest.fn(async (_id: string, userId: string) =>
+                    userId === 'user-1' ? answered : null,
+                ),
+            } as never,
             emailFacade as never,
             { findByIdAndUser: jest.fn().mockResolvedValue({ id: 'agent-1' }) } as never,
             drafts as never,
@@ -430,6 +439,8 @@ describe('EmailService.sendMessage pinned sending address (AW-05)', () => {
 
     beforeEach(() => {
         owned = { 'addr-primary': PRIMARY, 'addr-pinned': PINNED, 'addr-explicit': EXPLICIT };
+        assigned = ['addr-primary', 'addr-explicit'];
+        answered = null;
         inboxes = {
             findByAgentForUser: jest.fn().mockResolvedValue({
                 id: 'inbox-1',
@@ -510,35 +521,119 @@ describe('EmailService.sendMessage pinned sending address (AW-05)', () => {
         );
     });
 
-    describe('getSender, what the composer shows', () => {
+    describe('getSenders, what the composer shows', () => {
         it('names the pinned address, the one a mail without fromAddressId leaves from', async () => {
-            await expect(build().getSender('user-1', 'agent-1')).resolves.toEqual({
+            const { sender, choices } = await build().getSenders('user-1', 'agent-1');
+            expect(sender).toEqual({
                 id: 'addr-pinned',
                 address: 'pinned@x.com',
                 canSend: true,
             });
+            expect(choices.map(({ address }) => address)).toEqual([
+                'pinned@x.com',
+                'primary@x.com',
+                'explicit@x.com',
+            ]);
+        });
+
+        it('offers no address that cannot send or belongs to somebody else', async () => {
+            assigned = ['addr-primary', 'addr-explicit', 'addr-of-somebody-else'];
+            owned['addr-explicit'] = { ...EXPLICIT, direction: 'inbound' };
+            owned['addr-primary'] = { ...PRIMARY, disabledAt: new Date() };
+
+            const { choices } = await build().getSenders('user-1', 'agent-1');
+            expect(choices.map(({ id }) => id)).toEqual(['addr-pinned']);
         });
 
         it('says that an address without its confirmation cannot send yet', async () => {
             owned['addr-pinned'] = { ...PINNED, verified: false };
-            await expect(build().getSender('user-1', 'agent-1')).resolves.toMatchObject({
-                address: 'pinned@x.com',
-                canSend: false,
+            await expect(build().getSenders('user-1', 'agent-1')).resolves.toMatchObject({
+                sender: { address: 'pinned@x.com', canSend: false },
             });
         });
 
         it('answers null when the Agent has no address to send from', async () => {
             owned = {};
-            await expect(build().getSender('user-1', 'agent-1')).resolves.toBeNull();
+            await expect(build().getSenders('user-1', 'agent-1')).resolves.toEqual({
+                sender: null,
+                choices: [],
+            });
         });
 
         it('answers 404 for an Agent of somebody else', async () => {
             const service = build();
             const agents = Reflect.get(service, 'agents') as { findByIdAndUser: jest.Mock };
             agents.findByIdAndUser.mockResolvedValue(null);
-            await expect(service.getSender('user-2', 'agent-1')).rejects.toBeInstanceOf(
+            await expect(service.getSenders('user-2', 'agent-1')).rejects.toBeInstanceOf(
                 NotFoundException,
             );
+        });
+    });
+
+    describe('an answer', () => {
+        const ANSWERED = {
+            id: 'mail-1',
+            agentId: 'agent-1',
+            emailAddressId: 'addr-explicit',
+            direction: 'inbound',
+            from: 'Shop <noreply@shop.example.com>',
+            toAddresses: ['explicit@x.com'],
+            replyToAddresses: ['nina@example.org'],
+        };
+        const answer = {
+            agentId: 'agent-1',
+            subject: 'Re: Hi',
+            bodyText: 'Hello',
+            inReplyToMessageId: 'mail-1',
+        };
+        const sentTo = () => emailFacade.send.mock.calls[0][0].to;
+
+        beforeEach(() => {
+            answered = { ...ANSWERED };
+        });
+
+        it('goes to the address the sender asked for', async () => {
+            await build().sendMessage('user-1', answer);
+            expect(sentTo()).toEqual(['nina@example.org']);
+        });
+
+        it('goes to the sender when the email asks for nothing', async () => {
+            answered = { ...ANSWERED, replyToAddresses: null };
+            await build().sendMessage('user-1', answer);
+            expect(sentTo()).toEqual(['noreply@shop.example.com']);
+        });
+
+        it('goes to the recipient the caller names, whatever the email asks for', async () => {
+            await build().sendMessage('user-1', { ...answer, to: ['ada@x.com'] });
+            expect(sentTo()).toEqual(['ada@x.com']);
+        });
+
+        it('is refused when no address can be read', async () => {
+            answered = { ...ANSWERED, from: 'somebody', replyToAddresses: null };
+            await expect(build().sendMessage('user-1', answer)).rejects.toBeInstanceOf(
+                BadRequestException,
+            );
+            expect(emailFacade.send).not.toHaveBeenCalled();
+        });
+
+        it('leaves from the address the email came to, unless one is pinned', async () => {
+            await build(false).sendMessage('user-1', answer);
+            await build().sendMessage('user-1', answer);
+
+            const senders = emailFacade.send.mock.calls.map(([mail]) => mail.from);
+            expect(senders).toEqual(['explicit@x.com', 'pinned@x.com']);
+        });
+
+        it('leaves from the primary address when the other one may not send', async () => {
+            assigned = ['addr-primary'];
+            await build(false).sendMessage('user-1', answer);
+            expect(emailFacade.send.mock.calls[0][0].from).toBe('primary@x.com');
+        });
+
+        it('leaves from the primary address while the other one waits for its confirmation', async () => {
+            owned['addr-explicit'] = { ...EXPLICIT, verified: false };
+            await build(false).sendMessage('user-1', answer);
+            expect(emailFacade.send.mock.calls[0][0].from).toBe('primary@x.com');
         });
     });
 

@@ -34,7 +34,11 @@ export interface AgentSendEmailInput {
     agentId: string;
     workId?: string;
     taskId?: string;
-    to: string[];
+    /**
+     * Left out only together with `inReplyToMessageId`: the answer then goes where the sender of
+     * that message asked for it (`Reply-To`), else to the sender.
+     */
+    to?: string[];
     cc?: string[];
     subject: string;
     /** Plain-text body. Optional when `template` is supplied (rendered then). */

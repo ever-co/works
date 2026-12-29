@@ -30,6 +30,7 @@ const ANSWERED: AnsweredMail = {
     direction: 'inbound',
     from: 'maria@example.com',
     toAddresses: ['support@example.com'],
+    replyTo: [],
     subject: 'Broken lamp',
     bodyText: 'My lamp is broken.',
     bodyHtml: null,
@@ -127,6 +128,42 @@ describe('Composer: the reply to an email', () => {
 
         await waitFor(() => expect(messageField().value).toContain('> My lamp is broken.'));
         expect(window.localStorage).toHaveLength(0);
+    });
+
+    it('goes to the address the sender asked for, with both named when that is elsewhere', () => {
+        const answered = { ...ANSWERED, replyTo: ['nina@example.org'] };
+        show(<Composer agentId="agent-1" sender={SENDER} answered={answered} />);
+
+        const recipient = screen.getByLabelText('To');
+        expect(recipient).toHaveValue('nina@example.org');
+        const note = screen.getByRole('note');
+        expect(note).toHaveTextContent('Answers go to nina@example.org.');
+        expect(note).toHaveTextContent('maria@example.com');
+
+        fireEvent.change(recipient, { target: { value: 'maria@example.com' } });
+        expect(screen.queryByRole('note')).toBeNull();
+    });
+
+    it('leaves from the address the person picks', async () => {
+        const sales = { id: 'address-2', address: 'sales@example.com', canSend: true };
+        const choices = [SENDER, sales];
+        show(
+            <Composer
+                agentId="agent-1"
+                sender={SENDER}
+                senderChoices={choices}
+                answered={ANSWERED}
+            />,
+        );
+        expect(screen.getByLabelText('From')).toHaveValue('address-1');
+
+        await userEvent.selectOptions(screen.getByLabelText('From'), 'sales@example.com');
+        await userEvent.click(screen.getByRole('button', { name: 'Send' }));
+
+        expect(sendAgentEmailAction).toHaveBeenCalledWith(
+            'agent-1',
+            expect.objectContaining({ fromAddressId: 'address-2' }),
+        );
     });
 
     it('says what is missing when the Agent cannot send', () => {

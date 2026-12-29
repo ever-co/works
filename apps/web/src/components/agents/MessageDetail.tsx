@@ -1,9 +1,10 @@
 import { useTranslations } from 'next-intl';
 import type { EmailMessageDetail } from '@/lib/api/email-addresses';
-import { canReplyTo } from '@/lib/agent-mail-reply';
+import { answeredMailOf, answersElsewhereOf, canReplyTo } from '@/lib/agent-mail-reply';
 import { ShowDateTime } from '@/components/ui/show-datetime';
 import { TextArrow } from '@/components/ui/text-arrow';
 import { Link } from '@/i18n/navigation';
+import { AnswersElsewhereNote } from './AnswersElsewhereNote';
 
 interface Props {
     agentId: string;
@@ -18,6 +19,7 @@ interface Props {
 export function MessageDetail({ agentId, message }: Props) {
     const t = useTranslations('dashboard.agentsPage.agentInbox');
     const when = message.receivedAt ?? message.sentAt ?? message.createdAt;
+    const answers = answersElsewhereOf(answeredMailOf(message));
     return (
         <div className="space-y-4">
             <div className="flex items-center justify-between gap-4">
@@ -64,6 +66,7 @@ export function MessageDetail({ agentId, message }: Props) {
                         </div>
                     ) : null}
                 </div>
+                {answers && <AnswersElsewhereNote answers={answers} />}
             </header>
 
             {message.bodyHtml ? (

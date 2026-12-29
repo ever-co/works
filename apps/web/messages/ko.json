@@ -2977,7 +2977,9 @@
                     "back": "이메일로 돌아가기",
                     "introduction": "{date}에 {sender} 님이 작성:",
                     "missing": "회신하려는 이메일을 열 수 없습니다. 받은편지함에서 이메일을 열고 회신을 다시 누르세요.",
-                    "writeNew": "새 이메일 작성"
+                    "writeNew": "새 이메일 작성",
+                    "answersGoTo": "답장은 {address} 주소로 전송됩니다.",
+                    "answersCheck": "이메일 자체는 다른 도메인인 {sender}에서 왔습니다. 답장하기 전에 이 주소가 맞는지 확인하세요."
                 },
                 "sender": {
                     "none": "이 에이전트에는 아직 보내는 주소가 없습니다.",

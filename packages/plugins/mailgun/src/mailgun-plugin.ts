@@ -438,9 +438,12 @@ export class MailgunPlugin implements IEmailOutboundPlugin, IEmailInboundPlugin 
 		};
 		const messageIdHeader = normalizeMessageId(header('message-id'));
 		// Quote-aware: a display name may itself contain a comma.
-		const cc = splitAddressList(header('cc') ?? '')
-			.map((part) => (angleAddress(part.trim()) ?? part).trim())
-			.filter((address) => address.length > 0 && address.includes('@'));
+		const mailboxesOf = (name: string): string[] =>
+			splitAddressList(header(name) ?? '')
+				.map((part) => (angleAddress(part.trim()) ?? part).trim())
+				.filter((address) => address.length > 0 && address.includes('@'));
+		const cc = mailboxesOf('cc');
+		const replyTo = mailboxesOf('reply-to');
 		const inReplyTo = parseMessageIdList(header('in-reply-to'))[0];
 		const references = parseMessageIdList(header('references'));
 		return {
@@ -450,6 +453,7 @@ export class MailgunPlugin implements IEmailOutboundPlugin, IEmailInboundPlugin 
 			to: parseAddressList(recipient),
 			// EW-P4-3 — Cc is recorded (never routed on).
 			...(cc.length > 0 ? { cc } : {}),
+			...(replyTo.length > 0 ? { replyTo } : {}),
 			subject: str('subject') ?? '',
 			bodyText: str('body-plain') ?? str('stripped-text') ?? '',
 			bodyHtml: str('body-html') ?? str('stripped-html'),

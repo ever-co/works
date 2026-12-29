@@ -1,5 +1,6 @@
 import { createHash } from 'crypto';
 import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
+import { replyToAddresses } from '@ever-works/plugin';
 import {
     TenantEmailAddressRepository,
     AgentEmailAssignmentRepository,
@@ -34,8 +35,9 @@ import { NotificationService } from './notification.service';
 /**
  * The sender's texts as PostgreSQL can store and query them: the subject and
  * bodies without the NUL character, the sender address, the provider's message
- * id and the threading ids with U+FFFD in its place. The checks, the lookups,
- * the stored message and the Task all read this copy.
+ * id and the threading ids with U+FFFD in its place, and of `Reply-To` only the
+ * plain addresses. The checks, the lookups, the stored message and the Task all
+ * read this copy.
  */
 function withStorableTexts(
     payload: AgentInboundEmailDispatchPayload,
@@ -43,6 +45,7 @@ function withStorableTexts(
     return {
         ...payload,
         from: optionalTextWithNulMarked(payload.from),
+        replyTo: replyToAddresses(payload.replyTo),
         subject: optionalTextWithoutNul(payload.subject),
         bodyText: optionalTextWithoutNul(payload.bodyText),
         bodyHtml: optionalTextWithoutNul(payload.bodyHtml),
@@ -526,6 +529,7 @@ export class DefaultInboundEmailDispatcher implements AgentInboundEmailDispatche
                 subject: payload.subject,
                 bodyText: payload.bodyText,
                 from: payload.from,
+                ...(payload.replyTo?.length ? { replyTo: payload.replyTo } : {}),
                 // One trusted-sender rule for new emails and replies alike.
                 senderTrusted: await this.senderTrusted(payload, address, message.id),
                 // EW-P4-3 — the Task lives where the receiving address does.
@@ -866,6 +870,7 @@ export class DefaultInboundEmailDispatcher implements AgentInboundEmailDispatche
             // row is stamped with the receiving address's tenant / organization
             // (a public webhook has no request scope to stamp it from).
             ccAddresses: payload.cc?.length ? payload.cc.slice(0, MAX_INBOUND_CC) : null,
+            replyToAddresses: payload.replyTo?.length ? [...payload.replyTo] : null,
             metadata: boundInboundMetadata(payload.metadata),
             attachments,
             tenantId: address.tenantId ?? null,
