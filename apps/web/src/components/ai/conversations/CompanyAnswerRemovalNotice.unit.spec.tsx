@@ -1,5 +1,6 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { globSync } from 'node:fs';
 import { resolve } from 'node:path';
+import en from '../../../../messages/en.json';
 import { render, screen } from '@testing-library/react';
 import { DISPLAY_ONLY_CONTEXT } from '@ever-works/contracts';
 import { createTranslator, NextIntlClientProvider } from 'next-intl';
@@ -9,15 +10,9 @@ import {
     type CompanyAnswerRemoval,
 } from './CompanyAnswerRemovalNotice';
 
-const directory = resolve(import.meta.dirname, '../../../../messages');
 const reasons = ['access', 'projects', 'tasks', 'documents', 'messages', 'employees'] as const;
 
-function messages(locale: string) {
-    const raw = readFileSync(resolve(directory, locale + '.json'), 'utf8');
-    return JSON.parse(raw).organizations.settings.companySi.removed as Record<string, string>;
-}
-
-const english = messages('en');
+const english = en.organizations.settings.companySi.removed;
 const handling = DISPLAY_ONLY_CONTEXT;
 function view(notice: unknown) {
     return (
@@ -77,12 +72,13 @@ it('ignores live answers, incomplete receipts and malformed or extra fields', ()
     expect(get).not.toHaveBeenCalled();
 });
 
-it('provides six distinct static removal notices in every shipped language', () => {
-    const files = readdirSync(directory).filter((file) => file.endsWith('.json'));
+it('provides six distinct static removal notices in every shipped language', async () => {
+    const files = globSync('*.json', { cwd: resolve(import.meta.dirname, '../../../../messages') });
     expect(files).toContain('en.json');
     for (const file of files) {
         const locale = file.slice(0, -5);
-        const copy = messages(locale);
+        const { default: catalogue } = await import(`../../../../messages/${locale}.json`);
+        const copy: Record<string, string> = catalogue.organizations.settings.companySi.removed;
         expect(Object.keys(copy).sort()).toEqual([...reasons].sort());
         const t = createTranslator({ locale, messages: copy });
         const lines = reasons.map((reason) => t(reason));
