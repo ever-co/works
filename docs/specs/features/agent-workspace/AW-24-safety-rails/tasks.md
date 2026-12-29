@@ -407,6 +407,8 @@ _Delivers spec FR-21 … FR-30: an action held by the ladder is stored verbatim,
       `WORKSPACE_CANCEL_IN_FLIGHT`, `SAFETY_HELD_ACTION_EXECUTED`, `SAFETY_REFUSAL_SUMMARY`.
       **No migration** — `actionType` is a free `varchar(50)`; the enum is a TypeScript-side
       constraint only.
+      _Shipped so far:_ `SAFETY_RUNG_CHANGED`, written by `AutonomyGrantService` for a changed and
+      for a withdrawn rung. The other five wait for the parts that would write them.
       **Modify** the ladder and pause services to emit them via
       `packages/agent/src/activity-log/activity-log.service.ts`. Individual refusals emit **nothing**;
       only the hourly collapsed summary does (FR-68).

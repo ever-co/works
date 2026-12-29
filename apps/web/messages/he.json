@@ -6671,7 +6671,8 @@
                     "integrationWrite": "כתיבה דרך אינטגרציה",
                     "integrationKeyCreated": "מפתח אינטגרציה נוצר",
                     "integrationKeyRotated": "מפתח אינטגרציה הוחלף",
-                    "integrationKeyRevoked": "מפתח אינטגרציה בוטל"
+                    "integrationKeyRevoked": "מפתח אינטגרציה בוטל",
+                    "safetyRungChanged": "רמת הבטיחות השתנתה"
                 },
                 "statuses": {
                     "allStatuses": "כל הסטטוסים",
@@ -6921,6 +6922,7 @@
                 "deploymentCompleted": "<b>{actor}</b> · {status, select, pending {נכנסה לתור פריסה של} in_progress {התחילה פריסה של} failed {נכשלה פריסה של} cancelled {הופסקה פריסה של} other {הושלמה פריסה של}} {hasWork, select, yes {„{work}”} other {Work}}",
                 "generationCompleted": "<b>{actor}</b> · {status, select, pending {נכנס לתור ייצור של} in_progress {התחיל ייצור של} failed {נכשל ייצור של} cancelled {הופסק ייצור של} other {הושלם ייצור של}} {hasWork, select, yes {„{work}”} other {Work}}",
                 "memoryFolderSynced": "<b>{actor}</b> · סונכרנה {hasSubject, select, yes {תיקיית ה-Memory „{subject}”} other {תיקיית Memory}}",
+                "safetyRungChanged": "<b>{actor}</b> · „{category, select, read_external {גלישה באינטרנט} write_internal {כתיבה בתוך סביבת העבודה} write_destructive {מחיקה ללא עותק} message_internal {הודעות לצוות שלי} message_external {אימייל לאנשים מבחוץ} publish_external {פרסום או מיזוג} spend_metered {הוצאת קרדיטים} spend_commitment {קנייה, החזר והעברת כסף} access_grant {הרחבת הגישה של עצמו} machine_run {הרצת פקודות במחשב} machine_admin {שינוי במחשב} agent_fanout {גיוס סוכנים, הגדרת תזמונים} other {סוג עבודה}}” שונה מ„{before, select, off {כבוי} draft {טיוטה} ask {שואל קודם} auto {אוטומטי} start {הגדרת ההתחלה} other {רמה אחרת}}” ל„{after, select, off {כבוי} draft {טיוטה} ask {שואל קודם} auto {אוטומטי} start {הגדרת ההתחלה} other {רמה אחרת}}”{scope, select, agent {{hasAgent, select, yes { עבור {agent}} other { עבור סוכן אחד}}} other {}}{hasNote, select, yes {: „{note}”} other {}}",
                 "appSpecNewerAccepted": "<b>{actor}</b> · אושר {hasVersion, select, yes {קובץ App spec בגרסה {version}} other {קובץ App spec חדש יותר}} כפי שהוא נקרא{hasWork, select, yes { עבור „{work}”} other {}}"
             },
             "seen": {

@@ -7074,7 +7074,8 @@
                     "integrationWrite": "Integration Write",
                     "integrationKeyCreated": "Integration Key Created",
                     "integrationKeyRotated": "Integration Key Rotated",
-                    "integrationKeyRevoked": "Integration Key Revoked"
+                    "integrationKeyRevoked": "Integration Key Revoked",
+                    "safetyRungChanged": "Safety Level Changed"
                 },
                 "statuses": {
                     "allStatuses": "All Statuses",
@@ -7324,6 +7325,7 @@
                 "deploymentCompleted": "<b>{actor}</b> {status, select, pending {queued a deployment of} in_progress {started deploying} failed {could not deploy} cancelled {stopped deploying} other {deployed}} {hasWork, select, yes {“{work}”} other {a Work}}",
                 "generationCompleted": "<b>{actor}</b> {status, select, pending {queued generation for} in_progress {started generating} failed {could not generate} cancelled {stopped generating} other {finished generating}} {hasWork, select, yes {“{work}”} other {a Work}}",
                 "memoryFolderSynced": "<b>{actor}</b> synced {hasSubject, select, yes {the memory folder “{subject}”} other {a memory folder}}",
+                "safetyRungChanged": "<b>{actor}</b> changed “{category, select, read_external {Browse the web} write_internal {Write inside the workspace} write_destructive {Delete without a copy} message_internal {Message my team} message_external {Email people outside} publish_external {Publish or merge} spend_metered {Spend credits} spend_commitment {Buy, refund, move money} access_grant {Widen its own access} machine_run {Run commands on a computer} machine_admin {Change a computer} agent_fanout {Hire agents, set schedules} other {a kind of work}}” from {before, select, off {Off} draft {Draft} ask {Ask} auto {Auto} start {the starting setting} other {another level}} to {after, select, off {Off} draft {Draft} ask {Ask} auto {Auto} start {the starting setting} other {another level}}{scope, select, agent {{hasAgent, select, yes { for {agent}} other { for one Agent}}} other {}}{hasNote, select, yes {: “{note}”} other {}}",
                 "appSpecNewerAccepted": "<b>{actor}</b> accepted {hasVersion, select, yes {a version {version} App spec file} other {a newer App spec file}} as it is read{hasWork, select, yes { for “{work}”} other {}}"
             },
             "seen": {

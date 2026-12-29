@@ -27,6 +27,7 @@ export * from './safety-gate.service';
 export * from './safety-state.cache';
 export * from './autonomy-grant.repository';
 export * from './autonomy-grant.service';
+export * from './rung-change-activity';
 export * from './rail-refusal.repository';
 export * from './rail-refusal.service';
 export * from './workspace-pause.repository';

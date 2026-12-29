@@ -196,6 +196,32 @@ describe('FeedRow', () => {
             { hasVersion: 'no', hasWork: 'no' },
             'Ivy accepted a newer App spec file as it is read',
         ],
+        [
+            'safetyRungChanged',
+            {
+                category: 'message_external',
+                before: 'ask',
+                after: 'draft',
+                scope: 'agent',
+                hasAgent: 'yes',
+                agent: 'Scout',
+                hasNote: 'yes',
+                note: 'After the wrong offer',
+            },
+            'Ivy changed “Email people outside” from Ask to Draft for Scout: “After the wrong offer”',
+        ],
+        [
+            'safetyRungChanged',
+            {
+                category: 'machine_run',
+                before: 'start',
+                after: 'auto',
+                scope: 'workspace',
+                hasAgent: 'no',
+                hasNote: 'no',
+            },
+            'Ivy changed “Run commands on a computer” from the starting setting to Auto',
+        ],
     ];
 
     it.each(narrationFixtures)('formats %s with %j', (key, params, expected) => {
@@ -229,6 +255,14 @@ describe('FeedRow', () => {
                         hasVersion: 'yes',
                         to: 'done',
                         status: 'completed',
+                        category: 'access_grant',
+                        before: 'ask',
+                        after: 'off',
+                        scope: 'agent',
+                        agent: 'Scout',
+                        hasAgent: 'yes',
+                        note: 'N',
+                        hasNote: 'yes',
                     },
                 },
             });

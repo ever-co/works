@@ -84,6 +84,10 @@ last 30 days first; moving to **Auto** also asks you to type the name of the row
 A row marked **Not enforced yet** shows a starting setting: your Agents keep working as they do today until you choose a
 rung for that row, or press **Enforce**. **Back to the starting setting** takes your choice away again.
 
+Every change of a rung, for the workspace or for one Agent, is one line in [Activity](./activity.md): who changed it,
+which kind of work, from which rung to which, and the note when there is one. Choosing the rung a row already has writes
+nothing.
+
 **What was stopped** lists the last 7, 30 or 90 days, with filters by rule, kind of work and Agent. Every line names its
 Agent, or says **Deleted agent** when it is gone. With more than 200 Agents, the filter has a search field. A day with
 many identical stops is one line you can open. A held action on one of your computers waits in **My Decisions** and runs
