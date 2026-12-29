@@ -57,8 +57,8 @@ export default function RegisterForm({
     // keeps the message a user reads BEFORE submit identical to the one they
     // would otherwise have read after.
     const tv = useTranslations('validation.auth');
-    const [isPending, startTransition] = useTransition();
     const answerOf = useAnswerOf();
+    const [isPending, startTransition] = useTransition();
     const router = useRouter();
 
     const [formData, setFormData] = useState({

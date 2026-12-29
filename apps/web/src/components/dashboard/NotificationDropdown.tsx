@@ -27,6 +27,7 @@ import {
 import { notificationsHref } from '@/components/notifications/notifications-view';
 import { HeaderCountBadge } from './HeaderCountBadge';
 import { ROUTES } from '@/lib/constants';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 
 interface NotificationDropdownProps {
     className?: string;
@@ -42,6 +43,7 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
     const tMuted = useTranslations('dashboard.mutedNotifications');
     const tCommon = useTranslations('common.ui');
     const wordsOf = useNotificationWords();
+    const answerOf = useAnswerOf();
     const router = useRouter();
     const [isOpen, setIsOpen] = useState(false);
     const [notifications, setNotifications] = useState<Notification[]>([]);
@@ -201,7 +203,7 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
     }, [isOpen]);
 
     const handleMarkAsRead = async (notificationId: string) => {
-        const result = await markNotificationAsRead(notificationId);
+        const result = await answerOf(markNotificationAsRead(notificationId), { canRepeat: true });
         if (result.success) {
             setNotifications((prev) =>
                 prev.map((n) => (n.id === notificationId ? { ...n, isRead: true } : n)),
@@ -215,16 +217,18 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
     };
 
     const handleMarkAllAsRead = async () => {
-        const result = await markAllNotificationsAsRead();
+        const result = await answerOf(markAllNotificationsAsRead(), { canRepeat: true });
         if (result.success) {
             setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })));
             setUnreadCount(0);
             announceNotificationsChange('bell', { kind: 'allRead' });
+        } else if (result.error) {
+            toast.error(result.error);
         }
     };
 
     const handleDismiss = async (notificationId: string) => {
-        const result = await dismissNotification(notificationId);
+        const result = await answerOf(dismissNotification(notificationId), { canRepeat: true });
         if (result.success) {
             setNotifications((prev) => prev.filter((n) => n.id !== notificationId));
             const notification = notifications.find((n) => n.id === notificationId);

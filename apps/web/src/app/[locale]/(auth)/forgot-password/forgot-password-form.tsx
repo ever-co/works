@@ -9,10 +9,12 @@ import { Button } from '@/components/ui/button';
 import { ROUTES } from '@/lib/constants';
 import { forgotPassword as forgotPasswordAction } from '@/app/actions/auth';
 import { useEarlyInput } from '@/lib/hooks/use-early-input';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 
 export default function ForgotPasswordForm() {
     const [isPending, startTransition] = useTransition();
     const t = useTranslations('auth.forgotPassword');
+    const answerOf = useAnswerOf();
     const [email, setEmail] = useState('');
     const formRef = useEarlyInput((textOf) => setEmail(textOf('email')));
     const [error, setError] = useState('');
@@ -24,7 +26,7 @@ export default function ForgotPasswordForm() {
 
         startTransition(() => {
             void (async () => {
-                const response = await forgotPasswordAction(email);
+                const response = await answerOf(forgotPasswordAction(email), { canRepeat: true });
                 if (!response.success) {
                     setError(response.error || t('errors.failed'));
                     return;

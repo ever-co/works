@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { startEverIdSignIn } from '@/app/actions/ever-id';
 import { EverIdWordmark } from './ever-id-wordmark';
 import { EverStar } from './ever-star';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 
 interface EverIdButtonProps {
     /** `signIn` on the sign-in page, `signUp` on the registration page (spec §6.1). */
@@ -63,6 +64,7 @@ export function EverIdButton({
     disabledReason,
 }: EverIdButtonProps) {
     const t = useTranslations('auth.everId');
+    const answerOf = useAnswerOf();
     const [isPending, startTransition] = useTransition();
     const [error, setError] = useState<string | null>(null);
     const reasonId = useId();
@@ -73,7 +75,7 @@ export function EverIdButton({
         setError(null);
         startTransition(async () => {
             // Only a failure comes back: success navigates away to Ever ID.
-            const result = await startEverIdSignIn(returnTo ?? null);
+            const result = await answerOf(startEverIdSignIn(returnTo ?? null), { canRepeat: true });
             if (result && !result.success) {
                 setError(result.error);
             }

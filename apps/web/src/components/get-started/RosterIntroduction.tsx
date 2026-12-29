@@ -8,6 +8,7 @@ import { cn } from '@/lib/utils/cn';
 import { Button } from '@/components/ui/button';
 import { acknowledgeRoster } from '@/app/actions/onboarding/roster';
 import type { RosterAgentSummary } from '@/lib/api/onboarding';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 
 export interface RosterIntroductionProps {
     readonly open: boolean;
@@ -34,13 +35,14 @@ export function RosterIntroduction({
     onAcknowledged,
 }: RosterIntroductionProps) {
     const t = useTranslations('onboarding.introduction');
+    const answerOf = useAnswerOf();
     const [saving, setSaving] = useState(false);
 
     const coordinator = agents.find((agent) => agent.lane === 'coordination') ?? null;
 
     const confirm = async () => {
         setSaving(true);
-        const result = await acknowledgeRoster();
+        const result = await answerOf(acknowledgeRoster(), { canRepeat: true });
         setSaving(false);
         if (result.success) onAcknowledged?.();
         onClose();
