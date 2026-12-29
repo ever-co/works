@@ -149,15 +149,16 @@ export class WorkspaceBackupController {
         limits: unknown;
     }> {
         const scope = this.scope(auth);
-        const backup = (await this.backups.isWorkspaceOwner(scope))
-            ? await this.backups.getCurrent(scope)
-            : null;
+        const ownerAtStart = await this.backups.isWorkspaceOwner(scope);
+        const backup = ownerAtStart ? await this.backups.getCurrent(scope) : null;
+        const available = await this.backups.isAvailable();
+        // Ownership can change while we read the backup and check storage.
+        // Keep the card and the returned backup consistent for this poll (S-8).
+        const isOwner = ownerAtStart && (await this.backups.isWorkspaceOwner(scope));
         return {
-            backup: backup ? toBackupDto(backup) : null,
-            available: await this.backups.isAvailable(),
-            // The card needs to RENDER the not-owner state with its reason
-            // attached, so this route answers rather than refuses (spec S-8).
-            isOwner: await this.backups.isWorkspaceOwner(scope),
+            backup: isOwner && backup ? toBackupDto(backup) : null,
+            available,
+            isOwner,
             limits: this.backups.limits(),
         };
     }

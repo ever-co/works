@@ -221,6 +221,46 @@ describe('WorkspaceBackupController — owner only (spec FR-10, S-8)', () => {
         );
     });
 
+    it('checks the same requester and workspace before and after reading the backup', async () => {
+        const { controller, service } = build();
+        const scope = { userId: 'u1', tenantId: 't1', organizationId: 'org-1' };
+
+        const result = await controller.current(AUTH);
+
+        expect(service.isWorkspaceOwner).toHaveBeenNthCalledWith(1, scope);
+        expect(service.getCurrent).toHaveBeenCalledWith(scope);
+        expect(service.isWorkspaceOwner).toHaveBeenNthCalledWith(2, scope);
+        expect(result).toMatchObject({ isOwner: true, available: true, backup: { id: 'b1' } });
+    });
+
+    it('omits the backup when ownership changes during the availability check', async () => {
+        const isWorkspaceOwner = jest.fn().mockResolvedValue(true);
+        const { controller, service } = build({
+            isWorkspaceOwner,
+            isAvailable: () => {
+                isWorkspaceOwner.mockResolvedValue(false);
+                return Promise.resolve(true);
+            },
+        });
+
+        const result = await controller.current(AUTH);
+
+        expect(service.getCurrent).toHaveBeenCalledTimes(1);
+        expect(result).toMatchObject({ isOwner: false, available: true, backup: null });
+    });
+
+    it('leaves a newly eligible requester for the next poll', async () => {
+        const isWorkspaceOwner = jest.fn().mockResolvedValueOnce(false).mockResolvedValue(true);
+        const { controller, service } = build({ isWorkspaceOwner });
+
+        const first = await controller.current(AUTH);
+
+        expect(first).toMatchObject({ isOwner: false, available: true, backup: null });
+        expect(service.getCurrent).not.toHaveBeenCalled();
+        const next = await controller.current(AUTH);
+        expect(next).toMatchObject({ isOwner: true, backup: { id: 'b1' } });
+    });
+
     it('still ANSWERS the poll route, so the card can render the reason (spec S-8)', async () => {
         // A refusal here would leave the card with nothing to explain itself
         // with — the state has copy, so the route has to return it.
