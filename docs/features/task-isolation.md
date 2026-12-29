@@ -67,6 +67,7 @@ A cloud run can end before its work is done: the acceptance checks stay red, som
 - A branch you discard while the run is still ending stays discarded. The last changes of that run are not saved.
 - The saved work passes the same checks as finished work, such as the one for GitHub workflow files. Work that is refused, or that cannot be pushed within five minutes, is not saved, and the thread says so.
 - A Task whose pull request is already open gets the work added to it, except where the merge policy lets agents merge it.
+- A cancelled run has about half a minute to save its work. A very large change can take longer: the branch then shows it, without a word in the thread.
 - A machine that is lost in the middle of a run takes its unsaved changes with it.
 
 ## When a branch conflicts
