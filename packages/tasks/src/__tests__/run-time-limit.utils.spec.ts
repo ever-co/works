@@ -34,7 +34,7 @@ describe('executeWithinTimeLimit', () => {
         return () => new Promise((resolve) => setTimeout(() => resolve(FINISHED), ms));
     }
 
-    function start(execute: () => Promise<AgentRunExecuteResult>, usedMs = 0) {
+    function start(execute: (signal: AbortSignal) => Promise<AgentRunExecuteResult>, usedMs = 0) {
         return executeWithinTimeLimit({
             runs,
             runId: RUN_ID,
@@ -66,6 +66,18 @@ describe('executeWithinTimeLimit', () => {
         });
         expect(runs.failAtTimeLimit).toHaveBeenCalledTimes(1);
         expect(runs.failAtTimeLimit).toHaveBeenCalledWith(RUN_ID, 3600);
+    });
+
+    it('tells the call that nobody waits for it after the limit', async () => {
+        const execute = vi.fn((_signal: AbortSignal) => finishesAfter(3 * HOUR_MS)());
+        const execution = start(execute);
+        await vi.advanceTimersByTimeAsync(HOUR_MS - 1000);
+        const [signal] = execute.mock.calls[0];
+        expect(signal.aborted).toBe(false);
+
+        await vi.advanceTimersByTimeAsync(1000);
+        await execution;
+        expect(signal.aborted).toBe(true);
     });
 
     it.each([
