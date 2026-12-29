@@ -194,7 +194,7 @@ function ReadStep({
                     variant="ghost"
                     onClick={onDiscard}
                     disabled={isBusy}
-                    className="text-danger"
+                    className="text-danger dark:text-danger"
                     data-testid="skill-discard"
                 >
                     {t('discard')}
@@ -256,7 +256,7 @@ function AttachStep({ skillId, onBack }: { skillId: string; onBack: () => void }
                 </Button>
                 <Button
                     size="sm"
-                    variant="secondary"
+                    variant="ghost"
                     onClick={() => void run(accept)}
                     disabled={isBusy}
                     data-testid="skill-accept-without"
@@ -287,7 +287,7 @@ function DiscardStep({ skillId, onBack }: { skillId: string; onBack: () => void 
         <>
             <p className={LINE_CLASS}>{t('discardQuestion')}</p>
             <div className="flex flex-wrap items-center gap-2">
-                <Button size="sm" variant="secondary" onClick={onBack} disabled={isBusy}>
+                <Button size="sm" variant="ghost" onClick={onBack} disabled={isBusy}>
                     {t('keep')}
                 </Button>
                 <Button
