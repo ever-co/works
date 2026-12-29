@@ -10931,6 +10931,7 @@
                     "applyDraft": "Usa questo nome e questa descrizione",
                     "manage": "Gestisci modello e fonti",
                     "profile": "Infrastruttura approvata",
+                    "profileScope": "Questa scelta riguarda solo l’inferenza. Non è stato verificato se il modello si possa scaricare o ripristinare offline. L’addestramento richiede un’approvazione separata.",
                     "review": "Rivedi le fonti della directory",
                     "active": "{count, plural, one {# elemento approvato} other {# elementi approvati}} · {remaining, plural, one {# richiesta rimanente} other {# richieste rimanenti}}",
                     "approve": "Approva solo informazioni pubbliche. I visitatori possono vedere il testo selezionato. L’attivazione di un modello può comportare costi di calcolo e consente fino a {limit} richieste su questa release. Non avvia l’addestramento.",

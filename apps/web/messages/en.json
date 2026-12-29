@@ -11374,6 +11374,7 @@
                     "applyDraft": "Use this name and description",
                     "manage": "Manage model and sources",
                     "profile": "Approved infrastructure",
+                    "profileScope": "This choice is for inference only. Model download and offline restore are unverified. Training requires separate approval.",
                     "review": "Review directory sources",
                     "active": "{count, plural, one {# approved item} other {# approved items}} · {remaining, plural, one {# request remaining} other {# requests remaining}}",
                     "approve": "Approve only public information. Visitors can see the selected text. Activating a model can incur compute charges and allows up to {limit} requests on this release. It does not start training.",

@@ -10931,6 +10931,7 @@
                     "applyDraft": "Gunakan nama dan deskripsi ini",
                     "manage": "Kelola model dan sumber",
                     "profile": "Infrastruktur yang disetujui",
+                    "profileScope": "Pilihan ini hanya untuk inferensi. Kemampuan untuk mengunduh model atau memulihkannya secara offline belum diverifikasi. Pelatihan memerlukan persetujuan terpisah.",
                     "review": "Tinjau sumber direktori",
                     "active": "{count, plural, other {# item disetujui}} · {remaining, plural, other {# permintaan tersisa}}",
                     "approve": "Setujui hanya informasi publik. Pengunjung dapat melihat teks yang dipilih. Mengaktifkan model dapat menimbulkan biaya komputasi dan mengizinkan hingga {limit} permintaan pada rilis ini. Ini tidak memulai pelatihan.",

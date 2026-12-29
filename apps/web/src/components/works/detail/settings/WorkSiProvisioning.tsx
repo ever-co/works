@@ -232,8 +232,12 @@ function SourceReview({
             <label htmlFor={id} className="block font-medium">
                 {t('profile')}
             </label>
+            <p id={`${id}-scope`} className="text-xs">
+                {t('profileScope')}
+            </p>
             <select
                 id={id}
+                aria-describedby={`${id}-scope`}
                 className="w-full rounded-md border border-card-border bg-card p-2 dark:bg-surface-dark"
                 value={profile}
                 onChange={(event) => chooseProfile(event.target.value)}

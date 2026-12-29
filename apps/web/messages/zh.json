@@ -10931,6 +10931,7 @@
                     "applyDraft": "使用此名称和描述",
                     "manage": "管理模型和来源",
                     "profile": "已批准的基础设施",
+                    "profileScope": "此选择仅适用于推理。尚未验证能否下载模型或离线恢复模型。训练需单独审批。",
                     "review": "审核目录来源",
                     "active": "{count, plural, other {# 个已批准条目}} · {remaining, plural, other {剩余 # 次请求}}",
                     "approve": "仅批准公开信息。访客可以看到所选文本。激活模型可能会产生计算费用，并允许此版本最多处理 {limit} 次请求。这不会启动训练。",

@@ -10931,6 +10931,7 @@
                     "applyDraft": "Dùng tên và mô tả này",
                     "manage": "Quản lý mô hình và nguồn",
                     "profile": "Hạ tầng đã phê duyệt",
+                    "profileScope": "Lựa chọn này chỉ áp dụng cho suy luận. Khả năng tải mô hình xuống hoặc khôi phục ngoại tuyến chưa được xác minh. Việc huấn luyện cần được phê duyệt riêng.",
                     "review": "Xem xét nguồn của danh bạ",
                     "active": "{count, plural, other {# mục đã phê duyệt}} · {remaining, plural, other {còn # yêu cầu}}",
                     "approve": "Chỉ phê duyệt thông tin công khai. Khách truy cập có thể thấy văn bản đã chọn. Việc kích hoạt mô hình có thể phát sinh phí tính toán và cho phép tối đa {limit} yêu cầu trên bản phát hành này. Thao tác này không bắt đầu huấn luyện.",

@@ -10931,6 +10931,7 @@
                     "applyDraft": "Deze naam en beschrijving gebruiken",
                     "manage": "Model en bronnen beheren",
                     "profile": "Goedgekeurde infrastructuur",
+                    "profileScope": "Deze keuze geldt alleen voor inferentie. Er is niet gecontroleerd of je het model kunt downloaden of offline kunt herstellen. Voor training is aparte goedkeuring nodig.",
                     "review": "Bronnen van de gids beoordelen",
                     "active": "{count, plural, one {# goedgekeurd item} other {# goedgekeurde items}} · {remaining, plural, one {nog # verzoek} other {nog # verzoeken}}",
                     "approve": "Keur alleen openbare informatie goed. Bezoekers kunnen de geselecteerde tekst zien. Een model activeren kan rekenkosten met zich meebrengen en staat tot {limit} verzoeken toe voor deze release. Er wordt geen training gestart.",
