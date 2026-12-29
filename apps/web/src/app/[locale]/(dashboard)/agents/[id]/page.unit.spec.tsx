@@ -187,6 +187,18 @@ describe('Agent Dashboard tab: who can give the Agent a Task', () => {
     });
 });
 
+describe('Agent Dashboard tab without the identity card', () => {
+    it('lets the buttons shrink to the width of a phone, so a long name is cut in the button', async () => {
+        page.locale = 'en';
+        getViewer.mockResolvedValue({ id: 'somebody-else' });
+        getAgent.mockResolvedValue(agent('propose'));
+
+        await renderDashboard();
+
+        expect(screen.getByTestId('message').parentElement).toHaveClass('min-w-0', 'flex-wrap');
+    });
+});
+
 describe('Agent Dashboard tab in the language of the page', () => {
     const failing = {
         status: 'active',

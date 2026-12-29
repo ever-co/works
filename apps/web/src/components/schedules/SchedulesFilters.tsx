@@ -11,7 +11,7 @@ import {
 } from './schedules-filters.shared';
 
 const selectClass =
-    'h-8 rounded-lg border border-border dark:border-border-dark bg-surface dark:bg-surface-dark px-2 text-xs text-text dark:text-text-dark';
+    'h-8 max-w-full truncate rounded-lg border border-border dark:border-border-dark bg-surface dark:bg-surface-dark px-2 text-xs text-text dark:text-text-dark';
 
 /**
  * Agent / status / health / search for the Schedules list. Pure presentation:

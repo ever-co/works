@@ -134,7 +134,7 @@ export function AgentIdentityCard({ initial, avatar, actions, children }: Props)
                                     {agent.title ?? tOverview('noTitle')}
                                 </p>
                             </div>
-                            <div className="flex flex-wrap items-center gap-2">
+                            <div className="flex min-w-0 flex-wrap items-center gap-2">
                                 {actions}
                                 <LifecycleButton
                                     status={agent.status as AgentStatus}

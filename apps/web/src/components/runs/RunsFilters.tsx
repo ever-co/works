@@ -188,45 +188,48 @@ export const RunsFilters = forwardRef<
                 ))}
             </Select>
 
-            <Select
-                value={filters.tool ?? 'all'}
-                onValueChange={(value) =>
-                    onChange({ ...filters, tool: value === 'all' ? undefined : value })
-                }
-                size="sm"
-                className="w-40"
-                aria-label={t('tool')}
-                data-testid="runs-filter-tool"
-            >
-                <option value="all">{t('toolAll')}</option>
-                {toolsToOffer(filters.tool).map((key) => (
-                    <option key={key} value={key}>
-                        {toolName(key)}
-                    </option>
-                ))}
-            </Select>
+            {/* Wraps as one, so that the action never stands alone in the last row. */}
+            <div className="flex flex-auto flex-wrap items-center gap-2">
+                <Select
+                    value={filters.tool ?? 'all'}
+                    onValueChange={(value) =>
+                        onChange({ ...filters, tool: value === 'all' ? undefined : value })
+                    }
+                    size="sm"
+                    className="w-40"
+                    aria-label={t('tool')}
+                    data-testid="runs-filter-tool"
+                >
+                    <option value="all">{t('toolAll')}</option>
+                    {toolsToOffer(filters.tool).map((key) => (
+                        <option key={key} value={key}>
+                            {toolName(key)}
+                        </option>
+                    ))}
+                </Select>
 
-            {active > 0 && (
-                <>
-                    <span
-                        className="text-[11px] px-1.5 py-0.5 rounded bg-surface-secondary dark:bg-surface-secondary-dark text-text-secondary dark:text-text-secondary-dark"
-                        data-testid="runs-filter-count"
-                    >
-                        {t('activeCount', { count: active })}
-                    </span>
-                    <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => onChange({})}
-                        data-testid="runs-clear-filters"
-                    >
-                        <X className="w-3.5 h-3.5 me-1" aria-hidden />
-                        {t('clear')}
-                    </Button>
-                </>
-            )}
+                {active > 0 && (
+                    <>
+                        <span
+                            className="text-[11px] px-1.5 py-0.5 rounded bg-surface-secondary dark:bg-surface-secondary-dark text-text-secondary dark:text-text-secondary-dark"
+                            data-testid="runs-filter-count"
+                        >
+                            {t('activeCount', { count: active })}
+                        </span>
+                        <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => onChange({})}
+                            data-testid="runs-clear-filters"
+                        >
+                            <X className="w-3.5 h-3.5 me-1" aria-hidden />
+                            {t('clear')}
+                        </Button>
+                    </>
+                )}
 
-            {action && <div className="sm:ms-auto">{action}</div>}
+                {action && <div className="sm:ms-auto">{action}</div>}
+            </div>
         </div>
     );
 });
