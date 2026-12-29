@@ -36,6 +36,10 @@ describeAreaStrings({
         'rail.uploads': ['de', 'nl'],
         'schedule.cadences.weekly': ['nl'],
         'schedule.mode': ['fr', 'id'],
+        'filters.mission': ['de', 'fr'],
+        'filters.team': ['de', 'it', 'nl'],
+        'companyDocument.typeLabel': ['fr', 'nl'],
+        'companyDocument.textLabel': ['de'],
     },
     notRendered: [
         'source.workKb',
