@@ -17366,7 +17366,8 @@
             "integrationKeys": "Không thể tải các khóa tích hợp.",
             "organizations": "Không thể tải các tổ chức của bạn.",
             "hint": "Không có gì bị mất. Hãy thử lại sau giây lát.",
-            "tasks": "Không thể tải các Task của bạn."
+            "tasks": "Không thể tải các Task của bạn.",
+            "memoryDocuments": "Không thể tải các tài liệu này."
         },
         "orgChartPage": {
             "title": "Sơ đồ tổ chức",

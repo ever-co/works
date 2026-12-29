@@ -17744,7 +17744,8 @@
             "integrationKeys": "Die Integrationsschlüssel konnten nicht geladen werden.",
             "organizations": "Ihre Organisationen konnten nicht geladen werden.",
             "hint": "Es ist nichts verloren gegangen. Versuchen Sie es gleich noch einmal.",
-            "tasks": "Ihre Aufgaben konnten nicht geladen werden."
+            "tasks": "Ihre Aufgaben konnten nicht geladen werden.",
+            "memoryDocuments": "Diese Dokumente konnten nicht geladen werden."
         },
         "orgChartPage": {
             "title": "Organigramm",

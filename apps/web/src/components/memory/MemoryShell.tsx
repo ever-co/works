@@ -32,6 +32,7 @@ import { FactsPanel } from './FactsPanel';
 import type { MemoryFactListDto } from '@/lib/api/memory-facts-types';
 import { useKbValueLabel } from '@/components/kb/use-kb-value-label';
 import { LibraryPanel } from '@/components/knowledge/LibraryPanel';
+import { ListLoadFailed } from '@/components/common/ListLoadFailed';
 import { UnreadDot } from '@/components/knowledge/ReadStateBadge';
 import { useLibraryUnread } from '@/components/knowledge/use-library-unread';
 import type { KnowledgeLibraryInitialData } from '@/lib/api/knowledge-library-types';
@@ -46,6 +47,11 @@ import { TextArrow } from '@/components/ui/text-arrow';
 
 interface MemoryShellProps {
     initial: MemoryResponse;
+    /**
+     * `true` when the page's server fetch of `initial` failed. The list then
+     * shows its load error with Try again instead of an empty Memory.
+     */
+    initialLoadFailed?: boolean;
     /**
      * Meetings catalog for the `#meetings` block, server-fetched by the
      * page. Optional so the shell still renders standalone (and in specs)
@@ -116,6 +122,7 @@ const DEFAULT_LIMIT = 200;
  */
 export function MemoryShell({
     initial,
+    initialLoadFailed = false,
     meetings,
     facts,
     factsLoadFailed,
@@ -180,6 +187,9 @@ export function MemoryShell({
     const [query, setQuery] = useState('');
     const [filters, setFilters] = useState<FacetSelection>(NOTHING_SELECTED);
     const [isLoading, setIsLoading] = useState(false);
+    // The first read, or the last search or filter, got no list. `data` is then empty or answers
+    // an earlier question.
+    const [isLoadFailed, setIsLoadFailed] = useState(initialLoadFailed);
 
     // Memory Consolidation — the dry-run report shown in the confirm
     // surface (null = closed), the applied-run summary, an explicit
@@ -233,16 +243,21 @@ export function MemoryShell({
                 cache: 'no-store',
                 signal: controller.signal,
             });
-            if (!res.ok) return;
+            if (!res.ok) {
+                throw new Error(`Memory answered ${res.status}`);
+            }
             const body = (await res.json()) as MemoryResponse;
             // Guard against a late resolve that lost the race (defensive —
             // an aborted fetch rejects, but this also covers a superseded
             // request whose body read finishes after a newer one started).
             if (inflightRef.current !== controller) return;
             setData(body);
+            setIsLoadFailed(false);
         } catch {
-            // Best-effort — keep the last good payload on a transient error
-            // (an aborted request lands here too and is intentionally a no-op).
+            // An aborted request lands here too: the newer one answers for it.
+            if (inflightRef.current === controller) {
+                setIsLoadFailed(true);
+            }
         } finally {
             // Only the current request owns the loading flag; a superseded
             // one must not clear it out from under its replacement.
@@ -326,6 +341,8 @@ export function MemoryShell({
     const hasActiveFilters = hasSelectedFacet || query.length > 0;
 
     const { documents, counts, facets } = data;
+    const hasListToShow = !isLoadFailed && documents.length > 0;
+    const isListEmpty = !isLoadFailed && documents.length === 0;
     const organization = data.organization ?? initial.organization;
 
     return (
@@ -523,17 +540,19 @@ export function MemoryShell({
                     </div>
 
                     {/* Header counts */}
-                    <div className="flex items-center gap-2 text-sm text-text-muted dark:text-text-muted-dark">
-                        <span className="font-medium text-text dark:text-text-dark">
-                            {t('documentsIndexed', { count: counts.indexed })}
-                        </span>
-                        {facets.works.length > 0 && (
-                            <>
-                                <span aria-hidden>·</span>
-                                <span>{t('worksCovered', { count: facets.works.length })}</span>
-                            </>
-                        )}
-                    </div>
+                    {!isLoadFailed && (
+                        <div className="flex items-center gap-2 text-sm text-text-muted dark:text-text-muted-dark">
+                            <span className="font-medium text-text dark:text-text-dark">
+                                {t('documentsIndexed', { count: counts.indexed })}
+                            </span>
+                            {facets.works.length > 0 && (
+                                <>
+                                    <span aria-hidden>·</span>
+                                    <span>{t('worksCovered', { count: facets.works.length })}</span>
+                                </>
+                            )}
+                        </div>
+                    )}
 
                     {/* Filter chips */}
                     <div className="flex flex-col gap-3">
@@ -543,6 +562,7 @@ export function MemoryShell({
                             facets={facets.types}
                             selected={filters.type}
                             onToggle={toggleFacet}
+                            hasCounts={!isLoadFailed}
                             renderLabel={(value) => valueLabel('type', value)}
                         />
                         <FacetRow
@@ -551,6 +571,7 @@ export function MemoryShell({
                             facets={facets.works}
                             selected={filters.work}
                             onToggle={toggleFacet}
+                            hasCounts={!isLoadFailed}
                         />
                         <FacetRow
                             kind="mission"
@@ -558,6 +579,7 @@ export function MemoryShell({
                             facets={facets.missions ?? []}
                             selected={filters.mission}
                             onToggle={toggleFacet}
+                            hasCounts={!isLoadFailed}
                         />
                         <FacetRow
                             kind="team"
@@ -565,6 +587,7 @@ export function MemoryShell({
                             facets={facets.teams ?? []}
                             selected={filters.team}
                             onToggle={toggleFacet}
+                            hasCounts={!isLoadFailed}
                         />
                         <FacetRow
                             kind="source"
@@ -572,6 +595,7 @@ export function MemoryShell({
                             facets={facets.sources}
                             selected={filters.source}
                             onToggle={toggleFacet}
+                            hasCounts={!isLoadFailed}
                             renderLabel={(value) => valueLabel('source', value)}
                         />
                         <FacetRow
@@ -580,6 +604,7 @@ export function MemoryShell({
                             facets={facets.statuses}
                             selected={filters.status}
                             onToggle={toggleFacet}
+                            hasCounts={!isLoadFailed}
                             renderLabel={(value) => valueLabel('status', value)}
                         />
                         {hasActiveFilters && (
@@ -596,7 +621,14 @@ export function MemoryShell({
 
                     {/* List body */}
                     <div className="flex-1 min-h-0 overflow-y-auto">
-                        {documents.length === 0 ? (
+                        {isLoadFailed && (
+                            <ListLoadFailed
+                                list="memoryDocuments"
+                                onRetry={() => void runFetch(query, filters)}
+                                isRetrying={isLoading}
+                            />
+                        )}
+                        {isListEmpty && (
                             <EmptyState
                                 title={
                                     hasActiveFilters
@@ -608,7 +640,8 @@ export function MemoryShell({
                                 subtitle={hasActiveFilters ? undefined : t('empty.subtitle')}
                                 showHelpLink={!hasActiveFilters}
                             />
-                        ) : (
+                        )}
+                        {hasListToShow && (
                             <ul className="flex flex-col gap-2">
                                 {documents.map((doc) => (
                                     <li key={doc.id}>
@@ -784,6 +817,7 @@ function FacetRow({
     facets,
     selected,
     onToggle,
+    hasCounts,
     renderLabel,
 }: {
     kind: FacetKind;
@@ -791,6 +825,8 @@ function FacetRow({
     facets: MemoryFacet[];
     selected: string[];
     onToggle: (kind: FacetKind, value: string) => void;
+    /** `false` when the counts belong to an earlier search or filter. */
+    hasCounts: boolean;
     renderLabel?: (value: string) => string;
 }) {
     if (facets.length === 0) return null;
@@ -823,16 +859,18 @@ function FacetRow({
                             >
                                 {facetLabel}
                             </span>
-                            <span
-                                className={cn(
-                                    'rounded-full px-1.5 text-[10px] leading-4',
-                                    isActive
-                                        ? 'bg-primary/20'
-                                        : 'bg-surface-secondary dark:bg-white/9 text-text-muted dark:text-text-muted-dark',
-                                )}
-                            >
-                                {facet.count}
-                            </span>
+                            {hasCounts && (
+                                <span
+                                    className={cn(
+                                        'rounded-full px-1.5 text-[10px] leading-4',
+                                        isActive
+                                            ? 'bg-primary/20'
+                                            : 'bg-surface-secondary dark:bg-white/9 text-text-muted dark:text-text-muted-dark',
+                                    )}
+                                >
+                                    {facet.count}
+                                </span>
+                            )}
                         </button>
                     );
                 })}

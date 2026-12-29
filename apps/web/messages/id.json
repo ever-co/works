@@ -17366,7 +17366,8 @@
             "integrationKeys": "Kunci integrasi tidak dapat dimuat.",
             "organizations": "Organisasi Anda tidak dapat dimuat.",
             "hint": "Tidak ada yang hilang. Coba lagi sebentar lagi.",
-            "tasks": "Tugas Anda tidak dapat dimuat."
+            "tasks": "Tugas Anda tidak dapat dimuat.",
+            "memoryDocuments": "Dokumen ini tidak dapat dimuat."
         },
         "orgChartPage": {
             "title": "Bagan Organisasi",
