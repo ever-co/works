@@ -505,15 +505,15 @@ export interface RunTaskResult {
     error?: string;
 }
 
+export interface CancelledTaskWithRuns extends StoppedTaskRuns {
+    task: Task;
+}
+
 /**
  * Schedules — the outcome of firing a recurring template out of band.
  * `nextOccurrenceAt` is the template's UNCHANGED next scheduled fire, echoed
  * so the caller can state that run-now did not move the cadence.
  */
-export interface CancelledTaskWithRuns extends StoppedTaskRuns {
-    task: Task;
-}
-
 export interface RecurringRunNowResult {
     templateId: string;
     instanceId: string;
