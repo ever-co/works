@@ -192,7 +192,7 @@ describe('WorkQueryService', () => {
     });
 
     describe('a repository that can not be read right now', () => {
-        const work = { id: 'w1', kind: 'directory', userId: user.id } as any;
+        const work = { id: 'w1', kind: 'directory', name: 'Bike shops', userId: user.id } as any;
 
         beforeEach(() => {
             ownershipService.ensureCanView = jest.fn().mockResolvedValue({ work });
@@ -220,6 +220,7 @@ describe('WorkQueryService', () => {
                 service.workConfig('w1', user),
                 service.workCount('w1', user),
                 service.workCategoriesTags('w1', user),
+                service.getWebsiteSettings('w1', user),
             ]);
 
             for (const answer of answers) {
@@ -249,6 +250,13 @@ describe('WorkQueryService', () => {
                 categories: [],
                 tags: [],
                 collections: [],
+            });
+            await expect(service.getWebsiteSettings('w1', user)).resolves.toEqual({
+                status: 'success',
+                company_name: 'Bike shops',
+                company_website: '',
+                settings: {},
+                custom_menu: { header: [], footer: [] },
             });
             expect(dataGenerator.isDataRepositoryAbsent).toHaveBeenCalledWith(work, notCreatedYet);
         });

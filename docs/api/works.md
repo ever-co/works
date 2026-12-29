@@ -55,6 +55,8 @@ All endpoints require [authentication](./authentication.md).
 | `GET`  | `/api/works/:id/categories-tags`  | Get categories and tags (cached)   |
 | `GET`  | `/api/works/:id/history`          | Get generation history (paginated) |
 
+`GET /api/works/:id/website-settings` answers the defaults with `"unavailable": true` when the data repository cannot be read, for example while the Git account has to be connected again. Do not send those values back with `PUT`: they would replace the stored ones. A work whose repository was never created answers the defaults without that field.
+
 ### Home Page Copy
 
 A blog, website, landing page or knowledge base keeps the texts of its home page and its About page in `site.yml` of the data repository. `GET /api/works/:id/site-content` answers them with a `version`; `PUT` saves them. Reading needs access to the work, saving needs the editor role. Every other kind answers `404`.

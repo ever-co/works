@@ -292,6 +292,8 @@ export class UpdateWebsiteSettingsDto {
 export interface WebsiteSettingsResponseDto {
     directoryChat?: DirectoryChatEditor | null;
     status: 'success' | 'error';
+    /** The stored settings could not be read: the values below are blanks, not the Work's own. */
+    unavailable?: true;
     company_name: string;
     company_website: string;
     settings: {
