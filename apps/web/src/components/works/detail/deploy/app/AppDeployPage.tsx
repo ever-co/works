@@ -71,7 +71,8 @@ export function AppDeployPage({
     const [target, setTarget] = useState<AppTargetView>(initialTarget);
     const [connectOpen, setConnectOpen] = useState(false);
     const router = useRouter();
-    const askedName = readEnvironmentName(useSearchParams().get('name'));
+    const searchParams = useSearchParams();
+    const askedName = readEnvironmentName(searchParams?.get('name'));
     // Lane aw-ops (T38) — the status is polled through the `app-status` BFF route (3 s while
     // something runs, 30 s otherwise), so the tab follows a Deployment without a reload. A `null`
     // initial status (the route is not on this API) is never polled into existence.
