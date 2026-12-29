@@ -50,6 +50,7 @@ export function SkillReviewBanner({
     const runId = skill.capturedFromRunId ?? null;
     const { status, isWatching, lookAgain } = useSkillCapture(runId, initialStatus);
     const [step, setStep] = useState<Step>('read');
+    const [isAccepted, setIsAccepted] = useState(false);
 
     const isWritten = isSkillWritten(status);
     const wasWritten = isSkillWritten(initialStatus);
@@ -58,6 +59,9 @@ export function SkillReviewBanner({
     useEffect(() => {
         if (isWritten && !wasWritten) router.refresh();
     }, [isWritten, wasWritten, router]);
+
+    // The page is read again after this, and until then nobody should be asked a second time.
+    if (isAccepted) return null;
 
     if (!isWritten) {
         const isDrafting = status?.state === 'drafting';
@@ -87,12 +91,17 @@ export function SkillReviewBanner({
                 <ReadStep
                     skillId={skill.id}
                     isAttached={isAttached}
+                    onAccepted={() => setIsAccepted(true)}
                     onAttach={() => setStep('attach')}
                     onDiscard={() => setStep('discard')}
                 />
             ) : null}
             {step === 'attach' ? (
-                <AttachStep skillId={skill.id} onBack={() => setStep('read')} />
+                <AttachStep
+                    skillId={skill.id}
+                    onAccepted={() => setIsAccepted(true)}
+                    onBack={() => setStep('read')}
+                />
             ) : null}
             {step === 'discard' ? (
                 <DiscardStep skillId={skill.id} onBack={() => setStep('read')} />
@@ -148,13 +157,14 @@ function WritingLine({
 }
 
 /** Accepts the draft; answers with the text of what went wrong, or null when it is done. */
-function useAccept(skillId: string) {
+function useAccept(skillId: string, onAccepted: () => void) {
     const t = useTranslations('dashboard.skillsPage.capture');
     const router = useRouter();
     return async (): Promise<string | null> => {
         const result = await acceptSkillDraftAction(skillId);
         if (!result.success) return t('stillDrafting');
         toast.success(t('accepted'));
+        onAccepted();
         router.refresh();
         return null;
     };
@@ -163,16 +173,18 @@ function useAccept(skillId: string) {
 function ReadStep({
     skillId,
     isAttached,
+    onAccepted,
     onAttach,
     onDiscard,
 }: {
     skillId: string;
     isAttached: boolean;
+    onAccepted: () => void;
     onAttach: () => void;
     onDiscard: () => void;
 }) {
     const t = useTranslations('dashboard.skillsPage.capture');
-    const accept = useAccept(skillId);
+    const accept = useAccept(skillId, onAccepted);
     const { isBusy, error, run } = useStep(t('acceptFailed'));
 
     const onAccept = () => {
@@ -194,7 +206,7 @@ function ReadStep({
                     variant="ghost"
                     onClick={onDiscard}
                     disabled={isBusy}
-                    className="text-danger"
+                    className="text-danger dark:text-danger"
                     data-testid="skill-discard"
                 >
                     {t('discard')}
@@ -206,10 +218,18 @@ function ReadStep({
 }
 
 /** Nothing uses the Skill yet, so accepting it alone would change nothing for any run. */
-function AttachStep({ skillId, onBack }: { skillId: string; onBack: () => void }) {
+function AttachStep({
+    skillId,
+    onAccepted,
+    onBack,
+}: {
+    skillId: string;
+    onAccepted: () => void;
+    onBack: () => void;
+}) {
     const t = useTranslations('dashboard.skillsPage.capture');
     const tDetail = useTranslations('dashboard.skillsPage.detail');
-    const accept = useAccept(skillId);
+    const accept = useAccept(skillId, onAccepted);
     const { isBusy, error, run } = useStep(t('acceptFailed'));
     const [target, setTarget] = useState<SkillAttachTarget>({
         targetType: 'agent',
@@ -256,7 +276,7 @@ function AttachStep({ skillId, onBack }: { skillId: string; onBack: () => void }
                 </Button>
                 <Button
                     size="sm"
-                    variant="secondary"
+                    variant="ghost"
                     onClick={() => void run(accept)}
                     disabled={isBusy}
                     data-testid="skill-accept-without"
@@ -287,7 +307,7 @@ function DiscardStep({ skillId, onBack }: { skillId: string; onBack: () => void 
         <>
             <p className={LINE_CLASS}>{t('discardQuestion')}</p>
             <div className="flex flex-wrap items-center gap-2">
-                <Button size="sm" variant="secondary" onClick={onBack} disabled={isBusy}>
+                <Button size="sm" variant="ghost" onClick={onBack} disabled={isBusy}>
                     {t('keep')}
                 </Button>
                 <Button

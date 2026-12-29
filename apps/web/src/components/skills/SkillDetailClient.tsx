@@ -880,7 +880,7 @@ function DangerZone({ skillId }: { skillId: string }) {
                     size="sm"
                     variant="ghost"
                     onClick={() => setConfirming(true)}
-                    className="text-danger"
+                    className="text-danger dark:text-danger"
                 >
                     {t('delete')}
                 </Button>

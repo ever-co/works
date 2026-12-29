@@ -99,11 +99,14 @@ export function ToolAccessList({ access, isBusy, onChange, testIdPrefix }: Props
                 {GROUPS.map((group) => {
                     const groupRows = shown.filter((row) => row.source === group.source);
                     if (groupRows.length === 0) return null;
+                    const allRows = rows.filter((row) => row.source === group.source);
                     return (
                         <ToolGroup
                             key={group.source}
                             label={tGroups(group.labelKey)}
                             rows={groupRows}
+                            blocked={allRows.filter(isBlocked).length}
+                            total={allRows.length}
                             isOpen={isFiltered || openGroups.includes(group.source)}
                             isLocked={isFiltered}
                             onToggle={() => toggleGroup(group.source)}
@@ -121,7 +124,11 @@ export function ToolAccessList({ access, isBusy, onChange, testIdPrefix }: Props
 
 interface ToolGroupProps {
     label: string;
+    /** The tools of the group that match the search. */
     rows: ToolRow[];
+    /** How many tools of the whole group are blocked, whatever the search shows. */
+    blocked: number;
+    total: number;
     isOpen: boolean;
     /** A search shows every match, so its groups cannot be closed. */
     isLocked: boolean;
@@ -135,6 +142,8 @@ interface ToolGroupProps {
 function ToolGroup({
     label,
     rows,
+    blocked,
+    total,
     isOpen,
     isLocked,
     onToggle,
@@ -145,7 +154,6 @@ function ToolGroup({
 }: ToolGroupProps) {
     const t = useTranslations('dashboard.toolAccessCard');
     const listId = useId();
-    const blocked = rows.filter(isBlocked).length;
 
     return (
         <div className="rounded-md border border-card-border dark:border-border-secondary-dark">
@@ -168,7 +176,7 @@ function ToolGroup({
                     {label}
                 </span>
                 <span className="shrink-0 text-[11px] text-text-muted dark:text-text-muted-dark">
-                    {t('groupBlocked', { blocked, total: rows.length })}
+                    {t('groupBlocked', { blocked, total })}
                 </span>
             </button>
             {isOpen && (

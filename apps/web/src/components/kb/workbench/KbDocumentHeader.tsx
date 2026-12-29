@@ -84,7 +84,7 @@ export function KbDocumentHeader({ workId, document }: KbDocumentHeaderProps) {
             data-doc-id={document.id}
             data-doc-path={document.path}
             className={cn(
-                'flex flex-wrap items-center gap-2 border-b border-border px-4 py-2',
+                '@container flex flex-wrap items-center gap-2 border-b border-border px-4 py-2',
                 'dark:border-border-dark',
             )}
         >
@@ -103,7 +103,7 @@ export function KbDocumentHeader({ workId, document }: KbDocumentHeaderProps) {
                 }}
                 aria-label={t('panes.editor.title')}
                 className={cn(
-                    'min-w-0 flex-1 bg-transparent text-base font-semibold outline-none rtl:text-right',
+                    'min-w-0 grow basis-full text-ellipsis bg-transparent text-base font-semibold outline-none @lg:basis-0 rtl:text-right',
                     'text-text dark:text-text-dark',
                     'focus:ring-2 focus:ring-primary/40 focus:rounded',
                     'px-1 py-0.5',
@@ -130,7 +130,7 @@ export function KbDocumentHeader({ workId, document }: KbDocumentHeaderProps) {
                         ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
                         : document.status === 'archived'
                           ? 'bg-amber-500/10 text-amber-700 dark:text-amber-300'
-                          : 'bg-card-hover text-text-muted dark:bg-card-primary-dark/40 dark:text-text-muted-dark/70',
+                          : 'bg-card-hover text-text-muted dark:bg-card-primary-dark/40 dark:text-text-secondary-dark',
                 )}
             >
                 {t(`status.${document.status}`)}
@@ -155,7 +155,7 @@ export function KbDocumentHeader({ workId, document }: KbDocumentHeaderProps) {
                 data-testid="kb-workbench-language-badge"
                 className={cn(
                     'rounded-full px-2 py-0.5 text-[10px] font-mono uppercase',
-                    'bg-card-hover text-text-muted dark:bg-card-primary-dark/40 dark:text-text-muted-dark/70',
+                    'bg-card-hover text-text-muted dark:bg-card-primary-dark/40 dark:text-text-secondary-dark',
                 )}
             >
                 {document.language || 'en'}

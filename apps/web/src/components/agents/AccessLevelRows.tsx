@@ -98,7 +98,7 @@ export function AccessLevelRows({
                         <div
                             role="radiogroup"
                             aria-label={t('pickerLabel', { provider: row.providerName })}
-                            className="inline-flex shrink-0 rounded-lg border border-border/60 dark:border-border-dark/60 p-0.5"
+                            className="inline-flex shrink-0 self-start rounded-lg border border-border/60 dark:border-border-dark/60 p-0.5"
                         >
                             {row.presets.map((preset) => {
                                 const checked = selected === preset;

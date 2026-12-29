@@ -31,7 +31,7 @@ export function WorkSkillRow({ row, hasGeneration, isBusy, onChangeUse, onDetach
                     onClick={onDetach}
                     disabled={isBusy}
                     aria-label={t('detachSkill', { skill: skill.title })}
-                    className="shrink-0 gap-1.5 text-danger hover:text-danger"
+                    className="shrink-0 gap-1.5 text-danger hover:text-danger dark:text-danger"
                 >
                     <Unlink className="h-3.5 w-3.5" aria-hidden="true" />
                     {t('detach')}
