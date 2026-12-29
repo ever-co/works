@@ -1772,6 +1772,8 @@
                 "open": "Aberta",
                 "subtitle": "O que os seus agentes recordam das execuções — separado dos ficheiros carregados.",
                 "title": "Memória dos agentes",
+                "notSetUp": "Ainda não há nenhum plugin de memória de agentes configurado. Para usar um, preencha as definições dele na página {plugins}.",
+                "cannotList": "{provider} guarda o que os seus agentes recordam, mas não tem uma lista das sessões deles.",
                 "unavailable": "Nenhum provedor de memória de agentes ativado.",
                 "unavailableHint": "Para usar um, ative um plugin de memória de agentes na página {plugins}."
             },
@@ -12754,7 +12756,15 @@
                 "workbench": {
                     "title": "Bancada da base de conhecimento",
                     "metaTitle": "Bancada da base de conhecimento",
+                    "backToList": "Todos os documentos",
                     "empty": "Selecione um documento na árvore ou arraste um arquivo para a árvore para enviá-lo.",
+                    "forViewers": {
+                        "select": "Selecione um documento na árvore para lê-lo. Para adicionar ou alterar documentos, peça a função de Editor a um gerente deste Work.",
+                        "empty": "Este Work ainda não tem documentos próprios. Quando um Editor adicionar um, você poderá lê-lo aqui. Para adicionar documentos por conta própria, peça a função de Editor a um gerente deste Work.",
+                        "tree": "Ainda não há documentos. O que um Editor adicionar aparece aqui.",
+                        "originals": "Ainda não há arquivos originais. O que um Editor enviar aparece aqui.",
+                        "drop": "Você pode ler aqui, mas não adicionar arquivos. Peça a função de Editor a um gerente deste Work."
+                    },
                     "tab": {
                         "kb": "Base de conhecimento",
                         "originals": "Originais",

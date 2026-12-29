@@ -21,7 +21,12 @@ vi.mock('next/navigation', () => ({
 }));
 vi.mock('next-intl/server', () => ({ getTranslations: async () => (key: string) => key }));
 vi.mock('@/components/kb/workbench/WorkbenchShell', () => ({
-    WorkbenchShell: ({ center }: { center: ReactNode }) => <>{center}</>,
+    WorkbenchShell: (props: { center: ReactNode; backToList?: { href: string } }) => (
+        <>
+            <a href={props.backToList?.href}>back</a>
+            {props.center}
+        </>
+    ),
 }));
 vi.mock('@/components/kb/workbench/WorkbenchUploadCoordinator', () => ({
     WorkbenchUploadCoordinator: () => null,
@@ -67,6 +72,7 @@ describe('the document page at a path the Organization has a document at', () =>
         render(await DocumentPage(PARAMS));
         expect(screen.getByText('Terms, override: true')).toBeTruthy();
         expect(screen.queryByText('editor')).toBeNull();
+        expect(screen.getByText('back').getAttribute('href')).toBe('/works/w1/kb');
     });
 
     it('offers a viewer no override', async () => {
@@ -80,6 +86,7 @@ describe('the document page at a path the Organization has a document at', () =>
         answer({ [OWN]: { id: 'd2', workId: 'w1', title: 'Our terms', path: 'legal/terms.md' } });
         render(await DocumentPage(PARAMS));
         expect(screen.getByText('editor')).toBeTruthy();
+        expect(screen.getByText('back').getAttribute('href')).toBe('/works/w1/kb');
         expect(serverFetch).toHaveBeenCalledTimes(1);
     });
 

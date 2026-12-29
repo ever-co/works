@@ -1772,6 +1772,8 @@
                 "open": "Otwarta",
                 "subtitle": "Co agenci pamiętają ze swoich uruchomień — odrębnie od przesłanych dokumentów.",
                 "title": "Pamięć agentów",
+                "notSetUp": "Nie skonfigurowano jeszcze żadnej wtyczki pamięci agentów. Aby jej użyć, wprowadź jej ustawienia na stronie {plugins}.",
+                "cannotList": "{provider} przechowuje to, co pamiętają agenci, ale nie ma listy ich sesji.",
                 "unavailable": "Nie włączono dostawcy pamięci agentów.",
                 "unavailableHint": "Aby go użyć, włącz wtyczkę pamięci agentów na stronie {plugins}."
             },
@@ -12754,7 +12756,15 @@
                 "workbench": {
                     "title": "Warsztat bazy wiedzy",
                     "metaTitle": "Warsztat bazy wiedzy",
+                    "backToList": "Wszystkie dokumenty",
                     "empty": "Wybierz dokument z drzewa albo przeciągnij plik na drzewo, aby go przesłać.",
+                    "forViewers": {
+                        "select": "Wybierz dokument z drzewa, aby go przeczytać. Aby dodawać lub zmieniać dokumenty, poproś menedżera tego Work o rolę Edytor.",
+                        "empty": "Ten Work nie ma jeszcze własnych dokumentów. Gdy Edytor doda dokument, przeczytasz go tutaj. Aby samodzielnie dodawać dokumenty, poproś menedżera tego Work o rolę Edytor.",
+                        "tree": "Brak dokumentów. To, co doda Edytor, pojawi się tutaj.",
+                        "originals": "Brak oryginalnych plików. To, co prześle Edytor, pojawi się tutaj.",
+                        "drop": "Możesz tu czytać, ale nie możesz dodawać plików. Poproś menedżera tego Work o rolę Edytor."
+                    },
                     "tab": {
                         "kb": "Baza wiedzy",
                         "originals": "Oryginały",

@@ -1772,6 +1772,8 @@
                 "open": "Açık",
                 "subtitle": "Ajanlarınızın çalışmalarından hatırladıkları — yüklenen belgelerden ayrı.",
                 "title": "Ajan belleği",
+                "notSetUp": "Henüz ayarlanmış bir ajan belleği eklentisi yok. Kullanmak için {plugins} sayfasında ayarlarını girin.",
+                "cannotList": "{provider} ajanlarınızın hatırladıklarını saklar ama oturumlarının bir listesi yoktur.",
                 "unavailable": "Etkin bir ajan belleği sağlayıcısı yok.",
                 "unavailableHint": "Kullanmak için {plugins} sayfasında bir ajan belleği eklentisini etkinleştirin."
             },
@@ -12754,7 +12756,15 @@
                 "workbench": {
                     "title": "Bilgi Tabanı çalışma masası",
                     "metaTitle": "Bilgi Tabanı çalışma masası",
+                    "backToList": "Tüm belgeler",
                     "empty": "Ağaçtan bir belge seçin veya yüklemek için ağaca bir dosya sürükleyin.",
+                    "forViewers": {
+                        "select": "Okumak için ağaçtan bir belge seçin. Belge eklemek veya değiştirmek için bu Work'ün bir yöneticisinden Editör rolünü isteyin.",
+                        "empty": "Bu Work'ün henüz kendi belgesi yok. Bir Editör belge eklediğinde burada okuyabilirsiniz. Kendiniz belge eklemek için bu Work'ün bir yöneticisinden Editör rolünü isteyin.",
+                        "tree": "Henüz belge yok. Bir Editörün ekledikleri burada görünür.",
+                        "originals": "Henüz orijinal dosya yok. Bir Editörün yükledikleri burada görünür.",
+                        "drop": "Burada okuyabilirsiniz ama dosya ekleyemezsiniz. Bu Work'ün bir yöneticisinden Editör rolünü isteyin."
+                    },
                     "tab": {
                         "kb": "Bilgi Tabanı",
                         "originals": "Orijinaller",

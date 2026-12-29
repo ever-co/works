@@ -731,11 +731,14 @@ export function DashboardLayoutClient({
                                 {/* Main content — uses @container so children respond to available space, not viewport */}
                                 {/* On Ever SI's full page the page steps aside (kept
                                     mounted, so it is as it was when the panel docks). */}
+                                {/* `overflow-clip`, because a hidden overflow can still be
+                                    scrolled by a focus or a scroll into view, and no person
+                                    could bring the page back. It needs `min-w-0` to shrink. */}
                                 <div
                                     className={
                                         isChatExpanded
                                             ? 'hidden'
-                                            : 'flex-1 flex flex-col overflow-hidden @container/main'
+                                            : 'flex-1 min-w-0 flex flex-col overflow-clip @container/main'
                                     }
                                     aria-hidden={isChatExpanded || undefined}
                                 >

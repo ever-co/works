@@ -227,14 +227,14 @@ export function KbInheritedGroup({
                 className={cn(
                     'flex w-full items-center gap-1.5 rounded px-2 py-1 text-start',
                     'text-[11px] font-semibold uppercase tracking-wider',
-                    'text-text-muted hover:bg-card-hover dark:text-text-muted-dark/70',
+                    'text-text-muted hover:bg-card-hover dark:text-text-secondary-dark/80',
                     'dark:hover:bg-card-primary-dark/40',
                 )}
             >
                 <Chevron className="h-3 w-3 shrink-0 rtl:-scale-x-100" aria-hidden="true" />
                 <Building2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span>{t('panes.tree.inheritedSection.title')}</span>
-                <span className="ms-auto text-text-muted/60">({documents.length})</span>
+                <span className="ms-auto">({documents.length})</span>
             </button>
             {open ? (
                 <ul className="ms-2 flex flex-col gap-0.5 border-s border-border/60 ps-2 dark:border-border-dark/60">
@@ -276,7 +276,7 @@ function InheritedRow({ workId, doc, isActive }: InheritedRowProps) {
                 )}
             >
                 <FileText
-                    className="h-3.5 w-3.5 shrink-0 text-text-muted dark:text-text-muted-dark/60"
+                    className="h-3.5 w-3.5 shrink-0 text-text-muted dark:text-text-secondary-dark/80"
                     aria-hidden="true"
                 />
                 <span dir="auto" className="truncate">
@@ -284,7 +284,7 @@ function InheritedRow({ workId, doc, isActive }: InheritedRowProps) {
                 </span>
                 <span
                     title={t('panes.tree.inheritedSection.lockedLabel')}
-                    className="ms-auto shrink-0 rounded-full bg-card-hover px-1.5 py-0.5 text-[10px] text-text-muted dark:bg-card-primary-dark/40 dark:text-text-muted-dark/70"
+                    className="ms-auto shrink-0 rounded-full bg-card-hover px-1.5 py-0.5 text-[10px] text-text-muted dark:bg-card-primary-dark/40 dark:text-text-secondary-dark/80"
                 >
                     {t('inherited.badge')}
                 </span>

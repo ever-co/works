@@ -1772,6 +1772,8 @@
                 "open": "Đang mở",
                 "subtitle": "Những gì Agent ghi nhớ từ các lần chạy — tách biệt với tài liệu đã tải lên.",
                 "title": "Bộ nhớ Agent",
+                "notSetUp": "Chưa thiết lập plugin bộ nhớ Agent nào. Để sử dụng, hãy nhập cài đặt của plugin trên trang {plugins}.",
+                "cannotList": "{provider} lưu những gì Agent của bạn ghi nhớ, nhưng không có danh sách phiên của chúng.",
                 "unavailable": "Chưa bật nhà cung cấp bộ nhớ Agent.",
                 "unavailableHint": "Để sử dụng, hãy bật một plugin bộ nhớ Agent trên trang {plugins}."
             },
@@ -12754,7 +12756,15 @@
                 "workbench": {
                     "title": "Bàn làm việc Cơ sở tri thức",
                     "metaTitle": "Bàn làm việc Cơ sở tri thức",
+                    "backToList": "Tất cả tài liệu",
                     "empty": "Chọn một tài liệu trong cây, hoặc kéo tệp vào cây để tải lên.",
+                    "forViewers": {
+                        "select": "Chọn một tài liệu trong cây để đọc. Để thêm hoặc thay đổi tài liệu, hãy xin vai trò Biên tập từ người quản lý của Work này.",
+                        "empty": "Work này chưa có tài liệu riêng. Khi một Biên tập thêm tài liệu, bạn có thể đọc tại đây. Để tự thêm tài liệu, hãy xin vai trò Biên tập từ người quản lý của Work này.",
+                        "tree": "Chưa có tài liệu nào. Những gì Biên tập thêm sẽ xuất hiện ở đây.",
+                        "originals": "Chưa có tệp gốc nào. Những gì Biên tập tải lên sẽ xuất hiện ở đây.",
+                        "drop": "Bạn có thể đọc ở đây nhưng không thể thêm tệp. Hãy xin vai trò Biên tập từ người quản lý của Work này."
+                    },
                     "tab": {
                         "kb": "Cơ sở tri thức",
                         "originals": "Bản gốc",

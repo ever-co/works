@@ -1772,6 +1772,8 @@
                 "open": "Aperta",
                 "subtitle": "Ciò che i tuoi agenti ricordano dalle loro esecuzioni, distinto dai documenti caricati.",
                 "title": "Memoria degli agenti",
+                "notSetUp": "Nessun plugin di memoria agenti è ancora configurato. Per usarne uno, inserisci le sue impostazioni nella pagina {plugins}.",
+                "cannotList": "{provider} conserva ciò che i tuoi agenti ricordano, ma non ha un elenco delle loro sessioni.",
                 "unavailable": "Nessun provider di memoria agenti abilitato.",
                 "unavailableHint": "Per usarne uno, abilita un plugin di memoria agenti nella pagina {plugins}."
             },
@@ -12754,7 +12756,15 @@
                 "workbench": {
                     "title": "Banco di lavoro della base di conoscenza",
                     "metaTitle": "Banco di lavoro della base di conoscenza",
+                    "backToList": "Tutti i documenti",
                     "empty": "Seleziona un documento dall'albero oppure trascina un file sull'albero per caricarlo.",
+                    "forViewers": {
+                        "select": "Seleziona un documento dall'albero per leggerlo. Per aggiungere o modificare documenti, chiedi il ruolo di Editore a un gestore di questo Work.",
+                        "empty": "Questo Work non ha ancora documenti propri. Quando un Editore ne aggiunge uno, puoi leggerlo qui. Per aggiungere documenti tu stesso, chiedi il ruolo di Editore a un gestore di questo Work.",
+                        "tree": "Ancora nessun documento. Ciò che un Editore aggiunge compare qui.",
+                        "originals": "Ancora nessun file originale. Ciò che un Editore carica compare qui.",
+                        "drop": "Qui puoi leggere, ma non aggiungere file. Chiedi il ruolo di Editore a un gestore di questo Work."
+                    },
                     "tab": {
                         "kb": "Base di conoscenza",
                         "originals": "Originali",

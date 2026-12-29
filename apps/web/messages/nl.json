@@ -1772,6 +1772,8 @@
                 "open": "Open",
                 "subtitle": "Wat je agenten onthouden van hun runs — los van geüploade documenten.",
                 "title": "Agentgeheugen",
+                "notSetUp": "Er is nog geen plug-in voor agentgeheugen ingesteld. Vul op de pagina {plugins} de instellingen in om er een te gebruiken.",
+                "cannotList": "{provider} bewaart wat je agenten onthouden, maar heeft geen lijst van hun sessies.",
                 "unavailable": "Geen agentgeheugen-provider ingeschakeld.",
                 "unavailableHint": "Schakel op de pagina {plugins} een plug-in voor agentgeheugen in om er een te gebruiken."
             },
@@ -12754,7 +12756,15 @@
                 "workbench": {
                     "title": "Kennisbankwerkbank",
                     "metaTitle": "Kennisbankwerkbank",
+                    "backToList": "Alle documenten",
                     "empty": "Selecteer een document in de structuur, of sleep een bestand naar de structuur om het te uploaden.",
+                    "forViewers": {
+                        "select": "Selecteer een document in de structuur om het te lezen. Vraag een beheerder van dit Work om de rol Redacteur als u documenten wilt toevoegen of wijzigen.",
+                        "empty": "Dit Work heeft nog geen eigen documenten. Zodra een Redacteur er een toevoegt, kunt u het hier lezen. Vraag een beheerder van dit Work om de rol Redacteur als u zelf documenten wilt toevoegen.",
+                        "tree": "Nog geen documenten. Wat een Redacteur toevoegt, verschijnt hier.",
+                        "originals": "Nog geen originele bestanden. Wat een Redacteur uploadt, verschijnt hier.",
+                        "drop": "U kunt hier lezen, maar geen bestanden toevoegen. Vraag een beheerder van dit Work om de rol Redacteur."
+                    },
                     "tab": {
                         "kb": "Kennisbank",
                         "originals": "Originelen",

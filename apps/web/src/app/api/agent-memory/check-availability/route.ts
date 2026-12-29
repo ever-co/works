@@ -10,15 +10,17 @@ import { getAuthAccessCookie } from '@/lib/auth/cookies';
  * pointing at an agentmemory server). The upstream answers 200 with
  * `available: false` plus an operator-facing `message` rather than an
  * error, so the Memory page can explain what to enable instead of
- * rendering a broken panel.
+ * rendering a broken panel. `workId` in the query string asks which
+ * provider serves that Work.
  */
-export async function GET(_request: NextRequest) {
+export async function GET(request: NextRequest) {
     const token = await getAuthAccessCookie();
     if (!token) {
         return new Response('Unauthorized', { status: 401 });
     }
 
-    const upstream = await fetch(`${API_URL}/agent-memory/check-availability`, {
+    const address = `${API_URL}/agent-memory/check-availability${request.nextUrl.search}`;
+    const upstream = await fetch(address, {
         method: 'GET',
         headers: { Accept: 'application/json', Authorization: `Bearer ${token}` },
         cache: 'no-store',
