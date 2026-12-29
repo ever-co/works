@@ -132,6 +132,21 @@ describe('SignedInPlacesCard', () => {
         expect(mocks.toastSuccess).not.toHaveBeenCalled();
     });
 
+    it.each([
+        ['one place', 'Sign out', mocks.signOutOnePlace],
+        ['everywhere else', 'Sign out everywhere else', mocks.signOutOtherPlaces],
+    ])('keeps the page when the connection is lost: %s', async (_place, label, action) => {
+        action.mockRejectedValue(new TypeError('Failed to fetch'));
+        renderCard([LAPTOP, PHONE]);
+
+        fireEvent.click(screen.getByRole('button', { name: label }));
+        confirmWith(label);
+
+        const question = screen.getByRole('dialog');
+        expect(await within(question).findByRole('alert')).toHaveTextContent(/try again/i);
+        expect(screen.getByText('Safari on iPhone')).toBeInTheDocument();
+    });
+
     it('says when there are more places than it lists', () => {
         renderCard([LAPTOP, PHONE], 120);
 
