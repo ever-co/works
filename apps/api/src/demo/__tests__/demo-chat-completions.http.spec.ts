@@ -6,6 +6,7 @@ jest.mock('@ever-works/agent/facades', () => ({ AiFacadeService: class AiFacadeS
 jest.mock('@ever-works/agent/database', () => ({
     UserRepository: class UserRepository {},
     WorkRepository: class WorkRepository {},
+    WorkMemberRepository: class WorkMemberRepository {},
 }));
 jest.mock('@ever-works/agent/services', () => ({
     KbMentionResolverService: class KbMentionResolverService {},
@@ -17,7 +18,7 @@ import type { INestApplication, Provider } from '@nestjs/common';
 import { APP_FILTER, APP_GUARD } from '@nestjs/core';
 import { Test } from '@nestjs/testing';
 import * as request from 'supertest';
-import { UserRepository, WorkRepository } from '@ever-works/agent/database';
+import { UserRepository, WorkMemberRepository, WorkRepository } from '@ever-works/agent/database';
 import {
     DemoModelUnavailableError,
     DemoQuotaExceededError,
@@ -90,6 +91,10 @@ describe('POST /api/v1/chat/completions on a demo instance (R39)', () => {
                 {
                     provide: KbMentionResolverService,
                     useValue: { resolveMentions: async () => [] },
+                },
+                {
+                    provide: WorkMemberRepository,
+                    useValue: { isMember: async () => false },
                 },
                 { provide: UserRepository, useValue: users },
                 ...globals,
