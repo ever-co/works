@@ -22,6 +22,7 @@ import { cn } from '@/lib/utils/cn';
 import { pauseSchedule } from '@/app/actions/dashboard/schedules';
 import { runScheduleNowAskingPastLimit } from './run-schedule-now';
 import { ReassignScheduleDialog } from './ReassignScheduleDialog';
+import { answerOrNone, NO_ANSWER_CODE } from './schedule-answer';
 import { useDuplicateSchedule } from './use-duplicate-schedule';
 import { useResumeSchedule } from './use-resume-schedule';
 import { useWorkScheduleMessages } from './use-work-schedule-messages';
@@ -171,10 +172,10 @@ export function ScheduleRowMenu({
             }
             // Recurring Tasks overlap limit — too many earlier runs of this schedule are still
             // open. Running anyway is the owner's call: asked, then sent with `force`.
-            const response = await runScheduleNowAskingPastLimit(
-                schedule.id,
-                { confirm: isNodeSchedule },
-                () => window.confirm(t('runNow.tooManyOpenConfirm', { name: schedule.ownerName })),
+            const response = await answerOrNone(
+                runScheduleNowAskingPastLimit(schedule.id, { confirm: isNodeSchedule }, () =>
+                    window.confirm(t('runNow.tooManyOpenConfirm', { name: schedule.ownerName })),
+                ),
             );
             if (!response) return;
             if (response.ok) {
@@ -182,9 +183,14 @@ export function ScheduleRowMenu({
                 onChanged?.();
                 return;
             }
+            if (response.code === NO_ANSWER_CODE) {
+                toast.error(t('noAnswer'));
+                return;
+            }
+            const hasNoRuntime = 'status' in response && response.status === 503;
             const refusal = REFUSAL_KEYS[response.code];
             if (refusal) toast.error(t(`runNow.refused.${refusal}`));
-            else if (response.status === 503) toast.error(t('runNow.refused.noRuntime'));
+            else if (hasNoRuntime) toast.error(t('runNow.refused.noRuntime'));
             else if (response.code === 'SCHEDULE_CONTROL_UNAVAILABLE')
                 toast.error(t('runNow.refused.unavailable'));
             else toast.error(t('runNow.refused.failed'));
@@ -192,9 +198,12 @@ export function ScheduleRowMenu({
 
     const pause = (acknowledgeMissionPause = false) =>
         startTransition(async () => {
-            const response = await pauseSchedule(schedule.id, { acknowledgeMissionPause });
+            const response = await answerOrNone(
+                pauseSchedule(schedule.id, { acknowledgeMissionPause }),
+            );
             if (!response.ok) {
-                toast.error(t('pauseFailed'));
+                if (response.code === NO_ANSWER_CODE) toast.error(t('noAnswer'));
+                else toast.error(t('pauseFailed'));
                 return;
             }
             setMissionConfirmOpen(false);
