@@ -117,7 +117,7 @@ export function SendBackDialog({
                     <DialogFooter>
                         <Button
                             type="button"
-                            variant="secondary"
+                            variant="ghost"
                             size="sm"
                             disabled={sending}
                             onClick={close}
