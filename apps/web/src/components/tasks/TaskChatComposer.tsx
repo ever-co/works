@@ -58,7 +58,7 @@ function sendMessage(
 function useFilesOfWork(workId: string | null) {
     const upload = useCallback(
         async (file: File, onProgress: (percent: number) => void) => {
-            if (!workId) throw new UploadError('The Task has no Work', 0, 'rejected');
+            if (!workId) throw new UploadError('task_without_work', 0, 'rejected');
             return uploadWorkFile(workId, file, { onProgress });
         },
         [workId],

@@ -9,7 +9,7 @@ describeAreaStrings({
     sameAsEnglishIn: {
         diffUnknown: ['es', 'fr', 'it', 'nl'],
     },
-    leafCount: 40,
+    leafCount: 49,
     numericValues: { count: 3, days: 3 },
     requirePluralForms: true,
 });
