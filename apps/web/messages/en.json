@@ -8062,11 +8062,12 @@
                     "title": "Change Password",
                     "currentPassword": "Current Password",
                     "newPassword": "New Password",
+                    "newPasswordRule": "At least 8 characters",
                     "confirmPassword": "Confirm New Password",
                     "showPasswords": "Show passwords",
                     "placeholders": {
                         "current": "Enter current password",
-                        "new": "Enter new password (min 8 characters)",
+                        "new": "Enter new password",
                         "confirm": "Confirm new password"
                     },
                     "actions": {

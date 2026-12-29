@@ -32,6 +32,8 @@ const Input = ({
     const inputReactId = useId();
     const inputId = id || inputReactId;
     const inputRef = useRef<HTMLInputElement>(null);
+    const helperId = `${inputId}-helper`;
+    const isHelperShown = Boolean(helperText) && !error;
     const isNumber = type === 'number';
     const hasStepButtons = isNumber || onStep !== undefined;
 
@@ -61,6 +63,7 @@ const Input = ({
             ref={isNumber ? inputRef : undefined}
             type={type}
             id={inputId}
+            aria-describedby={isHelperShown ? helperId : undefined}
             className={cn(
                 'w-full text-sm rounded-lg transition-colors outline-none',
                 'bg-card dark:bg-card-primary-dark',
@@ -150,8 +153,11 @@ const Input = ({
                 inputElement
             )}
             {error && <p className="mt-1.5 text-sm text-danger">{error}</p>}
-            {helperText && !error && (
-                <p className="mt-1.5 text-xs text-text-muted dark:text-text-muted-dark">
+            {isHelperShown && (
+                <p
+                    id={helperId}
+                    className="mt-1.5 text-xs text-text-muted dark:text-text-muted-dark"
+                >
                     {helperText}
                 </p>
             )}

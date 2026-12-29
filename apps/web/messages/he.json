@@ -7659,11 +7659,12 @@
                     "title": "שנה סיסמה",
                     "currentPassword": "סיסמה נוכחית",
                     "newPassword": "סיסמה חדשה",
+                    "newPasswordRule": "לפחות 8 תווים",
                     "confirmPassword": "אשר סיסמה חדשה",
                     "showPasswords": "הצג סיסמאות",
                     "placeholders": {
                         "current": "הזן סיסמה נוכחית",
-                        "new": "הזן סיסמה חדשה (מינימום 8 תווים)",
+                        "new": "הזן סיסמה חדשה",
                         "confirm": "אשר סיסמה חדשה"
                     },
                     "actions": {

@@ -7276,11 +7276,12 @@
                     "title": "Cambia password",
                     "currentPassword": "Password attuale",
                     "newPassword": "Nuova password",
+                    "newPasswordRule": "Almeno 8 caratteri",
                     "confirmPassword": "Conferma nuova password",
                     "showPasswords": "Mostra password",
                     "placeholders": {
                         "current": "Inserisci password attuale",
-                        "new": "Inserisci nuova password (min 8 caratteri)",
+                        "new": "Inserisci nuova password",
                         "confirm": "Conferma nuova password"
                     },
                     "actions": {

@@ -7276,11 +7276,12 @@
                     "title": "Zmień hasło",
                     "currentPassword": "Aktualne hasło",
                     "newPassword": "Nowe hasło",
+                    "newPasswordRule": "Co najmniej 8 znaków",
                     "confirmPassword": "Potwierdź nowe hasło",
                     "showPasswords": "Pokaż hasła",
                     "placeholders": {
                         "current": "Wprowadź aktualne hasło",
-                        "new": "Wprowadź nowe hasło (min. 8 znaków)",
+                        "new": "Wprowadź nowe hasło",
                         "confirm": "Potwierdź nowe hasło"
                     },
                     "actions": {

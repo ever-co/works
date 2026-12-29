@@ -7276,11 +7276,12 @@
                     "title": "Şifreyi Değiştir",
                     "currentPassword": "Mevcut Şifre",
                     "newPassword": "Yeni Şifre",
+                    "newPasswordRule": "En az 8 karakter",
                     "confirmPassword": "Yeni Şifreyi Onayla",
                     "showPasswords": "Şifreleri göster",
                     "placeholders": {
                         "current": "Mevcut şifreyi girin",
-                        "new": "Yeni şifre girin (en az 8 karakter)",
+                        "new": "Yeni şifre girin",
                         "confirm": "Yeni şifreyi onaylayın"
                     },
                     "actions": {

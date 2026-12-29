@@ -7659,11 +7659,12 @@
                     "title": "Cambiar contraseña",
                     "currentPassword": "Contraseña actual",
                     "newPassword": "Nueva contraseña",
+                    "newPasswordRule": "Al menos 8 caracteres",
                     "confirmPassword": "Confirmar nueva contraseña",
                     "showPasswords": "Mostrar contraseñas",
                     "placeholders": {
                         "current": "Introduce la contraseña actual",
-                        "new": "Introduce nueva contraseña (mín 8 caracteres)",
+                        "new": "Introduce nueva contraseña",
                         "confirm": "Confirma la nueva contraseña"
                     },
                     "actions": {
