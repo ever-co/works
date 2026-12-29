@@ -12416,7 +12416,8 @@
                         "saveSettingsBeforeDeploymentFailed": "Instellingen opslaan vóór het deployen mislukt",
                         "updateSuccess": "Repository succesvol bijgewerkt",
                         "updateFailed": "Repository bijwerken mislukt",
-                        "updateError": "Er is een fout opgetreden bij het bijwerken van de repository"
+                        "updateError": "Er is een fout opgetreden bij het bijwerken van de repository",
+                        "startFileAdded": "Het startbestand voor {provider} is toegevoegd aan de repository van de website."
                     },
                     "info": {
                         "deployInfo": "Een deployment duurt doorgaans 1-3 minuten. Je ontvangt een URL zodra het voltooid is.",
@@ -19366,7 +19367,9 @@
                 "rateLimit": "GitHub beperkt op dit moment het aantal verzoeken en heeft de build niet gestart. Probeer het over een paar minuten opnieuw. Je pagina's zijn niet gewijzigd.",
                 "unavailable": "GitHub antwoordde niet zoals verwacht en heeft de build niet gestart. Probeer het over een paar minuten opnieuw. Je pagina's zijn niet gewijzigd.",
                 "workflowNotFound": "GitHub vindt de deploy-workflow van deze repository niet. Controleer of Actions aanstaat en of de workflow in de standaardbranch staat, en probeer het dan opnieuw. Je pagina's zijn niet gewijzigd.",
-                "workflowRejected": "GitHub accepteert de deploy-workflow van deze repository niet. Open het tabblad Actions om te zien waarom, en probeer het dan opnieuw. Je pagina's zijn niet gewijzigd."
+                "workflowRejected": "GitHub accepteert de deploy-workflow van deze repository niet. Open het tabblad Actions om te zien waarom, en probeer het dan opnieuw. Je pagina's zijn niet gewijzigd.",
+                "startFileNotAdded": "De build is niet gestart: het startbestand van deze hostingprovider kon niet aan de repository van de website worden toegevoegd. Controleer of het gekoppelde account naar de branch en de workflows mag schrijven en of de branch niet beveiligd is. Je pagina’s zijn niet veranderd.",
+                "startFileUnknown": "De build is niet gestart: het sjabloon van deze website heeft geen startbestand voor deze hostingprovider. Kies een andere provider of een ander sjabloon. Je pagina’s zijn niet veranderd."
             },
             "updateRepositoryFailed": "Repository bijwerken mislukt",
             "updateSettingsFailed": "Work-sjablooninstellingen bijwerken mislukt",

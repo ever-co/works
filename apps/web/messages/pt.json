@@ -12416,7 +12416,8 @@
                         "saveSettingsBeforeDeploymentFailed": "Falha ao salvar configurações antes da implantação",
                         "updateSuccess": "Repositório atualizado com sucesso",
                         "updateFailed": "Falha ao atualizar repositório",
-                        "updateError": "Ocorreu um erro ao atualizar o repositório"
+                        "updateError": "Ocorreu um erro ao atualizar o repositório",
+                        "startFileAdded": "O arquivo de início para {provider} foi adicionado ao repositório do site."
                     },
                     "info": {
                         "deployInfo": "A implantação geralmente leva de 1 a 3 minutos. Você receberá uma URL assim que estiver concluída.",
@@ -19366,7 +19367,9 @@
                 "rateLimit": "O GitHub está limitando as solicitações neste momento e não iniciou a compilação. Tente novamente em alguns minutos. Suas páginas não foram alteradas.",
                 "unavailable": "O GitHub não respondeu como esperado e não iniciou a compilação. Tente novamente em alguns minutos. Suas páginas não foram alteradas.",
                 "workflowNotFound": "O GitHub não encontra o fluxo de trabalho de implantação deste repositório. Verifique se o Actions está ativado e se o branch padrão contém o fluxo de trabalho e tente novamente. Suas páginas não foram alteradas.",
-                "workflowRejected": "O GitHub não aceita o fluxo de trabalho de implantação deste repositório. Abra a aba Actions para ver o motivo e tente novamente. Suas páginas não foram alteradas."
+                "workflowRejected": "O GitHub não aceita o fluxo de trabalho de implantação deste repositório. Abra a aba Actions para ver o motivo e tente novamente. Suas páginas não foram alteradas.",
+                "startFileNotAdded": "A compilação não começou: não foi possível adicionar o arquivo de início deste provedor de hospedagem ao repositório do site. Verifique se a conta conectada pode escrever na branch e nos fluxos de trabalho e se a branch não está protegida. Suas páginas não foram alteradas.",
+                "startFileUnknown": "A compilação não começou: o modelo deste site não tem um arquivo de início para este provedor de hospedagem. Escolha outro provedor ou outro modelo. Suas páginas não foram alteradas."
             },
             "updateRepositoryFailed": "Falha ao atualizar repositório",
             "updateSettingsFailed": "Falha ao atualizar configurações do modelo de Work",

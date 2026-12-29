@@ -56,6 +56,41 @@ const WEBSITE_RECORD_SINCE = new Date('2026-12-09T03:00:00.000Z');
 /** The commit the template update writes when it replaces a website's files (`WebsiteUpdateService`). */
 const TEMPLATE_UPDATE_COMMIT_PREFIX = 'Update website from template (';
 
+/** No commit, or only the first commit GitHub writes with a README, a licence or a .gitignore. */
+export async function isEmptyWebsiteRepository(
+    gitFacade: GitFacadeService,
+    owner: string,
+    repo: string,
+    providerOptions: ProviderOptions,
+): Promise<boolean> {
+    const branches = await gitFacade.listBranches(owner, repo, providerOptions);
+    if (branches.length === 0) {
+        return true;
+    }
+    if (branches.length > 1) {
+        return false;
+    }
+    const branch = branches[0].name;
+    const latest = await gitFacade.getLatestCommit(owner, repo, branch, providerOptions);
+    const firstMessage = (latest?.message ?? '').trim();
+    if (firstMessage !== GITHUB_FIRST_COMMIT_MESSAGE) {
+        return false;
+    }
+    const tree = await gitFacade.getRepositoryTree(
+        owner,
+        repo,
+        branch,
+        { recursive: true, maxEntries: GITHUB_FIRST_COMMIT_FILES.size + 1 },
+        providerOptions,
+    );
+    if (!tree || tree.truncated) {
+        return false;
+    }
+    return tree.entries.every(
+        (entry) => entry.type === 'blob' && GITHUB_FIRST_COMMIT_FILES.has(entry.path),
+    );
+}
+
 /**
  * What the website create and the template update read from GitHub and from this Work's record
  * to decide whether a website repository that already exists is this Work's
@@ -164,7 +199,6 @@ export class WebsiteRepositoryReads {
         };
     }
 
-    /** No commit, or only the first commit GitHub writes with a README, a licence or a .gitignore. */
     private async isEmptyRepository(
         owner: string,
         repo: string,
@@ -174,32 +208,7 @@ export class WebsiteRepositoryReads {
         if (found?.empty === true) {
             return true;
         }
-        const branches = await this.gitFacade.listBranches(owner, repo, providerOptions);
-        if (branches.length === 0) {
-            return true;
-        }
-        if (branches.length > 1) {
-            return false;
-        }
-        const branch = branches[0].name;
-        const latest = await this.gitFacade.getLatestCommit(owner, repo, branch, providerOptions);
-        const firstMessage = (latest?.message ?? '').trim();
-        if (firstMessage !== GITHUB_FIRST_COMMIT_MESSAGE) {
-            return false;
-        }
-        const tree = await this.gitFacade.getRepositoryTree(
-            owner,
-            repo,
-            branch,
-            { recursive: true, maxEntries: GITHUB_FIRST_COMMIT_FILES.size + 1 },
-            providerOptions,
-        );
-        if (!tree || tree.truncated) {
-            return false;
-        }
-        return tree.entries.every(
-            (entry) => entry.type === 'blob' && GITHUB_FIRST_COMMIT_FILES.has(entry.path),
-        );
+        return isEmptyWebsiteRepository(this.gitFacade, owner, repo, providerOptions);
     }
 
     /** The first sign of one of the templates in the website's recent `package.json` commits, in words. */

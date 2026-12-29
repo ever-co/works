@@ -12799,7 +12799,8 @@
                         "saveSettingsBeforeDeploymentFailed": "Error al guardar configuración antes del despliegue",
                         "updateSuccess": "Repositorio actualizado exitosamente",
                         "updateFailed": "Error al actualizar repositorio",
-                        "updateError": "Ocurrió un error al actualizar el repositorio"
+                        "updateError": "Ocurrió un error al actualizar el repositorio",
+                        "startFileAdded": "El archivo de inicio para {provider} se añadió al repositorio del sitio web."
                     },
                     "info": {
                         "deployInfo": "El despliegue suele tomar 1-3 minutos. Recibirás una URL una vez completado.",
@@ -19365,7 +19366,9 @@
                 "rateLimit": "GitHub está limitando las solicitudes en este momento y no inició la compilación. Vuelve a intentarlo en unos minutos. Tus páginas no han cambiado.",
                 "unavailable": "GitHub no respondió como se esperaba y no inició la compilación. Vuelve a intentarlo en unos minutos. Tus páginas no han cambiado.",
                 "workflowNotFound": "GitHub no encuentra el flujo de trabajo de despliegue de este repositorio. Comprueba que Actions esté activado y que la rama predeterminada contenga el flujo de trabajo, y vuelve a intentarlo. Tus páginas no han cambiado.",
-                "workflowRejected": "GitHub no acepta el flujo de trabajo de despliegue de este repositorio. Abre su pestaña Actions para ver el motivo y vuelve a intentarlo. Tus páginas no han cambiado."
+                "workflowRejected": "GitHub no acepta el flujo de trabajo de despliegue de este repositorio. Abre su pestaña Actions para ver el motivo y vuelve a intentarlo. Tus páginas no han cambiado.",
+                "startFileNotAdded": "La compilación no se inició: no se pudo añadir el archivo de inicio de este proveedor de alojamiento al repositorio del sitio web. Comprueba que la cuenta conectada pueda escribir en la rama y en los flujos de trabajo, y que la rama no esté protegida. Tus páginas no han cambiado.",
+                "startFileUnknown": "La compilación no se inició: la plantilla de este sitio web no tiene un archivo de inicio para este proveedor de alojamiento. Elige otro proveedor u otra plantilla. Tus páginas no han cambiado."
             },
             "updateRepositoryFailed": "Fallo al actualizar repositorio",
             "updateSettingsFailed": "Fallo al actualizar la configuración de la plantilla de Work",

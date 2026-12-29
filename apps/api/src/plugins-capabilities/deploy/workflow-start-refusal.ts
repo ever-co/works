@@ -9,7 +9,11 @@ export type WorkflowStartRefusalReason =
     | 'unavailable'
     | 'workflow-not-found'
     /** The workflow is there, GitHub does not take it (its inputs, its trigger, switched off). */
-    | 'workflow-rejected';
+    | 'workflow-rejected'
+    /** The start file of the hosting provider could not be written into the website repository. */
+    | 'start-file-not-added'
+    /** The website's template has no start file for the hosting provider. */
+    | 'start-file-unknown';
 
 export interface WorkflowStartRefusal {
     reason: WorkflowStartRefusalReason;
@@ -24,6 +28,8 @@ export interface WorkflowStart {
     refusal?: WorkflowStartRefusal;
     /** The commit that went online, when the deployment itself could tell. */
     commitSha?: string;
+    /** The start files the website repository did not have and got for this start. */
+    addedStartFiles?: readonly string[];
 }
 
 const RATE_LIMIT_TEXT = /rate limit|abuse detection/i;
@@ -46,6 +52,13 @@ const REASON_TEXT: Record<WorkflowStartRefusalReason, string> = {
     'workflow-rejected':
         'GitHub did not start the build: it does not accept the deploy workflow of the website ' +
         'repository. Open the Actions tab of the repository to see why, then try again.',
+    'start-file-not-added':
+        'The build did not start: the start file of this hosting provider could not be added to ' +
+        'the website repository. Check that the connected account may write to its branch and to ' +
+        'its workflows, and that the branch is not protected, then try again.',
+    'start-file-unknown':
+        'The build did not start: the template of this website has no start file for this hosting ' +
+        'provider. Choose another provider or another template.',
 };
 
 /**

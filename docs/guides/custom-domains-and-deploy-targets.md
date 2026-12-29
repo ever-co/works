@@ -297,14 +297,15 @@ Renaming validates the label (lowercase letters, digits and hyphens; no leading 
 
 Changing `deployProvider` is a one-field change, but the consequences are worth knowing before you make it.
 
-| Thing                      | What happens on a switch                                                                                                                                   |
-| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Custom domain rows**     | **Persist.** They live in the platform database, which is the source of truth, and are re-synced to the new provider on the next deploy.                   |
-| **DNS records**            | Do not move themselves. The new provider's target is different — re-open the domain's DNS panel and update the records, then **Verify DNS** again.         |
-| **The old deployment**     | **Is not torn down.** Delete the Vercel project, the Cloudflare Worker or the Kubernetes resources yourself.                                               |
-| **The `*.vercel.app` row** | Becomes removable once the Work is no longer on Vercel, so you can delete the now-stale row.                                                               |
-| **The managed subdomain**  | Only meaningful on `ever-works`, `cloudflare` and `k8s`. Switching to Vercel hides the card; the claim stays on the Work.                                  |
-| **Going _to_ Ever Works**  | Not possible from the Deploy tab — the managed provider is set at Work creation, and `PATCH /api/works/:id` accepts only `vercel`, `cloudflare` and `k8s`. |
+| Thing                       | What happens on a switch                                                                                                                                                                                  |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Custom domain rows**      | **Persist.** They live in the platform database, which is the source of truth, and are re-synced to the new provider on the next deploy.                                                                  |
+| **Pages in the repository** | **Stay as they are.** The next deploy adds only the start file of the new provider to the website repository, as one commit. **Update Repository** is still the button that brings the whole template in. |
+| **DNS records**             | Do not move themselves. The new provider's target is different — re-open the domain's DNS panel and update the records, then **Verify DNS** again.                                                        |
+| **The old deployment**      | **Is not torn down.** Delete the Vercel project, the Cloudflare Worker or the Kubernetes resources yourself.                                                                                              |
+| **The `*.vercel.app` row**  | Becomes removable once the Work is no longer on Vercel, so you can delete the now-stale row.                                                                                                              |
+| **The managed subdomain**   | Only meaningful on `ever-works`, `cloudflare` and `k8s`. Switching to Vercel hides the card; the claim stays on the Work.                                                                                 |
+| **Going _to_ Ever Works**   | Not possible from the Deploy tab — the managed provider is set at Work creation, and `PATCH /api/works/:id` accepts only `vercel`, `cloudflare` and `k8s`.                                                |
 
 The practical sequence for moving a live Work between Vercel and Kubernetes:
 
