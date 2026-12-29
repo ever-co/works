@@ -878,7 +878,7 @@ function MemoryRow({
                     <MemoryDocumentTitle
                         document={doc}
                         isOpenable={isCompanyDocument || doc.canOpen === true}
-                        className="text-sm font-medium text-text dark:text-text-dark"
+                        className="truncate text-sm font-medium text-text dark:text-text-dark"
                     />
                     <span className="inline-flex items-center rounded border border-card-border dark:border-white/9 px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-text-muted dark:text-text-muted-dark">
                         {valueLabel('type', doc.class)}

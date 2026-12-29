@@ -17,7 +17,7 @@ export function MemoryDocumentTitle({ document, isOpenable, className }: MemoryD
     const t = useTranslations('dashboard.memoryPage');
     if (!isOpenable) {
         return (
-            <span dir="auto" title={document.title} className={cn('truncate', className)}>
+            <span dir="auto" title={document.title} className={className}>
                 {document.title}
             </span>
         );
@@ -28,7 +28,7 @@ export function MemoryDocumentTitle({ document, isOpenable, className }: MemoryD
             href={libraryDocumentHref(document)}
             aria-label={t('openDocument', { title: document.title })}
             title={document.title}
-            className={cn('truncate hover:underline', className)}
+            className={cn('hover:underline', className)}
         >
             {document.title}
         </Link>
