@@ -1084,6 +1084,7 @@ export function toAppBuildSummary(build: WorkBuild): AppBuildSummary {
         imageDigest: build.imageDigest ?? null,
         imageTags: build.imageTags ?? [],
         failureClass: (build.failureClass as AppBuildSummary['failureClass']) ?? null,
+        failureDetail: build.failureDetail ?? null,
         queuedAt: build.queuedAt ? build.queuedAt.toISOString() : null,
         startedAt: build.startedAt ? build.startedAt.toISOString() : null,
         completedAt: build.completedAt ? build.completedAt.toISOString() : null,

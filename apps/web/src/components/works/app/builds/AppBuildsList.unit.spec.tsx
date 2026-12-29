@@ -157,6 +157,17 @@ describe('AppBuildsList', () => {
         );
     });
 
+    it('names the step of the Dockerfile that failed', () => {
+        const failed = build({
+            status: 'failed',
+            failureClass: 'dockerfileError',
+            failureDetail: { step: 5, total: 7, command: 'pnpm install' },
+        });
+        renderList({ kind: 'ok', list: listOf([failed]) });
+
+        expect(screen.getByText('The Dockerfile failed at step 5 of 7')).toBeInTheDocument();
+    });
+
     it('shows the not-deployable reason under a succeeded pull-request build', () => {
         renderList({
             kind: 'ok',

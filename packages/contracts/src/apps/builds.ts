@@ -927,6 +927,8 @@ export interface AppBuildSummary {
 	imageDigest: string | null;
 	imageTags: string[];
 	failureClass: AppBuildFailureClass | null;
+	/** Fills the failure title in the list. Names and numbers only; an older API leaves it out. */
+	failureDetail?: Record<string, unknown> | null;
 	queuedAt: string | null;
 	startedAt: string | null;
 	completedAt: string | null;

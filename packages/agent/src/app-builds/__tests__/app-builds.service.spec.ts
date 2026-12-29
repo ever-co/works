@@ -42,6 +42,7 @@ import {
     AppBuildsService,
     AppVerificationPlanRefusedError,
     buildVerificationPlan,
+    toAppBuildSummary,
     verificationPlanMemoryMiB,
     type AppBuildPluginResolver,
     type AppBuildRebuildResult,
@@ -2724,6 +2725,23 @@ describe('AppBuildsService (APW-05 T17)', () => {
             const row = harness.seed(makeRow({ workId: 'other', id: uuid(121) }));
 
             expect(await harness.service.getDetail(WORK_ID, row.id)).toBeNull();
+        });
+    });
+
+    describe('toAppBuildSummary', () => {
+        it('carries the numbers that belong to the failure title', () => {
+            const failureDetail = { step: 5, total: 7, command: 'pnpm install' };
+            const row = makeRow({
+                workId: WORK_ID,
+                failureClass: 'dockerfileError',
+                failureDetail,
+            });
+
+            expect(toAppBuildSummary(row).failureDetail).toEqual(failureDetail);
+        });
+
+        it('answers null for a Build without a failure', () => {
+            expect(toAppBuildSummary(makeRow({ workId: WORK_ID })).failureDetail).toBeNull();
         });
     });
 });
