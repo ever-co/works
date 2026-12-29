@@ -1230,6 +1230,7 @@
             "held": {
                 "heading": "Ce que l’agent veut faire",
                 "waiting": "Attend votre accord jusqu’au {date}.",
+                "waitingLong": "Cela attend depuis une semaine. Sans réponse de votre part, l’action est abandonnée le {date}.",
                 "running": "Approuvé. C’est en cours.",
                 "done": "Fait, {date}.",
                 "failed": "Cela n’a pas pu être fait : {reason}",

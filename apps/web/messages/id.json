@@ -1230,6 +1230,7 @@
             "held": {
                 "heading": "Yang ingin dilakukan Agen",
                 "waiting": "Menunggu persetujuan Anda hingga {date}.",
+                "waitingLong": "Ini sudah menunggu seminggu. Tanpa jawaban Anda, ini dibatalkan pada {date}.",
                 "running": "Disetujui. Sedang dijalankan.",
                 "done": "Selesai, {date}.",
                 "failed": "Tidak dapat dijalankan: {reason}",

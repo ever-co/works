@@ -1230,6 +1230,7 @@
             "held": {
                 "heading": "智能体想做的事",
                 "waiting": "等待您同意，截止 {date}。",
+                "waitingLong": "这件事已经等了一周。如果您不答复，将于 {date} 取消。",
                 "running": "已批准，正在执行。",
                 "done": "已完成，{date}。",
                 "failed": "未能执行：{reason}",

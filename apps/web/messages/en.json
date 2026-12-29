@@ -1444,6 +1444,7 @@
             "held": {
                 "heading": "What the Agent wants to do",
                 "waiting": "Waits for your yes until {date}.",
+                "waitingLong": "This has waited for a week. Without your answer it is dropped on {date}.",
                 "running": "Approved. It is being done now.",
                 "done": "Done, {date}.",
                 "failed": "It could not be done: {reason}",

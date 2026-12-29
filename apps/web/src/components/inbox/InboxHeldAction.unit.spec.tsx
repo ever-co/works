@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import type { InboxDecision } from '@/lib/api/inbox.shared';
@@ -81,7 +81,14 @@ function show(onReplied = vi.fn()) {
 }
 
 describe('My Decisions with a stopped action', () => {
-    beforeEach(() => vi.clearAllMocks());
+    beforeEach(() => {
+        vi.clearAllMocks();
+        vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-03-02T09:00:00.000Z') });
+    });
+
+    afterEach(() => {
+        vi.useRealTimers();
+    });
 
     it('shows its content, and confirms a change only after the person has seen it', async () => {
         mocks.getApprovalAction

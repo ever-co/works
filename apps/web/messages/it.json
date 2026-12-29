@@ -1230,6 +1230,7 @@
             "held": {
                 "heading": "Cosa vuole fare l’agente",
                 "waiting": "Attende il tuo sì fino al {date}.",
+                "waitingLong": "Questo attende da una settimana. Senza una tua risposta viene scartato il {date}.",
                 "running": "Approvato. È in corso.",
                 "done": "Fatto, {date}.",
                 "failed": "Non è stato possibile farlo: {reason}",

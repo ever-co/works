@@ -1230,6 +1230,7 @@
             "held": {
                 "heading": "Was der Agent tun möchte",
                 "waiting": "Wartet bis {date} auf Ihr Ja.",
+                "waitingLong": "Das wartet seit einer Woche. Ohne Ihre Antwort wird es am {date} verworfen.",
                 "running": "Freigegeben. Es wird gerade ausgeführt.",
                 "done": "Erledigt, {date}.",
                 "failed": "Es konnte nicht ausgeführt werden: {reason}",

@@ -1230,6 +1230,7 @@
             "held": {
                 "heading": "Lo que quiere hacer el agente",
                 "waiting": "Espera tu sí hasta el {date}.",
+                "waitingLong": "Esto lleva una semana esperando. Sin tu respuesta, se descarta el {date}.",
                 "running": "Aprobado. Se está haciendo ahora.",
                 "done": "Hecho, {date}.",
                 "failed": "No se pudo hacer: {reason}",
