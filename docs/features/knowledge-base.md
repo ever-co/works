@@ -193,8 +193,8 @@ The KB is exposed over REST, the [MCP server](./mcp-server.md), and the [CLI](..
 | ------------- | ------------------------------------------------ | ----------- | ---------------------------------- |
 | List docs     | `GET /api/works/:id/kb/documents`                | `kb.list`   | `ever-works kb list`               |
 | Read one doc  | `GET /api/works/:id/kb/documents/:docIdOrPath`   | `kb.get`    | `ever-works kb get`                |
-| Create a doc  | `POST /api/works/:id/kb/documents`               | `kb.create` | —                                  |
-| Update a doc  | `PATCH /api/works/:id/kb/documents/:docId`       | `kb.update` | —                                  |
+| Create a doc  | `POST /api/works/:id/kb/documents`               | `kb.create` | `ever-works kb create`             |
+| Update a doc  | `PATCH /api/works/:id/kb/documents/:docId`       | `kb.update` | `ever-works kb update`             |
 | Lock a doc    | `POST /api/works/:id/kb/documents/:docId/lock`   | `kb.lock`   | `ever-works kb lock --mode <mode>` |
 | Unlock a doc  | `POST /api/works/:id/kb/documents/:docId/unlock` | —           | `ever-works kb unlock`             |
 | Upload source | `POST /api/works/:id/kb/uploads` (multipart)     | —           | `ever-works kb upload`             |
@@ -219,10 +219,12 @@ The API and the `kb.lock` MCP tool accept exactly two modes, `full` and `additio
 ever-works auth login
 ever-works kb list <workId> --class brand --limit 50
 ever-works kb list <workId> --q "tone of voice"
-ever-works kb get <workId> brand/voice --json | jq '.tags'
+ever-works kb get <workId> brand/voice.md --json | jq '.tags'
+ever-works kb create <workId> brand/tone.md --title "Tone" --file ./tone.md
+ever-works kb update <workId> brand/tone.md --file ./tone.md
 ever-works kb upload <workId> ./calls/2026-09-01.mp3 --class research
-ever-works kb lock <workId> legal/disclaimer --mode full
-ever-works kb unlock <workId> legal/disclaimer
+ever-works kb lock <workId> legal/disclaimer.md --mode full
+ever-works kb unlock <workId> legal/disclaimer.md
 ```
 
 The binary is `ever-works` (published as `ever-works-cli`), `kb` is a top-level command group, and auth reuses the same token store as the rest of the CLI. Field-by-field tables for both machine surfaces live in the [MCP & CLI Reference](../kb/mcp-cli-reference.md).
