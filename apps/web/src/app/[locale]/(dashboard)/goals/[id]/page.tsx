@@ -31,7 +31,7 @@ async function readMetricSource(goal: Goal): Promise<WorkMetricsSourceStatus | n
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
     const { id } = await params;
-    const goal = await goalsAPI.get(id);
+    const goal = await goalsAPI.get(id).catch(() => null);
     if (!goal) {
         const t = await getTranslations('dashboard.goalsPage');
         return { title: t('title') };

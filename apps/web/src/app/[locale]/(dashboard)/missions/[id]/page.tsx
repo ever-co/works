@@ -21,7 +21,7 @@ type Params = Promise<{ id: string; locale: string }>;
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
     const { id } = await params;
-    const mission = await missionsAPI.get(id);
+    const mission = await missionsAPI.get(id).catch(() => null);
     if (!mission) {
         const tPage = await getTranslations('dashboard.missionsPage');
         return { title: tPage('title') };

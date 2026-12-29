@@ -15,7 +15,7 @@ export async function generateMetadata({
     params: Promise<{ id: string }>;
 }): Promise<Metadata> {
     const { id } = await params;
-    const agent = await agentsAPI.get(id);
+    const agent = await agentsAPI.get(id).catch(() => null);
     return { title: agent?.name ?? 'Agent' };
 }
 
