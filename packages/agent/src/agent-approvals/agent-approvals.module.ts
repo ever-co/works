@@ -3,6 +3,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { AgentActionProposal } from '../entities/agent-action-proposal.entity';
 import { Agent } from '../entities/agent.entity';
 import { AgentApprovalsService } from './agent-approvals.service';
+import { HeldActionCheckService } from './held-action-check.service';
 import { HeldActionService } from './held-action.service';
 import { SafetyModule } from '../safety/safety.module';
 
@@ -22,7 +23,7 @@ import { SafetyModule } from '../safety/safety.module';
     // wins). It is a leaf module over its own three tables, so importing it
     // here adds no runtime coupling beyond those.
     imports: [TypeOrmModule.forFeature([AgentActionProposal, Agent]), SafetyModule],
-    providers: [AgentApprovalsService, HeldActionService],
+    providers: [AgentApprovalsService, HeldActionCheckService, HeldActionService],
     exports: [AgentApprovalsService, HeldActionService, SafetyModule],
 })
 export class AgentApprovalsModule {}

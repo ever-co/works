@@ -18,6 +18,7 @@ import type {
     InboxUndoRefusalReason,
     InboxUndoResult,
 } from '@/lib/api/inbox.shared';
+import { heldActionChangeIn, type HeldActionReply } from '@/lib/api/held-action-change';
 import { ApiResponseError } from '@/lib/api/server-api';
 import { getAuthFromCookie } from '@/lib/auth';
 import { ROUTES } from '@/lib/constants';
@@ -56,6 +57,23 @@ export async function replyToInboxItemAction(
     revalidateInbox();
     revalidatePath(HOME_PATH, 'page');
     return outcome;
+}
+
+/**
+ * Answers a decision about an action its safety level had stopped. When something changed since,
+ * nothing is decided and the answer names the change, for the person to look at and confirm.
+ */
+export async function replyToHeldActionAction(
+    id: string,
+    input: ReplyInboxInput,
+): Promise<HeldActionReply> {
+    try {
+        return { ok: true, outcome: await replyToInboxItemAction(id, input) };
+    } catch (error) {
+        const staleReason = heldActionChangeIn(error);
+        if (!staleReason) throw error;
+        return { ok: false, staleReason };
+    }
 }
 
 /** Take back an answer. A refusal comes back with its reason, never as a thrown error. */

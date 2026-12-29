@@ -150,6 +150,21 @@ Selecting a decision shows what happened, what the agent already tried, its risk
 
 Two answers need **one sentence saying why** before they can be sent: **rejecting** an approval, and choosing an option **other than the recommended one**. Those are the answers the agent learns the most from and can least interpret from a bare click. The reason travels with the answer. The same rule is enforced by the API when a reply opts in with `requireReason`, so it does not depend on the page.
 
+### A stopped action
+
+When a row of **Settings → Safety** stands on **Ask** or **Draft**, an Agent that wants to send a message to people outside, commit to a repository or open a pull request is stopped, and what it wanted to do is kept here for 14 days. The decision shows all of it: the recipients, the subject and the text of a message, or the branch, the files and the text of a commit or a pull request. **Approve and send** (or **Approve and publish**) does exactly that, once, with the content you just read. **Reject** drops it.
+
+| Line                                                        | Meaning                                                                                                               |
+| ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| _Waits for your yes until 16 March._                        | Nothing has happened yet. After that day it is dropped.                                                               |
+| _This has changed since. Look again and confirm._           | The branch got new commits after the Agent wrote this. Nothing was done; the button now says **Confirm and publish**. |
+| _Approved. It is being done now._                           | The action is on its way. The line changes by itself.                                                                 |
+| _Done, 2 March._                                            | It was sent or published. The Task of the Agent has a line about it too.                                              |
+| _It could not be done: …_                                   | The reason and what to do next. It is never tried a second time by itself.                                            |
+| _This kind of work is switched off now, so it was dropped._ | The row was moved to **Off** while the action waited. Nothing happened.                                               |
+
+Approving lets the action pass the rung that stopped it and nothing else: a pause, the stop switch, the daily limits and the Agent's permissions are checked again. Keys and passwords are never kept with a stopped action.
+
 ### What happens to the work
 
 After you answer, the decision says in words what happened to the work behind it:

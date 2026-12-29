@@ -35,6 +35,7 @@ import { AgentRunRepository } from '../database/repositories/agent-run.repositor
 import { RunSteeringService } from '../agents/run-steering.service';
 import { AgentApprovalsService } from '../agent-approvals/agent-approvals.service';
 import { approvalDecisionIsFinal } from '../agent-approvals/final-decision';
+import { HeldActionChangedException } from '../agent-approvals/held-action-check.service';
 import { AgentEscalationService } from '../agents/agent-escalation.service';
 import { NotificationService } from '../notifications/notification.service';
 import { ActivityLogService } from '../activity-log/activity-log.service';
@@ -731,6 +732,8 @@ export class InboxService implements InboxProducer {
             optionId?: string | null;
             requireReason?: boolean;
             attachedFiles?: readonly AttachedFile[];
+            /** See `DecideProposalOptions.confirmedChange`. */
+            confirmedChange?: string | null;
         },
     ): Promise<InboxReplyOutcome> {
         const row = await this.items.findOwned(id, userId);
@@ -858,7 +861,12 @@ export class InboxService implements InboxProducer {
                         break;
                     }
                     case 'approval': {
-                        const decided = await this.routeApprovalReply(row, userId, option);
+                        const decided = await this.routeApprovalReply(
+                            row,
+                            userId,
+                            option,
+                            answer.confirmedChange ?? null,
+                        );
                         routed = decided.routed;
                         effect = { restart: 'none', final: decided.final };
                         if (routed === 'approved' || routed === 'rejected') {
@@ -1383,6 +1391,7 @@ export class InboxService implements InboxProducer {
         row: InboxItem,
         userId: string,
         option: InboxItemOption | null,
+        confirmedChange: string | null,
     ): Promise<{ routed: InboxReplyRouted; final: boolean }> {
         if (!row.proposalId || !this.approvals) return { routed: 'none', final: false };
         if (!option || (option.id !== 'approve' && option.id !== 'reject')) {
@@ -1392,9 +1401,13 @@ export class InboxService implements InboxProducer {
         }
         const decision = option.id === 'approve' ? 'approved' : 'rejected';
         try {
-            const decided = await this.approvals.decide(userId, row.proposalId, decision);
+            const decided = confirmedChange
+                ? await this.approvals.decide(userId, row.proposalId, decision, { confirmedChange })
+                : await this.approvals.decide(userId, row.proposalId, decision);
             return { routed: decision, final: !decided || approvalDecisionIsFinal(decided) };
         } catch (err) {
+            // Not decided yet: the person has to look at what changed first.
+            if (err instanceof HeldActionChangedException) throw err;
             if (err instanceof ConflictException) {
                 // Decided elsewhere (queue UI, chat tool) — the item is
                 // stale, not the human wrong. Record and move on.

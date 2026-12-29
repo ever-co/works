@@ -8,6 +8,8 @@ import { serverFetch, serverMutation } from './server-api';
  * package for a DTO. Wire dates are ISO strings.
  */
 
+import type { ProposalExecutionState } from '@ever-works/contracts';
+
 export type AgentActionProposalActionType =
     | 'spawn_agent'
     | 'schedule_task'
@@ -15,6 +17,7 @@ export type AgentActionProposalActionType =
     | 'budget_override'
     /** Merge approval (self-build slice AE, EW-805). */
     | 'merge_pull_request'
+    | 'publish'
     | 'other';
 
 export type AgentActionProposalStatus = 'pending' | 'approved' | 'rejected';
@@ -40,6 +43,15 @@ export interface AgentActionProposal {
     status: AgentActionProposalStatus;
     decidedById: string | null;
     decidedAt: string | null;
+    decidedVia?: 'user' | 'guardrail' | null;
+    /** An action its safety level stopped: what became of it. Missing on an older server. */
+    executionState?: ProposalExecutionState;
+    executedAt?: string | null;
+    /** A `HeldActionProblem`, or the sentence of the service that refused. */
+    executionError?: string | null;
+    expiresAt?: string | null;
+    /** What changed since it was stopped; the next approval sends it back to confirm it. */
+    staleReason?: string | null;
     tenantId: string | null;
     organizationId: string | null;
     createdAt: string;
@@ -100,10 +112,10 @@ export const agentApprovalsAPI = {
         }
     },
 
-    async approve(id: string): Promise<AgentActionProposal> {
+    async approve(id: string, confirmedChange?: string | null): Promise<AgentActionProposal> {
         return serverMutation<AgentActionProposal>({
             endpoint: `/agent-approvals/${id}/approve`,
-            data: {},
+            data: confirmedChange ? { confirmedChange } : {},
             method: 'POST',
             wrapInData: false,
         });

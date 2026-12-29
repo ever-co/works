@@ -188,6 +188,15 @@ describe('ladderRail', () => {
         expect((await ladderRail(context, next)).decision).toBe('held');
     });
 
+    it('passes a draft or ask rung that a person has answered, and still refuses off', async () => {
+        const passed = [];
+        for (const rung of ['draft', 'ask', 'off'] as const) {
+            const context = makeContext({ rows: [grantRow({ rung })], approvedByPerson: true });
+            passed.push((await ladderRail(context, next)).decision);
+        }
+        expect(passed).toEqual(['allow', 'allow', 'refused']);
+    });
+
     it('passes an explicit auto rung to the rails below it', async () => {
         const context = makeContext({
             category: 'read.external',

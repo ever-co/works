@@ -2,6 +2,7 @@ import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import {
     isActionCategory,
+    isHeldActionTool,
     type HeldActionProblem,
     type LadderedActionCategory,
     type ResolvedLadder,
@@ -15,6 +16,7 @@ import { payloadDigest } from '../safety/payload-digest';
 import { ladderEntry } from '../safety/trust-ladder';
 import { redactSecrets } from '../utils/secret-scan';
 import { AgentApprovalsService } from './agent-approvals.service';
+import { HeldActionCheckService } from './held-action-check.service';
 import {
     buildHeldToolCallPayload,
     heldActionExpiry,
@@ -64,12 +66,21 @@ export class HeldActionService {
         private readonly agents: Repository<Agent>,
         private readonly approvals: AgentApprovalsService,
         private readonly ladder: AutonomyGrantService,
+        private readonly check: HeldActionCheckService,
         @Optional() @Inject(INBOX_PRODUCER) private readonly inbox?: InboxProducer,
     ) {}
 
     /** Null when the call can't be kept; it is stopped all the same. */
     async hold(input: HoldActionInput, now: Date = new Date()): Promise<HeldAction | null> {
-        const payload = buildHeldToolCallPayload(input);
+        if (!isHeldActionTool(input.tool) || !buildHeldToolCallPayload(input)) return null;
+        const { userId, agentId, tool } = input;
+        const facts = await this.check.factsOf({
+            userId,
+            agentId,
+            tool,
+            args: input.args as Record<string, unknown>,
+        });
+        const payload = buildHeldToolCallPayload({ ...input, facts });
         if (!payload) return null;
         const actionType = heldActionType(payload.tool);
         const key = heldActionSubjectKey(input.agentId, payload);
@@ -114,7 +125,7 @@ export class HeldActionService {
     /** True for exactly one caller, which carries the action out (FR-23). */
     async claim(id: string): Promise<boolean> {
         const result = await this.proposals.update(
-            { id, status: 'approved', executionState: 'pending' },
+            { id, status: 'approved', decidedVia: 'user', executionState: 'pending' },
             { executionState: 'executing', updatedAt: new Date() },
         );
         return (result.affected ?? 0) > 0;
@@ -139,14 +150,6 @@ export class HeldActionService {
             { executionState: 'failed', executionError, updatedAt: now },
         );
         return executionError;
-    }
-
-    /** Remembers which change the person was told about, so their next answer is about it. */
-    async markStale(id: string, staleReason: string): Promise<void> {
-        await this.proposals.update(
-            { id, status: 'pending', executionState: 'pending' },
-            { staleReason: staleReason.slice(0, 120), updatedAt: new Date() },
-        );
     }
 
     /**

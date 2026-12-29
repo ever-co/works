@@ -21,6 +21,7 @@ import {
 import { Agent } from '../entities/agent.entity';
 import { approvalDecisionIsFinal } from './final-decision';
 import { isWaitingHeldAction, type HeldActionColumns } from './held-action';
+import { HeldActionChangedException, HeldActionCheckService } from './held-action-check.service';
 import { requiresIndividualDecision } from './individual-decision';
 // Leaf token file — no runtime graph (see inbox-producer.port.ts).
 import { INBOX_PRODUCER, type InboxProducer } from '../inbox/inbox-producer.port';
@@ -33,6 +34,11 @@ import { AutonomyGrantService } from '../safety/autonomy-grant.service';
 import { RISK_SCORER } from './risk-scorer';
 import { toAgentActionProposalDto, type AgentActionProposalDto } from './types';
 import { AgentActionProposalDecidedEvent } from './agent-action-proposal-decided.event';
+
+export interface DecideProposalOptions {
+    /** The `staleReason` the person has just confirmed, for an action the trust ladder stopped. */
+    confirmedChange?: string | null;
+}
 
 /**
  * Create-proposal input — the writable subset an Agent (or the
@@ -110,6 +116,8 @@ export class AgentApprovalsService {
         // decision and the resolved rung decides — the ladder can never make
         // an Agent more autonomous than its guardrails already allow.
         @Optional() private readonly ladder?: AutonomyGrantService,
+        // Absent = an approval of a stopped action does not ask what changed since.
+        @Optional() private readonly heldCheck?: HeldActionCheckService,
     ) {}
 
     /**
@@ -360,11 +368,15 @@ export class AgentApprovalsService {
         userId: string,
         id: string,
         decision: 'approved' | 'rejected',
+        options: DecideProposalOptions = {},
     ): Promise<AgentActionProposalDto> {
         if (decision !== 'approved' && decision !== 'rejected') {
             throw new BadRequestException(`Invalid decision: ${decision}`);
         }
         const row = await this.requireOwned(userId, id);
+        if (decision === 'approved' && isWaitingHeldAction(row)) {
+            await this.requireUnchanged(row, options.confirmedChange ?? null);
+        }
         if (row.status !== 'pending' || !(await this.claimDecision(row, userId, decision))) {
             const current =
                 row.status !== 'pending'
@@ -377,6 +389,20 @@ export class AgentApprovalsService {
         this.emitDecided(row);
         await this.closeInboxMirror(row.id, decision, userId);
         return toAgentActionProposalDto(row);
+    }
+
+    /** FR-26: when something changed since, the person looks again and confirms that change. */
+    private async requireUnchanged(
+        row: AgentActionProposal,
+        confirmedChange: string | null,
+    ): Promise<void> {
+        const change = (await this.heldCheck?.changeSince(row)) ?? null;
+        if (!change || change === confirmedChange) return;
+        await this.proposals.update(
+            { id: row.id, status: 'pending' },
+            { staleReason: change, updatedAt: new Date() },
+        );
+        throw new HeldActionChangedException(change);
     }
 
     /**

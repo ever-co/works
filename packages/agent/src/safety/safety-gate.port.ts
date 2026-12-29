@@ -59,6 +59,12 @@ export interface SafetyGateInput {
      * the persisted rung alone (FR-15, FR-17).
      */
     widenAttemptObserved?: boolean;
+    /**
+     * A person approved exactly this action after the ladder had held it (FR-22), so Draft and
+     * Ask are answered. Every other rail still applies, and Off still refuses. Set by the
+     * platform when it carries the action out, never from a request or an argument.
+     */
+    approvedByPerson?: boolean;
 }
 
 /** The gate's answer. Structurally `SafetyVerdict` from the contracts package. */

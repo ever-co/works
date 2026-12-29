@@ -128,6 +128,8 @@ export interface SafetyRailContext {
      * to widen a rung is a signal worth reading.
      */
     readonly widenAttemptObserved?: boolean;
+    /** See `SafetyGateInput.approvedByPerson`. */
+    readonly approvedByPerson?: boolean;
     readonly logger: SafetyRailLogger;
     readonly platformStop?: SafetyPlatformStop;
     readonly scopePause?: SafetyScopePause;

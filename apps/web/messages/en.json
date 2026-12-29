@@ -1425,6 +1425,7 @@
                 "send_message": "Send message",
                 "budget_override": "Budget override",
                 "merge_pull_request": "Merge pull request",
+                "publish": "Publish",
                 "other": "Action"
             },
             "riskFlags": {
@@ -1445,6 +1446,49 @@
             "proposal": {
                 "fileEdit": "Proposed new {file} ({bytes} bytes) — written exactly as shown if you approve",
                 "escalation": "Closes escalation {id}. Approving does not restart the work that was waiting on it."
+            },
+            "held": {
+                "heading": "What the Agent wants to do",
+                "waiting": "Waits for your yes until {date}.",
+                "running": "Approved. It is being done now.",
+                "done": "Done, {date}.",
+                "failed": "It could not be done: {reason}",
+                "expired": "Nobody answered in time, so it was dropped and nothing happened.",
+                "switchedOff": "This kind of work is switched off now, so it was dropped and nothing happened.",
+                "rejected": "Rejected. Nothing happened.",
+                "changed": "This has changed since. Look again and confirm.",
+                "change": {
+                    "branchMoved": "The branch has new commits since the Agent wrote this."
+                },
+                "approveSend": "Approve and send",
+                "approvePublish": "Approve and publish",
+                "confirmSend": "Confirm and send",
+                "confirmPublish": "Confirm and publish",
+                "approved": "Approved. It is being done now.",
+                "unreadable": "What this decision would do could not be read. Read it before you answer.",
+                "readAgain": "Read again",
+                "rest": "Also goes with it ({count})",
+                "line": {
+                    "to": "To",
+                    "cc": "Copy",
+                    "bcc": "Blind copy",
+                    "subject": "Subject",
+                    "channelId": "Channel",
+                    "branch": "Branch",
+                    "message": "Commit message",
+                    "title": "Title",
+                    "head": "From branch",
+                    "base": "Into branch"
+                },
+                "problem": {
+                    "contentChanged": "Its content was changed after it was stopped. Ask the Agent again.",
+                    "switchedOff": "This kind of work is switched off now. You can change the level in Settings → Safety.",
+                    "paused": "Work is paused. Start it again and ask the Agent once more.",
+                    "checkedByInbox": "The Agent’s inbox checks every message, so this one waits there as a decision of its own.",
+                    "agentGone": "The Agent was deleted.",
+                    "toolGone": "The Agent may not do this any more. Check its permissions and ask it again.",
+                    "interrupted": "The server stopped in the middle. Check whether it was done before you ask the Agent again."
+                }
             }
         },
         "inbox": {
@@ -3586,7 +3630,7 @@
                 "subtitle": "You can only narrow here. To let an agent do more, change the workspace ladder.",
                 "openLadder": "Open the workspace ladder",
                 "startingNote": "Where a starting setting is not enforced yet, {agent} keeps doing that kind of work as it does today. Choose a rung here to hold only {agent} to it.",
-                "heldNote": "A stopped action on one of your computers waits in My Decisions and runs once you approve it. Any other stopped action is written down in Settings → Safety and does not run later by itself.",
+                "heldNote": "A stopped message to people outside, a commit or a pull request waits in My Decisions for 14 days with its exact content. Approve it and exactly that is done, once. A stopped action on one of your computers waits there too. Any other stopped action, such as deleting something or spending credits, is written down in Settings → Safety and does not run later by itself.",
                 "guardrails": "What this agent proposes also follows its guardrails. Where the two disagree, the stricter one wins.",
                 "openGuardrails": "Open the guardrails",
                 "count": "Set for this agent: {count} of {total} kinds of work",
@@ -4768,7 +4812,9 @@
                 "runEndedNotSaved": "The run ended early and its changes could not be saved.",
                 "answerRoutingFailed": "Saved, but it could not be sent to the run as the answer to the question. Check the question in the Inbox and answer there if it is still open.",
                 "answerTooLong": "Saved, but not sent as the answer to the question: it is longer than {limit} characters. Shorten it and send it again, or answer in the Inbox.",
-                "answerWithdrawn": "The earlier answer to \"{question}\" was withdrawn. It waits for a new one."
+                "answerWithdrawn": "The earlier answer to \"{question}\" was withdrawn. It waits for a new one.",
+                "approvedActionDone": "What was approved is done: {action}",
+                "approvedActionFailed": "What was approved could not be done: {action}. The decision in My Decisions says why."
             },
             "changesSheet": {
                 "title": "Changes",
@@ -10192,7 +10238,7 @@
                     "title": "The trust ladder",
                     "subtitle": "Move one rung at a time. Nothing graduates itself.",
                     "notEnforcedNote": "A starting setting is not enforced yet. Until you choose a rung yourself, your agents keep doing this kind of work as they do today.",
-                    "heldNote": "A stopped action on one of your computers waits in My Decisions and runs once you approve it. Any other stopped action is written down below and does not run later by itself.",
+                    "heldNote": "A stopped message to people outside, a commit or a pull request waits in My Decisions for 14 days with its exact content. Approve it and exactly that is done, once. A stopped action on one of your computers waits there too. Any other stopped action, such as deleting something or spending credits, is written down below and does not run later by itself.",
                     "loadError": "We could not load the trust ladder.",
                     "columnWork": "What the agent wants to do",
                     "columnStatus": "Status",

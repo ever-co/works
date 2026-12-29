@@ -1211,6 +1211,7 @@
                 "send_message": "Wyślij wiadomość",
                 "budget_override": "Nadpisanie budżetu",
                 "merge_pull_request": "Scal pull request",
+                "publish": "Publikacja",
                 "other": "Działanie"
             },
             "riskFlags": {
@@ -1231,6 +1232,49 @@
             "proposal": {
                 "fileEdit": "Proponowana nowa treść {file} ({bytes} B): po zatwierdzeniu zostanie zapisana dokładnie tak, jak widać",
                 "escalation": "Zamyka eskalację {id}. Zatwierdzenie nie wznawia pracy, która na nią czekała."
+            },
+            "held": {
+                "heading": "Co chce zrobić agent",
+                "waiting": "Czeka na Twoją zgodę do {date}.",
+                "running": "Zatwierdzono. Właśnie jest wykonywane.",
+                "done": "Gotowe, {date}.",
+                "failed": "Nie udało się tego wykonać: {reason}",
+                "expired": "Nikt nie odpowiedział na czas, więc działanie przepadło i nic się nie stało.",
+                "switchedOff": "Ten rodzaj pracy jest teraz wyłączony, więc działanie przepadło i nic się nie stało.",
+                "rejected": "Odrzucono. Nic się nie stało.",
+                "changed": "Od tego czasu coś się zmieniło. Spójrz jeszcze raz i potwierdź.",
+                "change": {
+                    "branchMoved": "W gałęzi są nowe commity, odkąd agent to napisał."
+                },
+                "approveSend": "Zatwierdź i wyślij",
+                "approvePublish": "Zatwierdź i opublikuj",
+                "confirmSend": "Potwierdź i wyślij",
+                "confirmPublish": "Potwierdź i opublikuj",
+                "approved": "Zatwierdzono. Właśnie jest wykonywane.",
+                "unreadable": "Nie udało się odczytać, co zrobi ta decyzja. Przeczytaj to, zanim odpowiesz.",
+                "readAgain": "Odczytaj ponownie",
+                "rest": "Idzie razem z tym ({count})",
+                "line": {
+                    "to": "Do",
+                    "cc": "Kopia",
+                    "bcc": "Ukryta kopia",
+                    "subject": "Temat",
+                    "channelId": "Kanał",
+                    "branch": "Gałąź",
+                    "message": "Opis commita",
+                    "title": "Tytuł",
+                    "head": "Z gałęzi",
+                    "base": "Do gałęzi"
+                },
+                "problem": {
+                    "contentChanged": "Treść zmieniono po zatrzymaniu. Poproś agenta ponownie.",
+                    "switchedOff": "Ten rodzaj pracy jest teraz wyłączony. Poziom zmienisz w Ustawienia → Bezpieczeństwo agentów.",
+                    "paused": "Praca jest wstrzymana. Uruchom ją i poproś agenta jeszcze raz.",
+                    "checkedByInbox": "Skrzynka agenta sprawdza każdą wiadomość, więc ta czeka tam jako osobna decyzja.",
+                    "agentGone": "Agent został usunięty.",
+                    "toolGone": "Agent nie może już tego robić. Sprawdź jego uprawnienia i poproś ponownie.",
+                    "interrupted": "Serwer zatrzymał się w połowie. Sprawdź, czy to zrobiono, zanim poprosisz agenta ponownie."
+                }
             }
         },
         "inbox": {
@@ -3342,7 +3386,7 @@
                 "subtitle": "Tutaj można tylko ograniczać. Aby agent mógł więcej, zmień drabinę obszaru roboczego.",
                 "openLadder": "Otwórz drabinę obszaru roboczego",
                 "startingNote": "Tam, gdzie ustawienie początkowe nie jest jeszcze egzekwowane, {agent} wykonuje tę pracę tak jak dziś. Wybierz tutaj szczebel, aby obowiązywał tylko tego agenta.",
-                "heldNote": "Zatrzymana akcja na jednym z Twoich komputerów czeka w widoku Moje decyzje i wykonuje się, gdy ją zatwierdzisz. Każda inna zatrzymana akcja jest zapisana w Ustawienia → Bezpieczeństwo agentów i nie wykona się później sama.",
+                "heldNote": "Zatrzymana wiadomość do osób z zewnątrz, commit lub pull request czeka 14 dni w widoku „Moje decyzje” z dokładnie tą treścią. Po zatwierdzeniu dzieje się dokładnie to, jeden raz. Czeka tam też zatrzymane działanie na jednym z Twoich komputerów. Każde inne zatrzymane działanie, na przykład usuwanie lub wydawanie środków, jest zapisywane w Ustawienia → Bezpieczeństwo agentów i nie wykona się później samo.",
                 "guardrails": "Propozycje tego agenta podlegają też jego barierom ochronnym. Gdy się różnią, obowiązuje surowsza reguła.",
                 "openGuardrails": "Otwórz bariery ochronne",
                 "count": "Ustawione dla tego agenta: {count} z {total} rodzajów pracy",
@@ -4523,7 +4567,9 @@
                 "runEndedNotSaved": "Uruchomienie zakończyło się przedwcześnie, a jego zmian nie udało się zapisać.",
                 "answerRoutingFailed": "Zapisano, ale nie udało się wysłać tego do uruchomienia jako odpowiedzi na pytanie. Sprawdź pytanie w Skrzynce odbiorczej i odpowiedz tam, jeśli nadal jest otwarte.",
                 "answerTooLong": "Zapisano, ale nie wysłano jako odpowiedzi na pytanie: tekst ma więcej niż {limit} znaków. Skróć go i wyślij ponownie albo odpowiedz w Skrzynce odbiorczej.",
-                "answerWithdrawn": "Wcześniejsza odpowiedź na „{question}” została wycofana. Czeka na nową."
+                "answerWithdrawn": "Wcześniejsza odpowiedź na „{question}” została wycofana. Czeka na nową.",
+                "approvedActionDone": "Zatwierdzone działanie wykonano: {action}",
+                "approvedActionFailed": "Nie udało się wykonać zatwierdzonego działania: {action}. Powód jest w decyzji, w sekcji „Moje decyzje”."
             },
             "changesSheet": {
                 "title": "Zmiany",
@@ -9406,7 +9452,7 @@
                     "title": "Drabina zaufania",
                     "subtitle": "Jeden szczebel naraz. Nic nie awansuje samo.",
                     "notEnforcedNote": "Ustawienie początkowe nie jest jeszcze egzekwowane. Dopóki nie wybierzesz szczebla, Twoi agenci wykonują tę pracę tak jak dziś.",
-                    "heldNote": "Zatrzymana akcja na jednym z Twoich komputerów czeka w widoku Moje decyzje i wykonuje się, gdy ją zatwierdzisz. Każda inna zatrzymana akcja jest zapisana poniżej i nie wykona się później sama.",
+                    "heldNote": "Zatrzymana wiadomość do osób z zewnątrz, commit lub pull request czeka 14 dni w widoku „Moje decyzje” z dokładnie tą treścią. Po zatwierdzeniu dzieje się dokładnie to, jeden raz. Czeka tam też zatrzymane działanie na jednym z Twoich komputerów. Każde inne zatrzymane działanie, na przykład usuwanie lub wydawanie środków, jest zapisywane poniżej i nie wykona się później samo.",
                     "loadError": "Nie udało się wczytać drabiny zaufania.",
                     "columnWork": "Co agent chce zrobić",
                     "columnStatus": "Status",

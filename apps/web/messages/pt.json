@@ -1211,6 +1211,7 @@
                 "send_message": "Enviar mensagem",
                 "budget_override": "Substituição de orçamento",
                 "merge_pull_request": "Mesclar pull request",
+                "publish": "Publicar",
                 "other": "Ação"
             },
             "riskFlags": {
@@ -1231,6 +1232,49 @@
             "proposal": {
                 "fileEdit": "Nova versão proposta de {file} ({bytes} bytes): será gravada exatamente como mostrada se você aprovar",
                 "escalation": "Encerra o escalonamento {id}. A aprovação não reinicia o trabalho que aguardava por ele."
+            },
+            "held": {
+                "heading": "O que o agente quer fazer",
+                "waiting": "Espera pelo seu sim até {date}.",
+                "running": "Aprovado. Está sendo feito agora.",
+                "done": "Feito, {date}.",
+                "failed": "Não foi possível fazer: {reason}",
+                "expired": "Ninguém respondeu a tempo, então foi descartado e nada aconteceu.",
+                "switchedOff": "Este tipo de trabalho está desativado agora, então foi descartado e nada aconteceu.",
+                "rejected": "Rejeitado. Nada aconteceu.",
+                "changed": "Isto mudou desde então. Veja de novo e confirme.",
+                "change": {
+                    "branchMoved": "A branch tem commits novos desde que o agente escreveu isto."
+                },
+                "approveSend": "Aprovar e enviar",
+                "approvePublish": "Aprovar e publicar",
+                "confirmSend": "Confirmar e enviar",
+                "confirmPublish": "Confirmar e publicar",
+                "approved": "Aprovado. Está sendo feito agora.",
+                "unreadable": "Não foi possível ler o que esta decisão faria. Leia antes de responder.",
+                "readAgain": "Ler de novo",
+                "rest": "Também vai junto ({count})",
+                "line": {
+                    "to": "Para",
+                    "cc": "Cópia",
+                    "bcc": "Cópia oculta",
+                    "subject": "Assunto",
+                    "channelId": "Canal",
+                    "branch": "Branch",
+                    "message": "Mensagem do commit",
+                    "title": "Título",
+                    "head": "Da branch",
+                    "base": "Para a branch"
+                },
+                "problem": {
+                    "contentChanged": "O conteúdo foi alterado depois de parado. Peça de novo ao agente.",
+                    "switchedOff": "Este tipo de trabalho está desativado agora. O nível é alterado em Configurações → Segurança dos agentes.",
+                    "paused": "O trabalho está em pausa. Retome-o e peça mais uma vez ao agente.",
+                    "checkedByInbox": "A caixa do agente verifica cada mensagem, então esta espera lá como uma decisão própria.",
+                    "agentGone": "O agente foi excluído.",
+                    "toolGone": "O agente não pode mais fazer isto. Verifique as permissões dele e peça de novo.",
+                    "interrupted": "O servidor parou no meio. Verifique se foi feito antes de pedir de novo ao agente."
+                }
             }
         },
         "inbox": {
@@ -3342,7 +3386,7 @@
                 "subtitle": "Aqui você só pode restringir. Para um agente poder fazer mais, altere a escada do espaço de trabalho.",
                 "openLadder": "Abrir a escada do espaço de trabalho",
                 "startingNote": "Onde uma configuração inicial ainda não é aplicada, {agent} continua fazendo esse tipo de trabalho como hoje. Escolha um nível aqui para aplicá-lo só a {agent}.",
-                "heldNote": "Uma ação parada em um dos seus computadores espera em Minhas decisões e é executada quando você a aprova. Qualquer outra ação parada fica registrada em Configurações → Segurança dos agentes e não é executada depois por conta própria.",
+                "heldNote": "Uma mensagem parada para pessoas de fora, um commit ou um pull request espera 14 dias em “Minhas decisões” com o conteúdo exato. Se você aprovar, é feito exatamente isso, uma vez. Uma ação parada em um dos seus computadores também espera lá. Qualquer outra ação parada, como excluir algo ou gastar créditos, fica anotada em Configurações → Segurança dos agentes e não roda depois por conta própria.",
                 "guardrails": "O que este agente propõe também segue as salvaguardas dele. Se houver divergência, vale a regra mais rígida.",
                 "openGuardrails": "Abrir as salvaguardas",
                 "count": "Definido para este agente: {count} de {total} tipos de trabalho",
@@ -4523,7 +4567,9 @@
                 "runEndedNotSaved": "A execução terminou antes do previsto e não foi possível salvar as alterações dela.",
                 "answerRoutingFailed": "Salvo, mas não foi possível enviá-lo à execução como resposta à pergunta. Confira a pergunta na Caixa de entrada e responda lá se ela ainda estiver aberta.",
                 "answerTooLong": "Salvo, mas não enviado como resposta à pergunta: tem mais de {limit} caracteres. Encurte o texto e envie de novo, ou responda na Caixa de entrada.",
-                "answerWithdrawn": "A resposta anterior a \"{question}\" foi retirada. Falta uma nova."
+                "answerWithdrawn": "A resposta anterior a \"{question}\" foi retirada. Falta uma nova.",
+                "approvedActionDone": "O que foi aprovado está feito: {action}",
+                "approvedActionFailed": "Não foi possível fazer o que foi aprovado: {action}. O motivo está na decisão, em “Minhas decisões”."
             },
             "changesSheet": {
                 "title": "Alterações",
@@ -9406,7 +9452,7 @@
                     "title": "A escada de confiança",
                     "subtitle": "Um nível por vez. Nada sobe sozinho.",
                     "notEnforcedNote": "Uma configuração inicial ainda não é aplicada. Até você escolher um nível, seus agentes continuam fazendo esse tipo de trabalho como hoje.",
-                    "heldNote": "Uma ação parada em um dos seus computadores espera em Minhas decisões e é executada quando você a aprova. Qualquer outra ação parada fica registrada abaixo e não é executada depois por conta própria.",
+                    "heldNote": "Uma mensagem parada para pessoas de fora, um commit ou um pull request espera 14 dias em “Minhas decisões” com o conteúdo exato. Se você aprovar, é feito exatamente isso, uma vez. Uma ação parada em um dos seus computadores também espera lá. Qualquer outra ação parada, como excluir algo ou gastar créditos, fica anotada abaixo e não roda depois por conta própria.",
                     "loadError": "Não conseguimos carregar a escada de confiança.",
                     "columnWork": "O que o agente quer fazer",
                     "columnStatus": "Status",

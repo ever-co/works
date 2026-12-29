@@ -1211,6 +1211,7 @@
                 "send_message": "Mesaj gönder",
                 "budget_override": "Bütçe aşımı",
                 "merge_pull_request": "Pull request birleştir",
+                "publish": "Yayımlama",
                 "other": "Eylem"
             },
             "riskFlags": {
@@ -1231,6 +1232,49 @@
             "proposal": {
                 "fileEdit": "Önerilen yeni {file} ({bytes} bayt): onaylarsanız tam gösterildiği gibi yazılır",
                 "escalation": "{id} numaralı eskalasyonu kapatır. Onaylamak, onu bekleyen çalışmayı yeniden başlatmaz."
+            },
+            "held": {
+                "heading": "Ajanın yapmak istediği",
+                "waiting": "{date} tarihine kadar onayınızı bekliyor.",
+                "running": "Onaylandı. Şu anda yapılıyor.",
+                "done": "Yapıldı, {date}.",
+                "failed": "Yapılamadı: {reason}",
+                "expired": "Kimse zamanında yanıt vermedi, bu yüzden iptal edildi ve hiçbir şey olmadı.",
+                "switchedOff": "Bu tür iş şu anda kapalı, bu yüzden iptal edildi ve hiçbir şey olmadı.",
+                "rejected": "Reddedildi. Hiçbir şey olmadı.",
+                "changed": "Bu, o zamandan beri değişti. Yeniden bakın ve onaylayın.",
+                "change": {
+                    "branchMoved": "Ajan bunu yazdıktan sonra dala yeni commit’ler eklendi."
+                },
+                "approveSend": "Onayla ve gönder",
+                "approvePublish": "Onayla ve yayımla",
+                "confirmSend": "Doğrula ve gönder",
+                "confirmPublish": "Doğrula ve yayımla",
+                "approved": "Onaylandı. Şu anda yapılıyor.",
+                "unreadable": "Bu kararın ne yapacağı okunamadı. Yanıtlamadan önce okuyun.",
+                "readAgain": "Yeniden oku",
+                "rest": "Birlikte giden diğerleri ({count})",
+                "line": {
+                    "to": "Kime",
+                    "cc": "Bilgi",
+                    "bcc": "Gizli",
+                    "subject": "Konu",
+                    "channelId": "Kanal",
+                    "branch": "Dal",
+                    "message": "Commit mesajı",
+                    "title": "Başlık",
+                    "head": "Kaynak dal",
+                    "base": "Hedef dal"
+                },
+                "problem": {
+                    "contentChanged": "Durdurulduktan sonra içeriği değiştirildi. Ajandan yeniden isteyin.",
+                    "switchedOff": "Bu tür iş şu anda kapalı. Düzeyi Ayarlar → Ajan güvenliği bölümünden değiştirebilirsiniz.",
+                    "paused": "İş duraklatıldı. Yeniden başlatın ve ajandan bir kez daha isteyin.",
+                    "checkedByInbox": "Ajanın gelen kutusu her iletiyi denetler, bu yüzden bu ileti orada ayrı bir karar olarak bekliyor.",
+                    "agentGone": "Ajan silindi.",
+                    "toolGone": "Ajanın artık bunu yapma izni yok. İzinlerini denetleyin ve yeniden isteyin.",
+                    "interrupted": "Sunucu yarıda durdu. Ajandan yeniden istemeden önce yapılıp yapılmadığını denetleyin."
+                }
             }
         },
         "inbox": {
@@ -3342,7 +3386,7 @@
                 "subtitle": "Burada yalnızca kısıtlayabilirsiniz. Bir ajanın daha fazlasını yapması için çalışma alanı merdivenini değiştirin.",
                 "openLadder": "Çalışma alanı merdivenini aç",
                 "startingNote": "Başlangıç ayarının henüz uygulanmadığı yerlerde {agent} bu tür işleri bugünkü gibi yapmaya devam eder. Yalnızca {agent} için geçerli olması için burada bir basamak seçin.",
-                "heldNote": "Bilgisayarlarınızdan birinde durdurulan bir işlem Kararlarım bölümünde bekler ve onayladığınızda çalışır. Durdurulan diğer işlemler Ayarlar → Ajan güvenliği bölümüne yazılır ve sonradan kendiliğinden çalışmaz.",
+                "heldNote": "Durdurulan bir dış ileti, commit veya pull request, tam içeriğiyle 14 gün boyunca “Kararlarım” bölümünde bekler. Onaylarsanız tam olarak o yapılır, bir kez. Bilgisayarlarınızdan birinde durdurulan bir işlem de orada bekler. Silme veya kredi harcama gibi durdurulan diğer işlemler Ayarlar → Ajan güvenliği bölümüne yazılır ve sonradan kendiliğinden çalışmaz.",
                 "guardrails": "Bu ajanın önerileri kendi korkuluklarına da uyar. İkisi çeliştiğinde daha katı olan geçerlidir.",
                 "openGuardrails": "Korkulukları aç",
                 "count": "Bu ajan için ayarlanan: {total} iş türünden {count}",
@@ -4523,7 +4567,9 @@
                 "runEndedNotSaved": "Çalıştırma erken sona erdi ve değişiklikleri kaydedilemedi.",
                 "answerRoutingFailed": "Kaydedildi, ancak sorunun yanıtı olarak çalıştırmaya gönderilemedi. Soruyu gelen kutusunda kontrol edin ve hâlâ açıksa orada yanıtlayın.",
                 "answerTooLong": "Kaydedildi, ancak sorunun yanıtı olarak gönderilmedi: {limit} karakterden uzun. Kısaltıp yeniden gönderin veya gelen kutusunda yanıtlayın.",
-                "answerWithdrawn": "\"{question}\" için verilen önceki yanıt geri çekildi. Yeni bir yanıt bekleniyor."
+                "answerWithdrawn": "\"{question}\" için verilen önceki yanıt geri çekildi. Yeni bir yanıt bekleniyor.",
+                "approvedActionDone": "Onaylanan iş yapıldı: {action}",
+                "approvedActionFailed": "Onaylanan iş yapılamadı: {action}. Nedeni “Kararlarım” içindeki kararda yazıyor."
             },
             "changesSheet": {
                 "title": "Değişiklikler",
@@ -9406,7 +9452,7 @@
                     "title": "Güven merdiveni",
                     "subtitle": "Her seferinde bir basamak. Hiçbir şey kendiliğinden yükselmez.",
                     "notEnforcedNote": "Başlangıç ayarı henüz uygulanmıyor. Siz bir basamak seçene kadar ajanlarınız bu tür işleri bugünkü gibi yapmaya devam eder.",
-                    "heldNote": "Bilgisayarlarınızdan birinde durdurulan bir işlem Kararlarım bölümünde bekler ve onayladığınızda çalışır. Durdurulan diğer işlemler aşağıya yazılır ve sonradan kendiliğinden çalışmaz.",
+                    "heldNote": "Durdurulan bir dış ileti, commit veya pull request, tam içeriğiyle 14 gün boyunca “Kararlarım” bölümünde bekler. Onaylarsanız tam olarak o yapılır, bir kez. Bilgisayarlarınızdan birinde durdurulan bir işlem de orada bekler. Silme veya kredi harcama gibi durdurulan diğer işlemler aşağıya yazılır ve sonradan kendiliğinden çalışmaz.",
                     "loadError": "Güven merdivenini yükleyemedik.",
                     "columnWork": "Ajanın yapmak istediği",
                     "columnStatus": "Durum",
