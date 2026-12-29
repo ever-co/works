@@ -1439,6 +1439,15 @@
             "sessionSource": {
                 "badge": "セッションから",
                 "open": "セッションを開く"
+            },
+            "linked": {
+                "mark": "リンクから開きました",
+                "answered": "この判断には {date} に回答済みです。",
+                "decisionGone": "この判断はもうここにはありません。",
+                "decisionFailed": "この判断を読み込めませんでした。",
+                "messageGone": "このメッセージはもうここにはありません。",
+                "messageFailed": "このメッセージを読み込めませんでした。",
+                "show": "表示"
             }
         },
         "title": "ダッシュボード",

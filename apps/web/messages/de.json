@@ -1439,6 +1439,15 @@
             "sessionSource": {
                 "badge": "Aus einer Sitzung",
                 "open": "Sitzung öffnen"
+            },
+            "linked": {
+                "mark": "Über Ihren Link geöffnet",
+                "answered": "Diese Entscheidung wurde am {date} beantwortet.",
+                "decisionGone": "Diese Entscheidung ist nicht mehr hier.",
+                "decisionFailed": "Diese Entscheidung konnte nicht geladen werden.",
+                "messageGone": "Diese Nachricht ist nicht mehr hier.",
+                "messageFailed": "Diese Nachricht konnte nicht geladen werden.",
+                "show": "Anzeigen"
             }
         },
         "title": "Übersicht",

@@ -1439,6 +1439,15 @@
             "sessionSource": {
                 "badge": "Bir oturumdan",
                 "open": "Oturumu aç"
+            },
+            "linked": {
+                "mark": "Bağlantınızdan açıldı",
+                "answered": "Bu karar {date} tarihinde yanıtlandı.",
+                "decisionGone": "Bu karar artık burada değil.",
+                "decisionFailed": "Bu karar yüklenemedi.",
+                "messageGone": "Bu mesaj artık burada değil.",
+                "messageFailed": "Bu mesaj yüklenemedi.",
+                "show": "Göster"
             }
         },
         "title": "Pano",

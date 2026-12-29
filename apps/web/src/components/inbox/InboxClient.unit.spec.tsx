@@ -73,6 +73,29 @@ describe('InboxClient', () => {
         expect(router.refresh).toHaveBeenCalledTimes(1);
     });
 
+    it('keeps the linked message and the reply being written when it cannot be read again', () => {
+        const linkedItem: InboxItem = { ...NOTICE, id: 'question-1', kind: 'question' };
+        const shown = { id: linkedItem.id, state: 'shown', item: linkedItem } as const;
+        const failed = { id: linkedItem.id, state: 'failed' } as const;
+        const page = (linked: typeof shown | typeof failed) => (
+            <InboxClient
+                items={[{ ...NOTICE }]}
+                unreadCount={0}
+                view="active"
+                selectedId={linkedItem.id}
+                linked={linked}
+            />
+        );
+        const view = render(page(shown));
+        const reply = 'Take the supplier in Porto';
+        fireEvent.change(screen.getByTestId('inbox-reply-textarea'), { target: { value: reply } });
+
+        view.rerender(page(failed));
+
+        expect(screen.getByTestId('inbox-reply-textarea')).toHaveValue(reply);
+        expect(screen.queryByTestId('inbox-link-notice')).toBeNull();
+    });
+
     it('keeps a gap between the icon and the text of every entry in the row menu', () => {
         render(<InboxClient items={[NOTICE]} unreadCount={1} view="active" />);
         fireEvent.click(screen.getByTestId('inbox-row-menu'));
