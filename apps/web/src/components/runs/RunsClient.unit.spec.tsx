@@ -250,6 +250,18 @@ describe('RunsClient', () => {
         expect(addressBar()).toBe('/runs?g=day&d=2026-09-08&tool=search.query');
     });
 
+    it('wraps "Download CSV" together with the last filter, so it never fills a row alone', () => {
+        renderClient();
+
+        const lastFilter = screen.getByTestId('runs-filter-tool');
+        const download = screen.getByTestId('runs-export-csv');
+
+        expect(lastFilter.parentElement).toContainElement(download);
+        expect(lastFilter.parentElement).not.toContainElement(
+            screen.getByTestId('runs-filter-reason'),
+        );
+    });
+
     // The e2e "keyboard shortcuts move the window and the URL follows" failed
     // with Week selected and the URL still on `g=day` for 5 s: `router.replace`
     // only commits the URL when its RSC transition commits. The address bar
