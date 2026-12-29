@@ -102,7 +102,7 @@ export function RecurringStrip({
                 hidden={!isOpen}
                 className="border-t border-border px-3 py-2 dark:border-border-dark"
             >
-                <ul className="max-h-60 divide-y divide-border/60 overflow-y-auto dark:divide-border-dark/60">
+                <ul className="divide-y divide-border/60 sm:max-h-60 sm:overflow-y-auto dark:divide-border-dark/60">
                     {recurring.tasks.map((task) => (
                         <RecurringRow key={task.id} task={task} />
                     ))}

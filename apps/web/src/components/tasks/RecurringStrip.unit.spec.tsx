@@ -102,6 +102,15 @@ describe('RecurringStrip', () => {
         expect(screen.queryByText(/more .* in Schedules/)).toBeNull();
     });
 
+    it('scrolls with the page on a phone and has its own scroll only from `sm` on', () => {
+        search = 'view=board&recurring=1';
+        renderStrip(THREE);
+        const list = rowOf('Test the links').closest('ul')!;
+        expect(list).toHaveClass('sm:max-h-60', 'sm:overflow-y-auto');
+        expect(list).not.toHaveClass('max-h-60');
+        expect(list).not.toHaveClass('overflow-y-auto');
+    });
+
     it('words the rhythm in the language of the page', () => {
         search = 'view=board&recurring=1';
         renderStrip(THREE, 'de');
