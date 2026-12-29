@@ -8,6 +8,7 @@ const NOT_THE_PRODUCT = new Set([
     'dashboard.missionDetail.team.viaWork',
     'dashboard.settings.admin.everId.checkOk',
     'dashboard.settings.fleet.killSwitch.stoppedBody',
+    'dashboard.settings.security.signedInPlaces.confirmOneBody',
     'onboarding.setup.connect.description',
 ]);
 

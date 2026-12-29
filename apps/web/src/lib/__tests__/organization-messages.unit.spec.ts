@@ -35,5 +35,7 @@ describeAreaStrings({
             'uk',
             'vi',
         ],
+        'settings.agentEmail.platformLimit': ['id', 'nl', 'tr'],
+        'settings.members.roles.admin': ['de', 'fr', 'id', 'it'],
     },
 });
