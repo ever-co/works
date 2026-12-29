@@ -77,6 +77,7 @@ import {
 } from './task-agent-review';
 import type { TaskAgentReview } from '../entities/task-agent-review.entity';
 import { resolveTaskDispatchAgentIds } from './task-dispatch-agents';
+import { taskMoverOf, type TaskMover } from './task-mover';
 import { isAppWorkKind, normalizeCommitSha, type SubAgentScope } from '@ever-works/contracts';
 import { randomUUID } from 'node:crypto';
 import { AWAITING_OWNER_LABEL, isAwaitingOwner, withoutAwaitingOwner } from './awaiting-owner';
@@ -204,6 +205,12 @@ export interface TransitionOptions {
      * Task's history; no gate reads it.
      */
     actorAgentId?: string | null;
+    /**
+     * The person who makes the move. Only the notices about it name them; no gate reads it.
+     * `TasksService` fills in its caller. Set it when the move is made in the name of somebody
+     * else, `null` when nobody stands behind it.
+     */
+    actorUserId?: string | null;
     /**
      * The platform makes the move by itself, for example because a pull request was merged. It is
      * filed under the owner, and the history must not say that they did it. No gate reads it.
@@ -825,8 +832,10 @@ export class TaskTransitionService {
         const toldUserId = await this.tellOwnerOfHandover(refreshed, from, opts);
         if (this.notifications) {
             const movedAt = Date.now();
+            const mover = taskMoverOf(opts);
             void this.notifications
                 .emit('task_status_changed', {
+                    ...mover,
                     taskId: refreshed.id,
                     taskSlug: refreshed.slug,
                     taskTitle: refreshed.title,
@@ -837,7 +846,7 @@ export class TaskTransitionService {
                 })
                 .catch(() => undefined);
             if (to === TaskStatus.IN_REVIEW) {
-                void this.askForAnswers(refreshed, opts.isStopover === true).catch((err) =>
+                void this.askForAnswers(refreshed, mover, opts.isStopover === true).catch((err) =>
                     this.logger.warn(`Approval request failed for task ${refreshed.id}: ${err}`),
                 );
             }
@@ -846,6 +855,7 @@ export class TaskTransitionService {
                     try {
                         const openBlockerIds = await this.findOpenBlockers(refreshed.id);
                         await this.notifications!.emit('task_blocked', {
+                            ...mover,
                             taskId: refreshed.id,
                             taskSlug: refreshed.slug,
                             taskTitle: refreshed.title,
@@ -871,8 +881,14 @@ export class TaskTransitionService {
      * who have not approved, and the reviewers, whose earlier answers were about earlier work.
      * Somebody who is both is told once.
      */
-    private async askForAnswers(task: Task, isStopover: boolean): Promise<void> {
-        const context = { taskId: task.id, taskSlug: task.slug, taskTitle: task.title };
+    private async askForAnswers(task: Task, mover: TaskMover, isStopover: boolean): Promise<void> {
+        const context = {
+            ...mover,
+            taskId: task.id,
+            taskSlug: task.slug,
+            taskTitle: task.title,
+            toStatus: TaskStatus.IN_REVIEW,
+        };
         const approving = waitingApproverUserIds(await this.approvers.findByTaskId(task.id));
         if (approving.length > 0) {
             await this.notifications?.emit('task_approval_requested', context, approving);

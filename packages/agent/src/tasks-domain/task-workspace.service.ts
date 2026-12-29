@@ -1630,7 +1630,7 @@ export class TaskWorkspaceService {
             { task, userId: input.userId, agentId: input.agentId },
             `${reason}\n\n${consequence}`,
         );
-        await this.transitionTask(task, TaskStatus.BLOCKED);
+        await this.transitionTask(task, TaskStatus.BLOCKED, input.agentId);
         this.logger.warn(`Task ${task.id}: mount ${input.repositoryId} refused by a change guard.`);
         return {
             repositoryId: input.repositoryId,
@@ -2002,7 +2002,7 @@ export class TaskWorkspaceService {
                     'Send a message here (or use Resolve conflicts) to re-run with a rebase onto the fresh base.',
                 ].join('\n'),
             );
-            await this.transitionTask(task, TaskStatus.BLOCKED);
+            await this.transitionTask(task, TaskStatus.BLOCKED, input.agentId);
             return { outcome: 'conflict', conflictPaths: simulation.conflictPaths };
         }
 
@@ -2046,7 +2046,7 @@ export class TaskWorkspaceService {
             // The same tail as a newly opened pull request, minus opening it:
             // the run's work is reviewable again, and the merge question is
             // asked for the commits now on the pull request.
-            await this.transitionTask(task, TaskStatus.IN_REVIEW);
+            await this.transitionTask(task, TaskStatus.IN_REVIEW, input.agentId);
             this.logger.log(
                 `Task ${task.id} already has PR #${existingPullRequest.number}; push of ${workspace.branch} recorded without opening another.`,
             );
@@ -2490,7 +2490,7 @@ export class TaskWorkspaceService {
             // Deliberately the SAME `transitionTask` helper as the
             // PR-opened branch — one transition path, agent-declared, so
             // the approver / blocker / quality gates all still hold.
-            await this.transitionTask(task, TaskStatus.IN_REVIEW);
+            await this.transitionTask(task, TaskStatus.IN_REVIEW, args.agentId);
             return { outcome: 'pushed-no-pr' };
         }
 
@@ -2529,7 +2529,7 @@ export class TaskWorkspaceService {
         // number recorded now differs from the one the Task carried (`task` is the row as it was
         // before this write). App Work Tasks only, as the run's Agent; never throws.
         await this.postPullRequestOpened(task, work, args.agentId, pr.number);
-        await this.transitionTask(task, TaskStatus.IN_REVIEW);
+        await this.transitionTask(task, TaskStatus.IN_REVIEW, args.agentId);
         this.logger.log(
             `Task ${task.id} opened PR #${pr.number} (${pr.url})` +
                 `${await this.describeMergePolicy(args.agentId, work.id)}.`,
@@ -3147,7 +3147,7 @@ export class TaskWorkspaceService {
         }
     }
 
-    private async transitionTask(task: Task, to: TaskStatus): Promise<void> {
+    private async transitionTask(task: Task, to: TaskStatus, agentId: string): Promise<void> {
         if (!this.transitions) return;
         try {
             const fresh = await this.tasks.findById(task.id);
@@ -3174,6 +3174,7 @@ export class TaskWorkspaceService {
                     // re-opened by a late finalize.
                     await this.transitions.transitionSync(fresh, to, {
                         actorType: 'agent',
+                        actorAgentId: agentId,
                         ownRunTask: true,
                     });
                 } else {
@@ -3181,6 +3182,7 @@ export class TaskWorkspaceService {
                     // (`ownRunTask`) — see `withAgentFanOutSuppressed`.
                     await this.transitions.transition(fresh, to, {
                         actorType: 'agent',
+                        actorAgentId: agentId,
                         ownRunTask: true,
                     });
                 }
@@ -3219,6 +3221,7 @@ export class TaskWorkspaceService {
         const fresh = await this.tasks.findById(task.id);
         return this.transitions.transition(fresh ?? task, TaskStatus.IN_PROGRESS, {
             force: true,
+            actorUserId: userId,
         });
     }
 
@@ -4512,7 +4515,7 @@ export class TaskWorkspaceService {
             await this.recordBranchGuardRefusal(task, body);
         }
         await this.postSystemMessage(input, body);
-        await this.transitionTask(task, TaskStatus.BLOCKED);
+        await this.transitionTask(task, TaskStatus.BLOCKED, input.agentId);
         return existingPullRequest
             ? {
                   outcome: 'blocked-by-guard',

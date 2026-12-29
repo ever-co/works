@@ -277,7 +277,12 @@ describe('a fleet run never starts autonomous work', () => {
             USER_ID,
             TASK_ID,
             'in_progress',
-            { force: false, suppressAgentFanOut: true, actorType: 'agent' },
+            {
+                force: false,
+                suppressAgentFanOut: true,
+                actorType: 'agent',
+                actorAgentId: OWN_AGENT,
+            },
             scope,
         );
         // A sync walk would suppress ALL dispatch per hop (the reviewer too).

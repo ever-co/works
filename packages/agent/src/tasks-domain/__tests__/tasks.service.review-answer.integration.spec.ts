@@ -100,6 +100,7 @@ describe('the review of a person', () => {
         dependencies[1] = { findByTaskId: async () => [] };
         dependencies[2] = reviewers;
         dependencies[3] = approvers;
+        dependencies[7] = transitions;
         dependencies[8] = activityLog;
         dependencies[11] = notifications;
         dependencies[19] = new UserRepository(repo(User));
@@ -206,6 +207,20 @@ describe('the review of a person', () => {
 
         await move(TaskStatus.IN_REVIEW);
         expect((await review()).reviewState).toBe('pending');
+    });
+
+    it('says who moved the Task, and that the platform did when nobody did', async () => {
+        await tasks.transition(paula, task.id, TaskStatus.IN_PROGRESS, {}, scope);
+        await flush();
+        const byPaula = expect.objectContaining({ actorUserId: paula, toStatus: 'in_progress' });
+        expect(notifications.emit).toHaveBeenCalledWith('task_status_changed', byPaula);
+
+        await move(TaskStatus.IN_REVIEW);
+        const automatic = expect.objectContaining({ isAutomatic: true, toStatus: 'in_review' });
+        expect(notifications.emit).toHaveBeenCalledWith('task_status_changed', automatic);
+        expect(notifications.emit).toHaveBeenCalledWith('task_approval_requested', automatic, [
+            mateo,
+        ]);
     });
 
     it('tells a person who reviews and approves once', async () => {
