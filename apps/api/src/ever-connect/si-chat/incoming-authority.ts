@@ -18,11 +18,19 @@ export interface IncomingBinding extends ChatMember {
     sendChoicesVersion: string;
 }
 
+type BindingRequest = [scope: Readonly<ChatMember>];
+type BoundedRequest = [...BindingRequest, maxBytes: number];
+
+/** Only a byte-bounded request can read the raw incoming projection. */
+type IncomingReader<Request extends BindingRequest | BoundedRequest> = (
+    ...args: Request
+) => Promise<typeof args extends BoundedRequest ? string : IncomingBinding | null>;
+
 export interface IncomingAuthoritySource {
     /** Resolve fresh membership, tie and committed send policy. Only confirmed loss returns null.
      * The host assigns durable, never reused epochs to each reinstatement. A cached settings
      * version or transient link lookup failure cannot establish continuity or withdrawal. */
-    currentBinding: (scope: Readonly<ChatMember>) => Promise<IncomingBinding | null>;
+    currentBinding: IncomingReader<BindingRequest>;
 
     /**
      * Independent, authenticated inbound retention decisions. Bound at the source before buffering.
@@ -30,7 +38,7 @@ export interface IncomingAuthoritySource {
      * Throw on uncertainty or partial data. A feed receipt, draft, pending approval or chat
      * response cannot supply this. Never construct the projection from client-supplied fields.
      */
-    committedIncoming: (scope: Readonly<ChatMember>, maxBytes: number) => Promise<string>;
+    committedIncoming: IncomingReader<BoundedRequest>;
 }
 
 const limit = 1536;
