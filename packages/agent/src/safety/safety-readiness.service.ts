@@ -14,6 +14,12 @@ import { PROPOSAL_ACTION_CATEGORY } from './guardrail-interop';
 import { computeReadiness } from './readiness';
 import { RailRefusalRepository } from './rail-refusal.repository';
 
+/** A stopped action the platform dropped: nobody answered it, or its kind of work was switched off. */
+function wasDropped(row: Pick<AgentActionProposal, 'decidedVia' | 'executionState'>): boolean {
+    if (row.decidedVia !== 'guardrail') return false;
+    return row.executionState === 'expired' || row.executionState === 'discarded';
+}
+
 /**
  * Safety rails (AW-24) — the IO half of readiness.
  *
@@ -79,7 +85,13 @@ export class SafetyReadinessService {
                     decidedAt: Between(from, to),
                     actionType: Not(In(['other'])),
                 },
-                select: { actionType: true, status: true, decidedAt: true },
+                select: {
+                    actionType: true,
+                    status: true,
+                    decidedAt: true,
+                    decidedVia: true,
+                    executionState: true,
+                },
             });
         } catch (error) {
             this.logger.warn(
@@ -95,7 +107,7 @@ export class SafetyReadinessService {
             const category = PROPOSAL_ACTION_CATEGORY[row.actionType];
             // An action type nothing classifies contributes to no category's
             // record, rather than being counted somewhere plausible.
-            if (!category || !row.decidedAt) continue;
+            if (!category || !row.decidedAt || wasDropped(row)) continue;
             samples.push({
                 category,
                 outcome: row.status === 'approved' ? 'approved' : 'rejected',

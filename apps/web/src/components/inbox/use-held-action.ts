@@ -5,9 +5,15 @@ import { getApprovalAction } from '@/app/actions/dashboard/agent-approvals';
 import { heldActionState, isHeldActionProposal } from '@/components/approvals/held-action.shared';
 import type { AgentActionProposal } from '@/lib/api/agent-approvals';
 
-/** An approved action usually takes a second or two; after a minute the page stops asking. */
+/** An approved action usually takes a second or two; after a minute the page asks less often. */
 const REFRESH_EVERY_MS = 3_000;
-const MAX_REFRESHES = 20;
+const SLOW_REFRESH_EVERY_MS = 30_000;
+const FAST_REFRESHES = 20;
+
+function refreshDelay(refreshes: number): number {
+    if (refreshes < FAST_REFRESHES) return REFRESH_EVERY_MS;
+    return SLOW_REFRESH_EVERY_MS;
+}
 
 export interface HeldActionView {
     /** The stopped action behind a decision; null for every other decision. */
@@ -22,6 +28,7 @@ export function useHeldAction(proposalId: string | null): HeldActionView {
     const [proposal, setProposal] = useState<AgentActionProposal | null>(null);
     const [isUnreadable, setIsUnreadable] = useState(false);
     const [reads, setReads] = useState(0);
+    const [finishedReads, setFinishedReads] = useState(0);
     const refreshes = useRef(0);
 
     const reload = useCallback(() => {
@@ -43,6 +50,7 @@ export function useHeldAction(proposalId: string | null): HeldActionView {
             if (!isCurrent) return;
             setIsUnreadable(row === null);
             if (row) setProposal(row);
+            setFinishedReads((count) => count + 1);
         };
         void read();
         return () => {
@@ -54,13 +62,13 @@ export function useHeldAction(proposalId: string | null): HeldActionView {
     const isRunning = isHeld && heldActionState(proposal) === 'running';
 
     useEffect(() => {
-        if (!isRunning || refreshes.current >= MAX_REFRESHES) return;
+        if (!isRunning) return;
         const timer = setTimeout(() => {
             refreshes.current += 1;
             setReads((count) => count + 1);
-        }, REFRESH_EVERY_MS);
+        }, refreshDelay(refreshes.current));
         return () => clearTimeout(timer);
-    }, [isRunning, proposal]);
+    }, [isRunning, finishedReads]);
 
     return { proposal: isHeld ? proposal : null, isUnreadable, reload };
 }

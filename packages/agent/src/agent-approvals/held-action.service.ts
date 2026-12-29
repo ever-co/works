@@ -5,6 +5,7 @@ import {
     isHeldActionTool,
     type HeldActionProblem,
     type LadderedActionCategory,
+    type ResolvedLadder,
 } from '@ever-works/contracts';
 import { IsNull, LessThan, Like, MoreThan, Repository } from 'typeorm';
 import { AgentActionProposal } from '../entities/agent-action-proposal.entity';
@@ -49,6 +50,9 @@ export interface HeldActionSweep {
     discarded: number;
     reminded: number;
 }
+
+/** The levels of each Agent, read once for all its rows in one pass. */
+type LadderReads = Map<string, Promise<ResolvedLadder | null>>;
 
 /** What the person reads when an action they were asked about is dropped without them. */
 const DROP_NOTICES: Readonly<Record<HeldActionDrop, { title: string; body: string }>> = {
@@ -172,9 +176,10 @@ export class HeldActionService {
         const waiting = await this.proposals.find({
             where: { userId, status: 'pending', executionState: 'pending' },
         });
+        const ladders: LadderReads = new Map();
         let dropped = 0;
         for (const row of waiting) {
-            const isOff = await this.isSwitchedOff(row);
+            const isOff = await this.isSwitchedOff(row, ladders);
             if (isOff && (await this.drop(row, 'discarded'))) dropped += 1;
         }
         return dropped;
@@ -271,23 +276,40 @@ export class HeldActionService {
     /** An unreadable level switches nothing off here; the approval asks again. */
     async isSwitchedOff(
         row: Pick<AgentActionProposal, 'id' | 'userId' | 'agentId' | 'category'>,
+        ladders: LadderReads = new Map(),
     ): Promise<boolean> {
         if (!row.category) return false;
         try {
-            const agent = await this.agents.findOne({
-                where: { id: row.agentId, userId: row.userId },
-            });
-            if (!agent) return false;
-            const ladder = await this.ladder.resolve(row.userId, {
-                workspaceScopeId: agent.organizationId ?? agent.tenantId ?? row.userId,
-                agentId: agent.id,
-            });
+            const ladder = await this.ladderOf(row, ladders);
+            if (!ladder) return false;
             const entry = ladderEntry(ladder, row.category as LadderedActionCategory);
             return entry?.enforced === true && entry.rung === 'off';
         } catch (error) {
             this.logger.warn(`Level of stopped action ${row.id} unreadable: ${messageOf(error)}`);
             return false;
         }
+    }
+
+    private ladderOf(
+        row: Pick<AgentActionProposal, 'userId' | 'agentId'>,
+        ladders: LadderReads,
+    ): Promise<ResolvedLadder | null> {
+        const key = `${row.userId}:${row.agentId}`;
+        const known = ladders.get(key);
+        if (known) return known;
+        const read = this.readLadder(row.userId, row.agentId);
+        ladders.set(key, read);
+        return read;
+    }
+
+    /** Null when the Agent is gone. */
+    private async readLadder(userId: string, agentId: string): Promise<ResolvedLadder | null> {
+        const agent = await this.agents.findOne({ where: { id: agentId, userId } });
+        if (!agent) return null;
+        return this.ladder.resolve(userId, {
+            workspaceScopeId: agent.organizationId ?? agent.tenantId ?? userId,
+            agentId: agent.id,
+        });
     }
 
     /** False when a person decided in the same moment. */

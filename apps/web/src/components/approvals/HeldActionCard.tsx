@@ -141,7 +141,7 @@ function Content({ content }: { content: HeldActionContent }) {
                 </details>
             ))}
             {content.rest.length > 0 && (
-                <details>
+                <details open>
                     <summary className="cursor-pointer text-xs text-text-secondary dark:text-text-secondary-dark">
                         {t('rest', { count: content.rest.length })}
                     </summary>

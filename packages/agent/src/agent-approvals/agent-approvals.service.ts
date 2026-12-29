@@ -35,17 +35,17 @@ import { RISK_SCORER } from './risk-scorer';
 import { toAgentActionProposalDto, type AgentActionProposalDto } from './types';
 import { AgentActionProposalDecidedEvent } from './agent-action-proposal-decided.event';
 
+export interface DecideProposalOptions {
+    /** The `staleReason` the person has just confirmed, for an action the trust ladder stopped. */
+    confirmedChange?: string | null;
+}
+
 /**
  * Create-proposal input — the writable subset an Agent (or the
  * platform on its behalf) supplies when it wants a side-effectful
  * action gated by a human. `riskFlags` and scope are computed /
  * stamped by the service, not passed in.
  */
-export interface DecideProposalOptions {
-    /** The `staleReason` the person has just confirmed, for an action the trust ladder stopped. */
-    confirmedChange?: string | null;
-}
-
 export interface CreateAgentActionProposalInput {
     agentId: string;
     actionType: AgentActionProposalActionType;

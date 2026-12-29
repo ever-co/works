@@ -137,6 +137,17 @@ describe('HeldActionService', () => {
         );
     });
 
+    it('reads the levels of an Agent once for all that waits', async () => {
+        const { hold, ladder, service, switchOff } = setup();
+        await hold();
+        await hold({ ...EMAIL, subject: 'Offer for April' });
+        switchOff();
+        ladder.resolve.mockClear();
+
+        expect(await service.discardSwitchedOff('u1')).toBe(2);
+        expect(ladder.resolve).toHaveBeenCalledTimes(1);
+    });
+
     it('asks again when the branch moved, and takes the confirmation of exactly that state', async () => {
         const { hold, approvals, git, table } = setup();
         const id = (await hold(COMMIT, 'commitToRepo'))?.decisionId ?? '';
