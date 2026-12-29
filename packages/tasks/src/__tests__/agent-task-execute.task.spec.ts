@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeAll, beforeEach } from 'vitest';
+import { describe, it, expect, vi, afterEach, beforeAll, beforeEach } from 'vitest';
 
 /**
  * Security regression — `agent-task-execute` IDOR guard.
@@ -287,6 +287,8 @@ describe('agentTaskExecuteTask — Task ownership IDOR guard', () => {
         markFailed: ReturnType<typeof vi.fn>;
         updateTelemetry: ReturnType<typeof vi.fn>;
         updateGateResults: ReturnType<typeof vi.fn>;
+        recordTimeLimit?: ReturnType<typeof vi.fn>;
+        failAtTimeLimit?: ReturnType<typeof vi.fn>;
     };
     let runner: {
         execute: ReturnType<typeof vi.fn>;
@@ -1752,6 +1754,88 @@ describe('agentTaskExecuteTask — Task ownership IDOR guard', () => {
                         body: expect.stringContaining(WORKSPACE.branch),
                     }),
                 );
+            });
+
+            describe('at the time limit of the run', () => {
+                const neverEnds = () => new Promise<never>(() => undefined);
+                const runUntilTheLimit = async () => {
+                    const ended = registeredConfig.run(basePayload(OWNED_TASK_ID));
+                    await vi.advanceTimersByTimeAsync(60_000 + 10_000);
+                    return ended;
+                };
+
+                beforeEach(() => {
+                    vi.useFakeTimers();
+                    agents.findByIdAndUser.mockResolvedValue({
+                        id: AGENT_ID,
+                        userId: OWNER,
+                        maxRunDurationSeconds: 60,
+                    });
+                    runs.recordTimeLimit = vi.fn().mockResolvedValue(undefined);
+                    runs.failAtTimeLimit = vi.fn().mockResolvedValue(true);
+                    runner.execute.mockImplementation(neverEnds);
+                });
+                afterEach(() => vi.useRealTimers());
+
+                it('they are saved after the run is ended, and the thread names the limit', async () => {
+                    const result = await runUntilTheLimit();
+
+                    expect(result).toMatchObject({ status: 'failed', reason: 'time-limit' });
+                    expect(taskWorkspace.keepUnfinishedRun).toHaveBeenCalledTimes(1);
+                    expect(runs.failAtTimeLimit.mock.invocationCallOrder[0]).toBeLessThan(
+                        taskWorkspace.keepUnfinishedRun.mock.invocationCallOrder[0],
+                    );
+                    expect(taskChat.post.mock.calls).toEqual([
+                        [
+                            OWNER,
+                            expect.objectContaining({
+                                messageKey: 'deliveryPosts.runTimeLimitSaved',
+                                messageParams: { minutes: 1, branch: WORKSPACE.branch },
+                            }),
+                        ],
+                    ]);
+                    expect(runDenorm.recordTerminal.mock.calls).toEqual([
+                        [OWNED_TASK_ID, 'run-1', 'failed'],
+                    ]);
+                });
+
+                it('they are saved too when it comes during a try after red checks', async () => {
+                    useRequiredGate();
+                    resolveMaxGateAttemptsMock.mockReturnValue(2);
+                    gateRunner.runChecks.mockResolvedValue(RED_GATE);
+                    runner.execute.mockResolvedValueOnce({ status: 'dispatched' });
+
+                    const result = await runUntilTheLimit();
+
+                    expect(runner.execute).toHaveBeenCalledTimes(2);
+                    expect(result).toMatchObject({ status: 'failed', reason: 'time-limit' });
+                    expect(taskChat.post).toHaveBeenCalledTimes(1);
+                    expect(escalations.record).not.toHaveBeenCalled();
+                });
+
+                it.each([
+                    ['no-changes', 'runTimeLimitNoChanges'],
+                    ['not-saved', 'runTimeLimitNotSaved'],
+                ])('the thread says so when the answer is %s', async (work, leaf) => {
+                    taskWorkspace.keepUnfinishedRun.mockResolvedValue(work);
+
+                    await runUntilTheLimit();
+
+                    expect(taskChat.post.mock.calls[0][1]).toMatchObject({
+                        messageKey: `deliveryPosts.${leaf}`,
+                        messageParams: { minutes: 1 },
+                    });
+                });
+
+                it('a review says nothing in the thread: its owner gets a notice', async () => {
+                    isAgentReviewRunScopeMock.mockReturnValue(true);
+
+                    const result = await runUntilTheLimit();
+
+                    expect(result).toMatchObject({ reason: 'time-limit' });
+                    expect(taskChat.post).not.toHaveBeenCalled();
+                    expect(dispatchGate.drainForWork).toHaveBeenCalledTimes(1);
+                });
             });
 
             it('says nothing when the run changed nothing', async () => {
