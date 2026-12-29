@@ -5485,6 +5485,20 @@
                     "ended": "This run had already ended, so there was nothing to stop.",
                     "gone": "This run no longer exists. Reload the page to see the current runs.",
                     "failed": "The run could not be stopped. Try again in a moment. Reason: {reason}"
+                },
+                "stepAgents": {
+                    "title": "Agents of the steps",
+                    "hint": "The Agent you choose here does the step, with what that Agent is allowed to do.",
+                    "choose": "Choose an agent",
+                    "save": "Save",
+                    "saving": "Saving…",
+                    "saved": "Saved. The next run works with these Agents.",
+                    "saveFailed": "Could not save it: {reason}",
+                    "notChosen": "Step “{step}” gives work to an Agent. Choose which one.",
+                    "notFound": "The Agent of step “{step}” is not there any more.",
+                    "paused": "The Agent of step “{step}” is paused. Let it work again, then run the workflow.",
+                    "archived": "The Agent of step “{step}” is archived. Choose another one.",
+                    "otherWork": "The Agent of step “{step}” belongs to another Work. Choose another one."
                 }
             }
         },

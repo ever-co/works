@@ -5240,6 +5240,20 @@
                     "ended": "To uruchomienie już się zakończyło, więc nie było czego zatrzymywać.",
                     "gone": "To uruchomienie już nie istnieje. Odśwież stronę, aby zobaczyć bieżące uruchomienia.",
                     "failed": "Nie udało się zatrzymać uruchomienia. Spróbuj ponownie za chwilę. Powód: {reason}"
+                },
+                "stepAgents": {
+                    "title": "Agenci kroków",
+                    "hint": "Każdy z tych kroków wykonuje agent wybrany tutaj, w granicach tego, na co mu pozwolono.",
+                    "choose": "Wybierz agenta",
+                    "save": "Zapisz",
+                    "saving": "Zapisywanie…",
+                    "saved": "Zapisano. Następne uruchomienie będzie pracować z tymi agentami.",
+                    "saveFailed": "Nie udało się zapisać: {reason}",
+                    "notChosen": "Krok „{step}” zleca pracę agentowi. Wybierz, któremu.",
+                    "notFound": "Agent kroku „{step}” już nie istnieje.",
+                    "paused": "Agent kroku „{step}” jest wstrzymany. Pozwól mu znów pracować, a potem uruchom przepływ pracy.",
+                    "archived": "Agent kroku „{step}” jest zarchiwizowany. Wybierz innego.",
+                    "otherWork": "Agent kroku „{step}” należy do innego Work. Wybierz innego."
                 }
             }
         },

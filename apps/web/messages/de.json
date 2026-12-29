@@ -5271,6 +5271,20 @@
                     "ended": "Diese Ausführung war bereits beendet, es gab nichts mehr zu stoppen.",
                     "gone": "Diese Ausführung gibt es nicht mehr. Laden Sie die Seite neu, um die aktuellen Ausführungen zu sehen.",
                     "failed": "Die Ausführung konnte nicht gestoppt werden. Versuchen Sie es gleich noch einmal. Grund: {reason}"
+                },
+                "stepAgents": {
+                    "title": "Agenten der Schritte",
+                    "hint": "Jeden dieser Schritte erledigt der Agent, den Sie hier auswählen, mit dem, was er darf.",
+                    "choose": "Agent auswählen",
+                    "save": "Speichern",
+                    "saving": "Wird gespeichert…",
+                    "saved": "Gespeichert. Der nächste Lauf arbeitet mit diesen Agenten.",
+                    "saveFailed": "Speichern fehlgeschlagen: {reason}",
+                    "notChosen": "Der Schritt „{step}“ gibt Arbeit an einen Agenten. Wählen Sie aus, an welchen.",
+                    "notFound": "Den Agenten des Schritts „{step}“ gibt es nicht mehr.",
+                    "paused": "Der Agent des Schritts „{step}“ ist pausiert. Lassen Sie ihn wieder arbeiten und starten Sie dann den Workflow.",
+                    "archived": "Der Agent des Schritts „{step}“ ist archiviert. Wählen Sie einen anderen.",
+                    "otherWork": "Der Agent des Schritts „{step}“ gehört zu einem anderen Work. Wählen Sie einen anderen."
                 }
             }
         },

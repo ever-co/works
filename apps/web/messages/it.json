@@ -5240,6 +5240,20 @@
                     "ended": "Questa esecuzione era già terminata, quindi non c’era nulla da fermare.",
                     "gone": "Questa esecuzione non esiste più. Ricarica la pagina per vedere le esecuzioni attuali.",
                     "failed": "Impossibile fermare l’esecuzione. Riprova tra un momento. Motivo: {reason}"
+                },
+                "stepAgents": {
+                    "title": "Agenti dei passaggi",
+                    "hint": "Ognuno di questi passaggi è svolto dall’agente che scegli qui, con ciò che gli è permesso.",
+                    "choose": "Scegli un agente",
+                    "save": "Salva",
+                    "saving": "Salvataggio…",
+                    "saved": "Salvato. La prossima esecuzione lavora con questi agenti.",
+                    "saveFailed": "Impossibile salvare: {reason}",
+                    "notChosen": "Il passaggio «{step}» affida un lavoro a un agente. Scegli quale.",
+                    "notFound": "L’agente del passaggio «{step}» non esiste più.",
+                    "paused": "L’agente del passaggio «{step}» è in pausa. Fallo lavorare di nuovo, poi esegui il workflow.",
+                    "archived": "L’agente del passaggio «{step}» è archiviato. Scegline un altro.",
+                    "otherWork": "L’agente del passaggio «{step}» appartiene a un altro Work. Scegline un altro."
                 }
             }
         },

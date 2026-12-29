@@ -5240,6 +5240,20 @@
                     "ended": "Bu çalıştırma zaten bitmişti, durdurulacak bir şey yoktu.",
                     "gone": "Bu çalıştırma artık yok. Güncel çalıştırmaları görmek için sayfayı yeniden yükleyin.",
                     "failed": "Çalıştırma durdurulamadı. Birazdan tekrar deneyin. Neden: {reason}"
+                },
+                "stepAgents": {
+                    "title": "Adımların ajanları",
+                    "hint": "Bu adımların her birini burada seçtiğiniz ajan, izin verilenler çerçevesinde yapar.",
+                    "choose": "Bir ajan seçin",
+                    "save": "Kaydet",
+                    "saving": "Kaydediliyor…",
+                    "saved": "Kaydedildi. Bir sonraki çalıştırma bu ajanlarla yapılır.",
+                    "saveFailed": "Kaydedilemedi: {reason}",
+                    "notChosen": "“{step}” adımı bir ajana iş veriyor. Hangisi olduğunu seçin.",
+                    "notFound": "“{step}” adımının ajanı artık yok.",
+                    "paused": "“{step}” adımının ajanı duraklatılmış. Yeniden çalışmasına izin verin, sonra iş akışını çalıştırın.",
+                    "archived": "“{step}” adımının ajanı arşivlenmiş. Başka birini seçin.",
+                    "otherWork": "“{step}” adımının ajanı başka bir Work’e ait. Başka birini seçin."
                 }
             }
         },

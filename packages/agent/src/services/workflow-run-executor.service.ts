@@ -107,6 +107,7 @@ export class WorkflowRunExecutorService {
             context: {
                 userId: run.userId,
                 workId: workflow.workId ?? null,
+                tenantId: workflow.tenantId ?? null,
                 organizationId: workflow.organizationId ?? null,
             },
             isStopped: () => this.isStopped(run),

@@ -5240,6 +5240,20 @@
                     "ended": "Eksekusi ini sudah selesai, jadi tidak ada yang perlu dihentikan.",
                     "gone": "Eksekusi ini sudah tidak ada. Muat ulang halaman untuk melihat eksekusi saat ini.",
                     "failed": "Eksekusi tidak dapat dihentikan. Coba lagi sebentar lagi. Alasan: {reason}"
+                },
+                "stepAgents": {
+                    "title": "Agen untuk langkah",
+                    "hint": "Setiap langkah ini dikerjakan oleh agen yang Anda pilih di sini, sesuai dengan yang diizinkan untuk agen itu.",
+                    "choose": "Pilih agen",
+                    "save": "Simpan",
+                    "saving": "Menyimpan…",
+                    "saved": "Tersimpan. Proses berikutnya bekerja dengan agen ini.",
+                    "saveFailed": "Tidak dapat menyimpan: {reason}",
+                    "notChosen": "Langkah “{step}” memberi pekerjaan kepada agen. Pilih agen yang mana.",
+                    "notFound": "Agen untuk langkah “{step}” sudah tidak ada.",
+                    "paused": "Agen untuk langkah “{step}” sedang dijeda. Biarkan agen itu bekerja lagi, lalu jalankan alur kerja.",
+                    "archived": "Agen untuk langkah “{step}” diarsipkan. Pilih yang lain.",
+                    "otherWork": "Agen untuk langkah “{step}” milik Work lain. Pilih yang lain."
                 }
             }
         },
