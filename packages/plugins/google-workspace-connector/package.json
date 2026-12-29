@@ -105,6 +105,7 @@
 					"backfillDays": {
 						"type": "number",
 						"title": "Historical backfill window in days on first pull (0 = off, max 90)",
+						"description": "The first read brings at most the 500 Drive files that changed last and 500 events of each calendar. \"Bring in older items\" gets the rest.",
 						"default": 0,
 						"minimum": 0,
 						"maximum": 90
