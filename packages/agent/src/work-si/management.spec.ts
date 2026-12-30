@@ -93,12 +93,13 @@ beforeEach(async () => {
                     throw new ForbiddenException();
                 return { work: work() };
             },
-            ensureCanView: (id: string, userId: string) => {
-                if (!viewer || id !== workId) return Promise.reject(new ForbiddenException());
-                const member =
-                    userId === owner ? null : { id: 'grant', workId, userId, role: 'viewer' };
-                return Promise.resolve({ work: work(), member });
-            },
+            ensureCanView: (id: string, userId: string) =>
+                Promise.resolve().then(() => {
+                    if (!viewer || id !== workId) throw new ForbiddenException();
+                    const member =
+                        userId === owner ? null : { id: 'grant', workId, userId, role: 'viewer' };
+                    return { work: work(), member };
+                }),
             ensureIsOwner: async () => ({ work: work() }),
         } as never,
         { getItems } as never,
