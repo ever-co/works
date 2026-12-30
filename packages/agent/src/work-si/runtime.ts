@@ -32,7 +32,10 @@ export type { Directory } from './directory';
 export type DirectoryLoader = (workId: string) => Promise<Directory | null>;
 type RecheckAccess = () => Promise<void>;
 type ViewerCheck = () => Promise<{ viewer: WorkSiViewer; confirm: () => void }>;
-type DeliveryAccess = { viewer?: ViewerCheck; editor?: RecheckAccess };
+interface DeliveryAccess {
+    viewer?: ViewerCheck;
+    editor?: RecheckAccess;
+}
 
 function validSelection(value: unknown): value is string[] {
     return (

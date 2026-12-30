@@ -345,9 +345,9 @@ it('preserves creator and member delivery under unchanged grants', async () => {
 
 it('will not deliver a response to a different authenticated actor', async () => {
     const { answer, service, user, work } = await fixture();
-    answer.mockImplementationOnce(async () => {
+    answer.mockImplementationOnce(() => {
         user.id = work.userId;
-        return JSON.stringify({ answer: 'It tracks time.', sources: ['clock'] });
+        return Promise.resolve(JSON.stringify({ answer: 'It tracks time.', sources: ['clock'] }));
     });
     await expect(service.ask(workId, user, question)).rejects.toMatchObject({ status: 404 });
     expect(answer).toHaveBeenCalledTimes(1);

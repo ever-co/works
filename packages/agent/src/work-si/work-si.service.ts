@@ -141,7 +141,7 @@ export class WorkSiService {
                 work.id !== workId ||
                 (actor === work.userId
                     ? member !== null
-                    : !member || !member.id || member.userId !== actor || member.workId !== workId)
+                    : !member?.id || member.userId !== actor || member.workId !== workId)
             )
                 throw new NotFoundException();
             return {
