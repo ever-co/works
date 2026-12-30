@@ -8,6 +8,19 @@ import { preview } from '../preview';
 const parent = () => mkdtemp(join(tmpdir(), 'works-app-'));
 
 describe('local Apps', () => {
+    it('rejects invalid web starter options before invoking another program', async () => {
+        const dir = await parent();
+        await expect(newApp('demo', { starter: 'web', public: true }, dir)).rejects.toMatchObject({
+            code: 'invalid_input',
+        });
+        await expect(newApp('--help', { starter: 'web' }, dir)).rejects.toMatchObject({
+            code: 'invalid_input',
+        });
+        await expect(initApp('demo', { starter: 'web' }, dir)).rejects.toMatchObject({
+            code: 'invalid_input',
+        });
+    });
+
     it.each(['small', 'static'])(
         'creates, validates and previews %s without login',
         async (starter) => {

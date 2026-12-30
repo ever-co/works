@@ -1,6 +1,7 @@
 import { Command } from 'commander';
 import { installRelease } from './install';
 import { preview } from './preview';
+import { previewWithOne } from './one';
 import { checkApp, initApp, newApp, portNumber } from './project';
 import { build, deploy, inspect, link, status } from './remote';
 import { runApp, usage } from './output';
@@ -17,7 +18,7 @@ function command(name: string, description: string) {
 }
 
 command('new <name>', 'Create a new App directory without a login or agent')
-    .option('--starter <id>', 'small (container) or static', 'small')
+    .option('--starter <id>', 'small (container), static or web (One worker and SQLite)', 'small')
     .option('--public', 'Propose public access for a static App')
     .action((name, options) => runApp(options.json, () => newApp(name, options)));
 
@@ -31,14 +32,17 @@ command('check', 'Validate .works/works.yml with the shared App rules').action((
     runApp(options.json, () => checkApp()),
 );
 
-command('dev', 'Serve public/ on loopback without executing project scripts')
+command('dev', 'Serve public/ on loopback or use the One development gateway')
+    .option('--via <product>', 'Run the local One gateway with --via one')
     .option('--port <number>', 'Listen on this port instead of a free port')
     .action((options) =>
         runApp(options.json, async () => {
-            const server = await preview(
-                process.cwd(),
-                options.port ? portNumber(options.port) : 0,
-            );
+            const port = options.port ? portNumber(options.port) : 0;
+            if (options.via !== undefined) {
+                if (options.via !== 'one') usage('Use --via one for the local One gateway.');
+                return previewWithOne(process.cwd(), port, !!options.json);
+            }
+            const server = await preview(process.cwd(), port);
             const address = server.address();
             if (!address || typeof address === 'string') {
                 server.close();

@@ -55,6 +55,31 @@ Both preserve existing files and refuse to replace `.works/works.yml`.
 `check` applies the shared App rules to one UTF-8 YAML document up to 256 KiB without
 aliases or custom tags. Deployment readiness depends on the selected server and target.
 
+## Create a web App with One
+
+Install the Linux x86-64 preview of `ever-one` with its bundled worker runtime on PATH.
+In a new parent folder, run the following commands.
+
+```bash
+works apps new travel-log --starter web
+cd travel-log
+works apps check
+works apps dev --via one
+```
+
+Works asks One to copy the pinned offline starter and checks the resulting App
+document with the shared rules. This creates a new folder without running a project
+script, initialising Git, installing packages, signing in or contacting an agent.
+It refuses `--public` and existing destinations. The default Works starter and
+static preview are unchanged.
+
+Open the printed address. Use the separate people page to try Ana, Ben and
+Visitor, then refresh. Ana can add and edit notes. The gateway signs local test
+identities and keeps a private development SQLite file outside the checkout.
+The file is unencrypted. Use sample data. Stop with Ctrl+C.
+Use `--json` on `dev --via one` for One's readiness record. Treat local URLs
+as private. This preview gives no permission to install a database or call tools.
+
 ## Install a signed release
 
 Install a version of `ever-one` that supports `install` on your PATH.

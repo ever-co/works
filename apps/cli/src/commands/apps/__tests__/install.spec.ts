@@ -21,6 +21,34 @@ afterEach(() => {
 });
 
 describe('independent publisher release', () => {
+    it('serves a folder through One without publisher, Works or platform credentials', async () => {
+        const child = Object.assign(new EventEmitter(), { kill: vi.fn() });
+        launch.mockReturnValue(child);
+        for (const key of [
+            'ONE_URL',
+            'ONE_API_KEY',
+            'ONE_APP_PUBLISHER_KEY',
+            'EVER_WORKS_TOKEN',
+            'NODE_OPTIONS',
+            'ONE_APP_WORKERD',
+        ])
+            vi.stubEnv(key, 'test-only');
+        vi.resetModules();
+        const { previewWithOne } = await import('../one');
+        vi.stubEnv('PATH', 'project-value');
+        const running = previewWithOne('a folder', 4321, true);
+        expect(launch).toHaveBeenCalledWith(
+            'ever-one',
+            ['dev', '--dir', resolve('a folder'), '--port', '4321', '--json'],
+            expect.objectContaining({ shell: false, stdio: 'inherit' }),
+        );
+        const childEnv = launch.mock.calls[0][2].env;
+        expect(Object.values(childEnv)).not.toContain('test-only');
+        expect(childEnv.PATH).not.toEqual('project-value');
+        child.emit('close', 0);
+        await running;
+    });
+
     it('passes arguments verbatim and keeps credentials and shell startup hooks out', async () => {
         const child = Object.assign(new EventEmitter(), { kill: vi.fn() });
         launch.mockReturnValue(child);

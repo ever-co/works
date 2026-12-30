@@ -3,6 +3,7 @@ import { basename, join, resolve } from 'node:path';
 import { parseDocument, stringify, visit } from 'yaml';
 import { checkDocument, readDocument, type AppDocument } from '@ever-works/contracts/app-spec';
 import { AppError, usage, type AppResult } from './output';
+import { createWeb } from './one';
 
 export function appName(input: string): string {
     if (
@@ -153,6 +154,25 @@ export async function newApp(
 ): Promise<AppResult> {
     const name = appName(input);
     const root = resolve(parent, name);
+    if (options.starter === 'web') {
+        if (options.public) usage('The web starter requires private access.');
+        await createWeb(parent, name);
+        const created = await readApp(root);
+        if (
+            created.name !== name ||
+            created.spec.runtime?.form !== 'worker' ||
+            created.spec.appSpecVersion !== 2
+        )
+            throw new AppError(
+                'unexpected_starter',
+                'Check the generated worker document before continuing.',
+            );
+        return {
+            data: { name, root, starter: 'web', runtime: 'one' },
+            message: 'Created ' + name,
+            next: 'cd ' + name + ' && works apps dev --via one',
+        };
+    }
     const doc = starter(name, options);
     try {
         await mkdir(root);

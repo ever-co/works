@@ -1,7 +1,6 @@
-import { spawn } from 'node:child_process';
-import { homedir } from 'node:os';
+import { runInstall } from './one';
 import { resolve } from 'node:path';
-import { AppError, usage } from './output';
+import { usage } from './output';
 
 export function githubRepo(value: string) {
     if (
@@ -45,31 +44,6 @@ interface Options {
     dryRun?: boolean;
     local?: boolean;
     json?: boolean;
-}
-
-// Capture the caller's environment at module initialization, before main loads the project .env.
-// A project's settings cannot supply a publisher, redirect a deployment or receive a One key.
-const workingDirectory = homedir();
-const environment: NodeJS.ProcessEnv = {};
-for (const key of [
-    'PATH',
-    'SystemRoot',
-    'HOME',
-    'USERPROFILE',
-    'APPDATA',
-    'LOCALAPPDATA',
-    'TMPDIR',
-    'TMP',
-    'TEMP',
-    'LANG',
-    'TERM',
-    'ONE_APP_PUBLISHER_KEY',
-]) {
-    if (process.env[key]) environment[key] = process.env[key];
-}
-const targetEnvironment = { ...environment };
-for (const key of ['ONE_URL', 'ONE_API_KEY']) {
-    if (process.env[key]) targetEnvironment[key] = process.env[key];
 }
 
 /** One verifies the release, selects the target and owns its stdout. Never fall back to source. */
@@ -144,34 +118,5 @@ export async function installRelease(url: string, options: Options): Promise<voi
     if (options.dryRun) args.push('--dry-run');
     if (options.json) args.push('--json');
 
-    const exit = await new Promise<number>((resolveExit, reject) => {
-        const child = spawn('ever-one', args, {
-            cwd: workingDirectory,
-            env: remote ? targetEnvironment : environment,
-            shell: false,
-            stdio: 'inherit',
-        });
-        const interrupt = () => child.kill('SIGINT');
-        const terminate = () => child.kill('SIGTERM');
-        const cleanup = () => {
-            process.off('SIGINT', interrupt);
-            process.off('SIGTERM', terminate);
-        };
-        process.once('SIGINT', interrupt);
-        process.once('SIGTERM', terminate);
-        child.once('error', () => {
-            cleanup();
-            reject(
-                new AppError(
-                    'one_unavailable',
-                    'Install ever-one on PATH to install a signed release.',
-                ),
-            );
-        });
-        child.once('close', (code) => {
-            cleanup();
-            resolveExit(code ?? 1);
-        });
-    });
-    process.exitCode = exit === 6 ? 3 : exit;
+    await runInstall(args, remote);
 }

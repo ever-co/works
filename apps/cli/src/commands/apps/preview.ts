@@ -38,6 +38,12 @@ async function asset(root: string, file: string) {
 
 export async function preview(root: string, port: number) {
     const { spec } = await readApp(root);
+    if (spec.runtime?.form === 'worker') {
+        throw new AppError(
+            'unsupported_preview',
+            'Use works apps dev --via one to preview a worker with the local gateway.',
+        );
+    }
     if (
         (spec.runtime &&
             (spec.runtime.form !== 'static' || spec.runtime.static?.dir !== 'public')) ||
