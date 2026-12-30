@@ -1,4 +1,5 @@
 import 'reflect-metadata';
+import { deepStrictEqual } from 'node:assert/strict';
 import { randomBytes } from 'node:crypto';
 import { DataSource, SelectQueryBuilder } from 'typeorm';
 import { DISPLAY_ONLY_CONTEXT, hasDisplayOnlyContext } from '@ever-works/contracts';
@@ -743,8 +744,9 @@ describe('unscheduled active answers', () => {
         grants.clear();
         const first = await job.catchUpAll();
         expect(first).toMatchObject({ checked: 100, removed: 100, pending: 0 });
-        expect(first.next).toBeDefined();
-        expect(await fresh().catchUpAll(JSON.parse(JSON.stringify(first.next)))).toEqual(retired);
+        const cursor: unknown = JSON.parse(JSON.stringify(first.next));
+        deepStrictEqual(cursor, { mode: 'all-due', cutoff: now, after: 'missing-099' } as const);
+        expect(await fresh().catchUpAll(cursor)).toEqual(retired);
         expect(await fresh().catchUpAll()).toEqual(idle);
     }, 30000);
 });
@@ -785,14 +787,14 @@ describe.each([5, 60])('removal window of %i minutes', (minutes) => {
     it('retains the original due time after a slow check and a post-insert outage', async () => {
         const startedAt = now;
         let checks = 0;
-        const writer = store(async () => {
-            if (++checks === 3) throw new Error('inconclusive');
+        const writer = store(() => {
+            if (++checks === 3) return Promise.reject(new Error('inconclusive'));
             const snapshot = structuredClone(rights());
             if (checks === 2) {
                 grants.clear();
                 now += half - 1;
             }
-            return snapshot;
+            return Promise.resolve(snapshot);
         });
         await expect((await writer.begin(one))(answer())).rejects.toThrow(unavailable);
         const restarted = new RemovalSweepJob(store());
