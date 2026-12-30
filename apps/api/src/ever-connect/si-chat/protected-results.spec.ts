@@ -374,15 +374,18 @@ it.each([
     // is fetched for display. Do not stub the result of either statement.
     let changed = false;
     const select = SelectQueryBuilder.prototype.getRawOne;
-    const query = jest
-        .spyOn(SelectQueryBuilder.prototype, 'getRawOne')
-        .mockImplementation(async function (this: SelectQueryBuilder<Record<string, unknown>>) {
+    const interleave = {
+        async getRawOne() {
             if (checked && !changed && this.getQuery().includes('ever_si_chat_results')) {
                 changed = true;
                 await db.query(change, [one.conversationId]);
             }
             return select.call(this);
-        });
+        },
+    } satisfies ThisType<SelectQueryBuilder<Record<string, unknown>>>;
+    const query = jest
+        .spyOn(SelectQueryBuilder.prototype, 'getRawOne')
+        .mockImplementation(interleave.getRawOne);
     try {
         await expect(reader.read(one)).rejects.toThrow('Protected answer unavailable');
         expect(changed).toBe(true);
@@ -749,8 +752,13 @@ describe('unscheduled active answers', () => {
 describe.each([5, 60])('removal window of %i minutes', (minutes) => {
     const half = minutes * 30000;
     const config = { ...enabled, EVER_WORKS_SI_CHAT_REMOVAL_MAX_MIN: String(minutes) };
-    const store = (resolve: CurrentAuthority = current) =>
-        ProtectedResults.create(db, secrets, resolve, config, clock)!;
+    const store = (resolve: CurrentAuthority = current) => {
+        const configured = ProtectedResults.create(db, secrets, resolve, config, clock);
+        if (!configured) {
+            throw new Error('Expected enabled protected results fixture');
+        }
+        return configured;
+    };
     const unavailable = 'Protected answer unavailable';
     const slow = (target: number, elapsed: number) => {
         let checks = 0;
@@ -789,7 +797,8 @@ describe.each([5, 60])('removal window of %i minutes', (minutes) => {
         await expect((await writer.begin(one))(answer())).rejects.toThrow(unavailable);
         const restarted = new RemovalSweepJob(store());
         expect(await restarted.catchUpAll()).toEqual({ checked: 0, removed: 0, pending: 0 });
-        now = startedAt + half;
+        expect(now).toBe(startedAt + half - 1);
+        now += 1;
         expect(await restarted.catchUpAll()).toEqual({ checked: 1, removed: 1, pending: 0 });
         expect((await rows())[0]).toMatchObject({
             notice: 'access',
