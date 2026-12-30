@@ -42,6 +42,36 @@ const source = (read: IncomingAuthoritySource['committedIncoming']): IncomingAut
     committedIncoming: read,
 });
 const unavailable = 'Protected answer unavailable';
+const failedIncoming = [
+    {
+        fault: 'synchronous failure',
+        read: () => {
+            throw new Error(mark);
+        },
+    },
+    { fault: 'rejected read', read: () => Promise.reject(new Error(mark)) },
+    { fault: 'malformed response', read: () => Promise.resolve('{') },
+    { fault: 'partial choices', read: () => Promise.resolve(encoded({ grants: { tasks: null } })) },
+    {
+        fault: 'stale version',
+        read: () => Promise.resolve(encoded({ sendChoicesVersion: 'prior' })),
+    },
+    { fault: 'oversized response', read: () => Promise.resolve('x'.repeat(1537)) },
+] satisfies { fault: string; read: IncomingAuthoritySource['committedIncoming'] }[];
+
+function duringLookup(
+    read: IncomingAuthoritySource['committedIncoming'],
+    last: IncomingAuthoritySource['currentBinding'],
+): IncomingAuthoritySource {
+    let checking = false;
+    return {
+        currentBinding: (scope) => (checking ? last(scope) : Promise.resolve(identity(scope))),
+        committedIncoming: (scope, limit) => {
+            checking = true;
+            return read(scope, limit);
+        },
+    };
+}
 
 it('requires a complete inbound grant set, independent member binding and committed version', async () => {
     const checked = incomingAuthority(source(() => Promise.resolve(encoded())));
@@ -91,19 +121,26 @@ it('bounds input before parsing or constructing grants, including multi-byte dat
     try {
         const failed = [];
         const limits: number[] = [];
-        for (const raw of [
-            'x'.repeat(1537),
-            '\u00e9'.repeat(769),
-            JSON.stringify({ grants: new Array(4097).fill(null) }),
+        const scopes: ChatMember[] = [];
+        for (const { ref, raw } of [
+            { ref: two, raw: 'x'.repeat(1537) },
+            { ref: otherOrg, raw: '\u00e9'.repeat(769) },
+            { ref: otherTenant, raw: JSON.stringify({ grants: new Array(4097).fill(null) }) },
         ]) {
             const resolve = incomingAuthority(
-                source((_scope, max) => {
+                source((scope, max) => {
+                    scopes.push({ ...scope });
                     limits.push(max);
                     return Promise.resolve(raw);
                 }),
             );
-            failed.push(await resolve(member).catch(() => true));
+            failed.push(await resolve(ref).catch(() => true));
         }
+        expect(scopes).toStrictEqual([
+            { ...member, userId: two.userId },
+            { ...member, organizationId: otherOrg.organizationId },
+            { ...member, tenantId: otherTenant.tenantId },
+        ]);
         expect(limits).toEqual([1536, 1536, 1536]);
         expect(failed).toEqual([true, true, true]);
         expect(parse).not.toHaveBeenCalled();
@@ -205,6 +242,56 @@ describe('retained answer lifecycle', () => {
         ).toBeUndefined();
         expect(read).not.toHaveBeenCalled();
     });
+    it.each(failedIncoming)('honors independent confirmed loss ($fault)', async ({ read }) => {
+        const active = source(() => Promise.resolve(encoded()));
+        await (
+            await start(active).begin(one)
+        )(answer());
+        const last = jest.fn(() => Promise.resolve(null));
+        const sweep = new RemovalSweepJob(start(duringLookup(read, last)));
+        expect(await sweep.memberLeft(member)).toEqual({ checked: 1, pending: 0, removed: 1 });
+        expect(await sweep.memberLeft(member)).toEqual({ checked: 0, pending: 0, removed: 0 });
+        expect(last).toHaveBeenCalledTimes(1);
+        expect(last).toHaveBeenCalledWith(member);
+        expect(await rows()).toMatchObject([
+            { notice: 'access', payload: null, lineage: null, due: null },
+        ]);
+        expect(await start(active).read(one)).toEqual({
+            handling: DISPLAY_ONLY_CONTEXT,
+            removed: 'access',
+        });
+    });
+
+    it.each(failedIncoming)(
+        'leaves uncertain and changed bindings untouched ($fault)',
+        async ({ read }) => {
+            const active = source(() => Promise.resolve(encoded()));
+            await (
+                await start(active).begin(one)
+            )(answer());
+            const before = await rows();
+            const ambiguous: IncomingAuthoritySource['currentBinding'][] = [
+                () => Promise.resolve(identity()),
+                () => Promise.resolve({ ...identity(), membershipEpoch: 9 }),
+                () => Promise.resolve({ ...identity(), tieEpoch: 6 }),
+                () => Promise.resolve({ ...identity(), organizationId: otherOrg.organizationId }),
+                () => Promise.resolve({ ...identity(), sendChoicesVersion: 'next' }),
+                () => Promise.reject(new Error(mark)),
+            ];
+            for (const last of ambiguous) {
+                const retry = () => start(duringLookup(read, last));
+                await expect(retry().read(one)).rejects.toThrow(unavailable);
+                expect(await new RemovalSweepJob(retry()).memberLeft(member)).toEqual({
+                    checked: 1,
+                    pending: 1,
+                    removed: 0,
+                });
+                expect(await rows()).toEqual(before);
+            }
+            expect(await start(active).read(one)).toMatchObject({ answer: mark });
+        },
+    );
+
     it('keeps only the used epochs, preserves sealed data on an outage, retries and retires once', async () => {
         const live = identity();
         let grants: Record<string, number | null> = { ...choices, employees: 3 };

@@ -109,6 +109,20 @@ function decode(expected: IncomingBinding, raw: string): ChatAuthority {
     return accepted;
 }
 
+async function readIncoming(
+    source: IncomingAuthoritySource,
+    member: Readonly<ChatMember>,
+    expected: IncomingBinding,
+): Promise<ChatAuthority | undefined> {
+    try {
+        return decode(expected, await source.committedIncoming(member, limit));
+    } catch {
+        // An unavailable or invalid projection cannot grant or revoke access.
+        // Still check for independent confirmation that the binding ended.
+        return undefined;
+    }
+}
+
 /** No startup registration. ProtectedResults keeps only the used epochs and a permanent
  * withdrawal notice. A prior answer, event or successful read is never a cached permit. */
 export function incomingAuthority(source: IncomingAuthoritySource): CurrentAuthority {
@@ -118,9 +132,10 @@ export function incomingAuthority(source: IncomingAuthoritySource): CurrentAutho
             const first = await source.currentBinding(member);
             if (first === null) return null;
             const expected = binding(member, first);
-            const accepted = decode(expected, await source.committedIncoming(member, limit));
+            const accepted = await readIncoming(source, member, expected);
             const last = await source.currentBinding(member);
             if (last === null) return null;
+            if (accepted === undefined) throw denied();
             if (JSON.stringify(binding(member, last)) !== JSON.stringify(expected)) throw denied();
             return accepted;
         } catch {
