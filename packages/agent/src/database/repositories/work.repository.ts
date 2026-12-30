@@ -15,6 +15,8 @@ import {
     type SelectQueryBuilder,
 } from 'typeorm';
 import { Work } from '../../entities/work.entity';
+import type { WorkMember } from '../../entities/work-member.entity';
+import { WorkSiRelease } from '../../entities/work-si-release.entity';
 import { Mission } from '../../entities/mission.entity';
 import { User } from '../../entities/user.entity';
 import { WorkProposal } from '../../entities/work-proposal.entity';
@@ -36,6 +38,36 @@ import {
  */
 function caseInsensitiveLike(search: string) {
     return Raw((alias) => buildCaseInsensitiveLikeClause(alias), { search });
+}
+
+/** Prior ensureCanView decision, used only to narrow a publication read. */
+export interface WorkSiViewer {
+    actor: string;
+    membership: Pick<WorkMember, 'id' | 'role'> | null;
+}
+
+function bindViewer(query: SelectQueryBuilder<Work>, id: string, viewer: WorkSiViewer) {
+    const { actor, membership } = viewer;
+    if (membership === null) {
+        query.andWhere('work.userId = :viewerActor', { viewerActor: actor });
+        return;
+    }
+    // A replacement row or another role cannot continue an earlier request.
+    // Older rows can lack the denormalized workspace stamps.
+    query.innerJoin(
+        'WorkMember',
+        'viewer',
+        'viewer.workId = :viewerWork AND viewer.userId = :viewerActor' +
+            ' AND viewer.id = :viewerId AND viewer.role = :viewerRole' +
+            ' AND (viewer.tenantId IS NULL OR viewer.tenantId = work.tenantId)' +
+            ' AND (viewer.organizationId IS NULL OR viewer.organizationId = work.organizationId)',
+        {
+            viewerWork: id,
+            viewerActor: actor,
+            viewerId: membership.id,
+            viewerRole: membership.role,
+        },
+    );
 }
 
 const WORK_ACCESS_USER_SELECT = [
@@ -176,13 +208,29 @@ export class WorkRepository {
         });
     }
 
-    async findByIdForAccess(id: string): Promise<Work | null> {
-        return this.repository
+    async findByIdForAccess(
+        id: string,
+        publication?: { workSiRevision: number; viewer?: WorkSiViewer },
+    ): Promise<Work | null> {
+        const query = this.repository
             .createQueryBuilder('work')
             .leftJoin('work.user', 'user')
             .addSelect(WORK_ACCESS_USER_SELECT)
-            .where({ id })
-            .getOne();
+            .where({ id });
+        if (publication !== undefined) {
+            const { workSiRevision } = publication;
+            if (!Number.isSafeInteger(workSiRevision) || workSiRevision < 1) return null;
+            // Each Work has one head. Bind the same ID separately for the UUID and varchar
+            // columns so PostgreSQL never needs a cross-type comparison or an index cast.
+            query.innerJoin(
+                WorkSiRelease,
+                'publication',
+                'publication.workId = :releaseWork AND publication.revision = :workSiRevision',
+                { releaseWork: id, workSiRevision },
+            );
+            if (publication.viewer) bindViewer(query, id, publication.viewer);
+        }
+        return query.getOne();
     }
 
     /**
