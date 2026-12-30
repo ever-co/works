@@ -30,6 +30,11 @@ const fields = [
     'message_id',
 ] as const;
 type Coordinates = Record<(typeof fields)[number], string>;
+type Anchor = Record<`parent_${keyof Coordinates}`, string> & {
+    marker: string;
+    message_tenant_id: string;
+    message_organization_id: string;
+};
 type Organization = Pick<ChatMember, 'tenantId' | 'organizationId'> & { userId?: string };
 type SweepMode = 'changed' | 'due';
 const pageSize = 50;
@@ -105,6 +110,15 @@ function reference(row: Coordinates): ChatMessage {
         conversationId: row.conversation_id,
         messageId: row.message_id,
     };
+}
+
+function matchesAnchor(keys: Coordinates, row?: Anchor) {
+    return (
+        row?.marker === DISPLAY_ONLY_CONTEXT &&
+        row.message_tenant_id === keys.tenant_id &&
+        row.message_organization_id === keys.organization_id &&
+        fields.every((key) => row[`parent_${key}`] === keys[key])
+    );
 }
 
 /** Stored policy is a canonical projection. Missing, malformed or empty provenance cannot
@@ -198,15 +212,15 @@ export class ProtectedResults {
     }
 
     /** The ordinary row must be an empty protected placeholder in this member's private thread. */
-    private async anchored(ref: ChatMessage) {
+    private anchorQuery(ref: ChatMessage) {
         const column = (name: string) => this.db.driver.escape(name);
-        const row = await this.db
+        const query = this.db
             .createQueryBuilder()
-            .select('m.id', 'message_id')
-            .addSelect('c.id', 'conversation_id')
-            .addSelect('c.' + column('tenantId'), 'tenant_id')
-            .addSelect('c.' + column('organizationId'), 'organization_id')
-            .addSelect('c.' + column('userId'), 'user_id')
+            .select('m.id', 'parent_message_id')
+            .addSelect('c.id', 'parent_conversation_id')
+            .addSelect('c.' + column('tenantId'), 'parent_tenant_id')
+            .addSelect('c.' + column('organizationId'), 'parent_organization_id')
+            .addSelect('c.' + column('userId'), 'parent_user_id')
             .addSelect('m.' + column('tenantId'), 'message_tenant_id')
             .addSelect('m.' + column('organizationId'), 'message_organization_id')
             .addSelect('m.content', 'marker')
@@ -240,22 +254,27 @@ export class ProtectedResults {
                 AND (p.${column('participantType')} <> 'user'
                     OR p.${column('participantId')} <> :owner
                     OR p.${column('leftAt')} IS NOT NULL))`,
-            )
-            .setParameters({ ...ref, owner: ref.userId })
-            .getRawOne<
-                Coordinates & {
-                    marker: string;
-                    message_tenant_id: string;
-                    message_organization_id: string;
-                }
-            >();
+            );
+        return query.setParameters({ ...ref, owner: ref.userId });
+    }
+
+    private async anchored(ref: ChatMessage) {
+        return matchesAnchor(coordinates(ref), await this.anchorQuery(ref).getRawOne<Anchor>());
+    }
+
+    /** Read the private parent and protected row in one statement, including
+     * notices. Only message_id shares its parent's SQL type on every driver. */
+    private async attached(ref: ChatMessage): Promise<Row> {
         const keys = coordinates(ref);
-        return (
-            row?.marker === DISPLAY_ONLY_CONTEXT &&
-            row.message_tenant_id === ref.tenantId &&
-            row.message_organization_id === ref.organizationId &&
-            fields.every((key) => row[key] === keys[key])
-        );
+        const row = await this.anchorQuery(ref)
+            .innerJoin(TABLE, 'r', 'r.message_id = m.id')
+            .addSelect('r.*')
+            .andWhere('r.tenant_id = :tenant_id AND r.organization_id = :organization_id', keys)
+            .andWhere('r.user_id = :user_id AND r.conversation_id = :conversation_id')
+            .getRawOne<Anchor & Row>();
+        if (!row || !matchesAnchor(keys, row) || !fields.every((key) => row[key] === keys[key]))
+            throw denied();
+        return row;
     }
 
     private async find(ref: ChatMessage) {
@@ -355,15 +374,14 @@ export class ProtectedResults {
     /** May retire a stale answer. A returned view is for immediate display only. */
     async read(message: ChatMessage) {
         const ref = reference(coordinates(message));
-        const row = await this.find(ref);
-        if (!(await this.anchored(ref))) throw denied();
+        const row = await this.attached(ref);
         const removed = (reason: Removal) => ({ handling: DISPLAY_ONLY_CONTEXT, removed: reason });
         if (row.notice) return removed(removalNotice(row.notice));
         const review = await this.review(row);
-        if ('reason' in review) return removed(review.reason);
-        const live = await this.find(ref);
+        const live = await this.attached(ref);
         if (live.notice) return removed(removalNotice(live.notice));
-        if (live.lineage !== row.lineage || live.created !== row.created) throw denied();
+        if ('reason' in review || live.lineage !== row.lineage || live.created !== row.created)
+            throw denied();
         return this.reveal(live, review.used);
     }
 

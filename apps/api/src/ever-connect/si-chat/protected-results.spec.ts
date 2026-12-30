@@ -1,6 +1,6 @@
 import 'reflect-metadata';
 import { randomBytes } from 'node:crypto';
-import { DataSource } from 'typeorm';
+import { DataSource, SelectQueryBuilder } from 'typeorm';
 import { DISPLAY_ONLY_CONTEXT, hasDisplayOnlyContext } from '@ever-works/contracts';
 import { PluginSecretEncService } from '@ever-works/agent/plugins';
 import { ProtectedResults, type CurrentAuthority } from './protected-results';
@@ -345,6 +345,76 @@ it('never serves a previously authorized answer after a concurrent sweep retired
         resumed.resolve();
     }
     expect(await waiting).toEqual({ handling: DISPLAY_ONLY_CONTEXT, removed: 'tasks' });
+});
+
+it.each([
+    ['detached organization', 'UPDATE conversations SET organizationId=NULL WHERE id=?'],
+    ['changed owner', "UPDATE conversations SET userId='someone-else' WHERE id=?"],
+    [
+        'changed message',
+        "UPDATE conversation_messages SET content='ordinary' WHERE conversationId=?",
+    ],
+    ['shared thread', "INSERT INTO conversation_participants VALUES (?, 'user', 'guest', NULL)"],
+])('checks the %s in the final retained-row read', async (_label, change) => {
+    for (const ref of [one, two]) await (await results.begin(ref))(answer());
+    const decrypt = jest.spyOn(secrets, 'decryptValue');
+    let checked = false;
+    const reader = fresh(async (member) => {
+        const currentRights = await current(member);
+        checked = true;
+        return currentRights;
+    });
+    // Interleave a real parent change immediately before the retained row
+    // is fetched for display. Do not stub the result of either statement.
+    let changed = false;
+    const select = SelectQueryBuilder.prototype.getRawOne;
+    const query = jest
+        .spyOn(SelectQueryBuilder.prototype, 'getRawOne')
+        .mockImplementation(async function (this: SelectQueryBuilder<Record<string, unknown>>) {
+            if (checked && !changed && this.getQuery().includes('ever_si_chat_results')) {
+                changed = true;
+                await db.query(change, [one.conversationId]);
+            }
+            return select.call(this);
+        });
+    try {
+        await expect(reader.read(one)).rejects.toThrow('Protected answer unavailable');
+        expect(changed).toBe(true);
+        expect(decrypt).not.toHaveBeenCalled();
+    } finally {
+        query.mockRestore();
+    }
+    expect(await job.memberLeft(one)).toEqual({ checked: 1, removed: 1, pending: 0 });
+    expect(await job.memberLeft(one)).toEqual({ checked: 0, removed: 0, pending: 0 });
+    expect((await rows())[0]).toMatchObject({
+        notice: 'access',
+        payload: null,
+        lineage: null,
+        due: null,
+    });
+    await expect(fresh().read(one)).rejects.toThrow('Protected answer unavailable');
+    expect(await fresh().read(two)).toMatchObject({ answer: mark });
+});
+
+it('retiring during an ownership change cannot deliver a notice to the former owner', async () => {
+    await (
+        await results.begin(one)
+    )(answer());
+    const decrypt = jest.spyOn(secrets, 'decryptValue');
+    const reader = fresh(async () => {
+        await db.query("UPDATE conversations SET userId='someone-else' WHERE id=?", [
+            one.conversationId,
+        ]);
+        return null;
+    });
+    await expect(reader.read(one)).rejects.toThrow('Protected answer unavailable');
+    expect(decrypt).not.toHaveBeenCalled();
+    expect((await rows())[0]).toMatchObject({
+        notice: 'access',
+        payload: null,
+        lineage: null,
+        due: null,
+    });
 });
 
 it('rejects passthrough encryption and returns a fixed notice even if a notice is malformed', async () => {
