@@ -32,13 +32,13 @@ const rights = (ref = one) => {
     return value;
 };
 const current: CurrentAuthority = (member) => Promise.resolve(grants.get(key(member)) ?? null);
-const fresh = (read: CurrentAuthority = current, minutes = 60) => {
+const fresh = (read: CurrentAuthority = current, minutes = 60, clock = () => now) => {
     const store = ProtectedResults.create(
         db,
         secrets,
         read,
         { EVER_WORKS_SI_CHAT_ENABLED: 'true', EVER_WORKS_SI_CHAT_REMOVAL_MAX_MIN: String(minutes) },
-        () => now,
+        clock,
     );
     if (!store) throw new Error('Expected the enabled fixture');
     return store;
@@ -256,6 +256,7 @@ it.each(['retire', 'renew'])(
         now += 1800000;
         const started = signal();
         const resumed = signal();
+        const decrypt = jest.spyOn(secrets, 'decryptValue');
         const slow = fresh(async () => {
             const snapshot = structuredClone(rights());
             started.resolve();
@@ -276,9 +277,76 @@ it.each(['retire', 'renew'])(
             resumed.resolve();
         }
         expect(await pending).toEqual({ checked: 1, removed: 0, pending: 0 });
+        expect(decrypt).not.toHaveBeenCalled();
         now += 1799999;
         expect(await job.catchUpAll()).toMatchObject({ checked: 0 });
         now += 1;
         expect(await job.catchUpAll()).toMatchObject({ checked: change === 'retire' ? 0 : 1 });
+    },
+);
+
+it('keeps an overdue row pending if a renewal leaves the old deadline in place', async () => {
+    await (
+        await results.begin(one)
+    )(answer());
+    now += 1800000;
+    const before = await rows();
+    const decrypt = jest.spyOn(secrets, 'decryptValue');
+    await db.query(
+        'CREATE TRIGGER skip_schedule BEFORE UPDATE OF due ON ever_si_chat_results WHEN NEW.notice IS NULL BEGIN SELECT RAISE(IGNORE); END',
+    );
+    expect(await job.catchUpAll()).toEqual({ checked: 1, removed: 0, pending: 1 });
+    expect(await rows()).toEqual(before);
+    grants.delete(key(one));
+    expect(await fresh().catchUpAll()).toEqual({ checked: 1, removed: 1, pending: 0 });
+    expect(decrypt).not.toHaveBeenCalled();
+});
+
+it.each([
+    { name: 'due at the cutoff', offset: 0, elapsed: 0, pending: 1 },
+    { name: 'due at the reread', offset: 1, elapsed: 1, pending: 1 },
+    { name: 'clock rollback', offset: 1, elapsed: -1, pending: 1 },
+    { name: 'invalid clock', offset: 1, elapsed: NaN, pending: 1 },
+    { name: 'expired review', offset: 1800001, elapsed: 1800000, pending: 1 },
+    { name: 'outside the window', offset: 1800001, elapsed: 0, pending: 1 },
+    { name: 'malformed', offset: 'xxxxxxxxxxxxxxxx', elapsed: 0, pending: 1 },
+    { name: 'unsafe integer', offset: '9007199254740992', elapsed: 0, pending: 1 },
+    { name: 'noncanonical', offset: String(Date.UTC(2026, 11, 21) + 1), elapsed: 0, pending: 1 },
+    { name: 'still current', offset: 2, elapsed: 1, pending: 0 },
+    { name: 'full half-window', offset: 1800001, elapsed: 1, pending: 0 },
+])(
+    'checks a competing repair of a missing deadline ($name)',
+    async ({ offset, elapsed, pending }) => {
+        await (
+            await results.begin(one)
+        )(answer());
+        const decrypt = jest.spyOn(secrets, 'decryptValue');
+        await db.query('UPDATE ever_si_chat_results SET due=NULL WHERE message_id=?', [
+            one.messageId,
+        ]);
+        const due = typeof offset === 'number' ? String(now + offset).padStart(16, '0') : offset;
+        // The event scan starts and attempts its update at the same instant.
+        // Time advances while the update loses to a different writer.
+        const ticks = [now, now];
+        const competing = fresh(
+            async (member) => {
+                await db.query('UPDATE ever_si_chat_results SET due=? WHERE message_id=?', [
+                    due,
+                    one.messageId,
+                ]);
+                return current(member);
+            },
+            60,
+            () => ticks.shift() ?? now + elapsed,
+        );
+        expect(await new RemovalSweepJob(competing).sendChoicesChanged(one)).toEqual({
+            checked: 1,
+            removed: 0,
+            pending,
+        });
+        expect((await rows())[0]).toMatchObject({ due, notice: null });
+        grants.delete(key(one));
+        expect(await job.memberLeft(one)).toEqual({ checked: 1, removed: 1, pending: 0 });
+        expect(decrypt).not.toHaveBeenCalled();
     },
 );

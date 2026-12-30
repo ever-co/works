@@ -96,7 +96,7 @@ const incompleteNotice =
     '(r.notice IS NOT NULL AND (r.payload IS NOT NULL OR r.lineage IS NOT NULL OR r.due IS NOT NULL))';
 
 function retirement(row: Row): Removal | undefined {
-    if (row.notice === null) return;
+    if (row.notice === null) return undefined;
     if (row.payload !== null || row.lineage !== null || row.due !== null) throw denied();
     return removalNotice(row.notice);
 }
@@ -237,7 +237,7 @@ export class ProtectedResults {
             )
                 throw denied();
             previous = now;
-            return stamp(deadline);
+            return { now, due: stamp(deadline) };
         };
     }
 
@@ -349,7 +349,7 @@ export class ProtectedResults {
                     lineage,
                     payload,
                     notice: null,
-                    due: checked(),
+                    due: checked().due,
                 })
                 .execute()
                 .catch(insertFailure);
@@ -359,20 +359,21 @@ export class ProtectedResults {
         };
     }
 
-    /** A competing renewal must leave the active row scheduled. A competing retirement
-     * must clear all three stored fields before it can count as complete. */
+    /** A competing retirement must clear all three fields. For an active row
+     * return only its schedule, never the answer or its lineage. */
     private async competing(row: Coordinates) {
         const keys = coordinates(reference(row));
         const saved = await this.db
             .createQueryBuilder()
-            .select([...fields, 'notice'].map((field) => 'r.' + field))
+            .select([...fields, 'notice', 'due'].map((field) => 'r.' + field))
             .from(TABLE, 'r')
             .where(keys)
             .andWhere('NOT ' + incompleteNotice)
             .andWhere('(r.notice IS NOT NULL OR r.due IS NOT NULL)')
-            .getRawOne<Coordinates & Pick<Row, 'notice'>>();
+            .getRawOne<Coordinates & Pick<Row, 'notice' | 'due'>>();
         if (!saved || !fields.every((key) => saved[key] === keys[key])) throw denied();
-        return saved.notice === null ? undefined : removalNotice(saved.notice);
+        const notice = saved.notice === null ? undefined : removalNotice(saved.notice);
+        return { notice, due: saved.due };
     }
 
     private async remove(row: Coordinates, reason: Removal) {
@@ -384,7 +385,7 @@ export class ProtectedResults {
             .andWhere('notice IS NULL')
             .execute();
         if (result.affected !== 1) {
-            const notice = await this.competing(row);
+            const { notice } = await this.competing(row);
             if (notice === undefined) throw denied();
             // A concurrent sweep already won. Readers still see the fixed notice, but
             // only the transaction that cleared the bundle reports a removal.
@@ -491,12 +492,22 @@ export class ProtectedResults {
         const update = await this.db
             .createQueryBuilder()
             .update(TABLE)
-            .set({ due: checked() })
+            .set({ due: checked().due })
             .where(coordinates(reference(row)))
             .andWhere('notice IS NULL')
             .andWhere(row.due === null ? 'due IS NULL' : 'due = :due', { due: row.due })
             .execute();
-        if (update.affected !== 1) await this.competing(row);
+        if (update.affected !== 1) {
+            const saved = await this.competing(row);
+            if (saved.notice === undefined) {
+                // Check both the original review and the winning schedule at the
+                // time of the reread, not at the scan's possibly older cutoff.
+                const { now } = checked();
+                const due = Number(saved.due);
+                if (stamp(due) !== saved.due || due <= now || due - now > this.checkMs)
+                    throw denied();
+            }
+        }
         return false;
     }
 
