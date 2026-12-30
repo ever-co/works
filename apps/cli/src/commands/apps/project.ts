@@ -1,5 +1,6 @@
 import { lstat, mkdir, readFile, writeFile } from 'node:fs/promises';
-import { basename, join, resolve } from 'node:path';
+import { basename, dirname, join, resolve } from 'node:path';
+import { describeRequest, reviewDocuments } from './rights';
 import { parseDocument, stringify, visit } from 'yaml';
 import { checkDocument, readDocument, type AppDocument } from '@ever-works/contracts/app-spec';
 import { AppError, usage, type AppResult } from './output';
@@ -32,9 +33,12 @@ function checked(value: unknown): AppDocument {
 }
 
 export async function readApp(root: string) {
-    const file = join(root, '.works', 'works.yml');
+    return readFileDocument(join(root, '.works', 'works.yml'));
+}
+
+async function readFileDocument(file: string) {
     try {
-        const directory = await lstat(join(root, '.works'));
+        const directory = await lstat(dirname(file));
         const stat = await lstat(file);
         if (!directory.isDirectory() || !stat.isFile() || stat.size > 262144) throw new Error();
         const raw = new TextDecoder('utf-8', { fatal: true }).decode(await readFile(file));
@@ -222,8 +226,14 @@ export async function newApp(
     };
 }
 
-export async function checkApp(root = process.cwd()): Promise<AppResult> {
-    const { name, spec } = await readApp(root);
+export async function checkApp(
+    root = process.cwd(),
+    options: { rights?: boolean; previousDocument?: string } = {},
+): Promise<AppResult> {
+    if (options.previousDocument !== undefined && !options.rights)
+        usage('Use --rights with --previous-document.');
+    const app = await readApp(root);
+    const { name, spec } = app;
     const form = spec.runtime?.form ?? 'container';
     const data = {
         name,
@@ -231,6 +241,14 @@ export async function checkApp(root = process.cwd()): Promise<AppResult> {
         version: spec.appSpecVersion ?? 1,
         access: spec.access?.default ?? 'members',
     };
+    if (options.rights) {
+        const previous =
+            options.previousDocument === undefined
+                ? undefined
+                : await readFileDocument(resolve(root, options.previousDocument));
+        const review = await reviewDocuments(app, previous);
+        return { data: { ...data, review }, message: describeRequest(review) };
+    }
     return {
         data,
         message:

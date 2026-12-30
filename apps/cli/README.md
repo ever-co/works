@@ -67,6 +67,14 @@ works apps check
 works apps dev --via one
 ```
 
+Before running it, you can review local development permissions with
+`works apps check --rights`. To compare two version 2 documents for the same
+App, run `works apps check --rights --previous-document ../original.yml`.
+Add `--json` for the rights hash, access changes, roles, needs and schedules
+under `data.review`. Works reads the documents locally. You can compare that
+report with `ever one app check --rights --json` under `review`. Neither check
+grants access or installs the App.
+
 Works asks One to copy the pinned offline starter and checks the resulting App
 document with the shared rules. This creates a new folder without running a project
 script, initialising Git, installing packages, signing in or contacting an agent.

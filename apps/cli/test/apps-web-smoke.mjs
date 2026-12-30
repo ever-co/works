@@ -47,6 +47,16 @@ test(
         );
         assert.deepEqual(await readFile(config), initial);
         assert.equal(JSON.parse((await run(folder, ['check'])).stdout).data.form, 'worker');
+        for (const previous of [[], ['--previous-document', config]]) {
+            const args = ['check', '--rights', ...previous];
+            const works = JSON.parse((await run(folder, args)).stdout).data.review;
+            const one = await promisify(execFile)('ever-one', ['app', ...args, '--json'], {
+                cwd: folder,
+                env,
+                timeout: 30000,
+            });
+            assert.deepEqual(works, JSON.parse(one.stdout).review);
+        }
         await assert.rejects(
             run(folder, ['dev']),
             (e) => JSON.parse(e.stdout).error.code === 'unsupported_preview',

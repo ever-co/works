@@ -8,6 +8,37 @@ import { preview } from '../preview';
 const parent = () => mkdtemp(join(tmpdir(), 'works-app-'));
 
 describe('local Apps', () => {
+    it('compares access for one App without printing settings or recording a grant', async () => {
+        const dir = await parent();
+        await newApp('notes', { starter: 'static' }, dir);
+        const root = join(dir, 'notes');
+        const file = join(root, '.works', 'works.yml');
+        const saved = await readFile(file, 'utf8');
+        await writeFile(join(root, 'before.yml'), saved);
+        await writeFile(
+            file,
+            saved.replace('default: members', 'default: public') +
+                '  env: [{name: LABEL, value: dummy-label}]\n',
+        );
+        const options = { rights: true, previousDocument: 'before.yml' };
+        const result = await checkApp(root, options);
+        expect(result.data).toMatchObject({
+            review: {
+                source: 'documents',
+                name: 'notes',
+                expandedRights: true,
+                previousRightsHash: expect.stringMatching(/^sha256:[0-9a-f]{64}$/),
+            },
+        });
+        expect(JSON.stringify(result)).not.toContain('dummy-label');
+        expect(result.message).toContain('No rights were granted');
+        await expect(checkApp(root, { previousDocument: 'before.yml' })).rejects.toMatchObject({
+            exitCode: 2,
+        });
+        await writeFile(join(root, 'before.yml'), saved.replace('notes', 'other'));
+        await expect(checkApp(root, options)).rejects.toMatchObject({ exitCode: 2 });
+    });
+
     it('rejects invalid web starter options before invoking another program', async () => {
         const dir = await parent();
         await expect(newApp('demo', { starter: 'web', public: true }, dir)).rejects.toMatchObject({

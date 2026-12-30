@@ -28,9 +28,13 @@ command('init [name]', 'Add .works/works.yml to an existing project without repl
     .option('--public', 'Propose public access for a static App')
     .action((name, options) => runApp(options.json, () => initApp(name, options)));
 
-command('check', 'Validate .works/works.yml with the shared App rules').action((options) =>
-    runApp(options.json, () => checkApp()),
-);
+command('check', 'Validate .works/works.yml with the shared App rules')
+    .option('--rights', 'Show the local development access request without granting it')
+    .option(
+        '--previous-document <file>',
+        'Compare with an earlier version 2 document of the same App',
+    )
+    .action((options) => runApp(options.json, () => checkApp(process.cwd(), options)));
 
 command('dev', 'Serve public/ on loopback or use the One development gateway')
     .option('--via <product>', 'Run the local One gateway with --via one')
