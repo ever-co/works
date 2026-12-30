@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { execFile, spawn } from 'node:child_process';
 import { once } from 'node:events';
-import { mkdtemp, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createInterface } from 'node:readline';
@@ -108,6 +108,61 @@ test(
             if (child.exitCode === null) child.kill('SIGINT');
             const [code] = await done;
             assert.equal(code, 0);
+        }
+    },
+);
+
+test(
+    'compare local permission reports without App code or worker bindings',
+    { timeout: 180000 },
+    async () => {
+        const home = await mkdtemp(join(tmpdir(), 'app review '));
+        const env = { PATH: process.env.PATH, HOME: home, USERPROFILE: home };
+        const run = async (command, args) => {
+            const { stdout } = await promisify(execFile)(command, args, {
+                cwd: home,
+                env,
+                timeout: 30000,
+            });
+            assert.ok(!stdout.includes('dummy-input'));
+            return JSON.parse(stdout);
+        };
+        const document = join(home, '.works', 'works.yml');
+        const before = join(home, 'before.yml');
+        await mkdir(join(home, '.works'));
+        const base = `version: 2
+kind: app
+name: quick
+spec:
+  appSpecVersion: 2
+  runtime:
+    form: worker
+    worker:
+      entry: dist/index.js
+      compatibilityDate: '2026-01-01'
+      nodeCompatibility: false
+`;
+        const cases = [
+            '',
+            '  access: {default: public}',
+            '  access: {default: members}',
+            '  env: [{name: TEXT, value: dummy-input}]',
+            '  env: [{name: SAMPLE_TOKEN, secret: true, prompt: {description: dummy-input, required: true}}]',
+            '  ai: {classes: [{name: chat, purpose: draft}]}',
+            '  needs: [{type: keyValue, name: kv, consistency: strong}]',
+            '  tools: {openapi: ./openapi.yml, include: [listNotes]}',
+        ];
+        let prior = cases.at(-1);
+        for (const extra of cases) {
+            await writeFile(document, base + extra + '\n');
+            await writeFile(before, base + prior + '\n');
+            for (const previous of [[], ['--previous-document', before]]) {
+                const args = ['check', '--rights', '--json', ...previous];
+                const works = await run(process.execPath, [cli, 'apps', ...args]);
+                const one = await run('ever-one', ['app', ...args]);
+                assert.deepEqual(works.data.review, one.review);
+            }
+            prior = extra;
         }
     },
 );
