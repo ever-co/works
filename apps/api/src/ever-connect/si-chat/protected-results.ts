@@ -88,9 +88,18 @@ type Row = Coordinates & {
     payload: string | null;
     notice: string | null;
 };
-type SweepRow = Coordinates & Pick<Row, 'due' | 'lineage'>;
+type SweepRow = Coordinates & Pick<Row, 'due' | 'lineage' | 'notice'>;
 type Secrets = Pick<PluginSecretEncService, 'isEnabled' | 'encryptValue' | 'decryptValue'>;
 export type CurrentAuthority = (member: ChatMember) => Promise<ChatAuthority | null>;
+
+const incompleteNotice =
+    '(r.notice IS NOT NULL AND (r.payload IS NOT NULL OR r.lineage IS NOT NULL OR r.due IS NOT NULL))';
+
+function retirement(row: Row): Removal | undefined {
+    if (row.notice === null) return;
+    if (row.payload !== null || row.lineage !== null || row.due !== null) throw denied();
+    return removalNotice(row.notice);
+}
 
 function coordinates(ref: ChatMessage): Coordinates {
     if (!validMessage(ref)) throw denied();
@@ -211,6 +220,27 @@ export class ProtectedResults {
         return value === null ? null : authority(ref, value);
     }
 
+    /** A positive snapshot can already be as old as the lookup. Keep its
+     * original deadline across writes. Always process a confirmed withdrawal
+     * before checking the clock, even when the response arrives late. */
+    private positiveDeadline() {
+        let previous = this.clock();
+        const deadline = previous + this.checkMs;
+        return () => {
+            const now = this.clock();
+            if (
+                !Number.isSafeInteger(previous) ||
+                previous < 0 ||
+                !Number.isSafeInteger(now) ||
+                now < previous ||
+                now >= deadline
+            )
+                throw denied();
+            previous = now;
+            return stamp(deadline);
+        };
+    }
+
     /** The ordinary row must be an empty protected placeholder in this member's private thread. */
     private anchorQuery(ref: ChatMessage) {
         const column = (name: string) => this.db.driver.escape(name);
@@ -294,8 +324,10 @@ export class ProtectedResults {
         const keys = coordinates(message);
         const ref = reference(keys);
         if (!this.secrets.isEnabled() || !(await this.anchored(ref))) throw denied();
+        const initial = this.positiveDeadline();
         const allowed = await this.current(ref);
         if (!allowed) throw denied();
+        initial();
         return async (input: ProtectedAnswer) => {
             const { answer, used } = project(allowed, input);
             const lineage = JSON.stringify(used);
@@ -303,6 +335,7 @@ export class ProtectedResults {
             const plaintext = JSON.stringify({ purpose, keys, lineage, created, answer });
             if (Buffer.byteLength(plaintext) > 46000 || !this.secrets.isEnabled()) throw denied();
             const payload = content(this.secrets, this.secrets.encryptValue(plaintext));
+            const checked = this.positiveDeadline();
             if (!(await this.anchored(ref)) || removalReason(used, await this.current(ref)))
                 throw denied();
             // The message key is consumed even after removal. Never upsert a retired value.
@@ -316,13 +349,30 @@ export class ProtectedResults {
                     lineage,
                     payload,
                     notice: null,
-                    due: stamp(this.clock() + this.checkMs),
+                    due: checked(),
                 })
                 .execute()
                 .catch(insertFailure);
             const row = await this.find(ref);
-            if (row.notice || 'reason' in (await this.review(row))) throw denied();
+            if (row.notice !== null || 'reason' in (await this.review(row))) throw denied();
+            checked();
         };
+    }
+
+    /** A competing renewal must leave the active row scheduled. A competing retirement
+     * must clear all three stored fields before it can count as complete. */
+    private async competing(row: Coordinates) {
+        const keys = coordinates(reference(row));
+        const saved = await this.db
+            .createQueryBuilder()
+            .select([...fields, 'notice'].map((field) => 'r.' + field))
+            .from(TABLE, 'r')
+            .where(keys)
+            .andWhere('NOT ' + incompleteNotice)
+            .andWhere('(r.notice IS NOT NULL OR r.due IS NOT NULL)')
+            .getRawOne<Coordinates & Pick<Row, 'notice'>>();
+        if (!saved || !fields.every((key) => saved[key] === keys[key])) throw denied();
+        return saved.notice === null ? undefined : removalNotice(saved.notice);
     }
 
     private async remove(row: Coordinates, reason: Removal) {
@@ -334,11 +384,11 @@ export class ProtectedResults {
             .andWhere('notice IS NULL')
             .execute();
         if (result.affected !== 1) {
-            const saved = await this.find(reference(row));
-            if (saved.payload !== null || !saved.notice) throw denied();
+            const notice = await this.competing(row);
+            if (notice === undefined) throw denied();
             // A concurrent sweep already won. Readers still see the fixed notice, but
             // only the transaction that cleared the bundle reports a removal.
-            return { reason: removalNotice(saved.notice), changed: false };
+            return { reason: notice, changed: false };
         }
         return { reason, changed: true };
     }
@@ -376,12 +426,16 @@ export class ProtectedResults {
         const ref = reference(coordinates(message));
         const row = await this.attached(ref);
         const removed = (reason: Removal) => ({ handling: DISPLAY_ONLY_CONTEXT, removed: reason });
-        if (row.notice) return removed(removalNotice(row.notice));
+        const prior = retirement(row);
+        if (prior !== undefined) return removed(prior);
+        const checked = this.positiveDeadline();
         const review = await this.review(row);
         const live = await this.attached(ref);
-        if (live.notice) return removed(removalNotice(live.notice));
+        const notice = retirement(live);
+        if (notice !== undefined) return removed(notice);
         if ('reason' in review || live.lineage !== row.lineage || live.created !== row.created)
             throw denied();
+        checked();
         return this.reveal(live, review.used);
     }
 
@@ -402,12 +456,16 @@ export class ProtectedResults {
     }
 
     private page(scope: Organization | null, cutoff?: string, cursor?: string) {
+        // An active row without a deadline needs an immediate authority check.
+        const active = cutoff
+            ? '(r.notice IS NULL AND (r.due IS NULL OR r.due <= :cutoff))'
+            : 'r.notice IS NULL';
         const query = this.db
             .createQueryBuilder()
             // The recheck never needs the encrypted result body.
-            .select([...fields, 'lineage', 'due'].map((field) => 'r.' + field))
+            .select([...fields, 'lineage', 'due', 'notice'].map((field) => 'r.' + field))
             .from(TABLE, 'r')
-            .where('r.notice IS NULL');
+            .where('(' + active + ' OR ' + incompleteNotice + ')', { cutoff });
         if (scope) {
             const { tenantId, organizationId, userId } = scope;
             query.andWhere('r.tenant_id = :tenantId AND r.organization_id = :organizationId', {
@@ -416,7 +474,6 @@ export class ProtectedResults {
             });
             if (userId) query.andWhere('r.user_id = :userId', { userId });
         } else if (!cutoff) throw denied();
-        if (cutoff) query.andWhere('r.due <= :cutoff', { cutoff });
         if (cursor) query.andWhere('r.message_id > :cursor', { cursor });
         return query
             .orderBy('message_id', 'ASC')
@@ -425,28 +482,21 @@ export class ProtectedResults {
     }
 
     private async recheck(row: SweepRow) {
-        const startedAt = this.clock();
+        // A selected notice still has residual state. Report it as pending
+        // without contacting the authority or rewriting an uncertain row.
+        if (row.notice !== null) throw denied();
+        const checked = this.positiveDeadline();
         const reviewed = await this.review(row);
         if ('reason' in reviewed) return reviewed.changed;
-        // A positive snapshot may already be as old as the lookup. Never add
-        // its latency to the window or advance the row on a clock rollback.
-        const deadline = startedAt + this.checkMs;
-        const finishedAt = this.clock();
-        if (
-            !Number.isSafeInteger(startedAt) ||
-            startedAt < 0 ||
-            !Number.isSafeInteger(finishedAt) ||
-            finishedAt < startedAt ||
-            finishedAt >= deadline
-        )
-            throw denied();
-        await this.db
+        const update = await this.db
             .createQueryBuilder()
             .update(TABLE)
-            .set({ due: stamp(deadline) })
+            .set({ due: checked() })
             .where(coordinates(reference(row)))
-            .andWhere('notice IS NULL AND due = :due', { due: row.due })
+            .andWhere('notice IS NULL')
+            .andWhere(row.due === null ? 'due IS NULL' : 'due = :due', { due: row.due })
             .execute();
+        if (update.affected !== 1) await this.competing(row);
         return false;
     }
 
