@@ -6,6 +6,7 @@ import { publicationSecond, wrongDateUnit } from './publication-dates';
 import { prepareDraft, draftRequest, reviewedDraft } from './draft';
 import { WORK_SI_MODEL, type WorkSiActivation, type WorkSiStatus } from '@ever-works/contracts';
 import { type Binding, digest, SiteRegistry } from './bindings';
+import type { WorkSiViewer } from '../database/repositories/work.repository';
 import type { Directory, Publication, deliveryReader } from './directory';
 import {
     abstention,
@@ -30,6 +31,8 @@ import { type Head, type ReleaseStore, stale } from './store';
 export type { Directory } from './directory';
 export type DirectoryLoader = (workId: string) => Promise<Directory | null>;
 type RecheckAccess = () => Promise<void>;
+type ViewerCheck = () => Promise<{ viewer: WorkSiViewer; confirm: () => void }>;
+type DeliveryAccess = { viewer?: ViewerCheck; editor?: RecheckAccess };
 
 function validSelection(value: unknown): value is string[] {
     return (
@@ -72,14 +75,18 @@ export function publicEnabled(work: Directory, binding: Binding) {
 
 /** All trusted identities are resolved outside the visitor payload. */
 export class WorkSiRuntime {
+    private readonly load: ReturnType<typeof deliveryReader>;
+
     constructor(
         readonly registry: SiteRegistry,
         private readonly store: Pick<ReleaseStore, 'read' | 'publish' | 'reserve' | 'knowledge'>,
         private readonly gateway: ModelGateway,
-        private readonly load: ReturnType<typeof deliveryReader>,
+        load: ReturnType<typeof deliveryReader>,
         private readonly loadManager: (workId: string, actor: string) => Promise<Directory>,
         private readonly routing: WorkSiRouter = { planWorkSi },
-    ) {}
+    ) {
+        this.load = load;
+    }
 
     private supportedProfile(binding: Binding, profileId: string, schema: WorkSchema) {
         const profile = binding.profiles.find((item) => item.id === profileId);
@@ -290,12 +297,11 @@ export class WorkSiRuntime {
         head: Head,
         schema: WorkSchema,
         visitor: boolean,
-        recheckAccess?: RecheckAccess,
+        recheckAccess?: ViewerCheck,
     ) {
         if (!head.release) throw missing();
         const recheck = this.dispatchGuard(binding, head, schema);
-        await this.checkRelease(binding, head, visitor);
-        if (recheckAccess) await recheckAccess();
+        await this.checkRelease(binding, head, visitor, recheckAccess);
         recheck();
         return abstention(head.release.id);
     }
@@ -305,31 +311,42 @@ export class WorkSiRuntime {
         head: Head,
         schema: WorkSchema,
         visitor: boolean,
-        recheckAccess: RecheckAccess | undefined,
+        access: DeliveryAccess,
         send: () => Promise<T>,
     ) {
         const recheck = this.dispatchGuard(binding, head, schema);
-        await this.current(binding, visitor, undefined);
-        if (recheckAccess) await recheckAccess();
+        if (access.viewer) await this.currentViewer(binding, visitor, head.revision, access.viewer);
+        else await this.current(binding, visitor, undefined);
+        if (access.editor) await access.editor();
         recheck();
         await this.store.reserve(binding, head.revision);
         // A withdrawal during admission blocks dispatch but keeps the already reserved slot.
-        await this.verifyDelivery(binding, head, visitor);
-        if (recheckAccess) await recheckAccess();
+        await this.verifyDelivery(binding, head, visitor, access.viewer);
+        if (access.editor) await access.editor();
         recheck();
         const reply = await send();
-        await this.checkRelease(binding, head, visitor);
-        if (recheckAccess) await recheckAccess();
+        await this.checkRelease(binding, head, visitor, access.viewer);
+        if (access.editor) await access.editor();
         recheck();
         return reply;
     }
 
-    private async checkRelease(binding: Binding, head: Head, visitor: boolean) {
+    private async checkRelease(
+        binding: Binding,
+        head: Head,
+        visitor: boolean,
+        check?: ViewerCheck,
+    ) {
         await this.current(binding, visitor, undefined);
-        return this.verifyDelivery(binding, head, visitor);
+        return this.verifyDelivery(binding, head, visitor, check);
     }
 
-    private async verifyDelivery(binding: Binding, head: Head, visitor: boolean) {
+    private async verifyDelivery(
+        binding: Binding,
+        head: Head,
+        visitor: boolean,
+        check?: ViewerCheck,
+    ) {
         const current = await this.head(binding);
         // A failover can return a different signed publication at the same revision.
         // Match the complete release, including its access digest. Reservations change calls.
@@ -339,9 +356,22 @@ export class WorkSiRuntime {
             !isDeepStrictEqual(current.release, head.release)
         )
             throw missing();
-        // Check the Work and the expected publication together. A withdrawal or replacement
-        // during the signed read advances the revision even when the Work has not changed.
+        // A withdrawal may commit during either the signed read or the viewer check.
+        // Confirm the Work, publication and same viewer grant in the last statement.
+        if (check) return this.currentViewer(binding, visitor, head.revision, check);
         return this.current(binding, visitor, { workSiRevision: head.revision });
+    }
+
+    private async currentViewer(
+        binding: Binding,
+        visitor: boolean,
+        workSiRevision: number,
+        check: ViewerCheck,
+    ) {
+        const { viewer, confirm } = await check();
+        const work = await this.current(binding, visitor, { workSiRevision, viewer });
+        confirm();
+        return work;
     }
 
     async catalogItem(work: Directory, slug: string) {
@@ -390,7 +420,7 @@ export class WorkSiRuntime {
         binding: Binding,
         input: unknown,
         expectedRelease?: string,
-        recheckAccess?: RecheckAccess,
+        recheckAccess?: ViewerCheck,
     ) {
         const query = question(record(input, ['question']));
         const head = await this.head(binding);
@@ -421,7 +451,7 @@ export class WorkSiRuntime {
             head,
             'public-evidence-v1',
             true,
-            recheckAccess,
+            { viewer: recheckAccess },
             () => this.gateway.consult(profile, globalGrant, query.question),
         );
         return consultationAnswer(raw, release.id, approved, binding.origin);
@@ -463,7 +493,7 @@ export class WorkSiRuntime {
             head,
             'directory-draft-v1',
             false,
-            options?.recheckAccess,
+            { editor: options?.recheckAccess },
             () =>
                 this.gateway.complete(
                     profile,
@@ -515,7 +545,7 @@ export class WorkSiRuntime {
         input: unknown,
         visitor = false,
         expectedRelease?: string,
-        recheckAccess?: RecheckAccess,
+        recheckAccess?: ViewerCheck,
     ) {
         const query = question(input);
         const head = await this.head(binding);
@@ -534,7 +564,7 @@ export class WorkSiRuntime {
             head,
             'directory-answer-v1',
             visitor,
-            recheckAccess,
+            { viewer: recheckAccess },
             () =>
                 this.gateway.complete(
                     profile,

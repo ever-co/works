@@ -93,9 +93,11 @@ beforeEach(async () => {
                     throw new ForbiddenException();
                 return { work: work() };
             },
-            ensureCanView: async () => {
-                if (!viewer) throw new ForbiddenException();
-                return { work: work() };
+            ensureCanView: async (id: string, userId: string) => {
+                if (!viewer || id !== workId) throw new ForbiddenException();
+                const member =
+                    userId === owner ? null : { id: 'grant', workId, userId, role: 'viewer' };
+                return { work: work(), member };
             },
             ensureIsOwner: async () => ({ work: work() }),
         } as never,
