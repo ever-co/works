@@ -5,7 +5,8 @@ import { withSummaries } from './knowledge';
 import { publicationSecond, wrongDateUnit } from './publication-dates';
 import { prepareDraft, draftRequest, reviewedDraft } from './draft';
 import { WORK_SI_MODEL, type WorkSiActivation, type WorkSiStatus } from '@ever-works/contracts';
-import { type Binding, digest, SiteRegistry, type WorkScope } from './bindings';
+import { type Binding, digest, SiteRegistry } from './bindings';
+import type { Directory, Publication, deliveryReader } from './directory';
 import {
     abstention,
     bad,
@@ -26,7 +27,7 @@ import {
 import type { ModelGateway } from './gateway';
 import { type Head, type ReleaseStore, stale } from './store';
 
-export type Directory = WorkScope & { pausedAt?: unknown; configCache?: unknown };
+export type { Directory } from './directory';
 export type DirectoryLoader = (workId: string) => Promise<Directory | null>;
 type RecheckAccess = () => Promise<void>;
 
@@ -75,10 +76,7 @@ export class WorkSiRuntime {
         readonly registry: SiteRegistry,
         private readonly store: Pick<ReleaseStore, 'read' | 'publish' | 'reserve' | 'knowledge'>,
         private readonly gateway: ModelGateway,
-        private readonly load: (
-            workId: string,
-            publication: { workSiRevision: number } | undefined,
-        ) => Promise<Directory | null>,
+        private readonly load: ReturnType<typeof deliveryReader>,
         private readonly loadManager: (workId: string, actor: string) => Promise<Directory>,
         private readonly routing: WorkSiRouter = { planWorkSi },
     ) {}
@@ -268,11 +266,7 @@ export class WorkSiRuntime {
         return { status: 'revoked' as const };
     }
 
-    private async current(
-        binding: Binding,
-        visitor: boolean,
-        publication: { workSiRevision: number } | undefined,
-    ) {
+    private async current(binding: Binding, visitor: boolean, publication: Publication) {
         const work = await this.load(binding.workId, publication);
         if (!work || this.binding(work).scope !== binding.scope) throw missing();
         if (visitor && !publicEnabled(work, binding)) throw missing();

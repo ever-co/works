@@ -1,12 +1,12 @@
 import { WORK_SI_ROUTER, type WorkSiRouter } from '../model-routing/model-route-planner.rules';
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
-import { canConfigureDirectoryChat } from '@ever-works/contracts';
 import { WorkRepository } from '../database/repositories/work.repository';
 import { WorkOwnershipService } from '../services/work-ownership.service';
 import { DataGeneratorService } from '../generators/data-generator/data-generator.service';
 import type { User } from '../entities/user.entity';
 import type { Work } from '../entities/work.entity';
 import { SiteRegistry, type Binding } from './bindings';
+import { deliveryReader, requireDirectory } from './directory';
 import { HostedModelGateway } from './gateway';
 import { publicEnabled, WorkSiRuntime } from './runtime';
 import { ReleaseStore } from './store';
@@ -37,19 +37,13 @@ export class WorkSiService {
             this.registry,
             store,
             new HostedModelGateway(this.registry),
-            async (id, publication) =>
-                this.directory(await this.works.findByIdForAccess(id, publication)),
+            deliveryReader(this.works),
             (id, actor) => this.manager(id, actor),
             routing,
         );
     }
 
-    private directory(work: Work | null) {
-        if (!work || !canConfigureDirectoryChat(work.kind, work.websiteTemplateId)) {
-            throw new NotFoundException('Directory unavailable.');
-        }
-        return work;
-    }
+    private readonly directory = requireDirectory;
 
     configured(work: Work) {
         return Boolean(this.registry.resolve(work));
