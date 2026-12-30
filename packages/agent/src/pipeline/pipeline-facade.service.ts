@@ -52,6 +52,7 @@ import { DataSourceFacadeService } from '../facades/data-source.facade';
 import { PromptFacadeService } from '../facades/prompt.facade';
 import { AgentMemoryFacadeService } from '../facades/agent-memory.facade';
 import { config } from '../config';
+import { kbGenerationPrompt } from '../services/kb-generation-prompt';
 
 /**
  * Context for binding facades to a specific work/user.
@@ -153,11 +154,28 @@ export class PipelineFacadeService {
             user: work.user,
             signal,
             kbContext,
+            kbPrompt: this.kbPromptSafe(work, kbContext),
             kbTools,
             memorySessionId,
             memoryRecall,
             runtimeEnvironment,
         };
+    }
+
+    /** A document that cannot be rendered costs the run its Knowledge Base text, never the run. */
+    private kbPromptSafe(
+        work: WorkReference,
+        kbContext: KbContextBundleData | undefined,
+    ): string | undefined {
+        try {
+            return kbGenerationPrompt(kbContext);
+        } catch (error) {
+            const reason = error instanceof Error ? error.message : String(error);
+            this.logger.warn(
+                `[${work.slug}] Continuing without the Knowledge Base text: ${reason}`,
+            );
+            return undefined;
+        }
     }
 
     private createBoundAgentMemoryFacade(

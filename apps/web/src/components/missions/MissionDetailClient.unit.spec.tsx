@@ -1,10 +1,12 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+
+const page = vi.hoisted(() => ({ locale: 'en' }));
 
 vi.mock('next-intl', () => ({
     useTranslations: () => (key: string, values?: { title?: string }) =>
         key === 'clone.copyOf' ? `Copy of ${values?.title}` : key,
-    useLocale: () => 'en',
+    useLocale: () => page.locale,
 }));
 
 const routerPushMock = vi.fn();
@@ -57,6 +59,25 @@ vi.mock('@/app/actions/dashboard/work-proposals', () => ({
 vi.mock('./MissionTeamPanel', () => ({
     MissionTeamPanel: ({ missionId }: { missionId: string }) => (
         <div data-testid="mission-team-stub" data-mission-id={missionId} />
+    ),
+}));
+
+// The "Activity" box does the same (`MissionActivityPanel.unit.spec.tsx`). `version` changes when
+// the page did something that writes an event.
+vi.mock('./MissionActivityPanel', () => ({
+    MissionActivityPanel: ({ isOwner, version }: { isOwner: boolean; version: number }) => (
+        <div data-testid="mission-activity-stub" data-owner={isOwner} data-version={version} />
+    ),
+}));
+
+// So does the spend of the last months (`MissionSpendHistory.unit.spec.tsx`).
+vi.mock('./MissionSpendHistory', () => ({
+    MissionSpendHistory: () => <div data-testid="mission-spend-stub" />,
+}));
+// So does the "Live runs" box (`MissionLiveRunsPanel.unit.spec.tsx`).
+vi.mock('./MissionLiveRunsPanel', () => ({
+    MissionLiveRunsPanel: ({ isOwner, version }: { isOwner: boolean; version: number }) => (
+        <div data-testid="mission-live-runs-stub" data-owner={isOwner} data-version={version} />
     ),
 }));
 
@@ -155,12 +176,19 @@ describe('MissionDetailClient (Phase 6 PR R)', () => {
         expect(pauseMock).toHaveBeenCalledWith('m1');
     });
 
-    it('run-now action wires to runMissionNowAction', () => {
+    it('run-now action wires to runMissionNowAction, then the Activity and Live runs boxes read again', async () => {
         runNowMock.mockClear();
         runNowMock.mockResolvedValueOnce({ status: 'spawned', missionId: 'm1' });
         render(<MissionDetailClient mission={mkMission()} ideas={[]} />);
         fireEvent.click(screen.getByText('actions.runNow'));
         expect(runNowMock).toHaveBeenCalledWith('m1');
+        await waitFor(() =>
+            expect(screen.getByTestId('mission-activity-stub')).toHaveAttribute(
+                'data-version',
+                '1',
+            ),
+        );
+        expect(screen.getByTestId('mission-live-runs-stub')).toHaveAttribute('data-version', '1');
     });
 
     it('delete opens the confirmation dialog rather than deleting straight away', () => {
@@ -230,6 +258,44 @@ describe('MissionDetailClient (Phase 6 PR R)', () => {
         );
     });
 
+    describe('the cap for open Ideas on a German page', () => {
+        beforeEach(() => {
+            page.locale = 'de';
+            updateMock.mockReset();
+            updateMock.mockResolvedValue(mkMission());
+        });
+        afterEach(() => {
+            page.locale = 'en';
+        });
+
+        const typeCapAndSave = (value: string) => {
+            render(
+                <MissionDetailClient mission={mkMission({ outstandingIdeasCap: 5 })} ideas={[]} />,
+            );
+            const cap = screen.getByLabelText('fields.outstandingCap');
+            fireEvent.change(cap, { target: { value } });
+            fireEvent.click(screen.getByText('actions.saveSettings'));
+            return cap;
+        };
+
+        it.each([
+            ['1.000', 1000],
+            ['250', 250],
+            ['0', 0],
+            ['-1', -1],
+        ])('saves %s as %s', (typed, cap) => {
+            typeCapAndSave(typed);
+            const saved = expect.objectContaining({ outstandingIdeasCap: cap });
+            expect(updateMock).toHaveBeenCalledWith('m1', saved);
+        });
+
+        it.each(['1,5', ''])('saves nothing for "%s" and leaves it in the field', (typed) => {
+            const cap = typeCapAndSave(typed);
+            expect(updateMock).not.toHaveBeenCalled();
+            expect(cap).toHaveDisplayValue(typed);
+        });
+    });
+
     it('Ideas list renders one IdeaCard per child Idea + the per-section count', () => {
         const ideas = [mkIdea('p1'), mkIdea('p2'), mkIdea('p3')];
         render(<MissionDetailClient mission={mkMission()} ideas={ideas} />);
@@ -282,12 +348,22 @@ describe('MissionDetailClient (Phase 6 PR R)', () => {
     });
 
     describe('PR GG extras', () => {
-        it('Activity + Spend sections render with v1 placeholder copy', () => {
+        it('the Activity box reads for the owner; the Spend section says what it could not load', () => {
             render(<MissionDetailClient mission={mkMission()} ideas={[]} />);
-            expect(screen.getByText('sections.activity')).toBeTruthy();
-            expect(screen.getByText('activity.empty')).toBeTruthy();
+            expect(screen.getByTestId('mission-activity-stub')).toHaveAttribute(
+                'data-owner',
+                'true',
+            );
             expect(screen.getByText('sections.spend')).toBeTruthy();
-            expect(screen.getByText('spend.empty')).toBeTruthy();
+            expect(screen.getByText('spendHistory.monthUnavailable')).toBeTruthy();
+            expect(screen.getByTestId('mission-spend-stub')).toBeTruthy();
+        });
+
+        it('a colleague reads that only the owner sees the spend, and no months are asked for', () => {
+            render(<MissionDetailClient mission={mkMission()} ideas={[]} canEdit={false} />);
+            expect(screen.getByText('spendHistory.ownerOnly')).toBeTruthy();
+            expect(screen.queryByText('spendHistory.monthUnavailable')).toBeNull();
+            expect(screen.queryByTestId('mission-spend-stub')).toBeNull();
         });
 
         it('Clone button opens the confirmation modal and wires a Cancel button', () => {

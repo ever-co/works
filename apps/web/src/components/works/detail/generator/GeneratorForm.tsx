@@ -11,6 +11,7 @@ import {
 import { RequiredFields } from './RequiredFields';
 import { UpdateItemsFields } from './UpdateItemsFields';
 import { DynamicPluginFields } from './DynamicPluginFields';
+import { sentPluginConfig, unreadableFields } from './plugin-config';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
 import { useRouter } from '@/i18n/navigation';
@@ -32,7 +33,9 @@ import {
 import { getFormSchema } from '@/app/actions/dashboard/generator-form';
 import { updateWorkTemplate } from '@/app/actions/dashboard/works';
 import { switchWebsiteTemplate } from '@/app/actions/dashboard/deploy';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { useProviderSelection } from '@/lib/hooks/use-provider-selection';
+import { isLostAnswer } from '@/lib/lost-answer';
 import { ProviderSelectionSection } from '@/components/works/shared/ProviderSelectionSection';
 import { WebsiteTemplateSelector } from '@/components/works/shared/WebsiteTemplateSelector';
 import { GenerationProgress } from './GenerationProgress';
@@ -41,6 +44,7 @@ import type { WorkPlugin } from '@/lib/api/plugins';
 import { resolveInitialPrompt } from './initial-prompt';
 import { OffTopicPromptDialog } from './OffTopicPromptDialog';
 import { newWorkHrefWithPrompt } from '@/lib/works/new-work-prompt.shared';
+import { useLostStart } from './use-lost-start';
 import { useWorkDetail } from '../WorkDetailContext';
 
 interface GeneratorFormProps {
@@ -66,9 +70,13 @@ export function GeneratorForm({
     const router = useRouter();
     const t = useTranslations('dashboard.workDetail.generator');
     const deployT = useTranslations('dashboard.workDetail.deploy');
+    const pluginT = useTranslations('dashboard.plugins');
+    const apiErrorsT = useTranslations('api.errors');
     const { updateGenerateStatus } = useWorkDetail();
     const [isPending, startTransition] = useTransition();
     const [optimisticGenerating, setOptimisticGenerating] = useState(startInProgressView);
+    const answerOf = useAnswerOf();
+    const [lostAnswerText, setLostAnswerText] = useState<string | null>(null);
     const [showAdvancedOptions, setShowAdvancedOptions] = useState(false);
     const [confirmRecreate, setConfirmRecreate] = useState(false);
     const [confirmTemplateSwitch, setConfirmTemplateSwitch] = useState(false);
@@ -226,6 +234,18 @@ export function GeneratorForm({
         router.replace(ROUTES.DASHBOARD_WORK_GENERATOR(workId));
     }, [optimisticGenerateStatus, router, startInProgressView, updateGenerateStatus, workId]);
 
+    const showProgress = () => {
+        setOptimisticGenerating(true);
+        updateGenerateStatus(optimisticGenerateStatus);
+        router.refresh();
+    };
+
+    const lostStart = useLostStart(work, {
+        onRunning: showProgress,
+        onEnded: () => setLostAnswerText(apiErrorsT('noAnswerToChange')),
+        onNoAnswer: setLostAnswerText,
+    });
+
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
 
@@ -266,6 +286,12 @@ export function GeneratorForm({
             return;
         }
 
+        const unreadable = unreadableFields(formSchema?.pluginFields ?? [], pluginConfig);
+        if (requiresFullGeneration && unreadable.length > 0) {
+            toast.error(pluginT('invalidNumbers', { fields: unreadable.join(', ') }));
+            return;
+        }
+
         if (hasLockedTemplateChange) {
             setConfirmTemplateSwitch(true);
             return;
@@ -274,6 +300,9 @@ export function GeneratorForm({
         const needsTopicCheck = isGenerated && promptChanged && !topicConfirmed;
 
         startTransition(async () => {
+            if (!(await lostStart.canStart())) return;
+            setLostAnswerText(null);
+
             if (needsTopicCheck && (await isPromptOffTopic(workId, coreData.prompt))) {
                 setConfirmOffTopic(true);
                 return;
@@ -282,7 +311,15 @@ export function GeneratorForm({
             let result;
 
             if (!isGenerated && selectedWebsiteTemplateId !== (work.websiteTemplateId || '')) {
-                const templateUpdate = await updateWorkTemplate(workId, selectedWebsiteTemplateId);
+                const templateUpdate = await answerOf(
+                    updateWorkTemplate(workId, selectedWebsiteTemplateId),
+                    { canRepeat: true },
+                );
+
+                if (isLostAnswer(templateUpdate)) {
+                    setLostAnswerText(templateUpdate.error);
+                    return;
+                }
 
                 if (!templateUpdate.success) {
                     toast.error(templateUpdate.error || t('failedToStartOperation'));
@@ -298,7 +335,7 @@ export function GeneratorForm({
                     model: coreData.model?.trim() || undefined,
                     providers: selectedProviders,
                 };
-                result = await updateItems(workId, updateData);
+                result = await answerOf(updateItems(workId, updateData), { canRepeat: true });
             } else {
                 // Full generation - send core data + plugin config
                 const generateData: CreateItemsGeneratorDto = {
@@ -309,17 +346,27 @@ export function GeneratorForm({
                     update_with_pull_request: coreData.update_with_pull_request,
                     website_repository_creation_method: coreData.website_repository_creation_method,
                     providers: selectedProviders,
-                    pluginConfig: Object.keys(pluginConfig).length > 0 ? pluginConfig : undefined,
+                    pluginConfig: sentPluginConfig(pluginConfig),
                 };
 
-                result = await generateItems(workId, generateData);
+                result = await answerOf(generateItems(workId, generateData), { canRepeat: true });
+            }
+
+            if (isLostAnswer(result)) {
+                setLostAnswerText(result.error);
+                lostStart.lose();
+                return;
+            }
+
+            const isLostStartRunning = result.isGenerationRunning && lostStart.isRunningOne();
+            if (isLostStartRunning) {
+                showProgress();
+                return;
             }
 
             if (result.success) {
-                setOptimisticGenerating(true);
-                updateGenerateStatus(optimisticGenerateStatus);
                 toast.success(result.message || t('operationStartedSuccessfully'));
-                router.refresh();
+                showProgress();
             } else {
                 toast.error(result.error || t('failedToStartOperation'));
             }
@@ -328,9 +375,18 @@ export function GeneratorForm({
 
     const handleConfirmTemplateSwitch = () => {
         setConfirmTemplateSwitch(false);
+        setLostAnswerText(null);
 
         startTransition(async () => {
-            const templateSwitch = await switchWebsiteTemplate(workId, selectedWebsiteTemplateId);
+            const templateSwitch = await answerOf(
+                switchWebsiteTemplate(workId, selectedWebsiteTemplateId),
+                { canRepeat: true },
+            );
+
+            if (isLostAnswer(templateSwitch)) {
+                setLostAnswerText(templateSwitch.error);
+                return;
+            }
 
             if (!templateSwitch.success) {
                 toast.error(templateSwitch.error || t('failedToStartOperation'));
@@ -495,7 +551,12 @@ export function GeneratorForm({
             )}
 
             {/* Actions */}
-            <div className="flex gap-3 pt-6">
+            <div className="flex flex-wrap gap-3 pt-6">
+                {lostAnswerText && (
+                    <p role="alert" className="basis-full text-sm text-danger">
+                        {lostAnswerText}
+                    </p>
+                )}
                 <Button
                     type="submit"
                     disabled={isPending}

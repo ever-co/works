@@ -100,6 +100,21 @@ describe('a generation that does not start', () => {
         });
     });
 
+    it('says in the language of the page that a generation is running already', async () => {
+        page.locale = 'fr';
+        const refusal = new ApiResponseError('Already generating', 409, 'GenerationInProgress');
+        generateCall.mockRejectedValue(refusal);
+        updateCall.mockRejectedValue(refusal);
+        const answer = {
+            success: false,
+            error: rawText('fr', 'dashboard.workDetail.schedule.card.errors.generationRunning'),
+            isGenerationRunning: true,
+        };
+
+        await expect(generateItems('work-1', start as never)).resolves.toEqual(answer);
+        await expect(updateItems('work-1', {} as never)).resolves.toEqual(answer);
+    });
+
     it('keeps the message of any other refusal as it is', async () => {
         generateCall.mockRejectedValue(new ApiResponseError('Work is already generating', 409));
 

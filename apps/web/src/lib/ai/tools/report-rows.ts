@@ -26,7 +26,7 @@ import type { WorkProposal, WorkProposalStatus } from '@/lib/api/work-proposals'
 import type { EndpointInput } from './generated/endpoint';
 import { toArray } from './reports-aggregate';
 
-/** No page reads this list, so the two facts the reports need are named here. */
+/** The two facts of a deployment the reports need. */
 interface Deployment {
     state: string;
     createdAt: string;

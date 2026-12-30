@@ -161,7 +161,7 @@ const createMockManifest = (id: string, category = 'utility'): PluginManifest =>
 });
 ```
 
-Place these at the top of the test file or in a shared `__tests__/helpers/` work if used across multiple test suites.
+Place these at the top of the test file or in a shared `__tests__/helpers/` folder if used across multiple test suites.
 
 ## Mocking Facades and Repositories
 
@@ -198,7 +198,7 @@ const mockWorkRepository = {
 
 ## Test File Location
 
-Test files are co-located with their source code in `__tests__/` works:
+Test files are co-located with their source code in `__tests__/` folders:
 
 ```
 packages/agent/src/

@@ -4,6 +4,11 @@ import {
     filtersFromSearchParams,
     scheduleFilterParams,
 } from '@/components/schedules/schedules-filters.shared';
+import {
+    layoutFromSearchParams,
+    scheduleLayoutParams,
+} from '@/components/schedules/schedules-layout.shared';
+import { inCurrentWorkspace } from '@/lib/current-workspace';
 
 type SearchParams = Record<string, string | string[] | undefined>;
 
@@ -39,7 +44,9 @@ export default async function SchedulesRedirect({
     const target = new URLSearchParams();
     target.set('view', 'schedules');
     for (const [key, value] of scheduleFilterParams(filters)) target.set(key, value);
+    const layout = layoutFromSearchParams(search);
+    for (const [key, value] of scheduleLayoutParams(layout)) target.set(key, value);
 
     const locale = await getLocale();
-    redirect({ href: `/activity?${target.toString()}`, locale });
+    redirect({ href: await inCurrentWorkspace(`/activity?${target.toString()}`), locale });
 }

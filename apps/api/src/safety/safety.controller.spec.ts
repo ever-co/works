@@ -37,8 +37,10 @@ describe('SafetyController', () => {
         pauses: { state: jest.Mock };
         readiness: { forWorkspace: jest.Mock };
         gate: { invalidate: jest.Mock };
+        heldActions: { discardSwitchedOff: jest.Mock };
         scope: { getOrganizationId: jest.Mock; getTenantId: jest.Mock };
         tenants: { findById: jest.Mock };
+        refusalAgents: { nameInLog: jest.Mock; nameInStops: jest.Mock };
     };
 
     const ladder = (overrides: Record<string, unknown> = {}) => ({
@@ -67,6 +69,11 @@ describe('SafetyController', () => {
                 getTenantId: jest.fn().mockReturnValue('tenant-1'),
             },
             tenants: { findById: jest.fn().mockResolvedValue({ ownerUserId: OWNER }) },
+            refusalAgents: {
+                nameInLog: jest.fn(async (log) => log),
+                nameInStops: jest.fn(async (stops) => stops),
+            },
+            heldActions: { discardSwitchedOff: jest.fn().mockResolvedValue(0) },
             ...overrides,
         };
         const controller = new SafetyController(
@@ -77,6 +84,8 @@ describe('SafetyController', () => {
             mocks.gate as never,
             mocks.scope as never,
             mocks.tenants as never,
+            mocks.refusalAgents as never,
+            mocks.heldActions as never,
         );
         return { controller, mocks };
     };
@@ -177,6 +186,14 @@ describe('SafetyController', () => {
             expect(mocks.refusals.counts).toHaveBeenCalledWith(OWNER, READINESS_WINDOW_DAYS);
         });
 
+        it('names the workspace a rung has to be written for', async () => {
+            const { controller, mocks } = build();
+            expect((await controller.overview(auth())).workspaceScopeId).toBe('org-1');
+
+            mocks.scope.getOrganizationId.mockReturnValue(null);
+            expect((await controller.overview(auth())).workspaceScopeId).toBe('tenant-1');
+        });
+
         it('tells the screen to render read-only for a member who is not the owner', async () => {
             const { controller } = build();
             const overview = await controller.overview(auth('user-teammate'));
@@ -257,6 +274,20 @@ describe('SafetyController', () => {
                 expect.anything(),
                 expect.objectContaining({ scopeType: 'agent', agentId: 'agent-7' }),
             );
+        });
+
+        it('drops the kept actions of a kind that was just switched off', async () => {
+            const { controller, mocks } = build();
+            await controller.putLadder(auth(), { ...body });
+            await controller.deleteLadder(auth(), 'grant-1', {});
+            expect(mocks.heldActions.discardSwitchedOff.mock.calls).toEqual([[OWNER], [OWNER]]);
+        });
+
+        it('keeps the new rung when the kept actions could not be read', async () => {
+            const { controller } = build({
+                heldActions: { discardSwitchedOff: jest.fn().mockRejectedValue(new Error('down')) },
+            });
+            await expect(controller.putLadder(auth(), { ...body })).resolves.toEqual(ladder());
         });
 
         it('invalidates the local cache so the rung takes effect at once', async () => {
@@ -342,6 +373,19 @@ describe('SafetyController', () => {
                 from: new Date('2026-01-01T00:00:00.000Z'),
                 to: new Date('2026-01-31T00:00:00.000Z'),
                 cursor: '2026-01-15T00:00:00.000Z',
+            });
+        });
+
+        it('answers with the names of the Agents, for the person who asks', async () => {
+            const { controller, mocks } = build();
+            const named = { items: [], groups: [], nextCursor: null, total: 1 };
+            mocks.refusalAgents.nameInLog.mockResolvedValue(named);
+
+            await expect(controller.listRefusals(auth(), {})).resolves.toBe(named);
+            expect(mocks.refusalAgents.nameInLog.mock.calls[0][1]).toEqual({
+                userId: OWNER,
+                tenantId: 'tenant-1',
+                organizationId: 'org-1',
             });
         });
 

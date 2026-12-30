@@ -2,6 +2,7 @@ import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
 import { TaskRepository } from '../database/repositories/task.repository';
 import { DomainEventPublisher } from '../domain-events/domain-event-publisher.service';
 import type { Task } from '../entities/task.entity';
+import { AgentTaskNoticeService } from './agent-task-notice.service';
 import { TASK_LIFECYCLE_POSTER, type TaskLifecyclePoster } from './task-lifecycle-poster.port';
 import { runStartedPost } from './task-lifecycle-posts';
 import { APP_WORK_RUN_STOP_HANDLER, type AppWorkRunStopHandler } from './task-run-stop.port';
@@ -76,6 +77,9 @@ export class TaskRunDenormService {
         // Appended LAST + @Optional() (positional-spec arity rule). Absent = a terminal write is
         // exactly what it was, and the next claim reads the run's status instead.
         @Optional() private readonly reviewFeedback?: TaskReviewRejectionService,
+        // Told when a run is over, after its Task was moved. Appended LAST + @Optional()
+        // (positional-spec arity rule). Absent = nobody is told about a finished Task run.
+        @Optional() private readonly agentTaskNotices?: AgentTaskNoticeService,
     ) {}
 
     /** New run dispatched for the Task — unconditional pointer install. */
@@ -151,6 +155,9 @@ export class TaskRunDenormService {
         // findings a failed run handed back.
         if (this.reviewFeedback) {
             await this.reviewFeedback.settleFeedbackForRun(runId, status).catch(() => undefined);
+        }
+        if (status === 'completed') {
+            void this.agentTaskNotices?.tellRunOver(runId);
         }
         return applied;
     }

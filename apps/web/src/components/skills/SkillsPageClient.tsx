@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { useRouter } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import type { Skill, SkillCardStateCounts, SkillCatalogEntry } from '@/lib/api/skills';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 import type { SkillProvenance, SkillReadinessFilter, SkillShelfSort } from '@ever-works/contracts';
 import { installCatalogSkillAction } from '@/app/actions/skills';
 import { SkillShelf, SkillShelfGrid } from './SkillShelf';
@@ -371,7 +372,7 @@ function CatalogCard({
                     onInstalled(skill);
                     router.refresh();
                 } catch (err) {
-                    setError(err instanceof Error ? err.message : t('catalog.installFailed'));
+                    setError(readableErrorMessage(err, t('catalog.installFailed')));
                 }
             })();
         });

@@ -286,6 +286,7 @@ interface FormFieldValidation {
 	maxLength?: number;
 	min?: number;
 	max?: number;
+	decimals?: boolean; // A number field takes decimals as well
 	pattern?: string;
 	patternMessage?: string;
 	custom?: (value: unknown) => string | undefined;
@@ -350,7 +351,7 @@ interface FormSchema {
 
 ## API Contract Types
 
-The `api/` subwork contains types shared between the API and its consumers (frontend, CLI).
+The `api/` subfolder contains types shared between the API and its consumers (frontend, CLI).
 
 ### GenerateStatusType
 

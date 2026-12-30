@@ -1,4 +1,10 @@
-import { type APIRequestContext, type Page, type Locator, expect } from '@playwright/test';
+import {
+    type APIRequestContext,
+    type Page,
+    type Locator,
+    type Response,
+    expect,
+} from '@playwright/test';
 import { API_BASE, authedHeaders } from './api';
 
 /**
@@ -94,6 +100,11 @@ export async function openChatPanel(page: Page, dashboardRoute = '/works'): Prom
     await expect(chatComposer(page)).toBeVisible({ timeout: 45_000 });
 }
 
+/** Whether this is the answer of the chat, and not the one that creates its conversation. */
+export function isChatAnswer(response: Response): boolean {
+    return new URL(response.url()).pathname === '/api/chat';
+}
+
 export interface ChatSendResult {
     /** HTTP status of the POST /api/chat round-trip. */
     status: number;
@@ -110,9 +121,7 @@ export async function sendChatMessage(page: Page, text: string): Promise<ChatSen
     await composer.click();
     await composer.fill(text);
 
-    const respPromise = page
-        .waitForResponse((r) => r.url().includes('/api/chat'), { timeout: 60_000 })
-        .catch(() => null);
+    const respPromise = page.waitForResponse(isChatAnswer, { timeout: 60_000 }).catch(() => null);
 
     await composer.press('Enter');
 

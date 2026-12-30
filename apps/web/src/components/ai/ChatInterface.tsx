@@ -2,12 +2,16 @@
 
 import { useState } from 'react';
 import { useChatContext } from './ChatProvider';
+import { readAccountBudgetStop } from '@/lib/budgets/account-budget-stop';
+import { readWorkBudgetStop } from '@/lib/budgets/work-budget-stop';
 import { useDemoErrorMessage } from '@/lib/demo/use-demo-error-message';
+import { AccountBudgetStopLine } from './AccountBudgetStopLine';
 import { ChatToolbar } from './ChatToolbar';
 import { ChatMessages } from './ChatMessages';
 import { ChatInput } from './ChatInput';
 import { ChatWelcome } from './ChatWelcome';
 import { ChatHistory } from './ChatHistory';
+import { WorkBudgetStopLine } from './WorkBudgetStopLine';
 import { CanvasProvider } from './canvas/CanvasProvider';
 import { CanvasBridge } from './canvas/CanvasBridge';
 import { CanvasOverlay } from './canvas/CanvasOverlay';
@@ -53,6 +57,8 @@ function AssistantChatInterface({
         selectedProvider,
         setSelectedProvider,
         conversations,
+        conversationsKnown,
+        conversationsFailed,
         conversationId,
         loadConversation,
         deleteConv,
@@ -62,6 +68,17 @@ function AssistantChatInterface({
     const demoErrorMessage = useDemoErrorMessage();
     const [showHistory, setShowHistory] = useState(false);
     const isStreaming = status === 'streaming' || status === 'submitted';
+    const accountBudgetStop = readAccountBudgetStop(error?.message);
+    const workBudgetStop = readWorkBudgetStop(error?.message);
+    const cappedPlugin = providers.find((one) => one.id === workBudgetStop?.cap?.pluginId);
+
+    const errorLine = (failure: Error) => {
+        if (accountBudgetStop) return <AccountBudgetStopLine stop={accountBudgetStop} />;
+        if (workBudgetStop) {
+            return <WorkBudgetStopLine stop={workBudgetStop} pluginName={cappedPlugin?.name} />;
+        }
+        return demoErrorMessage(failure) ?? failure.message;
+    };
 
     if (showHistory) {
         return <ChatHistory onClose={() => setShowHistory(false)} />;
@@ -81,6 +98,8 @@ function AssistantChatInterface({
                     onClose={onClose}
                     history={{
                         conversations,
+                        isListKnown: conversationsKnown,
+                        hasListFailed: conversationsFailed,
                         currentConversationId: conversationId,
                         hasMessages: messages.length > 0,
                         onDeleteConversation: (id) => void deleteConv(id),
@@ -97,7 +116,7 @@ function AssistantChatInterface({
 
                 {error && (
                     <div className="px-4 py-2 text-xs text-danger bg-danger/5 border-t border-danger/10">
-                        {demoErrorMessage(error) ?? error.message}
+                        {errorLine(error)}
                     </div>
                 )}
 

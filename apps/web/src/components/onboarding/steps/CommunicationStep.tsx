@@ -1,18 +1,24 @@
 'use client';
 
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
-import { ArrowRight, Check, ChevronDown, ExternalLink } from 'lucide-react';
+import { AlertCircle, ArrowRight, Check, ChevronDown, ExternalLink, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { Link } from '@/i18n/navigation';
 import { Button } from '@/components/ui/button';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
-import { enablePlugin } from '@/app/actions/plugins';
+import {
+    checkPluginConnection,
+    enablePlugin,
+    type PluginConnectionCheck,
+} from '@/app/actions/plugins';
 import { OnboardingPluginStep } from '../OnboardingPluginStep';
+import { DiscordChannelCard } from './DiscordChannelCard';
 import type { UserPlugin } from '@/lib/api/plugins';
 import type { OAuthConnectionInfo } from '@/lib/api/plugins-capabilities/oauth';
 import type { GitProviderConnectionInfo } from '@/lib/api/plugins-capabilities/git-providers';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 
 const ICON_CLASS = 'h-5 w-5';
 
@@ -35,21 +41,6 @@ function SlackMark() {
     );
 }
 
-/** Monochrome Discord mark, rendered at currentColor. */
-function DiscordMark() {
-    return (
-        <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            className={ICON_CLASS}
-            aria-hidden="true"
-            fill="currentColor"
-        >
-            <path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.44.87-.6 1.25a18.3 18.3 0 0 0-5.49 0 12.6 12.6 0 0 0-.61-1.25.08.08 0 0 0-.08-.04 19.7 19.7 0 0 0-4.88 1.52.07.07 0 0 0-.04.03C.53 9.05-.32 13.58.1 18.06c0 .02.01.04.03.05a19.9 19.9 0 0 0 6 3.03.08.08 0 0 0 .08-.02c.46-.63.87-1.3 1.22-2a.08.08 0 0 0-.04-.1 13 13 0 0 1-1.87-.9.08.08 0 0 1-.01-.12c.13-.1.25-.19.37-.29a.07.07 0 0 1 .08-.01c3.93 1.8 8.18 1.8 12.06 0a.07.07 0 0 1 .08 0c.12.11.25.2.37.3a.08.08 0 0 1 0 .12c-.6.35-1.22.64-1.88.9a.08.08 0 0 0-.04.1c.36.7.78 1.37 1.22 2a.08.08 0 0 0 .08.03 19.8 19.8 0 0 0 6.02-3.04.08.08 0 0 0 .03-.05c.5-5.18-.84-9.67-3.55-13.66a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.15-1.08-2.15-2.42 0-1.33.95-2.42 2.15-2.42 1.22 0 2.18 1.1 2.16 2.42 0 1.34-.94 2.42-2.16 2.42z" />
-        </svg>
-    );
-}
-
 export interface CommunicationStepProps {
     /**
      * The `slack-connector` plugin as returned by `GET /api/plugins`, when
@@ -62,6 +53,8 @@ export interface CommunicationStepProps {
     readonly isStatusLoading?: boolean;
     /** Fired after a successful enable so the wizard can refresh statuses. */
     readonly onConnected?: (pluginId: string) => void;
+    /** The `discord-channel` plugin: see `discordPluginOf` for `null` and `undefined`. */
+    readonly discordPlugin?: UserPlugin | null;
 }
 
 /**
@@ -80,17 +73,20 @@ export interface CommunicationStepProps {
  * The link to the full plugin settings page is kept as a secondary
  * affordance — additive, not a replacement.
  *
- * Discord shows a coming-soon chip. The step is always skippable via the
- * wizard footer.
+ * Discord connects in place too, as a notification channel: see
+ * `DiscordChannelCard`. The step is always skippable via the wizard footer.
  */
 export function CommunicationStep({
     slackPlugin,
     slackConnection,
     isStatusLoading,
     onConnected,
+    discordPlugin,
 }: CommunicationStepProps = {}) {
     const t = useTranslations('onboarding.communicationStep');
     const [expanded, setExpanded] = useState(false);
+    const [saves, setSaves] = useState(0);
+    const countSave = useCallback(() => setSaves((count) => count + 1), []);
     const canConnectInPlace = Boolean(slackPlugin);
 
     return (
@@ -142,9 +138,14 @@ export function CommunicationStep({
                                     <Button size="sm" variant="secondary" asChild>
                                         <Link
                                             href={`${ROUTES.DASHBOARD_PLUGINS}/${SLACK_CONNECTOR_PLUGIN_ID}`}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
                                             data-testid="onboarding-communication-connect-slack"
                                         >
-                                            {t('slack.action')}
+                                            {t('slack.action')}{' '}
+                                            <span className="sr-only">
+                                                {t('slack.opensInNewTab')}
+                                            </span>
                                             <ArrowRight className="ms-1.5 h-3.5 w-3.5 rtl:rotate-180" />
                                         </Link>
                                     </Button>
@@ -165,35 +166,18 @@ export function CommunicationStep({
                                 plugin={slackPlugin}
                                 connection={slackConnection}
                                 isStatusLoading={isStatusLoading}
+                                onSaved={countSave}
                             />
-                            <SlackEnableRow plugin={slackPlugin} onConnected={onConnected} />
+                            <SlackEnableRow
+                                plugin={slackPlugin}
+                                saves={saves}
+                                onConnected={onConnected}
+                            />
                         </div>
                     ) : null}
                 </div>
 
-                <div className="rounded-lg border border-border dark:border-border-dark bg-surface dark:bg-surface-dark opacity-80">
-                    <div className="flex items-start gap-3 p-3">
-                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-surface-secondary dark:bg-white/5 text-text-muted dark:text-text-muted-dark">
-                            <DiscordMark />
-                        </div>
-                        <div className="min-w-0 flex-1">
-                            <div className="flex items-center justify-between gap-2">
-                                <p className="text-sm font-semibold text-text dark:text-text-dark truncate">
-                                    {t('discord.name')}
-                                </p>
-                                <span
-                                    className="inline-flex items-center rounded-full bg-surface-secondary dark:bg-white/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-text-muted dark:text-text-muted-dark"
-                                    data-testid="onboarding-communication-discord-soon"
-                                >
-                                    {t('discord.comingSoon')}
-                                </span>
-                            </div>
-                            <p className="mt-1 text-xs text-text-muted dark:text-text-muted-dark leading-relaxed">
-                                {t('discord.description')}
-                            </p>
-                        </div>
-                    </div>
-                </div>
+                <DiscordChannelCard plugin={discordPlugin} />
             </div>
 
             <p className="text-xs text-text-muted dark:text-text-muted-dark">{t('skipHint')}</p>
@@ -208,7 +192,8 @@ export function CommunicationStep({
  * (`OnboardingPluginStep`) and enabling the plugin are two distinct
  * server operations in this codebase, so both are offered here rather
  * than being conflated: the user pastes the bot token, saves, then flips
- * the connector on without leaving the wizard.
+ * the connector on without leaving the wizard. "Connected" is only said
+ * once Slack itself has accepted the token.
  *
  * The Settings → Plugins link is kept as a secondary escape hatch for
  * everything the compact panel doesn't cover (per-Work overrides,
@@ -216,19 +201,23 @@ export function CommunicationStep({
  */
 function SlackEnableRow({
     plugin,
+    saves,
     onConnected,
 }: {
     readonly plugin: UserPlugin;
+    /** How often the settings were stored since the card was opened. */
+    readonly saves: number;
     readonly onConnected?: (pluginId: string) => void;
 }) {
     const t = useTranslations('onboarding.communicationStep');
+    const answerOf = useAnswerOf();
     const [enabled, setEnabled] = useState(Boolean(plugin.enabled));
     const [isEnabling, setIsEnabling] = useState(false);
 
     const handleEnable = useCallback(async () => {
         setIsEnabling(true);
         try {
-            const result = await enablePlugin(plugin.pluginId);
+            const result = await answerOf(enablePlugin(plugin.pluginId), { canRepeat: true });
             if (result.success) {
                 setEnabled(true);
                 toast.success(t('slack.enabledToast'));
@@ -239,18 +228,12 @@ function SlackEnableRow({
         } finally {
             setIsEnabling(false);
         }
-    }, [onConnected, plugin.pluginId, t]);
+    }, [answerOf, onConnected, plugin.pluginId, t]);
 
     return (
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border dark:border-border-dark pt-3">
             {enabled ? (
-                <span
-                    className="inline-flex items-center gap-1.5 text-sm text-success"
-                    data-testid="onboarding-communication-slack-enabled"
-                >
-                    <Check className="h-4 w-4" />
-                    {t('slack.enabled')}
-                </span>
+                <SlackConnection pluginId={plugin.pluginId} saves={saves} />
             ) : (
                 <Button
                     size="sm"
@@ -264,12 +247,97 @@ function SlackEnableRow({
 
             <Link
                 href={`${ROUTES.DASHBOARD_PLUGINS}/${plugin.pluginId}`}
+                target="_blank"
+                rel="noopener noreferrer"
                 data-testid="onboarding-communication-slack-settings-link"
                 className="inline-flex items-center gap-1 text-xs text-text-muted dark:text-text-muted-dark underline hover:text-primary"
             >
-                {t('slack.advancedSettings')}
+                {t('slack.advancedSettings')} {t('slack.opensInNewTab')}
                 <ExternalLink className="h-3 w-3" />
             </Link>
         </div>
+    );
+}
+
+/** What stands beside "Switched on" when Slack is not connected, by the code of the check. */
+const WHAT_IS_MISSING: Partial<Record<string, 'tokenMissing' | 'tokenRefused'>> = {
+    token_missing: 'tokenMissing',
+    token_refused: 'tokenRefused',
+};
+
+/** Says whether Slack accepts the token. Asked when the card is opened and after each save. */
+function SlackConnection({
+    pluginId,
+    saves,
+}: {
+    readonly pluginId: string;
+    readonly saves: number;
+}) {
+    const t = useTranslations('onboarding.communicationStep.slack');
+    const [answer, setAnswer] = useState<{ saves: number; check: PluginConnectionCheck }>();
+
+    useEffect(() => {
+        let isCurrent = true;
+        const ask = async () => {
+            const check = await checkPluginConnection(pluginId).catch(
+                (): PluginConnectionCheck => ({ isConnected: false }),
+            );
+            if (isCurrent) setAnswer({ saves, check });
+        };
+        void ask();
+        return () => {
+            isCurrent = false;
+        };
+    }, [pluginId, saves]);
+
+    if (answer?.saves !== saves) {
+        return (
+            <SlackState icon={<Loader2 className="h-4 w-4 shrink-0 animate-spin" />}>
+                {t('enabled')} {t('checking')}
+            </SlackState>
+        );
+    }
+
+    const { check } = answer;
+    // An older connector cannot check and says so with a success that names no workspace.
+    const workspace = check.isConnected ? check.details?.team : undefined;
+    if (typeof workspace === 'string') {
+        return (
+            <SlackState icon={<Check className="h-4 w-4 shrink-0" />} className="text-success">
+                {t('connectedTo', { workspace })}
+            </SlackState>
+        );
+    }
+
+    const code = check.isConnected ? undefined : check.code;
+    const missing = WHAT_IS_MISSING[code ?? ''] ?? 'notChecked';
+    return (
+        <SlackState
+            icon={<AlertCircle className="h-4 w-4 shrink-0 text-warning" />}
+            className="text-text-secondary dark:text-text-secondary-dark"
+        >
+            {t('enabled')} {t(missing)}
+        </SlackState>
+    );
+}
+
+function SlackState({
+    icon,
+    className,
+    children,
+}: {
+    readonly icon: ReactNode;
+    readonly className?: string;
+    readonly children: ReactNode;
+}) {
+    return (
+        <span
+            role="status"
+            className={cn('inline-flex min-w-0 items-center gap-1.5 text-sm', className)}
+            data-testid="onboarding-communication-slack-enabled"
+        >
+            {icon}
+            <span className="min-w-0 wrap-anywhere">{children}</span>
+        </span>
     );
 }

@@ -54,7 +54,7 @@ function accepted(label: string): (data: unknown) => void {
         const id = value.operationId ?? value.jobId;
         if (id)
             console.log(
-                chalk.gray(`Running as job ${id}; watch it with: ever-works fleet runners list`),
+                chalk.gray(`Running as job ${id}; watch it with: works fleet runners list`),
             );
     };
 }

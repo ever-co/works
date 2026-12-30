@@ -4,6 +4,7 @@ import { RecordViewTabs } from '@/components/record-visibility';
 import { parseRecordTab, withRecordTab } from '@/lib/record-visibility';
 import { getTranslations } from 'next-intl/server';
 import { goalsAPI, type Goal, type GoalStatus } from '@/lib/api/goals';
+import { loadErrorText } from '@/lib/api/load-error-text';
 import { GoalsList } from '@/components/goals';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -67,7 +68,7 @@ export default async function GoalsPage({ searchParams }: { searchParams: GoalsS
             ...(archived ? { archived: true } : {}),
         });
     } catch (err) {
-        loadError = err instanceof Error ? err.message : 'Failed to load Goals.';
+        loadError = await loadErrorText(err);
     }
 
     const hasNext = goals.length > PAGE_SIZE;

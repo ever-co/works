@@ -78,7 +78,32 @@ function uploadedAttachment(ref: ChatAttachmentRef): ChatAttachment {
     };
 }
 
-export function useChatAttachments() {
+/** What an uploader gives back about a stored file. */
+export interface StoredChatFile {
+    readonly id: string;
+    readonly url: string;
+    readonly mimeType: string;
+    readonly filename?: string;
+}
+
+export interface ChatAttachmentsOptions {
+    /** Stores a file. Without it the file goes to the person's own uploads. Keep it stable. */
+    readonly upload?: (
+        file: File,
+        onProgress: (percent: number) => void,
+    ) => Promise<StoredChatFile>;
+    /** The largest file taken. The default is the cap of the person's own uploads. */
+    readonly maxBytes?: number;
+}
+
+function uploadOwnFile(file: File, onProgress: (percent: number) => void): Promise<StoredChatFile> {
+    return uploadFile(file, { onProgress });
+}
+
+export function useChatAttachments({
+    upload = uploadOwnFile,
+    maxBytes = MAX_BYTES,
+}: ChatAttachmentsOptions = {}) {
     const t = useTranslations('dashboard.aiChat.attachments');
     const uploadErrorMessage = useUploadErrorMessage();
     const [items, setItems] = useState<ChatAttachment[]>([]);
@@ -109,7 +134,7 @@ export function useChatAttachments() {
             if (list.length === 0) return;
 
             const staged: ChatAttachment[] = list.map((file) => {
-                const tooLarge = file.size > MAX_BYTES;
+                const tooLarge = file.size > maxBytes;
 
                 // Minted at pick time so an image's thumbnail and preview are
                 // there immediately, not once the upload resolves.
@@ -139,17 +164,16 @@ export function useChatAttachments() {
             list.forEach((file, index) => {
                 const entry = staged[index];
                 if (entry.error) return;
-                uploadFile(file, {
-                    onProgress: (percent) => patch(entry.localId, { progress: percent }),
-                })
+                upload(file, (percent) => patch(entry.localId, { progress: percent }))
                     .then((res) => {
                         patch(entry.localId, {
                             progress: 100,
                             uploading: false,
+                            uploadId: res.id,
                             url: res.url,
                             mimeType: res.mimeType,
                             ref: {
-                                name: file.name || res.filename,
+                                name: file.name || res.filename || res.id,
                                 url: res.url,
                                 mimeType: res.mimeType,
                                 kind: 'upload',
@@ -165,7 +189,7 @@ export function useChatAttachments() {
                     });
             });
         },
-        [patch, t, uploadErrorMessage],
+        [maxBytes, patch, t, upload, uploadErrorMessage],
     );
 
     const remove = useCallback(

@@ -155,8 +155,13 @@ export class WorkProposalsApiService {
     async listAttachments(userId: string, proposalId: string) {
         return this.proposals.listAttachments(userId, proposalId);
     }
-    async addAttachment(userId: string, proposalId: string, uploadId: string) {
-        return this.proposals.addAttachment(userId, proposalId, uploadId);
+    async addAttachment(
+        userId: string,
+        proposalId: string,
+        uploadId: string,
+        sentName?: string | null,
+    ) {
+        return this.proposals.addAttachment(userId, proposalId, uploadId, sentName);
     }
     async removeAttachment(userId: string, proposalId: string, attachmentId: string) {
         return this.proposals.removeAttachment(userId, proposalId, attachmentId);
@@ -520,9 +525,14 @@ export class WorkProposalsApiService {
     async getRefreshStatus(userId: string): Promise<{
         researching: boolean;
         canRefresh: boolean;
-        refreshDisabledReason?: 'rate-limited' | 'at-limit';
+        refreshDisabledReason?: 'rate-limited' | 'at-limit' | 'research-off';
     }> {
         const researching = await this.isPipelineRunning(userId);
+        const { optOut } = await this.getPreferences(userId);
+        if (optOut) {
+            return { researching, canRefresh: false, refreshDisabledReason: 'research-off' };
+        }
+
         const canRun = await this.limits.canRun(userId);
         if (!canRun) {
             return { researching, canRefresh: false, refreshDisabledReason: 'rate-limited' };
@@ -570,7 +580,15 @@ export class WorkProposalsApiService {
     async refresh(
         userId: string,
         source: WorkProposalSource = WorkProposalSource.USER_REFRESH,
-    ): Promise<{ status: 'queued' | 'rate-limited' | 'at-limit'; error?: string }> {
+    ): Promise<{
+        status: 'queued' | 'rate-limited' | 'at-limit' | 'research-off';
+        error?: string;
+    }> {
+        const { optOut } = await this.getPreferences(userId);
+        if (optOut) {
+            return { status: 'research-off', error: 'research about this person is turned off' };
+        }
+
         if (await this.isPipelineRunning(userId)) {
             return { status: 'queued', error: 'already in flight' };
         }

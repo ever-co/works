@@ -157,10 +157,19 @@ pins 3.1.0 exactly, its newest release included), `@electron/osx-sign` and `@ele
 `build`. Version 6 is an ES module that Node loads through `require`, and it writes the same `Info.plist`. The one
 difference is a key whose value is undefined: 6 leaves it out, 3 wrote the key without a value.
 
-**`domutils` stays on 2 and 3 (added 2026-12-23).** Version 4 no longer exports `isTag`, which `cheerio-select` 2.1.0
-and `css-select` 4 and 5 call on every lookup. With 4 forced, every `cheerio` selector and the build error page of
-Docusaurus (`pretty-error`) throw `adapter.isTag is not a function`. The newest `cheerio`, `cheerio-select` and
-`renderkid` all ask for `domutils` 2 or 3. Re-check when one of them releases a version that takes `domutils` 4.
+**`domutils` 2 and 3 → 4, with a patch (added 2026-12-27).** Version 4 no longer exports `isTag` and five similar checks,
+which `cheerio`, `cheerio-select` 2.1.0 and `css-select` 4 and 5 call on every lookup: without them every `cheerio`
+selector and the build error page of Docusaurus (`pretty-error`) throw `adapter.isTag is not a function`. The checks only
+moved to `domhandler`, which `domutils` depends on, so `patches/domutils@4.1.2.patch` exports them from there again. The
+other functions take the same arguments as before. Raising `css-select` to 7 below `cheerio-select` does not replace the
+patch: `cheerio-select` calls its `_compileToken`, which 7 does not export.
+
+The patch belongs to one version, so the override names `4.1.2` exactly: raise the two together. An install without the
+patch file stops. `turbo prune` copies it for the images, and the API image, which installs from the whole lockfile,
+copies `patches/` itself. Version 4 is an ES module only. Node 26 loads it through `require`, Jest does not. No Jest suite
+needs it today: the mailer tries to load it for its mail preview, which we do not use, and goes on without it. The first
+suite that does need it has to add it to the packages `apps/api/jest.config.js` compiles, next to `kysely`. Drop the
+override and the patch when `cheerio-select` and `renderkid` release versions that take `domutils` 4.
 
 ### When there is no patched version at all
 
@@ -182,7 +191,7 @@ Current entries. The first two rows (struck through) are `image-size`, reached v
 `apps/docs > @docusaurus/core > @docusaurus/mdx-loader`, and are kept for the record only — they
 are no longer ignored; the next two are `extract-zip`, reached via `packages/plugins/opencode`;
 then `http-cache-semantics` and `braces`; then the 21 `tar` 7 advisories of 2026-12-01/07 (struck through, no longer
-ignored); the last row is `unzipper`, reached only via `exceljs`, from `apps/web` and `packages/agent` (see below):
+ignored); the last row is `unzipper` (struck through, no longer ignored), reached via `exceljs` from `apps/web` and `packages/agent`:
 
 | GHSA                      | Issue                                                                     | Why it's ignored                                                                                                             |
 | ------------------------- | ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
@@ -193,7 +202,7 @@ ignored); the last row is `unzipper`, reached only via `exceljs`, from `apps/web
 | `GHSA-ch52-4w7c-c8xp`     | `http-cache-semantics` `max-stale` cross-user cache disclosure            | No fix exists (`<=4.2.0`, `patched_versions` `<0.0.0`); no shared cache serves one user's response to another — see below    |
 | `GHSA-vfj7-8cjw-p6xm`     | `braces` stack exhaustion on deeply nested patterns                       | No fix exists (`<=3.0.3`, `patched_versions` `<0.0.0`); every pattern is ours or the docs build's — see below                |
 | ~~21 `tar` GHSAs~~        | `tar` 7 extraction: symlinks, PAX framing, CPU and memory exhaustion      | **Removed 2026-12-23** (packages are unpacked with `tar` 8 now), see below                                                   |
-| `GHSA-2756-j7rr-9464`     | `unzipper` `Extract` writes outside its target (string-prefix path check) | `exceljs` (newest) needs `unzipper` 0.10; 0.12 breaks the web build; `Extract` never runs — see below                        |
+| ~~`GHSA-2756-j7rr-9464`~~ | `unzipper` `Extract` writes outside its target (string-prefix path check) | **Removed 2026-12-27** (`exceljs` runs on `unzipper` 0.12.5 now), see below                                                  |
 
 **Removed 2026-10-09:** `GHSA-w3rx-r6r6-pgpr` and `GHSA-5p2g-fcmc-qvqq` (`image-size`) came out of `ignoreGhsas` — `image-size` 2.0.3 fixed both and the lockfile now resolves 2.0.4, inside `@docusaurus/mdx-loader`'s `^2.0.2`.
 
@@ -290,34 +299,30 @@ with our own `tar` 8. Two overrides move the copies nobody calls any more: `paco
   downloaded tools with it, and both calls give the same result with `tar` 8. `@electron/rebuild>node-gyp` moves the copy
   below `@electron/rebuild`, which never runs because both desktop apps set `npmRebuild: false`. Check both overrides
   when `electron-builder` 27 is released: it asks for `tar` 8 itself.
-- **`tar` 7 is left in one build tool only:** `trigger.dev` 4.9.3 (newer 4.9 releases are on `tar` 8).
-  `pnpm audit --prod` does not report it, Dependabot does. The override `tar@<7.5.24` stays for it.
+- **`tar` 7 is out of the lockfile (2026-12-27).** Its last two users were the `trigger.dev` 4.9.3 CLI and `giget` 1 (below
+  `trigger.dev > c12`): Dependabot reports them, `pnpm audit --prod` does not. `trigger.dev>tar` and `giget@1>tar` move
+  both to `tar` 8. The CLI only writes archives with `create()`, `giget` only unpacks one with `extract()`, and they give
+  the same files as on `tar` 7. `trigger.dev` 4.9.7 and later ask for `tar` 8 themselves, but from 4.9.6 on `deploy` first
+  asks the server for a deploy key and stops when a self-hosted server is too old to know that request. Drop both
+  overrides with that upgrade, server first.
 
-**Re-check trigger:** drop both overrides when `pacote` releases a version on `tar` 8.
+**Re-check trigger:** drop `pacote>tar` and the `node-gyp` override when `pacote` releases a version on `tar` 8.
 
-**On `GHSA-2756-j7rr-9464` (`unzipper`, added 2026-12-08).** Published 2026-12-07, high. `unzipper`'s `Extract`
-accepts an entry when its resolved path starts with the target directory as a string, so an entry
-`../dest-evil/x` extracted to `/tmp/dest` lands in `/tmp/dest-evil`. Every `unzipper` up to 0.12.4 is affected, and
-0.12.5 fixes it. It reaches the production graph only through `exceljs` 4.4.0 `> unzipper` 0.10.14, from
-`apps/web` and `packages/agent`.
+**Removed 2026-12-27: `GHSA-2756-j7rr-9464` (`unzipper`).** `exceljs` 4.4.0 is the newest release and asks for `unzipper`
+`^0.10.11`; the fix is in 0.12.5, a breaking 0.x line. The override `exceljs>unzipper` takes it. `exceljs` calls only
+`unzip.Parse({ forceStream: true })`, in its streaming reader, and that reads the same files on 0.12.5.
 
-1. **No fix that `exceljs` can take.** `exceljs` 4.4.0 is the newest release and depends on `unzipper` `^0.10.11`;
-   0.12 is outside that range (a breaking 0.x line). Forcing it with `"unzipper@<0.12.4": ">=0.12.5 <0.13.0"`
-   (#3615, 2026-12-08, reverted the same day) broke the web production build. `unzipper` 0.12's `lib/Open/index.js`
-   requires `@aws-sdk/client-s3` (for `Open.s3_v3`), and webpack cannot resolve it in the knowledge-base XLSX viewer
-   bundle (`KbXlsxViewer` > `load-exceljs-workbook.ts` > `exceljs` > `unzipper`), and the build stops with
-   `Module not found: Can't resolve '@aws-sdk/client-s3'`. The `exceljs` streaming reader itself reads the same files
-   on 0.10.14 and 0.12.5. Taking 0.12 means aliasing that module away in every bundler that sees `exceljs` (Next,
-   Trigger.dev's esbuild): a follow-up, not an override.
-2. **The flawed code never runs.** The flaw is in `lib/extract.js` only. `exceljs` loads `unzipper` in one file,
-   `lib/stream/xlsx/workbook-reader.js`, and calls only `unzip.Parse({ forceStream: true })`: it reads each entry as a
-   stream and writes the worksheets it holds back to temporary files that `tmp.file()` names, never to a path from
-   the archive. No Ever Works code imports `unzipper` or uses the `exceljs` streaming reader: the web knowledge-base
-   viewer and the agent load workbooks from a buffer (`workbook.xlsx.load`), which reads the zip with JSZip.
+Forcing 0.12 alone broke the web production build (#3615, reverted the same day): `unzipper` 0.12 requires
+`@aws-sdk/client-s3` inside `Open.s3_v3`, which nothing here calls. A bundler that cannot find that SDK stops, and one that
+finds it (the storage plugins bring it into a full checkout) takes all of it in. So each bundler that sees `exceljs` leaves
+the module out, and **a new one has to do the same**:
 
-**Re-check trigger:** drop this entry when `exceljs` releases a version on `unzipper` 0.12.5 or later (then bump it),
-or if anything starts calling `unzipper`'s `Extract`, directly or through a dependency. Review at the next dependency
-sweep and no later than **2027-02-28**.
+- Next: `serverExternalPackages: ['exceljs']` in `apps/web/next.config.ts`. The browser bundle takes the prebuilt file of
+  `exceljs`, which has no `unzipper` in it.
+- Trigger.dev: `build.external` in `packages/tasks/trigger.config.ts`.
+- The internal CLI's esbuild: `external` in `apps/internal-cli/build.js`.
+
+**Re-check trigger:** drop the override and the three entries when `exceljs` releases a version that needs neither.
 
 Ignores are a bigger hammer than overrides: they silence the advisory
 everywhere in the workspace, including a future path where the package
@@ -375,8 +380,11 @@ We'll switch to a patch when:
 
 - The fix isn't in any released version yet.
 - We've been waiting > 30 days for upstream.
+- The version with the fix dropped something its consumers still
+  need, and a line or two brings it back.
 
-Currently zero patched dependencies on `develop`.
+One patched dependency today: `domutils` 4.1.2, for the third
+reason (see its note above).
 
 ### Why not just bump the direct dependency
 

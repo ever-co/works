@@ -17,6 +17,7 @@ import { DataGeneratorService } from '@ever-works/agent/generators';
 import { MarkdownGeneratorService } from '@ever-works/agent/generators';
 import {
     WebsiteGeneratorService,
+    WebsiteUpdateService,
     BranchSyncService,
     WebsiteTemplateResolverService,
     SiteContentGeneratorService,
@@ -139,6 +140,10 @@ import { TriggerImportOrchestrator } from '../orchestrators/trigger-import.orche
         DataGeneratorService,
         MarkdownGeneratorService,
         WebsiteGeneratorService,
+        // A later run on a website with "Update automatically" on takes this update path; the
+        // generator takes it as an @Optional() dep, so without it the worker would leave such a
+        // website as it is.
+        WebsiteUpdateService,
         BranchSyncService,
         WebsiteTemplateResolverService,
         // Kind-aware generation: DataGeneratorService and WebsiteGeneratorService

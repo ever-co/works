@@ -16,6 +16,7 @@ import {
 } from 'react';
 import { toast } from 'sonner';
 import { mayChooseRepositoryOwner } from '@/lib/works/work-settings-update.shared';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 
 type SettingsContextType = {
     work: Work;
@@ -25,6 +26,14 @@ type SettingsContextType = {
 };
 
 export const SettingsContext = createContext<SettingsContextType>({} as SettingsContextType);
+
+/** The form with the Work's new owner, unless the person has chosen another one in the form. */
+function withMovedOwner(form: UpdateWorkDto, previous: string, current: string): UpdateWorkDto {
+    if (form.owner !== previous) {
+        return form;
+    }
+    return { ...form, owner: current };
+}
 
 export const SettingsProvider = ({
     user,
@@ -49,6 +58,15 @@ export const SettingsProvider = ({
         committerEmail: work.committerEmail ?? null,
     });
 
+    // A Work that follows its moved repository can get a new owner while the form is open.
+    // A form that kept the old one would show it, and send it with the next save.
+    const storedOwner = work.owner || '';
+    const [knownOwner, setKnownOwner] = useState(storedOwner);
+    if (storedOwner !== knownOwner) {
+        setKnownOwner(storedOwner);
+        setFormData((form) => withMovedOwner(form, knownOwner, storedOwner));
+    }
+
     const value = useMemo(() => {
         return {
             user,
@@ -69,6 +87,7 @@ export const useSettings = () => {
 
     const router = useRouter();
     const t = useTranslations('dashboard.workDetail.settings');
+    const answerOf = useAnswerOf();
     const [isPending, startTransition] = useTransition();
 
     const { work, formData } = context;
@@ -83,7 +102,7 @@ export const useSettings = () => {
             e.preventDefault();
 
             startTransition(async () => {
-                const result = await updateWork(work.id, formData);
+                const result = await answerOf(updateWork(work.id, formData), { canRepeat: true });
 
                 if (result.success) {
                     toast.success(result.message || t('updateSuccess'));
@@ -93,7 +112,7 @@ export const useSettings = () => {
                 }
             });
         },
-        [formData, work, router, t],
+        [answerOf, formData, work, router, t],
     );
 
     return {

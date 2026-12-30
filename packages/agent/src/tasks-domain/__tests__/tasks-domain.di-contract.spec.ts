@@ -7,9 +7,15 @@ import { AppWorkIsolationService } from '../../app-works/app-work-isolation.serv
 import { AppWorkSpecAppliedListener } from '../../app-works/app-spec-applied.listener';
 import { AppWorkIsolationBackfillRunner } from '../../app-works/app-work-isolation-backfill.runner';
 import { APP_WORK_CHANGE_GATE } from '../app-work-change-gate.port';
+import { TaskChatService } from '../task-chat.service';
+import { TaskMentionPeopleService } from '../task-mention-people.service';
+import { TaskNotificationService } from '../task-notification.service';
 import { TaskWorkspaceService } from '../task-workspace.service';
 import { TaskTransitionService } from '../task-transition.service';
 import { MergePolicyService } from '../../policy/merge-policy.service';
+import { TaskRepository } from '../../database/repositories/task.repository';
+import { UserRepository } from '../../database/repositories/user.repository';
+import { RecordAccessPolicy } from '../../record-visibility/record-access-policy.service';
 import { TasksDomainModule } from '../tasks.module';
 
 /**
@@ -167,6 +173,25 @@ describe('TasksDomainModule — the App Works providers can reach what they inje
                 param.endsWith(' MergePolicyService'),
             ),
         ).toEqual([]);
+    });
+
+    // The Task services import each other. A collaborator that is still loading when a class is
+    // read is recorded as `Object`, and Nest then has nothing to inject for it.
+    it('TaskChatService reaches the people to mention, and the notice for them', () => {
+        const typesOf = (Service: unknown) =>
+            Reflect.getMetadata('design:paramtypes', Service as object) as unknown[];
+
+        expect(typesOf(TaskMentionPeopleService)).toEqual([
+            TaskRepository,
+            UserRepository,
+            RecordAccessPolicy,
+        ]);
+        expect(typesOf(TaskChatService)).toEqual(
+            expect.arrayContaining([TaskMentionPeopleService, TaskNotificationService]),
+        );
+        expect(typesOf(TaskWorkspaceService)).toContain(TaskChatService);
+        expect(unreachableParams(TaskMentionPeopleService)).toEqual([]);
+        expect(unreachableParams(TaskChatService)).toEqual([]);
     });
 
     it('TaskWorkspaceService — every class-typed parameter is reachable', () => {

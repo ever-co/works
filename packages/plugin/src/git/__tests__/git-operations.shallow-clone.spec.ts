@@ -1,13 +1,14 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { spawn, spawnSync } from 'node:child_process';
+import { spawnSync } from 'node:child_process';
 import * as crypto from 'node:crypto';
 import * as fs from 'node:fs';
-import { createServer, type Server } from 'node:http';
+import type { Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import * as os from 'node:os';
 import * as path from 'node:path';
 import git from 'isomorphic-git';
 import { GitOperations, http } from '../git-operations.js';
+import { serveGitHttpBackend } from './fixtures/git-http-backend.js';
 
 /**
  * `cloneOrPull({ depth })` — the shallow working copy the data sync clones its data repository into
@@ -96,55 +97,6 @@ function landMergeOfOldBranch(bare: string): string {
 	runGit(['fast-import', '--quiet', '--force'], { cwd: bare, input: commits('refs/heads/main', 1, [main, side]) });
 	runGit(['update-ref', '-d', 'refs/heads/side'], { cwd: bare });
 	return runGit(['rev-parse', 'main'], { cwd: bare });
-}
-
-function serveGitHttpBackend(gitRoot: string): Promise<Server> {
-	const instance = createServer((req, res) => {
-		const chunks: Buffer[] = [];
-		req.on('data', (chunk: Buffer) => chunks.push(chunk));
-		req.on('end', () => {
-			const body = Buffer.concat(chunks);
-			const url = new URL(req.url ?? '/', 'http://127.0.0.1');
-			const child = spawn('git', ['http-backend'], {
-				env: {
-					...process.env,
-					GIT_PROJECT_ROOT: gitRoot,
-					GIT_HTTP_EXPORT_ALL: '1',
-					PATH_INFO: url.pathname,
-					REQUEST_METHOD: req.method ?? 'GET',
-					QUERY_STRING: url.search.replace(/^\?/, ''),
-					CONTENT_TYPE: req.headers['content-type'] ?? '',
-					HTTP_CONTENT_ENCODING: String(req.headers['content-encoding'] ?? ''),
-					CONTENT_LENGTH: String(body.length),
-					REMOTE_USER: 'spec',
-					REMOTE_ADDR: '127.0.0.1',
-					SERVER_PROTOCOL: 'HTTP/1.1',
-					SERVER_NAME: '127.0.0.1'
-				}
-			});
-			const out: Buffer[] = [];
-			child.stdout.on('data', (chunk: Buffer) => out.push(chunk));
-			child.on('close', () => {
-				const buffer = Buffer.concat(out);
-				const crlf = buffer.indexOf('\r\n\r\n');
-				const at = crlf !== -1 ? crlf : buffer.indexOf('\n\n');
-				let status = 200;
-				const headers: Record<string, string> = {};
-				for (const line of buffer.subarray(0, at).toString('utf8').split(/\r?\n/)) {
-					const colon = line.indexOf(':');
-					if (colon === -1) continue;
-					const key = line.slice(0, colon).trim().toLowerCase();
-					const value = line.slice(colon + 1).trim();
-					if (key === 'status') status = Number.parseInt(value, 10);
-					else headers[key] = value;
-				}
-				res.writeHead(status, headers);
-				res.end(buffer.subarray(at + (crlf !== -1 ? 4 : 2)));
-			});
-			child.stdin.end(body);
-		});
-	});
-	return new Promise((resolve) => instance.listen(0, '127.0.0.1', () => resolve(instance)));
 }
 
 /** A `GitOperations` whose checkouts live under `<root>/<name>`. */

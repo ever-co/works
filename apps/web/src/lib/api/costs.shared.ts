@@ -155,6 +155,8 @@ export interface CostsBreakdownRow {
     credits: number;
     costCents: number;
     sharePercent: number;
+    /** How many runs made these calls; absent on a folded row. */
+    runs?: number;
 }
 
 /** AW-17 — `GET /api/usage/costs/by-tool` and `/by-mission`. */
@@ -207,7 +209,7 @@ export function parseCostsWindowDays(value: unknown): CostsWindowDays | undefine
 
 /** Build the `/usage/costs/<section>` query string (omits defaults). */
 export function buildCostsQuery(
-    params: { windowDays?: CostsWindowDays; limit?: number } = {},
+    params: { windowDays?: CostsWindowDays; limit?: number; full?: boolean } = {},
 ): string {
     const search = new URLSearchParams();
     if (params.windowDays) {
@@ -215,6 +217,9 @@ export function buildCostsQuery(
     }
     if (params.limit) {
         search.set('limit', String(params.limit));
+    }
+    if (params.full) {
+        search.set('full', 'true');
     }
     const qs = search.toString();
     return qs ? `?${qs}` : '';

@@ -9,6 +9,7 @@ vi.mock('next-intl', () => ({
         values ? `${key}:${Object.values(values).join(',')}` : key,
     useLocale: () => 'en',
 }));
+vi.mock('@/i18n/navigation', () => ({ Link: () => null }));
 vi.mock('@/app/actions/works/pull-requests', () => ({
     listWorkIngestedEventsAction: (...args: unknown[]) => listMock(...args),
     listWorkPullRequestsAction: vi.fn(),
@@ -16,6 +17,7 @@ vi.mock('@/app/actions/works/pull-requests', () => ({
     requestWorkPullRequestReviewAction: vi.fn(),
 }));
 
+import { lostConnection } from '@/lib/__tests__/lost-connection';
 import { IngestedEventsPanel } from './IngestedEventsPanel';
 
 const EVENTS = [
@@ -103,6 +105,16 @@ describe('IngestedEventsPanel', () => {
         await waitFor(() =>
             expect(screen.getByTestId('ingested-events-empty')).toHaveTextContent('emptyFiltered'),
         );
+    });
+
+    it('reads the events again after the connection dropped', async () => {
+        listMock.mockRejectedValue(lostConnection());
+        render(<IngestedEventsPanel workId="work-1" />);
+        expect(await screen.findByText('noAnswer')).toBeInTheDocument();
+        listMock.mockResolvedValue({ success: true, data: { data: EVENTS } });
+        await userEvent.click(screen.getByText('tryAgain'));
+
+        expect(await screen.findByText('Add the landing page')).toBeInTheDocument();
     });
 
     it('renders an error state instead of an empty feed when the fetch fails', async () => {

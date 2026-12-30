@@ -35,6 +35,12 @@ type PlainPhraseKey =
     | 'assigneeRemoved'
     | 'blockerAdded'
     | 'blockerRemoved'
+    | 'reviewerRemoved'
+    | 'approverRemoved'
+    | 'approved'
+    | 'rejected'
+    | 'reviewApproved'
+    | 'changesRequested'
     | 'instanceCreated'
     | 'commented';
 
@@ -42,7 +48,9 @@ export type TaskActivityPhrase =
     | { key: PlainPhraseKey }
     | { key: 'changed'; fields: TaskActivityField[] }
     | { key: 'scheduled'; time: string }
-    | { key: 'moved'; from: string; to: string };
+    | { key: 'moved'; from: string; to: string }
+    | { key: 'askedToReview' | 'askedToApprove'; name: string }
+    | { key: 'reviewAsked' | 'approvalAsked' };
 
 export interface TaskActivityRowInput {
     actionType: string;
@@ -65,10 +73,39 @@ const PLAIN_KINDS: Record<string, PlainKind> = {
     task_assignee_removed: { key: 'assigneeRemoved', details: ['assigneeId'] },
     task_blocker_added: { key: 'blockerAdded', details: ['blockedByTaskId'] },
     task_blocker_removed: { key: 'blockerRemoved', details: ['blockId', 'blockedByTaskId'] },
+    task_reviewer_removed: { key: 'reviewerRemoved', details: ['reviewerType', 'reviewerId'] },
+    task_approver_removed: { key: 'approverRemoved', details: ['approverType', 'approverId'] },
+    task_approved: { key: 'approved', details: [] },
+    task_rejected: { key: 'rejected', details: [] },
     task_commented: { key: 'commented', details: ['messageId', 'mentions'] },
 };
 
 const MOVE_DETAILS = ['from', 'to', 'force', 'mode'];
+
+interface AskedKind {
+    named: 'askedToReview' | 'askedToApprove';
+    unnamed: 'reviewAsked' | 'approvalAsked';
+}
+
+/** The `action` of an update row that says somebody was asked for something. */
+const ASKED_KINDS: Record<string, AskedKind> = {
+    'task.reviewer_added': { named: 'askedToReview', unnamed: 'reviewAsked' },
+    'task.approver_added': { named: 'askedToApprove', unnamed: 'approvalAsked' },
+};
+
+/** The `action` of an update row that says what a reviewer answered. */
+const REVIEW_KINDS: Record<string, PlainKind> = {
+    'task.review_approved': { key: 'reviewApproved', details: ['action'] },
+    'task.review_changes_requested': { key: 'changesRequested', details: ['action'] },
+};
+const ASKED_DETAILS = [
+    'action',
+    'reviewerType',
+    'reviewerId',
+    'approverType',
+    'approverId',
+    'name',
+];
 const RUN_DETAILS = ['action', 'agentId', 'runId', 'dispatched', 'parked'];
 const RUN_NOW_DETAILS = [
     'source',
@@ -124,7 +161,27 @@ function schedulePhrase(details: Record<string, unknown>): TaskActivityPhrase | 
     return { key: 'unscheduled' };
 }
 
+/** A row about somebody asked to review or approve stores their name when there was one. */
+function askedPhrase(kind: AskedKind, details: Record<string, unknown>): TaskActivityPhrase | null {
+    if (!hasOnlyDetails(details, ASKED_DETAILS)) {
+        return null;
+    }
+    const name = details.name;
+    if (typeof name !== 'string' || name.trim().length === 0) {
+        return { key: kind.unnamed };
+    }
+    return { key: kind.named, name };
+}
+
 function updatePhrase(details: Record<string, unknown>): TaskActivityPhrase | null {
+    const askedKind = ASKED_KINDS[String(details.action)];
+    if (askedKind) {
+        return askedPhrase(askedKind, details);
+    }
+    const reviewKind = REVIEW_KINDS[String(details.action)];
+    if (reviewKind) {
+        return plainPhrase(reviewKind, details);
+    }
     if ('scheduledAt' in details) {
         return schedulePhrase(details);
     }

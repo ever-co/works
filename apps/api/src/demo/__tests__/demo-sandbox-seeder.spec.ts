@@ -892,6 +892,13 @@ describe('DemoSandboxSeederService', () => {
             }
         });
 
+        it('created the Goal and the Mission before the work recorded about them', async () => {
+            const { goal, mission, planTasks } = await recordedRows(first);
+            const plannedAt = Math.min(...planTasks.map((task) => task.createdAt.getTime()));
+            expect(mission.createdAt.getTime()).toBeLessThan(plannedAt);
+            expect(goal.createdAt.getTime()).toBeLessThan(goal.loopStartedAt!.getTime());
+        });
+
         it('gives each sandbox its own recorded rows, ids generated per sandbox', async () => {
             const [a, b] = [await recordedRows(first), await recordedRows(second)];
             expect(second.summary.recordedGoalId).toBe(b.goal.id);

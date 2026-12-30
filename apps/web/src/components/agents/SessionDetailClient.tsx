@@ -12,6 +12,7 @@ import {
     SquareTerminal,
     Wrench,
 } from 'lucide-react';
+import type { SkillCaptureStatus } from '@ever-works/contracts';
 import { Link } from '@/i18n/navigation';
 import { CLOCK_TIME, useDateTimeText } from '@/components/ui/show-datetime';
 import { ROUTES } from '@/lib/constants';
@@ -25,6 +26,7 @@ import type {
     AgentRunTimelineEntry,
 } from '@/lib/api/agents.shared';
 import { timelineEntryCursor } from '@/lib/api/agents.shared';
+import type { WorkMemberRole } from '@/lib/api/enums';
 import {
     cancelAgentRunAction,
     getRunSessionDetailAction,
@@ -32,8 +34,11 @@ import {
     steerAgentRunAction,
 } from '@/app/actions/agents';
 import { useSessionDetailPolling } from '@/lib/hooks/use-session-detail-polling';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 import { formatCompactTokens } from '@/components/tasks/TaskRunChip';
 import { GateChip } from '@/components/tasks/GateChip';
+import { QueuedReason } from '@/components/runs/QueuedReason';
+import { SaveRunAsSkill } from '@/components/skills/SaveRunAsSkill';
 import { countFailedRequired } from '@/components/tasks/TaskChecksSection';
 import { useRunDurationText } from './use-run-duration-text';
 
@@ -193,11 +198,20 @@ export function SessionDetailClient({
     initialDetail,
     agentName,
     taskTitle,
+    skillCapture = null,
+    isAgentPaused,
+    workRole,
 }: {
     initialDetail: AgentRunSessionDetail;
     agentName: string;
     /** Resolved server-side when the run is task-attached; null otherwise. */
     taskTitle: string | null;
+    /** Where the Skill drafted from this run stands, if one was asked for. */
+    skillCapture?: SkillCaptureStatus | null;
+    /** Unknown when the Agent could not be read. */
+    isAgentPaused?: boolean;
+    /** The person's own role in the run's Work, for what they may change there. */
+    workRole?: WorkMemberRole;
 }) {
     const t = useTranslations('dashboard.agentsPage.sessions');
     const dateTimeText = useDateTimeText();
@@ -316,7 +330,7 @@ export function SessionDetailClient({
             setSteerMessage('');
             setSteerNotice(res.dispatched === 'injected' ? td('steerQueued') : td('steerNewRun'));
         } catch (err) {
-            setControlError(err instanceof Error ? err.message : String(err));
+            setControlError(readableErrorMessage(err, td('controlFailed')));
         } finally {
             setSteerBusy(false);
         }
@@ -328,9 +342,9 @@ export function SessionDetailClient({
             await interruptAgentRunAction(run.agentId, run.id);
             refresh();
         } catch (err) {
-            setControlError(err instanceof Error ? err.message : String(err));
+            setControlError(readableErrorMessage(err, td('controlFailed')));
         }
-    }, [run.agentId, run.id, refresh]);
+    }, [run.agentId, run.id, refresh, td]);
 
     const cancel = useCallback(async () => {
         setControlError(null);
@@ -338,9 +352,9 @@ export function SessionDetailClient({
             await cancelAgentRunAction(run.agentId, run.id);
             refresh();
         } catch (err) {
-            setControlError(err instanceof Error ? err.message : String(err));
+            setControlError(readableErrorMessage(err, td('controlFailed')));
         }
-    }, [run.agentId, run.id, refresh]);
+    }, [run.agentId, run.id, refresh, td]);
 
     const durationMs = runDurationMs(run);
     const tone = STATUS_TONES[run.status] ?? STATUS_TONES.cancelled;
@@ -437,6 +451,21 @@ export function SessionDetailClient({
                 </Button>
             </div>
 
+            {run.status === 'queued' && run.queuedReason ? (
+                <p
+                    className="text-xs text-text-secondary dark:text-text-secondary-dark"
+                    data-testid="session-detail-queued-reason"
+                >
+                    <QueuedReason
+                        code={run.queuedReason}
+                        agentId={run.agentId}
+                        isAgentPaused={isAgentPaused}
+                        workId={run.workId}
+                        workRole={workRole}
+                    />
+                </p>
+            ) : null}
+
             {/* Live current-activity line — plain text by contract. */}
             {(run.currentActivity || run.summary || run.errorMessage) && (
                 <p
@@ -484,6 +513,13 @@ export function SessionDetailClient({
                     </span>
                 )}
             </div>
+
+            <SaveRunAsSkill
+                runId={run.id}
+                runStatus={run.status}
+                agent={{ id: run.agentId, name: agentName }}
+                initialStatus={skillCapture}
+            />
 
             {/* ── Files touched ──────────────────────────────────────── */}
             {(filesTouched.length > 0 || showFallbackFileCount) && (

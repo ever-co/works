@@ -3,7 +3,7 @@
 import { AGENT_STATUS_KEYS } from '@/components/agents/agent-status-keys';
 import { RecordVisibilityPanel } from '@/components/record-visibility';
 import { useEffect, useRef, useState, useTransition } from 'react';
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import {
     AlertTriangle,
     ArrowRight,
@@ -47,6 +47,10 @@ import {
 import { unassignAgentFromIdeaAction } from '@/app/actions/agents';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { useLostStartToast } from '@/lib/hooks/use-lost-start-toast';
+import { isLostAnswer } from '@/lib/lost-answer';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 import { EntityAttachmentsSection } from '@/components/common/EntityAttachmentsSection';
 import { Button } from '@/components/ui/button';
 import {
@@ -58,9 +62,10 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
-import { ShowDateTime } from '@/components/ui/show-datetime';
+import { SHORT_DATE, ShowDateTime, useDateTimeText } from '@/components/ui/show-datetime';
 import { BUILT_BADGE_STYLE, STATUS_STYLES, deriveIdeaBadge } from './idea-status';
 import { deriveIdeaBuiltState } from './idea-built';
+import { isAddedByHand } from './idea-origin';
 import { AssignIdeaAgentDialog } from './AssignIdeaAgentDialog';
 import { BuildIdeaDialog } from './BuildIdeaDialog';
 import { CollapsibleMarkdown } from '@/components/markdown/CollapsibleMarkdown';
@@ -351,8 +356,10 @@ export function IdeaDetailClient({
     const tPage = useTranslations('dashboard.ideasPage');
     const tDetail = useTranslations('dashboard.ideasPage.detail');
     const tAgent = useTranslations('dashboard.agentsPage.card');
-    const locale = useLocale();
+    const dateTimeText = useDateTimeText();
     const router = useRouter();
+    const answerOf = useAnswerOf();
+    const tellLostStart = useLostStartToast();
 
     const [idea, setIdea] = useState<WorkProposal>(initialIdea);
     // Links are NOT client state: the only thing that appends an
@@ -386,9 +393,7 @@ export function IdeaDetailClient({
                 toast.success(tDetail('agents.unassignedToast', { name: agent.name }));
                 router.refresh();
             } catch (error) {
-                toast.error(
-                    error instanceof Error ? error.message : tDetail('agents.unassignFailed'),
-                );
+                toast.error(readableErrorMessage(error, tDetail('agents.unassignFailed')));
             } finally {
                 setUnassigningId(null);
             }
@@ -516,18 +521,33 @@ export function IdeaDetailClient({
         router.refresh();
     };
 
+    /** Reads the Idea again: a build that started after all shows here then. */
+    const lookForBuild = async () => {
+        const found = await answerOf(getProposalAction(idea.id), { canRepeat: true });
+        if (isLostAnswer(found)) {
+            toast.error(found.error);
+            return;
+        }
+        if (found) setIdea(found);
+        router.refresh();
+    };
+
     const runBuildAction = (
         action: () => Promise<{ idea: WorkProposal }>,
         successKey: 'retryQueued' | 'rebuildQueued',
     ) => {
         startBuild(async () => {
             try {
-                const result = await action();
+                const result = await answerOf(action());
+                if (isLostAnswer(result)) {
+                    tellLostStart(result.error, () => void lookForBuild());
+                    return;
+                }
                 setIdea(result.idea);
                 toast.success(tDetail(`toasts.${successKey}`));
                 router.refresh();
             } catch (err) {
-                toast.error(err instanceof Error ? err.message : tDetail('toasts.actionError'));
+                toast.error(readableErrorMessage(err, tDetail('toasts.actionError')));
             }
         });
     };
@@ -553,7 +573,7 @@ export function IdeaDetailClient({
                     tDetail(`deleteDialog.blocked.${result.reason}`, { count: result.count }),
                 );
             } catch (err) {
-                setDeleteError(err instanceof Error ? err.message : tDetail('deleteDialog.error'));
+                setDeleteError(readableErrorMessage(err, tDetail('deleteDialog.error')));
             }
         });
     };
@@ -812,6 +832,11 @@ export function IdeaDetailClient({
                                 &quot;{idea.reasoning}&quot;
                             </p>
                         )}
+                        {isAddedByHand(idea) && (
+                            <p className="mt-5 text-xs text-text-secondary dark:text-text-secondary-dark">
+                                {tPage('addedByHand')}
+                            </p>
+                        )}
                     </section>
 
                     {/* ── Linked Works ─────────────────────────────────── */}
@@ -863,14 +888,7 @@ export function IdeaDetailClient({
                                             </span>
                                             {row.createdAt && (
                                                 <span className="shrink-0 text-xs text-text-muted dark:text-text-muted-dark">
-                                                    {new Date(row.createdAt).toLocaleDateString(
-                                                        locale,
-                                                        {
-                                                            year: 'numeric',
-                                                            month: 'short',
-                                                            day: 'numeric',
-                                                        },
-                                                    )}
+                                                    {dateTimeText(row.createdAt, SHORT_DATE)}
                                                 </span>
                                             )}
                                             <ArrowRight className="w-3.5 h-3.5 shrink-0 text-text-muted rtl:rotate-180" />
@@ -964,10 +982,13 @@ export function IdeaDetailClient({
                     {/* ── Attachments ──────────────────────────────────── */}
                     <EntityAttachmentsSection
                         initial={attachments}
-                        onAttach={(uploadId) => attachUploadToIdeaAction(idea.id, uploadId)}
+                        onAttach={(uploadId, filename) =>
+                            attachUploadToIdeaAction(idea.id, uploadId, filename)
+                        }
                         onDetach={(attachmentId) =>
                             detachIdeaAttachmentAction(idea.id, attachmentId)
                         }
+                        agentHint="idea"
                         testId="idea-attachments"
                     />
                 </div>

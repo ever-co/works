@@ -6,6 +6,7 @@ import type {
 	AiProviderType,
 	AiModel,
 	AiModelCapabilities,
+	AiCredentialCheckResult,
 	ChatCompletionOptions,
 	ChatCompletionResponse,
 	ChatCompletionChunk,
@@ -30,8 +31,17 @@ export abstract class BaseAiProvider extends BasePlugin implements IAiProviderPl
 	abstract createChatCompletion(options: ChatCompletionOptions): Promise<ChatCompletionResponse>;
 
 	async askJson(prompt: string, options?: AskJsonCompletionOptions): Promise<AskJsonCompletionResponse> {
+		return this.askJsonWith(this.resolveConfig(options?.settings), prompt, options);
+	}
+
+	/** {@link askJson} with a config of the caller, for a provider that adds something to one call. */
+	protected async askJsonWith(
+		config: Partial<AiOperationsConfig>,
+		prompt: string,
+		options?: AskJsonCompletionOptions
+	): Promise<AskJsonCompletionResponse> {
 		if (!this.aiOps) throw new Error('Plugin not loaded');
-		const resolvedConfig = this.resolveConfig(options?.settings);
+		const resolvedConfig = { ...config };
 		if (options?.model) resolvedConfig.model = options.model;
 		return this.aiOps.askJson(prompt, options?.schema ?? z.object({}), resolvedConfig, {
 			temperature: options?.temperature,
@@ -75,6 +85,39 @@ export abstract class BaseAiProvider extends BasePlugin implements IAiProviderPl
 			return true;
 		} catch {
 			return false;
+		}
+	}
+
+	/**
+	 * Whether the provider takes this credential, tried the way {@link isAvailable} tries it. A failure is
+	 * thrown with the status the provider answered, because only that tells a refused key from an outage.
+	 */
+	async checkCredential(settings: PluginSettings): Promise<AiCredentialCheckResult> {
+		if (this.aiOps) {
+			const result = await this.aiOps.testConnection(this.resolveConfig(settings));
+			if (result.success) return { ok: true };
+			const isUnclear = result.status === 400;
+			if (isUnclear && (await this.isModelListRefused(settings))) return { ok: false, rejected: true };
+			const reason = new Error(result.error ?? 'The connection test failed');
+			throw Object.assign(reason, { status: result.status });
+		}
+		if (await this.isAvailable(settings)) return { ok: true };
+		// `isAvailable` only says no: reading the models again brings the reason.
+		await this.listModels(settings);
+		return { ok: false, rejected: false };
+	}
+
+	/**
+	 * A few providers answer 400, a wrong request, for a key they don't know, often without a readable
+	 * reason. A request for the model list has nothing that can be wrong but the key.
+	 */
+	private async isModelListRefused(settings: PluginSettings): Promise<boolean> {
+		try {
+			await this.listModels(settings);
+			return false;
+		} catch (error) {
+			const status = (error as { status?: unknown } | null)?.status;
+			return status === 400 || status === 401 || status === 403;
 		}
 	}
 

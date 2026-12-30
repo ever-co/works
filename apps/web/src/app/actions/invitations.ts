@@ -1,6 +1,7 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
+import { getTranslations } from 'next-intl/server';
 import {
     invitationsAPI,
     type CreateInvitationDto,
@@ -16,8 +17,6 @@ export type InvitationRefusalCode = 'forbidden';
 
 export type ActionResult<T> =
     { ok: true; data: T } | { ok: false; error: string; code?: InvitationRefusalCode };
-
-const CREATE_FAILED = 'Failed to send invitation. Please try again.';
 
 /** The API answers 403 when the member's role on the Work does not allow this invite. */
 function createRefusalCodeOf(err: unknown): InvitationRefusalCode | undefined {
@@ -54,9 +53,11 @@ export async function createInvitation(
         console.error('[invitations] createInvitation error:', err);
         const ownText = demoErrorMessageOf(err) ?? accountRequiredMessageOf(err);
         if (ownText) return { ok: false, error: ownText };
+        const t = await getTranslations('dashboard.workDetail.members.invite.errors');
+        const error = t('failed');
         const code = createRefusalCodeOf(err);
-        if (code) return { ok: false, error: CREATE_FAILED, code };
-        return { ok: false, error: CREATE_FAILED };
+        if (code) return { ok: false, error, code };
+        return { ok: false, error };
     }
 }
 
@@ -71,9 +72,10 @@ export async function revokeInvitation(
     } catch (err) {
         // Security: log full error server-side only; return generic message to avoid info-leak
         console.error('[invitations] revokeInvitation error:', err);
+        const t = await getTranslations('organizations.settings.members.errors');
         return {
             ok: false,
-            error: 'Failed to revoke invitation. Please try again.',
+            error: t('revokeFailed'),
         };
     }
 }

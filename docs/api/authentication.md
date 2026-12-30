@@ -79,6 +79,16 @@ curl -X POST http://localhost:3100/api/auth/logout-all \
   -H "Authorization: Bearer <session-token>"
 ```
 
+See where the account is signed in, sign out one place, or sign out everywhere except here. These calls need a session token: an API key is refused with `403`.
+
+| Method   | Endpoint                             | Description                                                            |
+| -------- | ------------------------------------ | ---------------------------------------------------------------------- |
+| `GET`    | `/api/auth/sessions`                 | The open sessions of the account, this one first, at most 100          |
+| `DELETE` | `/api/auth/sessions/:id`             | End one of them. `404` when it is not open or belongs to somebody else |
+| `POST`   | `/api/auth/sessions/sign-out-others` | End all but the current one. Returns how many were ended (`ended`)     |
+
+Each session has an `id`, the `browser` and `system` it was opened with (`null` when unknown), `signedInAt`, `lastUsedAt` (exact to about ten minutes) and `current`. The answer never contains a token or an address. API keys are not sessions: revoke them on their own.
+
 ## API Keys
 
 A personal API key starts with `ew_live_` and works in place of a session token, in `Authorization: Bearer` or in an `x-api-key` header. An account holds at most 10 keys that have not expired.
@@ -134,6 +144,10 @@ Send the token as `Authorization: Bearer ew_rly_…`. It expires on its own; a r
 | `GET`  | `/api/auth/profile`       | Get the profile of the caller   |
 | `GET`  | `/api/auth/profile/fresh` | Get fresh profile from database |
 | `PUT`  | `/api/auth/profile`       | Update profile information      |
+
+`GET /api/auth/profile/fresh` has `timezone`, the zone chosen under **Settings → Profile → Time zone** (`Asia/Tokyo`, `UTC`), or `null` when none was chosen. It is set with `PUT /api/notifications/preferences/quiet-hours`.
+
+`GET /api/auth/profile/fresh` carries `hasPassword`: `false` when the account has no password to change, as after signing up with GitHub. `POST /api/auth/forgot-password` then mails the link that sets one.
 
 `PUT /api/auth/profile` takes an optional `locale`, the language of the emails sent to the caller: `en`, `ar`, `bg`, `de`, `es`, `fr`, `he`, `hi`, `id`, `it`, `ja`, `ko`, `nl`, `pl`, `pt`, `ru`, `th`, `tr`, `uk`, `vi` or `zh`. Any other value answers `400`. A client can also send the language in the `x-ever-locale` header when it registers or signs in. See [Languages](./mail.md#languages).
 

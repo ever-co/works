@@ -7,6 +7,7 @@ import {
     type ResearchProviderId,
 } from '@ever-works/contracts';
 import { useTranslations } from 'next-intl';
+import { toast } from 'sonner';
 import { AlertTriangle, CheckCircle2, Plug, Plus, Trash2, XCircle } from 'lucide-react';
 import {
     createMcpConnectionAction,
@@ -16,6 +17,10 @@ import {
     updateMcpConnectionAction,
 } from '@/app/actions/mcp-connections';
 import type { McpConnection, McpManualTransport } from '@/lib/api/mcp-connections';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
+import { readableErrorMessage } from '@/lib/readable-error-message';
+import { connectionRowId } from '@/lib/skill-readiness';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Switch } from '@/components/ui/switch';
@@ -29,6 +34,8 @@ import {
     sendsCredentialsUnencrypted,
     type HealthTone,
 } from './mcp-connection-health.shared';
+import { usePageRows } from '@/lib/hooks/use-page-rows';
+import { PageListLoadFailed } from '@/components/common/ListLoadFailed';
 import { useDateTimeText } from '@/components/ui/show-datetime';
 
 /** Pill colours per health tone — the palette the row's other status text already uses. */
@@ -40,7 +47,8 @@ const HEALTH_TONE_CLASS: Record<HealthTone, string> = {
 };
 
 interface Props {
-    initial: McpConnection[];
+    /** `null` when the list could not be read. */
+    initial: McpConnection[] | null;
 }
 
 interface TestState {
@@ -64,8 +72,10 @@ interface TestState {
  */
 export function McpConnectionsClient({ initial }: Props) {
     const t = useTranslations('dashboard.settings.connections');
+    const answerOf = useAnswerOf();
     const dateTimeText = useDateTimeText();
-    const [rows, setRows] = useState(initial);
+    const { rows, setRows, replaceRows, isMissing } = usePageRows(initial);
+    const hasNoRows = !isMissing && rows.length === 0;
     const [showForm, setShowForm] = useState(false);
     const [pending, startTransition] = useTransition();
     const [busyId, setBusyId] = useState<string | null>(null);
@@ -83,7 +93,16 @@ export function McpConnectionsClient({ initial }: Props) {
 
     const refresh = async () => {
         const next = await listMcpConnectionsAction();
-        setRows(next.data);
+        replaceRows(next.data);
+    };
+
+    /** The change is saved by now, so a list that can't be read again must not look like a failed one. */
+    const showChange = async (change: (current: McpConnection[]) => McpConnection[]) => {
+        try {
+            await refresh();
+        } catch {
+            setRows(change);
+        }
     };
 
     const clearForm = () => {
@@ -108,7 +127,7 @@ export function McpConnectionsClient({ initial }: Props) {
                         : headerName.trim() && headerValue
                           ? { [headerName.trim()]: headerValue }
                           : undefined;
-                await createMcpConnectionAction({
+                const added = await createMcpConnectionAction({
                     name: name.trim(),
                     url: url.trim(),
                     transport,
@@ -116,9 +135,9 @@ export function McpConnectionsClient({ initial }: Props) {
                     researchProvider: provider,
                 });
                 clearForm();
-                await refresh();
+                await showChange((current) => [...current, added]);
             } catch (err) {
-                setFormError(err instanceof Error ? err.message : String(err));
+                setFormError(readableErrorMessage(err, t('addFailed')));
             }
         });
     };
@@ -128,8 +147,17 @@ export function McpConnectionsClient({ initial }: Props) {
         startTransition(() => {
             void (async () => {
                 try {
-                    await updateMcpConnectionAction(row.id, { enabled: !row.enabled });
-                    await refresh();
+                    const enabled = !row.enabled;
+                    const result = await answerOf(updateMcpConnectionAction(row.id, { enabled }), {
+                        canRepeat: true,
+                    });
+                    if (isLostAnswer(result)) {
+                        toast.error(result.error);
+                        return;
+                    }
+                    await showChange((current) =>
+                        current.map((one) => (one.id === row.id ? { ...one, enabled } : one)),
+                    );
                 } finally {
                     setBusyId(null);
                 }
@@ -142,7 +170,13 @@ export function McpConnectionsClient({ initial }: Props) {
         startTransition(() => {
             void (async () => {
                 try {
-                    const result = await testMcpConnectionAction(row.id);
+                    const result = await answerOf(testMcpConnectionAction(row.id), {
+                        canRepeat: true,
+                    });
+                    if (isLostAnswer(result)) {
+                        toast.error(result.error);
+                        return;
+                    }
                     setTestResults((prev) => ({
                         ...prev,
                         [row.id]: result.ok
@@ -155,7 +189,7 @@ export function McpConnectionsClient({ initial }: Props) {
                               }
                             : { ok: false, message: result.error ?? t('testFailed') },
                     }));
-                    await refresh();
+                    await showChange((current) => current);
                 } finally {
                     setBusyId(null);
                 }
@@ -168,8 +202,12 @@ export function McpConnectionsClient({ initial }: Props) {
         startTransition(() => {
             void (async () => {
                 try {
-                    await deleteMcpConnectionAction(row.id);
-                    await refresh();
+                    const result = await answerOf(deleteMcpConnectionAction(row.id));
+                    if (isLostAnswer(result)) {
+                        toast.error(result.error);
+                        return;
+                    }
+                    await showChange((current) => current.filter((one) => one.id !== row.id));
                 } finally {
                     setBusyId(null);
                 }
@@ -320,17 +358,23 @@ export function McpConnectionsClient({ initial }: Props) {
             )}
 
             <section className="rounded-xl border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark divide-y divide-border/40 dark:divide-border-dark/40">
-                {rows.length === 0 ? (
+                {isMissing && <PageListLoadFailed list="connections" className="m-4" />}
+                {hasNoRows && (
                     <div className="p-6 text-center text-xs text-text-muted dark:text-text-muted-dark">
                         {t('empty')}
                     </div>
-                ) : (
+                )}
+                {rows.length > 0 &&
                     rows.map((row) => {
                         const test = testResults[row.id];
                         const health = rowHealth(row);
                         const hintKey = healthHintKey(row);
                         return (
-                            <article key={row.id} className="p-4 flex items-start gap-3">
+                            <article
+                                key={row.id}
+                                id={connectionRowId(row.name)}
+                                className="p-4 flex items-start gap-3 scroll-mt-6"
+                            >
                                 <Plug className="w-4 h-4 mt-0.5 text-primary shrink-0" />
                                 <div className="min-w-0 flex-1">
                                     <div
@@ -440,8 +484,7 @@ export function McpConnectionsClient({ initial }: Props) {
                                 </div>
                             </article>
                         );
-                    })
-                )}
+                    })}
             </section>
         </div>
     );

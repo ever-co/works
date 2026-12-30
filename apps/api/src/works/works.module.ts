@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
 import { WorkSiController, WorkSiVisitorController } from './work-si.controller';
 import { DistributedTaskLockService } from '@ever-works/agent/cache';
-import { KnowledgeBaseModule, WorkModule } from '@ever-works/agent/services';
+import { KnowledgeBaseModule, OrgMemoryGroupsModule, WorkModule } from '@ever-works/agent/services';
 import { DatabaseModule } from '@ever-works/agent/database';
 import { AuthModule } from '@src/auth';
 import { CacheEntryRepository } from '@ever-works/agent/cache';
@@ -10,6 +10,7 @@ import { WebsiteGeneratorModule } from '@ever-works/agent/generators';
 import { FacadesModule } from '@ever-works/agent/facades';
 import { SubscriptionsModule } from '@ever-works/agent/subscriptions';
 import { ActivityLogModule } from '@ever-works/agent/activity-log';
+import { NotificationsModule } from '@ever-works/agent/notifications';
 import { ItemsGeneratorModule } from '@ever-works/agent/items-generator';
 import { ActivityFeedModule } from './activity-feed/activity-feed.module';
 import { OrganizationsModule } from '../organizations/organizations.module';
@@ -50,6 +51,7 @@ import { AppEnvModule } from '@ever-works/agent/app-env';
 // The same static module `TriggerInternalModule` and `AppDeployRequestModule` import, so the routes, the
 // Deploy preflight and the worker relays share ONE service and one row store.
 import { AppDependenciesModule } from '@ever-works/agent/app-dependencies';
+import { WorkMetricsModule } from '@ever-works/agent/work-metrics';
 
 // Controllers
 import { WorksController } from './works.controller';
@@ -65,10 +67,12 @@ import { WorkAppRuntimeController } from './work-app-runtime.controller';
 // APW-09 T10/T19 (lane aw-upstream-prs) — `/api/works/:id/upstream-pull-requests[...]`. Its
 // services come from `UpstreamPullRequestsModule`, already imported below for `WorkEvolveController`.
 import { UpstreamPullRequestsController } from './upstream-pull-requests.controller';
+import { UpstreamPrStatusCronService } from './upstream-pr-status-cron.service';
 // Lane aw-ops — refresh status, logs, run a job, run smoke checks, the Deployment history.
 import { WorkAppOpsController } from './work-app-ops.controller';
 import { WorkEvolveController } from './work-evolve.controller';
 import { WorkCostController } from './work-cost.controller';
+import { WorkMetricsController } from './work-metrics.controller';
 import { UpstreamPullRequestsModule } from '@ever-works/agent/upstream-pull-requests';
 import { WorkAppSpecController } from './work-app-spec.controller';
 import { WorkAppEnvController } from './work-app-env.controller';
@@ -83,6 +87,7 @@ import { AppsCatalogController } from './apps-catalog.controller';
 import { AppsCatalogLicensesController } from './apps-catalog-licenses.controller';
 import { AppsCatalogManifestService } from './apps-catalog-manifest.service';
 import { MarketplaceInstallClaimService } from './marketplace-install-claim.service';
+import { StartFilesService } from './start-files.service';
 // APW-03 T30 (lane aw-blueprints) — the hourly Blueprint upgrade-notice pass.
 import { AppsCatalogUpgradeNoticeCronService } from './apps-catalog-upgrade-notice-cron.service';
 import { WorkRunsController } from './work-runs.controller';
@@ -98,6 +103,7 @@ import { WorkCampaignsController } from './work-campaigns.controller';
 // EW-P2-4 — the repo-less Project Work kind's create route.
 import { WorkProjectsController } from './work-projects.controller';
 import { ExistingWebsiteLinkController } from './existing-website-link.controller';
+import { WorkSiteContentController } from './work-site-content.controller';
 
 // Services
 import { WorksTemplateCatalogService } from './works-template-catalog.service';
@@ -105,6 +111,7 @@ import { ExistingWebsiteLinkService } from './existing-website-link.service';
 
 // Tasks
 import { WorkCleanupService } from './tasks/work-cleanup.service';
+import { WorkItemsSavedListener } from './tasks/work-items-saved.listener';
 import { WebsiteTemplateSchedulerService } from './tasks/website-template-scheduler.service';
 import { CommunityPrSchedulerService } from './tasks/community-pr-scheduler.service';
 import { ComparisonSchedulerService } from './tasks/comparison-scheduler.service';
@@ -127,9 +134,12 @@ import { WorkScheduleDispatcherCronService } from './tasks/work-schedule-dispatc
         FacadesModule,
         SubscriptionsModule,
         ActivityLogModule,
+        NotificationsModule,
         ItemsGeneratorModule,
         ActivityFeedModule,
         KnowledgeBaseModule,
+        // The Missions and Teams the Memory page can be narrowed to.
+        OrgMemoryGroupsModule,
         // Provides OrganizationMembershipService — the reusable
         // tenant-ownership guard OrgKbController uses to authorize its
         // raw `/api/organizations/:orgId/...` routes.
@@ -177,6 +187,8 @@ import { WorkScheduleDispatcherCronService } from './tasks/work-schedule-dispatc
         // APW-09 (lane aw-ai) — `UpstreamPullRequestOpenService` for
         // `POST /api/works/:id/upstream-pr`. The same module instance `ApiModule` imports.
         UpstreamPullRequestsModule,
+        // `WorkMetricsService` for `GET /api/works/:id/metrics`.
+        WorkMetricsModule,
     ],
     providers: [
         CacheEntryRepository,
@@ -189,12 +201,17 @@ import { WorkScheduleDispatcherCronService } from './tasks/work-schedule-dispatc
         // Whether `POST /api/works` may keep the marketplace install a request names
         // (off by default: `EVER_CONNECT_BLUEPRINT_HANDOFF_ENABLED`).
         MarketplaceInstallClaimService,
+        // Files attached on the home page, for `POST /api/works/quick-create`.
+        StartFilesService,
         // APW-03 T30 — `blueprintLatestVersion` + `app.blueprint.upgrade_available`,
         // hourly at `APPS_CATALOG_REFRESH_CRON`, one replica per tick (the lock below).
         AppsCatalogUpgradeNoticeCronService,
+        // APW-09 T18 — merged or closed upstream pull requests, when Trigger.dev is not the runtime.
+        UpstreamPrStatusCronService,
         WorksTemplateCatalogService,
         ExistingWebsiteLinkService,
         WorkCleanupService,
+        WorkItemsSavedListener,
         WebsiteTemplateSchedulerService,
         CommunityPrSchedulerService,
         ComparisonSchedulerService,
@@ -276,6 +293,8 @@ import { WorkScheduleDispatcherCronService } from './tasks/work-schedule-dispatc
         // APW-08 T56 (lane B2) — `GET /api/works/:id/cost`: the month's spend against the Work's
         // own budget. PluginUsageRepository + WorkBudgetRepository come from DatabaseModule.
         WorkCostController,
+        // `GET /api/works/:id/metrics`: the numbers on the Overview tiles.
+        WorkMetricsController,
         // Wave 4 M3 — per-Work AgentRun summary counts.
         WorkRunsController,
         // Wave 7 feature h (v1) — open PRs across the Work's repos.
@@ -294,6 +313,7 @@ import { WorkScheduleDispatcherCronService } from './tasks/work-schedule-dispatc
         WorkCampaignsController,
         WorkProjectsController,
         ExistingWebsiteLinkController,
+        WorkSiteContentController,
         WorkPromptTopicController,
     ],
 })

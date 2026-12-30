@@ -2,9 +2,15 @@ import * as fs from 'node:fs/promises';
 import * as os from 'node:os';
 import * as path from 'node:path';
 import * as yaml from 'yaml';
-import { BadRequestException, NotFoundException } from '@nestjs/common';
+import {
+    BadRequestException,
+    ConflictException,
+    NotFoundException,
+    ServiceUnavailableException,
+} from '@nestjs/common';
 import { KnowledgeBaseGitMirrorService } from '../knowledge-base-git-mirror.service';
 import { WorkKnowledgeDocument } from '../../entities/work-knowledge-document.entity';
+import { dataCheckoutOf, inTurnOnSharedCheckout } from '../../utils/shared-checkout.utils';
 import {
     KbDecisionStatus,
     KbDocumentClass,
@@ -565,6 +571,20 @@ describe('KnowledgeBaseGitMirrorService', () => {
             );
         });
 
+        it('writes nothing for a document that is archived by now', async () => {
+            const archived = buildOrgDoc({ status: KbDocumentStatus.ARCHIVED });
+            documentRepository.findOrgById = jest.fn().mockResolvedValue(archived);
+            await service.materializeOrgDocument(WORK_ID, ORG_ID, ORG_DOC_ID);
+            expect(gitFacade.commit).not.toHaveBeenCalled();
+        });
+
+        it('writes nothing for a document that waits for a review', async () => {
+            const proposed = buildOrgDoc({ reviewState: KbReviewState.PROPOSED });
+            documentRepository.findOrgById = jest.fn().mockResolvedValue(proposed);
+            await service.materializeOrgDocument(WORK_ID, ORG_ID, ORG_DOC_ID);
+            expect(gitFacade.commit).not.toHaveBeenCalled();
+        });
+
         it('throws NotFoundException when the org doc no longer exists', async () => {
             documentRepository.findOrgById = jest.fn().mockResolvedValue(null);
 
@@ -659,6 +679,31 @@ describe('KnowledgeBaseGitMirrorService', () => {
             );
         });
 
+        it('leaves the text of another document of the organization at the same path', async () => {
+            const organizationId = '00000000-0000-0000-0000-000000000003';
+            workRepository.findById.mockResolvedValue(buildWork({ organizationId }));
+            const remaining = buildDoc({
+                id: '00000000-0000-0000-0000-000000000021',
+                workId: null,
+                organizationId,
+                path: 'legal/terms.md',
+                metadata: { body: 'The other terms.' },
+            });
+            documentRepository.listInheritableForOrg = jest.fn().mockResolvedValue([remaining]);
+
+            await service.removeOrgDocument(WORK_ID, {
+                documentId: '00000000-0000-0000-0000-000000000020',
+                path: 'legal/terms.md',
+                class: 'legal',
+            });
+
+            const body = await fs.readFile(
+                path.join(tempDir, '.content/kb/.org/legal/terms.md'),
+                'utf-8',
+            );
+            expect(body).toBe('The other terms.');
+        });
+
         it('is idempotent when the overlay files are already gone', async () => {
             await service.removeOrgDocument(WORK_ID, {
                 documentId: '00000000-0000-0000-0000-000000000020',
@@ -728,6 +773,7 @@ describe('KnowledgeBaseGitMirrorService', () => {
                 expect.objectContaining({
                     metadata: expect.objectContaining({ body: '# Older brand voice\n' }),
                 }),
+                { expectedRevision: 1 },
             );
         });
 
@@ -750,6 +796,188 @@ describe('KnowledgeBaseGitMirrorService', () => {
 
             expect(result.restored).toBe(false);
             expect(documentRepository.update).not.toHaveBeenCalled();
+            expect(gitFacade.cloneOrPull).not.toHaveBeenCalled();
+        });
+
+        describe('the text it replaces', () => {
+            const OLD_TEXT = '# Older brand voice\n';
+            const CURRENT_TEXT = '# Brand voice\n\nClear, confident, never breathless.';
+            const NEW_SHA = 'feedface00000000000000000000000000000000';
+
+            /** What Git holds: the old version, and the newest one unless a test changes it. */
+            function gitHolds(newest: string | null) {
+                const git = { newest };
+                gitFacade.getFileContent.mockImplementation(
+                    async (
+                        _owner: string,
+                        _repo: string,
+                        file: string,
+                        _o: unknown,
+                        ref?: string,
+                    ) => {
+                        if (file.endsWith('.yml')) return null;
+                        const text = ref === COMMIT_SHA ? OLD_TEXT : git.newest;
+                        return text === null ? null : { content: text, encoding: 'utf-8' };
+                    },
+                );
+                return git;
+            }
+
+            function restore() {
+                return service.restoreDocumentFromGit(WORK_ID, DOC_ID, COMMIT_SHA);
+            }
+
+            function restoredTexts(): unknown[] {
+                return documentRepository.update.mock.calls
+                    .map(([, patch]: [string, { metadata?: { body?: unknown } }]) => patch.metadata)
+                    .filter(Boolean)
+                    .map((metadata: { body?: unknown }) => metadata.body);
+            }
+
+            it('is copied to Git first when Git does not have it yet', async () => {
+                gitHolds('# Brand voice\n');
+                gitFacade.commit.mockResolvedValue(NEW_SHA);
+                const steps: string[] = [];
+                gitFacade.push.mockImplementation(async () => {
+                    const file = path.join(tempDir, '.content/kb/brand/voice.md');
+                    steps.push(`pushed: ${await fs.readFile(file, 'utf-8')}`);
+                });
+                documentRepository.update.mockImplementation(
+                    async (_id: string, patch: { metadata?: { body: string } }) => {
+                        if (patch.metadata) steps.push(`restored: ${patch.metadata.body}`);
+                        return buildDoc();
+                    },
+                );
+
+                expect((await restore()).restored).toBe(true);
+
+                expect(steps).toEqual([`pushed: ${CURRENT_TEXT}`, `restored: ${OLD_TEXT}`]);
+            });
+
+            it('is not copied again when the newest version is that text', async () => {
+                gitHolds(CURRENT_TEXT);
+
+                expect((await restore()).restored).toBe(true);
+
+                expect(gitFacade.cloneOrPull).not.toHaveBeenCalled();
+                expect(restoredTexts()).toEqual([OLD_TEXT]);
+            });
+
+            it('needs no copy when there is none', async () => {
+                gitHolds(null);
+                documentRepository.findById.mockResolvedValue(buildDoc({ metadata: {} }));
+
+                expect((await restore()).restored).toBe(true);
+
+                expect(gitFacade.cloneOrPull).not.toHaveBeenCalled();
+            });
+
+            it('stays when it cannot be copied to Git', async () => {
+                gitHolds('# Brand voice\n');
+                gitFacade.push.mockRejectedValue(new Error('remote rejected'));
+
+                await expect(restore()).rejects.toBeInstanceOf(ServiceUnavailableException);
+
+                expect(restoredTexts()).toEqual([]);
+            });
+
+            it('stays when the copy says there was nothing to do, but Git has another text', async () => {
+                gitHolds('# Brand voice\n');
+                gitFacade.getStatus.mockResolvedValue([]);
+
+                await expect(restore()).rejects.toBeInstanceOf(ServiceUnavailableException);
+
+                expect(restoredTexts()).toEqual([]);
+            });
+
+            it('waits until an item change is done with the shared copy of the repository', async () => {
+                const git = gitHolds('# Brand voice\n');
+                const copy = { branch: 'main' };
+                gitFacade.cloneOrPull.mockImplementation(async () => {
+                    copy.branch = 'main';
+                    return tempDir;
+                });
+                gitFacade.push.mockImplementation(async () => {
+                    git.newest = CURRENT_TEXT;
+                });
+                let finishItem = () => {};
+                const itemIsWritten = new Promise<void>((resolve) => {
+                    finishItem = resolve;
+                });
+                const branchOfItem = inTurnOnSharedCheckout(
+                    dataCheckoutOf(buildWork()),
+                    async () => {
+                        copy.branch = 'add-new-cafe';
+                        await itemIsWritten;
+                        return copy.branch;
+                    },
+                );
+
+                const restored = restore();
+                await new Promise((resolve) => setTimeout(resolve, 50));
+                finishItem();
+
+                expect(await branchOfItem).toBe('add-new-cafe');
+                expect((await restored).restored).toBe(true);
+                expect(gitFacade.push).toHaveBeenCalledTimes(1);
+            });
+
+            it('stays in an App Work, whose documents are not copied to Git', async () => {
+                gitHolds('# Brand voice\n');
+                workRepository.findById.mockResolvedValue(buildWork({ kind: 'app' }));
+
+                await expect(restore()).rejects.toBeInstanceOf(ConflictException);
+
+                expect(gitFacade.cloneOrPull).not.toHaveBeenCalled();
+                expect(restoredTexts()).toEqual([]);
+            });
+
+            it('may have been copied by the regular run in the meantime', async () => {
+                const git = gitHolds('# Brand voice\n');
+                gitFacade.push.mockImplementation(async () => {
+                    git.newest = CURRENT_TEXT;
+                    throw new Error('remote rejected');
+                });
+
+                expect((await restore()).restored).toBe(true);
+
+                expect(restoredTexts()).toEqual([OLD_TEXT]);
+            });
+
+            it('stays when somebody saved another text while it was copied', async () => {
+                gitHolds(CURRENT_TEXT);
+                const newer = buildDoc({ metadata: { body: 'A new paragraph.' }, revision: 2 });
+                documentRepository.findById
+                    .mockResolvedValueOnce(buildDoc())
+                    .mockResolvedValue(newer);
+
+                await expect(restore()).rejects.toBeInstanceOf(ConflictException);
+
+                expect(restoredTexts()).toEqual([]);
+            });
+
+            it('stays when somebody locked the document while it was copied', async () => {
+                gitHolds(CURRENT_TEXT);
+                documentRepository.findById
+                    .mockResolvedValueOnce(buildDoc())
+                    .mockResolvedValue(buildDoc({ locked: true }));
+
+                await expect(restore()).rejects.toBeInstanceOf(ConflictException);
+
+                expect(restoredTexts()).toEqual([]);
+            });
+
+            it('says so when the row moved on in the very last moment', async () => {
+                gitHolds(CURRENT_TEXT);
+                documentRepository.findById.mockResolvedValue(buildDoc({ revision: 7 }));
+                documentRepository.update.mockResolvedValue(null);
+
+                await expect(restore()).rejects.toBeInstanceOf(ConflictException);
+
+                expect(documentRepository.update).toHaveBeenCalledWith(DOC_ID, expect.anything(), {
+                    expectedRevision: 7,
+                });
+            });
         });
     });
 
@@ -964,6 +1192,14 @@ describe('KnowledgeBaseGitMirrorService', () => {
         });
 
         describe('read side — restoreDocumentFromGit', () => {
+            beforeEach(() => {
+                // The newest version in Git is the text the row has, so there is nothing to copy first.
+                gitFacade.getFileContent.mockResolvedValue({
+                    content: '# Brand voice\n\nClear, confident, never breathless.',
+                    encoding: 'utf-8',
+                });
+            });
+
             it('restores decision status + review state alongside the body', async () => {
                 documentRepository.findById.mockResolvedValue(buildDecisionDoc());
                 gitFacade.getFileContent

@@ -375,6 +375,21 @@ describe('ClaudeManagedAgentPlugin — persistent control plane (default)', () =
 		expect(sessionAgent.type).toBe('agent_with_overrides');
 		expect(sessionAgent.system).toContain('<agent_memory>remember this</agent_memory>');
 	});
+
+	it('gives the Knowledge Base text of the Work to the session, not to the persistent agent', async () => {
+		primeSingleSessionRun();
+		const plugin = new ClaudeManagedAgentPlugin();
+		const { context } = createContextStub({ apiKey: 'sk-test' });
+		await plugin.onLoad(context);
+		const options = execOptions() as { execContext: Record<string, unknown> };
+		options.execContext.kbPrompt = '<kb>brand voice</kb>';
+
+		await plugin.execute(WORK, { prompt: 'generate', config: {} } as never, EXISTING, options as never);
+
+		expect(sdkMocks.agentsCreate.mock.calls[0][0].system).not.toContain('brand voice');
+		const sessionAgent = sdkMocks.sessionsCreate.mock.calls[0][0].agent;
+		expect(sessionAgent.system).toContain('<kb>brand voice</kb>');
+	});
 });
 
 describe('ClaudeManagedAgentPlugin — ephemeral fallback (reuseControlPlane: false)', () => {

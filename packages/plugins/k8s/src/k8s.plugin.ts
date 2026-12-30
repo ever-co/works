@@ -409,6 +409,18 @@ interface DeployOptions {
 	/** Full commit SHA — used only as a pod annotation to force a rollout, never as the image tag. */
 	revision?: string;
 	/**
+	 * A full commit id of the website repository: deploy the image CI built of that commit
+	 * (`:sha-<commit>`) in place of the branch's newest one. When the registry does not show that
+	 * image, the deploy ends with an error and the branch's image is not used in its place. Needs
+	 * `pinImageDigest` and the GitHub registry.
+	 */
+	imageCommit?: string;
+	/**
+	 * The newest commit of the deployed branch. The result names it as `commitSha` only when the
+	 * deployed image is the one of that commit: CI may still be building it.
+	 */
+	branchCommit?: string;
+	/**
 	 * The deploying Work's id (UUID) and the platform environment (`prod`, `stage`, `dev`), stamped
 	 * on every object and on the pod template as `ever-works.io/work-uuid` and
 	 * `ever-works.io/environment` (see `DeploymentLookupContext`). The Work-delete teardown keeps an
@@ -1288,7 +1300,11 @@ export class KubernetesPlugin implements IPlugin, IDeploymentPlugin {
 		};
 		const visibility: ResolvedImageVisibility = provider.resolveVisibility(registry, registryCtx);
 		const imageBase = provider.imageBase(registry, registryCtx);
-		const image = `${imageBase}/${imageName}:${gitSha}`;
+		const imageOfCommit = (commit: string) => `${imageBase}/${imageName}:sha-${sanitiseDockerTag(commit)}`;
+		let image = `${imageBase}/${imageName}:${gitSha}`;
+		if (opts.imageCommit) {
+			image = imageOfCommit(opts.imageCommit);
+		}
 
 		const ingressClass = settings.ingressClass;
 		const controller = await this.controllerForClassName(kubeconfig, settings.kubeContext, ingressClass);
@@ -1303,16 +1319,31 @@ export class KubernetesPlugin implements IPlugin, IDeploymentPlugin {
 		// image already on the node. A failed lookup keeps the tag and `Always`.
 		let deployImage = image;
 		let imagePullPolicy = opts.imagePullPolicy;
+		let deployedCommit: string | undefined;
 		if (opts.pinImageDigest && !opts.imagePullPolicy && registry.kind === 'github') {
 			const password = pullCreds ? (opts.githubReadPackagesToken ?? '') : '';
-			const digest = await this.imageDigestResolver(
-				image,
-				pullCreds && password ? { username: pullCreds.username, password } : undefined
-			);
+			const credentials = pullCreds && password ? { username: pullCreds.username, password } : undefined;
+			const digest = await this.imageDigestResolver(image, credentials);
 			if (digest) {
 				deployImage = `${imageBase}/${imageName}@${digest}`;
 				imagePullPolicy = 'IfNotPresent';
+				deployedCommit = opts.imageCommit;
 			}
+			if (digest && !opts.imageCommit && opts.branchCommit) {
+				const digestOfCommit = await this.imageDigestResolver(imageOfCommit(opts.branchCommit), credentials);
+				if (digestOfCommit === digest) {
+					deployedCommit = opts.branchCommit;
+				}
+			}
+		}
+		if (opts.imageCommit && !deployedCommit) {
+			return {
+				id: makeDeploymentId(namespace, slug),
+				status: 'error',
+				error: 'The image of this version was not found in the registry, so the website was left as it is.',
+				createdAt,
+				completedAt: new Date().toISOString()
+			};
 		}
 
 		try {
@@ -1420,6 +1451,7 @@ export class KubernetesPlugin implements IPlugin, IDeploymentPlugin {
 				id: makeDeploymentId(namespace, slug),
 				status: 'deploying',
 				url: hosts.length > 0 ? `https://${hosts[0]}` : undefined,
+				commitSha: deployedCommit,
 				createdAt
 			};
 		} catch (err) {

@@ -18,7 +18,11 @@ import {
 import { CurrentUser } from '../auth/decorators/user.decorator';
 import type { AuthenticatedUser } from '../auth/types/auth.types';
 import { requireHumanSession } from '../auth/machine-principal';
-import { ApproveAllAgentApprovalsDto, ListAgentApprovalsQueryDto } from './dto/agent-approval.dto';
+import {
+    ApproveAgentApprovalDto,
+    ApproveAllAgentApprovalsDto,
+    ListAgentApprovalsQueryDto,
+} from './dto/agent-approval.dto';
 
 /**
  * Agent Action Approval Queue — API surface.
@@ -101,16 +105,20 @@ export class AgentApprovalsController {
 
     @Post(':id/approve')
     @ApiOperation({
-        summary: 'Approve a pending proposal (records the decision; 409 if already decided)',
+        summary:
+            'Approve a pending proposal (records the decision; 409 if already decided). An action that was stopped by its safety level is then carried out once: see `executionState`. A 409 with `code: held_action_changed` means that something changed since; send its `staleReason` as `confirmedChange` to approve all the same.',
     })
     @HttpCode(HttpStatus.OK)
     @Throttle({ long: { limit: 30, ttl: 60_000 } })
     async approve(
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id', ParseUUIDPipe) id: string,
+        @Body() body: ApproveAgentApprovalDto = {},
     ): Promise<AgentActionProposalDto> {
         requireHumanSession(auth, 'approve an agent proposal');
-        return this.service.decide(auth.userId, id, 'approved');
+        const { confirmedChange } = body;
+        if (!confirmedChange) return this.service.decide(auth.userId, id, 'approved');
+        return this.service.decide(auth.userId, id, 'approved', { confirmedChange });
     }
 
     @Post(':id/reject')

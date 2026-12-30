@@ -22,7 +22,7 @@ function card(overrides: Partial<OnboardingCard<string>>): OnboardingCard<string
     return {
         choice: 'user-github',
         title: 'Your GitHub',
-        description: 'Push work repos to your own GitHub account or org.',
+        description: 'Push Work repos to your own GitHub account or org.',
         default: false,
         available: true,
         badges: [],
@@ -50,7 +50,7 @@ describe('the choice cards of the setup wizard', () => {
         const [open] = cardTexts('en')('storage', [card({ ...managed, available: true })]);
         const [planned] = cardTexts('en')('storage', [card({ ...managed, available: false })]);
 
-        expect(open.description).toBe('Push your work repos to a managed Ever Works GitHub org.');
+        expect(open.description).toBe('Push your Work repos to a managed Ever Works GitHub org.');
         expect(planned.description).toMatch(/^Coming soon/);
     });
 
@@ -59,7 +59,7 @@ describe('the choice cards of the setup wizard', () => {
             choice: 'ever-works',
             title: 'Ever Works',
             description:
-                'Deploy to the Ever Works tenant cluster (up to 7 active works per account).',
+                'Deploy to the Ever Works tenant cluster (up to 7 active Works per account).',
         });
         const [shown] = cardTexts('de')('deploy', [hosted]);
 

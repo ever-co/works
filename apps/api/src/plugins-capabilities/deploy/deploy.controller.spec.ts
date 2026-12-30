@@ -33,6 +33,7 @@ jest.mock('@ever-works/agent/events', () => ({
         constructor(public readonly payload: unknown) {}
     },
 }));
+jest.mock('@ever-works/agent/cache', () => ({ DistributedTaskLockService: class {} }));
 jest.mock('./site-rebuild.service', () => ({ SiteRebuildService: class {} }));
 jest.mock('../../auth', () => ({
     AuthSessionGuard: class {},
@@ -42,6 +43,7 @@ jest.mock('../../auth', () => ({
 import { BadRequestException, ServiceUnavailableException } from '@nestjs/common';
 import { PlatformDomainNotAllowedError } from '@ever-works/agent/utils';
 import { DeployController } from './deploy.controller';
+import { WebsiteRollbackService } from './website-rollback.service';
 import type { DeployFacadeService } from '@ever-works/agent/facades';
 import type { WorkOwnershipService } from '@ever-works/agent/services';
 import type { ActivityLogService } from '@ever-works/agent/activity-log';
@@ -81,7 +83,9 @@ describe('DeployController', () => {
     let deploymentRepository: {
         findById: jest.Mock;
         findByWork: jest.Mock;
+        findLatest: jest.Mock;
     };
+    let rollbackLocks: { runExclusive: jest.Mock };
     let activityLogService: { log: jest.Mock };
     let workRuntimeEnvService: {
         getDatabaseUrl: jest.Mock;
@@ -157,6 +161,13 @@ describe('DeployController', () => {
         deploymentRepository = {
             findById: jest.fn(),
             findByWork: jest.fn().mockResolvedValue([]),
+            findLatest: jest.fn().mockResolvedValue(null),
+        };
+        rollbackLocks = {
+            runExclusive: jest.fn(async (_key: string, start: () => Promise<unknown>) => ({
+                acquired: true,
+                result: await start(),
+            })),
         };
         activityLogService = { log: jest.fn().mockResolvedValue(undefined) };
 
@@ -199,6 +210,11 @@ describe('DeployController', () => {
             userRepository as never,
             dbProvisionService as never,
             siteRebuildService as never,
+            new WebsiteRollbackService(
+                deployService as never,
+                deploymentRepository as never,
+                rollbackLocks as never,
+            ),
         );
     });
 
@@ -673,6 +689,33 @@ describe('DeployController', () => {
             expect(activityLogService.log).not.toHaveBeenCalled();
         });
 
+        it('says why GitHub refused the start, with a code a screen can translate', async () => {
+            const work = buildWork({ user: { id: 'caller-1' }, deployProvider: 'vercel' });
+            ownershipService.ensureCanEdit.mockResolvedValue({ work, isCreator: true });
+            deployFacade.getAvailableProviders.mockReturnValue([
+                { id: 'vercel', name: 'Vercel', enabled: true },
+            ]);
+            deployFacade.isConfigured.mockResolvedValue(true);
+            deployFacade.validateToken.mockResolvedValue(true);
+            deployService.deploy.mockResolvedValue({
+                dispatched: false,
+                deploymentId: 'dep-1',
+                refusal: { reason: 'rate-limit', detail: 'API rate limit exceeded' },
+            });
+
+            await expect(controller.deploy(auth, dto, 'work-1')).rejects.toMatchObject({
+                status: 400,
+                response: {
+                    code: 'DEPLOY_START_REFUSED',
+                    reason: 'rate-limit',
+                    message: expect.stringMatching(
+                        /^Failed to initiate Vercel deployment\. .*Your pages were not changed\.$/,
+                    ),
+                },
+            });
+            expect(deploymentVerifier.startVerification).not.toHaveBeenCalled();
+        });
+
         it('rejects with failed-to-initiate message when deployService returns falsy', async () => {
             const work = buildWork({ user: { id: 'caller-1' }, deployProvider: 'vercel' });
             ownershipService.ensureCanEdit.mockResolvedValue({ work, isCreator: true });
@@ -741,6 +784,7 @@ describe('DeployController', () => {
 
             expect(deployService.deploy).toHaveBeenCalledWith('work-1', 'caller-1', {
                 teamScope: 'team-x',
+                requestedByUserId: 'caller-1',
             });
             expect(deploymentVerifier.startVerification).toHaveBeenCalledWith(
                 work,
@@ -781,6 +825,7 @@ describe('DeployController', () => {
 
             expect(deployService.deploy).toHaveBeenCalledWith('work-1', 'owner-1', {
                 teamScope: 'team-x',
+                requestedByUserId: 'caller-1',
             });
             expect(deploymentVerifier.startVerification).toHaveBeenCalledWith(
                 work,
@@ -2010,6 +2055,7 @@ describe('DeployController', () => {
                 branch: 'main',
                 commitSha: 'b'.repeat(40),
                 triggerSource: 'manual',
+                requestedByUserId: 'caller-1',
             });
             expect(deploymentVerifier.startVerification).toHaveBeenCalledWith(
                 work,
@@ -2041,7 +2087,7 @@ describe('DeployController', () => {
             expect(deployService.deploy).toHaveBeenCalledWith(
                 'work-1',
                 'owner-1',
-                expect.any(Object),
+                expect.objectContaining({ requestedByUserId: 'caller-1' }),
             );
             expect(activityLogService.log).toHaveBeenCalledWith(
                 expect.objectContaining({
@@ -2051,6 +2097,83 @@ describe('DeployController', () => {
                     details: { rolledBackFromDeploymentId: 'dep-old', deploymentId: 'dep-new' },
                 }),
             );
+        });
+
+        describe('rollback: nothing is started', () => {
+            const rollback = () =>
+                controller.rollback(auth, 'work-1', { deploymentId: 'dep-old' } as any);
+
+            function haveTarget(target: Record<string, unknown> = {}) {
+                const work = buildWork({ user: { id: 'caller-1' } });
+                ownershipService.ensureCanEdit.mockResolvedValue({ work, isCreator: true });
+                deploymentRepository.findById.mockResolvedValue({
+                    id: 'dep-old',
+                    workId: 'work-1',
+                    environment: 'production',
+                    branch: 'main',
+                    commitSha: 'b'.repeat(40),
+                    ...target,
+                });
+            }
+
+            it('when the deployment does not say which version it was', async () => {
+                haveTarget({ commitSha: null });
+
+                await expect(rollback()).rejects.toMatchObject({
+                    status: 400,
+                    response: { code: 'deployment_version_unknown' },
+                });
+                expect(deployService.deploy).not.toHaveBeenCalled();
+            });
+
+            it('while another deployment is running', async () => {
+                haveTarget();
+                deploymentRepository.findLatest.mockResolvedValue({
+                    createdAt: new Date(),
+                    isTerminal: () => false,
+                });
+
+                await expect(rollback()).rejects.toMatchObject({
+                    status: 409,
+                    response: { code: 'deployment_in_progress' },
+                });
+                expect(deployService.deploy).not.toHaveBeenCalled();
+            });
+
+            it('when somebody else pressed at the same time', async () => {
+                haveTarget();
+                rollbackLocks.runExclusive.mockResolvedValue({ acquired: false });
+
+                await expect(rollback()).rejects.toMatchObject({ status: 409 });
+                expect(deployService.deploy).not.toHaveBeenCalled();
+            });
+        });
+
+        it('rollback: says that the start file of the website is too old', async () => {
+            const work = buildWork({ user: { id: 'caller-1' } });
+            ownershipService.ensureCanEdit.mockResolvedValue({ work, isCreator: true });
+            deploymentRepository.findById.mockResolvedValue({
+                id: 'dep-old',
+                workId: 'work-1',
+                environment: 'production',
+                branch: 'main',
+                commitSha: 'b'.repeat(40),
+            });
+            deployService.deploy.mockResolvedValue({
+                dispatched: false,
+                deploymentId: 'dep-new',
+                refusal: {
+                    reason: 'workflow-rejected',
+                    detail: 'Unexpected inputs provided: ["commit_sha"]',
+                },
+            });
+
+            const attempt = controller.rollback(auth, 'work-1', { deploymentId: 'dep-old' } as any);
+
+            await expect(attempt).rejects.toMatchObject({
+                status: 400,
+                response: { code: 'website_start_file_too_old' },
+            });
         });
 
         it('batchDeploy: the verifier starts for the website Work only', async () => {

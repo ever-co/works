@@ -27,6 +27,9 @@ jest.mock('./config/constants', () => {
             appLauncher: {
                 isEnabled: () => agentConfig.appLauncher.isEnabled(),
             },
+            projectWorks: {
+                isEnabled: () => agentConfig.everWorks.projectWorks.enabled(),
+            },
             demo: {
                 isEnabled: () => agentConfig.demo.isEnabled(),
                 signUpUrl: () => agentConfig.demo.signUpUrl(),
@@ -111,6 +114,7 @@ describe('APIController', () => {
             'MAGIC_LINK_ENABLED',
             'ANONYMOUS_AUTH_ENABLED',
             'EVER_WORKS_APP_LAUNCHER_ENABLED',
+            'EVER_WORKS_PROJECT_WORKS_ENABLED',
             'DEMO',
             'DEMO_SIGN_UP_URL',
             'DEMO_SANDBOX_TTL_HOURS',
@@ -204,6 +208,21 @@ describe('APIController', () => {
             const r = controller.getConfig();
             expect((r.features as Record<string, boolean>).appLauncherEnabled).toBe(false);
         });
+
+        // Only the exact value the create route accepts: a "yes" here with a refusal there
+        // would offer a form that cannot be sent.
+        it.each([
+            ['true', true],
+            ['1', false],
+            ['TRUE', false],
+            [undefined, false],
+        ] as const)(
+            'with EVER_WORKS_PROJECT_WORKS_ENABLED=%p publishes features.projectWorksEnabled = %p',
+            (value, expected) => {
+                if (value !== undefined) process.env.EVER_WORKS_PROJECT_WORKS_ENABLED = value;
+                expect(controller.getConfig().features.projectWorksEnabled).toBe(expected);
+            },
+        );
 
         it('treats REQUIRE_EMAIL_VERIFICATION as default-true (only "false" opts out)', () => {
             expect(controller.getConfig().features.emailVerificationRequired).toBe(true);

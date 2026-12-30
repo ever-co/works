@@ -4,6 +4,7 @@ import { useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
 import { Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { useSettings } from './SettingsContext';
 import { rotateActivitySyncSecret, updateActivitySyncMode } from '@/app/actions/dashboard/works';
 import { useRouter } from '@/i18n/navigation';
@@ -23,6 +24,7 @@ const MODES: readonly Mode[] = ['pull', 'push', 'disabled'];
  */
 export function ActivitySyncSettings() {
     const t = useTranslations('dashboard.workDetail.settings.activitySync');
+    const answerOf = useAnswerOf();
     const relativeTimeText = useRelativeTimeText();
     const router = useRouter();
     const { context } = useSettings();
@@ -34,7 +36,9 @@ export function ActivitySyncSettings() {
     const handleModeChange = (next: Mode) => {
         if (next === currentMode) return;
         startTransition(async () => {
-            const result = await updateActivitySyncMode(work.id, next);
+            const result = await answerOf(updateActivitySyncMode(work.id, next), {
+                canRepeat: true,
+            });
             if (result.success) {
                 toast.success(t('modeUpdated', { mode: t(`modes.${next}.label`) }));
                 router.refresh();
@@ -48,7 +52,7 @@ export function ActivitySyncSettings() {
         if (!confirm(t('rotateConfirm'))) return;
         setRotating(true);
         try {
-            const result = await rotateActivitySyncSecret(work.id);
+            const result = await answerOf(rotateActivitySyncSecret(work.id));
             if (result.success) {
                 toast.success(t('rotateSuccess'));
                 router.refresh();

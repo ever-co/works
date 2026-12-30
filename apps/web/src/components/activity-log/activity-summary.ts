@@ -1,5 +1,6 @@
 import type { ActivityLogEntry } from '@/lib/api/activity-log';
 import { knowledgeActivitySentence, type KnowledgeSummaryKey } from './knowledge-activity-text';
+import { schedulesActivitySentence, type SchedulesSummaryKey } from './schedules-activity-text';
 
 type AccountSummaryKey =
     | 'account.signedIn'
@@ -9,6 +10,8 @@ type AccountSummaryKey =
     | 'account.accountCreatedWith'
     | 'account.passwordChanged'
     | 'account.signedOutEverywhere'
+    | 'account.signedOutOtherDevices'
+    | 'account.signedOutOneDevice'
     | 'account.connected'
     | 'account.disconnected'
     | 'account.signedOutElsewhere'
@@ -22,7 +25,11 @@ type AccountSummaryKey =
 
 type ActivitySummaryTranslator = (
     key:
-        'generation.withChanges' | 'generation.noChanges' | AccountSummaryKey | KnowledgeSummaryKey,
+        | 'generation.withChanges'
+        | 'generation.noChanges'
+        | AccountSummaryKey
+        | KnowledgeSummaryKey
+        | SchedulesSummaryKey,
     values?: {
         total?: number;
         added?: number;
@@ -33,6 +40,8 @@ type ActivitySummaryTranslator = (
         from?: string;
         to?: string;
         count?: number;
+        agent?: string;
+        restored?: number;
     },
 ) => string;
 
@@ -60,6 +69,8 @@ const ACCOUNT_SENTENCES: Record<string, AccountSentence> = {
     'user.signup.ever-id': { key: 'account.accountCreatedWith', provider: EVER_ID },
     'user.password_changed': { key: 'account.passwordChanged' },
     'user.logout_all': { key: 'account.signedOutEverywhere' },
+    'user.logout_others': { key: 'account.signedOutOtherDevices' },
+    'user.logout_device': { key: 'account.signedOutOneDevice' },
     'auth.ever_id.linked': { key: 'account.connected', provider: EVER_ID },
     'auth.ever_id.unlinked': { key: 'account.disconnected', provider: EVER_ID },
     'auth.ever_id.backchannel_logout': { key: 'account.signedOutElsewhere', provider: EVER_ID },
@@ -215,6 +226,12 @@ export function formatActivitySummary(
             to: knowledge.to,
             count: knowledge.count,
         });
+    }
+
+    const schedules = schedulesActivitySentence(activity);
+    if (schedules) {
+        const { key, ...values } = schedules;
+        return tSummary(key, values);
     }
 
     if (activity.actionType === 'generation' && activity.status === 'completed') {

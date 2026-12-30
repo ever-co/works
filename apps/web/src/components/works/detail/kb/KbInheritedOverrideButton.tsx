@@ -10,6 +10,8 @@ import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils/cn';
 import { overrideInheritedKbDocumentAction } from '@/app/actions/works/kb-document';
 import { ROUTES } from '@/lib/constants';
+import { encodeAddressPath } from '@/lib/utils/address-part';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 
 interface KbInheritedOverrideButtonProps {
     workId: string;
@@ -50,6 +52,7 @@ export function KbInheritedOverrideButton({
     idOrPath,
 }: KbInheritedOverrideButtonProps) {
     const t = useTranslations('dashboard.workDetail.kb');
+    const answerOf = useAnswerOf();
     const router = useRouter();
     const [error, setError] = useState<string | null>(null);
     const [isPending, startTransition] = useTransition();
@@ -57,18 +60,24 @@ export function KbInheritedOverrideButton({
     const handleClick = () => {
         setError(null);
         startTransition(async () => {
-            const result = await overrideInheritedKbDocumentAction({
-                workId,
-                orgId,
-                idOrPath,
-            });
+            const result = await answerOf(
+                overrideInheritedKbDocumentAction({
+                    workId,
+                    orgId,
+                    idOrPath,
+                }),
+            );
             // `ActionResult.data` is typed as optional in the shared
             // envelope; the server action always returns it on
             // success, but TS can't narrow through that — guard
             // defensively so a future contract change doesn't crash
             // the navigation.
             if (result.success && result.data) {
-                router.push(`${ROUTES.DASHBOARD_WORK_KB(workId)}/${result.data.path}`);
+                router.push(
+                    `${ROUTES.DASHBOARD_WORK_KB(workId)}/${encodeAddressPath(result.data.path)}`,
+                );
+                // The copy has the address this page already shows.
+                router.refresh();
             } else if (!result.success) {
                 setError(result.error || t('inherited.overrideErrorFallback'));
             } else {

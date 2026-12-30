@@ -1,6 +1,15 @@
 import type { OperationSpec } from './registry';
 import { mentionsSomeone } from './privileged';
 
+/** For entries that share an id, see the `currentName` query of the taxonomy routes. */
+const CURRENT_NAME_PARAM = {
+    name: 'currentName',
+    in: 'query',
+    type: 'string',
+    description:
+        'The name it has now. Send it when the id has no letter or digit, or when several share the id. Use "-" for an empty id.',
+} as const;
+
 /**
  * Wave 2 — registry entries generated from the chat-everything-wave2 workflow
  * (domain agents reading controllers + DTOs). Deduped against the Wave-1 seed
@@ -442,6 +451,7 @@ export const WAVE2_OPERATIONS: OperationSpec[] = [
                 required: true,
                 type: 'string',
             },
+            CURRENT_NAME_PARAM,
         ],
         body: true,
         bodyHint:
@@ -466,6 +476,7 @@ export const WAVE2_OPERATIONS: OperationSpec[] = [
                 required: true,
                 type: 'string',
             },
+            CURRENT_NAME_PARAM,
         ],
         requiresConfirmation: true,
     },
@@ -505,6 +516,7 @@ export const WAVE2_OPERATIONS: OperationSpec[] = [
                 required: true,
                 type: 'string',
             },
+            CURRENT_NAME_PARAM,
         ],
         body: true,
         bodyHint: 'name (optional, max 50)',
@@ -528,6 +540,7 @@ export const WAVE2_OPERATIONS: OperationSpec[] = [
                 required: true,
                 type: 'string',
             },
+            CURRENT_NAME_PARAM,
         ],
         requiresConfirmation: true,
     },
@@ -568,6 +581,7 @@ export const WAVE2_OPERATIONS: OperationSpec[] = [
                 required: true,
                 type: 'string',
             },
+            CURRENT_NAME_PARAM,
         ],
         body: true,
         bodyHint: 'name, description, icon_url, icon_svg, priority (all optional)',
@@ -592,6 +606,7 @@ export const WAVE2_OPERATIONS: OperationSpec[] = [
                 required: true,
                 type: 'string',
             },
+            CURRENT_NAME_PARAM,
         ],
         requiresConfirmation: true,
     },
@@ -1346,7 +1361,7 @@ export const WAVE2_OPERATIONS: OperationSpec[] = [
             },
         ],
         body: true,
-        bodyHint: 'uploadId (required, string)',
+        bodyHint: 'uploadId (required, string), filename (string)',
     },
     {
         toolName: 'remove_agent_attachment',
@@ -1675,7 +1690,7 @@ export const WAVE2_OPERATIONS: OperationSpec[] = [
             },
         ],
         body: true,
-        bodyHint: 'uploadId (required)',
+        bodyHint: 'uploadId (required), filename (string)',
     },
     {
         toolName: 'remove_mission_attachment',
@@ -1781,7 +1796,7 @@ export const WAVE2_OPERATIONS: OperationSpec[] = [
             },
         ],
         body: true,
-        bodyHint: 'uploadId (required)',
+        bodyHint: 'uploadId (required), filename (string)',
     },
     {
         toolName: 'remove_idea_attachment',

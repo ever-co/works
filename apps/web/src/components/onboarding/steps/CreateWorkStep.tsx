@@ -6,8 +6,14 @@ import { ArrowRight, FolderPlus } from 'lucide-react';
 import { desktopNextStep, type OnboardingDesktopChoice } from '@ever-works/contracts/api';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 import { GenerationConsole } from '../GenerationConsole';
-import { workLandingHref, type ConsolePhase, type StartedWork } from '../generation-console';
+import {
+    workLandingHref,
+    type ConsolePhase,
+    type ResumedRun,
+    type StartedWork,
+} from '../generation-console';
 import {
     fetchWorkStatusFromApi,
     useGenerationConsole,
@@ -49,12 +55,16 @@ export interface CreateWorkStepProps {
     readonly desktopChoice?: OnboardingDesktopChoice;
     /** Replaces the description under "Ready to generate" (the quick start has no "wizard choices"). */
     readonly intro?: string;
+    /** What did not come along with the prompt, shown under it. */
+    readonly promptNotes?: readonly string[];
     /** The Work kind the visitor picked on the home page, as a label ("Directory website"). */
     readonly kindLabel?: string;
     /** `true` when "Generate now" is pressed, `false` when that start is refused. */
     readonly onBusyChange?: (busy: boolean) => void;
     /** The Work exists and its generation has started. */
     readonly onGenerationStarted?: (work: StartedWork) => void;
+    /** The Work is not there any more, so there is nothing to come back to. */
+    readonly onWorkMissing?: () => void;
     /**
      * "Open your Work" — pressed, or by itself once the generation finishes.
      * `href` is where to land: the Generator tab while it runs (live progress),
@@ -69,6 +79,8 @@ export interface CreateWorkStepProps {
      * "Try again" as a pressed one.
      */
     readonly autoStart?: boolean;
+    /** The run that was going on before a reload or Back: the console goes on with its Work. */
+    readonly resumed?: ResumedRun;
     /** Status source for the console; defaults to the one the Work page polls. */
     readonly fetchWorkStatus?: FetchWorkStatus;
     readonly pollIntervalMs?: number;
@@ -102,11 +114,14 @@ export function CreateWorkStep({
     onPromptChange,
     desktopChoice,
     intro,
+    promptNotes,
     kindLabel,
     onBusyChange,
     onGenerationStarted,
+    onWorkMissing,
     onOpenWork,
     autoStart = false,
+    resumed,
     fetchWorkStatus = fetchWorkStatusFromApi,
     pollIntervalMs,
 }: CreateWorkStepProps) {
@@ -124,7 +139,7 @@ export function CreateWorkStep({
     const [hasPrompt] = useState(() => trimmedPrompt.length > 0 && Boolean(onQuickCreate));
     const [editablePrompt, setEditablePrompt] = useState(trimmedPrompt);
     const [submitting, setSubmitting] = useState(false);
-    const run = useGenerationConsole({ fetchStatus: fetchWorkStatus, pollIntervalMs });
+    const run = useGenerationConsole({ fetchStatus: fetchWorkStatus, pollIntervalMs, resumed });
     const { phase, work } = run.state;
 
     const editable = phase === 'idle' || phase === 'start-failed';
@@ -135,16 +150,21 @@ export function CreateWorkStep({
     };
 
     // Land on the Work by itself once its content is generated — once.
-    const autoOpenedRef = useRef(false);
+    const autoOpenedRef = useRef(Boolean(resumed?.opened));
     useEffect(() => {
         if (phase !== 'generated' || !work || autoOpenedRef.current) return;
         autoOpenedRef.current = true;
         onOpenWork?.(work, workLandingHref(work.id, 'generated'));
     }, [phase, work, onOpenWork]);
 
+    const isWorkMissing = run.state.stopReason === 'not-found';
+    useEffect(() => {
+        if (isWorkMissing) onWorkMissing?.();
+    }, [isWorkMissing, onWorkMissing]);
+
     // Any start, pressed or automatic, uses up the automatic one: it never
     // fires after "Generate now", and never twice (re-renders, Strict Mode).
-    const startAttemptedRef = useRef(false);
+    const startAttemptedRef = useRef(Boolean(resumed));
 
     const handleQuickCreate = async () => {
         const value = editablePrompt.trim();
@@ -169,9 +189,9 @@ export function CreateWorkStep({
             run.started(started);
             onGenerationStarted?.(started);
         } catch (cause) {
-            const message = cause instanceof Error ? cause.message : String(cause);
+            const message = readableErrorMessage(cause, tConsole('errors.start'));
             const code = cause instanceof Error ? cause.cause : undefined;
-            run.startFailed(message || tConsole('errors.start'), code);
+            run.startFailed(message, code);
             onBusyChange?.(false);
         } finally {
             setSubmitting(false);
@@ -203,6 +223,7 @@ export function CreateWorkStep({
     };
 
     const headingKey = hasPrompt ? HEADING_KEYS[phase] : 'first';
+    const opensByItself = phase !== 'generated' || !resumed?.opened;
 
     return (
         <div className="space-y-5 max-w-2xl">
@@ -219,7 +240,11 @@ export function CreateWorkStep({
                         {t(`headings.${headingKey}`)}
                     </h3>
                     <p className="mt-1 text-sm text-text-muted dark:text-text-muted-dark">
-                        {!hasPrompt ? t('first') : editable ? (intro ?? t('review')) : t(phase)}
+                        {!hasPrompt
+                            ? t('first')
+                            : editable
+                              ? (intro ?? t('review'))
+                              : t(opensByItself ? phase : 'ready')}
                     </p>
                     {hasPrompt ? (
                         <div className="mt-3">
@@ -250,6 +275,15 @@ export function CreateWorkStep({
                                 maxLength={5000}
                                 className="w-full resize-y rounded-lg border border-card-border bg-white px-4 py-3 text-sm text-text outline-none transition-colors duration-200 placeholder-text-muted hover:border-border-secondary focus:border-primary focus:ring-2 focus:ring-primary/20 read-only:opacity-70 dark:border-white/9 dark:bg-card-primary-dark dark:text-text-dark dark:placeholder-text-muted-dark dark:hover:border-border-secondary-dark dark:focus:border-white/9"
                             />
+                            {promptNotes?.map((note) => (
+                                <p
+                                    key={note}
+                                    data-testid="onboarding-prompt-note"
+                                    className="mt-1.5 text-xs text-text-muted dark:text-text-muted-dark"
+                                >
+                                    {note}
+                                </p>
+                            ))}
                         </div>
                     ) : null}
                 </div>

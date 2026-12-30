@@ -238,6 +238,7 @@ async function recordFreed(
             userId: template.userId,
             tenantId: scope.tenantId,
             organizationId: scope.organizationId,
+            actorKind: 'system',
             actionType: ActivityActionType.TASK_TRANSITIONED,
             action: ActivityActionType.TASK_TRANSITIONED,
             status: ActivityStatus.COMPLETED,

@@ -1,5 +1,6 @@
 import chalk from 'chalk';
 import { emitFleetError, readFleetCliError } from '../commands/fleet/fleet-output';
+import { ORGANIZATION_HEADER, OrganizationRefusedError } from '../services/organization-scope';
 
 export function handleCliError(error: any) {
     if (!error) {
@@ -12,6 +13,11 @@ export function handleCliError(error: any) {
         return;
     }
 
+    if (error instanceof OrganizationRefusedError) {
+        console.error(chalk.red(`\n✗ ${error.message}`));
+        return;
+    }
+
     const data = error.response?.data;
     const status = error.response?.status;
     const message = data?.message || error.message || error;
@@ -20,7 +26,7 @@ export function handleCliError(error: any) {
 
     if (status === 401) {
         console.log(chalk.yellow('\n⚠ Authentication failed. Please login again.'));
-        console.log(chalk.gray('Run: ever-works auth login'));
+        console.log(chalk.gray('Run: works auth login'));
     } else if (status === 404) {
         if (message?.toLowerCase().includes('work')) {
             console.log(chalk.yellow('\n⚠ Work not found. Please check your input and try again.'));
@@ -28,6 +34,10 @@ export function handleCliError(error: any) {
             console.log(
                 chalk.yellow('\n⚠ Resource not found. Please check your input and try again.'),
             );
+        }
+        const organization = error.config?.headers?.[ORGANIZATION_HEADER];
+        if (organization) {
+            console.log(chalk.gray(`You are working in the organization "${organization}".`));
         }
     }
 }

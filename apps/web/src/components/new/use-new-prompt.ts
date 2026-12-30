@@ -13,6 +13,7 @@ import { useStartFromPrompt } from '@/lib/hooks/use-start-from-prompt';
 import { attachUploadToMissionAction, createMissionAction } from '@/app/actions/dashboard/missions';
 import { canonicalRepositoryUrl } from '@/lib/work-kinds/repository-url';
 import { isHiddenWhenDisabled } from '@/lib/work-kinds/flag-gated-kinds';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 import {
     CHIP_ICONS,
     CHIP_INTENT_LABEL,
@@ -24,6 +25,15 @@ import {
 } from './new-prompt.shared';
 
 export type { ChipType };
+
+/** A website template picked for the Work about to be created. */
+export interface PickedWorkTemplate {
+    /** The template id `POST /api/works` takes. */
+    readonly id: string;
+    /** What the create form reads from `?template=`. */
+    readonly slug: string;
+    readonly name: string;
+}
 
 export interface UseNewPromptOptions {
     /** Chip selected on first paint. Defaults to Mission. */
@@ -78,6 +88,7 @@ export function useNewPrompt({
     const [prompt, setPrompt] = useState(initialPrompt ?? '');
     const [selectedChip, setSelectedChip] = useState<ChipType>(initialType ?? 'mission');
     const [attachments, setAttachments] = useState<ReadonlyArray<ComposerAttachment>>([]);
+    const [workTemplate, setWorkTemplate] = useState<PickedWorkTemplate | null>(null);
     const [submitting, startSubmit] = useTransition();
     const startFromPrompt = useStartFromPrompt();
     const seedPrompt = usePromptSeed({ value: prompt, onChange: setPrompt, inputId });
@@ -159,21 +170,21 @@ export function useNewPrompt({
                     // carries the `uploadId` on each `upload` ref
                     // (Greptile P2 on PR #1044: avoids re-scanning the
                     // raw attachments with a divergent filter).
-                    const uploadIds = buildAttachmentRefs(attachments)
+                    const uploads = buildAttachmentRefs(attachments)
                         .filter((r) => r.kind === 'upload' && r.uploadId)
-                        .map((r) => r.uploadId!);
-                    if (uploadIds.length > 0) {
+                        .map((r) => ({ uploadId: r.uploadId!, filename: r.name }));
+                    if (uploads.length > 0) {
                         const failed: string[] = [];
-                        for (const uploadId of uploadIds) {
+                        for (const { uploadId, filename } of uploads) {
                             try {
-                                await attachUploadToMissionAction(mission.id, uploadId);
+                                await attachUploadToMissionAction(mission.id, uploadId, filename);
                             } catch {
                                 failed.push(uploadId);
                             }
                         }
                         if (failed.length > 0) {
                             toast.warning(
-                                `${failed.length} attachment(s) couldn't be linked to the Mission — they're still saved in your uploads.`,
+                                t('toasts.attachmentsNotLinked', { count: failed.length }),
                             );
                         }
                     }
@@ -184,7 +195,7 @@ export function useNewPrompt({
                     }
                     onMissionCreated?.(mission);
                 } catch (err) {
-                    toast.error(err instanceof Error ? err.message : t('toasts.submitError'));
+                    toast.error(readableErrorMessage(err, t('toasts.submitError')));
                 }
                 return;
             }
@@ -221,6 +232,7 @@ export function useNewPrompt({
             startFromPrompt(description, {
                 intent: CHIP_INTENT_LABEL[effectiveChip],
                 attachments: buildAttachmentRefs(attachments),
+                websiteTemplate: workTemplate ?? undefined,
             });
 
             // Then navigate to the canvas for that intent. The canvas
@@ -244,6 +256,9 @@ export function useNewPrompt({
                 // right Work shape. Critically, no `prompt=` — the chat
                 // already carries it.
                 const params = new URLSearchParams({ mode: 'ai', kind: workKind });
+                if (workTemplate) {
+                    params.set('template', workTemplate.slug);
+                }
                 router.push(`${canvasRoute}?${params.toString()}`);
                 return;
             }
@@ -286,6 +301,10 @@ export function useNewPrompt({
         // The chips row never emits a "Soon" chip, and `effectiveChip`
         // above keeps a flag-disabled kind from ever being submitted.
         if (next === null) return;
+        // The templates on offer are the chosen kind's own.
+        if (next !== effectiveChip) {
+            setWorkTemplate(null);
+        }
         setSelectedChip(next);
         // Picking a chip writes that chip's example into the input — the
         // chip hands over a real prompt to edit, not just a hint.
@@ -299,6 +318,10 @@ export function useNewPrompt({
         pickChip,
         attachments,
         setAttachments,
+        /** The kind of Work the selected chip creates; none for a Mission, Task and so on. */
+        workKind: CHIP_TO_WORK_KIND[effectiveChip],
+        workTemplate,
+        setWorkTemplate,
         submitting,
         submit,
         placeholderExamples,

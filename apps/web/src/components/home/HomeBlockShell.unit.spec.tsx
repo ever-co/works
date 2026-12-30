@@ -32,6 +32,11 @@ describe('HomeBlockShell', () => {
         expect(screen.getByText('populated rows')).toBeInTheDocument();
     });
 
+    it('never cuts its heading, however long the translated title is', () => {
+        renderShell('ready');
+        expect(screen.getByRole('heading', { name: 'Today' })).not.toHaveClass('truncate');
+    });
+
     it('renders a skeleton, and nothing else, while loading', () => {
         renderShell('loading');
         expect(screen.getByTestId('home-block-today-skeleton')).toBeInTheDocument();

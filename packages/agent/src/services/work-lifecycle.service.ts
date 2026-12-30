@@ -41,7 +41,7 @@ import { WebsiteGeneratorService } from '@src/generators/website-generator/websi
 import { WebsiteUpdateService } from '@src/generators/website-generator/website-update.service';
 import { CreateWorkDto } from '@src/dto/create-work.dto';
 import { UpdateWorkDto } from '@src/dto';
-import { DeleteWorkDto, DeleteWorkResponseDto } from '@src/items-generator/dto';
+import { DeleteWorkDto, DeleteWorkResponseDto, KeptRepositoryDto } from '@src/items-generator/dto';
 import {
     type MarkdownReadmeConfig,
     normalizeCreateWorkKind,
@@ -120,7 +120,21 @@ import {
     isRepositoryWork,
 } from '@src/works/repository-work-guard';
 import { assertNotAppWork } from '@src/works/app-work-guard';
-import { decideWebsiteRepositoryDeletion } from '@src/works/website-repository-ownership';
+import {
+    contentRepositoryTarget,
+    decideContentRepositoryDeletion,
+    isInOrganization,
+    mayHaveContentRepository,
+    type ContentRepositoryRole,
+} from '@src/works/content-repository-ownership';
+import {
+    decideWebsiteRepositoryDeletion,
+    failureCode,
+    hasWebsiteRepositoryReservation,
+    websiteRepositoryRefusal,
+    type WebsiteRepositoryDeletionDecision,
+    type WebsiteRepositoryOwnershipReads,
+} from '@src/works/website-repository-ownership';
 import { ActivityLogService } from '@src/activity-log/activity-log.service';
 import { ActivityActionType, ActivityStatus } from '@src/entities/activity-log.types';
 import {
@@ -612,21 +626,29 @@ export class WorkLifecycleService {
      * A failed template update reads as a missing website repository only when the provider
      * agrees: a template branch or file that is gone fails with the same "404" or "not found"
      * text while the Work's own website is still there. When the provider cannot answer, the
-     * error alone decides, as before.
+     * website is neither missing nor there, and the switch stops (a 503 the person can retry).
      */
     private async isWebsiteRepositoryMissing(work: Work, error: unknown): Promise<boolean> {
         if (!this.isMissingWebsiteRepositoryError(error)) {
             return false;
         }
+        const owner = work.getRepoOwner('website');
+        const repo = work.getWebsiteRepo();
         try {
-            const exists = await this.gitFacade.repositoryExists(
-                work.getRepoOwner('website'),
-                work.getWebsiteRepo(),
-                { userId: work.userId, providerId: work.gitProvider, workId: work.id },
-            );
+            const exists = await this.gitFacade.repositoryExists(owner, repo, {
+                userId: work.userId,
+                providerId: work.gitProvider,
+                workId: work.id,
+            });
             return !exists;
-        } catch {
-            return true;
+        } catch (checkError) {
+            throw new ServiceUnavailableException(
+                websiteRepositoryRefusal(
+                    'website_repository_check_failed',
+                    `${owner}/${repo}`,
+                    `Whether website repository ${owner}/${repo} still exists could not be checked (${failureCode(checkError)}), so the template was not switched. Try it again in a few minutes.`,
+                ),
+            );
         }
     }
 
@@ -1894,9 +1916,12 @@ export class WorkLifecycleService {
             });
         }
         if (error instanceof EverWorksGitRequestError) {
+            // The answer speaks of our own organization and token, so it goes to the log only.
+            this.logger.error(`Ever Works Git storage answered ${error.status}: ${error.message}`);
             throw new ServiceUnavailableException({
                 status: 'error',
-                message: `Ever Works Git storage is temporarily unavailable: ${error.message}`,
+                message:
+                    'Ever Works could not create the repository for this Work right now. Try again in a few minutes.',
                 code: error.code,
             });
         }
@@ -2819,16 +2844,27 @@ export class WorkLifecycleService {
             let repositoryRecreated = false;
 
             try {
-                await this.websiteUpdateService.updateRepository(work, user);
+                await this.websiteUpdateService.updateRepository(work, user, {
+                    switchedFrom: {
+                        fromTemplateId: currentEffectiveTemplateId,
+                        lastCommit: previousTemplateLastCommit,
+                    },
+                });
             } catch (error) {
-                const repositoryMissing = await this.isWebsiteRepositoryMissing(work, error);
-                if (!repositoryMissing) {
+                let repositoryMissing = false;
+                let checkError: unknown = null;
+                try {
+                    repositoryMissing = await this.isWebsiteRepositoryMissing(work, error);
+                } catch (unanswered) {
+                    checkError = unanswered;
+                }
+                if (checkError || !repositoryMissing) {
                     work.websiteTemplateId = previousTemplateId;
                     work.websiteTemplateLastCommit = previousTemplateLastCommit;
                     work.websiteTemplateLastError = previousTemplateLastError;
                     work.websiteTemplateLastUpdatedAt = previousTemplateLastUpdatedAt;
                     work.websiteTemplateLastCheckedAt = previousTemplateLastCheckedAt;
-                    throw error;
+                    throw checkError ?? error;
                 }
 
                 this.logger.warn(
@@ -3007,6 +3043,22 @@ export class WorkLifecycleService {
         // remains and why"). Empty for every kind that deletes everything it was
         // asked for, so their message is byte-identical to before.
         const keptNotes: string[] = [];
+        // The ones among them that were asked for and could have been deleted (`kept_repositories`).
+        const keptRepositories: KeptRepositoryDto[] = [];
+        const keepContentRepository = (
+            decision: WebsiteRepositoryDeletionDecision,
+            role: ContentRepositoryRole,
+        ): void => {
+            if (decision.unanswered && !mayHaveContentRepository(work, role)) {
+                return;
+            }
+            keptNotes.push(`${decision.target.fullName} (kept: ${decision.reason})`);
+            keptRepositories.push(keptRepository(decision));
+        };
+        const noteFailedRemoval = (repository: string, error: unknown): void => {
+            keptNotes.push(`${repository} (its removal failed: ${describeFailureCode(error)})`);
+            keptRepositories.push({ repository, reason: 'not_confirmed' });
+        };
 
         // APW-01 T39 (FR-37 … FR-40b, Resolution R-15) — the App Work delete
         // surface, ALL of it before the first repository step: a linked-repository
@@ -3044,20 +3096,26 @@ export class WorkLifecycleService {
             // that name is nobody's: `buildWorkData` records only the `website`
             // role, so `getDataRepo()` is a fabrication that resolves to whatever
             // real repository happens to carry it under the Work's owner.
-            if (
+            const asksForDataRepository =
                 hasRepositoryRole(work, 'data') &&
                 !wrapsExistingRepository &&
-                deleteWorkDto.delete_data_repository !== false
-            ) {
-                try {
-                    await this.dataGenerator.removeRepository(work, user);
-                    deletedRepositories.push(`${work.getRepoOwner()}/${work.getDataRepo()}`);
-                } catch (error) {
-                    if (error instanceof HttpException) {
-                        throw error;
-                    }
+                deleteWorkDto.delete_data_repository !== false;
+            if (asksForDataRepository) {
+                const decision = await this.contentRepositoryRemoval(work, 'data');
+                if (decision.remove) {
+                    try {
+                        await this.dataGenerator.removeRepository(work, user);
+                        deletedRepositories.push(decision.target.fullName);
+                    } catch (error) {
+                        if (error instanceof HttpException) {
+                            throw error;
+                        }
 
-                    this.logger.error('Failed to delete data repository:', error);
+                        this.logger.error('Failed to delete data repository:', error);
+                        noteFailedRemoval(decision.target.fullName, error);
+                    }
+                } else {
+                    keepContentRepository(decision, 'data');
                 }
             } else if (isAppWorkKind(work.kind) && deleteWorkDto.delete_data_repository === true) {
                 keptNotes.push(
@@ -3071,19 +3129,31 @@ export class WorkLifecycleService {
             // name may well belong to somebody else (see above). Applies to
             // Company / Campaign Works' missing website repo as much as to a
             // Repository Work's missing work + website repos.
+            //
+            // Ever Works Git storage has ONE repository for both roles: when the
+            // data step above already decided about it, there is no second one.
+            const decidedWithDataRepository =
+                asksForDataRepository && sharesContentRepository(work);
             if (
                 hasRepositoryRole(work, 'work') &&
+                !decidedWithDataRepository &&
                 deleteWorkDto.delete_markdown_repository !== false
             ) {
-                try {
-                    await this.markdownGenerator.removeRepository(work, user);
-                    deletedRepositories.push(`${work.getRepoOwner('work')}/${work.getMainRepo()}`);
-                } catch (error) {
-                    if (error instanceof HttpException) {
-                        throw error;
-                    }
+                const decision = await this.contentRepositoryRemoval(work, 'work');
+                if (decision.remove) {
+                    try {
+                        await this.markdownGenerator.removeRepository(work, user);
+                        deletedRepositories.push(decision.target.fullName);
+                    } catch (error) {
+                        if (error instanceof HttpException) {
+                            throw error;
+                        }
 
-                    this.logger.error('Failed to delete markdown repository:', error);
+                        this.logger.error('Failed to delete markdown repository:', error);
+                        noteFailedRemoval(decision.target.fullName, error);
+                    }
+                } else {
+                    keepContentRepository(decision, 'work');
                 }
             }
 
@@ -3117,16 +3187,23 @@ export class WorkLifecycleService {
                     this.logger.error('Failed to delete website repository:', error);
                     // FR-40: the Work is still deleted, but the caller is told
                     // which repository remains and why.
-                    keptNotes.push(
-                        `${work.getRepoOwner('website')}/${work.getWebsiteRepo()} ` +
-                            `(its removal failed: ${describeFailureCode(error)})`,
-                    );
+                    const repository = `${work.getRepoOwner('website')}/${work.getWebsiteRepo()}`;
+                    if (isAppWorkKind(work.kind)) {
+                        keptNotes.push(
+                            `${repository} (its removal failed: ${describeFailureCode(error)})`,
+                        );
+                    } else {
+                        noteFailedRemoval(repository, error);
+                    }
                 }
             } else if (hasRepositoryRole(work, 'website') && websiteRoleRemoval.keepBecause) {
                 keptNotes.push(
                     `${work.getRepoOwner('website')}/${work.getWebsiteRepo()} ` +
                         `(${websiteRoleRemoval.keepBecause})`,
                 );
+                if (websiteRoleRemoval.kept) {
+                    keptRepositories.push(websiteRoleRemoval.kept);
+                }
             }
 
             // APW-01 T39 / FR-40a: the App runtime owns the removal from here. The
@@ -3146,6 +3223,7 @@ export class WorkLifecycleService {
                         keptNotes,
                     ),
                     deleted_repositories: deletedRepositories,
+                    ...keptRepositoriesField(keptRepositories),
                 };
             }
 
@@ -3215,6 +3293,7 @@ export class WorkLifecycleService {
                     keptNotes,
                 ),
                 deleted_repositories: deletedRepositories,
+                ...keptRepositoriesField(keptRepositories),
             };
         } catch (error) {
             rethrowAsNormalized(error, this.logger, 'deleting work', {
@@ -3655,15 +3734,62 @@ export class WorkLifecycleService {
     private async websiteRepositoryRemoval(
         work: Work,
         dto: DeleteWorkDto,
-    ): Promise<{ remove: boolean; keepBecause?: string }> {
+    ): Promise<{ remove: boolean; keepBecause?: string; kept?: KeptRepositoryDto }> {
         const removal = this.websiteRoleRemoval(work, dto);
         if (!removal.remove || isAppWorkKind(work.kind) || !hasRepositoryRole(work, 'website')) {
             return removal;
         }
 
-        // The credential the removal itself would use (`WebsiteGeneratorService.removeRepository`).
+        const decision = await decideWebsiteRepositoryDeletion(
+            work,
+            this.repositoryOwnershipReads(work),
+        );
+        if (decision.remove) {
+            return { remove: true };
+        }
+        this.logQuietly(() =>
+            this.logger.warn(
+                `Work ${work.id}: kept website repository ${decision.target.fullName}: ${decision.reason}`,
+            ),
+        );
+        const keepBecause = `kept: ${decision.reason}`;
+        // A reserved name without an id: this Work never made a website repository.
+        const neverMade = hasWebsiteRepositoryReservation(work);
+        if (neverMade) {
+            return { remove: false, keepBecause };
+        }
+        return { remove: false, keepBecause, kept: keptRepository(decision) };
+    }
+
+    /**
+     * May the Work delete remove its data or main repository? Only by the proof the website
+     * repository needs (`works/content-repository-ownership.ts`): both are resolved by name, and
+     * a person can own, or have linked, a repository of that name the Work never made.
+     */
+    private async contentRepositoryRemoval(
+        work: Work,
+        role: ContentRepositoryRole,
+    ): Promise<WebsiteRepositoryDeletionDecision> {
+        const decision = await decideContentRepositoryDeletion(
+            work,
+            role,
+            this.repositoryOwnershipReads(work),
+            config.everWorks.git.getOrg(),
+        );
+        if (!decision.remove) {
+            this.logQuietly(() =>
+                this.logger.warn(
+                    `Work ${work.id}: kept ${role} repository ${decision.target.fullName}: ${decision.reason}`,
+                ),
+            );
+        }
+        return decision;
+    }
+
+    /** The reads a repository removal is decided on, with the credential the removal would use. */
+    private repositoryOwnershipReads(work: Work): WebsiteRepositoryOwnershipReads {
         const workOwnerId = work.user?.id || work.userId;
-        const decision = await decideWebsiteRepositoryDeletion(work, {
+        return {
             otherWorksNaming: (owner, repo) =>
                 this.workRepository.findOtherWorksResolvingToRepository(owner, repo, work.id),
             identity: (owner, repo) => {
@@ -3678,16 +3804,7 @@ export class WorkLifecycleService {
                     workId: work.id,
                 });
             },
-        });
-        if (decision.remove) {
-            return { remove: true };
-        }
-        this.logQuietly(() =>
-            this.logger.warn(
-                `Work ${work.id}: kept website repository ${decision.target.fullName}: ${decision.reason}`,
-            ),
-        );
-        return { remove: false, keepBecause: `kept: ${decision.reason}` };
+        };
     }
 
     /**
@@ -3764,6 +3881,35 @@ function withDeleteNotes(base: string, notes: string[]): string {
         return base;
     }
     return `${base}. Kept: ${notes.join('; ')}.`;
+}
+
+/** Absent when every repository asked for was deleted, so that answer keeps its shape. */
+function keptRepositoriesField(
+    repositories: KeptRepositoryDto[],
+): Pick<DeleteWorkResponseDto, 'kept_repositories'> {
+    return repositories.length > 0 ? { kept_repositories: repositories } : {};
+}
+
+/** A repository that stays, with the reason the person is told. */
+function keptRepository(decision: WebsiteRepositoryDeletionDecision): KeptRepositoryDto {
+    const repository = decision.target.fullName;
+    if (decision.usedByAnotherWork) {
+        return { repository, reason: 'used_by_another_work' };
+    }
+    if (decision.unanswered) {
+        return { repository, reason: 'not_confirmed' };
+    }
+    if (isInOrganization(decision.target, config.everWorks.git.getOrg())) {
+        return { repository, reason: 'platform_storage' };
+    }
+    return { repository, reason: 'not_proven' };
+}
+
+/** Whether the `data` and `work` roles resolve to one repository (Ever Works Git storage). */
+function sharesContentRepository(work: Work): boolean {
+    const data = contentRepositoryTarget(work, 'data').fullName;
+    const main = contentRepositoryTarget(work, 'work').fullName;
+    return data.toLowerCase() === main.toLowerCase();
 }
 
 /**

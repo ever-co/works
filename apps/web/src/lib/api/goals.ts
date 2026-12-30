@@ -1,6 +1,13 @@
 import 'server-only';
-import type { RecordListView } from '@ever-works/contracts';
-import { serverFetch, serverMutation } from './server-api';
+import {
+    isWorkMetricsSourceProblem,
+    type GoalCheckProblem,
+    type RecordListView,
+    type WorkMetricsSourceProblem,
+    type WorkMetricsSourceStatus,
+} from '@ever-works/contracts';
+import { ApiResponseError, serverFetch, serverMutation } from './server-api';
+import { nullIfNotThere } from './not-found-or-throw';
 
 /**
  * Goals & Metrics — PR-8. Web-side mirror of the agent-side
@@ -104,6 +111,11 @@ export interface Goal {
     baselineValue: number | null;
     currentValue: number | null;
     currentValueAt: string | null;
+    /** When the source last gave the number; `null` when it never did, or nothing is read. */
+    lastCheckedAt?: string | null;
+    /** Why the last check failed; `null` after a good one. */
+    lastCheckError?: GoalCheckProblem | null;
+    failedChecks?: number;
     deadline: string | null;
     checkFrequencyMinutes: number;
     nextCheckAt: string | null;
@@ -228,6 +240,9 @@ export interface EvaluateGoalNowResult {
     goal: Goal;
 }
 
+/** The evaluation, or why the number of the Goal's Work could not be read. */
+export type EvaluateGoalNowAnswer = EvaluateGoalNowResult | { problem: WorkMetricsSourceProblem };
+
 /**
  * `POST /me/goals` body. Omitted `goalKind` = `metric`, for which every
  * metric field is REQUIRED by the API exactly as before kinds existed. A
@@ -299,16 +314,19 @@ export const goalsAPI = {
     },
 
     async get(id: string): Promise<Goal | null> {
-        try {
-            return await serverFetch<Goal>(`/me/goals/${id}`, { method: 'GET' });
-        } catch {
-            return null;
-        }
+        return nullIfNotThere(serverFetch<Goal>(`/me/goals/${id}`, { method: 'GET' }));
     },
 
     async samples(id: string, limit?: number): Promise<GoalMetricSample[]> {
         const qs = limit ? `?limit=${limit}` : '';
         return serverFetch<GoalMetricSample[]>(`/me/goals/${id}/samples${qs}`, { method: 'GET' });
+    },
+
+    /** Whether the number of the Goal's Work can be read now; reads no metric. */
+    async metricSource(id: string): Promise<WorkMetricsSourceStatus> {
+        return serverFetch<WorkMetricsSourceStatus>(`/me/goals/${id}/metric-source`, {
+            method: 'GET',
+        });
     },
 
     async create(input: CreateGoalInput): Promise<Goal> {
@@ -356,13 +374,23 @@ export const goalsAPI = {
         });
     },
 
-    async evaluateNow(id: string): Promise<EvaluateGoalNowResult> {
-        return serverMutation<EvaluateGoalNowResult>({
-            endpoint: `/me/goals/${id}/evaluate-now`,
-            data: {},
-            method: 'POST',
-            wrapInData: false,
-        });
+    /**
+     * A number of a Work that can't be read comes back as `problem`, not as an error: a production
+     * build hides the text of one thrown in a server action, and the page has its own words.
+     */
+    async evaluateNow(id: string): Promise<EvaluateGoalNowAnswer> {
+        try {
+            return await serverMutation<EvaluateGoalNowResult>({
+                endpoint: `/me/goals/${id}/evaluate-now`,
+                data: {},
+                method: 'POST',
+                wrapInData: false,
+            });
+        } catch (error) {
+            const code = error instanceof ApiResponseError ? error.code : undefined;
+            if (isWorkMetricsSourceProblem(code)) return { problem: code };
+            throw error;
+        }
     },
 
     // ── Autonomy layer — DoD, limits, orchestrator loop ───────────

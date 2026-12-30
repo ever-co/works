@@ -20,8 +20,11 @@ export function AgentAttachmentsPanel({
     return (
         <EntityAttachmentsSection<AgentAttachmentRow>
             initial={initial}
-            onAttach={(uploadId) => attachUploadToAgentAction(agentId, uploadId)}
+            onAttach={(uploadId, filename) =>
+                attachUploadToAgentAction(agentId, uploadId, filename)
+            }
             onDetach={(attachmentId) => detachAgentAttachmentAction(agentId, attachmentId)}
+            agentHint="agent"
             testId="agent-attachments"
         />
     );

@@ -7,7 +7,9 @@ import { ROUTES } from '@/lib/constants';
 import {
     notificationChannelsAPI,
     type NotificationChannel,
+    type NotificationChannelDelivery,
     type CreateChannelDto,
+    type UpdateChannelDto,
 } from '@/lib/api/notification-channels';
 
 /**
@@ -43,10 +45,18 @@ export interface ChannelMutationResult {
     error?: string;
 }
 
+export interface ChannelDeliveriesResult {
+    success: boolean;
+    deliveries?: NotificationChannelDelivery[];
+    error?: string;
+}
+
 export interface ChannelTestResult {
     success: boolean;
     status?: string;
     providerMessageId?: string;
+    /** Whether the channel carries the "Verified" mark now. Left out when the API did not answer. */
+    verified?: boolean;
     error?: string;
 }
 
@@ -54,6 +64,22 @@ export interface ChannelTestResult {
 function apiErrorText(error: unknown): string | undefined {
     if (error instanceof Error) return error.message;
     return undefined;
+}
+
+/**
+ * The names of the person's channels of one provider. Only the names: the full
+ * record carries the webhook address. Empty when the list cannot be read.
+ */
+export async function listNotificationChannelNames(pluginId: string): Promise<string[]> {
+    await ensureAuth();
+    try {
+        const channels = await notificationChannelsAPI.list();
+        return channels
+            .filter((channel) => channel.pluginId === pluginId)
+            .map((channel) => channel.name);
+    } catch {
+        return [];
+    }
 }
 
 /** Create a notification channel (Add-channel wizard submit). */
@@ -73,11 +99,87 @@ export async function createNotificationChannel(
     }
 }
 
+/** What a person changed in the edit form. `details` holds only the changed fields. */
+export interface ChannelEdit {
+    name?: string;
+    details?: Record<string, string>;
+}
+
+/**
+ * The API replaces the details as a whole, and the page may be older than what is saved. So the
+ * changed fields go into the details of now: a token replaced in another tab stays.
+ */
+async function savedDetailsWith(
+    id: string,
+    changed: Record<string, string>,
+): Promise<Record<string, unknown>> {
+    const channels = await notificationChannelsAPI.list({ includeDisabled: true });
+    const saved = channels.find((channel) => channel.id === id);
+    return { ...saved?.targetConfig, ...changed };
+}
+
+/** Change the name or the delivery details of a channel. */
+export async function editNotificationChannel(
+    id: string,
+    edit: ChannelEdit,
+): Promise<ChannelMutationResult> {
+    await ensureAuth();
+    try {
+        const input: UpdateChannelDto = {};
+        if (edit.name) input.name = edit.name;
+        if (edit.details) input.targetConfig = await savedDetailsWith(id, edit.details);
+        const channel = await notificationChannelsAPI.update(id, input);
+        revalidateChannels();
+        return { success: true, channel };
+    } catch (error) {
+        return {
+            success: false,
+            error: apiErrorText(error),
+        };
+    }
+}
+
+/** Pause a channel, or resume it. */
+export async function pauseNotificationChannel(
+    id: string,
+    disabled: boolean,
+): Promise<ChannelMutationResult> {
+    await ensureAuth();
+    try {
+        const channel = await notificationChannelsAPI.update(id, { disabled });
+        revalidateChannels();
+        return { success: true, channel };
+    } catch (error) {
+        return {
+            success: false,
+            error: apiErrorText(error),
+        };
+    }
+}
+
+/** The last attempts to deliver through a channel, newest first. */
+export async function listNotificationChannelDeliveries(
+    id: string,
+): Promise<ChannelDeliveriesResult> {
+    await ensureAuth();
+    try {
+        const deliveries = await notificationChannelsAPI.deliveries(id);
+        return { success: true, deliveries };
+    } catch (error) {
+        return {
+            success: false,
+            error: apiErrorText(error),
+        };
+    }
+}
+
 /** Send a test notification through a channel (Test button). */
 export async function sendNotificationChannelTest(id: string): Promise<ChannelTestResult> {
     await ensureAuth();
     try {
         const result = await notificationChannelsAPI.sendTest(id);
+        // The answer can set or take away the "Verified" mark of the channel.
+        revalidateChannels();
         // The provider plugin returns `{ status, error?, providerMessageId? }`.
         // A delivered/queued status is success; a returned `error` is failure.
         const ok = !result.error && result.status !== 'failed';
@@ -85,6 +187,7 @@ export async function sendNotificationChannelTest(id: string): Promise<ChannelTe
             success: ok,
             status: result.status,
             providerMessageId: result.providerMessageId,
+            verified: result.verified,
             error: result.error,
         };
     } catch (error) {

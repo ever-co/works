@@ -44,6 +44,7 @@ import {
     AnonymousUserCleanupService,
     DeployReadyPollerService,
     KnowledgeBaseReconcileService,
+    KnowledgeBaseService,
     WorkOwnershipService,
     WorkScheduleDispatcherService,
     WorkScheduleService,
@@ -58,8 +59,11 @@ import {
     AgentRunSweeperService,
     AgentScheduleDispatcherService,
     RunDispatchGateService,
+    SUB_AGENT_DELEGATION_STARTER,
+    type SubAgentDelegationStarter,
     TerminalTranscriptService,
 } from '@ever-works/agent/agents';
+import type { SubAgentDelegationRequest } from '@ever-works/contracts';
 import {
     TaskChatService,
     TaskGateJudgeService,
@@ -74,7 +78,7 @@ import {
     AppWorkIsolationBackfillRunner,
     type AppWorkIsolationBackfillOptions,
 } from '@ever-works/agent/tasks-domain';
-import { CredentialVersionService } from '@ever-works/agent/tasks';
+import { CredentialVersionService, type SkillCapturePayload } from '@ever-works/agent/tasks';
 import {
     FleetCheckoutReconcileService,
     FleetJobService,
@@ -87,6 +91,7 @@ import {
 } from '@ever-works/agent/fleet';
 import { fleetAiCompletionRemoteFacade } from '../fleet/fleet-ai-completion.remote';
 import { cacheManagerRemoteTarget } from './cache-manager.remote';
+import { knowledgeBaseRemoteFacade } from './knowledge-base.remote';
 import { ModelAccountHealthService } from '@ever-works/agent/model-routing';
 import { DesktopRecordingService } from '@ever-works/agent/computer';
 import { AgentRepository, AgentRunRepository } from '@ever-works/agent/database';
@@ -109,7 +114,11 @@ import {
     MemoryFactEmbedService,
     MemoryFactSweepService,
 } from '@ever-works/agent/services';
-import { GeneratorSkillsService, SkillReadinessService } from '@ever-works/agent/skills';
+import {
+    GeneratorSkillsService,
+    SkillCaptureService,
+    SkillReadinessService,
+} from '@ever-works/agent/skills';
 import { WorkspaceBackupRunner, WorkspaceBackupService } from '@ever-works/agent/account-transfer';
 import { WorkspaceBackupRepository } from '@ever-works/agent/database';
 import {
@@ -140,6 +149,8 @@ import {
     AppBuildSweepService,
     AppBuildWatchRunner,
 } from '@ever-works/agent/app-builds';
+// APW-09 T18 — the `upstream-pr-status` task's service.
+import { UpstreamStatusService } from '@ever-works/agent/upstream-pull-requests';
 // APW-06 §5.1 — the Build source the isolated App runtime worker's
 // `APP_DEPLOY_BUILD_SOURCE` proxies (it owns no DataSource). The adapter CLASS, as
 // `AppDeployRequestModule` exports it, so the allow-list is its two reads.
@@ -859,6 +870,28 @@ export class TriggerInternalController implements OnModuleInit {
         // LAST + `@Optional()` per the arity rule above.
         @Optional()
         private readonly generationAdvancedPromptsService?: GenerationAdvancedPromptsService,
+        // A Work generation the Trigger.dev worker runs reads the Work's Knowledge
+        // Base through `resolveContext()` over the internal RPC channel. Provided and
+        // exported by the agent `KnowledgeBaseModule`. Appended LAST + `@Optional()`
+        // per the arity rule above.
+        @Optional()
+        private readonly knowledgeBaseService?: KnowledgeBaseService,
+        // APW-09 T18 — backs the `upstream-pr-status` cron. Provided and exported by the agent
+        // `UpstreamPullRequestsModule`. Appended LAST + `@Optional()` per the arity rule above.
+        @Optional()
+        private readonly upstreamStatusService?: UpstreamStatusService,
+        // Skills shelf: backs the `skill-capture-from-run` task. The worker proxy
+        // calls `draftFromRun()` over the internal RPC channel, landing here where
+        // the AI provider plugins are loaded. Provided and exported by the agent
+        // `SkillCaptureModule`. Appended LAST + `@Optional()` per the arity rule above.
+        @Optional()
+        private readonly skillCaptureService?: SkillCaptureService,
+        // The `workflow-run` job gives the work of a step to an Agent. Making the child
+        // Task and its run needs the Task domain, which lives here. Bound by the @Global()
+        // `TasksModule`. Appended LAST + `@Optional()` per the arity rule above.
+        @Optional()
+        @Inject(SUB_AGENT_DELEGATION_STARTER)
+        private readonly delegationStarter?: SubAgentDelegationStarter,
     ) {}
 
     onModuleInit() {
@@ -903,6 +936,16 @@ export class TriggerInternalController implements OnModuleInit {
             AgentEscalationService: this.agentEscalationService,
             // AW-20 P1 — exposed for the `roster-provision` one-shot task.
             RosterProvisioningService: this.rosterProvisioningService,
+            // `workflow-run` calls `start(request)` here and waits for the end of the run
+            // itself. `start` only: `run` stays open for minutes, and this hop cuts a long
+            // call. It is NOT in `RETRY_SAFE_REMOTE_METHODS`, because a second call makes a
+            // second Task.
+            SubAgentDelegationStarter: this.delegationStarter
+                ? {
+                      start: (request: SubAgentDelegationRequest) =>
+                          this.delegationStarter!.start(request),
+                  }
+                : undefined,
             // Orchestration M9 — agent-task-execute persists the machine
             // gate feedback here so a later resume replays it.
             TaskReviewRejectionService: this.taskReviewRejectionService,
@@ -1077,6 +1120,16 @@ export class TriggerInternalController implements OnModuleInit {
             // Skills shelf — `skill-readiness-sweep` calls `sweepStale()`
             // here (allow-list auto-derived).
             SkillReadinessService: this.skillReadinessService,
+            // Skills shelf: `skill-capture-from-run` calls `draftFromRun()` here, and only
+            // that: a one-member facade, so accepting a draft (a person's decision) never
+            // reaches the worker. `undefined` (a loud "Unknown remote target") when the
+            // service is not bound.
+            SkillCaptureService: this.skillCaptureService
+                ? {
+                      draftFromRun: (payload: SkillCapturePayload) =>
+                          this.skillCaptureService!.draftFromRun(payload),
+                  }
+                : undefined,
             // Skills feature: a worker-hosted Work generation calls
             // `resolveForGeneration()` here (allow-list auto-derived).
             GeneratorSkillsService: this.generatorSkillsService,
@@ -1091,6 +1144,11 @@ export class TriggerInternalController implements OnModuleInit {
                       resolveForGeneration: (workId: string) =>
                           this.generationAdvancedPromptsService!.resolveForGeneration(workId),
                   }
+                : undefined,
+            // A worker-hosted Work generation calls `resolveContext(workId, options)` here, and
+            // only that. `undefined` (a loud "Unknown remote target") when the service is not bound.
+            KnowledgeBaseService: this.knowledgeBaseService
+                ? knowledgeBaseRemoteFacade(this.knowledgeBaseService)
                 : undefined,
             // APW-02 T28 — the App upstream trio. `AppUpstreamStateService` backs
             // the `app-fork-readiness` / `app-upstream-sync` jobs' claim and
@@ -1135,6 +1193,11 @@ export class TriggerInternalController implements OnModuleInit {
             // remote target") when the service is not bound, same rule as above.
             AppBuildSweepService: this.appBuildSweepService
                 ? { runSweep: () => this.appBuildSweepService!.runSweep() }
+                : undefined,
+            // APW-09 T18 — `upstream-pr-status` calls `runSweep()` here, and only that; the API
+            // reads its own clock. `undefined` (a loud "Unknown remote target") without the service.
+            UpstreamStatusService: this.upstreamStatusService
+                ? { runSweep: () => this.upstreamStatusService!.runSweep() }
                 : undefined,
             // APW-06 §5.1 — the isolated App runtime worker's Build reads (`getBuild`,
             // `listDeployableBuilds`; allow-list auto-derived), same rule: a name that

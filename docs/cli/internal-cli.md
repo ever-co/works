@@ -139,16 +139,16 @@ Work management commands. They run against the CLI's own database as a local use
 
 | Subcommand            | Description                                      |
 | --------------------- | ------------------------------------------------ |
-| `create`              | Create a new work                                |
-| `list`                | List all works the local user owns or shares     |
-| `generate`            | Generate data and create a repository for a work |
-| `update`              | Update a work and its repository                 |
-| `submit-item`         | Submit an item to a work                         |
-| `remove-item`         | Remove an item from a work                       |
-| `regenerate-markdown` | Regenerate markdown files for a work             |
-| `update-website`      | Update the website repository for a work         |
-| `deploy`              | Deploy the website for a work                    |
-| `delete`              | Delete a work and its repositories               |
+| `create`              | Create a new Work                                |
+| `list`                | List all Works the local user owns or shares     |
+| `generate`            | Generate data and create a repository for a Work |
+| `update`              | Update a Work and its repository                 |
+| `submit-item`         | Submit an item to a Work                         |
+| `remove-item`         | Remove an item from a Work                       |
+| `regenerate-markdown` | Regenerate markdown files for a Work             |
+| `update-website`      | Update the website repository for a Work         |
+| `deploy`              | Deploy the website for a Work                    |
+| `delete`              | Delete a Work and its repositories               |
 
 ### `serve`
 
@@ -197,7 +197,7 @@ It needs `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ZONE_ID` in the environment, and
 
 | Aspect             | Public CLI (`ever-works-cli`)           | Internal CLI (`@ever-works/cli`)                                     |
 | ------------------ | --------------------------------------- | -------------------------------------------------------------------- |
-| **Binary**         | `ever-works`                            | `ew` (bundled build)                                                 |
+| **Binary**         | `works`, `ever-works`                   | `ew` (bundled build)                                                 |
 | **Framework**      | Commander.js                            | nest-commander (NestJS)                                              |
 | **Data access**    | REST API via HTTP                       | Agent services and its own database, in process                      |
 | **Authentication** | Token stored by `ever-works auth login` | No sign-in: commands act as a local user built from the git settings |

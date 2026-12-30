@@ -15,6 +15,8 @@ export interface Credentials {
     isActive?: boolean;
     avatar?: string | null;
     expiresAt?: string;
+    /** Short name of the organization chosen with `works org use`; absent = personal workspace. */
+    organization?: string;
 }
 
 const CREDENTIALS_DIR = path.join(os.homedir(), '.ever-works');
@@ -139,9 +141,7 @@ export class CredentialsService {
     static async requireAuth(): Promise<Credentials> {
         const credentials = await this.get();
         if (!credentials) {
-            console.error(
-                chalk.red('\n✗ Not authenticated. Please run "ever-works auth login" first.'),
-            );
+            console.error(chalk.red('\n✗ Not authenticated. Please run "works auth login" first.'));
             process.exit(1);
         }
 

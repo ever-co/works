@@ -5,6 +5,7 @@ import {
     ForbiddenException,
     Logger,
     Optional,
+    ServiceUnavailableException,
     UnprocessableEntityException,
 } from '@nestjs/common';
 import { withoutBlankOptionalValues } from './settings-blank-values';
@@ -40,6 +41,10 @@ import { PluginEntity } from '../entities/plugin.entity';
 import { UserPluginEntity } from '../entities/user-plugin.entity';
 import { WorkPluginEntity } from '../entities/work-plugin.entity';
 import {
+    changeUserPluginMetadata,
+    metadataFromRequest,
+} from '../repositories/user-plugin-metadata';
+import {
     PluginRegistryService,
     type RegisteredPlugin,
     loadPluginSchema,
@@ -70,6 +75,23 @@ import { PluginLoaderService } from './plugin-loader.service';
 import { materializePlugin, materializeUsablePlugin } from './plugin-operation.util';
 import { WorkOwnershipService } from '../../services/work-ownership.service';
 import { assertK8sIngressHostAllowed } from './k8s-ingress-host.rule';
+
+type Settings = Record<string, unknown>;
+
+/** Whether a request sets this setting. `null` clears it. */
+function isGiven(settings: Settings | undefined, key: string): boolean {
+    return (settings?.[key] ?? null) !== null;
+}
+
+/** The settings a Work goes on taking from the account: all but the ones it is given itself. */
+function inheritedSettings(
+    accountSettings: Settings | null | undefined,
+    ...given: (Settings | undefined)[]
+): Settings {
+    return pickBy(accountSettings, (_value, key) => {
+        return !given.some((settings) => isGiven(settings, key));
+    });
+}
 
 @Injectable()
 export class PluginOperationsService {
@@ -596,13 +618,24 @@ export class PluginOperationsService {
 
         const schema = registered.plugin.settingsSchema;
 
+        // Check if user already has this plugin
+        let userPlugin = await this.userPluginRepository.findOne({
+            where: { userId, pluginId },
+        });
+
         // Validate combined settings+secretSettings together against schema
         if (settings || secretSettings) {
             const allSettings = {
                 ...(settings || {}),
                 ...(secretSettings || {}),
             };
-            await this.validateSettingsOrThrow(allSettings, schema, 'user', registered.plugin);
+            await this.validateSettingsOrThrow(
+                allSettings,
+                schema,
+                'user',
+                registered.plugin,
+                userPlugin?.settings,
+            );
         }
 
         // Get the plugin entity from database
@@ -612,11 +645,6 @@ export class PluginOperationsService {
         if (!pluginEntity) {
             throw new NotFoundException(`Plugin entity "${pluginId}" not found in database`);
         }
-
-        // Check if user already has this plugin
-        let userPlugin = await this.userPluginRepository.findOne({
-            where: { userId, pluginId },
-        });
 
         // Security: a NEW k8s `ingressHost` under a platform root is refused before anything is
         // written (coded 400); a value equal to the stored one passes. The secret bag is judged
@@ -651,7 +679,7 @@ export class PluginOperationsService {
         // non-secret settings). Secrets are intentionally NOT written onto
         // the entity here — they go through the encrypting write path below
         // so they are never stored in plaintext at rest.
-        await this.userPluginRepository.save(userPlugin);
+        await this.saveUserPlugin(userPlugin);
 
         // D3 / C-08 — route enable-time secrets through the
         // PluginSettingsService encrypting write path so they are encrypted
@@ -702,7 +730,7 @@ export class PluginOperationsService {
 
         if (userPlugin) {
             userPlugin.enabled = false;
-            await this.userPluginRepository.save(userPlugin);
+            await this.saveUserPlugin(userPlugin);
         } else {
             // For autoEnabled plugins with no user record, create a disabled record
             const wouldBeEnabled = resolvePluginEnabled({
@@ -807,7 +835,13 @@ export class PluginOperationsService {
             };
             // Strip null values before validation — null means "cleared"
             const cleanedSettings = this.stripNullValues(allSettings);
-            await this.validateSettingsOrThrow(cleanedSettings, schema, 'user', registered.plugin);
+            await this.validateSettingsOrThrow(
+                cleanedSettings,
+                schema,
+                'user',
+                registered.plugin,
+                userPlugin.settings,
+            );
         }
 
         // Strip masked placeholders then merge settings, clearing null keys.
@@ -821,16 +855,25 @@ export class PluginOperationsService {
         }
         let cleanSecretSettings: Record<string, unknown> | undefined;
         if (secretSettings) {
-            cleanSecretSettings = this.stripMaskedValues(secretSettings);
-        }
-        if (metadata) {
-            userPlugin.metadata = { ...userPlugin.metadata, ...metadata };
+            const clean = this.stripMaskedValues(secretSettings);
+            cleanSecretSettings = clean;
+            // A cleared secret may also stand among the plain settings, where it was once stored
+            userPlugin.settings = pickBy(userPlugin.settings, (_value, key) => clean[key] !== null);
         }
 
-        // Persist the entity-level fields (non-secret settings / metadata).
+        // Persist the entity-level fields (non-secret settings).
         // The base record is saved first so the encrypting write path below
         // finds the existing row and merges + encrypts the secret bag onto it.
-        await this.userPluginRepository.save(userPlugin);
+        await this.saveUserPlugin(userPlugin);
+        if (metadata) {
+            const changes = metadataFromRequest(metadata);
+            const stored = await changeUserPluginMetadata(
+                this.userPluginRepository,
+                { userId, pluginId },
+                (current) => ({ ...current, ...changes }),
+            );
+            userPlugin.metadata = stored ?? userPlugin.metadata;
+        }
 
         // D3 / C-08 — route secret settings through the PluginSettingsService
         // encrypting write path (updateUserSettings → encryptSecrets) so they
@@ -838,7 +881,9 @@ export class PluginOperationsService {
         // Previously this method wrote `secretSettings` DIRECTLY onto the
         // user-plugin entity, bypassing C-08 envelope encryption entirely.
         if (cleanSecretSettings && Object.keys(cleanSecretSettings).length > 0) {
-            await this.settingsService.updateUserSettings(pluginId, userId, cleanSecretSettings);
+            await this.settingsService.updateUserSettings(pluginId, userId, cleanSecretSettings, {
+                isChecked: true,
+            });
             // Reflect the just-written secrets in the in-memory entity used to
             // build the response. The response masks x-secret fields, so the
             // plaintext view here is only used to produce the masked output;
@@ -1226,6 +1271,11 @@ export class PluginOperationsService {
 
         this.validateUserLevelRequiredFields(userPlugin, registered.plugin.settingsSchema);
 
+        // Check if work already has this plugin configured
+        let workPlugin = await this.workPluginRepository.findOne({
+            where: { workId, pluginId },
+        });
+
         // Validate settings against schema if provided, using merged (user + new) settings
         if (options?.settings) {
             const allSettings = {
@@ -1233,7 +1283,10 @@ export class PluginOperationsService {
                 ...(userPlugin?.secretSettings || {}),
                 ...options.settings,
             };
-            await this.validateSettingsOrThrow(allSettings, schema, 'work', registered.plugin);
+            await this.validateSettingsOrThrow(allSettings, schema, 'work', registered.plugin, {
+                ...workPlugin?.settings,
+                ...inheritedSettings(userPlugin?.settings, options.settings),
+            });
         }
 
         // Get the plugin entity
@@ -1243,11 +1296,6 @@ export class PluginOperationsService {
         if (!pluginEntity) {
             throw new NotFoundException(`Plugin entity "${pluginId}" not found`);
         }
-
-        // Check if work already has this plugin configured
-        let workPlugin = await this.workPluginRepository.findOne({
-            where: { workId, pluginId },
-        });
 
         // Security: a NEW k8s `ingressHost` under a platform root is refused before anything is
         // written (coded 400); a value equal to the stored Work value, or to the inherited user
@@ -1434,6 +1482,13 @@ export class PluginOperationsService {
                 ...(secretSettings || {}),
             });
 
+            // A cleared setting falls back to the stored one of the user. One that arrives as a
+            // secret leaves the settings below and is saved as a new secret.
+            const keptSettings = pickBy(workPlugin.settings, (_value, key) => {
+                const isCleared = settings?.[key] === null;
+                return !isCleared && !isGiven(secretSettings, key);
+            });
+
             // NOW merge with user settings for validation
             const allSettingsForValidation = {
                 ...(userPlugin?.settings || {}),
@@ -1447,6 +1502,10 @@ export class PluginOperationsService {
                 schema,
                 'work',
                 registered.plugin,
+                {
+                    ...inheritedSettings(userPlugin?.settings, settings, secretSettings),
+                    ...keptSettings,
+                },
             );
         }
 
@@ -1491,7 +1550,9 @@ export class PluginOperationsService {
         // Previously this method wrote `secretSettings` DIRECTLY onto the
         // work-plugin entity, bypassing C-08 envelope encryption entirely.
         if (cleanSecretSettings && Object.keys(cleanSecretSettings).length > 0) {
-            await this.settingsService.updateWorkSettings(pluginId, workId, cleanSecretSettings);
+            await this.settingsService.updateWorkSettings(pluginId, workId, cleanSecretSettings, {
+                isChecked: true,
+            });
             // Reflect the just-written secrets in the in-memory entity used to
             // build the response. The response masks x-secret fields, so the
             // plaintext view here is only used to produce the masked output;
@@ -1736,6 +1797,18 @@ export class PluginOperationsService {
                 }),
             )
             .map((g) => ({ fields: [...g.fields], message: g.message }));
+    }
+
+    /**
+     * Saves a person's plugin row without its `metadata`, which has writers of its own (the pull of an
+     * event source): the copy read when the request began would undo what they wrote since.
+     */
+    private async saveUserPlugin(userPlugin: UserPluginEntity): Promise<void> {
+        if (!userPlugin.id) {
+            await this.userPluginRepository.save(userPlugin);
+            return;
+        }
+        await this.userPluginRepository.save({ ...userPlugin, metadata: undefined });
     }
 
     /**
@@ -2231,13 +2304,16 @@ export class PluginOperationsService {
     /**
      * Validate settings against a plugin's JSON schema,
      * then run the plugin's custom validateSettings hook if defined.
-     * Throws BadRequestException if validation fails.
+     * Throws BadRequestException if validation fails, and
+     * ServiceUnavailableException if the plugin cannot be loaded.
+     * A value of `storedSettings` that comes back unchanged passes the schema.
      */
     private async validateSettingsOrThrow(
         settings: Record<string, unknown>,
         schema: JsonSchema | undefined,
         scope: SettingsScope,
         plugin?: IPlugin,
+        storedSettings?: Record<string, unknown> | null,
     ): Promise<void> {
         // An empty optional value is "not set" for the schema check (it is still
         // stored as the user saved it) — see `withoutBlankOptionalValues`.
@@ -2245,6 +2321,7 @@ export class PluginOperationsService {
             withoutBlankOptionalValues(settings, schema),
             schema,
             scope,
+            { storedSettings },
         );
         if (!result.valid) {
             throw new BadRequestException({
@@ -2253,6 +2330,8 @@ export class PluginOperationsService {
             });
         }
 
+        // Loaded first: until then a plugin seems to have every optional method.
+        if (plugin) await this.loadPluginOrThrow(plugin);
         if (plugin?.validateSettings) {
             const pluginResult = await plugin.validateSettings(settings);
             // Under lazy plugin loading the proxy exposes optional lifecycle
@@ -2269,6 +2348,29 @@ export class PluginOperationsService {
                     ],
                 });
             }
+        }
+    }
+
+    /**
+     * A plugin is imported on first use, and that can fail, for example when its
+     * build is missing on this server. A plugin whose `onLoad` failed passes: it
+     * may need the very settings that are being saved.
+     */
+    private async loadPluginOrThrow(plugin: IPlugin): Promise<void> {
+        try {
+            await materializePlugin(plugin);
+        } catch (error) {
+            throw new ServiceUnavailableException(
+                {
+                    status: 'error',
+                    code: 'PLUGIN_LOAD_FAILED',
+                    message:
+                        `${plugin.name} could not be loaded on this server, so your settings were ` +
+                        'not saved. Please try again later. If it keeps happening, tell the person ' +
+                        'who runs this installation.',
+                },
+                { cause: error },
+            );
         }
     }
 

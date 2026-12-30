@@ -185,7 +185,7 @@ Every suggested Skill slug is pinned against the first-party go-to-market Skill 
 
 `/tasks/templates` stacks two different things on one page:
 
-- **Workflow templates** (the top block) — your own, persisted rows with a name, labels and an ordered list of **steps**. Each step carries a title, an optional prompt, an optional Agent or agent-template binding, a `requiresApproval` flag and `dependsOn` positions. Instantiating one expands into a parent Task plus one sub-task per step, with dependencies wired as blockers. They are managed at `/api/task-templates` (`GET`, `POST`, `GET /:id`, `PATCH /:id`, `DELETE /:id`, `POST /:id/instantiate`); the first list call seeds defaults for a new account.
+- **Workflow templates** (the top block) — your own, persisted rows with a name, labels and an ordered list of **steps**. Each step carries a title, an optional prompt, an optional Agent or agent-template binding, a `requiresApproval` flag and `dependsOn` positions. Instantiating one expands into a parent Task plus one sub-task per step, with dependencies wired as blockers. **New workflow** and **Edit** on `/tasks/templates` write them, and they are also managed at `/api/task-templates` (`GET`, `POST`, `GET /:id`, `PATCH /:id`, `DELETE /:id`, `POST /:id/instantiate`); the first list call seeds defaults for a new account.
 - **Single-Task shapes** (the catalog below) — `bug-triage`, `weekly-review` and `release-checklist`, which pre-fill the New Task form's title, description and labels.
 
 ### Company (organization) templates
@@ -337,7 +337,7 @@ The body accepts placement overrides only — `name`, `scope`, and `missionId` /
 
 ### How to: turn a workflow template into a task tree
 
-1. Open `/tasks/templates` and check the **My workflows** block at the top.
+1. Open `/tasks/templates` and check the **My workflows** block at the top. **New workflow** writes one of your own.
 2. Use **Use in a new Task** (or `POST /api/task-templates/:id/instantiate` with a `title` and optional `workId` / `missionId` / `ideaId` / `branchName`).
 3. You get a parent Task plus one sub-task per step, in order, with `dependsOn` positions wired as blockers and per-step approval flags applied.
 

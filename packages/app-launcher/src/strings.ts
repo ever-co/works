@@ -24,6 +24,7 @@ export const DEFAULT_LAUNCHER_STRINGS: LauncherStrings = {
 	footerHelper: 'You may need to sign in.',
 	manageLink: 'Manage apps',
 	emptyWorks: 'Apps you deploy show up here.',
+	allHidden: "You've hidden all your apps.",
 	emptyWorksCreateApp: 'Create an App Work',
 	emptyWorksGoToWorks: 'Go to Works',
 	catalogError: "Ever apps couldn't be loaded.",

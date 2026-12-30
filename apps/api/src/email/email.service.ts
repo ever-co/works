@@ -21,6 +21,7 @@ import {
     IsString,
     IsUUID,
     MaxLength,
+    ValidateIf,
     ValidateNested,
 } from 'class-validator';
 import { Type } from 'class-transformer';
@@ -32,12 +33,18 @@ import {
     AgentRepository,
     AgentInboxRepository,
 } from '@ever-works/agent/database';
-import type { TenantEmailAddress, EmailAddressDirection } from '@ever-works/agent/entities';
+import type {
+    EmailAddressDirection,
+    EmailMessage,
+    EmailMessageDirection,
+    TenantEmailAddress,
+} from '@ever-works/agent/entities';
 import {
     EmailFacadeService,
     EmailSenderNotVerifiedException,
     emailSenderVerificationRequired,
     replyHeadersFor,
+    replyRecipientsOf,
 } from '@ever-works/agent/facades';
 import { MailService } from '../mail/mail.service';
 import { EmailDraftService } from '@ever-works/agent/email';
@@ -142,10 +149,15 @@ export class SendMessageInput {
     @MaxLength(256)
     readonly agentId!: string;
 
+    /**
+     * May be left out with `inReplyToMessageId`: the answer then goes where the sender of that
+     * message asked for it (`Reply-To`), else to the sender.
+     */
+    @ValidateIf((input: SendMessageInput) => input.to !== undefined || !input.inReplyToMessageId)
     @IsArray()
     @ArrayMaxSize(100)
     @IsEmail({}, { each: true })
-    readonly to!: string[];
+    readonly to?: string[];
 
     @IsString()
     @MaxLength(998)
@@ -174,7 +186,10 @@ export class SendMessageInput {
     @Type(() => EmailTemplateRef)
     readonly template?: EmailTemplateRef;
 
-    /** Specific tenant address to send from; defaults to the agent's primary outbound. */
+    /**
+     * Specific tenant address to send from. Defaults to the address pinned for the agent, for an
+     * answer to the address the message came to, else to the agent's primary outbound.
+     */
     @IsOptional()
     @IsString()
     @MaxLength(256)
@@ -214,6 +229,20 @@ export interface SendMessageResult {
     messageId?: string;
     /** AW-05 — the held draft's mirrored approval, when the approvals queue was reachable. */
     approvalId?: string | null;
+}
+
+/** The address an Agent sends from, as a composer shows it. */
+export interface AgentEmailSenderView {
+    id: string;
+    address: string;
+    /** False while the address is not confirmed and a send would be refused. */
+    canSend: boolean;
+}
+
+/** The address an Agent sends from, and every address a person can pick instead. */
+export interface AgentEmailSenders {
+    sender: AgentEmailSenderView | null;
+    choices: AgentEmailSenderView[];
 }
 
 /**
@@ -519,6 +548,15 @@ export class EmailService {
         });
     }
 
+    /** One page of an Agent's messages, of one direction or both, and how many there are in all. */
+    async listMessagePageForAgent(
+        userId: string,
+        agentId: string,
+        page: { limit: number; offset: number; direction?: EmailMessageDirection },
+    ): Promise<{ messages: unknown[]; total: number }> {
+        return this.messages.findPageByUser(userId, { agentId, ...page });
+    }
+
     /**
      * EW-680 / T32 — send an outbound message from one of the agent's
      * outbound addresses. Resolves the from-address (explicit
@@ -539,24 +577,17 @@ export class EmailService {
         const agent = await this.agents.findByIdAndUser(input.agentId, userId);
         if (!agent) throw new NotFoundException('Agent not found');
 
+        // EW-P4-3 — reply in thread. Owner-scoped: a message of another
+        // account answers 404, exactly like a missing one.
+        const parent = await this.findAnsweredMessage(userId, input.inReplyToMessageId);
+        const to = input.to ?? this.answerRecipients(parent);
+
         let address: TenantEmailAddress | null = null;
         if (input.fromAddressId) {
             address = await this.addresses.findByIdForUser(input.fromAddressId, userId);
             if (!address) throw new NotFoundException('From address not found');
         } else {
-            // AW-05 — the address pinned on the Agent's inbox settings is the
-            // one a person chose for this Agent to send from, so it comes
-            // before the primary assignment.
-            address = await this.resolvePinnedAddress(userId, input.agentId);
-        }
-        if (!address && !input.fromAddressId) {
-            const assignment = await this.assignments.findPrimaryOutboundForAgent(input.agentId);
-            if (assignment) {
-                // Codex P1 (PR #1085): scope the resolved address to the caller. Otherwise
-                // an authenticated user who knows another user's agentId could send from
-                // that user's outbound address.
-                address = await this.addresses.findByIdForUser(assignment.emailAddressId, userId);
-            }
+            address = await this.resolveDefaultSender(userId, input.agentId, parent);
         }
         if (!address) {
             throw new NotFoundException('Agent has no outbound email address assigned');
@@ -583,14 +614,10 @@ export class EmailService {
         const messageRef = `compose-${input.agentId}-${Date.now()}`;
         const origin: EmailSendOrigin = options.origin ?? 'human';
 
-        // EW-P4-3 — reply in thread. Owner-scoped: a message of another
-        // account answers 404, exactly like a missing one.
         let headers: Record<string, string> | undefined;
         let replyTaskId: string | undefined;
         let replyConversationId: string | undefined;
-        if (input.inReplyToMessageId) {
-            const parent = await this.messages.findByIdAndUserId(input.inReplyToMessageId, userId);
-            if (!parent) throw new NotFoundException('Message to reply to not found');
+        if (parent) {
             const replyHeaders = replyHeadersFor(parent);
             headers = Object.keys(replyHeaders).length > 0 ? replyHeaders : undefined;
             // The reply belongs to the same Task, or the same conversation,
@@ -608,7 +635,7 @@ export class EmailService {
                 emailAddressId: address.id,
                 pluginId: address.pluginId,
                 from: address.address,
-                to: input.to,
+                to,
                 cc: input.cc,
                 subject: input.subject,
                 bodyText,
@@ -636,7 +663,7 @@ export class EmailService {
         const result = await this.emailFacade.send(
             {
                 from: address.address,
-                to: input.to,
+                to,
                 cc: input.cc,
                 subject: input.subject,
                 bodyText,
@@ -669,6 +696,69 @@ export class EmailService {
     }
 
     /**
+     * What a composer says and offers before anything is sent: the address `sendMessage` uses when
+     * the caller names none, and the Agent's others. `inReplyToMessageId` names the message that is
+     * answered. `sender` is `null` when the Agent has no address to send from; `canSend` is false
+     * while an address still waits for its confirmation and this deployment asks for one.
+     */
+    async getSenders(
+        userId: string,
+        agentId: string,
+        inReplyToMessageId?: string,
+    ): Promise<AgentEmailSenders> {
+        const agent = await this.agents.findByIdAndUser(agentId, userId);
+        if (!agent) throw new NotFoundException('Agent not found');
+        const parent = await this.findAnsweredMessage(userId, inReplyToMessageId);
+        const address = await this.resolveDefaultSender(userId, agentId, parent);
+        if (!address) return { sender: null, choices: [] };
+
+        const others = await this.usableOutboundAddresses(userId, agentId);
+        const choices = [address, ...others.filter(({ id }) => id !== address.id)];
+        return { sender: senderView(address), choices: choices.map(senderView) };
+    }
+
+    private async findAnsweredMessage(
+        userId: string,
+        id: string | undefined,
+    ): Promise<EmailMessage | null> {
+        if (!id) return null;
+        const parent = await this.messages.findByIdAndUserId(id, userId);
+        if (!parent) throw new NotFoundException('Message to reply to not found');
+        return parent;
+    }
+
+    private answerRecipients(parent: EmailMessage | null): string[] {
+        const recipients = parent ? replyRecipientsOf(parent) : [];
+        if (recipients.length === 0) {
+            throw new BadRequestException(
+                'The email names no address an answer can go to. Name the recipient yourself.',
+            );
+        }
+        return recipients;
+    }
+
+    /** The address an Agent sends from when the caller names none. */
+    private async resolveDefaultSender(
+        userId: string,
+        agentId: string,
+        answered: EmailMessage | null = null,
+    ): Promise<TenantEmailAddress | null> {
+        // AW-05 — the address pinned on the Agent's inbox settings is the
+        // one a person chose for this Agent to send from, so it comes
+        // before the primary assignment.
+        const pinned = await this.resolvePinnedAddress(userId, agentId);
+        if (pinned) return pinned;
+        const writtenTo = await this.resolveAnsweringAddress(userId, agentId, answered);
+        if (writtenTo) return writtenTo;
+        const assignment = await this.assignments.findPrimaryOutboundForAgent(agentId);
+        if (!assignment) return null;
+        // Codex P1 (PR #1085): scope the resolved address to the caller. Otherwise
+        // an authenticated user who knows another user's agentId could send from
+        // that user's outbound address.
+        return this.addresses.findByIdForUser(assignment.emailAddressId, userId);
+    }
+
+    /**
      * AW-05 — the sending address pinned on the Agent's inbox settings, when
      * it is still usable: owned by the caller, not disabled and able to send.
      * A pin that no longer resolves (the address was deleted — the FK sets
@@ -684,8 +774,38 @@ export class EmailService {
         const inbox = await this.inboxes.findByAgentForUser(agentId, userId);
         if (!inbox?.emailAddressId) return null;
         const pinned = await this.addresses.findByIdForUser(inbox.emailAddressId, userId);
-        if (!pinned || pinned.disabledAt || pinned.direction === 'inbound') return null;
+        if (!canSendFrom(pinned)) return null;
         return pinned;
+    }
+
+    /**
+     * The Agent's own address of the message that is answered, when a mail can leave from it now.
+     * One that still waits for its confirmation is passed over: the primary address may send already.
+     */
+    private async resolveAnsweringAddress(
+        userId: string,
+        agentId: string,
+        answered: EmailMessage | null,
+    ): Promise<TenantEmailAddress | null> {
+        if (answered?.agentId !== agentId) return null;
+        const addresses = await this.usableOutboundAddresses(userId, agentId);
+        const writtenTo = addresses.find(({ id }) => id === answered.emailAddressId);
+        if (!writtenTo || !senderView(writtenTo).canSend) return null;
+        return writtenTo;
+    }
+
+    /** The addresses assigned to an Agent for sending that still can, the primary one first. */
+    private async usableOutboundAddresses(
+        userId: string,
+        agentId: string,
+    ): Promise<TenantEmailAddress[]> {
+        const assignments = await this.assignments.findByAgent(agentId, 'outbound');
+        const ids = [...new Set(assignments.map(({ emailAddressId }) => emailAddressId))];
+        // Read again for this person: an assignment does not say whose address it is.
+        const addresses = await Promise.all(
+            ids.map((id) => this.addresses.findByIdForUser(id, userId)),
+        );
+        return addresses.filter((address): address is TenantEmailAddress => canSendFrom(address));
     }
 
     private async findOwnedOrThrow(userId: string, id: string): Promise<TenantEmailAddress> {
@@ -693,4 +813,14 @@ export class EmailService {
         if (!row) throw new NotFoundException('Email address not found');
         return row;
     }
+}
+
+/** An address that exists, is not switched off and does not only receive. */
+function canSendFrom(address: TenantEmailAddress | null): boolean {
+    return Boolean(address) && !address?.disabledAt && address?.direction !== 'inbound';
+}
+
+function senderView(address: TenantEmailAddress): AgentEmailSenderView {
+    const needsConfirmation = !address.verified && emailSenderVerificationRequired();
+    return { id: address.id, address: address.address, canSend: !needsConfirmation };
 }

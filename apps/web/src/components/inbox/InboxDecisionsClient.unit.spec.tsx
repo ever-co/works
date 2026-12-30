@@ -31,6 +31,7 @@ const actions = vi.hoisted(() => ({
     counts: vi.fn(),
     list: vi.fn(),
     setRead: vi.fn(),
+    undo: vi.fn(),
 }));
 const toasts = vi.hoisted(() => ({ success: vi.fn(), error: vi.fn() }));
 
@@ -54,11 +55,13 @@ vi.mock('@/i18n/navigation', () => ({
 vi.mock('@/components/ui/show-datetime', () => ({
     ShowDateTime: ({ value }: { value?: string | null }) => <span>{value}</span>,
 }));
+vi.mock('@/app/actions/dashboard/agent-approvals', () => ({ getApprovalAction: vi.fn() }));
 vi.mock('@/app/actions/dashboard/inbox', () => ({
     replyToInboxItemAction: actions.reply,
     getInboxDecisionCountsAction: actions.counts,
     listInboxDecisionsAction: actions.list,
     setInboxItemReadAction: actions.setRead,
+    undoInboxAnswerAction: actions.undo,
 }));
 
 import { InboxDecisionsClient } from './InboxDecisionsClient';
@@ -382,6 +385,101 @@ describe('InboxDecisionsClient — the queue', () => {
     });
 });
 
+describe('InboxDecisionsClient — the list read again after "Load more"', () => {
+    const titles = () =>
+        screen
+            .getAllByTestId('decision-row')
+            .map((row) => row.textContent?.match(/Decision \w/)?.[0]);
+
+    async function loadMore() {
+        await act(async () => {
+            fireEvent.click(screen.getByTestId('decisions-load-more'));
+        });
+    }
+
+    it('offers a decision that was raised after the last page was loaded', async () => {
+        actions.list.mockResolvedValueOnce(
+            listPage([decision('c'), decision('d')], { total: 4, nextCursor: null }),
+        );
+        const { rerenderClient } = renderClient({
+            decisions: [decision('a'), decision('b')],
+            total: 4,
+            nextCursor: 'after-b',
+        });
+        await loadMore();
+        expect(screen.queryByTestId('decisions-load-more')).toBeNull();
+
+        // A was answered, E was raised and ranks last.
+        rerenderClient({
+            decisions: [decision('b'), decision('c')],
+            total: 4,
+            nextCursor: 'after-c',
+        });
+        expect(titles()).toEqual(['Decision b', 'Decision c', 'Decision d']);
+
+        actions.list.mockResolvedValueOnce(
+            listPage([decision('d'), decision('e')], { total: 4, nextCursor: null }),
+        );
+        await loadMore();
+        expect(actions.list).toHaveBeenLastCalledWith({
+            tab: 'open',
+            limit: 26,
+            cursor: 'after-c',
+        });
+        expect(titles()).toEqual(['Decision b', 'Decision c', 'Decision d', 'Decision e']);
+        expect(screen.queryByTestId('decisions-load-more')).toBeNull();
+    });
+
+    it('starts over when an answer is taken back, so the decision can be reached again', async () => {
+        const firstPage = () => [decision('a'), decision('b')];
+        const undo = {
+            allowed: true,
+            reason: null,
+            until: new Date(Date.now() + 600_000).toISOString(),
+            runId: null,
+        };
+        const answered = decision('d', { status: 'answered', answerText: 'Go ahead', undo });
+        actions.reply.mockResolvedValue({ item: answered, routed: 'none', restart: 'none' });
+        actions.undo.mockResolvedValue({ ok: true, outcome: { item: decision('d') } });
+        actions.list.mockResolvedValueOnce(
+            listPage([decision('c'), decision('d')], { total: 9, nextCursor: 'after-d' }),
+        );
+        const { rerenderClient } = renderClient({
+            decisions: firstPage(),
+            total: 9,
+            nextCursor: 'after-b',
+        });
+        await loadMore();
+
+        fireEvent.click(screen.getAllByTestId('decision-row')[3]);
+        fireEvent.change(screen.getByTestId('inbox-reply-textarea'), {
+            target: { value: 'Go ahead' },
+        });
+        await act(async () => {
+            fireEvent.click(screen.getByTestId('inbox-send-reply'));
+        });
+        rerenderClient({ decisions: firstPage(), total: 8, nextCursor: 'after-b' });
+        expect(titles()).toEqual(['Decision a', 'Decision b', 'Decision c']);
+
+        await act(async () => {
+            fireEvent.click(screen.getByTestId('inbox-undo-button'));
+        });
+        rerenderClient({ decisions: firstPage(), total: 9, nextCursor: 'after-b' });
+        expect(screen.getByTestId('decision-detail').textContent).toContain('Decision d');
+
+        actions.list.mockResolvedValueOnce(
+            listPage([decision('c'), decision('d')], { total: 9, nextCursor: 'after-d' }),
+        );
+        await loadMore();
+        expect(actions.list).toHaveBeenLastCalledWith({
+            tab: 'open',
+            limit: 25,
+            cursor: 'after-b',
+        });
+        expect(titles()).toEqual(['Decision a', 'Decision b', 'Decision c', 'Decision d']);
+    });
+});
+
 describe('InboxDecisionsClient — walking and answering', () => {
     it('walks the queue with the position walker and j / k, recording the first view', () => {
         renderClient({
@@ -402,6 +500,18 @@ describe('InboxDecisionsClient — walking and answering', () => {
     it('selects the deep-linked decision', () => {
         renderClient({ decisions: [decision('a'), decision('b')], selectedId: 'b' });
         expect(screen.getByTestId('decision-detail').textContent).toContain('Decision b');
+    });
+
+    it('opens another linked decision while one is on screen, and keeps the chosen one on a re-read', () => {
+        const queue = () => [decision('a'), decision('b'), decision('c')];
+        const view = renderClient({ decisions: queue(), selectedId: 'a' });
+
+        view.rerenderClient({ decisions: queue(), selectedId: 'b' });
+        expect(screen.getByTestId('decision-detail').textContent).toContain('Decision b');
+
+        fireEvent.click(screen.getAllByTestId('decision-row')[2]);
+        view.rerenderClient({ decisions: queue(), selectedId: 'b' });
+        expect(screen.getByTestId('decision-detail').textContent).toContain('Decision c');
     });
 
     it('records the first view of the decision on screen without a click: first row or deep link', () => {

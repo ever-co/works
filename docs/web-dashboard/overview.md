@@ -55,6 +55,7 @@ Pages are located under `app/[locale]/` and are organized into two route groups:
 | `/works`                                   | List of user works                                       |
 | `/works/new`                               | Create a new work (AI, manual or import)                 |
 | `/works/new/campaign`                      | Start a campaign (campaign Work, goal, agents and tasks) |
+| `/works/new/project`                       | Create a Project (where Projects are switched on)        |
 | `/works/[id]`                              | Work overview                                            |
 | `/works/[id]/activity`                     | Work activity feed                                       |
 | `/works/[id]/items`                        | Browse and manage items                                  |
@@ -86,6 +87,7 @@ Pages are located under `app/[locale]/` and are organized into two route groups:
 | `/settings/organization`                   | The Organization's shared context                        |
 | `/settings/security`                       | Security and password                                    |
 | `/settings/security/connect-ever-id`       | Confirm connecting Ever ID to this account               |
+| `/settings/safety`                         | What agents may do on their own, and what was stopped    |
 | `/settings/api-keys`                       | API keys for external access                             |
 | `/settings/data`                           | Export and import account data                           |
 | `/settings/github-app`                     | GitHub App installations                                 |
@@ -95,6 +97,7 @@ Pages are located under `app/[locale]/` and are organized into two route groups:
 | `/settings/environments`                   | Runtime environments for agents                          |
 | `/settings/billing`                        | Plan, credits, payment method and invoices               |
 | `/settings/billing/payment-method`         | Payment method                                           |
+| `/settings/billing/price-list`             | What a credit buys and what each kind of call costs      |
 | `/settings/usage`                          | Usage & Credits                                          |
 | `/settings/digest`                         | Scheduled activity briefings                             |
 | `/settings/notifications`                  | Notification preferences                                 |
@@ -104,6 +107,7 @@ Pages are located under `app/[locale]/` and are organized into two route groups:
 | `/settings/integrations/webhooks`          | Outbound webhooks and their deliveries                   |
 | `/settings/integrations/ever-gauzy`        | Ever Gauzy connection                                    |
 | `/settings/connections`                    | External MCP servers for agents                          |
+| `/settings/models`                         | AI provider accounts, their order and the default model  |
 | `/settings/repositories`                   | Repository registry for agents                           |
 | `/settings/agent-plugins`                  | Agent Plugins packages                                   |
 | `/settings/ever-platform`                  | Ever Platform connection and licence                     |

@@ -794,6 +794,54 @@ describe('SettingsSchemaValidatorService', () => {
         });
     });
 
+    describe('a value that is stored already', () => {
+        const schema = {
+            type: 'object',
+            properties: {
+                count: { type: 'number', maximum: 10 },
+                hosts: { type: 'array', items: { type: 'string', maxLength: 5 } },
+                'a/b~c': { type: 'number', maximum: 10 },
+                token: { type: 'string', maxLength: 5, 'x-secret': true },
+            },
+            additionalProperties: false,
+        } as unknown as JsonSchema;
+
+        const isAccepted = (settings: Record<string, unknown>, stored = settings) =>
+            service.validateSettings(settings, schema, 'user', {
+                storedSettings: structuredClone(stored),
+            }).valid;
+
+        it.each([
+            ['a number', { count: 50 }],
+            ['a list', { hosts: ['far.too.long'] }],
+            ['a setting with a slash in its name', { 'a/b~c': 50 }],
+        ])('passes unchanged: %s', (_case, settings) => {
+            expect(service.validateSettings(settings, schema, 'user').valid).toBe(false);
+            expect(isAccepted(settings)).toBe(true);
+        });
+
+        it.each([
+            ['another number', { count: 51 }, { count: 50 }],
+            ['a number stored as text', { count: 50 }, { count: '50' }],
+            ['a longer list', { hosts: ['far.too.long', 'a'] }, { hosts: ['far.too.long'] }],
+            ['a value nobody stored', { count: 50 }, {}],
+            ['the value of another setting', { count: 50 }, { 'a/b~c': 50 }],
+            ['a secret', { token: 'too long' }, { token: 'too long' }],
+            ['an unknown setting', { other: 1 }, { other: 1 }],
+        ])('is refused as before: %s', (_case, settings, stored) => {
+            expect(isAccepted(settings, stored)).toBe(false);
+        });
+
+        it('reports only the errors of the changed values', () => {
+            const settings = { count: 50, hosts: ['far.too.long'] };
+            const { errors } = service.validateSettings(settings, schema, 'user', {
+                storedSettings: { count: 50 },
+            });
+            expect(errors).toHaveLength(1);
+            expect(errors[0]).toContain('hosts');
+        });
+    });
+
     describe('bounded work on a hostile settings body', () => {
         const schema: JsonSchema = {
             type: 'object',

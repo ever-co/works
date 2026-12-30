@@ -225,6 +225,7 @@ describe('ConversationRepository', () => {
                 conversationId: 'c1',
                 role: 'user' as const,
                 content: 'hi',
+                createdAt: expect.any(Date),
             });
             expect(msgRepo.save).toHaveBeenCalledWith(created);
             const [convId, patch] = convRepo.update.mock.calls[0] as [string, { updatedAt: Date }];
@@ -233,6 +234,8 @@ describe('ConversationRepository', () => {
             const t = patch.updatedAt.getTime();
             expect(t).toBeGreaterThanOrEqual(before);
             expect(t).toBeLessThanOrEqual(after);
+            const [createdInput] = msgRepo.create.mock.calls[0] as [{ createdAt: Date }];
+            expect(createdInput.createdAt.getTime()).toBe(t);
         });
     });
 

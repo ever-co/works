@@ -40,3 +40,17 @@ describe('plural forms', () => {
         expect(missingPluralForms(message, locale)).toEqual(expected);
     });
 });
+
+/** "2 file(s)" leaves the choice to the reader. A name such as "Fundador(a)" has no count. */
+describe('a counted word', () => {
+    const OPEN_ENDING = /[\p{Script=Latin}\p{Script=Cyrillic}]\(\p{Ll}{1,4}\)/u;
+    const NOT_COUNTED = new Set(['onboarding.profileStep.roles.founder-ceo.label']);
+
+    it.each(localeNames())('has no ending in brackets in %s', (locale) => {
+        const undecided = texts(readLocaleBundle(locale) as Tree)
+            .filter(([path, message]) => !NOT_COUNTED.has(path) && OPEN_ENDING.test(message))
+            .map(([path]) => path);
+
+        expect(undecided).toEqual([]);
+    });
+});

@@ -250,6 +250,7 @@ export const templatesAPI = {
             data,
             method: 'POST',
             wrapInData: false,
+            changesNothing: true,
         });
     },
 

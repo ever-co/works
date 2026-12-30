@@ -2,9 +2,11 @@ import { ListChecks, Plus } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
+import type { TasksWithStatus } from '@/lib/api/scoped-tasks';
 import type { Task } from '@/lib/api/tasks';
 import type { TaskScopeKey } from '@/lib/api/tasks.shared';
 import type { WorkRunsSummary } from '@/lib/api/types-only';
+import { countTasks, type TaskCounts } from '@/lib/task-counts';
 import { percentText } from '@/lib/utils/number-text';
 import { WorkRunsSummaryBadges } from '@/components/works/detail/WorkRunsSummaryBadges';
 import { AddExistingTaskButton } from './AddExistingTaskButton';
@@ -33,12 +35,21 @@ function openTasksSummary(t: SectionTranslator, openCount: number, totalCount: n
  */
 export function TasksScopedSection({
     tasks,
+    total = tasks.length,
+    counts = countTasks(tasks),
+    withStatus = null,
     scopeLabel,
     scopeId,
     runsSummary = null,
     canFileTasks = true,
 }: {
     tasks: Task[];
+    /** Every Task of the scope, those not in `tasks` included. */
+    total?: number;
+    /** Of every Task of the scope; null when they could not be read. */
+    counts?: TaskCounts | null;
+    /** The answer to the status filter of the list, when `tasks` cannot answer it alone. */
+    withStatus?: TasksWithStatus | null;
     scopeLabel: 'Work' | 'Mission' | 'Idea';
     scopeId: string;
     /** Wave 4 M4 — per-Work AgentRun summary counts (Work scope only). */
@@ -56,13 +67,15 @@ export function TasksScopedSection({
     const t = useTranslations('dashboard.tasksPage.scopedSection');
     const tTasks = useTranslations('dashboard.tasksPage');
     const locale = useLocale();
-    const doneCount = tasks.filter((task) => task.status === 'done').length;
-    const openCount = tasks.filter((task) => !['done', 'cancelled'].includes(task.status)).length;
-    const progressPct = tasks.length > 0 ? Math.round((doneCount / tasks.length) * 100) : 0;
+    const showsProgress = counts !== null && total > 0;
+    const doneCount = counts?.done ?? 0;
+    const progressPct = showsProgress ? Math.round((doneCount / total) * 100) : 0;
     const scopeParam: TaskScopeKey =
         scopeLabel === 'Work' ? 'workId' : scopeLabel === 'Mission' ? 'missionId' : 'ideaId';
-    const summary = openTasksSummary(t, openCount, tasks.length);
     const scopeText = t(`scopes.${scopeParam}`);
+    const subtitle = counts
+        ? `${openTasksSummary(t, counts.open, total)} · ${scopeText}`
+        : scopeText;
     const newTaskHref = `${ROUTES.DASHBOARD_TASK_NEW}?${scopeParam}=${encodeURIComponent(scopeId)}`;
 
     return (
@@ -78,11 +91,11 @@ export function TasksScopedSection({
                             <h2 className="text-base font-semibold text-text dark:text-text-dark">
                                 {tTasks('title')}
                             </h2>
-                            {tasks.length > 0 && (
+                            {showsProgress && (
                                 <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full border border-border dark:border-border-dark text-text-muted dark:text-text-muted-dark bg-surface-secondary dark:bg-surface-secondary-dark">
                                     {t.rich('doneOfTotal', {
                                         done: doneCount,
-                                        total: tasks.length,
+                                        total,
                                         pair: (chunks) => <bdi dir="ltr">{chunks}</bdi>,
                                         strong: (chunks) => (
                                             <span className="text-success font-semibold">
@@ -96,7 +109,7 @@ export function TasksScopedSection({
                             {runsSummary && <WorkRunsSummaryBadges summary={runsSummary} />}
                         </div>
                         <p className="text-xs text-text-secondary dark:text-text-secondary-dark mt-0.5">
-                            {summary} · {scopeText}
+                            {subtitle}
                         </p>
                     </div>
                 </div>
@@ -120,7 +133,7 @@ export function TasksScopedSection({
             </div>
 
             {/* ── Progress bar ─────────────────────────────────────────────── */}
-            {tasks.length > 0 && (
+            {showsProgress && (
                 <div className="flex items-center gap-3 mt-6">
                     <div className="flex-1 h-0.5 bg-surface-secondary dark:bg-surface-secondary-dark rounded-full overflow-hidden">
                         <div
@@ -140,7 +153,12 @@ export function TasksScopedSection({
             {/* ── Tasks list ───────────────────────────────────────────────── */}
             {/* `scope` turns on the per-row detach — the inverse of the
                 "Add existing" button above, and only meaningful here. */}
-            <TasksList tasks={tasks} scope={{ key: scopeParam, id: scopeId }} />
+            <TasksList
+                tasks={tasks}
+                total={total}
+                withStatus={withStatus}
+                scope={{ key: scopeParam, id: scopeId }}
+            />
         </div>
     );
 }

@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { Pencil } from 'lucide-react';
 import { cn } from '@/lib/utils/cn';
 import { validatorLength } from '@/lib/utils/text-length';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 import { Button } from '@/components/ui/button';
 import {
     Dialog,
@@ -162,7 +163,7 @@ export function RecordEditDialog({
                     setSaveError(result.error || t('saveError'));
                 }
             } catch (err) {
-                setSaveError(err instanceof Error && err.message ? err.message : t('saveError'));
+                setSaveError(readableErrorMessage(err, t('saveError')));
             }
         });
     };

@@ -107,6 +107,7 @@ export class SafetyGateService implements SafetyGate {
             ladder: snapshot.ladder,
             pause: snapshot.pause,
             widenAttemptObserved: input.widenAttemptObserved === true,
+            approvedByPerson: input.approvedByPerson === true,
             logger: this.logger,
             platformStop: this.killSwitch,
             scopePause: this.scopePause,

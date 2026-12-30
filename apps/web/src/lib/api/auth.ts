@@ -211,6 +211,10 @@ export interface UserProfile {
     anonymousExpiresAt?: string | null;
     /** How the account was made: `local`, `github`, `google`, `anonymous`, `demo`, … */
     registrationProvider?: string;
+    /** `GET /auth/profile/fresh` only: the zone chosen in Settings, null when none was chosen. */
+    timezone?: string | null;
+    /** False when the account has no password to change, as after signing up with GitHub. */
+    hasPassword?: boolean;
     /**
      * Platform demo mode: set on a demo sandbox account of a demo instance (the strip's data);
      * null for everyone else and whenever the demo is off.
@@ -263,6 +267,7 @@ export const authAPI = {
             data,
             method: 'POST',
             wrapInData: false,
+            headers: await clientIpHeaders(),
         });
     },
 
@@ -272,6 +277,8 @@ export const authAPI = {
             data,
             method: 'POST',
             wrapInData: false,
+            headers: await clientIpHeaders(),
+            changesNothing: true,
         });
     },
 
@@ -406,6 +413,7 @@ export const authAPI = {
             data: {},
             method: 'POST',
             wrapInData: false,
+            changesNothing: true,
         });
     },
 
@@ -420,6 +428,8 @@ export const authAPI = {
             data,
             method: 'POST',
             wrapInData: false,
+            headers: await clientIpHeaders(),
+            changesNothing: true,
         });
     },
 
@@ -429,6 +439,7 @@ export const authAPI = {
             data,
             method: 'POST',
             wrapInData: false,
+            headers: await clientIpHeaders(),
             // Email callbacks live under /api and intentionally bypass the
             // workspace proxy. Authentication tokens are never org-scoped.
             publicRouteScope: 'personal',
@@ -441,6 +452,8 @@ export const authAPI = {
             data,
             method: 'POST',
             wrapInData: false,
+            headers: await clientIpHeaders(),
+            changesNothing: true,
         });
     },
 
@@ -450,19 +463,21 @@ export const authAPI = {
             data,
             method: 'POST',
             wrapInData: false,
+            headers: await clientIpHeaders(),
         });
     },
 
     validateEmailVerificationToken: async (token: string) => {
         return serverFetch<TokenValidationResponse>(
             `/auth/validate-email-token?token=${encodeURIComponent(token)}`,
+            { headers: await clientIpHeaders() },
         );
     },
 
     validatePasswordResetToken: async (token: string) => {
         return serverFetch<TokenValidationResponse>(
             `/auth/validate-reset-token?token=${encodeURIComponent(token)}`,
-            { publicRouteScope: 'personal' },
+            { headers: await clientIpHeaders(), publicRouteScope: 'personal' },
         );
     },
 
@@ -474,6 +489,8 @@ export const authAPI = {
             data,
             method: 'POST',
             wrapInData: false,
+            headers: await clientIpHeaders(),
+            changesNothing: true,
         });
     },
 
@@ -483,16 +500,19 @@ export const authAPI = {
             data,
             method: 'POST',
             wrapInData: false,
+            headers: await clientIpHeaders(),
         });
     },
     // EW-617 G2 — mint a temporary anonymous session. API_URL already ends in
     // `/api`, so this resolves to POST https://api.ever.works/api/auth/anonymous.
+    // The visitor's address is passed on, as `startDemo` below explains.
     createAnonymous: async (data: CreateAnonymousDto) => {
         return serverMutation<AuthResponse>({
             endpoint: '/auth/anonymous',
             data,
             method: 'POST',
             wrapInData: false,
+            headers: await clientIpHeaders(),
         });
     },
     // Demo mode — mint a private sandbox account. 404 when the instance is not a demo. A server

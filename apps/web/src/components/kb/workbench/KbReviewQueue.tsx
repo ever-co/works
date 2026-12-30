@@ -3,9 +3,13 @@
 import { useCallback, useEffect, useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
 import { Link, useRouter } from '@/i18n/navigation';
+import { noteLibraryChange } from '@/components/knowledge/reader-state-signal';
 import { useDateTimeText } from '@/components/ui/show-datetime';
 import { ROUTES } from '@/lib/constants';
+import { encodeAddressPath } from '@/lib/utils/address-part';
 import { cn } from '@/lib/utils/cn';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 import { Archive, Check, ChevronDown, ChevronRight, Loader2, Pencil, Replace } from 'lucide-react';
 import type { KbDocumentDto } from '@ever-works/contracts';
 import {
@@ -65,6 +69,7 @@ export function KbReviewQueue({
 }: KbReviewQueueProps) {
     const t = useTranslations('dashboard.workDetail.kb');
     const tUi = useTranslations('common.ui');
+    const answerOf = useAnswerOf();
     const router = useRouter();
     const [documents, setDocuments] = useState<KbDocumentDto[]>(initialDocuments ?? []);
     const [loading, setLoading] = useState(initialDocuments === undefined);
@@ -87,8 +92,8 @@ export function KbReviewQueue({
     /** Event-handler refresh (the error state's retry button). */
     const refresh = useCallback(async () => {
         setLoading(true);
-        applyResult(await listProposedKbDocumentsAction(workId));
-    }, [workId, applyResult]);
+        applyResult(await answerOf(listProposedKbDocumentsAction(workId), { canRepeat: true }));
+    }, [answerOf, workId, applyResult]);
 
     useEffect(() => {
         // Client-only mount (no server-rendered first page). `loading` is
@@ -98,14 +103,16 @@ export function KbReviewQueue({
         if (initialDocuments !== undefined) return;
         let cancelled = false;
         void (async () => {
-            const result = await listProposedKbDocumentsAction(workId);
+            const result = await answerOf(listProposedKbDocumentsAction(workId), {
+                canRepeat: true,
+            });
             if (cancelled) return;
             applyResult(result);
         })();
         return () => {
             cancelled = true;
         };
-    }, [initialDocuments, workId, applyResult]);
+    }, [answerOf, initialDocuments, workId, applyResult]);
 
     // Optimistic removal — an accepted / archived / superseded document is
     // no longer `proposed`, so it leaves the queue immediately instead of
@@ -203,6 +210,7 @@ interface KbReviewRowProps {
 function KbReviewRow({ workId, document: doc, onResolved }: KbReviewRowProps) {
     const t = useTranslations('dashboard.workDetail.kb');
     const tUi = useTranslations('common.ui');
+    const answerOf = useAnswerOf();
     const dateTimeText = useDateTimeText();
     const [expanded, setExpanded] = useState(false);
     const [preview, setPreview] = useState<string | null>(null);
@@ -223,13 +231,21 @@ function KbReviewRow({ workId, document: doc, onResolved }: KbReviewRowProps) {
         if (!next || preview !== null || previewLoading) return;
         setPreviewLoading(true);
         void (async () => {
-            const result = await getKbDocumentBodyAction(workId, doc.id);
+            const result = await answerOf(getKbDocumentBodyAction(workId, doc.id), {
+                canRepeat: true,
+            });
+            if (isLostAnswer(result)) {
+                setExpanded(false);
+                setRowError(result.error);
+                setPreviewLoading(false);
+                return;
+            }
             setPreview(
                 result.success && result.data ? (result.data.body ?? '') : (result.error ?? ''),
             );
             setPreviewLoading(false);
         })();
-    }, [expanded, preview, previewLoading, workId, doc.id]);
+    }, [answerOf, expanded, preview, previewLoading, workId, doc.id]);
 
     const run = useCallback(
         (kind: Exclude<RowBusy, null>, fn: () => Promise<{ success: boolean; error?: string }>) => {
@@ -237,8 +253,9 @@ function KbReviewRow({ workId, document: doc, onResolved }: KbReviewRowProps) {
             setBusy(kind);
             startAction(() => {
                 void (async () => {
-                    const result = await fn();
+                    const result = await answerOf(fn());
                     if (result.success) {
+                        noteLibraryChange();
                         onResolved();
                         return;
                     }
@@ -247,7 +264,7 @@ function KbReviewRow({ workId, document: doc, onResolved }: KbReviewRowProps) {
                 })();
             });
         },
-        [onResolved, t],
+        [answerOf, onResolved, t],
     );
 
     const openPicker = useCallback(() => {
@@ -255,15 +272,20 @@ function KbReviewRow({ workId, document: doc, onResolved }: KbReviewRowProps) {
         setRowError(null);
         if (candidates !== null) return;
         void (async () => {
-            const result = await listSupersedeCandidatesAction(workId, doc.id);
-            if (result.success && result.data) {
+            const result = await answerOf(listSupersedeCandidatesAction(workId, doc.id), {
+                canRepeat: true,
+            });
+            if (isLostAnswer(result)) {
+                setPicking(false);
+                setRowError(result.error);
+            } else if (result.success && result.data) {
                 setCandidates(result.data);
             } else {
                 setCandidates([]);
                 setRowError(result.error ?? tUi('listLoadFailed'));
             }
         })();
-    }, [candidates, workId, doc.id, tUi]);
+    }, [answerOf, candidates, workId, doc.id, tUi]);
 
     return (
         <li data-testid={`kb-review-row-${doc.id}`} data-kb-class={doc.class} className="px-4 py-3">
@@ -285,7 +307,7 @@ function KbReviewRow({ workId, document: doc, onResolved }: KbReviewRowProps) {
 
                 <div className="min-w-0 flex-1">
                     <Link
-                        href={`${ROUTES.DASHBOARD_WORK_KB(workId)}/${doc.path}`}
+                        href={`${ROUTES.DASHBOARD_WORK_KB(workId)}/${encodeAddressPath(doc.path)}`}
                         data-testid={`kb-review-row-${doc.id}-title`}
                         dir="auto"
                         className="block truncate text-sm rtl:text-right font-medium text-text hover:underline dark:text-text-dark"
@@ -328,7 +350,7 @@ function KbReviewRow({ workId, document: doc, onResolved }: KbReviewRowProps) {
                         }
                     />
                     <Link
-                        href={`${ROUTES.DASHBOARD_WORK_KB(workId)}/${doc.path}`}
+                        href={`${ROUTES.DASHBOARD_WORK_KB(workId)}/${encodeAddressPath(doc.path)}`}
                         data-testid={`kb-review-row-${doc.id}-edit`}
                         className="inline-flex items-center gap-1 rounded-md border border-border px-2 py-1 text-xs font-medium text-text-secondary hover:bg-card-hover dark:border-border-dark dark:text-text-secondary-dark/80 dark:hover:bg-card-primary-dark/40"
                     >

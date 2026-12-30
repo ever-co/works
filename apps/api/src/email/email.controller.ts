@@ -7,18 +7,20 @@ import {
     Inject,
     Optional,
     Param,
+    ParseUUIDPipe,
     Patch,
     Post,
     Query,
     Req,
     Res,
     UseGuards,
+    UseInterceptors,
     HttpCode,
     HttpStatus,
     Logger,
     NotFoundException,
 } from '@nestjs/common';
-import { ApiTags, ApiBearerAuth, ApiOperation } from '@nestjs/swagger';
+import { ApiTags, ApiBearerAuth, ApiOperation, ApiQuery } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
 import { EmailFacadeService } from '@ever-works/agent/facades';
 import { EmailDraftService } from '@ever-works/agent/email';
@@ -26,7 +28,7 @@ import {
     AGENT_INBOUND_EMAIL_DISPATCHER,
     type AgentInboundEmailDispatcher,
 } from '@ever-works/agent/notifications';
-import type { EmailAddressDirection } from '@ever-works/agent/entities';
+import type { EmailAddressDirection, EmailMessageDirection } from '@ever-works/agent/entities';
 import type { EmailInboundAckCounts } from '@ever-works/plugin';
 import { CurrentUser, AuthSessionGuard, Public } from '../auth';
 import { requireHumanSession } from '../auth/machine-principal';
@@ -39,8 +41,20 @@ import {
     UpdateEmailAddressInput,
     SendMessageInput,
 } from './email.service';
+import {
+    InboundEmailFormInterceptor,
+    inboundWebhookRawBody,
+    type InboundWebhookRequest,
+} from './inbound-email-multipart';
 
 const MAX_MESSAGE_OFFSET = MAX_QUERY_OFFSET;
+
+/** Anything else than the two directions lists both, as the route did before it had a filter. */
+function readMessageDirection(value: string | undefined): EmailMessageDirection | undefined {
+    if (value === 'inbound') return 'inbound';
+    if (value === 'outbound') return 'outbound';
+    return undefined;
+}
 
 // Re-exported so existing importers keep working; the helper lives in `common`.
 export { clampQueryInt };
@@ -179,21 +193,57 @@ export class EmailController {
         return this.emailService.triggerVerification(auth.userId, id);
     }
 
+    /** The address an Agent sends from when nobody names one, and its others; for the composer. */
+    @UseGuards(AuthSessionGuard)
+    @ApiBearerAuth('JWT-auth')
+    @Get('agents/:agentId/sender')
+    @ApiOperation({ summary: 'The address an Agent sends from by default, and its other ones' })
+    @ApiQuery({
+        name: 'inReplyToMessageId',
+        required: false,
+        description: 'The message that is answered: by default its answer leaves from its address.',
+    })
+    async getAgentSender(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('agentId') agentId: string,
+        @Query('inReplyToMessageId', new ParseUUIDPipe({ optional: true }))
+        inReplyToMessageId?: string,
+    ) {
+        return this.emailService.getSenders(auth.userId, agentId, inReplyToMessageId);
+    }
+
     @UseGuards(AuthSessionGuard)
     @ApiBearerAuth('JWT-auth')
     @Get('messages')
-    @ApiOperation({ summary: 'List email messages (filterable by agent)' })
+    @ApiOperation({ summary: 'List email messages (filterable by agent and direction)' })
+    @ApiQuery({ name: 'direction', required: false, enum: ['inbound', 'outbound'] })
+    @ApiQuery({ name: 'includeTotal', required: false, description: '`true` adds `total`' })
     async listMessages(
         @CurrentUser() auth: AuthenticatedUser,
         @Query('agentId') agentId: string,
         @Query('limit') limit = '50',
         @Query('offset') offset = '0',
+        @Query('direction') direction?: string,
+        // `includeTotal=true` (exact string) adds `total`; without it the answer has none.
+        @Query('includeTotal') includeTotal?: string,
     ) {
+        const page = {
+            limit: clampQueryInt(limit, 50, 1, 100),
+            offset: clampQueryInt(offset, 0, 0, MAX_MESSAGE_OFFSET),
+        };
+        const onlyDirection = readMessageDirection(direction);
+        const wantsMore = onlyDirection !== undefined || includeTotal === 'true';
+        if (wantsMore) {
+            return this.emailService.listMessagePageForAgent(auth.userId, agentId, {
+                ...page,
+                direction: onlyDirection,
+            });
+        }
         const messages = await this.emailService.listMessagesForAgent(
             auth.userId,
             agentId,
-            clampQueryInt(limit, 50, 1, 100),
-            clampQueryInt(offset, 0, 0, MAX_MESSAGE_OFFSET),
+            page.limit,
+            page.offset,
         );
         return { messages };
     }
@@ -363,13 +413,14 @@ export class EmailController {
     @Post('inbound/:pluginId')
     @Throttle({ long: { ttl: 60_000, limit: 600 } })
     @HttpCode(HttpStatus.ACCEPTED)
+    @UseInterceptors(InboundEmailFormInterceptor)
     @ApiOperation({ summary: 'Provider inbound-email webhook' })
     async inboundWebhook(
         @Param('pluginId') pluginId: string,
-        @Req() req: WebhookRequest,
+        @Req() req: InboundWebhookRequest,
         @Headers() headers: Record<string, string>,
     ) {
-        const rawBody = req.rawBody ?? Buffer.from(JSON.stringify(req.body ?? {}));
+        const rawBody = inboundWebhookRawBody(req);
         const message = await this.emailFacade.parseInbound(pluginId, rawBody, headers);
 
         // EW-670 / T25 — route the parsed inbound message to the agent
@@ -394,6 +445,7 @@ export class EmailController {
                 // EW-P4-3 — Cc, attachments and the provider metadata used to
                 // be dropped here; the dispatcher now keeps them.
                 cc: message.cc ? [...message.cc] : undefined,
+                replyTo: message.replyTo,
                 attachments: message.attachments ? [...message.attachments] : undefined,
                 metadata: message.metadata,
                 subject: message.subject,

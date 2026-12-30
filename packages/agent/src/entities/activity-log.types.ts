@@ -260,6 +260,8 @@ export enum ActivityActionType {
     // it ended; `details.resourceId` is the Agent so it lands in that
     // Agent's feed. Additive — `activity_log.actionType` is a plain varchar.
     AGENT_COMPUTER_CONTROLLED = 'agent_computer_controlled',
+    /** A setting of an Agent changed; `details.changedFields` names it. */
+    AGENT_UPDATED = 'agent_updated',
     // Environments (Settings → Environments) — named, reusable runtime
     // recipes assigned per-Agent. Emitted by the api-side controller.
     ENVIRONMENT_CREATED = 'environment_created',
@@ -290,6 +292,10 @@ export enum ActivityActionType {
     TASK_ASSIGNEE_REMOVED = 'task_assignee_removed',
     TASK_BLOCKER_ADDED = 'task_blocker_added',
     TASK_BLOCKER_REMOVED = 'task_blocker_removed',
+    TASK_REVIEWER_REMOVED = 'task_reviewer_removed',
+    TASK_APPROVER_REMOVED = 'task_approver_removed',
+    TASK_APPROVED = 'task_approved',
+    TASK_REJECTED = 'task_rejected',
     TASK_TRANSITIONED = 'task_transitioned',
     TASK_COMMENTED = 'task_commented',
     TASK_COMPLETED = 'task_completed',
@@ -400,6 +406,12 @@ export enum ActivityActionType {
     // 'task'`), with `{ scheduleId, reason, scheduledFor, nextOccurrenceAt, maxOpenInstances,
     // openInstances, openInstanceIds, openInstanceSlugs }`. Plain varchar storage: no migration.
     SCHEDULE_SKIPPED = 'schedule_skipped',
+    // Failing schedules: the platform paused a recurring template after too many failed fires in a
+    // row. Written on the template (`details.resourceType = 'task'`), with `{ scheduleId, failures,
+    // error, instanceId, runId, before, after }`. Plain varchar storage: no migration.
+    SCHEDULE_AUTO_PAUSED = 'schedule_auto_paused',
+    SCHEDULE_DUPLICATED = 'schedule_duplicated',
+    SCHEDULE_REASSIGNED = 'schedule_reassigned',
     // Live Feed — a run starting and a run reaching a terminal state, for
     // every trigger kind other than `heartbeat` (heartbeat runs keep the
     // three `agent_heartbeat_*` members above, unchanged). Declared here so
@@ -561,6 +573,25 @@ export enum ActivityActionType {
     INTEGRATION_KEY_CREATED = 'integration_key_created',
     INTEGRATION_KEY_ROTATED = 'integration_key_rotated',
     INTEGRATION_KEY_REVOKED = 'integration_key_revoked',
+    // Safety rails (AW-24 T30) — a person changed how far Agents may go with one kind of work, or
+    // took such a level back. `details` carry `{ category, before, after, scopeType, note? }` plus
+    // the Agent (`resourceType: 'agent'`, `resourceId`, `agentName`) when it was for one Agent.
+    // Additive member — `actionType` is a plain varchar, so no migration is needed.
+    SAFETY_RUNG_CHANGED = 'safety_rung_changed',
+    // Things that used to borrow a neighbour's type. Additive members — `actionType` is a plain
+    // varchar, so no migration is needed.
+    //   MEMBER_LEFT             a person left a Work by themselves. Older rows carry
+    //                           MEMBER_REMOVED with `action: 'member.left'`.
+    //   SKILL_UPDATED           an installed Skill took the catalog's newer version;
+    //                           `details` = `{ resourceType: 'skill', resourceId, skillName, version }`.
+    //   INBOX_ANSWER_WITHDRAWN  a person took back an answer within its ten minutes; `details` as on
+    //                           INBOX_ITEM_ANSWERED, never the answer text.
+    MEMBER_LEFT = 'member_left',
+    SKILL_UPDATED = 'skill_updated',
+    INBOX_ANSWER_WITHDRAWN = 'inbox_answer_withdrawn',
+    // An action the trust ladder had stopped, after its person approved it (AW-24 T27).
+    SAFETY_HELD_ACTION_EXECUTED = 'safety_held_action_executed',
+    SAFETY_HELD_ACTION_FAILED = 'safety_held_action_failed',
 }
 
 /**
@@ -626,11 +657,34 @@ export interface ActivityFeedQueryOptions {
     /** Restrict to rows that classify into one of these kinds. */
     kindFilter?: ActivityFeedKindFilter;
     /** Keyset cursor: rows strictly older than this `(createdAt, id)` pair. */
-    cursor?: { createdAt: string; id: string };
+    cursor?: ActivityFeedPosition;
+    /** Only rows strictly newer than this pair: what a person has not seen. */
+    newerThan?: ActivityFeedPosition;
+    /** Only rows between these two pairs, both included: what one away summary counted. */
+    window?: ActivityFeedWindow;
+    /**
+     * Leave out what the signed-in person did themself: rows stamped as a
+     * person's, and unstamped rows of one of these action types.
+     */
+    exceptPersonActionTypes?: readonly string[];
     /** Oldest row the feed may return. */
     since: Date;
     limit: number;
 }
+
+/** One row's place in the feed: its ordering timestamp as the store holds it, and its id. */
+export interface ActivityFeedPosition {
+    createdAt: string;
+    id: string;
+}
+
+export interface ActivityFeedWindow {
+    oldest: ActivityFeedPosition;
+    newest: ActivityFeedPosition;
+}
+
+/** The row a "seen up to" request names: one entry, or the newest one up to a moment. */
+export type ActivityFeedPositionQuery = { activityId: string } | { notAfter: Date };
 
 /** The feed buckets, as the repository sees them. */
 export type ActivityFeedKind = 'work' | 'decision' | 'delivery' | 'problem' | 'system';

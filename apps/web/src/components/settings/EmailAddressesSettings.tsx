@@ -18,6 +18,9 @@ import {
     sendEmailAddressVerificationAction,
     setEmailAddressDisabledAction,
 } from '@/app/actions/email-addresses';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { usePageRows } from '@/lib/hooks/use-page-rows';
+import { PageListLoadFailed } from '@/components/common/ListLoadFailed';
 import type { EmailAddress } from '@/lib/api/email-addresses';
 import { AddEmailAddressWizard } from './AddEmailAddressWizard';
 
@@ -30,7 +33,8 @@ import { AddEmailAddressWizard } from './AddEmailAddressWizard';
  * from it), disable / enable, and remove.
  */
 interface Props {
-    initialAddresses: EmailAddress[];
+    /** `null` when the list could not be read. */
+    initialAddresses: EmailAddress[] | null;
     /** Public API origin, for the inbound webhook URL the wizard shows. */
     apiOrigin: string;
 }
@@ -44,10 +48,12 @@ function toggleLabelKey(row: EmailAddress): 'actions.enable' | 'actions.disable'
 
 export function EmailAddressesSettings({ initialAddresses, apiOrigin }: Props) {
     const t = useTranslations('notifications-v2.emails');
-    const [addresses, setAddresses] = useState(initialAddresses);
+    const { rows: addresses, setRows: setAddresses, isMissing } = usePageRows(initialAddresses);
+    const hasNoAddresses = !isMissing && addresses.length === 0;
     const [wizardOpen, setWizardOpen] = useState(false);
     const [removeTarget, setRemoveTarget] = useState<EmailAddress | null>(null);
     const [busyId, setBusyId] = useState<string | null>(null);
+    const answerOf = useAnswerOf();
     const [isPending, startTransition] = useTransition();
 
     const replace = (next: EmailAddress) =>
@@ -56,7 +62,9 @@ export function EmailAddressesSettings({ initialAddresses, apiOrigin }: Props) {
     const sendConfirmation = (row: EmailAddress) => {
         setBusyId(row.id);
         startTransition(async () => {
-            const result = await sendEmailAddressVerificationAction(row.id);
+            const result = await answerOf(sendEmailAddressVerificationAction(row.id), {
+                canRepeat: true,
+            });
             setBusyId(null);
             if (!result.success) {
                 toast.error(result.error);
@@ -72,7 +80,9 @@ export function EmailAddressesSettings({ initialAddresses, apiOrigin }: Props) {
     const toggleDisabled = (row: EmailAddress) => {
         setBusyId(row.id);
         startTransition(async () => {
-            const result = await setEmailAddressDisabledAction(row.id, !row.disabledAt);
+            const result = await answerOf(setEmailAddressDisabledAction(row.id, !row.disabledAt), {
+                canRepeat: true,
+            });
             setBusyId(null);
             if (!result.success) {
                 toast.error(result.error);
@@ -87,7 +97,7 @@ export function EmailAddressesSettings({ initialAddresses, apiOrigin }: Props) {
         if (!row) return;
         setBusyId(row.id);
         startTransition(async () => {
-            const result = await removeEmailAddressAction(row.id);
+            const result = await answerOf(removeEmailAddressAction(row.id));
             setBusyId(null);
             setRemoveTarget(null);
             if (!result.success) {
@@ -111,13 +121,15 @@ export function EmailAddressesSettings({ initialAddresses, apiOrigin }: Props) {
                 </Button>
             </header>
 
-            {addresses.length === 0 ? (
+            {isMissing && <PageListLoadFailed list="emailAddresses" />}
+            {hasNoAddresses && (
                 <div className="rounded-lg border border-dashed p-8 text-center">
                     <p className="text-sm text-muted-foreground">
                         {t.rich('empty', { strong: (chunks) => <strong>{chunks}</strong> })}
                     </p>
                 </div>
-            ) : (
+            )}
+            {addresses.length > 0 && (
                 <div className="overflow-x-auto">
                     <table className="w-full text-sm">
                         <thead className="border-b text-muted-foreground">

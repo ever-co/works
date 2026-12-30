@@ -73,6 +73,14 @@ function row(id: string, over: Partial<RunLedgerRow> = {}): RunLedgerRow {
 
 describe('runs.shared', () => {
     describe('URL view state', () => {
+        it('keeps the reason a run failed for, and drops one that does not exist', () => {
+            const state = parseRunsViewState(params('g=day&reason=timeout,bad-luck'));
+
+            expect(state.filters).toEqual({ failureCodes: ['timeout'] });
+            expect(buildRunsSearch(state)).toBe('g=day&reason=timeout');
+            expect(countActiveFilters(state.filters)).toBe(1);
+        });
+
         it('round-trips granularity, date, filters and the open receipt', () => {
             const state = parseRunsViewState(
                 params(
@@ -92,6 +100,29 @@ describe('runs.shared', () => {
                 runId: RUN,
             });
             expect(parseRunsViewState(params(buildRunsSearch(state)))).toEqual(state);
+        });
+
+        it('round-trips the last days and a tool with signs in its name', () => {
+            const tool = 'mcp.a&b=c, d/e?';
+            const state = parseRunsViewState(
+                params(`g=day&days=30&tool=${encodeURIComponent(tool)}`),
+            );
+
+            expect(state).toEqual({
+                granularity: 'day',
+                date: null,
+                windowDays: 30,
+                filters: { tool },
+                runId: null,
+            });
+            expect(parseRunsViewState(params(buildRunsSearch(state)))).toEqual(state);
+            expect(countActiveFilters(state.filters)).toBe(1);
+        });
+
+        it('drops last days that are not offered and a tool name that is too long', () => {
+            const state = parseRunsViewState(params(`g=week&days=31&tool=${'x'.repeat(65)}`));
+
+            expect(state).toEqual({ granularity: 'week', date: null, filters: {}, runId: null });
         });
 
         it('defaults to Day / today with no filters and drops invalid values', () => {

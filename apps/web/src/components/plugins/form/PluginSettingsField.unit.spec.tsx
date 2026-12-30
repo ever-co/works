@@ -5,6 +5,8 @@ import type { PluginSettingsSchemaProperty } from '@/lib/api/plugins';
 import { localeMessages } from '@/lib/__tests__/locale-messages';
 import { PluginSettingsField } from './PluginSettingsField';
 
+vi.mock('@/i18n/navigation', () => ({ Link: () => null }));
+
 /** Plugin descriptions name the choices by their values, as this one does. */
 const SCHEMA = {
     type: 'string',

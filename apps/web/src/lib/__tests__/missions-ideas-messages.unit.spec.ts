@@ -19,7 +19,7 @@ const AREAS = [
     'proposals.header',
     'sidebar.navigation',
 ];
-const ENGLISH_LEAF_COUNT = 272;
+const ENGLISH_LEAF_COUNT = 273;
 
 /** A cron example, product names and the Memory page title read the same everywhere. */
 const SAME_IN_EVERY_LOCALE = new Set([

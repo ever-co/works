@@ -2,19 +2,25 @@
 
 import { useRouter } from '@/i18n/navigation';
 import { useMemo, useState, useTransition } from 'react';
-import { useTranslations } from 'next-intl';
-import { Repeat, Trash2 } from 'lucide-react';
+import { useLocale, useTranslations } from 'next-intl';
+import { Pause, Play, Repeat, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { NumberInput } from '@/components/ui/number-input';
 import { Select } from '@/components/ui/select';
 import type { Task } from '@/lib/api/tasks';
 import { clearTaskRecurringAction, setTaskRecurringAction } from '@/app/actions/tasks';
 import { MaxOpenInstancesEditor, MaxOpenInstancesField } from './TaskRecurringOverlapControl';
+import { RecurrencePausedNote } from './RecurrencePausedNote';
+import { useRecurrencePause } from './use-recurrence-pause';
 import { parseMaxOpenInstances } from './recurring-overlap';
 import { recurrenceEndsAtFor, validZone } from '@/lib/tasks/recurrence-ends-at.shared';
 import { AccountRequiredNote } from '@/components/anonymous/AccountRequiredNote';
 import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
+import { usePageTimeZone } from '@/components/time-zone/PageTimeZone';
+import type { FieldNumber } from '@/lib/hooks/use-number-value';
 import { readableErrorMessage } from '@/lib/readable-error-message';
+import { UnreadableNumber } from '@/lib/utils/unreadable-number';
 
 /**
  * Agents/Skills/Tasks PR #1017 — Phase 17.8 UI.
@@ -27,7 +33,8 @@ import { readableErrorMessage } from '@/lib/readable-error-message';
  *     RRULE / Cron) + optional end date / max occurrences.
  *   - Active: shows the current RRULE + nextOccurrenceAt + occurrence
  *     counter, with a "Stop recurring" button that demotes the
- *     template back to a plain Task.
+ *     template back to a plain Task. The owner can also pause and resume it;
+ *     while it is paused the panel says since when and why, and no next date.
  *
  * Both modes carry the overlap limit ("At most N open at a time", blank =
  * no limit): a scheduled fire while that many earlier instances are still
@@ -53,15 +60,24 @@ const HEADING_CLASS =
 const FIELD_LABEL_CLASS = 'block text-[10px] uppercase tracking-wide text-text-muted mb-1';
 /** Pulls the shared `Input` down to the height/type scale of `Select size="xs"`. */
 const FIELD_CLASS = 'h-8 px-2 py-0 text-xs';
+/** Keeps the room of the two step buttons. */
+const NUMBER_FIELD_CLASS = `${FIELD_CLASS} pe-8 rtl:pr-2`;
 
 type Frequency = 'DAILY' | 'WEEKLY' | 'MONTHLY' | 'CUSTOM' | 'CRON';
 
 /** `HH:MM` from the time input (Daily / Weekly / Monthly need one). */
 const TIME_OF_DAY_PATTERN = /^(\d{1,2}):(\d{2})$/;
 
-export function TaskRecurringSection({ task }: { task: Task }) {
+export function TaskRecurringSection({
+    task,
+    canEdit = false,
+}: {
+    task: Task;
+    /** Only the owner of the Task may pause and resume its repetition. */
+    canEdit?: boolean;
+}) {
     if (task.isRecurring) {
-        return <ActivePanel task={task} />;
+        return <ActivePanel task={task} canEdit={canEdit} />;
     }
     return <InactivePanel task={task} />;
 }
@@ -97,14 +113,20 @@ function Field({
     );
 }
 
-function ActivePanel({ task }: { task: Task }) {
+function ActivePanel({ task, canEdit }: { task: Task; canEdit: boolean }) {
     const t = useTranslations('dashboard.tasksPage.recurring');
+    const tActions = useTranslations('dashboard.schedules.actions');
     const dateTimeText = useDateTimeText();
     const router = useRouter();
     const [pending, startTransition] = useTransition();
     const [error, setError] = useState<string | null>(null);
     // The end is stored as the last moment of a day in the zone of the template.
     const endsAtZone = validZone(task.recurrenceTimezone ?? '') ?? 'UTC';
+    const pausing = useRecurrencePause(task.id);
+    const isPaused = Boolean(task.recurrencePausedAt);
+    const nextOccurrenceAt = isPaused ? null : task.nextOccurrenceAt;
+    const canResume = canEdit && isPaused;
+    const canPause = canEdit && Boolean(nextOccurrenceAt);
 
     const handleStop = () => {
         if (!confirm(t('stopConfirm'))) {
@@ -147,10 +169,10 @@ function ActivePanel({ task }: { task: Task }) {
                         </span>
                     </RecurrenceRow>
                 )}
-                {task.nextOccurrenceAt && (
+                {nextOccurrenceAt && (
                     <RecurrenceRow label={t('nextAt')}>
                         <span className="text-xs text-text-secondary dark:text-text-secondary-dark">
-                            {dateTimeText(task.nextOccurrenceAt)}
+                            {dateTimeText(nextOccurrenceAt)}
                         </span>
                     </RecurrenceRow>
                 )}
@@ -185,8 +207,37 @@ function ActivePanel({ task }: { task: Task }) {
                     </RecurrenceRow>
                 )}
             </dl>
+            <RecurrencePausedNote task={task} />
             <MaxOpenInstancesEditor task={task} />
-            <div className="pt-2 border-t border-border/40 dark:border-border-dark/40">
+            <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-border/40 dark:border-border-dark/40">
+                {canResume && (
+                    <Button
+                        type="button"
+                        size="sm"
+                        variant="secondary"
+                        onClick={pausing.resume}
+                        disabled={pausing.pending}
+                        className="gap-1.5"
+                        data-testid="task-recurring-resume"
+                    >
+                        <Play className="w-3.5 h-3.5" aria-hidden="true" />
+                        {tActions('resume')}
+                    </Button>
+                )}
+                {canPause && (
+                    <Button
+                        type="button"
+                        size="sm"
+                        variant="ghost"
+                        onClick={pausing.pause}
+                        disabled={pausing.pending}
+                        className="gap-1.5"
+                        data-testid="task-recurring-pause"
+                    >
+                        <Pause className="w-3.5 h-3.5" aria-hidden="true" />
+                        {tActions('pause')}
+                    </Button>
+                )}
                 <Button
                     type="button"
                     size="sm"
@@ -200,6 +251,19 @@ function ActivePanel({ task }: { task: Task }) {
                     {pending ? '…' : t('demote')}
                 </Button>
             </div>
+            {pausing.done && (
+                <p
+                    className="text-xs text-text-secondary dark:text-text-secondary-dark"
+                    role="status"
+                >
+                    {pausing.done}
+                </p>
+            )}
+            {pausing.refused && (
+                <p className="text-xs text-danger" role="alert">
+                    {pausing.refused}
+                </p>
+            )}
             {error && (
                 <p className="text-xs text-danger" role="alert">
                     {error}
@@ -209,17 +273,25 @@ function ActivePanel({ task }: { task: Task }) {
     );
 }
 
-const DAYS_OF_WEEK = [
-    { value: 'MO', label: 'Mon' },
-    { value: 'TU', label: 'Tue' },
-    { value: 'WE', label: 'Wed' },
-    { value: 'TH', label: 'Thu' },
-    { value: 'FR', label: 'Fri' },
-    { value: 'SA', label: 'Sat' },
-    { value: 'SU', label: 'Sun' },
-] as const;
+const DAYS_OF_WEEK = ['MO', 'TU', 'WE', 'TH', 'FR', 'SA', 'SU'] as const;
 
-type DayOfWeek = (typeof DAYS_OF_WEEK)[number]['value'];
+type DayOfWeek = (typeof DAYS_OF_WEEK)[number];
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+const A_MONDAY = Date.UTC(2026, 0, 5);
+
+const LAST_DAY_OF_MONTH = 31;
+const MAX_OCCURRENCES = 9999;
+
+function atMost(max: number, value: number): number {
+    return Math.min(max, Math.max(1, value));
+}
+
+/** The short names of the week's days in the page language, Monday first like DAYS_OF_WEEK. */
+function weekdayNames(locale: string): string[] {
+    const name = new Intl.DateTimeFormat(locale, { weekday: 'short', timeZone: 'UTC' });
+    return DAYS_OF_WEEK.map((_day, index) => name.format(A_MONDAY + index * DAY_MS));
+}
 
 function detectBrowserTimezone(): string {
     try {
@@ -231,6 +303,8 @@ function detectBrowserTimezone(): string {
 
 function InactivePanel({ task }: { task: Task }) {
     const t = useTranslations('dashboard.tasksPage.recurring');
+    const tNumbers = useTranslations('dashboard.plugins');
+    const dayNames = weekdayNames(useLocale());
     const router = useRouter();
     const [open, setOpen] = useState(false);
     const [frequency, setFrequency] = useState<Frequency>('WEEKLY');
@@ -239,16 +313,19 @@ function InactivePanel({ task }: { task: Task }) {
     // RRULE server-side; this picker only ever sends one of the two).
     const [cronExpr, setCronExpr] = useState('0 9 * * 1');
     const [endsAt, setEndsAt] = useState('');
-    const [maxOccurrences, setMaxOccurrences] = useState('');
+    const [maxOccurrences, setMaxOccurrences] = useState<FieldNumber>(null);
     // Overlap limit — blank = no limit (the template starts without one).
     const [maxOpenInstances, setMaxOpenInstances] = useState('');
     // FU-7 — friendly RRULE controls. Defaults match the original
     // single-frequency picker behaviour: 9:00, Monday-only for Weekly,
-    // 1st-of-month for Monthly, browser timezone if available.
+    // 1st-of-month for Monthly.
     const [timeOfDay, setTimeOfDay] = useState('09:00');
     const [daysOfWeek, setDaysOfWeek] = useState<DayOfWeek[]>(['MO']);
-    const [dayOfMonth, setDayOfMonth] = useState('1');
-    const [timezone, setTimezone] = useState<string>(() => detectBrowserTimezone());
+    const [dayOfMonth, setDayOfMonth] = useState<FieldNumber>(1);
+    // The zone of the page: the one saved in Settings, or the browser's. `null` until typed over.
+    const pageTimeZone = usePageTimeZone();
+    const [typedTimeZone, setTypedTimeZone] = useState<string | null>(null);
+    const timezone = typedTimeZone ?? pageTimeZone ?? detectBrowserTimezone();
     const [pending, startTransition] = useTransition();
     const [error, setError] = useState<string | null>(null);
 
@@ -269,9 +346,8 @@ function InactivePanel({ task }: { task: Task }) {
         if (frequency === 'WEEKLY' && daysOfWeek.length > 0) {
             parts.push(`BYDAY=${daysOfWeek.join(',')}`);
         }
-        if (frequency === 'MONTHLY' && dayOfMonth.trim().length > 0) {
-            const d = Math.min(31, Math.max(1, parseInt(dayOfMonth, 10) || 1));
-            parts.push(`BYMONTHDAY=${d}`);
+        if (frequency === 'MONTHLY' && typeof dayOfMonth === 'number') {
+            parts.push(`BYMONTHDAY=${atMost(LAST_DAY_OF_MONTH, dayOfMonth)}`);
         }
         return parts.join(';');
     }, [frequency, customRule, cronExpr, timeOfDay, daysOfWeek, dayOfMonth]);
@@ -301,8 +377,22 @@ function InactivePanel({ task }: { task: Task }) {
 
     const maxOpen = parseMaxOpenInstances(maxOpenInstances);
 
+    const unreadableFields = () => {
+        const labels: string[] = [];
+        if (frequency === 'MONTHLY' && dayOfMonth instanceof UnreadableNumber) {
+            labels.push(t('dayOfMonth'));
+        }
+        if (maxOccurrences instanceof UnreadableNumber) labels.push(t('maxOccurrences'));
+        return labels;
+    };
+
     const handleSave = () => {
         if (!maxOpen.ok) return;
+        const unreadable = unreadableFields();
+        if (unreadable.length > 0) {
+            setError(tNumbers('wholeNumbersNeeded', { fields: unreadable.join(', ') }));
+            return;
+        }
         if (!isValidRule) {
             setError(
                 frequency === 'WEEKLY' && daysOfWeek.length === 0
@@ -336,8 +426,8 @@ function InactivePanel({ task }: { task: Task }) {
                             ? recurrenceEndsAtFor(endsAt, frequency === 'CRON' ? 'UTC' : timezone)
                             : undefined,
                         recurrenceMaxOccurrences:
-                            maxOccurrences.trim().length > 0
-                                ? Math.max(1, Math.min(9999, parseInt(maxOccurrences, 10) || 1))
+                            typeof maxOccurrences === 'number'
+                                ? atMost(MAX_OCCURRENCES, maxOccurrences)
                                 : undefined,
                         // Only sent when set: a new template has no limit to keep or clear.
                         ...(maxOpen.ok && maxOpen.value !== null
@@ -479,22 +569,22 @@ function InactivePanel({ task }: { task: Task }) {
                     <div className="@md/main:col-span-2">
                         <span className={FIELD_LABEL_CLASS}>{t('dayOfWeek')}</span>
                         <div className="flex flex-wrap gap-1">
-                            {DAYS_OF_WEEK.map((d) => {
-                                const active = daysOfWeek.includes(d.value);
+                            {DAYS_OF_WEEK.map((day, index) => {
+                                const active = daysOfWeek.includes(day);
                                 return (
                                     <button
-                                        key={d.value}
+                                        key={day}
                                         type="button"
                                         aria-pressed={active}
                                         disabled={pending}
-                                        onClick={() => toggleDay(d.value)}
+                                        onClick={() => toggleDay(day)}
                                         className={`text-xs px-2 h-8 rounded-lg border transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 ${
                                             active
                                                 ? 'border-primary bg-primary/10 text-primary'
                                                 : 'border-border dark:border-border-secondary-dark bg-card dark:bg-card-primary-dark text-text-secondary dark:text-text-secondary-dark hover:border-border-secondary dark:hover:border-white/40'
                                         }`}
                                     >
-                                        {d.label}
+                                        {dayNames[index]}
                                     </button>
                                 );
                             })}
@@ -503,16 +593,17 @@ function InactivePanel({ task }: { task: Task }) {
                 )}
                 {frequency === 'MONTHLY' && (
                     <Field htmlFor="task-recurring-day-of-month" label={t('dayOfMonth')}>
-                        <Input
+                        <NumberInput
                             id="task-recurring-day-of-month"
-                            type="number"
                             value={dayOfMonth}
-                            onChange={(e) => setDayOfMonth(e.target.value)}
+                            onChange={setDayOfMonth}
                             min={1}
-                            max={31}
+                            max={LAST_DAY_OF_MONTH}
+                            isWhole
+                            staysInside
                             disabled={pending}
                             variant="form"
-                            className={FIELD_CLASS}
+                            className={NUMBER_FIELD_CLASS}
                         />
                     </Field>
                 )}
@@ -522,7 +613,7 @@ function InactivePanel({ task }: { task: Task }) {
                             id="task-recurring-timezone"
                             type="text"
                             value={timezone}
-                            onChange={(e) => setTimezone(e.target.value)}
+                            onChange={(e) => setTypedTimeZone(e.target.value)}
                             placeholder="UTC"
                             disabled={pending}
                             variant="form"
@@ -553,17 +644,18 @@ function InactivePanel({ task }: { task: Task }) {
                     />
                 </Field>
                 <Field htmlFor="task-recurring-max" label={t('maxOccurrences')}>
-                    <Input
+                    <NumberInput
                         id="task-recurring-max"
-                        type="number"
                         value={maxOccurrences}
-                        onChange={(e) => setMaxOccurrences(e.target.value)}
+                        onChange={setMaxOccurrences}
                         min={1}
-                        max={9999}
+                        max={MAX_OCCURRENCES}
+                        isWhole
+                        staysInside
                         placeholder="∞"
                         disabled={pending}
                         variant="form"
-                        className={FIELD_CLASS}
+                        className={NUMBER_FIELD_CLASS}
                     />
                 </Field>
                 <div className="@md/main:col-span-2">

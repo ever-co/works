@@ -14,7 +14,11 @@ import type {
     WorkspaceSearchKind,
     WorkspaceSearchResponse,
 } from '@ever-works/contracts/api';
+import type { HelpArticleMeta } from '@/lib/help/help-types';
+import { otherScreenNames } from '@/lib/palette/former-screen-names';
+import type { PaletteTarget } from '@/lib/palette/command-targets';
 import type { PaletteRecentEntry } from '../hooks/use-palette-recents';
+import { helpSection } from './help.source';
 import { localMatchScore } from './local-match';
 import { isRecordKind, PALETTE_KINDS, statusBadge } from './kinds';
 import type {
@@ -46,7 +50,7 @@ const MAX_SCORE = 100;
 /** A group the operator can narrow the palette to. */
 export type PaletteFilter = 'command' | 'screen' | WorkspaceSearchKind;
 
-export type PaletteSectionKind = 'recent' | 'suggested' | 'fallback' | PaletteFilter;
+export type PaletteSectionKind = 'recent' | 'suggested' | 'help' | 'fallback' | PaletteFilter;
 
 /** The fields a record row needs to open and to be remembered as Recent. */
 export type PaletteRecordTarget = Pick<
@@ -62,7 +66,9 @@ export type PaletteRowAction =
     | { type: 'openList'; href: string }
     | { type: 'askChat' }
     | { type: 'createTask' }
-    | { type: 'openHelp' };
+    | { type: 'openHelp' }
+    | { type: 'helpArticle'; articleId: string; headingId: string | null }
+    | { type: 'target'; target: PaletteTarget };
 
 export interface PaletteRow {
     /** Unique across the whole palette; also the cmdk item value. */
@@ -72,7 +78,11 @@ export interface PaletteRow {
     /** The name a title starts with when a translated text follows it: it sets the reading order. */
     name?: string;
     subtitle: string | null;
+    /** ISO 8601. Shown after the subtitle, on the reader's own clock. */
+    startsAt?: string;
     badge: string | null;
+    /** Why the row cannot be chosen: it is shown dimmed with this text, and the keys skip it. */
+    disabledReason?: string | null;
     action: PaletteRowAction;
     /** The group `Tab` narrows to from this row, or null when it cannot narrow. */
     filter: PaletteFilter | null;
@@ -89,6 +99,8 @@ export interface PaletteSection {
 
 export interface BuildPaletteSectionsInput {
     t: PaletteTranslator;
+    /** The language of the page; screens also match the names they had in it before. */
+    locale: string;
     query: string;
     filter: PaletteFilter | null;
     commandContext: PaletteCommandContext;
@@ -100,6 +112,10 @@ export interface BuildPaletteSectionsInput {
     response: WorkspaceSearchResponse | null;
     /** True once the query on screen has a settled server answer. */
     settled: boolean;
+    /** True while the server still has to answer the query on screen. */
+    isAnswerPending?: boolean;
+    /** The manual's index, empty until it is loaded. */
+    helpArticles?: readonly HelpArticleMeta[];
     /**
      * FL-05 P3 — sessions for the empty query: the ones waiting on the person
      * (newest first) open the palette, then recent ones ordered done → idle.
@@ -173,13 +189,24 @@ interface Candidate {
     hasExact: boolean;
 }
 
+const MEETING_START = /^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}) UTC$/;
+
+/** The server says in UTC when a meeting starts. The row says it on the reader's own clock. */
+function meetingStart(target: PaletteRecordTarget): string | undefined {
+    if (target.kind !== 'meeting') return undefined;
+    const start = target.subtitle?.match(MEETING_START);
+    return start ? `${start[1]}T${start[2]}Z` : undefined;
+}
+
 function recordRow(t: PaletteTranslator, prefix: string, target: PaletteRecordTarget): PaletteRow {
     const descriptor = PALETTE_KINDS[target.kind];
+    const startsAt = meetingStart(target);
     return {
         key: `${prefix}:${target.kind}:${target.sourceId}`,
         icon: descriptor?.icon ?? FileText,
         title: target.title,
-        subtitle: target.subtitle,
+        subtitle: startsAt ? null : target.subtitle,
+        startsAt,
         badge: statusBadge(t, target.kind, target.statusLabel),
         action: { type: 'record', record: target },
         filter: target.kind,
@@ -189,7 +216,7 @@ function recordRow(t: PaletteTranslator, prefix: string, target: PaletteRecordTa
 function recentRow(t: PaletteTranslator, entry: PaletteRecentEntry): PaletteRow {
     const row = recordRow(t, 'recent', entry);
     const kindLabel = PALETTE_KINDS[entry.kind]?.groupLabel(t) ?? null;
-    const parts = [kindLabel, entry.subtitle].filter((part): part is string => Boolean(part));
+    const parts = [kindLabel, row.subtitle].filter((part): part is string => Boolean(part));
     return { ...row, subtitle: parts.length > 0 ? parts.join(' · ') : null };
 }
 
@@ -200,6 +227,7 @@ function commandRow(ctx: PaletteCommandContext, command: PaletteCommand): Palett
         title: command.label(ctx),
         subtitle: null,
         badge: null,
+        disabledReason: command.blockedReason?.(ctx) ?? null,
         action: { type: 'command', command },
         filter: 'command',
     };
@@ -302,9 +330,14 @@ function screenCandidate(
     query: string,
     filtered: boolean,
 ): Candidate | null {
-    const { t } = input;
+    const { t, locale } = input;
     const ranked = rank(input.screens, (screen) =>
-        localMatchScore(query, screen.title(t), '', screen.breadcrumb?.(t) ?? []),
+        localMatchScore(
+            query,
+            screen.title(t),
+            otherScreenNames(locale, screen.id),
+            screen.breadcrumb?.(t) ?? [],
+        ),
     );
     return localSection(
         t,
@@ -474,6 +507,20 @@ function compact(sections: Array<PaletteSection | undefined>): PaletteSection[] 
 }
 
 /**
+ * The manual comes last. Alone it waits for the server's answer: the first row on screen is the
+ * one `Enter` opens, and a record of the workspace that arrives a moment later goes before it.
+ */
+function helpSectionFor(
+    input: BuildPaletteSectionsInput,
+    query: string,
+    hasOtherRows: boolean,
+): PaletteSection | null {
+    if (input.filter !== null) return null;
+    if (input.isAnswerPending && !hasOtherRows) return null;
+    return helpSection(input.t, query, input.helpArticles ?? []);
+}
+
+/**
  * Everything the palette shows for one state, as ordered sections of rows.
  * Pure: the component renders exactly this, and the unit spec asserts it.
  *
@@ -482,7 +529,8 @@ function compact(sections: Array<PaletteSection | undefined>): PaletteSection[] 
  * - two or more → Commands, Screens and every record group the server
  *   returned, a group holding an exact match first, 5 rows per group with a
  *   "Show all" row, 25 under a filter, 60 in total;
- * - a settled query with no row anywhere → the three fallback rows.
+ * - under them, up to three articles of the manual;
+ * - a settled query with no other row anywhere → the three fallback rows.
  */
 export function buildPaletteSections(input: BuildPaletteSectionsInput): PaletteSection[] {
     const query = input.query.trim();
@@ -514,15 +562,21 @@ export function buildPaletteSections(input: BuildPaletteSectionsInput): PaletteS
         )
         .map(({ candidate }) => candidate.section);
 
-    if (ordered.length === 0) {
-        return input.settled ? [fallbackSection(input.t, query)] : [];
-    }
+    const hasOtherRows = ordered.length > 0;
+    const help = helpSectionFor(input, query, hasOtherRows);
+    if (help) ordered.push(help);
+    if (!hasOtherRows && input.settled) ordered.push(fallbackSection(input.t, query));
     return capTotal(ordered);
 }
 
 /** Every row in render order — what arrow keys and `Ctrl/Cmd+1..9` walk. */
 export function flattenRows(sections: readonly PaletteSection[]): PaletteRow[] {
     return sections.flatMap((section) => section.rows);
+}
+
+/** The row the selection falls back to: the first one that can be chosen. */
+export function firstSelectableRow(rows: readonly PaletteRow[]): PaletteRow | null {
+    return rows.find((row) => !row.disabledReason) ?? null;
 }
 
 /** The filter a section narrows to, for the chip label. */

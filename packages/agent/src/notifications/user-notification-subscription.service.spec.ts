@@ -63,6 +63,19 @@ describe('UserNotificationSubscriptionService', () => {
         ]);
     });
 
+    it('takes an event as switched on only when the person chose a channel for it', async () => {
+        const isOn = () => service.isSwitchedOn('u', 'agent_run_finished');
+
+        subscriptions.findForEvent.mockResolvedValue(null);
+        await expect(isOn()).resolves.toBe(false);
+
+        subscriptions.findForEvent.mockResolvedValue({ channelIds: [], origin: 'matrix' });
+        await expect(isOn()).resolves.toBe(false);
+
+        subscriptions.findForEvent.mockResolvedValue({ channelIds: ['channel-1'] });
+        await expect(isOn()).resolves.toBe(true);
+    });
+
     it('honours per-user subscription channel selection', async () => {
         eventTypes.findByKey.mockResolvedValue({
             key: 'work_generation_finished',

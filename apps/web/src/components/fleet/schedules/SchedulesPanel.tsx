@@ -1,8 +1,9 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState, type KeyboardEvent } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
+import { usePageTimeZone } from '@/components/time-zone/PageTimeZone';
 import {
     fleetNodeScheduleRowId,
     type FleetNodeView,
@@ -14,7 +15,9 @@ import { pauseSchedule, resumeSchedule, runScheduleNow } from '@/app/actions/das
 import { runScheduleNowAskingPastLimit } from '@/components/schedules/run-schedule-now';
 import { useCadenceText } from '@/components/schedules/use-cadence-text';
 import { Button } from '@/components/ui/button';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { useMounted } from '@/lib/hooks/use-mounted';
+import { isLostAnswer } from '@/lib/lost-answer';
 import { NewNodeScheduleDialog } from './NewNodeScheduleDialog';
 import { ScheduleRunHistory } from './ScheduleRunHistory';
 import { ScheduleUsageCost } from './ScheduleUsageCost';
@@ -62,6 +65,7 @@ export function SchedulesPanel({
     const locale = useLocale();
     const cadenceText = useCadenceText();
     const nodeCadenceText = useNodeCadenceText();
+    const answerOf = useAnswerOf();
     const search = useSearchParams();
     const [rows, setRows] = useState<FleetScheduleView[] | null>(null);
     // FL-13 P2 — Agent-session schedules (pinned recurring Tasks) and the breaker's Undo.
@@ -103,7 +107,7 @@ export function SchedulesPanel({
               }
             : null,
     );
-    const viewerZone = useMemo(() => viewerTimeZone(), []);
+    const viewerZone = usePageTimeZone() ?? viewerTimeZone();
     const mounted = useMounted();
     const computerZone = node.timeZone ?? null;
     const managed = node.consents?.manage === true;
@@ -134,6 +138,19 @@ export function SchedulesPanel({
         void load();
     }, [load]);
 
+    // The menu of the Schedules list opens a schedule's form here: `?duplicate=<id>` or `?edit=<id>`.
+    const duplicateId = search?.get('duplicate') ?? null;
+    const linkedId = duplicateId ?? search?.get('edit') ?? null;
+    const linkOpened = useRef(false);
+    useEffect(() => {
+        if (!rows || !linkedId || linkOpened.current) return;
+        linkOpened.current = true;
+        const linked = rows.find((row) => row.id === linkedId);
+        if (!linked) return;
+        const mode = duplicateId ? 'duplicate' : 'edit';
+        setDialog({ mode, initial: linked, prefill: null });
+    }, [rows, linkedId, duplicateId]);
+
     const busy = rows?.some((row) => row.running || row.syncState === 'pending') ?? false;
     useEffect(() => {
         const timer = setInterval(() => void load(), busy ? FAST_POLL_MS : SLOW_POLL_MS);
@@ -151,14 +168,20 @@ export function SchedulesPanel({
             if (action === 'run') {
                 if (!window.confirm(t('confirmRun', { name: schedule.name, computer: node.name })))
                     return;
-                const result = await runScheduleNow(rowId, { confirm: true });
+                const result = await answerOf(runScheduleNow(rowId, { confirm: true }));
+                if (isLostAnswer(result)) {
+                    setNotice(result.error);
+                    return;
+                }
                 setNotice(result.ok ? t('runStarted', { name: schedule.name }) : t('errors.run'));
             } else if (action === 'pause') {
-                const result = await pauseSchedule(rowId);
-                if (!result.ok) setNotice(t('errors.pause'));
+                const result = await answerOf(pauseSchedule(rowId), { canRepeat: true });
+                if (isLostAnswer(result)) setNotice(result.error);
+                else if (!result.ok) setNotice(t('errors.pause'));
             } else if (action === 'resume') {
-                const result = await resumeSchedule(rowId);
-                if (!result.ok) setNotice(t('errors.resume'));
+                const result = await answerOf(resumeSchedule(rowId), { canRepeat: true });
+                if (isLostAnswer(result)) setNotice(result.error);
+                else if (!result.ok) setNotice(t('errors.resume'));
             } else {
                 const first = await schedulesClient.remove(schedule.id, false);
                 if (!first.ok && first.error.code === 'confirmation_required') {
@@ -234,17 +257,24 @@ export function SchedulesPanel({
                     return;
                 // Recurring Tasks overlap limit — like the Schedules menu: too many earlier runs
                 // still open, so ask whether to run it anyway, and only then send `force`.
-                const result = await runScheduleNowAskingPastLimit(row.id, {}, () =>
+                const answer = runScheduleNowAskingPastLimit(row.id, {}, () =>
                     window.confirm(tSchedules('runNow.tooManyOpenConfirm', { name: row.name })),
                 );
+                const result = await answerOf(answer);
                 if (!result) return;
+                if (isLostAnswer(result)) {
+                    setNotice(result.error);
+                    return;
+                }
                 setNotice(result.ok ? t('runStarted', { name: row.name }) : t('errors.run'));
             } else if (action === 'pause') {
-                const result = await pauseSchedule(row.id);
-                if (!result.ok) setNotice(t('errors.pause'));
+                const result = await answerOf(pauseSchedule(row.id), { canRepeat: true });
+                if (isLostAnswer(result)) setNotice(result.error);
+                else if (!result.ok) setNotice(t('errors.pause'));
             } else {
-                const result = await resumeSchedule(row.id);
-                if (!result.ok) setNotice(t('errors.resume'));
+                const result = await answerOf(resumeSchedule(row.id), { canRepeat: true });
+                if (isLostAnswer(result)) setNotice(result.error);
+                else if (!result.ok) setNotice(t('errors.resume'));
             }
         } finally {
             setBusyId(null);

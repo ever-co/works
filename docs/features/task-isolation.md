@@ -24,13 +24,13 @@ Isolation is a Work setting under **Work → Settings → Task isolation**.
 | `taskIsolation`           | `off` (default) · `worktree`                    | Whether agent-executed Tasks under this Work get their own branch + checkout.                                                                                                     |
 | `taskIsolationBaseBranch` | branch name                                     | What each Task branch is cut from. Defaults to the repository's default branch.                                                                                                   |
 | `taskIsolationTargetRepo` | `work-output` · `data` · `provider` · `website` | Recorded on the Work. The Work's kind decides where the branch is created: its **data** repository when it has one, otherwise its Work Repository (`website`), as on an App Work. |
-| `taskBranchCleanup`       | `on-merge` (default) · `manual`                 | Whether the nightly sweep deletes branches of finished Tasks, or you delete them.                                                                                                 |
+| `taskBranchCleanup`       | `on-merge` (default) · `manual`                 | Whether the nightly sweep deletes branches with nothing left to merge ([Cleanup](#cleanup)), or you delete them.                                                                  |
 
 The same fields are writable over the API with `PATCH /api/works/:id`.
 
 A [Mission that files Tasks](./missions.md#output) relies on this setting for a Repository Work: it files Tasks on one only while `taskIsolation` is `worktree`, because only then does each Task become a branch and a pull request. It never turns the setting on by itself.
 
-The Agent that runs those Tasks also has to be allowed to commit and to open pull requests. When the Work is served by an Agent shared with other Works, name it as the Work's [default Agent](./tasks.md#the-works-default-agent) (`defaultAgentId`, same `PATCH /api/works/:id`) so Tasks nobody assigned, including a Mission's, run with it.
+The Agent that runs those Tasks also has to be allowed to commit and to open pull requests. When the Work is served by an Agent shared with other Works, name it as the Work's [default Agent](./task-runs.md#the-works-default-agent) (`defaultAgentId`, same `PATCH /api/works/:id`) so Tasks nobody assigned, including a Mission's, run with it.
 
 ## Per-Task override
 
@@ -55,6 +55,16 @@ Once a Task has a branch, the panel replaces the selector with the branch cockpi
 
 The same branch state appears as a chip on the Task's card on the [board](../api/tasks.md).
 
+## When a run does not end well
+
+A cloud run can end before its work is done: the acceptance checks stay red, somebody stops or cancels it, an AI call fails, or it reaches its [cap for one run](./budgets-and-usage.md#the-cap-for-one-run). What it had changed is then saved on the Task's branch, and the Task's thread names the branch. No pull request is opened and the Task does not move to _In review_. The next run of the Task goes on from there; **Discard branch** throws the work away.
+
+- A run that changed nothing saves nothing and says nothing.
+- A branch you discard while the run is still ending stays discarded. The last changes of that run are not saved.
+- The saved work passes the same checks as finished work, such as the one for GitHub workflow files. Work that is refused, or that cannot be pushed within five minutes, is not saved, and the thread says so.
+- A Task whose pull request is already open gets the work added to it, except where the merge policy lets agents merge it.
+- A machine that is lost in the middle of a run takes its unsaved changes with it.
+
 ## When a branch conflicts
 
 If the base branch moves on and the Task branch can no longer merge, the branch state becomes `conflict` and the panel shows a banner listing the exact conflicting paths.
@@ -68,7 +78,18 @@ If the base branch moves on and the Task branch can no longer merge, the branch 
 
 ## Cleanup
 
-With `taskBranchCleanup: on-merge`, a nightly sweep deletes the remote branches of Tasks that reached a terminal state (done or cancelled), plus any abandoned branch past a hard staleness cutoff (14 days by default, `TASK_BRANCH_GC_STALE_DAYS`: no change to the Task, no pull-request status read and no CI result for its head in that time, so a pull request still open for review keeps its branch; a Task whose pull request the provider answers "not found" for is never cleaned up this way) — in every repository the Task spans, so a multi-repo Task does not leave one branch behind per extra repository. With `manual`, branches are never auto-deleted — use **Discard branch**.
+With `taskBranchCleanup: on-merge`, a nightly sweep looks at the remote branches of Tasks that are done or cancelled, and of Tasks without a sign of life for 14 days (`TASK_BRANCH_GC_STALE_DAYS`: no change to the Task, no pull-request status read and no CI result for its head in that time, so a pull request still open for review keeps its branch; a Task whose pull request the provider answers "not found" for is left alone until it is done or cancelled). It deletes a branch only when nothing on it would be lost:
+
+- every commit on it is already in the base branch, or
+- its pull request was merged and nothing was pushed to the branch afterwards. A squash or rebase merge counts.
+
+Any other branch stays, also when its Task is cancelled, so you can finish the work by hand. A branch stays too when the provider does not answer or refuses the delete. In a Task that spans several repositories each branch is judged on its own, and the Task becomes `cleaned` once all of them are gone.
+
+The sweep looks at up to 200 Tasks a night, those it has not looked at for the longest time first. It comes back to a branch it kept after a week, or on the next night when the Task has changed or something went wrong. When an account has reached the request limit of its Git provider, the sweep leaves the other Tasks of that account for the next night and goes on with the Tasks of other accounts.
+
+The sweep does not look at a Task whose branch state is already `merged`. To have those branches removed too, turn on the automatic deletion of merged branches in the repository's settings at your Git provider.
+
+With `manual`, the sweep deletes nothing. Use **Discard branch**.
 
 ## Related
 

@@ -2,22 +2,30 @@
 
 import { useEffect, useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
+import { usePageTimeZone } from '@/components/time-zone/PageTimeZone';
 import { ChevronDown, ChevronRight, ListChecks } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
 import type { TaskAcceptanceCheck, TaskExtraRepo } from '@ever-works/contracts';
 import { Button } from '@/components/ui/button';
+import { NumberInput } from '@/components/ui/number-input';
 import { MarkdownField } from '@/components/markdown/MarkdownField';
 import { Select } from '@/components/ui/select';
 import { cn } from '@/lib/utils/cn';
 import { useRouter } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import type { Task, TaskPriority } from '@/lib/api/tasks';
+import type { FieldNumber } from '@/lib/hooks/use-number-value';
+import { isEstimateMinutes, MAX_ESTIMATE_MINUTES } from '@/lib/tasks/estimate-minutes';
 import { TASK_PRIORITY_PRESENTATION } from '@/lib/task-priorities/catalog';
 import { ChecksEditor } from './ChecksEditor';
 import {
     acceptanceChecksForSave,
     acceptanceChecksSaveProblem,
+    readableChecks,
+    type EditedAcceptanceCheck,
 } from '@/lib/tasks/acceptance-checks-for-save.shared';
+import { TaskStepAgents } from './TaskStepAgents';
+import { chosenStepAgents, type StepAgentChoices } from './task-step-agents';
 import { WorkSelect } from './WorkSelect';
 import { TaskExtraReposPicker } from './TaskExtraReposPicker';
 // PASS-4 review fix (CRITICAL): templates dead end. Pre-fill from
@@ -36,6 +44,7 @@ import {
 // input (mirrors the pattern used in NewAgentDialog.tsx).
 import { sanitizeName, sanitizePrompt } from '@/lib/utils/sanitize';
 import { readableErrorMessage } from '@/lib/readable-error-message';
+import { instantOfInput } from '@/lib/zoned-input';
 
 type CreateTaskFn = (input: {
     /** EW-P2-3 — planning dates (ISO) + estimate in whole minutes. */
@@ -120,40 +129,40 @@ type CreationMode = 'blank' | 'template';
 
 /**
  * EW-P2-3 — turn the form's planning inputs into the create payload. A date
- * input yields `YYYY-MM-DD`: the due date is the END of that local day and the
- * start date its beginning, so "due on the 20th" stays due all of the 20th.
+ * input yields `YYYY-MM-DD`: the due date is the END of that day in the zone of
+ * the page and the start date its beginning, so "due on the 20th" stays due all
+ * of the 20th.
  */
 export function planningPayload(
     dueDate: string,
     startDate: string,
-    estimateRaw: string,
+    estimate: FieldNumber,
+    timeZone?: string,
 ): {
     dueAt?: string;
     startAt?: string;
     estimateMinutes?: number;
     error?: 'errorStartAfterDue' | 'errorEstimate';
 } {
-    const dueAt = dueDate ? new Date(`${dueDate}T23:59:59`) : null;
-    const startAt = startDate ? new Date(`${startDate}T00:00:00`) : null;
+    const dueAt = instantOfInput(`${dueDate}T23:59:59`, timeZone);
+    const startAt = instantOfInput(`${startDate}T00:00:00`, timeZone);
     if (dueAt && startAt && startAt.getTime() > dueAt.getTime()) {
         return { error: 'errorStartAfterDue' };
     }
-    let estimateMinutes: number | undefined;
-    if (estimateRaw.trim() !== '') {
-        const n = Number(estimateRaw);
-        if (!Number.isInteger(n) || n < 0 || n > 525600) return { error: 'errorEstimate' };
-        estimateMinutes = n;
-    }
+    if (!isEstimateMinutes(estimate)) return { error: 'errorEstimate' };
     return {
-        dueAt: dueAt && !Number.isNaN(dueAt.getTime()) ? dueAt.toISOString() : undefined,
-        startAt: startAt && !Number.isNaN(startAt.getTime()) ? startAt.toISOString() : undefined,
-        estimateMinutes,
+        dueAt: dueAt?.toISOString(),
+        startAt: startAt?.toISOString(),
+        estimateMinutes: estimate ?? undefined,
     };
 }
 
 export function NewTaskForm({ createTask }: { createTask: CreateTaskFn }) {
     const t = useTranslations('dashboard.tasksPage.newDialog');
     const tChecks = useTranslations('dashboard.tasksPage.checksEditor');
+    const tStepAgents = useTranslations('dashboard.tasksPage.stepAgents');
+    const tNumbers = useTranslations('dashboard.plugins');
+    const timeZone = usePageTimeZone();
     const router = useRouter();
     const searchParams = useSearchParams();
     // Tasks upgrades — workflow templates expand into a parent Task plus
@@ -164,6 +173,7 @@ export function NewTaskForm({ createTask }: { createTask: CreateTaskFn }) {
     const [templatesLoaded, setTemplatesLoaded] = useState(false);
     const [templatesError, setTemplatesError] = useState<string | null>(null);
     const [workflowTemplateId, setWorkflowTemplateId] = useState<string>('');
+    const [stepChoices, setStepChoices] = useState<StepAgentChoices>({});
     const [branchName, setBranchName] = useState('');
     const [title, setTitle] = useState('');
     const [description, setDescription] = useState('');
@@ -172,7 +182,7 @@ export function NewTaskForm({ createTask }: { createTask: CreateTaskFn }) {
     // EW-P2-3 — planning: due date, start date (YYYY-MM-DD) and estimate (minutes).
     const [dueDate, setDueDate] = useState('');
     const [startDate, setStartDate] = useState('');
-    const [estimateRaw, setEstimateRaw] = useState('');
+    const [estimate, setEstimate] = useState<FieldNumber>(null);
     // Once the user edits the Labels field (or a template/URL pre-fills it) we
     // stop auto-deriving labels from the title so we never clobber their input.
     const [labelsTouched, setLabelsTouched] = useState(false);
@@ -183,7 +193,7 @@ export function NewTaskForm({ createTask }: { createTask: CreateTaskFn }) {
     const [preFillSource, setPreFillSource] = useState<'prompt' | 'template' | null>(null);
     // Quality gates (Wave 3 M6) — optional acceptance-checks declaration.
     const [checksOpen, setChecksOpen] = useState(false);
-    const [checks, setChecks] = useState<TaskAcceptanceCheck[]>([]);
+    const [checks, setChecks] = useState<EditedAcceptanceCheck[]>([]);
     // Multi-repo: repositories the Task spans besides its Work's (slice C, PR C2).
     const [extraRepos, setExtraRepos] = useState<TaskExtraRepo[]>([]);
     const [maxGateAttempts, setMaxGateAttempts] = useState<string>('inherit');
@@ -332,18 +342,25 @@ export function NewTaskForm({ createTask }: { createTask: CreateTaskFn }) {
             startTransition(() => {
                 void (async () => {
                     try {
-                        const { parentTask } = await instantiateTaskTemplateAction(
-                            selectedTemplate.id,
-                            {
-                                title: title.trim(),
-                                description: description.trim() || null,
-                                workId: workChoice || null,
-                                missionId: scopeCount === 1 ? missionId : null,
-                                ideaId: scopeCount === 1 ? ideaId : null,
-                                branchName: branchName.trim() || null,
-                            },
-                        );
-                        router.push(ROUTES.DASHBOARD_TASK(parentTask.id));
+                        const started = await instantiateTaskTemplateAction(selectedTemplate.id, {
+                            title: title.trim(),
+                            description: description.trim() || null,
+                            workId: workChoice || null,
+                            missionId: scopeCount === 1 ? missionId : null,
+                            ideaId: scopeCount === 1 ? ideaId : null,
+                            branchName: branchName.trim() || null,
+                            agents: chosenStepAgents(stepChoices),
+                        });
+                        if ('refusedStep' in started) {
+                            const { refusedStep } = started;
+                            const step = selectedTemplate.steps.find(
+                                ({ position }) => position === refusedStep,
+                            );
+                            const name = step?.title ?? String(refusedStep + 1);
+                            setError(tStepAgents('agentGone', { step: name }));
+                            return;
+                        }
+                        router.push(ROUTES.DASHBOARD_TASK(started.parentTask.id));
                     } catch (err) {
                         setError(readableErrorMessage(err, t('createError')));
                     }
@@ -362,7 +379,7 @@ export function NewTaskForm({ createTask }: { createTask: CreateTaskFn }) {
                         .split(',')
                         .map((l) => l.trim().slice(0, MAX_LABEL_LENGTH).trim())
                         .filter(Boolean);
-                    const planning = planningPayload(dueDate, startDate, estimateRaw);
+                    const planning = planningPayload(dueDate, startDate, estimate, timeZone);
                     if (planning.error) {
                         setError(t(planning.error));
                         return;
@@ -371,7 +388,12 @@ export function NewTaskForm({ createTask }: { createTask: CreateTaskFn }) {
                     // count; empty declaration = inherit Work defaults. Too
                     // many checks or a too-long command: say which, instead
                     // of the API's generic 400.
-                    const checkRows = acceptanceChecksForSave(checks);
+                    const readChecks = readableChecks(checks);
+                    if (!readChecks) {
+                        setError(tNumbers('wholeNumbersNeeded', { fields: tChecks('timeout') }));
+                        return;
+                    }
+                    const checkRows = acceptanceChecksForSave(readChecks);
                     const checksProblem = acceptanceChecksSaveProblem(checkRows);
                     if (checksProblem) {
                         setError(tChecks(checksProblem.reason, { ...checksProblem }));
@@ -459,7 +481,7 @@ export function NewTaskForm({ createTask }: { createTask: CreateTaskFn }) {
                                 'px-3 py-1.5 text-xs font-medium rounded border transition-colors',
                                 mode === value
                                     ? 'border-primary bg-primary/10 text-primary'
-                                    : 'border-border/60 dark:border-border-dark/60 text-text-secondary hover:text-text dark:hover:text-text-dark',
+                                    : 'border-border/60 dark:border-border-dark/60 text-text-secondary hover:text-text dark:text-text-secondary-dark dark:hover:text-text-dark',
                             )}
                         >
                             {value === 'blank' ? t('modeBlank') : t('modeTemplate')}
@@ -470,12 +492,15 @@ export function NewTaskForm({ createTask }: { createTask: CreateTaskFn }) {
                 {mode === 'template' && (
                     <div className="space-y-3 rounded-md border border-border/60 dark:border-border-dark/60 p-3">
                         <div>
-                            <label className="block text-xs text-text-secondary mb-1">
+                            <label className="block text-xs text-text-secondary dark:text-text-secondary-dark mb-1">
                                 {t('template')}
                             </label>
                             <Select
                                 value={workflowTemplateId}
-                                onValueChange={setWorkflowTemplateId}
+                                onValueChange={(id) => {
+                                    setWorkflowTemplateId(id);
+                                    setStepChoices({});
+                                }}
                                 disabled={pending || templates.length === 0}
                                 size="xs"
                                 data-testid="new-task-template"
@@ -500,7 +525,7 @@ export function NewTaskForm({ createTask }: { createTask: CreateTaskFn }) {
                             )}
                         </div>
                         <div>
-                            <label className="block text-xs text-text-secondary mb-1">
+                            <label className="block text-xs text-text-secondary dark:text-text-secondary-dark mb-1">
                                 {t('branchName')}
                             </label>
                             <input
@@ -518,27 +543,21 @@ export function NewTaskForm({ createTask }: { createTask: CreateTaskFn }) {
                                 <p className="text-[11px] font-medium text-text-secondary dark:text-text-secondary-dark mb-1">
                                     {t('willCreate', { steps: selectedTemplate.steps.length })}
                                 </p>
-                                <ol className="list-decimal ps-4 space-y-0.5">
-                                    {selectedTemplate.steps.map((step) => (
-                                        <li
-                                            key={step.id}
-                                            className="text-[11px] text-text-muted dark:text-text-muted-dark"
-                                        >
-                                            {step.title}
-                                            {step.requiresApproval && (
-                                                <span className="ms-1.5 text-[10px] uppercase tracking-wide text-warning">
-                                                    {t('stepApproval')}
-                                                </span>
-                                            )}
-                                        </li>
-                                    ))}
-                                </ol>
+                                <TaskStepAgents
+                                    template={selectedTemplate}
+                                    workId={workChoice || null}
+                                    missionId={scopeCount === 1 ? missionId : null}
+                                    ideaId={scopeCount === 1 ? ideaId : null}
+                                    choices={stepChoices}
+                                    onChoicesChange={setStepChoices}
+                                    disabled={pending}
+                                />
                             </div>
                         )}
                     </div>
                 )}
                 <div>
-                    <label className="block text-xs text-text-secondary mb-1">
+                    <label className="block text-xs text-text-secondary dark:text-text-secondary-dark mb-1">
                         {mode === 'template' ? t('featureName') : t('name')}
                     </label>
                     <input
@@ -573,7 +592,9 @@ export function NewTaskForm({ createTask }: { createTask: CreateTaskFn }) {
                     data-testid="new-task-description"
                 />
                 <div>
-                    <label className="block text-xs text-text-secondary mb-1">{t('work')}</label>
+                    <label className="block text-xs text-text-secondary dark:text-text-secondary-dark mb-1">
+                        {t('work')}
+                    </label>
                     <WorkSelect
                         value={workChoice}
                         onValueChange={setWorkChoice}
@@ -590,7 +611,7 @@ export function NewTaskForm({ createTask }: { createTask: CreateTaskFn }) {
                 </div>
                 {mode === 'blank' && (
                     <div>
-                        <label className="block text-xs text-text-secondary mb-1">
+                        <label className="block text-xs text-text-secondary dark:text-text-secondary-dark mb-1">
                             {t('extraRepos')}
                         </label>
                         <TaskExtraReposPicker
@@ -610,7 +631,7 @@ export function NewTaskForm({ createTask }: { createTask: CreateTaskFn }) {
                 {mode === 'blank' && (
                     <div className="grid grid-cols-2 gap-4">
                         <div>
-                            <label className="block text-xs text-text-secondary mb-1">
+                            <label className="block text-xs text-text-secondary dark:text-text-secondary-dark mb-1">
                                 {t('priority')}
                             </label>
                             <Select
@@ -632,7 +653,7 @@ export function NewTaskForm({ createTask }: { createTask: CreateTaskFn }) {
                             </Select>
                         </div>
                         <div>
-                            <label className="block text-xs text-text-secondary mb-1">
+                            <label className="block text-xs text-text-secondary dark:text-text-secondary-dark mb-1">
                                 {t('labels')}
                             </label>
                             <input
@@ -665,7 +686,7 @@ export function NewTaskForm({ createTask }: { createTask: CreateTaskFn }) {
                     <div className="grid grid-cols-[repeat(auto-fit,minmax(min(9rem,100%),1fr))] gap-4">
                         <div>
                             <label
-                                className="block text-xs text-text-secondary mb-1"
+                                className="block text-xs text-text-secondary dark:text-text-secondary-dark mb-1"
                                 htmlFor="new-task-due"
                             >
                                 {t('dueDate')}
@@ -682,7 +703,7 @@ export function NewTaskForm({ createTask }: { createTask: CreateTaskFn }) {
                         </div>
                         <div>
                             <label
-                                className="block text-xs text-text-secondary mb-1"
+                                className="block text-xs text-text-secondary dark:text-text-secondary-dark mb-1"
                                 htmlFor="new-task-start"
                             >
                                 {t('startDate')}
@@ -699,23 +720,21 @@ export function NewTaskForm({ createTask }: { createTask: CreateTaskFn }) {
                         </div>
                         <div>
                             <label
-                                className="block text-xs text-text-secondary mb-1"
+                                className="block text-xs text-text-secondary dark:text-text-secondary-dark mb-1"
                                 htmlFor="new-task-estimate"
                             >
                                 {t('estimateMinutes')}
                             </label>
-                            <input
+                            <NumberInput
                                 id="new-task-estimate"
-                                type="number"
                                 min={0}
-                                max={525600}
-                                step={1}
-                                inputMode="numeric"
-                                value={estimateRaw}
-                                onChange={(e) => setEstimateRaw(e.target.value)}
+                                max={MAX_ESTIMATE_MINUTES}
+                                isWhole
+                                value={estimate}
+                                onChange={setEstimate}
                                 disabled={pending}
                                 data-testid="new-task-estimate"
-                                className="w-full rounded-md border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark px-3 h-9 text-sm text-text dark:text-text-dark"
+                                className="w-full rounded-md border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark px-3 pe-8 rtl:pr-3 h-9 text-sm text-text dark:text-text-dark"
                             />
                         </div>
                     </div>

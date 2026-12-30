@@ -37,8 +37,8 @@ import {
  *   - the branch is named explicitly or taken from one of THIS Work's Tasks (its
  *     `branchRef`), so the route cannot be pointed at an arbitrary repository.
  *
- * Not here yet (APW-09 plan): the lifecycle jobs (status polling), the contribution budget
- * gate (T44) and the prepare step that rebases the change onto the upstream default branch.
+ * What becomes of the pull request afterwards is `UpstreamStatusService`'s. Not here yet
+ * (APW-09 plan): the contribution budget gate (T44) and the prepare step that rebases the change onto the upstream default branch.
  *
  * ## The record (APW-09 T7/T35, lane aw-upstream-prs — additive)
  *

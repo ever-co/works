@@ -7,6 +7,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { toast } from 'sonner';
+import { announceWorkGone } from '@/components/works/work-gone';
 import { useRouter } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
 import { deleteWork, getAppDeleteTarget, getAppDeletionPreview } from '@/app/actions/dashboard';
@@ -22,9 +23,42 @@ import {
     DialogClose,
 } from '@/components/ui/dialog';
 import { GenerateStatusType } from '@/lib/api/enums';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { useWorkPermissions } from '../WorkDetailContext';
 import { TriangleAlertIcon } from 'lucide-react';
 import { getWorkCapabilities, isRepositoryWorkKind } from '@ever-works/contracts';
+
+/** A sentence about a repository that stays needs longer than the four seconds of a plain toast. */
+const KEPT_REPOSITORIES_TOAST_MS = 12_000;
+
+type GeneratedRepositoryRole = 'data' | 'work' | 'website';
+
+/**
+ * `owner/name` made on this side, for an API that does not send `repositoryNames`: the recorded
+ * repository, else the name after the slug.
+ */
+function generatedRepositoryFullName(
+    work: Work,
+    role: GeneratedRepositoryRole,
+    nameAfterSlug: string,
+): string {
+    const recorded = work.sourceRepository?.relatedRepositories?.[role];
+    const owner = recorded?.owner || work.owner;
+    const name = recorded?.repo || nameAfterSlug;
+    return owner ? `${owner}/${name}` : name;
+}
+
+/** What a box deletes, and the repository on GitHub by its full name. */
+function RepositoryBoxDescription({ text, fullName }: { text: string; fullName: string }) {
+    return (
+        <>
+            {text}
+            <span className="mt-0.5 block font-mono text-text-secondary [overflow-wrap:anywhere] dark:text-text-secondary-dark">
+                <bdi dir="ltr">{fullName}</bdi>
+            </span>
+        </>
+    );
+}
 
 /**
  * The danger zone's delete dialog, per Work kind.
@@ -41,20 +75,25 @@ import { getWorkCapabilities, isRepositoryWorkKind } from '@ever-works/contracts
  *   2. Deleting it removes the App's cluster workloads, and **Also delete stored
  *      data** is a separate, independent choice that needs the Work's **slug** typed
  *      (FR-40a/FR-40b, Resolution R-15). It is offered only when the deploy target is
- *      not `none` — the target comes from APW-06's `GET /api/works/:id/app-target`,
- *      and a `404` (APW-06 not merged, or no runtime row yet) is treated as `none`.
+ *      not `none`. The target comes from the deletion preview; APW-06's
+ *      `GET /api/works/:id/app-target` answers when the preview can't be read, and a
+ *      `404` there (no runtime row yet) is `none`. When neither can be read the dialog
+ *      says so, and while a removal runs the box shows the choice recorded with it.
  *   3. Neither field is ever sent speculatively: `delete_data_repository` goes only
  *      when the fork box is ticked AND the typed name matches, `delete_stored_data`
  *      only when the stored-data box is ticked AND the typed slug matches.
  *
- * Every other kind keeps the legacy three-checkbox dialog exactly as it was: the
- * kind's provisioned roles still decide which boxes exist
- * (`WORK_KIND_CAPABILITIES`), and the legacy `delete_website_repository` /
- * `delete_markdown_repository` flags are still what they always were for them.
+ * Every other kind keeps the legacy three-checkbox dialog: the kind's provisioned
+ * roles still decide which boxes exist (`WORK_KIND_CAPABILITIES`), one box covers the data and
+ * the markdown repository when they are the same one, and the legacy
+ * `delete_website_repository` / `delete_markdown_repository` flags are still what
+ * they always were for them. Each box names its repository, and the API deletes it
+ * only with the proof that this Work created it; the toast names the ones that stay.
  */
 export function DeleteComponent({ work }: { work: Work }) {
     const permissions = useWorkPermissions();
     const t = useTranslations('dashboard.workDetail.settings');
+    const answerOf = useAnswerOf();
     const router = useRouter();
     const [isPending, startTransition] = useTransition();
     const [showDeleteDialog, setShowDeleteDialog] = useState(false);
@@ -73,6 +112,27 @@ export function DeleteComponent({ work }: { work: Work }) {
     const canDeleteDataRepository = provisioned.data && !isRepositoryWorkKind(work.kind);
     const offersRepositoryOptions =
         canDeleteDataRepository || provisioned.work || provisioned.website;
+    const { repositoryNames } = work;
+    const dataRepository =
+        repositoryNames?.data ?? generatedRepositoryFullName(work, 'data', `${work.slug}-data`);
+    const mainRepository =
+        repositoryNames?.markdown ?? generatedRepositoryFullName(work, 'work', work.slug);
+    const websiteRepository =
+        repositoryNames?.website ??
+        generatedRepositoryFullName(work, 'website', `${work.slug}-website`);
+    // Ever Works Git storage keeps the data and the README in one repository. The API deletes it
+    // for either flag, so it gets one box.
+    const sameRepository = dataRepository.toLowerCase() === mainRepository.toLowerCase();
+    const isOneRepository = canDeleteDataRepository && provisioned.work && sameRepository;
+    const offersMarkdownBox = provisioned.work && !isOneRepository;
+    const dataBox = {
+        label: t('deleteDataRepository'),
+        description: t('deleteDataRepositoryDescription'),
+    };
+    if (isOneRepository) {
+        dataBox.label = t('deleteDataAndMarkdownRepository');
+        dataBox.description = t('deleteDataAndMarkdownRepositoryDescription');
+    }
 
     // ── APW-01 T39 — the App Work surface ────────────────────────────────────
     const isAppWork = (work.kind ?? '').trim().toLowerCase() === 'app';
@@ -93,33 +153,44 @@ export function DeleteComponent({ work }: { work: Work }) {
     /** Only a repository THIS Work created may be deleted from here (R-4, FR-38). */
     const appRepositoryIsOurs = appSource?.createdByThisWork === true;
 
-    const [appTarget, setAppTarget] = useState<AppDeployTargetChoice | null>(null);
+    /** What the separate target read answered: `null` while it runs. */
+    const [appTargetRead, setAppTargetRead] = useState<AppDeployTargetChoice | 'unreadable' | null>(
+        null,
+    );
     const [appForkChecked, setAppForkChecked] = useState(false);
     const [appForkTyped, setAppForkTyped] = useState('');
     const [appStoredDataChecked, setAppStoredDataChecked] = useState(false);
     const [appStoredDataTyped, setAppStoredDataTyped] = useState('');
 
-    // The target is read once, when the dialog opens for an App Work: APW-06's route
-    // answers `404` today, which `getAppDeleteTarget` reports as `none` and which
+    // The target is read once per opening: `getAppDeleteTarget` reports a `404` as `none`, which
     // hides the stored-data box rather than guessing a target.
     useEffect(() => {
-        if (!showDeleteDialog || !isAppWork || appTarget !== null) {
+        if (!showDeleteDialog || !isAppWork || appTargetRead !== null) {
             return;
         }
         let cancelled = false;
-        void getAppDeleteTarget(work.id).then((result) => {
-            if (cancelled) {
-                return;
+        const settle = (target: AppDeployTargetChoice | 'unreadable') => {
+            if (!cancelled) {
+                setAppTargetRead(target);
             }
-            setAppTarget(result.success ? (result.target ?? 'none') : 'none');
-        });
+        };
+        getAppDeleteTarget(work.id)
+            .then((result) => {
+                if (!result.success) {
+                    settle('unreadable');
+                    return;
+                }
+                settle(result.target ?? 'none');
+            })
+            // The request itself broke off (no connection): the same as an unreadable answer.
+            .catch(() => settle('unreadable'));
         return () => {
             cancelled = true;
         };
-    }, [showDeleteDialog, isAppWork, appTarget, work.id]);
+    }, [showDeleteDialog, isAppWork, appTargetRead, work.id]);
 
     // APW-06 T59 (lane aw-safety, 2026-10-26) — what deleting removes, keeps and (with stored
-    // data) destroys, read once when the dialog opens for an App Work. `undefined` = loading,
+    // data) destroys, read once per opening for an App Work. `undefined` = loading,
     // `null` = the read failed (the dialog says so rather than listing nothing).
     const [appPreview, setAppPreview] = useState<AppDeletionPreviewResponse | null | undefined>(
         undefined,
@@ -129,36 +200,56 @@ export function DeleteComponent({ work }: { work: Work }) {
             return;
         }
         let cancelled = false;
-        void getAppDeletionPreview(work.id).then((result) => {
-            if (cancelled) {
-                return;
+        const settle = (preview: AppDeletionPreviewResponse | null) => {
+            if (!cancelled) {
+                setAppPreview(preview);
             }
-            setAppPreview(result.success && result.preview ? result.preview : null);
-        });
+        };
+        getAppDeletionPreview(work.id)
+            .then((result) => settle((result.success && result.preview) || null))
+            .catch(() => settle(null));
         return () => {
             cancelled = true;
         };
     }, [showDeleteDialog, isAppWork, appPreview, work.id]);
 
-    const appOffersStoredData = isAppWork && appTarget !== null && appTarget !== 'none';
-    const appTargetLabel =
-        appTarget === 'ever-works-apps'
-            ? t('deleteAppTargetEverWorksApps')
-            : appTarget === 'your-cluster'
-              ? t('deleteAppTargetYourCluster')
-              : t('deleteAppTargetNone');
+    /** A preview that could not read the runtime state answers `none` without knowing it. */
+    const previewKnowsTarget = Boolean(appPreview && !appPreview.stateUnreadable);
+    const appTarget = previewKnowsTarget ? appPreview?.target : appTargetRead;
+    /** Until the preview settles, a running removal and its recorded choice are not known. */
+    const previewSettled = isAppWork && appPreview !== undefined;
+    const appOffersStoredData =
+        previewSettled && (appTarget === 'ever-works-apps' || appTarget === 'your-cluster');
+    const appTargetUnreadable = previewSettled && appTarget === 'unreadable';
+    let appTargetLabel = t('deleteAppTargetNone');
+    if (appTarget === 'ever-works-apps') appTargetLabel = t('deleteAppTargetEverWorksApps');
+    if (appTarget === 'your-cluster') appTargetLabel = t('deleteAppTargetYourCluster');
+
+    /** The choice made when the running removal started; the server keeps it on every repeat. */
+    const recordedStoredData = appPreview?.deleting ? appPreview.deleteStoredData : undefined;
+    const storedDataIsRecorded = typeof recordedStoredData === 'boolean';
 
     // The fork/copy box is offered only for a repository this Work created; a link
     // says so instead, and an adopted fork is not the platform's to delete at all.
     const appOffersForkBox = isAppWork && appRepositoryIsOurs && appRelation !== 'link';
     const appForkSatisfied = appForkChecked && appForkTyped.trim() === appRepositoryFullName;
     const appStoredDataSatisfied =
-        appStoredDataChecked && appStoredDataTyped.trim() === (work.slug ?? '');
+        !storedDataIsRecorded &&
+        appStoredDataChecked &&
+        appStoredDataTyped.trim() === (work.slug ?? '');
+    const appStoredDataIsDestroyed = appStoredDataSatisfied || recordedStoredData === true;
 
     // Only owners can delete works
     if (!permissions.canDelete) {
         return null;
     }
+
+    const handleOpenDialog = () => {
+        // A removal may have started since the last opening, and a failed read gets a new try.
+        setAppPreview(undefined);
+        setAppTargetRead(null);
+        setShowDeleteDialog(true);
+    };
 
     const handleCloseDialog = () => {
         setShowDeleteDialog(false);
@@ -194,10 +285,20 @@ export function DeleteComponent({ work }: { work: Work }) {
             : deleteOptions;
 
         startTransition(async () => {
-            const result = await deleteWork(work.id, payload);
+            const result = await answerOf(deleteWork(work.id, payload));
 
             if (result.success) {
-                toast.success(result.message || t('deleteSuccess'));
+                const message = result.message || t('deleteSuccess');
+                if (result.keptRepositoriesNote) {
+                    toast.success(message, {
+                        description: result.keptRepositoriesNote,
+                        duration: KEPT_REPOSITORIES_TOAST_MS,
+                    });
+                } else {
+                    toast.success(message);
+                }
+                // A Work whose app is still being removed can be opened until that is done.
+                if (!result.deleting) announceWorkGone(work.id);
                 router.push(ROUTES.DASHBOARD_WORKS);
             } else {
                 toast.error(result.error || t('deleteFailed'));
@@ -239,7 +340,7 @@ export function DeleteComponent({ work }: { work: Work }) {
                         {t('deleteWarning')}
                     </p>
                     <Button
-                        onClick={() => setShowDeleteDialog(true)}
+                        onClick={handleOpenDialog}
                         variant="danger"
                         size="sm"
                         title={isGenerating ? t('cantDeleteWhileGenerating') : undefined}
@@ -273,8 +374,18 @@ export function DeleteComponent({ work }: { work: Work }) {
                         {/* APW-01 T39 (R-15) — what happens to the running app. Shown
                             only when the Work actually deploys somewhere: with target
                             `none` (including APW-06's not-yet-mounted route) there is
-                            nothing running and nothing stored to decide about. */}
-                        {isAppWork && appTarget !== null && appTarget !== 'none' && (
+                            nothing running and nothing stored to decide about. A running
+                            removal has its own line, with the choice already made. */}
+                        {appTargetUnreadable && (
+                            <p
+                                role="status"
+                                className="rounded-lg border border-amber-300 bg-amber-50/60 px-4 py-3 text-xs text-amber-800 dark:border-amber-700 dark:bg-amber-900/10 dark:text-amber-200"
+                                data-testid="app-delete-target-unreadable"
+                            >
+                                {t('deleteAppTargetUnreadable')}
+                            </p>
+                        )}
+                        {appOffersStoredData && !storedDataIsRecorded && (
                             <p className="rounded-lg border border-card-border dark:border-border-secondary-dark px-4 py-3 text-xs text-text-secondary dark:text-text-secondary-dark">
                                 {t('deleteAppWorkloadsNote', { target: appTargetLabel })}
                             </p>
@@ -339,7 +450,7 @@ export function DeleteComponent({ work }: { work: Work }) {
                                 {appPreview && appPreview.keeps.length > 0 && (
                                     <div>
                                         <p className="font-medium text-text dark:text-text-dark">
-                                            {appStoredDataSatisfied
+                                            {appStoredDataIsDestroyed
                                                 ? t('deleteAppPreviewDestroysWithData')
                                                 : t('deleteAppPreviewKeeps')}
                                         </p>
@@ -347,7 +458,7 @@ export function DeleteComponent({ work }: { work: Work }) {
                                             className="list-disc ps-5"
                                             data-testid="app-delete-preview-keeps"
                                         >
-                                            {(appStoredDataSatisfied
+                                            {(appStoredDataIsDestroyed
                                                 ? appPreview.destroysWithData
                                                 : appPreview.keeps
                                             ).map((entry, index) => (
@@ -427,7 +538,28 @@ export function DeleteComponent({ work }: { work: Work }) {
                                     </div>
                                 )}
 
-                                {appOffersStoredData && (
+                                {appOffersStoredData && storedDataIsRecorded && (
+                                    <div className="space-y-2 px-4 py-3">
+                                        <Checkbox
+                                            checked={recordedStoredData === true}
+                                            readOnly
+                                            disabled
+                                            label={t('deleteAppStoredData')}
+                                            description={t('deleteAppStoredDataHelper')}
+                                            variant="form"
+                                        />
+                                        <p
+                                            className="text-xs text-text-secondary dark:text-text-secondary-dark"
+                                            data-testid="app-delete-stored-data-recorded"
+                                        >
+                                            {recordedStoredData
+                                                ? t('deleteAppStoredDataRecordedDelete')
+                                                : t('deleteAppStoredDataRecordedKeep')}
+                                        </p>
+                                    </div>
+                                )}
+
+                                {appOffersStoredData && !storedDataIsRecorded && (
                                     <div className="space-y-3 px-4 py-3">
                                         <Checkbox
                                             checked={appStoredDataChecked}
@@ -481,13 +613,18 @@ export function DeleteComponent({ work }: { work: Work }) {
                                                     delete_data_repository: e.target.checked,
                                                 }))
                                             }
-                                            label={t('deleteDataRepository')}
-                                            description={t('deleteDataRepositoryDescription')}
+                                            label={dataBox.label}
+                                            description={
+                                                <RepositoryBoxDescription
+                                                    text={dataBox.description}
+                                                    fullName={dataRepository}
+                                                />
+                                            }
                                             variant="form"
                                         />
                                     </div>
                                 )}
-                                {provisioned.work && (
+                                {offersMarkdownBox && (
                                     <div className="px-4 py-3">
                                         <Checkbox
                                             checked={
@@ -500,7 +637,12 @@ export function DeleteComponent({ work }: { work: Work }) {
                                                 }))
                                             }
                                             label={t('deleteMarkdownRepository')}
-                                            description={t('deleteMarkdownRepositoryDescription')}
+                                            description={
+                                                <RepositoryBoxDescription
+                                                    text={t('deleteMarkdownRepositoryDescription')}
+                                                    fullName={mainRepository}
+                                                />
+                                            }
                                             variant="form"
                                         />
                                     </div>
@@ -518,7 +660,12 @@ export function DeleteComponent({ work }: { work: Work }) {
                                                 }))
                                             }
                                             label={t('deleteWebsiteRepository')}
-                                            description={t('deleteWebsiteRepositoryDescription')}
+                                            description={
+                                                <RepositoryBoxDescription
+                                                    text={t('deleteWebsiteRepositoryDescription')}
+                                                    fullName={websiteRepository}
+                                                />
+                                            }
                                             variant="form"
                                         />
                                     </div>

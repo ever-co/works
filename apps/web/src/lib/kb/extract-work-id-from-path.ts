@@ -1,3 +1,5 @@
+import { withoutWorkspacePrefix } from '@/lib/workspace-scope';
+
 /**
  * EW-641 Phase 2/c row 35e — pull a Work id out of the current
  * `usePathname()` result so the row 35d `<KbCitationRenderer>` /
@@ -42,7 +44,7 @@ export function extractWorkIdFromPath(pathname: string | null | undefined): stri
     if (typeof pathname !== 'string') return null;
     const trimmed = pathname.trim();
     if (trimmed.length === 0) return null;
-    const m = trimmed.match(WORK_PATH_RE);
+    const m = withoutWorkspacePrefix(trimmed).match(WORK_PATH_RE);
     if (!m) return null;
     const id = m[1].trim();
     return id.length > 0 ? id : null;

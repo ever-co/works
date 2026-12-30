@@ -24,6 +24,7 @@ vi.mock('@/i18n/navigation', () => ({
     Link: ({ children }: { children: React.ReactNode }) => <span>{children}</span>,
     useRouter: () => router,
 }));
+vi.mock('@/app/actions/server-answers', () => ({ serverAnswersAction: vi.fn() }));
 vi.mock('@/app/actions/dashboard/deploy', () => actions);
 vi.mock('@/app/actions/dashboard/works', () => ({ updateWebsiteSettings: vi.fn() }));
 vi.mock('../WorkDetailContext', () => ({ useWorkDetail: () => ({ config: null }) }));
@@ -56,9 +57,34 @@ const renderForm = (work: Partial<Work> = {}, canRedeployAfterTemplateUpdates?: 
         />,
     );
 
+describe('DeployForm: the address of the published site', () => {
+    beforeEach(() => {
+        actions.getDeploymentTeams.mockResolvedValue({ success: true, teams: [] });
+    });
+
+    afterEach(() => {
+        cleanup();
+        vi.clearAllMocks();
+    });
+
+    it('is not offered while the first site is being built', () => {
+        const siteLink = { name: 'https://site.example.com/' };
+        renderForm();
+        expect(screen.getByRole('link', siteLink)).toBeTruthy();
+        cleanup();
+
+        renderForm({
+            appLauncher: { exposed: null, effectiveExposed: false, live: false },
+            currentHealth: { deployment: { readiness: 'pending' } },
+            lastRun: { deployment: { startedAt: new Date().toISOString() } },
+        } as unknown as Partial<Work>);
+        expect(screen.queryByRole('link', siteLink)).toBeNull();
+    });
+});
+
 describe('DeployForm: redeploy after template updates', () => {
     beforeEach(() => {
-        actions.getDeploymentTeams.mockResolvedValue({ teams: [] });
+        actions.getDeploymentTeams.mockResolvedValue({ success: true, teams: [] });
         actions.updateWebsiteTemplateSettings.mockResolvedValue({ success: true });
     });
 
@@ -128,7 +154,7 @@ describe('DeployForm: redeploy after template updates', () => {
 
 describe('DeployForm: words it fills in itself', () => {
     beforeEach(() => {
-        actions.getDeploymentTeams.mockResolvedValue({ teams: [] });
+        actions.getDeploymentTeams.mockResolvedValue({ success: true, teams: [] });
     });
 
     afterEach(() => {

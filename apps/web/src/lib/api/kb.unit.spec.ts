@@ -139,6 +139,14 @@ describe('kbAPI', () => {
             );
         });
     });
+    describe('getInheritedDocument with a path that leaves its folder', () => {
+        it('refuses it', async () => {
+            const call = kbAPI.getInheritedDocument('work-1', 'org-1', '../legal/terms.md');
+
+            await expect(call).rejects.toThrow('cannot be part of an address');
+            expect(serverFetchMock).not.toHaveBeenCalled();
+        });
+    });
     describe('unarchiveDocument', () => {
         it('POSTs /works/:id/kb/documents/:docId/unarchive with an encoded id and no envelope', async () => {
             const result = { document: { id: 'doc/1' }, restoredToUnfiled: true, changed: true };
@@ -178,6 +186,44 @@ describe('kbAPI', () => {
             serverMutationMock.mockResolvedValueOnce({ id: 'doc-1' });
             await kbAPI.updateDocument('work-1', 'doc-1', { title: 'T' });
             expect(serverMutationMock.mock.calls[0][0]).not.toHaveProperty('headers');
+        });
+    });
+
+    describe('documents of an organization', () => {
+        it('keeps the slashes of a path and encodes its parts', async () => {
+            serverFetchMock.mockResolvedValueOnce({ id: 'doc-1' });
+            await kbAPI.getOrganizationDocument('org-1', 'legal/our terms.md');
+            expect(serverFetchMock).toHaveBeenCalledWith(
+                '/organizations/org-1/kb/documents/legal/our%20terms.md',
+            );
+        });
+
+        it('sends the base body fingerprint of an edit as a header', async () => {
+            serverMutationMock.mockResolvedValueOnce({ id: 'doc-1' });
+            await kbAPI.updateOrganizationDocument(
+                'org-1',
+                'doc-1',
+                { body: 'x' },
+                { baseContentHash: 'f'.repeat(64) },
+            );
+            expect(serverMutationMock).toHaveBeenCalledWith({
+                endpoint: '/organizations/org-1/kb/documents/doc-1',
+                data: { body: 'x' },
+                method: 'PATCH',
+                wrapInData: false,
+                headers: { 'x-kb-base-content-hash': 'f'.repeat(64) },
+            });
+        });
+
+        it('deletes one document by its id', async () => {
+            serverMutationMock.mockResolvedValueOnce(undefined);
+            await kbAPI.deleteOrganizationDocument('org-1', 'doc-1');
+            expect(serverMutationMock).toHaveBeenCalledWith({
+                endpoint: '/organizations/org-1/kb/documents/doc-1',
+                data: {},
+                method: 'DELETE',
+                wrapInData: false,
+            });
         });
     });
 });

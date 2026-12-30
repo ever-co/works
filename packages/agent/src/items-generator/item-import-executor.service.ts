@@ -1,15 +1,21 @@
 import { Injectable, Logger, Optional } from '@nestjs/common';
 import pMap from 'p-map';
 import { format } from 'date-fns';
-import type { ItemRelation, MutableItemData } from '@ever-works/contracts';
-import { GitFacadeService } from '../facades/git.facade';
+import type { ItemData, MutableItemData } from '@ever-works/contracts';
+import { GitFacadeService, type GitFacadeOptions } from '../facades/git.facade';
 import { Work } from '../entities/work.entity';
 import { User } from '../entities/user.entity';
 import { DataRepository } from '../generators/data-generator/data-repository';
-import { slugifyText } from '../utils/text.utils';
+import { editedFieldsAfter } from '../generators/data-generator/edited-item-fields';
 import { config as appConfig } from '../config';
+import { hasOtherArticleLines, renewDefaultArticle } from './default-article';
 import { ItemImportService } from './item-import.service';
+import { ImportIdentities } from './item-import-identity';
+import { itemAfterImport } from './item-import-update';
 import { PullRequestGateService } from '../policy/pull-request-gate.service';
+import { commitAndPushChange } from '../utils/git-push.utils';
+import { dataCheckoutOf, inTurnOnSharedCheckout } from '../utils/shared-checkout.utils';
+import type { GitCommitter } from '@ever-works/plugin';
 import type {
     ImportDuplicateStrategy,
     ImportResult,
@@ -61,6 +67,26 @@ export interface ExecuteImportResult extends ImportResult {
     pr_withheld_reason?: string;
 }
 
+/** What writing the rows of an import into a checkout did. */
+type ImportWrite = {
+    createdCount: number;
+    updatedCount: number;
+    skippedCount: number;
+    pagesNotRenewed: number;
+    errors: { rowIndex: number; message: string }[];
+};
+
+/** No row of the import was written, so there is nothing to commit. */
+class NothingWrittenError extends Error {
+    constructor(readonly written: ImportWrite) {
+        super('No item of the import was written');
+    }
+}
+
+function wroteNothing(written: ImportWrite): boolean {
+    return written.createdCount + written.updatedCount === 0;
+}
+
 /**
  * Bulk-write side of EW-533 Phase 3. Reuses the same git primitives as
  * `ItemSubmissionService.submitItem` — clone/pull → switch branch → write
@@ -88,16 +114,24 @@ export class ItemImportExecutorService {
         user: User,
         input: ExecuteImportInput,
     ): Promise<ExecuteImportResult> {
+        // The import switches the branch of the shared copy and writes in it: it waits for the
+        // Work's other calls on that copy, and they wait for it.
+        return inTurnOnSharedCheckout(dataCheckoutOf(work), () =>
+            this.importInSharedCheckout(work, user, input),
+        );
+    }
+
+    private async importInSharedCheckout(
+        work: Work,
+        user: User,
+        input: ExecuteImportInput,
+    ): Promise<ExecuteImportResult> {
         const workOwner = work.user as User;
         const committer = work.resolveCommitter(user);
-        const repo = work.getDataRepo();
-        const owner = work.getRepoOwner();
-        const provider = work.gitProvider;
+        const clone = { owner: work.getRepoOwner(), repo: work.getDataRepo(), committer };
+        const gitOptions = { userId: workOwner.id, providerId: work.gitProvider, workId: work.id };
 
-        const dest = await this.gitFacade.cloneOrPull(
-            { owner, repo, committer },
-            { userId: workOwner.id, providerId: work.gitProvider, workId: work.id },
-        );
+        const dest = await this.gitFacade.cloneOrPull(clone, gitOptions);
 
         const data = await DataRepository.create(dest);
         const config = await data.getConfig().catch((error) => {
@@ -105,186 +139,110 @@ export class ItemImportExecutorService {
             return null;
         });
         const autoApproval = config?.autoapproval === true;
+        if (!autoApproval) {
+            return this.importAsPullRequest(work, input, dest, data, committer, gitOptions);
+        }
+        return this.importDirectly(work, input, dest, committer, gitOptions);
+    }
+
+    /**
+     * Write the rows on the default branch and push them. A push refused because somebody pushed
+     * first is taken back for the folders of the rows, and the rows are planned and written again
+     * against the items the pull brought, so an item pushed meanwhile counts as there.
+     */
+    private async importDirectly(
+        work: Work,
+        input: ExecuteImportInput,
+        dir: string,
+        committer: GitCommitter,
+        gitOptions: GitFacadeOptions,
+    ): Promise<ExecuteImportResult> {
+        const provider = work.gitProvider;
+        const defaultBranch = await this.gitFacade.getMainBranch(provider, dir);
+        if (defaultBranch) {
+            await this.gitFacade.switchBranch(provider, dir, defaultBranch);
+        }
+
+        try {
+            const written = await commitAndPushChange(this.gitFacade, {
+                provider,
+                owner: work.getRepoOwner(),
+                repo: work.getDataRepo(),
+                dir,
+                committer,
+                gitOptions,
+                writeAndStage: (touched) => this.writeAndStageRows(work, dir, input, touched),
+                commitMessage: (rows) => buildCommitTitle(rows.createdCount, rows.updatedCount),
+            });
+            return { ...resultOf(input, written), direct_commit: true };
+        } catch (error) {
+            if (error instanceof NothingWrittenError) {
+                this.logNothingWritten(error.written);
+                return resultOf(input, error.written);
+            }
+            throw error;
+        }
+    }
+
+    private async writeAndStageRows(
+        work: Work,
+        dir: string,
+        input: ExecuteImportInput,
+        touched: string[],
+    ): Promise<ImportWrite> {
+        const data = await DataRepository.create(dir);
+        const existingItems = await this.readExistingItems(data);
+        const written = await this.writeRows(data, input, existingItems, touched, work.kind);
+        if (wroteNothing(written)) {
+            throw new NothingWrittenError(written);
+        }
+        await this.gitFacade.addAll(work.gitProvider, dir, { paths: touched });
+        return written;
+    }
+
+    /** Write the rows on a new branch of the shared copy and open a pull request for them. */
+    private async importAsPullRequest(
+        work: Work,
+        input: ExecuteImportInput,
+        dest: string,
+        data: DataRepository,
+        committer: GitCommitter,
+        gitOptions: GitFacadeOptions,
+    ): Promise<ExecuteImportResult> {
+        const provider = work.gitProvider;
+
+        // The default settings that reading them wrote go out with the rows, as when the whole
+        // checkout was staged.
+        const touched: string[] = [];
+        if (data.wroteDefaultConfig) {
+            touched.push(data.getConfigFile());
+        }
 
         // Snapshot existing items for duplicate detection at execute time.
-        const existingItems = (await data.getItems()).filter(
-            (entry): entry is NonNullable<typeof entry> => entry !== null,
-        );
-        const existingSlugs = new Set<string>();
-        const existingUrls = new Set<string>();
-        // Map source_url → existing item's slug. When `duplicate_strategy=update`
-        // matches a row by URL only and the incoming row's slug differs from
-        // the existing item's directory, the update must target the existing
-        // slug — otherwise `writeItem` (which skips `createItemDir` on update)
-        // tries to write into a directory that doesn't exist.
-        const urlToExistingSlug = new Map<string, string>();
-        // An import file has no relations column, so an item it updates keeps
-        // the relations its YAML has.
-        const relationsBySlug = new Map<string, ItemRelation[]>();
-        for (const item of existingItems) {
-            if (item.slug) existingSlugs.add(item.slug);
-            if (item.source_url) {
-                existingUrls.add(item.source_url);
-                if (item.slug) urlToExistingSlug.set(item.source_url, item.slug);
-            }
-            if (item.slug && Array.isArray(item.relations)) {
-                relationsBySlug.set(item.slug, [...item.relations]);
-            }
-        }
+        const existingItems = await this.readExistingItems(data);
 
         const defaultBranch = await this.gitFacade.getMainBranch(provider, dest);
-        const shouldCreatePR = !autoApproval;
-        let branchName: string | null = null;
-        if (shouldCreatePR) {
-            branchName = await this.gitFacade.switchBranch(
-                provider,
-                dest,
-                `items-import-${Date.now()}`,
-                true,
-            );
-        } else if (defaultBranch) {
-            await this.gitFacade.switchBranch(provider, dest, defaultBranch);
-        }
-
-        const validRows = input.rows.filter(
-            (row): row is ImportRowValidation & { data: ImportRowData } =>
-                row.valid && row.data !== undefined,
+        const branchName = await this.gitFacade.switchBranch(
+            provider,
+            dest,
+            `items-import-${Date.now()}`,
+            true,
         );
 
-        let createdCount = 0;
-        let updatedCount = 0;
-        let skippedCount = 0;
-        const errors: { rowIndex: number; message: string }[] = [];
-
-        // Two-pass design — the previous single-pass loop ran in `pMap` with
-        // concurrency=5 AND mutated the shared `existingSlugs` / `existingUrls`
-        // sets after each write. Two rows whose name-derived slugs collide
-        // could both pass `existingSlugs.has(slug)` before either had finished
-        // writing, so the second `writeItem` would silently overwrite the
-        // first while the result counter said "2 created".
-        //
-        // Pass 1 (this loop): serial. Revalidate, build the canonical
-        // `itemData`, classify as create/update/skip/error, and **claim** the
-        // slug + source_url against the shared sets immediately. This is
-        // CPU-only — no I/O — so going serial here is cheap and gives us
-        // deterministic intra-batch collision detection.
-        //
-        // Pass 2 (the `pMap` below): parallel. Only the disk + git writes,
-        // each operating on the already-classified plan entry. No shared
-        // mutation, no race.
-        type PlanEntry =
-            | { kind: 'create'; rowIndex: number; itemData: MutableItemData }
-            | { kind: 'update'; rowIndex: number; itemData: MutableItemData };
-        const plan: PlanEntry[] = [];
-
-        for (const row of validRows) {
-            const revalidated = this.itemImportService.revalidateImportRowData(
-                row.data,
-                row.rowIndex,
-            );
-            if (!revalidated.valid || !revalidated.data) {
-                errors.push({
-                    rowIndex: row.rowIndex,
-                    message: `Server-side validation failed: ${revalidated.errors.join('; ')}`,
-                });
-                continue;
-            }
-            const itemData = this.buildItemData(revalidated.data);
-            const slug = itemData.slug ?? '';
-            const isDuplicate =
-                (slug.length > 0 && existingSlugs.has(slug)) ||
-                (typeof itemData.source_url === 'string' && existingUrls.has(itemData.source_url));
-
-            if (isDuplicate) {
-                if (input.duplicate_strategy === 'skip') {
-                    skippedCount += 1;
-                    continue;
-                }
-                const matchedBySlug = slug.length > 0 && existingSlugs.has(slug);
-                const sourceUrl =
-                    typeof itemData.source_url === 'string' ? itemData.source_url : undefined;
-                // If the row matched only by source_url and the incoming slug
-                // differs from the existing item's directory, rewrite the slug
-                // so `writeItem` targets the correct existing directory.
-                const existingSlug = sourceUrl ? urlToExistingSlug.get(sourceUrl) : undefined;
-                const updateData: MutableItemData =
-                    !matchedBySlug && existingSlug && existingSlug !== slug
-                        ? { ...itemData, slug: existingSlug }
-                        : itemData;
-                const existingRelations = relationsBySlug.get(updateData.slug ?? '');
-                if (existingRelations) {
-                    updateData.relations = existingRelations;
-                }
-                plan.push({ kind: 'update', rowIndex: row.rowIndex, itemData: updateData });
-                // Even on update, mark the URL as taken so a subsequent row
-                // with the same source_url is also routed to update / skip
-                // instead of trying to create a fresh item directory.
-                if (sourceUrl) existingUrls.add(sourceUrl);
-                continue;
-            }
-
-            plan.push({ kind: 'create', rowIndex: row.rowIndex, itemData });
-            if (slug.length > 0) existingSlugs.add(slug);
-            if (typeof itemData.source_url === 'string') existingUrls.add(itemData.source_url);
+        const written = await this.writeRows(data, input, existingItems, touched, work.kind);
+        const { createdCount, updatedCount, skippedCount, errors } = written;
+        if (wroteNothing(written)) {
+            this.logNothingWritten(written);
+            return resultOf(input, written);
         }
 
-        await pMap(
-            plan,
-            async (entry) => {
-                try {
-                    if (entry.kind === 'update') {
-                        await data.writeItem(entry.itemData);
-                        updatedCount += 1;
-                        return;
-                    }
-                    await data.createItemDir(entry.itemData);
-                    await data.writeItem(entry.itemData);
-                    createdCount += 1;
-                } catch (error) {
-                    this.logger.error(
-                        `Failed to write item at row ${entry.rowIndex}`,
-                        error instanceof Error ? error.stack : String(error),
-                    );
-                    errors.push({
-                        rowIndex: entry.rowIndex,
-                        message: error instanceof Error ? error.message : String(error),
-                    });
-                }
-            },
-            { concurrency: WRITE_CONCURRENCY },
-        );
-
-        const wrote = createdCount + updatedCount;
-        if (wrote === 0) {
-            this.logger.log(
-                `Bulk import: no items written (skipped=${skippedCount}, errors=${errors.length}) — skipping commit/push`,
-            );
-            return {
-                total: input.rows.length,
-                created: createdCount,
-                updated: updatedCount,
-                skipped: skippedCount,
-                errors,
-            };
-        }
-
-        await this.gitFacade.add(provider, dest, '.');
+        await this.gitFacade.addAll(provider, dest, { paths: touched });
         const commitTitle = buildCommitTitle(createdCount, updatedCount);
         await this.gitFacade.commit(provider, dest, commitTitle, committer);
-        await this.gitFacade.push(
-            { dir: dest },
-            { userId: workOwner.id, providerId: work.gitProvider, workId: work.id },
-        );
+        await this.gitFacade.push({ dir: dest }, gitOptions);
 
-        if (!shouldCreatePR || !branchName || !defaultBranch) {
-            return {
-                total: input.rows.length,
-                created: createdCount,
-                updated: updatedCount,
-                skipped: skippedCount,
-                errors,
-                direct_commit: true,
-            };
+        if (!branchName || !defaultBranch) {
+            return { ...resultOf(input, written), direct_commit: true };
         }
 
         // Quality gates (audit W3 M3) — the rows are committed and pushed on
@@ -297,11 +255,7 @@ export class ItemImportExecutorService {
             });
             if (!decision.allowed) {
                 return {
-                    total: input.rows.length,
-                    created: createdCount,
-                    updated: updatedCount,
-                    skipped: skippedCount,
-                    errors,
+                    ...resultOf(input, written),
                     pr_withheld_reason:
                         `No pull request was opened: the Work's quality gate is ` +
                         `'${decision.gateStatus}'. ${decision.reason ?? ''} The imported rows are ` +
@@ -321,33 +275,190 @@ export class ItemImportExecutorService {
 
         const pr = await this.gitFacade.createPullRequest(
             {
-                owner,
-                repo,
+                owner: work.getRepoOwner(),
+                repo: work.getDataRepo(),
                 head: branchName,
                 base: defaultBranch,
                 title: prTitle,
                 body: prBody,
             },
-            {
-                userId: workOwner.id,
-                providerId: work.gitProvider,
-                workId: work.id,
-            },
+            gitOptions,
         );
         this.logger.log(`Bulk-import PR #${pr.number} created for work ${work.slug}`);
 
         return {
-            total: input.rows.length,
-            created: createdCount,
-            updated: updatedCount,
-            skipped: skippedCount,
-            errors,
+            ...resultOf(input, written),
             pr_url: pr.url,
             pr_number: pr.number,
         };
     }
 
-    private buildItemData(row: ImportRowData): MutableItemData {
+    private logNothingWritten(written: ImportWrite): void {
+        this.logger.log(
+            `Bulk import: no items written (skipped=${written.skippedCount}, errors=${written.errors.length}) — skipping commit/push`,
+        );
+    }
+
+    private async readExistingItems(data: DataRepository): Promise<ItemData[]> {
+        // An updated item is written from this, and its article stays in its own file.
+        return (await data.getItems({ articles: false })).filter(
+            (entry): entry is NonNullable<typeof entry> => entry !== null,
+        );
+    }
+
+    /**
+     * Write the valid rows of an import into the checkout. Pass 1 is serial and CPU-only: it
+     * revalidates each row, decides which item it is and claims the slug, so two rows of the file
+     * never get one place without either of them knowing. Pass 2 (the `pMap`) only writes what the
+     * plan says, and puts the folder of each item in `touched` before it writes it.
+     */
+    private async writeRows(
+        data: DataRepository,
+        input: ExecuteImportInput,
+        existingItems: readonly ItemData[],
+        touched: string[],
+        kind: string | null | undefined,
+    ): Promise<ImportWrite> {
+        const existingBySlug = new Map(existingItems.map((item) => [item.slug, item] as const));
+
+        const validRows = input.rows.filter(
+            (row): row is ImportRowValidation & { data: ImportRowData } =>
+                row.valid && row.data !== undefined,
+        );
+
+        let createdCount = 0;
+        let updatedCount = 0;
+        let skippedCount = 0;
+        let pagesNotRenewed = 0;
+        const errors: { rowIndex: number; message: string }[] = [];
+
+        type PlanEntry =
+            | { kind: 'create'; rowIndex: number; itemData: MutableItemData }
+            | {
+                  kind: 'update';
+                  rowIndex: number;
+                  itemData: MutableItemData;
+                  existing?: ItemData;
+              };
+        const plan: PlanEntry[] = [];
+        const identities = new ImportIdentities(
+            existingItems,
+            validRows.map((row) => row.data),
+            input.duplicate_strategy,
+        );
+
+        for (const row of validRows) {
+            const revalidated = this.itemImportService.revalidateImportRowData(
+                row.data,
+                row.rowIndex,
+                kind,
+            );
+            if (!revalidated.valid || !revalidated.data) {
+                errors.push({
+                    rowIndex: row.rowIndex,
+                    message: `Server-side validation failed: ${revalidated.errors.join('; ')}`,
+                });
+                continue;
+            }
+            const { slug, duplicate, isRepeat } = identities.identify(revalidated.data);
+            if (duplicate && input.duplicate_strategy === 'skip') {
+                skippedCount += 1;
+                continue;
+            }
+            if (isRepeat) {
+                errors.push({
+                    rowIndex: row.rowIndex,
+                    message: `Not written: an earlier row of the file is the same item ("${slug}")`,
+                });
+                continue;
+            }
+
+            const existing = existingBySlug.get(slug);
+            if (!duplicate || !existing) {
+                const itemData = this.buildItemData(revalidated.data, slug);
+                plan.push({ kind: planKindOf(duplicate), rowIndex: row.rowIndex, itemData });
+                continue;
+            }
+
+            const emptied = [...(revalidated.emptied ?? []), ...emptiedCellsOf(row)];
+            const itemData = itemAfterImport(existing, revalidated.data, emptied);
+            // An empty price cell keeps the price the product has.
+            if (revalidated.data.price) {
+                itemData.price = revalidated.data.price;
+            }
+            // Who fills in a column of the file writes it by hand.
+            const editedFields = editedFieldsAfter(existing, itemData);
+            if (editedFields.length > 0) {
+                itemData.edited_fields = editedFields;
+            }
+            plan.push({ kind: 'update', rowIndex: row.rowIndex, itemData, existing });
+        }
+
+        const writeEntry = async (entry: PlanEntry): Promise<void> => {
+            try {
+                touched.push(data.getItemFolder(entry.itemData.slug));
+                if (entry.kind === 'update') {
+                    const before = await this.itemWithPageToRenew(data, entry);
+                    await data.writeItem(entry.itemData);
+                    updatedCount += 1;
+                    const isRenewed = await this.renewPage(data, before, entry.itemData, kind);
+                    if (!isRenewed) {
+                        pagesNotRenewed += 1;
+                    }
+                    return;
+                }
+                await data.createItemDir(entry.itemData);
+                await data.writeItem(entry.itemData);
+                createdCount += 1;
+            } catch (error) {
+                this.logger.error(
+                    `Failed to write item at row ${entry.rowIndex}`,
+                    error instanceof Error ? error.stack : String(error),
+                );
+                errors.push({
+                    rowIndex: entry.rowIndex,
+                    message: error instanceof Error ? error.message : String(error),
+                });
+            }
+        };
+        await pMap(plan, writeEntry, { concurrency: WRITE_CONCURRENCY });
+
+        return { createdCount, updatedCount, skippedCount, pagesNotRenewed, errors };
+    }
+
+    /**
+     * An updated item as it was, with the text of its page, when a line that an item without a text
+     * shows there changed. The other pages of an import of thousands of rows are not read.
+     */
+    private async itemWithPageToRenew(
+        data: DataRepository,
+        { existing, itemData }: { existing?: ItemData; itemData: MutableItemData },
+    ): Promise<ItemData | null> {
+        if (!existing || !hasOtherArticleLines(existing, itemData)) {
+            return null;
+        }
+        return data.getItem(itemData.slug);
+    }
+
+    /** The item is imported whether its page can be renewed or not: the answer says which it was. */
+    private async renewPage(
+        data: DataRepository,
+        before: ItemData | null,
+        after: MutableItemData,
+        kind: string | null | undefined,
+    ): Promise<boolean> {
+        if (!before) {
+            return true;
+        }
+        try {
+            return await renewDefaultArticle(data, before, after, after.slug, kind);
+        } catch (error) {
+            this.logger.warn(`Could not renew the page of item "${after.slug}"`, error);
+            return false;
+        }
+    }
+
+    private buildItemData(row: ImportRowData, slug: string): MutableItemData {
         // Prefer `categories` (array) when provided; fall back to `category`
         // string. Matches `ItemSubmissionService.submitItem`'s handling.
         const category: MutableItemData['category'] | undefined =
@@ -356,8 +467,7 @@ export class ItemImportExecutorService {
                 : row.category && row.category.length > 0
                   ? row.category
                   : undefined;
-        const slug = slugifyText(row.slug || row.name);
-        return {
+        const itemData: MutableItemData = {
             name: row.name,
             description: row.description,
             source_url: row.source_url,
@@ -370,7 +480,40 @@ export class ItemImportExecutorService {
             brand_logo_url: row.brand_logo_url ?? null,
             images: row.images ?? [],
         };
+        if (row.price) {
+            itemData.price = row.price;
+        }
+        return itemData;
     }
+}
+
+function planKindOf(duplicate: unknown): 'create' | 'update' {
+    if (duplicate) {
+        return 'update';
+    }
+    return 'create';
+}
+
+/** The rows come back from the browser, so what they say about their empty cells is checked. */
+function emptiedCellsOf(row: ImportRowValidation): string[] {
+    if (!Array.isArray(row.emptied)) {
+        return [];
+    }
+    return row.emptied;
+}
+
+function resultOf(input: ExecuteImportInput, written: ImportWrite): ImportResult {
+    const result: ImportResult = {
+        total: input.rows.length,
+        created: written.createdCount,
+        updated: written.updatedCount,
+        skipped: written.skippedCount,
+        errors: written.errors,
+    };
+    if (written.pagesNotRenewed > 0) {
+        result.pages_not_renewed = written.pagesNotRenewed;
+    }
+    return result;
 }
 
 function buildCommitTitle(created: number, updated: number): string {

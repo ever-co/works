@@ -1,3 +1,5 @@
+import { encodeAddressPart } from '@/lib/utils/address-part';
+
 export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
 type QueryValue = string | number | boolean | undefined | null;
@@ -24,7 +26,7 @@ export function buildEndpoint(input: EndpointInput): string {
 
     if (input.pathParams) {
         for (const [key, value] of Object.entries(input.pathParams)) {
-            endpoint = endpoint.replace(`{${key}}`, encodeURIComponent(String(value)));
+            endpoint = endpoint.replace(`{${key}}`, encodeAddressPart(value));
         }
     }
 

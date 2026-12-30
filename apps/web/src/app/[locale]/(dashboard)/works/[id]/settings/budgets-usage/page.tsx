@@ -5,6 +5,7 @@ import { workAPI } from '@/lib/api';
 import { canAccessSettings } from '@/lib/permissions';
 import { budgetsAPI } from '@/lib/api/budgets';
 import { pluginsAPI } from '@/lib/api/plugins';
+import { notFoundOrThrow } from '@/lib/api/not-found-or-throw';
 import { BudgetsUsageClient, type BudgetEligiblePlugin } from './budgets-usage-client';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -37,8 +38,8 @@ export default async function BudgetsUsagePage({ params }: Params) {
     try {
         const res = await workAPI.get(id);
         work = res.work;
-    } catch {
-        notFound();
+    } catch (error) {
+        notFoundOrThrow(error);
     }
 
     if (!canAccessSettings(work.userRole)) {

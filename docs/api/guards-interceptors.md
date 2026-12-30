@@ -376,7 +376,7 @@ app.use(json({ limit: bodyLimit, verify: captureRawBody }));
 app.use(urlencoded({ limit: bodyLimit, extended: true, verify: captureRawBody }));
 ```
 
-`bodyLimit` is `1mb` unless `BODY_LIMIT` sets another value. A value that does not parse, or one above 10 MB, falls back to `1mb`. The inbound email webhook (`/api/email/inbound`) and the two account import routes get their own 25 MB parsers (`INBOUND_EMAIL_BODY_LIMIT`, `ACCOUNT_IMPORT_BODY_LIMIT`), mounted before these.
+`bodyLimit` is `1mb` unless `BODY_LIMIT` sets another value. A value that does not parse, or one above 10 MB, falls back to `1mb`. The inbound email webhook (`/api/email/inbound`) and the two account import routes get their own 25 MB parsers (`INBOUND_EMAIL_BODY_LIMIT`, `ACCOUNT_IMPORT_BODY_LIMIT`), mounted before these. An inbound mail posted as `multipart/form-data` is read by `InboundEmailFormInterceptor` on that route, within the same limit and at most 20 files.
 
 ## Guard Application Patterns
 

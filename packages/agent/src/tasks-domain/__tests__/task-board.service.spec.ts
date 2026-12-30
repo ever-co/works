@@ -265,6 +265,46 @@ describe('TaskBoardService', () => {
         );
         expect(list).not.toHaveBeenCalled();
     });
+
+    it('still shows every card when sub-tasks, parents and recurring Tasks cannot be read', async () => {
+        const card = { id: 'task-1', status: TaskStatus.TODO, parentTaskId: 'task-0' };
+        const list = jest.fn((_userId: string, filter: { isRecurring?: boolean }) => {
+            if (filter.isRecurring) return Promise.reject(new Error('strip failed'));
+            return Promise.resolve({ rows: [card], total: 1 });
+        });
+        const tasks = {
+            list,
+            countSubtasks: jest.fn().mockRejectedValue(new Error('count failed')),
+            findNames: jest.fn().mockRejectedValue(new Error('names failed')),
+        };
+        const service = new TaskBoardService(tasks as unknown as TasksService);
+
+        const result = await service.getBoard('user-1', {
+            now: NOW,
+            includeSubtasks: 'orphans',
+            includeRecurring: true,
+        });
+
+        expect(result.recurring).toBeNull();
+        expect(result.columns.every((column) => !column.failed)).toBe(true);
+        expect(result.columns[0].cards).toEqual([card]);
+    });
+
+    it('looks for the parent of a sub-task in every column the board shows', async () => {
+        const list = jest.fn().mockResolvedValue({ rows: [], total: 0 });
+        const shownIn = async (input: Parameters<TaskBoardService['getBoard']>[1]) => {
+            list.mockClear();
+            await make(list).getBoard('user-1', { ...input, includeSubtasks: 'orphans' });
+            return list.mock.calls[0][1].rolledUpUnder;
+        };
+
+        expect(await shownIn({})).toEqual([...TASK_BOARD_STATUSES]);
+        expect(await shownIn({ status: [TaskStatus.TODO, TaskStatus.DONE] })).toEqual([
+            TaskStatus.TODO,
+            TaskStatus.DONE,
+        ]);
+        expect(await shownIn({ layout: 'focus' })).not.toContain(TaskStatus.CANCELLED);
+    });
 });
 
 /**
@@ -289,5 +329,50 @@ describe('task board contract mirrors the Task domain', () => {
                 ]);
             }
         }
+    });
+
+    describe('what waits for the caller', () => {
+        const NOW = new Date('2026-09-10T12:00:00.000Z');
+        const card = { id: 'task-1', status: TaskStatus.TODO };
+
+        function makeWithInbox(list: jest.Mock, findOpenDecisionsByTask: jest.Mock) {
+            return new TaskBoardService(
+                { list } as unknown as TasksService,
+                { findOpenDecisionsByTask } as never,
+            );
+        }
+
+        it('still shows the board when neither the decisions nor their count can be read', async () => {
+            const list = jest.fn((_userId: string, filter: { waitingOnUserId?: string }) =>
+                filter.waitingOnUserId
+                    ? Promise.reject(new Error('count failed'))
+                    : Promise.resolve({ rows: [card], total: 1 }),
+            );
+            const readDecisions = jest.fn().mockRejectedValue(new Error('inbox failed'));
+
+            const result = await makeWithInbox(list, readDecisions).getBoard('user-1', {
+                now: NOW,
+            });
+
+            expect(result.counters.waitingOnYou).toBeNull();
+            expect(result.columns.every((column) => !column.failed)).toBe(true);
+            expect(result.columns[0].cards[0]).not.toHaveProperty('openDecisions');
+        });
+
+        it('gives a further page of one column its decisions too', async () => {
+            const list = jest.fn().mockResolvedValue({ rows: [card], total: 60 });
+            const decisions = { count: 1, firstId: 'item-1' };
+            const readDecisions = jest.fn().mockResolvedValue(new Map([['task-1', decisions]]));
+
+            const column = await makeWithInbox(list, readDecisions).getColumn(
+                'user-1',
+                { now: NOW },
+                'todo',
+                50,
+            );
+
+            expect(readDecisions).toHaveBeenCalledWith('user-1', ['task-1']);
+            expect(column.cards[0].openDecisions).toEqual(decisions);
+        });
     });
 });

@@ -19,6 +19,11 @@ import { SocialLoginButtons } from '@/components/auth/social-login';
 import { timeLeft } from '@/lib/anonymous/time-left';
 import type { SaveAccountOAuthError } from '@/lib/anonymous/save-account-oauth';
 import { OAuthProvider } from '@/lib/api/enums';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { useMessageInView } from '@/lib/hooks/use-message-in-view';
+import { useEarlyInput } from '@/lib/hooks/use-early-input';
+import { useMounted } from '@/lib/hooks/use-mounted';
+import { isLostAnswer } from '@/lib/lost-answer';
 import type { TermsAcceptanceDocument } from '@/lib/api/types-only';
 
 export interface SaveAccountFormProps {
@@ -59,6 +64,7 @@ export function SaveAccountForm({
     const tv = useTranslations('validation.auth');
     const tSocial = useTranslations('auth.login.socialLogin');
     const router = useRouter();
+    const answerOf = useAnswerOf();
     const [isPending, startTransition] = useTransition();
     const [isRetrying, startRetry] = useTransition();
     const [email, setEmail] = useState('');
@@ -69,6 +75,14 @@ export function SaveAccountForm({
     const [password, setPassword] = useState('');
     const [confirmPassword, setConfirmPassword] = useState('');
     const [acceptedTerms, setAcceptedTerms] = useState(false);
+    const isPageReady = useMounted();
+    const formRef = useEarlyInput((textOf) => {
+        setEmail(textOf('email'));
+        setUsername(textOf('username'));
+        setPassword(textOf('password'));
+        setConfirmPassword(textOf('confirmPassword'));
+        setAcceptedTerms(textOf('terms') !== '');
+    });
     const [errors, setErrors] = useState<FieldErrors>(() => {
         if (!oauthError) return {};
         // The provider name is only shown when the callback named a known one.
@@ -77,6 +91,7 @@ export function SaveAccountForm({
             oauthError.provider === OAuthProvider.GITHUB ? tSocial('github') : tSocial('google');
         return { general: t(`errors.oauth.${oauthError.error}`, { provider }) };
     });
+    const generalErrorRef = useMessageInView<HTMLDivElement>(errors.general);
 
     const termsUnavailable = termsDocuments.length === 0;
     const typedUsername = username.trim();
@@ -142,12 +157,19 @@ export function SaveAccountForm({
 
         startTransition(async () => {
             // Redirects to the dashboard on success; only a failure comes back.
-            const result = await saveAnonymousAccount({
-                email,
-                password,
-                username: trimmedUsername,
-                terms: termsClaims(),
-            });
+            const result = await answerOf(
+                saveAnonymousAccount({
+                    email,
+                    password,
+                    username: trimmedUsername,
+                    terms: termsClaims(),
+                }),
+                { canRepeat: true },
+            );
+            if (isLostAnswer(result)) {
+                setErrors({ general: result.error });
+                return;
+            }
             if (result?.reason === 'left_page') {
                 toast.error(result.error);
                 return;
@@ -239,11 +261,18 @@ export function SaveAccountForm({
                     </div>
                 </div>
             ) : (
-                <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate>
+                <form
+                    ref={formRef}
+                    method="post"
+                    onSubmit={handleSubmit}
+                    className="mt-6 space-y-4"
+                    noValidate
+                >
                     {errors.general && (
                         <div
+                            ref={generalErrorRef}
                             role="alert"
-                            className="rounded-lg border border-danger/20 bg-danger/10 px-4 py-3 text-sm text-danger"
+                            className="scroll-mt-20 rounded-lg border border-danger/20 bg-danger/10 px-4 py-3 text-sm text-danger"
                         >
                             {errors.general}
                         </div>
@@ -344,6 +373,7 @@ export function SaveAccountForm({
                         <div className="flex items-start gap-2">
                             <input
                                 id="save-account-terms"
+                                name="terms"
                                 type="checkbox"
                                 checked={acceptedTerms}
                                 onChange={(e) => {
@@ -389,7 +419,7 @@ export function SaveAccountForm({
                         type="submit"
                         fullWidth
                         loading={isPending}
-                        disabled={termsUnavailable}
+                        disabled={!isPageReady || termsUnavailable}
                         data-testid="save-account-submit"
                     >
                         {isPending ? t('submitting') : t('submit')}
@@ -419,10 +449,11 @@ export function SaveAccountForm({
                                 disabled={!acceptedTerms || termsUnavailable || isPending}
                                 disabledReason={t('providerNeedsTerms')}
                                 connect={async (provider) => {
-                                    const result = await startSavingWithProvider(
-                                        provider,
-                                        termsClaims(),
+                                    const result = await answerOf(
+                                        startSavingWithProvider(provider, termsClaims()),
+                                        { canRepeat: true },
                                     );
+                                    if (isLostAnswer(result)) return result;
                                     // Nothing left to save: the same panel as the email path.
                                     if (!result.success && result.reason === 'session_ended') {
                                         setSessionEnded(true);

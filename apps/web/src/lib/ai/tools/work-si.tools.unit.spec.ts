@@ -46,6 +46,7 @@ describe('Work SI chat delegation', () => {
                 method: 'POST',
                 data: { question: input.question, releaseId: 'release', target },
                 wrapInData: false,
+                changesNothing: true,
             });
         }
         vi.unstubAllEnvs();

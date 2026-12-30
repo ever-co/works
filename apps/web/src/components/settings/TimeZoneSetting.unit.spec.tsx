@@ -107,7 +107,7 @@ describe('TimeZoneSetting (owner 2026-09-18 — replaces the "Times shown in UTC
         expect(radio('local')).not.toBeChecked();
         expect(radio('utc')).not.toBeChecked();
         expect(screen.getByTestId('profile-timezone-current')).toHaveTextContent(
-            'No time zone chosen yet — times are shown in UTC.',
+            "No time zone chosen yet: times are shown in this browser's time zone.",
         );
     });
 

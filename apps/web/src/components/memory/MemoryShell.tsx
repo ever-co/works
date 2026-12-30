@@ -20,7 +20,9 @@ import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
 import { browserApiFetch } from '@/lib/api/browser-api';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
+import { NewCompanyDocumentButton } from './company-documents/NewCompanyDocumentButton';
 import { MemoryUploadsPanel } from './MemoryUploadsPanel';
+import { MemoryDocumentTitle } from './MemoryDocumentTitle';
 import { MemoryFilesPanel } from './MemoryFilesPanel';
 import { AgentMemoryPanel } from './AgentMemoryPanel';
 import { MemoryReviewPanel } from './MemoryReviewPanel';
@@ -30,12 +32,13 @@ import { FactsPanel } from './FactsPanel';
 import type { MemoryFactListDto } from '@/lib/api/memory-facts-types';
 import { useKbValueLabel } from '@/components/kb/use-kb-value-label';
 import { LibraryPanel } from '@/components/knowledge/LibraryPanel';
+import { UnreadDot } from '@/components/knowledge/ReadStateBadge';
+import { useLibraryUnread } from '@/components/knowledge/use-library-unread';
 import type { KnowledgeLibraryInitialData } from '@/lib/api/knowledge-library-types';
 import {
     buildMemoryQuery,
     type MemoryConsolidationReport,
     type MemoryFacet,
-    type MemoryFilters,
     type MemoryResponse,
 } from '@/lib/api/memory-types';
 import { directionOfText } from '@/lib/utils/bidi';
@@ -60,6 +63,8 @@ interface MemoryShellProps {
      * then shows its load error with Retry instead of an empty workspace.
      */
     factsLoadFailed?: boolean;
+    /** The fact a `?fact=` link names; the page lists it first in `facts`. */
+    linkedFactId?: string;
     /**
      * The view the page was requested with (`?view=library`). Omitted = the
      * overview, which is the page exactly as it has always rendered.
@@ -80,7 +85,18 @@ export type MemoryView = 'overview' | 'library';
 const VIEW_STORAGE_KEY = 'memory-tab';
 
 /** Facet kinds that map to a filter chip group. */
-type FacetKind = 'type' | 'work' | 'status' | 'source';
+type FacetKind = 'type' | 'work' | 'mission' | 'team' | 'status' | 'source';
+
+type FacetSelection = Record<FacetKind, string[]>;
+
+const NOTHING_SELECTED: FacetSelection = {
+    type: [],
+    work: [],
+    mission: [],
+    team: [],
+    status: [],
+    source: [],
+};
 
 const DEFAULT_LIMIT = 200;
 
@@ -88,21 +104,22 @@ const DEFAULT_LIMIT = 200;
  * Org-wide Memory (Cortex P1) — the interactive client shell.
  *
  * Renders the search box, header counters, filter chips (Type / Work /
- * Source / Status), and the ranked document list over the active
+ * Mission / Team / Source / Status), and the ranked document list over the active
  * Organization's aggregated Knowledge Base. Re-queries the same-origin
  * BFF proxy (`/api/memory`) on search/filter changes; the Organization
  * itself is resolved server-side from the session scope, so the shell
  * never passes an org id.
  *
- * Mission / Team filters and the Graph view are deliberately deferred
- * (they depend on cross-feature prerequisites — see the Memory spec
- * §2.4 / §4.3).
+ * A Mission or a Team stands for the documents of its Works; its chips are
+ * drawn only when it has some. The Graph view is deliberately deferred (see
+ * the Memory spec §4.3).
  */
 export function MemoryShell({
     initial,
     meetings,
     facts,
     factsLoadFailed,
+    linkedFactId,
     initialView,
     library,
 }: MemoryShellProps) {
@@ -128,6 +145,17 @@ export function MemoryShell({
         }
     }, [initialView]);
 
+    // Global search can open a fact while the Library is showing. `facts` is new with every
+    // answer of the server, so picking the same fact a second time opens it again.
+    useEffect(() => {
+        if (linkedFactId) setView('overview');
+    }, [linkedFactId, facts]);
+
+    const [libraryHasUnread, setLibraryHasUnread] = useLibraryUnread(
+        library?.tree.hasUnread ?? false,
+        view === 'library',
+    );
+
     const changeView = useCallback((next: MemoryView) => {
         setView(next);
         try {
@@ -136,21 +164,21 @@ export function MemoryShell({
             // Storage blocked — the choice lasts this visit.
         }
         // Mirror the view to the URL so a Library link can be shared. Every
-        // other query key (the Meetings filters and page) is kept as-is.
+        // other query key (the Meetings filters and page) is kept as-is, except
+        // the linked fact: it opens the overview, so a reload would leave the Library.
         const url = new URL(window.location.href);
-        if (next === 'library') url.searchParams.set('view', 'library');
-        else url.searchParams.delete('view');
+        if (next === 'library') {
+            url.searchParams.set('view', 'library');
+            url.searchParams.delete('fact');
+        } else {
+            url.searchParams.delete('view');
+        }
         window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
     }, []);
 
     const [data, setData] = useState<MemoryResponse>(initial);
     const [query, setQuery] = useState('');
-    const [filters, setFilters] = useState<Required<Pick<MemoryFilters, FacetKind>>>({
-        type: [],
-        work: [],
-        status: [],
-        source: [],
-    });
+    const [filters, setFilters] = useState<FacetSelection>(NOTHING_SELECTED);
     const [isLoading, setIsLoading] = useState(false);
 
     // Memory Consolidation — the dry-run report shown in the confirm
@@ -180,6 +208,8 @@ export function MemoryShell({
             q: nextQuery || undefined,
             type: nextFilters.type,
             work: nextFilters.work,
+            mission: nextFilters.mission,
+            team: nextFilters.team,
             status: nextFilters.status,
             source: nextFilters.source,
             limit: DEFAULT_LIMIT,
@@ -246,7 +276,7 @@ export function MemoryShell({
 
     const clearAll = useCallback(() => {
         setQuery('');
-        setFilters({ type: [], work: [], status: [], source: [] });
+        setFilters(NOTHING_SELECTED);
     }, []);
 
     /**
@@ -292,11 +322,11 @@ export function MemoryShell({
         [filters, query, runFetch],
     );
 
-    const activeCount =
-        filters.type.length + filters.work.length + filters.status.length + filters.source.length;
-    const hasActiveFilters = activeCount > 0 || query.length > 0;
+    const hasSelectedFacet = Object.values(filters).some((values) => values.length > 0);
+    const hasActiveFilters = hasSelectedFacet || query.length > 0;
 
     const { documents, counts, facets } = data;
+    const organization = data.organization ?? initial.organization;
 
     return (
         <div
@@ -318,13 +348,6 @@ export function MemoryShell({
                         </p>
                     </div>
                 </div>
-                {/*
-                 * TODO(Cortex P1): restore a "New document" action once a
-                 * dedicated org-memory doc-create flow exists. It previously
-                 * linked to ROUTES.DASHBOARD_WORKS (the Works list), which is
-                 * unrelated to creating a KB document — hidden for now rather
-                 * than mis-navigating the user.
-                 */}
                 <div className="flex items-center gap-2 flex-wrap">
                     <div
                         data-testid="memory-view-toggle"
@@ -345,7 +368,7 @@ export function MemoryShell({
                                 aria-pressed={view === key}
                                 onClick={() => changeView(key)}
                                 className={cn(
-                                    'flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium transition-all duration-150',
+                                    'relative flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium transition-all duration-150',
                                     view === key
                                         ? 'bg-card dark:bg-card-primary-dark text-text dark:text-text-dark shadow-sm'
                                         : 'text-text-muted dark:text-text-muted-dark hover:text-text-secondary dark:hover:text-text-secondary-dark',
@@ -353,6 +376,12 @@ export function MemoryShell({
                             >
                                 <Icon className="w-3.5 h-3.5" strokeWidth={1.5} />
                                 {label}
+                                {key === 'library' && (
+                                    <UnreadDot
+                                        visible={libraryHasUnread}
+                                        className="absolute end-1 top-1"
+                                    />
+                                )}
                             </button>
                         ))}
                     </div>
@@ -377,6 +406,9 @@ export function MemoryShell({
                             {t('consolidation.action')}
                         </button>
                     )}
+                    {organization?.canEdit ? (
+                        <NewCompanyDocumentButton organizationId={organization.id} />
+                    ) : null}
                 </div>
             </div>
 
@@ -384,6 +416,7 @@ export function MemoryShell({
                 <LibraryPanel
                     initial={library}
                     works={facets.works.map((work) => ({ value: work.value, label: work.label }))}
+                    onUnreadChange={setLibraryHasUnread}
                 />
             ) : (
                 <>
@@ -395,8 +428,10 @@ export function MemoryShell({
                         consolidation pass. */}
                     {facts && (
                         <FactsPanel
+                            key={linkedFactId ?? 'facts'}
                             initial={facts}
                             initialLoadFailed={factsLoadFailed}
+                            linkedFactId={linkedFactId}
                             onTidyUp={() => void runConsolidation(false)}
                         />
                     )}
@@ -515,6 +550,20 @@ export function MemoryShell({
                             label={t('filters.work')}
                             facets={facets.works}
                             selected={filters.work}
+                            onToggle={toggleFacet}
+                        />
+                        <FacetRow
+                            kind="mission"
+                            label={t('filters.mission')}
+                            facets={facets.missions ?? []}
+                            selected={filters.mission}
+                            onToggle={toggleFacet}
+                        />
+                        <FacetRow
+                            kind="team"
+                            label={t('filters.team')}
+                            facets={facets.teams ?? []}
+                            selected={filters.team}
                             onToggle={toggleFacet}
                         />
                         <FacetRow
@@ -805,6 +854,7 @@ function MemoryRow({
     const consolidation = doc.consolidation ?? null;
     const isSuperseded = consolidation?.state === 'superseded';
     const isPromoted = consolidation?.state === 'promoted';
+    const isCompanyDocument = doc.workId === null;
 
     return (
         <div
@@ -825,12 +875,11 @@ function MemoryRow({
             </span>
             <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2 flex-wrap">
-                    <span
-                        dir="auto"
-                        className="text-sm font-medium text-text dark:text-text-dark truncate"
-                    >
-                        {doc.title}
-                    </span>
+                    <MemoryDocumentTitle
+                        document={doc}
+                        isOpenable={isCompanyDocument || doc.canOpen === true}
+                        className="truncate text-sm font-medium text-text dark:text-text-dark"
+                    />
                     <span className="inline-flex items-center rounded border border-card-border dark:border-white/9 px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-text-muted dark:text-text-muted-dark">
                         {valueLabel('type', doc.class)}
                     </span>

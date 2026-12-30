@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { DistributedTaskLockService } from '../cache';
 import { DatabaseModule } from '../database/database.module';
 import { FacadesModule } from '../facades/facades.module';
 import { WorkOwnershipService } from '../services/work-ownership.service';
@@ -14,7 +15,7 @@ import { ComparisonGenerationService } from './comparison-generation.service';
  */
 @Module({
     imports: [DatabaseModule, FacadesModule],
-    providers: [ComparisonGenerationService, WorkOwnershipService],
+    providers: [ComparisonGenerationService, DistributedTaskLockService, WorkOwnershipService],
     exports: [ComparisonGenerationService],
 })
 export class ComparisonGeneratorModule {}

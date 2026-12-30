@@ -12,3 +12,4 @@ export * from './dedup-utils.js';
 export * from './pipeline-result.utils.js';
 export * from './references.js';
 export * from './runtime-environment.js';
+export * from './background-prompt.js';

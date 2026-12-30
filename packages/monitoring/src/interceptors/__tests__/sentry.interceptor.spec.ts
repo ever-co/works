@@ -132,6 +132,24 @@ describe('SentryInterceptor', () => {
         expect(ctx.body.meta.nested.keepMe).toBe('yes');
     });
 
+    it('leaves the browser check of a refused start out of the error report', async () => {
+        const req = {
+            method: 'POST',
+            originalUrl: '/api/works/quick-create',
+            headers: { 'user-agent': 'jest', 'x-api-key': 'k', cookie: 'c' },
+            body: { prompt: 'Seed swaps', captchaToken: 'one-time' },
+        };
+        const next: CallHandler = { handle: () => throwError(() => new Error('refused')) };
+
+        await expect(lastValueFrom(interceptor.intercept(buildExecCtx(req), next))).rejects.toThrow(
+            'refused',
+        );
+
+        const [, report] = sentryMock.captureException.mock.calls[0];
+        expect(report.extra.requestBody).toEqual({ prompt: 'Seed swaps' });
+        expect(sentryMock.setContext.mock.calls[0][1].headers).toEqual({ 'user-agent': 'jest' });
+    });
+
     it('redacts sensitive fields inside array bodies', async () => {
         const req = {
             method: 'POST',

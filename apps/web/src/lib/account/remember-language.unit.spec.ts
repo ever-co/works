@@ -8,7 +8,12 @@ const { updateLanguageMock, getAuthFromRequestMock } = vi.hoisted(() => ({
 vi.mock('@/lib/api/auth', () => ({ authAPI: { updateLanguage: updateLanguageMock } }));
 vi.mock('@/lib/auth', () => ({ getAuthFromRequest: getAuthFromRequestMock }));
 
-import { SAVE_TIME_LIMIT_MS, rememberLanguage } from './remember-language';
+import {
+    PATIENT_SAVE_TIME_LIMIT_MS,
+    SAVE_TIME_LIMIT_MS,
+    rememberLanguage,
+    rememberLanguagePatiently,
+} from './remember-language';
 
 const SIGNED_IN = { isAuthenticated: true, isExpired: false, isOpaqueToken: false };
 const SIGNED_OUT = { isAuthenticated: false, isExpired: false, isOpaqueToken: false };
@@ -47,10 +52,10 @@ describe('rememberLanguage', () => {
 
     it('never fails when the save does', async () => {
         updateLanguageMock.mockRejectedValueOnce(new Error('API down'));
-        await expect(rememberLanguage('fr')).resolves.toBeUndefined();
+        await expect(rememberLanguage('fr')).resolves.toBe(false);
     });
 
-    it('gives up the request when the API does not answer in time', async () => {
+    it('gives up the request when the API does not answer in time, and says so', async () => {
         const controller = new AbortController();
         const timeout = vi.spyOn(AbortSignal, 'timeout').mockReturnValue(controller.signal);
         updateLanguageMock.mockImplementationOnce(
@@ -62,8 +67,38 @@ describe('rememberLanguage', () => {
         const saving = rememberLanguage('ja');
         await vi.waitFor(() => expect(updateLanguageMock).toHaveBeenCalled());
         controller.abort(new DOMException('The operation timed out.', 'TimeoutError'));
-        await expect(saving).resolves.toBeUndefined();
+        await expect(saving).resolves.toBe(true);
         expect(timeout).toHaveBeenCalledWith(SAVE_TIME_LIMIT_MS);
         expect(updateLanguageMock).toHaveBeenCalledWith('ja', controller.signal);
+    });
+});
+
+describe('rememberLanguagePatiently', () => {
+    function neverAnswers() {
+        updateLanguageMock.mockImplementationOnce(
+            (_locale: string, signal: AbortSignal) =>
+                new Promise((_resolve, reject) => {
+                    signal.addEventListener('abort', () => reject(signal.reason));
+                }),
+        );
+    }
+
+    it('waits longer for the API than the first try', async () => {
+        const timeout = vi.spyOn(AbortSignal, 'timeout');
+        await expect(rememberLanguagePatiently('de', new AbortController().signal)).resolves.toBe(
+            false,
+        );
+        expect(updateLanguageMock).toHaveBeenCalledWith('de', expect.any(AbortSignal));
+        expect(timeout).toHaveBeenCalledWith(PATIENT_SAVE_TIME_LIMIT_MS);
+        expect(PATIENT_SAVE_TIME_LIMIT_MS).toBeGreaterThan(SAVE_TIME_LIMIT_MS);
+    });
+
+    it('gives up the request as soon as a newer choice is there', async () => {
+        neverAnswers();
+        const superseded = new AbortController();
+        const saving = rememberLanguagePatiently('de', superseded.signal);
+        await vi.waitFor(() => expect(updateLanguageMock).toHaveBeenCalled());
+        superseded.abort();
+        await expect(saving).resolves.toBe(true);
     });
 });

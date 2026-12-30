@@ -203,6 +203,22 @@ describe('neutralizeUntrustedLine', () => {
         expect(out).not.toMatch(/<\/system/);
         expect(neutralizeUntrustedLine('x'.repeat(50), { maxChars: 10 })).toBe(`${'x'.repeat(9)}…`);
     });
+
+    it('never ends on half of an emoji', () => {
+        const longName = `${'a'.repeat(8)}😀.pdf`;
+        expect(neutralizeUntrustedLine(longName, { maxChars: 10 })).toBe(`${'a'.repeat(8)}…`);
+
+        // The first, wider cut falls into the emoji, and the blanks before it shrink away.
+        const spacedName = `a${' '.repeat(18)}😀.pdf`;
+        expect(neutralizeUntrustedLine(spacedName, { maxChars: 10 })).toBe('a');
+    });
+});
+
+describe('fenceUntrusted at its limit', () => {
+    it('never ends on half of an emoji', () => {
+        const text = fenceUntrusted('note', `${'a'.repeat(9)}😀`, { maxChars: 10 });
+        expect(text).not.toMatch(/[\ud800-\udbff](?![\udc00-\udfff])/);
+    });
 });
 
 describe('fenceUntrustedInline / untrustedInlinePreamble', () => {

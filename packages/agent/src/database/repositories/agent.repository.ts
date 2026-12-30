@@ -17,11 +17,13 @@ import {
     AgentScope,
     AgentStatus,
     type AgentHaltDetail,
+    type AgentScorecardSource,
     type AgentTarget,
 } from '../../entities/agent.entity';
 import { AgentMembership } from '../../entities/agent-membership.entity';
 import { Task, TaskStatus } from '../../entities/task.entity';
 import { TaskAssignee } from '../../entities/task-assignee.entity';
+import { countForScorecards } from './agent-scorecard-counts.query';
 import { findLatestEndedRunsByAgent, type LatestEndedAgentRun } from './latest-agent-run.query';
 import { recurringTaskDriverIds, whereActiveRecurringTemplate } from './recurring-task-drivers';
 import { buildCaseInsensitiveLikeClause, prepareCaseInsensitiveContainsPattern } from '../utils';
@@ -120,6 +122,21 @@ export class AgentRepository {
     }
 
     /**
+     * The name and the owner of each of these Agents, whoever owns them: for rows that belong to the
+     * person who asks. An Agent that was deleted is left out.
+     */
+    async findNamesByIds(
+        ids: readonly string[],
+    ): Promise<Array<Pick<Agent, 'id' | 'name' | 'userId'>>> {
+        const unique = [...new Set(ids)];
+        if (unique.length === 0) return [];
+        return this.repository.find({
+            select: { id: true, name: true, userId: true },
+            where: { id: In(unique) },
+        });
+    }
+
+    /**
      * Live Feed actor roster — one keyset page of the agents in an ownership
      * scope, in id order, with only the columns the roster shows. Archived
      * agents are left out, as on every catalog surface.
@@ -179,6 +196,27 @@ export class AgentRepository {
     }
 
     /**
+     * The names in the place `findByUserIdAndSlug` looks in, for the same check: whether a name is
+     * there already. They must not be shown to anybody.
+     */
+    async findNamesInScope(
+        userId: string,
+        scope: AgentScope,
+        opts: { missionId?: string | null; ideaId?: string | null; workId?: string | null } = {},
+    ): Promise<Array<Pick<Agent, 'id' | 'name'>>> {
+        return this.repository.find({
+            select: { id: true, name: true },
+            where: {
+                userId,
+                scope,
+                missionId: opts.missionId ?? IsNull(),
+                ideaId: opts.ideaId ?? IsNull(),
+                workId: opts.workId ?? IsNull(),
+            },
+        });
+    }
+
+    /**
      * AW-20 — the Agents of this user that already hold a lane.
      *
      * Roster provisioning asks this before it creates anything: a lane
@@ -205,6 +243,38 @@ export class AgentRepository {
             })),
             order: { createdAt: 'ASC' },
         });
+    }
+
+    /**
+     * The person's own Agents in this workspace that were made from one of these ready-made ones,
+     * oldest first. Archived ones are left out: they take no new Tasks.
+     */
+    async findByUserAndTemplateSlugs(
+        userId: string,
+        templateSlugs: readonly string[],
+        ownershipScope?: OwnershipScope,
+    ): Promise<Agent[]> {
+        if (templateSlugs.length === 0) return [];
+        const branches = ownershipWhere<Agent>(userId, ownershipScope);
+        return this.repository.find({
+            where: branches.map((branch) => ({
+                ...branch,
+                templateSlug: In([...templateSlugs]),
+                status: Not(AgentStatus.ARCHIVED),
+            })),
+            order: { createdAt: 'ASC' },
+        });
+    }
+
+    /**
+     * AW-20 — the person's Agent on `lane`, in any of their workspaces,
+     * archived or not. `uq_agents_user_lane` lets a person hold one such
+     * row, and while it exists no other Agent of theirs can take the lane.
+     * Roster provisioning asks this when that index refuses a lane, to name
+     * the Agent that holds it.
+     */
+    async findLaneHolder(userId: string, lane: string): Promise<Agent | null> {
+        return this.repository.findOne({ where: { userId, lane } });
     }
 
     async findByUserIdScoped(
@@ -395,7 +465,9 @@ export class AgentRepository {
         }
 
         const total = await qb.getCount();
-        qb.orderBy('agent.updatedAt', 'DESC')
+        // Agents saved in the same moment need the id as well: without it one of them can
+        // be on two pages of "Load more" and another on none.
+        qb.orderBy({ 'agent.updatedAt': 'DESC', 'agent.id': 'DESC' })
             .take(filter.limit ?? 50)
             .skip(filter.offset ?? 0);
         const rows = await qb.getMany();
@@ -538,6 +610,15 @@ export class AgentRepository {
         agentIds: readonly string[],
     ): Promise<Map<string, LatestEndedAgentRun>> {
         return findLatestEndedRunsByAgent(this.repository.manager, agentIds);
+    }
+
+    /** The numbers behind the counted metrics of Agent scorecards. See {@link countForScorecards}. */
+    async countForScorecards(
+        source: AgentScorecardSource,
+        agentIds: readonly string[],
+        window: { from: Date; to: Date },
+    ): Promise<Map<string, number>> {
+        return countForScorecards(this.repository.manager, source, agentIds, window);
     }
 
     async save(agent: Agent): Promise<Agent> {
@@ -1023,6 +1104,7 @@ export class AgentRepository {
                 'agent.errorCount',
                 'agent.lastRunAt',
                 'agent.nextHeartbeatAt',
+                'agent.heartbeatPausedAt',
             ])
             .where('agent.userId = :userId', { userId })
             .andWhere('agent.id IN (:...ids)', { ids: unique });

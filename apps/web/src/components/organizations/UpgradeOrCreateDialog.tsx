@@ -15,6 +15,7 @@ import {
     DialogTitle,
 } from '@/components/ui/dialog';
 import { browserApiFetch } from '@/lib/api/browser-api';
+import { answerOfThrownError, useFailedAnswerText } from '@/lib/hooks/use-failed-answer-text';
 
 type UpgradeChoice = 'upgrade' | 'empty';
 
@@ -54,6 +55,7 @@ export interface UpgradeOrCreateDialogProps {
  */
 export function UpgradeOrCreateDialog({ open, organization, onClose }: UpgradeOrCreateDialogProps) {
     const t = useTranslations('organizations.upgrade');
+    const failedAnswerText = useFailedAnswerText();
     const [choice, setChoice] = useState<UpgradeChoice>('upgrade');
     const [error, setError] = useState<string | null>(null);
     const [upgradeCompleted, setUpgradeCompleted] = useState(false);
@@ -75,18 +77,22 @@ export function UpgradeOrCreateDialog({ open, organization, onClose }: UpgradeOr
         }
     }, [open]);
 
+    /** The parent opens the Organization before this dialog closes, so a failed try can be repeated here. */
+    const finish = async (didUpgrade: boolean) => {
+        try {
+            await onClose(didUpgrade);
+        } catch (err) {
+            console.error('Failed to open the Organization:', err);
+            setError(t('errors.notOpened'));
+        }
+    };
+
     const handleConfirm = () => {
         setError(null);
         if (choice === 'empty' && !upgradeCompleted) {
             // No upgrade API call — the parent still persists active scope
             // before it closes and navigates.
-            startTransition(async () => {
-                try {
-                    await onClose(false);
-                } catch (err) {
-                    setError(err instanceof Error ? err.message : t('errors.generic'));
-                }
-            });
+            startTransition(() => finish(false));
             return;
         }
 
@@ -103,41 +109,35 @@ export function UpgradeOrCreateDialog({ open, organization, onClose }: UpgradeOr
                         },
                     );
                     if (!res.ok) {
-                        const body = await res.json().catch(() => ({}));
-                        const code = (body as { code?: string; message?: string }).code;
+                        const body: unknown = await res.json().catch(() => null);
+                        const code = (body as { code?: string } | null)?.code;
                         if (
                             res.status === 409 ||
                             code === UPGRADE_NOT_AVAILABLE_AFTER_MULTIPLE_ORGS
                         ) {
                             setError(t('errors.notAvailable'));
                         } else {
-                            setError(
-                                (body as { message?: string; error?: string }).message ??
-                                    (body as { error?: string }).error ??
-                                    t('errors.generic'),
-                            );
+                            const fallback = t('errors.generic');
+                            setError(failedAnswerText({ status: res.status, body }, { fallback }));
                         }
                         return;
                     }
                     setUpgradeCompleted(true);
                 }
-                await onClose(true);
             } catch (err) {
-                setError(err instanceof Error ? err.message : t('errors.generic'));
+                console.error('Failed to move the existing items:', err);
+                const fallback = t('errors.generic');
+                setError(failedAnswerText(answerOfThrownError(err), { fallback }));
+                return;
             }
+            await finish(true);
         });
     };
 
     const handleCancel = () => {
         if (pending) return;
         setError(null);
-        startTransition(async () => {
-            try {
-                await onClose(upgradeCompleted);
-            } catch (err) {
-                setError(err instanceof Error ? err.message : t('errors.generic'));
-            }
-        });
+        startTransition(() => finish(upgradeCompleted));
     };
 
     return (

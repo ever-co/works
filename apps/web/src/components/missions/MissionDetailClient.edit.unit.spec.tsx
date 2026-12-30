@@ -41,10 +41,21 @@ vi.mock('@/app/actions/dashboard/work-proposals', () => ({
     dismissProposalAction: vi.fn(),
 }));
 
-// The "Team and agents" panel fetches its own data and has its own spec;
-// here it is only a placeholder (as in MissionDetailClient.unit.spec.tsx).
+// The "Team and agents", "Live runs" and "Activity" boxes fetch their own data and have their own specs;
+// here they are only placeholders (as in MissionDetailClient.unit.spec.tsx).
 vi.mock('./MissionTeamPanel', () => ({
     MissionTeamPanel: () => <div data-testid="mission-team-stub" />,
+}));
+
+vi.mock('./MissionSpendHistory', () => ({
+    MissionSpendHistory: () => <div data-testid="mission-spend-stub" />,
+}));
+vi.mock('./MissionLiveRunsPanel', () => ({
+    MissionLiveRunsPanel: () => <div data-testid="mission-live-runs-stub" />,
+}));
+
+vi.mock('./MissionActivityPanel', () => ({
+    MissionActivityPanel: () => <div data-testid="mission-activity-stub" />,
 }));
 
 import { MissionDetailClient } from './MissionDetailClient';
@@ -119,5 +130,24 @@ describe('MissionDetailClient — Markdown description and Edit', () => {
     it('hides Edit from a viewer who may not change the Mission', () => {
         render(<MissionDetailClient mission={mkMission()} ideas={[]} canEdit={false} />);
         expect(screen.queryByTestId('mission-edit-button')).toBeNull();
+    });
+
+    it('shows a viewer the settings as they are, without a button the API would refuse', () => {
+        render(<MissionDetailClient mission={mkMission()} ideas={[]} canEdit={false} />);
+
+        const autoBuild = screen.getByLabelText('fields.autoBuildWorks');
+        expect(autoBuild.closest('fieldset')?.disabled).toBe(true);
+        for (const action of ['saveSettings', 'runNow', 'pause', 'complete', 'clone', 'delete']) {
+            expect(screen.queryByText(`actions.${action}`)).toBeNull();
+        }
+    });
+
+    it('offers the cap per run only to a person who may change the Mission', () => {
+        const { unmount } = render(<MissionDetailClient mission={mkMission()} ideas={[]} />);
+        expect(screen.getByTestId('mission-guardrails-edit')).toBeTruthy();
+        unmount();
+
+        render(<MissionDetailClient mission={mkMission()} ideas={[]} canEdit={false} />);
+        expect(screen.queryByTestId('mission-guardrails-edit')).toBeNull();
     });
 });

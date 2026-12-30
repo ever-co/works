@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { AlertTriangle, Download, FileText, RefreshCw, UploadCloud } from 'lucide-react';
 import type { KbUploadDto } from '@ever-works/contracts';
 import { cn } from '@/lib/utils/cn';
+import { useFailedAnswerText } from '@/lib/hooks/use-failed-answer-text';
 import { KbUploadError, listKbUploads, retryKbUploadExtraction } from '@/lib/kb/kb-uploads';
 
 /**
@@ -30,16 +31,33 @@ interface KbOriginalsPanelProps {
     readonly workId: string;
     /** Bumped by the parent after an upload settles, to refetch. */
     readonly refreshToken?: number;
+    /** Whether this person may add a file. The empty list says so only to them. */
+    readonly canUpload?: boolean;
 }
 
 type Status = KbUploadDto['extractionStatus'];
 
-export function KbOriginalsPanel({ workId, refreshToken = 0 }: KbOriginalsPanelProps) {
+export function KbOriginalsPanel({
+    workId,
+    refreshToken = 0,
+    canUpload = true,
+}: KbOriginalsPanelProps) {
     const t = useTranslations('dashboard.workDetail.kb.workbench.originals');
+    const tViewer = useTranslations('dashboard.workDetail.kb.workbench.forViewers');
+    const failedAnswerText = useFailedAnswerText();
     const [items, setItems] = useState<KbUploadDto[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     const [retryingId, setRetryingId] = useState<string | null>(null);
+
+    const errorText = useCallback(
+        (err: unknown, changesNothing: boolean) => {
+            const fallback = t('error');
+            if (!(err instanceof KbUploadError)) return fallback;
+            return failedAnswerText(err, { fallback, changesNothing });
+        },
+        [t, failedAnswerText],
+    );
 
     useEffect(() => {
         const controller = new AbortController();
@@ -53,7 +71,7 @@ export function KbOriginalsPanel({ workId, refreshToken = 0 }: KbOriginalsPanelP
             })
             .catch((err: unknown) => {
                 if (!alive || controller.signal.aborted) return;
-                setError(err instanceof KbUploadError ? err.message : t('error'));
+                setError(errorText(err, true));
             })
             .finally(() => {
                 if (alive) setLoading(false);
@@ -62,7 +80,7 @@ export function KbOriginalsPanel({ workId, refreshToken = 0 }: KbOriginalsPanelP
             alive = false;
             controller.abort();
         };
-    }, [workId, refreshToken, t]);
+    }, [workId, refreshToken, errorText]);
 
     const onRetry = useCallback(
         async (uploadId: string) => {
@@ -73,12 +91,12 @@ export function KbOriginalsPanel({ workId, refreshToken = 0 }: KbOriginalsPanelP
                 // response already carries the authoritative post-retry row.
                 setItems((prev) => prev.map((u) => (u.id === uploadId ? res.upload : u)));
             } catch (err: unknown) {
-                setError(err instanceof KbUploadError ? err.message : t('error'));
+                setError(errorText(err, false));
             } finally {
                 setRetryingId(null);
             }
         },
-        [workId, t],
+        [workId, errorText],
     );
 
     if (loading) {
@@ -88,7 +106,8 @@ export function KbOriginalsPanel({ workId, refreshToken = 0 }: KbOriginalsPanelP
         return <PanelNote testId="kb-workbench-originals-error" message={error} tone="error" />;
     }
     if (items.length === 0) {
-        return <PanelNote testId="kb-workbench-originals-empty" message={t('empty')} />;
+        const message = canUpload ? t('empty') : tViewer('originals');
+        return <PanelNote testId="kb-workbench-originals-empty" message={message} />;
     }
 
     return (
@@ -104,7 +123,7 @@ export function KbOriginalsPanel({ workId, refreshToken = 0 }: KbOriginalsPanelP
                 >
                     <div className="flex items-center gap-2">
                         <FileText
-                            className="h-3.5 w-3.5 shrink-0 text-text-muted dark:text-text-muted-dark/70"
+                            className="h-3.5 w-3.5 shrink-0 text-text-muted dark:text-text-secondary-dark/80"
                             aria-hidden="true"
                         />
                         <span
@@ -130,7 +149,7 @@ export function KbOriginalsPanel({ workId, refreshToken = 0 }: KbOriginalsPanelP
                     <div className="flex items-center gap-3 text-[11px]">
                         <a
                             href={`/api/works/${workId}/kb/uploads/${upload.id}/download`}
-                            className="inline-flex items-center gap-1 text-text-muted hover:underline dark:text-text-muted-dark/70"
+                            className="inline-flex items-center gap-1 text-text-muted hover:underline dark:text-text-secondary-dark/80"
                         >
                             <Download className="h-3 w-3" aria-hidden="true" />
                             {t('download')}
@@ -171,7 +190,7 @@ function StatusChip({ status, label }: { status: Status; label: string }) {
               ? 'bg-red-500/10 text-red-700 dark:text-red-400'
               : status === 'running' || status === 'pending'
                 ? 'bg-amber-500/10 text-amber-700 dark:text-amber-400'
-                : 'bg-card-hover text-text-muted dark:bg-card-primary-dark/40 dark:text-text-muted-dark/70';
+                : 'bg-card-hover text-text-muted dark:bg-card-primary-dark/40 dark:text-text-secondary-dark/80';
     return (
         <span
             className={cn('ms-auto shrink-0 rounded px-1.5 py-0.5 text-[10px] font-medium', tone)}
@@ -190,7 +209,7 @@ function PanelNote({ testId, message, tone }: { testId: string; message: string;
                 'border-border px-4 py-6 text-center text-xs',
                 tone === 'error'
                     ? 'text-red-600 dark:text-red-400'
-                    : 'text-text-muted dark:text-text-muted-dark/60',
+                    : 'text-text-muted dark:text-text-secondary-dark/80',
                 'dark:border-border-dark',
             )}
         >

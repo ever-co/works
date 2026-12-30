@@ -89,6 +89,7 @@ export const fleetVirtualAPI = {
             data: { confirm: true },
             method: 'POST',
             wrapInData: false,
+            changesNothing: true,
         }),
 
     retryEnrollment: async (hostNodeId: string, childNodeId: string) =>

@@ -12,6 +12,7 @@ import {
     type WorkExternalRefs,
 } from '@ever-works/contracts';
 import { cn } from '@/lib/utils';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useRouter } from '@/i18n/navigation';
@@ -66,6 +67,7 @@ export function rowsToExternalRefs(rows: RefRows): WorkExternalRefs | null {
  */
 export function ExternalRefsSettings() {
     const t = useTranslations('dashboard.workDetail.settings.externalRefs');
+    const answerOf = useAnswerOf();
     const router = useRouter();
     const { context } = useSettings();
     const { work } = context;
@@ -103,7 +105,10 @@ export function ExternalRefsSettings() {
 
     const handleSave = () => {
         startTransition(async () => {
-            const result = await updateWorkExternalRefs(work.id, rowsToExternalRefs(rows));
+            const result = await answerOf(
+                updateWorkExternalRefs(work.id, rowsToExternalRefs(rows)),
+                { canRepeat: true },
+            );
             if (result.success) {
                 toast.success(t('saved'));
                 router.refresh();

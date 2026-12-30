@@ -3,6 +3,7 @@
 import { useState, useTransition } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { AlertTriangle, Lock, RefreshCw, Wallet } from 'lucide-react';
+import { shownShareOfCap } from '@ever-works/contracts';
 import { getAgentBudgetAction } from '@/app/actions/agents';
 import { Button } from '@/components/ui/button';
 import type { AgentBudgetSnapshot } from '@/lib/api/agents';
@@ -129,10 +130,10 @@ export function AgentBudgetsClient({ agentId, initial, ownerOnly = false }: Prop
         return <UnreadBudget ownerOnly={ownerOnly} pending={pending} onRetry={refresh} />;
     }
 
-    const percent =
-        snapshot.capCents && snapshot.capCents > 0
-            ? Math.min(100, (snapshot.currentSpendCents / snapshot.capCents) * 100)
-            : null;
+    let percent: number | null = null;
+    if (snapshot.capCents && snapshot.capCents > 0) {
+        percent = shownShareOfCap(snapshot.currentSpendCents, snapshot.capCents, 1);
+    }
     const periodStart = dateTimeText(snapshot.periodStart, PERIOD_DATE);
     const periodEnd = dateTimeText(snapshot.periodEnd, PERIOD_DATE);
 
@@ -197,7 +198,7 @@ export function AgentBudgetsClient({ agentId, initial, ownerOnly = false }: Prop
                                           ? 'bg-amber-500'
                                           : 'bg-danger',
                                 )}
-                                style={{ width: `${percent}%` }}
+                                style={{ width: `${Math.min(100, percent)}%` }}
                             />
                         </div>
                         <div className="mt-1 text-[11px] text-text-muted dark:text-text-muted-dark">

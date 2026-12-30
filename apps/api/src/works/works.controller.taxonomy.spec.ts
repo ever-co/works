@@ -29,12 +29,13 @@ jest.mock('../auth', () => ({
 }));
 
 import { WorksController } from './works.controller';
+import { WORK_CACHE_TTL_MS, getWorkFreshReadsCacheKey } from './work-cache.constants';
 import type { AuthenticatedUser } from '../auth/types/auth.types';
 
 type Mock = jest.Mock;
 
 interface Stubs {
-    cacheManager: { wrap: Mock };
+    cacheManager: { wrap: Mock; get: Mock; set: Mock };
     cacheEntryRepository: { typeormAdapter: { deleteUnscopedEntriesLike: Mock } };
     workQueryService: Record<string, never>;
     workLifecycleService: Record<string, never>;
@@ -44,7 +45,7 @@ interface Stubs {
     workScheduleService: Record<string, never>;
     workImportService: Record<string, never>;
     repositoryManagementService: Record<string, never>;
-    workOwnershipService: Record<string, never>;
+    workOwnershipService: { ensureCanEdit: Mock };
     workAdvancedPromptsService: Record<string, never>;
     workTaxonomyService: {
         createCategory: Mock;
@@ -73,7 +74,7 @@ interface Stubs {
 
 function makeStubs(): Stubs {
     return {
-        cacheManager: { wrap: jest.fn() },
+        cacheManager: { wrap: jest.fn(), get: jest.fn(), set: jest.fn() },
         cacheEntryRepository: {
             typeormAdapter: { deleteUnscopedEntriesLike: jest.fn().mockResolvedValue(undefined) },
         },
@@ -85,7 +86,7 @@ function makeStubs(): Stubs {
         workScheduleService: {} as any,
         workImportService: {} as any,
         repositoryManagementService: {} as any,
-        workOwnershipService: {} as any,
+        workOwnershipService: { ensureCanEdit: jest.fn().mockResolvedValue(undefined) },
         workAdvancedPromptsService: {} as any,
         workTaxonomyService: {
             createCategory: jest.fn(),
@@ -217,6 +218,11 @@ describe('WorksController — taxonomy CRUD endpoints', () => {
             expect(
                 s.cacheEntryRepository.typeormAdapter.deleteUnscopedEntriesLike,
             ).not.toHaveBeenCalled();
+            expect(s.cacheManager.set).toHaveBeenCalledWith(
+                getWorkFreshReadsCacheKey('w-1'),
+                expect.any(String),
+                WORK_CACHE_TTL_MS,
+            );
             expect(s.activityLogService.log).not.toHaveBeenCalled();
         });
     });
@@ -233,6 +239,7 @@ describe('WorksController — taxonomy CRUD endpoints', () => {
                 'c-1',
                 dto,
                 'auth-1',
+                undefined,
             );
             expect(
                 s.cacheEntryRepository.typeormAdapter.deleteUnscopedEntriesLike,
@@ -270,6 +277,11 @@ describe('WorksController — taxonomy CRUD endpoints', () => {
             expect(
                 s.cacheEntryRepository.typeormAdapter.deleteUnscopedEntriesLike,
             ).not.toHaveBeenCalled();
+            expect(s.cacheManager.set).toHaveBeenCalledWith(
+                getWorkFreshReadsCacheKey('w-1'),
+                expect.any(String),
+                WORK_CACHE_TTL_MS,
+            );
             expect(s.activityLogService.log).not.toHaveBeenCalled();
         });
     });
@@ -284,6 +296,7 @@ describe('WorksController — taxonomy CRUD endpoints', () => {
                 'w-1',
                 'c-1',
                 'auth-1',
+                undefined,
             );
             expect(
                 s.cacheEntryRepository.typeormAdapter.deleteUnscopedEntriesLike,
@@ -307,6 +320,11 @@ describe('WorksController — taxonomy CRUD endpoints', () => {
             expect(
                 s.cacheEntryRepository.typeormAdapter.deleteUnscopedEntriesLike,
             ).not.toHaveBeenCalled();
+            expect(s.cacheManager.set).toHaveBeenCalledWith(
+                getWorkFreshReadsCacheKey('w-1'),
+                expect.any(String),
+                WORK_CACHE_TTL_MS,
+            );
             expect(s.activityLogService.log).not.toHaveBeenCalled();
         });
     });
@@ -345,6 +363,11 @@ describe('WorksController — taxonomy CRUD endpoints', () => {
             expect(
                 s.cacheEntryRepository.typeormAdapter.deleteUnscopedEntriesLike,
             ).not.toHaveBeenCalled();
+            expect(s.cacheManager.set).toHaveBeenCalledWith(
+                getWorkFreshReadsCacheKey('w-1'),
+                expect.any(String),
+                WORK_CACHE_TTL_MS,
+            );
             expect(s.activityLogService.log).not.toHaveBeenCalled();
         });
     });
@@ -361,6 +384,7 @@ describe('WorksController — taxonomy CRUD endpoints', () => {
                 't-1',
                 dto,
                 'auth-1',
+                undefined,
             );
             expect(s.activityLogService.log).toHaveBeenCalledWith({
                 userId: 'auth-1',
@@ -392,7 +416,12 @@ describe('WorksController — taxonomy CRUD endpoints', () => {
 
             const result = await controller.deleteTag(auth, 'w-1', 't-1');
 
-            expect(s.workTaxonomyService.deleteTag).toHaveBeenCalledWith('w-1', 't-1', 'auth-1');
+            expect(s.workTaxonomyService.deleteTag).toHaveBeenCalledWith(
+                'w-1',
+                't-1',
+                'auth-1',
+                undefined,
+            );
             expect(
                 s.cacheEntryRepository.typeormAdapter.deleteUnscopedEntriesLike,
             ).toHaveBeenCalledWith('w-1');
@@ -451,6 +480,7 @@ describe('WorksController — taxonomy CRUD endpoints', () => {
                 'col-1',
                 dto,
                 'auth-1',
+                undefined,
             );
             expect(s.activityLogService.log).toHaveBeenCalledWith({
                 userId: 'auth-1',
@@ -486,6 +516,7 @@ describe('WorksController — taxonomy CRUD endpoints', () => {
                 'w-1',
                 'col-1',
                 'auth-1',
+                undefined,
             );
             expect(s.activityLogService.log).toHaveBeenCalledWith({
                 userId: 'auth-1',
@@ -508,6 +539,11 @@ describe('WorksController — taxonomy CRUD endpoints', () => {
             expect(
                 s.cacheEntryRepository.typeormAdapter.deleteUnscopedEntriesLike,
             ).not.toHaveBeenCalled();
+            expect(s.cacheManager.set).toHaveBeenCalledWith(
+                getWorkFreshReadsCacheKey('w-1'),
+                expect.any(String),
+                WORK_CACHE_TTL_MS,
+            );
             expect(s.activityLogService.log).not.toHaveBeenCalled();
         });
     });
@@ -539,6 +575,34 @@ describe('WorksController — taxonomy CRUD endpoints', () => {
             await expect(
                 controller.updateCollection(auth, 'w-1', 'col-1', { name: 'Z' } as any),
             ).resolves.toEqual({ id: 'col-1' });
+        });
+    });
+
+    describe('currentName', () => {
+        it.each([
+            ['updateCategory', 'deleteCategory'],
+            ['updateTag', 'deleteTag'],
+            ['updateCollection', 'deleteCollection'],
+        ] as const)('passes the name of the entry on to %s and %s', async (update, remove) => {
+            s.workTaxonomyService[update].mockResolvedValue({});
+            s.workTaxonomyService[remove].mockResolvedValue({});
+
+            await controller[update](auth, 'w-1', '-', { name: 'Архив' } as any, 'Старые заметки');
+            await controller[remove](auth, 'w-1', '-', 'Старые заметки');
+
+            expect(s.workTaxonomyService[update]).toHaveBeenCalledWith(
+                'w-1',
+                '-',
+                { name: 'Архив' },
+                'auth-1',
+                'Старые заметки',
+            );
+            expect(s.workTaxonomyService[remove]).toHaveBeenCalledWith(
+                'w-1',
+                '-',
+                'auth-1',
+                'Старые заметки',
+            );
         });
     });
 });

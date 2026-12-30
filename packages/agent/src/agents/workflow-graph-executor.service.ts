@@ -29,8 +29,11 @@ import {
  *                   graph's fault (no decider bound and no fallback arm,
  *                   no node runner bound). Distinct from `failed` so a
  *                   caller can retry rather than escalate.
+ *   - `cancelled` — `WorkflowRunOptions.isStopped` answered `true`, so no
+ *                   further step was started. Only a caller that passes
+ *                   `isStopped` can see it.
  */
-export type WorkflowRunStatus = 'completed' | 'failed' | 'blocked';
+export type WorkflowRunStatus = 'completed' | 'failed' | 'blocked' | 'cancelled';
 
 /** Machine tokens for why a run stopped. Persisted in traces — never rename. */
 export type WorkflowRunFailureCode =
@@ -76,6 +79,9 @@ export interface WorkflowRunResult {
     readonly errors: readonly string[];
 }
 
+/** A walk that is still going on: everything a result carries except its verdict. */
+export type WorkflowRunProgress = Omit<WorkflowRunResult, 'status'>;
+
 export interface WorkflowRunOptions {
     /** Stable id for the run — echoed into node/decision context. */
     readonly runId?: string;
@@ -83,6 +89,15 @@ export interface WorkflowRunOptions {
     readonly input?: Record<string, unknown>;
     /** Ambient context passed through to the runner + decider (userId, workId …). */
     readonly context?: Record<string, unknown>;
+    /**
+     * Asked before every step and before every `llm_decide` question. `true`
+     * ends the walk there as `cancelled`; the steps already done stay in the
+     * result. A question that throws counts as `false`: a failed lookup must
+     * not end a healthy run.
+     */
+    readonly isStopped?: () => Promise<boolean>;
+    /** Told about the walk after every finished step. A throw is logged, never fatal. */
+    readonly onStepFinished?: (progress: WorkflowRunProgress) => Promise<void>;
 }
 
 /** The scope every `conditional` path and `inputMapping` reads from. */
@@ -180,16 +195,11 @@ export class WorkflowGraphExecutorService {
             last: null,
         };
 
-        const finish = (
-            status: WorkflowRunStatus,
-            failureCode?: WorkflowRunFailureCode,
-            failedNodeId?: string,
-        ): WorkflowRunResult => {
+        const progress = (): WorkflowRunProgress => {
             const nodeOutputs: Record<string, unknown> = {};
             for (const [nodeId, state] of Object.entries(scope.nodes))
                 nodeOutputs[nodeId] = state.output;
-            const result: WorkflowRunResult = {
-                status,
+            return {
                 runId,
                 visited,
                 traversedEdges,
@@ -198,6 +208,17 @@ export class WorkflowGraphExecutorService {
                 output: scope.last?.ok ? scope.last.output : undefined,
                 nodeOutputs,
                 errors,
+            };
+        };
+
+        const finish = (
+            status: WorkflowRunStatus,
+            failureCode?: WorkflowRunFailureCode,
+            failedNodeId?: string,
+        ): WorkflowRunResult => {
+            const result: WorkflowRunResult = {
+                status,
+                ...progress(),
                 ...(failureCode ? { failureCode } : {}),
                 ...(failedNodeId ? { failedNodeId } : {}),
             };
@@ -222,6 +243,8 @@ export class WorkflowGraphExecutorService {
         let inputs: Record<string, unknown> = { ...scope.input };
 
         for (let stepIndex = 0; currentNodeId !== null; stepIndex += 1) {
+            if (await this.isStopped(options, runId)) return finish('cancelled');
+
             if (stepIndex >= maxSteps) {
                 errors.push(`run exceeded maxSteps (${maxSteps}) — the graph is looping`);
                 return finish('failed', 'max-steps-exceeded', currentNodeId);
@@ -256,6 +279,7 @@ export class WorkflowGraphExecutorService {
             };
             scope.nodes[node.id] = state;
             scope.last = { nodeId: node.id, ...state };
+            await this.reportStep(options, progress());
 
             const selection = await this.selectNextEdge(
                 graph,
@@ -264,6 +288,7 @@ export class WorkflowGraphExecutorService {
                 scope,
                 runId,
                 decisions,
+                options,
             );
             if (selection.kind === 'stop') {
                 if (selection.failureCode) {
@@ -298,6 +323,32 @@ export class WorkflowGraphExecutorService {
         return finish('completed');
     }
 
+    private async isStopped(options: WorkflowRunOptions, runId: string): Promise<boolean> {
+        if (!options.isStopped) return false;
+        try {
+            return await options.isStopped();
+        } catch (err) {
+            const message = err instanceof Error ? err.message : String(err);
+            this.logger.warn(`Workflow run ${runId}: could not ask if it was stopped: ${message}`);
+            return false;
+        }
+    }
+
+    private async reportStep(
+        options: WorkflowRunOptions,
+        progress: WorkflowRunProgress,
+    ): Promise<void> {
+        if (!options.onStepFinished) return;
+        try {
+            await options.onStepFinished(progress);
+        } catch (err) {
+            const message = err instanceof Error ? err.message : String(err);
+            this.logger.warn(
+                `Workflow run ${progress.runId}: could not record a finished step: ${message}`,
+            );
+        }
+    }
+
     private async runNode(
         node: WorkflowNode,
         inputs: Record<string, unknown>,
@@ -321,6 +372,7 @@ export class WorkflowGraphExecutorService {
         scope: WorkflowScope,
         runId: string,
         decisions: WorkflowDecisionTrace[],
+        options: WorkflowRunOptions,
     ): Promise<
         | { kind: 'edge'; edge: WorkflowEdge }
         | {
@@ -349,6 +401,8 @@ export class WorkflowGraphExecutorService {
 
         const decideEdges = outgoingWorkflowEdges(graph, node.id, 'llm_decide');
         if (decideEdges.length > 0) {
+            // The question is a paid model call, so it counts as work to stop.
+            if (await this.isStopped(options, runId)) return { kind: 'stop', status: 'cancelled' };
             return this.decideNextEdge(graph, node, decideEdges, scope, runId, decisions);
         }
 

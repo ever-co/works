@@ -9,6 +9,7 @@ import {
     getReadPackagesTokenScope,
 } from '@/app/actions/dashboard/oauth';
 import { isValidRedirectUrl } from '@/lib/utils';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 
 interface GithubPackagesOAuthButtonProps {
     /** The plugin ID — always `'github'` today, but threaded so the
@@ -81,7 +82,7 @@ export function GithubPackagesOAuthButton({ pluginId }: GithubPackagesOAuthButto
                 }
                 window.location.href = result.url;
             } catch (err) {
-                setError(err instanceof Error ? err.message : t('githubPackagesOAuthFailed'));
+                setError(readableErrorMessage(err, t('githubPackagesOAuthFailed')));
             }
         });
     };

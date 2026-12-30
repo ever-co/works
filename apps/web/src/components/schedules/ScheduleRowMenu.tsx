@@ -6,6 +6,7 @@ import {
     Copy,
     History,
     Lightbulb,
+    MonitorUp,
     MoreVertical,
     Pause,
     Pencil,
@@ -16,11 +17,17 @@ import {
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
-import { Link } from '@/i18n/navigation';
-import { ACCOUNT_REQUIRED_CODE } from '@/lib/anonymous/account-required';
+import { Link, useRouter } from '@/i18n/navigation';
+import { queuedReasonKey } from '@/lib/runs/queued-reason';
+import { useLostStartToast } from '@/lib/hooks/use-lost-start-toast';
 import { cn } from '@/lib/utils/cn';
-import { pauseSchedule, resumeSchedule } from '@/app/actions/dashboard/schedules';
+import { pauseSchedule } from '@/app/actions/dashboard/schedules';
 import { runScheduleNowAskingPastLimit } from './run-schedule-now';
+import { ReassignScheduleDialog } from './ReassignScheduleDialog';
+import { answerOrNone, NO_ANSWER_CODE } from './schedule-answer';
+import { useDuplicateSchedule } from './use-duplicate-schedule';
+import { useResumeSchedule } from './use-resume-schedule';
+import { useWorkScheduleMessages } from './use-work-schedule-messages';
 import type {
     ScheduleControlName,
     ScheduleControlReasonKey,
@@ -88,6 +95,13 @@ function historyLink(
     }
 }
 
+/** A Command schedule is copied and moved in its computer's own form (FL-13). */
+function computerDialogLink(schedule: ScheduleEntry, dialog: 'duplicate' | 'edit'): string {
+    const separator = schedule.ownerLink.includes('?') ? '&' : '?';
+    const commandId = encodeURIComponent(schedule.ownerId);
+    return `${schedule.ownerLink}${separator}${dialog}=${commandId}`;
+}
+
 const REFUSAL_KEYS: Record<string, 'alreadyRunning' | 'noAgent' | 'ownerArchived' | 'rateLimited'> =
     {
         SCHEDULE_ALREADY_RUNNING: 'alreadyRunning',
@@ -113,10 +127,22 @@ export function ScheduleRowMenu({
     onChanged?: (updated?: ScheduleEntry) => void;
 }) {
     const t = useTranslations('dashboard.schedules');
-    const tRequired = useTranslations('anonymousAccount.required');
+    const tQueued = useTranslations('dashboard.queuedReason');
+    const router = useRouter();
+    const tellLostStart = useLostStartToast();
+    const { announceWorkRun, explainResumeRefusal } = useWorkScheduleMessages(schedule);
+    const isWorkUpdate = schedule.sourceType === 'work_schedule';
+    const resumeThisSchedule = useResumeSchedule(
+        schedule.id,
+        onChanged,
+        isWorkUpdate ? explainResumeRefusal : undefined,
+    );
     const [pending, startTransition] = useTransition();
     const [missionConfirmOpen, setMissionConfirmOpen] = useState(false);
+    const [reassignOpen, setReassignOpen] = useState(false);
+    const duplicateThisSchedule = useDuplicateSchedule(schedule.id, onChanged);
     const controls = schedule.controls;
+    const history = historyLink(schedule);
 
     const reasonFor = (control: ScheduleControlName): string | null => {
         const key: ScheduleControlReasonKey | undefined = controls?.disabledReasons[control];
@@ -129,11 +155,26 @@ export function ScheduleRowMenu({
             toast.success(t('runNow.missionTickToast'));
             return;
         }
+        if (result.kind === 'work-update' || result.kind === 'data-sync') {
+            announceWorkRun(result);
+            return;
+        }
         if (result.parked && result.queuedReason === 'insufficient-credits') {
             toast.error(t('runNow.creditsToast'));
             return;
         }
+        const reason = queuedReasonKey(result.queuedReason);
+        const isBehindOtherRuns = reason === 'concurrency' || reason === 'other';
+        if (result.parked && !isBehindOtherRuns) {
+            toast.success(tQueued(reason));
+            return;
+        }
         toast.success(result.parked ? t('runNow.parkedToast') : t('runNow.queuedToast'));
+    };
+
+    const lookForRun = () => {
+        if (history) router.push(history.href);
+        else onChanged?.();
     };
 
     const runNow = () =>
@@ -148,10 +189,10 @@ export function ScheduleRowMenu({
             }
             // Recurring Tasks overlap limit — too many earlier runs of this schedule are still
             // open. Running anyway is the owner's call: asked, then sent with `force`.
-            const response = await runScheduleNowAskingPastLimit(
-                schedule.id,
-                { confirm: isNodeSchedule },
-                () => window.confirm(t('runNow.tooManyOpenConfirm', { name: schedule.ownerName })),
+            const response = await answerOrNone(
+                runScheduleNowAskingPastLimit(schedule.id, { confirm: isNodeSchedule }, () =>
+                    window.confirm(t('runNow.tooManyOpenConfirm', { name: schedule.ownerName })),
+                ),
             );
             if (!response) return;
             if (response.ok) {
@@ -159,9 +200,14 @@ export function ScheduleRowMenu({
                 onChanged?.();
                 return;
             }
+            if (response.code === NO_ANSWER_CODE) {
+                tellLostStart(t('noAnswer'), lookForRun);
+                return;
+            }
             const refusal = REFUSAL_KEYS[response.code];
             if (refusal) toast.error(t(`runNow.refused.${refusal}`));
-            else if (response.status === 503) toast.error(t('runNow.refused.noRuntime'));
+            else if ('status' in response && response.status === 503)
+                toast.error(t('runNow.refused.noRuntime'));
             else if (response.code === 'SCHEDULE_CONTROL_UNAVAILABLE')
                 toast.error(t('runNow.refused.unavailable'));
             else toast.error(t('runNow.refused.failed'));
@@ -169,9 +215,12 @@ export function ScheduleRowMenu({
 
     const pause = (acknowledgeMissionPause = false) =>
         startTransition(async () => {
-            const response = await pauseSchedule(schedule.id, { acknowledgeMissionPause });
+            const response = await answerOrNone(
+                pauseSchedule(schedule.id, { acknowledgeMissionPause }),
+            );
             if (!response.ok) {
-                toast.error(t('pauseFailed'));
+                const isLost = response.code === NO_ANSWER_CODE;
+                toast.error(isLost ? t('noAnswer') : t('pauseFailed'));
                 return;
             }
             setMissionConfirmOpen(false);
@@ -179,17 +228,8 @@ export function ScheduleRowMenu({
             onChanged?.(response.schedule);
         });
 
-    const resume = () =>
-        startTransition(async () => {
-            const response = await resumeSchedule(schedule.id);
-            if (!response.ok) {
-                const needsAccount = response.code === ACCOUNT_REQUIRED_CODE;
-                toast.error(needsAccount ? tRequired('schedule') : t('resumeFailed'));
-                return;
-            }
-            toast.success(t('resumeToast'));
-            onChanged?.(response.schedule);
-        });
+    const resume = () => startTransition(resumeThisSchedule);
+    const duplicate = () => startTransition(duplicateThisSchedule);
 
     const onPause = () => {
         if (controls?.pauseNeedsAcknowledgement) {
@@ -199,7 +239,7 @@ export function ScheduleRowMenu({
         pause(false);
     };
 
-    const history = historyLink(schedule);
+    const isOnComputer = schedule.sourceType === 'node_schedule';
 
     const item = (
         control: ScheduleControlName,
@@ -230,6 +270,20 @@ export function ScheduleRowMenu({
             </DropdownMenuItem>
         );
     };
+
+    const linkItem = (
+        control: ScheduleControlName,
+        icon: React.ReactNode,
+        label: string,
+        href: string,
+    ) => (
+        <DropdownMenuItem asChild className="gap-2 text-xs">
+            <Link href={href} data-testid={`schedule-control-${control}`}>
+                {icon}
+                {label}
+            </Link>
+        </DropdownMenuItem>
+    );
 
     return (
         <>
@@ -275,17 +329,36 @@ export function ScheduleRowMenu({
                                 () => undefined,
                             )
                         )}
-                        {item(
-                            'duplicate',
-                            <Copy className="h-3.5 w-3.5" />,
-                            t('actions.duplicate'),
-                            () => undefined,
-                        )}
-                        {item(
-                            'reassign',
-                            <UserRoundCog className="h-3.5 w-3.5" />,
-                            t('actions.reassign'),
-                            () => undefined,
+                        {isOnComputer ? (
+                            <>
+                                {linkItem(
+                                    'duplicate',
+                                    <Copy className="h-3.5 w-3.5" />,
+                                    t('actions.duplicate'),
+                                    computerDialogLink(schedule, 'duplicate'),
+                                )}
+                                {linkItem(
+                                    'reassign',
+                                    <MonitorUp className="h-3.5 w-3.5" />,
+                                    t('actions.moveToComputer'),
+                                    computerDialogLink(schedule, 'edit'),
+                                )}
+                            </>
+                        ) : (
+                            <>
+                                {item(
+                                    'duplicate',
+                                    <Copy className="h-3.5 w-3.5" />,
+                                    t('actions.duplicate'),
+                                    duplicate,
+                                )}
+                                {item(
+                                    'reassign',
+                                    <UserRoundCog className="h-3.5 w-3.5" />,
+                                    t('actions.reassign'),
+                                    () => setReassignOpen(true),
+                                )}
+                            </>
                         )}
                         <DropdownMenuSeparator />
                         <DropdownMenuItem asChild className="gap-2 text-xs">
@@ -309,6 +382,14 @@ export function ScheduleRowMenu({
                     </DropdownMenuContent>
                 </DropdownMenu>
             </div>
+
+            {reassignOpen && (
+                <ReassignScheduleDialog
+                    schedule={schedule}
+                    onClose={() => setReassignOpen(false)}
+                    onChanged={onChanged}
+                />
+            )}
 
             <Dialog
                 open={missionConfirmOpen}

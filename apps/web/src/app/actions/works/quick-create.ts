@@ -9,6 +9,7 @@ import {
 import { ApiResponseError } from '@/lib/api/server-api';
 import type { ActionResult } from '@/app/actions/plugins';
 import { providerRefusalText } from '@/lib/works/provider-refusal.server';
+import { startRefusalCode } from '@/lib/works/start-refusal';
 
 /**
  * The message the wizard shows for a failed quick-create. A provider refusal names each missing
@@ -43,7 +44,7 @@ export async function quickCreateWorkAction(
         return {
             success: false,
             error: await quickCreateErrorMessage(error),
-            code: error instanceof ApiResponseError ? error.code : undefined,
+            code: error instanceof ApiResponseError ? startRefusalCode(error) : undefined,
         };
     }
 }

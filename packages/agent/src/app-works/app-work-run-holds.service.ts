@@ -128,7 +128,10 @@ export class AppWorkRunHoldsService implements AppWorkRunStopHandler {
             return false;
         }
         try {
-            await transitions.transition(task, TaskStatus.BLOCKED, { actorType: 'agent' });
+            await transitions.transition(task, TaskStatus.BLOCKED, {
+                actorType: 'agent',
+                byPlatform: true,
+            });
             return true;
         } catch (error) {
             const fresh = await this.tasks.findById(task.id).catch(() => null);

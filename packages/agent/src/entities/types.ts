@@ -15,8 +15,18 @@ export type ClassToObject<T> = {
 // Re-import types for use in this file
 import type { GenerateStatusType, GenerationStepLog } from '@ever-works/contracts/api';
 
+/** What a work said about its last run when a start claimed it. Times in epoch milliseconds. */
+export type StateBeforeStart = {
+    generateStatus: GenerateStatus | null;
+    startedAt: number | null;
+    progressedAt: number | null;
+    finishedAt: number | null;
+};
+
 export type GenerateStatus = {
     status: GenerateStatusType;
+    /** Set while a start still prepares its run (providers, a Git clone). No run exists yet. */
+    preparing?: StateBeforeStart;
     /** Current step ID (e.g., "prompt-processing") */
     step?: string;
     /** Human-readable step name (from pipeline plugin) */
@@ -210,13 +220,18 @@ export enum DomainEnvironment {
 }
 
 export interface CommunityPrState {
+    /** `owner/name` of the repository the numbers below are from. Absent in older states. */
+    repository?: string;
     processedPrNumbers: number[];
     processedPrs?: Array<{
         number: number;
         updatedAt: string;
         outcome: 'applied' | 'ignored';
     }>;
+    /** When a new or changed pull request was last handled. */
     lastProcessedAt?: string;
+    /** When the repository was last looked at, also when there was nothing new. */
+    lastCheckedAt?: string;
     totalItemsAdded?: number;
     lastError?: string | null;
 }

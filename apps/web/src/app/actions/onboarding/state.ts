@@ -1,5 +1,6 @@
 'use server';
 
+import { getTranslations } from 'next-intl/server';
 import { onboardingAPI } from '@/lib/api/onboarding';
 import type {
     OnboardingStatePatchRequest,
@@ -43,7 +44,8 @@ export async function completeOnboarding(): Promise<ActionResult<OnboardingState
         return { success: true, data };
     } catch (error) {
         console.error('Failed to mark onboarding completed:', error);
-        return { success: false, error: 'Failed to mark onboarding completed' };
+        const t = await getTranslations('onboarding.setup');
+        return { success: false, error: t('saveFailed') };
     }
 }
 

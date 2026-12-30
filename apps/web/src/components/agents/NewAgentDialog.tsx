@@ -21,9 +21,11 @@ import { addTeamMemberAction } from '@/app/actions/dashboard/teams';
 // Agent creation.
 import { listAstTemplates, type AstTemplateEntry } from '@/lib/api/agent-templates';
 import { AGENT_SCOPE_KEY } from './agent-card.shared';
+import { FreeSeatsHint, NoFreeSeatsNotice } from './PlanSeatsNote';
 // Security: shared sanitizer used to strip control characters from
 // untrusted URL-derived input (mirrors use-start-from-prompt.tsx).
 import { sanitizeName } from '@/lib/utils/sanitize';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 
 type CreateAgentFn = (input: CreateAgentInput) => Promise<{ id: string }>;
 
@@ -93,7 +95,11 @@ export interface NewAgentDialogProps {
     teams?: ScopeParentOption[];
     /** Existing Agents (Reports-to select candidates). */
     agentOptions?: ScopeParentOption[];
+    /** Seats left on the plan. Nothing is said about seats when there is no number. */
+    freeSeats?: number | null;
 }
+
+const FREE_SEATS_HINT_ID = 'agent-create-free-seats';
 
 /** The scope and the parent's name stand out in the line above the name field. */
 const emphasized = (chunks: ReactNode) => (
@@ -110,6 +116,7 @@ export function NewAgentDialog({
     activeOrgId,
     teams = [],
     agentOptions = [],
+    freeSeats = null,
 }: NewAgentDialogProps) {
     const t = useTranslations('dashboard.agentsPage.newDialog');
     const tCreate = useTranslations('dashboard.agentsPage.createAgent');
@@ -235,6 +242,8 @@ export function NewAgentDialog({
 
     const parentName = parentOptions.find((option) => option.id === parentId)?.label ?? '';
 
+    const hasFreeSeats = freeSeats !== null && freeSeats > 0;
+
     const canAdvance =
         scope === 'tenant' || (!!parentId && parentOptions.some((o) => o.id === parentId));
 
@@ -258,49 +267,46 @@ export function NewAgentDialog({
             return;
         }
         setError(null);
-        startTransition(() => {
-            void (async () => {
-                try {
-                    const created = await createAgent({
-                        scope,
-                        name: name.trim(),
-                        title: title.trim() || null,
-                        // FU-3 — when the dialog is pinned to a parent
-                        // entity, forward the matching id to the API.
-                        missionId:
-                            pinned?.missionId ?? (scope === 'mission' ? parentId : undefined),
-                        workId: pinned?.workId ?? (scope === 'work' ? parentId : undefined),
-                        ideaId: pinned?.ideaId ?? (scope === 'idea' ? parentId : undefined),
-                    });
-                    // Teams & Companies spec §4.3 — best-effort org
-                    // placement AFTER the Agent exists. Each wiring
-                    // failure toasts but never blocks the navigation:
-                    // the Agent was created and stays editable from
-                    // its Settings page.
-                    if (reportsToId) {
-                        try {
-                            await updateAgentAction(created.id, {
-                                reportsToAgentId: reportsToId,
-                            });
-                        } catch {
-                            toast.error(tCreate('managerFailed'));
-                        }
+        startTransition(async () => {
+            try {
+                const created = await createAgent({
+                    scope,
+                    name: name.trim(),
+                    title: title.trim() || null,
+                    // FU-3 — when the dialog is pinned to a parent
+                    // entity, forward the matching id to the API.
+                    missionId: pinned?.missionId ?? (scope === 'mission' ? parentId : undefined),
+                    workId: pinned?.workId ?? (scope === 'work' ? parentId : undefined),
+                    ideaId: pinned?.ideaId ?? (scope === 'idea' ? parentId : undefined),
+                });
+                // Teams & Companies spec §4.3 — best-effort org
+                // placement AFTER the Agent exists. Each wiring
+                // failure toasts but never blocks the navigation:
+                // the Agent was created and stays editable from
+                // its Settings page.
+                if (reportsToId) {
+                    try {
+                        await updateAgentAction(created.id, {
+                            reportsToAgentId: reportsToId,
+                        });
+                    } catch {
+                        toast.error(tCreate('managerFailed'));
                     }
-                    if (activeOrgId && teamId) {
-                        try {
-                            await addTeamMemberAction(activeOrgId, teamId, {
-                                memberType: 'agent',
-                                memberId: created.id,
-                            });
-                        } catch {
-                            toast.error(tCreate('teamFailed'));
-                        }
-                    }
-                    router.push(ROUTES.DASHBOARD_AGENT(created.id));
-                } catch (err) {
-                    setError(err instanceof Error ? err.message : tCreate('failed'));
                 }
-            })();
+                if (activeOrgId && teamId) {
+                    try {
+                        await addTeamMemberAction(activeOrgId, teamId, {
+                            memberType: 'agent',
+                            memberId: created.id,
+                        });
+                    } catch {
+                        toast.error(tCreate('teamFailed'));
+                    }
+                }
+                startTransition(() => router.push(ROUTES.DASHBOARD_AGENT(created.id)));
+            } catch (err) {
+                setError(readableErrorMessage(err, tCreate('failed')));
+            }
         });
     };
 
@@ -314,6 +320,8 @@ export function NewAgentDialog({
                     {t('title')}
                 </h1>
             </div>
+
+            {freeSeats === 0 && <NoFreeSeatsNotice />}
 
             {step === 'template' && (
                 <section>
@@ -501,8 +509,12 @@ export function NewAgentDialog({
                         placeholder={t('namePlaceholder')}
                         className="w-full rounded-md border border-border dark:border-border-dark bg-card dark:bg-card-primary-dark px-3 h-9 text-sm text-text dark:text-text-dark placeholder:text-text-muted dark:placeholder:text-text-muted-dark outline-none transition-colors hover:border-border-secondary dark:hover:border-border-secondary-dark focus:border-primary dark:focus:border-white/9 focus:ring-2 focus:ring-primary-800/20"
                         maxLength={120}
+                        aria-describedby={hasFreeSeats ? FREE_SEATS_HINT_ID : undefined}
                         autoFocus
                     />
+                    {hasFreeSeats && (
+                        <FreeSeatsHint id={FREE_SEATS_HINT_ID} freeSeats={freeSeats} />
+                    )}
                     <input
                         type="text"
                         value={title}

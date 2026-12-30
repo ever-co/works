@@ -486,6 +486,43 @@ export class AppBuildRepository {
     }
 
     /**
+     * Up to `limit` open Builds whose adopted run started before `startedBeforeMs`
+     * and about which the build service has not answered since `answeredBeforeMs` —
+     * the candidates for the started half of §7.4's `lost` rule (`startedAt +
+     * timeoutMinutes + 30`), oldest first.
+     *
+     * Both cutoffs are the sweep's: `timeoutMinutes` is per App spec, so
+     * `startedBeforeMs` is the cutoff of the SHORTEST legal timeout and the sweep
+     * applies each Build's own deadline itself. A Build with no adopted run belongs
+     * to {@link findNeverAdoptedQueuedBefore}.
+     */
+    async findStartedUnanswered(
+        startedBeforeMs: number,
+        answeredBeforeMs: number,
+        limit: number,
+    ): Promise<WorkBuild[]> {
+        const take = this.batchSize(limit);
+        if (take === 0) {
+            return [];
+        }
+
+        return this.repository
+            .createQueryBuilder('build')
+            .where('build.status IN (:...statuses)', {
+                statuses: [...APP_BUILD_OPEN_STATUSES],
+            })
+            .andWhere('build.providerRunId IS NOT NULL')
+            .andWhere('build.startedAt < :startedBefore', { startedBefore: startedBeforeMs })
+            .andWhere('(build.lastObservedAt IS NULL OR build.lastObservedAt < :answeredBefore)', {
+                answeredBefore: answeredBeforeMs,
+            })
+            .orderBy('build.startedAt', 'ASC')
+            .addOrderBy('build.id', 'ASC')
+            .take(take)
+            .getMany();
+    }
+
+    /**
      * Verification Builds whose per-run prompted-value secret is still recorded
      * more than {@link APP_BUILD_ORPHANED_VERIFY_SECRET_MS} after `startedAt`
      * (§4.10:1019, §7.4:1404-1405) — the rows whose secret the sweep must delete.

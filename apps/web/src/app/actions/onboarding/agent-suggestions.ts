@@ -1,5 +1,6 @@
 'use server';
 
+import { getTranslations } from 'next-intl/server';
 import { agentsAPI, type Agent, type AgentTemplateSummary } from '@/lib/api/agents';
 import { onboardingSuggestionsAPI } from '@/lib/api/onboarding-suggestions';
 import type {
@@ -44,7 +45,8 @@ export async function createAgentFromTemplateForOnboarding(
         return { success: true, data: created };
     } catch (error) {
         console.error('Failed to create agent from template:', error);
-        return { success: false, error: 'Failed to create the agent' };
+        const t = await getTranslations('onboarding.profileStep.suggestions');
+        return { success: false, error: t('createFailed') };
     }
 }
 
@@ -84,6 +86,7 @@ export async function seedRoleStarterAgents(
         return { success: true, data };
     } catch (error) {
         console.error('Failed to seed onboarding starter agents:', error);
-        return { success: false, error: 'Failed to set up your starter agents' };
+        const t = await getTranslations('onboarding.profileStep.suggestions');
+        return { success: false, error: t('seedFailed') };
     }
 }

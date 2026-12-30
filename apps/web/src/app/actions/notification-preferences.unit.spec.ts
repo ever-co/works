@@ -10,7 +10,22 @@ const {
     getMatrixMock,
     setQuietHoursMock,
     unmuteCategoryMock,
+    getPreferencesMock,
+    rememberSavedTimeZoneMock,
+    sendTestEmailMock,
+    ApiResponseErrorMock,
 } = vi.hoisted(() => ({
+    sendTestEmailMock: vi.fn(),
+    ApiResponseErrorMock: class extends Error {
+        constructor(
+            message: string,
+            public readonly statusCode: number,
+            public readonly code?: string,
+            public readonly details?: Record<string, unknown>,
+        ) {
+            super(message);
+        }
+    },
     redirectMock: vi.fn((_path: string) => {
         throw new Error('__REDIRECT__');
     }),
@@ -22,28 +37,38 @@ const {
     getMatrixMock: vi.fn(),
     setQuietHoursMock: vi.fn(),
     unmuteCategoryMock: vi.fn(),
+    getPreferencesMock: vi.fn(),
+    rememberSavedTimeZoneMock: vi.fn(),
 }));
 
 vi.mock('next/cache', () => ({ revalidatePath: revalidatePathMock }));
 vi.mock('next/navigation', () => ({ redirect: redirectMock }));
 vi.mock('@/lib/auth', () => ({ getAuthFromCookie: getAuthFromCookieMock }));
 vi.mock('@/lib/constants', () => ({ ROUTES: { AUTH_LOGIN: '/login' } }));
+vi.mock('@/lib/api/server-api', () => ({ ApiResponseError: ApiResponseErrorMock }));
 vi.mock('@/lib/api/notification-preferences', () => ({
     notificationPreferencesAPI: {
+        sendTestEmail: sendTestEmailMock,
         setEventSubscription: setEventSubscriptionMock,
         setMatrixEventTargets: setMatrixEventTargetsMock,
         resetMatrix: resetMatrixMock,
         getMatrix: getMatrixMock,
         setQuietHours: setQuietHoursMock,
         unmuteCategory: unmuteCategoryMock,
+        getPreferences: getPreferencesMock,
     },
+}));
+vi.mock('@/lib/remember-saved-time-zone', () => ({
+    rememberSavedTimeZone: rememberSavedTimeZoneMock,
 }));
 
 import {
     loadNotificationMatrix,
     resetNotificationMatrix,
+    sendTestNotificationEmail,
     setNotificationEventTargets,
     setNotificationQuietHours,
+    setProfileTimezone,
     unmuteNotificationCategory,
 } from './notification-preferences';
 
@@ -82,6 +107,7 @@ describe('notification matrix server actions', () => {
                 }),
         ],
         ['unmuteNotificationCategory', () => unmuteNotificationCategory('agent')],
+        ['sendTestNotificationEmail', () => sendTestNotificationEmail()],
     ])(
         '%s redirects an unauthenticated caller to login and proxies nothing',
         async (_name, call) => {
@@ -94,8 +120,49 @@ describe('notification matrix server actions', () => {
             expect(getMatrixMock).not.toHaveBeenCalled();
             expect(setQuietHoursMock).not.toHaveBeenCalled();
             expect(unmuteCategoryMock).not.toHaveBeenCalled();
+            expect(sendTestEmailMock).not.toHaveBeenCalled();
         },
     );
+
+    it('turns the limit on test emails into minutes to wait, and any other error into a failure', async () => {
+        sendTestEmailMock.mockRejectedValueOnce(
+            new ApiResponseErrorMock('Too many', 429, 'too_many_test_emails', {
+                retryAfterSeconds: 481,
+            }),
+        );
+        await expect(sendTestNotificationEmail()).resolves.toEqual({
+            status: 'throttled',
+            minutes: 9,
+        });
+
+        sendTestEmailMock.mockRejectedValueOnce(new ApiResponseErrorMock('Bad gateway', 502));
+        await expect(sendTestNotificationEmail()).resolves.toEqual({
+            status: 'failed',
+            reason: 'server-problem',
+        });
+    });
+
+    it('reports the address of a sent test email and the reason of one that was not', async () => {
+        sendTestEmailMock.mockResolvedValueOnce({
+            status: 'sent',
+            address: 'lea@example.com',
+            error: null,
+        });
+        await expect(sendTestNotificationEmail()).resolves.toEqual({
+            status: 'sent',
+            address: 'lea@example.com',
+        });
+
+        sendTestEmailMock.mockResolvedValueOnce({
+            status: 'failed',
+            address: 'lea@example.com',
+            error: 'address-unverified',
+        });
+        await expect(sendTestNotificationEmail()).resolves.toEqual({
+            status: 'failed',
+            reason: 'address-unverified',
+        });
+    });
 
     it('forwards exactly the target list it was given, an empty one included, through the matrix write', async () => {
         await expect(
@@ -172,6 +239,34 @@ describe('notification matrix server actions', () => {
             quietHoursEnd: '07:00:00',
             timezone: 'UTC',
             urgentBypassesQuietHours: true,
+        });
+    });
+
+    describe('the time zone the pages show', () => {
+        it('follows a choice in Settings at once, and leaves the quiet hours alone', async () => {
+            getPreferencesMock.mockResolvedValue({
+                preference: { quietHoursStart: '22:00', quietHoursEnd: '07:00', timezone: 'UTC' },
+            });
+            await expect(setProfileTimezone('Asia/Tokyo')).resolves.toEqual({
+                success: true,
+                data: { timezone: 'Asia/Tokyo' },
+            });
+            expect(setQuietHoursMock).toHaveBeenCalledWith({
+                quietHoursStart: '22:00',
+                quietHoursEnd: '07:00',
+                timezone: 'Asia/Tokyo',
+            });
+            expect(rememberSavedTimeZoneMock).toHaveBeenCalledWith('Asia/Tokyo');
+            expect(revalidatePathMock).toHaveBeenCalledWith('/', 'layout');
+        });
+
+        it('stays as it is when the choice could not be saved', async () => {
+            getPreferencesMock.mockResolvedValue({ preference: null });
+            setQuietHoursMock.mockRejectedValue(new Error('down'));
+            await expect(setProfileTimezone('Asia/Tokyo')).resolves.toMatchObject({
+                success: false,
+            });
+            expect(rememberSavedTimeZoneMock).not.toHaveBeenCalled();
         });
     });
 });

@@ -16,13 +16,20 @@ import { createApiKey, revokeApiKey } from '@/app/actions/api-keys';
 import { toast } from 'sonner';
 import { useLocale, useTranslations } from 'next-intl';
 import { Key, Copy, Trash2, AlertTriangle } from 'lucide-react';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { usePageRows } from '@/lib/hooks/use-page-rows';
+import { PageListLoadFailed } from '@/components/common/ListLoadFailed';
 import type { ApiKeyListItem } from '@/lib/api/api-keys';
 import { AccountRequiredNote } from '@/components/anonymous/AccountRequiredNote';
 import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
+import { AssistantConfig, AssistantConnectionCard } from './AssistantConnection';
 import { keyLifetime } from './key-lifetime';
 
 interface ApiKeysSettingsProps {
-    initialKeys: ApiKeyListItem[];
+    /** `null` when the list could not be read. */
+    initialKeys: ApiKeyListItem[] | null;
+    /** Where an assistant can use a key; nothing about assistants is shown without it. */
+    mcpServerUrl?: string | null;
 }
 
 const NEVER = '';
@@ -34,9 +41,11 @@ const LIFETIMES = [
     { days: '365', length: 1, unit: 'year' },
 ] as const;
 
-export function ApiKeysSettings({ initialKeys }: ApiKeysSettingsProps) {
+export function ApiKeysSettings({ initialKeys, mcpServerUrl = null }: ApiKeysSettingsProps) {
+    const answerOf = useAnswerOf();
     const [isPending, startTransition] = useTransition();
-    const [keys, setKeys] = useState<ApiKeyListItem[]>(initialKeys);
+    const { rows: keys, setRows: setKeys, isMissing } = usePageRows(initialKeys);
+    const hasNoKeys = !isMissing && keys.length === 0;
     const [showCreateDialog, setShowCreateDialog] = useState(false);
     const [showRevokeDialog, setShowRevokeDialog] = useState(false);
     const [revokeTarget, setRevokeTarget] = useState<ApiKeyListItem | null>(null);
@@ -61,7 +70,7 @@ export function ApiKeysSettings({ initialKeys }: ApiKeysSettingsProps) {
                   ).toISOString()
                 : undefined;
 
-            const result = await createApiKey({ name: newKeyName.trim(), expiresAt });
+            const result = await answerOf(createApiKey({ name: newKeyName.trim(), expiresAt }));
 
             if (result.success && result.data) {
                 setCreatedKey(result.data.key);
@@ -89,7 +98,7 @@ export function ApiKeysSettings({ initialKeys }: ApiKeysSettingsProps) {
         const targetId = revokeTarget.id;
 
         startTransition(async () => {
-            const result = await revokeApiKey(targetId);
+            const result = await answerOf(revokeApiKey(targetId));
 
             if (result.success) {
                 setKeys((prev) => prev.filter((k) => k.id !== targetId));
@@ -142,12 +151,14 @@ export function ApiKeysSettings({ initialKeys }: ApiKeysSettingsProps) {
             <AccountRequiredNote action="apiKey" />
 
             {/* Keys List */}
-            {keys.length === 0 ? (
+            {isMissing && <PageListLoadFailed list="apiKeys" />}
+            {hasNoKeys && (
                 <div className="text-center py-12 text-text-muted dark:text-text-muted-dark">
                     <Key className="w-12 h-12 mx-auto mb-4 opacity-30" />
                     <p>{t('empty')}</p>
                 </div>
-            ) : (
+            )}
+            {keys.length > 0 && (
                 <div className="border border-border dark:border-border-dark rounded-lg overflow-x-auto">
                     <table className="w-full">
                         <thead>
@@ -217,6 +228,8 @@ export function ApiKeysSettings({ initialKeys }: ApiKeysSettingsProps) {
                 </div>
             )}
 
+            {mcpServerUrl && <AssistantConnectionCard serverUrl={mcpServerUrl} />}
+
             {/* Create Dialog */}
             <Dialog open={showCreateDialog} onOpenChange={closeCreateDialog}>
                 <DialogContent>
@@ -247,6 +260,14 @@ export function ApiKeysSettings({ initialKeys }: ApiKeysSettingsProps) {
                                 <Copy className="w-4 h-4 me-2" />
                                 {copied ? t('dialog.copied') : t('dialog.copy')}
                             </Button>
+                            {mcpServerUrl && (
+                                <div className="space-y-3 border-t border-border dark:border-border-dark pt-4">
+                                    <h3 className="text-sm font-semibold text-text dark:text-text-dark">
+                                        {t('assistant.title')}
+                                    </h3>
+                                    <AssistantConfig serverUrl={mcpServerUrl} apiKey={createdKey} />
+                                </div>
+                            )}
                             <DialogFooter>
                                 <Button onClick={closeCreateDialog}>{t('dialog.done')}</Button>
                             </DialogFooter>

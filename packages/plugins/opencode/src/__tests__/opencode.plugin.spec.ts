@@ -282,6 +282,21 @@ describe('OpenCodePlugin', () => {
 			);
 		});
 
+		it('gives the model the Knowledge Base text of the Work', async () => {
+			await plugin.onLoad(createMockContext());
+			const { executeOpenCode } = await import('../utils/process-runner');
+
+			await plugin.execute(work, request, existing, {
+				execContext: createExecContext({ kbPrompt: '<kb>brand voice</kb>' })
+			});
+
+			expect(vi.mocked(executeOpenCode)).toHaveBeenCalledWith(
+				expect.objectContaining({
+					prompt: expect.stringContaining('default system prompt\n\n<kb>brand voice</kb>')
+				})
+			);
+		});
+
 		it('passes the resolved CLI version to the session config and the runner', async () => {
 			await plugin.onLoad(createMockContext());
 			const { executeOpenCode } = await import('../utils/process-runner');
@@ -682,6 +697,27 @@ describe('OpenCodePlugin', () => {
 			expect(edit.success).toBe(false);
 			expect(JSON.stringify(edit)).toContain('reachable only through the platform');
 			expect(executeOpenCode).not.toHaveBeenCalled();
+		});
+
+		it('runs the CLI on a provider whose own transport is optional', async () => {
+			const { executeOpenCode } = await import('../utils/process-runner');
+			const getProviderConfig = vi.fn().mockResolvedValue({
+				providerId: 'openrouter',
+				providerName: 'OpenRouter',
+				baseUrl: 'https://openrouter.ai/api/v1',
+				apiKey: 'sk-test-or',
+				defaultModel: 'openai/gpt-6.1-sol',
+				routing: {},
+				fetch: vi.fn(),
+				fetchIsOptional: true
+			});
+			await plugin.onLoad(createMockContext());
+
+			await plugin.execute(work, request, existing, {
+				execContext: createExecContext({ aiFacade: { getProviderConfig } })
+			});
+
+			expect(executeOpenCode).toHaveBeenCalled();
 		});
 
 		it('should require execContext and still succeed when screenshot facade throws', async () => {

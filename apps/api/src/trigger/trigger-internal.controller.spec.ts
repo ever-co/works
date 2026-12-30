@@ -102,6 +102,7 @@ jest.mock('@ever-works/agent/work-operations', () => ({
 jest.mock('@ever-works/agent/tasks', () => ({}));
 jest.mock('@ever-works/agent/services', () => ({
     GenerationAdvancedPromptsService: class GenerationAdvancedPromptsService {},
+    KnowledgeBaseService: class KnowledgeBaseService {},
     WorkOwnershipService: class WorkOwnershipService {},
     WorkScheduleDispatcherService: class WorkScheduleDispatcherService {},
     WorkScheduleService: class WorkScheduleService {},
@@ -1990,6 +1991,27 @@ describe('TriggerInternalController', () => {
         });
     });
 
+    describe('the APW-09 UpstreamStatusService remote target', () => {
+        it('reaches runSweep only, and never with the clock of the caller', async () => {
+            const summary = { skipped: null, scanned: 1, merged: 1 };
+            const statuses = { runSweep: jest.fn().mockResolvedValue(summary), sweep: jest.fn() };
+            (controller as any).upstreamStatusService = statuses;
+            controller.onModuleInit();
+
+            const call = (method: string) =>
+                controller.callRemote(VALID_SECRET, {
+                    name: 'UpstreamStatusService',
+                    method,
+                    args: superjson.serialize([Date.parse('2099-01-01T00:00:00.000Z')]) as any,
+                });
+            const response = await call('runSweep');
+
+            expect(statuses.runSweep).toHaveBeenCalledWith();
+            expect(superjson.deserialize(response.result as any)).toEqual(summary);
+            await expect(call('sweep')).rejects.toThrow('Method not in allow-list');
+        });
+    });
+
     // -------------------------------------------------------------------
     // APW-08 T50 — the one-shot `app-work-isolation-backfill` task's remote target
     // -------------------------------------------------------------------
@@ -2424,7 +2446,7 @@ describe('TriggerInternalController', () => {
             ).rejects.toThrow('Unknown remote target: GenerationAdvancedPromptsService');
         });
 
-        it('appends the service last, in the @Optional() tail', () => {
+        it('appends the service in the @Optional() tail', () => {
             const paramTypes: unknown[] =
                 Reflect.getMetadata('design:paramtypes', TriggerInternalController) ?? [];
             const optionalIndices: number[] =
@@ -2433,8 +2455,110 @@ describe('TriggerInternalController', () => {
                 (type) => (type as { name?: string })?.name === 'GenerationAdvancedPromptsService',
             );
 
-            expect(at).toBe(paramTypes.length - 1);
+            // In the tail (the Knowledge Base reader appended one more after it).
+            expect(at).toBeGreaterThan(0);
+            expect(at).toBeLessThan(paramTypes.length);
             expect(optionalIndices).toContain(at);
+        });
+    });
+
+    /**
+     * A Work generation the Trigger.dev worker runs reads the Work's Knowledge Base from the
+     * API, which holds the tables. The service also writes, locks and deletes documents and the
+     * lookup checks no access, so the hop exposes `resolveContext` and nothing else.
+     */
+    describe('the KnowledgeBaseService remote target (the text of a generation)', () => {
+        const call = (method: string, args: unknown[]) => ({
+            name: 'KnowledgeBaseService',
+            method,
+            args: superjson.serialize(args) as any,
+        });
+        const BRAND = { id: 'doc-brand', workId: 'work-coffee', body: 'Write Café Lumière.' };
+        const MENU = { id: 'doc-menu', workId: 'work-coffee', body: 'The espresso costs 2.40.' };
+
+        class KnowledgeBaseStub {
+            resolveContext = jest.fn().mockResolvedValue({
+                alwaysInjected: [BRAND],
+                decisions: [],
+                queryRetrieved: [MENU],
+                format: () => 'rendered by the API',
+            });
+            getDocumentBodyForEmbedding = jest.fn();
+            deleteDocument = jest.fn();
+        }
+
+        let knowledgeBase: KnowledgeBaseStub;
+
+        beforeEach(() => {
+            knowledgeBase = new KnowledgeBaseStub();
+            (controller as any).knowledgeBaseService = knowledgeBase;
+            controller.onModuleInit();
+        });
+
+        it('answers the documents of the Work, as data that survives JSON', async () => {
+            const response = await controller.callRemote(
+                VALID_SECRET,
+                call('resolveContext', [
+                    'work-coffee',
+                    { query: 'coffee roasters', documentIds: ['doc-menu'], limit: 5000 },
+                ]),
+            );
+
+            expect(knowledgeBase.resolveContext).toHaveBeenCalledWith('work-coffee', {
+                query: 'coffee roasters',
+                documentIds: ['doc-menu'],
+            });
+            const received = JSON.parse(JSON.stringify(response.result));
+            expect(superjson.deserialize(received)).toEqual({
+                alwaysInjected: [BRAND],
+                decisions: [],
+                queryRetrieved: [MENU],
+            });
+        });
+
+        it.each(['getDocumentBodyForEmbedding', 'deleteDocument'] as const)(
+            'refuses %s',
+            async (method) => {
+                await expect(
+                    controller.callRemote(VALID_SECRET, call(method, ['work-coffee', 'doc-menu'])),
+                ).rejects.toThrow(`Method not in allow-list for KnowledgeBaseService: ${method}`);
+                expect(knowledgeBase[method]).not.toHaveBeenCalled();
+            },
+        );
+
+        it.each([[undefined], [''], [null], [{ id: 'work-coffee' }]])(
+            'refuses a lookup that names no Work (%p)',
+            async (workId) => {
+                await expect(
+                    controller.callRemote(VALID_SECRET, call('resolveContext', [workId, {}])),
+                ).rejects.toThrow('Missing workId');
+                expect(knowledgeBase.resolveContext).not.toHaveBeenCalled();
+            },
+        );
+
+        it('is an unknown target without the service', async () => {
+            (controller as any).knowledgeBaseService = undefined;
+            controller.onModuleInit();
+
+            await expect(
+                controller.callRemote(VALID_SECRET, call('resolveContext', ['work-coffee', {}])),
+            ).rejects.toThrow('Unknown remote target: KnowledgeBaseService');
+        });
+
+        // A later service is appended behind this one, so what holds is the rule itself: from here
+        // to the end every parameter is optional.
+        it('sits in the @Optional() tail', () => {
+            const paramTypes: unknown[] =
+                Reflect.getMetadata('design:paramtypes', TriggerInternalController) ?? [];
+            const optionalIndices: number[] =
+                Reflect.getMetadata('optional:paramtypes', TriggerInternalController) ?? [];
+            const at = paramTypes.findIndex(
+                (type) => (type as { name?: string })?.name === 'KnowledgeBaseService',
+            );
+            const tail = paramTypes.map((_type, index) => index).slice(at);
+
+            expect(at).toBeGreaterThan(-1);
+            expect(optionalIndices).toEqual(expect.arrayContaining(tail));
         });
     });
 

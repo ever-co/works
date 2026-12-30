@@ -88,8 +88,18 @@ describe('authAPI.connectOAuthCallback on a top-level provider redirect', () => 
  * (`DEMO_CREATE_PER_IP_PER_HOUR`), the captcha's `remoteIp` and the session's `ipAddress` all key
  * on it, so the call forwards the incoming `X-Forwarded-For` chain whole, exactly as the account
  * deletion calls do (`account-deletion.ts`; the API's `TRUST_PROXY_HOPS` counts from the right).
+ *
+ * A guest start is limited the same way. Without the address, five starts from anywhere in the
+ * world used up the hour of every other visitor.
  */
-describe('authAPI.startDemo forwards the visitor address', () => {
+describe.each([
+    { name: 'startDemo', call: () => authAPI.startDemo({ captchaToken: 'cap' }), path: 'demo' },
+    {
+        name: 'createAnonymous',
+        call: () => authAPI.createAnonymous({ captchaToken: 'cap' }),
+        path: 'anonymous',
+    },
+])('authAPI.$name forwards the visitor address', ({ call, path }) => {
     beforeEach(() => {
         vi.clearAllMocks();
         getAuthAccessCookieMock.mockResolvedValue(undefined);
@@ -115,10 +125,10 @@ describe('authAPI.startDemo forwards the visitor address', () => {
     }
 
     async function sentHeaders(): Promise<Headers> {
-        await authAPI.startDemo({ captchaToken: 'cap' });
+        await call();
         expect(fetch).toHaveBeenCalledTimes(1);
         const [url, init] = vi.mocked(fetch).mock.calls[0];
-        expect(url).toBe('https://api.example/auth/demo');
+        expect(url).toBe(`https://api.example/auth/${path}`);
         expect(JSON.parse(String(init?.body))).toEqual({ captchaToken: 'cap' });
         return new Headers(init?.headers);
     }
@@ -141,5 +151,76 @@ describe('authAPI.startDemo forwards the visitor address', () => {
         headersMock.mockResolvedValue(incoming({}));
 
         expect((await sentHeaders()).get('x-forwarded-for')).toBeNull();
+    });
+});
+
+/**
+ * The sign-in page and the links of its mails: the API counts the tries of each address, so without
+ * the visitor's own every visitor was counted as one, and one person's tries used up everybody's.
+ */
+describe.each([
+    {
+        name: 'login',
+        call: () => authAPI.login({ email: 'anna@example.com', password: 'lowercase1' }),
+    },
+    {
+        name: 'register',
+        call: () =>
+            authAPI.register({
+                username: 'Anna',
+                email: 'anna@example.com',
+                password: 'lowercase1',
+            }),
+    },
+    {
+        name: 'resendVerification',
+        call: () => authAPI.resendVerification({ email: 'anna@example.com' }),
+    },
+    { name: 'verifyEmail', call: () => authAPI.verifyEmail({ token: 'token-1' }) },
+    { name: 'forgotPassword', call: () => authAPI.forgotPassword({ email: 'anna@example.com' }) },
+    {
+        name: 'resetPassword',
+        call: () => authAPI.resetPassword({ token: 'token-1', newPassword: 'lowercase1' }),
+    },
+    {
+        name: 'validateEmailVerificationToken',
+        call: () => authAPI.validateEmailVerificationToken('token-1'),
+    },
+    {
+        name: 'validatePasswordResetToken',
+        call: () => authAPI.validatePasswordResetToken('token-1'),
+    },
+    {
+        name: 'requestMagicLink',
+        call: () => authAPI.requestMagicLink({ email: 'anna@example.com' }),
+    },
+    { name: 'redeemMagicLink', call: () => authAPI.redeemMagicLink({ token: 'token-1' }) },
+])('authAPI.$name counts the tries of one visitor', ({ call }) => {
+    beforeEach(() => {
+        vi.clearAllMocks();
+        getAuthAccessCookieMock.mockResolvedValue(undefined);
+        vi.stubGlobal(
+            'fetch',
+            vi.fn(async () => Response.json({ message: 'ok' })),
+        );
+    });
+
+    async function sentAddress(extra: Record<string, string>): Promise<string | null> {
+        headersMock.mockResolvedValue(
+            new Headers({ host: 'app.example', 'x-ever-workspace': 'personal', ...extra }),
+        );
+        await call();
+        const [, init] = vi.mocked(fetch).mock.calls[0];
+        return new Headers(init?.headers).get('x-forwarded-for');
+    }
+
+    it('passes the address of the visitor on', async () => {
+        const address = await sentAddress({ 'x-forwarded-for': '198.51.100.9, 203.0.113.7' });
+
+        expect(address).toBe('198.51.100.9, 203.0.113.7');
+    });
+
+    it('sends no address when none is known', async () => {
+        expect(await sentAddress({})).toBeNull();
     });
 });

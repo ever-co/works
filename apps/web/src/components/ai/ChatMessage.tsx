@@ -55,7 +55,10 @@ function ChatMessageInner({ message, isStreaming, isLastMessage }: ChatMessagePr
     const hasBubble = hasVisibleContent || isMessageStreaming;
 
     return (
-        <div className={cn('flex flex-col', isUser ? 'items-end' : 'items-start')}>
+        <div
+            data-message-role={message.role}
+            className={cn('flex flex-col', isUser ? 'items-end' : 'items-start')}
+        >
             {hasBubble && (
                 <div
                     className={cn(

@@ -1,5 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
+import { shownShareOfCap } from '@ever-works/contracts';
 import { config } from '../config/constants';
 import { MailerService } from './providers/mailer.service';
 import {
@@ -26,6 +27,7 @@ import {
     formatPercent,
     hasEmailPhrase,
     lengthOfTime,
+    withOwnSentence,
     writtenEmail,
     type EmailTextOptions,
     type TextValues,
@@ -51,8 +53,8 @@ const BUDGET_HEADINGS: Record<BudgetThreshold, string> = {
 const NOTIFICATION_TEXT: EmailTextOptions = { strong: ['eventTitle'] };
 
 const BUDGET_SUBTITLES: Record<BudgetThreshold, string> = {
-    '75': 'subtitle75',
-    '90': 'subtitle90',
+    '75': 'subtitleUsed',
+    '90': 'subtitleUsed',
     '100': 'subtitle100',
     overage: 'subtitleOverage',
 };
@@ -569,13 +571,7 @@ export class MailService {
             }
 
             const locale = pickEmailLocale(context.locale);
-            const percent =
-                context.capCents > 0
-                    ? Math.min(
-                          150,
-                          Math.round((context.currentSpendCents / context.capCents) * 100),
-                      )
-                    : 0;
+            const percent = shownShareOfCap(context.currentSpendCents, context.capCents);
             const isError = context.threshold === '100' || context.threshold === 'overage';
             const thresholdIcon = isError ? '⛔' : '⚠️';
             let guidance = 'guidance';
@@ -602,6 +598,7 @@ export class MailService {
 
             const heading = BUDGET_HEADINGS[context.threshold];
             const subtitle = BUDGET_SUBTITLES[context.threshold];
+            const percentLabel = formatPercent(locale, percent);
             const written = this.writtenIn(
                 'budget-alert',
                 locale,
@@ -614,10 +611,12 @@ export class MailService {
                     capability: context.capability,
                     thresholdIcon,
                     thresholdTitle: emailPhrase('budget-alert-states', heading, locale),
-                    thresholdSubtitle: emailPhrase('budget-alert-states', subtitle, locale),
+                    thresholdSubtitle: emailPhrase('budget-alert-states', subtitle, locale, {
+                        percent: percentLabel,
+                    }),
                     spentLabel: formatCents(context.currentSpendCents),
                     capLabel: formatCents(context.capCents),
-                    percentLabel: formatPercent(locale, percent),
+                    percentLabel,
                     progressWidth: `${Math.min(100, percent)}%`,
                     progressColor,
                     periodLabel: context.periodLabel,
@@ -740,6 +739,11 @@ export class MailService {
             actionLabel?: string | null;
             settingsPath: string;
             /**
+             * Replaces the "You get this because {eventTitle} is on for Email." line, for
+             * an email that no switch causes. Plain text, already in the recipient's language.
+             */
+            reason?: string;
+            /**
              * The language stored for the recipient's account; none means English. Only the
              * e-mail around them is translated: title and message come from their producer.
              */
@@ -773,11 +777,14 @@ export class MailService {
             },
             NOTIFICATION_TEXT,
         );
+        const mailContext = context.reason
+            ? withOwnSentence(written, 'reason', context.reason)
+            : written.context;
         const mail = {
             to: recipient,
             subject: written.subject,
             template: 'notification',
-            context: written.context,
+            context: mailContext,
         };
         if (options.strict) {
             await this.mailerService.sendMail(mail, { ...PERSONAL_MAIL, strict: true });

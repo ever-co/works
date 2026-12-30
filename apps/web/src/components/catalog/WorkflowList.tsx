@@ -7,8 +7,13 @@ import { useRelativeTimeText } from '@/components/ui/show-datetime';
 import { Link, useRouter } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { useLostStartToast } from '@/lib/hooks/use-lost-start-toast';
+import { isLostAnswer } from '@/lib/lost-answer';
 import { reactivateWorkflowAction, runWorkflowAction } from '@/app/actions/workflows';
 import type { CatalogWorkflowCard } from './catalog-data';
+import { StopWorkflowRunButton } from './StopWorkflowRun';
+import { useStopWorkflowRun } from './use-stop-workflow-run';
 
 type RowFeedback = { tone: 'ok' | 'error'; text: string };
 
@@ -22,10 +27,13 @@ const STATUS_TONE: Record<CatalogWorkflowCard['status'], string> = {
  * Saved workflow graphs with their status, size, run count and last run.
  * `Run` starts a run over the existing workflow API and shows the queued run
  * id as soon as it is accepted; an archived workflow offers `Reactivate`
- * instead, since running one is refused.
+ * instead, since running one is refused. A workflow whose run waits or runs
+ * offers `Stop` for the newest of them.
  */
 export function WorkflowList({ workflows }: { workflows: readonly CatalogWorkflowCard[] }) {
     const t = useTranslations('dashboard.catalogPage.workflows');
+    const answerOf = useAnswerOf();
+    const tellLostStart = useLostStartToast();
     const relativeTimeText = useRelativeTimeText();
     const router = useRouter();
     const [pendingId, setPendingId] = useState<string | null>(null);
@@ -35,11 +43,19 @@ export function WorkflowList({ workflows }: { workflows: readonly CatalogWorkflo
     const setRowFeedback = (id: string, value: RowFeedback) =>
         setFeedback((current) => ({ ...current, [id]: value }));
 
+    const { stop, stoppingRunId } = useStopWorkflowRun((request, value) =>
+        setRowFeedback(request.workflowId, value),
+    );
+
     const run = (workflow: CatalogWorkflowCard) => {
         setPendingId(workflow.id);
         startTransition(async () => {
-            const result = await runWorkflowAction(workflow.id);
+            const result = await answerOf(runWorkflowAction(workflow.id));
             setPendingId(null);
+            if (isLostAnswer(result)) {
+                tellLostStart(result.error, () => router.refresh());
+                return;
+            }
             if (result.success) {
                 // The API records a run even when the job runtime refuses it,
                 // and marks that run failed rather than leaving it queued.
@@ -65,8 +81,14 @@ export function WorkflowList({ workflows }: { workflows: readonly CatalogWorkflo
     const reactivate = (workflow: CatalogWorkflowCard) => {
         setPendingId(workflow.id);
         startTransition(async () => {
-            const result = await reactivateWorkflowAction(workflow.id);
+            const result = await answerOf(reactivateWorkflowAction(workflow.id), {
+                canRepeat: true,
+            });
             setPendingId(null);
+            if (isLostAnswer(result)) {
+                setRowFeedback(workflow.id, { tone: 'error', text: result.error });
+                return;
+            }
             if (result.success) {
                 router.refresh();
             } else {
@@ -86,6 +108,7 @@ export function WorkflowList({ workflows }: { workflows: readonly CatalogWorkflo
             {workflows.map((workflow) => {
                 const row = feedback[workflow.id];
                 const busy = pendingId === workflow.id;
+                const activeRun = workflow.activeRun ?? null;
                 return (
                     <li
                         key={workflow.id}
@@ -94,7 +117,8 @@ export function WorkflowList({ workflows }: { workflows: readonly CatalogWorkflo
                         className="flex flex-wrap items-center gap-3 px-4 py-3"
                     >
                         <GitFork className="h-4 w-4 shrink-0 text-text-muted" aria-hidden="true" />
-                        <div className="min-w-0 flex-1">
+                        {/* On a phone, Stop leaves no room for the name: let the buttons wrap. */}
+                        <div className={cn('min-w-0 flex-1', activeRun && 'min-w-40')}>
                             <Link
                                 href={ROUTES.DASHBOARD_CATALOG_WORKFLOW(workflow.id)}
                                 data-catalog-card
@@ -110,6 +134,7 @@ export function WorkflowList({ workflows }: { workflows: readonly CatalogWorkflo
                                           when: relativeTimeText(workflow.lastRunAt),
                                       })
                                     : t('neverRun')}
+                                {activeRun && <> · {t(`runStatus.${activeRun.status}`)}</>}
                             </p>
                             {row && (
                                 <p
@@ -133,6 +158,19 @@ export function WorkflowList({ workflows }: { workflows: readonly CatalogWorkflo
                         >
                             {t(`status.${workflow.status}`)}
                         </span>
+                        {activeRun && (
+                            <StopWorkflowRunButton
+                                name={workflow.name}
+                                stopping={stoppingRunId === activeRun.id}
+                                onStop={() =>
+                                    void stop({
+                                        workflowId: workflow.id,
+                                        runId: activeRun.id,
+                                        nodeCount: workflow.nodeCount,
+                                    })
+                                }
+                            />
+                        )}
                         {workflow.status === 'archived' ? (
                             <button
                                 type="button"

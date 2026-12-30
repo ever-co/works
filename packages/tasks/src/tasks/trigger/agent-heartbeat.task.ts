@@ -1,6 +1,7 @@
 import { task } from '@trigger.dev/sdk';
 import { Logger, type INestApplicationContext } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
+import { effectiveRunTimeLimitSeconds, runJobMaxDurationSeconds } from '@ever-works/contracts';
 import { config } from '@ever-works/agent/config';
 import { AgentRepository, AgentRunRepository } from '@ever-works/agent/database';
 import {
@@ -9,12 +10,14 @@ import {
     computeNextHeartbeat,
     isScheduledCadence,
     nextHeartbeatAfterBudgetRefusal,
+    type AgentRunContext,
     type AgentRunExecuteResult,
 } from '@ever-works/agent/agents';
 import { TriggerInternalModule } from '../../trigger/worker/modules/trigger-internal.module';
 import { createTriggerLogger } from '../../trigger/worker/trigger-logger';
 // Security: import assertUuid to validate Trigger.dev payload fields before any DB access
 import { assertUuid } from '../../trigger/worker/utils/assert-uuid.utils';
+import { executeWithinTimeLimit } from '../../trigger/worker/utils/run-time-limit.utils';
 
 export interface AgentHeartbeatPayload {
     agentId: string;
@@ -243,7 +246,7 @@ async function laterClaimAnswer(runId: string, question: () => Promise<boolean>)
  */
 export const agentHeartbeatTask = task<'agent-heartbeat', AgentHeartbeatPayload>({
     id: 'agent-heartbeat',
-    maxDuration: config.agents.getMaxRunDurationSeconds(),
+    maxDuration: runJobMaxDurationSeconds(config.agents.getMaxRunDurationSeconds()),
     onFailure: async ({ payload, error }) => {
         if (!payload) return;
         // Security: validate payload IDs before any DB access (defense-in-depth, mirrors createTaskContext)
@@ -401,6 +404,7 @@ export const agentHeartbeatTask = task<'agent-heartbeat', AgentHeartbeatPayload>
                 };
             }
 
+            const claimedAt = Date.now();
             const claimed = await runs.markStarted(run.id, ctx?.run?.id ?? null);
             // Honour the CAS: markStarted returns false when the row went terminal
             // first — a user cancel, or the stuck-run sweeper reaping it. Executing
@@ -411,7 +415,7 @@ export const agentHeartbeatTask = task<'agent-heartbeat', AgentHeartbeatPayload>
             if (!claimed) {
                 return { status: 'skipped', reason: 'run-already-terminal', runId: run.id };
             }
-            const result = await runner.execute({
+            const context: AgentRunContext = {
                 runId: run.id,
                 agentId: agent.id,
                 userId: payload.userId,
@@ -430,6 +434,16 @@ export const agentHeartbeatTask = task<'agent-heartbeat', AgentHeartbeatPayload>
                 // row run with the agent's full tool surface. An ordinary
                 // row has no scope and the call is unchanged.
                 ...(run.delegationScope ? { delegationScope: run.delegationScope } : {}),
+            };
+            const { result } = await executeWithinTimeLimit({
+                runs,
+                runId: run.id,
+                claimedAt,
+                limitSeconds: effectiveRunTimeLimitSeconds(
+                    agent.maxRunDurationSeconds,
+                    config.agents.getMaxRunDurationSeconds(),
+                ),
+                execute: () => runner.execute(context),
             });
 
             if (result.status === 'assembled') {

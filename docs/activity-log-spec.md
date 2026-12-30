@@ -256,7 +256,7 @@ Activities will be logged by **subscribing to existing events** where possible, 
 | `plugin-operations.service.ts` → disable        | `plugin_disabled`          | "Disabled Tavily plugin"                     |
 | `plugins.controller.ts` → update settings       | `plugin_configured`        | "Updated OpenAI plugin settings"             |
 | `work-lifecycle.service.ts` → update            | `work_updated`             | "Updated work: Tech Startups"                |
-| `work-lifecycle.service.ts` → delete            | `work_deleted`             | "Deleted work: Tech Startups"                |
+| `work-lifecycle.service.ts` → delete            | `work_deleted`             | "Deleted Work: Tech Startups"                |
 | `work-schedule.service.ts` → create             | `schedule_created`         | "Created weekly schedule for Tech Startups"  |
 | `work-schedule.service.ts` → update             | `schedule_updated`         | "Updated schedule for Tech Startups"         |
 | `work-schedule.service.ts` → delete             | `schedule_deleted`         | "Deleted schedule for Tech Startups"         |

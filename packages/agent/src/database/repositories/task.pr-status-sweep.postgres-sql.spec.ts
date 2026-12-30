@@ -33,9 +33,8 @@ describe('TaskRepository — Postgres SQL of the PR-status sweep', () => {
         await (dataSource as unknown as { buildMetadatas(): Promise<void> }).buildMetadatas();
         allColumns = dataSource
             .getMetadata(Task)
-            .columns.map(
-                (column) => `"task"."${column.databaseName}" AS "task_${column.databaseName}"`,
-            )
+            .columns.filter((column) => column.isSelect)
+            .map((column) => `"task"."${column.databaseName}" AS "task_${column.databaseName}"`)
             .join(', ');
         tasks = new TaskRepository(dataSource.getRepository(Task));
     });

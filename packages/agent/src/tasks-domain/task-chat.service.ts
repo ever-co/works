@@ -18,6 +18,7 @@ import { AgentRunRepository } from '../database/repositories/agent-run.repositor
 import { ownershipScopeOf, type OwnershipScope } from '../database/ownership-scope';
 import {
     TaskChatMessage,
+    type TaskChatAttachmentRef,
     type TaskChatAuthorType,
     type TaskChatMessageParams,
 } from '../entities/task-chat-message.entity';
@@ -25,7 +26,22 @@ import type { Task, TaskExternalAuthor } from '../entities/task.entity';
 import { ActivityLogService } from '../activity-log/activity-log.service';
 import { ActivityActionType, ActivityStatus } from '../entities/activity-log.types';
 import { assertTaskChatBody } from './task-chat-body';
+import { ChatAuthorNames, chatAuthorNamesFrom } from './task-chat-author-names';
+import { TaskMentionPeopleService } from './task-mention-people.service';
+import { TaskNotificationService } from './task-notification.service';
+import { UserRepository } from '../database/repositories/user.repository';
+import { AgentRepository } from '../database/repositories/agent.repository';
+import { WorkKnowledgeUploadRepository } from '../database/repositories/work-knowledge-upload.repository';
 import { optionalTextWithoutNul } from '../utils/sanitize.util';
+import type { AttachedFile } from '../utils/attached-files';
+import {
+    chatFilesToStore,
+    describeChatFiles,
+    hasNamedFile,
+    readChatUploads,
+    type TaskChatAttachmentView,
+} from './task-chat-files';
+import type { TaskInputUpload } from './task-input-files';
 import { AGENT_CHAT_REPLY_DISPATCHER, type AgentChatReplyDispatcher } from './task-dispatcher';
 import { RUN_STEERING_PORT, type RunSteeringPort } from './run-steering-port';
 import {
@@ -67,6 +83,26 @@ const EDIT_WINDOW_MS = 5 * 60_000;
 const MENTION_RE = /@([a-z0-9-]{1,80})\b/g;
 const KB_LINK_RE = /\[\[([^\]]{1,200})\]\]/g;
 
+/** How many of a Task's last messages with files a run can open the files of. */
+const OPENABLE_FILE_MESSAGES = 50;
+
+/**
+ * A chat message as the Task page lists it, with its author's name when there is one and what is
+ * known of its files.
+ */
+export type NamedTaskChatMessage = TaskChatMessage & {
+    authorName?: string;
+    authorDeleted?: true;
+    attachments?: TaskChatAttachmentView[] | null;
+};
+
+export interface ListTaskChatOptions {
+    limit?: number;
+    offset?: number;
+    /** The last `limit` messages of the thread instead of a page from its start. */
+    newest?: boolean;
+}
+
 export interface PostChatInput {
     taskId: string;
     /**
@@ -78,7 +114,8 @@ export interface PostChatInput {
     /** Required for every author type except `'system'`, whose posts carry none. */
     authorId: string | null;
     body: string;
-    attachments?: { uploadId: string }[];
+    /** Uploads of the Task's Work. */
+    attachments?: TaskChatAttachmentRef[];
     /** EW-P1-2: display attribution for an `'integration'` author (ignored otherwise). */
     externalAuthor?: TaskExternalAuthor | null;
     /**
@@ -108,8 +145,24 @@ export interface MentionLookups {
     ownedAgentSlugs?: Map<string, string>;
     /** Usernames the user can mention — map<slug, userId>. */
     knownUserSlugs?: Map<string, string>;
+    /** Look the message's names up among the people who may read the Task. */
+    mentionPeople?: boolean;
     /** KB doc slugs the user can reach — map<slug, kbDocumentId>. */
     knownKbSlugs?: Map<string, string>;
+}
+
+/** What a message tells the Agent it goes to. */
+interface SentMessage {
+    body: string;
+    attachedFiles?: readonly AttachedFile[];
+}
+
+/** The ids of the people among a message's mentions. */
+function mentionedPeople(mentions: ReadonlyArray<{ type: string; id?: string }>): string[] {
+    return mentions.flatMap((mention) => {
+        if (mention.type !== 'user' || !mention.id) return [];
+        return [mention.id];
+    });
 }
 
 @Injectable()
@@ -160,37 +213,109 @@ export class TaskChatService {
         @Optional()
         @Inject(TASK_QUESTION_ANSWER_PORT)
         private readonly questionAnswers?: TaskQuestionAnswerPort,
+        // The names of comment authors on the Task page. Appended LAST + @Optional()
+        // (positional-spec arity rule); unbound, comments are listed without names.
+        @Optional() private readonly users?: UserRepository,
+        @Optional() private readonly agents?: AgentRepository,
+        // Mentioning a person, and telling them. Appended LAST + @Optional() (positional-spec
+        // arity rule); unbound, a person's name in a message stays plain text.
+        @Optional() private readonly mentionPeople?: TaskMentionPeopleService,
+        @Optional() private readonly notifications?: TaskNotificationService,
+        // The files of messages. Appended LAST + @Optional() (positional-spec arity rule);
+        // unbound, a file is stored and listed by its id alone.
+        @Optional() private readonly workUploads?: WorkKnowledgeUploadRepository,
     ) {}
 
     async list(
         userId: string,
         taskId: string,
-        opts: { limit?: number; offset?: number } = {},
+        opts: ListTaskChatOptions = {},
         ownershipScope?: OwnershipScope,
-    ): Promise<TaskChatMessage[]> {
-        await this.requireReadableTask(userId, taskId, ownershipScope);
-        return this.messages.findByTaskId(taskId, opts.limit ?? 50, opts.offset ?? 0);
+    ): Promise<NamedTaskChatMessage[]> {
+        const task = await this.requireReadableTask(userId, taskId, ownershipScope);
+        const limit = opts.limit ?? 50;
+        const messages = opts.newest
+            ? await this.messages.findNewestByTaskId(taskId, limit)
+            : await this.messages.findByTaskId(taskId, limit, opts.offset ?? 0);
+        const named = await this.withAuthorNames(messages);
+        return describeChatFiles(named, task, this.workUploads);
+    }
+
+    /** The files people sent in the chat of a Task the person may read, newest first. */
+    async listChatUploads(
+        userId: string,
+        taskId: string,
+        ownershipScope?: OwnershipScope,
+    ): Promise<TaskInputUpload[]> {
+        const task = await this.requireReadableTask(userId, taskId, ownershipScope);
+        if (!task.workId || !this.workUploads) return [];
+        const messages = await this.messages.findNewestWithAttachments(
+            task.id,
+            OPENABLE_FILE_MESSAGES,
+        );
+        return readChatUploads(messages, task, this.workUploads);
+    }
+
+    /**
+     * The messages, each with `authorName` when the app has a name to show for its author:
+     * a person's display name, else their username, never an e-mail address, or an Agent's
+     * name. `authorDeleted` marks an author the account no longer has.
+     */
+    async withAuthorNames(messages: TaskChatMessage[]): Promise<NamedTaskChatMessage[]> {
+        const names = chatAuthorNamesFrom(this.users, this.agents);
+        const named: NamedTaskChatMessage[] = [];
+        for (const message of messages) {
+            named.push(await this.withAuthorName(message, names));
+        }
+        return named;
+    }
+
+    private async withOwnAuthorName(message: TaskChatMessage): Promise<NamedTaskChatMessage> {
+        const [named] = await this.withAuthorNames([message]);
+        return named;
+    }
+
+    private async withOwnFiles(message: TaskChatMessage, task: Task): Promise<TaskChatMessage> {
+        const [described] = await describeChatFiles([message], task, this.workUploads);
+        return described;
+    }
+
+    private async withAuthorName(
+        message: TaskChatMessage,
+        names: ChatAuthorNames,
+    ): Promise<NamedTaskChatMessage> {
+        const authorName = await names.nameOf(message.authorType, message.authorId);
+        if (authorName) {
+            return { ...message, authorName };
+        }
+        const deleted = await names.isGone(message.authorType, message.authorId);
+        if (deleted) {
+            return { ...message, authorDeleted: true };
+        }
+        return message;
     }
 
     async post(
         userId: string,
         input: PostChatInput,
-        lookups: MentionLookups = {},
+        requestedLookups: MentionLookups = {},
         ownershipScope?: OwnershipScope,
-    ): Promise<TaskChatMessage> {
+    ): Promise<NamedTaskChatMessage> {
         const { task, owned } = await this.resolveReadableTask(
             userId,
             input.taskId,
             ownershipScope,
         );
         const body = optionalTextWithoutNul(input.body);
-        this.assertBody(body);
+        const attachments = await chatFilesToStore(input.attachments, task, this.workUploads);
+        this.assertBody(body, attachments);
         const authorId = input.authorType === 'system' ? (input.authorId ?? null) : input.authorId;
         if (!authorId && input.authorType !== 'system') {
             throw new BadRequestException('A chat message needs an author.');
         }
         const messageKey = this.normalizeMessageKey(input.messageKey);
 
+        const lookups = await this.withPeople(requestedLookups, body, task, userId);
         const mentions = this.parseMentions(body, lookups);
 
         const data: Partial<TaskChatMessage> = {
@@ -205,8 +330,7 @@ export class TaskChatService {
                     ? input.messageParams
                     : null,
             mentions: mentions.records.length > 0 ? mentions.records : null,
-            attachments:
-                input.attachments && input.attachments.length > 0 ? input.attachments : null,
+            attachments,
             externalAuthor:
                 input.authorType === 'integration' && input.externalAuthor
                     ? input.externalAuthor
@@ -267,6 +391,9 @@ export class TaskChatService {
                 },
             });
         }
+        if (input.authorType === 'user') {
+            this.tellMentionedPeople(task, row.id, userId, mentionedPeople(mentions.records));
+        }
 
         // Phase 15.4 dispatch hook: for every @agent mention that
         // resolved, fan out an agent-chat-reply Trigger.dev run. Dedup
@@ -291,9 +418,17 @@ export class TaskChatService {
         // Only a message the Task chat route marked as a person's own (`answersParkedQuestion`):
         // `authorType: 'user'` alone also covers platform and external posts made in the
         // owner's name (inbound email, triage, event lines), which must never answer.
+        const described = await this.withOwnFiles(row, task);
+        const attachedFiles = described.attachments ?? undefined;
         const answeredBy =
             owned && input.authorType === 'user' && input.answersParkedQuestion === true
-                ? await this.tryAnswerParkedQuestion(userId, task.id, body, mentions, lookups)
+                ? await this.tryAnswerParkedQuestion(
+                      userId,
+                      task.id,
+                      { body, attachedFiles },
+                      mentions,
+                      lookups,
+                  )
                 : null;
         if (this.chatDispatcher && owned) {
             const agentMentions = mentions.records.filter(
@@ -308,7 +443,7 @@ export class TaskChatService {
                             task.id,
                             mention.id,
                             userId,
-                            body,
+                            { body, attachedFiles },
                             ownershipScopeOf(task),
                         )
                     ) {
@@ -444,7 +579,7 @@ export class TaskChatService {
                 );
             }
         }
-        return row;
+        return this.withOwnAuthorName(described);
     }
 
     async edit(
@@ -457,7 +592,7 @@ export class TaskChatService {
         // wrote (`authorType: 'integration'`, author = its key) with no edit
         // window. Appended LAST; absent, the rules below are unchanged.
         integrationAuthorId?: string,
-    ): Promise<TaskChatMessage> {
+    ): Promise<NamedTaskChatMessage> {
         const msg = await this.messages.findById(messageId);
         if (!msg) throw new NotFoundException(`Chat message ${messageId} not found.`);
 
@@ -489,17 +624,18 @@ export class TaskChatService {
         ownedTask: Task,
         newBody: string,
         lookups: MentionLookups,
-    ): Promise<TaskChatMessage> {
+    ): Promise<NamedTaskChatMessage> {
         const messageId = msg.id;
         const body = optionalTextWithoutNul(newBody);
-        this.assertBody(body);
+        this.assertBody(body, msg.attachments);
 
         // Review-fix I3: re-parse mentions on edit AND persist the
         // updated `mentions` JSON column + refresh `task_kb_mentions`.
         // The previous version called parseMentions and discarded the
         // result, defeating the "keeps materialized references honest"
         // intent.
-        const reparsed = this.parseMentions(body, lookups);
+        const known = await this.withPeople(lookups, body, ownedTask, msg.authorId);
+        const reparsed = this.parseMentions(body, known);
 
         const nextMentions = reparsed.records.length > 0 ? reparsed.records : null;
         const publisher = this.domainEvents;
@@ -540,9 +676,16 @@ export class TaskChatService {
             }
         }
 
+        if (msg.authorType === 'user' && msg.authorId) {
+            const before = new Set(mentionedPeople(msg.mentions ?? []));
+            const added = mentionedPeople(reparsed.records).filter((id) => !before.has(id));
+            this.tellMentionedPeople(ownedTask, messageId, msg.authorId, added);
+        }
+
         const refreshed = await this.messages.findById(messageId);
         if (!refreshed) throw new NotFoundException(`Chat message ${messageId} vanished.`);
-        return refreshed;
+        const described = await this.withOwnFiles(refreshed, ownedTask);
+        return this.withOwnAuthorName(described);
     }
 
     /**
@@ -646,6 +789,58 @@ export class TaskChatService {
     // ── internals ─────────────────────────────────────────────────
 
     /**
+     * The lookups with the people `body` names, when the caller may mention people. For the
+     * Task's owner a short name shared by an Agent and a person reaches the Agent; an Agent of
+     * anybody else starts no run here, so for them it reaches the person. A failed read leaves
+     * the names as plain text: it must never lose the message.
+     */
+    private async withPeople(
+        lookups: MentionLookups,
+        body: string,
+        task: Task,
+        writerId: string | null,
+    ): Promise<MentionLookups> {
+        if (!lookups.mentionPeople || !this.mentionPeople) return lookups;
+        const agents = [...(lookups.ownedAgentSlugs ?? [])];
+        const agentsGoFirst = task.userId === writerId;
+        const taken = agentsGoFirst ? lookups.ownedAgentSlugs : undefined;
+        try {
+            const knownUserSlugs = await this.mentionPeople.mentionedIn(body, task, taken);
+            const ownedAgentSlugs = new Map(agents.filter(([slug]) => !knownUserSlugs.has(slug)));
+            return { ...lookups, ownedAgentSlugs, knownUserSlugs };
+        } catch (err) {
+            this.logger.warn(`Task ${task.id}: the people mentioned could not be read: ${err}`);
+            return lookups;
+        }
+    }
+
+    /** Tell each person a message mentions, never its author. */
+    private tellMentionedPeople(
+        task: Task,
+        messageId: string,
+        authorId: string,
+        personIds: string[],
+    ): void {
+        const recipients = personIds.filter((id) => id !== authorId);
+        if (recipients.length === 0) return;
+        void this.notifications
+            ?.emit(
+                'task_mentioned',
+                {
+                    taskId: task.id,
+                    taskSlug: task.slug,
+                    taskTitle: task.title,
+                    actorUserId: authorId,
+                    extra: { messageId },
+                },
+                recipients,
+            )
+            .catch((err) =>
+                this.logger.warn(`Task ${task.id}: a mention could not be sent: ${err}`),
+            );
+    }
+
+    /**
      * A person's chat message as the answer to the Task's parked owner question.
      *
      * Offered to the answer port, which applies every rule (the poster owns the
@@ -661,7 +856,7 @@ export class TaskChatService {
     private async tryAnswerParkedQuestion(
         userId: string,
         taskId: string,
-        body: string,
+        message: SentMessage,
         mentions: ReturnType<TaskChatService['parseMentions']>,
         lookups: MentionLookups,
     ): Promise<string | null> {
@@ -670,7 +865,8 @@ export class TaskChatService {
             const outcome = await this.questionAnswers.answerParkedQuestion({
                 taskId,
                 userId,
-                text: body,
+                text: message.body,
+                attachedFiles: message.attachedFiles,
                 mentionedAgentIds: mentions.records
                     .filter((m) => m.type === 'agent' && typeof m.id === 'string')
                     .map((m) => m.id as string),
@@ -749,7 +945,7 @@ export class TaskChatService {
         taskId: string,
         agentId: string,
         userId: string,
-        body: string,
+        message: SentMessage,
         ownershipScope: OwnershipScope,
     ): Promise<boolean> {
         if (!this.steering || !this.runs) return false;
@@ -779,7 +975,12 @@ export class TaskChatService {
                 );
                 return true;
             }
-            const outcome = await this.steering.steer({ runId: live.id, userId, message: body });
+            const outcome = await this.steering.steer({
+                runId: live.id,
+                userId,
+                message: message.body,
+                attachedFiles: message.attachedFiles,
+            });
             if (outcome.dispatched !== 'injected') return false;
             this.logger.log(
                 `Task ${taskId}: steered live run ${live.id} for agent ${agentId} instead of dispatching a second run.`,
@@ -840,8 +1041,11 @@ export class TaskChatService {
         return key;
     }
 
-    private assertBody(body: string): void {
-        assertTaskChatBody(body);
+    private assertBody(
+        body: string,
+        attachments: readonly TaskChatAttachmentRef[] | null | undefined,
+    ): void {
+        assertTaskChatBody(body, hasNamedFile(attachments));
     }
 
     /**

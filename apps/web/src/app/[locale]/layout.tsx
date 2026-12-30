@@ -1,15 +1,16 @@
 import type { Metadata } from 'next';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { notFound } from 'next/navigation';
-import Script from 'next/script';
 import { routing } from '@/i18n/routing';
 import { Toaster } from 'sonner';
 
 import './globals.css';
 import { themeInitScript } from '@/lib/theme-init';
+import { StoredTheme } from '@/components/stored-theme';
 import { TopLoader } from '@/components/ui/top-loader';
 import { APP_NAME, localeDirection } from '@/lib/constants';
 import { PostHogProvider } from '@/components/posthog/PostHogProvider';
+import { PageTimeZoneProvider } from '@/components/time-zone/PageTimeZone';
 
 export const metadata: Metadata = {
     title: {
@@ -37,16 +38,16 @@ export default async function RootLayout({
 
     return (
         <html lang={locale} dir={localeDirection(locale)} suppressHydrationWarning>
+            <head>
+                {/* A plain tag: `next/script` keeps its text back until the bundles are there. */}
+                <script id="theme-init" dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+            </head>
             <body className="antialiased" suppressHydrationWarning>
-                <Script
-                    id="theme-init"
-                    strategy="beforeInteractive"
-                    dangerouslySetInnerHTML={{ __html: themeInitScript }}
-                />
+                <StoredTheme />
                 <TopLoader />
                 <NextIntlClientProvider>
                     <PostHogProvider>
-                        {children}
+                        <PageTimeZoneProvider>{children}</PageTimeZoneProvider>
                         <Toaster
                             position="top-right"
                             theme="system"

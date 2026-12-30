@@ -18,7 +18,8 @@ import type { Skill } from '@/lib/api/skills';
 import { NewSkillDialog } from './NewSkillDialog';
 
 const { newPage, detail } = messages.dashboard.skillsPage;
-const createSkill = () => Promise.resolve({ id: 'skill-1' } as Skill);
+const createSkill = () =>
+    Promise.resolve({ success: true as const, skill: { id: 'skill-1' } as Skill });
 
 function renderInGerman(ideas: { id: string; label: string }[]) {
     render(

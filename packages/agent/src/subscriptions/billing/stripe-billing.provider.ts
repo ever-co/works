@@ -16,6 +16,7 @@ import {
     type BillingInvoiceSnapshot,
     type BillingPortalRequest,
     type BillingPortalSession,
+    type BillingProviderFailure,
     type BillingSubscriptionSnapshot,
     type BillingWebhookEvent,
     type BillingWebhookEventKind,
@@ -511,10 +512,16 @@ export class StripeBillingProvider extends BillingProvider {
      * changes, the sync script moves the lookup_key onto a NEW price
      * (`transfer_lookup_key`), so a long-lived process could hold a stale id — which is exactly the
      * behaviour we want for in-flight checkouts, and is corrected on the next deploy.
+     *
+     * A lookup that failed answers `null` too. `failures` collects the error, for a caller without
+     * an inline price that has to say why it stops.
      */
     private readonly priceIdByLookupKey = new Map<string, string | null>();
 
-    private async resolvePriceId(lookupKey: string | null | undefined): Promise<string | null> {
+    private async resolvePriceId(
+        lookupKey: string | null | undefined,
+        failures: unknown[] = [],
+    ): Promise<string | null> {
         if (!nonEmpty(lookupKey)) return null;
         const key = lookupKey as string;
 
@@ -527,6 +534,7 @@ export class StripeBillingProvider extends BillingProvider {
             const found = await stripe.prices.list({ lookup_keys: [key], active: true, limit: 1 });
             resolved = found.data[0]?.id ?? null;
         } catch (error) {
+            failures.push(error);
             // A lookup failure must not take a purchase down — fall back to the inline price.
             this.logger.warn(
                 `Could not resolve Stripe price for lookup_key "${key}"; falling back to an inline price`,
@@ -652,7 +660,10 @@ export class StripeBillingProvider extends BillingProvider {
                     BILLING_PROVIDER_ERROR_CODES.CHECKOUT_SESSION_NOT_FOUND,
                 );
             }
-            throw new BillingProviderError('Checkout session could not be read');
+            throw new BillingProviderError(
+                'Checkout session could not be read',
+                billingProviderFailureOf(error) ?? undefined,
+            );
         }
 
         const meta = session.metadata ?? {};
@@ -999,12 +1010,13 @@ export class StripeBillingProvider extends BillingProvider {
         request: MeteredSubscriptionRequest,
     ): Promise<BillingSubscriptionSnapshot> {
         const stripe = this.requireClient();
-        const priceId = await this.resolvePriceId(request.lookupKey);
+        const failures: unknown[] = [];
+        const priceId = await this.resolvePriceId(request.lookupKey, failures);
         if (!priceId) {
             throw new BillingProviderError(
                 `Pay-as-you-go price "${request.lookupKey}" is not available in this Stripe account. ` +
                     'Run scripts/stripe-sync-catalog.mjs to publish the catalog (meter + metered price).',
-                'payg-price-missing',
+                billingProviderFailureOf(failures[0]) ?? 'payg-price-missing',
             );
         }
         const subscription = await stripe.subscriptions.create(
@@ -1064,25 +1076,24 @@ export class StripeBillingProvider extends BillingProvider {
     async updateSeatQuantity(request: SeatQuantityRequest): Promise<BillingSubscriptionSnapshot> {
         const stripe = this.requireClient();
         const quantity = Math.max(0, Math.floor(request.quantity));
+        const subscription = await stripe.subscriptions.retrieve(request.subscriptionId);
+        const seatItemId = seatItemIdOf(subscription, request.seatItemId);
 
-        if (request.seatItemId) {
+        if (seatItemId) {
             if (quantity === 0) {
-                await stripe.subscriptionItems.del(request.seatItemId);
+                await stripe.subscriptionItems.del(seatItemId);
             } else {
-                await stripe.subscriptionItems.update(request.seatItemId, { quantity });
+                await stripe.subscriptionItems.update(seatItemId, { quantity });
             }
             return this.retrieveSubscriptionSnapshot(request.subscriptionId);
         }
 
         if (quantity === 0) {
             // Nothing to add and nothing to remove.
-            return this.retrieveSubscriptionSnapshot(request.subscriptionId);
+            return toSubscriptionSnapshot(subscription);
         }
 
-        const subscription = await stripe.subscriptions.retrieve(request.subscriptionId);
-        const basePrice = subscription.items.data.find(
-            (item) => !item.price.lookup_key?.includes('_seat_'),
-        )?.price;
+        const basePrice = subscription.items.data.find((item) => !isSeatItem(item))?.price;
         const lookupKey = basePrice?.lookup_key ?? '';
         const interval = lookupKey.endsWith('_annual')
             ? 'annual'
@@ -1100,12 +1111,13 @@ export class StripeBillingProvider extends BillingProvider {
             );
         }
         const seatLookupKey = request.seatLookupKeys[interval];
-        const seatPriceId = await this.resolvePriceId(seatLookupKey);
+        const failures: unknown[] = [];
+        const seatPriceId = await this.resolvePriceId(seatLookupKey, failures);
         if (!seatPriceId) {
             throw new BillingProviderError(
                 `Seat price "${seatLookupKey}" is not available in this Stripe account. ` +
                     'Run scripts/stripe-sync-catalog.mjs to publish the catalog.',
-                'seat-price-missing',
+                billingProviderFailureOf(failures[0]) ?? 'seat-price-missing',
             );
         }
         await stripe.subscriptionItems.create({
@@ -1662,10 +1674,13 @@ export class StripeBillingProvider extends BillingProvider {
         let method: Stripe.PaymentMethod;
         try {
             method = await stripe.paymentMethods.retrieve(paymentMethodRef);
-        } catch {
-            // Unknown reference — never echo the provider message, it can
-            // quote the requested id back into our logs/response.
-            return null;
+        } catch (error) {
+            // Never echo the provider message, it can quote the requested id
+            // back into our logs/response.
+            const failure = billingProviderFailureOf(error);
+            const isUnknownReference = !failure || isStripeResourceMissing(error);
+            if (isUnknownReference) return null;
+            throw new BillingProviderError('Payment method not found', failure);
         }
         if (asId(method.customer) !== customerId) {
             return null;
@@ -1718,6 +1733,31 @@ function isStripeResourceMissing(error: unknown): boolean {
         candidate.statusCode === 404 ||
         candidate.raw?.statusCode === 404
     );
+}
+
+/**
+ * Only the text of a card error is written for the person who pays. Null for every other error. The
+ * client puts the id of the request in front of `message`, so the text comes from the raw answer.
+ */
+export function payerTextOf(error: unknown): string | null {
+    if (!(error instanceof Error)) return null;
+    const { type, raw } = error as Error & { type?: unknown; raw?: { message?: string } };
+    if (type !== 'StripeCardError') return null;
+    return raw?.message || null;
+}
+
+/**
+ * Null when the error does not come from the provider's API. A lost connection carries no status,
+ * and a fault on the provider's side (5xx) says nothing about the change either.
+ */
+export function billingProviderFailureOf(error: unknown): BillingProviderFailure | null {
+    if (!error || typeof error !== 'object') return null;
+    const { type, statusCode } = error as { type?: unknown; statusCode?: unknown };
+    const isProviderError = typeof type === 'string' && type.startsWith('Stripe');
+    if (!isProviderError) return null;
+    const isRefusal = typeof statusCode === 'number' && statusCode < 500;
+    if (isRefusal) return BILLING_PROVIDER_ERROR_CODES.REFUSED;
+    return BILLING_PROVIDER_ERROR_CODES.NO_ANSWER;
 }
 
 /** The two fields we log from a Stripe error. Never the error object: it can echo request params. */
@@ -1920,13 +1960,22 @@ function subscriptionPeriodStart(subscription: Stripe.Subscription): Date | null
 }
 
 /**
+ * A repricing moves the lookup key onto a new price. Subscriptions keep the old price, which is
+ * then known only by the metadata the catalog gave it (`scripts/stripe-sync-catalog.mjs`).
+ */
+function isSeatItem(item: Stripe.SubscriptionItem): boolean {
+    const price = item.price as Stripe.Price | undefined;
+    if (price?.lookup_key?.includes('_seat_')) return true;
+    return price?.metadata?.ever_unit === 'seat';
+}
+
+/**
  * Seats the subscription bills for, read off its ITEMS (billing spec FR-26).
  *
  * A seat item is identified by its price's `lookup_key` carrying the `_seat_`
  * infix — the same convention the catalog emits
- * (`ever_works_<hosting>_<tier>_seat_<interval>`). Reading the key rather
- * than a hard-coded price id is what keeps this working after a repricing,
- * which moves the key onto a NEW price.
+ * (`ever_works_<hosting>_<tier>_seat_<interval>`) — or, once a repricing
+ * moved that key onto a NEW price, by the metadata of the old one.
  *
  * `null` when there is no seat item at all: that is "no extras bought", and
  * the caller resolves the plan's own `seatsIncluded` instead — reporting 0
@@ -1938,12 +1987,26 @@ function subscriptionSeatInfo(subscription: Stripe.Subscription): {
 } {
     const items = subscription.items?.data ?? [];
     for (const item of items) {
-        const lookupKey = (item.price as Stripe.Price | undefined)?.lookup_key ?? null;
-        if (typeof lookupKey === 'string' && lookupKey.includes('_seat_')) {
+        if (isSeatItem(item)) {
             return { extraSeats: item.quantity ?? 0, seatItemId: item.id };
         }
     }
     return { extraSeats: null, seatItemId: null };
+}
+
+/**
+ * The seat item to change. The stored id wins while the subscription still has that item, because
+ * a repricing takes the lookup key away from its price. Without it the subscription is searched:
+ * an earlier change can have reached the provider while its answer got lost, and a second item
+ * would be billed on top of the first.
+ */
+function seatItemIdOf(
+    subscription: Stripe.Subscription,
+    storedItemId: string | null | undefined,
+): string | null {
+    const items = subscription.items?.data ?? [];
+    const storedItem = items.find((item) => item.id === storedItemId);
+    return storedItem?.id ?? subscriptionSeatInfo(subscription).seatItemId;
 }
 
 function toSubscriptionSnapshot(subscription: Stripe.Subscription): BillingSubscriptionSnapshot {

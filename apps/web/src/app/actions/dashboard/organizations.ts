@@ -2,6 +2,7 @@
 
 import { gitProvidersAPI, GitOrganization } from '@/lib/api';
 import { getAuthFromCookie } from '@/lib/auth';
+import { signedOutMessage } from '@/lib/auth/signed-out-message';
 
 /**
  * Get organizations from the git provider (provider-agnostic)
@@ -16,7 +17,7 @@ export async function getGitProviderOrganizations(providerId: string): Promise<{
         return {
             success: false,
             organizations: [],
-            error: 'Not authenticated',
+            error: await signedOutMessage(),
         };
     }
 

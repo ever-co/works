@@ -32,6 +32,12 @@ vi.mock('@/app/actions/agents', () => ({
     cancelAgentRunAction: (...args: unknown[]) => cancelAgentRunAction(...args),
 }));
 
+vi.mock('@/app/actions/skills', () => ({
+    captureSkillFromRunAction: vi.fn(),
+    skillCaptureStatusAction: vi.fn(),
+    loadBindingTargetOptionsAction: vi.fn(async () => []),
+}));
+
 /**
  * Session detail (Feature K) — the drill-in client.
  *
@@ -114,6 +120,28 @@ afterEach(() => {
 });
 
 describe('SessionDetailClient', () => {
+    it('says why a run waits, and that its Agent is paused only while it is', () => {
+        const run = {
+            status: 'queued',
+            queuedReason: 'agent-paused',
+        } as AgentRunSessionDetail['run'];
+        const page = (isAgentPaused: boolean) => (
+            <SessionDetailClient
+                initialDetail={detail({ run })}
+                agentName="Builder"
+                taskTitle={null}
+                isAgentPaused={isAgentPaused}
+            />
+        );
+        const { unmount } = render(page(true));
+        const reason = screen.getByTestId('session-detail-queued-reason');
+        expect(reason).toHaveTextContent('agentPaused links.openTheAgent');
+        unmount();
+
+        render(page(false));
+        expect(screen.getByTestId('session-detail-queued-reason')).toHaveTextContent(/^other$/);
+    });
+
     it('renders the counts chips, the touched-file list and the captured timeline', () => {
         render(
             <SessionDetailClient
@@ -396,6 +424,23 @@ describe('SessionDetailClient', () => {
         expect(await screen.findByTestId('session-detail-control-error')).toHaveTextContent(
             'run already finished',
         );
+    });
+
+    it('says what to do when a production build hid why a control action failed', async () => {
+        const user = userEvent.setup();
+        cancelAgentRunAction.mockRejectedValue(
+            new Error('An error occurred in the Server Components render. The message is hidden.'),
+        );
+
+        render(
+            <SessionDetailClient initialDetail={detail()} agentName="Builder" taskTitle={null} />,
+        );
+
+        await user.click(screen.getByTestId('session-detail-cancel'));
+
+        const shown = await screen.findByTestId('session-detail-control-error');
+        expect(shown).toHaveTextContent('controlFailed');
+        expect(shown).not.toHaveTextContent('Server Components');
     });
 
     it('falls back to the changed-file COUNT when no explicit paths were captured', () => {

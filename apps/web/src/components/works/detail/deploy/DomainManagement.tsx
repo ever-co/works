@@ -13,6 +13,7 @@ import {
     removeDomain as removeDomainAction,
     verifyDomain as verifyDomainAction,
 } from '@/app/actions/dashboard/deploy';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import {
     Globe,
     Plus,
@@ -41,6 +42,7 @@ function DomainManagementContent({ work }: DomainManagementProps) {
     const t = useTranslations('dashboard.workDetail.deploy.domains');
     const [isPending, startTransition] = useTransition();
     const router = useRouter();
+    const answerOf = useAnswerOf();
     const [domains, setDomains] = useState<DeploymentDomain[] | null>(null);
     const [loadError, setLoadError] = useState<string | null>(null);
     const [newDomain, setNewDomain] = useState('');
@@ -49,14 +51,16 @@ function DomainManagementContent({ work }: DomainManagementProps) {
     useEffect(() => {
         let cancelled = false;
 
-        getDomains(work.id).then((result) => {
+        const load = answerOf(getDomains(work.id), { canRepeat: true });
+        void load.then((result) => {
             if (cancelled) return;
 
             if (result.success) {
                 setDomains(result.domains);
                 setLoadError(null);
             } else {
-                setDomains([]);
+                // A list that was read before stays: only this new reading failed.
+                setDomains((prev) => prev ?? []);
                 setLoadError(result.error ?? t('loadFailed'));
             }
         });
@@ -64,17 +68,19 @@ function DomainManagementContent({ work }: DomainManagementProps) {
         return () => {
             cancelled = true;
         };
-    }, [work.id, t]);
+    }, [work.id, t, answerOf]);
 
     const isLoading = domains === null;
     const visibleDomains = domains ?? [];
+    const hasDomains = visibleDomains.length > 0;
+    const isListEmpty = !isLoading && !loadError && !hasDomains;
 
     const handleAddDomain = () => {
         const domain = newDomain.trim();
         if (!domain) return;
 
         startTransition(async () => {
-            const result = await addDomainAction(work.id, domain);
+            const result = await answerOf(addDomainAction(work.id, domain));
             if (result.success && result.domain) {
                 setDomains((prev) => [...(prev ?? []), result.domain!]);
                 setNewDomain('');
@@ -93,7 +99,7 @@ function DomainManagementContent({ work }: DomainManagementProps) {
 
     const handleRemoveDomain = (domain: string) => {
         startTransition(async () => {
-            const result = await removeDomainAction(work.id, domain);
+            const result = await answerOf(removeDomainAction(work.id, domain));
             if (result.success) {
                 setDomains((prev) => (prev ?? []).filter((d) => d.name !== domain));
                 toast.success(t('removed'));
@@ -106,7 +112,9 @@ function DomainManagementContent({ work }: DomainManagementProps) {
 
     const handleVerifyDomain = (domain: string) => {
         startTransition(async () => {
-            const result = await verifyDomainAction(work.id, domain);
+            const result = await answerOf(verifyDomainAction(work.id, domain), {
+                canRepeat: true,
+            });
             if (result.success && result.domain) {
                 setDomains((prev) =>
                     (prev ?? []).map((d) => (d.name === domain ? result.domain! : d)),
@@ -193,18 +201,19 @@ function DomainManagementContent({ work }: DomainManagementProps) {
                     </div>
 
                     {/* Domain list */}
-                    {isLoading ? (
+                    {isLoading && (
                         <div className="flex items-center gap-2 text-text-secondary dark:text-text-secondary-dark text-sm py-4">
                             <Loader2 className="w-4 h-4 animate-spin" />
                             {t('loading')}
                         </div>
-                    ) : loadError ? (
-                        <p className="text-sm text-danger py-2">{loadError}</p>
-                    ) : visibleDomains.length === 0 ? (
+                    )}
+                    {loadError && <p className="text-sm text-danger py-2">{loadError}</p>}
+                    {isListEmpty && (
                         <p className="text-sm text-text-secondary dark:text-text-secondary-dark py-2">
                             {t('noDomains')}
                         </p>
-                    ) : (
+                    )}
+                    {hasDomains && (
                         <div className="space-y-2">
                             {visibleDomains.map((domain) => (
                                 <div

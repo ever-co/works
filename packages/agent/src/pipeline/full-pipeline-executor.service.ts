@@ -25,6 +25,8 @@ import { KbToolsFacadeAdapter } from '../services/kb-tools-facade.adapter';
 import { AgentMemoryFacadeService } from '../facades/agent-memory.facade';
 import { resolveMemoryRecall } from '../services/memory-recall';
 import { EnvironmentsService } from '../environments/environments.service';
+import { GeneratorSkillsService } from '../skills/generator-skills.service';
+import { resolveGeneratorSkillsSafe, withSkillsPrompt } from './with-generator-skills';
 
 /**
  * Executor for self-managed pipeline plugins.
@@ -64,6 +66,10 @@ export class FullPipelineExecutorService {
         // contract as the services above: absent = the carrier stays
         // undefined and plugins behave exactly as before Environments.
         @Optional() private readonly environmentsService?: EnvironmentsService,
+        // Skills feature: the skills switched on for the generation, handed to
+        // the plugin as `execContext.skillsPrompt`. Same optionality contract
+        // as the services above.
+        @Optional() private readonly generatorSkills?: GeneratorSkillsService,
     ) {}
 
     /**
@@ -75,10 +81,17 @@ export class FullPipelineExecutorService {
         work: WorkReference,
         request: GenerationRequest,
     ): Promise<KbContextBundleData | undefined> {
-        if (!this.knowledgeBaseService || !work.id) return undefined;
+        if (!work.id) return undefined;
+        if (!this.knowledgeBaseService) {
+            this.logger.warn(
+                `No KnowledgeBaseService in this process for work=${work.id}. Continuing without kbContext.`,
+            );
+            return undefined;
+        }
         try {
             return await this.knowledgeBaseService.resolveContext(work.id, {
                 query: request.prompt,
+                documentIds: request.knowledgeDocumentIds,
             });
         } catch (err) {
             this.logger.warn(
@@ -244,6 +257,11 @@ export class FullPipelineExecutorService {
         const kbContext = await this.resolveKbContextSafe(work, request);
         const kbTools = this.resolveKbToolsFacadeSafe(work);
         const memoryRecall = await this.resolveMemoryRecallSafe(work, request, options);
+        const skillsPrompt = await resolveGeneratorSkillsSafe(
+            this.generatorSkills,
+            work,
+            this.logger,
+        );
 
         try {
             // Environments — resolved INSIDE the try, unlike the
@@ -253,7 +271,7 @@ export class FullPipelineExecutorService {
             const runtimeEnvironment = await this.resolveRuntimeEnvironment(options);
 
             // Create execContext for the plugin to use facades
-            const execContext = this.facadeService.createStepExecutionContext(
+            const baseContext = this.facadeService.createStepExecutionContext(
                 work,
                 request.providers,
                 request.aiModel,
@@ -264,6 +282,7 @@ export class FullPipelineExecutorService {
                 memoryRecall,
                 runtimeEnvironment,
             );
+            const execContext = withSkillsPrompt(baseContext, skillsPrompt);
 
             // Delegate to the plugin's execute method with execContext
             const rawResult = await plugin.execute(

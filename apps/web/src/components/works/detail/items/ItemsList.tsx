@@ -4,21 +4,33 @@ import React, { useState, useMemo, useCallback, useRef, useEffect } from 'react'
 import { useVirtualizer } from '@tanstack/react-virtual';
 import { ItemData } from '@/lib/api/types-only';
 import { cn } from '@/lib/utils/cn';
+import { withAddedItem } from './added-item';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Select } from '@/components/ui/select';
 import { useTranslations } from 'next-intl';
-import { Grid as GridIcon, List as ListIcon } from 'lucide-react';
-import { ItemCard } from './ItemCard';
+import { Grid as GridIcon, List as ListIcon, ListChecks } from 'lucide-react';
+import { BulkItemsBar } from './BulkItemsBar';
+import { ItemCard, type ItemPicking } from './ItemCard';
+import { useItemWords } from './item-words';
+import { useItemsContext } from './ItemsContext';
+import { useItemSelection, type ItemSelection } from './use-item-selection';
 import { getCategoryName, getCategoryNames } from '@/lib/utils/items';
+
+export type ItemsChange = (items: ItemData[]) => ItemData[];
 
 interface ItemsListProps {
     items: ItemData[];
+    /**
+     * The same change for the list the page keeps: this one is gone while another tab is open, and
+     * the other tabs count the items of theirs.
+     */
+    onItemsChange?: (change: ItemsChange) => void;
     /** Ref to imperatively add a new item to the list */
     addItemRef?: React.RefObject<((item: ItemData) => void) | null>;
 }
 
-// Estimated heights for virtualization
+// Heights of rows that are not drawn yet. A drawn row counts with its own height.
 const GRID_ROW_HEIGHT = 200; // Approximate height for grid cards
 const LIST_ITEM_HEIGHT = 80; // Approximate height for list items
 const GAP = 16; // Gap between items (gap-4 = 16px)
@@ -54,14 +66,18 @@ function useColumnCount(viewMode: 'grid' | 'list') {
     return viewMode === 'list' ? 1 : columns;
 }
 
-export function ItemsList({ items: initialItems, addItemRef }: ItemsListProps) {
+export function ItemsList({ items: initialItems, onItemsChange, addItemRef }: ItemsListProps) {
     const t = useTranslations('dashboard.workDetail.items');
     const [items, setItems] = useState(() => sortItems(initialItems));
     const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
     const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
-    const scrollContainerRef = useRef<HTMLElement | null>(null);
+    const [scrollContainer, setScrollContainer] = useState<HTMLElement | null>(null);
     const searchInputRef = useRef<HTMLInputElement>(null);
     const columns = useColumnCount(viewMode);
+    const { canEdit, itemsName = 'items' } = useItemsContext();
+    const words = useItemWords(itemsName);
+    const selection = useItemSelection();
+    const clearSelection = selection.clear;
 
     // Read ?q= from URL for AI-driven search
     const initialQuery =
@@ -70,8 +86,9 @@ export function ItemsList({ items: initialItems, addItemRef }: ItemsListProps) {
             : '';
     const [searchQuery, setSearchQuery] = useState(initialQuery);
 
+    // State, because the virtualizer draws its first rows only on the render after it gets this element.
     useEffect(() => {
-        scrollContainerRef.current = document.getElementById('main-content');
+        setScrollContainer(document.getElementById('main-content'));
     }, []);
 
     // Handle ?q= param on mount
@@ -84,22 +101,31 @@ export function ItemsList({ items: initialItems, addItemRef }: ItemsListProps) {
         }
     }, [initialQuery]);
 
+    const changeItems = useCallback(
+        (change: ItemsChange) => {
+            setItems(change);
+            onItemsChange?.(change);
+        },
+        [onItemsChange],
+    );
+
     // Expose addItem function via ref for parent components
-    const handleAddItem = useCallback((newItem: ItemData) => {
-        setItems((prev) => {
-            // Check for duplicates by slug
-            if (newItem.slug && prev.some((item) => item.slug === newItem.slug)) {
-                return prev;
-            }
-            return sortItems([newItem, ...prev]);
-        });
-    }, []);
+    const handleAddItem = useCallback(
+        (newItem: ItemData) => {
+            changeItems((prev) => sortItems(withAddedItem(prev, newItem)));
+        },
+        [changeItems],
+    );
 
     // Assign the addItem handler to the ref
     useEffect(() => {
-        if (addItemRef?.current) {
-            addItemRef.current = handleAddItem;
+        if (!addItemRef) {
+            return;
         }
+        addItemRef.current = handleAddItem;
+        return () => {
+            addItemRef.current = null;
+        };
     }, [addItemRef, handleAddItem]);
 
     // Memoize categories to prevent recalculation
@@ -126,19 +152,60 @@ export function ItemsList({ items: initialItems, addItemRef }: ItemsListProps) {
         });
     }, [items, searchQuery, selectedCategory]);
 
-    // Memoized callback for item deletion
-    const handleItemDelete = useCallback((itemSlug: string) => {
-        setItems((prev) => prev.filter((i) => i.slug !== itemSlug));
-    }, []);
+    // What is picked is always what the list shows
+    const handleSearch = (query: string) => {
+        setSearchQuery(query);
+        clearSelection();
+    };
 
-    const handleItemUpdate = useCallback((updated: Partial<ItemData> & { slug?: string }) => {
-        if (!updated.slug) return;
-        setItems((prev) =>
-            sortItems(
-                prev.map((item) => (item.slug === updated.slug ? { ...item, ...updated } : item)),
-            ),
-        );
-    }, []);
+    const handleCategory = (category: string | null) => {
+        setSelectedCategory(category);
+        clearSelection();
+    };
+
+    const handleItemsDelete = useCallback(
+        (slugs: readonly string[]) => {
+            const deleted = new Set(slugs);
+            changeItems((prev) => prev.filter((item) => !deleted.has(item.slug ?? '')));
+        },
+        [changeItems],
+    );
+
+    const handleItemsFeature = useCallback(
+        (slugs: readonly string[], featured: boolean) => {
+            const changed = new Set(slugs);
+            changeItems((prev) => {
+                const next = prev.map((item) => {
+                    const isChanged = changed.has(item.slug ?? '');
+                    return isChanged ? { ...item, featured } : item;
+                });
+                return sortItems(next);
+            });
+        },
+        [changeItems],
+    );
+
+    // Memoized callback for item deletion
+    const handleItemDelete = useCallback(
+        (itemSlug: string) => {
+            changeItems((prev) => prev.filter((i) => i.slug !== itemSlug));
+        },
+        [changeItems],
+    );
+
+    const handleItemUpdate = useCallback(
+        (updated: Partial<ItemData> & { slug?: string }) => {
+            if (!updated.slug) return;
+            changeItems((prev) =>
+                sortItems(
+                    prev.map((item) =>
+                        item.slug === updated.slug ? { ...item, ...updated } : item,
+                    ),
+                ),
+            );
+        },
+        [changeItems],
+    );
 
     return (
         <div className="space-y-6">
@@ -147,9 +214,9 @@ export function ItemsList({ items: initialItems, addItemRef }: ItemsListProps) {
                 <div className="flex-1">
                     <Input
                         type="text"
-                        placeholder={t('searchPlaceholder')}
+                        placeholder={words.search}
                         value={searchQuery}
-                        onChange={(e) => setSearchQuery(e.target.value)}
+                        onChange={(e) => handleSearch(e.target.value)}
                         variant="form"
                         className="w-full"
                     />
@@ -158,7 +225,7 @@ export function ItemsList({ items: initialItems, addItemRef }: ItemsListProps) {
                 <div className="flex gap-2 items-center border p-[3px] rounded-xl">
                     <Select
                         value={selectedCategory || '__all__'}
-                        onValueChange={(val) => setSelectedCategory(val === '__all__' ? null : val)}
+                        onValueChange={(val) => handleCategory(val === '__all__' ? null : val)}
                         size="sm"
                         className="w-auto min-w-36"
                     >
@@ -194,25 +261,44 @@ export function ItemsList({ items: initialItems, addItemRef }: ItemsListProps) {
             {/* Items Count */}
             <div className="flex items-center justify-between">
                 <p className="text-sm text-text-secondary dark:text-text-secondary-dark">
-                    {t('showing', { current: filteredItems.length, total: items.length })}
+                    {words.showing({ current: filteredItems.length, total: items.length })}
                 </p>
+                {canEdit && !selection.isSelecting && (
+                    <Button variant="ghost" size="sm" onClick={selection.start}>
+                        <ListChecks className="w-4 h-4" />
+                        {t('selectSeveral.start')}
+                    </Button>
+                )}
             </div>
+
+            {canEdit && selection.isSelecting && (
+                <BulkItemsBar
+                    items={items}
+                    shownItems={filteredItems}
+                    selection={selection}
+                    onDeleted={handleItemsDelete}
+                    onFeatured={handleItemsFeature}
+                />
+            )}
 
             {/* Items Display */}
             {filteredItems.length === 0 ? (
                 <div className="text-center py-12">
                     <p className="text-text-secondary dark:text-text-secondary-dark">
-                        {t('noMatch')}
+                        {words.noMatch}
                     </p>
                 </div>
             ) : (
                 <VirtualizedItemsList
+                    // The virtualizer keeps the row heights it knows until the number of rows changes
+                    key={viewMode}
                     items={filteredItems}
                     viewMode={viewMode}
                     columns={columns}
                     onItemDelete={handleItemDelete}
                     onItemUpdate={handleItemUpdate}
-                    scrollContainerRef={scrollContainerRef}
+                    selection={selection}
+                    scrollContainer={scrollContainer}
                 />
             )}
         </div>
@@ -228,7 +314,15 @@ interface VirtualizedItemsListProps {
     columns: number;
     onItemDelete: (itemSlug: string) => void;
     onItemUpdate: (item: Partial<ItemData> & { slug?: string }) => void;
-    scrollContainerRef: React.RefObject<HTMLElement | null>;
+    selection: ItemSelection;
+    scrollContainer: HTMLElement | null;
+}
+
+function pickingOf(selection: ItemSelection, slug: string | undefined): ItemPicking | undefined {
+    if (!selection.isSelecting || !slug) {
+        return undefined;
+    }
+    return { isPicked: selection.slugs.has(slug), onToggle: () => selection.toggle(slug) };
 }
 
 function VirtualizedItemsList({
@@ -237,7 +331,8 @@ function VirtualizedItemsList({
     columns,
     onItemDelete,
     onItemUpdate,
-    scrollContainerRef,
+    selection,
+    scrollContainer,
 }: VirtualizedItemsListProps) {
     const listRef = useRef<HTMLDivElement>(null);
     const [scrollMargin, setScrollMargin] = useState(0);
@@ -245,12 +340,10 @@ function VirtualizedItemsList({
     // Calculate scroll margin (offset from top of scroll container to this component)
     useEffect(() => {
         const calculateScrollMargin = () => {
-            if (listRef.current && scrollContainerRef.current) {
+            if (listRef.current && scrollContainer) {
                 const listRect = listRef.current.getBoundingClientRect();
-                const containerRect = scrollContainerRef.current.getBoundingClientRect();
-                setScrollMargin(
-                    listRect.top - containerRect.top + scrollContainerRef.current.scrollTop,
-                );
+                const containerRect = scrollContainer.getBoundingClientRect();
+                setScrollMargin(listRect.top - containerRect.top + scrollContainer.scrollTop);
             }
         };
 
@@ -258,7 +351,7 @@ function VirtualizedItemsList({
         // Recalculate on resize
         window.addEventListener('resize', calculateScrollMargin);
         return () => window.removeEventListener('resize', calculateScrollMargin);
-    }, [scrollContainerRef]);
+    }, [scrollContainer]);
 
     // Calculate rows for grid view
     const rows = useMemo(() => {
@@ -275,8 +368,9 @@ function VirtualizedItemsList({
 
     const rowVirtualizer = useVirtualizer({
         count: rows.length,
-        getScrollElement: () => scrollContainerRef.current,
-        estimateSize: () => (viewMode === 'list' ? LIST_ITEM_HEIGHT + GAP : GRID_ROW_HEIGHT + GAP),
+        getScrollElement: () => scrollContainer,
+        estimateSize: () => (viewMode === 'list' ? LIST_ITEM_HEIGHT : GRID_ROW_HEIGHT),
+        gap: GAP,
         overscan: 5, // Render 5 extra rows above/below viewport
         scrollMargin,
     });
@@ -291,11 +385,12 @@ function VirtualizedItemsList({
                 return (
                     <div
                         key={virtualRow.key}
+                        ref={rowVirtualizer.measureElement}
                         data-index={virtualRow.index}
                         className={cn(
                             'absolute top-0 start-0 w-full',
                             viewMode === 'grid'
-                                ? 'grid @sm/main:grid-cols-2 @3xl/main:grid-cols-3 gap-4'
+                                ? 'grid grid-cols-1 @sm/main:grid-cols-2 @3xl/main:grid-cols-3 gap-4'
                                 : '',
                         )}
                         style={{
@@ -311,6 +406,7 @@ function VirtualizedItemsList({
                                 onUpdate={(updated) =>
                                     onItemUpdate({ ...updated, slug: item.slug })
                                 }
+                                picking={pickingOf(selection, item.slug)}
                             />
                         ))}
                     </div>

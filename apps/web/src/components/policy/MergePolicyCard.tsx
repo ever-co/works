@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { GitMerge, Loader2, RotateCcw } from 'lucide-react';
 import type { MergePolicyOverride, MergePolicyScope } from '@ever-works/contracts';
@@ -83,6 +83,7 @@ export function MergePolicyCard({
     });
     const [draft, setDraft] = useState<MergePolicyOverride | null>(storedOverride);
     const [branchText, setBranchText] = useState('');
+    const hasUnsavedBranches = useRef(false);
     const [saving, setSaving] = useState(false);
     const [saveError, setSaveError] = useState<string | null>(null);
 
@@ -101,13 +102,25 @@ export function MergePolicyCard({
         [resolution?.chain, scope],
     );
 
-    // The textarea is the one control with local text state (a branch list
-    // is edited as prose). Seed it from the effective policy once loaded.
     useEffect(() => {
-        if (policy) setBranchText(formatBranchList(policy.protectedBranches));
+        hasUnsavedBranches.current = false;
+    }, [workId, agentId, organizationId]);
+
+    // The textarea is the one control with local text state (a branch list
+    // is edited as prose). Seed it from the effective policy once loaded. Every
+    // other control of the card saves at once and loads the policy again, which
+    // must not take away the branches somebody has typed and not saved.
+    useEffect(() => {
+        if (!policy || hasUnsavedBranches.current) return;
+        setBranchText(formatBranchList(policy.protectedBranches));
     }, [policy]);
 
-    const persist = async (next: MergePolicyOverride | null) => {
+    const typeBranches = (text: string) => {
+        hasUnsavedBranches.current = true;
+        setBranchText(text);
+    };
+
+    const persist = async (field: MergePolicyField, next: MergePolicyOverride | null) => {
         setSaving(true);
         setSaveError(null);
         try {
@@ -117,6 +130,7 @@ export function MergePolicyCard({
                 return;
             }
             setDraft(next);
+            if (field === 'protectedBranches') hasUnsavedBranches.current = false;
             // The chain changed — the field this scope just claimed now
             // reports "Set here" instead of its previous owner.
             refresh();
@@ -146,7 +160,7 @@ export function MergePolicyCard({
                     <button
                         type="button"
                         disabled={busy}
-                        onClick={() => void persist(clearField(draft, field))}
+                        onClick={() => void persist(field, clearField(draft, field))}
                         className="inline-flex items-center gap-1 text-[11px] text-primary hover:underline disabled:opacity-50"
                         data-testid={`${testIdPrefix}-${field}-reset`}
                     >
@@ -173,7 +187,7 @@ export function MergePolicyCard({
                 className="mt-0"
                 checked={Boolean(policy?.[field])}
                 disabled={busy || !policy}
-                onChange={(next: boolean) => void persist(setField(draft, field, next))}
+                onChange={(next: boolean) => void persist(field, setField(draft, field, next))}
                 data-testid={`${testIdPrefix}-${field}`}
             />
         </div>
@@ -251,6 +265,7 @@ export function MergePolicyCard({
                                         disabled={busy || !policy}
                                         onChange={(event) =>
                                             void persist(
+                                                'allowedMergeMethods',
                                                 setField(
                                                     draft,
                                                     'allowedMergeMethods',
@@ -285,7 +300,7 @@ export function MergePolicyCard({
                         rows={4}
                         value={branchText}
                         disabled={busy || !policy}
-                        onChange={(event) => setBranchText(event.target.value)}
+                        onChange={(event) => typeBranches(event.target.value)}
                         data-testid={`${testIdPrefix}-protected-branches`}
                     />
                     <div className="mt-2 flex items-center gap-2">
@@ -295,6 +310,7 @@ export function MergePolicyCard({
                             disabled={busy || !policy}
                             onClick={() =>
                                 void persist(
+                                    'protectedBranches',
                                     setField(
                                         draft,
                                         'protectedBranches',

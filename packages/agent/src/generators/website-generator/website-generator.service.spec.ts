@@ -56,15 +56,19 @@ describe('WebsiteGeneratorService', () => {
     const createGitFacadeMock = (): jest.Mocked<GitFacadeService> =>
         ({
             cloneOrPull: jest.fn().mockResolvedValue('/tmp/template'),
+            // A repository the create made (its id came back): a first run, which gets the full
+            // setup. What a create that finds one decides is in website-generator.ownership.spec.ts.
             createRepository: jest.fn().mockResolvedValue({
                 owner: 'acme',
                 name: 'test-work-web',
                 fullName: 'acme/test-work-web',
+                id: '101',
             } as any),
             createRepositoryFromTemplate: jest.fn().mockResolvedValue({
                 owner: 'acme',
                 name: 'test-work-web',
                 fullName: 'acme/test-work-web',
+                id: '101',
             } as any),
             getCloneUrl: jest.fn().mockReturnValue('https://github.com/acme/test-work-web.git'),
             getLocalDir: jest.fn().mockReturnValue('/tmp/test-work-web'),
@@ -84,6 +88,13 @@ describe('WebsiteGeneratorService', () => {
                 totalBranches: 3,
                 synced: 3,
                 skipped: 0,
+                errors: 0,
+                results: [],
+            }),
+            addMissingFromTemplate: jest.fn().mockResolvedValue({
+                totalBranches: 3,
+                synced: 0,
+                skipped: 3,
                 errors: 0,
                 results: [],
             }),
@@ -144,7 +155,10 @@ describe('WebsiteGeneratorService', () => {
         await service.initialize(work, user, WebsiteRepositoryCreationMethod.CREATE_USING_TEMPLATE);
 
         expect(renderer.prepare).toHaveBeenCalledWith(work, user, { signal: undefined });
-        expect(renderer.apply).toHaveBeenCalledWith(work, user, plan, { signal: undefined });
+        expect(renderer.apply).toHaveBeenCalledWith(work, user, plan, {
+            signal: undefined,
+            leaveUnreadableSiteConfig: false,
+        });
         // Read before anything is pushed; written after the sync that resets the
         // website, and after the default branch is set.
         expect(renderer.prepare.mock.invocationCallOrder[0]).toBeLessThan(
@@ -156,6 +170,60 @@ describe('WebsiteGeneratorService', () => {
         expect(gitFacade.updateRepository.mock.invocationCallOrder[0]).toBeLessThan(
             renderer.apply.mock.invocationCallOrder[0],
         );
+    });
+
+    it('on a website that already has branches, leaves a site config it cannot read and says so', async () => {
+        const gitFacade = createGitFacadeMock();
+        const website = {
+            owner: 'acme',
+            name: 'test-work-web',
+            fullName: 'acme/test-work-web',
+        };
+        gitFacade.createRepository.mockResolvedValue(website as any);
+        // A run reads the website a Work recorded by its id before it creates anything.
+        gitFacade.getRepository = jest.fn().mockResolvedValue(website);
+        const branchSyncService = createBranchSyncMock();
+        const left =
+            'apps/web/lib/site.config.ts was changed in the website repository, so it was left as it is';
+        const renderer = {
+            prepare: jest.fn().mockResolvedValue(plan),
+            apply: jest.fn().mockResolvedValue({
+                rendered: true,
+                filesChanged: 1,
+                commitSha: 'abc',
+                siteConfigLeft: left,
+            }),
+        };
+        const service = new WebsiteGeneratorService(
+            gitFacade,
+            branchSyncService,
+            createTemplateResolverMock(),
+            renderer as any,
+        );
+        // The website this Work created on an earlier run: a found repository is kept only when
+        // it is provably the Work's own (website-generator.ownership.spec.ts).
+        const work = Object.assign(createWork(), {
+            websiteRepositoryFullName: 'acme/test-work-web',
+            websiteRepositoryId: '101',
+        });
+        gitFacade.getRepositoryIdentity = jest
+            .fn()
+            .mockResolvedValue({ id: '101', fullName: 'acme/test-work-web' });
+        const user = createUser();
+        const warnings: string[] = [];
+
+        await service.initialize(work, user, WebsiteRepositoryCreationMethod.DUPLICATE, {
+            onWarning: (warning) => warnings.push(warning),
+        });
+
+        expect(gitFacade.push).not.toHaveBeenCalled();
+        expect(branchSyncService.syncFromTemplate).not.toHaveBeenCalled();
+        expect(branchSyncService.addMissingFromTemplate).toHaveBeenCalledWith(work, user);
+        expect(renderer.apply).toHaveBeenCalledWith(work, user, plan, {
+            signal: undefined,
+            leaveUnreadableSiteConfig: true,
+        });
+        expect(warnings).toEqual([left]);
     });
 
     it('leaves the website untouched when the content cannot be read', async () => {

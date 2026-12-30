@@ -49,10 +49,18 @@ describe('AccountImportService', () => {
             writeCategories: jest.fn().mockResolvedValue(undefined),
             writeTags: jest.fn().mockResolvedValue(undefined),
             writeCollections: jest.fn().mockResolvedValue(undefined),
+            createItemDir: jest.fn().mockResolvedValue(undefined),
             writeItem: jest.fn().mockResolvedValue(undefined),
             writeItemMarkdown: jest.fn().mockResolvedValue(undefined),
             writeComparison: jest.fn().mockResolvedValue(undefined),
             writeComparisonMarkdown: jest.fn().mockResolvedValue(undefined),
+            getConfigFile: jest.fn().mockReturnValue('.works/works.yml'),
+            getMarkdownTemplateFiles: jest
+                .fn()
+                .mockReturnValue(['markdown/header.md', 'markdown/footer.md']),
+            getListFile: jest.fn((list: string) => `${list}.yml`),
+            getItemFolder: jest.fn((slug: string) => `data/${slug}`),
+            getComparisonFolder: jest.fn((slug: string) => `comparisons/${slug}`),
             ...overrides,
         };
     }
@@ -90,6 +98,9 @@ describe('AccountImportService', () => {
         const workRepository = {
             findByUser: jest.fn().mockResolvedValue([]),
             findByOwnerAndSlug: jest.fn().mockResolvedValue(null),
+            findAllByUserAndSlug: jest.fn().mockResolvedValue([]),
+            findMovedByImport: jest.fn().mockResolvedValue([]),
+            findImportedFromOwner: jest.fn().mockResolvedValue(null),
             existsByUserAndSlug: jest.fn().mockResolvedValue(false),
             create: jest.fn(),
             update: jest.fn(),
@@ -123,6 +134,10 @@ describe('AccountImportService', () => {
             getStatus: jest.fn().mockResolvedValue([]),
             commit: jest.fn().mockResolvedValue(undefined),
             push: jest.fn().mockResolvedValue(undefined),
+            // The checkout holds no commit its remote lacks unless a case says otherwise.
+            getCurrentBranch: jest.fn().mockResolvedValue('main'),
+            resolveRef: jest.fn().mockResolvedValue('tip-of-main'),
+            resetBranchTo: jest.fn().mockResolvedValue(undefined),
         };
         // Every plugin is registered, loaded and NOT supplementary unless a case says
         // otherwise (C-1), so the cases below keep restoring their capabilities.
@@ -376,10 +391,12 @@ describe('AccountImportService', () => {
 
         it('detects per-slug conflicts and emits {slug, existingName, incomingName}', async () => {
             const { service, mocks } = makeService();
-            mocks.workRepository.findByUser.mockResolvedValue([
-                { slug: 'a', name: 'Existing A' },
-                { slug: 'c', name: 'Existing C' },
-            ]);
+            const existing = [
+                { slug: 'a', name: 'Existing A', owner: 'octocat' },
+                { slug: 'c', name: 'Existing C', owner: 'octocat' },
+            ];
+            mocks.workRepository.findByUser.mockResolvedValue(existing);
+            mocks.workRepository.findByOwnerAndSlug.mockResolvedValue(existing[0]);
 
             const payload = makePayload([
                 makeWork({ slug: 'a', name: 'Incoming A' }),
@@ -991,6 +1008,100 @@ describe('AccountImportService', () => {
             expect(payload.userId).toBe('user-1');
             expect(user.username).toBe('octocat');
             expect(result.worksCreated).toBe(1);
+        });
+
+        it('leaves out a new Work whose slug cannot name a repository and imports the rest', async () => {
+            const { service, mocks } = makeService();
+            mocks.userRepository.findById.mockResolvedValue({ id: 'user-1', username: 'octocat' });
+            mocks.workRepository.findByOwnerAndSlug.mockResolvedValue(null);
+            mocks.workRepository.create.mockResolvedValue({ id: 'w-new', slug: 'recipes' });
+
+            const result = await service.applyImport(
+                'user-1',
+                makePayload([
+                    makeWork({ slug: '../garden-notes', name: 'Garden Notes' }),
+                    makeWork({ slug: 'recipes', name: 'Recipes' }),
+                ]),
+                [],
+            );
+
+            expect(mocks.workRepository.create).toHaveBeenCalledTimes(1);
+            expect(mocks.workRepository.create.mock.calls[0][0].slug).toBe('recipes');
+            expect(result.worksCreated).toBe(1);
+            expect(result.worksSkipped).toBe(1);
+            expect(result.warnings).toContain(
+                'The Work "Garden Notes" was not imported: its slug "../garden-notes" can\'t name its ' +
+                    'repositories. Change the slug in the file to letters, digits, dots, hyphens or ' +
+                    'underscores, then import the file again.',
+            );
+        });
+
+        it.each(['', 'garden notes', 'garden/notes', '.', '..'])(
+            'creates no Work for the slug %p',
+            async (slug) => {
+                const { service, mocks } = makeService();
+                mocks.userRepository.findById.mockResolvedValue({
+                    id: 'user-1',
+                    username: 'octocat',
+                });
+                mocks.workRepository.findByOwnerAndSlug.mockResolvedValue(null);
+
+                const result = await service.applyImport(
+                    'user-1',
+                    makePayload([makeWork({ slug, name: 'Garden Notes' })]),
+                    [],
+                );
+
+                expect(mocks.workRepository.create).not.toHaveBeenCalled();
+                expect(result.worksSkipped).toBe(1);
+                expect(result.warnings.join(' ')).toContain('"Garden Notes" was not imported');
+            },
+        );
+
+        it('still creates Works whose slug has capitals, dots or underscores', async () => {
+            const { service, mocks } = makeService();
+            mocks.userRepository.findById.mockResolvedValue({ id: 'user-1', username: 'octocat' });
+            mocks.workRepository.findByOwnerAndSlug.mockResolvedValue(null);
+            mocks.workRepository.create.mockResolvedValue({ id: 'w-new', slug: 'any' });
+
+            const result = await service.applyImport(
+                'user-1',
+                makePayload([
+                    makeWork({ slug: 'Recipes' }),
+                    makeWork({ slug: 'socket.io' }),
+                    makeWork({ slug: 'awesome_python' }),
+                ]),
+                [],
+            );
+
+            const createdSlugs = mocks.workRepository.create.mock.calls.map(([data]) => data.slug);
+            expect(createdSlugs).toEqual(['Recipes', 'socket.io', 'awesome_python']);
+            expect(result.worksCreated).toBe(3);
+            expect(result.worksSkipped).toBe(0);
+        });
+
+        it('still overwrites an existing Work whose slug has a space', async () => {
+            const { service, mocks } = makeService();
+            mocks.userRepository.findById.mockResolvedValue({ id: 'user-1', username: 'octocat' });
+            const existing = {
+                id: 'w-existing',
+                slug: 'garden notes',
+                getRepoOwner: () => 'octocat',
+            };
+            mocks.workRepository.findByOwnerAndSlug.mockResolvedValue(existing);
+
+            const result = await service.applyImport(
+                'user-1',
+                makePayload([makeWork({ slug: 'garden notes', name: 'Garden Notes' })]),
+                [{ slug: 'garden notes', strategy: 'overwrite' }],
+            );
+
+            expect(mocks.workRepository.update).toHaveBeenCalledWith(
+                'w-existing',
+                expect.objectContaining({ name: 'Garden Notes' }),
+            );
+            expect(result.worksUpdated).toBe(1);
+            expect(result.warnings.join(' ')).not.toContain('was not imported');
         });
 
         it('round-trips kind and an explicit providerRepositoryEnabled:false on create', async () => {
@@ -1933,7 +2044,7 @@ describe('AccountImportService', () => {
                 userId: 'user-1',
                 getRepoOwner: () => 'octocat',
             });
-            mocks.gitFacade.getStatus.mockResolvedValue([{ file: 'config.json' }]);
+            mocks.gitFacade.getStatus.mockResolvedValue([{ path: '.works/works.yml' }]);
 
             const work = makeWork({
                 slug: 'a',
@@ -1969,10 +2080,10 @@ describe('AccountImportService', () => {
             expect(data.writeTags).toHaveBeenCalledWith([{ id: 't1', name: 'T' }]);
             expect(data.writeCollections).toHaveBeenCalledWith([{ id: 'col1', name: 'Col' }]);
 
-            // Item: markdown is stripped from the data write and re-written separately
-            expect(data.writeItem).toHaveBeenCalledWith(expect.objectContaining({ name: 'A' }));
-            const itemCallArg = data.writeItem.mock.calls[0][0];
-            expect(itemCallArg.markdown).toBeUndefined();
+            // Item: the article goes to the yml and to its own file, as the generator writes it
+            expect(data.writeItem).toHaveBeenCalledWith(
+                expect.objectContaining({ name: 'A', markdown: '# md' }),
+            );
             expect(data.writeItemMarkdown).toHaveBeenCalledWith(expect.anything(), '# md');
 
             // Comparison: same markdown-strip pattern
@@ -2009,6 +2120,40 @@ describe('AccountImportService', () => {
             expect(mocks.gitFacade.push).not.toHaveBeenCalled();
         });
 
+        it('pushes the commit an earlier import made but could not push', async () => {
+            const { service, mocks } = makeService();
+            mocks.userRepository.findById.mockResolvedValue({ id: 'user-1', username: 'octocat' });
+            mocks.workRepository.findByOwnerAndSlug.mockResolvedValue(null);
+            mocks.workRepository.create.mockResolvedValue({
+                id: 'w-1',
+                slug: 'a',
+                userId: 'user-1',
+                getRepoOwner: () => 'octocat',
+            });
+            mocks.gitFacade.getStatus.mockResolvedValue([]);
+            mocks.gitFacade.resolveRef.mockImplementation(
+                async (_provider: string, _dir: string, ref: string) => {
+                    if (ref === 'refs/heads/main') {
+                        return 'sha-of-the-earlier-import';
+                    }
+                    return 'sha-on-the-server';
+                },
+            );
+
+            const work = makeWork({
+                slug: 'a',
+                siteConfig: { siteName: 'x' },
+            });
+            const result = await service.applyImport('user-1', makePayload([work]), []);
+
+            expect(mocks.gitFacade.commit).not.toHaveBeenCalled();
+            expect(mocks.gitFacade.push).toHaveBeenCalledWith(
+                { dir: '/tmp/clone' },
+                { userId: 'user-1', providerId: 'github' },
+            );
+            expect(result.worksWithoutContent).toBeUndefined();
+        });
+
         it('builds the "import: restore …" commit message from the present sections', async () => {
             const { service, mocks } = makeService();
             mocks.userRepository.findById.mockResolvedValue({ id: 'user-1', username: 'octocat' });
@@ -2019,7 +2164,7 @@ describe('AccountImportService', () => {
                 userId: 'user-1',
                 getRepoOwner: () => 'octocat',
             });
-            mocks.gitFacade.getStatus.mockResolvedValue([{ file: 'x' }]);
+            mocks.gitFacade.getStatus.mockResolvedValue([{ path: '.works/works.yml' }]);
 
             const work = makeWork({
                 slug: 'a',

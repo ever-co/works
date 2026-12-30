@@ -8,7 +8,7 @@ import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
 import { Select } from '@/components/ui/select';
-import { Input } from '@/components/ui/input';
+import { NumberInput } from '@/components/ui/number-input';
 import { cn } from '@/lib/utils/cn';
 import { WorkScheduleBillingMode, WorkScheduleCadence, WorkScheduleStatus } from '@/lib/api/enums';
 import { WorkScheduleDto } from '@/lib/api/types-only';
@@ -17,7 +17,13 @@ import { runWorkSchedule, updateWorkSchedule } from '@/app/actions/dashboard/wor
 import { ShowDateTime } from '@/components/ui/show-datetime';
 import { useWorkDetail } from '../WorkDetailContext';
 import { ActiveProvidersBar, FieldCard, HelperPill, type ResolvedProvider } from '../shared';
+import { WhyStopped } from './WhyStopped';
 import { ROUTES } from '@/lib/constants';
+import type { FieldNumber } from '@/lib/hooks/use-number-value';
+import { useNumbersToSave } from '@/lib/hooks/use-numbers-to-save';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { useLostStartToast } from '@/lib/hooks/use-lost-start-toast';
+import { isLostAnswer } from '@/lib/lost-answer';
 import { useRouter } from '@/i18n/navigation';
 import { AccountRequiredNote } from '@/components/anonymous/AccountRequiredNote';
 
@@ -50,6 +56,8 @@ type WorkScheduleCardProps = {
     errorMessage?: string | null;
     pipelineProviders?: ProviderOption[];
     activeProviders?: ResolvedProvider[];
+    /** The most that one session of the next run may cost, in US dollars. */
+    sessionBudget?: number | null;
 };
 
 const cadenceOrder = [
@@ -72,6 +80,7 @@ export function WorkScheduleCard({
     errorMessage,
     pipelineProviders = [],
     activeProviders = [],
+    sessionBudget = null,
 }: WorkScheduleCardProps) {
     const { work } = useWorkDetail();
     const t = useTranslations('dashboard.workDetail.schedule.card');
@@ -136,6 +145,7 @@ export function WorkScheduleCard({
             readOnly={!schedule.featureEnabled}
             pipelineProviders={pipelineProviders}
             activeProviders={activeProviders}
+            sessionBudget={sessionBudget}
         />
     );
 }
@@ -146,12 +156,14 @@ function ScheduleForm({
     readOnly,
     pipelineProviders,
     activeProviders,
+    sessionBudget,
 }: {
     workId: string;
     schedule: WorkScheduleDto;
     readOnly: boolean;
     pipelineProviders: ProviderOption[];
     activeProviders: ResolvedProvider[];
+    sessionBudget: number | null;
 }) {
     const { work } = useWorkDetail();
     const t = useTranslations('dashboard.workDetail.schedule.card');
@@ -214,6 +226,7 @@ function ScheduleForm({
             allowances={allowances}
             pipelineProviders={pipelineProviders}
             activeProviders={activeProviders}
+            sessionBudget={sessionBudget}
             showPipelineSelector={showPipelineSelector}
             getCadenceLabel={getCadenceLabel}
             initialForm={initialForm}
@@ -221,6 +234,15 @@ function ScheduleForm({
             router={router}
         />
     );
+}
+
+interface ScheduleValues {
+    enable: boolean;
+    cadence: WorkScheduleCadence;
+    billingMode: WorkScheduleBillingMode;
+    maxFailureBeforePause: FieldNumber;
+    alwaysCreatePullRequest: boolean;
+    pipelineOverride?: string;
 }
 
 function ScheduleFormContent({
@@ -231,6 +253,7 @@ function ScheduleFormContent({
     allowances,
     pipelineProviders,
     activeProviders,
+    sessionBudget,
     showPipelineSelector,
     getCadenceLabel,
     initialForm,
@@ -244,21 +267,18 @@ function ScheduleFormContent({
     allowances: { cadence: WorkScheduleCadence; allowed: boolean }[];
     pipelineProviders: ProviderOption[];
     activeProviders: ResolvedProvider[];
+    sessionBudget: number | null;
     showPipelineSelector: boolean;
     getCadenceLabel: (cadence: WorkScheduleCadence) => string;
-    initialForm: {
-        enable: boolean;
-        cadence: WorkScheduleCadence;
-        billingMode: WorkScheduleBillingMode;
-        maxFailureBeforePause: number;
-        alwaysCreatePullRequest: boolean;
-        pipelineOverride?: string;
-    };
+    initialForm: ScheduleValues & { maxFailureBeforePause: number };
     t: ReturnType<typeof useTranslations<'dashboard.workDetail.schedule.card'>>;
     router: ReturnType<typeof useRouter>;
 }) {
-    const [form, setForm] = useState(initialForm);
+    const answerOf = useAnswerOf();
+    const tellLostStart = useLostStartToast();
+    const [form, setForm] = useState<ScheduleValues>(initialForm);
     const [dirty, setDirty] = useState(false);
+    const numbersToSave = useNumbersToSave();
 
     const [isSaving, startSaving] = useTransition();
     const [isRunning, startRunning] = useTransition();
@@ -283,33 +303,60 @@ function ScheduleFormContent({
     const anyBusy = isSaving || isRunning;
     const controlsDisabled = anyBusy || readOnly;
 
+    const readNumbers = () =>
+        numbersToSave({
+            maxFailures: {
+                label: t('fields.maxFailures'),
+                value: form.maxFailureBeforePause,
+                isNeeded: true,
+            },
+        });
+
     const toggleAutomation = () => {
+        const isStarting = !form.enable;
+        // Stopping ends paid runs, so it does not wait for a readable limit
+        if (isStarting && !readNumbers()) return;
         updateForm({ enable: !form.enable });
         // Auto-save the toggle immediately
         startSaving(async () => {
             const providerOverrides =
                 form.pipelineOverride !== undefined ? { pipeline: form.pipelineOverride } : null;
 
-            const result = await updateWorkSchedule(workId, {
+            const answer = updateWorkSchedule(workId, {
                 enable: !form.enable,
                 runImmediately: !form.enable,
                 cadence: form.cadence,
                 billingMode: form.billingMode,
-                maxFailureBeforePause: form.maxFailureBeforePause,
+                maxFailureBeforePause: failureLimit(),
                 alwaysCreatePullRequest: form.alwaysCreatePullRequest,
                 providerOverrides,
             });
+            // Starting twice would run twice; stopping twice does no harm.
+            const result = await answerOf(answer, { canRepeat: !isStarting });
 
             if (!result.success) {
                 // Revert on failure without marking dirty
                 setForm((prev) => ({ ...prev, enable: form.enable }));
                 setDirty(false);
+                if (isStarting && isLostAnswer(result)) {
+                    tellLostStart(result.error, () => router.refresh());
+                    return;
+                }
                 toast.error(result.error || t('errors.updateFailed'));
                 return;
             }
 
-            const nextForm = { ...form, enable: !form.enable };
-            setForm(nextForm);
+            const notStarted = isLostAnswer(result) ? undefined : result.notStarted;
+            if (notStarted) {
+                // The plan switched the schedule off again; otherwise it stays on.
+                const isOn = notStarted.reason !== 'plan';
+                setForm({ ...form, enable: isOn });
+                if (isOn) toast.success(t('success.started'));
+                toast.error(notStarted.text);
+                router.refresh();
+                return;
+            }
+            setForm({ ...form, enable: !form.enable });
             toast.success(form.enable ? t('success.stopped') : t('success.started'));
 
             if (!form.enable) {
@@ -319,6 +366,12 @@ function ScheduleFormContent({
 
             router.refresh();
         });
+    };
+
+    const failureLimit = () => {
+        const typed = form.maxFailureBeforePause;
+        if (typeof typed === 'number') return typed;
+        return initialForm.maxFailureBeforePause;
     };
 
     const summaryItems = [
@@ -332,7 +385,7 @@ function ScheduleFormContent({
         },
         {
             label: t('summary.failures'),
-            value: `${schedule.failureCount}/${form.maxFailureBeforePause}`,
+            value: `${schedule.failureCount}/${failureLimit()}`,
         },
     ];
 
@@ -342,6 +395,8 @@ function ScheduleFormContent({
     };
 
     const saveSchedule = () => {
+        const numbers = readNumbers();
+        if (!numbers) return;
         startSaving(async () => {
             if (
                 form.enable &&
@@ -355,14 +410,15 @@ function ScheduleFormContent({
             const providerOverrides =
                 form.pipelineOverride !== undefined ? { pipeline: form.pipelineOverride } : null;
 
-            const result = await updateWorkSchedule(workId, {
+            const answer = updateWorkSchedule(workId, {
                 enable: form.enable,
                 cadence: form.cadence,
                 billingMode: form.billingMode,
-                maxFailureBeforePause: form.maxFailureBeforePause,
+                maxFailureBeforePause: numbers.maxFailures,
                 alwaysCreatePullRequest: form.alwaysCreatePullRequest,
                 providerOverrides,
             });
+            const result = await answerOf(answer, { canRepeat: true });
 
             if (!result.success) {
                 toast.error(result.error || t('errors.updateFailed'));
@@ -377,10 +433,17 @@ function ScheduleFormContent({
 
     const runNow = () => {
         startRunning(async () => {
-            const result = await runWorkSchedule(workId);
+            const result = await answerOf(runWorkSchedule(workId));
 
+            if (isLostAnswer(result)) {
+                tellLostStart(result.error, () => router.refresh());
+                return;
+            }
             if (!result.success) {
                 toast.error(result.error || t('errors.runFailed'));
+                const hasPlanStoppedIt =
+                    !isLostAnswer(result) && result.notStarted?.reason === 'plan';
+                if (hasPlanStoppedIt) router.refresh();
                 return;
             }
 
@@ -464,9 +527,13 @@ function ScheduleFormContent({
                 ))}
             </div>
 
-            {activeProviders.length > 0 && <ActiveProvidersBar providers={activeProviders} />}
+            <WhyStopped schedule={schedule} />
 
-            <div className="grid gap-4 @lg/main:grid-cols-2">
+            {activeProviders.length > 0 && (
+                <ActiveProvidersBar providers={activeProviders} sessionBudget={sessionBudget} />
+            )}
+
+            <div className="grid grid-cols-1 gap-4 @lg/main:grid-cols-2">
                 <FieldCard
                     label={t('fields.cadence')}
                     helper={
@@ -532,19 +599,16 @@ function ScheduleFormContent({
                 </FieldCard>
 
                 <FieldCard label={t('fields.maxFailures')} helper={t('fields.maxFailuresHelp')}>
-                    <Input
-                        type="number"
+                    <NumberInput
                         min={1}
                         max={10}
+                        isWhole
+                        staysInside
                         disabled={readOnly}
                         value={form.maxFailureBeforePause}
-                        onChange={(event) => {
-                            const nextValue = Number(event.target.value);
-                            const normalized = Number.isFinite(nextValue) ? nextValue : 1;
-                            updateForm({
-                                maxFailureBeforePause: Math.min(10, Math.max(1, normalized)),
-                            });
-                        }}
+                        onChange={(maxFailures) =>
+                            updateForm({ maxFailureBeforePause: maxFailures })
+                        }
                     />
                 </FieldCard>
 

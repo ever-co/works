@@ -103,6 +103,7 @@ export const FEED_KIND_RULES: Readonly<Record<string, FeedKindRule>> = {
     [ActivityActionType.MEMBER_INVITED]: 'system',
     [ActivityActionType.MEMBER_ROLE_CHANGED]: 'system',
     [ActivityActionType.MEMBER_REMOVED]: 'system',
+    [ActivityActionType.MEMBER_LEFT]: 'system',
 
     // Schedules
     [ActivityActionType.SCHEDULE_CREATED]: 'system',
@@ -116,6 +117,10 @@ export const FEED_KIND_RULES: Readonly<Record<string, FeedKindRule>> = {
     // Recurring Tasks overlap limit — the dispatcher skipped a scheduled fire. The same family
     // as the fire it stands in for (`schedule_executed` is 'work').
     [ActivityActionType.SCHEDULE_SKIPPED]: 'work',
+    // Failing schedules: nothing fires again until somebody fixes the cause and resumes it.
+    [ActivityActionType.SCHEDULE_AUTO_PAUSED]: 'problem',
+    [ActivityActionType.SCHEDULE_DUPLICATED]: 'system',
+    [ActivityActionType.SCHEDULE_REASSIGNED]: 'system',
 
     // Import / export
     [ActivityActionType.IMPORT]: 'work',
@@ -244,6 +249,7 @@ export const FEED_KIND_RULES: Readonly<Record<string, FeedKindRule>> = {
     [ActivityActionType.AGENT_RESUMED]: 'work',
     [ActivityActionType.AGENT_ARCHIVED]: 'work',
     [ActivityActionType.AGENT_UNARCHIVED]: 'work',
+    [ActivityActionType.AGENT_UPDATED]: 'work',
     [ActivityActionType.AGENT_DELETED]: 'work',
     [ActivityActionType.AGENT_HEARTBEAT_STARTED]: 'work',
     [ActivityActionType.AGENT_HEARTBEAT_COMPLETED]: 'work',
@@ -281,6 +287,7 @@ export const FEED_KIND_RULES: Readonly<Record<string, FeedKindRule>> = {
 
     // Skills
     [ActivityActionType.SKILL_INSTALLED]: 'work',
+    [ActivityActionType.SKILL_UPDATED]: 'work',
     [ActivityActionType.SKILL_ATTACHED_TO_AGENT]: 'work',
     [ActivityActionType.SKILL_INVOKED]: 'work',
     [ActivityActionType.SKILL_FILE_EDITED]: 'work',
@@ -302,6 +309,10 @@ export const FEED_KIND_RULES: Readonly<Record<string, FeedKindRule>> = {
     [ActivityActionType.TASK_ASSIGNEE_REMOVED]: 'work',
     [ActivityActionType.TASK_BLOCKER_ADDED]: 'work',
     [ActivityActionType.TASK_BLOCKER_REMOVED]: 'work',
+    [ActivityActionType.TASK_REVIEWER_REMOVED]: 'work',
+    [ActivityActionType.TASK_APPROVER_REMOVED]: 'work',
+    [ActivityActionType.TASK_APPROVED]: 'decision',
+    [ActivityActionType.TASK_REJECTED]: 'decision',
     [ActivityActionType.TASK_TRANSITIONED]: 'work',
     [ActivityActionType.TASK_COMMENTED]: 'work',
     [ActivityActionType.TASK_COMPLETED]: 'work',
@@ -325,6 +336,7 @@ export const FEED_KIND_RULES: Readonly<Record<string, FeedKindRule>> = {
     // Inbox — the decisions only a person can make
     [ActivityActionType.INBOX_ITEM_CREATED]: 'decision',
     [ActivityActionType.INBOX_ITEM_ANSWERED]: 'decision',
+    [ActivityActionType.INBOX_ANSWER_WITHDRAWN]: 'decision',
 
     // Model Accounts and model policies — workspace configuration.
     [ActivityActionType.MODEL_ACCOUNT_ADDED]: 'system',
@@ -443,6 +455,11 @@ export const FEED_KIND_RULES: Readonly<Record<string, FeedKindRule>> = {
     // `delivery` once it is live (`app.change.live`, written COMPLETED), and a failed build or
     // deployment is a `problem` through the failed-status rule.
     [ActivityActionType.APP_CHANGE]: 'deliveryWhenCompleted',
+
+    // Safety (AW-24) — who may do what changed, like a member's role.
+    [ActivityActionType.SAFETY_RUNG_CHANGED]: 'system',
+    [ActivityActionType.SAFETY_HELD_ACTION_EXECUTED]: 'work',
+    [ActivityActionType.SAFETY_HELD_ACTION_FAILED]: 'problem',
 };
 
 /** The rule for an action type: the explicit decision, else the suffix rule, else `work`. */

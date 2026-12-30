@@ -1,4 +1,12 @@
-import { slugifyText, stripHtmlTags, trimEdgeChars, unSlugifyText } from '../text.utils';
+import {
+    hasLetterOrDigit,
+    losesLettersInSlug,
+    slugifyOrHash,
+    slugifyText,
+    stripHtmlTags,
+    trimEdgeChars,
+    unSlugifyText,
+} from '../text.utils';
 import { cpuMs } from '../../../test/cpu-time';
 
 describe('slugifyText', () => {
@@ -57,6 +65,44 @@ describe('slugifyText', () => {
         // toString() chained explicitly inside the function — accepts numbers, etc.
         // Cast to silence TS narrowing while exercising runtime behaviour.
         expect(slugifyText(123 as unknown as string)).toBe('123');
+    });
+});
+
+describe('slugifyOrHash', () => {
+    it.each(['Hello, World!', 'Café 2', 'foo_bar', 'メモ v2'])(
+        'leaves "%s" to slugifyText',
+        (text) => {
+            expect(slugifyOrHash(text, 'item')).toBe(slugifyText(text));
+        },
+    );
+
+    it.each(['メモ', 'Новая заметка', 'ملاحظة جديدة', '!!!'])('gives "%s" a slug', (text) => {
+        expect(slugifyOrHash(text, 'item')).toMatch(/^item-[a-f0-9]{10}$/);
+    });
+
+    it('gives the same text the same slug, and another text another one', () => {
+        expect(slugifyOrHash('メモ', 'item')).toBe(slugifyOrHash(' メモ ', 'item'));
+        expect(slugifyOrHash('メモ', 'item')).not.toBe(slugifyOrHash('地図', 'item'));
+    });
+});
+
+describe('hasLetterOrDigit', () => {
+    it.each(['a', '7', 'メモ', 'مساعد', '™', '²'])('finds one in "%s"', (text) => {
+        expect(hasLetterOrDigit(text)).toBe(true);
+    });
+
+    it.each(['', '---', '…', '☕'])('finds none in "%s"', (text) => {
+        expect(hasLetterOrDigit(text)).toBe(false);
+    });
+});
+
+describe('losesLettersInSlug', () => {
+    it.each(['Отчёт 2026', '新しい AI', 'メモ', 'مساعد ٣'])('sees that "%s" does', (text) => {
+        expect(losesLettersInSlug(text)).toBe(true);
+    });
+
+    it.each(['Café 2', 'C++', 'Reviewer!', 'Atlas™', '☕ Coffee'])('leaves out "%s"', (text) => {
+        expect(losesLettersInSlug(text)).toBe(false);
     });
 });
 

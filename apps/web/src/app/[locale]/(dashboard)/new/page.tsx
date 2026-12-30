@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { NewPageClient } from '@/components/new';
@@ -12,16 +11,13 @@ import { ALL_NEW_CHIP_VALUES, type ChipType } from '@/lib/work-kinds/chip-values
 import { templatesAPI } from '@/lib/api/templates';
 import { missionsAPI, type MissionTemplateManifestView } from '@/lib/api/missions';
 import { getDisabledWorkKinds } from '@/lib/feature-flags/work-kinds';
+import { isProjectWorksEnabled } from '@/lib/feature-flags/project-works';
 import {
     blueprintHandoffFormHref,
     readEnabledBlueprintHandoff,
 } from '@/lib/works/blueprint-handoff.shared';
-import {
-    BROWSER_WORKSPACE_SCOPE_HEADER,
-    buildWorkspaceHref,
-    parseWorkspaceSelector,
-    type WorkspaceScope,
-} from '@/lib/workspace-scope';
+import { currentWorkspace } from '@/lib/current-workspace';
+import { buildWorkspaceHref } from '@/lib/workspace-scope';
 
 export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations('dashboard.newPage');
@@ -86,15 +82,6 @@ type SearchParams = Promise<{
     ever_org?: string | string[];
 }>;
 
-/** The workspace the visitor is in, as the proxy read it from the address. */
-async function currentWorkspace(): Promise<WorkspaceScope> {
-    try {
-        return parseWorkspaceSelector((await headers()).get(BROWSER_WORKSPACE_SCOPE_HEADER));
-    } catch {
-        return { kind: 'personal' };
-    }
-}
-
 export default async function NewPage({ searchParams }: { searchParams: SearchParams }) {
     const params = await searchParams;
     const raw = (params?.type ?? '').trim().toLowerCase();
@@ -118,7 +105,10 @@ export default async function NewPage({ searchParams }: { searchParams: SearchPa
     // Fail-open: no PostHog config / errors / missing flags → everything
     // enabled. No cheap user id is available on this page, so we evaluate
     // against the 'anonymous' distinct id (fine for global on/off flags).
-    const disabledSet = await getDisabledWorkKinds(ALL_NEW_CHIP_VALUES);
+    const [disabledSet, projectWorksEnabled] = await Promise.all([
+        getDisabledWorkKinds(ALL_NEW_CHIP_VALUES),
+        isProjectWorksEnabled(),
+    ]);
     const disabledKinds = Array.from(disabledSet);
 
     // A kind disabled by a feature flag must not be preselectable via the
@@ -171,6 +161,7 @@ export default async function NewPage({ searchParams }: { searchParams: SearchPa
             missionTemplate={missionTemplate}
             missionTemplateDescription={missionTemplateDescription}
             disabledKinds={disabledKinds}
+            projectWorksEnabled={projectWorksEnabled}
         />
     );
 }

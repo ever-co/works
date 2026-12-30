@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
+import type { AgentStatusDto } from '@ever-works/contracts';
 import { AgentCard } from './AgentCard';
 import type { Agent } from '@/lib/api/agents';
 
@@ -203,5 +204,45 @@ describe('AgentCard', () => {
             render(<AgentCard agent={makeAgent({ lastRunAt: '2026-11-10T21:00:00.000Z' })} />);
             expect(screen.queryByTestId('agent-card-last-run')).toBeNull();
         });
+    });
+
+    it('says one status: the live one, not the stored one beside it', () => {
+        const liveStatus: AgentStatusDto = {
+            agentId: 'a1',
+            reason: 'stoppedAtACap',
+            capScope: 'agent',
+            inFlightCount: 0,
+            heldCount: 0,
+        };
+        render(<AgentCard agent={makeAgent({ status: 'active' })} liveStatus={liveStatus} />);
+
+        expect(screen.getByTestId('agent-card-live-status')).toHaveTextContent('stoppedAtACap');
+        expect(screen.queryByText('statusActive')).toBeNull();
+    });
+
+    it('still tells a draft from an Agent that only never ran', () => {
+        const liveStatus: AgentStatusDto = {
+            agentId: 'a1',
+            reason: 'notStarted',
+            inFlightCount: 0,
+            heldCount: 0,
+        };
+        render(<AgentCard agent={makeAgent({ status: 'draft' })} liveStatus={liveStatus} />);
+
+        expect(screen.getByTestId('agent-card-live-status')).toHaveTextContent(/^draft$/);
+    });
+
+    it('keeps the line of its live status free while it loads', () => {
+        render(<AgentCard agent={makeAgent()} liveStatus={null} />);
+
+        expect(screen.getByTestId('agent-card-live-status')).toBeEmptyDOMElement();
+        expect(screen.queryByText('statusDraft')).toBeNull();
+    });
+
+    it('falls back to the stored status where no live one could be read', () => {
+        render(<AgentCard agent={makeAgent({ status: 'active' })} />);
+
+        expect(screen.queryByTestId('agent-card-live-status')).toBeNull();
+        expect(screen.getByText('statusActive')).toBeInTheDocument();
     });
 });

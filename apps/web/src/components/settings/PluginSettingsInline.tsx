@@ -9,7 +9,13 @@ import { Button } from '@/components/ui/button';
 import { CollapsibleCard } from '@/components/ui/collapsible-card';
 import { Save, Check, AlertCircle, Server } from 'lucide-react';
 import { updatePluginSettings } from '@/app/actions/plugins';
+import { BringInOlderItems } from '@/components/plugins/BringInOlderItems';
+import {
+    EventSourceFailureLabel,
+    EventSourceFailureNotice,
+} from '@/components/plugins/EventSourceFailure';
 import { PluginIcon } from '@/components/plugins/PluginIcon';
+import { PluginLoadFailure } from '@/components/plugins/PluginLoadFailure';
 import { PluginSettingsField } from '@/components/plugins/form/PluginSettingsField';
 import { GitHubOrganizationsSettings } from '@/components/settings/GitHubOrganizationsSettings';
 import { PluginDeviceAuthConnection } from '@/components/settings/PluginDeviceAuthConnection';
@@ -17,6 +23,8 @@ import { PluginOAuthConnection } from '@/components/settings/PluginOAuthConnecti
 import { usePluginNames } from '@/components/plugins/use-plugin-names';
 import { usePluginSettings } from '@/lib/hooks/use-plugin-settings';
 import { usePluginToggle } from '@/lib/hooks/use-plugin-toggle';
+import { PluginSaveError } from '@/lib/plugin-save-error';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 
 // Security: `plugin.uiHints.setupLink.url` originates from an untrusted
 // plugin manifest and is typed as a plain string with no protocol
@@ -54,6 +62,7 @@ export function PluginSettingsInline({
 }: PluginSettingsInlineProps) {
     const t = useTranslations('dashboard.plugins');
     const tOnboarding = useTranslations('onboarding.plugins');
+    const answerOf = useAnswerOf();
     const { capabilityName } = usePluginNames();
     const byokTrigger = plugin.uiHints?.byok?.triggerField;
     const displaySettings = plugin.resolvedSettings || plugin.settings || {};
@@ -77,9 +86,11 @@ export function PluginSettingsInline({
             settings?: Record<string, unknown>;
             secretSettings?: Record<string, unknown>;
         }) => {
-            const result = await updatePluginSettings(plugin.pluginId, data);
+            const result = await answerOf(updatePluginSettings(plugin.pluginId, data), {
+                canRepeat: true,
+            });
             if (!result.success) {
-                throw new Error(result.error);
+                throw new PluginSaveError(result);
             }
 
             const validation = (result.data as Record<string, unknown>)?.validation as
@@ -104,7 +115,7 @@ export function PluginSettingsInline({
                 };
             }
         },
-        [plugin.pluginId],
+        [answerOf, plugin.pluginId],
     );
 
     const {
@@ -170,6 +181,7 @@ export function PluginSettingsInline({
                             {t('enabled')}
                         </span>
                     )}
+                    <EventSourceFailureLabel plugin={plugin} className="text-xs" />
                     {plugin.capabilities
                         .filter((cap) => cap !== plugin.category)
                         .slice(0, 2)
@@ -197,6 +209,8 @@ export function PluginSettingsInline({
     return (
         <CollapsibleCard header={headerContent} defaultExpanded={defaultExpanded}>
             <div className="p-5 space-y-5">
+                <EventSourceFailureNotice plugin={plugin} />
+
                 {/* OAuth Connection Section */}
                 {hasOAuth && (
                     <PluginOAuthConnection
@@ -317,15 +331,42 @@ export function PluginSettingsInline({
                             )}
                         </div>
                     </div>
-                ) : !hasOAuth && !hasDeviceAuth ? (
-                    <div className="py-4 text-center">
-                        <p className="text-sm text-text-muted dark:text-text-muted-dark">
-                            {t('noSettings')}
-                        </p>
-                    </div>
-                ) : null}
+                ) : (
+                    <NoFieldsNote
+                        couldNotLoad={plugin.state === 'error'}
+                        hasConnection={hasOAuth || hasDeviceAuth}
+                    />
+                )}
+
+                <BringInOlderItems plugin={plugin} />
             </div>
         </CollapsibleCard>
+    );
+}
+
+/** Stands in place of the fields when a plugin has none. */
+function NoFieldsNote({
+    couldNotLoad,
+    hasConnection,
+}: {
+    couldNotLoad: boolean;
+    hasConnection: boolean;
+}) {
+    const t = useTranslations('dashboard.plugins');
+
+    if (couldNotLoad) {
+        return (
+            <div className="py-4 text-center">
+                <PluginLoadFailure />
+            </div>
+        );
+    }
+    if (hasConnection) return null;
+
+    return (
+        <div className="py-4 text-center">
+            <p className="text-sm text-text-muted dark:text-text-muted-dark">{t('noSettings')}</p>
+        </div>
     );
 }
 

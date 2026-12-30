@@ -356,7 +356,7 @@ describe('GitHubPlugin', () => {
 		await harness.load(context);
 		const plugin = harness.getPlugin();
 		const dir = await plugin.cloneRepository('owner', 'repo');
-		harness.assert(dir !== null, 'Should return work path');
+		harness.assert(dir !== null, 'Should return folder path');
 	});
 });
 ```

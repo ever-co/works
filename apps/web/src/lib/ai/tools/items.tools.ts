@@ -9,6 +9,7 @@ import {
 } from '@/app/actions/dashboard/items';
 import { generateItems, regenerateMarkdown } from '@/app/actions/dashboard/generator';
 import { workAPI } from '@/lib/api/work';
+import { filledList } from '@/lib/utils/filled-list';
 import { resolveGenerationConfig } from './utils';
 import type { UserConfirmationCheck } from './generated/confirmation';
 import { CONFIRMED_FIELD_DESCRIPTION, requireUserConfirmation } from './confirm-gate';
@@ -30,11 +31,11 @@ export const addItemTool = tool({
             name: data.name,
             description: data.description,
             category: data.category,
-            tags: [...data.tags],
+            tags: filledList(data.tags),
             source_url: sourceUrl,
             brand: data.brand,
             brand_logo_url: data.brand_logo_url,
-            images: data.images ? [...data.images] : [],
+            images: filledList(data.images),
         });
 
         return {

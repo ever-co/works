@@ -150,7 +150,7 @@ Status legend: ✅ implemented · 🟡 partial · 📄 spec-only · 🌿 branch-
 | Gates      | `task_blocks` = hard dependency wired into the state machine (auto-unblock cascade); approvers gate `→done` (`requireAllApprovers`); reviewers advisory; relations = `related \| duplicates \| follow-up` (navigation only)                                 |
 | Execution  | `→in_progress` fans out one **queued `AgentRun` (`triggerKind:'task'`)** per agent assignee + Trigger.dev `agent-task-execute` (dedup-keyed); results land on AgentRun.summary + `agent_run_logs`; agent can flip status back via the task-finisher adapter |
 | Recurrence | Template row (`isRecurring`) cloned per occurrence by a per-minute dispatcher; clone carries `parentRecurringTaskId`                                                                                                                                        |
-| Known gaps | 🟡 approval-recording endpoint missing (`setState` has no callers — approver gate only passable via `force`); watcher add/remove API missing; `promotedToIdeaId` reserved v2                                                                                |
+| Known gaps | 🟡 watcher add/remove API missing; `promotedToIdeaId` reserved v2                                                                                                                                                                                           |
 
 #### Agent — ✅ (instance, not definition)
 
@@ -243,7 +243,7 @@ Plus 9 Trigger.dev platform crons and 10 in-API `@Cron` services (2 are fallback
 | P3  | `Mission.autoBuildWorks` queues Ideas but never creates goals; no sweeper                                                                                          | verified                                           | The headline Mission promise ("continuously builds Works") silently no-ops after `queued`                                                  |
 | P4  | `MissionStatus.FAILED` unreachable (no writer)                                                                                                                     | verified                                           | Dead state; UI filter offers a status that cannot occur                                                                                    |
 | P5  | Company Work never back-linked (`work.organizationId` not set to the created Org)                                                                                  | verified                                           | Org↔Work linkage is one-directional and FK-less                                                                                            |
-| P6  | Task approval recording has no endpoint (`setState` uncalled) → approver gate passable only via `force`                                                            | `flow-task-approvers-gate.spec.ts:51`              | The `in_review→done` gate is theater today                                                                                                 |
+| P6  | Resolved: `POST /api/tasks/:id/approval` records an approval, which had no endpoint before (`setState` uncalled)                                                   | `flow-task-approvers-gate.spec.ts`                 | The `in_review→done` gate opens once every approver has approved                                                                           |
 
 ### 5.2 Structural gaps
 

@@ -1,21 +1,53 @@
 'use client';
 
-import { useCallback, useState, useTransition } from 'react';
+import { useCallback, useState, useTransition, type ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
+import { Plus } from 'lucide-react';
+import type { KbDocumentClass } from '@ever-works/contracts';
 import { useRouter } from '@/i18n/navigation';
 import { cn } from '@/lib/utils/cn';
 import { ROUTES } from '@/lib/constants';
-import { Button } from '@/components/ui/button';
+import { encodeAddressPath } from '@/lib/utils/address-part';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { Button, type ButtonProps } from '@/components/ui/button';
 import { createKbDocumentAction } from '@/app/actions/works/kb-document';
 import { KbAddDocModal, type KbAddDocResult } from './KbAddDocModal';
 
+/** What a starter card already knows about the document it offers to write. */
+export interface KbDocumentStarter {
+    readonly class: KbDocumentClass;
+    readonly title: string;
+    /** Markdown outline the new document opens with. */
+    readonly body: string;
+}
+
 interface KbAddDocButtonProps {
     workId: string;
+    /** The class the dialog opens on. Without it: free-form notes. */
+    initialClass?: KbDocumentClass;
+    starter?: KbDocumentStarter;
+    /** Runs once the document is saved, before its page opens. */
+    onCreated?: () => void;
+    variant?: ButtonProps['variant'];
+    className?: string;
+    testId?: string;
+    /** Id of the text that says which document this button starts, where several stand together. */
+    describedBy?: string;
+    children?: ReactNode;
+}
+
+/** The outline belongs to its class: another class picked in the dialog starts empty. */
+function starterBodyFor(
+    starter: KbDocumentStarter | undefined,
+    chosenClass: KbDocumentClass,
+): string | undefined {
+    if (starter?.class !== chosenClass) return undefined;
+    return starter.body;
 }
 
 /**
- * EW-641 KB workbench follow-up — "+ Add" entry point above the KB
- * tree / upload zone.
+ * EW-641 KB workbench follow-up — "New document" entry point of the KB
+ * workbench: above the tree, and on the starter cards of an empty KB.
  *
  * Holds the open/closed state for `KbAddDocModal`, runs the
  * `createKbDocumentAction` server action, and routes the user to the
@@ -23,8 +55,19 @@ interface KbAddDocButtonProps {
  * comes from `@/i18n/navigation` so the push keeps the active locale
  * prefix on the catch-all KB route.
  */
-export function KbAddDocButton({ workId }: KbAddDocButtonProps) {
+export function KbAddDocButton({
+    workId,
+    initialClass,
+    starter,
+    onCreated,
+    variant,
+    className,
+    testId = 'kb-add-doc-button',
+    describedBy,
+    children,
+}: KbAddDocButtonProps) {
     const t = useTranslations('dashboard.workDetail.kb.addDoc');
+    const answerOf = useAnswerOf();
     const router = useRouter();
     const [open, setOpen] = useState(false);
     const [error, setError] = useState<string | null>(null);
@@ -34,25 +77,31 @@ export function KbAddDocButton({ workId }: KbAddDocButtonProps) {
         (result: KbAddDocResult) => {
             setError(null);
             startTransition(async () => {
-                const outcome = await createKbDocumentAction({
-                    workId,
-                    class: result.targetClass,
-                    title: result.title,
-                    description: result.description.length > 0 ? result.description : null,
-                    tags: result.tags,
-                });
+                const outcome = await answerOf(
+                    createKbDocumentAction({
+                        workId,
+                        class: result.targetClass,
+                        title: result.title,
+                        description: result.description.length > 0 ? result.description : null,
+                        tags: result.tags,
+                        body: starterBodyFor(starter, result.targetClass),
+                    }),
+                );
                 if (outcome.success && outcome.data) {
                     setOpen(false);
+                    onCreated?.();
                     // Land the user inside the Tiptap editor for the new
                     // doc. `useRouter` from `@/i18n/navigation` preserves
                     // the active locale prefix.
-                    router.push(`${ROUTES.DASHBOARD_WORK_KB(workId)}/${outcome.data.path}`);
+                    router.push(
+                        `${ROUTES.DASHBOARD_WORK_KB(workId)}/${encodeAddressPath(outcome.data.path)}`,
+                    );
                 } else {
                     setError(outcome.error ?? t('errorFallback'));
                 }
             });
         },
-        [router, t, workId],
+        [answerOf, onCreated, router, starter, t, workId],
     );
 
     const onCancel = useCallback(() => {
@@ -65,16 +114,21 @@ export function KbAddDocButton({ workId }: KbAddDocButtonProps) {
         <>
             <Button
                 type="button"
-                data-testid="kb-add-doc-button"
+                data-testid={testId}
+                aria-describedby={describedBy}
                 onClick={() => setOpen(true)}
                 size="sm"
-                className={cn('inline-flex items-center gap-1')}
+                variant={variant}
+                className={cn('inline-flex items-center gap-1', className)}
             >
-                {t('button')}
+                <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                {children ?? t('button')}
             </Button>
             {open ? (
                 <KbAddDocModal
                     workId={workId}
+                    initialClass={starter?.class ?? initialClass}
+                    initialTitle={starter?.title}
                     onConfirm={onConfirm}
                     onCancel={onCancel}
                     busy={pending}

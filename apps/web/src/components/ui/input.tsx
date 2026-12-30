@@ -1,6 +1,6 @@
 'use client';
 
-import { InputHTMLAttributes, useId, useRef } from 'react';
+import { InputHTMLAttributes, useId, useRef, type Ref } from 'react';
 import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils';
 import { ChevronUp, ChevronDown } from 'lucide-react';
@@ -11,6 +11,7 @@ export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
     label?: string;
     error?: string;
     helperText?: string;
+    ref?: Ref<HTMLInputElement>;
     variant?: 'default' | 'form';
     /** Shows the two step buttons of a number field on a field that counts in its own way. */
     onStep?: (direction: StepDirection) => void;
@@ -77,8 +78,10 @@ const Input = ({
                 ],
                 error &&
                     variant === 'default' &&
-                    'border-danger/50 focus:border-danger focus:ring-danger/20',
-                error && variant === 'form' && 'border-danger/50 focus:border-danger',
+                    'border-danger/50 focus:border-danger focus:ring-danger/20 dark:border-danger/50 dark:focus:border-danger',
+                error &&
+                    variant === 'form' &&
+                    'border-danger/50 focus:border-danger dark:border-danger/50 dark:focus:border-danger',
                 // After the variant padding: a later px-* would drop the room kept for the spinner.
                 hasStepButtons && 'pe-8',
                 isNumber &&

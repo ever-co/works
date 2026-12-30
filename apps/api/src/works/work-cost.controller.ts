@@ -15,6 +15,7 @@ import { TaskRepository } from '@ever-works/agent/tasks-domain';
 import {
     WORK_COST_MONTH_PATTERN,
     WORK_COST_TASKS_LIMIT,
+    shownShareOfCap,
     totalCostCents,
     type WorkCostAlert,
     type WorkCostRollup,
@@ -215,6 +216,10 @@ export function rollup(input: {
         else if (percent >= 90) alert = '90';
         else if (percent >= 75) alert = '75';
     }
+    let percentUsed: number | null = null;
+    if (hasCap && spendCents !== null) {
+        percentUsed = shownShareOfCap(spendCents, cap);
+    }
     return {
         workId: input.workId,
         month: input.month,
@@ -224,7 +229,7 @@ export function rollup(input: {
         spendCents,
         capCents: hasCap ? cap : null,
         remainingCents: hasCap && spendCents !== null ? Math.max(0, cap - spendCents) : null,
-        percentUsed: percent === null ? null : Math.round(percent),
+        percentUsed,
         allowOverage: input.allowOverage,
         alert,
     };

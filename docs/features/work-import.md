@@ -9,6 +9,8 @@ sidebar_position: 5
 
 Work Import lets you bootstrap a new work from an existing source rather than starting from scratch. Instead of manually creating items one by one or running a generation from a blank prompt, you point the platform at a repository and it does the rest — cloning data, analyzing structure, enriching content with AI, and setting up the full work ecosystem.
 
+You can import from the web application, from the API, or from a terminal with [`works work import`](../cli/work-commands.md#works-work-import).
+
 ## Import Types at a Glance
 
 The platform supports four import types, each suited to a different starting point:
@@ -55,9 +57,9 @@ Before any import begins, the platform analyzes the source repository to underst
 
 **Structure inspection.** For data repos, the analyzer counts items (subfolders inside `data/`) and categories (entries in `categories.yml`). For Awesome READMEs, it estimates item count from list links and category count from section headers. This gives the user a preview of what the import will contain.
 
-**Ecosystem detection.** The analyzer checks whether companion repositories exist using the naming convention: `{slug}-data`, `{slug}`, `{slug}-website`. This is particularly useful for linking workflows where a user already has a partial ecosystem.
+**Ecosystem detection.** The analyzer checks whether companion repositories exist using the naming convention: `{slug}-data`, `{slug}`, `{slug}-website`. This is particularly useful for linking workflows where a user already has a partial ecosystem. A companion repository GitHub does not answer for is never read as missing: the link stops and says to try again, so it never sets up a second one beside it.
 
-**Slug conflict checking.** Before creating new repositories, the system checks whether repos with the target slug already exist on the user's git account. If conflicts are found, it suggests alternatives by appending numeric suffixes (`my-dir-2` through `my-dir-10`), or a timestamp suffix as a last resort.
+**Slug conflict checking.** Before creating new repositories, the system checks whether repos with the target slug already exist on the user's git account. If conflicts are found, it suggests alternatives by appending numeric suffixes (`my-dir-2` through `my-dir-10`), or a timestamp suffix as a last resort. When GitHub does not answer whether a name is taken (a time-out, a rate limit, an outage), the import stops before anything is created and says to try again in a few minutes: a name is never read as free without an answer.
 
 ### Phase 2 — Work Creation
 
@@ -76,7 +78,7 @@ The data repository import is the most straightforward path. It performs a direc
 1. **Clone the source.** The platform clones the source repository using the git provider plugin (via the Git Facade). The user's git token is used for authentication.
 
 2. **Read the data.** A `DataRepository` abstraction reads the cloned filesystem. It extracts:
-    - **Items** — each subwork inside `data/` represents one item, with a YAML metadata file and an optional markdown description.
+    - **Items** — each subfolder inside `data/` represents one item, with a YAML metadata file and an optional markdown description.
     - **Categories** — from `categories.yml` at the root.
     - **Tags** — from `tags.yml` at the root.
     - **Config** — from `.works/works.yml`, including work-level settings and metadata.
@@ -222,7 +224,7 @@ data/
     ...
 ```
 
-The minimum requirement is a root `.works/works.yml` and a `data/` work with at least one item.
+The minimum requirement is a root `.works/works.yml` and a `data/` folder with at least one item.
 
 ### Awesome README Format
 
@@ -231,7 +233,7 @@ An Awesome README is detected by heuristics — it must be a `README.md` file th
 - **Section headers** — H1, H2, or H3 markdown headers that organize content.
 - **Categorized links** — At least 5 list-style links (`- [Name](url) - Description`) across sections.
 
-Alternatively, a **multi-file awesome list** is detected when the README contains 3 or more links to internal works (`[Category](./subfolder/)`).
+Alternatively, a **multi-file awesome list** is detected when the README contains 3 or more links to internal folders (`[Category](./subfolder/)`).
 
 The detection algorithm ignores meta sections like "Contributing", "License", "Table of Contents", and "Authors" when counting category headers.
 
@@ -253,6 +255,8 @@ The import system uses typed error codes to communicate failures:
 | `UNKNOWN_ERROR`      | An unexpected failure that matches no other code                 |
 
 Each error is returned with a human-readable message explaining what went wrong and, where possible, how to fix it (e.g., "Repository not found. It may be private — please connect your git provider account.").
+
+If the connection is lost while the form waits for an answer, you keep your place and what you typed. A repository check can simply be repeated. An import may still have started, so look under **Works** first.
 
 ## Prerequisites
 

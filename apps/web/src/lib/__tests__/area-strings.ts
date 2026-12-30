@@ -91,9 +91,14 @@ function wrapIn(tag: string): Wrap {
     return (chunks) => `<${tag}>${chunks}</${tag}>`;
 }
 
-/** Placeholders with a format of their own: `{count, plural, ...}`, `{mode, select, ...}`, `{size, number}`. */
+/**
+ * Placeholders with a format of their own: `{count, plural, ...}`, `{mode, select, ...}`, `{size, number}`.
+ * The text of an option can begin like one, such as `{Buy, refund, move money}`, so the format counts.
+ */
 function icuArguments(message: string): string[] {
-    const matches = message.matchAll(/\{\s*([A-Za-z0-9_]+)\s*,/g);
+    const matches = message.matchAll(
+        /\{\s*([A-Za-z0-9_]+)\s*,\s*(?:plural|select|selectordinal|number|date|time)\b/g,
+    );
     return [...new Set([...matches].map((match) => match[1]))];
 }
 

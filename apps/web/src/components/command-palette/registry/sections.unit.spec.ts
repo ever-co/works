@@ -102,6 +102,7 @@ function input(overrides: Partial<BuildPaletteSectionsInput> = {}): BuildPalette
     const commandContext = ctx();
     return {
         t,
+        locale: 'en',
         query: '',
         filter: null,
         commandContext,
@@ -187,6 +188,33 @@ describe('buildPaletteSections', () => {
         expect(missions?.rows.map((row) => row.key)).toEqual(['record:mission:m1']);
         expect(tasks?.rows.map((row) => row.key)).toEqual(['record:task:t1']);
         expect(tasks?.rows[0].badge).toBe('In review');
+    });
+
+    it('takes the start of a meeting out of the UTC text, in results and in Recent', () => {
+        const start = '2026-12-21 17:05 UTC';
+        const found = { ...hit('meeting', 'm1', 'Weekly check'), subtitle: start };
+        const opened = { ...recent('meeting', 'm1', 'Weekly check', 1), subtitle: start };
+        const results = input({ query: 'weekly', response: response([group('meeting', [found])]) });
+
+        const [result] = buildPaletteSections(results)[0].rows;
+        const [remembered] = buildPaletteSections(input({ recents: [opened] }))[0].rows;
+
+        expect(result).toMatchObject({ subtitle: null, startsAt: '2026-12-21T17:05Z' });
+        expect(remembered).toMatchObject({ subtitle: 'Meetings', startsAt: '2026-12-21T17:05Z' });
+    });
+
+    it('leaves every other line as the server wrote it', () => {
+        const start = '2026-12-21 17:05 UTC';
+        const lineOf = (kind: WorkspaceSearchKind, subtitle: string | null) => {
+            const found = { ...hit(kind, 'r1', 'Weekly check'), subtitle };
+            const results = input({ query: 'weekly', response: response([group(kind, [found])]) });
+            const [row] = buildPaletteSections(results)[0].rows;
+            return { subtitle: row.subtitle, startsAt: row.startsAt };
+        };
+
+        expect(lineOf('meeting', null)).toEqual({ subtitle: null, startsAt: undefined });
+        expect(lineOf('meeting', 'Room 4')).toEqual({ subtitle: 'Room 4', startsAt: undefined });
+        expect(lineOf('task', start)).toEqual({ subtitle: start, startsAt: undefined });
     });
 
     it('promotes a group holding an exact match above the rest', () => {

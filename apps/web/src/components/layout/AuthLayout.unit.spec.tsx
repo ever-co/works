@@ -33,6 +33,18 @@ describe('AuthLayout', () => {
         expect(form.filter((name) => PHYSICAL_SIDE.test(name))).toEqual([]);
     });
 
+    it('gives the form the width of a phone and keeps the wide margins for larger screens', () => {
+        const { container } = render(
+            <AuthLayout title="Sign in" subtitle="">
+                <form aria-label="sign-in" />
+            </AuthLayout>,
+        );
+        const form = classesUpTo(screen.getByRole('form'), container);
+
+        expect(form.filter((name) => name.startsWith('px-'))).toEqual(['px-6']);
+        expect(form).toEqual(expect.arrayContaining(['sm:px-8', 'sm:px-12']));
+    });
+
     it('places the four steps around the picture by the reading direction', () => {
         render(
             <AuthLayout title="Sign in" subtitle="">

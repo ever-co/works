@@ -48,6 +48,7 @@ import { config } from '@ever-works/agent/config';
 import { matchPlatformRootDomain } from '@ever-works/agent/utils';
 import {
     WebsiteUpdateService,
+    type StartFileUpdate,
     buildReadsDataRepository,
     getWebsiteTemplateBranch,
     WebsiteTemplateResolverService,
@@ -65,6 +66,13 @@ import type {
 } from '@ever-works/plugin';
 import { deployTargetOf, legacyDeployTargetOf } from './deploy-target';
 import { siteImageTag } from './site-image-label';
+import {
+    isWorkflowSwitchedOff,
+    workflowStartRefusal,
+    workflowStartRefusalText,
+    type WorkflowStart,
+    type WorkflowStartRefusal,
+} from './workflow-start-refusal';
 import { SiteBuildPush, type SiteBuildGitHub } from './site-build-push';
 import { SiteBuildPushService } from './site-build-push.service';
 import { ReadPackagesTokenScopeService } from '../oauth/read-packages-token-scope.service';
@@ -127,6 +135,12 @@ type PluginSecretsOutcome =
  */
 const DEFAULT_WORKFLOW_FILES: readonly string[] = ['deploy_prod.yaml'];
 
+/** The pauses before a refused start is tried again: GitHub lists a new workflow a moment after its push. */
+const START_RETRY_PAUSES_MS: readonly number[] = [3000, 7000];
+
+/** A deployment does not wait longer than this to learn which commit it puts online. */
+const NEWEST_COMMIT_LIMIT_MS = 5000;
+
 /**
  * Actions VARIABLE carrying the data repository's https clone URL, for the
  * sites whose BUILD reads the data repository (the `web` and `web-minimal`
@@ -167,6 +181,17 @@ export interface DeployOptions {
     commitSha?: string;
     codeUpdateId?: string;
     triggerSource?: DeploymentTriggerSource;
+    /** The person who asked, when it is not the platform itself: a shared Work deploys as its owner. */
+    requestedByUserId?: string;
+}
+
+/** The deploy workflows of a website repository, on the branch that is deployed. */
+interface DeployWorkflows {
+    owner: string;
+    repo: string;
+    token: string;
+    branch: string;
+    workflowFiles: readonly string[];
 }
 
 export interface DeployResult {
@@ -180,6 +205,10 @@ export interface DeployResult {
      * which is `dispatched: false` too but is not queued behind anything.
      */
     queued?: boolean;
+    /** Why GitHub did not start the build of a website that was left as it was. */
+    refusal?: WorkflowStartRefusal;
+    /** The start files of the hosting provider this start added to the website repository. */
+    addedStartFiles?: readonly string[];
 }
 
 /**
@@ -568,6 +597,7 @@ export class DeployService {
             codeUpdateId: env.codeUpdateId,
             triggerSource: env.triggerSource,
             triggeredByUserId: userId,
+            requestedByUserId: options.requestedByUserId ?? null,
             state: 'INITIALIZING',
             // Where it goes (`provider` is `k8s` for every cluster), so a
             // later check (`SiteRebuildService`) can tell a moved site.
@@ -604,7 +634,7 @@ export class DeployService {
             });
         }
 
-        const dispatched = serverSide
+        const start: WorkflowStart = serverSide
             ? await this.deployServerSideManaged({
                   work,
                   userId,
@@ -612,6 +642,7 @@ export class DeployService {
                   kubeconfig: effectiveDeployToken,
                   gitToken,
                   revision: env.commitSha,
+                  template,
                   deploySettings: deploySettings ?? {},
                   kubeContextOverride: effectiveContext.lookupContext?.kubeContextOverride ?? null,
                   deploymentId: deployment.id,
@@ -628,9 +659,13 @@ export class DeployService {
                   env.commitSha,
               );
 
+        const { started: dispatched, refusal } = start;
+
         if (!dispatched && !serverSide) {
             await this.deploymentRepository.markTerminal(deployment.id, 'ERROR', {
-                lastError: 'Workflow dispatch failed',
+                lastError: refusal
+                    ? `${workflowStartRefusalText(refusal)} (GitHub: ${refusal.detail})`
+                    : 'Workflow dispatch failed',
             });
         }
 
@@ -642,6 +677,15 @@ export class DeployService {
                 deploymentStartedAt: new Date(),
                 deploymentState: 'INITIALIZING',
             });
+        }
+
+        const isCommitToLearn =
+            dispatched && !env.commitSha && env.environment === DeploymentEnvironment.PRODUCTION;
+        if (isCommitToLearn) {
+            const commitSha = serverSide
+                ? start.commitSha
+                : await this.readNewestCommit(work, targetBranch);
+            await this.recordCommit(deployment.id, commitSha);
         }
 
         if (dispatched) {
@@ -657,7 +701,54 @@ export class DeployService {
             );
         }
 
-        return { dispatched, deploymentId: deployment.id };
+        const result: DeployResult = { dispatched, deploymentId: deployment.id };
+        if (refusal) {
+            result.refusal = refusal;
+        }
+        if (start.addedStartFiles?.length) {
+            result.addedStartFiles = start.addedStartFiles;
+        }
+        return result;
+    }
+
+    /**
+     * The commit at the head of the website's branch; nothing when it cannot be read in time. Read
+     * after the start: starting can add a commit of its own (a renewed deploy workflow).
+     */
+    private async readNewestCommit(work: Work, branch: string): Promise<string | undefined> {
+        let timer: NodeJS.Timeout | undefined;
+        const limit = new Promise<null>((resolve) => {
+            timer = setTimeout(() => resolve(null), NEWEST_COMMIT_LIMIT_MS);
+        });
+        try {
+            const commit = this.gitFacade.getLatestCommit(
+                work.getRepoOwner('website'),
+                work.getWebsiteRepo(),
+                branch,
+                { userId: work.user.id, providerId: work.gitProvider, workId: work.id },
+            );
+            const newest = await Promise.race([commit, limit]);
+            return newest?.sha;
+        } catch (error: unknown) {
+            const reason = error instanceof Error ? error.message : String(error);
+            this.logger.warn(`Work ${work.id}: the newest website commit is unknown: ${reason}`);
+            return undefined;
+        } finally {
+            clearTimeout(timer);
+        }
+    }
+
+    /** Without its commit a deployment is only not offered to go back to, so a failure is logged. */
+    private async recordCommit(deploymentId: string, commitSha: string | undefined): Promise<void> {
+        if (!commitSha) {
+            return;
+        }
+        try {
+            await this.deploymentRepository.update(deploymentId, { commitSha });
+        } catch (error: unknown) {
+            const reason = error instanceof Error ? error.message : String(error);
+            this.logger.warn(`Deployment ${deploymentId}: its commit was not recorded: ${reason}`);
+        }
     }
 
     /**
@@ -831,10 +922,10 @@ export class DeployService {
                 };
             }
 
-            const { dispatched, deploymentId, queued } = await this.deploy(
+            const { dispatched, deploymentId, queued, refusal } = await this.deploy(
                 workId,
                 batchDeployUserId(work, userId),
-                { teamScope },
+                { teamScope, requestedByUserId: userId },
             );
 
             // APW-06 T34: for an App Work a RESOLVED result is always a success —
@@ -844,6 +935,9 @@ export class DeployService {
             // or a dispatch still in flight past FR-23's 2 s budget, which is
             // pending but queued behind nothing.
             const started = dispatched || isAppWorkKind(work.kind);
+            const failureText = refusal
+                ? workflowStartRefusalText(refusal)
+                : 'Failed to initiate deployment';
 
             return {
                 workId,
@@ -853,7 +947,7 @@ export class DeployService {
                 message: dispatched
                     ? 'Deployment started'
                     : !started
-                      ? 'Failed to initiate deployment'
+                      ? failureText
                       : queued
                         ? 'Deployment queued'
                         : 'Deployment pending',
@@ -2188,8 +2282,10 @@ export class DeployService {
         kubeContextOverride: string | null;
         deploymentId: string;
         targetBranch: string;
+        template: { id: string; repo: string };
+        /** The commit to deploy; without it, the newest image of the branch. */
         revision?: string;
-    }): Promise<boolean> {
+    }): Promise<WorkflowStart> {
         const {
             work,
             userId,
@@ -2200,10 +2296,24 @@ export class DeployService {
             kubeContextOverride,
             deploymentId,
             targetBranch,
+            template,
             revision,
         } = args;
+        // The image of such a website holds its texts as well, so a commit does not name its version.
+        const isNamedByCommit = !buildReadsDataRepository(template);
+        const isBranchCommitUseful = isNamedByCommit && !revision;
+        const branchCommit = isBranchCommitUseful
+            ? await this.readNewestCommit(work, targetBranch)
+            : undefined;
         try {
-            // ALWAYS the branch alias — never a commit SHA. `k8s-build.yml`
+            // A provider that builds with today's texts may have recorded the commit before the move.
+            if (revision && !isNamedByCommit) {
+                throw new Error(
+                    'The image of this version holds the texts of that day as well, so the website was left as it is.',
+                );
+            }
+            // ALWAYS the branch alias here — never a commit SHA; going back to an
+            // earlier commit is `imageCommit` below. `k8s-build.yml`
             // (the workflow that actually publishes these images) pushes exactly
             // two tag shapes:
             //     :<alias>          dev | stage | prod
@@ -2275,6 +2385,8 @@ export class DeployService {
                         // chars, so a SHA can't address the image; it can still
                         // make the pod template differ between deploys.
                         revision: revision,
+                        imageCommit: revision,
+                        branchCommit,
                         // Per-Work settings (replicas, registry, kubeContext, ...)
                         // never reach the plugin otherwise: its context is built
                         // unscoped, so getSettings() resolves admin -> env ->
@@ -2300,7 +2412,7 @@ export class DeployService {
                 this.logger.error(
                     `Server-side deploy failed for work ${work.id}: ${result.error ?? 'unknown error'}`,
                 );
-                return false;
+                return { started: false };
             }
             this.logger.log(
                 `Server-side deploy applied for work ${work.id} (image tag ${gitSha}${
@@ -2308,14 +2420,14 @@ export class DeployService {
                 })`,
             );
             await this.refreshDeployTarget(work, result?.id);
-            return true;
+            return { started: true, commitSha: result?.commitSha };
         } catch (error: unknown) {
             const message = error instanceof Error ? error.message : String(error);
             await this.deploymentRepository.markTerminal(deploymentId, 'ERROR', {
                 lastError: message,
             });
             this.logger.error(`Server-side deploy threw for work ${work.id}: ${message}`);
-            return false;
+            return { started: false };
         }
     }
 
@@ -3172,14 +3284,9 @@ export class DeployService {
         return typeof maybeError?.message === 'string' && /not found/i.test(maybeError.message);
     }
 
-    private async areAllWorkflowFilesMissing(params: {
-        owner: string;
-        repo: string;
-        token: string;
-        branch: string;
-        workflowFiles: readonly string[];
-        phase: 'initial' | 'post-update';
-    }): Promise<boolean> {
+    private async areAllWorkflowFilesMissing(
+        params: DeployWorkflows & { phase: 'initial' | 'after-refusal' | 'post-update' },
+    ): Promise<boolean> {
         const missing = await this.findMissingWorkflowFiles(
             params.owner,
             params.repo,
@@ -3206,6 +3313,10 @@ export class DeployService {
         return false;
     }
 
+    /**
+     * Starts the deploy workflow of the website repository. A repository without any gets that file
+     * first, see {@link startWithAddedFile}; no refusal replaces a page of the website.
+     */
     private async dispatchWithRetry(
         work: Work,
         user: User,
@@ -3215,7 +3326,7 @@ export class DeployService {
         branchOverride?: string,
         prNumber?: number,
         commitSha?: string,
-    ): Promise<boolean> {
+    ): Promise<WorkflowStart> {
         // The plugin may be a lazy proxy (EW-693 dynamic distribution) that
         // wraps every method call to return a Promise so it can materialize
         // the real plugin on first use. `getWorkflowFilenames` is declared
@@ -3246,7 +3357,9 @@ export class DeployService {
             inputs.commit_sha = commitSha;
         }
 
-        const tryDispatch = async (): Promise<boolean> => {
+        /** `null` once a workflow started, else why GitHub refused all of them. */
+        const tryDispatch = async (): Promise<WorkflowStartRefusal | null> => {
+            const errors: unknown[] = [];
             for (const workflowFile of workflowFilesToTry) {
                 try {
                     this.logger.log(
@@ -3267,63 +3380,197 @@ export class DeployService {
                     this.logger.log(
                         `Successfully dispatched workflow "${workflowFile}" for ${owner}/${repo}`,
                     );
-                    return true;
+                    return null;
                 } catch (error: any) {
+                    errors.push(error);
                     this.logger.warn(
                         `Failed to dispatch workflow "${workflowFile}" for ${owner}/${repo}: ${error.message}`,
                     );
                 }
             }
-            return false;
+            return workflowStartRefusal(errors);
         };
 
-        // First attempt. If the repo is missing every expected workflow,
-        // skip the doomed dispatch and sync from the selected template first.
-        const skipFirstAttempt = await this.areAllWorkflowFilesMissing({
+        const workflows = {
             owner,
             repo,
             token: gitToken,
             branch: dispatchBranch,
             workflowFiles: workflowFilesToTry,
+        };
+
+        // First attempt. If the repo is missing every expected workflow,
+        // skip the doomed dispatch and take the file from the selected template first.
+        const isWithoutWorkflow = await this.areAllWorkflowFilesMissing({
+            ...workflows,
             phase: 'initial',
         });
-        const firstAttemptSuccess = skipFirstAttempt ? false : await tryDispatch();
-        if (firstAttemptSuccess) {
-            return true;
+        if (isWithoutWorkflow) {
+            return this.startWithAddedFile(work, user, workflows, tryDispatch);
         }
 
-        // If dispatch fails, update the repository
-        try {
-            this.logger.log(`Workflow dispatch failed. Updating repository for ${owner}/${repo}`);
-            await this.websiteUpdateService.updateRepository(work, user);
-            await this.createTriggerCommit(work, user);
-            await this.delay(3000);
+        const refusal = await tryDispatch();
+        if (!refusal) {
+            return { started: true };
+        }
 
-            const stillMissingAllWorkflows = await this.areAllWorkflowFilesMissing({
-                owner,
-                repo,
-                token: gitToken,
-                branch: dispatchBranch,
-                workflowFiles: workflowFilesToTry,
-                phase: 'post-update',
+        // The first look may have failed, so "not found" is worth a second one.
+        if (refusal.reason === 'workflow-not-found') {
+            const isMissingAfterAll = await this.areAllWorkflowFilesMissing({
+                ...workflows,
+                phase: 'after-refusal',
             });
-            if (stillMissingAllWorkflows) {
-                this.logger.error(
-                    `Deployment cannot continue because ${owner}/${repo}@${dispatchBranch} does not contain any expected deployment workflow: ${workflowFilesToTry.join(', ')}`,
-                );
+            if (isMissingAfterAll) {
+                return this.startWithAddedFile(work, user, workflows, tryDispatch);
+            }
+        }
+
+        return this.startWithoutTemplate(work, user, workflows, refusal, tryDispatch);
+    }
+
+    /**
+     * The website repository has no workflow its hosting provider can start, as after a change of
+     * the provider: add that file, leave everything else as it is, then start.
+     */
+    private async startWithAddedFile(
+        work: Work,
+        user: User,
+        workflows: DeployWorkflows,
+        tryDispatch: () => Promise<WorkflowStartRefusal | null>,
+    ): Promise<WorkflowStart> {
+        const { owner, repo, branch, workflowFiles } = workflows;
+        this.logger.log(`No deploy workflow found. Adding it to ${owner}/${repo}@${branch}`);
+        const update = await this.addStartFileSafe(work, user, workflows);
+        if (update.isFilled) {
+            await this.createTriggerCommit(work, user);
+        }
+        await this.delay(3000);
+
+        const isStillMissing = await this.areAllWorkflowFilesMissing({
+            ...workflows,
+            phase: 'post-update',
+        });
+        if (isStillMissing) {
+            const detail = `${owner}/${repo}@${branch} does not contain any expected deployment workflow: ${workflowFiles.join(', ')}`;
+            this.logger.error(`Deployment cannot continue because ${detail}`);
+            const startFileUnknown: WorkflowStartRefusal = {
+                reason: 'start-file-unknown',
+                detail,
+            };
+            return { started: false, refusal: update.refusal ?? startFileUnknown };
+        }
+
+        const refusal = await tryDispatch();
+        if (!refusal) {
+            return { started: true, addedStartFiles: update.added };
+        }
+        this.logger.warn(`Workflow dispatch still failed after updating ${owner}/${repo}`);
+        const start = await this.startWithoutTemplate(work, user, workflows, refusal, tryDispatch);
+        return { ...start, addedStartFiles: update.added };
+    }
+
+    /**
+     * A failure is not the last word: another start may have added the file in the meantime, so the
+     * caller looks into the repository again.
+     */
+    private async addStartFileSafe(
+        work: Work,
+        user: User,
+        { owner, repo, branch, workflowFiles }: DeployWorkflows,
+    ): Promise<StartFileUpdate & { refusal?: WorkflowStartRefusal }> {
+        try {
+            return await this.websiteUpdateService.addMissingStartFile(work, user, {
+                branch,
+                workflowFiles,
+            });
+        } catch (error: unknown) {
+            const detail = error instanceof Error ? error.message : String(error);
+            this.logger.error(`Failed to add the start file to ${owner}/${repo}: ${detail}`);
+            const refusal: WorkflowStartRefusal = { reason: 'start-file-not-added', detail };
+            return { added: [], isFilled: false, refusal };
+        }
+    }
+
+    /**
+     * GitHub refused a start although the website repository may well have its deploy workflow. What
+     * helps depends on the reason, and none of it replaces a page: an old workflow is brought up to
+     * date on its own, a workflow GitHub has not listed yet gets the commit that makes it look, and
+     * a GitHub that fails is asked again. A refused permission or a request limit is answered at once.
+     */
+    private async startWithoutTemplate(
+        work: Work,
+        user: User,
+        workflows: DeployWorkflows,
+        refusal: WorkflowStartRefusal,
+        tryDispatch: () => Promise<WorkflowStartRefusal | null>,
+    ): Promise<WorkflowStart> {
+        const isWorthAnotherTry = await this.prepareAnotherStartSafe(
+            work,
+            user,
+            workflows,
+            refusal,
+        );
+        const pauses = isWorthAnotherTry ? START_RETRY_PAUSES_MS : [];
+        let latest = refusal;
+        for (const pause of pauses) {
+            await this.delay(pause);
+            const next = await tryDispatch();
+            if (!next) {
+                return { started: true };
+            }
+            latest = next;
+        }
+
+        this.logger.warn(
+            `GitHub did not start the deploy of ${workflows.owner}/${workflows.repo} (${latest.reason}): ${latest.detail}`,
+        );
+        return { started: false, refusal: latest };
+    }
+
+    /** A preparation that fails leaves GitHub's refusal as the answer. */
+    private async prepareAnotherStartSafe(
+        work: Work,
+        user: User,
+        workflows: DeployWorkflows,
+        refusal: WorkflowStartRefusal,
+    ): Promise<boolean> {
+        try {
+            return await this.prepareAnotherStart(work, user, workflows, refusal);
+        } catch (error: unknown) {
+            const { owner, repo, branch } = workflows;
+            const reason = error instanceof Error ? error.message : String(error);
+            this.logger.error(
+                `Could not prepare another start of the deploy of ${owner}/${repo}@${branch}: ${reason}`,
+            );
+            return false;
+        }
+    }
+
+    /** Does what helps against `refusal`; `false` when another try would only repeat it. */
+    private async prepareAnotherStart(
+        work: Work,
+        user: User,
+        workflows: DeployWorkflows,
+        refusal: WorkflowStartRefusal,
+    ): Promise<boolean> {
+        switch (refusal.reason) {
+            case 'permission':
+            case 'rate-limit':
                 return false;
-            }
-
-            const retrySuccess = await tryDispatch();
-            if (retrySuccess) {
+            case 'unavailable':
                 return true;
-            }
-
-            this.logger.warn(`Workflow dispatch still failed after updating ${owner}/${repo}`);
-            return false;
-        } catch (error: any) {
-            this.logger.error(`Failed to update repository for ${owner}/${repo}: ${error.message}`);
-            return false;
+            case 'workflow-not-found':
+                await this.websiteUpdateService.makeTemplateBranchDefault(work);
+                await this.createTriggerCommit(work, user);
+                return true;
+            case 'workflow-rejected':
+                if (isWorkflowSwitchedOff(refusal)) {
+                    return false;
+                }
+                return this.websiteUpdateService.updateDeployWorkflows(work, user, {
+                    branch: workflows.branch,
+                    workflowFiles: workflows.workflowFiles,
+                });
         }
     }
 

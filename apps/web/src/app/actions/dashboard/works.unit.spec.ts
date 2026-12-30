@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
  * The bug: `createWork` / `createWorkWithAI` gated on a *personal* connected
  * git provider before ever calling the API. A freshly registered user who
  * took the onboarding wizard's DEFAULT storage option ("Ever Works Git —
- * push your work repos to a managed Ever Works GitHub org") therefore could
+ * push your Work repos to a managed Ever Works GitHub org") therefore could
  * not create a Work at all: the form showed "Git Provider — Not connected"
  * and Generate returned `requiresGitProvider` without creating anything.
  *
@@ -38,6 +38,7 @@ const {
     syncUpstreamMock,
     retryUpstreamReadinessMock,
     syncDataMock,
+    deleteWorkMock,
 } = vi.hoisted(() => ({
     getAuthFromCookieMock: vi.fn(),
     checkGitProviderConnectionMock: vi.fn(),
@@ -50,6 +51,7 @@ const {
     syncUpstreamMock: vi.fn(),
     retryUpstreamReadinessMock: vi.fn(),
     syncDataMock: vi.fn(),
+    deleteWorkMock: vi.fn(),
 }));
 
 vi.mock('@/lib/auth', () => ({
@@ -74,6 +76,7 @@ vi.mock('@/lib/api', () => ({
         syncUpstream: syncUpstreamMock,
         retryUpstreamReadiness: retryUpstreamReadinessMock,
         syncData: syncDataMock,
+        delete: deleteWorkMock,
     },
     itemsGeneratorAPI: {
         generate: itemsGenerateMock,
@@ -94,6 +97,7 @@ vi.mock('@/lib/api/server-api', () => ({
 vi.mock('next-intl/server', () => ({
     getTranslations: async () => (key: string, values?: Record<string, unknown>) =>
         values ? `${key}:${JSON.stringify(values)}` : key,
+    getLocale: async () => 'en',
 }));
 
 vi.mock('next/cache', () => ({ revalidatePath: vi.fn() }));
@@ -121,7 +125,7 @@ function catalogWithEverWorksGit(available: boolean) {
             {
                 choice: 'ever-works-git',
                 title: 'Ever Works Git',
-                description: 'Push your work repos to a managed Ever Works GitHub org.',
+                description: 'Push your Work repos to a managed Ever Works GitHub org.',
                 default: true,
                 available,
                 badges: available ? ['default'] : ['default', 'planned'],
@@ -129,7 +133,7 @@ function catalogWithEverWorksGit(available: boolean) {
             {
                 choice: 'user-github',
                 title: 'Your GitHub',
-                description: 'Push work repos to your own GitHub account or org.',
+                description: 'Push Work repos to your own GitHub account or org.',
                 default: false,
                 available: true,
                 badges: [],
@@ -1239,5 +1243,81 @@ describe('syncWorkData — revalidates only a sync that changed something', () =
         await syncWorkData('work-1');
 
         expect(revalidatePath).not.toHaveBeenCalled();
+    });
+});
+
+describe('deleteWork — the repositories that stay on GitHub', () => {
+    const WORK_ID = '11111111-1111-4111-8111-111111111111';
+
+    beforeEach(() => {
+        vi.clearAllMocks();
+        getAuthFromCookieMock.mockResolvedValue({ id: 'user-1', username: 'qa-user' });
+    });
+
+    it('names each of them in one note', async () => {
+        deleteWorkMock.mockResolvedValue({
+            status: 'success',
+            kept_repositories: [
+                { repository: 'marie/recipes-data', reason: 'not_proven' },
+                { repository: 'marie/recipes', reason: 'not_proven' },
+            ],
+        });
+        const { deleteWork } = await import('./works');
+
+        const result = await deleteWork(WORK_ID, { delete_data_repository: true });
+
+        const names = '\u2066marie/recipes-data\u2069 and \u2066marie/recipes\u2069';
+        expect(result).toMatchObject({
+            success: true,
+            message: 'deleteSuccess',
+            keptRepositoriesNote: `deleteKeptRepositories:${JSON.stringify({ count: 2, names })}`,
+        });
+    });
+
+    it('has a sentence of its own for another Work and for the storage of Ever Works', async () => {
+        deleteWorkMock.mockResolvedValue({
+            status: 'success',
+            kept_repositories: [
+                { repository: 'cloud/marie-recipes', reason: 'used_by_another_work' },
+                { repository: 'cloud/recipes-website', reason: 'platform_storage' },
+            ],
+        });
+        const { deleteWork } = await import('./works');
+
+        const result = await deleteWork(WORK_ID, { delete_data_repository: true });
+
+        const used = { count: 1, names: '\u2066cloud/marie-recipes\u2069' };
+        const support = { count: 1, names: '\u2066cloud/recipes-website\u2069' };
+        expect(result.keptRepositoriesNote).toBe(
+            [
+                `deleteKeptRepositoriesUsed:${JSON.stringify(used)}`,
+                `deleteKeptRepositoriesSupport:${JSON.stringify(support)}`,
+            ].join(' '),
+        );
+    });
+
+    it('says that a repository may still be there when its delete is not confirmed', async () => {
+        deleteWorkMock.mockResolvedValue({
+            status: 'success',
+            kept_repositories: [{ repository: 'marie/recipes-data', reason: 'not_confirmed' }],
+        });
+        const { deleteWork } = await import('./works');
+
+        const result = await deleteWork(WORK_ID, { delete_data_repository: true });
+
+        const values = { count: 1, names: '\u2066marie/recipes-data\u2069' };
+        expect(result.keptRepositoriesNote).toBe(
+            `deleteKeptRepositoriesUnconfirmed:${JSON.stringify(values)}`,
+        );
+    });
+
+    it('adds no note when the API kept none, or does not say', async () => {
+        deleteWorkMock.mockResolvedValue({ status: 'success' });
+        const { deleteWork } = await import('./works');
+
+        const result = await deleteWork(WORK_ID);
+
+        expect(result).toMatchObject({ success: true, message: 'deleteSuccess' });
+        expect(result.keptRepositoriesNote).toBeUndefined();
     });
 });

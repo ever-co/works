@@ -10,11 +10,12 @@
  * dragging a `server-only` guard across the RSC boundary.
  */
 
+import type { ScheduleStop } from '@/lib/api/schedules';
+
 /**
- * A single "needs action right now" signal. `schedule-failed` and
- * `schedule-paused` are part of the contract but only start being
- * emitted once the Schedules front ships its aggregation — the compose
- * simply doesn't produce them until then.
+ * A single "needs action right now" signal. `schedule-failed` is a schedule
+ * that still runs but whose last run failed; `schedule-paused` is one that
+ * stopped without a person.
  */
 export type AttentionKind =
     | 'agent-error'
@@ -34,6 +35,8 @@ export interface AttentionItem {
     label?: string;
     /** Optional numeric qualifier (consecutive failures, blocked count). */
     count?: number;
+    /** `schedule-paused` only: why it stopped. */
+    stop?: ScheduleStop;
     /** Deep link to the offending entity — always derived server-side from an owned row. */
     href: string;
     /** ISO timestamp — used to sort most-recent-first within a severity band. */

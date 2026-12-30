@@ -55,7 +55,7 @@ DataGeneratorService.initialize(payload)
     │   └── Returns: {items, categories, tags, brands, metrics, contentCache}
     │
     ├── Merge results with existing data
-    │   ├── Update existing items (if same slug)
+    │   ├── Update existing items (same name or source)
     │   ├── Add new items
     │   ├── Preserve manual edits (featured, order)
     │
@@ -251,7 +251,7 @@ interface WorkConfig {
 ### CREATE_UPDATE (Default)
 
 - Merges new items with existing
-- Updates existing items if slug matches
+- Updates an existing item when the generated one has its name or its source. Another item whose name leads to the same slug gets the next free one (`c-2`)
 - Preserves manual edits (featured, order)
 - Increments version
 

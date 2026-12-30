@@ -38,6 +38,7 @@ export const appEnvAPI = {
             data: { import: { dotenv } },
             method: 'POST',
             wrapInData: false,
+            changesNothing: true,
         });
     },
 

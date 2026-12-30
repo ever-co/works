@@ -5,12 +5,15 @@ import { AnonymousAuthService } from './services/anonymous-auth.service';
 import { ClaimAccountService } from './services/claim-account.service';
 import { SocialClaimService } from './services/social-claim.service';
 import { SavedAccountSessionService } from './services/saved-account-session.service';
+import { AccountSessionsService } from './services/account-sessions.service';
 import { ApiKeyService } from './services/api-key.service';
 import { IntegrationKeyService } from './services/integration-key.service';
 import { IntegrationForbiddenGuard } from './integration/integration-forbidden.guard';
 import { CAPTCHA_FETCH, CaptchaVerifierService } from './services/captcha-verifier.service';
+import { GuestStartLimitService } from './services/guest-start-limit.service';
 import { ZeroFrictionFunnelService } from '@ever-works/agent/services';
 import { AuthController } from './controllers/auth.controller';
+import { AccountSessionsController } from './controllers/account-sessions.controller';
 import { ApiKeysController } from './controllers/api-keys.controller';
 import { OAuthController } from './controllers/oauth.controller';
 import { OAuthClaimController } from './controllers/oauth-claim.controller';
@@ -68,6 +71,7 @@ import { RelayTokenService } from './relay-token/relay-token.service';
         SocialClaimService,
         // EW-617: ends every credential of a temporary account when it is saved (both claims).
         SavedAccountSessionService,
+        AccountSessionsService,
         ApiKeyService,
         // EW-P1-2 — integration keys (create / list / revoke) and the guard that
         // keeps integration keys off session-only controllers.
@@ -78,6 +82,7 @@ import { RelayTokenService } from './relay-token/relay-token.service';
             useFactory: () => fetch,
         },
         CaptchaVerifierService,
+        GuestStartLimitService,
         // EW-617 G8: registered here (not imported from WorkModule) to keep
         // AuthModule free of a WorkModule dependency. The service is stateless
         // (a logger wrapper), so the duplicate instance is harmless. The
@@ -138,6 +143,7 @@ import { RelayTokenService } from './relay-token/relay-token.service';
         OAuthController,
         OAuthClaimController,
         AuthController,
+        AccountSessionsController,
         ApiKeysController,
         // AI-relay credential (slice a) — `POST /api/auth/relay-token`, 404 while off.
         RelayTokenController,

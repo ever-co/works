@@ -111,6 +111,10 @@ export class Skill {
     @Column({ type: 'varchar', length: 16, nullable: true })
     sourceCatalogVersion?: string | null;
 
+    /** Hash of what the catalog wrote here (`skills/catalog-update.ts`): tells an edited Skill from an untouched one. */
+    @Column({ type: 'varchar', length: 64, nullable: true })
+    sourceContentHash?: string | null;
+
     @Column({ type: 'varchar', length: 16, default: '1.0.0' })
     version: string;
 

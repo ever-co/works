@@ -11,6 +11,7 @@ import type { Agent } from '@/lib/api/agents';
  * other cards are stubbed: only the header is under test.
  */
 vi.mock('next-intl', () => ({
+    useLocale: () => 'en',
     useTranslations: () => (key: string) => key,
 }));
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), info: vi.fn(), error: vi.fn() } }));

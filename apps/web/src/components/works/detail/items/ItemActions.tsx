@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useTransition, memo, useEffect } from 'react';
-import { ItemData } from '@/lib/api/types-only';
+import { ItemData, Tag } from '@/lib/api/types-only';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import {
@@ -25,8 +25,8 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
-import { Switch } from '@/components/ui/switch';
 import { Input } from '@/components/ui/input';
+import { NumberInput } from '@/components/ui/number-input';
 import {
     Loader2,
     MoreVertical,
@@ -36,11 +36,21 @@ import {
     ShieldAlert,
     Link2,
     FileText,
+    CircleDollarSign,
+    Pencil,
+    Tags as TagsIcon,
 } from 'lucide-react';
+import type { FieldNumber } from '@/lib/hooks/use-number-value';
 import { parseItemDisplayOrder } from '@/lib/works/item-display-order.shared';
 import { useItemsContext } from './ItemsContext';
 import { ScreenshotProviderDialog } from './ScreenshotProviderDialog';
+import { EditDetailsDialog } from './EditDetailsDialog';
+import { FieldSetByHand, fieldsSetByHandIn } from './FieldSetByHand';
 import { MarkdownBodyField } from './MarkdownBodyField';
+import { PriceField } from './PriceField';
+import { TagsField, withTag } from './TagsField';
+import { ToggleRow } from './ToggleRow';
+import { useSavePicture } from './use-save-picture';
 
 type ItemActionsProps = {
     item: ItemData;
@@ -54,12 +64,17 @@ export const ItemActions = memo(function ItemActions({
     onUpdate,
 }: ItemActionsProps) {
     const t = useTranslations('dashboard.workDetail.items');
-    const { workId, screenshotProviders, activeScreenshotProvider } = useItemsContext();
+    const { workId, screenshotProviders, activeScreenshotProvider, hasPrice } = useItemsContext();
+    const [isDetailsDialogOpen, setIsDetailsDialogOpen] = useState(false);
     const [isDisplayDialogOpen, setIsDisplayDialogOpen] = useState(false);
+    const [isTagsDialogOpen, setIsTagsDialogOpen] = useState(false);
+    const [isPriceDialogOpen, setIsPriceDialogOpen] = useState(false);
     const [isContentDialogOpen, setIsContentDialogOpen] = useState(false);
     const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
     const [isScreenshotDialogOpen, setIsScreenshotDialogOpen] = useState(false);
-    const [isCapturingScreenshot, setIsCapturingScreenshot] = useState(false);
+    const [isTakingPicture, setIsTakingPicture] = useState(false);
+    const { isSavingPicture, savePicture } = useSavePicture(item, onUpdate);
+    const isCapturingScreenshot = isTakingPicture || isSavingPicture;
     const [isCheckingHealth, setIsCheckingHealth] = useState(false);
     const [isApplyingSuggestedSource, setIsApplyingSuggestedSource] = useState(false);
     const [selectedScreenshotProvider, setSelectedScreenshotProvider] = useState<string | null>(
@@ -70,6 +85,9 @@ export const ItemActions = memo(function ItemActions({
         item.source_validation.suggested_source_url !== item.source_url
             ? item.source_validation.suggested_source_url
             : null;
+    // A post, page or article without a link of its own holds the path of its page on the
+    // Work's site: there is no outside page to check or to photograph.
+    const hasOutsideSource = Boolean(item.source_url) && !item.source_url.startsWith('/');
 
     useEffect(() => {
         if (!isScreenshotDialogOpen) {
@@ -97,7 +115,7 @@ export const ItemActions = memo(function ItemActions({
             return;
         }
 
-        setIsCapturingScreenshot(true);
+        setIsTakingPicture(true);
         try {
             const result = await captureScreenshot(item.source_url, {
                 workId,
@@ -105,17 +123,7 @@ export const ItemActions = memo(function ItemActions({
             });
 
             if (result.success && result.imageUrl) {
-                // Update the item's images with the new screenshot
-                const currentImages = item.images || [];
-                if (!currentImages.includes(result.imageUrl)) {
-                    onUpdate?.({
-                        images: [result.imageUrl, ...currentImages],
-                    });
-                }
-                toast.success(
-                    result.message ||
-                        t('screenshot.success', { defaultValue: 'Screenshot captured' }),
-                );
+                await savePicture(result.imageUrl, result.message || t('screenshot.success'));
             } else {
                 toast.error(
                     result.error ||
@@ -125,7 +133,7 @@ export const ItemActions = memo(function ItemActions({
         } catch (error) {
             toast.error(t('screenshot.error', { defaultValue: 'Screenshot capture error' }));
         } finally {
-            setIsCapturingScreenshot(false);
+            setIsTakingPicture(false);
         }
     };
 
@@ -187,6 +195,7 @@ export const ItemActions = memo(function ItemActions({
                     source_url: suggestedSourceUrl,
                     health: { status: 'unchecked' },
                     source_validation: undefined,
+                    ...fieldsSetByHandIn(result),
                 });
                 toast.success(result.message || t('sourceValidation.suggestedSourceApplied'));
             } else {
@@ -223,6 +232,13 @@ export const ItemActions = memo(function ItemActions({
                     className="w-48 dark:bg-zinc-950 bg-card border border-white/10 shadow-xl rounded-lg p-1"
                 >
                     <DropdownMenuItem
+                        onClick={() => setIsDetailsDialogOpen(true)}
+                        className="flex items-center gap-2 rounded-md px-3 py-2 text-sm text-text dark:text-zinc-200 hover:bg-black/5 dark:hover:bg-white/10 hover:text-text dark:hover:text-white focus:bg-black/5 dark:focus:bg-white/10 transition-colors"
+                    >
+                        <Pencil className="w-4 h-4" />
+                        {t('editDetails.title')}
+                    </DropdownMenuItem>
+                    <DropdownMenuItem
                         onClick={() => setIsDisplayDialogOpen(true)}
                         className="flex items-center gap-2 rounded-md px-3 py-2 text-sm text-text dark:text-zinc-200 hover:bg-black/5 dark:hover:bg-white/10 hover:text-text dark:hover:text-white focus:bg-black/5 dark:focus:bg-white/10 transition-colors"
                     >
@@ -230,13 +246,30 @@ export const ItemActions = memo(function ItemActions({
                         {t('editDisplay', { defaultValue: 'Edit display' })}
                     </DropdownMenuItem>
                     <DropdownMenuItem
+                        onClick={() => setIsTagsDialogOpen(true)}
+                        className="flex items-center gap-2 rounded-md px-3 py-2 text-sm text-text dark:text-zinc-200 hover:bg-black/5 dark:hover:bg-white/10 hover:text-text dark:hover:text-white focus:bg-black/5 dark:focus:bg-white/10 transition-colors"
+                    >
+                        <TagsIcon className="w-4 h-4" />
+                        {t('editTags')}
+                    </DropdownMenuItem>
+                    {hasPrice && (
+                        <DropdownMenuItem
+                            onClick={() => setIsPriceDialogOpen(true)}
+                            className="flex items-center gap-2 rounded-md px-3 py-2 text-sm text-text dark:text-zinc-200 hover:bg-black/5 dark:hover:bg-white/10 hover:text-text dark:hover:text-white focus:bg-black/5 dark:focus:bg-white/10 transition-colors"
+                        >
+                            <CircleDollarSign className="w-4 h-4" />
+                            {t('price.edit')}
+                        </DropdownMenuItem>
+                    )}
+
+                    <DropdownMenuItem
                         onClick={() => setIsContentDialogOpen(true)}
                         className="flex items-center gap-2 rounded-md px-3 py-2 text-sm text-text dark:text-zinc-200 hover:bg-black/5 dark:hover:bg-white/10 hover:text-text dark:hover:text-white focus:bg-black/5 dark:focus:bg-white/10 transition-colors"
                     >
                         <FileText className="w-4 h-4" />
                         {t('editContent', { defaultValue: 'Edit content' })}
                     </DropdownMenuItem>
-                    {item.source_url && (
+                    {hasOutsideSource && (
                         <DropdownMenuItem
                             onClick={handleCheckHealth}
                             disabled={isCheckingHealth}
@@ -264,7 +297,7 @@ export const ItemActions = memo(function ItemActions({
                             {t('sourceValidation.useSuggestedSource')}
                         </DropdownMenuItem>
                     )}
-                    {item.source_url && screenshotProviders.length > 0 && (
+                    {hasOutsideSource && screenshotProviders.length > 0 && (
                         <DropdownMenuItem
                             onClick={handleOpenScreenshotDialog}
                             disabled={isCapturingScreenshot}
@@ -288,6 +321,14 @@ export const ItemActions = memo(function ItemActions({
                 </DropdownMenuContent>
             </DropdownMenu>
 
+            {isDetailsDialogOpen && (
+                <EditDetailsDialog
+                    onClose={() => setIsDetailsDialogOpen(false)}
+                    item={item}
+                    onUpdate={onUpdate}
+                />
+            )}
+
             <DisplayDialog
                 open={isDisplayDialogOpen}
                 onOpenChange={setIsDisplayDialogOpen}
@@ -295,6 +336,24 @@ export const ItemActions = memo(function ItemActions({
                 workId={workId}
                 onUpdate={onUpdate}
             />
+
+            {isTagsDialogOpen && (
+                <TagsDialog
+                    onClose={() => setIsTagsDialogOpen(false)}
+                    item={item}
+                    workId={workId}
+                    onUpdate={onUpdate}
+                />
+            )}
+
+            {isPriceDialogOpen && (
+                <PriceDialog
+                    onClose={() => setIsPriceDialogOpen(false)}
+                    item={item}
+                    workId={workId}
+                    onUpdate={onUpdate}
+                />
+            )}
 
             <EditContentDialog
                 open={isContentDialogOpen}
@@ -336,9 +395,7 @@ type DisplayDialogProps = {
 const DisplayDialog = ({ open, onOpenChange, item, workId, onUpdate }: DisplayDialogProps) => {
     const t = useTranslations('dashboard.workDetail.items');
     const [featured, setFeatured] = useState<boolean>(!!item.featured);
-    const [order, setOrder] = useState<string>(
-        item.order === undefined || item.order === null ? '' : String(item.order),
-    );
+    const [order, setOrder] = useState<FieldNumber>(item.order ?? null);
     const [createPr, setCreatePr] = useState<boolean>(false);
     const [isSubmitting, startTransition] = useTransition();
     // The API takes a whole number of 0 or more (`@IsInt() @Min(0)`); say so
@@ -363,6 +420,7 @@ const DisplayDialog = ({ open, onOpenChange, item, workId, onUpdate }: DisplayDi
                     onUpdate?.({
                         featured,
                         order: parsedOrder,
+                        ...fieldsSetByHandIn(result),
                     });
                     onOpenChange(false);
                 } else {
@@ -389,34 +447,37 @@ const DisplayDialog = ({ open, onOpenChange, item, workId, onUpdate }: DisplayDi
                 </DialogHeader>
 
                 <div className="space-y-4 py-2">
-                    <ToggleRow
-                        label={t('addModal.featured')}
-                        description={t('addModal.featuredHelp')}
-                        checked={featured}
-                        onChange={setFeatured}
-                    />
-
-                    <div className="space-y-2">
-                        <label className="text-sm font-medium text-text dark:text-text-dark">
-                            {t('orderLabel', { defaultValue: 'Display order (optional)' })}
-                        </label>
-                        <Input
-                            type="number"
-                            min={0}
-                            step={1}
-                            value={order}
-                            onChange={(e) => setOrder(e.target.value)}
-                            placeholder="0"
-                            error={orderError}
-                            aria-invalid={orderError ? true : undefined}
+                    <FieldSetByHand item={item} field="featured">
+                        <ToggleRow
+                            label={t('addModal.featured')}
+                            description={t('addModal.featuredHelp')}
+                            checked={featured}
+                            onChange={setFeatured}
                         />
-                        <p className="text-xs text-text-secondary dark:text-text-secondary-dark">
-                            {t('orderHelp', {
-                                defaultValue:
-                                    'Lower numbers appear first within featured/non-featured items.',
-                            })}
-                        </p>
-                    </div>
+                    </FieldSetByHand>
+
+                    <FieldSetByHand item={item} field="order">
+                        <div className="space-y-2">
+                            <label className="text-sm font-medium text-text dark:text-text-dark">
+                                {t('orderLabel', { defaultValue: 'Display order (optional)' })}
+                            </label>
+                            <NumberInput
+                                min={0}
+                                isWhole
+                                value={order}
+                                onChange={setOrder}
+                                placeholder="0"
+                                error={orderError}
+                                aria-invalid={orderError ? true : undefined}
+                            />
+                            <p className="text-xs text-text-secondary dark:text-text-secondary-dark">
+                                {t('orderHelp', {
+                                    defaultValue:
+                                        'Lower numbers appear first within featured/non-featured items.',
+                                })}
+                            </p>
+                        </div>
+                    </FieldSetByHand>
 
                     <ToggleRow
                         label={t('createPRLabel', { defaultValue: 'Create Pull Request' })}
@@ -443,6 +504,204 @@ const DisplayDialog = ({ open, onOpenChange, item, workId, onUpdate }: DisplayDi
                         loading={isSubmitting}
                     >
                         {t('updateItem', { defaultValue: 'Update item' })}
+                    </Button>
+                </DialogFooter>
+            </DialogContent>
+        </Dialog>
+    );
+};
+
+function tagNameOf(tag: unknown): string {
+    if (typeof tag !== 'object' || tag === null) {
+        return String(tag ?? '').trim();
+    }
+    const { id, name } = tag as Partial<Tag>;
+    return String(name || id || '').trim();
+}
+
+/** Somebody can also write the tags of an item by hand, so they come in any form YAML allows. */
+function tagNamesOf(item: ItemData): string[] {
+    const stored: unknown = item.tags ?? [];
+    const tags: unknown[] = Array.isArray(stored) ? stored : [stored];
+    const names = tags.map(tagNameOf).filter((name) => name !== '');
+    return [...new Set(names)];
+}
+
+type TagsDialogProps = {
+    onClose: () => void;
+    item: ItemData;
+    workId: string;
+    onUpdate?: (item: Partial<ItemData>) => void;
+};
+
+const TagsDialog = ({ onClose, item, workId, onUpdate }: TagsDialogProps) => {
+    const t = useTranslations('dashboard.workDetail.items');
+    const [currentTags] = useState<string[]>(() => tagNamesOf(item));
+    const [tags, setTags] = useState<string[]>(currentTags);
+    const [tagInput, setTagInput] = useState('');
+    const [createPr, setCreatePr] = useState(false);
+    const [isSubmitting, startTransition] = useTransition();
+
+    const handleAddTag = () => {
+        setTags(withTag(tags, tagInput));
+        setTagInput('');
+    };
+
+    const handleRemoveTag = (tag: string) => {
+        setTags(tags.filter((other) => other !== tag));
+    };
+
+    const handleSubmit = () => {
+        // A tag that was typed and not added yet is meant to be there
+        const editedTags = withTag(tags, tagInput);
+        const isUnchanged = editedTags.join('\n') === currentTags.join('\n');
+        if (isUnchanged) {
+            onClose();
+            return;
+        }
+        startTransition(async () => {
+            try {
+                const result = await updateItem(workId, {
+                    item_slug: item.slug!,
+                    tags: editedTags,
+                    create_pull_request: createPr,
+                });
+                if (result.status !== 'success') {
+                    toast.error(result.message || t('updateFailed'));
+                    return;
+                }
+                if (createPr) {
+                    toast.success(result.message || t('updateSuccess'));
+                } else {
+                    toast.success(t('updateSuccess'));
+                    onUpdate?.({ tags: editedTags, ...fieldsSetByHandIn(result) });
+                }
+                onClose();
+            } catch (error) {
+                toast.error(t('updateError'));
+            }
+        });
+    };
+
+    return (
+        <Dialog open onOpenChange={onClose}>
+            <DialogContent className="max-w-md">
+                <DialogHeader>
+                    <DialogTitle>
+                        {t('editTags')}: {item.name}
+                    </DialogTitle>
+                    <DialogDescription>{t('editTagsDescription')}</DialogDescription>
+                </DialogHeader>
+
+                <div className="space-y-4 py-2">
+                    <FieldSetByHand item={item} field="tags">
+                        <TagsField
+                            tags={tags}
+                            tagInput={tagInput}
+                            setTagInput={setTagInput}
+                            onAddTag={handleAddTag}
+                            onRemoveTag={handleRemoveTag}
+                            isPending={isSubmitting}
+                        />
+                    </FieldSetByHand>
+
+                    <ToggleRow
+                        label={t('createPRLabel')}
+                        description={t('createPRHelp')}
+                        checked={createPr}
+                        onChange={setCreatePr}
+                    />
+                </div>
+
+                <DialogFooter>
+                    <Button variant="secondary" onClick={onClose} disabled={isSubmitting}>
+                        {t('addModal.cancel')}
+                    </Button>
+                    <Button onClick={handleSubmit} disabled={isSubmitting} loading={isSubmitting}>
+                        {t('updateItem')}
+                    </Button>
+                </DialogFooter>
+            </DialogContent>
+        </Dialog>
+    );
+};
+
+type PriceDialogProps = {
+    onClose: () => void;
+    item: ItemData;
+    workId: string;
+    onUpdate?: (item: Partial<ItemData>) => void;
+};
+
+const PriceDialog = ({ onClose, item, workId, onUpdate }: PriceDialogProps) => {
+    const t = useTranslations('dashboard.workDetail.items');
+    const currentPrice = String(item.price ?? '');
+    const [price, setPrice] = useState(currentPrice);
+    const [createPr, setCreatePr] = useState(false);
+    const [isSubmitting, startTransition] = useTransition();
+
+    const handleSubmit = () => {
+        const editedPrice = price.trim();
+        if (editedPrice === currentPrice) {
+            onClose();
+            return;
+        }
+        startTransition(async () => {
+            try {
+                const result = await updateItem(workId, {
+                    item_slug: item.slug!,
+                    price: editedPrice || null,
+                    create_pull_request: createPr,
+                });
+                if (result.status !== 'success') {
+                    toast.error(result.message || t('updateFailed'));
+                    return;
+                }
+                if (createPr) {
+                    toast.success(result.message || t('updateSuccess'));
+                } else {
+                    toast.success(t('updateSuccess'));
+                    onUpdate?.({
+                        price: editedPrice || undefined,
+                        ...fieldsSetByHandIn(result),
+                    });
+                }
+                onClose();
+            } catch (error) {
+                toast.error(t('updateError'));
+            }
+        });
+    };
+
+    return (
+        <Dialog open onOpenChange={onClose}>
+            <DialogContent className="max-w-md">
+                <DialogHeader>
+                    <DialogTitle>
+                        {t('price.edit')}: {item.name}
+                    </DialogTitle>
+                    <DialogDescription>{t('price.editDescription')}</DialogDescription>
+                </DialogHeader>
+
+                <div className="space-y-4 py-2">
+                    <FieldSetByHand item={item} field="price">
+                        <PriceField value={price} onChange={setPrice} disabled={isSubmitting} />
+                    </FieldSetByHand>
+
+                    <ToggleRow
+                        label={t('createPRLabel')}
+                        description={t('createPRHelp')}
+                        checked={createPr}
+                        onChange={setCreatePr}
+                    />
+                </div>
+
+                <DialogFooter>
+                    <Button variant="secondary" onClick={onClose} disabled={isSubmitting}>
+                        {t('addModal.cancel')}
+                    </Button>
+                    <Button onClick={handleSubmit} disabled={isSubmitting} loading={isSubmitting}>
+                        {t('updateItem')}
                     </Button>
                 </DialogFooter>
             </DialogContent>
@@ -497,7 +756,7 @@ const EditContentDialogInner = ({
                         result.message ||
                             t('editContentSuccess', { defaultValue: 'Item content updated.' }),
                     );
-                    onUpdate?.({ markdown });
+                    onUpdate?.({ markdown, ...fieldsSetByHandIn(result) });
                     onOpenChange(false);
                 } else {
                     toast.error(
@@ -533,12 +792,14 @@ const EditContentDialogInner = ({
                 </DialogHeader>
 
                 <div className="space-y-4 py-2">
-                    <MarkdownBodyField
-                        value={markdown}
-                        onChange={setMarkdown}
-                        disabled={isSubmitting}
-                        rows={14}
-                    />
+                    <FieldSetByHand item={item} field="markdown">
+                        <MarkdownBodyField
+                            value={markdown}
+                            onChange={setMarkdown}
+                            disabled={isSubmitting}
+                            rows={14}
+                        />
+                    </FieldSetByHand>
 
                     <ToggleRow
                         label={t('createPRLabel', { defaultValue: 'Create Pull Request' })}
@@ -659,22 +920,3 @@ const DeleteDialog = ({ open, onOpenChange, item, workId, onDeleted }: DeleteDia
         </Dialog>
     );
 };
-
-type ToggleRowProps = {
-    label: string;
-    description: string;
-    checked: boolean;
-    onChange: (checked: boolean) => void;
-};
-
-const ToggleRow = ({ label, description, checked, onChange }: ToggleRowProps) => (
-    <div className="flex items-center justify-between">
-        <div>
-            <p className="text-sm font-medium text-text dark:text-text-dark">{label}</p>
-            <p className="text-xs text-text-secondary dark:text-text-secondary-dark">
-                {description}
-            </p>
-        </div>
-        <Switch checked={checked} onChange={onChange} />
-    </div>
-);

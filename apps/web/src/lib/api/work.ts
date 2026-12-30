@@ -1,6 +1,9 @@
 import 'server-only';
 import { cache } from 'react';
 import { serverFetch, serverMutation, ApiResponseError } from './server-api';
+import { encodeAddressPart } from '../utils/address-part';
+import { taxonomyEntryPath } from '../works/taxonomy-entry.shared';
+import type { WorkSourceRefreshResponse } from '../works/repository-name-check.shared';
 import {
     GenerateStatusType,
     WorkScheduleCadence,
@@ -23,6 +26,7 @@ import {
     type RepoVisibility as ContractRepoVisibility,
     type RepositoryTarget as ContractRepositoryTarget,
     type SourceRepository as ContractSourceRepository,
+    type WorkRepositoryNames,
     type WorksConfigSnapshot as ContractWorksConfigSnapshot,
     type WorkCurrentHealthDto,
     type WorkLastRunDto,
@@ -35,6 +39,7 @@ import type {
     TaskAcceptanceCheck,
     WorkChecksPolicy,
     WorkExternalRefs,
+    WorkMetricsResponse,
     WorkRepoDeclaredCommandPolicy,
     AppDeployTargetChoice,
     AppRepositoryMode,
@@ -43,8 +48,12 @@ import type {
     AppSourceCreatedView,
     AppUpstreamSyncRequest,
 } from '@ever-works/contracts';
-import { APIResponse, ItemData, Category, Tag, Collection } from './types';
-import { CreateItemsGeneratorDto, ItemsGeneratorResponse } from './items-generator';
+import { APIResponse, ItemData, Category, Tag, Collection, TaxonomyEntryInput } from './types';
+import {
+    CreateItemsGeneratorDto,
+    ItemsGeneratorResponse,
+    type ScheduledRunSkipReason,
+} from './items-generator';
 
 // Re-export work types from contracts for convenience
 export type {
@@ -392,6 +401,8 @@ export interface Work {
     deployProvider?: string;
     readmeConfig?: MarkdownReadmeConfig;
     generateStatus?: GenerateStatus;
+    /** The start (`QuickCreateWorkRequest.correlationId`) that made this Work. */
+    lastDeployCorrelationId?: string | null;
     /** Historical terminal outcomes; never rewritten by current-health reconciliation. */
     lastRun?: WorkLastRunDto;
     /** Derived current activity and deployment availability projection. */
@@ -443,6 +454,8 @@ export interface Work {
     comparisonsEnabled?: boolean;
     // Import Source FIELDS
     sourceRepository?: SourceRepository;
+    /** Absent from an API older than the field. */
+    repositoryNames?: WorkRepositoryNames;
     repoVisibility?: RepoVisibility;
     // Git committer overrides
     committerName?: string | null;
@@ -520,11 +533,23 @@ export interface WorkStatsResponse {
     totalIdeas: number;
 }
 
+/** Why a repository the person asked to delete is, or may be, still there. */
+export type KeptRepositoryReason =
+    'not_proven' | 'used_by_another_work' | 'platform_storage' | 'not_confirmed';
+
+export interface KeptRepository {
+    /** `owner/name`. */
+    repository: string;
+    reason: KeptRepositoryReason;
+}
+
 export interface DeleteWorkResponse {
     status: 'success' | 'error' | 'pending';
     slug: string;
     message: string;
     deleted_repositories?: string[];
+    /** Each repository the person asked to delete that is or may be still there. */
+    kept_repositories?: KeptRepository[];
     /**
      * APW-01 T39 (FR-40a, ACC-NEG-07) — `true` when the App runtime took the removal
      * over: the Work stays (it reads **Deleting…**) until it reports back. Absent on
@@ -816,6 +841,7 @@ export interface ComparisonResult {
     status: 'success' | 'skipped' | 'error';
     slug?: string;
     message: string;
+    reason?: 'already_running';
 }
 
 /**
@@ -856,12 +882,15 @@ export const workAPI = {
         search?: string;
         /** APW-08 T40 — only Works of this kind (EW-P2-4's `?kind=`). */
         kind?: string;
+        /** Only the Works of this Organization, among the ones the person may open. */
+        organizationId?: string;
     }) => {
         const params = new URLSearchParams();
         if (options?.limit !== undefined) params.append('limit', options.limit.toString());
         if (options?.offset !== undefined) params.append('offset', options.offset.toString());
         if (options?.search) params.append('search', options.search);
         if (options?.kind) params.append('kind', options.kind);
+        if (options?.organizationId) params.append('organizationId', options.organizationId);
         const query = params.toString() ? `?${params.toString()}` : '';
 
         return serverFetch<WorksResponse>(`/works${query}`);
@@ -875,6 +904,11 @@ export const workAPI = {
     // Wave 4 M3 — per-Work AgentRun summary counts for the fleet chips.
     getRunsSummary: async (id: string) => {
         return serverFetch<WorkRunsSummary>(`/works/${id}/runs-summary`);
+    },
+
+    // The numbers on the Overview tiles that the server counts.
+    getMetrics: async (id: string) => {
+        return serverFetch<WorkMetricsResponse>(`/works/${id}/metrics`);
     },
 
     // Live slug-availability check for the create-Work form.
@@ -917,6 +951,19 @@ export const workAPI = {
     },
 
     /**
+     * `POST /api/works/projects`: a Work without a repository. Answers the Work itself.
+     * Refused with `400 project_works_disabled` while the installation has Projects off.
+     */
+    createProject: async (data: { name: string; slug?: string; description?: string }) => {
+        return serverMutation<Work>({
+            endpoint: '/works/projects',
+            data,
+            method: 'POST',
+            wrapInData: false,
+        });
+    },
+
+    /**
      * APW-01 T21 — `POST /api/works/app-source/inspect`: the create form's
      * preview of a pasted repository. Writes nothing (FR-5). Provider-side
      * refusals answer `200` with reason codes on the modes; only our own
@@ -929,6 +976,7 @@ export const workAPI = {
             data: body,
             method: 'POST',
             wrapInData: false,
+            changesNothing: true,
         });
     },
 
@@ -938,6 +986,16 @@ export const workAPI = {
             endpoint: `/works/${id}`,
             data,
             method: 'PUT',
+            wrapInData: false,
+        });
+    },
+
+    /** Lets the Work follow its GitHub repository when that was renamed or moved. */
+    refreshSourceRepository: async (id: string) => {
+        return serverMutation<WorkSourceRefreshResponse>({
+            endpoint: `/works/${id}/source/refresh`,
+            data: {},
+            method: 'POST',
             wrapInData: false,
         });
     },
@@ -954,7 +1012,9 @@ export const workAPI = {
 
     // Get work items
     getItems: async (id: string) => {
-        return serverFetch<APIResponse<{ items: ItemData[] }>>(`/works/${id}/items`);
+        return serverFetch<APIResponse<{ items: ItemData[]; unavailable?: boolean }>>(
+            `/works/${id}/items`,
+        );
     },
 
     // Get work config
@@ -969,7 +1029,9 @@ export const workAPI = {
 
     // Get work categories and tags
     getCategoriesTags: async (id: string) => {
-        return serverFetch<APIResponse<WorkCategoriesTags>>(`/works/${id}/categories-tags`);
+        return serverFetch<APIResponse<WorkCategoriesTags & { unavailable?: boolean }>>(
+            `/works/${id}/categories-tags`,
+        );
     },
 
     // Get work generation history
@@ -995,6 +1057,7 @@ export const workAPI = {
             data,
             method: 'POST',
             wrapInData: false,
+            changesNothing: true,
         });
     },
 
@@ -1004,8 +1067,14 @@ export const workAPI = {
         );
     },
 
+    /** `run` is there when `runImmediately` started nothing. */
     updateSchedule: async (id: string, data: UpdateWorkSchedulePayload) => {
-        return serverMutation<APIResponse<{ schedule: WorkScheduleDto }>>({
+        return serverMutation<
+            APIResponse<{
+                schedule: WorkScheduleDto;
+                run?: { status: 'skipped'; reason: ScheduledRunSkipReason; message: string };
+            }>
+        >({
             endpoint: `/works/${id}/schedule`,
             data,
             method: 'PUT',
@@ -1189,6 +1258,7 @@ export const workAPI = {
             data,
             method: 'POST',
             wrapInData: false,
+            changesNothing: true,
         });
     },
 
@@ -1198,6 +1268,7 @@ export const workAPI = {
             data,
             method: 'POST',
             wrapInData: false,
+            changesNothing: true,
         });
     },
 
@@ -1282,7 +1353,7 @@ export const workAPI = {
     // ============================================
 
     // Categories
-    createCategory: async (id: string, data: Partial<Category>) => {
+    createCategory: async (id: string, data: TaxonomyEntryInput<Category>) => {
         return serverMutation<APIResponse<{ category: Category }>>({
             endpoint: `/works/${id}/categories`,
             data,
@@ -1291,18 +1362,23 @@ export const workAPI = {
         });
     },
 
-    updateCategory: async (id: string, categoryId: string, data: Partial<Category>) => {
+    updateCategory: async (
+        id: string,
+        categoryId: string,
+        data: TaxonomyEntryInput<Category>,
+        currentName?: string,
+    ) => {
         return serverMutation<APIResponse<{ category: Category }>>({
-            endpoint: `/works/${id}/categories/${categoryId}`,
+            endpoint: `/works/${id}/categories/${taxonomyEntryPath(categoryId, currentName)}`,
             data,
             method: 'PUT',
             wrapInData: false,
         });
     },
 
-    deleteCategory: async (id: string, categoryId: string) => {
+    deleteCategory: async (id: string, categoryId: string, currentName?: string) => {
         return serverMutation<APIResponse<{ message: string }>>({
-            endpoint: `/works/${id}/categories/${categoryId}`,
+            endpoint: `/works/${id}/categories/${taxonomyEntryPath(categoryId, currentName)}`,
             data: {},
             method: 'DELETE',
             wrapInData: false,
@@ -1319,18 +1395,18 @@ export const workAPI = {
         });
     },
 
-    updateTag: async (id: string, tagId: string, data: Partial<Tag>) => {
+    updateTag: async (id: string, tagId: string, data: Partial<Tag>, currentName?: string) => {
         return serverMutation<APIResponse<{ tag: Tag }>>({
-            endpoint: `/works/${id}/tags/${tagId}`,
+            endpoint: `/works/${id}/tags/${taxonomyEntryPath(tagId, currentName)}`,
             data,
             method: 'PUT',
             wrapInData: false,
         });
     },
 
-    deleteTag: async (id: string, tagId: string) => {
+    deleteTag: async (id: string, tagId: string, currentName?: string) => {
         return serverMutation<APIResponse<{ message: string }>>({
-            endpoint: `/works/${id}/tags/${tagId}`,
+            endpoint: `/works/${id}/tags/${taxonomyEntryPath(tagId, currentName)}`,
             data: {},
             method: 'DELETE',
             wrapInData: false,
@@ -1338,7 +1414,7 @@ export const workAPI = {
     },
 
     // Collections
-    createCollection: async (id: string, data: Partial<Collection>) => {
+    createCollection: async (id: string, data: TaxonomyEntryInput<Collection>) => {
         return serverMutation<APIResponse<{ collection: Collection }>>({
             endpoint: `/works/${id}/collections`,
             data,
@@ -1347,18 +1423,23 @@ export const workAPI = {
         });
     },
 
-    updateCollection: async (id: string, collectionId: string, data: Partial<Collection>) => {
+    updateCollection: async (
+        id: string,
+        collectionId: string,
+        data: TaxonomyEntryInput<Collection>,
+        currentName?: string,
+    ) => {
         return serverMutation<APIResponse<{ collection: Collection }>>({
-            endpoint: `/works/${id}/collections/${collectionId}`,
+            endpoint: `/works/${id}/collections/${taxonomyEntryPath(collectionId, currentName)}`,
             data,
             method: 'PUT',
             wrapInData: false,
         });
     },
 
-    deleteCollection: async (id: string, collectionId: string) => {
+    deleteCollection: async (id: string, collectionId: string, currentName?: string) => {
         return serverMutation<APIResponse<{ message: string }>>({
-            endpoint: `/works/${id}/collections/${collectionId}`,
+            endpoint: `/works/${id}/collections/${taxonomyEntryPath(collectionId, currentName)}`,
             data: {},
             method: 'DELETE',
             wrapInData: false,
@@ -1376,7 +1457,7 @@ export const workAPI = {
             comparison: ComparisonData;
             markdown?: string;
             extendedAnalysisMarkdown?: string;
-        }>(`/works/${id}/comparisons/${slug}`);
+        }>(`/works/${id}/comparisons/${encodeAddressPart(slug)}`);
     },
 
     getRemainingComparisonCount: async (id: string) => {
@@ -1413,7 +1494,7 @@ export const workAPI = {
 
     deleteComparison: async (id: string, slug: string) => {
         return serverMutation<ComparisonResult>({
-            endpoint: `/works/${id}/comparisons/${slug}`,
+            endpoint: `/works/${id}/comparisons/${encodeAddressPart(slug)}`,
             data: {},
             method: 'DELETE',
             wrapInData: false,
@@ -1434,6 +1515,8 @@ export interface AppDeletionPreviewResponse {
     target: AppDeployTargetChoice;
     deployed: boolean;
     deleting: boolean;
+    /** Only while `deleting`: whether that removal deletes the stored data too. */
+    deleteStoredData?: boolean;
     stateUnreadable: boolean;
     deployInProgress: boolean;
     removes: AppDeletionPreviewEntry[];

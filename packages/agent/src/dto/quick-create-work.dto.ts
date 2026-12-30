@@ -177,4 +177,13 @@ export class QuickCreateWorkDto {
         message: 'correlationId must be 8-64 characters of letters, digits, "_" or "-"',
     })
     correlationId?: string;
+
+    @ApiPropertyOptional({
+        description:
+            'Signed note of `POST /api/uploads/files-note`. Its files are added to the Knowledge Base of the new Work, and the first generation reads them. A file that cannot be added never stops the start; the answer names it in `files.left`.',
+    })
+    @IsOptional()
+    @IsString()
+    @MaxLength(8000)
+    filesNote?: string;
 }

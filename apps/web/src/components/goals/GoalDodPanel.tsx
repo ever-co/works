@@ -16,6 +16,7 @@ import { type Goal, type GoalDoDCriterion } from '@/lib/api/goals';
 import { cn } from '@/lib/utils/cn';
 import { MarkdownInline } from '@/components/markdown/MarkdownContent';
 import { markdownToPlainText } from '@/lib/markdown/markdown-excerpt';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 import { DodProgressBar, DodRollup } from './goal-loop-ui';
 import {
     addGoalDodCriterionAction,
@@ -70,7 +71,7 @@ export function GoalDodPanel({ goal, onGoalChange }: GoalDodPanelProps) {
                 onGoalChange(await action());
                 toast.success(t(successKey));
             } catch (err) {
-                toast.error(err instanceof Error ? err.message : t('toasts.error'));
+                toast.error(readableErrorMessage(err, t('toasts.error')));
             }
         });
     };
@@ -121,7 +122,7 @@ export function GoalDodPanel({ goal, onGoalChange }: GoalDodPanelProps) {
                 setEditText('');
                 toast.success(t('toasts.statusSaved'));
             } catch (err) {
-                toast.error(err instanceof Error ? err.message : t('toasts.error'));
+                toast.error(readableErrorMessage(err, t('toasts.error')));
             }
         });
     };

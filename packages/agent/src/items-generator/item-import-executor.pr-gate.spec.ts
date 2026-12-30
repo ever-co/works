@@ -54,6 +54,7 @@ function makeGitFacade() {
         getMainBranch: jest.fn().mockResolvedValue('main'),
         switchBranch: jest.fn((_p: string, _d: string, branch: string) => Promise.resolve(branch)),
         add: jest.fn().mockResolvedValue(undefined),
+        addAll: jest.fn().mockResolvedValue(undefined),
         commit: jest.fn().mockResolvedValue('sha-1'),
         push: jest.fn().mockResolvedValue(undefined),
         createPullRequest: jest.fn().mockResolvedValue({
@@ -69,6 +70,7 @@ function makeDataRepo() {
         getItems: jest.fn().mockResolvedValue([]),
         createItemDir: jest.fn().mockResolvedValue(undefined),
         writeItem: jest.fn().mockResolvedValue(undefined),
+        getItemFolder: jest.fn((slug: string) => `data/${slug}`),
     };
 }
 

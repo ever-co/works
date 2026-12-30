@@ -35,6 +35,8 @@ export class UnknownCreditPackError extends Error {
     }
 }
 
+export type NoActiveSubscriptionReason = 'none' | 'ended' | 'no-billing-account';
+
 /**
  * A lifecycle mutation (cancel / resume / portal) was asked for on an
  * owner who has no manageable provider subscription. Stable `name` so the
@@ -45,7 +47,10 @@ export class UnknownCreditPackError extends Error {
  * about somebody else's subscription resolves to "you have none".
  */
 export class NoActiveSubscriptionError extends Error {
-    constructor(message = 'No manageable subscription for this account') {
+    constructor(
+        message = 'No manageable subscription for this account',
+        public readonly reason: NoActiveSubscriptionReason = 'none',
+    ) {
         super(message);
         this.name = 'NoActiveSubscriptionError';
     }
@@ -350,7 +355,7 @@ export class BillingService {
         if (profile.subscriptionStatus === 'canceled') {
             // Already ended — there is nothing to resume, and pretending
             // otherwise would leave the UI showing a plan that is gone.
-            throw new NoActiveSubscriptionError('This subscription has already ended');
+            throw new NoActiveSubscriptionError('This subscription has already ended', 'ended');
         }
         const snapshot = await this.billingProvider.resumeSubscription({
             subscriptionId: profile.providerSubscriptionId as string,
@@ -372,7 +377,10 @@ export class BillingService {
         }
         const profile = await this.billingProfileRepository.findByUserId(userId);
         if (!profile || profile.userId !== userId || !profile.providerCustomerId) {
-            throw new NoActiveSubscriptionError('No billing account for this user');
+            throw new NoActiveSubscriptionError(
+                'No billing account for this user',
+                'no-billing-account',
+            );
         }
         return this.billingProvider.createBillingPortalSession({
             customerId: profile.providerCustomerId,

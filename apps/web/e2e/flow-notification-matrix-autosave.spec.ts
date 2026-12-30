@@ -119,8 +119,12 @@ test.describe('Notification matrix — autosave, explicit nothing, reset', () =>
         });
         expect(eventOf(matrix, 'agent_run_finished').group).toBe('routine');
         expect(eventOf(matrix, 'digest_ready').group).toBe('digest');
-        // Every event still reaches the bell by default.
-        for (const event of matrix.events) {
+        // The two "finished" events are off until the person switches them on.
+        for (const key of ['agent_run_finished', 'work_generation_finished']) {
+            expect(eventOf(matrix, key).selectedTargets).toEqual([]);
+        }
+        // Every other event still reaches the bell by default.
+        for (const event of matrix.events.filter((e) => e.group !== 'routine')) {
             expect(event.selectedTargets, `${event.key} keeps in-app by default`).toContain(
                 'in-app',
             );

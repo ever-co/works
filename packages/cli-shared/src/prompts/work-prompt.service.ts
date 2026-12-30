@@ -2,6 +2,7 @@ import chalk from 'chalk';
 import inquirer from 'inquirer';
 import { BasePromptService } from './base-prompt.service';
 import { validateSlug } from '../utils/slug-utils';
+import { validateWorkDescription, validateWorkName } from '../utils/validation-utils';
 
 export interface WorkInputData {
 	slug: string;
@@ -70,6 +71,8 @@ export interface Work {
 	id: string;
 	name: string;
 	slug: string;
+	/** `blog`, `store`, ... Absent from an API that does not answer it yet. */
+	kind?: string;
 	website?: string;
 	owner: string;
 	companyName?: string;
@@ -81,6 +84,11 @@ export interface Work {
 	deploymentStartedAt?: string;
 	deployProvider?: string;
 	userRole?: WorkMemberRole;
+	sourceRepository?: {
+		relatedRepositories?: Partial<Record<'data' | 'work' | 'website', { owner?: string; repo?: string }>> | null;
+	} | null;
+	/** `owner/name` of each repository, `null` for one its kind does not have. Absent from an older API. */
+	repositoryNames?: { data: string | null; markdown: string | null; website: string | null };
 }
 
 export interface GitProviderChoice {
@@ -176,31 +184,31 @@ export class WorkPromptService extends BasePromptService {
 		return selected === '__none__' ? null : selected;
 	}
 
-	async promptWorkCreation(ownerDefault?: string, orgs?: { name: string; value: any }[]): Promise<WorkInputData> {
+	/** Asks for what `given` leaves out. An empty owner in `given` is the personal account. */
+	async promptWorkCreation(
+		ownerDefault?: string,
+		orgs?: { name: string; value: any }[],
+		given: Partial<WorkInputData> = {}
+	): Promise<WorkInputData> {
 		this.displaySectionHeader('Work Creation');
-		this.displayInfo('Please provide the following information to create a new work:');
+		this.displayInfo('Please provide the following information to create a new Work:');
 
 		// Required fields - start with name first
-		const name = await this.promptRequiredText(
-			'Work name (display name):',
-			undefined,
-			this.validateName.bind(this)
-		);
+		const name =
+			given.name ?? (await this.promptRequiredText('Work name (display name):', undefined, validateWorkName));
 
 		// Generate initial slug from name, let user confirm/edit
 		const initialSlug = this.slugifyName(name);
-		const slug = await this.promptRequiredText('URL slug:', initialSlug, validateSlug);
+		const slug = given.slug ?? (await this.promptRequiredText('URL slug:', initialSlug, validateSlug));
 
-		const description = await this.promptRequiredText(
-			'Work description:',
-			undefined,
-			this.validateDescription.bind(this)
-		);
+		const description =
+			given.description ??
+			(await this.promptRequiredText('Work description:', undefined, validateWorkDescription));
 
 		// Owner / organization selection — Personal Account selected by default
-		let owner: string | undefined;
+		let owner = given.owner || undefined;
 
-		if (orgs && orgs.length > 0) {
+		if (given.owner === undefined && orgs && orgs.length > 0) {
 			const selected = await this.promptSelect('Repository owner (organization):', orgs, ownerDefault);
 			owner = selected || undefined;
 		}
@@ -220,7 +228,7 @@ export class WorkPromptService extends BasePromptService {
 		const action = await this.promptSelect('What would you like to do?', [
 			{ name: `Use suggested slug: "${suggestedSlug}"`, value: 'use_suggested' },
 			{ name: 'Modify the slug manually', value: 'modify' },
-			{ name: 'Cancel work creation', value: 'cancel' }
+			{ name: 'Cancel Work creation', value: 'cancel' }
 		]);
 
 		if (action === 'modify') {
@@ -237,8 +245,8 @@ export class WorkPromptService extends BasePromptService {
 	 */
 	async promptWorkSelection(works?: Work[]): Promise<WorkSelection> {
 		if (!works || works.length === 0) {
-			console.log(chalk.yellow('\nNo works found.'));
-			console.log(chalk.gray('Create your first work with: ') + chalk.cyan('work create'));
+			console.log(chalk.yellow('\nNo Works found.'));
+			console.log(chalk.gray('Create your first Work with: ') + chalk.cyan('work create'));
 			return { work: null, cancelled: true };
 		}
 
@@ -267,7 +275,7 @@ export class WorkPromptService extends BasePromptService {
 			{
 				type: 'list',
 				name: 'selectedWork',
-				message: 'Select a work:',
+				message: 'Select a Work:',
 				choices,
 				pageSize: 15
 			}
@@ -310,32 +318,6 @@ export class WorkPromptService extends BasePromptService {
 
 		const label = roleLabels[role] || role;
 		return isShared ? chalk.magenta(`[${label}]`) : chalk.gray(`[${label}]`);
-	}
-
-	/**
-	 * Validates work name
-	 */
-	private validateName(name: string): string | boolean {
-		if (name.length < 2) {
-			return 'Work name must be at least 2 characters long';
-		}
-		if (name.length > 100) {
-			return 'Work name must be less than 100 characters';
-		}
-		return true;
-	}
-
-	/**
-	 * Validates work description
-	 */
-	private validateDescription(description: string): string | boolean {
-		if (description.length < 10) {
-			return 'Description must be at least 10 characters long';
-		}
-		if (description.length > 500) {
-			return 'Description must be less than 500 characters';
-		}
-		return true;
 	}
 
 	/**

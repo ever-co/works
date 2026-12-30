@@ -96,9 +96,11 @@ describe('KnowledgeBaseService', () => {
             findByWorkOrPath: jest.fn(),
             list: jest.fn(),
             listInheritableForOrg: jest.fn(),
+            findIdsContaining: jest.fn(),
             listWorkOverridesForClasses: jest.fn(),
             pathExists: jest.fn().mockResolvedValue(false),
             findPathNestingClash: jest.fn().mockResolvedValue(null),
+            findPathsWithStem: jest.fn().mockResolvedValue([]),
             findExistingPath: jest.fn().mockResolvedValue(null),
             create: jest.fn(),
             update: jest.fn(),
@@ -491,6 +493,24 @@ describe('KnowledgeBaseService', () => {
             await service.resolveContext(WORK_ID, { query: '   \n  ' });
 
             expect(chunkRepoStub.findNearestByEmbedding).not.toHaveBeenCalled();
+        });
+
+        it('reads the documents a run names, though the search does not know them yet', async () => {
+            const attached = buildDocument({ id: 'attached', title: 'Price list' });
+            const unread = buildDocument({ id: 'unread', reviewState: 'proposed' as never });
+            const old = buildDocument({ id: 'old', status: 'archived' as never });
+            docRepo.list.mockResolvedValue({ items: [], total: 0 });
+            docRepo.findById.mockImplementation(async (workId: string, id: string) => {
+                expect(workId).toBe(WORK_ID);
+                return [attached, unread, old].find((doc) => doc.id === id) ?? null;
+            });
+
+            const bundle = await service.resolveContext(WORK_ID, {
+                query: 'balcony pots',
+                documentIds: ['unread', 'attached', 'old', 'of-another-work'],
+            });
+
+            expect(bundle.queryRetrieved.map((doc) => doc.id)).toEqual(['attached']);
         });
 
         it('layers queryRetrieved (semantic hits) on top of alwaysInjected, dedup by id', async () => {
@@ -1095,6 +1115,9 @@ describe('KnowledgeBaseService', () => {
 
             expect(error).toBeInstanceOf(ForbiddenException);
             expect((error as ForbiddenException).message).toContain('locked (mode=additions-only)');
+            expect((error as ForbiddenException).getResponse()).toMatchObject({
+                code: 'KbDocumentLocked',
+            });
             expect(docRepo.update).not.toHaveBeenCalled();
         });
 
@@ -1566,6 +1589,35 @@ describe('KnowledgeBaseService', () => {
             expect(byPath.get('legal/privacy.md')?.title).toBe('Work privacy override');
             expect(byPath.get('legal/terms.md')?.title).toBe('Org terms');
             expect(result).toHaveLength(2);
+        });
+
+        it('searches what applies to the Work, not a document the Work replaced', async () => {
+            const orgPrivacy = buildDocument({
+                id: 'org-privacy',
+                workId: null,
+                path: 'legal/privacy.md',
+            });
+            const orgTerms = buildDocument({
+                id: 'org-terms',
+                workId: null,
+                path: 'legal/terms.md',
+            });
+            const workPrivacy = buildDocument({ id: 'work-privacy', path: 'legal/privacy.md' });
+            docRepo.listInheritableForOrg.mockResolvedValue([orgPrivacy, orgTerms]);
+            docRepo.listWorkOverridesForClasses.mockResolvedValue([workPrivacy]);
+            docRepo.findIdsContaining.mockResolvedValue(new Set(['org-terms']));
+
+            const result = await service.searchInheritableDocuments(WORK_ID, ORG_ID, {
+                q: 'refund',
+                searchBody: true,
+            });
+
+            expect(docRepo.findIdsContaining).toHaveBeenCalledWith(
+                ['work-privacy', 'org-terms'],
+                'refund',
+                true,
+            );
+            expect(result.map((doc) => doc.id)).toEqual(['org-terms']);
         });
 
         it('returns empty when no inheritable classes match', async () => {

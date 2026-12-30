@@ -24,7 +24,7 @@ The `@ever-works/agent` package is the core business logic layer of the Ever Wor
 
 The agent package exposes **27 sub-module entry points** via the `exports` field in `package.json`. Each export maps to a distinct module area within `src/`:
 
-| Export Path              | Source Work                 | Purpose                                                                                       |
+| Export Path              | Source Folder               | Purpose                                                                                       |
 | ------------------------ | --------------------------- | --------------------------------------------------------------------------------------------- |
 | `./generators`           | `src/generators/`           | Three-stage content generation (data, markdown, website)                                      |
 | `./database`             | `src/database/`             | TypeORM entities, repositories, and database module                                           |
@@ -54,7 +54,7 @@ The agent package exposes **27 sub-module entry points** via the `exports` field
 | `./template-catalog`     | `src/template-catalog/`     | Built-in + custom website-template registry                                                   |
 | `./account-transfer`     | `src/account-transfer/`     | Account export/import + GitHub-backed account sync                                            |
 
-## Work Structure
+## Folder Structure
 
 ```
 packages/agent/src/

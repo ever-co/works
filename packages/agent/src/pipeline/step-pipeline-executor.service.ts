@@ -41,7 +41,7 @@ import { ExecutablePipelineRunner } from './executable-pipeline.class';
 import { KnowledgeBaseService } from '../services/knowledge-base.service';
 import { KbToolsFacadeAdapter } from '../services/kb-tools-facade.adapter';
 import { GeneratorSkillsService } from '../skills/generator-skills.service';
-import { withGeneratorSkills } from './with-generator-skills';
+import { resolveGeneratorSkillsSafe, withGeneratorSkills } from './with-generator-skills';
 import { GenerationAdvancedPromptsService } from '../services/generation-advanced-prompts.service';
 import { applyAdvancedPrompts } from './apply-advanced-prompts';
 
@@ -171,10 +171,17 @@ export class StepPipelineExecutorService {
         work: WorkReference,
         request: GenerationRequest,
     ): Promise<KbContextBundleData | undefined> {
-        if (!this.knowledgeBaseService || !work.id) return undefined;
+        if (!work.id) return undefined;
+        if (!this.knowledgeBaseService) {
+            this.logger.warn(
+                `No KnowledgeBaseService in this process for work=${work.id}. Continuing without kbContext.`,
+            );
+            return undefined;
+        }
         try {
             return await this.knowledgeBaseService.resolveContext(work.id, {
                 query: request.prompt,
+                documentIds: request.knowledgeDocumentIds,
             });
         } catch (err) {
             this.logger.warn(
@@ -199,22 +206,9 @@ export class StepPipelineExecutorService {
         return this.kbToolsFacade;
     }
 
-    /**
-     * Skills feature: the skills block for this run, or `undefined`. Same
-     * posture as `resolveKbContextSafe`: a failure is logged and the run
-     * goes on without skills.
-     */
+    /** Skills feature: the skills block for this run, or `undefined`. */
     private async resolveGeneratorSkillsSafe(work: WorkReference): Promise<string | undefined> {
-        const userId = work.user?.id;
-        if (!this.generatorSkills || !work.id || !userId) return undefined;
-        try {
-            return await this.generatorSkills.resolveForGeneration(userId, work.id);
-        } catch (err) {
-            this.logger.warn(
-                `Generator skills resolution failed for work=${work.id}: ${(err as Error).message}. Continuing without skills.`,
-            );
-            return undefined;
-        }
+        return resolveGeneratorSkillsSafe(this.generatorSkills, work, this.logger);
     }
 
     /**

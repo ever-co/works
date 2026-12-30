@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
-import { tasksAPI } from '@/lib/api/tasks';
+import { readScopedTasks, type ScopedTasksAddress } from '@/lib/api/scoped-tasks';
 import { workProposalsAPI } from '@/lib/api/work-proposals';
 import { ApiResponseError } from '@/lib/api/server-api';
 import { TasksScopedSection } from '@/components/tasks/TasksScopedSection';
@@ -30,8 +30,15 @@ export async function generateMetadata(): Promise<Metadata> {
  * answered a clean 404. A bad id in a URL is an ordinary client error;
  * it must render the not-found surface, not a server error.
  */
-export default async function IdeaTasksTabPage({ params }: { params: Promise<{ id: string }> }) {
+export default async function IdeaTasksTabPage({
+    params,
+    searchParams,
+}: {
+    params: Promise<{ id: string }>;
+    searchParams?: Promise<ScopedTasksAddress>;
+}) {
     const { id } = await params;
+    const query = (await searchParams) ?? {};
 
     // Mirrors `/ideas/[id]`: resolve the Idea, 404 when it does not
     // resolve. `workProposalsAPI.get` already maps 404 (no such Idea)
@@ -61,11 +68,15 @@ export default async function IdeaTasksTabPage({ params }: { params: Promise<{ i
     // failure and must reach the dashboard error boundary (which offers a
     // retry) rather than render as an empty Tasks tab — "the API is down"
     // and "this Idea has no tasks" must never look the same.
-    const result = await tasksAPI.list({ ideaId: id, limit: 100, includeRun: true });
+    const result = await readScopedTasks(
+        { ideaId: id },
+        { includeRun: true, includeDecisions: true },
+        query,
+    );
 
     return (
         <div className="p-6 max-w-screen-2xl mx-auto">
-            <TasksScopedSection tasks={result.data} scopeLabel="Idea" scopeId={id} />
+            <TasksScopedSection {...result} scopeLabel="Idea" scopeId={id} />
         </div>
     );
 }

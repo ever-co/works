@@ -3,8 +3,11 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Check, Loader2, ShieldQuestion, X } from 'lucide-react';
+import { noteLibraryChange } from '@/components/knowledge/reader-state-signal';
 import { cn } from '@/lib/utils/cn';
+import { LoadFailedNotice } from '@/components/common/LoadFailedNotice';
 import { browserApiFetch } from '@/lib/api/browser-api';
+import { MemoryDocumentTitle } from './MemoryDocumentTitle';
 
 /**
  * The Memory review queue.
@@ -35,6 +38,7 @@ interface ReviewDocument {
     readonly id: string;
     readonly title: string;
     readonly path: string;
+    readonly workId?: string | null;
     readonly description?: string | null;
     readonly class?: string;
     readonly updatedAt?: string;
@@ -44,6 +48,7 @@ export function MemoryReviewPanel() {
     const t = useTranslations('dashboard.memoryPage.review');
     const [items, setItems] = useState<ReviewDocument[]>([]);
     const [loading, setLoading] = useState(true);
+    const [loadFailed, setLoadFailed] = useState(false);
     // Which row is mid-flight, and doing what. Tracking the action too
     // (not just the id) is what lets only the clicked button spin while
     // both stay disabled — a single `pendingId` would spin both.
@@ -63,13 +68,14 @@ export function MemoryReviewPanel() {
                 cache: 'no-store',
             });
             if (!res.ok) {
-                setItems([]);
+                setLoadFailed(true);
                 return;
             }
             const body = (await res.json()) as { items?: ReviewDocument[] };
             setItems(body.items ?? []);
+            setLoadFailed(false);
         } catch {
-            setItems([]);
+            setLoadFailed(true);
         } finally {
             setLoading(false);
         }
@@ -103,6 +109,7 @@ export function MemoryReviewPanel() {
                 // gone from the queue by definition once acted on, and
                 // a refetch would make the whole list flicker.
                 setItems((prev) => prev.filter((d) => d.id !== docId));
+                noteLibraryChange();
                 return;
             }
             setFailed((prev) => new Map(prev).set(docId, action));
@@ -113,6 +120,18 @@ export function MemoryReviewPanel() {
             setPending(null);
         }
     }, []);
+
+    // Hiding here would tell somebody that nothing waits for an answer, which nobody knows.
+    if (loadFailed && items.length === 0) {
+        return (
+            <LoadFailedNotice
+                text={t('loadFailed')}
+                hint={t('loadFailedHint')}
+                onRetry={() => void load()}
+                isRetrying={loading}
+            />
+        );
+    }
 
     // An empty review queue is the normal, healthy state — showing a
     // permanent empty panel would be noise on every visit.
@@ -141,22 +160,23 @@ export function MemoryReviewPanel() {
                     <li
                         key={doc.id}
                         data-testid="memory-review-row"
-                        className="flex items-center justify-between gap-3 py-2"
+                        className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 py-2"
                     >
-                        <div className="min-w-0">
-                            <p
-                                dir="auto"
-                                className="truncate text-sm text-text dark:text-text-dark"
-                            >
-                                {doc.title}
-                            </p>
+                        <div className="min-w-0 flex-1 basis-60">
+                            <MemoryDocumentTitle
+                                // Only documents of the organization itself wait here,
+                                // and every member may open those.
+                                document={{ ...doc, workId: doc.workId ?? null }}
+                                isOpenable
+                                className="block wrap-break-word text-sm text-text dark:text-text-dark"
+                            />
                             <p
                                 dir="auto"
                                 className={cn(
-                                    'truncate text-xs',
+                                    'text-xs',
                                     failed.has(doc.id)
-                                        ? 'text-danger'
-                                        : 'text-text-muted dark:text-text-muted-dark',
+                                        ? 'wrap-break-word text-danger'
+                                        : 'truncate text-text-muted dark:text-text-muted-dark',
                                 )}
                                 data-testid={failed.has(doc.id) ? 'memory-review-error' : undefined}
                             >

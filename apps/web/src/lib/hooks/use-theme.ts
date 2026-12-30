@@ -181,6 +181,16 @@ export function readThemePreference(): ThemePreference {
     }
 }
 
+/** For a page the inline init script did not run on, as when the server could not render it. */
+export function applyStoredTheme(): void {
+    const preference = readThemePreference();
+    if (preference === 'system') {
+        applyTheme(systemTheme());
+        return;
+    }
+    applyTheme(preference);
+}
+
 /**
  * Apply and keep a choice. `system` removes the stored theme, so the page
  * follows the device from now on (and on the next load, through the inline

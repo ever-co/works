@@ -439,4 +439,34 @@ describe('AiItemGenerationStep', () => {
 			expect(assessmentCall[2].variables.target_keywords_string).toBe('vector, database, embedding');
 		});
 	});
+
+	describe('documents of the Work', () => {
+		const KB_BLOCK = '<kb>\n## Cafés (kb:research/cafes)\nCafé Anna has a {topicName} terrace.\n</kb>';
+
+		it('judges the prompt and generates the items together with the documents', async () => {
+			const askJson = vi
+				.fn()
+				.mockResolvedValueOnce({ result: { can_proceed: true }, usage: null, cost: null })
+				.mockResolvedValueOnce({ result: { items: [] }, usage: null, cost: null });
+			const aiFacade = { ...mockExecContext.aiFacade, askJson };
+			const execContext = { ...mockExecContext, aiFacade, kbPrompt: KB_BLOCK } as StepExecutionContext;
+
+			await step.run(mockContext, execContext);
+
+			expect(askJson).toHaveBeenCalledTimes(2);
+			for (const [prompt, , options] of askJson.mock.calls) {
+				expect(prompt).toContain('Test Work');
+				expect(prompt.endsWith(`\n\n${KB_BLOCK}`)).toBe(true);
+				expect(options.variables).toBeUndefined();
+			}
+		});
+
+		it('stays switched off with documents when AI-first generation is off', async () => {
+			mockContext.request = createMockRequest({ config: { ai_first_generation_enabled: false } });
+
+			await step.run(mockContext, { ...mockExecContext, kbPrompt: KB_BLOCK });
+
+			expect(mockExecContext.aiFacade.askJson).not.toHaveBeenCalled();
+		});
+	});
 });

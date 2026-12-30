@@ -1,12 +1,14 @@
 'use client';
 
-import { useState, useTransition } from 'react';
+import { useState, useTransition, type ReactNode } from 'react';
 import { cn } from '@/lib/utils/cn';
 import { deleteMyAccount, getMyAccountDeletionPreview } from '@/app/actions/account-deletion';
 import { toast } from 'sonner';
 import { ROUTES } from '@/lib/constants';
 import { useTranslations } from 'next-intl';
 import type { AccountDeletionPreview } from '@/lib/api/account-deletion';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { Link } from '@/i18n/navigation';
 import { AccountDeletionSummary } from './AccountDeletionSummary';
 
 interface DangerZoneProps {
@@ -14,22 +16,25 @@ interface DangerZoneProps {
         id: string;
         email: string;
     };
+    /** Something to know before anything on this page is used, shown above it. */
+    notice?: ReactNode;
 }
 
-export function DangerZone({ user }: DangerZoneProps) {
+export function DangerZone({ user, notice }: DangerZoneProps) {
     const [isPending, startTransition] = useTransition();
     const [confirmEmail, setConfirmEmail] = useState('');
     const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
     const [preview, setPreview] = useState<AccountDeletionPreview | null>(null);
     const [previewError, setPreviewError] = useState('');
     const t = useTranslations('dashboard.dangerZone');
+    const answerOf = useAnswerOf();
     // Case-insensitive, like the server check.
     const emailMatches = confirmEmail.trim().toLowerCase() === user.email.trim().toLowerCase();
 
     const openDeleteConfirm = () => {
         setShowDeleteConfirm(true);
         setPreviewError('');
-        void getMyAccountDeletionPreview().then((result) => {
+        void answerOf(getMyAccountDeletionPreview(), { canRepeat: true }).then((result) => {
             if (result.success) {
                 setPreview(result.data);
             } else {
@@ -68,6 +73,7 @@ export function DangerZone({ user }: DangerZoneProps) {
                 <h2 className="text-xl font-semibold text-danger mb-4">{t('title')}</h2>
                 <p className="text-text-muted dark:text-text-muted-dark text-sm">{t('subtitle')}</p>
             </div>
+            {notice}
             <div className="rounded-xl border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark overflow-hidden">
                 <div className="p-5">
                     <div className="flex flex-wrap items-start justify-between gap-4">
@@ -79,17 +85,18 @@ export function DangerZone({ user }: DangerZoneProps) {
                                 {t('export.subtitle')}
                             </p>
                         </div>
-                        <button
-                            disabled
+                        <Link
+                            href={ROUTES.DASHBOARD_SETTINGS_DATA}
+                            data-testid="danger-zone-export"
                             className={cn(
-                                'shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium',
+                                'shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors',
                                 'bg-surface-secondary dark:bg-surface-secondary-dark',
-                                'text-text-muted dark:text-text-muted-dark',
-                                'cursor-not-allowed opacity-50',
+                                'text-text dark:text-text-dark',
+                                'hover:bg-surface-tertiary dark:hover:bg-white/10',
                             )}
                         >
                             {t('export.action')}
-                        </button>
+                        </Link>
                     </div>
                 </div>
             </div>
@@ -147,6 +154,16 @@ export function DangerZone({ user }: DangerZoneProps) {
                                         )}
                                     </div>
                                 )}
+
+                                <p className="text-xs text-text-muted dark:text-text-muted-dark">
+                                    {t('delete.exportHint')}{' '}
+                                    <Link
+                                        href={ROUTES.DASHBOARD_SETTINGS_DATA}
+                                        className="text-primary hover:text-primary-hover font-medium"
+                                    >
+                                        {t('delete.exportAction')}
+                                    </Link>
+                                </p>
 
                                 <div>
                                     <label className="block text-xs font-medium text-text dark:text-text-dark mb-1.5">

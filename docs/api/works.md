@@ -13,13 +13,33 @@ All endpoints require [authentication](./authentication.md).
 
 ## Work CRUD
 
-| Method | Endpoint                | Description                                     |
-| ------ | ----------------------- | ----------------------------------------------- |
-| `GET`  | `/api/works`            | List works (supports `?search=` and pagination) |
-| `POST` | `/api/works`            | Create a new work                               |
-| `GET`  | `/api/works/:id`        | Get a work by ID                                |
-| `PUT`  | `/api/works/:id`        | Update a work                                   |
-| `POST` | `/api/works/:id/delete` | Delete a work, and its repositories on request  |
+| Method | Endpoint                 | Description                                                           |
+| ------ | ------------------------ | --------------------------------------------------------------------- |
+| `GET`  | `/api/works`             | List works (supports `?search=`, `?organizationId=` and pagination)   |
+| `POST` | `/api/works`             | Create a new work                                                     |
+| `GET`  | `/api/works/:id`         | Get a work by ID                                                      |
+| `GET`  | `/api/works/:id/metrics` | The numbers on the tiles of the Overview tab that the platform counts |
+| `PUT`  | `/api/works/:id`         | Update a work                                                         |
+| `POST` | `/api/works/:id/delete`  | Delete a work, and its repositories on request                        |
+
+### Repository Names
+
+`GET /api/works` and `GET /api/works/:id` answer `repositoryNames`, the full names of the repositories a work resolves to:
+
+```json
+{
+	"owner": "acme",
+	"repositoryNames": {
+		"data": "acme/recipes",
+		"markdown": "marie/recipes",
+		"website": "marie/recipes-website"
+	}
+}
+```
+
+- `POST /api/works/:id/delete` goes by these names. When `data` and `markdown` are the same name, one repository holds both.
+- A name is `null` when the kind of the work has no such repository. A name does not say that the repository exists.
+- `owner` is the account of the data repository only. In the example the data was imported from another account, so the other two names cannot be made from it.
 
 ## Work Data
 
@@ -29,9 +49,28 @@ All endpoints require [authentication](./authentication.md).
 | `GET`  | `/api/works/:id/config`           | Get work config (cached)           |
 | `GET`  | `/api/works/:id/website-settings` | Get website settings               |
 | `PUT`  | `/api/works/:id/website-settings` | Update website settings            |
+| `GET`  | `/api/works/:id/site-content`     | Read the home page copy            |
+| `PUT`  | `/api/works/:id/site-content`     | Save the home page copy            |
 | `GET`  | `/api/works/:id/count`            | Get item count and status (cached) |
 | `GET`  | `/api/works/:id/categories-tags`  | Get categories and tags (cached)   |
 | `GET`  | `/api/works/:id/history`          | Get generation history (paginated) |
+
+### Home Page Copy
+
+A blog, website, landing page or knowledge base keeps the texts of its home page and its About page in `site.yml` of the data repository. `GET /api/works/:id/site-content` answers them with a `version`; `PUT` saves them. Reading needs access to the work, saving needs the editor role. Every other kind answers `404`.
+
+```bash
+curl -X PUT http://localhost:3100/api/works/:id/site-content \
+  -H "Authorization: Bearer <token>" \
+  -H "Content-Type: application/json" \
+  -d '{"version": "<version of the GET>", "content": {"name": "Harbor Coffee", "tagline": "...", "description": "...", "author": "...", "hero": {"title": "Fresh coffee", "highlight": "every week", "subtitle": "..."}}}'
+```
+
+- Send back the copy you read with your changes. A section you leave out stays as it is; an entry (a plan, a question) you leave out of its list is removed. Keys the API does not name stay in the file.
+- `version` is the one of the copy you changed. When somebody else, a run or a commit changed the file meanwhile, the save answers `409` with `code: "SITE_CONTENT_CHANGED"` and writes nothing.
+- A save commits to the main branch of the data repository and has a live site on the `web` template rebuilt. With `"createPullRequest": true` it opens a pull request instead, and the published copy stays as it is until you merge it.
+- `content` is `null` until the first run has written the copy. A save then answers `409` with `code: "SITE_CONTENT_NOT_GENERATED"`.
+- A text that is missing or too long answers `400` with `code: "SITE_CONTENT_INVALID"`, and `field` names it, for example `pricing.plans.1.price`.
 
 ## AI Generation
 
@@ -70,14 +109,16 @@ curl -X POST http://localhost:3100/api/works/:id/generate \
 
 ## Item Management
 
-| Method | Endpoint                             | Description                           |
-| ------ | ------------------------------------ | ------------------------------------- |
-| `POST` | `/api/works/:id/submit-item`         | Add a new item to the work            |
-| `POST` | `/api/works/:id/remove-item`         | Remove an item                        |
-| `POST` | `/api/works/:id/update-item`         | Update item metadata                  |
-| `POST` | `/api/extract-item-details`          | Extract item details from a URL       |
-| `POST` | `/api/works/:id/bulk-capture-images` | Capture screenshots for items in bulk |
-| `POST` | `/api/works/:id/fill-relations`      | Add relations to existing items       |
+| Method | Endpoint                             | Description                                                           |
+| ------ | ------------------------------------ | --------------------------------------------------------------------- |
+| `POST` | `/api/works/:id/submit-item`         | Add a new item to the work, or write over one with `replace_existing` |
+| `POST` | `/api/works/:id/remove-item`         | Remove an item                                                        |
+| `POST` | `/api/works/:id/update-item`         | Update item metadata, tags included                                   |
+| `POST` | `/api/extract-item-details`          | Extract item details from a URL                                       |
+| `POST` | `/api/works/:id/bulk-capture-images` | Capture screenshots for items in bulk                                 |
+| `POST` | `/api/works/:id/fill-relations`      | Add relations to existing items                                       |
+
+A new item never replaces another one. When its slug is taken it gets the next free one, for example `atlas-2`, and the answer carries it in `item_slug`. The same name with the same `source_url` is the same item and is written again. In a blog, website or knowledge base Work `source_url` can be left out: the item then links to its own page on the site. `update-item` changes the fields you send of one item: `name` (the slug stays), `description`, `categories`, `source_url`, `brand`, `brand_logo_url`, `images`, `tags` (`images` and `tags` are whole lists, an empty one removes them all), `collection` (the id of one the Work has), `price` (in a store), `markdown`, `featured` and `order`; an empty `brand`, `brand_logo_url`, `price` or `collection` removes it. The fields an update gives another value are listed in the item's `edited_fields`, which the answer carries: a generation run leaves them as they are. To write a whole item over, send it to `submit-item` again, with its `slug` and `replace_existing: true` when its name or `source_url` changes too. It takes a `collection` too, the id of one the Work has. What you leave out (tags, brand, images, collection, order, featured, price, the article) stays as it is, and so do the fields the route does not take: the relations, badges and any key of your template. An empty list (`tags: []`) removes the tags or the images, and `null` removes the value of any field you can leave out except the collection, which `update-item` takes away. An article that is removed becomes the short text a new item gets, and when a screenshot provider is on, a new picture is taken for an item without images. The answer says in `replaced` whether an item was written over.
 
 ### Fill Item Relations
 
@@ -91,6 +132,19 @@ curl -X POST http://localhost:3100/api/works/:id/fill-relations \
 ```
 
 All fields are optional: `item_slugs` (only these items), `mode` (`missing`, the default, reads items without relations; `all` also reads items that have some) and `limit` (the most items to read). It answers `202` with `{ "status": "started", "message": "..." }` and runs in the background; the work's activity log shows the result. Returns `409` while the work is generating or another fill of it runs.
+
+### Capture Item Images
+
+`POST /api/works/:id/bulk-capture-images` takes a screenshot of each item's source page and saves it on the item, in one commit per 20 items.
+
+```bash
+curl -X POST http://localhost:3100/api/works/:id/bulk-capture-images \
+  -H "Authorization: Bearer <token>" \
+  -H "Content-Type: application/json" \
+  -d '{ "mode": "missing", "background": true }'
+```
+
+`mode` is `missing` (items without an image) or `all` (every item; the new image goes in front of the ones it has), and `itemSlugs` narrows it to some items. Without `background` the request waits and answers a result per item, with `savedCount` for the images that are on their items now. With `background: true` it answers `202` with `{ "status": "started", "message": "...", "activityId": "..." }`: that entry of the activity log shows the result when the run ends (`GET /api/activity-log/:id`). That form returns `400` with the code `NO_SCREENSHOT_PLUGIN` when no screenshot plugin is on, and `409` while the work is generating or another capture of it runs.
 
 ## Repository Operations
 
@@ -124,6 +178,8 @@ The domain type affects image routing and badge generation strategies.
 | `POST`   | `/api/works/:id/collections`               | Create a collection |
 | `PUT`    | `/api/works/:id/collections/:collectionId` | Update a collection |
 | `DELETE` | `/api/works/:id/collections/:collectionId` | Delete a collection |
+
+Names without Latin letters can share one id: "メモ" has the id `""` and "Новые заметки" and "Старые заметки" both have `-`. The `PUT` and `DELETE` routes take the optional query `currentName` for that, the name the entry has now, for example `DELETE /api/works/:id/categories/-?currentName=メモ`. Use `-` in the path for an empty id. Without `currentName` an id that several entries with different names share answers `409`, and nothing is changed.
 
 :::note
 The `GET /api/works/:id/categories-tags` endpoint (listed under [Work Data](#work-data)) returns categories, tags, and collections in a single response. See the [Collections feature doc](/features/collections) for full CRUD examples.

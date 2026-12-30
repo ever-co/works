@@ -7,6 +7,7 @@ import { toast } from 'sonner';
 import { useRouter } from '@/i18n/navigation';
 import { cn } from '@/lib/utils/cn';
 import type { AgentAssignCandidate } from '@/lib/api/agents.shared';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 import { assignAgentToIdeaAction, listAssignableIdeaAgentsAction } from '@/app/actions/agents';
 import { Button } from '@/components/ui/button';
 import {
@@ -62,7 +63,7 @@ export function AssignIdeaAgentDialog({
                 if (!signal.cancelled) setCandidates(rows);
             } catch (error) {
                 if (!signal.cancelled) {
-                    setLoadError(error instanceof Error ? error.message : t('assignLoadFailed'));
+                    setLoadError(readableErrorMessage(error, t('assignLoadFailed')));
                 }
             } finally {
                 if (!signal.cancelled) setLoading(false);
@@ -110,7 +111,7 @@ export function AssignIdeaAgentDialog({
                 onAssigned?.();
                 router.refresh();
             } catch (error) {
-                toast.error(error instanceof Error ? error.message : t('assignFailed'));
+                toast.error(readableErrorMessage(error, t('assignFailed')));
             } finally {
                 setAssigningId(null);
             }

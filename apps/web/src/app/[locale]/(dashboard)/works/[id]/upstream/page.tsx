@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { workAPI } from '@/lib/api';
 import { AppUpstreamCard } from '@/components/works/app/AppUpstreamCard';
 import { upstreamPullRequestsAPI } from '@/lib/api/upstream-pull-requests';
+import { notFoundOrThrow } from '@/lib/api/not-found-or-throw';
 import { UpstreamPullRequestsSection } from '@/components/works/detail/upstream/UpstreamPullRequestsSection';
 
 /**
@@ -19,7 +20,7 @@ import { UpstreamPullRequestsSection } from '@/components/works/detail/upstream/
  *
  * ## Why the two 404s are 404s and not an empty card
  *
- * 1. **The read itself failed.** The API answers `404 not_found` for a Work that
+ * 1. **The read was refused.** The API answers `404 not_found` for a Work that
  *    is missing, not kind `app`, or another account's
  *    (`apps/api/src/app-works/app-upstream.controller.ts:87-101`, ACC-02-21).
  *    Rendering the card from nothing would turn "you may not see this" into "this
@@ -59,8 +60,8 @@ export default async function WorkUpstreamPage({ params }: Params) {
 
     try {
         state = await workAPI.getUpstream(id);
-    } catch {
-        notFound();
+    } catch (error) {
+        notFoundOrThrow(error);
     }
 
     if (state.relation === 'link') {

@@ -1,5 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
+import { shownShareOfCap } from '@ever-works/contracts';
 import { BudgetThresholdCrossedEvent } from '../budgets/budget-threshold-crossed.event';
 import { InboxService } from './inbox.service';
 
@@ -38,10 +39,10 @@ export class InboxBudgetAlertListener {
         try {
             const spend = formatMoney(event.currentSpendCents, event.currency);
             const cap = formatMoney(event.capCents, event.currency);
-            const percent =
-                event.capCents > 0
-                    ? Math.round((event.currentSpendCents / event.capCents) * 100)
-                    : 100;
+            let percent = 100;
+            if (event.capCents > 0) {
+                percent = shownShareOfCap(event.currentSpendCents, event.capCents);
+            }
             await this.inbox.notice(event.userId, {
                 title: `Budget ${event.threshold} reached (${percent}% of cap)`,
                 body:

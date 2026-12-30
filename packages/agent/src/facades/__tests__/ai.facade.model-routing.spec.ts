@@ -8,6 +8,7 @@ import type {
 import type { PluginSettingsService } from '../../plugins/services/plugin-settings.service';
 import type { WorkPluginRepository } from '../../plugins/repositories/work-plugin.repository';
 import type { PluginUsageService } from '../../usage/plugin-usage.service';
+import { BudgetExceededException } from '../../budgets/budget-exceeded.exception';
 import type { BudgetGuardService } from '../../budgets/budget-guard.service';
 import type {
     ModelRoutePlan,
@@ -213,6 +214,34 @@ describe('AiFacadeService — model accounts', () => {
         expect(providerA.createChatCompletion).not.toHaveBeenCalled();
         expect(providerB.createChatCompletion).toHaveBeenCalledWith(
             expect.objectContaining({ model: 'schedule-model' }),
+        );
+    });
+
+    it('names the model a call would use, and makes no call for it', async () => {
+        planner.plan.mockResolvedValue({
+            ...basePlan,
+            providerPluginId: 'provider-b',
+            modelId: 'smart-model',
+            primarySource: 'schedule',
+        });
+        const facade = build();
+        const scope = { userId: 'u1', workId: 'w1', agentId: 'a1' };
+
+        const choice = await facade.describeChatModel({}, scope);
+
+        expect(choice).toEqual({
+            providerId: 'provider-b',
+            providerName: 'Provider provider-b',
+            modelId: 'smart-model',
+        });
+        expect(providerB.createChatCompletion).not.toHaveBeenCalled();
+        expect(budget.checkBudget).not.toHaveBeenCalled();
+        expect(usage.record).not.toHaveBeenCalled();
+
+        await facade.createChatCompletion({ messages: [{ role: 'user', content: 'hi' }] }, scope);
+
+        expect(providerB.createChatCompletion).toHaveBeenCalledWith(
+            expect.objectContaining({ model: choice.modelId }),
         );
     });
 
@@ -451,5 +480,173 @@ describe('AiFacadeService — model accounts', () => {
         expect(planner.recordAnswer).toHaveBeenCalledWith(
             expect.objectContaining({ runId: 'r1', provider: 'provider-b', model: 'stream-model' }),
         );
+    });
+
+    describe('when the provider refuses the account a call runs on', () => {
+        const account = (id: string) => ({
+            accountId: id,
+            label: `Account ${id}`,
+            credentials: { apiKey: `key-${id}` },
+        });
+        const refusedKey = Object.assign(new Error('Unauthorized'), { status: 401 });
+        const tooManyRequests = Object.assign(new Error('Too many requests'), { status: 429 });
+        const facadeOptions = { userId: 'u1', workId: 'w1', runId: 'r1' };
+        const message = { messages: [{ role: 'user' as const, content: 'hello' }] };
+
+        /** The planner of a workspace with these accounts, in this order. */
+        const useAccounts = (...ids: string[]) => {
+            planner.plan.mockResolvedValue({ ...basePlan, accountsAvailable: true });
+            planner.selectAccount.mockImplementation(async (_plan, _provider, except = []) => {
+                const next = ids.find((id) => !except.includes(id));
+                return next ? account(next) : null;
+            });
+        };
+        /** What the provider answers with each key; a key not named here works. */
+        const refuse = (mock: unknown, errors: Record<string, Error>) => {
+            const call = mock as jest.Mock;
+            const answer = call.getMockImplementation();
+            call.mockImplementation(async (...args: Array<Record<string, any>>) => {
+                const options = args[args.length - 1];
+                const error = errors[options.settings.apiKey];
+                if (error) throw error;
+                return answer!(...args);
+            });
+        };
+        const keysOf = (mock: unknown) =>
+            (mock as jest.Mock).mock.calls.map((args) => args[args.length - 1].settings.apiKey);
+
+        it('answers on the next account of the same provider, and counts only that call', async () => {
+            useAccounts('a', 'b');
+            refuse(providerA.createChatCompletion, { 'key-a': refusedKey });
+
+            await expect(chat(build(), { runId: 'r1' })).resolves.toMatchObject({
+                model: 'provider-model',
+            });
+
+            expect(keysOf(providerA.createChatCompletion)).toEqual(['key-a', 'key-b']);
+            expect(planner.reportFailure).toHaveBeenCalledTimes(1);
+            expect(planner.reportFailure).toHaveBeenCalledWith('a', refusedKey);
+            expect(usage.record).toHaveBeenCalledTimes(1);
+            expect(usage.record.mock.calls[0][0].metadata.modelAccountId).toBe('b');
+            expect(planner.recordAnswer).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    account: { accountId: 'b', label: 'Account b' },
+                    refusedAccounts: [
+                        expect.objectContaining({
+                            accountLabel: 'Account a',
+                            reason: 'credential',
+                        }),
+                    ],
+                }),
+            );
+        });
+
+        it('keeps the model of a JSON answer on the next account, before a bigger model is tried', async () => {
+            useAccounts('a', 'b');
+            settings.getSettings.mockResolvedValue({ simpleModel: 'small', mediumModel: 'big' });
+            refuse(providerA.askJson, { 'key-a': tooManyRequests });
+
+            const answer = await build().askJson(
+                'p',
+                z.object({ name: z.string() }),
+                { routing: { complexity: 'simple' } },
+                facadeOptions,
+            );
+
+            expect(answer.result).toEqual({ name: 'x' });
+            const models = (providerA.askJson as jest.Mock).mock.calls.map(
+                ([, call]) => call.model,
+            );
+            expect(models).toEqual(['small', 'small']);
+        });
+
+        it('streams from the next account while nothing of the answer went out', async () => {
+            useAccounts('a', 'b');
+            const stream = providerA.createStreamingChatCompletion as jest.Mock;
+            const answer = stream.getMockImplementation()!;
+            stream.mockImplementation(async function* (options) {
+                if (options.settings.apiKey === 'key-a') throw tooManyRequests;
+                yield* answer(options);
+            });
+
+            const chunks = [];
+            for await (const chunk of build().createStreamingChatCompletion(
+                message,
+                facadeOptions,
+            )) {
+                chunks.push(chunk);
+            }
+
+            expect(chunks).toHaveLength(1);
+            expect(keysOf(stream)).toEqual(['key-a', 'key-b']);
+        });
+
+        it('lets a stream fail that broke in the middle of its answer', async () => {
+            useAccounts('a', 'b');
+            const stream = providerA.createStreamingChatCompletion as jest.Mock;
+            const answer = stream.getMockImplementation()!;
+            stream.mockImplementation(async function* (options) {
+                yield* answer(options);
+                throw tooManyRequests;
+            });
+
+            const read = async () => {
+                const answered = build().createStreamingChatCompletion(message, facadeOptions);
+                for await (const _chunk of answered) {
+                    // drain
+                }
+            };
+
+            await expect(read()).rejects.toBe(tooManyRequests);
+            expect(keysOf(stream)).toEqual(['key-a']);
+        });
+
+        it('shows the first refusal after three accounts, however many there are', async () => {
+            useAccounts('a', 'b', 'c', 'd');
+            refuse(providerA.createChatCompletion, {
+                'key-a': refusedKey,
+                'key-b': tooManyRequests,
+                'key-c': tooManyRequests,
+            });
+
+            await expect(chat(build())).rejects.toBe(refusedKey);
+            expect(keysOf(providerA.createChatCompletion)).toEqual(['key-a', 'key-b', 'key-c']);
+        });
+
+        it('sends a wrong request or a broken connection to no other account', async () => {
+            useAccounts('a', 'b');
+            const wrongRequest = Object.assign(new Error('Unknown parameter'), { status: 400 });
+            refuse(providerA.createChatCompletion, { 'key-a': wrongRequest });
+            await expect(chat(build())).rejects.toBe(wrongRequest);
+
+            const broken = new Error('ECONNRESET');
+            (providerA.createChatCompletion as jest.Mock).mockRejectedValue(broken);
+            await expect(chat(build())).rejects.toBe(broken);
+            expect(keysOf(providerA.createChatCompletion)).toEqual(['key-a', 'key-a']);
+        });
+
+        it('stops at a cap that was reached in between, on every model', async () => {
+            useAccounts('a', 'b');
+            settings.getSettings.mockResolvedValue({ simpleModel: 'small', mediumModel: 'big' });
+            refuse(providerA.askJson, { 'key-a': tooManyRequests });
+            const capReached = new BudgetExceededException({
+                workId: 'w1',
+                scope: 'global' as never,
+                currentSpendCents: 500,
+                capCents: 500,
+                currency: 'usd',
+            });
+            budget.checkBudget.mockResolvedValueOnce(undefined).mockRejectedValue(capReached);
+
+            const call = build().askJson(
+                'p',
+                z.object({ name: z.string() }),
+                { routing: { complexity: 'simple' } },
+                facadeOptions,
+            );
+
+            await expect(call).rejects.toBe(capReached);
+            expect(keysOf(providerA.askJson)).toEqual(['key-a']);
+        });
     });
 });

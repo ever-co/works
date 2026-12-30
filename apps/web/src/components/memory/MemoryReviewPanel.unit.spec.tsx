@@ -1,11 +1,14 @@
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { takeReaderStateChange } from '@/components/knowledge/reader-state-signal';
 import { BROWSER_WORKSPACE_SCOPE_HEADER } from '@/lib/workspace-scope';
 
 vi.mock('next-intl', () => ({
-    useTranslations: () => (key: string) => key,
+    useTranslations: () => (key: string, values?: { title?: string }) =>
+        values?.title ? `${key}:${values.title}` : key,
 }));
+vi.mock('@/i18n/navigation', () => ({ Link: 'a' }));
 
 import { MemoryReviewPanel } from './MemoryReviewPanel';
 
@@ -82,6 +85,7 @@ describe('MemoryReviewPanel workspace scope', () => {
         ['memory-review-reject', 'reject'],
     ])('sends %s with the same selector the queue was read under', async (testId, verb) => {
         window.history.replaceState({}, '', '/org/ever/memory');
+        takeReaderStateChange();
 
         render(<MemoryReviewPanel />);
         await waitFor(() => expect(screen.getByTestId('memory-review-row')).toBeTruthy());
@@ -94,5 +98,67 @@ describe('MemoryReviewPanel workspace scope', () => {
         // The row leaves the queue, which is the whole point of the verb
         // working — an unscoped write left it in place with an error.
         await waitFor(() => expect(screen.queryByTestId('memory-review-row')).toBeNull());
+        // The Library beside this view loads itself again.
+        expect(takeReaderStateChange()).toBe(true);
+    });
+});
+
+describe('MemoryReviewPanel when the queue could not be read', () => {
+    const ONE_ROW = { items: [{ id: 'doc-1', title: 'Merged notes', path: 'memory/a.md' }] };
+    const fetchMock = vi.fn();
+
+    beforeEach(() => {
+        fetchMock.mockReset();
+        vi.stubGlobal('fetch', fetchMock);
+    });
+
+    afterEach(() => {
+        cleanup();
+        vi.unstubAllGlobals();
+    });
+
+    it.each([
+        ['the server fails', () => Promise.resolve(new Response('', { status: 500 }))],
+        ['there is no connection', () => Promise.reject(new TypeError('Failed to fetch'))],
+    ])('says so when %s, and shows the queue once "Try again" works', async (_name, fail) => {
+        fetchMock.mockImplementationOnce(fail);
+        fetchMock.mockImplementationOnce(async () => Response.json(ONE_ROW));
+        render(<MemoryReviewPanel />);
+
+        expect(await screen.findByRole('alert')).toHaveTextContent('loadFailed');
+        fireEvent.click(await screen.findByText('tryAgain'));
+
+        expect(await screen.findByTestId('memory-review-row')).toBeInTheDocument();
+        expect(screen.queryByRole('alert')).toBeNull();
+    });
+
+    it('shows the whole title and the whole error of a row on a narrow screen', async () => {
+        fetchMock.mockImplementationOnce(async () => Response.json(ONE_ROW));
+        fetchMock.mockImplementationOnce(async () => new Response('', { status: 500 }));
+        render(<MemoryReviewPanel />);
+        fireEvent.click(await screen.findByTestId('memory-review-accept'));
+
+        const error = await screen.findByTestId('memory-review-error');
+        expect(error).toHaveTextContent('acceptFailed');
+        expect(error).not.toHaveClass('truncate');
+        expect(screen.getByText('Merged notes')).not.toHaveClass('truncate');
+        expect(screen.getByTestId('memory-review-row')).toHaveClass('flex-wrap');
+    });
+
+    it('opens the document from its title, beside the two answers', async () => {
+        const row = { id: 'doc-1', title: 'Merged notes', path: 'memory/a.md', workId: null };
+        fetchMock.mockImplementation(async () => Response.json({ items: [row] }));
+        render(<MemoryReviewPanel />);
+
+        const link = await screen.findByRole('link', { name: 'openDocument:Merged notes' });
+        expect(link).toHaveAttribute('href', '/memory/documents/doc-1');
+        expect(link).toHaveAttribute('title', 'Merged notes');
+    });
+
+    it('stays hidden when nothing waits', async () => {
+        fetchMock.mockImplementation(async () => Response.json({ items: [] }));
+        const { container } = render(<MemoryReviewPanel />);
+
+        await waitFor(() => expect(container).toBeEmptyDOMElement());
     });
 });

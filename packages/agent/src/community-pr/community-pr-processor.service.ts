@@ -7,15 +7,24 @@ import { WorkRepository } from '../database/repositories/work.repository';
 import { WorkGenerationHistoryRepository } from '../database/repositories/work-generation-history.repository';
 import type { Work } from '../entities/work.entity';
 import type { CommunityPrState } from '../entities/types';
+import {
+    communityPrStatus,
+    NO_WRITE_ACCESS_MESSAGE,
+    type CommunityPrStatus,
+} from './community-pr-status';
 import type { GitPullRequest } from '@ever-works/plugin';
-import type { Category } from '@ever-works/contracts';
-import { slugifyText } from '../utils/text.utils';
+import type { Category, ItemData } from '@ever-works/contracts';
+import { assignItemSlugs } from '../generators/data-generator/item-slugs';
+import { redactErrorText } from '../utils/error-text-redaction';
+import { hasLetterOrDigit } from '../utils/text.utils';
 import { DataRepository } from '../generators/data-generator/data-repository';
 import { GenerateStatusType } from '../entities/types';
 import { WorkHistoryActivityType, type WorkHistoryChangeEntry } from '@ever-works/contracts/api';
 import { buildWorkChangelog } from '../utils/work-changelog.utils';
+import { dataCheckoutOf, inTurnOnSharedCheckout } from '../utils/shared-checkout.utils';
 import { assertNotRepositoryWork, isRepositoryWork } from '../works/repository-work-guard';
 import { assertNotAppWork, isAppWork } from '../works/app-work-guard';
+import { recordedContentRepositoryId } from '../works/content-repository-ownership';
 
 const MAX_PROCESSED_PR_NUMBERS = 500;
 const MAX_CHANGE_CONTEXT_LENGTH = 50_000;
@@ -186,6 +195,8 @@ const extractedItemSchema = z.object({
         .max(256), // sanity ceiling — the per-PR cap below is the real limit
 });
 
+type ExtractedItem = z.infer<typeof extractedItemSchema>['items'][number];
+
 export interface CommunityPrProcessingResult {
     processed: number;
     errors: Array<{ workId: string; error: string }>;
@@ -299,6 +310,55 @@ export class CommunityPrProcessorService {
         }
     }
 
+    /**
+     * The pull requests of a state without `repository` were looked up in the account of the DATA
+     * repository. When the README is in another account they belong to somebody else's repository,
+     * and their numbers say nothing about the ones here. A state with `repository` is kept whatever
+     * name it holds: a renamed or transferred repository keeps its numbers.
+     */
+    private withoutForeignPullRequests(
+        state: CommunityPrState,
+        mainRepoOwner: string,
+        dataRepoOwner: string,
+    ): CommunityPrState {
+        if (state.repository || this.isSameAccount(mainRepoOwner, dataRepoOwner)) {
+            return state;
+        }
+        return { ...state, processedPrNumbers: [], processedPrs: [] };
+    }
+
+    private isSameAccount(firstOwner: string, secondOwner: string): boolean {
+        return firstOwner.toLowerCase() === secondOwner.toLowerCase();
+    }
+
+    /**
+     * An import can take over somebody else's repository as the README of a Work, and GitHub lets
+     * anybody comment on a public one. So a README in another account than the data is answered
+     * only with write access to it.
+     *
+     * GitHub answers an App token "no" for every right, even the one to read. The README then
+     * counts as the Work's own when a create call of this Work made it.
+     */
+    private async mayAnswerPullRequests(
+        work: Work,
+        mainRepoOwner: string,
+        mainRepo: string,
+        gitOptions: GitFacadeOptions,
+    ): Promise<boolean> {
+        const repository = await this.gitFacade.getRepository(mainRepoOwner, mainRepo, gitOptions);
+        if (!repository) {
+            return false;
+        }
+        if (repository.permissions?.push) {
+            return true;
+        }
+        const areRightsReported = repository.permissions?.pull === true;
+        if (areRightsReported) {
+            return false;
+        }
+        return recordedContentRepositoryId(work, 'work') !== null;
+    }
+
     async processAllWorks(
         triggeredBy: CommunityPrTriggerSource = 'schedule',
     ): Promise<CommunityPrProcessingResult> {
@@ -356,81 +416,7 @@ export class CommunityPrProcessorService {
         assertNotAppWork(work, 'community pull-request processing');
         const lockResult = await this.taskLockService.runExclusive(
             this.workLockKey(work.id),
-            async () => {
-                const owner = work.getRepoOwner();
-                const mainRepo = work.getMainRepo();
-                const gitOptions: GitFacadeOptions = {
-                    userId: work.userId,
-                    providerId: work.gitProvider,
-                    workId: work.id,
-                };
-
-                const openPRs = await this.gitFacade.listPullRequests(
-                    owner,
-                    mainRepo,
-                    { state: 'open', perPage: 100 },
-                    gitOptions,
-                );
-
-                if (openPRs.length === 0) {
-                    return 0;
-                }
-
-                const currentState: CommunityPrState = state ||
-                    work.communityPrState || {
-                        processedPrNumbers: [],
-                        totalItemsAdded: 0,
-                    };
-
-                const shouldAutoClose =
-                    autoClose === undefined ? work.communityPrAutoClose : autoClose;
-
-                const unprocessedPRs = openPRs.filter((pr) => !this.isPrHandled(currentState, pr));
-
-                if (unprocessedPRs.length === 0) {
-                    return 0;
-                }
-
-                let totalItemsAdded = 0;
-                let lastError: string | null = null;
-
-                for (const pr of unprocessedPRs) {
-                    try {
-                        const prResult = await this.processSinglePr(
-                            work,
-                            pr,
-                            gitOptions,
-                            shouldAutoClose,
-                            triggeredBy,
-                        );
-                        totalItemsAdded += prResult.itemsAdded;
-                        this.markPrHandled(currentState, pr, prResult.outcome);
-                    } catch (error) {
-                        const message = error instanceof Error ? error.message : String(error);
-                        const stack = error instanceof Error ? error.stack : undefined;
-                        this.logger.error(
-                            `Failed to process PR #${pr.number} for work ${work.id}: ${message}`,
-                            stack,
-                        );
-                        lastError = message;
-                    }
-                }
-
-                currentState.lastProcessedAt = new Date().toISOString();
-                currentState.lastError = lastError;
-                currentState.totalItemsAdded =
-                    (currentState.totalItemsAdded || 0) + totalItemsAdded;
-
-                await this.workRepository.update(work.id, {
-                    communityPrState: currentState,
-                });
-
-                if (totalItemsAdded > 0) {
-                    await this.workRepository.increment(work.id, 'itemsCount', totalItemsAdded);
-                }
-
-                return totalItemsAdded;
-            },
+            () => this.checkAndNoteFailure(work, state, autoClose, triggeredBy),
             {
                 ttlMs: COMMUNITY_PR_LOCK_TTL_MS,
                 onLocked: () =>
@@ -441,6 +427,143 @@ export class CommunityPrProcessorService {
         );
 
         return lockResult.result ?? 0;
+    }
+
+    statusOf(work: Work): CommunityPrStatus {
+        return communityPrStatus(work, isAutoApplyEnabled());
+    }
+
+    private async checkAndNoteFailure(
+        work: Work,
+        state: CommunityPrState | undefined,
+        autoClose: boolean | undefined,
+        triggeredBy: CommunityPrTriggerSource,
+    ): Promise<number> {
+        try {
+            return await this.checkPullRequests(work, state, autoClose, triggeredBy);
+        } catch (error) {
+            const message = error instanceof Error ? error.message : String(error);
+            await this.noteCheck(work, redactErrorText(message));
+            throw error;
+        }
+    }
+
+    /** A check that handled no pull request still tells when it ran and what stopped it. */
+    private async noteCheck(work: Work, lastError: string | null): Promise<void> {
+        const lastCheckedAt = new Date().toISOString();
+        try {
+            await this.workRepository.noteCommunityPrCheck(work.id, { lastCheckedAt, lastError });
+        } catch (error) {
+            const message = error instanceof Error ? error.message : String(error);
+            this.logger.warn(
+                `The community PR check of work ${work.id} could not be noted: ${message}`,
+            );
+        }
+    }
+
+    private async checkPullRequests(
+        work: Work,
+        state: CommunityPrState | undefined,
+        autoClose: boolean | undefined,
+        triggeredBy: CommunityPrTriggerSource,
+    ): Promise<number> {
+        const mainRepoOwner = work.getRepoOwner('work');
+        const mainRepo = work.getMainRepo();
+        const dataRepoOwner = work.getRepoOwner('data');
+        const gitOptions: GitFacadeOptions = {
+            userId: work.userId,
+            providerId: work.gitProvider,
+            workId: work.id,
+        };
+
+        if (!this.isSameAccount(mainRepoOwner, dataRepoOwner)) {
+            const mayAnswer = await this.mayAnswerPullRequests(
+                work,
+                mainRepoOwner,
+                mainRepo,
+                gitOptions,
+            );
+            if (!mayAnswer) {
+                this.logger.log(
+                    `Skipping community PR processing for work ${work.id}: no write access to ${mainRepoOwner}/${mainRepo}`,
+                );
+                await this.noteCheck(work, NO_WRITE_ACCESS_MESSAGE);
+                return 0;
+            }
+        }
+
+        const openPRs = await this.gitFacade.listPullRequests(
+            mainRepoOwner,
+            mainRepo,
+            { state: 'open', perPage: 100 },
+            gitOptions,
+        );
+
+        if (openPRs.length === 0) {
+            await this.noteCheck(work, null);
+            return 0;
+        }
+
+        const storedState: CommunityPrState = state ||
+            work.communityPrState || {
+                processedPrNumbers: [],
+                totalItemsAdded: 0,
+            };
+        const currentState = this.withoutForeignPullRequests(
+            storedState,
+            mainRepoOwner,
+            dataRepoOwner,
+        );
+
+        const shouldAutoClose = autoClose === undefined ? work.communityPrAutoClose : autoClose;
+
+        const unprocessedPRs = openPRs.filter((pr) => !this.isPrHandled(currentState, pr));
+
+        if (unprocessedPRs.length === 0) {
+            await this.noteCheck(work, null);
+            return 0;
+        }
+
+        let totalItemsAdded = 0;
+        let lastError: string | null = null;
+
+        for (const pr of unprocessedPRs) {
+            try {
+                const prResult = await this.processSinglePr(
+                    work,
+                    pr,
+                    gitOptions,
+                    shouldAutoClose,
+                    triggeredBy,
+                );
+                totalItemsAdded += prResult.itemsAdded;
+                this.markPrHandled(currentState, pr, prResult.outcome);
+            } catch (error) {
+                const message = error instanceof Error ? error.message : String(error);
+                const stack = error instanceof Error ? error.stack : undefined;
+                this.logger.error(
+                    `Failed to process PR #${pr.number} for work ${work.id}: ${message}`,
+                    stack,
+                );
+                lastError = redactErrorText(message);
+            }
+        }
+
+        currentState.repository = `${mainRepoOwner}/${mainRepo}`;
+        currentState.lastProcessedAt = new Date().toISOString();
+        currentState.lastCheckedAt = currentState.lastProcessedAt;
+        currentState.lastError = lastError;
+        currentState.totalItemsAdded = (currentState.totalItemsAdded || 0) + totalItemsAdded;
+
+        await this.workRepository.update(work.id, {
+            communityPrState: currentState,
+        });
+
+        if (totalItemsAdded > 0) {
+            await this.workRepository.increment(work.id, 'itemsCount', totalItemsAdded);
+        }
+
+        return totalItemsAdded;
     }
 
     private async processSinglePr(
@@ -481,13 +604,12 @@ export class CommunityPrProcessorService {
             return { outcome: 'ignored', itemsAdded: 0 };
         }
 
-        const owner = work.getRepoOwner();
+        const mainRepoOwner = work.getRepoOwner('work');
         const mainRepo = work.getMainRepo();
-        const dataRepo = work.getDataRepo();
 
         // Get PR file changes
         const files = await this.gitFacade.getPullRequestFiles(
-            owner,
+            mainRepoOwner,
             mainRepo,
             pr.number,
             gitOptions,
@@ -508,11 +630,15 @@ export class CommunityPrProcessorService {
             return { outcome: 'ignored', itemsAdded: 0 };
         }
 
-        // Clone/pull data repo
-        const dest = await this.gitFacade.cloneOrPull({ owner, repo: dataRepo }, gitOptions);
-
-        const data = await DataRepository.create(dest);
-        const categories = await data.getCategories().catch((): Category[] => []);
+        // The categories are read in the Work's turn on the shared copy of its data repository, and
+        // the items written in another turn: the AI answers in between, which can take minutes,
+        // without holding up the Work's other saves.
+        const categories = await inTurnOnSharedCheckout(dataCheckoutOf(work), async () => {
+            const data = await DataRepository.create(
+                await this.pullDataRepository(work, gitOptions),
+            );
+            return data.getCategories().catch((): Category[] => []);
+        });
         const categoryNames = categories.map((c) => c.name).join(', ');
 
         // Extract items via AI
@@ -549,13 +675,97 @@ export class CommunityPrProcessorService {
             );
         }
 
-        // Write items to data repo
+        const addedEntries = await inTurnOnSharedCheckout(dataCheckoutOf(work), () =>
+            this.addItems(work, pr, itemsToConsider, gitOptions),
+        );
+        if (addedEntries.length === 0) {
+            return { outcome: 'ignored', itemsAdded: 0 };
+        }
+
+        try {
+            await this.recordCommunityPrHistory({
+                workId: work.id,
+                userId: work.userId,
+                prNumber: pr.number,
+                entries: addedEntries,
+                triggeredBy,
+            });
+        } catch (error) {
+            const message = error instanceof Error ? error.message : String(error);
+            this.logger.warn(
+                `Community PR #${pr.number} for work ${work.id} was applied but history recording failed: ${message}`,
+            );
+        }
+
+        // Comment on PR
+        const itemNames = addedEntries.map((entry) => `- ${entry.name}`).join('\n');
+        try {
+            await this.gitFacade.createPullRequestComment(
+                mainRepoOwner,
+                mainRepo,
+                pr.number,
+                `Thank you for your contribution! The following items have been added to the work:\n\n${itemNames}\n\nThe data repository has been updated automatically.`,
+                gitOptions,
+            );
+        } catch (error) {
+            const message = error instanceof Error ? error.message : String(error);
+            this.logger.warn(
+                `Community PR #${pr.number} for work ${work.id} was applied but commenting failed: ${message}`,
+            );
+        }
+
+        // Optionally close the PR
+        if (autoClose) {
+            try {
+                await this.gitFacade.closePullRequest(
+                    mainRepoOwner,
+                    mainRepo,
+                    pr.number,
+                    gitOptions,
+                );
+            } catch (error) {
+                const message = error instanceof Error ? error.message : String(error);
+                this.logger.warn(
+                    `Community PR #${pr.number} for work ${work.id} was applied but auto-close failed: ${message}`,
+                );
+            }
+        }
+
+        return { outcome: 'applied', itemsAdded: addedEntries.length };
+    }
+
+    /** The folder of the shared copy of the Work's data repository, brought up to date. */
+    private pullDataRepository(work: Work, gitOptions: GitFacadeOptions): Promise<string> {
+        return this.gitFacade.cloneOrPull(
+            { owner: work.getRepoOwner('data'), repo: work.getDataRepo() },
+            gitOptions,
+        );
+    }
+
+    /** Writes the items of a pull request the Work does not have yet, then commits and pushes them. */
+    private async addItems(
+        work: Work,
+        pr: GitPullRequest,
+        itemsToConsider: ExtractedItem[],
+        gitOptions: GitFacadeOptions,
+    ): Promise<WorkHistoryChangeEntry[]> {
+        const dest = await this.pullDataRepository(work, gitOptions);
+        const data = await DataRepository.create(dest);
         const addedEntries: WorkHistoryChangeEntry[] = [];
         const seenSlugs = new Set<string>();
+        // Without a readable list, a slug that is in use is still found by `itemExists` below.
+        const existingItems = await data.getItems().catch((): ItemData[] => []);
+        const itemSlugs = assignItemSlugs(itemsToConsider, { existing: existingItems });
 
-        for (const item of itemsToConsider) {
-            const slug = slugifyText(item.name);
-            if (!slug || seenSlugs.has(slug) || (await data.itemExists(slug))) {
+        for (const [index, item] of itemsToConsider.entries()) {
+            const slug = itemSlugs[index];
+            if (!hasLetterOrDigit(item.name)) {
+                this.logger.warn(
+                    `Skipping community PR item "${item.name}" for work ${work.id} because it has no name`,
+                );
+                continue;
+            }
+            if (seenSlugs.has(slug) || (await data.itemExists(slug))) {
                 this.logger.warn(
                     `Skipping community PR item "${item.name}" for work ${work.id} because slug "${slug}" already exists`,
                 );
@@ -598,7 +808,7 @@ export class CommunityPrProcessorService {
         }
 
         if (addedEntries.length === 0) {
-            return { outcome: 'ignored', itemsAdded: 0 };
+            return addedEntries;
         }
 
         // Commit and push
@@ -609,52 +819,7 @@ export class CommunityPrProcessorService {
             `Add ${addedEntries.length} item(s) from community PR #${pr.number}`,
         );
         await this.gitFacade.push({ dir: dest }, gitOptions);
-
-        try {
-            await this.recordCommunityPrHistory({
-                workId: work.id,
-                userId: work.userId,
-                prNumber: pr.number,
-                entries: addedEntries,
-                triggeredBy,
-            });
-        } catch (error) {
-            const message = error instanceof Error ? error.message : String(error);
-            this.logger.warn(
-                `Community PR #${pr.number} for work ${work.id} was applied but history recording failed: ${message}`,
-            );
-        }
-
-        // Comment on PR
-        const itemNames = addedEntries.map((entry) => `- ${entry.name}`).join('\n');
-        try {
-            await this.gitFacade.createPullRequestComment(
-                owner,
-                mainRepo,
-                pr.number,
-                `Thank you for your contribution! The following items have been added to the work:\n\n${itemNames}\n\nThe data repository has been updated automatically.`,
-                gitOptions,
-            );
-        } catch (error) {
-            const message = error instanceof Error ? error.message : String(error);
-            this.logger.warn(
-                `Community PR #${pr.number} for work ${work.id} was applied but commenting failed: ${message}`,
-            );
-        }
-
-        // Optionally close the PR
-        if (autoClose) {
-            try {
-                await this.gitFacade.closePullRequest(owner, mainRepo, pr.number, gitOptions);
-            } catch (error) {
-                const message = error instanceof Error ? error.message : String(error);
-                this.logger.warn(
-                    `Community PR #${pr.number} for work ${work.id} was applied but auto-close failed: ${message}`,
-                );
-            }
-        }
-
-        return { outcome: 'applied', itemsAdded: addedEntries.length };
+        return addedEntries;
     }
 
     private buildExtractionPrompt(vars: {

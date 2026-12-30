@@ -1,4 +1,8 @@
-import type { AgentStatusDto, AgentStatusReasonCode } from '@ever-works/contracts';
+import type {
+    AgentStatusCapScope,
+    AgentStatusDto,
+    AgentStatusReasonCode,
+} from '@ever-works/contracts';
 import { AgentHaltReason, AgentStatus } from '../entities/agent.entity';
 
 /**
@@ -17,6 +21,14 @@ import { AgentHaltReason, AgentStatus } from '../entities/agent.entity';
  * agent stops (`agents.haltReason` and friends); the STATUS reason below
  * is computed from it per request.
  */
+
+/**
+ * What refuses every run of an agent right now although nobody paused it.
+ * Worked out per request, so it is gone as soon as its cause is.
+ */
+export type AgentLiveBlock =
+    | { kind: 'cap'; scope: AgentStatusCapScope }
+    | { kind: 'credential'; accountId: string; accountLabel: string };
 
 /** Everything the resolver reads. All of it is already loaded by the caller. */
 export interface AgentStatusReasonInput {
@@ -48,7 +60,13 @@ export interface AgentStatusReasonInput {
     consecutiveFailures?: number | null;
     nextHeartbeatAt?: Date | null;
     lastRunAt?: Date | null;
+    liveBlock?: AgentLiveBlock | null;
 }
+
+const LIVE_BLOCK_TO_STATUS: Record<AgentLiveBlock['kind'], AgentStatusReasonCode> = {
+    cap: 'stoppedAtACap',
+    credential: 'blockedOnCredential',
+};
 
 /** How a halt reason maps onto the reason a person reads. */
 const HALT_REASON_TO_STATUS: Record<string, AgentStatusReasonCode> = {
@@ -87,30 +105,59 @@ function iso(value: Date | null | undefined): string | null {
  *  2. `working`               — a live run outranks an open decision: what
  *                               the agent is doing RIGHT NOW is the more
  *                               useful sentence, and the decision is still
- *                               one click away in the queue.
+ *                               one click away in the queue. A PAUSED agent
+ *                               whose run is still finishing is not this
+ *                               case: it states its pause, and
+ *                               `inFlightCount` says what is finishing.
  *  3-6. the halt reasons      — a paused agent states WHY it is paused.
  *                               An agent paused before this shipped has no
  *                               stored reason and still reads "Paused by
  *                               you", which is the truth about it.
- *  7. `stoppedByFailures`     — `status = error` with no stored reason.
- *  8. `waitingOnYou`          — nothing running, but something needs a
+ *  7. the live blocks         — nobody paused it, but a reached cap or a
+ *                               refused AI account fails every run. It is
+ *                               the cause of the failures below it, and no
+ *                               decision gets it going again. A draft agent
+ *                               runs nothing, so nothing blocks it.
+ *  8. `stoppedByFailures`     — `status = error` with no stored reason.
+ *  9. `waitingOnYou`          — nothing running, but something needs a
  *                               person.
- *  9. `notStarted`            — a draft agent, or one that has never run.
- * 10. `idle`                  — nothing wrong, nothing running.
+ * 10. `notStarted`            — a draft agent, or one that has never run.
+ * 11. `idle`                  — nothing wrong, nothing running.
  */
 export function resolveAgentStatusReason(input: AgentStatusReasonInput): AgentStatusReasonCode {
     if (input.status === AgentStatus.ARCHIVED) return 'archived';
-    if (input.status === AgentStatus.RUNNING || input.inFlightRunId) return 'working';
     if (input.status === AgentStatus.PAUSED) {
         const mapped = input.haltReason ? HALT_REASON_TO_STATUS[input.haltReason] : undefined;
         // A halt written as `failures` still transitions the agent to
         // paused, so honour the stored reason rather than the status.
         return mapped ?? 'pausedByYou';
     }
+    if (input.status === AgentStatus.RUNNING || input.inFlightRunId) return 'working';
+    const liveBlock = liveBlockOf(input);
+    if (liveBlock) return LIVE_BLOCK_TO_STATUS[liveBlock.kind];
     if (input.status === AgentStatus.ERROR) return 'stoppedByFailures';
     if (nonNegative(input.openDecisionCount) > 0) return 'waitingOnYou';
     if (input.status === AgentStatus.DRAFT || !input.lastRunAt) return 'notStarted';
     return 'idle';
+}
+
+/** The live block, unless the agent's own state already says why it does not run. */
+function liveBlockOf(input: AgentStatusReasonInput): AgentLiveBlock | null {
+    const isPaused = input.status === AgentStatus.PAUSED;
+    const isDraft = input.status === AgentStatus.DRAFT;
+    if (isPaused || isDraft) return null;
+    return input.liveBlock ?? null;
+}
+
+/** What a live block adds to the status: whose cap it is, or which account to check. */
+function describeLiveBlock(status: AgentStatusDto, block: AgentLiveBlock): void {
+    if (block.kind === 'cap') {
+        status.capScope = block.scope;
+        return;
+    }
+    status.subjectLabel = block.accountLabel;
+    status.linkKind = 'connection';
+    status.linkId = block.accountId;
 }
 
 /**
@@ -128,6 +175,14 @@ export function buildAgentStatus(agentId: string, input: AgentStatusReasonInput)
         inFlightCount: nonNegative(input.inFlightCount),
         heldCount: nonNegative(input.heldCount),
     };
+
+    // Nothing about an earlier halt belongs to a block nobody stored.
+    const isLive = reason === 'stoppedAtACap' || reason === 'blockedOnCredential';
+    const liveBlock = isLive ? liveBlockOf(input) : null;
+    if (liveBlock) {
+        describeLiveBlock(status, liveBlock);
+        return status;
+    }
 
     // The repeat counter OUTLIVES a resume (that is what makes a
     // halt/resume loop visible), so it is reported only while the agent

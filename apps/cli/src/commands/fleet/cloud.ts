@@ -276,7 +276,7 @@ const create = withConfirm(
                 console.log(chalk.green(`✓ creating ${name} (${data.nodeId})`));
                 console.log(
                     chalk.gray(
-                        'It enrols itself in a few minutes; watch it with: ever-works fleet cloud list',
+                        'It enrols itself in a few minutes; watch it with: works fleet cloud list',
                     ),
                 );
             },

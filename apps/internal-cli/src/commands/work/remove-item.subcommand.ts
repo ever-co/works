@@ -10,7 +10,7 @@ import { handleCliError } from './error';
 
 @SubCommand({
     name: 'remove-item',
-    description: 'Remove an item from a work',
+    description: 'Remove an item from a Work',
 })
 export class RemoveItemSubCommand extends CommandRunner {
     constructor(
@@ -43,7 +43,7 @@ export class RemoveItemSubCommand extends CommandRunner {
 
             console.log(
                 chalk.green(
-                    `\n✓ Selected work: ${this.workPrompt.formatSelectedWork(work, role, isShared)}`,
+                    `\n✓ Selected Work: ${this.workPrompt.formatSelectedWork(work, role, isShared)}`,
                 ),
             );
 
@@ -60,7 +60,7 @@ export class RemoveItemSubCommand extends CommandRunner {
 
             console.log(
                 chalk.red(
-                    '\n⚠ WARNING: This action will permanently remove the item from the work.',
+                    '\n⚠ WARNING: This action will permanently remove the item from the Work.',
                 ),
             );
 

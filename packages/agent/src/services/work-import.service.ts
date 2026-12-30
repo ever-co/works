@@ -60,7 +60,13 @@ import {
 } from '@src/tasks';
 import { WorkScheduleService } from './work-schedule.service';
 import { WorkScheduleCadence, GenerateStatusType } from '@src/entities/types';
+import { NotificationService } from '@src/notifications/notification.service';
 import { normalizeGeneratorError } from './utils/error.utils';
+import {
+    tellGenerationFailed,
+    tellGenerationSucceeded,
+    type GenerationNotice,
+} from './utils/generation-notice.utils';
 import { calculateDurationSeconds } from '../utils/time.utils';
 import { slugifyText } from '@src/utils/text.utils';
 import { GenerationMethod } from '@src/items-generator/dto';
@@ -69,6 +75,7 @@ import { GeneratorFormSchemaService } from './generator-form-schema.service';
 import { TemplateCatalogService } from '../template-catalog/template-catalog.service';
 
 import { OperationTriggerContext, DEFAULT_TRIGGER_CONTEXT } from './types/trigger-context.types';
+import { readInTurn } from '../utils/shared-checkout-reader.utils';
 
 function shouldReuseAwesomeReadmeRepository(
     dto: Pick<ImportWorkDto, 'sourceType' | 'awesomeReadmeImportMode'>,
@@ -157,6 +164,8 @@ export class WorkImportService {
         // (this path does not emit the `work.created` app event). Appended
         // LAST + @Optional.
         @Optional() private readonly domainEvents?: DomainEventPublisher,
+        // Tells the person when their import fails. Appended LAST + @Optional.
+        @Optional() private readonly notificationService?: NotificationService,
     ) {}
 
     private async recordWorkCreated(workId: string): Promise<void> {
@@ -868,6 +877,8 @@ export class WorkImportService {
                 WorkGenerationCompletedEvent.EVENT_NAME,
                 new WorkGenerationCompletedEvent(work),
             );
+
+            await tellGenerationSucceeded(this.importNotice(user, work));
         } catch (error) {
             const endTime = new Date();
             const errorMessage = normalizeGeneratorError(error);
@@ -894,7 +905,19 @@ export class WorkImportService {
                 WorkGenerationCompletedEvent.EVENT_NAME,
                 new WorkGenerationCompletedEvent(work),
             );
+
+            await tellGenerationFailed(this.importNotice(user, work), error);
         }
+    }
+
+    private importNotice(user: User, work: Work): GenerationNotice {
+        return {
+            notificationService: this.notificationService,
+            logger: this.logger,
+            user,
+            work,
+            operation: 'import',
+        };
     }
 
     /**
@@ -1000,25 +1023,28 @@ export class WorkImportService {
                 type: ImportSourceTypeEnum.DATA_REPO as ImportSourceType,
                 role: 'data',
             });
-            const sourceDir = await this.gitFacade.cloneOrPull(
-                {
+            const { items, siteContent, categories, tags, config } = await readInTurn({
+                git: this.gitFacade,
+                copy: {
                     owner: source.owner,
                     repo: source.repo,
                     committer: work.resolveCommitter(user),
                 },
-                { userId: user.id, providerId: work.gitProvider, workId: work.id },
-            );
-
-            const sourceData = await DataRepository.create(sourceDir);
-            // As the import: a content kind also syncs its `site.yml`.
-            const { items, siteContent } = await readImportedDataRepositoryContent(
-                sourceData,
-                work,
-                this.logger,
-            );
-            const categories = await sourceData.getCategories().catch(() => []);
-            const tags = await sourceData.getTags().catch(() => []);
-            const config = await sourceData.getConfig().catch(() => ({}));
+                options: { userId: user.id, providerId: work.gitProvider, workId: work.id },
+                read: async (dir) => {
+                    const sourceData = await DataRepository.create(dir);
+                    // As the import: a content kind also syncs its `site.yml`.
+                    const content = await readImportedDataRepositoryContent(
+                        sourceData,
+                        work,
+                        this.logger,
+                    );
+                    const categories = await sourceData.getCategories().catch(() => []);
+                    const tags = await sourceData.getTags().catch(() => []);
+                    const config = await sourceData.getConfig().catch(() => ({}));
+                    return { ...content, categories, tags, config };
+                },
+            });
 
             // Like the import, the sync merges the source's config without its
             // `kind` and `spec`: the writer keeps the Work's kind, and carries

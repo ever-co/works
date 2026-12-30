@@ -14,6 +14,7 @@ import { centsToUsdInput, formatCeilingCents, usdInputToCents } from './fleet-co
 import { useMoneyDraft } from '@/lib/hooks/use-money-draft';
 import { isolateLeftToRight } from '@/lib/utils/bidi';
 import { formatMoneyCents, WHOLE_AMOUNT } from '@/lib/utils/money';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 
 /**
  * Fleet cost accounting (EW-777) — the account's FLEET-WIDE daily
@@ -34,6 +35,7 @@ import { formatMoneyCents, WHOLE_AMOUNT } from '@/lib/utils/money';
  */
 export function FleetCostCeiling() {
     const t = useTranslations('dashboard.settings.fleet.costCeiling');
+    const answerOf = useAnswerOf();
     const locale = useLocale();
     const [view, setView] = useState<FleetCostCeilingView | null>(null);
     const [loadError, setLoadError] = useState<string | null>(null);
@@ -42,23 +44,23 @@ export function FleetCostCeiling() {
 
     useEffect(() => {
         startTransition(async () => {
-            const result = await getFleetCostCeilingAction();
+            const result = await answerOf(getFleetCostCeilingAction(), { canRepeat: true });
             if (result.success) {
                 setView(result.data);
-                changeDraft(centsToUsdInput(result.data.dailyCeilingCents));
+                changeDraft(centsToUsdInput(result.data.dailyCeilingCents, locale));
                 setLoadError(null);
             } else {
                 setLoadError(result.error);
             }
         });
-    }, [changeDraft]);
+    }, [answerOf, changeDraft, locale]);
 
     const submit = (cents: number | null) => {
         startTransition(async () => {
-            const result = await setFleetCostCeilingAction(cents);
+            const result = await answerOf(setFleetCostCeilingAction(cents), { canRepeat: true });
             if (result.success) {
                 setView(result.data);
-                changeDraft(centsToUsdInput(result.data.dailyCeilingCents));
+                changeDraft(centsToUsdInput(result.data.dailyCeilingCents, locale));
                 toast.success(cents === null ? t('cleared') : t('saved'));
             } else {
                 toast.error(result.error);
@@ -74,7 +76,7 @@ export function FleetCostCeiling() {
     };
 
     const handleChoice = (cents: number) => {
-        changeDraft(centsToUsdInput(cents));
+        changeDraft(centsToUsdInput(cents, locale));
         submit(cents);
     };
 

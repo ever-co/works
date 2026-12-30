@@ -57,8 +57,15 @@ describe('FleetCostCeiling', () => {
 
         await user.click(screen.getByRole('button', { name: '1.234,00\u00a0$' }));
         expect(actions.setFleetCostCeilingAction).toHaveBeenCalledExactlyOnceWith(123_400);
-        await vi.waitFor(() => expect(input).toHaveValue('1234.00'));
+        await vi.waitFor(() => expect(input).toHaveValue('1234,00'));
         expect(screen.queryByRole('alert')).toBeNull();
+    });
+
+    it('shows the stored ceiling with the decimal sign of the page', async () => {
+        actions.getFleetCostCeilingAction.mockResolvedValue({ success: true, data: view(1250) });
+        render(<FleetCostCeiling />);
+        const input = screen.getByTestId('fleet-cost-ceiling-input');
+        await vi.waitFor(() => expect(input).toHaveValue('12,50'));
     });
 
     it('takes the question back when the amount is typed again', async () => {

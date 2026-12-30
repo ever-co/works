@@ -37,7 +37,7 @@ Provide a Gemini API key from [Google AI Studio](https://aistudio.google.com/api
 
 This plugin does not reuse host machine Gemini CLI login state from `~/.gemini/`.
 Credentials must come from Ever Works user settings so each user keeps isolated auth.
-The runtime also uses an isolated per-user Gemini home/config work instead of the machine user's home.
+The runtime also uses an isolated per-user Gemini home/config folder instead of the machine user's home.
 
 ## Settings
 

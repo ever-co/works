@@ -7,9 +7,14 @@ import type { ModelAccount } from '../entities/model-account.entity';
 import { PluginSettingsService } from '../plugins/services/plugin-settings.service';
 import {
     ModelProviderCatalogService,
+    requiredSecretKeysOf,
     type ModelProviderDescriptor,
 } from './model-provider-catalog.service';
-import { isCredentialRejection } from './model-routing.signals';
+import {
+    accountCooldownMs,
+    isCredentialRejection,
+    type AccountRefusal,
+} from './model-routing.signals';
 
 /** The answer to "does this credential work with this provider right now?". */
 export interface ModelCredentialCheck {
@@ -31,12 +36,13 @@ const HOUR_MS = 60 * 60 * 1000;
  * Model accounts (AW-16) — whether an account's credential works.
  *
  * One path answers it, before a credential is saved and on the periodic
- * check: the provider plugin's own `checkCredential` when it declares one,
- * otherwise its `isAvailable` (the same connection test the plugin settings
- * page runs). `isAvailable` answers "could I reach the provider with this?",
- * not "did the provider refuse this credential?" — it reads false for an
- * outage, a rate limit or a timeout just as for a bad key — so a false from
- * it fails the check without counting as a rejection. Only a thrown
+ * check: the provider plugin's `checkCredential` (its own, or the one of the
+ * base class), and for a plugin without one its `isAvailable` (the same
+ * connection test the plugin settings page runs). `isAvailable` answers
+ * "could I reach the provider with this?", not "did the provider refuse this
+ * credential?" — it reads false for an outage, a rate limit or a timeout just
+ * as for a bad key — so a false from it fails the check without counting as a
+ * rejection. Only a thrown
  * 401/403, or `checkCredential` saying so, is a rejection.
  *
  * The distinction that matters: a check that could not run leaves an account
@@ -81,6 +87,28 @@ export class ModelAccountHealthService {
             return { ok: available, rejected: false, expiresAt: null };
         } catch (error) {
             return { ok: false, rejected: isCredentialRejection(error), expiresAt: null };
+        }
+    }
+
+    /**
+     * Whether the provider's own settings hold every secret it needs, read the
+     * way a call without an account reads them. Null when they can't be read.
+     */
+    async hasConfiguredCredential(
+        provider: ModelProviderDescriptor,
+        userId: string,
+    ): Promise<boolean | null> {
+        const neededKeys = requiredSecretKeysOf(provider.plugin.settingsSchema);
+        if (neededKeys.length === 0) return true;
+        if (!this.settingsService) return null;
+        try {
+            const settings = await this.settingsService.getSettings(provider.providerPluginId, {
+                userId,
+                includeSecrets: true,
+            });
+            return neededKeys.every((key) => isFilledText(settings[key]));
+        } catch {
+            return null;
         }
     }
 
@@ -159,6 +187,22 @@ export class ModelAccountHealthService {
         await this.accounts.updateHealth(accountId, { health: 'invalid', lastCheckedAt: now });
     }
 
+    /**
+     * A live call saw the provider refuse this account for now (no money left,
+     * too many requests): calls pass it over until the cooldown ends. The key is
+     * good, so its health stays as it is.
+     */
+    async applyCooldown(
+        accountId: string,
+        refusal: AccountRefusal,
+        now: Date = new Date(),
+    ): Promise<void> {
+        await this.accounts.startCooldown(accountId, {
+            cooldownReason: refusal.reason,
+            cooldownUntil: new Date(now.getTime() + accountCooldownMs(refusal)),
+        });
+    }
+
     private async settingsFor(
         provider: ModelProviderDescriptor,
         credentials: Record<string, string>,
@@ -181,4 +225,8 @@ export class ModelAccountHealthService {
         }
         return settings;
     }
+}
+
+function isFilledText(value: unknown): boolean {
+    return typeof value === 'string' && value.trim() !== '';
 }

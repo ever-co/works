@@ -9,7 +9,7 @@ import { SkillDetailClient } from './SkillDetailClient';
 const loadOptions = vi.hoisted(() => vi.fn());
 
 vi.mock('@/app/actions/skills', () => ({
-    createBindingAction: vi.fn(),
+    attachSkillAction: vi.fn(),
     deleteBindingAction: vi.fn(),
     deleteSkillAction: vi.fn(),
     deleteSkillFileAction: vi.fn(),
@@ -92,6 +92,18 @@ describe('targets in the bindings of a Skill', () => {
         expect(screen.getByText('Balcony Gardens')).toBeInTheDocument();
         expect(screen.getByText('agent-of…')).toBeInTheDocument();
         expect(loadOptions.mock.calls.map(([type]) => type).sort()).toEqual(['agent', 'work']);
+    });
+
+    it('shows a name in the text font and only a short id in the code font', async () => {
+        loadOptions.mockImplementation(async (type: string) => OPTIONS[type] ?? []);
+
+        renderWith([
+            binding('b1', 'work', 'work-balcony-1'),
+            binding('b2', 'agent', 'agent-of-someone-else'),
+        ]);
+
+        expect(await screen.findByText('Balcony Gardens')).not.toHaveClass('font-mono');
+        expect(screen.getByText('agent-of…')).toHaveClass('font-mono');
     });
 
     it('keeps the short ids when the lists cannot be read', async () => {

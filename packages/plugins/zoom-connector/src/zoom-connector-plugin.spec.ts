@@ -34,6 +34,13 @@ const SETTINGS = {
 const DAY_MS = 86_400_000;
 const EPOCH = new Date(0).toISOString();
 
+/** What the client throws when Zoom refuses the sign-in: the reason is only in the answer's body. */
+function refusedSignIn(): Error {
+	return Object.assign(new Error('Request failed with status code 400'), {
+		response: { status: 400, data: { reason: 'Invalid client_id or client_secret', error: 'invalid_client' } }
+	});
+}
+
 function emptyPage(): ZoomRecordingsPage {
 	return { meetings: [] };
 }
@@ -286,6 +293,22 @@ describe('ZoomConnectorPlugin', () => {
 		expect(broken.message).toContain('invalid client');
 	});
 
+	it("verifyConnection says Zoom's reason when it refuses the sign-in", async () => {
+		listAllRecordingsMock.mockRejectedValueOnce(refusedSignIn());
+		const verification = await plugin.verifyConnection({}, { settings: SETTINGS });
+		expect(verification).toEqual({
+			valid: false,
+			message: 'Zoom recordings lookup failed: Invalid client_id or client_secret'
+		});
+	});
+
+	it("pullEvents says Zoom's reason when it refuses the sign-in", async () => {
+		listAllRecordingsMock.mockRejectedValueOnce(refusedSignIn());
+		await expect(plugin.pullEvents({ since: EPOCH, settings: SETTINGS })).rejects.toThrow(
+			'Zoom recordings lookup failed: Invalid client_id or client_secret'
+		);
+	});
+
 	it('send rejects loudly — Meetings v1 is transcript-first (bot-join is the follow-up)', async () => {
 		await expect(
 			plugin.send({ messageRef: 'ref-1', text: 'hello' } as never, { settings: SETTINGS })
@@ -333,6 +356,21 @@ describe('ZoomConnectorPlugin', () => {
 			// The second call advanced past the first ≤30-day chunk.
 			expect(listAllRecordingsMock.mock.calls[1][0].from).not.toBe(listAllRecordingsMock.mock.calls[0][0].from);
 			expect(second.nextCursor).toBeDefined();
+		});
+
+		it('pages on past the bound of the first pull', async () => {
+			listAllRecordingsMock.mockResolvedValue({ meetings: [], next_page_token: 'more' });
+			const window = { since: '2026-05-01T00:00:00.000Z', until: '2026-05-10T00:00:00.000Z' };
+
+			const first = await plugin.backfill({ ...window, settings: SETTINGS });
+			const position = JSON.parse(first.nextCursor as string);
+			const later = await plugin.backfill({
+				...window,
+				cursor: JSON.stringify({ ...position, b: ZOOM_BACKFILL_MAX_PAGES }),
+				settings: SETTINGS
+			});
+
+			expect(JSON.parse(later.nextCursor as string)).toMatchObject({ from: window.since, n: 'more' });
 		});
 
 		it('defaults `until` to now and normalizes an inverted window to a no-op', async () => {

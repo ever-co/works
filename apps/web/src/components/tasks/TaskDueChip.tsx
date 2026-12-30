@@ -41,7 +41,7 @@ export function TaskDueChip({ task }: { task: Pick<Task, 'dueAt' | 'status'> }) 
                 'inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded',
                 overdue
                     ? 'bg-danger/10 text-danger'
-                    : 'bg-surface-secondary dark:bg-surface-secondary-dark text-text-secondary',
+                    : 'bg-surface-secondary dark:bg-surface-secondary-dark text-text-secondary dark:text-text-secondary-dark',
             )}
         >
             <CalendarClock className="w-3 h-3" aria-hidden />

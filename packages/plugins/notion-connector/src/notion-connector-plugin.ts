@@ -9,15 +9,23 @@ import type {
 	ChannelSendResult,
 	ChannelTargetConfig,
 	ChannelVerification,
+	EventSourceFailedPart,
+	EventSourcePartStart,
 	EventSourcePullInput,
 	EventSourcePullResult,
 	EventSourceBackfillInput,
 	EventSourceBackfillResult,
 	PluginCategory,
+	PluginContext,
 	PluginSettings,
 	JsonSchema
 } from '@ever-works/plugin';
-import { PLUGIN_CAPABILITIES, EventSourceNotConfiguredError, clampEventSourceBackfillDays } from '@ever-works/plugin';
+import {
+	PLUGIN_CAPABILITIES,
+	EventSourceNotConfiguredError,
+	clampEventSourceBackfillDays,
+	eventSourcePartStart
+} from '@ever-works/plugin';
 import type { IngestedEventEnvelope } from '@ever-works/contracts';
 
 /**
@@ -70,6 +78,17 @@ function notionErrorMessage(err: unknown): string {
 	return e.message ?? e.code ?? 'unknown error';
 }
 
+/**
+ * True when Notion refuses one database or data source itself (not shared
+ * with the integration, or gone), so the others can still be read. Any other
+ * failure (a refused token, a rate limit, an outage, a request Notion rejects)
+ * fails the pull, which is tried again over the same window.
+ */
+function isUnreadableDatabaseError(err: unknown): boolean {
+	const code = (err as { code?: string } | null)?.code;
+	return code === 'object_not_found' || code === 'restricted_resource';
+}
+
 /** True when the error means the integration token cannot comment. */
 function isCommentCapabilityError(err: unknown): boolean {
 	const code = (err as { code?: string }).code;
@@ -79,7 +98,8 @@ function isCommentCapabilityError(err: unknown): boolean {
 /**
  * Opaque pull cursor. `m` is the sweep mode (`search` workspace-wide,
  * `db` for the configured-databases sweep), `d` the current database
- * id in `db` mode, `n` Notion's own page cursor, `s` the effective
+ * id in `db` mode, `ds` the data source of that database being read,
+ * `n` Notion's own page cursor, `s` the effective
  * since-watermark the sweep was started with (later pages of the same
  * sweep keep the SAME window), `f` flags a first-pull backfill sweep
  * and `b` counts result pages used in the current phase (backfill
@@ -89,6 +109,7 @@ function isCommentCapabilityError(err: unknown): boolean {
 interface NotionPullCursor {
 	m: 'search' | 'db';
 	d?: string;
+	ds?: string;
 	n?: string;
 	s: string;
 	f?: 1;
@@ -125,12 +146,133 @@ interface NotionResultPage {
 	next_cursor?: string | null;
 }
 
+/** Minimal shape of a Notion database object we consume. */
+interface NotionDatabaseObject {
+	data_sources?: Array<{ id?: string }>;
+}
+
 /** The subset of the `@notionhq/client` surface this plugin calls. */
 interface NotionClientLike {
 	users: { me(args: Record<string, unknown>): Promise<{ id?: string; name?: string | null }> };
 	search(args: Record<string, unknown>): Promise<NotionResultPage>;
-	databases: { query(args: Record<string, unknown>): Promise<NotionResultPage> };
+	databases: { retrieve(args: { database_id: string }): Promise<NotionDatabaseObject> };
+	dataSources: { query(args: Record<string, unknown>): Promise<NotionResultPage> };
 	comments: { create(args: Record<string, unknown>): Promise<{ id?: string }> };
+}
+
+/**
+ * Notion API 2025-09-03 (client 5.x) reads a database's pages through its
+ * data sources, so a database is read source by source, in Notion's order.
+ */
+async function dataSourceIdsOf(client: NotionClientLike, databaseId: string): Promise<string[]> {
+	const database = await client.databases.retrieve({ database_id: databaseId });
+	const ids: string[] = [];
+	for (const source of database.data_sources ?? []) {
+		if (typeof source?.id === 'string' && source.id.length > 0) {
+			ids.push(source.id);
+		}
+	}
+	return ids;
+}
+
+function queryDataSource(
+	client: NotionClientLike,
+	dataSourceId: string,
+	since: string,
+	after: string | undefined
+): Promise<NotionResultPage> {
+	return client.dataSources.query({
+		data_source_id: dataSourceId,
+		page_size: NOTION_PULL_PAGE_SIZE,
+		...(after ? { start_cursor: after } : {}),
+		filter: { timestamp: 'last_edited_time', last_edited_time: { on_or_after: since } },
+		sorts: [{ timestamp: 'last_edited_time', direction: 'ascending' }]
+	});
+}
+
+/** Where a `db` sweep goes on inside a database: its data source, Notion's page cursor, the pages used. */
+interface DatabaseResume {
+	dataSourceId: string | undefined;
+	after: string | undefined;
+	pagesUsed: number;
+}
+
+/** The page Notion answered for one data source of a database. */
+interface DatabaseRead {
+	dataSourceIds: string[];
+	sourceIndex: number;
+	page: NotionResultPage;
+	pagesUsed: number;
+}
+
+/** A configured database, or one of its data sources, this connection cannot read. */
+interface SkippedDatabase {
+	databaseId: string;
+	dataSourceId?: string;
+	reason: string;
+	error: unknown;
+	start: EventSourcePartStart;
+}
+
+/** One entry per database, also when Notion refuses several of its data sources. */
+function failedPartsOf(skipped: SkippedDatabase[]): Pick<EventSourcePullResult, 'failedParts'> {
+	const parts = new Map<string, EventSourceFailedPart>();
+	for (const { databaseId, error, start } of skipped) {
+		parts.set(databaseId, { part: databaseId, error, start });
+	}
+	if (parts.size === 0) return {};
+	return { failedParts: [...parts.values()] };
+}
+
+function skippedLabel(skipped: SkippedDatabase): string {
+	if (skipped.dataSourceId) {
+		return `data source ${skipped.dataSourceId} of database ${skipped.databaseId}`;
+	}
+	return `database ${skipped.databaseId}`;
+}
+
+/**
+ * True when a `db` sweep resumes after Notion already answered one of its
+ * queries. The plugin hands back a `db` cursor only after a read, so a cursor
+ * inside a database or past the first one follows a read; `backfill()` opens
+ * its sweep on the first database with nothing read yet.
+ */
+function sweepAlreadyRead(cursor: NotionPullCursor | undefined, dbIndex: number): boolean {
+	if (!cursor) {
+		return false;
+	}
+	const insideDatabase = Boolean(cursor.n) || Boolean(cursor.ds);
+	const pastFirstDatabase = dbIndex > 0;
+	return insideDatabase || pastFirstDatabase;
+}
+
+/**
+ * The pull fails when no configured database can be read, so the host keeps
+ * its window and reads it again once a database is shared with the integration.
+ */
+function noReadableDatabaseError(skipped: SkippedDatabase[]): Error {
+	const details = skipped.map((entry) => `${skippedLabel(entry)} (${entry.reason})`).join(', ');
+	return new Error(
+		`notion-connector: this connection cannot read any of the configured databases: ${details}. ` +
+			'Share them with the integration in Notion.'
+	);
+}
+
+/** The cursor that opens the next phase of a `db` sweep, with its page counter reset. */
+function nextDbPhase(
+	databaseId: string,
+	dataSourceId: string | undefined,
+	since: string,
+	backfill: boolean
+): NotionPullCursor {
+	const next: NotionPullCursor = { m: 'db', d: databaseId, s: since, b: 0 };
+	if (dataSourceId) {
+		next.ds = dataSourceId;
+	}
+	if (backfill) {
+		next.f = 1;
+	}
+	return next;
 }
 
 function resolveApiKey(config: ChannelTargetConfig, options: ConnectorCallOptions): string | undefined {
@@ -178,8 +320,8 @@ export function extractPageTitle(page: NotionPageObject): string | undefined {
  * without comment capabilities fail with a clear, actionable error.
  *
  * Event source: `pullEvents` sweeps pages created/edited since the
- * watermark — per configured database (`databases.query`, server-side
- * `last_edited_time` filter) or workspace-wide (`search`, sorted by
+ * watermark — per configured database (`dataSources.query` on each of its
+ * data sources, server-side `last_edited_time` filter) or workspace-wide (`search`, sorted by
  * `last_edited_time` descending with client-side windowing, since the
  * search API cannot filter by time) — normalized into
  * `IngestedEventEnvelope`s (`notion.page`, page url as `sourceUrl`)
@@ -245,8 +387,11 @@ export class NotionConnectorPlugin implements IConnectorPlugin, IEventSourcePlug
 
 	private readonly idempotencyCache = new Map<string, ChannelSendResult>();
 
-	async onLoad(): Promise<void> {
-		// No-op — no warm-up resources; a Client is created per call.
+	private logger: PluginContext['logger'] | undefined;
+
+	async onLoad(context: PluginContext): Promise<void> {
+		// No warm-up resources; a Client is created per call.
+		this.logger = context?.logger;
 	}
 
 	async onUnload(): Promise<void> {
@@ -330,7 +475,8 @@ export class NotionConnectorPlugin implements IConnectorPlugin, IEventSourcePlug
 	/**
 	 * Pull one result page of the current sweep, normalized to
 	 * envelopes. With `databaseIds` configured the sweep visits each
-	 * database in turn (server-side `last_edited_time` filter);
+	 * database in turn (server-side `last_edited_time` filter), leaving out
+	 * the ones this connection cannot read as long as it reads at least one;
 	 * otherwise a workspace `search` sorted by `last_edited_time`
 	 * descending is windowed client-side and stops at the first result
 	 * older than the watermark. No returned cursor means the sweep is
@@ -353,7 +499,6 @@ export class NotionConnectorPlugin implements IConnectorPlugin, IEventSourcePlug
 		let pagesUsed: number;
 		let after: string | undefined;
 		let mode: 'search' | 'db';
-		let databaseId: string | undefined;
 
 		if (cursor) {
 			since = cursor.s;
@@ -361,7 +506,6 @@ export class NotionConnectorPlugin implements IConnectorPlugin, IEventSourcePlug
 			pagesUsed = cursor.b ?? 0;
 			after = cursor.n;
 			mode = cursor.m;
-			databaseId = cursor.d;
 		} else {
 			const sinceMs = Date.parse(input.since);
 			const firstPull = !Number.isFinite(sinceMs) || sinceMs <= 0;
@@ -377,7 +521,6 @@ export class NotionConnectorPlugin implements IConnectorPlugin, IEventSourcePlug
 			pagesUsed = 0;
 			after = undefined;
 			mode = databaseIds.length > 0 ? 'db' : 'search';
-			databaseId = databaseIds[0];
 		}
 
 		const client = this.createClient(apiKey);
@@ -387,51 +530,7 @@ export class NotionConnectorPlugin implements IConnectorPlugin, IEventSourcePlug
 		let stopSweep = false;
 
 		if (mode === 'db') {
-			// A database dropped from settings mid-sweep restarts at the first.
-			let dbIndex = databaseId ? databaseIds.indexOf(databaseId) : 0;
-			if (dbIndex === -1) dbIndex = 0;
-			databaseId = databaseIds[dbIndex];
-			if (!databaseId) {
-				// Valid outbound-only configuration — nothing to pull.
-				return { events: [] };
-			}
-			const page = await client.databases.query({
-				database_id: databaseId,
-				page_size: NOTION_PULL_PAGE_SIZE,
-				...(after ? { start_cursor: after } : {}),
-				filter: { timestamp: 'last_edited_time', last_edited_time: { on_or_after: since } },
-				sorts: [{ timestamp: 'last_edited_time', direction: 'ascending' }]
-			});
-			for (const result of page.results ?? []) {
-				const envelope = this.normalizePage(result, since, databaseId);
-				if (envelope) events.push(envelope);
-			}
-			hasMore = page.has_more === true && typeof page.next_cursor === 'string';
-			nextNotionCursor = typeof page.next_cursor === 'string' ? page.next_cursor : undefined;
-
-			pagesUsed += 1;
-			const budgetExhausted = backfill && pagesUsed >= NOTION_BACKFILL_MAX_PAGES;
-			let next: NotionPullCursor | undefined;
-			if (hasMore && nextNotionCursor && !budgetExhausted) {
-				next = {
-					m: 'db',
-					d: databaseId,
-					n: nextNotionCursor,
-					s: since,
-					...(backfill ? { f: 1 as const } : {}),
-					b: pagesUsed
-				};
-			} else if (dbIndex + 1 < databaseIds.length) {
-				// Advance to the next database (page counter resets per phase).
-				next = {
-					m: 'db',
-					d: databaseIds[dbIndex + 1],
-					s: since,
-					...(backfill ? { f: 1 as const } : {}),
-					b: 0
-				};
-			}
-			return next ? { events, nextCursor: JSON.stringify(next) } : { events };
+			return this.pullDatabases(client, databaseIds, cursor, { since, backfill, after, pagesUsed }, input);
 		}
 
 		// Workspace-wide search sweep. The search API cannot filter by
@@ -488,9 +587,10 @@ export class NotionConnectorPlugin implements IConnectorPlugin, IEventSourcePlug
 	 * (`last_edited_time on_or_after`). An over-wide window costs
 	 * duplicate deliveries, which the pipeline drops — never wrong data.
 	 *
-	 * The per-phase page bound (`NOTION_BACKFILL_MAX_PAGES`) applies here
-	 * too: one call fetches ONE page and hands back a cursor, so a large
-	 * workspace can never turn a backfill into an unbounded crawl.
+	 * One call fetches ONE page and hands back a cursor. The caller decides how
+	 * many pages it asks for, so the page bound of the first pull
+	 * (`NOTION_BACKFILL_MAX_PAGES`) does not apply: it would end the sweep early
+	 * and call it complete.
 	 */
 	async backfill(input: EventSourceBackfillInput): Promise<EventSourceBackfillResult> {
 		const sinceMs = Date.parse(input.since);
@@ -502,8 +602,7 @@ export class NotionConnectorPlugin implements IConnectorPlugin, IEventSourcePlug
 
 		// Resume the caller's cursor, or open the sweep the same way a
 		// first pull does: configured databases when present, otherwise
-		// the workspace search. `f: 1` marks it a backfill sweep so the
-		// page bound engages.
+		// the workspace search.
 		const databaseIds = resolveDatabaseIds(input.settings);
 		const cursor =
 			input.cursor ??
@@ -511,7 +610,6 @@ export class NotionConnectorPlugin implements IConnectorPlugin, IEventSourcePlug
 				m: databaseIds.length > 0 ? 'db' : 'search',
 				...(databaseIds[0] ? { d: databaseIds[0] } : {}),
 				s: new Date(sinceMs).toISOString(),
-				f: 1 as const,
 				b: 0
 			} satisfies NotionPullCursor);
 
@@ -521,9 +619,153 @@ export class NotionConnectorPlugin implements IConnectorPlugin, IEventSourcePlug
 			...(input.settings ? { settings: input.settings } : {})
 		});
 
-		return page.nextCursor
-			? { events: page.events, nextCursor: page.nextCursor }
-			: { events: page.events, complete: true };
+		return page.nextCursor ? page : { ...page, complete: true };
+	}
+
+	/**
+	 * One result page of the configured-databases sweep. A database or data
+	 * source Notion refuses is left out, with one log line, and the same call
+	 * goes on with the next one. A sweep that reaches its end without reading
+	 * any configured database fails instead, so its window is pulled again.
+	 */
+	private async pullDatabases(
+		client: NotionClientLike,
+		databaseIds: string[],
+		cursor: NotionPullCursor | undefined,
+		sweep: { since: string; backfill: boolean; after: string | undefined; pagesUsed: number },
+		input: EventSourcePullInput
+	): Promise<EventSourcePullResult> {
+		// A database dropped from settings mid-sweep restarts at the first.
+		let dbIndex = 0;
+		if (cursor?.d) {
+			dbIndex = databaseIds.indexOf(cursor.d);
+		}
+		const alreadyRead = sweepAlreadyRead(cursor, dbIndex);
+		if (dbIndex === -1) dbIndex = 0;
+		if (!databaseIds[dbIndex]) {
+			// Valid outbound-only configuration — nothing to pull.
+			return { events: [] };
+		}
+		const skipped: SkippedDatabase[] = [];
+		let resume: DatabaseResume = {
+			dataSourceId: cursor?.ds,
+			after: sweep.after,
+			pagesUsed: sweep.pagesUsed
+		};
+		for (; dbIndex < databaseIds.length; dbIndex += 1) {
+			const databaseId = databaseIds[dbIndex];
+			const start = eventSourcePartStart(input, databaseId, { since: sweep.since, backfill: sweep.backfill });
+			const read = await this.readDatabase(client, databaseId, resume, start, skipped);
+			if (read) {
+				this.warnSkipped(skipped);
+				const page = this.databasePageResult(read, databaseId, databaseIds[dbIndex + 1], sweep, start);
+				return { ...page, ...failedPartsOf(skipped) };
+			}
+			resume = { dataSourceId: undefined, after: undefined, pagesUsed: 0 };
+		}
+		if (!alreadyRead) {
+			throw noReadableDatabaseError(skipped);
+		}
+		this.warnSkipped(skipped);
+		return { events: [], ...failedPartsOf(skipped) };
+	}
+
+	/**
+	 * The first page Notion answers for a database, from the data source the
+	 * sweep stopped at. A data source Notion refuses is left out and the next one
+	 * is read; `undefined` when no data source of the database can be read.
+	 */
+	private async readDatabase(
+		client: NotionClientLike,
+		databaseId: string,
+		resume: DatabaseResume,
+		start: EventSourcePartStart,
+		skipped: SkippedDatabase[]
+	): Promise<DatabaseRead | undefined> {
+		let dataSourceIds: string[];
+		try {
+			dataSourceIds = await dataSourceIdsOf(client, databaseId);
+		} catch (err) {
+			if (!isUnreadableDatabaseError(err)) throw err;
+			skipped.push({ databaseId, reason: notionErrorMessage(err), error: err, start });
+			return undefined;
+		}
+		if (dataSourceIds.length === 0) {
+			const reason = 'no data source to read';
+			skipped.push({ databaseId, reason, error: new Error(reason), start });
+			return undefined;
+		}
+		let sourceIndex = -1;
+		if (resume.dataSourceId) {
+			sourceIndex = dataSourceIds.indexOf(resume.dataSourceId);
+		}
+		let after = resume.after;
+		let pagesUsed = resume.pagesUsed;
+		if (sourceIndex === -1) {
+			// A sweep saved before data sources, or a source gone since, reads
+			// this database again from its first source.
+			sourceIndex = 0;
+			after = undefined;
+		}
+		for (; sourceIndex < dataSourceIds.length; sourceIndex += 1) {
+			const dataSourceId = dataSourceIds[sourceIndex];
+			try {
+				const page = await queryDataSource(client, dataSourceId, start.since, after);
+				return { dataSourceIds, sourceIndex, page, pagesUsed };
+			} catch (err) {
+				if (!isUnreadableDatabaseError(err)) throw err;
+				skipped.push({ databaseId, dataSourceId, reason: notionErrorMessage(err), error: err, start });
+			}
+			after = undefined;
+			pagesUsed = 0;
+		}
+		return undefined;
+	}
+
+	/** The events of a page read from a database, and the cursor of what the sweep reads next. */
+	private databasePageResult(
+		read: DatabaseRead,
+		databaseId: string,
+		nextDatabaseId: string | undefined,
+		sweep: EventSourcePartStart,
+		start: EventSourcePartStart
+	): EventSourcePullResult {
+		const { since, backfill } = sweep;
+		const events: IngestedEventEnvelope[] = [];
+		for (const result of read.page.results ?? []) {
+			const envelope = this.normalizePage(result, start.since, databaseId);
+			if (envelope) events.push(envelope);
+		}
+		const hasMore = read.page.has_more === true && typeof read.page.next_cursor === 'string';
+		const nextNotionCursor = typeof read.page.next_cursor === 'string' ? read.page.next_cursor : undefined;
+
+		const pagesUsed = read.pagesUsed + 1;
+		const budgetExhausted = start.backfill && pagesUsed >= NOTION_BACKFILL_MAX_PAGES;
+		const dataSourceId = read.dataSourceIds[read.sourceIndex];
+		const nextDataSourceId = read.dataSourceIds[read.sourceIndex + 1];
+		let next: NotionPullCursor | undefined;
+		if (hasMore && nextNotionCursor && !budgetExhausted) {
+			next = { m: 'db', d: databaseId, ds: dataSourceId, n: nextNotionCursor, s: since, b: pagesUsed };
+			if (backfill) {
+				next.f = 1;
+			}
+		} else if (nextDataSourceId) {
+			// Advance to the database's next data source (page counter resets per phase).
+			next = nextDbPhase(databaseId, nextDataSourceId, since, backfill);
+		} else if (nextDatabaseId) {
+			// Advance to the next database (page counter resets per phase).
+			next = nextDbPhase(nextDatabaseId, undefined, since, backfill);
+		}
+		return next ? { events, nextCursor: JSON.stringify(next) } : { events };
+	}
+
+	/** One log line per database or data source left out, once per sweep. */
+	private warnSkipped(skipped: SkippedDatabase[]): void {
+		for (const entry of skipped) {
+			this.logger?.warn(
+				`notion-connector: skipped ${skippedLabel(entry)}, this connection cannot read it (${entry.reason})`
+			);
+		}
 	}
 
 	private normalizePage(page: NotionPageObject, since: string, databaseId?: string): IngestedEventEnvelope | null {

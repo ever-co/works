@@ -72,9 +72,9 @@ Open the **Attached Works** panel on the Mission detail page, pick a Work, choos
 
 Over the API the same three moves are `GET /api/me/missions/:id/works`, `POST /api/me/missions/:id/works` with `{ "workId": "…", "relation": "operates" }`, and `DELETE /api/me/missions/:id/works/:workId/:relation`. Both endpoints must belong to the same owner, and deleting a Mission deletes only these relation rows — the Works survive.
 
-:::note Missions carry their own guardrail override
+:::note Missions carry their own guardrails
 
-The Mission detail page has a **Guardrails override** section. Left alone it reports _"No overrides set — using your global Work-agent guardrails"_; set anything there and it reads _"Custom guardrail overrides are active on this Mission."_ The per-Mission caps behind it — works per run, items per Work, budget per run, approval thresholds, dry-run — are documented in [Budgets & Usage](../features/budgets-and-usage.md).
+The Mission page has a **Guardrails** box. It says which guardrails the Mission's runs follow, and **Edit guardrails** sets the two that have an effect: approval before new Tasks start, and the most a run on one of your computers may spend. The other values a Mission can store are listed in [Budgets & Usage](../features/budgets-and-usage.md#per-mission-caps).
 
 :::
 
@@ -86,13 +86,13 @@ A [Goal](../features/goals.md) is one number you want to move, checked on a sche
 
 Four first-party plugins implement the `metrics-provider` capability. All four are **read-only by contract**.
 
-| Plugin ID                  | Metric ID                                 | Windows            | Unit                          | What you configure                                                                    |
-| -------------------------- | ----------------------------------------- | ------------------ | ----------------------------- | ------------------------------------------------------------------------------------- |
-| `stripe-metrics`           | `balance_available`                       | point              | your configured currency      | A restricted read-only key (`rk_…`) with Balance: Read + Charges: Read.               |
-| `stripe-metrics`           | `gross_volume`                            | day · week · month | your configured currency      | The same key; `currency` (default `usd`) selects which charges are summed.            |
-| `posthog-metrics`          | `event_count`, `active_users`             | day · week · month | `count`                       | API host, numeric project ID, and a personal API key scoped to Query: Read.           |
-| `google-analytics-metrics` | `active_users`, `sessions`, `conversions` | day · week · month | `count`                       | GA4 property ID plus a service-account JSON key with Viewer on that property.         |
-| `custom-http-metrics`      | one per endpoint you configure            | point              | your `unit` (default `count`) | A list of GET-only JSON endpoints, each with an `id`, `label`, `url` and `valuePath`. |
+| Plugin ID                  | Metric ID                                    | Windows            | Unit                          | What you configure                                                                                                             |
+| -------------------------- | -------------------------------------------- | ------------------ | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `stripe-metrics`           | `balance_available`                          | point              | your configured currency      | A restricted read-only key (`rk_…`) with Balance: Read + Charges: Read.                                                        |
+| `stripe-metrics`           | `gross_volume`                               | day · week · month | your configured currency      | The same key; `currency` (default `usd`) selects which charges are summed.                                                     |
+| `posthog-metrics`          | `event_count`, `active_users`, `conversions` | day · week · month | `count`                       | API host, numeric project ID, and a personal API key scoped to Query: Read. `conversions` also needs the **Conversion event**. |
+| `google-analytics-metrics` | `active_users`, `sessions`, `conversions`    | day · week · month | `count`                       | GA4 property ID plus a service-account JSON key with Viewer on that property.                                                  |
+| `custom-http-metrics`      | one per endpoint you configure               | point              | your `unit` (default `count`) | A list of GET-only JSON endpoints, each with an `id`, `label`, `url` and `valuePath`.                                          |
 
 Notes that save you an afternoon:
 

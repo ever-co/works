@@ -73,6 +73,40 @@ describe('MessageRetryBar', () => {
         );
     });
 
+    it('links to the account-wide budgets when that cap refused the reply, never to the Agent', () => {
+        render(
+            <MessageRetryBar
+                failureCode="account_budget_exceeded"
+                agentName="Nova"
+                agentId="agent-1"
+                onRetry={vi.fn()}
+                onDiscard={vi.fn()}
+            />,
+        );
+        expect(screen.getByRole('alert')).toHaveTextContent('noReply:{"agent":"Nova"}');
+        expect(screen.getByRole('link', { name: 'openSetting' })).toHaveAttribute(
+            'href',
+            '/settings/work-agent#account-budgets',
+        );
+        expect(screen.queryByRole('link', { name: 'openCaps' })).toBeNull();
+    });
+
+    it('names the Work, not the Agent, when a cap of the Work refused the reply', () => {
+        render(
+            <MessageRetryBar
+                failureCode="work_budget_exceeded"
+                agentName="Nova"
+                agentId="agent-1"
+                onRetry={vi.fn()}
+                onDiscard={vi.fn()}
+            />,
+        );
+        expect(screen.getByRole('alert')).toHaveTextContent(
+            'noReply:{"agent":"Nova","page":"title"}',
+        );
+        expect(screen.queryByRole('link')).toBeNull();
+    });
+
     it('states the actual size of a body that is too long and offers attaching it', () => {
         const onAttachInstead = vi.fn();
         render(

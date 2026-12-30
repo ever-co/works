@@ -101,6 +101,22 @@ export const KB_CITATION_CONSUMER_TYPES = [
 export type KbCitationConsumerType = (typeof KB_CITATION_CONSUMER_TYPES)[number];
 
 /**
- * Per-class org-level inheritance mode.
+ * What a Work does with the organization's documents of one class, stored in
+ * `Work.kbConfig.inheritance`:
+ *
+ *   inherit  → they count next to the Work's own (the default)
+ *   override → only the Work's own documents count
+ *   disabled → a prompt carries no document of the class, the Work's own included
  */
-export type KbInheritanceMode = 'inherit' | 'override' | 'disabled';
+export const KB_INHERITANCE_MODES = ['inherit', 'override', 'disabled'] as const;
+export type KbInheritanceMode = (typeof KB_INHERITANCE_MODES)[number];
+
+/** `GET` and `PATCH /api/works/:id/kb/inheritance`. */
+export interface KbInheritanceSettings {
+	readonly modes: Readonly<Record<KbInheritableClass, KbInheritanceMode>>;
+	/**
+	 * How many documents of each class the organization has published, whatever the mode.
+	 * `null` for a Work without an organization: it has nothing to choose.
+	 */
+	readonly companyDocuments: Readonly<Record<KbInheritableClass, number>> | null;
+}

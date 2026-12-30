@@ -9,9 +9,16 @@ import { addItem } from '@/app/actions/dashboard/items';
 import { Loader2, Plus } from 'lucide-react';
 import { AddItemForm, ItemFormData } from './AddItemForm';
 import { ItemData } from '@/lib/api/types-only';
+import { filledList } from '@/lib/utils/filled-list';
+import { slugFromName } from '@/lib/works/work-slug.shared';
+import { useAddItemWords } from './item-words';
+import { useItemsContext } from './ItemsContext';
+import { slugPrefixOf, type SiteEntry } from './site-entry';
 
 interface AddItemModalProps {
     workId: string;
+    /** Set when the items are pages of the Work's own site: then no source link is asked for. */
+    entry?: SiteEntry | null;
     categories: string[];
     isOpen: boolean;
     onClose: () => void;
@@ -20,12 +27,15 @@ interface AddItemModalProps {
 
 export const AddItemModal = memo(function AddItemModal({
     workId,
+    entry = null,
     categories,
     isOpen,
     onClose,
     onItemAdded,
 }: AddItemModalProps) {
     const t = useTranslations('dashboard.workDetail.items.addModal');
+    const { itemsName = 'items' } = useItemsContext();
+    const labels = useAddItemWords(entry ?? itemsName);
     const [isPending, startTransition] = useTransition();
     const [updateWithPR, setUpdateWithPR] = useState(false);
 
@@ -35,12 +45,14 @@ export const AddItemModal = memo(function AddItemModal({
         source_url: '',
         categories: [],
         tags: [],
+        price: '',
         featured: false,
         pay_and_publish_now: true,
         slug: '',
         brand: '',
         brand_logo_url: '',
         images: [],
+        collection: '',
         markdown: '',
     });
 
@@ -48,9 +60,9 @@ export const AddItemModal = memo(function AddItemModal({
         (e: React.FormEvent) => {
             e.preventDefault();
 
-            const isMissingRequiredField =
-                !formData.name || !formData.description || !formData.source_url;
-            if (isMissingRequiredField) {
+            const isMissingText = !formData.name || !formData.description;
+            const isMissingLink = entry === null && !formData.source_url;
+            if (isMissingText || isMissingLink) {
                 toast.error(t('errors.requiredFields'));
                 return;
             }
@@ -61,24 +73,26 @@ export const AddItemModal = memo(function AddItemModal({
                 return;
             }
 
+            const slugPrefix = slugPrefixOf(entry);
+
             startTransition(async () => {
                 try {
                     const submitData = {
                         name: formData.name,
                         description: formData.description,
-                        source_url: formData.source_url,
+                        source_url: formData.source_url || undefined,
                         category: formData.categories[0] ?? '',
                         categories: formData.categories,
-                        tags: formData.tags,
-                        featured: formData.featured,
+                        tags: filledList(formData.tags),
+                        price: formData.price.trim() || undefined,
+                        featured: formData.featured || undefined,
                         // If user wants to create PR, disable pay_and_publish_now to avoid auto-merge
                         pay_and_publish_now: updateWithPR ? false : formData.pay_and_publish_now,
-                        slug:
-                            formData.slug ||
-                            formData.name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+                        slug: formData.slug || slugFromName(formData.name, slugPrefix),
                         brand: formData.brand || undefined,
                         brand_logo_url: formData.brand_logo_url || undefined,
-                        images: formData.images.length > 0 ? formData.images : undefined,
+                        images: filledList(formData.images),
+                        collection: formData.collection || undefined,
                         markdown: formData.markdown.trim() ? formData.markdown : undefined,
                         // Pass the create_pull_request flag to the backend
                         create_pull_request: updateWithPR,
@@ -89,8 +103,9 @@ export const AddItemModal = memo(function AddItemModal({
                     if (result.status === 'success') {
                         toast.success(result.message || t('success'));
 
-                        // If we have the item data, add it to the list immediately
-                        if (result.item && onItemAdded) {
+                        // An item in a pull request is not in the Work before the merge
+                        const waitsForMerge = Boolean(result.pr_number) && !result.auto_merged;
+                        if (result.item && onItemAdded && !waitsForMerge) {
                             onItemAdded(result.item);
                         }
 
@@ -103,12 +118,14 @@ export const AddItemModal = memo(function AddItemModal({
                             source_url: '',
                             categories: [],
                             tags: [],
+                            price: '',
                             featured: false,
                             pay_and_publish_now: true,
                             slug: '',
                             brand: '',
                             brand_logo_url: '',
                             images: [],
+                            collection: '',
                             markdown: '',
                         });
                     } else {
@@ -119,18 +136,19 @@ export const AddItemModal = memo(function AddItemModal({
                 }
             });
         },
-        [formData, workId, onClose, onItemAdded, t, updateWithPR],
+        [formData, workId, entry, onClose, onItemAdded, t, updateWithPR],
     );
 
     return (
         <Dialog open={isOpen} onOpenChange={onClose}>
             <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
                 <DialogHeader>
-                    <DialogTitle>{t('title')}</DialogTitle>
+                    <DialogTitle>{labels.title}</DialogTitle>
                 </DialogHeader>
 
                 <form onSubmit={handleSubmit}>
                     <AddItemForm
+                        entry={entry}
                         categories={categories}
                         formData={formData}
                         setFormData={setFormData}
@@ -158,7 +176,7 @@ export const AddItemModal = memo(function AddItemModal({
                             ) : (
                                 <>
                                     <Plus className="w-4 h-4 me-2" />
-                                    {t('addItem')}
+                                    {labels.submit}
                                 </>
                             )}
                         </Button>

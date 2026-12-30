@@ -17,6 +17,7 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
+import { useCheckoutAnswerOf } from '../use-fleet-answer-of';
 import { sessionGitErrorTitleKey } from './session-git.shared';
 
 /**
@@ -59,6 +60,7 @@ export function SessionActionSheet({
     const [prompt, setPrompt] = useState('');
     const [pending, setPending] = useState(false);
     const [error, setError] = useState<string | null>(null);
+    const answerOf = useCheckoutAnswerOf();
 
     useEffect(() => {
         if (open) {
@@ -73,7 +75,7 @@ export function SessionActionSheet({
         if (!text || pending) return;
         setPending(true);
         setError(null);
-        const result = await sendSessionActionAction(sessionId, action.id, text);
+        const result = await answerOf(sendSessionActionAction(sessionId, action.id, text));
         setPending(false);
         if (!result.success) {
             setError(

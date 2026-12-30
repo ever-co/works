@@ -23,6 +23,7 @@ import { DomainEventPublisher } from '../domain-events/domain-event-publisher.se
 import { RecordVisibilityService } from '../record-visibility/record-visibility.service';
 import { IdeaWorkRepository } from '../database/repositories/idea-work.repository';
 import type { IdeaWorkKind } from '../entities/idea-work.entity';
+import type { InferredUserProfile } from '../entities/user.entity';
 import { WorkProposalAttachmentRepository } from '../database/repositories/attachment.repositories';
 import { WorkProposalAttachment } from '../entities/work-proposal-attachment.entity';
 import { InjectRepository } from '@nestjs/typeorm';
@@ -31,6 +32,7 @@ import { UserUpload } from '../entities/user-upload.entity';
 import { Agent, AgentStatus } from '../entities/agent.entity';
 import { Mission } from '../entities/mission.entity';
 import { VisionContextService } from '../services/vision-context.service';
+import { attachmentName } from '../utils/attachment-name';
 
 // Upload IDs are SHA-256 hex strings (the `id` field returned by
 // POST /api/uploads/file). 64 lowercase hex chars — NOT UUID-shaped
@@ -285,6 +287,7 @@ export class WorkProposalService {
         userId: string,
         proposalId: string,
         uploadId: string,
+        sentName?: string | null,
     ): Promise<WorkProposalAttachment> {
         const proposal = await this.repo.findByIdForUser(proposalId, userId);
         if (!proposal) {
@@ -296,11 +299,13 @@ export class WorkProposalService {
         // Security: the uploadId must reference a real upload owned by the
         // caller (404 — don't leak existence). Closes the dangling/foreign
         // attachment edge the hunt found.
+        let uploadName: string | null | undefined;
         if (this.uploadsRepo) {
             const owned = await this.uploadsRepo.findOne({
                 where: { sha256: uploadId.toLowerCase(), userId },
             });
             if (!owned) throw new NotFoundException(`Upload ${uploadId} not found.`);
+            uploadName = owned.originalFilename;
         }
         if (!this.proposalAttachments) {
             throw new BadRequestException(
@@ -308,7 +313,11 @@ export class WorkProposalService {
             );
         }
         try {
-            return await this.proposalAttachments.add(proposalId, uploadId);
+            return await this.proposalAttachments.add(
+                proposalId,
+                uploadId,
+                attachmentName(sentName, uploadName),
+            );
         } catch (err) {
             if (err instanceof Error && /duplicate key|unique constraint/i.test(err.message)) {
                 const existing = (
@@ -353,15 +362,23 @@ export class WorkProposalService {
             return { status: 'error', proposals: [], tokensUsed: 0, error: 'user-not-found' };
         }
 
-        const profile = user.inferredInterests;
-        if (!profile) {
-            return { status: 'skipped-no-profile', proposals: [], tokensUsed: 0 };
-        }
+        // Turning research off stops the suggestions made from it, never a Mission: its own
+        // text is enough to write Ideas from. What was found earlier stays unused meanwhile.
+        const isMission = opts.missionContext !== undefined;
+        const goesWithoutProfile = isMission && user.userResearchOptOut === true;
 
-        const suppress = opts.suppressLowConfidence ?? true;
-        if (suppress && profile.confidence === 'low') {
-            this.logger.log(`Skipping proposal generation for ${userId}: confidence=low`);
-            return { status: 'skipped-low-confidence', proposals: [], tokensUsed: 0 };
+        let profile: InferredUserProfile | null = null;
+        if (!goesWithoutProfile) {
+            profile = user.inferredInterests ?? null;
+            if (!profile) {
+                return { status: 'skipped-no-profile', proposals: [], tokensUsed: 0 };
+            }
+
+            const suppress = opts.suppressLowConfidence ?? true;
+            if (suppress && profile.confidence === 'low') {
+                this.logger.log(`Skipping proposal generation for ${userId}: confidence=low`);
+                return { status: 'skipped-low-confidence', proposals: [], tokensUsed: 0 };
+            }
         }
 
         const maxPendingProposals = resolveMaxPendingProposals(opts.maxPendingProposals);

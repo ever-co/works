@@ -24,6 +24,17 @@ describe('matchHelpScreen (spec S-1 "On this screen")', () => {
         expect(match.articleIds).toEqual(expect.arrayContaining(['dashboard', 'getting-started']));
     });
 
+    it('finds the same articles inside an Organization', () => {
+        const home = matchHelpScreen('/', articles);
+        expect(matchHelpScreen('/dashboard', articles)).toEqual(home);
+        expect(matchHelpScreen('/org/balcony-club/dashboard', articles)).toEqual(home);
+        expect(matchHelpScreen('/org/balcony-club', articles)).toEqual(home);
+
+        const knowledgeBase = matchHelpScreen('/works/abc/kb', articles);
+        expect(matchHelpScreen('/org/balcony-club/works/abc/kb', articles)).toEqual(knowledgeBase);
+        expect(knowledgeBase.articleIds).toEqual(['knowledge-base']);
+    });
+
     it('maps a list screen and its detail screen', () => {
         expect(matchHelpScreen('/missions', articles).articleIds).toEqual(['missions']);
         expect(matchHelpScreen('/missions/0f4c2a', articles).articleIds).toEqual(['missions']);
@@ -41,6 +52,19 @@ describe('matchHelpScreen (spec S-1 "On this screen")', () => {
         expect(matchHelpScreen('/works/abc/items', articles).articleIds).toEqual([
             'creating-a-work',
         ]);
+    });
+
+    it('explains the screens only an App Work has, and leaves the other Work screens alone', () => {
+        const builds = matchHelpScreen('/works/abc/builds', articles).articleIds;
+        expect(builds).toEqual(
+            expect.arrayContaining(['app-builds', 'app-runtime', 'app-works-trouble']),
+        );
+
+        const upstream = matchHelpScreen('/works/abc/upstream', articles).articleIds;
+        expect(upstream).toEqual(expect.arrayContaining(['app-works', 'app-works-trouble']));
+
+        const deploy = matchHelpScreen('/works/abc/deploy', articles).articleIds;
+        expect(deploy).not.toContain('app-runtime');
     });
 
     it('maps a settings sub-screen', () => {

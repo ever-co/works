@@ -87,8 +87,12 @@ const sidebars: SidebarsConfig = {
 					items: [
 						'features/app-works-evolve',
 						'features/app-runtime',
+						'features/app-builds',
+						'features/app-env-and-dependencies',
 						'features/app-blueprints',
-						'features/app-launcher'
+						'features/app-provisioner',
+						'features/app-launcher',
+						'features/app-works-trouble'
 					]
 				},
 				'features/onboarding',
@@ -120,6 +124,8 @@ const sidebars: SidebarsConfig = {
 				// Goals rather than with the other Work kinds.
 				'features/campaigns',
 				'features/tasks',
+				'features/task-runs',
+				'features/task-templates',
 				'features/recurring-tasks',
 				// The webhook-to-Task edge of Tasks: a signed HTTPS call or a
 				// matched platform event spawns a Task and hands it to an
@@ -438,6 +444,10 @@ const sidebars: SidebarsConfig = {
 				'cli/commands',
 				'cli/auth-commands',
 				'cli/work-commands',
+				'cli/task-commands',
+				'cli/agent-commands',
+				'cli/inbox-commands',
+				'cli/mission-and-idea-commands',
 				'cli/internal-cli',
 				'cli/plugin-commands',
 				'cli/generation-commands'

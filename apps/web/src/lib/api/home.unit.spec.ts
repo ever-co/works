@@ -66,6 +66,17 @@ describe('homeAPI', () => {
         await expect(homeAPI.summary()).rejects.toThrow('500');
     });
 
+    it('reads and replaces the hidden blocks', async () => {
+        const { homeAPI } = await importApi();
+        await homeAPI.preferences();
+        expect(serverFetchMock).toHaveBeenLastCalledWith('/home/preferences', { method: 'GET' });
+        await homeAPI.updatePreferences(['today']);
+        expect(serverFetchMock).toHaveBeenLastCalledWith('/home/preferences', {
+            method: 'PUT',
+            body: '{"hiddenBlocks":["today"]}',
+        });
+    });
+
     it('omits empty parameters', async () => {
         const { buildHomeSummaryQuery } = await importApi();
         expect(buildHomeSummaryQuery({ tz: '', blocks: [] })).toBe('');

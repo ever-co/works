@@ -1,18 +1,21 @@
 'use client';
 
-import { forwardRef, useEffect, useState } from 'react';
+import { forwardRef, useEffect, useState, type ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 import { Search, X } from 'lucide-react';
 import {
     RUN_LEDGER_STATUSES,
     RUN_LEDGER_TRIGGER_KINDS,
+    type RunFailureCode,
     type RunLedgerFilters,
     type RunLedgerStatus,
     type RunLedgerTriggerKind,
 } from '@ever-works/contracts';
 import { Button } from '@/components/ui/button';
 import { Select } from '@/components/ui/select';
-import { countActiveFilters, isSearchUsable } from './runs.shared';
+import { TOOL_NAMES } from '@/components/settings/usage/breakdown/breakdown.shared';
+import { useToolName } from '@/components/settings/usage/breakdown/use-tool-name';
+import { countActiveFilters, FAILURE_CODES_TO_FILTER, isSearchUsable } from './runs.shared';
 
 export interface RunsAgentOption {
     id: string;
@@ -22,8 +25,15 @@ export interface RunsAgentOption {
 
 const SEARCH_DEBOUNCE_MS = 350;
 
+/** The kinds of call to filter by, with the chosen one even when it has no name here. */
+function toolsToOffer(chosen: string | undefined): string[] {
+    const named = Object.keys(TOOL_NAMES);
+    if (!chosen || named.includes(chosen)) return named;
+    return [...named, chosen];
+}
+
 /**
- * Runs ledger (AW-09) — search plus the Agent / trigger / outcome filters.
+ * Runs ledger (AW-09) — search plus the Agent / trigger / outcome / reason / tool filters.
  * Changing any of them narrows the list AND the rail together (the page owns
  * one filter state for both). The search box is debounced and only applied
  * once it is long enough for the API to accept it.
@@ -34,11 +44,15 @@ export const RunsFilters = forwardRef<
         filters: RunLedgerFilters;
         agents: RunsAgentOption[];
         onChange: (next: RunLedgerFilters) => void;
+        /** What can be done with the filtered runs, at the end of the bar. */
+        action?: ReactNode;
     }
->(function RunsFilters({ filters, agents, onChange }, searchRef) {
+>(function RunsFilters({ filters, agents, onChange, action }, searchRef) {
     const t = useTranslations('dashboard.runsPage.filters');
     const tTrigger = useTranslations('dashboard.runsPage.trigger');
     const tOutcome = useTranslations('dashboard.runsPage.outcome');
+    const tReason = useTranslations('dashboard.runsPage.failureReason');
+    const toolName = useToolName();
     const [search, setSearch] = useState(filters.search ?? '');
     const [appliedSearch, setAppliedSearch] = useState(filters.search);
 
@@ -153,10 +167,49 @@ export const RunsFilters = forwardRef<
                 ))}
             </Select>
 
+            <Select
+                value={filters.failureCodes?.[0] ?? 'all'}
+                onValueChange={(value) =>
+                    onChange({
+                        ...filters,
+                        failureCodes: value === 'all' ? undefined : [value as RunFailureCode],
+                    })
+                }
+                size="sm"
+                className="w-44"
+                aria-label={t('reason')}
+                data-testid="runs-filter-reason"
+            >
+                <option value="all">{t('reasonAll')}</option>
+                {FAILURE_CODES_TO_FILTER.map((code) => (
+                    <option key={code} value={code}>
+                        {tReason(code)}
+                    </option>
+                ))}
+            </Select>
+
+            <Select
+                value={filters.tool ?? 'all'}
+                onValueChange={(value) =>
+                    onChange({ ...filters, tool: value === 'all' ? undefined : value })
+                }
+                size="sm"
+                className="w-40"
+                aria-label={t('tool')}
+                data-testid="runs-filter-tool"
+            >
+                <option value="all">{t('toolAll')}</option>
+                {toolsToOffer(filters.tool).map((key) => (
+                    <option key={key} value={key}>
+                        {toolName(key)}
+                    </option>
+                ))}
+            </Select>
+
             {active > 0 && (
                 <>
                     <span
-                        className="text-[11px] px-1.5 py-0.5 rounded bg-surface-secondary dark:bg-surface-secondary-dark text-text-secondary"
+                        className="text-[11px] px-1.5 py-0.5 rounded bg-surface-secondary dark:bg-surface-secondary-dark text-text-secondary dark:text-text-secondary-dark"
                         data-testid="runs-filter-count"
                     >
                         {t('activeCount', { count: active })}
@@ -172,6 +225,8 @@ export const RunsFilters = forwardRef<
                     </Button>
                 </>
             )}
+
+            {action && <div className="sm:ms-auto">{action}</div>}
         </div>
     );
 });

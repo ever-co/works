@@ -12,32 +12,10 @@ import {
     ArrayMaxSize,
     ArrayMinSize,
     Validate,
-    ValidatorConstraint,
-    type ValidatorConstraintInterface,
 } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import type { SubmitItemDto as ISubmitItemDto } from '@ever-works/contracts/api';
-import { isSafeWebhookUrl } from '../../utils/ssrf-guard';
-
-// Security (SSRF): `@IsUrl` only enforces http(s) + a TLD, so it still accepts
-// URLs whose host is a literal private/loopback/link-local IP (e.g.
-// http://169.254.169.254/... AWS/GCP/Azure IMDS) or a cloud-metadata hostname
-// (metadata.google.internal). `source_url`, `brand_logo_url`, and `images` are
-// persisted to the work's YAML and later fetched server-side (content-extractor
-// / screenshot / image-capture facades), so reject those hosts at the DTO
-// boundary too — a lexical mirror of the guard `WorkGenerationService` already
-// applies before fetching. Public URLs are unaffected; full DNS-rebinding
-// defense still lives in the fetching plugins. Mirrors `ExtractItemDetailsDto`.
-@ValidatorConstraint({ name: 'isNotSsrfUrl', async: false })
-class IsNotSsrfUrlConstraint implements ValidatorConstraintInterface {
-    validate(value: unknown): boolean {
-        return typeof value === 'string' && isSafeWebhookUrl(value);
-    }
-
-    defaultMessage(): string {
-        return 'URL is not allowed';
-    }
-}
+import { IsNotSsrfUrlConstraint } from './is-not-ssrf-url.constraint';
 
 export class SubmitItemDto implements ISubmitItemDto {
     // Security (resource abuse): the free-text fields below (name,
@@ -59,13 +37,19 @@ export class SubmitItemDto implements ISubmitItemDto {
     @MaxLength(5000)
     description: string;
 
-    @ApiProperty({ description: 'Source URL of the item', example: 'https://example.com' })
+    @ApiPropertyOptional({
+        description:
+            'Source URL of the item. Required, except for a post of a blog, a page of a website and an article of a knowledge base: left out there, the item gets the address of its own page on the site.',
+        example: 'https://example.com',
+    })
+    // Which kinds of Work can leave it out is checked by `ItemSubmissionService`.
+    @IsOptional()
     @IsString()
     @IsUrl({ protocols: ['http', 'https'], require_tld: true })
     // Security (SSRF): block private/loopback/link-local IP literals and
     // cloud-metadata hostnames that pass @IsUrl but must never be fetched.
     @Validate(IsNotSsrfUrlConstraint)
-    source_url: string;
+    source_url?: string;
 
     // Backward compatibility: accept single category string
     // Required if categories array is not provided or empty
@@ -117,6 +101,27 @@ export class SubmitItemDto implements ISubmitItemDto {
     @IsString()
     slug?: string;
 
+    @ApiPropertyOptional({
+        description:
+            'Set to true to change an item that exists: the item with this slug (or with the slug made from the name) is written over. What you leave out (tags, price, brand, images, order, featured, the article) stays as it is; an empty list removes the tags or the images. Without it, a new item never replaces another one and gets the next free slug, for example `atlas-2`.',
+        default: false,
+    })
+    @IsOptional()
+    @IsBoolean()
+    replace_existing?: boolean;
+
+    @ApiPropertyOptional({
+        description:
+            'Price of a product as the store shows it, for example `$24.00` or `Price on request`. Only for a store Work.',
+        nullable: true,
+        type: String,
+        maxLength: 200,
+    })
+    @IsOptional()
+    @IsString()
+    @MaxLength(200)
+    price?: string | null;
+
     @ApiPropertyOptional({ description: 'Brand name associated with the item', maxLength: 200 })
     @IsOptional()
     @IsString()
@@ -139,6 +144,16 @@ export class SubmitItemDto implements ISubmitItemDto {
     // loopback/link-local IPs and cloud-metadata hostnames per-element.
     @Validate(IsNotSsrfUrlConstraint, { each: true })
     images?: string[];
+
+    @ApiPropertyOptional({
+        description:
+            'Id of the collection the item is put in, for example `editors-picks`. The Work must have it.',
+        maxLength: 200,
+    })
+    @IsOptional()
+    @IsString()
+    @MaxLength(200)
+    collection?: string;
 
     @ApiPropertyOptional({
         description: 'Whether to create a pull request for this change',

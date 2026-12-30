@@ -1,6 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import Ajv, { ErrorObject, ValidateFunction } from 'ajv';
 import addFormats from 'ajv-formats';
+import isEqual from 'lodash/isEqual';
 import type { JsonSchema } from '@ever-works/plugin';
 
 /** The keywords of one labelled choice; any other makes the branch a rule of its own. */
@@ -38,6 +39,13 @@ function repeatsWrongChoice(error: ErrorObject, wrongChoice: WrongChoice): boole
     return isSameList && error.data === wrongChoice.value;
 }
 
+/** The setting whose own rules raised this error. An error of the settings as a whole has none. */
+function settingOf(error: ErrorObject): string | null {
+    if (!error.schemaPath.startsWith('#/properties/')) return null;
+    const [, key] = error.instancePath.split('/');
+    return key.replaceAll('~1', '/').replaceAll('~0', '~');
+}
+
 /**
  * Result of a settings validation
  */
@@ -70,6 +78,13 @@ export interface SettingsValidationOptions {
      * required field regardless of env/default fallbacks.
      */
     honorRuntimeFallbacks?: boolean;
+
+    /**
+     * The settings that are saved already. A value that comes back unchanged is
+     * not judged again: a limit that was added later would otherwise block every
+     * other change in the form. A secret is always judged.
+     */
+    storedSettings?: Record<string, unknown> | null;
 }
 
 /**
@@ -155,7 +170,12 @@ export class SettingsSchemaValidatorService {
         const valid = validate(scopedSettings);
 
         if (!valid && validate.errors) {
-            const found = this.withoutRepeatedChoiceErrors(validate.errors);
+            const found = this.withoutRepeatedChoiceErrors(validate.errors).filter(
+                (error) => !this.isAboutStoredValue(error, scopedSettings, schema, options),
+            );
+            if (found.length === 0) {
+                return { valid: true, errors: [] };
+            }
             const errors = this.formatErrors(
                 found.slice(0, SettingsSchemaValidatorService.MAX_REPORTED_ERRORS),
             );
@@ -168,6 +188,22 @@ export class SettingsSchemaValidatorService {
         }
 
         return { valid: true, errors: [] };
+    }
+
+    /** Whether the error is about a value that was saved before and comes back unchanged. */
+    private isAboutStoredValue(
+        error: ErrorObject,
+        settings: Record<string, unknown>,
+        schema: JsonSchema,
+        options?: SettingsValidationOptions,
+    ): boolean {
+        const stored = options?.storedSettings;
+        const key = settingOf(error);
+        if (!stored || key === null) return false;
+        const isSecret = schema.properties?.[key]?.['x-secret'] === true;
+        const isStored = Object.hasOwn(stored, key);
+        if (isSecret || !isStored) return false;
+        return isEqual(settings[key], stored[key]);
     }
 
     /**

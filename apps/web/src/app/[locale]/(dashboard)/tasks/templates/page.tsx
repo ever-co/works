@@ -11,6 +11,7 @@ import { AstTemplatesBrowser } from '@/components/templates/AstTemplatesBrowser'
 // stays: it browses single-Task shapes, a different thing.
 import { taskTemplatesAPI } from '@/lib/api/task-templates';
 import type { TaskTemplateRow } from '@/lib/api/task-templates.shared';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 import { TaskWorkflowTemplatesList } from '@/components/tasks/TaskWorkflowTemplatesList';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -27,7 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
  */
 export default async function TaskTemplatesPage() {
     const t = await getTranslations('dashboard.tasksPage');
-    const [entries, workflowResult] = await Promise.all([
+    const [entries, workflowResult, stepAgents] = await Promise.all([
         listAstTemplates('task'),
         // Best-effort: the workflow list seeds the default template on a
         // user's first call, but a failure here must not take the whole
@@ -37,8 +38,13 @@ export default async function TaskTemplatesPage() {
             .then((res) => ({ rows: res.data ?? ([] as TaskTemplateRow[]), error: null }))
             .catch((err: unknown) => ({
                 rows: [] as TaskTemplateRow[],
-                error: err instanceof Error ? err.message : t('newDialog.templatesLoadError'),
+                error: readableErrorMessage(err, t('newDialog.templatesLoadError')),
             })),
+        // Without it the list still shows the workflows and their steps.
+        taskTemplatesAPI
+            .stepAgents()
+            .then((res) => res.data)
+            .catch(() => null),
     ]);
     return (
         <div className="w-full space-y-5">
@@ -64,6 +70,7 @@ export default async function TaskTemplatesPage() {
             <TaskWorkflowTemplatesList
                 templates={workflowResult.rows}
                 error={workflowResult.error}
+                stepAgents={stepAgents}
             />
             <AstTemplatesBrowser entity="task" entries={entries} />
         </div>

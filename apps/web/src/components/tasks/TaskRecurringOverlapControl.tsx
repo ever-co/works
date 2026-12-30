@@ -4,7 +4,7 @@ import { useRouter } from '@/i18n/navigation';
 import { useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
+import { DigitsInput } from '@/components/ui/digits-input';
 import type { Task } from '@/lib/api/tasks';
 import { setTaskRecurringAction } from '@/app/actions/tasks';
 import {
@@ -42,15 +42,12 @@ export function MaxOpenInstancesField({
             <label htmlFor={id} className={FIELD_LABEL_CLASS}>
                 {t('maxOpenInstances')}
             </label>
-            <Input
+            <DigitsInput
                 id={id}
-                type="number"
-                inputMode="numeric"
                 value={value}
-                onChange={(event) => onChange(event.target.value)}
+                onChange={onChange}
                 min={1}
                 max={MAX_OPEN_INSTANCES_LIMIT}
-                step={1}
                 placeholder="∞"
                 disabled={disabled}
                 variant="form"

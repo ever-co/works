@@ -413,6 +413,18 @@ describe('AgentsSkillsTasksImportService — skill invocationSlug + files round-
         ...over,
     });
 
+    it('restores a Skill nobody accepted yet as one that still waits for a review', async () => {
+        const { svc, skillsService } = makeSvc();
+        await svc.importTail(
+            'u1',
+            { skills: [skillEntry({ awaitsReview: true }), skillEntry({ slug: 'accepted' })] },
+            { importSkills: true },
+        );
+        const [waiting, accepted] = skillsService.create.mock.calls.map(([, input]) => input);
+        expect(waiting.awaitsReview).toBe(true);
+        expect(accepted).not.toHaveProperty('awaitsReview');
+    });
+
     it('re-applies invocationSlug AFTER create so a conflict degrades to a warning', async () => {
         const { svc, skillsService } = makeSvc();
         const summary = await svc.importTail(

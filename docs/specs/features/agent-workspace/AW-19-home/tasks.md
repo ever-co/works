@@ -429,7 +429,7 @@ vi, zh`) with real translations. No half-translated locale. - **Every leaf key n
 
 ## Phase 2 — Answer without leaving, and personalisation
 
-- [ ] **T29.** Inline decision answering.
+- [x] **T29.** Inline decision answering.
     - Modify `apps/web/src/components/home/NeedsYouBlock.tsx` to call
       `replyToInboxItemAction` from
       `apps/web/src/app/actions/dashboard/inbox.ts` with the chosen `optionId`.
@@ -443,7 +443,9 @@ vi, zh`) with real translations. No half-translated locale. - **Every leaf key n
     - **Test**: `apps/web/src/components/home/NeedsYouBlock.unit.spec.tsx` — every
       routed outcome, the already-decided informational path, the reconcile.
 
-- [ ] **T30.** The Home preference entity.
+- [x] **T30.** The Home preference entity. Built with `hiddenBlocks` only:
+      `blockOrder` and `workspaceSectionExpanded` arrive as nullable columns with
+      the pieces that use them.
     - Create `packages/agent/src/entities/user-home-preference.entity.ts` exactly
       as in `plan.md` §3.1, modelled on
       `packages/agent/src/entities/user-notification-preference.entity.ts`.
@@ -460,7 +462,8 @@ vi, zh`) with real translations. No half-translated locale. - **Every leaf key n
       `packages/agent/src/database/repositories/__tests__/user-home-preference.repository.spec.ts`
       — owner scoping, cascade on user delete.
 
-- [ ] **T31.** The preference migration (**same PR as T30**).
+- [x] **T31.** The preference migration (**same PR as T30**). Built as
+      `1799300000000-AddUserHomePreferences.ts`.
     - Create `apps/api/src/migrations/1791190100000-AddUserHomePreferences.ts`
       creating `user_home_preferences` (`userId` uuid PK, `hiddenBlocks` text
       nullable, `blockOrder` text nullable, `workspaceSectionExpanded` boolean
@@ -471,7 +474,8 @@ vi, zh`) with real translations. No half-translated locale. - **Every leaf key n
     - **Done when**: `migration:run` is clean on a fresh database and idempotent
       on one that already has the table; `migration:revert` removes only it.
 
-- [ ] **T32.** The preferences service and endpoints.
+- [x] **T32.** The preferences service and endpoints. A name nobody can hide
+      (unknown, or `glance`) is left out of what is saved, never refused.
     - Create `packages/agent/src/home/home-preferences.service.ts` (validate ids
       against `HOME_BLOCK_IDS`, de-duplicate arrays, upsert on first write, ignore
       unknown ids read back from an older row) and export it from
@@ -486,7 +490,10 @@ vi, zh`) with real translations. No half-translated locale. - **Every leaf key n
       `apps/api/src/home/home-preferences.controller.spec.ts`,
       `apps/api/src/home/dto/home-preferences.dto.spec.ts`.
 
-- [ ] **T33.** The block menu and persistence.
+- [ ] **T33.** The block menu and persistence. Built: hiding a block from its own
+      `⋯` menu, and the list at the end of the page that brings blocks back.
+      `Today at a glance` cannot be hidden, because it still counts what waits when
+      `Needs you` is hidden. Open: keeping the expansion of `WorkspaceSection`.
     - Extend `apps/web/src/lib/api/home.ts` with `preferences()` and
       `updatePreferences()`; extend
       `apps/web/src/app/actions/dashboard/home.ts` with

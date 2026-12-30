@@ -41,6 +41,7 @@ import {
 } from '../entities/mission.entity';
 import { ActivityLogService } from '../activity-log/activity-log.service';
 import { ActivityActionType, ActivityStatus } from '../entities/activity-log.types';
+import { NotificationService } from '../notifications/notification.service';
 import { MissionAttachment } from '../entities/mission-attachment.entity';
 import { MissionGoal } from '../entities/mission-goal.entity';
 import { WorkProposal } from '../entities/work-proposal.entity';
@@ -57,7 +58,15 @@ import { Agent } from '../entities/agent.entity';
 import { TitlerService } from '../titler/titler.service';
 import { GoalsService } from '../goals/goals.service';
 import { getOptionalProvider } from '../utils/optional-provider.util';
+import { attachmentName } from '../utils/attachment-name';
 import { MissionTickService } from './mission-tick.service';
+import {
+    MISSION_ACTIVITY_ACTION_TYPES,
+    MISSION_ACTIVITY_MAX_PAGE_SIZE,
+    MISSION_ACTIVITY_PAGE_SIZE,
+    toMissionActivityEntry,
+    type MissionActivityPage,
+} from './mission-activity';
 import { toMissionDto, type MissionDto } from './types';
 import {
     findMissionTemplateConfig,
@@ -473,6 +482,8 @@ export class MissionsService {
         // template's catalog row, `custom-<uuid>`) is resolved the same way: absent, a custom
         // template is not applied.
         @Optional() private readonly moduleRef?: ModuleRef,
+        // Tells the owner that somebody else completed the Mission. TRAILING + @Optional().
+        @Optional() private readonly notifications?: NotificationService,
     ) {}
 
     /**
@@ -1342,12 +1353,15 @@ export class MissionsService {
      * user-authenticated surfaces, and the autonomous agent runtime
      * deliberately has no complete-mission tool (invariant I-4 -
      * outcome is never derived from task/idea counts either).
+     *
+     * `completedBy`: who did it, when it was not the owner. The owner is told then.
      */
     async complete(
         userId: string,
         missionId: string,
         outcome?: MissionOutcome | null,
         scope?: OwnershipScope,
+        completedBy?: string,
     ): Promise<MissionDto> {
         if (outcome != null && !Object.values(MissionOutcome).includes(outcome)) {
             throw new BadRequestException(
@@ -1370,7 +1384,30 @@ export class MissionsService {
             missionId,
             outcome: outcome ?? null,
         });
+        if (completedBy) {
+            await this.tellOwnerItIsCompleted(userId, dto, completedBy);
+        }
         return dto;
+    }
+
+    /** Best-effort: the Mission is completed already. */
+    private async tellOwnerItIsCompleted(
+        userId: string,
+        mission: MissionDto,
+        completedBy: string,
+    ): Promise<void> {
+        try {
+            await this.notifications?.notifyMissionCompleted({
+                userId,
+                missionId: mission.id,
+                missionTitle: mission.title,
+                completedBy,
+            });
+        } catch (error) {
+            this.logger.warn(
+                `Mission ${mission.id}: failed to tell its owner that it is completed: ${String(error)}`,
+            );
+        }
     }
 
     /**
@@ -1540,12 +1577,14 @@ export class MissionsService {
      * to a Mission. Idempotent at the DB layer — the unique
      * (missionId, uploadId) index turns a duplicate attach into a no-op
      * conflict that we swallow and return the existing row.
+     * The row keeps `sentName`, or else the name of the upload.
      */
     async addAttachment(
         userId: string,
         missionId: string,
         uploadId: string,
         scope?: OwnershipScope,
+        sentName?: string | null,
     ): Promise<MissionAttachment> {
         await this.findOrThrow(userId, missionId, scope);
         if (!uploadId || !SHA256_RE.test(uploadId)) {
@@ -1560,6 +1599,7 @@ export class MissionsService {
         // Security: the uploadId must reference a real upload owned by the
         // caller (404 — don't leak existence). Closes the dangling/foreign
         // attachment edge the hunt found.
+        let uploadName: string | null | undefined;
         if (this.uploadsRepo) {
             const owned = await this.uploadsRepo.findOne({
                 where: ownershipWhereWith<UserUpload>(userId, scope, {
@@ -1567,6 +1607,7 @@ export class MissionsService {
                 }),
             });
             if (!owned) throw new NotFoundException(`Upload ${uploadId} not found.`);
+            uploadName = owned.originalFilename;
         }
         if (!this.missionAttachments) {
             throw new BadRequestException(
@@ -1574,7 +1615,11 @@ export class MissionsService {
             );
         }
         try {
-            return await this.missionAttachments.add(missionId, canonicalUploadId);
+            return await this.missionAttachments.add(
+                missionId,
+                canonicalUploadId,
+                attachmentName(sentName, uploadName),
+            );
         } catch (err) {
             // Duplicate (missionId, uploadId) — swallow and re-read.
             // Mirrors the idempotency contract on Task attachments.
@@ -1610,6 +1655,29 @@ export class MissionsService {
         }
         await this.missionAttachments.remove(attachmentId);
         return { deleted: true };
+    }
+
+    /**
+     * What happened on this Mission, newest first: created, paused, resumed, completed, each
+     * scheduled run and what it made. Gated on the owner like {@link listWorks}.
+     */
+    async listActivity(
+        userId: string,
+        missionId: string,
+        page: { limit?: number; offset?: number } = {},
+        scope?: OwnershipScope,
+    ): Promise<MissionActivityPage> {
+        await this.findOrThrow(userId, missionId, scope);
+        if (!this.activityLog) return { data: [], meta: { total: 0 } };
+        const limit = page.limit ?? MISSION_ACTIVITY_PAGE_SIZE;
+        const { activities, total } = await this.activityLog.findMissionEvents({
+            userId,
+            missionId,
+            actionTypes: MISSION_ACTIVITY_ACTION_TYPES,
+            limit: Math.min(limit, MISSION_ACTIVITY_MAX_PAGE_SIZE),
+            offset: page.offset ?? 0,
+        });
+        return { data: activities.map(toMissionActivityEntry), meta: { total } };
     }
 
     /**

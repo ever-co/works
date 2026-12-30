@@ -41,7 +41,7 @@ export const GENERATED_RELATION_TYPES: ReadonlySet<string> = new Set([
 
 /**
  * The items a relation may point at: the slug of every item of the Work,
- * found by its slug and by its slugified name.
+ * found by its slug, by its name as written and by its slugified name.
  */
 export type RelationTargets = ReadonlyMap<string, string>;
 
@@ -67,10 +67,11 @@ export function indexRelationTargets(items: readonly RelationTargetSource[]): Re
     }
     for (const item of items) {
         const slug = slugOf(item);
-        const nameKey = slugOrEmpty(item.name);
-        const isNewNameKey = nameKey !== '' && !targets.has(nameKey);
-        if (slug && isNewNameKey) {
-            targets.set(nameKey, slug);
+        for (const nameKey of [writtenNameKey(item.name), slugOrEmpty(item.name)]) {
+            const isNewNameKey = nameKey !== '' && !targets.has(nameKey);
+            if (slug && isNewNameKey) {
+                targets.set(nameKey, slug);
+            }
         }
     }
     return targets;
@@ -232,11 +233,21 @@ function resolveRelationTarget(
     name: string | undefined,
     targets: RelationTargets,
 ): string | undefined {
-    const byItem = targets.get(slugOrEmpty(item));
+    const byItem = findTarget(item, targets);
     if (byItem) {
         return byItem;
     }
-    return targets.get(slugOrEmpty(name));
+    return findTarget(name, targets);
+}
+
+/** "C" and "C#" slugify to the same text, so the slug and the name as written go first. */
+function findTarget(value: unknown, targets: RelationTargets): string | undefined {
+    if (typeof value !== 'string') {
+        return undefined;
+    }
+    const keys = [value.trim(), writtenNameKey(value), slugOrEmpty(value)];
+    const knownKey = keys.find((key) => targets.has(key));
+    return targets.get(knownKey ?? '');
 }
 
 /** A `url` is the outside product's website, so it is kept only next to a `name`. */
@@ -277,6 +288,14 @@ function slugOf(item: RelationTargetSource): string {
         return slug;
     }
     return slugOrEmpty(item.name);
+}
+
+/** A key for the name as written, which no slug can equal. */
+function writtenNameKey(name: unknown): string {
+    if (typeof name !== 'string' || !name.trim()) {
+        return '';
+    }
+    return `name:${name.trim().toLowerCase()}`;
 }
 
 function slugOrEmpty(value: unknown): string {

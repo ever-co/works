@@ -11,8 +11,11 @@ import {
     type GoalResolvedScore,
 } from '../entities/goal.entity';
 import { GoalMetricSample } from '../entities/goal-metric-sample.entity';
+import type { WorkMetricsSourceStatus } from '@ever-works/contracts';
+import type { MetricSample } from '@ever-works/plugin';
 import { MetricsFacadeService } from '../facades/metrics.facade';
 import { AgentEscalationService } from '../agents/agent-escalation.service';
+import { NotificationService } from '../notifications/notification.service';
 import {
     computeResolvedScore,
     constraintViolated,
@@ -24,6 +27,11 @@ import {
     resolveSourceFor,
     type CriterionObservation,
 } from './goal-criteria';
+import {
+    GOAL_CHECK_FAILURES_BEFORE_NOTICE,
+    goalCheckProblemOf,
+    goalCheckPhrase,
+} from './goal-check-problem';
 import { summarizeDoD } from './goal-dod';
 import { isDeliveryGoal } from './goal-kind';
 import {
@@ -31,6 +39,7 @@ import {
     recordAfterWrite,
 } from '../domain-events/domain-event-publisher.service';
 import { saveGoalColumns } from './goal-column-save';
+import { goalMetricQuery, readsWorkMetrics } from './goal-metric-query';
 import {
     isExternalMetricSource,
     latestExternalCriterionValues,
@@ -48,6 +57,11 @@ type MetricGoal = Goal & {
     comparator: GoalComparator;
     targetValue: number;
 };
+
+function messageOf(error: unknown): string {
+    if (error instanceof Error) return error.message;
+    return String(error);
+}
 
 /**
  * Goals & Metrics — PR-8 evaluation engine (spec FR-12..FR-14).
@@ -89,6 +103,7 @@ export class GoalEvaluationService {
         // EW-P2-2 — `goal.status_changed` for an auto-outcome and the throttled
         // `goal.progress_changed`, best-effort after the save. TRAILING + @Optional().
         @Optional() private readonly domainEvents?: DomainEventPublisher,
+        @Optional() private readonly notifications?: NotificationService,
     ) {}
 
     /**
@@ -183,7 +198,8 @@ export class GoalEvaluationService {
      * deliberately leaves the schedule untouched.
      *
      * Throws the facade's typed errors on provider failure — no
-     * sample and no Goal mutation happens in that case. Also throws,
+     * sample is written then, and the Goal only keeps why its last check
+     * failed (see {@link recordFailedCheck}). Also throws,
      * fail-closed, on a metric row that lacks any of its metric fields:
      * that row is corrupt, and guessing a target would be worse than
      * reporting it (`evaluateDue` counts it `failed` and moves on).
@@ -211,17 +227,7 @@ export class GoalEvaluationService {
                       at: (goal.currentValueAt ?? new Date()).toISOString(),
                   }
                 : null
-            : await this.metricsFacade.getMetricValue(
-                  source.pluginId,
-                  {
-                      metricId: source.metricId,
-                      window: goal.window,
-                      ...(source.params ? { params: source.params } : {}),
-                  },
-                  // Q3 (spec §8): evaluation reads as the Goal's creator so
-                  // settings resolution + usage attribution follow the user.
-                  { userId: goal.userId },
-              );
+            : await this.readMetric(goal);
 
         // Judgment layer G1 — resolve weighted criteria + constraints
         // BEFORE the outcome rules, because both can veto an achievement.
@@ -230,6 +236,7 @@ export class GoalEvaluationService {
         const resolved = await this.resolveJudgment(goal);
 
         const now = new Date();
+        const failedBefore = goal.failedChecks ?? 0;
         if (sample && !external) {
             const sampledAtMs = Date.parse(sample.at);
             const sampledAt = Number.isFinite(sampledAtMs) ? new Date(sampledAtMs) : now;
@@ -244,6 +251,9 @@ export class GoalEvaluationService {
 
             goal.currentValue = sample.value;
             goal.currentValueAt = sampledAt;
+            goal.lastCheckedAt = now;
+            goal.lastCheckError = null;
+            goal.failedChecks = 0;
             if (goal.baselineValue === null || goal.baselineValue === undefined) {
                 // First observation after activation becomes the baseline
                 // for progress rendering (baseline → current → target).
@@ -283,10 +293,19 @@ export class GoalEvaluationService {
             'nextCheckAt',
             ...(resolved ? (['resolvedScore'] as const) : []),
             ...(sample && !external
-                ? (['currentValue', 'currentValueAt', 'baselineValue'] as const)
+                ? ([
+                      'currentValue',
+                      'currentValueAt',
+                      'baselineValue',
+                      'lastCheckedAt',
+                      'lastCheckError',
+                      'failedChecks',
+                  ] as const)
                 : []),
         ]);
         await this.recordEvaluation(goal, before);
+        const isReadAgain = sample !== null && !external && failedBefore > 0;
+        if (isReadAgain) await this.takeBackFailingNotice(goal, failedBefore);
 
         // Escalate-on-hard (G1's stated behavior). AFTER the save so the
         // escalation always describes persisted state, and best-effort so
@@ -301,6 +320,21 @@ export class GoalEvaluationService {
             ...(sample ? { value: sample.value } : {}),
             ...(resolved ? { score: resolved.score } : {}),
         };
+    }
+
+    /**
+     * Whether the Goal's own number can be read now, asked without reading it: no sample, no
+     * usage row. Only a Goal on the built-in Work source is checked; a Goal that reads a plugin
+     * directly answers `notChecked`.
+     */
+    async metricSourceStatus(goal: Goal): Promise<WorkMetricsSourceStatus> {
+        const source = goal.metricSource;
+        if (!readsWorkMetrics(source)) {
+            return { state: 'notChecked', workId: null, providerName: null, supportedWindows: [] };
+        }
+        return this.metricsFacade.getWorkMetricStatus(goalMetricQuery(goal, source, goal.window), {
+            userId: goal.userId,
+        });
     }
 
     /**
@@ -388,6 +422,64 @@ export class GoalEvaluationService {
     }
 
     // ─── internals ──────────────────────────────────────────────────
+
+    private async readMetric(goal: MetricGoal): Promise<MetricSample> {
+        const source = goal.metricSource;
+        try {
+            // Q3 (spec §8): evaluation reads as the Goal's creator so
+            // settings resolution + usage attribution follow the user.
+            return await this.metricsFacade.getMetricValue(
+                source.pluginId,
+                goalMetricQuery(goal, source, goal.window),
+                { userId: goal.userId },
+            );
+        } catch (error) {
+            await this.recordFailedCheck(goal, error);
+            throw error;
+        }
+    }
+
+    /**
+     * Keep why the number could not be read, and tell the owner when it happened
+     * often enough in a row to be no hiccup. Never hides the error itself.
+     */
+    private async recordFailedCheck(goal: MetricGoal, error: unknown): Promise<void> {
+        const problem = goalCheckProblemOf(error);
+        const failures = (goal.failedChecks ?? 0) + 1;
+        try {
+            await this.goals.update(
+                { id: goal.id },
+                { lastCheckError: problem, failedChecks: failures },
+            );
+            if (failures !== GOAL_CHECK_FAILURES_BEFORE_NOTICE) return;
+            await this.notifications?.notifyGoalCheckFailing({
+                userId: goal.userId,
+                goalId: goal.id,
+                goalTitle: goal.title,
+                failures,
+                reason: goalCheckPhrase(problem),
+            });
+        } catch (writeError) {
+            this.logger.warn(
+                `Goal ${goal.id}: the failed check could not be kept: ${messageOf(writeError)}`,
+            );
+        }
+    }
+
+    /**
+     * The number is read again, or from another source: a next series of failures is told as a new
+     * case.
+     */
+    async takeBackFailingNotice(goal: Goal, failedBefore: number): Promise<void> {
+        if (failedBefore < GOAL_CHECK_FAILURES_BEFORE_NOTICE) return;
+        try {
+            await this.notifications?.clearGoalCheckFailing(goal.userId, goal.id);
+        } catch (error) {
+            this.logger.warn(
+                `Goal ${goal.id}: the notice of its failed checks stays: ${messageOf(error)}`,
+            );
+        }
+    }
 
     /**
      * Fail closed on a metric row that lacks its metric fields. The
@@ -500,11 +592,7 @@ export class GoalEvaluationService {
             try {
                 const sample = await this.metricsFacade.getMetricValue(
                     source.pluginId,
-                    {
-                        metricId: source.metricId,
-                        window,
-                        ...(source.params ? { params: source.params } : {}),
-                    },
+                    goalMetricQuery(goal, source, window),
                     { userId: goal.userId },
                 );
                 observations.push({ criterion, value: sample.value });
@@ -538,11 +626,7 @@ export class GoalEvaluationService {
             try {
                 const sample = await this.metricsFacade.getMetricValue(
                     source.pluginId,
-                    {
-                        metricId: source.metricId,
-                        window,
-                        ...(source.params ? { params: source.params } : {}),
-                    },
+                    goalMetricQuery(goal, source, window),
                     { userId: goal.userId },
                 );
                 if (constraintViolated(constraint, sample.value)) {

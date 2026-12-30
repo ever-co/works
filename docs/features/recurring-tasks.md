@@ -14,9 +14,11 @@ A **recurring Task** is a template: on the schedule you give it, it starts a fre
 It is the **Recurring** mode of the [Schedule panel](./tasks.md#scheduling-a-task-run-once-scheduled-recurring) — on a Task that does not repeat yet, click **Recurring** in the right rail to reveal it.
 :::
 
-The **Recurring schedule** panel in the detail page's right rail turns a Task into a template. **Promote to recurring** opens the picker: a frequency of Daily, Weekly, Monthly, a custom RRULE or a **Cron expression** (five fields, in UTC), an optional end date, and an optional maximum number of occurrences (1–9999). It shows the rule it will send as a preview, and refuses to save an invalid one — or one that yields no future occurrence.
+The **Recurring schedule** panel in the detail page's right rail turns a Task into a template. **Promote to recurring** opens the picker: a frequency of Daily, Weekly, Monthly, a custom RRULE or a **Cron expression** (five fields, in UTC), an optional end date, and an optional maximum number of occurrences (1–9999). It shows the rule it will send as a preview, and refuses to save an invalid one — or one that yields no future occurrence. The times are in the time zone you chose in **Settings**, or in the one of your browser when you chose none; you can type another one.
 
 The platform then spawns instances on that schedule, each pointing back at the template. **Demote to one-off** turns the template back into a plain Task, behind a browser confirmation; existing instances stay, and no new ones spawn.
+
+On the [Task board](./tasks.md#working-on-the-board), recurring Tasks are listed in the line above the columns, and the Tasks they create are ordinary cards.
 
 ## What an instance inherits
 
@@ -49,6 +51,29 @@ Every fire of a recurring template spawns a **new** instance with its own run, b
 Two dispatchers can never both slip under the limit: a scheduled fire under a limit counts, claims its slot and inserts the instance while holding the same per-template claim **Run now** holds. A tick that arrives while the claim is held leaves the slot due for the next minute, and then counts what the holder spawned; a **Run now** that arrives while a tick holds it is refused as already running.
 
 API: `POST /api/tasks/:id/recurring` takes `recurrenceMaxOpenInstances` (a whole number 1–100, or `null` for no limit; left out, the template keeps its limit). A body consisting of `recurrenceMaxOpenInstances` alone updates just the limit of a Task that is already recurring; any other recurrence field without a cadence is still a 400. The Task read returns `recurrenceMaxOpenInstances` and `recurrenceSkippedAt`. Stopping the recurrence clears both.
+
+## When it keeps failing
+
+A recurring Task counts the fires that **failed in a row**. A fire counts once, however often its run was tried, and a fire that works sets the count back to zero. A run somebody cancelled counts as neither. When a Task starts more than one Agent, the fire has failed if one of them failed, whichever ended last, and it has worked once all of them are done and none ended with a failure. A schedule that paused itself keeps its count and its last error until somebody resumes it, also when the failed run is tried again and works. A schedule that starts Agent sessions on a computer counts the same way; a session that could not start because the computer was offline is not counted.
+
+- **After 2 failures in a row** you get one notification with the name of the schedule and the last error. It opens the Task of the failed run.
+- **After 5 failures in a row** the schedule **pauses itself**, so it stops starting runs that cost credits and fail. You get a second notification, and the template's activity gets a `schedule_auto_paused` row.
+- **Resuming.** In **Activity → Schedules** the row says _"Paused after 5 failures in a row"_, shows the last error and has a **Resume** button. The **Recurring schedule** panel on the page of the Task shows the same. Fix the cause first: resuming sets the count back to zero, keeps the cadence, and starts at the next time that is due.
+
+You can turn these notifications off, or send them to another channel, under [Notifications](./notifications.md): they are the event **Recurring Task keeps failing**.
+
+## Pausing it yourself
+
+The owner of the Task finds **Pause** in the **Recurring schedule** panel and in the menu of its row in **Activity → Schedules**. While it is paused, the panel says since when and shows no next date. **Resume** starts it again at the next time that is due; the times that passed in between are not made up for.
+
+## Copying it or giving it to another Agent
+
+Both are in the menu of the row in **Activity → Schedules**.
+
+- **Duplicate** makes a second recurring Task named `<name> (copy)` with the same instructions, checks, repositories, cadence, options and assignees. It has none of the run history, and it starts **paused**: change what you need, then resume it. An end date that has already passed is left out of the copy.
+- **Reassign to another agent** asks which Agent runs it from now on. That Agent replaces every Agent the schedule had; people stay assigned. The instructions, the cadence and the next run stay the same. Archived Agents are not offered.
+
+A recurring Task that runs as a session on a computer keeps its Agent, because only the Agent of that computer can start the session. You can still duplicate it. Schedules that come from something else, such as an Agent heartbeat or a Work's own schedule, have no form of their own to copy: the menu says so.
 
 ## Related
 

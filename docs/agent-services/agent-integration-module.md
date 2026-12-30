@@ -87,7 +87,7 @@ Dispatcher method that routes to the appropriate import method based on `sourceT
 Analyzes external repositories to determine their type and structure:
 
 - **`parseGitUrl(url)`** -- parse a repository URL into `{ owner, repo, provider }`. Supports GitHub, GitLab, and Bitbucket URL patterns.
-- **`analyzeRepository(sourceUrl, token?)`** -- analyze a repository's structure and detect its type. Checks for `.works/works.yml` + `data/` work (data repo), or README with list patterns (awesome list).
+- **`analyzeRepository(sourceUrl, token?)`** -- analyze a repository's structure and detect its type. Checks for `.works/works.yml` + `data/` folder (data repo), or README with list patterns (awesome list).
 - **`analyzeForLinking(sourceUrl, token)`** -- extended analysis for the link-existing workflow. Checks write access, counts items/categories, and detects related repos (markdown, website).
 - **`checkSlugConflicts(owner, slug, token)`** -- check if repository names would conflict with existing repos. Suggests alternative slugs if conflicts are found.
 - **`getReadmeContent(sourceUrl, token?)`** -- fetch README content with multiple fallback strategies.
@@ -96,13 +96,13 @@ Analyzes external repositories to determine their type and structure:
 
 The analyzer classifies repositories by examining their contents:
 
-- `data_repo` -- has `.works/works.yml` (or `.yaml`) AND a `data/` work
+- `data_repo` -- has `.works/works.yml` (or `.yaml`) AND a `data/` folder
 - `awesome_readme` -- has a README with section headers and 5+ list-formatted links
 - `null` -- structure not recognized
 
 **Multi-file awesome list detection:**
 
-The analyzer also detects "multi-file" awesome lists where categories are split into subworks, each with their own README. These are identified by 3+ work links in the main README.
+The analyzer also detects "multi-file" awesome lists where categories are split into subfolders, each with their own README. These are identified by 3+ folder links in the main README.
 
 #### `AwesomeReadmeParserService`
 
@@ -148,7 +148,7 @@ Processes a single PR:
 3. Clones the data repository to read existing categories
 4. Sends the PR context to the AI facade with a structured extraction prompt
 5. Validates extracted items against a Zod schema
-6. Writes extracted items to the data repository (creates item works, writes data.json and content.md)
+6. Writes extracted items to the data repository (creates item folders, writes data.json and content.md)
 7. Commits and pushes changes to the data repository
 8. Comments on the PR with the list of added items
 9. Optionally closes the PR if `autoClose` is enabled
@@ -272,6 +272,7 @@ The `communityPrState` JSON field on the Work entity tracks processing progress:
 
 ```typescript
 interface CommunityPrState {
+	repository?: string; // 'owner/name' the numbers are from; absent in older states
 	processedPrNumbers: number[]; // Capped at 500
 	totalItemsAdded: number;
 	lastProcessedAt?: string; // ISO timestamp

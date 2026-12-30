@@ -1,6 +1,7 @@
 import { IDEA_BUILDABLE_WORK_KINDS, type IdeaBuildableWorkKind } from '@ever-works/contracts';
 import type { User } from '../entities';
 import type { WorkProposalStatus } from '../entities/work-proposal.entity';
+import { attachedFileLines, type AttachedFile } from '../utils/attached-files';
 import type { InferredProfile } from './schemas';
 
 /**
@@ -84,6 +85,8 @@ export interface MissionContext {
      * of them instead.
      */
     existingWorks?: MissionWorkContext[];
+    /** The files a person added to the Mission. The model is told of them, not given them. */
+    files?: AttachedFile[];
 }
 
 /**
@@ -274,8 +277,13 @@ const DEFAULT_PROPOSALS_PER_TICK = 3;
 const MIN_PROPOSALS_PER_TICK = 1;
 const MAX_PROPOSALS_PER_TICK = 20;
 
+/** Stands in for the profile of a person who turned research about themselves off. */
+const NO_PROFILE_NOTE =
+    'None: this person turned off research about themselves. Base every proposal on the Mission context below, also where the rules ask for a fact from the profile.';
+
 export function buildProposalsPrompt(
-    profile: InferredProfile,
+    /** `null` only for a Mission of a person who turned research about themselves off. */
+    profile: InferredProfile | null,
     existingWorkNames: string[],
     availablePluginIds: string[],
     /**
@@ -318,7 +326,11 @@ export function buildProposalsPrompt(
 ): string {
     const lines: string[] = [];
     lines.push('## Inferred user profile');
-    lines.push(JSON.stringify(profile, null, 2));
+    if (profile) {
+        lines.push(JSON.stringify(profile, null, 2));
+    } else {
+        lines.push(NO_PROFILE_NOTE);
+    }
     lines.push('');
 
     if (missionContext) {
@@ -374,6 +386,15 @@ export function buildProposalsPrompt(
             if (omitted > 0) {
                 lines.push(`- …and ${omitted} more Work(s) not listed here.`);
             }
+        }
+        const fileLines = attachedFileLines(missionContext.files);
+        if (fileLines.length > 0) {
+            lines.push('');
+            lines.push('### Files a person added to this Mission');
+            lines.push(
+                'You have the name, type and size of each, not its content. Let the names tell you what the Mission is about, and never say what a file contains. When a proposal depends on one of them, name that file in its description.',
+            );
+            fileLines.forEach((line) => lines.push(neutralizePromptBlock(line)));
         }
         lines.push('</untrusted_mission_context>');
         lines.push('');

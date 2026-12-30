@@ -13,6 +13,7 @@ import { UserUpload } from '../entities/user-upload.entity';
 import { MissionAttachmentRepository } from '../database/repositories/attachment.repositories';
 import { TitlerModule } from '../titler/titler.module';
 import { ActivityLogModule } from '../activity-log/activity-log.module';
+import { NotificationsModule } from '../notifications/notifications.module';
 import { UserResearchModule } from '../user-research/user-research.module';
 import { WorkAgentModule } from '../work-agent/work-agent.module';
 import { MissionCloneService } from './mission-clone.service';
@@ -23,6 +24,7 @@ import { MissionTickService } from './mission-tick.service';
 import { Task } from '../entities/task.entity';
 import { Agent } from '../entities/agent.entity';
 import { FacadesModule } from '../facades/facades.module';
+import { PersonFilesModule } from '../agents/person-files.module';
 import { MissionTaskPlannerService } from './mission-task-planner.service';
 import { MissionTeamService } from './mission-team.service';
 import { Team } from '../entities/team.entity';
@@ -79,10 +81,14 @@ import { TeamResource } from '../entities/team-resource.entity';
         // mission_tick rows (Schedules P2) and the mission lifecycle
         // activity (PR-3) is recorded. `@Optional()`-injected downstream.
         ActivityLogModule,
+        // NotificationService: MissionTickService tells the owner that a Mission stopped.
+        NotificationsModule,
         UserResearchModule,
         WorkAgentModule,
         // APW-08 T35 — the planner's AiFacadeService.
         FacadesModule,
+        // The names of a Mission's files, for the Ideas it generates.
+        PersonFilesModule,
     ],
     providers: [
         // MissionTickService hands the org's existing Works to idea

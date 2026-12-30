@@ -18,6 +18,7 @@ export const accountTransferAPI = {
             data: payload,
             method: 'POST',
             wrapInData: false,
+            changesNothing: true,
         }),
 
     applyImport: async (payload: AccountExportPayload, resolutions: ConflictResolution[]) =>

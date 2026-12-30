@@ -11,8 +11,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { BROWSER_WORKSPACE_SCOPE_HEADER } from '@/lib/workspace-scope';
 
+vi.mock('./company-documents/NewCompanyDocumentButton', () => ({
+    NewCompanyDocumentButton: () => <button type="button">new company document</button>,
+}));
 vi.mock('next-intl', () => ({
-    useTranslations: () => (key: string) => key,
+    useTranslations: () => Object.assign((key: string) => key, { has: () => true }),
     useLocale: () => 'en',
 }));
 
@@ -91,6 +94,52 @@ function meetingsData(overrides: Partial<MemoryMeetingsData> = {}): MemoryMeetin
         ...overrides,
     };
 }
+
+describe('MemoryShell — company documents', () => {
+    const companyDocument = {
+        id: 'doc-1',
+        title: 'Privacy text',
+        path: 'legal/privacy.md',
+        workId: null,
+        class: 'legal',
+        updatedAt: '2026-08-01T10:00:00.000Z',
+    } as unknown as MemoryResponse['documents'][number];
+
+    it.each([
+        [
+            'links a document of a Work the person may open',
+            true,
+            '/works/work-1/kb/legal/privacy.md',
+        ],
+        ['shows a document of any other Work as plain text', false, null],
+    ])('%s', (_name, canOpen, href) => {
+        const workDocument = {
+            ...companyDocument,
+            workId: 'work-1',
+            workName: 'Shop',
+            canOpen,
+        };
+        render(<MemoryShell initial={{ ...initial, documents: [workDocument] }} />);
+        expect(screen.getByText('Privacy text').getAttribute('href')).toBe(href);
+    });
+
+    it('opens a company document from its title', () => {
+        render(<MemoryShell initial={{ ...initial, documents: [companyDocument] }} />);
+        const title = screen.getByText('Privacy text');
+        expect(title.getAttribute('href')).toBe('/memory/documents/doc-1');
+    });
+
+    it('offers a new company document to who may write one, and to nobody else', () => {
+        const organization = { id: 'org-1', canEdit: true };
+        const { unmount } = render(<MemoryShell initial={{ ...initial, organization }} />);
+        expect(screen.getByText('new company document')).toBeTruthy();
+        unmount();
+
+        const reader = { id: 'org-1', canEdit: false };
+        render(<MemoryShell initial={{ ...initial, organization: reader }} />);
+        expect(screen.queryByText('new company document')).toBeNull();
+    });
+});
 
 describe('MemoryShell — Meetings block', () => {
     it('renders the block directly after the Agent memory panel', () => {

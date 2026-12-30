@@ -21,6 +21,8 @@ import { UpstreamPullRequestRecordService } from './upstream-pull-request-record
 import { UpstreamEligibilityService } from './upstream-eligibility.service';
 import { AppSpecModule } from '../app-spec/app-spec.module';
 import { UpstreamPrTelemetry } from './upstream-pr.telemetry';
+import { DistributedTaskLockService } from '../cache/distributed-task-lock.service';
+import { UpstreamStatusService } from './upstream-status.service';
 
 /**
  * APW-09 (Upstream pull requests) — the epic's agent-side module, and the home
@@ -155,6 +157,10 @@ import { UpstreamPrTelemetry } from './upstream-pr.telemetry';
         // Gauzy Ever Works #37 - plan 9.1's events, over the API's global
         // `APP_WORKS_TELEMETRY_SINK` alias; unbound, counted and dropped.
         UpstreamPrTelemetry,
+        // APW-09 T18 — what became of the open pull requests; its lock row comes from
+        // `DatabaseModule`, as in `AppBuildsModule`.
+        DistributedTaskLockService,
+        UpstreamStatusService,
         {
             provide: UPSTREAM_CREDENTIAL_STORE,
             useExisting: UpstreamCredentialStateStore,
@@ -169,6 +175,7 @@ import { UpstreamPrTelemetry } from './upstream-pr.telemetry';
         UpstreamPullRequestRepository,
         UpstreamPullRequestRecordService,
         UpstreamEligibilityService,
+        UpstreamStatusService,
     ],
 })
 export class UpstreamPullRequestsModule {}

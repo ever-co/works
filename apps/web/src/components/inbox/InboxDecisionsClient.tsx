@@ -1,7 +1,16 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
-import { AlertTriangle, CheckCircle2, Loader2, PauseCircle, Search, X } from 'lucide-react';
+import {
+    AlertTriangle,
+    Archive,
+    ArchiveRestore,
+    CheckCircle2,
+    Loader2,
+    PauseCircle,
+    Search,
+    X,
+} from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { Link, useRouter } from '@/i18n/navigation';
@@ -11,6 +20,7 @@ import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
 import {
     INBOX_DECISION_KINDS,
+    INBOX_DECISION_MAX_LIMIT,
     INBOX_DECISION_PAGE_SIZE,
     INBOX_POLL_INTERVAL_MS,
     buildDecisionsHref,
@@ -18,18 +28,27 @@ import {
     decisionEmptyState,
     decisionRestartKey,
     hasDecisionFilters,
+    rowsBelowFirstPage,
     type InboxDecision,
+    type InboxDecisionArchiveResult,
     type InboxDecisionCounts,
     type InboxDecisionFilters,
     type InboxDecisionTab,
+    type InboxItem,
     type InboxReplyOutcome,
+    type InboxUndoOutcome,
+    type LinkedDecision,
+    type MissedDecisionLink,
 } from '@/lib/api/inbox.shared';
 import {
     getInboxDecisionCountsAction,
     listInboxDecisionsAction,
+    setInboxItemArchivedAction,
     setInboxItemReadAction,
 } from '@/app/actions/dashboard/inbox';
+import { InboxArchiveAllDialog } from './InboxArchiveAllDialog';
 import { InboxDecisionDetail, type DecisionOutcomeKey } from './InboxDecisionDetail';
+import { InboxLinkMark, MissedDecision } from './InboxLinkedNotice';
 import { InboxTabs } from './InboxTabs';
 
 interface InboxDecisionsClientProps {
@@ -47,6 +66,8 @@ interface InboxDecisionsClientProps {
     filters: InboxDecisionFilters;
     /** From `?id=` — the deep link the Inbox, Home and the Task page carry. */
     selectedId?: string;
+    /** That decision, or what became of it, when `decisions` does not hold it. */
+    linked?: LinkedDecision | null;
     /** A failed list read. The queue is then NEVER rendered as empty. */
     loadError?: string | null;
 }
@@ -72,6 +93,34 @@ function writeLastKnownOpen(value: number): void {
     } catch {
         // Private mode / storage disabled: the error state simply has no hint.
     }
+}
+
+function shownDecision(linked: LinkedDecision | null | undefined): InboxDecision | null {
+    return linked?.state === 'shown' ? linked.decision : null;
+}
+
+function missedDecision(linked: LinkedDecision | null | undefined): MissedDecisionLink | null {
+    if (!linked || linked.state === 'shown') return null;
+    return linked;
+}
+
+/** The linked decision on top, for as long as the rows below do not hold it themselves. */
+function withLinkedRow(rows: InboxDecision[], linkedRow: InboxDecision | null): InboxDecision[] {
+    if (!linkedRow || rows.some((row) => row.id === linkedRow.id)) return rows;
+    return [linkedRow, ...rows];
+}
+
+/** A link opens its own decision or none: another one in its place gets answered by mistake. */
+function decisionToOpen(rows: readonly InboxDecision[], selectedId?: string): string | null {
+    if (!selectedId) return rows[0]?.id ?? null;
+    return rows.some((row) => row.id === selectedId) ? selectedId : null;
+}
+
+/** The decision after this one, or before it when it is the last. */
+function neighbourId(rows: readonly InboxDecision[], id: string): string | null {
+    const index = rows.findIndex((row) => row.id === id);
+    const neighbour = rows[index + 1] ?? rows[index - 1];
+    return neighbour?.id ?? null;
 }
 
 /** Keys that should not steal typing inside a form control. */
@@ -109,6 +158,12 @@ function isTypingTarget(target: EventTarget | null): boolean {
  * Whichever decision is on screen counts as opened (the first one, a
  * deep-linked one, or one walked to), so its unread mark clears and its
  * first view is recorded without needing a click.
+ *
+ * A link opens the decision it names, on top of the list when that does not
+ * hold it, or says why it cannot; it never opens another one instead.
+ *
+ * Archiving puts a decision aside without an answer: it leaves the list only
+ * once the server took it, and the Archived tab restores it.
  */
 export function InboxDecisionsClient({
     decisions,
@@ -117,6 +172,7 @@ export function InboxDecisionsClient({
     nextCursor,
     filters,
     selectedId,
+    linked,
     loadError,
 }: InboxDecisionsClientProps) {
     const t = useTranslations('dashboard.inbox.decisions');
@@ -127,43 +183,102 @@ export function InboxDecisionsClient({
     const [rowTotal, setRowTotal] = useState(total);
     const [cursor, setCursor] = useState<string | null | undefined>(nextCursor);
     const [headerCounts, setHeaderCounts] = useState<InboxDecisionCounts | null>(counts);
-    const [activeId, setActiveId] = useState<string | null>(
-        selectedId && decisions.some((row) => row.id === selectedId)
-            ? selectedId
-            : (decisions[0]?.id ?? null),
+    const [linkedRow, setLinkedRow] = useState(() => shownDecision(linked));
+    const [missed, setMissed] = useState(() => missedDecision(linked));
+    const [activeId, setActiveId] = useState(() =>
+        decisionToOpen(withLinkedRow(decisions, shownDecision(linked)), selectedId),
     );
     // Decisions answered in this session keep their detail (and the line
-    // saying what happened to the work) after they leave the open queue.
+    // saying what happened to the work) after they leave the open queue, and
+    // so does one whose answer was taken back, until the queue has it again.
     const [answered, setAnswered] = useState<Record<string, InboxDecision>>({});
     const [outcomes, setOutcomes] = useState<Record<string, DecisionOutcomeKey>>({});
     const [announcement, setAnnouncement] = useState('');
     const [isLoadingMore, setIsLoadingMore] = useState(false);
     const [search, setSearch] = useState(filters.q ?? '');
     const [lastKnownOpen, setLastKnownOpen] = useState<number | null>(null);
+    const [archivingId, setArchivingId] = useState<string | null>(null);
+    const [isAnswering, setIsAnswering] = useState(false);
+    const [isArchiveAllOpen, setIsArchiveAllOpen] = useState(false);
+    // What to show once the decision being archived has left the list, whether
+    // the answer or the page the server read again gets here first.
+    const nextActiveIdRef = useRef<string | null>(null);
+    // A card that leaves takes the keyboard focus with it: hand it to the next.
+    const refocusListRef = useRef(false);
     const sendingRef = useRef(false);
     const listRef = useRef<HTMLUListElement>(null);
+    // The rows on screen now, for an answer that arrives after they changed.
+    const rowsRef = useRef(rows);
     // Bumped whenever the server hands down a fresh first page, so a "Load
     // more" page requested against the previous list is recognised as stale.
     const listGenerationRef = useRef(0);
+    // The link last followed: a new one opens its decision, a re-read keeps the one on screen.
+    const followedLinkRef = useRef(selectedId);
+    // Archived or restored here: a link to one of these has done its work.
+    const doneIdsRef = useRef(new Set<string>());
+    // Which list the rows belong to: only a re-read of the same one keeps what was loaded below.
+    // `null` starts over: a decision came back or many left, so nobody knows what stands below.
+    const listKeyRef = useRef<string | null>(buildDecisionsHref(filters));
     // The on-screen decision the read flip was last sent for.
     const markedReadRef = useRef<string | null>(null);
 
     useEffect(() => {
         listGenerationRef.current += 1;
-        setRows(decisions);
+        const listKey = buildDecisionsHref(filters);
+        const isSameList = listKey === listKeyRef.current;
+        listKeyRef.current = listKey;
+
+        const canHoldMore = isSameList && nextCursor !== null;
+        const loadedBelow = canHoldMore ? rowsBelowFirstPage(decisions, rowsRef.current) : [];
+        const below = loadedBelow.filter((row) => row.status === filters.tab);
+        const nextRows = [...decisions, ...below];
+
+        const isNewLink = selectedId !== followedLinkRef.current;
+        followedLinkRef.current = selectedId;
+        if (selectedId && isNewLink) doneIdsRef.current.delete(selectedId);
+        const isLinkDone = selectedId !== undefined && doneIdsRef.current.has(selectedId);
+        const openLink = isLinkDone ? null : linked;
+        const openLinkId = isLinkDone ? undefined : selectedId;
+        const heldLinkedRow = linkedRow?.id === openLinkId ? linkedRow : null;
+        // A read that failed says nothing about the decision on screen: it stays.
+        const isUnread = openLink?.state === 'failed' && heldLinkedRow !== null;
+        const nextLinkedRow = isUnread ? heldLinkedRow : shownDecision(openLink);
+
+        setRows(nextRows);
+        setLinkedRow(nextLinkedRow);
+        setMissed(missedDecision(openLink));
         setRowTotal(total);
-        setCursor(nextCursor);
-        setActiveId((current) => {
-            if (current && (decisions.some((row) => row.id === current) || answered[current])) {
-                return current;
-            }
-            if (selectedId && decisions.some((row) => row.id === selectedId)) return selectedId;
-            return decisions[0]?.id ?? null;
+        // Rows that stay end where "Load more" stopped, so it goes on from there. After the last
+        // page a new decision ranks below them: "Load more" reads again from the first page on.
+        const lacksRows = nextRows.length < total;
+        setCursor((current) => {
+            const goesOn = below.length > 0 && (current !== null || !lacksRows);
+            return goesOn ? current : nextCursor;
         });
-        // `answered` is read, not tracked: a re-sync must not be re-run by
-        // the answer that caused it.
+
+        const nextListed = withLinkedRow(nextRows, nextLinkedRow);
+        const isListed = (id: string) => nextListed.some((row) => row.id === id);
+        if (openLinkId && isNewLink) {
+            setActiveId(decisionToOpen(nextListed, openLinkId));
+            return;
+        }
+        setActiveId((current) => {
+            if (current && (isListed(current) || answered[current])) return current;
+            const next = nextListed.find((row) => row.id === nextActiveIdRef.current);
+            if (next) return next.id;
+            // Nothing else was chosen since the link was followed: it still opens its own or none.
+            const isOnTheLink = current === null || current === openLinkId;
+            if (isOnTheLink) return decisionToOpen(nextListed, openLinkId);
+            return nextListed[0]?.id ?? null;
+        });
+        // `answered` and `linkedRow` are read, not tracked: a re-sync must not be re-run by
+        // the answer that caused it. `filters` only changes together with the rows.
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [decisions, total, nextCursor, selectedId]);
+    }, [decisions, total, nextCursor, selectedId, linked]);
+
+    useEffect(() => {
+        rowsRef.current = rows;
+    }, [rows]);
 
     useEffect(() => {
         setHeaderCounts(counts);
@@ -202,14 +317,16 @@ export function InboxDecisionsClient({
         };
     }, []);
 
+    const listed = useMemo(() => withLinkedRow(rows, linkedRow), [rows, linkedRow]);
     const active = useMemo(
         () =>
-            rows.find((row) => row.id === activeId) ??
+            listed.find((row) => row.id === activeId) ??
             (activeId ? answered[activeId] : null) ??
             null,
-        [rows, activeId, answered],
+        [listed, activeId, answered],
     );
-    const activeIndex = rows.findIndex((row) => row.id === activeId);
+    const activeIndex = listed.findIndex((row) => row.id === activeId);
+    const position = rows.findIndex((row) => row.id === activeId) + 1;
     const activeUnreadId = active?.unread ? active.id : null;
 
     // Opening is looking, whatever put the decision on screen: the first
@@ -228,6 +345,7 @@ export function InboxDecisionsClient({
                 candidate.id === activeUnreadId ? { ...candidate, unread: false } : candidate,
             ),
         );
+        setLinkedRow((prev) => (prev?.id === activeUnreadId ? { ...prev, unread: false } : prev));
         void setInboxItemReadAction(activeUnreadId, false).catch(() => undefined);
     }, [activeUnreadId]);
 
@@ -253,17 +371,19 @@ export function InboxDecisionsClient({
 
     const moveBy = useCallback(
         (step: number) => {
-            if (rows.length === 0) return;
-            const from = activeIndex === -1 ? (step > 0 ? -1 : rows.length) : activeIndex;
-            const target = rows[from + step];
+            if (listed.length === 0) return;
+            const from = activeIndex === -1 ? (step > 0 ? -1 : listed.length) : activeIndex;
+            const target = listed[from + step];
             if (target) select(target);
         },
-        [activeIndex, rows, select],
+        [activeIndex, listed, select],
     );
 
     useEffect(() => {
         const onKey = (event: KeyboardEvent) => {
             if (event.metaKey || event.ctrlKey || event.altKey) return;
+            // The queue behind the confirmation must not move under it.
+            if (isArchiveAllOpen) return;
             if (event.key === 'Escape') {
                 listRef.current?.querySelector<HTMLButtonElement>('[aria-current="true"]')?.focus();
                 return;
@@ -279,10 +399,11 @@ export function InboxDecisionsClient({
         };
         window.addEventListener('keydown', onKey);
         return () => window.removeEventListener('keydown', onKey);
-    }, [moveBy]);
+    }, [isArchiveAllOpen, moveBy]);
 
     const handleSendingChange = useCallback((sending: boolean) => {
         sendingRef.current = sending;
+        setIsAnswering(sending);
     }, []);
 
     // After an answer: re-read the header counts in the background. An
@@ -296,15 +417,23 @@ export function InboxDecisionsClient({
         }
     }, []);
 
+    const keepOnScreen = useCallback(
+        (item: InboxItem): InboxDecision | null => {
+            const current = listed.find((row) => row.id === item.id) ?? answered[item.id];
+            if (!current) return null;
+            const merged: InboxDecision = { ...current, ...item, undo: item.undo ?? null };
+            setAnswered((prev) => ({ ...prev, [merged.id]: merged }));
+            setRows((prev) => prev.map((row) => (row.id === merged.id ? merged : row)));
+            setLinkedRow((prev) => (prev?.id === merged.id ? merged : prev));
+            return merged;
+        },
+        [answered, listed],
+    );
+
     const handleReplied = useCallback(
         (outcome: InboxReplyOutcome) => {
             const key = decisionRestartKey(outcome);
-            const current = rows.find((row) => row.id === outcome.item.id);
-            if (current) {
-                const merged: InboxDecision = { ...current, ...outcome.item };
-                setAnswered((prev) => ({ ...prev, [merged.id]: merged }));
-                setRows((prev) => prev.map((row) => (row.id === merged.id ? merged : row)));
-            }
+            const current = keepOnScreen(outcome.item);
             setOutcomes((prev) => ({ ...prev, [outcome.item.id]: key }));
             const agentName = current?.decision.agentName ?? null;
             const sentence =
@@ -319,12 +448,103 @@ export function InboxDecisionsClient({
             void refreshHeaderCounts();
             router.refresh();
         },
-        [refreshHeaderCounts, router, rows, t],
+        [keepOnScreen, refreshHeaderCounts, router, t],
+    );
+
+    const handleUndone = useCallback(
+        ({ item }: InboxUndoOutcome) => {
+            keepOnScreen(item);
+            listKeyRef.current = null;
+            // The line about the work restarting is no longer true.
+            setOutcomes((prev) => {
+                const next = { ...prev };
+                delete next[item.id];
+                return next;
+            });
+            const sentence = t('undo.done');
+            setAnnouncement(sentence);
+            toast.success(sentence);
+            void refreshHeaderCounts();
+            router.refresh();
+        },
+        [keepOnScreen, refreshHeaderCounts, router, t],
+    );
+
+    const leaveList = useCallback((id: string) => {
+        const nextId = nextActiveIdRef.current;
+        // The list read again after the change can be here first: its total is right already.
+        const isStillListed = rowsRef.current.some((row) => row.id === id);
+        if (isStillListed) setRowTotal((prev) => prev - 1);
+        refocusListRef.current = true;
+        doneIdsRef.current.add(id);
+        setRows((prev) => prev.filter((row) => row.id !== id));
+        setLinkedRow((prev) => (prev?.id === id ? null : prev));
+        setActiveId((current) => (current === id ? nextId : current));
+    }, []);
+
+    useEffect(() => {
+        if (!refocusListRef.current) return;
+        refocusListRef.current = false;
+        // Somebody who went on to write an answer keeps the cursor there.
+        if (isTypingTarget(document.activeElement)) return;
+        const current = listRef.current?.querySelector<HTMLButtonElement>('[aria-current="true"]');
+        current?.focus({ preventScroll: true });
+    }, [rows]);
+
+    const afterArchiving = useCallback(
+        (sentence: string) => {
+            setAnnouncement(sentence);
+            toast.success(sentence);
+            void refreshHeaderCounts();
+            router.refresh();
+        },
+        [refreshHeaderCounts, router],
+    );
+
+    const handleSetArchived = useCallback(
+        async (row: InboxDecision, archived: boolean) => {
+            if (archivingId || sendingRef.current) return;
+            setArchivingId(row.id);
+            nextActiveIdRef.current = neighbourId(listed, row.id);
+            try {
+                const item = await setInboxItemArchivedAction(row.id, archived);
+                leaveList(row.id);
+                let sentence = t('archive.restored');
+                if (archived) {
+                    // Answered elsewhere since this list was read: it keeps that answer.
+                    sentence = item.answeredAt
+                        ? t('archive.allArchived', { count: 1 })
+                        : t('archive.archived');
+                }
+                afterArchiving(sentence);
+            } catch {
+                toast.error(archived ? t('archive.archiveFailed') : t('archive.restoreFailed'));
+            } finally {
+                nextActiveIdRef.current = null;
+                setArchivingId(null);
+            }
+        },
+        [afterArchiving, archivingId, leaveList, listed, t],
+    );
+
+    const handleArchivedAll = useCallback(
+        (result: InboxDecisionArchiveResult) => {
+            const sentences = [t('archive.allArchived', { count: result.archived })];
+            if (result.skipped > 0) {
+                sentences.push(t('archive.allSkipped', { count: result.skipped }));
+            }
+            listKeyRef.current = null;
+            afterArchiving(sentences.join(' '));
+        },
+        [afterArchiving, t],
     );
 
     const handleLoadMore = useCallback(async () => {
         if (isLoadingMore) return;
         const generation = listGenerationRef.current;
+        // Rows on screen that this page brings once more, before it gets to a new one.
+        const heldAgain = cursor === nextCursor ? rows.length - decisions.length : 0;
+        const pageSize = INBOX_DECISION_PAGE_SIZE + Math.max(0, heldAgain);
         setIsLoadingMore(true);
         try {
             const page = await listInboxDecisionsAction(
@@ -332,7 +552,7 @@ export function InboxDecisionsClient({
                     ? { ...filters, limit: INBOX_DECISION_PAGE_SIZE, offset: rows.length }
                     : {
                           ...filters,
-                          limit: INBOX_DECISION_PAGE_SIZE,
+                          limit: Math.min(INBOX_DECISION_MAX_LIMIT, pageSize),
                           ...(cursor ? { cursor } : {}),
                       },
             );
@@ -351,7 +571,7 @@ export function InboxDecisionsClient({
         } finally {
             setIsLoadingMore(false);
         }
-    }, [cursor, filters, isLoadingMore, rows.length, t]);
+    }, [cursor, decisions.length, filters, isLoadingMore, nextCursor, rows.length, t]);
 
     const handleSearch = useCallback(
         (event: FormEvent<HTMLFormElement>) => {
@@ -367,6 +587,11 @@ export function InboxDecisionsClient({
     // With a cursor the server says whether more follows; the count only
     // labels the button (it can lag the live queue by a row or two).
     const canLoadMore = cursor === undefined ? remaining > 0 : cursor !== null;
+    const isOpenTab = filters.tab === 'open';
+    const canArchiveAll = isOpenTab && !loadError && rowTotal > 0;
+    // One change at a time: a click that would be dropped is not offered.
+    const isBusy = archivingId !== null || isAnswering;
+    const linkedOnTopId = listed.length > rows.length ? linkedRow?.id : null;
 
     return (
         <div className="p-4 sm:p-6 lg:p-8" data-testid="inbox-page">
@@ -488,7 +713,28 @@ export function InboxDecisionsClient({
                         </Link>
                     )}
                 </form>
+
+                {canArchiveAll && (
+                    <Button
+                        variant="secondary"
+                        size="sm"
+                        className="ms-auto"
+                        onClick={() => setIsArchiveAllOpen(true)}
+                        data-testid="decisions-archive-all"
+                    >
+                        <Archive className="w-4 h-4" />
+                        {t('archive.all')}
+                    </Button>
+                )}
             </div>
+
+            {isArchiveAllOpen && (
+                <InboxArchiveAllDialog
+                    filters={filters}
+                    onClose={() => setIsArchiveAllOpen(false)}
+                    onArchived={handleArchivedAll}
+                />
+            )}
 
             <p aria-live="polite" className="sr-only" data-testid="decisions-live-region">
                 {announcement}
@@ -507,7 +753,7 @@ export function InboxDecisionsClient({
                             className="rounded-xl border border-border dark:border-border-dark divide-y divide-border dark:divide-border-dark overflow-hidden"
                             data-testid="decisions-list"
                         >
-                            {rows.length === 0 && (
+                            {listed.length === 0 && (
                                 <li>
                                     <DecisionsEmptyState
                                         tab={filters.tab}
@@ -516,12 +762,19 @@ export function InboxDecisionsClient({
                                     />
                                 </li>
                             )}
-                            {rows.map((row) => (
-                                <li key={row.id}>
+                            {listed.map((row) => (
+                                <li key={row.id} className="relative">
                                     <DecisionCard
                                         decision={row}
                                         active={row.id === activeId}
+                                        isFromLink={row.id === linkedOnTopId}
                                         onSelect={select}
+                                    />
+                                    <DecisionCardAction
+                                        decision={row}
+                                        busy={row.id === archivingId}
+                                        blocked={isBusy}
+                                        onSetArchived={handleSetArchived}
                                     />
                                 </li>
                             ))}
@@ -544,7 +797,7 @@ export function InboxDecisionsClient({
                                 })}
                             </Button>
                         )}
-                        {rows.length > 1 && (
+                        {listed.length > 1 && (
                             <p className="text-[11px] text-text-secondary dark:text-text-secondary-dark">
                                 {t('detail.keyboardHint')}
                             </p>
@@ -552,31 +805,40 @@ export function InboxDecisionsClient({
                     </div>
 
                     <section
-                        className="rounded-xl border border-border dark:border-border-dark p-5 min-h-[20rem]"
+                        className={cn(
+                            'rounded-xl border border-border dark:border-border-dark p-5 min-h-[20rem]',
+                            selectedId && 'max-lg:order-first',
+                        )}
                         data-testid="inbox-detail"
                     >
-                        {!active ? (
+                        {!active && missed ? (
+                            <MissedDecision linked={missed} onRetry={() => router.refresh()} />
+                        ) : !active ? (
                             <p className="text-sm text-text-secondary dark:text-text-secondary-dark">
                                 {t('detail.none')}
                             </p>
                         ) : (
                             <InboxDecisionDetail
                                 decision={active}
-                                position={activeIndex === -1 ? null : activeIndex + 1}
+                                position={position === 0 ? null : position}
                                 total={rowTotal}
                                 outcome={outcomes[active.id] ?? null}
                                 onPrevious={activeIndex > 0 ? () => moveBy(-1) : null}
                                 onNext={
                                     activeIndex === -1
-                                        ? rows[0]
-                                            ? () => select(rows[0])
+                                        ? listed[0]
+                                            ? () => select(listed[0])
                                             : null
-                                        : activeIndex < rows.length - 1
+                                        : activeIndex < listed.length - 1
                                           ? () => moveBy(1)
                                           : null
                                 }
                                 onSendingChange={handleSendingChange}
                                 onReplied={handleReplied}
+                                onUndone={handleUndone}
+                                archiving={active.id === archivingId}
+                                archiveBlocked={isBusy}
+                                onSetArchived={handleSetArchived}
                             />
                         )}
                     </section>
@@ -590,10 +852,12 @@ export function InboxDecisionsClient({
 function DecisionCard({
     decision,
     active,
+    isFromLink,
     onSelect,
 }: {
     decision: InboxDecision;
     active: boolean;
+    isFromLink: boolean;
     onSelect: (row: InboxDecision) => void;
 }) {
     const t = useTranslations('dashboard.inbox.decisions');
@@ -610,7 +874,7 @@ function DecisionCard({
             data-testid="decision-row"
             data-blocking={context.blocking ? 'true' : 'false'}
             className={cn(
-                'w-full text-start px-4 py-3 transition-colors',
+                'w-full text-start px-4 py-3 pe-11 transition-colors',
                 active
                     ? 'bg-surface-secondary dark:bg-card-secondary-dark'
                     : 'hover:bg-surface-secondary dark:hover:bg-card-primary-dark',
@@ -661,7 +925,51 @@ function DecisionCard({
                 {context.dormant && <span>{t('card.dormant')}</span>}
                 <ShowDateTime value={decision.createdAt} />
             </div>
+            {decision.archivedReason === 'source-gone' && (
+                <p
+                    className="mt-1.5 text-[11px] text-text-secondary dark:text-text-secondary-dark"
+                    data-testid="decision-row-archived-reason"
+                >
+                    {t('archive.sourceGone')}
+                </p>
+            )}
+            {isFromLink && <InboxLinkMark />}
         </button>
+    );
+}
+
+/** Archive on an open card, Restore on an archived one; an answered card has neither. */
+function DecisionCardAction({
+    decision,
+    busy,
+    blocked,
+    onSetArchived,
+}: {
+    decision: InboxDecision;
+    busy: boolean;
+    blocked: boolean;
+    onSetArchived: (row: InboxDecision, archived: boolean) => void;
+}) {
+    const t = useTranslations('dashboard.inbox.decisions');
+    if (decision.status === 'answered') return null;
+
+    const isArchived = decision.status === 'archived';
+    const label = isArchived ? t('archive.restore') : t('archive.archive');
+    const Icon = isArchived ? ArchiveRestore : Archive;
+    return (
+        <Button
+            variant="ghost"
+            size="icon"
+            className="absolute top-2 end-1.5 text-text-secondary dark:text-text-secondary-dark"
+            onClick={() => onSetArchived(decision, !isArchived)}
+            loading={busy}
+            disabled={blocked}
+            title={label}
+            aria-label={`${label}: ${decision.title}`}
+            data-testid={isArchived ? 'decision-row-restore' : 'decision-row-archive'}
+        >
+            {!busy && <Icon className="w-4 h-4" />}
+        </Button>
     );
 }
 

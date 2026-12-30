@@ -2,11 +2,11 @@ import 'server-only';
 import type {
     RunCalendarMonth,
     RunLedgerFilters,
-    RunLedgerGranularity,
     RunLedgerPage,
     RunReceipt,
     RunWindowStats,
 } from '@ever-works/contracts';
+import { runsWindowParams, type RunsWindowQuery } from './runs.shared';
 import { serverFetch } from './server-api';
 
 /**
@@ -17,34 +17,21 @@ import { serverFetch } from './server-api';
  * here can name another user or Organization.
  */
 
-export interface RunsWindowQuery {
-    granularity?: RunLedgerGranularity;
-    /** `YYYY-MM-DD` anchor in `timezone`. */
-    date?: string;
-    timezone?: string;
-    filters?: RunLedgerFilters;
-}
+export { runsWindowParams, type RunsWindowQuery };
 
 export interface RunsListQuery extends RunsWindowQuery {
     limit?: number;
     cursor?: string;
 }
 
-/** Build the query string for the shared window + filter fields. */
-export function runsWindowParams(query: RunsWindowQuery): URLSearchParams {
-    const params = new URLSearchParams();
-    if (query.granularity) params.set('granularity', query.granularity);
-    if (query.date) params.set('date', query.date);
-    if (query.timezone) params.set('timezone', query.timezone);
-    const filters = query.filters ?? {};
-    for (const id of filters.agentIds ?? []) params.append('agentId', id);
-    for (const kind of filters.triggerKinds ?? []) params.append('kind', kind);
-    for (const status of filters.statuses ?? []) params.append('status', status);
-    if (filters.workId) params.set('workId', filters.workId);
-    if (filters.missionId) params.set('missionId', filters.missionId);
-    if (filters.search) params.set('q', filters.search);
-    return params;
+/** The runs going on now need no window: whatever day they began, they are still going. */
+export interface OpenRunsQuery {
+    filters?: Pick<RunLedgerFilters, 'agentIds' | 'triggerKinds' | 'workId' | 'missionId'>;
+    limit?: number;
 }
+
+/** `total` counts the runs beyond the rows returned too. */
+export type OpenRunsPage = Pick<RunLedgerPage, 'rows' | 'total' | 'limit'>;
 
 function withQuery(path: string, params: URLSearchParams): string {
     const qs = params.toString();
@@ -57,6 +44,13 @@ export const runsAPI = {
         if (query.limit != null) params.set('limit', String(query.limit));
         if (query.cursor) params.set('cursor', query.cursor);
         return serverFetch<RunLedgerPage>(withQuery('/runs', params), { method: 'GET' });
+    },
+
+    /** Queued and running runs, and runs waiting for an answer from a person. */
+    open: async (query: OpenRunsQuery = {}): Promise<OpenRunsPage> => {
+        const params = runsWindowParams({ filters: query.filters });
+        if (query.limit != null) params.set('limit', String(query.limit));
+        return serverFetch<OpenRunsPage>(withQuery('/runs/open', params), { method: 'GET' });
     },
 
     stats: async (query: RunsWindowQuery = {}): Promise<RunWindowStats> => {

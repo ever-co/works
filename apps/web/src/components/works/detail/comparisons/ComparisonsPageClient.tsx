@@ -33,10 +33,13 @@ import {
     DialogClose,
 } from '@/components/ui/dialog';
 import { toast } from 'sonner';
-import type { ComparisonData } from '@/lib/api/work';
+import type { ComparisonData, ComparisonResult } from '@/lib/api/work';
 import type { ProviderOption } from '@/lib/api/types-only';
 import { ROUTES } from '@/lib/constants';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 import { buildPublicComparisonUrl, formatComparisonDate } from '@/lib/utils/comparison';
+import { useLostStartToast } from '@/lib/hooks/use-lost-start-toast';
 import { ProviderSelector } from '@/components/works/detail/generator/ProviderSelector';
 import {
     generateNextComparison,
@@ -93,6 +96,8 @@ export function ComparisonsPageClient({
     const itemsList: ComparisonPairItem[] = items ?? [];
     const isLoadingItems = items === null;
     const t = useTranslations('dashboard.workDetail.comparisons');
+    const answerOf = useAnswerOf();
+    const tellLostStart = useLostStartToast();
     const locale = useLocale();
     const [comparisons, setComparisons] = useState<ComparisonData[]>(initialComparisons);
     const [isPending, startTransition] = useTransition();
@@ -175,24 +180,35 @@ export function ComparisonsPageClient({
         .filter((item) => queryB === '' || item.name.toLowerCase().includes(queryB.toLowerCase()));
 
     const refreshComparisons = useCallback(async () => {
-        try {
-            const updated = await listComparisons(workId);
-            setComparisons(updated);
-        } catch {
-            // Fallback: reload if fetch fails
-            window.location.reload();
+        const updated = await answerOf(listComparisons(workId), { canRepeat: true });
+        if (isLostAnswer(updated)) {
+            toast.error(updated.error);
+            return;
         }
-    }, [workId]);
+        setComparisons(updated);
+    }, [answerOf, workId]);
+
+    const sayWhySkipped = (result: ComparisonResult) => {
+        if (result.reason === 'already_running') {
+            toast.info(t('toast.alreadyRunning'));
+            return;
+        }
+        toast.info(result.message);
+    };
 
     const handleGenerateNext = () => {
         startTransition(async () => {
-            const result = await generateNextComparison(workId);
+            const result = await answerOf(generateNextComparison(workId));
 
+            if (isLostAnswer(result)) {
+                tellLostStart(result.error, () => void refreshComparisons());
+                return;
+            }
             if (result.status === 'success') {
                 toast.success(result.message);
                 await refreshComparisons();
             } else if (result.status === 'skipped') {
-                toast.info(result.message);
+                sayWhySkipped(result);
             } else {
                 toast.error(result.message);
             }
@@ -211,13 +227,19 @@ export function ComparisonsPageClient({
         }
 
         startTransition(async () => {
-            const result = await generateManualComparison(workId, selectedItemA, selectedItemB);
+            const result = await answerOf(
+                generateManualComparison(workId, selectedItemA, selectedItemB),
+            );
 
+            if (isLostAnswer(result)) {
+                tellLostStart(result.error, () => void refreshComparisons());
+                return;
+            }
             if (result.status === 'success') {
                 toast.success(result.message);
                 await refreshComparisons();
             } else if (result.status === 'skipped') {
-                toast.info(result.message);
+                sayWhySkipped(result);
             } else {
                 toast.error(result.message);
             }
@@ -230,8 +252,12 @@ export function ComparisonsPageClient({
         setDeleteSlug(null);
 
         startTransition(async () => {
-            const result = await deleteComparison(workId, slug);
+            const result = await answerOf(deleteComparison(workId, slug));
 
+            if (isLostAnswer(result)) {
+                toast.error(result.error);
+                return;
+            }
             if (result.status === 'success') {
                 toast.success(t('toast.deleted'));
                 setComparisons((prev) => {
@@ -249,7 +275,12 @@ export function ComparisonsPageClient({
     };
 
     const handleGenerateAllClick = async () => {
-        const { count } = await getRemainingComparisonCount(workId);
+        const remaining = await answerOf(getRemainingComparisonCount(workId), { canRepeat: true });
+        if (isLostAnswer(remaining)) {
+            toast.error(remaining.error);
+            return;
+        }
+        const { count } = remaining;
         if (count === 0) {
             toast.info(t('toast.noRemaining'));
             return;
@@ -267,15 +298,23 @@ export function ComparisonsPageClient({
         let completed = 0;
         let errors = 0;
         let consecutiveErrors = 0;
+        let isAlreadyRunning = false;
+        let lostAnswer: string | null = null;
+        let lostText: string | null = null;
 
         while (!cancelRef.current) {
-            const result = await generateNextComparison(workId);
+            const result = await answerOf(generateNextComparison(workId));
 
+            if (isLostAnswer(result)) {
+                lostText = result.error;
+                break;
+            }
             if (result.status === 'success') {
                 completed++;
                 consecutiveErrors = 0;
                 setGenerateAllProgress({ completed, total: remainingCount, errors });
             } else if (result.status === 'skipped') {
+                isAlreadyRunning = result.reason === 'already_running';
                 break;
             } else {
                 errors++;
@@ -290,14 +329,23 @@ export function ComparisonsPageClient({
 
         setIsGeneratingAll(false);
 
-        if (cancelRef.current) {
+        if (lostText) {
+            tellLostStart(lostText, () => void refreshComparisons());
+            // The comparisons that were ready before are shown at once, when they can be read.
+            const updated = await answerOf(listComparisons(workId), { canRepeat: true });
+            if (!isLostAnswer(updated)) setComparisons(updated);
+            return;
+        }
+        if (isAlreadyRunning) {
+            toast.info(t('toast.alreadyRunning'));
+        } else if (cancelRef.current) {
             toast.info(t('progress.stopped', { count: completed, errors }));
         } else {
             toast.success(t('progress.done', { count: completed }));
         }
 
         await refreshComparisons();
-    }, [workId, refreshComparisons, remainingCount, t]);
+    }, [answerOf, tellLostStart, workId, refreshComparisons, remainingCount, t]);
 
     const handleStopGenerateAll = () => {
         cancelRef.current = true;
@@ -327,11 +375,14 @@ export function ComparisonsPageClient({
     const handleSaveAiConfig = async () => {
         setIsSavingAiConfig(true);
         try {
-            const result = await saveComparisonAiConfig(workId, {
-                provider: aiProvider || null,
-                model: aiModel || null,
-                extendedAnalysis,
-            });
+            const result = await answerOf(
+                saveComparisonAiConfig(workId, {
+                    provider: aiProvider || null,
+                    model: aiModel || null,
+                    extendedAnalysis,
+                }),
+                { canRepeat: true },
+            );
             if (result.success) {
                 toast.success(t('toast.aiConfigSaved'));
             } else {

@@ -17,7 +17,7 @@ import {
     EverWorksGitDisabledError,
     EverWorksGitRequestError,
 } from '../../ever-works-providers';
-import { BadRequestException } from '@nestjs/common';
+import { BadRequestException, Logger } from '@nestjs/common';
 import { CreateWorkDto } from '@src/dto/create-work.dto';
 import type { User } from '@src/entities/user.entity';
 import type { OnboardingWizardStateV2 } from '@ever-works/contracts/api';
@@ -546,6 +546,26 @@ describe('WorkLifecycleService.createWork — provider defaults + quota', () => 
             status: 503,
         });
         expect(deps.workRepo.create).not.toHaveBeenCalled();
+    });
+
+    it("keeps what the storage answered out of the visitor's message", async () => {
+        const log = jest.spyOn(Logger.prototype, 'error').mockImplementation();
+        const { service, deps } = makeService(null);
+        deps.everWorksGit.isEnabled.mockReturnValue(true);
+        deps.everWorksGit.createRepository.mockRejectedValue(
+            new EverWorksGitRequestError(401, 'Bad credentials'),
+        );
+        const dto = { ...baseDto, storageProvider: 'ever-works-git' as const };
+
+        const refusal = await service.createWork(dto, baseUser).catch((error) => error);
+
+        expect(refusal.getResponse()).toMatchObject({
+            message: expect.stringMatching(/could not create the repository/),
+            code: 'storage_provider_request_failed',
+        });
+        expect(JSON.stringify(refusal.getResponse())).not.toContain('Bad credentials');
+        expect(log).toHaveBeenCalledWith(expect.stringContaining('401: Bad credentials'));
+        log.mockRestore();
     });
 
     // ─────────────────────────────────────────────────────────────────────

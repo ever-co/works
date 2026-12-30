@@ -136,6 +136,32 @@ describe('AppBuildSettingsDialog', () => {
         expect(toastMock.success).toHaveBeenCalled();
     });
 
+    it('refuses a memory with decimals and saves a whole one', async () => {
+        const stored = { ...DEFAULTS, largerRunnerLabel: 'ubuntu-16core', largerRunnerVcpu: 16 };
+        getMock.mockResolvedValue({ success: true, data: { settings: stored } });
+        saveMock.mockResolvedValue({ success: true, data: { saved: true } });
+        renderDialog();
+        const memory = await screen.findByTestId('app-build-settings-runner-memory');
+        expect(screen.getByTestId('app-build-settings-runner-vcpu')).toHaveDisplayValue('16');
+
+        fireEvent.change(memory, { target: { value: '1,5' } });
+        fireEvent.click(screen.getByTestId('app-build-settings-save'));
+        expect(await screen.findByText(/^Enter a whole number from 8 to/)).toBeInTheDocument();
+        expect(memory).toHaveDisplayValue('1,5');
+        expect(saveMock).not.toHaveBeenCalled();
+
+        fireEvent.change(memory, { target: { value: '64' } });
+        fireEvent.click(screen.getByTestId('app-build-settings-save'));
+        const runner = { largerRunnerMemoryGiB: 64, largerRunnerVcpu: 16 };
+        await waitFor(() =>
+            expect(saveMock).toHaveBeenCalledWith(
+                'w1',
+                'build-plugin',
+                expect.objectContaining(runner),
+            ),
+        );
+    });
+
     it('disables saving for a viewer', async () => {
         getMock.mockResolvedValue({ success: true, data: { settings: DEFAULTS } });
         renderDialog({ canEdit: false });

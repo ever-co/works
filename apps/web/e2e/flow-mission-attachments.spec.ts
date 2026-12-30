@@ -34,8 +34,8 @@ import { API_BASE, authedHeaders, registerUserViaAPI } from './helpers/api';
  *   GET    :id/attachments               own mission -> 200 [] (fresh), then
  *                                         [row] after an attach
  *   POST   :id/attachments {uploadId}    own mission, sha256 uploadId -> 201
- *       { id:<uuid>, missionId:<uuid>, uploadId:<sha256>, createdAt:<iso> }
- *       (NO upload metadata echoed — the edge stores only the hash)
+ *       { id:<uuid>, missionId:<uuid>, uploadId:<sha256>, filename, createdAt:<iso> }
+ *       (filename is the name sent along with the attach, else the one of the upload)
  *   POST   re-attach same uploadId       -> 201 SAME row (idempotent index)
  *   POST   {uploadId:<uuid>}             -> 400 ["uploadId must match
  *                                         /^[0-9a-f]{64}$/i regular expression"]
@@ -110,12 +110,16 @@ async function createMission(
  * content-addressed sha256 `id` to use as an attachment `uploadId`. (There is
  * no shared upload helper in helpers/api.ts; this is local to this spec.)
  */
-async function mintUploadId(request: APIRequestContext, token: string): Promise<string> {
+async function mintUploadId(
+    request: APIRequestContext,
+    token: string,
+    name = `${nextSuffix()}.md`,
+): Promise<string> {
     const res = await request.post(`${API_BASE}/api/uploads/file`, {
         headers: authedHeaders(token),
         multipart: {
             file: {
-                name: `${nextSuffix()}.md`,
+                name,
                 mimeType: 'text/markdown',
                 buffer: Buffer.from(`# attachment ${nextSuffix()}\n`),
             },
@@ -138,7 +142,8 @@ test.describe('FLOW: mission attachments — attach / list / delete', () => {
             owner.access_token,
             'attach-and-list mission',
         );
-        const uploadId = await mintUploadId(request, owner.access_token);
+        const uploadName = `${nextSuffix()}.md`;
+        const uploadId = await mintUploadId(request, owner.access_token, uploadName);
 
         // Fresh mission: empty attachment list.
         const before = await request.get(`${API_BASE}/api/me/missions/${missionId}/attachments`, {
@@ -148,7 +153,7 @@ test.describe('FLOW: mission attachments — attach / list / delete', () => {
         expect(await before.json()).toEqual([]);
 
         // Attach -> 201 with the MissionAttachment edge DTO. The edge carries
-        // ONLY the hash + ids + timestamp — no upload filename/size/mime echo.
+        // the hash + ids + timestamp + the name of the file: no size or mime of the upload.
         const attach = await request.post(`${API_BASE}/api/me/missions/${missionId}/attachments`, {
             headers,
             data: { uploadId },
@@ -159,8 +164,15 @@ test.describe('FLOW: mission attachments — attach / list / delete', () => {
         expect(edge.missionId).toBe(missionId);
         expect(edge.uploadId).toBe(uploadId);
         expect(edge.createdAt).toMatch(ISO_RE);
-        // The edge is exactly these four keys — no leaked upload metadata.
-        expect(Object.keys(edge).sort()).toEqual(['createdAt', 'id', 'missionId', 'uploadId']);
+        expect(edge.filename, 'no name was sent along').toBe(uploadName);
+        // The edge is exactly these keys: no leaked upload metadata.
+        expect(Object.keys(edge).sort()).toEqual([
+            'createdAt',
+            'filename',
+            'id',
+            'missionId',
+            'uploadId',
+        ]);
 
         // List now reflects the single edge.
         const after = await request.get(`${API_BASE}/api/me/missions/${missionId}/attachments`, {

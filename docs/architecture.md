@@ -9,7 +9,7 @@ sidebar_position: 8
 
 The Ever Works Platform is organized as a Turborepo monorepo with pnpm workspaces.
 
-## Work Structure
+## Folder Structure
 
 ```
 ever-works/

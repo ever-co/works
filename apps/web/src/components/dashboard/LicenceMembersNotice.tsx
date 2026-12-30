@@ -13,6 +13,7 @@ import {
 } from '@/lib/ever-platform/licence-suggestions';
 import { everPageUrl, openEverPage } from '@/lib/ever-platform/open-ever-page';
 import { setStored, useStored } from '@/lib/ever-platform/use-stored';
+import { withoutWorkspacePrefix } from '@/lib/workspace-scope';
 import { LicenceNoticeText } from './LicenceNoticeText';
 
 /** The notice's one action reads as a link, whether it is a button or a link. */
@@ -22,7 +23,8 @@ const ACTION = 'underline underline-offset-2 hover:no-underline';
 const ADMIN_AREA = ['/settings', '/admin', '/teams'];
 
 export function isAdminArea(pathname: string): boolean {
-    return ADMIN_AREA.some((root) => pathname === root || pathname.startsWith(`${root}/`));
+    const page = withoutWorkspacePrefix(pathname);
+    return ADMIN_AREA.some((root) => page === root || page.startsWith(`${root}/`));
 }
 
 /**

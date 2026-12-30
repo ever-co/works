@@ -3,7 +3,9 @@ import type { TaskAcceptanceCheck } from '@ever-works/contracts';
 import {
     acceptanceChecksForSave,
     acceptanceChecksSaveProblem,
+    readableChecks,
 } from './acceptance-checks-for-save.shared';
+import { UnreadableNumber } from '@/lib/utils/unreadable-number';
 
 /** `AcceptanceCheckDto`'s id rule (`packages/agent/src/dto/acceptance-check.dto.ts`). */
 const API_ID = /^[a-z0-9][a-z0-9-_]{0,40}$/;
@@ -15,6 +17,18 @@ const check = (overrides: Partial<TaskAcceptanceCheck>): TaskAcceptanceCheck => 
     command: 'pnpm test',
     required: true,
     ...overrides,
+});
+
+describe('readableChecks', () => {
+    it('hands over the checks as they are', () => {
+        const checks = [check({}), check({ id: 'slow', timeoutSec: 1200 })];
+        expect(readableChecks(checks)).toEqual(checks);
+    });
+
+    it('hands over nothing while the timeout of one is no number', () => {
+        const unreadable = { ...check({}), timeoutSec: new UnreadableNumber('1,5') };
+        expect(readableChecks([check({}), unreadable])).toBeNull();
+    });
 });
 
 describe('acceptanceChecksForSave', () => {

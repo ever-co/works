@@ -42,6 +42,7 @@ const WORKSPACE_EXIT_PATHS = [
     '/org-invite',
     '/register',
     '/reset-password',
+    '/share',
     '/verify-email',
 ] as const;
 
@@ -75,6 +76,14 @@ export function parseWorkspacePath(value: string): WorkspaceScope {
     }
 
     return { kind: 'personal' };
+}
+
+const ORGANIZATION_PREFIX = /^\/org\/[^/]+(\/.*)?$/;
+
+/** The app path without the `/org/<slug>` workspace prefix. */
+export function withoutWorkspacePrefix(pathname: string): string {
+    const match = ORGANIZATION_PREFIX.exec(pathname);
+    return match ? (match[1] ?? '/') : pathname;
 }
 
 export function toApiScopeHeader(scope: WorkspaceScope): string {

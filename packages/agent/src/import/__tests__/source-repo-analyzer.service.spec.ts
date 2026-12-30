@@ -81,6 +81,71 @@ describe('SourceRepoAnalyzerService.checkSlugConflicts', () => {
     });
 });
 
+describe('SourceRepoAnalyzerService, a GitHub check that gets no answer', () => {
+    const rateLimited = () => Object.assign(new Error('API rate limit exceeded'), { status: 429 });
+
+    // Develop read a check that failed as "the name is free": the import then took a name that
+    // was already in use.
+    it('stops the import instead of taking the name for free', async () => {
+        const repositoryExists = jest.fn().mockRejectedValue(rateLimited());
+        const service = new SourceRepoAnalyzerService({ repositoryExists } as any, {} as any);
+
+        await expect(
+            service.checkSlugConflicts('mara', 'bakery', 'token', 'github'),
+        ).rejects.toMatchObject({
+            response: {
+                code: 'repository_check_failed',
+                message: expect.stringMatching(
+                    /^Whether repository mara\/bakery(-data|-website)? exists could not be checked \(HTTP 429\), so nothing was imported\. Try it again in a few minutes\.$/,
+                ),
+            },
+        });
+    });
+
+    it('stops the import when the check of a suggested name gets no answer', async () => {
+        const repositoryExists = jest.fn(async (_owner: string, repo: string) => {
+            if (repo.startsWith('bakery-2')) {
+                throw rateLimited();
+            }
+            return repo === 'bakery-website';
+        });
+        const service = new SourceRepoAnalyzerService({ repositoryExists } as any, {} as any);
+
+        await expect(
+            service.checkSlugConflicts('mara', 'bakery', 'token', 'github'),
+        ).rejects.toMatchObject({ response: { code: 'repository_check_failed' } });
+    });
+
+    // Develop read it as "no website repository", and the link then set one up.
+    it('stops the link instead of reading the website repository as missing', async () => {
+        const gitFacade = {
+            getRepository: jest.fn(async (_owner: string, repo: string) => {
+                if (repo === 'bakery-website') {
+                    throw Object.assign(new Error('Server Error'), { status: 500 });
+                }
+                if (repo === 'bakery-data') {
+                    return { owner: 'mara', name: repo, fullName: `mara/${repo}` };
+                }
+                return null;
+            }),
+            hasRepositoryAccess: jest.fn().mockResolvedValue(true),
+            getWorkContents: jest.fn().mockRejectedValue(new Error('not read here')),
+            getFileContent: jest.fn().mockRejectedValue(new Error('not read here')),
+        };
+        const service = new SourceRepoAnalyzerService(gitFacade as any, {} as any);
+
+        const analysis = await service.analyzeForLinking(
+            'https://github.com/mara/bakery-data',
+            'token',
+        );
+
+        expect(analysis.canLink).toBe(false);
+        expect(analysis.error).toBe(
+            'Whether repository mara/bakery-website exists could not be checked (HTTP 500), so nothing was linked. Try it again in a few minutes.',
+        );
+    });
+});
+
 describe('SourceRepoAnalyzerService.analyzeRepository', () => {
     it('classifies repos with data/ and .works/works.yml as data_repo', async () => {
         const worksConfig = {

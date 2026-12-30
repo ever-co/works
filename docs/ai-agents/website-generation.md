@@ -100,7 +100,7 @@ The `BranchSyncService` keeps website repositories up to date with the template 
 
 ### Sync Strategy
 
-Branch syncing runs sequentially (concurrency = 1) because `cloneOrPull` uses a deterministic work based on `owner+repo`, meaning parallel syncs would corrupt each other.
+Branch syncing runs sequentially (concurrency = 1) because `cloneOrPull` uses a deterministic folder based on `owner+repo`, meaning parallel syncs would corrupt each other.
 
 ```typescript
 private readonly MAX_CONCURRENT_SYNCS = 1;

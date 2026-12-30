@@ -26,8 +26,10 @@ const PROVIDERS = [
  * EventEmitterModule is already registered by TriggerPluginsModule.
  *
  * TriggerInternalModule brings the `GeneratorSkillsService` proxy into scope
- * for the step executor's `@Optional()` injection: without it a generation
+ * for the `@Optional()` injection of both executors: without it a generation
  * this worker runs would silently skip the skills bound for the generator.
+ * The same goes for the `KnowledgeBaseService` proxy of both executors and
+ * the text of the Work's Knowledge Base.
  */
 @Module({
     imports: [TriggerFacadesModule, TriggerInternalModule],

@@ -641,11 +641,10 @@ test.describe('Notification email channel — deep integration', () => {
         }
         const agentEvent = eventTypes.find((e) => e.key === 'agent_run_finished')!;
         expect(agentEvent.category).toBe('agents');
-        // The seeded default is in-app only — email is NOT a default channel.
-        expect(agentEvent.defaultChannels).toContain('in-app');
-        expect(agentEvent.defaultChannels).not.toContain('email');
+        // Off until the person switches it on: neither in-app nor email is a default.
+        expect(agentEvent.defaultChannels).toEqual([]);
 
-        // Fresh user has no overrides — delivery would follow the in-app default.
+        // Fresh user has no overrides — delivery would follow the event's default.
         const prefs0 = await getPreferences(request, token);
         expect(prefs0.subscriptions).toEqual([]);
 

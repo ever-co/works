@@ -59,7 +59,20 @@ PRs, fall back to the per-component logs below.
 
 - `POST /api/auth/anonymous` should return 201 with `{ access_token,
 user.isAnonymous: true }`.
-- 429 → the per-IP throttle (5/hour) tripped. Log in or wait.
+- 400 → the captcha refused. `code` in the answer says why:
+  `captcha_missing` (no token was sent), `captcha_expired` (used before or
+  older than 5 minutes, a new token helps), `captcha_refused`,
+  `captcha_unavailable` (the provider failed) or `captcha_not_configured`
+  (`CAPTCHA_PROVIDER` / `CAPTCHA_SECRET` missing or not accepted).
+- 429 with `code: too_many_starts` → this address used up its starts
+  (`ANONYMOUS_STARTS_PER_HOUR`, default 5) or its tries
+  (`ANONYMOUS_START_TRIES_PER_HOUR`, default 20). `retryAfterSeconds` says
+  how long to wait.
+- The API log has one line per refusal: `guest start refused: code=…` or
+  `request refused: code=…`, with the network of the caller. The same
+  private network on every line means the API counts a proxy and not the
+  visitor: check `TRUST_PROXY_HOPS` and that the web server passes
+  `X-Forwarded-For` on.
 - 500 → check `AnonymousAuthService` logs; common cause is the
   `users` table not yet having `is_anonymous` / `anonymous_expires_at`
   columns. Run the G2 migration step or set
@@ -181,6 +194,8 @@ user.isAnonymous: true }`.
 | ------------------------------------- | -------- | ------------------------------------------------------------------------- |
 | `ANONYMOUS_USER_TTL_DAYS`             | G2       | Default 3. Garbage values fall back to 3.                                 |
 | `ANONYMOUS_USER_REPO_CLEANUP_ENABLED` | G3       | Off by default. `true` / `dry-run`: see Stage 8.                          |
+| `ANONYMOUS_STARTS_PER_HOUR`           | G2       | Default 5. Temporary accounts per address and hour.                       |
+| `ANONYMOUS_START_TRIES_PER_HOUR`      | G2       | Default 20. Tries per address and hour, refused captchas included.        |
 | `CAPTCHA_PROVIDER`                    | G7       | `turnstile` / `hcaptcha` / `recaptcha` or empty (disabled).               |
 | `CAPTCHA_SECRET`                      | G7       | Server-side secret for the provider's `/siteverify`.                      |
 | `CLOUDFLARE_API_TOKEN`                | G5       | Scoped: DNS:Edit on the `ever.works` zone only. Never the global key.     |

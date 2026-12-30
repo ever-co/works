@@ -117,6 +117,7 @@ interface PostmarkInboundPayload {
 	readonly To?: string;
 	readonly CcFull?: Array<{ readonly Email: string; readonly Name?: string }>;
 	readonly Cc?: string;
+	readonly ReplyTo?: string;
 	readonly Subject: string;
 	readonly TextBody?: string;
 	readonly HtmlBody?: string;
@@ -314,6 +315,9 @@ export class PostmarkPlugin implements IEmailOutboundPlugin, IEmailInboundPlugin
 		).filter(
 			(address): address is string => typeof address === 'string' && address.length > 0 && address.includes('@')
 		);
+		const replyTo = splitAddressList(payload.ReplyTo ?? '')
+			.map((part) => parseEmailAddress(part))
+			.filter((address) => address.length > 0 && address.includes('@'));
 		const attachments: EmailAttachment[] =
 			payload.Attachments?.map((a) => ({
 				filename: a.Name,
@@ -327,6 +331,7 @@ export class PostmarkPlugin implements IEmailOutboundPlugin, IEmailInboundPlugin
 			from: payload.From,
 			to,
 			...(cc.length > 0 ? { cc } : {}),
+			...(replyTo.length > 0 ? { replyTo } : {}),
 			subject: payload.Subject,
 			bodyText: payload.TextBody ?? '',
 			bodyHtml: payload.HtmlBody,

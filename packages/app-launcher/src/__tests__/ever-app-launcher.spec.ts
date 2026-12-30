@@ -1053,6 +1053,36 @@ describe('<ever-app-launcher>', () => {
 			expect(query<HTMLElement>(element, '.empty-action')?.dataset.action).toBe('createAppWork');
 		});
 
+		it('says that everything is hidden, and opens Manage apps from there (S13)', async () => {
+			const element = await mount({ data: response([EVER_WORKS], { worksHidden: 2 }) });
+			await open(element);
+
+			expect(shadow(element).textContent).toContain("You've hidden all your apps.");
+			expect(shadow(element).textContent).not.toContain('Apps you deploy show up here.');
+			const button = query<HTMLElement>(element, '.empty-action') as HTMLElement;
+			expect(button.textContent?.trim()).toBe('Manage apps');
+
+			const seen = once<CustomEvent>(element, 'ever-app-launcher:manage');
+			button.click();
+			expect((await seen).detail).toEqual({ section: 'works' });
+		});
+
+		it('keeps the empty state when nothing is hidden, or an older API does not say', async () => {
+			for (const worksHidden of [0, undefined]) {
+				const element = await mount({ data: response([EVER_WORKS], { worksHidden }) });
+				await open(element);
+				expect(shadow(element).textContent).toContain('Apps you deploy show up here.');
+				expect(shadow(element).textContent).not.toContain("You've hidden all your apps.");
+			}
+		});
+
+		it('never says so while a pinned app is still shown', async () => {
+			const pinned = { ...CAL, section: 'pinned' as const, pinned: true, pinOrder: 0 };
+			const element = await mount({ data: response([EVER_WORKS, pinned], { worksHidden: 1 }) });
+			await open(element);
+			expect(shadow(element).textContent).not.toContain("You've hidden all your apps.");
+		});
+
 		it('shows no empty state when Your apps has tiles', async () => {
 			const element = await mount({ data: FULL_PANEL });
 			await open(element);

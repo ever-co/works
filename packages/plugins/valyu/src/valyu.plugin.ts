@@ -91,6 +91,7 @@ export class ValyuSearchPlugin implements IPlugin, ISearchPlugin, IContentExtrac
 			}
 
 			const response = await client.search(options.query, searchOptions);
+			throwIfValyuRefused(response);
 
 			const results: SearchResult[] = (response.results || []).map((r, index) => ({
 				title: r.title,
@@ -134,7 +135,8 @@ export class ValyuSearchPlugin implements IPlugin, ISearchPlugin, IContentExtrac
 
 		try {
 			const client = this.getClient(settings);
-			await client.search('test', { maxNumResults: 1, searchType: 'all' });
+			const response = await client.search('test', { maxNumResults: 1, searchType: 'all' });
+			throwIfValyuRefused(response);
 			return { success: true, message: 'Valyu connection verified.' };
 		} catch (error) {
 			return {
@@ -312,6 +314,7 @@ export class ValyuSearchPlugin implements IPlugin, ISearchPlugin, IContentExtrac
 			const job = await client.waitForJob(response.jobId);
 			return job.results ?? [];
 		}
+		throwIfValyuRefused(response);
 		return response.results ?? [];
 	}
 
@@ -393,6 +396,22 @@ export class ValyuSearchPlugin implements IPlugin, ISearchPlugin, IContentExtrac
 }
 
 export default ValyuSearchPlugin;
+
+/**
+ * Valyu's client does not throw when Valyu refuses or fails a call (a wrong key, a rate limit,
+ * Valyu down): it answers `success: false` with the reason, and no results.
+ */
+function throwIfValyuRefused(response: { success?: boolean; error?: string | null }): void {
+	if (response.success !== false) {
+		return;
+	}
+	const reason = response.error;
+	const valyuGaveAReason = typeof reason === 'string' && reason.length > 0;
+	if (valyuGaveAReason) {
+		throw new Error(reason);
+	}
+	throw new Error('Valyu refused the call without a reason');
+}
 
 /** A result Valyu could not fetch (`failed` / `not_found`); it has no content. */
 function isFailedResult(result: ContentResult): result is Extract<ContentResult, { error: string }> {

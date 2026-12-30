@@ -27,6 +27,7 @@ import {
     AGENT_REVIEW_DIFF_MAX_FILES,
     agentApproverNeedsReview,
     agentReviewApproverFingerprint,
+    agentReviewAttemptSuffix,
     agentReviewClaimKey,
     agentReviewPlanKey,
     assessReviewDiff,
@@ -41,6 +42,14 @@ import {
     type AgentReviewDispatchReason,
     type AgentReviewVerdictResult,
 } from './task-agent-review';
+import {
+    agentReviewProblem,
+    describeLastReview,
+    type AgentReviewRun,
+    newestReview,
+    type TaskAgentLastReview,
+} from './task-agent-last-review';
+import { AgentReviewNotRunNotice } from './agent-review-not-run.notice';
 import { pickOwnerRepo, requireTaskRepository } from './task-repository';
 
 /** Longest reviewer-supplied summary persisted on the review row. */
@@ -60,6 +69,12 @@ export interface PlannedAgentReview {
 
 export interface AgentReviewPlan extends AgentReviewDispatchOutcome {
     dispatches: PlannedAgentReview[];
+}
+
+interface PlanReviewsOptions {
+    alreadyStarted?: number;
+    /** A review a person asks for again: only its Agent is planned, for one further review. */
+    again?: TaskAgentReview;
 }
 
 /**
@@ -208,6 +223,8 @@ export class TaskAgentReviewService {
         @Optional() private readonly runs?: AgentRunRepository,
         @Optional() private readonly agents?: AgentRepository,
         @Optional() private readonly gitFacade?: GitFacadeService,
+        // Appended LAST + @Optional: without it a review that did not run is only shown.
+        @Optional() private readonly notRunNotice?: AgentReviewNotRunNotice,
     ) {}
 
     // ── the dispatch half ─────────────────────────────────────────────
@@ -300,6 +317,22 @@ export class TaskAgentReviewService {
         task: Task,
         options: { alreadyStarted?: number } = {},
     ): Promise<AgentReviewPlan> {
+        return this.planSafely(task, options);
+    }
+
+    /**
+     * Plan one further review by the Agent of `review`, because a person asked for it again.
+     *
+     * Everything a first review has to pass is checked here too, the Task's budget included. The
+     * further review is about the commit the pull request is on now, so after a new commit it is
+     * the first one of that commit. `already-claimed` when that Agent reviews this commit right
+     * now or has answered: two people who ask at the same moment get one review.
+     */
+    async planReviewAgain(task: Task, review: TaskAgentReview): Promise<AgentReviewPlan> {
+        return this.planSafely(task, { again: review });
+    }
+
+    private async planSafely(task: Task, options: PlanReviewsOptions): Promise<AgentReviewPlan> {
         try {
             return await this.planReviewsInner(task, options);
         } catch (error) {
@@ -314,8 +347,9 @@ export class TaskAgentReviewService {
 
     private async planReviewsInner(
         task: Task,
-        options: { alreadyStarted?: number },
+        options: PlanReviewsOptions,
     ): Promise<AgentReviewPlan> {
+        const again = options.again;
         const empty = (reason: AgentReviewDispatchReason): AgentReviewPlan => ({
             taskId: task.id,
             reason,
@@ -352,9 +386,10 @@ export class TaskAgentReviewService {
         // This used to be `approvalState === 'pending'` alone, so an agent
         // that approved A was never asked about B, and its approval for A
         // stood in for a review of B at the `→ done` gate.
-        const pendingAgentApprovers = agentApproverRows.filter((row) =>
-            agentApproverNeedsReview(row, cachedHead),
-        );
+        const pendingAgentApprovers = agentApproverRows.filter((row) => {
+            const isAsked = !again || row.id === again.approverId;
+            return isAsked && agentApproverNeedsReview(row, cachedHead);
+        });
         if (pendingAgentApprovers.length === 0) return empty('no-agent-approvers');
 
         // Budget BEFORE any provider call: a Task that has spent its
@@ -430,7 +465,7 @@ export class TaskAgentReviewService {
         // cached head can lag the live one, and resetting against it could
         // erase a current approval), and it cannot pass the `→ done` gate
         // either, which binds agent decisions to the Task's current head.
-        if (cachedHead && !budgetSpent) {
+        if (cachedHead && !budgetSpent && !again) {
             const claimedKeys = new Set(await this.reviews.listClaimKeysForTask(task.id));
             const unclaimed = eligible.filter(
                 (approver) =>
@@ -528,6 +563,9 @@ export class TaskAgentReviewService {
         // moves away and comes back (or a verdict an older review overwrote)
         // does not strand a reviewer's answer about this exact commit.
         const settled = await this.restoreRecordedVerdicts(task, eligible, headSha);
+        const attempt = again ? await this.nextAttempt(task.id, again, headSha) : 1;
+        if (again && attempt !== null) settled.delete(again.approverId);
+        const claimAttempt = attempt ?? 1;
         if (budgetSpent || eligible.every((approver) => settled.has(approver.id))) {
             for (const approver of eligible) {
                 decisions.push({
@@ -661,7 +699,7 @@ export class TaskAgentReviewService {
                     taskId: task.id,
                     reviewerAgentId: approver.approverId,
                     approverId: approver.id,
-                    claimKey: agentReviewClaimKey(approver.approverId, headSha),
+                    claimKey: agentReviewClaimKey(approver.approverId, headSha, claimAttempt),
                     headSha,
                     maxRuns,
                     prNumber: task.prNumber ?? null,
@@ -721,7 +759,7 @@ export class TaskAgentReviewService {
                 brief,
                 // The head is IN the dedup key as well as the claim key so
                 // the job runtime's own idempotency agrees with ours.
-                dedupKey: `${task.id}:${approver.approverId}:review:${headSha}`,
+                dedupKey: `${task.id}:${approver.approverId}:review:${headSha}${agentReviewAttemptSuffix(claimAttempt)}`,
             });
         }
 
@@ -754,22 +792,113 @@ export class TaskAgentReviewService {
         return false;
     }
 
-    /** The ledger row for `(approver's agent, head)`, or `null` — never throws. */
+    /**
+     * The ledger row for `(approver's agent, head)`, or `null` — never throws. When a person asked
+     * for the review again, the one with an answer.
+     */
     private async findClaim(
         taskId: string,
         approver: TaskApprover,
         head: string,
     ): Promise<TaskAgentReview | null> {
+        let first: TaskAgentReview | null;
         try {
-            return (
-                (await this.reviews.findByClaimKey(
-                    taskId,
-                    agentReviewClaimKey(approver.approverId, head),
-                )) ?? null
-            );
+            const claimKey = agentReviewClaimKey(approver.approverId, head);
+            first = (await this.reviews.findByClaimKey(taskId, claimKey)) ?? null;
         } catch {
             return null;
         }
+        if (!first || isRecordedVerdictFor(first, approver, head)) return first;
+        const answered = await this.findAnsweredFurtherReview(taskId, approver, head);
+        return answered ?? first;
+    }
+
+    private async findAnsweredFurtherReview(
+        taskId: string,
+        approver: TaskApprover,
+        head: string,
+    ): Promise<TaskAgentReview | null> {
+        try {
+            const all = await this.reviews.listForReviewerHead(taskId, approver.approverId, head);
+            return newestReview(all.filter((row) => isRecordedVerdictFor(row, approver, head)));
+        } catch {
+            return null;
+        }
+    }
+
+    /**
+     * Which review of this commit by this Agent the next one is, counted from 1. `null` when the
+     * newest one still runs or has its answer, so there is nothing to ask again.
+     */
+    private async nextAttempt(
+        taskId: string,
+        again: TaskAgentReview,
+        headSha: string,
+    ): Promise<number | null> {
+        const made = await this.reviews.listForReviewerHead(taskId, again.reviewerAgentId, headSha);
+        const newest = newestReview(made);
+        if (newest) {
+            const run = newest.runId ? await this.runs?.findById(newest.runId) : null;
+            if (agentReviewProblem(newest, run ?? null) === null) return null;
+        }
+        return made.length + 1;
+    }
+
+    /**
+     * The newest review of each Agent asked to approve, by the approver's entry. Never throws:
+     * who reviews a Task is shown also when the ledger cannot be read.
+     */
+    async lastReviews(
+        task: Pick<Task, 'id' | 'userId'>,
+        approvers: readonly TaskApprover[],
+    ): Promise<Map<string, TaskAgentLastReview>> {
+        const byAgent = approvers.filter((row) => row.approverType === 'agent');
+        if (byAgent.length === 0) return new Map();
+        try {
+            return await this.readLastReviews(task, byAgent);
+        } catch (error) {
+            this.logger.warn(`Agent reviews of task ${task.id} could not be read: ${error}`);
+            return new Map();
+        }
+    }
+
+    private async readLastReviews(
+        task: Pick<Task, 'id' | 'userId'>,
+        approvers: readonly TaskApprover[],
+    ): Promise<Map<string, TaskAgentLastReview>> {
+        const all = await this.reviews.listForTask(task.id);
+        const newest = approvers
+            .map((row) => newestReview(all.filter((review) => review.approverId === row.id)))
+            .filter((review): review is TaskAgentReview => review !== null);
+        if (newest.length === 0) return new Map();
+
+        const runIds = newest.map((review) => review.runId).filter((id): id is string => !!id);
+        const agentIds = newest.map((review) => review.reviewerAgentId);
+        const [runs, agents] = await Promise.all([
+            this.runs?.findByIds(runIds) ?? [],
+            this.agents?.findManyByIdsForUser(task.userId, agentIds) ?? [],
+        ]);
+        const runById = new Map(runs.map((run): [string, AgentReviewRun] => [run.id, run]));
+        const existing = new Set(agents.map((agent) => agent.id));
+        const canTellAgents = this.agents !== undefined;
+        const limitReached = all.length >= config.agents.getAgentReviewMaxRunsPerTask();
+        return new Map(
+            newest.map((review) => [
+                review.approverId,
+                describeLastReview({
+                    review,
+                    run: runById.get(review.runId ?? '') ?? null,
+                    agentExists: !canTellAgents || existing.has(review.reviewerAgentId),
+                    limitReached,
+                }),
+            ]),
+        );
+    }
+
+    /** One review of a Task, for a person who asks for it again. */
+    async findReviewOfTask(taskId: string, reviewId: string): Promise<TaskAgentReview | null> {
+        const review = await this.reviews.findById(reviewId);
+        return review?.taskId === taskId ? review : null;
     }
 
     /**
@@ -875,6 +1004,7 @@ export class TaskAgentReviewService {
                 await this.reviews.casSettle(reviewId, 'failed', {
                     refusalCode: (result.error ?? 'dispatch-failed').slice(0, 64),
                 });
+                await this.notRunNotice?.tell(reviewId);
             }
         } catch (error) {
             this.logger.warn(
@@ -911,6 +1041,7 @@ export class TaskAgentReviewService {
                 this.logger.warn(
                     `Agent review ${review.id}: run ${runId} started without its brief — review settled failed, no verdict can be recorded.`,
                 );
+                await this.notRunNotice?.tell(review.id);
             }
             return settled;
         } catch (error) {

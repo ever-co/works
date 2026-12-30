@@ -8,6 +8,8 @@ import {
     UnprocessableEntityException,
 } from '@nestjs/common';
 import {
+    KB_EXPORT_MAX_BYTES,
+    KB_EXPORT_SYNC_MAX_DOCS,
     KB_LIBRARY_FILE_BATCH_MAX,
     KB_LIBRARY_PAGE_SIZE_DEFAULT,
     KB_LIBRARY_PAGE_SIZE_MAX,
@@ -21,11 +23,15 @@ import {
     type KbLibraryTreeDto,
     type KbLibraryUnarchiveResultDto,
     type KbDocumentDto,
+    type KbMarkFolderReadResultDto,
+    type KbReadMarkUndoEntryDto,
+    type KbReaderStateDto,
 } from '@ever-works/contracts';
 import { ActivityLogService } from '../activity-log/activity-log.service';
 import { ActivityActionType, ActivityStatus } from '../entities/activity-log.types';
 import { WorkKnowledgeDocument } from '../entities/work-knowledge-document.entity';
 import { MemoryFolder } from '../entities/memory-folder.entity';
+import type { KnowledgeDocumentReaderState } from '../entities/knowledge-document-reader-state.entity';
 import { KbDocumentClass, KbDocumentStatus } from '../entities/kb-types';
 import { WorkMemberRole } from '../entities/types';
 import {
@@ -36,8 +42,21 @@ import {
 } from '../database/repositories/work-knowledge-document.repository';
 import { WorkRepository } from '../database/repositories/work.repository';
 import { KnowledgeBaseService } from './knowledge-base.service';
+import {
+    KnowledgeReaderStateService,
+    pinnedAtOf,
+    readStateOf,
+    type UnreadRollup,
+} from './knowledge-reader-state.service';
 import { MemoryFoldersService } from './memory-folders.service';
 import { WorkOwnershipService } from './work-ownership.service';
+import {
+    archiveFolders,
+    archiveSize,
+    buildKbArchive,
+    type KbArchiveFile,
+    type KbArchiveMissingDocument,
+} from './kb-archive-export';
 import { renderKbMarkdownExport } from './kb-markdown-export';
 import { In } from 'typeorm';
 import {
@@ -60,9 +79,44 @@ export interface KnowledgeLibraryActor {
     canManageOrganization: boolean;
 }
 
+/** Everything a row needs besides the document itself. */
+interface LibraryRowContext {
+    folderById: Map<string, MemoryFolder>;
+    workNameById: Map<string, string>;
+    canEdit: boolean;
+    readerState?: KnowledgeDocumentReaderState;
+}
+
+type ReaderStateByDocument = Map<string, KnowledgeDocumentReaderState>;
+
+const NOTHING_UNREAD: UnreadRollup = { unreadCount: 0, unreadFolderIds: new Set() };
+
 /** Work names and ids of the Organization — the shelf's scope. */
 interface LibraryScope extends KbLibraryScope {
     workNameById: Map<string, string>;
+}
+
+/** Documents by id, or one shared folder with everything below it. */
+export interface KnowledgeArchiveRequest {
+    documentIds?: string[] | null;
+    folderId?: string | null;
+}
+
+/** Several documents as one `.zip`. */
+export interface KnowledgeArchive {
+    filename: string;
+    content: Buffer;
+    documentCount: number;
+    /** Documents asked for and named in `MISSING.txt` instead. */
+    missingCount: number;
+}
+
+/** What an archive is made of, before anybody's access is checked. */
+interface ArchiveSelection {
+    /** The folder asked for; none for a selection of documents. */
+    folder?: MemoryFolder;
+    documents: WorkKnowledgeDocument[];
+    deletedIds: string[];
 }
 
 const EDIT_ROLES: ReadonlySet<string> = new Set([
@@ -86,9 +140,10 @@ const EDIT_ROLES: ReadonlySet<string> = new Set([
  * and the existing organization knowledge list always agree on what exists.
  * A document id outside that scope is a 404, never a 403 with detail.
  *
- * Per-person read state and pins are not wired in this phase: every row
- * reports `readState: 'read'` and no pin, and every rollup is `false`, so no
- * badge renders until they are.
+ * Read state and pins are personal: they come from
+ * `KnowledgeReaderStateService`, keyed by the acting person, and marking or
+ * pinning a document needs only to see it on the shelf. None of it leaves an
+ * activity entry.
  */
 @Injectable()
 export class KnowledgeLibraryService {
@@ -104,6 +159,7 @@ export class KnowledgeLibraryService {
         // EW-P3-2 — `kb.document.moved` for filed / unfiled documents
         // (best-effort, after the write). Appended LAST + @Optional.
         @Optional() private readonly domainEvents?: DomainEventPublisher,
+        @Optional() private readonly readerStates?: KnowledgeReaderStateService,
     ) {}
 
     // ─── Reads ───────────────────────────────────────────────────────────
@@ -157,30 +213,41 @@ export class KnowledgeLibraryService {
         }
         const { items, total, nextAfter } = await this.documents.listForLibrary(listOptions);
 
-        const editableWorks = await this.editableWorkIds(actor.userId, items);
-        const documents = items.map((doc) =>
+        const isFirstPage = !query.cursor;
+        const itemIds = items.map((doc) => doc.id);
+        const [readerStates, unread] = await Promise.all([
+            this.readerStatesFor(actor.userId, itemIds, isFirstPage),
+            this.unreadRollup(actor.userId, scope),
+        ]);
+        const pinnedItems = isFirstPage ? await this.listPinned(listOptions, readerStates) : [];
+
+        const editableWorks = await this.editableWorkIds(actor.userId, [...items, ...pinnedItems]);
+        const toRow = (doc: WorkKnowledgeDocument) =>
             this.toLibraryDto(doc, {
                 folderById,
                 workNameById: scope.workNameById,
                 canEdit: doc.workId ? editableWorks.has(doc.workId) : actor.canManageOrganization,
-            }),
-        );
-        return {
-            documents,
+                readerState: readerStates.get(doc.id),
+            });
+        const page: KbLibraryListDto = {
+            documents: items.map(toRow),
             // A keyset cursor: it resumes after the last row of this page, so
             // documents added, removed or re-sorted meanwhile never make the
             // next page repeat or skip one.
             nextCursor: nextAfter ? encodeLibraryCursor(sort, nextAfter) : null,
             total,
-            unreadCount: 0,
+            unreadCount: unread.unreadCount,
         };
+        if (isFirstPage) page.pinned = pinnedItems.map(toRow);
+        return page;
     }
 
     async tree(actor: KnowledgeLibraryActor): Promise<KbLibraryTreeDto> {
         const scope = await this.resolveScope(actor.organizationId);
-        const [folders, counts] = await Promise.all([
+        const [folders, counts, unread] = await Promise.all([
             this.folders.listOrganizationFolders(actor.organizationId),
             this.documents.countsForLibrary(scope),
+            this.unreadRollup(actor.userId, scope),
         ]);
 
         const nodes = new Map<string, KbLibraryFolderNodeDto>();
@@ -193,7 +260,7 @@ export class KnowledgeLibraryService {
                 depth: folder.path.split('/').filter(Boolean).length,
                 documentCount: counts.byFolder.get(folder.id) ?? 0,
                 subtreeDocumentCount: 0,
-                hasUnread: false,
+                hasUnread: unread.unreadFolderIds.has(folder.id),
                 children: [],
             });
         }
@@ -213,6 +280,13 @@ export class KnowledgeLibraryService {
             return node.subtreeDocumentCount;
         };
         roots.forEach(sumSubtree);
+        const raiseUnread = (node: KbLibraryFolderNodeDto): boolean => {
+            const unreadBelow = node.children.map(raiseUnread).includes(true);
+            node.hasUnread = node.hasUnread || unreadBelow;
+            return node.hasUnread;
+        };
+        roots.forEach(raiseUnread);
+        const isUnfiled = (folderId: string | null) => folderId === null || !nodes.has(folderId);
 
         let documentCount = 0;
         let filedInKnownFolders = 0;
@@ -225,10 +299,14 @@ export class KnowledgeLibraryService {
             folders: roots,
             // A document pointing at a folder that no longer exists is, to the
             // reader, unfiled.
-            unfiled: { documentCount: documentCount - filedInKnownFolders, hasUnread: false },
+            unfiled: {
+                documentCount: documentCount - filedInKnownFolders,
+                hasUnread: [...unread.unreadFolderIds].some(isUnfiled),
+            },
             documentCount,
             archivedCount: counts.archived,
-            hasUnread: false,
+            hasUnread: unread.unreadCount > 0,
+            unreadCount: unread.unreadCount,
             folderCount: folders.length,
             canManageFolders: actor.canManageOrganization,
         };
@@ -248,6 +326,68 @@ export class KnowledgeLibraryService {
     ): Promise<KbLibraryDocumentDto> {
         const doc = await this.requireViewable(actor, documentId);
         return this.reload(actor, doc.id);
+    }
+
+    // ─── Read state and pins (personal) ──────────────────────────────────
+
+    /**
+     * Mark a document read at the revision the person saw (the current one
+     * when omitted). Like every action of this section it takes any document
+     * the shelf lists for the person, changes nothing for anyone else and
+     * writes no activity entry.
+     */
+    async markRead(
+        actor: KnowledgeLibraryActor,
+        documentId: string,
+        seenRevision?: number,
+    ): Promise<KbReaderStateDto> {
+        const doc = await this.requireInScope(actor, documentId);
+        return this.requireReaderStates().markRead(actor.userId, doc, seenRevision);
+    }
+
+    async markUnread(actor: KnowledgeLibraryActor, documentId: string): Promise<KbReaderStateDto> {
+        const doc = await this.requireInScope(actor, documentId);
+        return this.requireReaderStates().markUnread(actor.userId, doc);
+    }
+
+    async pin(actor: KnowledgeLibraryActor, documentId: string): Promise<KbReaderStateDto> {
+        const scope = await this.resolveScope(actor.organizationId);
+        const doc = await this.requireInScope(actor, documentId, scope);
+        return this.requireReaderStates().pin(actor.userId, scope, doc);
+    }
+
+    async unpin(actor: KnowledgeLibraryActor, documentId: string): Promise<KbReaderStateDto> {
+        const doc = await this.requireInScope(actor, documentId);
+        return this.requireReaderStates().unpin(actor.userId, doc);
+    }
+
+    /**
+     * Mark a folder and everything below it as read, or Unfiled
+     * (`KB_LIBRARY_UNFILED`), or the whole library when no folder is given.
+     * The result carries what each mark was before, for {@link undoFolderRead}.
+     */
+    async markFolderRead(
+        actor: KnowledgeLibraryActor,
+        folderId?: string | null,
+    ): Promise<KbMarkFolderReadResultDto> {
+        const [scope, folders] = await Promise.all([
+            this.resolveScope(actor.organizationId),
+            this.folders.listOrganizationFolders(actor.organizationId),
+        ]);
+        const isIncluded = folderFilter(folders, folderId);
+        const undo = await this.requireReaderStates().markManyRead(actor.userId, scope, (row) =>
+            isIncluded(row.folderId),
+        );
+        return { marked: undo.length, undo };
+    }
+
+    /** Take a {@link markFolderRead} back, document by document. */
+    async undoFolderRead(
+        actor: KnowledgeLibraryActor,
+        entries: KbReadMarkUndoEntryDto[],
+    ): Promise<{ restored: number }> {
+        const restored = await this.requireReaderStates().undoMarkManyRead(actor.userId, entries);
+        return { restored };
     }
 
     // ─── Curation ────────────────────────────────────────────────────────
@@ -448,24 +588,8 @@ export class KnowledgeLibraryService {
             this.resolveScope(actor.organizationId),
             this.folders.listOrganizationFolders(actor.organizationId),
         ]);
-        const body = (doc.metadata ?? {}).body;
-        const file = renderKbMarkdownExport({
-            title: doc.title,
-            slug: doc.slug,
-            description: doc.description,
-            class: doc.kbDocumentClass,
-            tags: doc.tags,
-            status: doc.status,
-            source: doc.source,
-            workName: doc.workId ? (scope.workNameById.get(doc.workId) ?? null) : null,
-            folderPath: doc.folderId
-                ? (folders.find((f) => f.id === doc.folderId)?.path ?? null)
-                : null,
-            revision: doc.revision ?? 1,
-            revisionAt: doc.revisionAt ?? null,
-            createdAt: doc.createdAt,
-            body: typeof body === 'string' ? body : '',
-        });
+        const folderPath = folders.find((folder) => folder.id === doc.folderId)?.path ?? null;
+        const file = this.renderMarkdown(doc, scope, folderPath);
         await this.recordActivity(
             actor.userId,
             ActivityActionType.KB_DOCUMENT_EXPORTED,
@@ -476,7 +600,199 @@ export class KnowledgeLibraryService {
         return file;
     }
 
+    /**
+     * Up to {@link KB_EXPORT_SYNC_MAX_DOCS} documents as one `.zip`, answered
+     * at once: the ones picked by id, or a shared folder with its subfolders
+     * (archived documents left out, as on the shelf). The archive's folders
+     * are the shared folders and each document is the file
+     * {@link exportMarkdown} gives.
+     *
+     * View access is checked for every document. One that is gone, closed to
+     * the person or unreadable does not fail the rest: `MISSING.txt` names
+     * it. The shelf already lists its title to the same person, so naming it
+     * tells them nothing new.
+     */
+    async exportArchive(
+        actor: KnowledgeLibraryActor,
+        request: KnowledgeArchiveRequest,
+    ): Promise<KnowledgeArchive> {
+        const [scope, folders] = await Promise.all([
+            this.resolveScope(actor.organizationId),
+            this.folders.listOrganizationFolders(actor.organizationId),
+        ]);
+        const selection = await this.resolveArchiveSelection(scope, folders, request);
+        const { files, exported, missing } = await this.renderArchiveFiles(
+            actor,
+            scope,
+            folders,
+            selection,
+        );
+        if (files.length === 0) {
+            throw new NotFoundException({
+                status: 'error',
+                code: 'ExportNothingReadable',
+                message: 'None of these documents can be downloaded.',
+            });
+        }
+        if (archiveSize(files) > KB_EXPORT_MAX_BYTES) {
+            const limit = KB_EXPORT_MAX_BYTES / (1024 * 1024);
+            throw new UnprocessableEntityException({
+                status: 'error',
+                code: 'ExportTooLarge',
+                message: `This download is over the ${limit} MB limit. Choose fewer documents and try again.`,
+            });
+        }
+        const content = await buildKbArchive(files, missing);
+        await this.recordArchiveExported(actor, selection.folder, exported, missing.length);
+        return {
+            filename: `${selection.folder?.name ?? 'knowledge-documents'}.zip`,
+            content,
+            documentCount: files.length,
+            missingCount: missing.length,
+        };
+    }
+
     // ─── internal ────────────────────────────────────────────────────────
+
+    private async resolveArchiveSelection(
+        scope: LibraryScope,
+        folders: MemoryFolder[],
+        request: KnowledgeArchiveRequest,
+    ): Promise<ArchiveSelection> {
+        const ids = [...new Set(request.documentIds ?? [])];
+        const asksForDocuments = ids.length > 0;
+        const asksForFolder = Boolean(request.folderId);
+        if (asksForDocuments === asksForFolder) {
+            throw new BadRequestException({
+                status: 'error',
+                code: 'ExportSelectionInvalid',
+                message: 'Choose the documents to download, or one folder.',
+            });
+        }
+        if (asksForFolder) return this.folderSelection(scope, folders, request.folderId);
+
+        if (ids.length > KB_EXPORT_SYNC_MAX_DOCS) throw tooManyToExport(ids.length);
+        const found = await this.documents.findInLibraryScope(scope, ids);
+        const byId = new Map(found.map((doc) => [doc.id, doc]));
+        return {
+            documents: ids.flatMap((id) => byId.get(id) ?? []),
+            deletedIds: ids.filter((id) => !byId.has(id)),
+        };
+    }
+
+    private async folderSelection(
+        scope: LibraryScope,
+        folders: MemoryFolder[],
+        folderId: string,
+    ): Promise<ArchiveSelection> {
+        const isIncluded = folderFilter(folders, folderId);
+        const included = folders.filter((folder) => isIncluded(folder.id));
+        const { total, documents } = await this.documents.findInLibraryFolders(
+            scope,
+            included.map((folder) => folder.id),
+            KB_EXPORT_SYNC_MAX_DOCS,
+        );
+        if (total > KB_EXPORT_SYNC_MAX_DOCS) throw tooManyToExport(total);
+        if (total === 0) {
+            throw new UnprocessableEntityException({
+                status: 'error',
+                code: 'ExportEmptyFolder',
+                message: 'This folder has no documents to download.',
+            });
+        }
+        return {
+            folder: folders.find((folder) => folder.id === folderId),
+            documents: documents.sort(byTitle),
+            deletedIds: [],
+        };
+    }
+
+    private async renderArchiveFiles(
+        actor: KnowledgeLibraryActor,
+        scope: LibraryScope,
+        folders: MemoryFolder[],
+        selection: ArchiveSelection,
+    ): Promise<{
+        files: KbArchiveFile[];
+        exported: WorkKnowledgeDocument[];
+        missing: KbArchiveMissingDocument[];
+    }> {
+        const viewableWorks = await this.viewableWorkIds(actor.userId, selection.documents);
+        const pathById = new Map(folders.map((folder) => [folder.id, folder.path]));
+        // A folder's archive starts at that folder, without the folders above it.
+        const foldersAbove = Math.max(archiveFolders(selection.folder?.path).length - 1, 0);
+
+        const files: KbArchiveFile[] = [];
+        const exported: WorkKnowledgeDocument[] = [];
+        const missing: KbArchiveMissingDocument[] = selection.deletedIds.map((id) => ({
+            name: id,
+            reason: 'deleted',
+        }));
+        for (const doc of selection.documents) {
+            const isViewable = !doc.workId || viewableWorks.has(doc.workId);
+            if (!isViewable) {
+                missing.push({ name: doc.title, reason: 'noAccess' });
+                continue;
+            }
+            const isReadable = typeof doc.metadata?.body === 'string';
+            if (!isReadable) {
+                missing.push({ name: doc.title, reason: 'unreadable' });
+                continue;
+            }
+            const folderPath = pathById.get(doc.folderId) ?? null;
+            files.push({
+                ...this.renderMarkdown(doc, scope, folderPath),
+                folders: archiveFolders(folderPath).slice(foldersAbove),
+                changedAt: new Date(doc.revisionAt ?? doc.createdAt),
+            });
+            exported.push(doc);
+        }
+        return { files, exported, missing };
+    }
+
+    private async viewableWorkIds(
+        userId: string,
+        docs: WorkKnowledgeDocument[],
+    ): Promise<Set<string>> {
+        const workIds = [...new Set(docs.map((doc) => doc.workId).filter(Boolean))];
+        const viewable = await Promise.all(workIds.map((workId) => this.canView(workId, userId)));
+        return new Set(workIds.filter((_workId, index) => viewable[index]));
+    }
+
+    private async canView(workId: string, userId: string): Promise<boolean> {
+        try {
+            await this.ownership.ensureCanView(workId, userId);
+            return true;
+        } catch (error) {
+            const isRefusal =
+                error instanceof ForbiddenException || error instanceof NotFoundException;
+            if (isRefusal) return false;
+            throw error;
+        }
+    }
+
+    private renderMarkdown(
+        doc: WorkKnowledgeDocument,
+        scope: LibraryScope,
+        folderPath: string | null,
+    ): { filename: string; content: string } {
+        const body = (doc.metadata ?? {}).body;
+        return renderKbMarkdownExport({
+            title: doc.title,
+            slug: doc.slug,
+            description: doc.description,
+            class: doc.kbDocumentClass,
+            tags: doc.tags,
+            status: doc.status,
+            source: doc.source,
+            workName: doc.workId ? (scope.workNameById.get(doc.workId) ?? null) : null,
+            folderPath,
+            revision: doc.revision ?? 1,
+            revisionAt: doc.revisionAt ?? null,
+            createdAt: doc.createdAt,
+            body: typeof body === 'string' ? body : '',
+        });
+    }
 
     private async resolveScope(organizationId: string): Promise<LibraryScope> {
         const rows = await this.works.findIdNamesByOrganization(organizationId);
@@ -490,8 +806,9 @@ export class KnowledgeLibraryService {
     private async requireInScope(
         actor: KnowledgeLibraryActor,
         documentId: string,
+        knownScope?: LibraryScope,
     ): Promise<WorkKnowledgeDocument> {
-        const scope = await this.resolveScope(actor.organizationId);
+        const scope = knownScope ?? (await this.resolveScope(actor.organizationId));
         const [doc] = await this.documents.findInLibraryScope(scope, [documentId]);
         if (!doc) {
             throw new NotFoundException({ status: 'error', message: 'Document not found' });
@@ -509,15 +826,9 @@ export class KnowledgeLibraryService {
         documentId: string,
     ): Promise<WorkKnowledgeDocument> {
         const doc = await this.requireInScope(actor, documentId);
-        if (doc.workId) {
-            try {
-                await this.ownership.ensureCanView(doc.workId, actor.userId);
-            } catch (error) {
-                if (error instanceof ForbiddenException || error instanceof NotFoundException) {
-                    throw new NotFoundException({ status: 'error', message: 'Document not found' });
-                }
-                throw error;
-            }
+        const isViewable = !doc.workId || (await this.canView(doc.workId, actor.userId));
+        if (!isViewable) {
+            throw new NotFoundException({ status: 'error', message: 'Document not found' });
         }
         return doc;
     }
@@ -534,12 +845,59 @@ export class KnowledgeLibraryService {
         if (!doc) {
             throw new NotFoundException({ status: 'error', message: 'Document not found' });
         }
-        const editable = await this.editableWorkIds(actor.userId, [doc]);
+        const [editable, readerStates] = await Promise.all([
+            this.editableWorkIds(actor.userId, [doc]),
+            this.readerStatesFor(actor.userId, [doc.id], false),
+        ]);
         return this.toLibraryDto(doc, {
             folderById: new Map(folders.map((f) => [f.id, f])),
             workNameById: scope.workNameById,
             canEdit: doc.workId ? editable.has(doc.workId) : actor.canManageOrganization,
+            readerState: readerStates.get(doc.id),
         });
+    }
+
+    private requireReaderStates(): KnowledgeReaderStateService {
+        if (!this.readerStates) throw new Error('KnowledgeReaderStateService is not provided');
+        return this.readerStates;
+    }
+
+    private async readerStatesFor(
+        userId: string,
+        documentIds: string[],
+        withPins: boolean,
+    ): Promise<ReaderStateByDocument> {
+        if (!this.readerStates) return new Map();
+        if (withPins) return this.readerStates.statesWithPins(userId, documentIds);
+        return this.readerStates.statesFor(userId, documentIds);
+    }
+
+    private async unreadRollup(userId: string, scope: LibraryScope): Promise<UnreadRollup> {
+        if (!this.readerStates) return NOTHING_UNREAD;
+        return this.readerStates.unreadRollup(userId, scope);
+    }
+
+    /**
+     * The person's pinned documents under the same filters as the page, most
+     * recently pinned first. Asks the database only when there are pins.
+     */
+    private async listPinned(
+        listOptions: KbLibraryListOptions,
+        readerStates: ReaderStateByDocument,
+    ): Promise<WorkKnowledgeDocument[]> {
+        const pinTimes = new Map<string, number>();
+        for (const [documentId, state] of readerStates) {
+            if (state.pinnedAt) pinTimes.set(documentId, new Date(state.pinnedAt).getTime());
+        }
+        if (pinTimes.size === 0) return [];
+        const { items } = await this.documents.listForLibrary({
+            ...listOptions,
+            documentIds: [...pinTimes.keys()],
+            limit: pinTimes.size,
+            offset: 0,
+        });
+        const pinTimeOf = (doc: WorkKnowledgeDocument) => pinTimes.get(doc.id) ?? 0;
+        return items.sort((a, b) => pinTimeOf(b) - pinTimeOf(a));
     }
 
     /** Works on this page the person may edit — one role lookup per distinct Work. */
@@ -599,14 +957,8 @@ export class KnowledgeLibraryService {
         }
     }
 
-    private toLibraryDto(
-        doc: WorkKnowledgeDocument,
-        ctx: {
-            folderById: Map<string, MemoryFolder>;
-            workNameById: Map<string, string>;
-            canEdit: boolean;
-        },
-    ): KbLibraryDocumentDto {
+    private toLibraryDto(doc: WorkKnowledgeDocument, ctx: LibraryRowContext): KbLibraryDocumentDto {
+        const readState = this.readerStates ? readStateOf(doc.revision, ctx.readerState) : 'read';
         const folder = doc.folderId ? ctx.folderById.get(doc.folderId) : undefined;
         const base: KbDocumentDto = {
             id: doc.id,
@@ -652,8 +1004,8 @@ export class KnowledgeLibraryService {
                     : null,
             archivedById:
                 doc.status === KbDocumentStatus.ARCHIVED ? (doc.archivedById ?? null) : null,
-            readState: 'read',
-            pinnedAt: null,
+            readState,
+            pinnedAt: pinnedAtOf(ctx.readerState),
             canEdit: ctx.canEdit,
         };
     }
@@ -665,22 +1017,63 @@ export class KnowledgeLibraryService {
         doc: WorkKnowledgeDocument,
         details: Record<string, unknown>,
     ): Promise<void> {
+        await this.writeActivity(userId, actionType, summary, doc.workId, {
+            documentId: doc.id,
+            workId: doc.workId ?? null,
+            organizationId: doc.organizationId ?? null,
+            title: doc.title,
+            ...details,
+        });
+    }
+
+    /** One entry for the whole archive, named after its folder or its first document. */
+    private async recordArchiveExported(
+        actor: KnowledgeLibraryActor,
+        folder: MemoryFolder | undefined,
+        exported: WorkKnowledgeDocument[],
+        missingCount: number,
+    ): Promise<void> {
+        const [first, ...others] = exported;
+        let title = folder?.name ?? first.title;
+        if (!folder && others.length > 0) title = `${first.title} +${others.length}`;
+        const isFromOneWork = others.every((doc) => doc.workId === first.workId);
+        const workId = isFromOneWork ? first.workId : null;
+        const kind = folder ? 'folder' : 'documents';
+        await this.writeActivity(
+            actor.userId,
+            ActivityActionType.KB_DOCUMENT_EXPORTED,
+            `Exported knowledge ${kind} ${title}`,
+            workId,
+            {
+                title,
+                workId: workId ?? null,
+                organizationId: actor.organizationId,
+                folderId: folder?.id ?? null,
+                documentIds: exported.map((doc) => doc.id),
+                format: 'md',
+                documentCount: exported.length,
+                missingCount,
+            },
+        );
+    }
+
+    private async writeActivity(
+        userId: string,
+        actionType: ActivityActionType,
+        summary: string,
+        workId: string | null | undefined,
+        details: Record<string, unknown>,
+    ): Promise<void> {
         if (!this.activityLog) return;
         try {
             await this.activityLog.log({
                 userId,
-                workId: doc.workId ?? undefined,
+                workId: workId ?? undefined,
                 actionType,
                 action: actionType,
                 status: ActivityStatus.COMPLETED,
                 summary,
-                details: {
-                    documentId: doc.id,
-                    workId: doc.workId ?? null,
-                    organizationId: doc.organizationId ?? null,
-                    title: doc.title,
-                    ...details,
-                },
+                details,
             });
         } catch (error) {
             this.logger.warn(
@@ -688,6 +1081,42 @@ export class KnowledgeLibraryService {
             );
         }
     }
+}
+
+function tooManyToExport(count: number): UnprocessableEntityException {
+    return new UnprocessableEntityException({
+        status: 'error',
+        code: 'ExportTooManyDocuments',
+        message: `One download holds up to ${KB_EXPORT_SYNC_MAX_DOCS} documents and you asked for ${count}. Choose fewer documents and try again.`,
+    });
+}
+
+function byTitle(first: WorkKnowledgeDocument, second: WorkKnowledgeDocument): number {
+    return first.title.localeCompare(second.title);
+}
+
+/**
+ * Which direct folders a mark-as-read or a download covers: a folder with everything below
+ * it, Unfiled (a folder that no longer exists reads as Unfiled), or all.
+ */
+function folderFilter(
+    folders: MemoryFolder[],
+    folderId: string | null | undefined,
+): (documentFolderId: string | null) => boolean {
+    if (!folderId) return () => true;
+    if (folderId === KB_LIBRARY_UNFILED) {
+        const known = new Set(folders.map((folder) => folder.id));
+        return (id) => id === null || !known.has(id);
+    }
+    if (!folders.some((folder) => folder.id === folderId)) {
+        throw new NotFoundException({ status: 'error', message: 'Folder not found' });
+    }
+    const covered = new Set([folderId]);
+    // `folders` is ordered by path, so a parent always comes before its children.
+    for (const folder of folders) {
+        if (folder.parentId && covered.has(folder.parentId)) covered.add(folder.id);
+    }
+    return (id) => id !== null && covered.has(id);
 }
 
 function clampLimit(limit: number | undefined): number {

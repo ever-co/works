@@ -10,11 +10,14 @@ import type { PluginDeviceAuthStatus } from '@/lib/api/plugins-capabilities/devi
 import { updatePluginSettings } from '@/app/actions/plugins';
 import { PluginOAuthConnection } from '@/components/settings/PluginOAuthConnection';
 import { PluginOnboardingWizard } from '@/components/settings/PluginOnboardingWizard';
+import { PluginLoadFailure } from '@/components/plugins/PluginLoadFailure';
 import { PluginReadme } from '@/components/plugins/PluginReadme';
 import { PluginSettingsFormFields } from '@/components/plugins/PluginSettingsFormFields';
 import { Button } from '@/components/ui/button';
 import { usePluginSettings } from '@/lib/hooks/use-plugin-settings';
 import { ROUTES } from '@/lib/constants';
+import { PluginSaveError } from '@/lib/plugin-save-error';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 
 interface OnboardingPluginStepProps {
     plugin: UserPlugin;
@@ -22,6 +25,8 @@ interface OnboardingPluginStepProps {
     deviceAuthStatus?: PluginDeviceAuthStatus | null;
     isStatusLoading?: boolean;
     returnPath?: string;
+    /** Fired after the settings were stored, also when the service then refused them. */
+    onSaved?: () => void;
 }
 
 /**
@@ -64,21 +69,23 @@ function OnboardingStatusLoading() {
 function FieldBasedPluginStep({
     plugin,
     deviceAuthStatus,
-}: {
-    plugin: UserPlugin;
-    deviceAuthStatus?: PluginDeviceAuthStatus | null;
-}) {
+    onSaved,
+}: Pick<OnboardingPluginStepProps, 'plugin' | 'deviceAuthStatus' | 'onSaved'>) {
     const t = useTranslations('onboarding.pluginStep');
+    const answerOf = useAnswerOf();
 
     const onSave = useCallback(
         async (data: {
             settings?: Record<string, unknown>;
             secretSettings?: Record<string, unknown>;
         }) => {
-            const result = await updatePluginSettings(plugin.pluginId, data);
+            const result = await answerOf(updatePluginSettings(plugin.pluginId, data), {
+                canRepeat: true,
+            });
             if (!result.success) {
-                throw new Error(result.error);
+                throw new PluginSaveError(result);
             }
+            onSaved?.();
             const validation = (result.data as Record<string, unknown>)?.validation as
                 { success: boolean; message: string } | null | undefined;
 
@@ -89,7 +96,7 @@ function FieldBasedPluginStep({
                 return { validationSuccess: validation.message };
             }
         },
-        [plugin.pluginId],
+        [answerOf, plugin.pluginId, onSaved],
     );
 
     const {
@@ -121,6 +128,10 @@ function FieldBasedPluginStep({
         setupLink &&
         Boolean(safeSetupUrl) &&
         (!setupLink.showWhenEmpty || setupLink.showWhenEmpty.every((f) => !displaySettings[f]));
+
+    if (!hasSettings && plugin.state === 'error') {
+        return <PluginLoadFailure />;
+    }
 
     if (!hasSettings) {
         return (
@@ -220,6 +231,7 @@ export function OnboardingPluginStep({
     deviceAuthStatus,
     isStatusLoading = false,
     returnPath,
+    onSaved,
 }: OnboardingPluginStepProps) {
     const isOAuth = plugin.capabilities.includes('oauth');
     const isGitProvider = plugin.capabilities.includes('git-provider');
@@ -242,5 +254,11 @@ export function OnboardingPluginStep({
         );
     }
 
-    return <FieldBasedPluginStep plugin={plugin} deviceAuthStatus={deviceAuthStatus} />;
+    return (
+        <FieldBasedPluginStep
+            plugin={plugin}
+            deviceAuthStatus={deviceAuthStatus}
+            onSaved={onSaved}
+        />
+    );
 }

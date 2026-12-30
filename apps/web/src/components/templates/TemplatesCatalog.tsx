@@ -47,6 +47,7 @@ import { Input } from '@/components/ui/input';
 import { Select } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { EmptyState } from '@/components/common/EmptyState';
+import { NOT_KNOWN, PageListLoadFailed } from '@/components/common/ListLoadFailed';
 import {
     Dialog,
     DialogClose,
@@ -67,6 +68,7 @@ import {
     updateCustomTemplate,
 } from '@/app/actions/dashboard/templates';
 import { cn } from '@/lib/utils/cn';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import {
     CreateCustomTemplateDialog,
     type CustomizationStartedArgs,
@@ -103,6 +105,8 @@ type FilterMode = 'all' | 'built_in' | 'custom';
 interface TemplatesCatalogProps {
     kind: TemplateKind;
     templates: TemplateCatalogItem[];
+    /** True when `templates` is empty because it could not be read. */
+    loadFailed?: boolean;
     defaultTemplateId: string | null;
     forkTargets: ForkTarget[];
     customizationProviders: CustomizationProvider[];
@@ -370,7 +374,7 @@ function TemplateCard({
                         </span>
                     )}
 
-                    <div className="flex items-center gap-1 shrink-0">
+                    <div className="flex flex-wrap items-center justify-end gap-1">
                         {/* Phase 8 PR Y — "Use this Template" button on
                             Mission Template cards. Routes the user
                             into the unified /new page (PR CC2) with
@@ -400,69 +404,70 @@ function TemplateCard({
                                 </Link>
                             </Button>
                         )}
-                        {template.sourceType === 'built_in' ? (
-                            <Button
-                                variant="ghost"
-                                size="sm"
-                                loading={forkLoading}
-                                disabled={loading || forkLoading}
-                                onClick={() => onFork(template)}
-                                className="whitespace-nowrap text-xs"
-                            >
-                                <GitFork className="h-3.5 w-3.5" />
-                                {t('card.fork')}
-                            </Button>
-                        ) : (
-                            <>
-                                {template.customizable && (
-                                    <>
-                                        <Button
-                                            variant="ghost"
-                                            size="sm"
-                                            loading={syncLoading}
-                                            disabled={loading || archiveLoading || syncLoading}
-                                            onClick={() => onSyncBase(template)}
-                                            title={t('card.syncBase')}
-                                            className="text-xs"
-                                        >
-                                            <RefreshCw className="h-3.5 w-3.5" />
-                                        </Button>
-                                        <Button
-                                            variant="ghost"
-                                            size="sm"
-                                            disabled={loading || archiveLoading || syncLoading}
-                                            onClick={() => onCustomizeAgain(template)}
-                                            title={t('card.customizeAgain')}
-                                            className="text-xs"
-                                        >
-                                            <Wand2 className="h-3.5 w-3.5" />
-                                        </Button>
-                                    </>
-                                )}
+                        <div className="flex flex-wrap items-center justify-end gap-1">
+                            {template.sourceType === 'built_in' ? (
                                 <Button
                                     variant="ghost"
                                     size="sm"
-                                    disabled={loading || archiveLoading}
-                                    onClick={() => onEdit(template)}
-                                    title={t('card.edit')}
-                                    className="text-xs"
+                                    loading={forkLoading}
+                                    disabled={loading || forkLoading}
+                                    onClick={() => onFork(template)}
+                                    className="whitespace-nowrap text-xs"
                                 >
-                                    <PencilLine className="h-3.5 w-3.5" />
+                                    <GitFork className="h-3.5 w-3.5" />
+                                    {t('card.fork')}
                                 </Button>
-                                <Button
-                                    variant="ghost"
-                                    size="sm"
-                                    loading={archiveLoading}
-                                    disabled={loading || archiveLoading}
-                                    onClick={() => onArchive(template)}
-                                    title={t('card.archive')}
-                                    className="text-destructive hover:text-destructive text-xs"
-                                >
-                                    <Trash2 className="h-3.5 w-3.5" />
-                                </Button>
-                            </>
-                        )}
-                        {/* Owner feedback 2026-07-17 (#9) — the primary
+                            ) : (
+                                <>
+                                    {template.customizable && (
+                                        <>
+                                            <Button
+                                                variant="ghost"
+                                                size="sm"
+                                                loading={syncLoading}
+                                                disabled={loading || archiveLoading || syncLoading}
+                                                onClick={() => onSyncBase(template)}
+                                                title={t('card.syncBase')}
+                                                className="text-xs"
+                                            >
+                                                <RefreshCw className="h-3.5 w-3.5" />
+                                            </Button>
+                                            <Button
+                                                variant="ghost"
+                                                size="sm"
+                                                disabled={loading || archiveLoading || syncLoading}
+                                                onClick={() => onCustomizeAgain(template)}
+                                                title={t('card.customizeAgain')}
+                                                className="text-xs"
+                                            >
+                                                <Wand2 className="h-3.5 w-3.5" />
+                                            </Button>
+                                        </>
+                                    )}
+                                    <Button
+                                        variant="ghost"
+                                        size="sm"
+                                        disabled={loading || archiveLoading}
+                                        onClick={() => onEdit(template)}
+                                        title={t('card.edit')}
+                                        className="text-xs"
+                                    >
+                                        <PencilLine className="h-3.5 w-3.5" />
+                                    </Button>
+                                    <Button
+                                        variant="ghost"
+                                        size="sm"
+                                        loading={archiveLoading}
+                                        disabled={loading || archiveLoading}
+                                        onClick={() => onArchive(template)}
+                                        title={t('card.archive')}
+                                        className="text-destructive hover:text-destructive text-xs"
+                                    >
+                                        <Trash2 className="h-3.5 w-3.5" />
+                                    </Button>
+                                </>
+                            )}
+                            {/* Owner feedback 2026-07-17 (#9) — the primary
                             "Make default" action moved into a ⋮ kebab so the
                             card action row fits on one line. Reuses the shared
                             DropdownMenu (asChild + ghost Button, matching
@@ -470,31 +475,32 @@ function TemplateCard({
                             actions in the same menu. The `w-fit` wrapper pins
                             the menu root's `w-full` to the trigger width so it
                             doesn't stretch this shrink-to-fit row. */}
-                        <div className="w-fit shrink-0">
-                            <DropdownMenu>
-                                <DropdownMenuTrigger asChild>
-                                    <Button
-                                        variant="ghost"
-                                        size="sm"
-                                        aria-label={t('card.moreActions')}
-                                        title={t('card.moreActions')}
-                                        className="text-xs"
-                                    >
-                                        <MoreVertical className="h-3.5 w-3.5" />
-                                    </Button>
-                                </DropdownMenuTrigger>
-                                <DropdownMenuContent align="end">
-                                    <DropdownMenuItem
-                                        onClick={() => onSetDefault(template.id)}
-                                        disabled={isDefault || loading}
-                                    >
-                                        <Star className="me-2 h-3.5 w-3.5" />
-                                        {isDefault
-                                            ? t('card.defaultSelected')
-                                            : t('card.makeDefault')}
-                                    </DropdownMenuItem>
-                                </DropdownMenuContent>
-                            </DropdownMenu>
+                            <div className="w-fit shrink-0">
+                                <DropdownMenu>
+                                    <DropdownMenuTrigger asChild>
+                                        <Button
+                                            variant="ghost"
+                                            size="sm"
+                                            aria-label={t('card.moreActions')}
+                                            title={t('card.moreActions')}
+                                            className="text-xs"
+                                        >
+                                            <MoreVertical className="h-3.5 w-3.5" />
+                                        </Button>
+                                    </DropdownMenuTrigger>
+                                    <DropdownMenuContent align="end">
+                                        <DropdownMenuItem
+                                            onClick={() => onSetDefault(template.id)}
+                                            disabled={isDefault || loading}
+                                        >
+                                            <Star className="me-2 h-3.5 w-3.5" />
+                                            {isDefault
+                                                ? t('card.defaultSelected')
+                                                : t('card.makeDefault')}
+                                        </DropdownMenuItem>
+                                    </DropdownMenuContent>
+                                </DropdownMenu>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -506,13 +512,16 @@ function TemplateCard({
 export function TemplatesCatalog({
     kind,
     templates: initialTemplates,
+    loadFailed: initialLoadFailed = false,
     defaultTemplateId,
     forkTargets,
     customizationProviders,
     customizationAiProviders,
 }: TemplatesCatalogProps) {
     const t = useTranslations('dashboard.templates');
+    const answerOf = useAnswerOf();
     const [templates, setTemplates] = useState(initialTemplates);
+    const [loadFailed, setLoadFailed] = useState(initialLoadFailed);
     const [currentDefaultTemplateId, setCurrentDefaultTemplateId] = useState(defaultTemplateId);
     const [searchQuery, setSearchQuery] = useState('');
     const [filterMode, setFilterMode] = useState<FilterMode>('all');
@@ -630,7 +639,7 @@ export function TemplatesCatalog({
             if (transitions.length > 0) {
                 // Pick up the new `lastCustomizedAt` and any template fields
                 // refreshed by the agent run.
-                const refreshed = await refreshTemplates({ kind });
+                const refreshed = await answerOf(refreshTemplates({ kind }), { canRepeat: true });
                 if (!cancelled && refreshed.success) {
                     setTemplates(refreshed.templates.sort(compareTemplates));
                     setCurrentDefaultTemplateId(refreshed.defaultTemplateId);
@@ -644,7 +653,7 @@ export function TemplatesCatalog({
             cancelled = true;
             window.clearInterval(interval);
         };
-    }, [inFlightIdsKey, kind, t]);
+    }, [answerOf, inFlightIdsKey, kind, t]);
 
     const handleCustomizationStarted = ({ customization, template }: CustomizationStartedArgs) => {
         const summary = toCustomizationSummary(customization);
@@ -655,7 +664,7 @@ export function TemplatesCatalog({
             // takes over.
             setCustomizeTargetId(template.id);
             void (async () => {
-                const refreshed = await refreshTemplates({ kind });
+                const refreshed = await answerOf(refreshTemplates({ kind }), { canRepeat: true });
                 if (refreshed.success) {
                     setTemplates(
                         refreshed.templates
@@ -721,6 +730,8 @@ export function TemplatesCatalog({
     const activeDefaultTemplate = templates.find(
         (template) => template.id === currentDefaultTemplateId,
     );
+    const defaultTemplateName = activeDefaultTemplate?.name || t('stats.none');
+    const isFilteredEmpty = filteredTemplates.length === 0 && !loadFailed;
 
     const resetDialog = () => {
         setFormState(EMPTY_FORM);
@@ -744,7 +755,9 @@ export function TemplatesCatalog({
     const handleSetDefault = (templateId: string) => {
         startSavingDefault(() => {
             void (async () => {
-                const result = await setDefaultTemplate({ kind, templateId });
+                const result = await answerOf(setDefaultTemplate({ kind, templateId }), {
+                    canRepeat: true,
+                });
 
                 if (!result.success || !result.defaultTemplateId) {
                     toast.error(result.error || t('messages.defaultFailed'));
@@ -778,25 +791,30 @@ export function TemplatesCatalog({
         startAddingTemplate(() => {
             void (async () => {
                 const result = editingTemplate
-                    ? await updateCustomTemplate(editingTemplate.id, {
-                          kind,
-                          name: formState.name.trim() || undefined,
-                          description: formState.description.trim() || undefined,
-                          framework: formState.framework.trim() || undefined,
-                          previewImageUrl: formState.previewImageUrl.trim() || null,
-                          branch: formState.branch.trim() || undefined,
-                          betaBranch: formState.betaBranch.trim() || null,
-                      })
-                    : await addCustomTemplate({
-                          kind,
-                          repositoryUrl,
-                          name: formState.name.trim() || undefined,
-                          description: formState.description.trim() || undefined,
-                          framework: formState.framework.trim() || undefined,
-                          previewImageUrl: formState.previewImageUrl.trim() || undefined,
-                          branch: formState.branch.trim() || undefined,
-                          betaBranch: formState.betaBranch.trim() || undefined,
-                      });
+                    ? await answerOf(
+                          updateCustomTemplate(editingTemplate.id, {
+                              kind,
+                              name: formState.name.trim() || undefined,
+                              description: formState.description.trim() || undefined,
+                              framework: formState.framework.trim() || undefined,
+                              previewImageUrl: formState.previewImageUrl.trim() || null,
+                              branch: formState.branch.trim() || undefined,
+                              betaBranch: formState.betaBranch.trim() || null,
+                          }),
+                          { canRepeat: true },
+                      )
+                    : await answerOf(
+                          addCustomTemplate({
+                              kind,
+                              repositoryUrl,
+                              name: formState.name.trim() || undefined,
+                              description: formState.description.trim() || undefined,
+                              framework: formState.framework.trim() || undefined,
+                              previewImageUrl: formState.previewImageUrl.trim() || undefined,
+                              branch: formState.branch.trim() || undefined,
+                              betaBranch: formState.betaBranch.trim() || undefined,
+                          }),
+                      );
 
                 if (!result.success || !result.template) {
                     toast.error(
@@ -834,11 +852,13 @@ export function TemplatesCatalog({
 
         startForkingTemplate(() => {
             void (async () => {
-                const result = await forkTemplate({
-                    kind,
-                    templateId: forkDialogTemplate.id,
-                    targetOwner: forkTargetOwner,
-                });
+                const result = await answerOf(
+                    forkTemplate({
+                        kind,
+                        templateId: forkDialogTemplate.id,
+                        targetOwner: forkTargetOwner,
+                    }),
+                );
 
                 if (!result.success || !result.template || !result.defaultTemplateId) {
                     toast.error(result.error || t('messages.forkFailed'));
@@ -879,14 +899,16 @@ export function TemplatesCatalog({
 
         startArchivingTemplate(() => {
             void (async () => {
-                const result = await archiveCustomTemplate(archiveDialogTemplate.id, { kind });
+                const result = await answerOf(
+                    archiveCustomTemplate(archiveDialogTemplate.id, { kind }),
+                );
 
                 if (!result.success || !result.templateId) {
                     toast.error(result.error || t('messages.archiveFailed'));
                     return;
                 }
 
-                const refreshed = await refreshTemplates({ kind });
+                const refreshed = await answerOf(refreshTemplates({ kind }), { canRepeat: true });
                 if (refreshed.success) {
                     setTemplates(refreshed.templates.sort(compareTemplates));
                     setCurrentDefaultTemplateId(refreshed.defaultTemplateId);
@@ -906,7 +928,7 @@ export function TemplatesCatalog({
 
         startSyncingTemplate(() => {
             void (async () => {
-                const result = await syncCustomTemplateWithBase(syncDialogTemplate.id);
+                const result = await answerOf(syncCustomTemplateWithBase(syncDialogTemplate.id));
 
                 if (!result.success || !result.template) {
                     toast.error(result.error || t('messages.syncBaseFailed'));
@@ -930,7 +952,7 @@ export function TemplatesCatalog({
     const handleRefreshTemplates = () => {
         startRefreshingTemplates(() => {
             void (async () => {
-                const result = await refreshTemplates({ kind });
+                const result = await answerOf(refreshTemplates({ kind }), { canRepeat: true });
 
                 if (!result.success) {
                     toast.error(result.error || t('messages.refreshFailed'));
@@ -939,6 +961,7 @@ export function TemplatesCatalog({
 
                 setTemplates(result.templates.sort(compareTemplates));
                 setCurrentDefaultTemplateId(result.defaultTemplateId);
+                setLoadFailed(false);
                 toast.success(t('messages.refreshSuccess'));
             })();
         });
@@ -988,15 +1011,16 @@ export function TemplatesCatalog({
                     <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs bg-primary/10 text-primary border border-primary/20 max-w-[260px]">
                         <Star className="w-3 h-3 fill-current shrink-0" />
                         <span dir="auto" className="truncate">
-                            {activeDefaultTemplate?.name || t('stats.none')}
+                            {loadFailed && NOT_KNOWN}
+                            {!loadFailed && defaultTemplateName}
                         </span>
                     </span>
                 </div>
             </div>
 
             <div className="flex flex-col gap-3 mb-6">
-                <div className="flex flex-col @sm/main:flex-row gap-3">
-                    <div className="flex-1">
+                <div className="flex flex-wrap gap-3">
+                    <div className="min-w-60 flex-1">
                         <div className="relative">
                             <Search className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted dark:text-text-muted-dark" />
                             <Input
@@ -1008,7 +1032,7 @@ export function TemplatesCatalog({
                         </div>
                     </div>
 
-                    <div className="flex items-center gap-2 shrink-0">
+                    <div className="flex max-w-full flex-wrap items-center gap-2 shrink-0">
                         <Button
                             variant="ghost"
                             size="sm"
@@ -1059,14 +1083,16 @@ export function TemplatesCatalog({
                                         : 'bg-black/6 dark:bg-white/8 text-text-muted dark:text-white/80',
                                 )}
                             >
-                                {count}
+                                {loadFailed && NOT_KNOWN}
+                                {!loadFailed && count}
                             </span>
                         </button>
                     ))}
                 </div>
             </div>
 
-            {filteredTemplates.length === 0 ? (
+            {loadFailed && <PageListLoadFailed list="templates" className="mb-4" />}
+            {isFilteredEmpty && (
                 <EmptyState
                     icon={
                         <div className="p-4 bg-surface dark:bg-surface-dark rounded-full mb-4">
@@ -1090,7 +1116,8 @@ export function TemplatesCatalog({
                             : undefined
                     }
                 />
-            ) : (
+            )}
+            {filteredTemplates.length > 0 && (
                 <section className="grid grid-cols-1 gap-4 @lg/main:grid-cols-2 @4xl/main:grid-cols-3">
                     {filteredTemplates.map((template) => (
                         <TemplateCard

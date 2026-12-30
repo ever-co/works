@@ -36,6 +36,11 @@ export interface AiProviderTransport {
 	readonly baseUrl: string;
 	readonly apiKey: string;
 	readonly fetch: AiProviderFetch;
+	/**
+	 * True when `baseUrl` and `apiKey` also work without {@link fetch}, which then only adds
+	 * something (a second try on another model). A client that can't take a `fetch` may go without it.
+	 */
+	readonly fetchIsOptional?: boolean;
 }
 
 /**
@@ -512,7 +517,11 @@ export interface IAiProviderPlugin extends IPlugin {
 	 * check. MUST NOT spend a paid model call where the provider offers an
 	 * identity or catalogue endpoint.
 	 *
-	 * Optional. Absent → core falls back to `isAvailable(settings)`.
+	 * Optional. Absent → core falls back to `isAvailable(settings)`. The base
+	 * class brings one that makes the same test as `isAvailable`. A provider
+	 * error may be thrown: a 401 or 403 on it counts as a refused credential,
+	 * anything else as a check that could not run. For a provider that answers
+	 * 400 to an unknown key, return `rejected: true`, as the base class does.
 	 * `expiresAt` is reported only when the provider exposes the credential's
 	 * expiry.
 	 */

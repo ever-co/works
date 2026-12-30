@@ -13,6 +13,8 @@ import {
     type InboxItem,
     type InboxReplyOutcome,
 } from '@/lib/api/inbox.shared';
+import type { ReplyInboxInput } from '@/lib/api/inbox';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 import { replyToInboxItemAction } from '@/app/actions/dashboard/inbox';
 
 interface InboxReplyComposerProps {
@@ -30,6 +32,10 @@ interface InboxReplyComposerProps {
     onSendingChange?: (sending: boolean) => void;
     /** The API's verdict for a reply that went through. */
     onReplied: (outcome: InboxReplyOutcome) => void;
+    /** Other words for an option, by its id. Omitted = the words its sender gave it. */
+    optionLabels?: Readonly<Record<string, string>>;
+    /** Another way to send the answer. `null`: it was not taken, and the caller says why. */
+    send?: (answer: ReplyInboxInput) => Promise<InboxReplyOutcome | null>;
 }
 
 /**
@@ -48,6 +54,8 @@ export function InboxReplyComposer({
     requireReason = false,
     onSendingChange,
     onReplied,
+    optionLabels,
+    send,
 }: InboxReplyComposerProps) {
     const t = useTranslations('dashboard.inbox');
     const reasonHelperId = useId();
@@ -87,17 +95,21 @@ export function InboxReplyComposer({
         setIsSending(true);
         onSendingChange?.(true);
         try {
-            const outcome = await replyToInboxItemAction(item.id, {
+            const answer: ReplyInboxInput = {
                 ...(text ? { text } : {}),
                 ...(chosen ? { optionId: chosen } : {}),
                 ...(requireReason ? { requireReason: true } : {}),
-            });
+            };
+            const outcome = send
+                ? await send(answer)
+                : await replyToInboxItemAction(item.id, answer);
+            if (!outcome) return;
             setReplyText('');
             setOptionId(null);
             setOtherSelected(false);
             onReplied(outcome);
         } catch (error) {
-            toast.error(error instanceof Error ? error.message : t('toast.error'));
+            toast.error(readableErrorMessage(error, t('toast.error')));
         } finally {
             onSendingChange?.(false);
             setIsSending(false);
@@ -111,6 +123,7 @@ export function InboxReplyComposer({
         reasonMissing,
         replyText,
         requireReason,
+        send,
         t,
     ]);
 
@@ -143,7 +156,7 @@ export function InboxReplyComposer({
                             />
                             <span className="min-w-0">
                                 <span className="block text-sm text-text dark:text-text-dark">
-                                    {option.label}
+                                    {optionLabels?.[option.id] ?? option.label}
                                     {option.recommended && (
                                         <span className="ms-2 text-xs text-blue-700 dark:text-blue-300">
                                             {t('reply.recommended')}

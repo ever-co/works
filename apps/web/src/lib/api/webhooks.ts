@@ -121,6 +121,7 @@ export const webhooksAPI = {
             endpoint: `/webhooks/${encodeURIComponent(id)}/test`,
             data: {},
             wrapInData: false,
+            changesNothing: true,
         }),
     rotateSecret: async (id: string): Promise<WebhookWithSecret> =>
         serverMutation<WebhookWithSecret>({

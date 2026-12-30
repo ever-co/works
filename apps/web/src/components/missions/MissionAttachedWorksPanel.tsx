@@ -37,6 +37,7 @@ import {
     detachWorkFromMissionAction,
 } from '@/app/actions/dashboard/mission-works';
 import type { MissionWorkRelation, MissionWorkRelationDto } from '@/lib/api/missions';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 
 /**
  * PR-2 (domain-model evolution) — the explicit "Attached Works" panel
@@ -65,8 +66,8 @@ const RELATIONS: readonly MissionWorkRelation[] = [
 // bare `toLocaleDateString()` would format with the server's locale and
 // time zone on the SSR pass and the browser's on hydration, which is a
 // mismatch. `ShowDateTime` renders nothing until mounted.
-const formatAttachedAt = (date: string, locale: string) =>
-    new Date(date).toLocaleDateString(locale);
+const formatAttachedAt = (date: string, locale: string, timeZone: string | undefined) =>
+    new Date(date).toLocaleDateString(locale, { timeZone });
 
 export interface AttachableWorkOption {
     readonly id: string;
@@ -157,7 +158,7 @@ export function MissionAttachedWorksPanel({
                 setWorkDraft('');
                 toast.success(t('toasts.attached'));
             } catch (err) {
-                toast.error(err instanceof Error ? err.message : t('toasts.attachError'));
+                toast.error(readableErrorMessage(err, t('toasts.attachError')));
             }
         });
     };
@@ -184,8 +185,8 @@ export function MissionAttachedWorksPanel({
             } catch (err) {
                 // Surfaced inside the dialog as well as the toast, so the
                 // failure sits next to the button that caused it.
-                setDetachError(err instanceof Error ? err.message : t('detachDialog.error'));
-                toast.error(err instanceof Error ? err.message : t('toasts.detachError'));
+                setDetachError(readableErrorMessage(err, t('detachDialog.error')));
+                toast.error(readableErrorMessage(err, t('toasts.detachError')));
             }
         });
     };

@@ -1,4 +1,4 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger, Optional } from '@nestjs/common';
 import pMap from 'p-map';
 import type { z } from 'zod';
 import type { ItemData } from '@ever-works/contracts';
@@ -12,6 +12,8 @@ import type {
     WorkReference,
 } from '@ever-works/plugin';
 import { AiFacadeService } from '../../facades/ai.facade';
+import { kbGenerationPrompt } from '../../services/kb-generation-prompt';
+import { KnowledgeBaseService } from '../../services/knowledge-base.service';
 import {
     isGenerationCancelledError,
     throwIfGenerationCancelled,
@@ -36,6 +38,7 @@ import {
     buildWebsitePageBodyPrompt,
     buildWebsitePagePlanPrompt,
     buildWebsiteSiteCopyPrompt,
+    withWorkDocuments,
     type SitePromptContext,
 } from './site-content.prompts';
 import {
@@ -53,6 +56,7 @@ import {
     SITE_FEATURE_ICONS,
     type SiteContent,
 } from './site-content.types';
+import type { SiteCopy } from './site-copy-marks';
 
 /** Posts written by the first generation of a blog. */
 export const BLOG_FIRST_RUN_POSTS = 5;
@@ -153,6 +157,11 @@ export interface SiteContentGenerationOptions {
      */
     hasSiteContent?: boolean;
     /**
+     * The parts of a landing page's copy a person changed. They stay as they are, so the model is
+     * told to write the other parts to go with them.
+     */
+    keptCopy?: SiteCopy;
+    /**
      * How many posts, pages or articles this run writes, in place of the
      * built-in first-run / update-run count: the `works.yml`
      * `spec.generation.posts_per_run` of a blog, `pages_per_run` of a website
@@ -163,6 +172,14 @@ export interface SiteContentGenerationOptions {
     onProgress?: (progress: PipelineProgress) => void;
     onLogEntry?: (log: GenerationStepLog) => void;
     signal?: AbortSignal;
+}
+
+/** What every model call of one run shares. */
+interface WriterCall {
+    request: GenerationRequest;
+    facadeOptions: FacadeOptions;
+    /** The text of the Work's documents; `undefined` when it has none. */
+    documents: string | undefined;
 }
 
 interface StepReporter {
@@ -191,7 +208,12 @@ interface StepReporter {
 export class SiteContentGeneratorService {
     private readonly logger = new Logger(SiteContentGeneratorService.name);
 
-    constructor(private readonly aiFacade: AiFacadeService) {}
+    constructor(
+        private readonly aiFacade: AiFacadeService,
+        // Optional like in the pipeline executors: without it the content is
+        // written from the brief alone.
+        @Optional() private readonly knowledgeBaseService?: KnowledgeBaseService,
+    ) {}
 
     async generate(
         profile: SiteContentProfile,
@@ -216,8 +238,9 @@ export class SiteContentGeneratorService {
 
     /**
      * A landing page is its copy: one model call for every section, stored as
-     * `site.yml`. It has no items, so every run (first or update) rewrites the
-     * copy from the current brief.
+     * `site.yml`. It has no items, so every run (first or update) writes the
+     * copy from the current brief. What a person changed since the last run is
+     * put back over it when it is stored (`mergeKeptParts`).
      */
     private async generateLandingPage(
         work: WorkReference,
@@ -227,20 +250,21 @@ export class SiteContentGeneratorService {
         const startedAt = Date.now();
         const totalSteps = 1;
         const report = this.reporter(totalSteps, options);
-        const facadeOptions: FacadeOptions = { userId: work.user?.id, workId: work.id };
         const context: SitePromptContext = {
             prompt: request.prompt,
             workName: request.name || work.name,
             workDescription: work.description,
+            keptCopy: options.keptCopy,
         };
         const name = 'Landing page copy';
         try {
             report.start(0, name, 'Writing the landing page');
+            const call = await this.writerCall(work, request);
+            throwIfGenerationCancelled(options.signal);
             const copy = await this.ask(
                 buildLandingSiteCopyPrompt(context, SITE_FEATURE_ICONS),
                 siteCopySchema,
-                request,
-                facadeOptions,
+                call,
                 'complex',
             );
             const siteContent = buildSiteContent(
@@ -308,7 +332,6 @@ export class SiteContentGeneratorService {
         // Site copy, plan, then one step per entry.
         const totalSteps = (writeCopy ? 1 : 0) + 1 + entryCount;
         const report = this.reporter(totalSteps, options);
-        const facadeOptions: FacadeOptions = { userId: work.user?.id, workId: work.id };
         const context: SitePromptContext = {
             prompt: request.prompt,
             workName: request.name || work.name,
@@ -317,6 +340,9 @@ export class SiteContentGeneratorService {
         let stepIndex = 0;
 
         try {
+            const call = await this.writerCall(work, request);
+            throwIfGenerationCancelled(options.signal);
+
             // 1. The site copy, on a first run (or with no `site.yml` yet): an
             //    update run adds entries and leaves the stored copy as it is.
             let siteContent: SiteContent | undefined;
@@ -327,8 +353,7 @@ export class SiteContentGeneratorService {
                 const copy = await this.ask(
                     spec.copyPrompt(context, SITE_FEATURE_ICONS),
                     spec.copySchema,
-                    request,
-                    facadeOptions,
+                    call,
                     'medium',
                 );
                 siteContent = buildSiteContent(profile, copy, context.workName || work.slug);
@@ -356,8 +381,7 @@ export class SiteContentGeneratorService {
                         : [],
                 ),
                 entryPlanSchema,
-                request,
-                facadeOptions,
+                call,
                 'medium',
             );
             const planned = selectPlannedEntries(plan, existingSlugs, entryCount);
@@ -379,8 +403,7 @@ export class SiteContentGeneratorService {
                         const body = await this.ask(
                             spec.bodyPrompt(context, entry),
                             entryBodySchema,
-                            request,
-                            facadeOptions,
+                            call,
                             'complex',
                         );
                         const item = buildEntryItem(
@@ -458,17 +481,58 @@ export class SiteContentGeneratorService {
         }
     }
 
+    private async writerCall(work: WorkReference, request: GenerationRequest): Promise<WriterCall> {
+        const facadeOptions: FacadeOptions = { userId: work.user?.id, workId: work.id };
+        const documents = await this.workDocumentsSafe(work, request);
+        return { request, facadeOptions, documents };
+    }
+
+    /**
+     * The Work's Knowledge Base for this run, the files attached to its start
+     * included: the same documents and the same size limit as the item pipelines
+     * (`FullPipelineExecutorService.resolveKbContextSafe`). Documents that cannot be
+     * read cost the run their text, never the run.
+     */
+    private async workDocumentsSafe(
+        work: WorkReference,
+        request: GenerationRequest,
+    ): Promise<string | undefined> {
+        if (!this.knowledgeBaseService) {
+            this.logger.warn(
+                `No KnowledgeBaseService in this process for work "${work.slug}". Writing from the brief alone.`,
+            );
+            return undefined;
+        }
+        try {
+            const bundle = await this.knowledgeBaseService.resolveContext(work.id, {
+                query: request.prompt,
+                documentIds: request.knowledgeDocumentIds,
+            });
+            return kbGenerationPrompt(bundle);
+        } catch (error) {
+            this.logger.warn(
+                `The Knowledge Base of work "${work.slug}" could not be read: ${errorMessage(error)}. Writing from the brief alone.`,
+            );
+            return undefined;
+        }
+    }
+
     private async ask<T>(
         prompt: string,
         schema: z.ZodType<T>,
-        request: GenerationRequest,
-        facadeOptions: FacadeOptions,
+        call: WriterCall,
         complexity: 'simple' | 'medium' | 'complex',
     ): Promise<T> {
+        const { request, facadeOptions, documents } = call;
         const routing = request.aiModel
             ? { modelOverride: request.aiModel, complexity }
             : { complexity };
-        const response = await this.aiFacade.askJson(prompt, schema, { routing }, facadeOptions);
+        const response = await this.aiFacade.askJson(
+            withWorkDocuments(prompt, documents),
+            schema,
+            { routing },
+            facadeOptions,
+        );
         return response.result;
     }
 

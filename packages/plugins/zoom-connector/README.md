@@ -22,8 +22,9 @@ Zoom connector for the Ever Works platform (Wave 8, Meetings v1 — transcript-f
   `backfill()` method on the `event-source` capability runs the same sweep
   out-of-band over an EXPLICIT window, so history can be imported at any time
   instead of only as a side effect of the first pull's `backfillDays`. One call
-  fetches one page and hands back a cursor, so the per-phase page bound still
-  applies. Re-delivery is free — the ingest pipeline dedupes on
+  fetches one page and hands back a cursor, and the caller decides how many
+  pages it asks for. A person starts it with **Bring in older items** in the
+  connector's settings. Re-delivery is free — the ingest pipeline dedupes on
   `(source, sourceEventId)`.
 
 ## Settings

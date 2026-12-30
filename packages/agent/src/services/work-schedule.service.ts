@@ -6,10 +6,11 @@ import {
     Optional,
 } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
-import { WorkSchedule } from '@src/entities/work-schedule.entity';
+import { WorkSchedule, WorkSchedulePauseReason } from '@src/entities/work-schedule.entity';
 import { WorkScheduleRepository } from '@src/database/repositories/work-schedule.repository';
 import { WorkRepository } from '@src/database/repositories/work.repository';
 import { WorkOwnershipService } from './work-ownership.service';
+import { nextWorkCadenceRun } from './work-schedule-cadence';
 import { SubscriptionService } from '@src/subscriptions/subscription.service';
 import { WorkScheduleDto, WorkScheduleAllowedCadence, UpdateWorkScheduleDto } from '@src/dto';
 import { User } from '@src/entities/user.entity';
@@ -33,6 +34,10 @@ import { WorksConfigSyncRequestedEvent, type WorksConfigSyncReason } from '@src/
 import { supportsWorkSourceSync } from '@src/import/source-sync-support';
 import { assertNotRepositoryWork } from '@src/works/repository-work-guard';
 import { assertNotAppWork } from '@src/works/app-work-guard';
+
+type PauseCause = Pick<WorkSchedule, 'pausedReason' | 'pausedAt'>;
+
+const NOT_PAUSED: PauseCause = { pausedReason: null, pausedAt: null };
 
 type WorkScheduleReadiness = {
     featureEnabled: boolean;
@@ -127,7 +132,15 @@ export class WorkScheduleService {
         const billingMode =
             dto.billingMode || existing?.billingMode || WorkScheduleBillingMode.SUBSCRIPTION;
 
-        if (this.subscriptionService.requiresUsageBilling(cadence, plan, billingMode)) {
+        // Switching off never depends on the plan: a schedule the plan no longer covers has to be
+        // stoppable without a new cadence or a new billing mode first.
+        const choosesNewTiming = this.choosesNewTiming(existing, { cadence, billingMode });
+        const isPlanAsked = enable || choosesNewTiming;
+
+        if (
+            isPlanAsked &&
+            this.subscriptionService.requiresUsageBilling(cadence, plan, billingMode)
+        ) {
             throw new BadRequestException({
                 status: 'error',
                 message:
@@ -140,7 +153,10 @@ export class WorkScheduleService {
             existing?.maxFailureBeforePause ??
             config.subscriptions.getMaxFailureBeforePause();
 
-        if (maxFailureBeforePause < 1 || maxFailureBeforePause > 10) {
+        const isLimitAsked = enable || dto.maxFailureBeforePause !== undefined;
+        const isLimitOutOfRange = maxFailureBeforePause < 1 || maxFailureBeforePause > 10;
+
+        if (isLimitAsked && isLimitOutOfRange) {
             throw new BadRequestException('maxFailureBeforePause must be between 1 and 10');
         }
 
@@ -155,7 +171,8 @@ export class WorkScheduleService {
                 : (existing?.providerOverrides ?? importedProviderOverrides);
 
         if (providerOverrides) {
-            this.validateProviderOverrides(providerOverrides);
+            const alreadyStored = enable ? null : existing?.providerOverrides;
+            this.validateProviderOverrides(providerOverrides, alreadyStored);
         }
 
         const creatingOrActivating =
@@ -191,11 +208,15 @@ export class WorkScheduleService {
             shouldRecalculateNextRun,
         });
 
+        const pauseCause = this.pauseCauseAfterUpdate(status, existing);
+
         const schedule = await this.scheduleRepository.upsert(work.id, {
             userId: user.id,
             cadence,
             billingMode,
             status,
+            pausedReason: pauseCause.pausedReason,
+            pausedAt: pauseCause.pausedAt,
             maxFailureBeforePause,
             alwaysCreatePullRequest,
             providerOverrides,
@@ -222,6 +243,8 @@ export class WorkScheduleService {
 
         const updated = await this.scheduleRepository.upsert(work.id, {
             status: WorkScheduleStatus.CANCELED,
+            pausedReason: null,
+            pausedAt: null,
             cadence: null,
             nextRunAt: null,
             billingMode: WorkScheduleBillingMode.SUBSCRIPTION,
@@ -241,6 +264,7 @@ export class WorkScheduleService {
         return this.toDto(updated, allowances, plan.code, subscriptionsEnabled, readiness);
     }
 
+    /** Stops a schedule whose Work's settings cannot be read, and tells its owner. */
     async pauseSchedule(scheduleId: string) {
         this.ensureSchedulingEnabled();
         const schedule = await this.scheduleRepository.findByIdForDispatch(scheduleId);
@@ -248,8 +272,27 @@ export class WorkScheduleService {
             return;
         }
 
-        await this.scheduleRepository.updateById(scheduleId, {
+        // The first cause stays: the failure that led here may have paused it, or a person did.
+        if (schedule.status === WorkScheduleStatus.PAUSED) {
+            return;
+        }
+
+        await this.stopSchedule(schedule, WorkSchedulePauseReason.SOURCE);
+        await this.tellSchedulePaused(
+            schedule,
+            'The settings of its last update could not be read. Run an update by hand, then resume it.',
+        );
+    }
+
+    /** Pauses a schedule without a person, and keeps why. */
+    private async stopSchedule(
+        schedule: WorkSchedule,
+        reason: WorkSchedulePauseReason,
+    ): Promise<void> {
+        await this.scheduleRepository.updateById(schedule.id, {
             status: WorkScheduleStatus.PAUSED,
+            pausedReason: reason,
+            pausedAt: new Date(),
             nextRunAt: null,
         });
 
@@ -258,6 +301,50 @@ export class WorkScheduleService {
             status: WorkScheduleStatus.PAUSED,
             nextRunAt: null,
         });
+    }
+
+    /** Best-effort: the pause stands even when its notice cannot be written. */
+    private async tellSchedulePaused(schedule: WorkSchedule, reason: string): Promise<void> {
+        if (!this.notificationService) {
+            return;
+        }
+
+        try {
+            const work = await this.workRepository.findById(schedule.workId);
+            if (!work) {
+                return;
+            }
+            await this.notificationService.notifySchedulePaused(
+                schedule.userId,
+                schedule.workId,
+                work.name,
+                reason,
+            );
+        } catch (error) {
+            this.logger.warn(`No notice for the paused schedule ${schedule.id}: ${String(error)}`);
+        }
+    }
+
+    /**
+     * Who switches a schedule off is its cause. A save of a schedule that already stands still
+     * keeps the cause it has, so changing a setting does not hide that the plan stopped it.
+     */
+    private pauseCauseAfterUpdate(
+        status: WorkScheduleStatus,
+        existing: WorkSchedule | null,
+    ): PauseCause {
+        if (status !== WorkScheduleStatus.PAUSED) {
+            return NOT_PAUSED;
+        }
+
+        if (existing?.status === WorkScheduleStatus.PAUSED) {
+            return {
+                pausedReason: existing.pausedReason ?? null,
+                pausedAt: existing.pausedAt ?? null,
+            };
+        }
+
+        return { pausedReason: WorkSchedulePauseReason.PERSON, pausedAt: new Date() };
     }
 
     async markRunDispatched(scheduleId: string): Promise<WorkSchedule | null> {
@@ -401,14 +488,22 @@ export class WorkScheduleService {
         });
         const lastRunStatus = preserveExistingNextRun ? null : GenerateStatusType.ERROR;
 
-        await this.scheduleRepository.updateById(schedule.id, {
+        const change: Partial<WorkSchedule> = {
             failureCount,
             lastRunStatus,
             lastRunAt: new Date(),
             status: reachedLimit ? WorkScheduleStatus.PAUSED : schedule.status,
             scheduledFor: null,
             nextRunAt,
-        });
+        };
+
+        // A person may have paused it while the run was going: that stays their pause.
+        if (reachedLimit && schedule.status === WorkScheduleStatus.ACTIVE) {
+            change.pausedReason = WorkSchedulePauseReason.FAILURES;
+            change.pausedAt = new Date();
+        }
+
+        await this.scheduleRepository.updateById(schedule.id, change);
 
         await this.syncWork(schedule.workId, {
             ...schedule,
@@ -423,15 +518,10 @@ export class WorkScheduleService {
                 `Schedule ${schedule.id} paused after ${failureCount} failures${reason ? `: ${reason}` : ''}`,
             );
 
-            const work = await this.workRepository.findById(schedule.workId);
-            if (work && this.notificationService) {
-                await this.notificationService.notifySchedulePaused(
-                    schedule.userId,
-                    schedule.workId,
-                    work.name,
-                    reason || `Paused after ${failureCount} consecutive failures`,
-                );
-            }
+            await this.tellSchedulePaused(
+                schedule,
+                reason || `Paused after ${failureCount} consecutive failures`,
+            );
         }
     }
 
@@ -526,6 +616,20 @@ export class WorkScheduleService {
         }
 
         return existing.status === WorkScheduleStatus.ACTIVE;
+    }
+
+    /** The form sends every field, so a value that equals the stored one is not a new choice. */
+    private choosesNewTiming(
+        existing: WorkSchedule | null,
+        requested: { cadence: WorkScheduleCadence; billingMode: WorkScheduleBillingMode },
+    ): boolean {
+        if (!existing) {
+            return true;
+        }
+
+        const isNewCadence = existing.cadence !== requested.cadence;
+        const isNewBillingMode = existing.billingMode !== requested.billingMode;
+        return isNewCadence || isNewBillingMode;
     }
 
     private resolveNextRunAfterScheduleUpdate(options: {
@@ -639,27 +743,11 @@ export class WorkScheduleService {
                 `Pausing schedule ${schedule.id} for user ${user.id}. Plan limit exceeded (${activeCount}/${plan.maxWorks}).`,
             );
 
-            await this.scheduleRepository.updateById(schedule.id, {
-                status: WorkScheduleStatus.PAUSED,
-                nextRunAt: null,
-            });
-
-            await this.syncWork(schedule.workId, {
-                ...schedule,
-                status: WorkScheduleStatus.PAUSED,
-                nextRunAt: null,
-            });
-
-            // Publish notification for schedule paused due to plan limit
-            const work = await this.workRepository.findById(schedule.workId);
-            if (work && this.notificationService) {
-                await this.notificationService.notifySchedulePaused(
-                    schedule.userId,
-                    schedule.workId,
-                    work.name,
-                    `Plan limit exceeded. Your ${plan.displayName} plan allows ${plan.maxWorks} active schedules.`,
-                );
-            }
+            await this.stopSchedule(schedule, WorkSchedulePauseReason.PLAN);
+            await this.tellSchedulePaused(
+                schedule,
+                `Plan limit exceeded. Your ${plan.displayName} plan allows ${plan.maxWorks} active schedules.`,
+            );
 
             return false;
         }
@@ -672,15 +760,11 @@ export class WorkScheduleService {
             this.logger.warn(
                 `Pausing schedule ${schedule.id} for user ${user.id}. Cadence ${schedule.cadence} no longer allowed on plan.`,
             );
-            await this.scheduleRepository.updateById(schedule.id, {
-                status: WorkScheduleStatus.PAUSED,
-                nextRunAt: null,
-            });
-            await this.syncWork(schedule.workId, {
-                ...schedule,
-                status: WorkScheduleStatus.PAUSED,
-                nextRunAt: null,
-            });
+            await this.stopSchedule(schedule, WorkSchedulePauseReason.PLAN);
+            await this.tellSchedulePaused(
+                schedule,
+                `Your ${plan.displayName} plan does not include its cadence. Choose another cadence or pay-per-use, then resume it.`,
+            );
             return false;
         }
 
@@ -693,38 +777,7 @@ export class WorkScheduleService {
             next.setMinutes(next.getMinutes() + delayMinutes);
         }
 
-        switch (cadence) {
-            case WorkScheduleCadence.HOURLY:
-                // Snap to the start of the current hour, then advance by one hour.
-                // This prevents drift when generation time varies and keeps runs
-                // aligned to clean hour boundaries (e.g. 14:00, 15:00, 16:00).
-                next.setMinutes(0, 0, 0);
-                next.setHours(next.getHours() + 1);
-                break;
-            case WorkScheduleCadence.EVERY_3_HOURS:
-                next.setMinutes(0, 0, 0);
-                next.setHours(next.getHours() + 3);
-                break;
-            case WorkScheduleCadence.EVERY_8_HOURS:
-                next.setMinutes(0, 0, 0);
-                next.setHours(next.getHours() + 8);
-                break;
-            case WorkScheduleCadence.EVERY_12_HOURS:
-                next.setMinutes(0, 0, 0);
-                next.setHours(next.getHours() + 12);
-                break;
-            case WorkScheduleCadence.DAILY:
-                next.setDate(next.getDate() + 1);
-                break;
-            case WorkScheduleCadence.WEEKLY:
-                next.setDate(next.getDate() + 7);
-                break;
-            case WorkScheduleCadence.MONTHLY:
-                next.setMonth(next.getMonth() + 1);
-                break;
-        }
-
-        return next;
+        return nextWorkCadenceRun(cadence, next);
     }
 
     private toDto(
@@ -736,6 +789,7 @@ export class WorkScheduleService {
     ): WorkScheduleDto {
         return {
             status: schedule?.status ?? WorkScheduleStatus.DISABLED,
+            pausedReason: schedule?.pausedReason ?? null,
             featureEnabled: readiness.featureEnabled,
             canEnable: readiness.canEnable,
             blockingCode: readiness.blockingCode,
@@ -848,7 +902,11 @@ export class WorkScheduleService {
         });
     }
 
-    private validateProviderOverrides(overrides: ProvidersDto): void {
+    /** `alreadyStored`: choices made earlier, which are not checked again. */
+    private validateProviderOverrides(
+        overrides: ProvidersDto,
+        alreadyStored?: ProvidersDto | null,
+    ): void {
         const dtoFields = (
             Object.values(SELECTABLE_PROVIDER_CATEGORIES) as Array<{
                 uiKey: keyof ProvidersDto;
@@ -856,7 +914,8 @@ export class WorkScheduleService {
         ).map((category) => category.uiKey);
         for (const field of dtoFields) {
             const pluginId = overrides[field];
-            if (pluginId) {
+            const isStoredChoice = alreadyStored?.[field] === pluginId;
+            if (pluginId && !isStoredChoice) {
                 const registered = this.pluginRegistry.get(pluginId);
                 if (!registered) {
                     throw new BadRequestException(

@@ -1,6 +1,7 @@
 import { getLocale } from 'next-intl/server';
 import { redirect } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
+import { inCurrentWorkspace } from '@/lib/current-workspace';
 
 /**
  * `/agents/sessions/[runId]` — RETIRED as a path. The session drill-in now
@@ -18,5 +19,5 @@ export default async function AgentSessionDetailRedirect({
 }) {
     const { runId } = await params;
     const locale = await getLocale();
-    redirect({ href: ROUTES.DASHBOARD_AGENT_SESSION(runId), locale });
+    redirect({ href: await inCurrentWorkspace(ROUTES.DASHBOARD_AGENT_SESSION(runId)), locale });
 }

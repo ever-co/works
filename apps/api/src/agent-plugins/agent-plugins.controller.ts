@@ -4,11 +4,14 @@ import {
     Controller,
     Delete,
     Get,
+    Header,
     HttpCode,
+    HttpStatus,
     Param,
     ParseUUIDPipe,
     Post,
     Query,
+    StreamableFile,
 } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
@@ -17,6 +20,7 @@ import {
     AgentPluginInstallService,
     AgentPluginPackageCatalogService,
     AgentPluginUpdateService,
+    SkillPackageService,
     loadedPackages,
     rejectedPackages,
     scanConfiguredPackages,
@@ -24,8 +28,10 @@ import {
 } from '@ever-works/agent/agent-plugins';
 import { CurrentUser } from '../auth/decorators/user.decorator';
 import type { AuthenticatedUser } from '../auth/types/auth.types';
+import { ScopeContextService } from '../scope/scope-context.service';
 import {
     DescriptorQueryDto,
+    ExportSkillPackageDto,
     InstallAgentPluginPackageDto,
     ListAgentPluginPackagesQueryDto,
 } from './dto/agent-plugin.dto';
@@ -55,6 +61,8 @@ export class AgentPluginsController {
         private readonly installer: AgentPluginInstallService,
         private readonly updateService: AgentPluginUpdateService,
         private readonly exporter: AgentPluginExportService,
+        private readonly skillPackages: SkillPackageService,
+        private readonly scopeContext: ScopeContextService,
     ) {}
 
     @Get()
@@ -194,6 +202,29 @@ export class AgentPluginsController {
     ) {
         const row = await this.installer.install(toAcquireInput(body), { userId: auth.userId });
         return { id: row.id, name: row.name, version: row.version, source: row.source };
+    }
+
+    @Post('export')
+    @ApiOperation({
+        summary: 'Download your own skills as one package',
+        description:
+            'Answers a zip that any client of the standard can install: plugin.json, one directory per skill and its companion files. Every skill must be one the caller can see in the current workspace, otherwise the answer is 404. A name the standard refuses answers 400 with the reason and a suggested name.',
+    })
+    @HttpCode(HttpStatus.OK)
+    @Header('Cache-Control', 'private, no-store')
+    @Header('X-Content-Type-Options', 'nosniff')
+    @Throttle({ long: { limit: 20, ttl: 60_000 } })
+    async exportSkills(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Body() body: ExportSkillPackageDto,
+    ): Promise<StreamableFile> {
+        const scope = this.scopeContext.getScope();
+        const built = await this.skillPackages.build(auth.userId, body, scope);
+        return new StreamableFile(built.zip, {
+            type: 'application/zip',
+            disposition: `attachment; filename="${built.filename}"`,
+            length: built.zip.length,
+        });
     }
 
     @Post(':id/resync')

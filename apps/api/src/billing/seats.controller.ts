@@ -24,6 +24,12 @@ import {
     SeatsService,
     type SeatsView,
 } from '@ever-works/agent/subscriptions';
+import {
+    BILLING_ERROR_CODES,
+    billingRefusal,
+    codedProviderFailure,
+    codeOfProviderError,
+} from './billing-error-code';
 import { UpdateSeatsDto } from './dto/seats.dto';
 
 /**
@@ -100,16 +106,20 @@ export class SeatsController {
 /** Stable-named domain errors → HTTP statuses (never an unmapped 500). */
 function mapSeatsError(error: unknown): unknown {
     if (error instanceof BillingProviderNotConfiguredError) {
-        return new ServiceUnavailableException((error as Error).message);
+        return billingRefusal(
+            ServiceUnavailableException,
+            error,
+            BILLING_ERROR_CODES.notConfigured,
+        );
     }
     if (error instanceof SeatsBelowUsageError) {
-        return new BadRequestException((error as Error).message);
+        return billingRefusal(BadRequestException, error, BILLING_ERROR_CODES.seatsBelowUsage);
     }
     if (error instanceof SeatsNotPurchasableError) {
-        return new ConflictException((error as Error).message);
+        return billingRefusal(ConflictException, error, BILLING_ERROR_CODES.seatsNotPurchasable);
     }
     if (error instanceof BillingProviderError) {
-        return new ConflictException((error as Error).message);
+        return billingRefusal(ConflictException, error, codeOfProviderError(error));
     }
-    return error;
+    return codedProviderFailure(error);
 }

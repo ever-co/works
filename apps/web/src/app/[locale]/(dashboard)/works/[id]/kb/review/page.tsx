@@ -3,6 +3,10 @@ import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { workAPI } from '@/lib/api';
 import { kbAPI } from '@/lib/api/kb';
+import { loadErrorText } from '@/lib/api/load-error-text';
+import { ROUTES } from '@/lib/constants';
+import { canEdit } from '@/lib/permissions';
+import { notFoundOrThrow } from '@/lib/api/not-found-or-throw';
 import { WorkbenchShell } from '@/components/kb/workbench/WorkbenchShell';
 import { WorkbenchUploadCoordinator } from '@/components/kb/workbench/WorkbenchUploadCoordinator';
 import { KbSearchPalette } from '@/components/kb/workbench/KbSearchPalette';
@@ -33,12 +37,15 @@ type Params = { params: Promise<{ id: string; locale: string }> };
  */
 export default async function WorkKnowledgeBaseReviewPage({ params }: Params) {
     const { id } = await params;
+    const t = await getTranslations('dashboard.workDetail.kb');
 
+    let mayEdit = false;
     try {
         const workResponse = await workAPI.get(id);
         if (!workResponse?.work) notFound();
-    } catch {
-        notFound();
+        mayEdit = canEdit(workResponse.work.userRole);
+    } catch (error) {
+        notFoundOrThrow(error);
     }
 
     let documents: KbDocumentDto[] = [];
@@ -48,14 +55,18 @@ export default async function WorkKnowledgeBaseReviewPage({ params }: Params) {
         documents = result.items ?? [];
     } catch (err) {
         console.error('[kb-review] failed to pre-fetch proposed KB documents:', err);
-        error = err instanceof Error ? err.message : 'Failed to load the review queue';
+        error = await loadErrorText(err);
     }
 
     return (
         <>
             <KbSearchPalette workId={id} />
             <WorkbenchShell
-                left={<WorkbenchUploadCoordinator workId={id} />}
+                backToList={{
+                    href: ROUTES.DASHBOARD_WORK_KB(id),
+                    label: t('workbench.backToList'),
+                }}
+                left={<WorkbenchUploadCoordinator workId={id} canCreateDocument={mayEdit} />}
                 center={
                     <div className="flex flex-col gap-4">
                         {/* Memory upgrades M10 — the health panel sits ABOVE

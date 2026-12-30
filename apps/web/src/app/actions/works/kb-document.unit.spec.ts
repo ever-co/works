@@ -3,16 +3,19 @@ import { describe, expect, it, vi, beforeEach } from 'vitest';
 // Mock the server-only kbAPI helpers + the next/cache revalidator so
 // the server action runs as a pure unit. Mocks live in `vi.hoisted`
 // so they're available before vitest hoists the `vi.mock` factories.
-const { getInheritedDocumentMock, createDocumentMock, revalidatePathMock } = vi.hoisted(() => ({
-    getInheritedDocumentMock: vi.fn(),
-    createDocumentMock: vi.fn(),
-    revalidatePathMock: vi.fn(),
-}));
+const { getInheritedDocumentMock, createDocumentMock, updateDocumentMock, revalidatePathMock } =
+    vi.hoisted(() => ({
+        getInheritedDocumentMock: vi.fn(),
+        updateDocumentMock: vi.fn(),
+        createDocumentMock: vi.fn(),
+        revalidatePathMock: vi.fn(),
+    }));
 
 vi.mock('@/lib/api/kb', () => ({
     kbAPI: {
         getInheritedDocument: getInheritedDocumentMock,
         createDocument: createDocumentMock,
+        updateDocument: updateDocumentMock,
     },
 }));
 vi.mock('next/cache', () => ({ revalidatePath: revalidatePathMock }));
@@ -36,7 +39,11 @@ vi.mock('@/lib/api/server-api', () => ({
     },
 }));
 
-import { overrideInheritedKbDocumentAction } from './kb-document';
+import {
+    createKbDocumentAction,
+    overrideInheritedKbDocumentAction,
+    updateKbDocumentAction,
+} from './kb-document';
 // The pure error mapper lives in its own module (a `'use server'` file may
 // only export async actions), so import it directly for unit testing.
 import { toSafeActionError } from './kb-document-error';
@@ -216,6 +223,67 @@ describe('overrideInheritedKbDocumentAction (row 38d)', () => {
     });
 });
 
+describe('createKbDocumentAction', () => {
+    beforeEach(() => {
+        vi.clearAllMocks();
+        createDocumentMock.mockImplementation(async (_workId, input) => ({
+            id: 'doc-1',
+            path: input.path,
+        }));
+    });
+
+    it('makes the path from the letters and digits of the title', async () => {
+        const result = await createKbDocumentAction({
+            workId: 'work-1',
+            class: 'brand',
+            title: 'Brand voice, part 2',
+        });
+
+        expect(result.data?.path).toBe('brand/brand-voice-part-2.md');
+    });
+
+    it('writes a Cyrillic title in Latin letters', async () => {
+        const result = await createKbDocumentAction({
+            workId: 'work-1',
+            class: 'brand',
+            title: 'Заметки',
+        });
+
+        expect(result.data?.path).toBe('brand/zametki.md');
+    });
+
+    it.each(['メモ', 'ملاحظات', 'บันทึก'])(
+        'creates a document with the title "%s"',
+        async (title) => {
+            const result = await createKbDocumentAction({
+                workId: 'work-1',
+                class: 'brand',
+                title,
+            });
+
+            expect(result.success).toBe(true);
+            expect(createDocumentMock).toHaveBeenCalledWith(
+                'work-1',
+                expect.objectContaining({
+                    title,
+                    path: expect.stringMatching(/^brand\/document-[a-z0-9]+\.md$/),
+                }),
+            );
+        },
+    );
+
+    it('still asks for a title', async () => {
+        const result = await createKbDocumentAction({
+            workId: 'work-1',
+            class: 'brand',
+            title: '   ',
+        });
+
+        expect(result.success).toBe(false);
+        expect(createDocumentMock).not.toHaveBeenCalled();
+    });
+});
+
 describe('toSafeActionError (EW-718 info-leak guard)', () => {
     const RAW = 'Internal: connection to postgres://kb_user@10.0.3.4:5432 refused';
     const FALLBACK = 'Failed to save document';
@@ -271,5 +339,30 @@ describe('toSafeActionError (EW-718 info-leak guard)', () => {
                 'postgres',
             );
         }
+    });
+});
+
+describe('updateKbDocumentAction, a refused save', () => {
+    it.each([
+        ['the text changed meanwhile', 409, 'KbContentConflict', 'conflict'],
+        ['the path is taken', 409, 'KbPathTaken', 'pathTaken'],
+        ['the document is locked', 403, 'KbDocumentLocked', 'locked'],
+        ['the person may only read', 403, undefined, 'forbidden'],
+        ['the person is signed out', 401, undefined, 'signedOut'],
+        ['the server failed', 500, undefined, undefined],
+    ])('names the reason: %s', async (_name, status, code, problem) => {
+        vi.spyOn(console, 'error').mockImplementationOnce(() => undefined);
+        updateDocumentMock.mockRejectedValueOnce(new ApiResponseError('raw', status, code));
+
+        const result = await updateKbDocumentAction({
+            workId: 'work-1',
+            docId: 'doc-1',
+            body: { body: 'mine' },
+            baseContentHash: 'old',
+        });
+
+        expect(result.success).toBe(false);
+        expect(result.problem).toBe(problem);
+        expect(result.error).not.toContain('raw');
     });
 });

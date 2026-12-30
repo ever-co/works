@@ -88,6 +88,14 @@ describe('emailAddressesAPI — endpoint URL shape (no /api double-prefix)', () 
         );
     });
 
+    it('listNewestMessagesForAgent asks for the total as well', async () => {
+        const { emailAddressesAPI } = await importApi();
+        await emailAddressesAPI.listNewestMessagesForAgent('ag-1');
+        expect(serverFetchMock).toHaveBeenCalledWith(
+            '/email/messages?agentId=ag-1&limit=50&includeTotal=true',
+        );
+    });
+
     it('getMessage GETs /email/messages/:id', async () => {
         const { emailAddressesAPI } = await importApi();
         await emailAddressesAPI.getMessage('m-1');
@@ -199,6 +207,32 @@ describe('emailAddressesAPI — agent email routes (AW-05)', () => {
         await emailAddressesAPI.approveDraft('../addresses');
         expect(serverMutationMock).toHaveBeenCalledWith(
             expect.objectContaining({ endpoint: '/email/messages/..%2Faddresses/approve' }),
+        );
+    });
+
+    it('asks for the sender of an Agent and sends which email is answered', async () => {
+        const { emailAddressesAPI } = await importApi();
+        serverFetchMock.mockResolvedValue({ sender: null });
+        await expect(emailAddressesAPI.getAgentSenders('agent-1')).resolves.toEqual({
+            sender: null,
+            choices: [],
+        });
+        expect(serverFetchMock).toHaveBeenCalledWith('/email/agents/agent-1/sender');
+        await emailAddressesAPI.getAgentSenders('agent-1', 'mail-1');
+        expect(serverFetchMock).toHaveBeenLastCalledWith(
+            '/email/agents/agent-1/sender?inReplyToMessageId=mail-1',
+        );
+
+        const reply = {
+            agentId: 'agent-1',
+            to: ['maria@example.com'],
+            subject: 'Re: Broken lamp',
+            bodyText: 'We send you a new one.',
+            inReplyToMessageId: 'mail-1',
+        };
+        await emailAddressesAPI.sendMessage(reply);
+        expect(serverMutationMock).toHaveBeenCalledWith(
+            expect.objectContaining({ endpoint: '/email/messages', data: reply }),
         );
     });
 });

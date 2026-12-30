@@ -21,7 +21,7 @@ function itemsText(locale: string, itemsProcessed?: number) {
 describe('getItemsProcessedText', () => {
     it('counts the generated items in the language of the page', () => {
         expect(itemsText('fr', 27)).toBe('27 éléments générés');
-        expect(itemsText('de', 27)).toBe('27 Elemente generiert');
+        expect(itemsText('de', 27)).toBe('27 Einträge generiert');
     });
 
     it('uses the singular for one item', () => {
@@ -54,7 +54,7 @@ function stepText(locale: string, status: Partial<GenerateStatus> | undefined) {
 describe('getStepText', () => {
     it('names a pipeline step in the language of the page', () => {
         const status = { step: 'Executing: Generate Items', stepName: 'Generate Items' };
-        expect(stepText('de', status)).toBe('Elemente generieren');
+        expect(stepText('de', status)).toBe('Einträge generieren');
         expect(stepText('fr', status)).toBe('Génération des éléments');
         expect(stepText('en', status)).toBe('Generating items');
     });

@@ -38,12 +38,20 @@ export const DOMAIN_EVENT_ROUTE_COVERAGE: Readonly<Record<string, RouteCoverage>
     'POST /api/tasks/:id/reject': { events: ['task.updated'] },
     // Resolving the escalation closes its Inbox mirror (EW-P3-1 `escalationResolved`).
     'POST /api/tasks/:id/escalations/:escalationId/resolve': { events: ['inbox.item.answered'] },
+    'DELETE /api/tasks/:id/reviewers/:reviewerId': { events: ['task.updated'] },
     'POST /api/tasks/:id/approvers': { events: ['task.updated'] },
+    'DELETE /api/tasks/:id/approvers/:approverId': { events: ['task.updated'] },
+    'POST /api/tasks/:id/approval': { events: ['task.updated'] },
+    'POST /api/tasks/:id/review': { events: ['task.updated'] },
+    'POST /api/tasks/:id/agent-reviews/:reviewId/retry': { events: ['task.runtime_updated'] },
     'POST /api/tasks/:id/blocks': { events: ['task.block.added'] },
     'DELETE /api/tasks/:id/blocks/:blockId': { events: ['task.block.removed'] },
     'POST /api/tasks/:id/attachments': { events: ['task.attachment.added'] },
     'DELETE /api/tasks/:id/attachments/:attachmentId': { events: ['task.attachment.removed'] },
     'POST /api/tasks/:id/relations': { events: ['task.relation.added'] },
+    'DELETE /api/tasks/:id/relations/:relationId': { events: ['task.relation.removed'] },
+    'POST /api/tasks/:id/watch': { events: ['task.watcher.added'] },
+    'DELETE /api/tasks/:id/watch': { events: ['task.watcher.removed'] },
     // APW-08 delivery chain (#3031): Close anyway moves the Task to Done through the transition
     // service; Try once more files the follow-up Task (TasksService.create) and resolves the
     // delivery-failed escalation like the escalation route; Create a fix Task files the follow-up.
@@ -162,11 +170,20 @@ export const DOMAIN_EVENT_ROUTE_COVERAGE: Readonly<Record<string, RouteCoverage>
     'PUT /api/agents/:id/files/:name': {
         exempt: "The agent's markdown files (soul, tools, heartbeat) are not part of the agent integration DTO.",
     },
+    'POST /api/agents/:id/files/:name/revisions': {
+        exempt: "The agent's markdown files and their versions are not part of the agent integration DTO.",
+    },
+    'POST /api/agents/:id/files/:name/revisions/:revisionId/restore': {
+        exempt: "The agent's markdown files and their versions are not part of the agent integration DTO.",
+    },
     'POST /api/agents/import': {
         exempt: 'Agent bundle import (AgentExportService) records no event yet: follow-up — imported agents surface through the integration reconcile (updatedSince).',
     },
     'POST /api/agents/:id/run-now': {
         exempt: 'Starts a run (agent_runs); run state is runtime, not the agent DTO.',
+    },
+    'POST /api/agents/:id/dry-run': {
+        exempt: 'Read-only: shows what run-now would send, starts and stores nothing.',
     },
     'POST /api/agents/:id/runs/:runId/cancel': {
         exempt: 'Writes agent_runs (runtime), not the agent aggregate.',
@@ -180,9 +197,8 @@ export const DOMAIN_EVENT_ROUTE_COVERAGE: Readonly<Record<string, RouteCoverage>
     'POST /api/agents/:id/runs/:runId/resume': {
         exempt: 'Writes agent_runs (runtime), not the agent aggregate.',
     },
-    'POST /api/agents/:id/assign-task': {
-        exempt: 'Queues an agent run for a task (agent_runs); the task records task.runtime_updated when the run is dispatched.',
-    },
+    // The run it queues records task.runtime_updated when it is dispatched.
+    'POST /api/agents/:id/assign-task': { events: ['task.assignee.added'] },
     'POST /api/agents/:id/attachments': {
         exempt: 'Agent attachments are not part of the agent integration DTO.',
     },
@@ -233,15 +249,44 @@ export const DOMAIN_EVENT_ROUTE_COVERAGE: Readonly<Record<string, RouteCoverage>
     'DELETE /api/works/:id/kb/tags/:tagId': {
         exempt: 'The tag catalog of a Work; a document records its own tags when it is edited.',
     },
+    'PATCH /api/works/:id/kb/inheritance': {
+        exempt: 'Which documents of the organization the Work uses; the documents themselves stay as they are.',
+    },
     // The document an upload's extraction files (KnowledgeBaseService.createDocument).
     'POST /api/works/:id/kb/uploads': { events: ['kb.document.created'] },
     'POST /api/works/:id/kb/uploads/:uploadId/retry-extraction': {
         events: ['kb.document.created'],
     },
     'POST /api/organizations/:orgId/kb/documents': { events: ['kb.document.created'] },
+    // A `status` that archives or restores the document records that instead.
+    'PATCH /api/organizations/:orgId/kb/documents/:docId': {
+        events: ['kb.document.updated', 'kb.document.archived', 'kb.document.unarchived'],
+    },
+    'DELETE /api/organizations/:orgId/kb/documents/:docId': { events: ['kb.document.deleted'] },
     'PATCH /api/knowledge/documents/file': { events: ['kb.document.moved'] },
+    'POST /api/knowledge/documents/export': {
+        exempt: 'Reads documents into one download; no document changes.',
+    },
     'POST /api/knowledge/documents/:docId/archive': { events: ['kb.document.archived'] },
     'POST /api/knowledge/documents/:docId/unarchive': { events: ['kb.document.unarchived'] },
+    'POST /api/knowledge/documents/:docId/read': {
+        exempt: "One person's own read mark; the document itself does not change.",
+    },
+    'POST /api/knowledge/documents/:docId/unread': {
+        exempt: "One person's own read mark; the document itself does not change.",
+    },
+    'POST /api/knowledge/documents/:docId/pin': {
+        exempt: "One person's own pin; the document itself does not change.",
+    },
+    'DELETE /api/knowledge/documents/:docId/pin': {
+        exempt: "One person's own pin; the document itself does not change.",
+    },
+    'POST /api/knowledge/read-all': {
+        exempt: "One person's own read marks; no document changes.",
+    },
+    'POST /api/knowledge/read-all/undo': {
+        exempt: "One person's own read marks; no document changes.",
+    },
     // Organization library folders record `kb.folder.*`; a person's own Memory folders nothing.
     'POST /api/memory/files/folders': { events: ['kb.folder.created'] },
     'PATCH /api/memory/files/folders/:id': { events: ['kb.folder.updated'] },
@@ -384,6 +429,7 @@ export const DOMAIN_EVENT_ROUTE_COVERAGE: Readonly<Record<string, RouteCoverage>
     'POST /api/works/:id/import-items/validate': { exempt: WORK_CONTENT },
     'POST /api/works/:id/import-items': { exempt: WORK_CONTENT },
     'PUT /api/works/:id/website-settings': { exempt: WORK_CONTENT },
+    'PUT /api/works/:id/site-content': { exempt: WORK_CONTENT },
     'POST /api/works/generate-details': { exempt: WORK_CONTENT },
     'POST /api/works/:id/generate': { exempt: WORK_CONTENT },
     'POST /api/works/:id/update': { exempt: WORK_CONTENT },
@@ -429,9 +475,11 @@ export const DOMAIN_EVENT_ROUTE_COVERAGE: Readonly<Record<string, RouteCoverage>
     'POST /api/inbox/:id/reply': {
         events: ['inbox.item.answered', 'inbox.item.updated', 'inbox.item.state_changed'],
     },
+    'POST /api/inbox/:id/undo': { events: ['inbox.item.state_changed'] },
     'PATCH /api/inbox/:id/read': { events: ['inbox.item.state_changed'] },
     'POST /api/inbox/:id/archive': { events: ['inbox.item.state_changed'] },
     'POST /api/inbox/:id/unarchive': { events: ['inbox.item.state_changed'] },
+    'POST /api/inbox/decisions/archive-all': { events: ['inbox.item.state_changed'] },
     'DELETE /api/inbox/:id': { events: ['inbox.item.deleted'] },
     // A decision taken through another door closes the Inbox mirror (`escalationResolved` /
     // `proposalDecided`).

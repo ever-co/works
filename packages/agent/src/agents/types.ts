@@ -1,3 +1,4 @@
+import type { AgentRunTimeLimitDefaults } from '@ever-works/contracts';
 import type {
     Agent,
     AgentAvatarMode,
@@ -13,6 +14,7 @@ import type {
 import type { AgentBudget, AgentBudgetIntervalUnit } from '../entities/agent-budget.entity';
 import type { AgentRun, AgentRunStatus, AgentRunTriggerKind } from '../entities/agent-run.entity';
 import type { AgentGuardrails } from './guardrails';
+import { runTimeLimitDefaults } from './run-time-limit';
 
 /**
  * Wire-format projection of `Agent` returned by `AgentsService`.
@@ -25,6 +27,12 @@ import type { AgentGuardrails } from './guardrails';
 export interface AgentDto {
     id: string;
     userId: string;
+    /**
+     * Whether the person who asks may change this Agent and read what only its owner reads (its
+     * files, runs, budgets, ...). Only `GET /api/agents/:id` says it: the other routes answer the
+     * owner alone. A hint for screens, never a permission.
+     */
+    viewerCanManage?: boolean;
     tenantId: string | null;
     organizationId: string | null;
     scope: AgentScope;
@@ -70,8 +78,8 @@ export interface AgentDto {
     /**
      * The Agent's most recent ENDED run of any kind (Task, fleet, heartbeat,
      * chat), read from `agent_runs`: when it finished and how. Present on the
-     * Agents LIST only (one batched read per page); `null` = it never ran to
-     * an end; absent = not computed.
+     * Agents LIST (one batched read per page) and on the read of one Agent;
+     * `null` = it never ran to an end; absent = not computed.
      */
     latestRun?: AgentLatestRunSummary | null;
     /**
@@ -84,6 +92,10 @@ export interface AgentDto {
     recurringTasks?: AgentRecurringTasksSummary;
     errorCount: number;
     pauseAfterFailures: number;
+    /** How long a run may take, in seconds; `null` = the deployment's limit applies. */
+    maxRunDurationSeconds: number | null;
+    /** What applies while `maxRunDurationSeconds` is null. */
+    runTimeLimitDefaults: AgentRunTimeLimitDefaults;
     // ── Halt reason (AW-23) — why this agent is not working ──
     // Additive fields on an existing DTO. Every one is `null` for an
     // agent that has never halted, and for every agent that was already
@@ -174,6 +186,8 @@ export function toAgentDto(agent: Agent): AgentDto {
         lastRunStatus: agent.lastRunStatus ?? null,
         errorCount: agent.errorCount,
         pauseAfterFailures: agent.pauseAfterFailures,
+        maxRunDurationSeconds: agent.maxRunDurationSeconds ?? null,
+        runTimeLimitDefaults: runTimeLimitDefaults(),
         haltReason: agent.haltReason ?? null,
         haltNote: agent.haltNote ?? null,
         haltedAt: agent.haltedAt ?? null,

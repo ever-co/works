@@ -17,7 +17,10 @@ import {
     DialogTitle,
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
+import { NumberInput } from '@/components/ui/number-input';
 import { Switch } from '@/components/ui/switch';
+import type { FieldNumber } from '@/lib/hooks/use-number-value';
+import { UnreadableNumber } from '@/lib/utils/unreadable-number';
 import {
     APP_BUILD_SETTINGS_DEFAULTS,
     APP_BUILD_SETTINGS_LIMITS,
@@ -25,6 +28,8 @@ import {
     type AppBuildSettings,
     type AppBuildSettingsError,
 } from '@/lib/works/app-build-settings.shared';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 
 /**
  * APW-05 T28 / T46 (lane aw-builds-bindings, 2026-10-27) — **Build settings** (spec §6.1's
@@ -55,11 +60,10 @@ export interface AppBuildSettingsDialogProps {
 
 type LoadState = { kind: 'loading' } | { kind: 'ready' } | { kind: 'error' };
 
-function toNumber(value: string): number | null {
-    const trimmed = value.trim();
-    if (trimmed === '') return null;
-    const number = Number(trimmed);
-    return Number.isFinite(number) ? number : Number.NaN;
+/** A text that is no whole number becomes one the settings refuse with their own message. */
+function toNumber(value: FieldNumber): number | null {
+    if (value instanceof UnreadableNumber) return Number.NaN;
+    return value;
 }
 
 export function AppBuildSettingsDialog({
@@ -71,10 +75,11 @@ export function AppBuildSettingsDialog({
     canEdit,
 }: AppBuildSettingsDialogProps) {
     const t = useTranslations('dashboard.workDetail.builds.settings');
+    const answerOf = useAnswerOf();
     const [load, setLoad] = useState<LoadState>({ kind: 'loading' });
     const [values, setValues] = useState<AppBuildSettings>(APP_BUILD_SETTINGS_DEFAULTS);
-    const [memoryText, setMemoryText] = useState('');
-    const [vcpuText, setVcpuText] = useState('');
+    const [memory, setMemory] = useState<FieldNumber>(null);
+    const [vcpu, setVcpu] = useState<FieldNumber>(null);
     const [error, setError] = useState<AppBuildSettingsError | null>(null);
     const [saving, setSaving] = useState(false);
 
@@ -83,28 +88,24 @@ export function AppBuildSettingsDialog({
         let cancelled = false;
         setLoad({ kind: 'loading' });
         setError(null);
-        void getAppBuildSettingsAction(workId, pluginId).then((result) => {
-            if (cancelled) return;
-            if (!result.success || !result.data) {
-                setLoad({ kind: 'error' });
-                return;
-            }
-            const settings = result.data.settings;
-            setValues(settings);
-            setMemoryText(
-                settings.largerRunnerMemoryGiB === null
-                    ? ''
-                    : String(settings.largerRunnerMemoryGiB),
-            );
-            setVcpuText(
-                settings.largerRunnerVcpu === null ? '' : String(settings.largerRunnerVcpu),
-            );
-            setLoad({ kind: 'ready' });
-        });
+        void answerOf(getAppBuildSettingsAction(workId, pluginId), { canRepeat: true }).then(
+            (result) => {
+                if (cancelled) return;
+                if (!result.success || !result.data) {
+                    setLoad({ kind: 'error' });
+                    return;
+                }
+                const settings = result.data.settings;
+                setValues(settings);
+                setMemory(settings.largerRunnerMemoryGiB);
+                setVcpu(settings.largerRunnerVcpu);
+                setLoad({ kind: 'ready' });
+            },
+        );
         return () => {
             cancelled = true;
         };
-    }, [open, workId, pluginId]);
+    }, [answerOf, open, workId, pluginId]);
 
     const set = <K extends keyof AppBuildSettings>(key: K, value: AppBuildSettings[K]) =>
         setValues((current) => ({ ...current, [key]: value }));
@@ -115,8 +116,8 @@ export function AppBuildSettingsDialog({
         const patch = appBuildSettingsPatch(
             {
                 ...values,
-                largerRunnerMemoryGiB: toNumber(memoryText),
-                largerRunnerVcpu: toNumber(vcpuText),
+                largerRunnerMemoryGiB: toNumber(memory),
+                largerRunnerVcpu: toNumber(vcpu),
             },
             { publicRepository },
         );
@@ -127,10 +128,17 @@ export function AppBuildSettingsDialog({
         setError(null);
         setSaving(true);
         try {
-            const result = await saveAppBuildSettingsAction(workId, pluginId, patch.settings);
+            const result = await answerOf(
+                saveAppBuildSettingsAction(workId, pluginId, patch.settings),
+                { canRepeat: true },
+            );
             if (result.success) {
                 toast.success(t('saved'));
                 onOpenChange(false);
+                return;
+            }
+            if (isLostAnswer(result)) {
+                toast.error(result.error);
                 return;
             }
             toast.error(result.statusCode === 403 ? t('viewerDisabled') : t('saveFailed'));
@@ -186,11 +194,11 @@ export function AppBuildSettingsDialog({
                                 data-testid="app-build-settings-runner-label"
                             />
                             <div className="grid grid-cols-2 gap-3">
-                                <Input
-                                    type="number"
+                                <NumberInput
                                     label={t('largerRunner.memory')}
-                                    value={memoryText}
-                                    onChange={(event) => setMemoryText(event.target.value)}
+                                    value={memory}
+                                    onChange={setMemory}
+                                    isWhole
                                     min={APP_BUILD_SETTINGS_LIMITS.memoryMinGiB}
                                     max={APP_BUILD_SETTINGS_LIMITS.memoryMaxGiB}
                                     error={
@@ -203,11 +211,11 @@ export function AppBuildSettingsDialog({
                                     }
                                     data-testid="app-build-settings-runner-memory"
                                 />
-                                <Input
-                                    type="number"
+                                <NumberInput
                                     label={t('largerRunner.vcpu')}
-                                    value={vcpuText}
-                                    onChange={(event) => setVcpuText(event.target.value)}
+                                    value={vcpu}
+                                    onChange={setVcpu}
+                                    isWhole
                                     min={APP_BUILD_SETTINGS_LIMITS.vcpuMin}
                                     max={APP_BUILD_SETTINGS_LIMITS.vcpuMax}
                                     error={

@@ -14,6 +14,7 @@ import {
     DialogTitle,
 } from '@/components/ui/dialog';
 import { deleteAgentHardAction } from '@/app/actions/agents';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 
 interface DeleteAgentDialogProps {
     agent: { id: string; name: string };
@@ -54,7 +55,7 @@ export function DeleteAgentDialog({
             onOpenChange(false);
             onDeleted?.();
         } catch (error) {
-            toast.error(error instanceof Error ? error.message : t('error'));
+            toast.error(readableErrorMessage(error, t('error')));
         } finally {
             setIsDeleting(false);
         }

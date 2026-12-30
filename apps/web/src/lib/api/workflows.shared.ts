@@ -9,6 +9,13 @@ import type { WorkflowGraph } from '@ever-works/contracts';
 export type WorkflowStatus = 'draft' | 'active' | 'archived';
 export type WorkflowRunStatus = 'queued' | 'running' | 'completed' | 'failed' | 'cancelled';
 
+/** The newest run of a workflow that waits or runs right now. */
+export interface WorkflowActiveRun {
+    readonly id: string;
+    readonly status: WorkflowRunStatus;
+    readonly stepCount: number;
+}
+
 export interface WorkflowRow {
     id: string;
     userId: string;
@@ -19,6 +26,7 @@ export interface WorkflowRow {
     workId?: string | null;
     runCount: number;
     lastRunAt?: string | null;
+    activeRun?: WorkflowActiveRun | null;
     createdAt: string;
     updatedAt: string;
 }

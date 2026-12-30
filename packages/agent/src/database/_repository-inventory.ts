@@ -31,6 +31,7 @@
 
 import type { Type } from '@nestjs/common';
 import { ActivityLogRepository } from './repositories/activity-log.repository';
+import { FeedReadStateRepository } from './repositories/feed-read-state.repository';
 import { AgentEmailAssignmentRepository } from './repositories/agent-email-assignment.repository';
 import { AgentRepoAttachmentRepository } from './repositories/agent-repo-attachment.repository';
 import { ApiKeyRepository } from './repositories/api-key.repository';
@@ -59,6 +60,7 @@ import { NotificationChannelRepository } from './repositories/notification-chann
 import { NotificationEventTypeRepository } from './repositories/notification-event-type.repository';
 import { NotificationRepository } from './repositories/notification.repository';
 import { OnboardingChecklistRepository } from './repositories/onboarding-checklist.repository';
+import { OnboardingFactsRepository } from './repositories/onboarding-facts.repository';
 import { OnboardingRequestRepository } from './repositories/onboarding-request.repository';
 import { OrganizationNotificationDefaultRepository } from './repositories/organization-notification-default.repository';
 import { OrganizationOnboardingProfileRepository } from './repositories/organization-onboarding-profile.repository';
@@ -76,6 +78,7 @@ import { TemplateRepository } from './repositories/template.repository';
 import { TenantEmailAddressRepository } from './repositories/tenant-email-address.repository';
 import { TenantRepository } from './repositories/tenant.repository';
 import { UsageLedgerRepository } from './repositories/usage-ledger.repository';
+import { UserHomePreferenceRepository } from './repositories/user-home-preference.repository';
 import { UserNotificationCategoryMuteRepository } from './repositories/user-notification-category-mute.repository';
 import { UserNotificationPreferenceRepository } from './repositories/user-notification-preference.repository';
 import { UserNotificationSubscriptionRepository } from './repositories/user-notification-subscription.repository';
@@ -101,6 +104,7 @@ import { WorkspaceBackupRepository } from './repositories/workspace-backup.repos
 
 export const REPOSITORY_PROVIDERS: ReadonlyArray<Type<unknown>> = [
     ActivityLogRepository,
+    FeedReadStateRepository,
     AgentEmailAssignmentRepository,
     AgentInboxRepository,
     AgentRepoAttachmentRepository,
@@ -129,6 +133,7 @@ export const REPOSITORY_PROVIDERS: ReadonlyArray<Type<unknown>> = [
     NotificationEventTypeRepository,
     NotificationRepository,
     OnboardingChecklistRepository,
+    OnboardingFactsRepository,
     OnboardingRequestRepository,
     OrganizationNotificationDefaultRepository,
     OrganizationOnboardingProfileRepository,
@@ -146,6 +151,7 @@ export const REPOSITORY_PROVIDERS: ReadonlyArray<Type<unknown>> = [
     TenantEmailAddressRepository,
     TenantRepository,
     UsageLedgerRepository,
+    UserHomePreferenceRepository,
     UserNotificationCategoryMuteRepository,
     UserNotificationPreferenceRepository,
     UserNotificationSubscriptionRepository,

@@ -1,4 +1,5 @@
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { NextIntlClientProvider } from 'next-intl';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { Work } from '@/lib/api/work';
@@ -12,17 +13,24 @@ import { WorkSwitcher } from './WorkSwitcher';
  * after the status, and from sm up as the pill.
  */
 
-const state = vi.hoisted(() => ({ work: null as Work | null }));
+const state = vi.hoisted(() => ({ work: null as Work | null, works: [] as Work[] }));
 
 vi.mock('@/i18n/navigation', () => ({
     usePathname: () => '/works/work-1',
     getPathname: () => '/works/work-1',
 }));
-vi.mock('next/navigation', () => ({ useSearchParams: () => new URLSearchParams() }));
+vi.mock('next/navigation', () => ({
+    usePathname: () => '/works/work-1',
+    useSearchParams: () => new URLSearchParams(),
+}));
+vi.mock('@/lib/hooks/use-organizations', () => ({
+    useOrganizations: () => ({ organizations: [] }),
+}));
+vi.mock('@/lib/leave-page', () => ({ openDocument: vi.fn() }));
 vi.mock('nextjs-toploader/app', () => ({ useRouter: () => ({ replace: vi.fn() }) }));
 vi.mock('sonner', () => ({ toast: { error: vi.fn() } }));
 vi.mock('@/app/actions/dashboard/works', () => ({
-    getWorks: () => Promise.resolve({ success: true, works: [] }),
+    getWorks: () => Promise.resolve({ success: true, works: state.works }),
     getWorkForStatusRefresh: () => Promise.resolve(null),
 }));
 vi.mock('@/lib/hooks/use-dashboard-current-work', () => ({
@@ -50,6 +58,7 @@ function renderSwitcher(work: Work) {
 describe('WorkSwitcher: the current Work status in the header', () => {
     afterEach(() => {
         cleanup();
+        state.works = [];
     });
 
     it('shows a dot named after the status below sm and the pill from sm up', () => {
@@ -90,5 +99,53 @@ describe('WorkSwitcher: the current Work status in the header', () => {
         const trigger = dot.closest('[aria-haspopup]');
         expect(trigger).not.toBeNull();
         expect(trigger).toContainElement(screen.getByText('Fehler'));
+    });
+
+    it('says nothing about the generation of a Project, which is never generated', async () => {
+        const project: Work = { ...exampleWork(), kind: 'project' };
+        const website: Work = { ...exampleWork(), id: 'work-2', name: 'Shop', kind: 'website' };
+        state.works = [project, website];
+        renderSwitcher(project);
+
+        expect(screen.queryByRole('img', { name: 'Nicht gestartet' })).not.toBeInTheDocument();
+        await waitFor(() => expect(screen.getByRole('combobox')).toBeEnabled());
+        await userEvent.click(screen.getByRole('button'));
+
+        const list = await screen.findByRole('listbox');
+        const statusOf = (name: RegExp) =>
+            within(within(list).getByRole('option', { name })).queryByText('Nicht gestartet');
+        expect(statusOf(/Example tools/)).toBeNull();
+        expect(statusOf(/Shop/)).toBeInTheDocument();
+    });
+
+    it('leaves the name of the Work most of the room on a phone, and cuts it at its end', () => {
+        renderSwitcher(exampleWork());
+
+        const field = screen.getByRole('combobox');
+        expect(field).toHaveValue('Example tools');
+        expect(field).toHaveAttribute('dir', 'ltr');
+        expect(field).toHaveClass('truncate');
+        expect(field.parentElement).toHaveClass(
+            'gap-1.5',
+            'px-2',
+            '@lg/main:gap-2',
+            '@lg/main:px-3',
+        );
+    });
+
+    it('lays a Hebrew name out from the right', () => {
+        renderSwitcher({ ...exampleWork(), name: 'כלים לדוגמה' });
+
+        expect(screen.getByRole('combobox')).toHaveAttribute('dir', 'rtl');
+    });
+
+    it('opens a list wide enough for the names, wider than the switcher on a phone', async () => {
+        renderSwitcher(exampleWork());
+
+        await userEvent.click(screen.getByRole('button'));
+
+        const list = await screen.findByRole('listbox');
+        expect(list).toHaveClass('w-full', 'min-w-[min(18rem,calc(100vw-5rem))]');
+        expect(await within(list).findByText('Example tools')).toBeInTheDocument();
     });
 });

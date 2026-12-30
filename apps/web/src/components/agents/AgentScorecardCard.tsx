@@ -1,20 +1,31 @@
 'use client';
 
 import { useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Pencil, Plus, Save, Target, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { useRouter } from '@/i18n/navigation';
 import { updateAgentAction } from '@/app/actions/agents';
-import type { Agent, AgentScorecardMetric, AgentScorecardPeriod } from '@/lib/api/agents';
+import type {
+    Agent,
+    AgentScorecardMetric,
+    AgentScorecardPeriod,
+    AgentScorecardSource,
+} from '@/lib/api/agents';
+import type { FieldNumber } from '@/lib/hooks/use-number-value';
+import { numberText } from '@/lib/utils/typed-number';
+import { UnreadableNumber } from '@/lib/utils/unreadable-number';
+import { readableErrorMessage } from '@/lib/readable-error-message';
+import { ScorecardNumberField } from './ScorecardNumberField';
+import { ScorecardSourceField } from './ScorecardSourceField';
 
 /**
- * Agent Scorecards increment 1 — display + manual editing of the
- * quantified per-Agent goals stored on `agents.scorecard`.
+ * Agent Scorecards — display + editing of the quantified per-Agent goals
+ * stored on `agents.scorecard`. The API counts the metrics that say
+ * `countedFrom`; a person types the others.
  *
- * Follow-ups (NOT in this increment): auto-updating `current` from run
- * output, and the org-dashboard at-risk roll-up.
+ * Follow-up (NOT built): the org-dashboard at-risk roll-up.
  */
 
 type ScorecardStatus = 'exceeded' | 'on_track' | 'behind' | 'critical';
@@ -24,18 +35,22 @@ const PERIODS: AgentScorecardPeriod[] = ['weekly', 'monthly', 'quarterly'];
 // Client-side mirror of `scorecardStatus` in
 // `packages/agent/src/agents/scorecard.ts` — apps/web keeps no runtime
 // dep on the agent package (see the note atop `lib/api/agents.ts`).
-function scorecardStatus(metric: AgentScorecardMetric): ScorecardStatus {
-    if (metric.floor != null && metric.current < metric.floor) return 'critical';
-    if (metric.stretch != null && metric.current >= metric.stretch) return 'exceeded';
-    if (metric.current >= metric.target) return 'on_track';
+function scorecardStatus(metric: AgentScorecardMetric): ScorecardStatus | null {
+    const { current } = metric;
+    if (current === null) return null;
+    if (metric.floor != null && current < metric.floor) return 'critical';
+    if (metric.stretch != null && current >= metric.stretch) return 'exceeded';
+    if (current >= metric.target) return 'on_track';
     return 'behind';
 }
+
+const neutralBadgeClasses =
+    'border-border/60 text-text-secondary dark:border-border-dark/60 dark:text-text-secondary-dark';
 
 const statusBadgeClasses: Record<ScorecardStatus, string> = {
     exceeded:
         'border-green-500/30 bg-green-500/10 text-green-600 dark:border-green-400/30 dark:bg-green-400/10 dark:text-green-400',
-    on_track:
-        'border-border/60 text-text-secondary dark:border-border-dark/60 dark:text-text-secondary-dark',
+    on_track: neutralBadgeClasses,
     behind: 'border-amber-500/30 bg-amber-500/10 text-amber-600 dark:border-amber-400/30 dark:bg-amber-400/10 dark:text-amber-400',
     critical:
         'border-red-500/30 bg-red-500/10 text-red-600 dark:border-red-400/30 dark:bg-red-400/10 dark:text-red-400',
@@ -56,38 +71,42 @@ const statusLabelKeys: Record<ScorecardStatus, 'exceeded' | 'onTrack' | 'behind'
 };
 
 function progressPercent(metric: AgentScorecardMetric): number {
+    const { current } = metric;
+    if (current === null) return 0;
     if (metric.target > 0) {
-        return Math.max(0, Math.min(100, (metric.current / metric.target) * 100));
+        return Math.max(0, Math.min(100, (current / metric.target) * 100));
     }
     // Zero/negative targets: only show a full bar once current strictly
     // clears the target — target=0 & current=0 reads as "not started".
-    return metric.current > metric.target ? 100 : 0;
+    return current > metric.target ? 100 : 0;
 }
 
-/** Editable row — numbers kept as strings so partial input doesn't fight the user. */
 interface DraftMetric {
     /** Existing kebab key; null for freshly-added rows (derived from label on save). */
     key: string | null;
     label: string;
-    target: string;
-    current: string;
-    floor: string;
-    stretch: string;
+    target: FieldNumber;
+    current: FieldNumber;
+    floor: FieldNumber;
+    stretch: FieldNumber;
     /** Preserved from the stored metric (no unit editor in this increment). */
     unit: string | null;
     period: AgentScorecardPeriod;
+    /** Null = by hand. */
+    countedFrom: AgentScorecardSource | null;
 }
 
 function toDraft(metric: AgentScorecardMetric): DraftMetric {
     return {
         key: metric.key,
         label: metric.label,
-        target: String(metric.target),
-        current: String(metric.current),
-        floor: metric.floor != null ? String(metric.floor) : '',
-        stretch: metric.stretch != null ? String(metric.stretch) : '',
+        target: metric.target,
+        current: metric.current,
+        floor: metric.floor ?? null,
+        stretch: metric.stretch ?? null,
         unit: metric.unit ?? null,
         period: metric.period,
+        countedFrom: metric.countedFrom ?? null,
     };
 }
 
@@ -95,13 +114,20 @@ function emptyDraft(): DraftMetric {
     return {
         key: null,
         label: '',
-        target: '',
-        current: '0',
-        floor: '',
-        stretch: '',
+        target: null,
+        current: 0,
+        floor: null,
+        stretch: null,
         unit: null,
         period: 'weekly',
+        countedFrom: null,
     };
+}
+
+/** What to save as `current`: a counted metric has no number of its own. */
+function currentToSave(draft: DraftMetric): FieldNumber {
+    if (draft.countedFrom) return null;
+    return draft.current;
 }
 
 function kebabify(label: string): string {
@@ -122,14 +148,13 @@ function draftsToMetrics(
     for (const draft of drafts) {
         const label = draft.label.trim();
         if (!label) return { error: 'label' };
-        const target = Number(draft.target);
-        const current = Number(draft.current);
-        if (draft.target.trim() === '' || !Number.isFinite(target)) return { error: 'number' };
-        if (draft.current.trim() === '' || !Number.isFinite(current)) return { error: 'number' };
-        const floor = draft.floor.trim() === '' ? null : Number(draft.floor);
-        const stretch = draft.stretch.trim() === '' ? null : Number(draft.stretch);
-        if (floor != null && !Number.isFinite(floor)) return { error: 'number' };
-        if (stretch != null && !Number.isFinite(stretch)) return { error: 'number' };
+        const { target, floor, stretch, countedFrom } = draft;
+        const current = currentToSave(draft);
+        if (typeof target !== 'number') return { error: 'number' };
+        if (current instanceof UnreadableNumber) return { error: 'number' };
+        if (current === null && !countedFrom) return { error: 'number' };
+        if (floor instanceof UnreadableNumber) return { error: 'number' };
+        if (stretch instanceof UnreadableNumber) return { error: 'number' };
         // Keep the stored key stable for existing rows; derive (and
         // de-duplicate) a kebab key for new ones.
         let key = draft.key ?? kebabify(label);
@@ -148,6 +173,7 @@ function draftsToMetrics(
             stretch,
             unit: draft.unit,
             period: draft.period,
+            ...(countedFrom ? { countedFrom } : {}),
         });
     }
     return { metrics };
@@ -164,11 +190,13 @@ interface AgentScorecardCardProps {
 export function AgentScorecardCard({ agent }: AgentScorecardCardProps) {
     const t = useTranslations('dashboard.agentsPage.scorecard');
     const tEditor = useTranslations('dashboard.agentsPage.scorecardEditor');
+    const tCount = useTranslations('dashboard.agentsPage.scorecardCount');
     const removeLabel = (label: string): string => {
         if (!label) return tEditor('removeUnnamedMetric');
         return tEditor('removeMetric', { label });
     };
     const router = useRouter();
+    const locale = useLocale();
     const [metrics, setMetrics] = useState<AgentScorecardMetric[]>(agent.scorecard ?? []);
     const [drafts, setDrafts] = useState<DraftMetric[]>([]);
     const [isEditing, setIsEditing] = useState(false);
@@ -203,7 +231,7 @@ export function AgentScorecardCard({ agent }: AgentScorecardCardProps) {
             toast.success(t('saved'));
             router.refresh();
         } catch (error) {
-            toast.error(error instanceof Error ? error.message : t('errors.saveFailed'));
+            toast.error(readableErrorMessage(error, t('errors.saveFailed')));
         } finally {
             setIsSubmitting(false);
         }
@@ -275,8 +303,8 @@ export function AgentScorecardCard({ agent }: AgentScorecardCardProps) {
                             key={draft.key ?? `new-${index}`}
                             className="rounded-lg border border-border/50 dark:border-border-dark/50 p-3 space-y-3"
                         >
-                            <div className="flex items-end gap-3">
-                                <div className="flex-1">
+                            <div className="flex flex-wrap items-end gap-3">
+                                <div className="min-w-40 flex-1">
                                     <label className="block text-xs font-medium text-text dark:text-text-dark mb-1.5">
                                         {t('fields.label')}
                                     </label>
@@ -324,59 +352,47 @@ export function AgentScorecardCard({ agent }: AgentScorecardCardProps) {
                                     <X className="h-3.5 w-3.5" />
                                 </Button>
                             </div>
+                            <ScorecardSourceField
+                                value={draft.countedFrom}
+                                className={editInputClasses}
+                                onChange={(countedFrom) => updateDraft(index, { countedFrom })}
+                            />
                             <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-                                <div>
-                                    <label className="block text-xs font-medium text-text dark:text-text-dark mb-1.5">
-                                        {t('fields.target')}
-                                    </label>
-                                    <input
-                                        type="number"
-                                        className={editInputClasses}
-                                        value={draft.target}
-                                        onChange={(event) =>
-                                            updateDraft(index, { target: event.target.value })
-                                        }
-                                    />
-                                </div>
-                                <div>
-                                    <label className="block text-xs font-medium text-text dark:text-text-dark mb-1.5">
-                                        {t('fields.current')}
-                                    </label>
-                                    <input
-                                        type="number"
-                                        className={editInputClasses}
+                                <ScorecardNumberField
+                                    label={t('fields.target')}
+                                    value={draft.target}
+                                    className={editInputClasses}
+                                    onChange={(target) => updateDraft(index, { target })}
+                                />
+                                {draft.countedFrom ? (
+                                    <div className="space-y-1.5">
+                                        <span className="block text-xs font-medium text-text dark:text-text-dark">
+                                            {t('fields.current')}
+                                        </span>
+                                        <p className="py-1.5 text-sm text-text-muted dark:text-text-muted-dark">
+                                            {tCount('counted')}
+                                        </p>
+                                    </div>
+                                ) : (
+                                    <ScorecardNumberField
+                                        label={t('fields.current')}
                                         value={draft.current}
-                                        onChange={(event) =>
-                                            updateDraft(index, { current: event.target.value })
-                                        }
-                                    />
-                                </div>
-                                <div>
-                                    <label className="block text-xs font-medium text-text dark:text-text-dark mb-1.5">
-                                        {t('fields.floor')}
-                                    </label>
-                                    <input
-                                        type="number"
                                         className={editInputClasses}
-                                        value={draft.floor}
-                                        onChange={(event) =>
-                                            updateDraft(index, { floor: event.target.value })
-                                        }
+                                        onChange={(current) => updateDraft(index, { current })}
                                     />
-                                </div>
-                                <div>
-                                    <label className="block text-xs font-medium text-text dark:text-text-dark mb-1.5">
-                                        {t('fields.stretch')}
-                                    </label>
-                                    <input
-                                        type="number"
-                                        className={editInputClasses}
-                                        value={draft.stretch}
-                                        onChange={(event) =>
-                                            updateDraft(index, { stretch: event.target.value })
-                                        }
-                                    />
-                                </div>
+                                )}
+                                <ScorecardNumberField
+                                    label={t('fields.floor')}
+                                    value={draft.floor}
+                                    className={editInputClasses}
+                                    onChange={(floor) => updateDraft(index, { floor })}
+                                />
+                                <ScorecardNumberField
+                                    label={t('fields.stretch')}
+                                    value={draft.stretch}
+                                    className={editInputClasses}
+                                    onChange={(stretch) => updateDraft(index, { stretch })}
+                                />
                             </div>
                         </div>
                     ))}
@@ -395,6 +411,15 @@ export function AgentScorecardCard({ agent }: AgentScorecardCardProps) {
                 <ul className="space-y-3">
                     {metrics.map((metric) => {
                         const status = scorecardStatus(metric);
+                        const badgeClasses = status
+                            ? statusBadgeClasses[status]
+                            : neutralBadgeClasses;
+                        const barClasses = status ? statusBarClasses[status] : '';
+                        const badgeText = status
+                            ? t(`statuses.${statusLabelKeys[status]}`)
+                            : tCount('unavailable');
+                        const currentText =
+                            metric.current === null ? '–' : numberText(metric.current, locale);
                         return (
                             <li
                                 key={metric.key}
@@ -409,25 +434,31 @@ export function AgentScorecardCard({ agent }: AgentScorecardCardProps) {
                                         {metric.label}
                                     </span>
                                     <span
-                                        className={`shrink-0 rounded-full border px-2 py-0.5 text-xs ${statusBadgeClasses[status]}`}
+                                        className={`shrink-0 rounded-full border px-2 py-0.5 text-xs ${badgeClasses}`}
                                     >
-                                        {t(`statuses.${statusLabelKeys[status]}`)}
+                                        {badgeText}
                                     </span>
                                 </div>
                                 <div className="h-1.5 rounded-full bg-border/40 dark:bg-border-dark/40 overflow-hidden">
                                     <div
-                                        className={`h-full rounded-full ${statusBarClasses[status]}`}
+                                        className={`h-full rounded-full ${barClasses}`}
                                         style={{ width: `${progressPercent(metric)}%` }}
                                     />
                                 </div>
                                 <p className="text-xs text-text-muted dark:text-text-muted-dark">
                                     <bdi dir="ltr">
-                                        {metric.current} / {metric.target}
+                                        {currentText} / {numberText(metric.target, locale)}
                                     </bdi>
                                     {metric.unit ? ` ${metric.unit}` : ''}
                                     {' · '}
                                     {t(`periods.${metric.period}`)}
+                                    {metric.countedFrom ? ` · ${tCount('counted')}` : ''}
                                 </p>
+                                {status ? null : (
+                                    <p className="text-xs text-text-muted dark:text-text-muted-dark">
+                                        {tCount('unavailableHint')}
+                                    </p>
+                                )}
                             </li>
                         );
                     })}

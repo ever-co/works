@@ -85,6 +85,31 @@ describe('AgentBudgetsClient', () => {
         expect(screen.getByText('window 15. Dez. 2026 14. Jan. 2027')).toBeInTheDocument();
     });
 
+    // The page of an Agent stopped at 100%, and $49.99 of $50 read 100.0%.
+    it('says how far past the cap the Agent went, with the bar full', () => {
+        const { container } = render(
+            <AgentBudgetsClient
+                agentId="agent-1"
+                initial={{ ...initial, currentSpendCents: 12_500, capCents: 5_000 }}
+            />,
+        );
+
+        expect(screen.getByText('percentUsed 250.0%')).toBeInTheDocument();
+        const bar = container.querySelector('[style*="width"]');
+        expect(bar?.getAttribute('style')).toContain('width: 100%');
+    });
+
+    it('never says the whole cap while the Agent is below it', () => {
+        render(
+            <AgentBudgetsClient
+                agentId="agent-1"
+                initial={{ ...initial, currentSpendCents: 4_999, capCents: 5_000 }}
+            />,
+        );
+
+        expect(screen.getByText('percentUsed 99.9%')).toBeInTheDocument();
+    });
+
     it('says no cap is set from the budget messages', () => {
         render(<AgentBudgetsClient agentId="agent-1" initial={{ ...initial, capCents: null }} />);
 

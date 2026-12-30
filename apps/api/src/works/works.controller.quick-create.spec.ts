@@ -80,6 +80,9 @@ function makeController(overrides: {
     formSchemaThrows?: Error;
     retryTarget?: unknown;
     requiredProvidersThrows?: Error;
+    startFiles?: { addTo: jest.Mock };
+    startLocks?: unknown;
+    captchaVerifier?: unknown;
 }) {
     const createWork = jest.fn().mockResolvedValue(
         overrides.createWorkResult ?? {
@@ -149,11 +152,16 @@ function makeController(overrides: {
         {} as any,
         {} as any,
         { rotate: jest.fn(), getOrGenerate: jest.fn() } as any,
-        {
+        (overrides.captchaVerifier ?? {
             isEnabled: jest.fn().mockReturnValue(false),
             verify: jest.fn().mockResolvedValue({ success: true, skipped: true }),
-        } as any,
+        }) as any,
         funnel as any,
+        undefined,
+        undefined,
+        undefined,
+        overrides.startFiles as any,
+        overrides.startLocks as any,
     );
 
     return {
@@ -178,6 +186,39 @@ const baseDto = {
 };
 
 describe('WorksController.quickCreateWork (EW-617 G4)', () => {
+    it('adds the attached files before the first generation, which reads them', async () => {
+        const startFiles = {
+            addTo: jest.fn().mockResolvedValue({
+                answer: { added: 1, left: ['big.pdf'] },
+                documentIds: ['doc-voice'],
+            }),
+        };
+        const { controller, generateItems } = makeController({ startFiles });
+
+        const result = await (controller as any).quickCreateWork(
+            { ...auth, authMethod: 'session' },
+            { ...baseDto, filesNote: 'signed' },
+        );
+
+        expect(startFiles.addTo).toHaveBeenCalledWith(
+            { workId: 'w-1', userId: 'auth-1' },
+            'signed',
+        );
+        expect(generateItems.mock.calls[0][1]._knowledgeDocumentIds).toEqual(['doc-voice']);
+        expect(result.files).toEqual({ added: 1, left: ['big.pdf'] });
+    });
+
+    it('answers as before without attached files', async () => {
+        const startFiles = { addTo: jest.fn() };
+        const { controller, generateItems } = makeController({ startFiles });
+
+        const result = await (controller as any).quickCreateWork(auth, baseDto);
+
+        expect(startFiles.addTo).not.toHaveBeenCalled();
+        expect(generateItems.mock.calls[0][1]).not.toHaveProperty('_knowledgeDocumentIds');
+        expect(result).not.toHaveProperty('files');
+    });
+
     it('creates the work then kicks off generation and returns the combined response', async () => {
         const { controller, createWork, generateItems, activityLog } = makeController({});
 
@@ -278,6 +319,31 @@ describe('WorksController.quickCreateWork (EW-617 G4)', () => {
         expect(createWork).toHaveBeenCalledTimes(1);
     });
 
+    it('says why the captcha was refused, before anything is created', async () => {
+        const { controller, createWork } = makeController({
+            captchaVerifier: {
+                isEnabled: () => true,
+                verify: async () => ({
+                    success: false,
+                    skipped: false,
+                    errorCodes: ['missing-input-response'],
+                }),
+            },
+        });
+
+        const refusal = await (controller as any)
+            .quickCreateWork(auth, baseDto)
+            .catch((error: BadRequestException) => error);
+
+        expect(refusal.getResponse()).toEqual({
+            statusCode: 400,
+            message: 'captcha verification failed',
+            error: 'Bad Request',
+            code: 'captcha_missing',
+        });
+        expect(createWork).not.toHaveBeenCalled();
+    });
+
     it('defaults organization to false when omitted', async () => {
         const { controller, createWork } = makeController({});
 
@@ -342,6 +408,92 @@ describe('WorksController.quickCreateWork — providers, the same selection as t
     });
 });
 
+describe('WorksController.quickCreateWork — the same start sent twice at once', () => {
+    const start = { ...baseDto, correlationId: 'corr-1' };
+
+    /** The lock the servers share: whoever comes second gets nothing. */
+    function sharedLocks() {
+        const held = new Set<string>();
+        const runExclusive = jest.fn(async (key: string, work: () => Promise<unknown>) => {
+            if (held.has(key)) return { acquired: false };
+            held.add(key);
+            try {
+                return { acquired: true, result: await work() };
+            } finally {
+                held.delete(key);
+            }
+        });
+        return { runExclusive };
+    }
+
+    it('makes one Work, and tells the second request that it is being made', async () => {
+        const { controller, createWork } = makeController({ startLocks: sharedLocks() });
+
+        const [first, second] = await Promise.allSettled([
+            controller.quickCreateWork(auth, start as any),
+            controller.quickCreateWork(auth, start as any),
+        ]);
+
+        expect(first).toMatchObject({ status: 'fulfilled', value: { work: { id: 'w-1' } } });
+        expect(second).toMatchObject({
+            status: 'rejected',
+            reason: { status: 409, response: { code: 'quick_create_running' } },
+        });
+        expect(createWork).toHaveBeenCalledTimes(1);
+    });
+
+    it('takes a retry again once the first request has failed', async () => {
+        const { controller, createWork } = makeController({ startLocks: sharedLocks() });
+        createWork.mockRejectedValueOnce(new BadRequestException('Failed to create work'));
+
+        await expect(controller.quickCreateWork(auth, start as any)).rejects.toThrow();
+        const retry = await controller.quickCreateWork(auth, start as any);
+
+        expect(retry.work.id).toBe('w-1');
+    });
+
+    it('adds the attached files in a start that runs in its turn', async () => {
+        const outcome = { answer: { added: 1, left: [] }, documentIds: ['doc-voice'] };
+        const startFiles = { addTo: jest.fn().mockResolvedValue(outcome) };
+        const { controller } = makeController({ startLocks: sharedLocks(), startFiles });
+
+        const visitor = { ...auth, authMethod: 'session' } as const;
+        const withFiles = { ...start, filesNote: 'signed' } as any;
+        const result = await controller.quickCreateWork(visitor, withFiles);
+
+        expect(startFiles.addTo).toHaveBeenCalledWith(
+            { workId: 'w-1', userId: 'auth-1' },
+            'signed',
+        );
+        expect(result.files).toEqual({ added: 1, left: [] });
+    });
+
+    it('lets the person try again after ten minutes when the first request never ends', async () => {
+        const startLocks = sharedLocks();
+        const { controller } = makeController({ startLocks });
+
+        await controller.quickCreateWork(auth, start as any);
+
+        expect(startLocks.runExclusive).toHaveBeenCalledWith(
+            'quick-create:user-1:corr-1',
+            expect.any(Function),
+            expect.objectContaining({ maxLifetimeMs: 600_000 }),
+        );
+    });
+
+    it('holds up no other person and no other start', async () => {
+        const startLocks = sharedLocks();
+        const { controller } = makeController({ startLocks });
+
+        await controller.quickCreateWork(auth, start as any);
+        await controller.quickCreateWork(auth, baseDto as any);
+
+        expect(startLocks.runExclusive.mock.calls.map(([key]) => key)).toEqual([
+            'quick-create:user-1:corr-1',
+        ]);
+    });
+});
+
 describe('WorksController.quickCreateWork — a retry reuses the Work instead of creating another', () => {
     // Every "Generate now" click minted a new slug, so each retry after a
     // refused start created another Work AND another managed repository; after
@@ -396,25 +548,69 @@ describe('WorksController.quickCreateWork — a retry reuses the Work instead of
         },
     );
 
-    it.each(['generating', 'generated'])(
-        'creates a new Work when the earlier one is %s',
-        async (status) => {
-            const { controller, createWork, generateItems } = makeController({
-                retryTarget: {
-                    id: 'w-0',
-                    slug: 'ai-coding-assistants-a1b2c3',
-                    name: 'AI Coding Assistants',
-                    userId: 'user-1',
-                    generateStatus: { status },
-                },
-            });
+    it('goes back to the Work whose start is still being prepared', async () => {
+        const { controller, createWork, generateItems } = makeController({
+            retryTarget: {
+                id: 'w-0',
+                slug: 'ai-coding-assistants-a1b2c3',
+                name: 'AI Coding Assistants',
+                userId: 'user-1',
+                generateStatus: { status: 'generating', preparing: { generateStatus: null } },
+            },
+        });
 
-            await (controller as any).quickCreateWork(auth, retryDto);
+        await (controller as any).quickCreateWork(auth, retryDto);
 
-            expect(createWork).toHaveBeenCalledTimes(1);
-            expect(generateItems.mock.calls[0][0]).toBe('w-1');
-        },
-    );
+        expect(createWork).not.toHaveBeenCalled();
+        expect(generateItems.mock.calls[0][0]).toBe('w-0');
+    });
+
+    it('answers with the Work that is generating when the same start is sent again', async () => {
+        // The browser lost the answer of its first request: a second Work would be one nobody asked for.
+        const running = {
+            id: 'w-0',
+            slug: 'ai-coding-assistants-a1b2c3',
+            name: retryDto.name,
+        };
+        const { controller, createWork, generateItems, funnel } = makeController({
+            retryTarget: {
+                ...running,
+                userId: 'user-1',
+                generateStatus: { status: 'generating' },
+            },
+        });
+
+        const result = await (controller as any).quickCreateWork(auth, retryDto);
+
+        expect(result).toEqual({
+            status: 'pending',
+            work: running,
+            generation: { historyId: '', message: 'Generation is already running' },
+        });
+        expect(createWork).not.toHaveBeenCalled();
+        expect(generateItems).not.toHaveBeenCalled();
+        expect(funnel.emit).not.toHaveBeenCalled();
+    });
+
+    it.each([
+        ['generating', 'Another Work'],
+        ['generated', retryDto.name],
+    ])('creates a new Work when the earlier one is %s and called "%s"', async (status, name) => {
+        const { controller, createWork, generateItems } = makeController({
+            retryTarget: {
+                id: 'w-0',
+                slug: 'ai-coding-assistants-a1b2c3',
+                name,
+                userId: 'user-1',
+                generateStatus: { status },
+            },
+        });
+
+        await (controller as any).quickCreateWork(auth, retryDto);
+
+        expect(createWork).toHaveBeenCalledTimes(1);
+        expect(generateItems.mock.calls[0][0]).toBe('w-1');
+    });
 
     it('a fresh create still persists the correlationId and emits the work-created funnel step', async () => {
         const { controller, createWork, funnel } = makeController({});

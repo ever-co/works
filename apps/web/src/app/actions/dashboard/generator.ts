@@ -13,6 +13,7 @@ import { getAuthFromCookie } from '@/lib/auth';
 import { redirect } from 'next/navigation';
 import { ROUTES } from '@/lib/constants';
 import { checkGitProviderConnection } from './oauth';
+import { ApiResponseError } from '@/lib/api/server-api';
 import { providerRefusalText } from '@/lib/works/provider-refusal.server';
 import {
     sanitizeName,
@@ -79,6 +80,16 @@ function sanitizePluginConfig(config: Record<string, unknown>): Record<string, u
     }
 
     return sanitized;
+}
+
+/** The API starts one generation of a Work at a time and refuses the others with this code. */
+function isGenerationRunning(error: unknown): boolean {
+    return error instanceof ApiResponseError && error.code === 'GenerationInProgress';
+}
+
+async function generationRunningText(): Promise<string> {
+    const t = await getTranslations('dashboard.workDetail.schedule.card.errors');
+    return t('generationRunning');
 }
 
 type CancelGenerationActionResult =
@@ -169,6 +180,10 @@ export async function generateItems(workId: string, data: CreateItemsGeneratorDt
         };
     } catch (error) {
         console.error('Failed to generate items:', error);
+        if (isGenerationRunning(error)) {
+            const text = await generationRunningText();
+            return { success: false, error: text, isGenerationRunning: true };
+        }
         const refusal = await providerRefusalText(error);
         if (refusal) {
             return { success: false, error: refusal };
@@ -222,6 +237,10 @@ export async function updateItems(workId: string, data: UpdateItemsGeneratorDto)
         };
     } catch (error) {
         console.error('Failed to update items:', error);
+        if (isGenerationRunning(error)) {
+            const text = await generationRunningText();
+            return { success: false, error: text, isGenerationRunning: true };
+        }
         const refusal = await providerRefusalText(error);
         if (refusal) {
             return { success: false, error: refusal };

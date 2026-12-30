@@ -1,9 +1,15 @@
 import 'server-only';
-import type { HomeBlockId, HomeSummaryDto } from '@ever-works/contracts';
+import type {
+    HomeBlockId,
+    HomeHideableBlockId,
+    HomePreferencesDto,
+    HomeSummaryDto,
+} from '@ever-works/contracts';
 import { serverFetch } from './server-api';
 
 /**
- * Home (AW-19) — typed server client for `GET /api/home/summary`.
+ * Home (AW-19) — typed server client for `GET /api/home/summary` and
+ * `/api/home/preferences`.
  *
  * `serverFetch` attaches the session bearer and the active workspace scope
  * header, so the API bounds the summary by the owner and the selected scope;
@@ -43,5 +49,18 @@ export const homeAPI = {
     summary: async (params?: HomeSummaryParams): Promise<HomeSummaryDto> =>
         serverFetch<HomeSummaryDto>(`/home/summary${buildHomeSummaryQuery(params)}`, {
             method: 'GET',
+        }),
+
+    /** The blocks this person has hidden. */
+    preferences: async (): Promise<HomePreferencesDto> =>
+        serverFetch<HomePreferencesDto>('/home/preferences', { method: 'GET' }),
+
+    /** Replaces the whole set; an empty list shows every block. */
+    updatePreferences: async (
+        hiddenBlocks: readonly HomeHideableBlockId[],
+    ): Promise<HomePreferencesDto> =>
+        serverFetch<HomePreferencesDto>('/home/preferences', {
+            method: 'PUT',
+            body: JSON.stringify({ hiddenBlocks }),
         }),
 };

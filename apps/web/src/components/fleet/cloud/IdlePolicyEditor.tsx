@@ -12,7 +12,9 @@ import {
 } from '@ever-works/contracts';
 import { useRouter } from '@/i18n/navigation';
 import { Button } from '@/components/ui/button';
+import { DigitsInput } from '@/components/ui/digits-input';
 import { setFleetCloudIdlePolicyAction } from '@/app/actions/fleet/cloud';
+import { useFleetAnswerOf } from '../use-fleet-answer-of';
 import {
     idleHoursValid,
     idlePolicyChanged,
@@ -52,13 +54,16 @@ export function IdlePolicyEditor({
     const groupId = useId();
     const [draft, setDraft] = useState<IdlePolicyDraft>(() => idlePolicyDraftOf(policy));
     const [pending, startTransition] = useTransition();
+    const answerOf = useFleetAnswerOf();
     const hoursOk = draft.mode === 'nothing' || idleHoursValid(draft.hours);
     const dirty = idlePolicyChanged(policy, draft);
 
     const save = () => {
         const next = idlePolicyFromDraft(draft);
         startTransition(async () => {
-            const result = await setFleetCloudIdlePolicyAction(nodeId, next);
+            const result = await answerOf(setFleetCloudIdlePolicyAction(nodeId, next), {
+                canRepeat: true,
+            });
             if (result.ok) {
                 toast.success(t('saved', { name }));
                 router.refresh();
@@ -93,27 +98,24 @@ export function IdlePolicyEditor({
                         <label htmlFor={id}>{t(`modes.${MODE_KEYS[mode]}`)}</label>
                         {withHours ? (
                             <>
-                                <input
-                                    type="number"
-                                    inputMode="numeric"
-                                    min={FLEET_CLOUD_IDLE_MIN_HOURS}
-                                    max={FLEET_CLOUD_IDLE_MAX_HOURS}
-                                    step={1}
-                                    aria-label={t('hoursLabel', {
-                                        mode: t(`modes.${MODE_KEYS[mode]}`),
-                                    })}
-                                    className="h-8 w-16 rounded-md border border-border dark:border-border-dark bg-surface dark:bg-surface-dark px-2 text-sm tabular-nums disabled:opacity-60"
-                                    value={
-                                        draft.mode === mode
-                                            ? draft.hours
-                                            : idlePolicyDraftOf(policy).hours
-                                    }
-                                    disabled={draft.mode !== mode}
-                                    onChange={(event) =>
-                                        setDraft({ mode, hours: event.target.value })
-                                    }
-                                    data-testid={`fleet-cloud-idle-hours-${mode}`}
-                                />
+                                <div className="w-16">
+                                    <DigitsInput
+                                        min={FLEET_CLOUD_IDLE_MIN_HOURS}
+                                        max={FLEET_CLOUD_IDLE_MAX_HOURS}
+                                        aria-label={t('hoursLabel', {
+                                            mode: t(`modes.${MODE_KEYS[mode]}`),
+                                        })}
+                                        className="h-8 rounded-md border-border dark:border-border-dark bg-surface dark:bg-surface-dark px-2 py-0 tabular-nums"
+                                        value={
+                                            draft.mode === mode
+                                                ? draft.hours
+                                                : idlePolicyDraftOf(policy).hours
+                                        }
+                                        disabled={draft.mode !== mode}
+                                        onChange={(hours) => setDraft({ mode, hours })}
+                                        data-testid={`fleet-cloud-idle-hours-${mode}`}
+                                    />
+                                </div>
                                 <span>{t('hours')}</span>
                             </>
                         ) : null}

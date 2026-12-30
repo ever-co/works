@@ -2,6 +2,7 @@
 
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { useTranslations } from 'next-intl';
 import { useSettings } from './SettingsContext';
 import { Button } from '@/components/ui/button';
@@ -11,6 +12,7 @@ import { toast } from 'sonner';
 
 export function CommitterSettings() {
     const t = useTranslations('dashboard.workDetail.settings');
+    const answerOf = useAnswerOf();
     const { context } = useSettings();
     const { work, user } = context;
 
@@ -21,10 +23,13 @@ export function CommitterSettings() {
     const handleSave = (e: React.FormEvent) => {
         e.preventDefault();
         startTransition(async () => {
-            const result = await updateCommitterSettings(work.id, {
-                committerName: committerName.trim() || null,
-                committerEmail: committerEmail.trim() || null,
-            });
+            const result = await answerOf(
+                updateCommitterSettings(work.id, {
+                    committerName: committerName.trim() || null,
+                    committerEmail: committerEmail.trim() || null,
+                }),
+                { canRepeat: true },
+            );
             if (result?.success) {
                 toast.success(t('committer.saved'));
             } else {

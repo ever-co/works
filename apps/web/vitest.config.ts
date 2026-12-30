@@ -2,6 +2,7 @@ import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import tsconfigPaths from 'vite-tsconfig-paths';
 import path from 'node:path';
+import { SOURCE_ALIASES } from './vitest.source-aliases';
 
 /** `lint-and-test` in ci.yml: every package's tests at once in one pod (see `testTimeout`). */
 const SHARED_POD_TEST_LOAD = process.env.EW_TEST_SKIP_LINEAR_TIME_GROWTH === '1';
@@ -26,6 +27,7 @@ export default defineConfig({
         // unit specs can import server-side modules (e.g. `lib/auth/crypto.ts`).
         alias: {
             'server-only': path.resolve(__dirname, './vitest.server-only.shim.ts'),
+            ...SOURCE_ALIASES,
         },
     },
     test: {

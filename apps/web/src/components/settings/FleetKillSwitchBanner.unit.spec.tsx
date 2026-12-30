@@ -128,4 +128,11 @@ describe('FleetKillSwitchBanner', () => {
         expect(banner).toHaveAttribute('data-variant', 'unknown');
         expect(screen.getByText('unknownBody:api unreachable')).toBeInTheDocument();
     });
+
+    it('says that the server did not answer when a poll gets no answer itself', async () => {
+        getFleetKillSwitchAction.mockRejectedValue(new TypeError('Failed to fetch'));
+        render(<FleetKillSwitchBanner initial={null} initialError="api unreachable" />);
+
+        expect(await screen.findByText('unknownBody:noAnswer')).toBeInTheDocument();
+    });
 });

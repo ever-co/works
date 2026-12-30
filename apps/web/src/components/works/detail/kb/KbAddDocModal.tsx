@@ -5,7 +5,6 @@ import {
     useEffect,
     useId,
     useMemo,
-    useRef,
     useState,
     type ChangeEvent,
     type KeyboardEvent,
@@ -13,6 +12,14 @@ import {
 import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils/cn';
 import { Button } from '@/components/ui/button';
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle,
+} from '@/components/ui/dialog';
 import { KB_DOCUMENT_CLASSES, type KbDocumentClass } from '@ever-works/contracts';
 import type { KbTagDto } from '@ever-works/contracts';
 
@@ -26,6 +33,8 @@ export interface KbAddDocResult {
 interface KbAddDocModalProps {
     workId: string;
     initialClass?: KbDocumentClass;
+    /** Pre-fills the title, for a card that already says what the document is. */
+    initialTitle?: string;
     onConfirm: (result: KbAddDocResult) => void;
     onCancel: () => void;
     /**
@@ -42,15 +51,16 @@ interface KbAddDocModalProps {
 /**
  * EW-641 KB workbench follow-up — "Create a new document" modal.
  *
- * Mirrors `KbClassifyModal`'s chrome (panel shape, dark-theme overlay
- * fix, ESC-to-close, click-outside-to-cancel) so the two creation
- * surfaces feel like siblings. Differs in two ways:
+ * Uses the shared `Dialog` like the upload dialog of the same workbench
+ * (`UploadClassificationModal`), so Escape, a click outside, the focus
+ * trap and scrolling on a phone behave the same in both. Differs in two
+ * ways:
  *
  *  - It collects a single `title` + (optional) `description` for one
  *    new doc, not per-file titles. The title is required; the confirm
  *    button is disabled until it has content.
- *  - There is no file list — the doc is born empty and the user lands
- *    in the Tiptap editor on the new path.
+ *  - There is no file list — the user lands in the Tiptap editor on the
+ *    new path.
  *
  * Tag chip + autocomplete behaviour is copy-equivalent to the
  * classify-modal UX so operators don't have to relearn the input.
@@ -69,6 +79,7 @@ interface KbAddDocModalProps {
 export function KbAddDocModal({
     workId,
     initialClass,
+    initialTitle = '',
     onConfirm,
     onCancel,
     initialTags,
@@ -78,15 +89,14 @@ export function KbAddDocModal({
     const t = useTranslations('dashboard.workDetail.kb.addDoc');
     const tClassify = useTranslations('dashboard.workDetail.kb.classify');
     const tClasses = useTranslations('dashboard.workDetail.kb.classes');
-    const headingId = useId();
+    const fieldId = useId();
     const [targetClass, setTargetClass] = useState<KbDocumentClass>(initialClass ?? 'freeform');
-    const [title, setTitle] = useState('');
+    const [title, setTitle] = useState(initialTitle);
     const [description, setDescription] = useState('');
     const [tags, setTags] = useState<string[]>([]);
     const [tagInput, setTagInput] = useState('');
     const [allTags, setAllTags] = useState<KbTagDto[]>(initialTags ?? []);
-    const [tagsError, setTagsError] = useState<string | null>(null);
-    const dialogRef = useRef<HTMLDivElement | null>(null);
+    const [tagsFailed, setTagsFailed] = useState(false);
 
     // Fetch existing Work tags for autocomplete (same endpoint
     // `KbClassifyModal` uses).
@@ -104,23 +114,14 @@ export function KbAddDocModal({
                 if (cancelled) return;
                 setAllTags(rows);
             })
-            .catch((err: unknown) => {
+            .catch(() => {
                 if (cancelled) return;
-                setTagsError(err instanceof Error ? err.message : 'tags fetch failed');
+                setTagsFailed(true);
             });
         return () => {
             cancelled = true;
         };
     }, [workId, initialTags]);
-
-    // ESC closes the modal (mirrors KbClassifyModal).
-    useEffect(() => {
-        const onKey = (event: globalThis.KeyboardEvent) => {
-            if (event.key === 'Escape') onCancel();
-        };
-        document.addEventListener('keydown', onKey);
-        return () => document.removeEventListener('keydown', onKey);
-    }, [onCancel]);
 
     const suggestions = useMemo(() => {
         const query = tagInput.trim().toLowerCase();
@@ -173,49 +174,31 @@ export function KbAddDocModal({
         });
     }, [canSubmit, onConfirm, targetClass, trimmedTitle, description, tags]);
 
-    return (
-        <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby={headingId}
-            data-testid="kb-add-doc-modal"
-            ref={dialogRef}
-            className={cn('fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4')}
-            onClick={(event) => {
-                if (event.target === event.currentTarget && !busy) onCancel();
-            }}
-        >
-            <div
-                className={cn(
-                    'w-full max-w-xl rounded-lg border border-border dark:border-border-dark',
-                    // EW-639 dark-theme fix carried over from KbClassifyModal:
-                    // `--color-card-primary-dark` is a 3% translucent
-                    // overlay; using it as a modal panel makes the dialog
-                    // see-through. `bg-card-dark` (#1e293b solid slate) is
-                    // the elevated-surface convention used by shadcn
-                    // `DialogContent` elsewhere.
-                    'bg-card dark:bg-card-dark p-5 shadow-xl',
-                    'flex flex-col gap-4',
-                )}
-            >
-                <header className="flex flex-col gap-1">
-                    <h2
-                        id={headingId}
-                        className="text-base font-semibold text-text dark:text-text-dark"
-                    >
-                        {t('title')}
-                    </h2>
-                    <p className="text-xs text-text-muted dark:text-text-muted-dark/70">
-                        {t('subtitle')}
-                    </p>
-                </header>
+    const onOpenChange = (open: boolean) => {
+        const mayClose = !open && !busy;
+        if (mayClose) onCancel();
+    };
 
-                <div className="flex flex-col gap-3">
+    return (
+        <Dialog open onOpenChange={onOpenChange}>
+            <DialogContent className="max-w-xl">
+                <DialogHeader>
+                    <DialogTitle className="text-lg font-semibold text-text dark:text-text-dark">
+                        {t('title')}
+                    </DialogTitle>
+                    <DialogDescription>{t('subtitle')}</DialogDescription>
+                </DialogHeader>
+
+                <div data-testid="kb-add-doc-modal" className="flex flex-col gap-3">
                     <div className="flex flex-col gap-1">
-                        <label className="text-xs font-medium text-text dark:text-text-dark">
+                        <label
+                            htmlFor={`${fieldId}-class`}
+                            className="text-xs font-medium text-text dark:text-text-dark"
+                        >
                             {t('classLabel')}
                         </label>
                         <select
+                            id={`${fieldId}-class`}
                             data-testid="kb-add-doc-class"
                             value={targetClass}
                             onChange={(event: ChangeEvent<HTMLSelectElement>) =>
@@ -236,16 +219,21 @@ export function KbAddDocModal({
                     </div>
 
                     <div className="flex flex-col gap-1">
-                        <label className="text-xs font-medium text-text dark:text-text-dark">
+                        <label
+                            htmlFor={`${fieldId}-title`}
+                            className="text-xs font-medium text-text dark:text-text-dark"
+                        >
                             {t('titleLabel')}
                         </label>
                         <input
+                            id={`${fieldId}-title`}
                             type="text"
                             data-testid="kb-add-doc-title"
                             value={title}
                             onChange={(event) => setTitle(event.target.value)}
                             placeholder={t('titlePlaceholder')}
                             autoFocus
+                            data-autofocus
                             disabled={busy}
                             className={cn(
                                 'rounded-md border border-border dark:border-border-dark',
@@ -255,10 +243,14 @@ export function KbAddDocModal({
                     </div>
 
                     <div className="flex flex-col gap-1">
-                        <label className="text-xs font-medium text-text dark:text-text-dark">
+                        <label
+                            htmlFor={`${fieldId}-description`}
+                            className="text-xs font-medium text-text dark:text-text-dark"
+                        >
                             {t('descriptionLabel')}
                         </label>
                         <textarea
+                            id={`${fieldId}-description`}
                             data-testid="kb-add-doc-description"
                             value={description}
                             onChange={(event) => setDescription(event.target.value)}
@@ -272,7 +264,10 @@ export function KbAddDocModal({
                     </div>
 
                     <div className="flex flex-col gap-1">
-                        <label className="text-xs font-medium text-text dark:text-text-dark">
+                        <label
+                            htmlFor={`${fieldId}-tags`}
+                            className="text-xs font-medium text-text dark:text-text-dark"
+                        >
                             {t('tagsLabel')}
                         </label>
                         <div
@@ -304,6 +299,7 @@ export function KbAddDocModal({
                                 </span>
                             ))}
                             <input
+                                id={`${fieldId}-tags`}
                                 data-testid="kb-add-doc-tag-input"
                                 value={tagInput}
                                 onChange={(event) => setTagInput(event.target.value)}
@@ -342,9 +338,9 @@ export function KbAddDocModal({
                                 ))}
                             </ul>
                         ) : null}
-                        {tagsError ? (
+                        {tagsFailed ? (
                             <p className="text-xs text-amber-700 dark:text-amber-300">
-                                {tClassify('tagsFetchFailed', { error: tagsError })}
+                                {tClassify('tagsFetchFailed')}
                             </p>
                         ) : null}
                     </div>
@@ -354,13 +350,13 @@ export function KbAddDocModal({
                     <p
                         role="alert"
                         data-testid="kb-add-doc-error"
-                        className="text-xs text-red-600 dark:text-red-400"
+                        className="mt-3 text-xs text-red-600 dark:text-red-400"
                     >
                         {error}
                     </p>
                 ) : null}
 
-                <footer className="flex items-center justify-end gap-2 pt-2">
+                <DialogFooter>
                     <Button
                         type="button"
                         data-testid="kb-add-doc-cancel"
@@ -380,8 +376,8 @@ export function KbAddDocModal({
                     >
                         {busy ? t('errorBusy') : t('confirm')}
                     </Button>
-                </footer>
-            </div>
-        </div>
+                </DialogFooter>
+            </DialogContent>
+        </Dialog>
     );
 }

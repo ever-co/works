@@ -25,9 +25,9 @@ For detailed, category-specific instructions, see these dedicated guides:
 
 The rest of this page covers the **common patterns** shared by all plugin categories.
 
-## Work Structure
+## Folder Structure
 
-Create a new work under `packages/plugins/`:
+Create a new folder under `packages/plugins/`:
 
 ```
 packages/plugins/my-search/

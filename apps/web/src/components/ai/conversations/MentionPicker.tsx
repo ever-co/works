@@ -2,10 +2,14 @@
 
 import { useCallback, useState, type KeyboardEvent } from 'react';
 import { useTranslations } from 'next-intl';
+import { UserRound } from 'lucide-react';
 import type { ConversationMentionCandidate } from '@ever-works/contracts';
 import { CONVERSATION_DOCUMENT_REFERENCE_PREFIX } from '@ever-works/contracts';
 import { cn } from '@/lib/utils/cn';
-import { useMentionCandidates } from '@/lib/hooks/use-mention-candidates';
+import {
+    useMentionCandidates,
+    type MentionCandidateSource,
+} from '@/lib/hooks/use-mention-candidates';
 
 /** The `@` word the caret is in, or `null` when it is not in one. */
 export interface ActiveMentionToken {
@@ -44,6 +48,8 @@ export interface MentionPickerState {
     query: string | null;
     candidates: ConversationMentionCandidate[];
     loading: boolean;
+    /** The names could not be read. */
+    failed: boolean;
     activeIndex: number;
     setActiveIndex: (index: number) => void;
     pick: (candidate: ConversationMentionCandidate) => void;
@@ -63,6 +69,10 @@ export interface UseMentionPickerInput {
     /** The composer text changed because a mention was inserted. */
     onInsert: (text: string) => void;
     disabled?: boolean;
+    /** Another list than the AI chat's own; keep it stable between renders. */
+    source?: MentionCandidateSource;
+    /** What goes after the `@`: the full name, or the short one a Task's chat reads. */
+    insertedName?: 'name' | 'slug';
 }
 
 /**
@@ -75,6 +85,8 @@ export function useMentionPicker({
     textareaRef,
     onInsert,
     disabled = false,
+    source,
+    insertedName = 'name',
 }: UseMentionPickerInput): MentionPickerState {
     const [token, setToken] = useState<ActiveMentionToken | null>(null);
     // Dismissal and the highlighted row are stored against the token they
@@ -87,7 +99,7 @@ export function useMentionPicker({
 
     const dismissed = token !== null && dismissedAt === token.start;
     const query = token && !dismissed && !disabled ? token.query : null;
-    const { candidates, loading, version } = useMentionCandidates(query);
+    const { candidates, loading, failed, version } = useMentionCandidates(query, undefined, source);
     const tokenKey = token ? `${token.start}:${token.query}` : null;
     const activeIndex = active.key === tokenKey ? active.index : 0;
     const setActiveIndex = useCallback(
@@ -114,7 +126,7 @@ export function useMentionPicker({
             if (!el || !token) return;
             const text = el.value;
             const end = token.start + 1 + token.query.length;
-            const inserted = `@${candidate.name} `;
+            const inserted = `@${candidate[insertedName]} `;
             const next = text.slice(0, token.start) + inserted + text.slice(end);
             el.value = next;
             const caret = token.start + inserted.length;
@@ -125,7 +137,7 @@ export function useMentionPicker({
             setDismissedAt(token.start);
             onInsert(next);
         },
-        [textareaRef, token, onInsert],
+        [textareaRef, token, onInsert, insertedName],
     );
 
     const handleKeyDown = useCallback(
@@ -164,6 +176,7 @@ export function useMentionPicker({
         query,
         candidates,
         loading,
+        failed,
         activeIndex,
         setActiveIndex,
         pick,
@@ -171,6 +184,24 @@ export function useMentionPicker({
         handleKeyDown,
         version,
     };
+}
+
+/** A person's icon, or an Agent's status dot. */
+function CandidateMark({ candidate }: { candidate: ConversationMentionCandidate }) {
+    if (candidate.type === 'user') {
+        return <UserRound aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-text-muted" />;
+    }
+    return (
+        <span
+            aria-hidden="true"
+            className={cn(
+                'mx-1 h-1.5 w-1.5 shrink-0 rounded-full',
+                candidate.status === 'active' || candidate.status === 'running'
+                    ? 'bg-success'
+                    : 'border border-text-muted',
+            )}
+        />
+    );
 }
 
 /**
@@ -187,6 +218,9 @@ export function MentionPicker({
 }) {
     const t = useTranslations('dashboard.aiChat.mentions');
     if (!state.open) return null;
+
+    let emptyText = t('noMatch', { query: state.query ?? '' });
+    if (state.failed) emptyText = t('loadFailed');
 
     return (
         <div
@@ -221,20 +255,14 @@ export function MentionPicker({
                                     : 'text-text-secondary dark:text-text-secondary-dark',
                             )}
                         >
-                            <span
-                                aria-hidden="true"
-                                className={cn(
-                                    'h-1.5 w-1.5 shrink-0 rounded-full',
-                                    candidate.status === 'active' || candidate.status === 'running'
-                                        ? 'bg-success'
-                                        : 'border border-text-muted',
-                                )}
-                            />
+                            <CandidateMark candidate={candidate} />
                             <span dir="auto" className="truncate font-medium">
                                 {candidate.name}
                             </span>
-                            <span className="ms-auto min-w-0 font-mono text-[11px] text-text-muted dark:text-text-muted-dark">
-                                <span dir="auto" className="block truncate">
+                            {/* The short name takes what the name leaves, so the name stays whole on a
+                                phone. A few letters of it always show: two people may share a name. */}
+                            <span className="ms-auto flex min-w-14 max-w-max flex-1 justify-end font-mono text-[11px] text-text-muted dark:text-text-muted-dark">
+                                <span dir="auto" className="truncate">
                                     @{candidate.slug}
                                 </span>
                             </span>
@@ -247,9 +275,7 @@ export function MentionPicker({
                 </p>
             ) : (
                 <div className="px-3 py-2 text-xs">
-                    <p className="text-text dark:text-text-dark">
-                        {t('noMatch', { query: state.query ?? '' })}
-                    </p>
+                    <p className="text-text dark:text-text-dark">{emptyText}</p>
                     <p className="mt-0.5 text-text-muted dark:text-text-muted-dark">
                         {t('noMatchHint')}
                     </p>

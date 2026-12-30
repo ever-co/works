@@ -42,6 +42,8 @@ function renderMenu(overrides: Partial<ChatHistoryMenuProps> = {}) {
             conversation('c2', undefined, daysAgo(1)),
             conversation('c3', 'Old idea', daysAgo(3)),
         ],
+        isListKnown: true,
+        hasListFailed: false,
         currentConversationId: 'c1',
         hasMessages: true,
         isStreaming: false,
@@ -159,6 +161,29 @@ describe('ChatHistoryMenu', () => {
         openMenu();
         expect(screen.getByTestId('chat-history-menu-empty')).toHaveTextContent('historyEmpty');
         expect(screen.queryByTestId('chat-history-menu-list')).toBeNull();
+    });
+
+    it('says that the chats could not be loaded instead of calling the list empty', () => {
+        renderMenu({ conversations: [], isListKnown: false, hasListFailed: true });
+        openMenu();
+        expect(screen.getByRole('alert')).toHaveTextContent('conversations.loadError');
+        expect(screen.queryByText('historyEmpty')).toBeNull();
+        expect(screen.getByRole('menuitem', { name: 'allChats' })).toBeInTheDocument();
+    });
+
+    it('waits for the first read of the list before it calls it empty', () => {
+        renderMenu({ conversations: [], isListKnown: false });
+        openMenu();
+        expect(screen.getByTestId('chat-history-menu-loading')).toBeInTheDocument();
+        expect(screen.queryByText('historyEmpty')).toBeNull();
+    });
+
+    it('keeps the chats it has when a later read fails', () => {
+        renderMenu({ hasListFailed: true });
+        openMenu();
+        const list = screen.getByTestId('chat-history-menu-list');
+        expect(within(list).getAllByRole('menuitem')).toHaveLength(3);
+        expect(screen.queryByRole('alert')).toBeNull();
     });
 
     it(`lists at most ${RECENT_CHATS_LIMIT} chats; "All chats" has the rest`, () => {

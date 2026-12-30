@@ -19,6 +19,8 @@ import {
 } from 'class-validator';
 import type { SkillBindingTargetType, SkillOwnerType } from '@ever-works/agent/skills';
 import {
+    SKILL_CAPTURE_EMPHASIS_MAX_CHARS,
+    SKILL_CAPTURE_TITLE_MAX_CHARS,
     SKILL_PROVENANCES,
     SKILL_READINESS_FILTERS,
     SKILL_SHELF_SORTS,
@@ -225,6 +227,56 @@ export class CreateSkillDto {
     invocationSlug?: string | null;
 }
 
+/** A Skill drafted from a finished run. Only the run is required. */
+export class CaptureSkillFromRunDto {
+    @ApiProperty({ format: 'uuid', description: 'A run of yours that finished cleanly.' })
+    @IsUUID()
+    runId: string;
+
+    @ApiPropertyOptional({
+        enum: SKILL_OWNER_TYPES,
+        description:
+            'What the Skill is attached to once a person accepts it. Default: the Agent of the run.',
+    })
+    @IsOptional()
+    @IsEnum(SKILL_OWNER_TYPES)
+    ownerType?: SkillOwnerType;
+
+    @ApiPropertyOptional({
+        format: 'uuid',
+        description: 'Required for a Mission, an Idea or a Work. Default for an Agent: the run’s.',
+    })
+    @ValidateIf(
+        (dto: CaptureSkillFromRunDto) => dto.ownerId !== undefined || needsAnOwnerId(dto.ownerType),
+    )
+    @IsUUID()
+    ownerId?: string;
+
+    @ApiPropertyOptional({
+        maxLength: SKILL_CAPTURE_TITLE_MAX_CHARS,
+        description: 'Kept as typed. Without it the draft gets a title of its own.',
+    })
+    @IsOptional()
+    @IsString()
+    @MaxLength(SKILL_CAPTURE_TITLE_MAX_CHARS)
+    title?: string;
+
+    @ApiPropertyOptional({
+        maxLength: SKILL_CAPTURE_EMPHASIS_MAX_CHARS,
+        description: 'One thing the draft should stress.',
+    })
+    @IsOptional()
+    @IsString()
+    @MaxLength(SKILL_CAPTURE_EMPHASIS_MAX_CHARS)
+    emphasis?: string;
+}
+
+/** The person and the Agent of the run are known; any other owner has to be named. */
+function needsAnOwnerId(ownerType: SkillOwnerType | undefined): boolean {
+    const isKnown = ownerType === undefined || ownerType === 'tenant' || ownerType === 'agent';
+    return !isKnown;
+}
+
 export class UpdateSkillDto {
     @ApiPropertyOptional({ minLength: 1, maxLength: 200 })
     @IsOptional()
@@ -283,6 +335,17 @@ export class UploadSkillFileDto {
     kind?: (typeof SKILL_FILE_KINDS)[number];
 }
 
+/** `POST /api/skills/:id/update-from-catalog`. */
+export class UpdateSkillFromCatalogDto {
+    @ApiPropertyOptional({
+        description:
+            'contentHash of the text the person saw. A Skill edited since then is not updated (409).',
+    })
+    @IsOptional()
+    @Matches(/^[0-9a-f]{64}$/)
+    seenContentHash?: string;
+}
+
 export class InstallCatalogSkillDto {
     @ApiProperty({ pattern: '^[a-z0-9-]{1,80}$' })
     @IsString()
@@ -296,6 +359,18 @@ export class InstallCatalogSkillDto {
     @ApiProperty()
     @IsUUID()
     ownerId: string;
+}
+
+/** `GET /api/skill-bindings`: the Skills attached to one target. */
+export class ListTargetBindingsQueryDto {
+    @ApiProperty({ enum: SKILL_BINDING_TARGET_TYPES })
+    @IsEnum(SKILL_BINDING_TARGET_TYPES)
+    targetType: SkillBindingTargetType;
+
+    @ApiPropertyOptional({ description: 'Required for every target type but `tenant`.' })
+    @IsOptional()
+    @IsUUID()
+    targetId?: string;
 }
 
 export class CreateSkillBindingDto {
@@ -322,6 +397,26 @@ export class CreateSkillBindingDto {
     injectIntoAgent?: boolean;
 
     @ApiPropertyOptional({ default: false })
+    @IsOptional()
+    @IsBoolean()
+    injectIntoGenerator?: boolean;
+}
+
+/** `PATCH /api/skill-bindings/:id`: what a run takes the attached Skill for. */
+export class UpdateSkillBindingDto {
+    @ApiPropertyOptional({ minimum: 1, maximum: 1000 })
+    @IsOptional()
+    @IsInt()
+    @Min(1)
+    @Max(1000)
+    priority?: number;
+
+    @ApiPropertyOptional()
+    @IsOptional()
+    @IsBoolean()
+    injectIntoAgent?: boolean;
+
+    @ApiPropertyOptional()
     @IsOptional()
     @IsBoolean()
     injectIntoGenerator?: boolean;

@@ -40,6 +40,17 @@ describe('validateSettingsConstraints', () => {
 		expect(errors[0].message).toBe('Max Results must be at most 100');
 	});
 
+	it.each([
+		[0, 'Replicas must be at least 1'],
+		[50, 'Replicas must be at most 10']
+	])('should validate the limits of an integer for %s', (replicas, message) => {
+		const properties: Record<string, PluginSettingsSchemaProperty> = {
+			replicas: { type: 'integer', title: 'Replicas', minimum: 1, maximum: 10 }
+		};
+		const errors = validateSettingsConstraints({ replicas }, properties);
+		expect(errors).toEqual([{ field: 'replicas', message }]);
+	});
+
 	it('should validate string minLength', () => {
 		const properties: Record<string, PluginSettingsSchemaProperty> = {
 			apiKey: { type: 'string', title: 'API Key', minLength: 10 }

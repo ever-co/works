@@ -17,6 +17,7 @@ import type {
 import type { ReferenceEntry } from '@ever-works/plugin';
 import { CreateItemsGeneratorDto } from '../../items-generator/dto';
 import { parseWorksYaml, WorksYamlRefusedError } from '../../works-config/works-yaml';
+import type { SiteCopyMarks } from '../site-content/site-copy-marks';
 
 // Security (path-traversal hardening): item/comparison slugs are used verbatim
 // as directory names under the cloned data repo, and the value reaching the
@@ -30,6 +31,123 @@ const SAFE_SLUG_PATTERN = /^[a-zA-Z0-9_-]+$/;
 
 /** Where a content-kind Work keeps its site copy (see `generators/site-content`). */
 export const SITE_CONTENT_FILE = 'site.yml';
+
+/** A run writes here what it remembers of the copy it wrote ({@link SiteCopyMarks}). */
+export const SITE_CONTENT_MARKS_FILE = '.works/site-content.json';
+
+const SITE_CONTENT_MARKS_NOTE =
+    `Written by a run. The next run compares ${SITE_CONTENT_FILE} with it, to leave alone what ` +
+    'you changed there.';
+
+function parseSiteContentMarks(raw: string): SiteCopyMarks {
+    let parsed: unknown;
+    try {
+        parsed = JSON.parse(raw);
+    } catch {
+        return {};
+    }
+    const parts = (parsed as { parts?: unknown } | null)?.parts;
+    if (!parts || typeof parts !== 'object') {
+        return {};
+    }
+    const marks = Object.entries(parts).filter(([, mark]) => typeof mark === 'string');
+    return Object.fromEntries(marks);
+}
+
+function hasArticle(text: string | undefined): text is string {
+    if (typeof text !== 'string') {
+        return false;
+    }
+    return text.trim().length > 0;
+}
+
+/**
+ * The heading and the middle of an article made of a heading block, anything, and a block of
+ * one link, or null for any other article. Plain string calls keep a long line cheap to read.
+ */
+function defaultArticleBlocks(text: string): { heading: string; middle: string } | null {
+    if (!text.startsWith('# ')) {
+        return null;
+    }
+    const headingEnd = text.indexOf('\n\n');
+    const linkStart = text.lastIndexOf('\n\n');
+    const hasMiddleBlock = headingEnd !== -1 && linkStart >= headingEnd + 2;
+    if (!hasMiddleBlock) {
+        return null;
+    }
+    const heading = text.slice(2, headingEnd);
+    if (heading.includes('\n')) {
+        return null;
+    }
+    if (!isOneLinkLine(text.slice(linkStart + 2))) {
+        return null;
+    }
+    return { heading, middle: text.slice(headingEnd + 2, linkStart) };
+}
+
+/** A single line `[text](target)`, where the text and the target may be empty. */
+function isOneLinkLine(block: string): boolean {
+    if (block.includes('\n')) {
+        return false;
+    }
+    const opensWithText = block.startsWith('[');
+    const closesWithTarget = block.endsWith(')');
+    const joinsTextAndTarget = block.includes('](');
+    return opensWithText && closesWithTarget && joinsTextAndTarget;
+}
+
+/**
+ * Whether `article` holds only the lines the generator, a submission and a community item
+ * write for an item without an article of its own: a heading with its name, its description
+ * and its link, which may be empty. Those lines are no one's text, and the file can be older
+ * than the item, so the form decides, not today's link: between the heading and the link
+ * stands one paragraph, or more only when they are the item's own description, as the
+ * writers put it in. The heading may differ from today's name in its capitals, as after an
+ * import that only changed those.
+ */
+function isDefaultItemArticle(
+    article: string,
+    item: Pick<ItemData, 'name' | 'description'>,
+): boolean {
+    const blocks = defaultArticleBlocks(article.trim());
+    if (!blocks) {
+        return false;
+    }
+    const heading = blocks.heading.trim().toLowerCase();
+    const name = String(item.name ?? '')
+        .trim()
+        .toLowerCase();
+    if (heading !== name) {
+        return false;
+    }
+    const middle = blocks.middle.trim();
+    const isOneParagraph = !middle.includes('\n\n');
+    if (isOneParagraph) {
+        return true;
+    }
+    return middle === String(item.description ?? '').trim();
+}
+
+/**
+ * The names at the top of a data repository that hold a Work's data, as this class reads
+ * them. A checkout without any of them holds no Work data, whatever else it holds, such as the
+ * README a provider adds to a new repository.
+ */
+const WORK_DATA_NAMES: ReadonlySet<string> = new Set([
+    '.works',
+    'data',
+    'categories',
+    'categories.yml',
+    'tags',
+    'tags.yml',
+    'collections',
+    'collections.yml',
+    'references',
+    'references.yml',
+    'markdown',
+    'comparisons',
+    SITE_CONTENT_FILE,
+]);
 
 /**
  * The real, link-free form of `target`: the real path of its deepest existing
@@ -49,10 +167,14 @@ async function realPathOf(target: string): Promise<string | null> {
                 throw err;
             }
         }
-        // ENOENT: either nothing is there, or a link whose target is missing.
+        // ENOENT: nothing is there, or a link whose target is missing, or a file that somebody
+        // else wrote since the line above. That one is looked up again.
         try {
-            await fs.lstat(probe);
-            return null;
+            const entry = await fs.lstat(probe);
+            if (entry.isSymbolicLink()) {
+                return null;
+            }
+            continue;
         } catch (err) {
             if ((err as NodeJS.ErrnoException | undefined)?.code !== 'ENOENT') {
                 throw err;
@@ -89,6 +211,9 @@ export class RuntimeYamlCompatibilityError extends Error {
         this.name = RuntimeYamlCompatibilityError.name;
     }
 }
+
+/** `site.yml` holds something else than a site copy. The message names the file and what to do. */
+export class UnreadableSiteContentError extends Error {}
 
 export interface SettingsHeaderConfig {
     submit_enabled?: boolean;
@@ -329,6 +454,7 @@ export class DataRepository {
     private static readonly logger = new Logger(DataRepository.name);
     private static readonly CONFIG_FILEPATH = '.works/works.yml';
     private config?: IDataConfig;
+    private defaultConfigWritten = false;
     private categories?: Category[];
 
     private constructor(
@@ -465,20 +591,68 @@ export class DataRepository {
         return this.confineSlugPath(this.dataDir, slug);
     }
 
+    /** The folder of the item `slug`, from the root of the repository, as git names its paths. */
+    getItemFolder(slug: string): string {
+        return this.asGitPath(this.getItemPath(slug));
+    }
+
+    /** The settings file, from the root of the repository, as git names its paths. */
+    getConfigFile(): string {
+        return this.asGitPath(this.configPath);
+    }
+
+    /** The file of the categories, tags, collections or references, as git names its paths. */
+    getListFile(list: 'categories' | 'tags' | 'collections' | 'references'): string {
+        const files = {
+            categories: this.categoriesPath,
+            tags: this.tagsPath,
+            collections: this.collectionsPath,
+            references: this.referencesPath,
+        };
+        return this.asGitPath(files[list]);
+    }
+
+    /** The header and footer files of the README template, as git names its paths. */
+    getMarkdownTemplateFiles(): string[] {
+        return ['header.md', 'footer.md'].map((file) =>
+            this.asGitPath(path.join(this.markdownTemplatePath, file)),
+        );
+    }
+
+    private asGitPath(target: string): string {
+        return path.relative(this.dir, target).split(path.sep).join('/');
+    }
+
+    /** Whether {@link getConfig} wrote the default settings, the repository having none. */
+    get wroteDefaultConfig(): boolean {
+        return this.defaultConfigWritten;
+    }
+
+    /** Whether the settings file is in the checkout now. */
+    hasConfigFile(): Promise<boolean> {
+        return this.fileExists(this.configPath);
+    }
+
     async cleanup() {
         await fs.rm(this.dir, { recursive: true, force: true });
     }
 
     /**
-     * Remove all files except allowlisted ones
+     * Remove all files except allowlisted ones and the items `keptItems`, by their slugs,
      * and ensure all needed works exist
      */
-    async resetFiles() {
+    async resetFiles(keptItems: readonly string[] = []) {
         const files = await fs.readdir(this.dir);
         const allowlist = ['.git', '.gitignore', '.github', '.vscode', '.env', '.nvmrc'];
 
         for (const file of files) {
             if (allowlist.includes(file)) {
+                continue;
+            }
+
+            const holdsKeptItems = file === path.basename(this.dataDir) && keptItems.length > 0;
+            if (holdsKeptItems) {
+                await this.removeItemsExcept(keptItems);
                 continue;
             }
 
@@ -488,6 +662,16 @@ export class DataRepository {
         await this.ensureWorksExist();
     }
 
+    private async removeItemsExcept(keptItems: readonly string[]) {
+        const dataDir = await this.inRepo(this.dataDir);
+        const folders = await fs.readdir(dataDir);
+        for (const folder of folders) {
+            if (!keptItems.includes(folder)) {
+                await fs.rm(path.join(dataDir, folder), { recursive: true, force: true });
+            }
+        }
+    }
+
     async ensureWorksExist() {
         await Promise.all([
             this.inRepo(this.markdownTemplatePath).then((dir) =>
@@ -495,6 +679,23 @@ export class DataRepository {
             ),
             this.inRepo(this.dataDir).then((dir) => fs.mkdir(dir, { recursive: true })),
         ]);
+    }
+
+    /**
+     * Whether the checkout holds none of a Work's data: a repository made again on the
+     * provider, empty or with only a README or a licence, or a checkout another run removed.
+     */
+    async holdsNoWorkData(): Promise<boolean> {
+        let entries: string[];
+        try {
+            entries = await fs.readdir(this.dir);
+        } catch (error) {
+            if ((error as NodeJS.ErrnoException).code === 'ENOENT') {
+                return true;
+            }
+            throw error;
+        }
+        return !entries.some((name) => WORK_DATA_NAMES.has(name));
     }
 
     async getConfig(): Promise<IDataConfig> {
@@ -509,6 +710,7 @@ export class DataRepository {
 
         const defaultConfig = createDefaultConfig(this.defaultConfigOverrides);
         await this.writeConfig(defaultConfig);
+        this.defaultConfigWritten = true;
         return defaultConfig;
     }
 
@@ -585,7 +787,8 @@ export class DataRepository {
         }
     }
 
-    async getItems() {
+    /** The items of the Work. With `articles` off, each one only holds what its own file says. */
+    async getItems({ articles = true }: { articles?: boolean } = {}) {
         const items = await fs.readdir(this.dataDir, { withFileTypes: true });
         const promises = items
             .filter((item) => item.isDirectory())
@@ -597,6 +800,9 @@ export class DataRepository {
                     return null;
                 }
 
+                if (!articles) {
+                    return this.readItemFile(slug);
+                }
                 return this.getItem(slug);
             });
 
@@ -661,7 +867,51 @@ export class DataRepository {
         return this.countNonEmptyWorks(this.dataDir);
     }
 
+    /**
+     * An item with its article. An item whose yml holds no article, as an account import wrote
+     * it before, gets the text of its `<slug>.md`, unless that file holds only the default lines
+     * of an item without an article; an article in the yml stays as it is.
+     */
     async getItem(slug: string): Promise<ItemData | null> {
+        const item = await this.readItemFile(slug);
+        if (!item) {
+            return null;
+        }
+        if (hasArticle(item.markdown)) {
+            return item;
+        }
+        const article = await this.readArticleFile(slug);
+        if (!article) {
+            return item;
+        }
+        if (isDefaultItemArticle(article, item)) {
+            return item;
+        }
+        return { ...item, markdown: article };
+    }
+
+    /**
+     * The text of an item's `<slug>.md`, or `undefined` when it has none. A file that cannot
+     * be read, a link out of the repository included, leaves the item without its article
+     * rather than failing the read of the item.
+     */
+    private async readArticleFile(slug: string): Promise<string | undefined> {
+        let article: string | undefined;
+        try {
+            article = await this.getMarkdown(slug);
+        } catch {
+            DataRepository.logger.warn(
+                `The article of item "${slug}" could not be read; the item is read without it.`,
+            );
+            return undefined;
+        }
+        if (!hasArticle(article)) {
+            return undefined;
+        }
+        return article;
+    }
+
+    private async readItemFile(slug: string): Promise<ItemData | null> {
         const ymlPath = path.join(this.getItemPath(slug), `${slug}.yml`);
 
         try {
@@ -860,6 +1110,11 @@ export class DataRepository {
         // Same path-traversal confinement as item slugs (see confineSlugPath):
         // comparison slugs feed fs.rm / fs.writeFile / fs.readFile sinks.
         return this.confineSlugPath(this.comparisonsDir, slug);
+    }
+
+    /** The folder of the comparison `slug`, from the root of the repository, as git names its paths. */
+    getComparisonFolder(slug: string): string {
+        return this.asGitPath(this.getComparisonPath(slug));
     }
 
     /**
@@ -1087,9 +1342,37 @@ export class DataRepository {
             // File doesn't exist yet — proceed with write
         }
 
+        await fs.writeFile(realPath, this.itemYaml(rest), 'utf-8');
+    }
+
+    /**
+     * Write an item to a slug nobody uses yet, and answer `false` when the slug is taken. The file
+     * is created only if it is not there, so of two calls at the same moment only one gets the
+     * slug. Files with the older `.yaml` ending are looked up before, because none are written now.
+     */
+    async writeNewItem(item: ItemData): Promise<boolean> {
+        const { slug, ...rest } = item;
+        const itemDir = this.getItemPath(slug);
+        if (await this.fileExists(await this.inRepo(path.join(itemDir, `${slug}.yaml`)))) {
+            return false;
+        }
+
+        await this.createItemDir(item);
+        const realPath = await this.inRepo(path.join(itemDir, `${slug}.yml`));
+        try {
+            await fs.writeFile(realPath, this.itemYaml(rest), { encoding: 'utf-8', flag: 'wx' });
+            return true;
+        } catch (error) {
+            if (error?.code === 'EEXIST') {
+                return false;
+            }
+            throw error;
+        }
+    }
+
+    private itemYaml(content: Omit<ItemData, 'slug'>): string {
         const updated_at = format(new Date(), 'yyyy-MM-dd HH:mm');
-        const str = yaml.stringify({ ...rest, updated_at });
-        await fs.writeFile(realPath, str, 'utf-8');
+        return yaml.stringify({ ...content, updated_at });
     }
 
     private parseItemYaml<T>(content: string, filepath: string): T {
@@ -1153,7 +1436,22 @@ export class DataRepository {
         updates: Partial<
             Pick<
                 ItemData,
-                'featured' | 'order' | 'source_url' | 'health' | 'source_validation' | 'markdown'
+                | 'featured'
+                | 'order'
+                | 'tags'
+                | 'price'
+                | 'source_url'
+                | 'health'
+                | 'source_validation'
+                | 'markdown'
+                | 'name'
+                | 'description'
+                | 'category'
+                | 'brand'
+                | 'brand_logo_url'
+                | 'images'
+                | 'collection'
+                | 'edited_fields'
             >
         >,
     ): Promise<ItemData | null> {
@@ -1170,6 +1468,15 @@ export class DataRepository {
      * repository root. `null` when the Work has none (every directory Work).
      */
     async getSiteContent<T = Record<string, unknown>>(): Promise<T | null> {
+        const stored = await this.readSiteContentFile<T>();
+        return stored?.content ?? null;
+    }
+
+    /** The site copy as {@link getSiteContent} answers it, next to the text of its file. */
+    async readSiteContentFile<T = Record<string, unknown>>(): Promise<{
+        source: string;
+        content: T;
+    } | null> {
         let raw: string;
         try {
             raw = await fs.readFile(
@@ -1189,20 +1496,47 @@ export class DataRepository {
         try {
             parsed = parseWorksYaml(raw, SITE_CONTENT_FILE);
         } catch (err) {
-            throw new Error(
+            throw new UnreadableSiteContentError(
                 `${SITE_CONTENT_FILE} in the data repository ${
                     err instanceof WorksYamlRefusedError ? 'cannot be read' : 'is not valid YAML'
                 }, so the site copy cannot be rendered. Fix or regenerate it: ${(err as Error).message}`,
             );
         }
-        return parsed && typeof parsed === 'object' && !Array.isArray(parsed)
-            ? (parsed as T)
-            : null;
+        const isCopy = Boolean(parsed) && typeof parsed === 'object' && !Array.isArray(parsed);
+        if (!isCopy) {
+            return null;
+        }
+        return { source: raw, content: parsed as T };
     }
 
     async writeSiteContent(content: object): Promise<void> {
         const filepath = path.join(this.dir, SITE_CONTENT_FILE);
         await fs.writeFile(await this.inRepo(filepath), yaml.stringify(content), 'utf-8');
+    }
+
+    /**
+     * The marks of the run that wrote the site copy, or null when it left none. A damaged file
+     * answers no marks at all, so that every part of the copy counts as changed by a person.
+     */
+    async getSiteContentMarks(): Promise<SiteCopyMarks | null> {
+        const filepath = await this.inRepo(path.join(this.dir, SITE_CONTENT_MARKS_FILE));
+        let raw: string;
+        try {
+            raw = await fs.readFile(filepath, 'utf-8');
+        } catch (err) {
+            if ((err as NodeJS.ErrnoException | undefined)?.code === 'ENOENT') {
+                return null;
+            }
+            throw err;
+        }
+        return parseSiteContentMarks(raw);
+    }
+
+    async writeSiteContentMarks(parts: SiteCopyMarks): Promise<void> {
+        const filepath = path.join(this.dir, SITE_CONTENT_MARKS_FILE);
+        const text = JSON.stringify({ about: SITE_CONTENT_MARKS_NOTE, parts }, null, 4);
+        await fs.mkdir(await this.inRepo(path.dirname(filepath)), { recursive: true });
+        await fs.writeFile(await this.inRepo(filepath), `${text}\n`, 'utf-8');
     }
 
     async writeReadme(content: string) {

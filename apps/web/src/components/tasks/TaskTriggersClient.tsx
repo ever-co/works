@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { NumberInput } from '@/components/ui/number-input';
 import { Textarea } from '@/components/ui/textarea';
 import { Select } from '@/components/ui/select';
 import { Switch } from '@/components/ui/switch';
@@ -36,7 +37,7 @@ import {
     DropdownMenuItem,
     DropdownMenuSeparator,
 } from '@/components/ui/dropdown-menu';
-import { Link } from '@/i18n/navigation';
+import { Link, useRouter } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import {
     createGithubForMeTriggerAction,
@@ -62,12 +63,16 @@ import type {
     UpdateInboundTriggerInput,
 } from '@/lib/api/inbound-triggers';
 import { ActivityTimestamp } from '@/components/activity-log/ActivityTimestamp';
+import type { FieldNumber } from '@/lib/hooks/use-number-value';
 import {
     isValidTriggerReplayWindow,
     MAX_TRIGGER_REPLAY_WINDOW_SEC,
     MIN_TRIGGER_REPLAY_WINDOW_SEC,
     triggerVariablesProblem,
 } from '@/lib/tasks/inbound-trigger-form.shared';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { useLostStartToast } from '@/lib/hooks/use-lost-start-toast';
+import { isLostAnswer } from '@/lib/lost-answer';
 
 export interface AgentOption {
     id: string;
@@ -103,7 +108,7 @@ interface TriggerFormState {
     targetAgentId: string;
     autoStart: InboundTriggerAutoStart;
     showOnBoard: boolean;
-    replayWindowSec: number;
+    replayWindowSec: FieldNumber;
     /** Free-text variable editor: one `key` or `key*` (required) per line. */
     variables: string;
     enabled: boolean;
@@ -221,6 +226,9 @@ export function TaskTriggersClient({
 }: TaskTriggersClientProps) {
     const t = useTranslations('dashboard.taskTriggers');
     const tGithub = useTranslations('fleet.githubTrigger');
+    const answerOf = useAnswerOf();
+    const tellLostStart = useLostStartToast();
+    const router = useRouter();
     const [triggers, setTriggers] = useState<InboundTriggerView[]>(initialTriggers);
     const [presetBusy, setPresetBusy] = useState(false);
     const [dialogOpen, setDialogOpen] = useState(false);
@@ -277,7 +285,8 @@ export function TaskTriggersClient({
         !isSubmitting;
 
     const handleSubmit = async () => {
-        if (!canSubmit) return;
+        const { replayWindowSec } = form;
+        if (!canSubmit || !isValidTriggerReplayWindow(replayWindowSec)) return;
         setIsSubmitting(true);
         if (editing) {
             const input: UpdateInboundTriggerInput = {
@@ -290,12 +299,14 @@ export function TaskTriggersClient({
                 agentPrompt: form.agentPrompt.trim() || null,
                 autoStart: form.autoStart,
                 showOnBoard: form.showOnBoard,
-                replayWindowSec: form.replayWindowSec,
+                replayWindowSec,
                 defaultVariables: parseVariables(form.variables),
             };
             const matcher = formToMatcher(form);
             if (editing.sourceType === 'event' && matcher) input.eventMatcher = matcher;
-            const res = await updateInboundTriggerAction(editing.id, input);
+            const res = await answerOf(updateInboundTriggerAction(editing.id, input), {
+                canRepeat: true,
+            });
             setIsSubmitting(false);
             if (res.success) {
                 setTriggers((prev) => prev.map((row) => (row.id === editing.id ? res.data : row)));
@@ -313,7 +324,7 @@ export function TaskTriggersClient({
             mode: form.mode,
             autoStart: form.autoStart,
             showOnBoard: form.showOnBoard,
-            replayWindowSec: form.replayWindowSec,
+            replayWindowSec,
         };
         const variables = parseVariables(form.variables);
         if (variables.length > 0) input.defaultVariables = variables;
@@ -328,7 +339,7 @@ export function TaskTriggersClient({
         const matcher = formToMatcher(form);
         if (matcher) input.eventMatcher = matcher;
 
-        const res = await createInboundTriggerAction(input);
+        const res = await answerOf(createInboundTriggerAction(input));
         if (!res.success) {
             setIsSubmitting(false);
             toast.error(res.error || t('toast.createFailed'));
@@ -338,8 +349,11 @@ export function TaskTriggersClient({
         // "Enabled" unchecked at create time — the API creates active,
         // so immediately pause (additive: no new create-DTO field).
         if (!form.enabled) {
-            const paused = await pauseInboundTriggerAction(created.id);
+            const paused = await answerOf(pauseInboundTriggerAction(created.id), {
+                canRepeat: true,
+            });
             if (paused.success) created = paused.data;
+            else toast.error(t('toast.toggleFailed'), { description: paused.error });
         }
         setIsSubmitting(false);
         setTriggers((prev) => [created, ...prev]);
@@ -354,7 +368,7 @@ export function TaskTriggersClient({
     const handleGithubForMe = async () => {
         if (presetBusy) return;
         setPresetBusy(true);
-        const res = await createGithubForMeTriggerAction({});
+        const res = await answerOf(createGithubForMeTriggerAction({}));
         setPresetBusy(false);
         if (res.success) {
             setTriggers((prev) => [res.data.trigger, ...prev]);
@@ -377,8 +391,8 @@ export function TaskTriggersClient({
         setBusyId(row.id);
         const res =
             row.status === 'active'
-                ? await pauseInboundTriggerAction(row.id)
-                : await resumeInboundTriggerAction(row.id);
+                ? await answerOf(pauseInboundTriggerAction(row.id), { canRepeat: true })
+                : await answerOf(resumeInboundTriggerAction(row.id), { canRepeat: true });
         setBusyId(null);
         if (res.success) {
             setTriggers((prev) => prev.map((r) => (r.id === row.id ? res.data : r)));
@@ -387,13 +401,18 @@ export function TaskTriggersClient({
         }
     };
 
+    const openTrigger = (row: InboundTriggerView) =>
+        router.push(ROUTES.DASHBOARD_TASK_TRIGGER(row.id));
+
     const handleTestFire = async (row: InboundTriggerView) => {
         if (busyId) return;
         setBusyId(row.id);
-        const res = await testFireInboundTriggerAction(row.id);
+        const res = await answerOf(testFireInboundTriggerAction(row.id));
         setBusyId(null);
         if (res.success) {
             toast.success(t('toast.testFired', { title: res.data.taskTitle }));
+        } else if (isLostAnswer(res)) {
+            tellLostStart(res.error, () => openTrigger(row));
         } else {
             toast.error(res.error || t('toast.testFireFailed'));
         }
@@ -402,7 +421,7 @@ export function TaskTriggersClient({
     const handleFireNow = async (row: InboundTriggerView) => {
         if (busyId) return;
         setBusyId(row.id);
-        const res = await fireNowInboundTriggerAction(row.id);
+        const res = await answerOf(fireNowInboundTriggerAction(row.id));
         setBusyId(null);
         if (res.success) {
             // A real fire moved the counters — reflect them without a reload.
@@ -418,6 +437,8 @@ export function TaskTriggersClient({
                 ),
             );
             toast.success(t('toast.fired', { title: res.data.taskTitle }));
+        } else if (isLostAnswer(res)) {
+            tellLostStart(res.error, () => openTrigger(row));
         } else {
             toast.error(res.error || t('toast.fireFailed'));
         }
@@ -426,7 +447,7 @@ export function TaskTriggersClient({
     const handleRotate = async (row: InboundTriggerView) => {
         if (busyId) return;
         setBusyId(row.id);
-        const res = await rotateInboundTriggerSecretAction(row.id);
+        const res = await answerOf(rotateInboundTriggerSecretAction(row.id));
         setBusyId(null);
         if (res.success) {
             setTriggers((prev) => prev.map((r) => (r.id === row.id ? res.data.trigger : r)));
@@ -443,7 +464,7 @@ export function TaskTriggersClient({
         // as the Activity-page TriggersManager.
         if (!window.confirm(t('confirmDelete'))) return;
         setBusyId(row.id);
-        const res = await deleteInboundTriggerAction(row.id);
+        const res = await answerOf(deleteInboundTriggerAction(row.id));
         setBusyId(null);
         if (res.success) {
             setTriggers((prev) => prev.filter((r) => r.id !== row.id));
@@ -920,17 +941,12 @@ export function TaskTriggersClient({
                                 <label className="mb-1 block text-sm font-medium text-text dark:text-text-dark">
                                     {t('form.replayWindow')}
                                 </label>
-                                <Input
-                                    type="number"
+                                <NumberInput
                                     min={MIN_TRIGGER_REPLAY_WINDOW_SEC}
                                     max={MAX_TRIGGER_REPLAY_WINDOW_SEC}
-                                    step={1}
-                                    value={String(form.replayWindowSec)}
-                                    onChange={(e) =>
-                                        patch({
-                                            replayWindowSec: Number(e.target.value) || 300,
-                                        })
-                                    }
+                                    isWhole
+                                    value={form.replayWindowSec}
+                                    onChange={(replayWindowSec) => patch({ replayWindowSec })}
                                     aria-invalid={replayWindowInvalid ? true : undefined}
                                     data-testid="task-trigger-form-replay-window"
                                 />

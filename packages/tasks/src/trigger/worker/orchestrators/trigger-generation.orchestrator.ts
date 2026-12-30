@@ -157,7 +157,13 @@ export class TriggerGenerationOrchestrator extends BaseOrchestrator {
                     work,
                     user,
                     dto.website_repository_creation_method,
-                    { signal },
+                    {
+                        signal,
+                        onWarning: (warning) => {
+                            generationWarnings = [...(generationWarnings ?? []), warning];
+                            logCollector.message(warning, 'warn', 'orchestrator');
+                        },
+                    },
                 );
                 logCollector.message('Website generation completed', 'info', 'orchestrator');
             }
@@ -184,6 +190,8 @@ export class TriggerGenerationOrchestrator extends BaseOrchestrator {
                     ...buildStatsUpdate(generationStats),
                 }),
             ]);
+
+            await this.handleSuccessNotification(user, work);
 
             return GenerateStatusType.GENERATED;
         } catch (error) {

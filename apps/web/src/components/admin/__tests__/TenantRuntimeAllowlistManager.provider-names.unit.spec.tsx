@@ -46,8 +46,8 @@ describe('Tenant runtime allowlist provider names', () => {
     });
 
     it.each([
-        ['de', 'Mandant beschränkt auf: Trigger.dev, Fleet-Nodes.', 'Fleet-Nodes entfernen'],
-        ['fr', 'Client limité à : Trigger.dev, Nœuds Fleet.', 'Retirer Nœuds Fleet'],
+        ['de', 'Mandant beschränkt auf: Trigger.dev und Fleet-Nodes.', 'Fleet-Nodes entfernen'],
+        ['fr', 'Client limité à : Trigger.dev et Nœuds Fleet.', 'Retirer Nœuds Fleet'],
     ])(
         'names the saved Fleet nodes in %s in the banner and on their remove button',
         (locale, banner, remove) => {
@@ -58,4 +58,15 @@ describe('Tenant runtime allowlist provider names', () => {
             expect(container.textContent).not.toContain('Fleet nodes');
         },
     );
+
+    it.each([
+        ['en', 'Trigger.dev, Temporal, and BullMQ'],
+        ['de', 'Trigger.dev, Temporal und BullMQ'],
+        ['ja', 'Trigger.dev、Temporal、BullMQ'],
+        ['ar', 'Trigger.dev وTemporal وBullMQ'],
+    ])('lists three saved runtimes in the banner the way %s writes a list', (locale, list) => {
+        const { container } = renderManager(locale, ['trigger', 'temporal', 'bullmq']);
+
+        expect(container.textContent).toContain(list);
+    });
 });

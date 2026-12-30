@@ -359,6 +359,15 @@ describe('WorksController — generation + cancellation endpoints', () => {
             });
         });
 
+        it('records no "Started item update" when the start is refused', async () => {
+            s.workGenerationService.updateItemsGenerator.mockRejectedValue(new Error('running'));
+
+            await expect(controller.updateItemsGenerator(auth, 'w-1', {} as any)).rejects.toThrow(
+                'running',
+            );
+            expect(s.activityLogService.log).not.toHaveBeenCalled();
+        });
+
         it('uses an OBJECT payload for updateItemsGenerator (not positional args)', async () => {
             // Pin the argument shape — the service method takes a single object,
             // not positional args. Refactoring to positional args would be a

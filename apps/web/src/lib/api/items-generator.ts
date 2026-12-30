@@ -12,6 +12,9 @@ import type {
     CheckItemHealthDto,
     CheckItemHealthResponseDto,
     ExtractItemDetailsDto,
+    FillItemRelationsDto,
+    FillItemRelationsResponseDto,
+    ItemRefusalCode,
 } from '@ever-works/contracts/api';
 
 // Re-export types from @ever-works/plugin for use in the web app
@@ -47,7 +50,11 @@ export interface ItemsGeneratorResponse {
     slug: string;
     status: 'success' | 'error' | 'pending' | 'skipped';
     message?: string;
+    /** Why a scheduled update started nothing, with the status `skipped`. */
+    reason?: ScheduledRunSkipReason;
 }
+
+export type ScheduledRunSkipReason = 'work_paused' | 'plan' | 'account_cap';
 
 export interface ItemResponse {
     status: 'success' | 'error' | 'pending';
@@ -55,6 +62,8 @@ export interface ItemResponse {
     item_name: string;
     item_slug?: string;
     message: string;
+    /** On a refusal the pages have a text for. `message` says the same in English. */
+    refusal_code?: ItemRefusalCode;
     pr_number?: number;
     pr_url?: string;
     pr_title?: string;
@@ -63,6 +72,30 @@ export interface ItemResponse {
     auto_merged?: boolean;
     /** The created/updated item data (available on success) */
     item?: ItemData;
+    /** After an update: the fields of the item that were changed by hand and that runs leave alone. */
+    edited_fields?: string[];
+}
+
+/** What can be done with several items together. */
+export type BulkItemsChange = 'delete' | 'feature' | 'unfeature';
+
+export interface BulkItemsFailure {
+    item_slug: string;
+    message: string;
+}
+
+/** What one call for several items left as it was. */
+export interface BulkItemsAnswer {
+    failures: BulkItemsFailure[];
+    /** Why the call as a whole was refused or got no answer. No item of it is in `failures` then. */
+    refusal?: string;
+}
+
+export interface BulkItemsSummary {
+    requested: number;
+    succeeded: number;
+    failed: number;
+    errors: BulkItemsFailure[];
 }
 
 export interface ExtractItemDetailsResponse {
@@ -75,6 +108,13 @@ export interface ExtractItemDetailsResponse {
 export interface RegenerateMarkdownResponse {
     status: string;
     message?: string;
+}
+
+export interface ItemPicturesStarted {
+    status: 'started';
+    message: string;
+    /** The Activity entry of the run, absent when it could not be recorded. */
+    activityId?: string;
 }
 
 export interface CancelGenerationResponse {
@@ -100,6 +140,7 @@ export const itemsGeneratorAPI = {
             data: { prompt },
             method: 'POST',
             wrapInData: false,
+            changesNothing: true,
         });
     },
 
@@ -152,6 +193,46 @@ export const itemsGeneratorAPI = {
         });
     },
 
+    // Delete several items, each in a commit of its own
+    bulkDeleteItems: async (workId: string, itemSlugs: string[]) => {
+        return serverMutation<BulkItemsSummary>({
+            endpoint: `/works/${workId}/items/bulk-delete`,
+            data: { item_slugs: itemSlugs },
+            method: 'POST',
+            wrapInData: false,
+        });
+    },
+
+    // Feature several items, or take them out of the featured ones
+    bulkFeatureItems: async (workId: string, itemSlugs: string[], featured: boolean) => {
+        return serverMutation<BulkItemsSummary>({
+            endpoint: `/works/${workId}/items/bulk-update`,
+            data: { updates: itemSlugs.map((item_slug) => ({ item_slug, featured })) },
+            method: 'POST',
+            wrapInData: false,
+        });
+    },
+
+    // Take the missing pictures of the items after the request is answered
+    startItemPictures: async (workId: string) => {
+        return serverMutation<ItemPicturesStarted>({
+            endpoint: `/works/${workId}/bulk-capture-images`,
+            data: { mode: 'missing', background: true },
+            method: 'POST',
+            wrapInData: false,
+        });
+    },
+
+    // Find the links between the items after the request is answered
+    startItemLinks: async (workId: string, data: FillItemRelationsDto) => {
+        return serverMutation<FillItemRelationsResponseDto>({
+            endpoint: `/works/${workId}/fill-relations`,
+            data,
+            method: 'POST',
+            wrapInData: false,
+        });
+    },
+
     checkItemHealth: async (workId: string, data: CheckItemHealthDto) => {
         return serverMutation<CheckItemHealthResponseDto>({
             endpoint: `/works/${workId}/check-item-health`,
@@ -168,6 +249,7 @@ export const itemsGeneratorAPI = {
             data,
             method: 'POST',
             wrapInData: false,
+            changesNothing: true,
         });
     },
 

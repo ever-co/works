@@ -42,6 +42,7 @@ vi.mock('@/components/onboarding/EverWorksOnboardingWizard', () => ({
         ) : null,
 }));
 
+import { cameBackWithoutSession, markGuestStart } from '@/lib/anonymous/guest-start-mark';
 import { OnboardingPageClient } from './onboarding-page-client';
 
 function renderPage() {
@@ -59,6 +60,14 @@ function renderPage() {
 afterEach(() => {
     cleanup();
     push.mockReset();
+});
+
+it('forgets the waiting guest start, because the session is there', () => {
+    markGuestStart('one');
+
+    renderPage();
+
+    expect(cameBackWithoutSession('one')).toBe(false);
 });
 
 describe('OnboardingPageClient — leaving the wizard', () => {

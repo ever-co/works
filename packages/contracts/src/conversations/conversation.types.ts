@@ -55,7 +55,9 @@ export type ConversationContextType = (typeof CONVERSATION_CONTEXT_TYPES)[number
  * (too many runs in flight, or runs are paused); nothing retries it on its
  * own, so the person can Retry once capacity frees. `budget_exceeded` — a
  * spending limit refused the reply: the Agent's budget, or the account's
- * credits.
+ * credits. `account_budget_exceeded` — the account's own monthly cap refused
+ * it (Settings, Work Agent, Account-wide budgets). `work_budget_exceeded` — a
+ * monthly cap of the Work refused it (the Work's Settings, Budgets & Usage).
  */
 export const CONVERSATION_FAILURE_CODES = [
 	'rate_limited',
@@ -65,7 +67,9 @@ export const CONVERSATION_FAILURE_CODES = [
 	'secret_detected',
 	'forbidden',
 	'capacity_limited',
-	'budget_exceeded'
+	'budget_exceeded',
+	'account_budget_exceeded',
+	'work_budget_exceeded'
 ] as const;
 export type ConversationFailureCode = (typeof CONVERSATION_FAILURE_CODES)[number];
 
@@ -110,19 +114,25 @@ export interface ConversationMention {
 /** An uploaded file attached to a message. */
 export interface ConversationAttachmentRef {
 	uploadId: string;
+	/**
+	 * The name of the file on the sender's device. The same content is stored once, under the
+	 * name it first came with, so the upload may have another one. Missing on older messages.
+	 */
+	filename?: string | null;
 }
 
 /**
  * An attachment as a message is read back: the stored reference plus what a
- * person needs to see and reopen the file. The details are resolved from the
- * upload when the message is read — never stored on the message — and are
- * `null` when the upload is no longer readable in this workspace. Optional:
- * older API builds send the bare reference.
+ * person needs to see and reopen the file. The type and the URL are resolved
+ * from the upload when the message is read, never stored on the message. All
+ * details are `null` when the upload is no longer readable in this workspace.
+ * Optional: older API builds send the bare reference.
  */
 export interface ConversationAttachmentView extends ConversationAttachmentRef {
-	/** The file's original name. */
+	/** The name the file was sent under, or the name of the upload when the message has none. */
 	filename?: string | null;
 	mimeType?: string | null;
+	sizeBytes?: number | null;
 	/** Same-origin, owner-gated URL that opens the file (`/api/uploads/…`). */
 	url?: string | null;
 }

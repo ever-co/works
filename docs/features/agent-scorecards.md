@@ -11,13 +11,12 @@ A **scorecard** is the set of numbers one [Agent](./agents.md) is judged on: "5 
 
 It is the answer to "is this AI employee actually delivering?" in a form you can read in two seconds, attached to the Agent itself rather than to a report you have to assemble.
 
-:::info Status — increment 1: the numbers are yours to maintain
-Everything on this page ships today: the data model, the editor, the status coloring, and the full REST contract. Two things deliberately do **not** exist yet:
+:::info Two kinds of numbers
 
-- **`current` never updates itself.** No run, task, or commit rolls a number up into a scorecard — you (or a script calling the API) type it.
-- **There is no org-wide roll-up.** No "agents at risk" tile aggregates scorecards across your workspace. The aggregation helper exists in the codebase (`summarizeScorecard()` in `packages/agent/src/agents/scorecard.ts`, which counts metrics per status), but nothing renders it.
+- **By hand** (the default): you, or a script calling the API, type `current`. Nothing changes it on its own.
+- **Counted automatically**: the platform counts completed runs, done Tasks or merged pull requests of this Agent for the current period. See [Let the platform count](#let-the-platform-count).
 
-Both are named follow-ups, not hidden features. Plan around a scorecard being a **shared, structured record of intent** — not a live telemetry feed.
+One thing does **not** exist yet: an org-wide roll-up. No "agents at risk" tile aggregates scorecards across your workspace. The aggregation helper exists in the codebase (`summarizeScorecard()` in `packages/agent/src/agents/scorecard.ts`, which counts metrics per status), but nothing renders it.
 :::
 
 :::note Where to find it
@@ -30,20 +29,37 @@ A brand-new Agent has no scorecard, and the card says so: _"No metrics yet. Add 
 
 A scorecard is an ordered array of up to **12** metrics stored on the Agent. Each one:
 
-| Field       | Required | Rules                                                                                      |
-| ----------- | -------- | ------------------------------------------------------------------------------------------ |
-| **key**     | yes      | Kebab-case (`prs-merged`, `nps`, `weekly-revenue-usd`), ≤ 64 chars, unique in the array.   |
-| **label**   | yes      | What a human reads — 1 to 80 characters. Shown on the card.                                |
-| **target**  | yes      | The goal value for the period. Any finite number, including `0` and negatives.             |
-| **current** | yes      | The latest measured value. Manually maintained in this increment.                          |
-| **floor**   | no       | Minimum acceptable value. Below it, the metric reads **Critical**.                         |
-| **stretch** | no       | Ambition line. At or above it, the metric reads **Exceeded**.                              |
-| **unit**    | no       | Display-only suffix — `PRs`, `%`, `usd`. ≤ 20 characters. Set through the API (see below). |
-| **period**  | yes      | `weekly`, `monthly`, or `quarterly` — how often you intend to meet or reset the target.    |
+| Field           | Required | Rules                                                                                      |
+| --------------- | -------- | ------------------------------------------------------------------------------------------ |
+| **key**         | yes      | Kebab-case (`prs-merged`, `nps`, `weekly-revenue-usd`), ≤ 64 chars, unique in the array.   |
+| **label**       | yes      | What a human reads — 1 to 80 characters. Shown on the card.                                |
+| **target**      | yes      | The goal value for the period. Any finite number, including `0` and negatives.             |
+| **current**     | yes      | The latest measured value. Typed by you, or counted (then you may leave it out).           |
+| **floor**       | no       | Minimum acceptable value. Below it, the metric reads **Critical**.                         |
+| **stretch**     | no       | Ambition line. At or above it, the metric reads **Exceeded**.                              |
+| **unit**        | no       | Display-only suffix — `PRs`, `%`, `usd`. ≤ 20 characters. Set through the API (see below). |
+| **period**      | yes      | `weekly`, `monthly`, or `quarterly` — how often you intend to meet or reset the target.    |
+| **countedFrom** | no       | `runs-completed`, `tasks-done` or `prs-merged`. Missing or `null` = by hand.               |
 
-The `period` is documentation, not a scheduler: nothing resets `current` when a week rolls over. It tells whoever reads the card what "5" means.
+For a number typed by hand the `period` is documentation, not a scheduler: nothing resets `current` when a week rolls over. It tells whoever reads the card what "5" means. A counted number starts at 0 with each new period.
 
 `key` is the stable handle — it survives label edits, and it is what future automation will match on. When you add a row in the UI you never type it: the key is derived by kebab-casing your label (and de-duplicated with a numeric suffix if that collides). Rows that already exist keep the key they were stored with.
+
+## Let the platform count
+
+Pick a source under **Counted from** in the editor, and the number looks after itself: "10 pull requests merged a month" shows 9 after the ninth merge, without anyone typing it.
+
+| Counted from             | What is counted in the current period                                                                                             |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
+| **Runs completed**       | Runs of this Agent that ended successfully. Failed and stopped runs do not count.                                                 |
+| **Tasks done**           | Tasks this Agent is assigned to that were moved to Done and still are. A Task without an assigned Agent counts for its own Agent. |
+| **Pull requests merged** | Pull requests of the same Tasks, from the moment the platform saw them merged (it looks every few minutes).                       |
+
+- The number is counted each time the Agent is read. A week begins on Monday, a quarter in January, April, July and October, all at midnight in the time zone of the person who reads: the one from their settings, else the one of their browser, else UTC.
+- You cannot type a counted number. Set **Counted from** back to **By hand** to type it again. The field then starts with the last count.
+- If a count cannot be read, the card says **Not available** instead of 0, and gives the metric no status.
+- Metrics saved before this existed stay **By hand**.
+- A Task that spans several repositories counts with its main pull request.
 
 ## How a metric is scored
 
@@ -78,8 +94,8 @@ Under each metric the card prints the raw numbers: `3 / 5 PRs · Weekly`.
 1. Open **Sidebar → Teams → Agents**, click the Agent, and go to its **Settings** tab (`/agents/:id/settings`).
 2. Scroll to the **Scorecard** card and press **Edit**.
 3. Press **Add metric**. A row appears with **Metric**, **Period**, **Target**, **Current**, **Floor** and **Stretch** fields. The button disables once the scorecard holds 12 rows.
-4. Type the metric name into **Metric** (this also seeds the stored key) and pick the **Period**.
-5. Fill **Target** and **Current**. Leave **Floor** and **Stretch** blank unless you want the red and green bands.
+4. Type the metric name into **Metric** (this also seeds the stored key), pick the **Period**, and under **Counted from** say whether you type the number or the platform counts it.
+5. Fill **Target** and, for a number you type, **Current**. Leave **Floor** and **Stretch** blank unless you want the red and green bands.
 6. Repeat for each metric. Use the **✕** button on a row to drop it.
 7. Press **Save scorecard**. A _Scorecard saved_ toast confirms the write, and the card re-renders with badges and bars.
 
@@ -87,10 +103,10 @@ Under each metric the card prints the raw numbers: `3 / 5 PRs · Weekly`.
 
 Two client-side checks fire before the request leaves the browser:
 
-| Toast                                | Cause                                                                                                           |
-| ------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
-| _Every metric needs a label_         | A row's **Metric** field is empty or whitespace.                                                                |
-| _Targets and values must be numbers_ | **Target** or **Current** is blank or not a finite number, or a filled **Floor** / **Stretch** is not a number. |
+| Toast                                | Cause                                                                                                                        |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| _Every metric needs a label_         | A row's **Metric** field is empty or whitespace.                                                                             |
+| _Targets and values must be numbers_ | **Target**, or a **Current** you type, is blank or not a finite number, or a filled **Floor** / **Stretch** is not a number. |
 
 Deleting every row and saving clears the scorecard back to "none configured" — the card returns to its empty state.
 
@@ -102,11 +118,11 @@ Deleting every row and saving clears the scorecard back to "none configured" —
 
 Scorecards are written through the Agent's normal update endpoint.
 
-| Method  | Endpoint          | Notes                                                          |
-| ------- | ----------------- | -------------------------------------------------------------- |
-| `PATCH` | `/api/agents/:id` | The only way to write a scorecard. Whole-array replace.        |
-| `GET`   | `/api/agents/:id` | Returns `scorecard` verbatim — `null` when none is configured. |
-| `GET`   | `/api/agents`     | The index list carries `scorecard` on every Agent it returns.  |
+| Method  | Endpoint          | Notes                                                                            |
+| ------- | ----------------- | -------------------------------------------------------------------------------- |
+| `PATCH` | `/api/agents/:id` | The only way to write a scorecard. Whole-array replace.                          |
+| `GET`   | `/api/agents/:id` | Returns `scorecard`, counted metrics filled in — `null` when none is configured. |
+| `GET`   | `/api/agents`     | The index list carries `scorecard` on every Agent it returns.                    |
 
 ```bash
 curl -X PATCH http://localhost:3100/api/agents/<agent-id> \
@@ -141,6 +157,14 @@ This is also how you set a **unit** — the card has no unit editor in this incr
 `POST /api/agents` **rejects** an inline `scorecard` with `400` — the create body has no such property, and the API refuses unknown properties rather than silently dropping them. Create the Agent first, then `PATCH` the scorecard onto it. A fresh Agent always starts at `scorecard: null`.
 :::
 
+To have a metric counted, send `countedFrom` and leave `current` out:
+
+```json
+{ "key": "prs-merged", "label": "Pull requests merged", "target": 10, "period": "monthly", "countedFrom": "prs-merged" }
+```
+
+All three endpoints answer the counted number in `current`, and `null` there when it could not be counted. You can send what you read straight back: `current` is ignored for a counted metric. For an account without a time zone, add `?browserTz=Europe/Paris` to say where the period begins.
+
 ### Replace and clear semantics
 
 | You send                  | Result                                                                    |
@@ -162,6 +186,7 @@ Every write is checked twice — once by the HTTP layer (per-metric messages nam
 | `key` ≤ 64 chars, unique within the array       | `400` — over-long, or duplicated keys.                  |
 | `label` 1–80 chars                              | `400` — empty, missing, or over-long label.             |
 | `target` / `current` finite numbers             | `400` — strings, `NaN` and `Infinity` are all rejected. |
+| `countedFrom` one of the three sources, or null | `400` — any other value.                                |
 | `floor` / `stretch` finite numbers when present | `400` — a non-number bound.                             |
 | `unit` ≤ 20 chars                               | `400` — over-long unit.                                 |
 | `period` in `weekly`/`monthly`/`quarterly`      | `400` — any other value.                                |
@@ -179,19 +204,19 @@ Three different things measure an Ever Works workspace. They do not overlap:
 
 | Surface                              | Where the number comes from                    | What it does about it                                                           |
 | ------------------------------------ | ---------------------------------------------- | ------------------------------------------------------------------------------- |
-| **Agent scorecard**                  | You type it (this increment).                  | Colors the metric. Records intent. Changes nothing else.                        |
+| **Agent scorecard**                  | You type it, or the platform counts it.        | Colors the metric. Records intent. Changes nothing else.                        |
 | **[Goal](./goals.md)**               | A metrics provider plugin, read on a schedule. | Records a sample per evaluation, tracks progress and lifecycle toward a target. |
 | **[Budget](./budgets-and-usage.md)** | Actual AI spend, computed per call.            | **Enforced** — blocks or alerts on the next call once the cap is hit.           |
 
-Read it as: a **Goal** is a measured number with history and a scheduler; a **scorecard** is a stated number attached to a worker; a **budget** is a hard limit with teeth. If you want the number checked automatically, create a Goal. If you want an Agent stopped when it overspends, set a [budget](./budgets-and-usage.md) on the Agent's **Budgets** tab.
+Read it as: a **Goal** is a measured number with history and a scheduler; a **scorecard** is a stated or counted number attached to a worker; a **budget** is a hard limit with teeth. If you want a number from elsewhere, or its history, create a Goal. If you want an Agent stopped when it overspends, set a [budget](./budgets-and-usage.md) on the Agent's **Budgets** tab.
 
 A scorecard is deliberately inert: no status — not even _Critical_ — pauses an Agent, blocks a run, skips a heartbeat, or raises a notification.
 
-## What increment 1 does not do
+## What a scorecard does not do
 
 | Not yet                                     | What that means for you                                                                                                           |
 | ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Automatic `current` from run output         | Update the number yourself, from the UI or with a scripted `PATCH` (a nightly job against `/api/agents/:id` works well today).    |
+| Other sources than the three above          | Update the number yourself, from the UI or with a scripted `PATCH` (a nightly job against `/api/agents/:id` works well today).    |
 | Org-level roll-up of scorecards             | Review scorecards Agent by Agent on each **Settings** tab; there is no cross-Agent summary screen.                                |
 | History or samples                          | Saving a new `current` overwrites the old one. Nothing keeps the previous value — use a [Goal](./goals.md) when you need a trend. |
 | A unit editor in the card                   | Set `unit` through the API; the UI preserves it.                                                                                  |

@@ -57,18 +57,19 @@ describeAreaStrings({
         'capabilities.screenshot': ['de', 'it', 'nl'],
         'capabilities.pipeline': ['de', 'es', 'fr', 'id', 'it', 'nl', 'pt', 'th', 'vi'],
         'capabilities.build': ['de', 'fr', 'id', 'it', 'nl', 'pt'],
-        'capabilities.deployment': ['id', 'nl'],
+        'capabilities.deployment': ['nl'],
         'capabilities.database': ['it', 'nl'],
         'capabilities.connector': ['nl'],
     },
-    leafCount: 208,
+    leafCount: 285,
+    numericValues: { inserted: 214, duplicates: 12, count: 3, days: 30 },
 });
 
 describeAreaStrings({
     name: 'Git account choice',
     root: 'dashboard.gitProvider',
     sameInEveryLocale: ['selector.managed.title'],
-    leafCount: 36,
+    leafCount: 37,
     numericValues: { count: 3 },
     requirePluralForms: true,
 });

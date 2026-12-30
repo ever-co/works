@@ -53,6 +53,7 @@ export const catalogAPI = {
                 data: body,
                 method: 'POST',
                 wrapInData: false,
+                changesNothing: true,
             }),
         );
     },

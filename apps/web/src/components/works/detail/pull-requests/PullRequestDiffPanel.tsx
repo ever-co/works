@@ -10,6 +10,8 @@ import {
     requestWorkPullRequestReviewAction,
 } from '@/app/actions/works/pull-requests';
 import type { PullRequestDiffFileView, PullRequestDiffView } from '@/lib/api/pull-requests';
+import { LoadFailedNotice } from '@/components/common/LoadFailedNotice';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 
 /**
  * Wave 7 feature h — the PR detail view: the diff plus the agent's
@@ -104,6 +106,7 @@ export function PullRequestDiffPanel({
     initialDiff,
 }: PullRequestDiffPanelProps) {
     const t = useTranslations('dashboard.workDetail.pullRequests');
+    const answerOf = useAnswerOf();
     const dateTimeText = useDateTimeText();
     const [diff, setDiff] = useState<PullRequestDiffView | null>(initialDiff ?? null);
     const [loading, setLoading] = useState(initialDiff === undefined);
@@ -113,7 +116,10 @@ export function PullRequestDiffPanel({
 
     const load = useCallback(async () => {
         setLoading(true);
-        const result = await getWorkPullRequestDiffAction({ workId, owner, repo, prNumber });
+        const result = await answerOf(
+            getWorkPullRequestDiffAction({ workId, owner, repo, prNumber }),
+            { canRepeat: true },
+        );
         if (result.success && result.data) {
             setDiff(result.data);
             setError(null);
@@ -121,7 +127,7 @@ export function PullRequestDiffPanel({
             setError(result.error ?? t('errors.diff'));
         }
         setLoading(false);
-    }, [workId, owner, repo, prNumber, t]);
+    }, [answerOf, workId, owner, repo, prNumber, t]);
 
     useEffect(() => {
         if (initialDiff === undefined) void load();
@@ -131,12 +137,14 @@ export function PullRequestDiffPanel({
     const onRequestReview = useCallback(() => {
         setReviewError(null);
         startReview(async () => {
-            const result = await requestWorkPullRequestReviewAction({
-                workId,
-                owner,
-                repo,
-                prNumber,
-            });
+            const result = await answerOf(
+                requestWorkPullRequestReviewAction({
+                    workId,
+                    owner,
+                    repo,
+                    prNumber,
+                }),
+            );
             if (!result.success) {
                 setReviewError(result.error ?? t('errors.review'));
                 return;
@@ -148,7 +156,7 @@ export function PullRequestDiffPanel({
             }
             await load();
         });
-    }, [workId, owner, repo, prNumber, load, t]);
+    }, [answerOf, workId, owner, repo, prNumber, load, t]);
 
     if (loading) {
         return (
@@ -164,11 +172,8 @@ export function PullRequestDiffPanel({
 
     if (error || !diff) {
         return (
-            <div
-                className="rounded-lg border border-danger/40 bg-danger/5 p-4 text-sm text-danger"
-                data-testid="pr-diff-error"
-            >
-                {error ?? t('errors.diff')}
+            <div data-testid="pr-diff-error">
+                <LoadFailedNotice text={error ?? t('errors.diff')} onRetry={() => void load()} />
             </div>
         );
     }

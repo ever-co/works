@@ -24,6 +24,7 @@ import {
 } from '@src/works-config/works-config-data';
 import { sanitizePrompt } from '../utils/sanitize.util';
 import { assertNoInjectionTokens } from '../utils/content-policy';
+import { readInTurn } from '../utils/shared-checkout-reader.utils';
 
 export interface ExecuteBySourceTypeOptions {
     work: Work;
@@ -95,25 +96,28 @@ export class ImportExecutorService {
         try {
             this.logger.log(`Cloning source repo: ${source.owner}/${source.repo}`);
 
-            const sourceDir = await this.gitFacade.cloneOrPull(
-                {
+            const { items, siteContent, categories, tags, config } = await readInTurn({
+                git: this.gitFacade,
+                copy: {
                     owner: source.owner,
                     repo: source.repo,
                     committer: work.resolveCommitter(user),
                 },
-                { userId: user.id, providerId: work.gitProvider, token },
-            );
-
-            const sourceData = await DataRepository.create(sourceDir);
-            // A content kind also copies its `site.yml`, and may have no items.
-            const { items, siteContent } = await readImportedDataRepositoryContent(
-                sourceData,
-                work,
-                this.logger,
-            );
-            const categories = await sourceData.getCategories().catch(() => []);
-            const tags = await sourceData.getTags().catch(() => []);
-            const config = await sourceData.getConfig().catch(() => ({}));
+                options: { userId: user.id, providerId: work.gitProvider, token },
+                read: async (dir) => {
+                    const sourceData = await DataRepository.create(dir);
+                    // A content kind also copies its `site.yml`, and may have no items.
+                    const content = await readImportedDataRepositoryContent(
+                        sourceData,
+                        work,
+                        this.logger,
+                    );
+                    const categories = await sourceData.getCategories().catch(() => []);
+                    const tags = await sourceData.getTags().catch(() => []);
+                    const config = await sourceData.getConfig().catch(() => ({}));
+                    return { ...content, categories, tags, config };
+                },
+            });
             // The source's `kind` and `spec` are not copied as they stand: the
             // writer writes the Work's kind, and the source's `spec` only for it.
             const configWithWorksState = mergeWorksConfigIntoDataConfig(
@@ -290,19 +294,22 @@ export class ImportExecutorService {
 
             this.logger.log(`Linking to existing data repo: ${source.owner}/${source.repo}`);
 
-            const dataRepoDir = await this.gitFacade.cloneOrPull(
-                {
+            const { items, categories, tags } = await readInTurn({
+                git: this.gitFacade,
+                copy: {
                     owner: source.owner,
                     repo: source.repo,
                     committer: work.resolveCommitter(user),
                 },
-                { userId: user.id, providerId: work.gitProvider, token },
-            );
-
-            const sourceData = await DataRepository.create(dataRepoDir);
-            const items = await sourceData.getItems();
-            const categories = await sourceData.getCategories().catch(() => []);
-            const tags = await sourceData.getTags().catch(() => []);
+                options: { userId: user.id, providerId: work.gitProvider, token },
+                read: async (dir) => {
+                    const sourceData = await DataRepository.create(dir);
+                    const items = await sourceData.getItems();
+                    const categories = await sourceData.getCategories().catch(() => []);
+                    const tags = await sourceData.getTags().catch(() => []);
+                    return { items, categories, tags };
+                },
+            });
 
             this.logger.log(
                 `Linked repo has ${items.length} items, ${categories.length} categories, ${tags.length} tags`,

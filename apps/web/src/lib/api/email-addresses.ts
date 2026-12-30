@@ -83,12 +83,29 @@ export interface EmailDraftDecision {
 export interface EmailMessageDetail extends EmailMessageListItem {
     ccAddresses: string[] | null;
     bccAddresses: string[] | null;
+    /** Where the sender wants answers to go. Nothing when the email does not say. */
+    replyToAddresses?: string[] | null;
     bodyText: string;
     bodyHtml: string | null;
     agentId: string | null;
     taskId: string | null;
     conversationId: string | null;
     providerMessageId: string | null;
+}
+
+/** The address an Agent sends from when nobody names one. */
+export interface AgentMailSender {
+    id: string;
+    address: string;
+    /** False while the address waits for its confirmation: a send would be refused. */
+    canSend: boolean;
+}
+
+export interface AgentMailSenders {
+    /** `null` when the Agent has no address to send from. */
+    sender: AgentMailSender | null;
+    /** Every address a person can pick, the one above included. */
+    choices: AgentMailSender[];
 }
 
 export const emailAddressesAPI = {
@@ -146,6 +163,7 @@ export const emailAddressesAPI = {
             endpoint: `/email/addresses/${id}/verify`,
             data: {},
             wrapInData: false,
+            changesNothing: true,
         });
         return data;
     },
@@ -163,9 +181,26 @@ export const emailAddressesAPI = {
         );
         return data.messages;
     },
+    /** The newest messages of an Agent, with the number of all of them. */
+    listNewestMessagesForAgent: async (agentId: string, limit = 50) => {
+        const query = new URLSearchParams({ agentId, limit: String(limit), includeTotal: 'true' });
+        return serverFetch<{ messages: EmailMessageListItem[]; total: number }>(
+            `/email/messages?${query.toString()}`,
+        );
+    },
     getMessage: async (id: string) => {
-        const data = await serverFetch<{ message: EmailMessageDetail }>(`/email/messages/${id}`);
+        const data = await serverFetch<{ message: EmailMessageDetail }>(
+            `/email/messages/${encodeURIComponent(id)}`,
+        );
         return data.message;
+    },
+    /** `answeredId` names the email that is answered: its answer leaves from the address it came to. */
+    getAgentSenders: async (agentId: string, answeredId?: string): Promise<AgentMailSenders> => {
+        const answered = answeredId ? `?inReplyToMessageId=${encodeURIComponent(answeredId)}` : '';
+        const { sender, choices } = await serverFetch<
+            Pick<AgentMailSenders, 'sender'> & Partial<AgentMailSenders>
+        >(`/email/agents/${encodeURIComponent(agentId)}/sender${answered}`);
+        return { sender, choices: choices ?? [] };
     },
     sendMessage: async (input: {
         agentId: string;
@@ -175,6 +210,8 @@ export const emailAddressesAPI = {
         cc?: string[];
         bodyHtml?: string;
         fromAddressId?: string;
+        /** The email this one answers, so that both stay in one conversation. */
+        inReplyToMessageId?: string;
     }) => {
         const data = await serverMutation<{
             result: { providerMessageId: string; accepted: string[]; rejected: unknown[] };

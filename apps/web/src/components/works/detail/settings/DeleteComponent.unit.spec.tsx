@@ -1,9 +1,12 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { Work } from '@/lib/api/types-only';
 
+const { translate } = vi.hoisted(() => ({
+    translate: vi.fn((key: string, _values?: Record<string, unknown>) => key),
+}));
 vi.mock('next-intl', () => ({
-    useTranslations: () => (key: string) => key,
+    useTranslations: () => translate,
 }));
 // `Button` pulls in the locale-aware Link, which resolves `next/navigation`
 // through next-intl — unavailable under jsdom.
@@ -29,6 +32,8 @@ vi.mock('../WorkDetailContext', () => ({
     useWorkPermissions: () => ({ canDelete: true }),
 }));
 
+import { toast } from 'sonner';
+import { onWorkGone } from '@/components/works/work-gone';
 import { DeleteComponent } from './DeleteComponent';
 import { deleteWork, getAppDeleteTarget, getAppDeletionPreview } from '@/app/actions/dashboard';
 import type { AppDeletionPreviewResponse } from '@/lib/api/work';
@@ -43,7 +48,7 @@ const REPOSITORY_CHECKBOXES = [
 const APP_CHECKBOXES = ['deleteAppStoredData', 'deleteAppFork'];
 
 function makeWork(kind: string): Work {
-    return { id: 'w1', name: 'Platform', kind } as unknown as Work;
+    return { id: 'w1', name: 'Platform', slug: 'platform', kind } as unknown as Work;
 }
 
 /**
@@ -165,6 +170,210 @@ describe('DeleteComponent — repository options per Work kind', () => {
     });
 });
 
+describe('DeleteComponent — the name of each repository a box deletes', () => {
+    /** Marie linked their own `recipes-data`; the other two are named after the slug. */
+    const RECIPES = {
+        id: 'w-recipes',
+        name: 'Recipes',
+        slug: 'recipes',
+        kind: 'directory',
+        owner: 'marie',
+        sourceRepository: {
+            type: 'link_existing',
+            relatedRepositories: { data: { owner: 'marie-kitchen', repo: 'recipes-data' } },
+        },
+    } as unknown as Work;
+
+    async function deleteRecipes(): Promise<void> {
+        render(<DeleteComponent work={RECIPES} />);
+        await openDeleteDialog();
+        fireEvent.click(screen.getByRole('checkbox', { name: /deleteDataRepository/ }));
+        confirmWorkName('Recipes');
+        fireEvent.click(screen.getByText('deleteConfirmButton'));
+        await waitFor(() => expect(toast.success).toHaveBeenCalled());
+    }
+
+    beforeEach(() => {
+        vi.clearAllMocks();
+    });
+
+    it('shows owner/name in each box, the recorded name before the one after the slug', async () => {
+        render(<DeleteComponent work={RECIPES} />);
+        await openDeleteDialog();
+
+        const boxes = screen.getAllByRole('checkbox');
+        const names = [
+            /deleteDataRepository.*marie-kitchen\/recipes-data$/,
+            /deleteMarkdownRepository.*marie\/recipes$/,
+            /deleteWebsiteRepository.*marie\/recipes-website$/,
+        ];
+        expect(boxes).toHaveLength(names.length);
+        names.forEach((name, index) => {
+            expect(boxes[index]).toHaveAccessibleName(name);
+        });
+    });
+
+    /** Ever Works Git storage: one repository for the data and the README, recorded for both. */
+    const ONE_REPOSITORY = {
+        ...RECIPES,
+        owner: 'example-cloud',
+        sourceRepository: {
+            type: 'data_repo',
+            relatedRepositories: {
+                data: { owner: 'example-cloud', repo: 'marie-recipes' },
+                work: { owner: 'Example-Cloud', repo: 'Marie-Recipes' },
+            },
+        },
+    } as unknown as Work;
+
+    it('has one box for a repository that holds both the data and the README', async () => {
+        render(<DeleteComponent work={ONE_REPOSITORY} />);
+        await openDeleteDialog();
+
+        const boxes = screen.getAllByRole('checkbox');
+        expect(boxes).toHaveLength(2);
+        expect(boxes[0]).toHaveAccessibleName(
+            /deleteDataAndMarkdownRepository.*deleteDataAndMarkdownRepositoryDescription.*example-cloud\/marie-recipes$/,
+        );
+        expect(boxes[1]).toHaveAccessibleName(/deleteWebsiteRepository/);
+    });
+
+    /**
+     * The data was imported from `acme/recipes`, so the API answers `acme` as the owner; the README
+     * and the website are Marie's own.
+     */
+    const IMPORTED = {
+        ...RECIPES,
+        owner: 'acme',
+        sourceRepository: {
+            type: 'data_repo',
+            relatedRepositories: { data: { owner: 'acme', repo: 'recipes' } },
+        },
+        repositoryNames: {
+            data: 'acme/recipes',
+            markdown: 'marie/recipes',
+            website: 'marie/recipes-website',
+        },
+    } as unknown as Work;
+
+    it('shows the names the API answers when the data belongs to another account', async () => {
+        render(<DeleteComponent work={IMPORTED} />);
+        await openDeleteDialog();
+
+        const boxes = screen.getAllByRole('checkbox');
+        const names = [
+            /deleteDataRepository.*acme\/recipes$/,
+            /deleteMarkdownRepository.*marie\/recipes$/,
+            /deleteWebsiteRepository.*marie\/recipes-website$/,
+        ];
+        expect(boxes).toHaveLength(names.length);
+        names.forEach((name, index) => {
+            expect(boxes[index]).toHaveAccessibleName(name);
+        });
+    });
+
+    it('deletes the README repository alone when only its box is ticked', async () => {
+        vi.mocked(deleteWork).mockResolvedValue({ success: true } as never);
+        render(<DeleteComponent work={IMPORTED} />);
+        await openDeleteDialog();
+        fireEvent.click(screen.getByRole('checkbox', { name: /marie\/recipes$/ }));
+        confirmWorkName('Recipes');
+        fireEvent.click(screen.getByText('deleteConfirmButton'));
+
+        await waitFor(() => expect(deleteWork).toHaveBeenCalledTimes(1));
+        expect(deleteWork).toHaveBeenLastCalledWith('w-recipes', {
+            delete_data_repository: false,
+            delete_markdown_repository: true,
+            delete_website_repository: false,
+        });
+    });
+
+    it('has one box when the API answers one name for the data and the README', async () => {
+        const shared = {
+            ...IMPORTED,
+            repositoryNames: {
+                data: 'example-cloud/marie-recipes',
+                markdown: 'Example-Cloud/Marie-Recipes',
+                website: 'marie/recipes-website',
+            },
+        } as unknown as Work;
+        render(<DeleteComponent work={shared} />);
+        await openDeleteDialog();
+
+        const boxes = screen.getAllByRole('checkbox');
+        expect(boxes).toHaveLength(2);
+        expect(boxes[0]).toHaveAccessibleName(
+            /deleteDataAndMarkdownRepository.*example-cloud\/marie-recipes$/,
+        );
+        expect(boxes[1]).toHaveAccessibleName(/deleteWebsiteRepository.*marie\/recipes-website$/);
+    });
+
+    it('asks once for that repository, and for nothing when its box is not ticked', async () => {
+        vi.mocked(deleteWork).mockResolvedValue({ success: true } as never);
+        render(<DeleteComponent work={ONE_REPOSITORY} />);
+        await openDeleteDialog();
+        confirmWorkName('Recipes');
+
+        fireEvent.click(screen.getByText('deleteConfirmButton'));
+        await waitFor(() => expect(deleteWork).toHaveBeenCalledTimes(1));
+        expect(deleteWork).toHaveBeenLastCalledWith('w-recipes', {
+            delete_data_repository: false,
+            delete_markdown_repository: false,
+            delete_website_repository: false,
+        });
+
+        fireEvent.click(screen.getByRole('checkbox', { name: /deleteDataAndMarkdownRepository/ }));
+        fireEvent.click(screen.getByText('deleteConfirmButton'));
+        await waitFor(() => expect(deleteWork).toHaveBeenCalledTimes(2));
+        expect(deleteWork).toHaveBeenLastCalledWith('w-recipes', {
+            delete_data_repository: true,
+            delete_markdown_repository: false,
+            delete_website_repository: false,
+        });
+    });
+
+    it('says in the toast which repository stays on GitHub', async () => {
+        vi.mocked(deleteWork).mockResolvedValue({
+            success: true,
+            message: 'Work deleted',
+            keptRepositoriesNote: 'marie-kitchen/recipes-data stays on GitHub',
+        } as never);
+
+        await deleteRecipes();
+
+        expect(toast.success).toHaveBeenCalledWith(
+            'Work deleted',
+            expect.objectContaining({ description: 'marie-kitchen/recipes-data stays on GitHub' }),
+        );
+    });
+
+    it('keeps the plain toast when nothing stays', async () => {
+        vi.mocked(deleteWork).mockResolvedValue({
+            success: true,
+            message: 'Work deleted',
+        } as never);
+
+        await deleteRecipes();
+
+        expect(toast.success).toHaveBeenCalledWith('Work deleted');
+    });
+
+    it.each([
+        ['tells the Work menu that the Work is gone', false, 1],
+        ['keeps a Work in the menu while its app is still being removed', true, 0],
+    ])('%s', async (_case, deleting, times) => {
+        vi.mocked(deleteWork).mockResolvedValue({ success: true, deleting } as never);
+        const heardGone = vi.fn();
+        const stopHearing = onWorkGone(heardGone);
+
+        await deleteRecipes();
+
+        await waitFor(() => expect(toast.success).toHaveBeenCalled());
+        stopHearing();
+        expect(heardGone).toHaveBeenCalledTimes(times);
+    });
+});
+
 /**
  * APW-01 T39 — the App Work dialog (plan §5.2 `:747-750`, ACC-NEG-07).
  *
@@ -205,6 +414,16 @@ describe('DeleteComponent — an App Work (APW-01 T39)', () => {
 
     it('hides the stored-data box when the deploy target is none', async () => {
         vi.mocked(getAppDeleteTarget).mockResolvedValue({ success: true, target: 'none' });
+        vi.mocked(getAppDeletionPreview).mockResolvedValue({
+            success: true,
+            preview: makePreview({
+                target: 'none',
+                deployed: false,
+                removes: [],
+                keeps: [],
+                destroysWithData: [],
+            }),
+        });
 
         await openAppDialog(makeAppWork());
 
@@ -217,6 +436,7 @@ describe('DeleteComponent — an App Work (APW-01 T39)', () => {
         // The action reports the `404` as `none`; the dialog must not offer a
         // stored-data choice for a Work that deploys nowhere.
         vi.mocked(getAppDeleteTarget).mockResolvedValue({ success: true, target: 'none' });
+        vi.mocked(getAppDeletionPreview).mockResolvedValue({ success: false, error: 'not found' });
 
         await openAppDialog(makeAppWork({ relation: 'link', createdByThisWork: false }));
 
@@ -356,4 +576,125 @@ describe('DeleteComponent — an App Work (APW-01 T39)', () => {
         fireEvent.click(screen.getByText('deleteConfirmButton'));
         await waitFor(() => expect(deleteWork).toHaveBeenCalledWith('w-app', {}));
     });
+
+    it('takes the place and the stored-data box from the preview when the target read fails', async () => {
+        vi.mocked(getAppDeleteTarget).mockResolvedValue({ success: false, error: 'unreachable' });
+
+        await openAppDialog(makeAppWork());
+
+        expect(await screen.findByText('deleteAppWorkloadsNote')).toBeInTheDocument();
+        expect(screen.getByText('deleteAppStoredData')).toBeInTheDocument();
+        expect(screen.queryByTestId('app-delete-target-unreadable')).not.toBeInTheDocument();
+        expect(translate).not.toHaveBeenCalledWith('deleteAppPreviewRemoves', {
+            target: 'deleteAppTargetNone',
+        });
+        expect(translate).toHaveBeenCalledWith('deleteAppPreviewRemoves', {
+            target: 'deleteAppTargetYourCluster',
+        });
+    });
+
+    it('uses the target read when the preview could not read the runtime state', async () => {
+        vi.mocked(getAppDeletionPreview).mockResolvedValue({
+            success: true,
+            preview: makePreview({
+                target: 'none',
+                deployed: false,
+                stateUnreadable: true,
+                removes: [],
+                keeps: [],
+                destroysWithData: [],
+            }),
+        });
+
+        await openAppDialog(makeAppWork());
+
+        expect(await screen.findByText('deleteAppStoredData')).toBeInTheDocument();
+        expect(screen.queryByTestId('app-delete-target-unreadable')).not.toBeInTheDocument();
+    });
+
+    it('says the place could not be read when both reads fail, and reads again on the next opening', async () => {
+        vi.mocked(getAppDeleteTarget).mockResolvedValueOnce({ success: false, error: 'down' });
+        vi.mocked(getAppDeletionPreview).mockResolvedValueOnce({ success: false, error: 'down' });
+
+        await openAppDialog(makeAppWork());
+
+        expect(await screen.findByTestId('app-delete-target-unreadable')).toBeInTheDocument();
+        expect(screen.queryByText('deleteAppStoredData')).not.toBeInTheDocument();
+        expect(screen.queryByText('deleteAppWorkloadsNote')).not.toBeInTheDocument();
+
+        fireEvent.click(screen.getByText('cancel'));
+        await waitFor(() => expect(screen.queryByText('confirmWorkName')).not.toBeInTheDocument());
+        await openDeleteDialog();
+
+        expect(await screen.findByText('deleteAppStoredData')).toBeInTheDocument();
+        expect(screen.queryByTestId('app-delete-target-unreadable')).not.toBeInTheDocument();
+    });
+
+    it('still offers the stored-data choice when the request for the preview itself breaks off', async () => {
+        vi.mocked(getAppDeletionPreview).mockRejectedValue(new Error('Failed to fetch'));
+
+        await openAppDialog(makeAppWork());
+
+        expect(await screen.findByText('deleteAppStoredData')).toBeInTheDocument();
+        expect(screen.getByText('deleteAppPreviewUnavailable')).toBeInTheDocument();
+        expect(screen.queryByText('deleteAppPreviewLoading')).not.toBeInTheDocument();
+    });
+
+    it('says the place could not be read when both requests break off', async () => {
+        vi.mocked(getAppDeleteTarget).mockRejectedValue(new Error('Failed to fetch'));
+        vi.mocked(getAppDeletionPreview).mockRejectedValue(new Error('Failed to fetch'));
+
+        await openAppDialog(makeAppWork());
+
+        expect(await screen.findByTestId('app-delete-target-unreadable')).toBeInTheDocument();
+        expect(screen.queryByText('deleteAppStoredData')).not.toBeInTheDocument();
+    });
+
+    it('offers no stored-data choice before it knows whether a removal already recorded one', async () => {
+        let answer: (value: {
+            success: boolean;
+            preview: AppDeletionPreviewResponse;
+        }) => void = () => undefined;
+        vi.mocked(getAppDeletionPreview).mockReturnValue(
+            new Promise((resolve) => {
+                answer = resolve;
+            }),
+        );
+
+        await openAppDialog(makeAppWork());
+        await waitFor(() => expect(getAppDeleteTarget).toHaveBeenCalled());
+        await act(async () => undefined);
+        expect(screen.queryByText('deleteAppStoredData')).not.toBeInTheDocument();
+
+        await act(async () => answer({ success: true, preview: makePreview() }));
+        expect(await screen.findByText('deleteAppStoredData')).toBeInTheDocument();
+    });
+
+    it.each([
+        { deleteStoredData: true, line: 'deleteAppStoredDataRecordedDelete' },
+        { deleteStoredData: false, line: 'deleteAppStoredDataRecordedKeep' },
+    ])(
+        'shows the recorded stored-data choice, locked, while a removal runs ($deleteStoredData)',
+        async ({ deleteStoredData, line }) => {
+            vi.mocked(getAppDeletionPreview).mockResolvedValue({
+                success: true,
+                preview: makePreview({ deleting: true, deleteStoredData }),
+            });
+
+            await openAppDialog(makeAppWork());
+
+            expect(await screen.findByTestId('app-delete-stored-data-recorded')).toHaveTextContent(
+                line,
+            );
+            // "Kept unless you choose otherwise" would contradict a choice already made.
+            expect(screen.queryByText('deleteAppWorkloadsNote')).not.toBeInTheDocument();
+            const box = screen.getByLabelText(/^deleteAppStoredData/) as HTMLInputElement;
+            expect(box.disabled).toBe(true);
+            expect(box.checked).toBe(deleteStoredData);
+
+            confirmWorkName('Cal.diy');
+            fireEvent.click(screen.getByText('deleteConfirmButton'));
+            await waitFor(() => expect(deleteWork).toHaveBeenCalledWith('w-app', {}));
+        },
+    );
 });

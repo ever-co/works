@@ -348,6 +348,21 @@ export class Task {
     @PortableDateColumn({ nullable: true })
     prNotFoundSince?: Date | null;
 
+    /**
+     * When the nightly branch clean-up last looked at this Task's branches and left one in place.
+     * It looks at a limited number of Tasks a night, those looked at longest ago first. NULL = not
+     * looked at yet. Only the clean-up's own query needs it, so other reads leave it out.
+     */
+    @Column({ type: Date, nullable: true, select: false })
+    branchCleanupCheckedAt?: Date | null;
+
+    /**
+     * When that look failed: the provider did not answer, or refused to delete a branch. The
+     * clean-up then comes back the next night instead of a week later. NULL = it did not fail.
+     */
+    @Column({ type: Date, nullable: true, select: false })
+    branchCleanupFailedAt?: Date | null;
+
     /** Bounded check summary for the pill tooltip (plain text names only). */
     @Column({ type: 'simple-json', nullable: true })
     prChecks?: Array<{
@@ -743,6 +758,32 @@ export class Task {
      */
     @PortableDateColumn({ nullable: true })
     recurrenceSkippedAt?: Date | null;
+
+    /**
+     * Failing schedules (AW-10 FR-69, FR-71): how many fires of the template failed in a row. A
+     * fire counts once, however often its run was tried; a fire that works, and a resume, set it
+     * back to 0. The rules are in `schedules/recurring-task-failures.ts`.
+     */
+    @Column({ type: 'int', default: 0 })
+    recurrenceFailureStreak: number;
+
+    /** Why the latest counted fire failed, without credentials and cut to 500 characters. */
+    @Column({ type: 'text', nullable: true })
+    recurrenceLastError?: string | null;
+
+    /**
+     * When the latest counted failed fire was spawned. Only a NEWER fire can raise the streak, so
+     * a second run of the same fire, or a late retry of an older one, is not counted twice.
+     */
+    @PortableDateColumn({ nullable: true })
+    recurrenceLastFailedFireAt?: Date | null;
+
+    /**
+     * When the platform paused the template for failing too often in a row (it sets
+     * `recurrencePausedAt` in the same write). `null` on a pause a person made. Cleared by resume.
+     */
+    @PortableDateColumn({ nullable: true })
+    recurrenceAutoPausedAt?: Date | null;
 
     // EW-655 (Tenants & Organizations Phase 3) — Tier A scope FKs.
     // Both NULL until the owning user creates their first Organization

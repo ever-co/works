@@ -2,10 +2,12 @@ import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { TaskAcceptanceCheck } from '@ever-works/contracts';
 import { hiddenServerError } from '@/lib/__tests__/hidden-server-error';
+import type { EditedAcceptanceCheck } from '@/lib/tasks/acceptance-checks-for-save.shared';
+import { UnreadableNumber } from '@/lib/utils/unreadable-number';
 
 const { editor, updateTaskAction } = vi.hoisted(() => ({
     // What the stubbed editor hands the section when its "fill" button is clicked.
-    editor: { rows: [] as TaskAcceptanceCheck[] },
+    editor: { rows: [] as EditedAcceptanceCheck[] },
     updateTaskAction: vi.fn(),
 }));
 
@@ -26,7 +28,7 @@ vi.mock('@/i18n/navigation', () => ({
 }));
 vi.mock('./GateChip', () => ({ GateChip: () => null }));
 vi.mock('./ChecksEditor', () => ({
-    ChecksEditor: ({ onChange }: { onChange: (rows: TaskAcceptanceCheck[]) => void }) => (
+    ChecksEditor: ({ onChange }: { onChange: (rows: EditedAcceptanceCheck[]) => void }) => (
         <button type="button" data-testid="editor-fill" onClick={() => onChange(editor.rows)}>
             fill
         </button>
@@ -92,7 +94,7 @@ describe('TaskChecksSection — limits the save cannot fix', () => {
         ...overrides,
     });
 
-    function editAndSave(rows: TaskAcceptanceCheck[]) {
+    function editAndSave(rows: EditedAcceptanceCheck[]) {
         editor.rows = rows;
         render(
             <TaskChecksSection
@@ -104,6 +106,15 @@ describe('TaskChecksSection — limits the save cannot fix', () => {
         fireEvent.click(screen.getByTestId('editor-fill'));
         fireEvent.click(screen.getByTestId('task-checks-save'));
     }
+
+    it('asks for a whole number instead of dropping a timeout of "1,5", and sends nothing', () => {
+        updateTaskAction.mockClear();
+        editAndSave([{ ...row(1), timeoutSec: new UnreadableNumber('1,5') }]);
+        expect(screen.getByRole('alert')).toHaveTextContent(
+            'wholeNumbersNeeded:{"fields":"timeout"}',
+        );
+        expect(updateTaskAction).not.toHaveBeenCalled();
+    });
 
     it('refuses a 21st check with the reason, and sends nothing', () => {
         updateTaskAction.mockClear();

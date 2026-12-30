@@ -16,7 +16,9 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils/cn';
 import { downloadFromUrl } from './downloadFromUrl';
 import { safeHttpsUrl } from '@/lib/utils/safe-link';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 import { TextArrow } from '@/components/ui/text-arrow';
+import { useItemsContext } from './ItemsContext';
 
 interface ItemImportWizardProps {
     workId: string;
@@ -40,6 +42,7 @@ interface ImportRowData {
     brand?: string;
     brand_logo_url?: string;
     images?: string[];
+    price?: string;
 }
 
 interface ImportRowValidation {
@@ -64,6 +67,7 @@ interface ImportResult {
     updated: number;
     skipped: number;
     errors: { rowIndex: number; message: string }[];
+    pages_not_renewed?: number;
     pr_url?: string;
     pr_number?: number;
     direct_commit?: boolean;
@@ -89,6 +93,7 @@ const CANONICAL_FIELDS = [
     'brand_logo_url',
     'images',
 ] as const;
+const STORE_FIELDS = [...CANONICAL_FIELDS, 'price'] as const;
 const SKIP_OPTION = '__skip__';
 const PREVIEW_ROWS = 200;
 
@@ -174,7 +179,7 @@ export function ItemImportWizard({ workId, isOpen, onClose }: ItemImportWizardPr
                 );
                 return data;
             } catch (e) {
-                setError(e instanceof Error ? e.message : t('errors.validate'));
+                setError(readableErrorMessage(e, t('errors.validate')));
                 return null;
             } finally {
                 setIsWorking(false);
@@ -210,11 +215,12 @@ export function ItemImportWizard({ workId, isOpen, onClose }: ItemImportWizardPr
         try {
             await downloadFromUrl(`/api/works/${workId}/import-items/sample?format=${format}`);
         } catch (e) {
-            toast.error(
-                e instanceof Error
-                    ? t('errors.sampleReason', { reason: e.message })
-                    : t('errors.sample'),
-            );
+            const reason = readableErrorMessage(e, '');
+            if (reason) {
+                toast.error(t('errors.sampleReason', { reason }));
+            } else {
+                toast.error(t('errors.sample'));
+            }
         } finally {
             setDownloadingSample(null);
         }
@@ -245,7 +251,7 @@ export function ItemImportWizard({ workId, isOpen, onClose }: ItemImportWizardPr
             setExecutionResult(result);
             setStep('results');
         } catch (e) {
-            setError(e instanceof Error ? e.message : t('errors.execute'));
+            setError(readableErrorMessage(e, t('errors.execute')));
         } finally {
             setIsWorking(false);
         }
@@ -548,6 +554,8 @@ interface MappingStepProps {
 }
 
 function MappingStep({ headers, mapping, onMappingChange }: MappingStepProps) {
+    const { hasPrice } = useItemsContext();
+    const fields = hasPrice ? STORE_FIELDS : CANONICAL_FIELDS;
     const t = useTranslations('dashboard.workDetail.items.import');
     const usedTargets = useMemo(() => {
         const counts: Record<string, number> = {};
@@ -603,7 +611,7 @@ function MappingStep({ headers, mapping, onMappingChange }: MappingStepProps) {
                                         )}
                                     >
                                         <option value={SKIP_OPTION}>{t('mapping.skip')}</option>
-                                        {CANONICAL_FIELDS.map((field) => (
+                                        {fields.map((field) => (
                                             <option key={field} value={field}>
                                                 {field}
                                             </option>
@@ -631,7 +639,7 @@ function PreviewStep({ validation }: { validation: ImportValidationResponse }) {
     const { summary, validationResults } = validation;
     return (
         <div className="space-y-4 max-h-[55vh] overflow-y-auto">
-            <div className="grid grid-cols-4 gap-3 text-center text-sm">
+            <div className="grid grid-cols-2 gap-3 text-center sm:grid-cols-4 text-sm">
                 <SummaryCard label={t('preview.total')} value={summary.total} />
                 <SummaryCard label={t('preview.valid')} value={summary.valid} tone="success" />
                 <SummaryCard label={t('preview.invalid')} value={summary.invalid} tone="danger" />
@@ -785,6 +793,11 @@ function ConfirmStep({
                             ? t('confirm.skipHint', { count: summary.duplicates })
                             : t('confirm.updateHint', { count: summary.duplicates })}
                     </p>
+                    {duplicateStrategy === 'update' && (
+                        <p className="text-xs text-text-muted dark:text-text-muted-dark mt-1">
+                            {t('confirm.updateKeeps')}
+                        </p>
+                    )}
                 </div>
                 <div>
                     <label className="block text-xs font-medium text-text-muted dark:text-text-muted-dark mb-1.5">
@@ -857,13 +870,14 @@ interface ResultsStepProps {
 
 function ResultsStep({ result }: ResultsStepProps) {
     const t = useTranslations('dashboard.workDetail.items.import');
+    const pagesNotRenewed = result.pages_not_renewed ?? 0;
     return (
         <div className="space-y-4">
             <div className="flex items-center gap-2 rounded-md border border-success/30 bg-success/10 px-3 py-2 text-sm text-success">
                 <CheckCircle2 className="w-5 h-5 shrink-0" />
                 <span>{t('results.completed')}</span>
             </div>
-            <div className="grid grid-cols-4 gap-3 text-center text-sm">
+            <div className="grid grid-cols-2 gap-3 text-center sm:grid-cols-4 text-sm">
                 <SummaryCard label={t('results.created')} value={result.created} tone="success" />
                 <SummaryCard label={t('results.updated')} value={result.updated} tone="success" />
                 <SummaryCard label={t('results.skipped')} value={result.skipped} tone="warning" />
@@ -896,6 +910,11 @@ function ResultsStep({ result }: ResultsStepProps) {
                     {t('results.directCommit')}
                 </p>
             ) : null}
+            {pagesNotRenewed > 0 && (
+                <p className="text-sm text-warning">
+                    {t('results.pagesNotRenewed', { count: pagesNotRenewed })}
+                </p>
+            )}
             {result.errors.length > 0 ? (
                 <div className="space-y-2">
                     <p className="text-sm font-medium text-danger">{t('results.rowErrors')}</p>

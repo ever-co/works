@@ -10,6 +10,8 @@ import type { SubdomainState } from '@/lib/api/plugins-capabilities/deploy';
 import { getWorkSubdomain, setWorkSubdomain } from '@/app/actions/dashboard/deploy';
 import { useRouter } from '@/i18n/navigation';
 import { cn } from '@/lib/utils/cn';
+import { readableErrorMessage } from '@/lib/readable-error-message';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 
@@ -60,6 +62,7 @@ function hostSuffixOf(state: SubdomainState | null): string | null {
 
 function SubdomainManagementContent({ work }: SubdomainManagementProps) {
     const t = useTranslations('dashboard.workDetail.deploy.subdomain');
+    const answerOf = useAnswerOf();
     const router = useRouter();
     const [isPending, startTransition] = useTransition();
     const [state, setState] = useState<SubdomainState | null>(null);
@@ -92,7 +95,7 @@ function SubdomainManagementContent({ work }: SubdomainManagementProps) {
                     recordOk: false,
                     editable: false,
                 });
-                setLoadError(err instanceof Error ? err.message : t('loadFailed'));
+                setLoadError(readableErrorMessage(err, t('loadFailed')));
             });
         return () => {
             cancelled = true;
@@ -107,7 +110,7 @@ function SubdomainManagementContent({ work }: SubdomainManagementProps) {
         const next = value.trim().toLowerCase();
         if (!next) return;
         startTransition(async () => {
-            const result = await setWorkSubdomain(work.id, next);
+            const result = await answerOf(setWorkSubdomain(work.id, next), { canRepeat: true });
             if (result.success) {
                 setState(result.subdomain);
                 setValue('');

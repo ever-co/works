@@ -2,8 +2,9 @@
 // of them renders to through both ways of sending (the Resend path compiles the
 // template itself; SMTP goes through the mailer's adapter, which inlines the CSS).
 // The fixtures were rendered from develop before an e-mail could be sent in
-// another language, so any change to the English output fails here. The one
-// wanted change since: five footers no longer add a second dot after "Ever Co.".
+// another language, so any change to the English output fails here. The wanted
+// changes since: five footers no longer add a second dot after "Ever Co.", and
+// Works has its capital in the mail about a deleted account.
 // `UPDATE_MAIL_FIXTURES=1` rewrites them; only do that for a wanted English change.
 
 const ORIGINAL_ENV = { ...process.env };

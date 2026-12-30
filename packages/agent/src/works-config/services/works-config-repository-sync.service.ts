@@ -3,10 +3,12 @@ import { EventEmitter2 } from '@nestjs/event-emitter';
 import type { GitCommitter } from '@ever-works/plugin';
 import { WorkRepository } from '@src/database/repositories/work.repository';
 import { isAppWork } from '@src/works/app-work-guard';
-import { isNonFastForwardPushError } from '@src/utils/git-push.utils';
+import { hasUnsentCommit, isNonFastForwardPushError } from '@src/utils/git-push.utils';
+import { dataCheckoutOf, inTurnOnSharedCheckout } from '@src/utils/shared-checkout.utils';
 import { GitFacadeService, type GitFacadeOptions } from '@src/facades/git.facade';
 import { DataRepository } from '@src/generators/data-generator/data-repository';
 import type { User } from '@src/entities/user.entity';
+import type { Work } from '@src/entities/work.entity';
 import { WorksConfigSyncFailedEvent, type WorksConfigSyncReason } from '@src/events';
 import { WorksConfigProjectionService } from './works-config-projection.service';
 import { WorksConfigWriterService } from './works-config-writer.service';
@@ -91,47 +93,9 @@ export class WorksConfigRepositorySyncService {
                 }
             }
 
-            const dest = await this.gitFacade.cloneOrPull(
-                { owner, repo, committer },
-                { userId: options.userId, providerId: work.gitProvider, workId: work.id },
+            await inTurnOnSharedCheckout(dataCheckoutOf(work), () =>
+                this.syncInSharedCheckout(work, options, committer),
             );
-            const dataRepository = await DataRepository.create(dest);
-
-            await this.writer.writeToDataRepository({
-                work,
-                dataRepository,
-                request: await this.projection.buildWriteRequest(work),
-            });
-
-            const changes = await this.gitFacade.getStatus(work.gitProvider, dataRepository.dir);
-            if (changes.length > 0) {
-                await this.gitFacade.addAll(work.gitProvider, dataRepository.dir);
-                await this.gitFacade.commit(
-                    work.gitProvider,
-                    dataRepository.dir,
-                    `sync .works/works.yml after ${options.reason}`,
-                    committer,
-                );
-            } else {
-                const hasUnsentCommit = await this.hasUnsentCommit(
-                    work.gitProvider,
-                    dataRepository.dir,
-                );
-                if (!hasUnsentCommit) {
-                    this.logger.debug(`.works/works.yml already up to date for ${owner}/${repo}`);
-                    return;
-                }
-            }
-            await this.gitFacade.pull(dest, committer, {
-                userId: options.userId,
-                providerId: work.gitProvider,
-                workId: work.id,
-            });
-            await this.pushSyncedConfig(dest, committer, {
-                userId: options.userId,
-                providerId: work.gitProvider,
-                workId: work.id,
-            });
         } catch (error) {
             const errorMessage = error instanceof Error ? error.message : String(error);
 
@@ -151,24 +115,51 @@ export class WorksConfigRepositorySyncService {
         }
     }
 
-    /**
-     * Whether the checkout's branch holds a commit its remote does not. A sync whose push was
-     * refused leaves its commit in the checkout, so the next sync finds the file already written
-     * and must still send that commit.
-     */
-    private async hasUnsentCommit(providerId: string, dir: string): Promise<boolean> {
-        const branch = await this.gitFacade.getCurrentBranch(providerId, dir);
-        if (!branch) {
-            return false;
+    /** Writes the settings into the Work's data repository, in its turn on the shared copy. */
+    private async syncInSharedCheckout(
+        work: Work,
+        options: WorksConfigRepositorySyncOptions,
+        committer: GitCommitter,
+    ): Promise<void> {
+        const owner = work.getRepoOwner('data');
+        const repo = work.getDataRepo();
+        const gitOptions: GitFacadeOptions = {
+            userId: options.userId,
+            providerId: work.gitProvider,
+            workId: work.id,
+        };
+
+        const dest = await this.gitFacade.cloneOrPull({ owner, repo, committer }, gitOptions);
+        const dataRepository = await DataRepository.create(dest);
+
+        await this.writer.writeToDataRepository({
+            work,
+            dataRepository,
+            request: await this.projection.buildWriteRequest(work),
+        });
+
+        const changes = await this.gitFacade.getStatus(work.gitProvider, dataRepository.dir);
+        if (changes.length > 0) {
+            await this.gitFacade.addAll(work.gitProvider, dataRepository.dir);
+            await this.gitFacade.commit(
+                work.gitProvider,
+                dataRepository.dir,
+                `sync .works/works.yml after ${options.reason}`,
+                committer,
+            );
+        } else {
+            const hasUnsent = await hasUnsentCommit(
+                this.gitFacade,
+                work.gitProvider,
+                dataRepository.dir,
+            );
+            if (!hasUnsent) {
+                this.logger.debug(`.works/works.yml already up to date for ${owner}/${repo}`);
+                return;
+            }
         }
-        const local = await this.gitFacade.resolveRef(providerId, dir, `refs/heads/${branch}`);
-        const remote = await this.gitFacade.resolveRef(
-            providerId,
-            dir,
-            `refs/remotes/origin/${branch}`,
-        );
-        const hasLocalCommit = local !== null;
-        return hasLocalCommit && local !== remote;
+        await this.gitFacade.pull(dest, committer, gitOptions);
+        await this.pushSyncedConfig(dest, committer, gitOptions);
     }
 
     /**

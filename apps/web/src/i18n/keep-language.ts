@@ -1,48 +1,86 @@
 /** The route that keeps the language on the account (`app/api/me/language/route.ts`). */
 export const KEEP_LANGUAGE_ROUTE = '/api/me/language';
 
+/** The route's answer when the API took too long and the language is not stored. */
+const TOO_SLOW_STATUS = 202;
+
 let latestChoice: string | null = null;
 let choiceOnItsWay: string | null = null;
 let saving: Promise<void> | null = null;
+let secondTry: AbortController | null = null;
 let listeningForPageHide = false;
 
-async function send(locale: string): Promise<void> {
+interface SendOptions {
+    waitLonger?: boolean;
+    signal?: AbortSignal;
+}
+
+/** Answers whether the API was too slow to store the language. */
+async function send(locale: string, { waitLonger, signal }: SendOptions = {}): Promise<boolean> {
     try {
-        await fetch(KEEP_LANGUAGE_ROUTE, {
+        const response = await fetch(KEEP_LANGUAGE_ROUTE, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ locale }),
+            body: JSON.stringify({ locale, waitLonger }),
             credentials: 'same-origin',
             keepalive: true,
+            signal,
         });
+        return response.status === TOO_SLOW_STATUS;
     } catch {
         // The page has switched already; the next sign-in stores the language again.
+        return false;
     }
 }
 
-function hasWaitingChoice(): boolean {
-    const isSaving = saving !== null;
-    const isNewer = latestChoice !== choiceOnItsWay;
-    return isSaving && isNewer;
+/** A second try, with more time. A newer choice ends it. */
+async function sendOnceMore(locale: string): Promise<void> {
+    const thisTry = new AbortController();
+    secondTry = thisTry;
+    await send(locale, { waitLonger: true, signal: thisTry.signal });
+    if (secondTry === thisTry) {
+        secondTry = null;
+    }
 }
 
 /** One save at a time, so two quick switches reach the API in the order they were made. */
 async function saveLatestChoice(): Promise<void> {
     while (latestChoice !== null && latestChoice !== choiceOnItsWay) {
-        choiceOnItsWay = latestChoice;
-        await send(choiceOnItsWay);
+        const choice = latestChoice;
+        choiceOnItsWay = choice;
+        const wasTooSlow = await send(choice);
+        const isStillWanted = latestChoice === choice;
+        const isTriedAgain = secondTry !== null;
+        if (wasTooSlow && isStillWanted && !isTriedAgain) {
+            await sendOnceMore(choice);
+        }
     }
     saving = null;
     choiceOnItsWay = null;
 }
 
-/** A choice still waiting when the page goes away is sent at once, or it would be lost. */
-function sendWaitingChoice(): void {
-    if (latestChoice === null || !hasWaitingChoice()) {
+/** The API drops a save that was ended here, so a second try cannot replace a newer choice. */
+function endSecondTryFor(newerChoice: string): void {
+    if (secondTry === null || newerChoice === choiceOnItsWay) {
+        return;
+    }
+    secondTry.abort();
+    secondTry = null;
+    choiceOnItsWay = null;
+}
+
+/**
+ * When the page goes away, nothing is left that could try again. The latest choice is sent at
+ * once with more time then, whether it still waits or its first try is on its way.
+ */
+function sendBeforePageIsGone(): void {
+    const isSaving = saving !== null;
+    const isTriedAgain = secondTry !== null;
+    if (latestChoice === null || !isSaving || isTriedAgain) {
         return;
     }
     choiceOnItsWay = latestChoice;
-    void send(latestChoice);
+    void sendOnceMore(latestChoice);
 }
 
 function listenForPageHide(): void {
@@ -50,7 +88,7 @@ function listenForPageHide(): void {
         return;
     }
     listeningForPageHide = true;
-    window.addEventListener('pagehide', sendWaitingChoice);
+    window.addEventListener('pagehide', sendBeforePageIsGone);
 }
 
 /**
@@ -58,11 +96,12 @@ function listenForPageHide(): void {
  * plain request the router knows nothing about, so the page switches at once, whether
  * the save works or not. `keepalive` lets it finish while the page changes. A choice
  * made while a save is on its way waits for it, and only the last one is sent, at the
- * latest when the page goes away.
+ * latest when the page goes away. A save the API was too slow for is tried once more.
  */
 export function keepLanguage(locale: string): void {
     listenForPageHide();
     latestChoice = locale;
+    endSecondTryFor(locale);
     if (saving === null) {
         saving = saveLatestChoice();
     }

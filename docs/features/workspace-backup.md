@@ -26,6 +26,31 @@ A backup covers exactly one workspace — the account plus the organization you 
 you started it — and only the workspace owner can produce, download or delete one.
 :::
 
+## Taking a backup
+
+Open **Settings > Data**. The **Workspace backup** card sits above the JSON export.
+
+1. Press **Create backup**. To keep up to three years of runs, logs, activity and notifications,
+   open **Options** first and tick **Include full history**.
+2. The card shows how far the backup is and which section it is writing. You can leave the page:
+   the backup goes on, and you are notified when it is ready. **Cancel** stops it and saves nothing.
+3. Press **Download**. **What's inside** lists every section with its number of records, whether it
+   came out whole, and what a restore would be able to put back.
+
+**Delete now** removes the file from the servers before its time is up. The backup stays in
+**Earlier backups**, so you can still see when it was taken and what it covered. The card lists the
+20 newest backups and says so when there are older ones. When some sections
+or files could not be written, the card names them. When the daily allowance is used up, it says
+when the next backup can start.
+
+**Settings > Danger Zone** shows when this workspace was last backed up, above the actions that
+cannot be undone.
+
+A member who is not the owner sees the card with its buttons switched off. Where the deployment has
+no file storage, the card says so and the JSON export remains available.
+
+Restoring a backup, and checking one, are not possible in the app yet.
+
 ## The archive
 
 ### Layout
@@ -199,6 +224,17 @@ values in force from the API rather than repeating these numbers.
 
 A file past either size limit is listed in the manifest with the reason `size_limit`. Its metadata row
 is still in the archive, so you can fetch the file individually.
+
+A file that cannot be read does not stop the backup either. It is listed the same way, with its name
+and size:
+
+- `file_missing`: the storage no longer has the file.
+- `unreadable`: the storage broke while the file was being read, or refused it. The archive holds
+  either nothing of this file or only its beginning, so do not treat what is under `files/` as the
+  whole file. Its line in `checksums.txt` covers the part that is there.
+
+`README.md` in the archive says how many files each reason applies to. The backup only fails, with the
+reason `storage_unavailable`, when the storage does not take the archive itself.
 
 Only one backup of a workspace runs at a time: starting a second adopts the first rather than
 doubling the work. The record is kept after the bytes are deleted so the history list stays

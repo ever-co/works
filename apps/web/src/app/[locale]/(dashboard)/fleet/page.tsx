@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { AlertTriangle } from 'lucide-react';
 import { fleetAPI, type FleetNeedsALookResult, type FleetNodeView } from '@/lib/api/fleet';
+import { settledLoadErrorText } from '@/lib/api/load-error-text';
 import { readFleetFeatureFlags } from '@/lib/fleet-flags';
 import { FLEET_FEATURE_FLAGS } from '@/components/fleet/registry';
 import { FleetHubFrame } from '@/components/fleet/hub/FleetHubFrame';
@@ -34,20 +35,10 @@ export default async function FleetOverviewPage() {
         fleetAPI.needsALook(),
     ]);
     const nodes: FleetNodeView[] = nodesResult.status === 'fulfilled' ? nodesResult.value : [];
-    const nodesError =
-        nodesResult.status === 'rejected'
-            ? nodesResult.reason instanceof Error
-                ? nodesResult.reason.message
-                : t('overview.computers.loadFailed')
-            : null;
+    const nodesError = await settledLoadErrorText(nodesResult);
     const look: FleetNeedsALookResult | null =
         lookResult.status === 'fulfilled' ? lookResult.value : null;
-    const lookError =
-        lookResult.status === 'rejected'
-            ? lookResult.reason instanceof Error
-                ? lookResult.reason.message
-                : t('overview.needsALook.failed')
-            : null;
+    const lookError = await settledLoadErrorText(lookResult);
     const flags = readFleetFeatureFlags(FLEET_FEATURE_FLAGS);
     const persisted = nodes.filter((node) => node.persisted);
 
@@ -66,9 +57,12 @@ export default async function FleetOverviewPage() {
                         className="w-5 h-5 text-warning shrink-0 mt-0.5"
                         aria-hidden="true"
                     />
-                    <p className="text-sm text-text dark:text-text-dark">
-                        {t('overview.computers.loadFailed')}
-                    </p>
+                    <div className="min-w-0 text-sm text-text dark:text-text-dark">
+                        <p>{t('overview.computers.loadFailed')}</p>
+                        <p className="mt-0.5 text-xs text-text-muted dark:text-text-muted-dark">
+                            {nodesError}
+                        </p>
+                    </div>
                 </div>
             )}
             {!nodesError && persisted.length === 0 ? (

@@ -39,7 +39,8 @@ The data management system has three parts:
 | **Import**      | Upload a previously exported JSON file to restore or migrate data            |
 | **GitHub Sync** | Push/pull configuration to a private GitHub repository for continuous backup |
 
-All three are accessible from **Settings > Data** in the web dashboard.
+All three are accessible from **Settings > Data** in the web dashboard. **Settings > Danger Zone** links there too,
+so you can keep a copy of your data before you delete your account.
 
 ## Export
 
@@ -68,6 +69,8 @@ The export produces a versioned JSON file (v1, or v2 when Agents, Skills or Task
 | **Task chat**                     | The chat of each Task, with the name the app shows beside each message. Only when you tick **Task chat threads**, which needs **Tasks** |
 
 The last four are the boxes under **Also export**, and they start unticked. The file holds at most 1,000 Agents, 1,000 Skills and 1,000 Tasks, the most recently changed ones, and the newest 500 messages of each Task's chat. For a longer chat, the Task's `chatMessagesLeftOut` says how many older messages are not in the file.
+
+When a part of the account cannot be read, the export still finishes, and the file's `notRead` list names that part, as in `Task T-5: exported without its chat messages, which could not be read`. An empty part that is not in the list had nothing in it. The list is absent when every read worked.
 
 Knowledge Base documents are not part of the export. A [Workspace Backup](./workspace-backup.md) carries them.
 
@@ -183,6 +186,16 @@ When a work slug in the import file matches an existing work, you choose a resol
 | **Overwrite** | Update the existing work with the imported data        |
 | **Rename**    | Import with a new slug (e.g., `my-dir-imported`)       |
 
+With **Rename**, a **New slug** field opens below the choice, filled with `<slug>-imported`. Type
+another one if you like: it is checked while you type, and when it is taken you are offered a free
+one. **Apply Import** waits until every new slug is free and used only once in the import. When the
+check does not answer, you can still import, and a Work whose slug turns out to be taken is left out.
+
+The import finds a Work by its owner and its slug. A Work that stores no owner of its own, such as one
+built from an Idea, counts as yours. When your Work has the same slug but another owner than the one
+in the file, it is another Work: **Overwrite** is not offered, and you either skip the incoming Work or
+import it with a new slug.
+
 ### Step 3: Apply
 
 Once conflicts are resolved, the import creates/updates:
@@ -191,6 +204,14 @@ Once conflicts are resolved, the import creates/updates:
 2. **Work relations** — members, custom domains, plugins, advanced prompts, schedules
 3. **Repository data** — clones the data repo, writes items, categories, tags, collections, comparisons, site config, and markdown templates, then commits and pushes
 4. **User plugins** — upserts plugin configurations
+
+A new Work is created only under a slug that can name its repositories: letters, digits, dots, hyphens and underscores, other than `.` and `..` alone. A Work whose slug is empty or has spaces, slashes or other signs is left out, the warnings name it, and the rest of the file is imported. Change its slug in the file, then import the file again. An existing Work that the file overwrites keeps its slug.
+
+When you import into a new account, the data repository of a Work usually lives under your old Git login and cannot be found. When the clone answers that the repository does not exist, the import creates a private `<short name>-data` repository under the Git account you connected, the way a first generation does, and the Work moves to that account. It does so only for a Work the import makes, or for one an earlier import made whose content never arrived: a Work you already use keeps its owner and its repository, even when the connected login cannot see that repository. It never writes into a repository of that name that already exists there, and creates none for a Work whose short name another of your Works has. Any other clone failure, such as no answer or a refused connection, creates nothing. When the content of a Work stays in the file, the result says so, with what to do next, and names every repository the import created.
+
+A Work remembers the Git login an import made it from, which no API answer and no export shows. So importing the same file again, after a Git account was connected for example, updates the Work the first import moved instead of making a second one. When the push of an import fails, importing the file again sends what that import wrote. When more than one of your Works came from the same entry of the file, "Overwrite" changes none of them and the warning names them.
+
+Before you press **Apply Import**, the summary says how many private repositories the import will create and under which Git account, for the answers chosen for the short names you already use, and how many Works keep their content out because no Git account is connected. It asks the Git account the same question the import asks, so the number changes only when a repository is created or removed in between. When that question cannot be answered, the summary still opens and leaves that Work out of the number.
 
 ### Agents, Skills and Tasks
 
@@ -215,6 +236,8 @@ POST /api/account/import/apply
 
 **Preview body**: The full JSON export payload.
 
+**Preview response**: `ImportPreview` with the counts and the short names in use (`conflicts`), and, only when there are some, the data repositories applying the file will create (`repositoriesToCreate`, each with the answer to a short name in use that creates it) and the Works whose content stays out until a Git account is connected (`worksWithoutGitAccount`).
+
 **Apply body**:
 
 ```json
@@ -226,7 +249,7 @@ POST /api/account/import/apply
 }
 ```
 
-**Response**: `ImportResult` with counts of created/updated/skipped works, imported plugins, imported and skipped Agents, Skills and Tasks, and any warnings or errors. The warnings and errors are in English in every language of the app.
+**Response**: `ImportResult` with counts of created/updated/skipped works, imported plugins, imported and skipped Agents, Skills and Tasks, the data repositories it created (`createdRepositories`), the Works whose content stayed in the file (`worksWithoutContent`), and any warnings or errors. The warnings and errors are in English in every language of the app.
 
 ## GitHub Sync
 
@@ -262,6 +285,9 @@ works/
     tags.json                    # Tags
     collections.json             # Collections
     comparisons.json             # Comparison data
+works-by-owner/
+  my-org/
+    my-work/                     # A second Work with the same short name, same files as above
 agents/
   my-agent.json                  # One file per Agent, when Agents are included
 skills/
@@ -285,6 +311,8 @@ GitHub Sync follows the same security model as export:
 Exports all account data, writes the structured files to the repository, commits, and pushes.
 
 Under **Also sync**, four boxes add **Agents**, **Skills and their bindings**, **Tasks** and **Task chat threads** to the push. They start unticked, an unticked part is left out, and Task chat threads needs Tasks. The limits are those of an export. A script that calls `POST /api/account/sync/push` can send `includeSecrets`, `includeAgents`, `includeSkills`, `includeTasks` and `includeTaskChat`. Without these fields the API pushes Agents and Skills and leaves Tasks out.
+
+When the export behind a push cannot read a part, such as a Task's chat messages, the repository keeps the copy of that part from the last push instead of an empty one. The manifest's `notRead` and the commit message name each such part, and the next push that can read it writes it again. A part you emptied yourself arrives empty. When you empty a part of a Work, such as all its tags, its comparisons, its template or its schedule, the next push removes that part's file, so a pull from the repository does not bring the part back. A Work whose data repository holds no Work data, for example one deleted and made again on GitHub, empty or with only a README, keeps the files of the last push, and the commit says so. When two of your Works have the same short name, for example one of yours and one of an organization, one keeps `works/<short name>/` and the other gets `works-by-owner/<owner>/<short name>/`, and a pull brings back both. The owner folder keeps small letters, digits and `-` as they are and writes any other character as a code, so `nadia.k`, `nadia k` and `Nadia.K` get three folders. Short names that differ only in capitals, such as `Recipes` and `recipes`, count as one short name there, so a disk that does not tell capitals apart never mixes their files, and a short name that is not a safe folder name is left out of the push, as before. When the Work of `works/<short name>/` is deleted or moves to another owner, the Work that takes the folder over brings its own files from its owner folder, so a part a push keeps from the last one is always its own.
 
 ### Pull
 

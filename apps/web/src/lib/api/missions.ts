@@ -1,6 +1,7 @@
 import 'server-only';
 import type { RecordListView } from '@ever-works/contracts';
 import { serverFetch, serverMutation } from './server-api';
+import { nullIfNotThere } from './not-found-or-throw';
 import type { Goal } from './goals';
 
 /**
@@ -164,6 +165,15 @@ export interface OwnerBudgetSummary {
     blocked: boolean;
 }
 
+/** Shape of `GET /:id/spend-history`: the running calendar month (UTC) and the five before it. */
+export interface MissionSpendHistory {
+    /** Oldest first. `month` is `YYYY-MM`. */
+    months: { month: string; spendCents: number }[];
+    /** The monthly cap of today; earlier caps are not kept. */
+    capCents: number | null;
+    currency: string;
+}
+
 /** Phase 3 PR J — shape of the `POST /:id/run-now` response. */
 export interface MissionRunNowResponse {
     status:
@@ -213,11 +223,7 @@ export const missionsAPI = {
     },
 
     async get(id: string): Promise<Mission | null> {
-        try {
-            return await serverFetch<Mission>(`/me/missions/${id}`, { method: 'GET' });
-        } catch {
-            return null;
-        }
+        return nullIfNotThere(serverFetch<Mission>(`/me/missions/${id}`, { method: 'GET' }));
     },
 
     /**
@@ -317,6 +323,12 @@ export const missionsAPI = {
         });
     },
 
+    async getSpendHistory(id: string): Promise<MissionSpendHistory> {
+        return serverFetch<MissionSpendHistory>(`/me/missions/${id}/spend-history`, {
+            method: 'GET',
+        });
+    },
+
     // Attachment surface — list/add/remove `MissionAttachment` rows.
     // Used by the PromptComposer-driven create flow on /new (Mission
     // template inline-create path) and by future Mission detail
@@ -327,10 +339,14 @@ export const missionsAPI = {
         });
     },
 
-    async addAttachment(id: string, uploadId: string): Promise<MissionAttachmentRow> {
+    async addAttachment(
+        id: string,
+        uploadId: string,
+        filename?: string,
+    ): Promise<MissionAttachmentRow> {
         return serverMutation<MissionAttachmentRow>({
             endpoint: `/me/missions/${id}/attachments`,
-            data: { uploadId },
+            data: { uploadId, filename },
             method: 'POST',
             wrapInData: false,
         });
@@ -358,6 +374,20 @@ export const missionsAPI = {
      */
     async getTeam(id: string): Promise<MissionTeamView> {
         return serverFetch<MissionTeamView>(`/me/missions/${id}/team`, { method: 'GET' });
+    },
+
+    /** `GET /me/missions/:id/activity` → one page of what happened on this Mission, newest first. */
+    async getActivity(
+        id: string,
+        page: { limit: number; offset: number },
+    ): Promise<MissionActivityPage> {
+        const params = new URLSearchParams({
+            limit: String(page.limit),
+            offset: String(page.offset),
+        });
+        return serverFetch<MissionActivityPage>(`/me/missions/${id}/activity?${params}`, {
+            method: 'GET',
+        });
     },
 
     /** `GET /me/missions/:id/works` → the Works this Mission relates to. */
@@ -471,6 +501,7 @@ export interface MissionAttachmentRow {
     readonly id: string;
     readonly missionId: string;
     readonly uploadId: string;
+    readonly filename?: string | null;
     readonly createdAt: string;
 }
 
@@ -547,6 +578,31 @@ export interface MissionTeamView {
             readonly workName: string | null;
         }
     >;
+}
+
+/** One event of a Mission (agent-side `MissionActivityEntry`; `createdAt` is an ISO string). */
+export interface MissionActivityEntry {
+    readonly id: string;
+    readonly actionType: string;
+    readonly status: string;
+    readonly createdAt: string;
+    readonly details: {
+        readonly outcome?: string;
+        readonly reason?: string;
+        readonly message?: string;
+        readonly count?: number;
+        readonly ideasCreated?: number;
+        readonly ideasQueued?: number;
+        readonly tasksFiled?: number;
+        readonly outstanding?: number;
+        readonly cap?: number;
+    };
+}
+
+/** `GET /me/missions/:id/activity` (agent-side `MissionActivityPage`). */
+export interface MissionActivityPage {
+    readonly data: ReadonlyArray<MissionActivityEntry>;
+    readonly meta: { readonly total: number };
 }
 
 /**

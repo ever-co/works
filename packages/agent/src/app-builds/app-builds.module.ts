@@ -232,8 +232,8 @@ import { GitFacadeService } from '../facades/git.facade';
         // Lane aw-deploy-3 — the stored pull token, read by Work id for the worker's pull credential.
         AppBuildPullTokenReader,
         AppBuildPrepareRunner,
-        // APW-05 T21 (first slice) — the sweep's re-drive and never-adopted `lost`
-        // passes; see the class docstring's T21 section.
+        // APW-05 T21 — the sweep's re-drive and both halves of the `lost` rule, among
+        // its passes; see the class docstring's T21 section.
         AppBuildSweepService,
         // APW-05 T38 (lane aw-builds-bindings, 2026-10-27) — plan §9.1's Builds telemetry over
         // APW-01's `APP_WORKS_TELEMETRY_SINK` (bound by the API's global

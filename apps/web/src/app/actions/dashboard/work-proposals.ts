@@ -93,9 +93,10 @@ export async function getProposalsStatusAction() {
 // `limit` is a pass-through to the API's existing paging param. The
 // Task detail Idea picker reads a single capped page rather than the
 // whole catalog; every other caller omits it and keeps the API default.
+// `search` narrows the list to the Ideas whose title or description matches.
 export async function listProposalsAction(
     statuses: WorkProposalStatus[] = ['pending'],
-    opts: { missionId?: string; limit?: number } = {},
+    opts: { missionId?: string; limit?: number; search?: string } = {},
 ) {
     const user = await getAuthFromCookie();
     if (!user) {
@@ -282,13 +283,17 @@ export async function deleteIdeaAction(proposalId: string) {
 // /new (Idea chip) and the standalone /ideas quick-add. Lets the
 // caller wire uploads to a freshly-created Idea once we have its id.
 
-export async function attachUploadToIdeaAction(ideaId: string, uploadId: string) {
+export async function attachUploadToIdeaAction(
+    ideaId: string,
+    uploadId: string,
+    filename?: string,
+) {
     const user = await getAuthFromCookie();
     if (!user) {
         redirect(ROUTES.AUTH_LOGIN);
     }
 
-    const row = await workProposalsAPI.addAttachment(ideaId, uploadId);
+    const row = await workProposalsAPI.addAttachment(ideaId, uploadId, filename);
     revalidatePath(`/[locale]/(dashboard)/ideas/${ideaId}`, 'page');
     return row;
 }

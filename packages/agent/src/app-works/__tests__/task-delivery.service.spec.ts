@@ -643,6 +643,7 @@ describe('TaskDeliveryService — Close anyway (S9, S20)', () => {
         const view = await h.service.closeWithoutDeploy('user-1', row, '  accepted as is  ');
         expect(h.transitions.transition).toHaveBeenCalledWith(row, TaskStatus.DONE, {
             actorType: 'user',
+            actorUserId: 'user-1',
         });
         expect(row).toMatchObject({
             deliveryState: 'closed_without_deploy',
@@ -744,6 +745,7 @@ describe('TaskDeliveryService — Try once more (S22, APW08-G21)', () => {
             'task-1',
             scope,
             'Try once more',
+            { workStarted: true },
         );
         expect(h.followUps.open).toHaveBeenCalledWith(
             expect.objectContaining({ phase: 'deploy', failureId: d.id, outcome: 'failed' }),

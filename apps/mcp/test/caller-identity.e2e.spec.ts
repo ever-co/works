@@ -35,6 +35,8 @@ interface UpstreamCall {
 	apiKeyHeader: string | undefined;
 	/** The `x-ever-works-relay` marker, which every upstream call carries. */
 	relay: string | undefined;
+	/** The Organization the call runs under; absent = the personal scope. */
+	scopeSlug: string | undefined;
 }
 
 /** One observed call to the relay-token exchange (kept apart from `calls`). */
@@ -91,7 +93,8 @@ class UpstreamRecorder {
 				url: req.url ?? '',
 				authorization: header(req.headers['authorization']),
 				apiKeyHeader: header(req.headers['x-api-key']),
-				relay: header(req.headers['x-ever-works-relay'])
+				relay: header(req.headers['x-ever-works-relay']),
+				scopeSlug: header(req.headers['x-scope-slug'])
 			});
 			this.inFlight += 1;
 			this.maxConcurrent = Math.max(this.maxConcurrent, this.inFlight);
@@ -146,13 +149,15 @@ async function callTool(
 	baseUrl: string,
 	tool: string,
 	args: Record<string, unknown>,
-	jwt?: string
+	jwt?: string,
+	scope?: string
 ): Promise<{ status: number; body: string }> {
 	const headers: Record<string, string> = {
 		'Content-Type': 'application/json',
 		Accept: 'application/json, text/event-stream'
 	};
 	if (jwt) headers['x-ever-works-jwt'] = jwt;
+	if (scope) headers['x-ever-works-scope'] = scope;
 
 	const response = await fetch(`${baseUrl}/mcp`, {
 		method: 'POST',
@@ -169,6 +174,7 @@ async function callTool(
 
 const WORK_A = '11111111-1111-4111-8111-111111111111';
 const WORK_B = '22222222-2222-4222-8222-222222222222';
+const WORK_C = '33333333-3333-4333-8333-333333333333';
 const JWT_A = 'caller-a-token-aaaaaaaaaaaaaaaa';
 const JWT_B = 'caller-b-token-bbbbbbbbbbbbbbbb';
 
@@ -279,6 +285,33 @@ describe('caller identity reaches the upstream API (HTTP transport)', () => {
 		expect(callB, 'upstream call for caller B').toBeDefined();
 		expect(callA!.authorization).toBe(`Bearer ${JWT_A}`);
 		expect(callB!.authorization).toBe(`Bearer ${JWT_B}`);
+	});
+
+	it('runs each of two overlapping callers under the Organization of their own connection', async () => {
+		const before = upstream.calls.length;
+		upstream.gateFor(3);
+
+		await Promise.all([
+			callTool(baseUrl, 'kb.list', { workId: WORK_A }, JWT_A, 'acme'),
+			callTool(baseUrl, 'kb.list', { workId: WORK_B }, JWT_B, '@personal'),
+			callTool(baseUrl, 'kb.list', { workId: WORK_C }, JWT_B)
+		]);
+
+		const calls = upstream.calls.slice(before);
+		const scopeOf = (workId: string) => calls.find((call) => call.url.includes(workId))?.scopeSlug;
+		expect(calls).toHaveLength(3);
+		expect(scopeOf(WORK_A)).toBe('acme');
+		expect(scopeOf(WORK_B)).toBe('@personal');
+		expect(scopeOf(WORK_C)).toBeUndefined();
+	});
+
+	it('refuses a malformed Organization with a clear error and sends nothing upstream', async () => {
+		const before = upstream.calls.length;
+		const { status, body } = await callTool(baseUrl, 'kb.list', { workId: WORK_A }, JWT_A, 'Acme Inc');
+
+		expect(status).toBe(400);
+		expect(body).toContain('x-ever-works-scope');
+		expect(upstream.calls.slice(before)).toHaveLength(0);
 	});
 
 	it('rejects a request with no JWT and never falls back to a shared key', async () => {

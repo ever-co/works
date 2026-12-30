@@ -23,6 +23,7 @@ import {
     skillRequirementFixHref,
     skillRequirementFixLabelKey,
     skillRequirementStatusKey,
+    missingRequirementCount,
     unmetSkillRequirements,
 } from '@/lib/skill-readiness';
 
@@ -86,7 +87,7 @@ export function SkillReadinessBadge({
 
     const Icon = pending ? Loader2 : ICONS[state];
     const unmet = unmetSkillRequirements(detail);
-    const missingCount = unmet.filter((row) => row.status === 'missing').length;
+    const missingCount = missingRequirementCount(detail);
     const title =
         state === 'missing_requirements'
             ? t('missingTitle', { count: Math.max(missingCount, 1) })

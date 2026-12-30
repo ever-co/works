@@ -128,13 +128,13 @@ Authentication tokens are extracted from the encrypted cookie and passed as Bear
 
 ### Server Actions
 
-The `app/actions/` work contains Next.js Server Actions for form submissions and mutations that need to run on the server.
+The `app/actions/` folder contains Next.js Server Actions for form submissions and mutations that need to run on the server.
 
 ## Internationalization with next-intl
 
 ### Translation Files
 
-Translations are stored as JSON in the `messages/` work:
+Translations are stored as JSON in the `messages/` folder:
 
 ```
 messages/

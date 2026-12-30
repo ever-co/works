@@ -16,6 +16,9 @@ const { changePlan, billing, invite } = vi.hoisted(() => ({
 
 vi.mock('next/cache', () => ({ revalidatePath: vi.fn() }));
 vi.mock('next/navigation', () => ({ redirect: vi.fn() }));
+vi.mock('next-intl/server', () => ({
+    getTranslations: async (namespace: string) => (key: string) => `${namespace}.${key}`,
+}));
 vi.mock('@/lib/auth', () => ({ getAuthFromCookie: vi.fn(async () => ({ id: 'u-1' })) }));
 vi.mock('@/lib/api/server-api', () => {
     class ApiResponseError extends Error {

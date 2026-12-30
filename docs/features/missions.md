@@ -30,7 +30,9 @@ From `/new`:
 2. Pick the **Mission** chip.
 3. Submit.
 
-The Mission is created as **one-shot** by default — it runs once and stops. To make it recurring, use **Create manually** on `/missions` (`/missions/new`), set the type to **Scheduled — run repeatedly** and give a cron expression (e.g. `0 9 * * *` = every day at 09:00 UTC). The detail page edits the schedule of a scheduled Mission. To turn an existing one-shot Mission into a scheduled one, send `type: "scheduled"` and a `schedule` to `PATCH /api/me/missions/:id`.
+The Mission is created as **one-shot** by default — it runs once and stops. To make it recurring, use **Create manually** on `/missions` (`/missions/new`), set the type to **Scheduled — run repeatedly** and give a cron expression (e.g. `0 9 * * *` = every day at 09:00 UTC). The detail page edits the schedule of a scheduled Mission.
+
+You can change your mind later. Under **Settings** on the Mission page, **Type** switches between **One-shot** and **Scheduled**, and the Mission keeps its Ideas, Works and history. A scheduled Mission needs a schedule, so the page asks for one before it saves. Going back to one-shot removes the schedule, and the page says so before you save. Only an ACTIVE Mission follows its schedule: a paused one starts again with **Resume**, and a completed one has to be saved and then cloned. The same change through the API is `type` together with `schedule` on `PATCH /api/me/missions/:id`.
 
 You can also land on `/new` pre-filled by clicking **Use this Template** on any [Mission Template](./mission-templates.md) — the template's name + description seed the prompt and the spawned Mission carries a back-link to the source template.
 
@@ -53,18 +55,18 @@ stateDiagram-v2
     FAILED --> [*]: delete
 ```
 
-| Status        | What it means                                                                                                                                                        |
-| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **ACTIVE**    | The tick worker considers this Mission on every cron match.                                                                                                          |
-| **PAUSED**    | The tick worker skips it. Existing Ideas + Works stay untouched.                                                                                                     |
-| **COMPLETED** | Terminal. Existing Ideas + Works stay; the Mission itself stops spawning. Not reversible without delete + recreate.                                                  |
-| **FAILED**    | Terminal. Set by the tick worker (not the user) when the generation loop hits a fatal, non-transient error. Existing Ideas + Works stay; tick worker stops spawning. |
+| Status        | What it means                                                                                                                                                                                                                                        |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **ACTIVE**    | The tick worker considers this Mission on every cron match.                                                                                                                                                                                          |
+| **PAUSED**    | The tick worker skips it. Existing Ideas + Works stay untouched.                                                                                                                                                                                     |
+| **COMPLETED** | Terminal. Existing Ideas + Works stay; the Mission itself stops spawning. Not reversible without delete + recreate.                                                                                                                                  |
+| **FAILED**    | Terminal. Set by the tick worker (not the user) when the generation loop hits a fatal, non-transient error. Existing Ideas + Works stay; tick worker stops spawning. The owner gets the **Mission blocked** notification with a link to the Mission. |
 
 Every transition is gated by the source status — you can't `resume` an already-ACTIVE Mission or `pause` a COMPLETED one.
 
 ### Run-now
 
-The **Run now** button on a Mission's detail page triggers a tick immediately, bypassing the cron schedule. For one-shot Missions this is the primary way to spawn Ideas; for scheduled Missions it does an out-of-band run while still honoring the [outstanding-Ideas cap](#outstanding-ideas-cap).
+The **Run now** button on a Mission's detail page triggers a tick immediately, bypassing the cron schedule. For one-shot Missions this is the primary way to spawn Ideas; for scheduled Missions it does an out-of-band run while still honoring the [outstanding-Ideas cap](#outstanding-ideas-cap). If the server does not answer, press **Check now** in the message and look at **Activity** before you run it again.
 
 ## Auto-build Works
 
@@ -90,7 +92,7 @@ Cap resolution priority:
 2. **Your account default** (`missionDefaultOutstandingCap` setting).
 3. **Platform default** of 20.
 
-Set the cap on the Mission detail page under **Settings**. The current count vs cap shows live on the page so you can see why a tick was a no-op.
+Set the cap on the Mission detail page under **Settings**. The current count vs cap shows live on the page so you can see why a tick was a no-op. Only the Mission's owner can change these settings, or run, pause, complete, clone and delete the Mission: somebody else who may open it sees the values without those buttons.
 
 ## Output
 
@@ -106,14 +108,14 @@ When the Mission files Tasks:
 
 - It works on at most 5 App or Repository Works attached as **Improves** (product changes) or **Operates** (maintenance). These are the two kinds whose Tasks are delivered as pull requests an agent run opens; Works of every other kind are never filed on. A Mission with Task output and no such Work is saved all the same, and says so: _Attach an App or Repository Work as Improves or Operates to file Tasks on it._
 - **A Repository Work needs Task isolation on.** A Task on a Repository Work only becomes a branch and a pull request while the Work's [Task isolation](./task-isolation.md) setting is on (an App Work always isolates its Tasks). The Mission never turns the setting on for you. While it is off the Mission files nothing on that Work, and tells you three ways: the **Output** card names the Work and links to its settings, saving the Mission answers the `repoWorkTaskIsolationOff` warning, and the day's "nothing to file" Activity entry names the Work.
-- **A Repository Work needs an Agent that can deliver a pull request.** Before it plans for a Repository Work, the Mission works out which Agent the Task would run with, the same way **Run** does: the Mission's own Task output Agent, else the [Work's default Agent](./tasks.md#the-works-default-agent), else the Work's only Agent. A Mission has one Task output Agent for all its Works, so when the Works it improves are served by different Agents, or by one Agent shared across them that is pinned to none, leave the Task output Agent empty and name each Work's default Agent instead. That Agent must be allowed both to **commit** and to **open pull requests**: without the first its run gets no branch and changes nothing, and without the second it ends with a pushed branch and no pull request, so the Task never completes. If no single Agent resolves, or it lacks either permission, the Mission files nothing on that Work: saving answers `repoWorkAgentCannotOpenPullRequests`, the **Output** card says so, and the day's Activity entry names the Work.
+- **A Repository Work needs an Agent that can deliver a pull request.** Before it plans for a Repository Work, the Mission works out which Agent the Task would run with, the same way **Run** does: the Mission's own Task output Agent, else the [Work's default Agent](./task-runs.md#the-works-default-agent), else the Work's only Agent. A Mission has one Task output Agent for all its Works, so when the Works it improves are served by different Agents, or by one Agent shared across them that is pinned to none, leave the Task output Agent empty and name each Work's default Agent instead. That Agent must be allowed both to **commit** and to **open pull requests**: without the first its run gets no branch and changes nothing, and without the second it ends with a pushed branch and no pull request, so the Task never completes. If no single Agent resolves, or it lacks either permission, the Mission files nothing on that Work: saving answers `repoWorkAgentCannotOpenPullRequests`, the **Output** card says so, and the day's Activity entry names the Work.
 - **A Repository Work whose merge policy lets agents merge gets no unattended Tasks.** If the Work's effective merge policy (the Work's, or its organization's or tenant's) has `allowAgentMerge` on, a Mission's run could land a change in the base branch with nobody looking, so the Mission files nothing there unless you opt it in over the API (`taskOutput.allowAgentMerge: true`; there is no form for it, and a Mission template cannot set it). Saving answers `repoWorkAllowsAgentMerge` until then.
 - These checks run again when each Task is started: a Task the Mission filed on a Repository Work is not started if its Agent, the Work's Task isolation or the merge policy changed in the meantime (the run is refused before it costs anything).
 - On a Repository Work each Task is one small pull request into the Work's base branch, and the Task's title becomes the pull request's title. The planner is told to write titles that stand on their own and to keep the Mission's private context out of titles and descriptions, because the repository may be public. While such a Task runs on its own branch, the agent's commit tool refuses the Work's base branch, so its change reaches the base branch only through that pull request.
 - **Tasks per tick** (1–3) caps how many Tasks one tick files on each Work, and **Open Tasks cap per Work** (1–10) stops filing while that many of the Mission's Tasks are still open there. A [recurring Task](./recurring-tasks.md) template linked to the Mission does **not** count: it is a schedule, not open work, and it never closes, so standing recurring Tasks on a Work never stop the Mission filing there. Each instance a template spawns is an ordinary Task and counts while it is open. A Task that has a run queued or running always counts. A Task waiting (In review or Blocked) on a pull request that was closed without merging keeps counting for **24 hours** after it last changed, then stops, so a rejected pull request never stalls the Mission for good, and closing pull requests lets it file at most one cap's worth of new Tasks per Work per day. The Task itself stays where it is until you cancel it or run it again. A proposal whose title matches an open Task on that Work is dropped.
 - **Who can see the Tasks it files.** Each Task carries text planned from the Mission's description, so it is filed with the Mission's own sharing. A **private** Mission files private Tasks. A Mission shared with a **Team** files them on the same Teams (the first is the Task's Team) with **Team** visibility: the members of those Teams can read them, plus the members of the Work the Task is on, as for any Team Task (they can read the Mission too, since it is attached to that Work). The rest of the Organization cannot. A Mission shared with the **Organization** files Tasks shared with the Organization. The Mission's visibility is read again as each Task is filed. Tasks already filed keep theirs; change one on its own Task page.
-- With **Require approval before creating** in the Mission's guardrails, new Tasks wait in **Backlog** until you move them to **To do**; otherwise they start right away with the Mission's Agent (or the Work's default one).
-- Each run is capped by the Mission's per-run budget (`maxBudgetCentsPerRun`).
+- With **Require approval before new Tasks start** in the Mission's [guardrails](#guardrails), new Tasks wait in **Backlog** until you move them to **To do**; otherwise they start right away with the Mission's Agent (or the Work's default one).
+- Each run on one of your computers is capped by the Mission's per-run budget (`maxBudgetCentsPerRun`).
 - A tick with nothing to file records one Activity entry per Mission per day.
 - When the operator pauses App changes (`EVER_WORKS_APP_CHANGES_ENABLED=false`), the Mission files nothing on its App Works. That switch is about App Works only: the Mission **keeps filing and starting Tasks on its Repository Works**. To stop those, pause the Mission (or, for every run at once, the Fleet's global stop flag).
 
@@ -191,6 +193,49 @@ Every Agent row shows its status and **Last run `<time ago>` · `<status>`** (or
 
 `GET /api/me/missions/:id/team` serves it: `{ teams: [{ id, name, slug, agents }], agents: [{ …, via: 'mission' | 'work' | 'standing-tasks', workId, workName }] }`, each Agent with `latestRun: { status, finishedAt } | null`. It is gated like `GET /api/me/missions/:id`: the owner, or anyone the Mission's visibility lets open it (anyone else gets a `404`). Teams are read only in the Mission's own Organization; the attached Works are the owner's, and a viewer who is not the owner only sees those they own or are a member of; and every Agent goes through the same visibility rule as the Agents list's _Organization_ tab — so another member's **private** Agent on a shared Team is never listed.
 
+## Spend over time
+
+The **Spend over time** box in the right-hand rail of `/missions/:id` shows what the Mission spent this month and its cap. Below, **Last six months** draws one bar per calendar month (UTC), the running month included, with a dashed line at the monthly cap when there is one. Hover over a bar for its exact amount; a screen reader gets the same numbers as a table. A Mission that spent nothing in these months shows one sentence instead.
+
+The line is the cap of today: earlier caps are not kept, so an older bar above the line didn't have to be over its cap then. The box is for the Mission's owner: somebody else who may open the Mission sees a note instead.
+
+`GET /api/me/missions/:id/spend-history` serves the months, oldest first: `{ months: [{ month: '2026-07', spendCents }], capCents, currency }`. It counts the same calls as `GET /api/me/missions/:id/budget`, and a Mission that is not yours answers `404`.
+
+## Guardrails
+
+The **Guardrails** box in the right-hand rail of `/missions/:id` says in words which guardrails the Mission's runs follow. **Edit guardrails** opens a small form with the two that have an effect:
+
+- **Require approval before new Tasks start** (`requireApprovalBeforeCreate`): the Tasks the Mission files wait in **Backlog** until you move them to **To do**. It counts only when the Mission files Tasks (see **Output**).
+- **Max budget per run** (`maxBudgetCentsPerRun`): a run of one of the Mission's Tasks stops at this amount, up to $10,000, in the cloud and on your own computers. See [The cap for one run](./budgets-and-usage.md#the-cap-for-one-run). An empty field is no limit.
+
+**Remove** beside a guardrail clears it at once. Other guardrails a template or the API stored on the Mission stay as they are, and the box says that its runs don't use them. A Mission doesn't fall back to the guardrails under **Settings → Work Agent**: those belong to the Work Agent.
+
+## Live runs: what is going on now
+
+The **Live runs** box in the right-hand rail of `/missions/:id` lists what the Mission is doing at this moment, newest first:
+
+- the runs of its Tasks that are running, waiting for their turn, or waiting for your answer, with the Agent, how long it has been, and what the Agent is doing; a line opens the run;
+- its Ideas that are queued or being built; a line opens the Idea.
+
+While something moves and the tab is in front, the box refreshes every five seconds. A run that waits for your answer stays in the list, but doesn't keep the box refreshing. Past ten runs, a link opens all runs of the Mission of this month. Past ten Ideas, the box says that there are others, and that all of them are in the **Ideas** section of the page.
+
+The runs come from `GET /api/runs/open?missionId=&limit=` (50 by default, 200 at most), which also takes `workId`, `agentId` and `kind`: `{ rows, total, limit }`. It returns your own runs in the active Organization, whatever day they began.
+
+## Activity: what a Mission did
+
+The **Activity** box in the right-hand rail of `/missions/:id` lists what happened on the Mission, newest first, ten entries at a time with **Show more**:
+
+- the Mission was created, paused, resumed or completed (with its outcome);
+- it ran on its schedule, with the Tasks it filed and the Ideas it sent to build, or with the note that nothing new came out;
+- new Ideas, one entry per batch, from a scheduled run or from **Run now**;
+- a run was held back because the [limit of open Ideas](#outstanding-ideas-cap) is reached;
+- a run filed no Tasks, with the reason;
+- a run failed and stopped the Mission, with the error.
+
+The box reads again after you pause, resume, complete or run the Mission on this page. It is for the Mission's owner: somebody else who may open the Mission sees a note instead.
+
+`GET /api/me/missions/:id/activity?limit=&offset=` serves it (25 per page by default, 100 at most): `{ data: [{ id, actionType, status, createdAt, details }], meta: { total } }`. A Mission that is not yours answers `404`. The same records are part of [Activity](./activity.md), which covers your whole account.
+
 ## Attachments
 
 A Mission can carry uploaded files — a brief, a spreadsheet of competitors, a brand PDF, a CSV of seed data. They live in the **Attachments** section at the bottom of the Mission detail page, rendered as the same tile grid used by Ideas, Agents and Tasks.
@@ -216,11 +261,18 @@ What to know about the limits and the storage model:
 
 The same affordance exists earlier in the flow: the prompt composer on `/missions`, `/ideas`, `/new` and `/works/new` can attach files while you are still writing the prompt, so a Mission can arrive with its brief already on it.
 
-| Request                                                 | Answer                                                 |
-| ------------------------------------------------------- | ------------------------------------------------------ |
-| `GET /api/me/missions/:id/attachments`                  | The Mission's attachment rows.                         |
-| `POST /api/me/missions/:id/attachments` `{ uploadId }`  | `201` with the row. Idempotent per (Mission, upload).  |
-| `DELETE /api/me/missions/:id/attachments/:attachmentId` | `{ deleted: true }`; an unknown attachment id → `404`. |
+**What the files are used for.** Add your market study, and the Ideas and the work can follow it:
+
+- An Agent that works on a Task of this Mission is told the name, type and size of each file and opens the ones it needs with its `getAttachedFile` tool. It gets only the files of a Mission that belongs to the person the run belongs to. [What an Agent can read](./tasks.md#files-for-the-agent) is the same as for the files of a Task.
+- An Agent that belongs to this Mission gets them on its own runs as well, such as a scheduled run or a Task that is in no Mission, Idea or Work.
+- When the Mission generates Ideas, the names of its files are part of the request. The content is not, so put what every Idea must respect into the description of the Mission.
+- A run on an App Work is not told of these files, because such a run reads code that others wrote.
+
+| Request                                                           | Answer                                                                                                                                            |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET /api/me/missions/:id/attachments`                            | The Mission's attachment rows.                                                                                                                    |
+| `POST /api/me/missions/:id/attachments` `{ uploadId, filename? }` | `201` with the row. `filename` is the name shown for the file; without it the row takes the name of the upload. Idempotent per (Mission, upload). |
+| `DELETE /api/me/missions/:id/attachments/:attachmentId`           | `{ deleted: true }`; an unknown attachment id → `404`.                                                                                            |
 
 ## Cloning a Mission
 

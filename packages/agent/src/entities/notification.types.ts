@@ -48,4 +48,6 @@ export interface NotificationQueryOptions {
     category?: NotificationCategory;
     /** Attention controls (AW-13) — include rows written silently. Default false. */
     includeSilent?: boolean;
+    /** Only the rows written silently, whatever `includeSilent` says. Default false. */
+    silentOnly?: boolean;
 }

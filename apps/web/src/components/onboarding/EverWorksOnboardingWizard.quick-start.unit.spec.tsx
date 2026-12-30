@@ -36,7 +36,11 @@ vi.mock('@/i18n/navigation', () => ({
 }));
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn(), info: vi.fn() } }));
 vi.mock('./use-turnstile', () => ({
-    useTurnstile: () => ({ getToken: async () => '', ready: turnstile.ready }),
+    useTurnstile: () => ({
+        getToken: async () => '',
+        ready: turnstile.ready,
+        box: { hostRef: { current: null }, asking: false },
+    }),
 }));
 vi.mock('@/app/actions/onboarding/track', () => ({
     trackOnboardingEvent: vi.fn().mockResolvedValue(undefined),
@@ -167,6 +171,15 @@ describe('EverWorksOnboardingWizard — a visitor arriving with a prompt from ev
         );
     });
 
+    it('puts the prompt and the generation before the side panel, for a phone', async () => {
+        renderWizard();
+
+        const panel = await screen.findByTestId('onboarding-quick-start');
+        const prompt = screen.getByTestId('onboarding-prompt-input');
+        const position = prompt.compareDocumentPosition(panel);
+        expect(position & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    });
+
     it('carries the home-page type through as the Work kind', async () => {
         quickCreateWorkAction.mockResolvedValue({
             success: true,
@@ -200,6 +213,118 @@ describe('EverWorksOnboardingWizard — a visitor arriving with a prompt from ev
 
         await screen.findByTestId('onboarding-quick-start');
         expect(window.location.hash).toBe('');
+    });
+
+    it('shows the repositories that came along, and says which files did not', async () => {
+        const hash = new URLSearchParams({
+            prompt: 'Seed swaps',
+            corrId: 'abcdef1234',
+            repos: encodeURIComponent('https://github.com/example/seeds'),
+            attachments: 'upload-1',
+        });
+        window.history.replaceState({}, '', `/onboarding#${hash}`);
+        renderWizard();
+
+        expect(await screen.findByTestId('onboarding-prompt-input')).toHaveValue(
+            'Seed swaps\nhttps://github.com/example/seeds',
+        );
+        expect(screen.getAllByTestId('onboarding-prompt-note').map((n) => n.textContent)).toEqual([
+            'The files you attached did not come along. Add them in the Knowledge Base of your Work once it is created.',
+        ]);
+        expect(window.location.hash).toBe('');
+
+        quickCreateWorkAction.mockResolvedValue({ success: false, error: 'Busy' });
+        await userEvent.click(screen.getByTestId('onboarding-generate-now'));
+        await waitFor(() => expect(quickCreateWorkAction).toHaveBeenCalledTimes(1));
+        const [{ name, slug, prompt }] = quickCreateWorkAction.mock.calls[0];
+        expect(name).toBe('Seed swaps');
+        expect(slug).toMatch(/^seed-swaps-[a-z0-9]+$/);
+        expect(prompt).toContain('https://github.com/example/seeds');
+    });
+
+    describe('with a note of the attached files', () => {
+        const COMING =
+            'The files you attached go into the Knowledge Base of your Work, and the first generation reads them.';
+        const notes = () =>
+            screen.queryAllByTestId('onboarding-prompt-note').map((note) => note.textContent);
+
+        const startWith = async (files?: { added: number; left: string[] }, left = '') => {
+            const hash = `prompt=Seed%20swaps&attachments=upload-1&files=body.signature${left}`;
+            window.history.replaceState({}, '', `/onboarding#${hash}`);
+            quickCreateWorkAction.mockResolvedValue({
+                success: true,
+                data: {
+                    status: 'pending',
+                    work: { id: 'w-1', slug: 'seed-swaps', name: 'Seed swaps' },
+                    generation: { historyId: 'h-1', message: 'Generation started' },
+                    files,
+                },
+            });
+            getWorkGenerationStatusAction.mockResolvedValue({
+                ok: true,
+                status: { status: 'generating' },
+            });
+            renderWizard();
+            await screen.findByTestId('onboarding-prompt-input');
+            expect(notes()[0]).toBe(COMING);
+
+            await userEvent.click(screen.getByTestId('onboarding-generate-now'));
+            await screen.findByTestId('onboarding-console-open-work');
+        };
+
+        it('sends the note with the start and says where the files go', async () => {
+            await startWith({ added: 1, left: [] });
+
+            expect(quickCreateWorkAction.mock.calls[0][0].filesNote).toBe('body.signature');
+            expect(notes()).toEqual([COMING]);
+        });
+
+        it('names the files that could not be added', async () => {
+            await startWith({ added: 1, left: ['prices.xlsx', 'menu.pdf'] });
+
+            expect(notes()).toEqual([
+                COMING,
+                'These files could not be added: prices.xlsx, menu.pdf. Add them in the Knowledge Base of your Work.',
+            ]);
+        });
+
+        it('says no longer that files come along when none did, and names all of them once', async () => {
+            await startWith({ added: 0, left: ['menu.pdf'] }, '&left=film.mov');
+
+            expect(notes()).toEqual([
+                'These files could not be added: film.mov, menu.pdf. Add them in the Knowledge Base of your Work.',
+            ]);
+        });
+
+        it('says that the files stayed behind when their note was refused', async () => {
+            await startWith({ added: 0, left: [] });
+
+            expect(notes()).toEqual([
+                'The files you attached did not come along. Add them in the Knowledge Base of your Work once it is created.',
+            ]);
+        });
+
+        it('says nothing about them when the answer to a second start does not', async () => {
+            await startWith(undefined);
+
+            expect(notes()).toEqual([]);
+        });
+    });
+
+    it('says when the end of a very long prompt is missing', async () => {
+        window.history.replaceState({}, '', `/onboarding#prompt=${'a'.repeat(5001)}`);
+        renderWizard();
+
+        expect((await screen.findByTestId('onboarding-prompt-note')).textContent).toBe(
+            'Your prompt was longer than 5,000 characters, so its end is missing.',
+        );
+    });
+
+    it('has nothing to say under a prompt that came along whole', async () => {
+        renderWizard();
+
+        await screen.findByTestId('onboarding-quick-start');
+        expect(screen.queryByTestId('onboarding-prompt-note')).toBeNull();
     });
 
     it('opens the full wizard from step 1 on "Customize setup", keeping the prompt', async () => {

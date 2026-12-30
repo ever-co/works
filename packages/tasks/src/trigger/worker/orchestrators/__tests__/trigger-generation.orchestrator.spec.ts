@@ -10,9 +10,10 @@ import { TriggerGenerationOrchestrator } from '../trigger-generation.orchestrato
 
 /**
  * A generation the AI provider refuses (OpenRouter's 402 on an account with no credits) must leave
- * the provider's own words on the Work: `generateStatus.error` and the history's `errorMessage` read
- * "Insufficient credits. Add more using …", once, and not "AI_NoOutputGeneratedError: No output
- * generated…" or the provider text repeated behind its error name.
+ * on the Work what to do about it, followed by the provider's own words: `generateStatus.error` and
+ * the history's `errorMessage` end with "Insufficient credits. Add more using …", once, and do not
+ * read "AI_NoOutputGeneratedError: No output generated…" or repeat the provider text behind its
+ * error name.
  *
  * The data-generator result below is the shape `DataGeneratorService.initialize` returns for a
  * failed pipeline (see its spec): `message` is the error's own message, `cause` the error itself.
@@ -65,16 +66,17 @@ describe('TriggerGenerationOrchestrator: a generation the AI provider refuses', 
             orchestrator.run({ work, user, dto: {} as never, historyId: 'history-1' }),
         ).rejects.toThrow(CREDITS_MESSAGE);
 
-        expect(workOperations.updateGenerateStatus).toHaveBeenCalledWith(
-            'work-1',
-            expect.objectContaining({ status: GenerateStatusType.ERROR, error: CREDITS_MESSAGE }),
-        );
+        const [, stored] = workOperations.updateGenerateStatus.mock.lastCall!;
+        const [explanation, ...rest] = stored.error.split(CREDITS_MESSAGE);
+        expect(stored.status).toBe(GenerateStatusType.ERROR);
+        expect(explanation).toContain('has run out of credits');
+        expect(rest).toEqual(['']);
         expect(workOperations.updateGenerationHistory).toHaveBeenCalledWith(
             'work-1',
             'history-1',
             expect.objectContaining({
                 status: GenerateStatusType.ERROR,
-                errorMessage: CREDITS_MESSAGE,
+                errorMessage: stored.error,
             }),
         );
         expect(markdownGenerator.initialize).not.toHaveBeenCalled();
@@ -124,5 +126,30 @@ describe('TriggerGenerationOrchestrator: the website step', () => {
         await orchestrator.run({ work, user, dto: {} as never, historyId: 'history-1' });
 
         expect(websiteGenerator.initialize).not.toHaveBeenCalled();
+    });
+
+    it('keeps in the run’s warnings what the website step says it left as it is', async () => {
+        const left = 'apps/web/lib/site.config.ts was changed in the website repository';
+        const { orchestrator, websiteGenerator, workOperations } = build(
+            ok({ siteContentWritten: true, warnings: ['one item had no image'] }),
+        );
+        websiteGenerator.initialize.mockImplementation(
+            async (
+                _work: unknown,
+                _user: unknown,
+                _method: unknown,
+                options: { onWarning: (warning: string) => void },
+            ) => {
+                options.onWarning(left);
+            },
+        );
+
+        await orchestrator.run({ work, user, dto: {} as never, historyId: 'history-1' });
+
+        expect(workOperations.updateGenerationHistory).toHaveBeenCalledWith(
+            'work-1',
+            'history-1',
+            expect.objectContaining({ warnings: ['one item had no image', left] }),
+        );
     });
 });

@@ -1,7 +1,8 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
+import { usePageTimeZone } from '@/components/time-zone/PageTimeZone';
 import {
     FLEET_AGENT_SESSION_PROVIDERS,
     FLEET_SCHEDULE_NAME_MAX_LENGTH,
@@ -14,6 +15,7 @@ import {
 } from '@ever-works/contracts';
 import { listNodeCheckoutsAction } from '@/app/actions/fleet-checkouts';
 import { Button } from '@/components/ui/button';
+import { NumberInput } from '@/components/ui/number-input';
 import { typedTextDirection } from '../typed-text-direction';
 import { schedulesClient } from './schedules.client';
 import {
@@ -88,7 +90,7 @@ export function NewNodeScheduleDialog({
     const nodeCadenceText = useNodeCadenceText();
 
     const target = nodes.find((candidate) => candidate.id === nodeId) ?? node;
-    const viewerZone = useMemo(() => viewerTimeZone(), []);
+    const viewerZone = usePageTimeZone() ?? viewerTimeZone();
     const computerZone = target.timeZone ?? null;
     const built = cadenceFromDraft(draft);
     const preview = previewFires(built.cadence, computerZone, viewerZone, Date.now(), locale);
@@ -473,17 +475,17 @@ export function NewNodeScheduleDialog({
                             </select>
                             {draft.form === 'every' ? (
                                 <label className="inline-flex items-center gap-1">
-                                    <input
-                                        type="number"
-                                        min={1}
-                                        max={59}
-                                        className="w-16 rounded border border-border bg-transparent px-2 py-1 dark:border-border-dark"
-                                        value={draft.minutes}
-                                        onChange={(event) =>
-                                            patch({ minutes: Number(event.target.value) })
-                                        }
-                                        data-testid="fleet-schedule-minutes"
-                                    />
+                                    <span className="block w-16">
+                                        <NumberInput
+                                            min={1}
+                                            max={59}
+                                            isWhole
+                                            className="rounded border-border bg-transparent px-2 py-1 pe-8 rtl:pr-2 dark:border-border-dark dark:bg-transparent"
+                                            value={draft.minutes}
+                                            onChange={(minutes) => patch({ minutes })}
+                                            data-testid="fleet-schedule-minutes"
+                                        />
+                                    </span>
                                     {tc('minutes')}
                                 </label>
                             ) : null}

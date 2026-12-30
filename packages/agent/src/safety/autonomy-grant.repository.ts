@@ -86,6 +86,11 @@ export class AutonomyGrantRepository {
         });
     }
 
+    /** One of the owner's rows by its id. A foreign id reads as absent. */
+    async findById(userId: string, id: string): Promise<AutonomyGrant | null> {
+        return this.grants.findOne({ where: { id, userId } });
+    }
+
     /** Write or replace the rung for one (owner, scope, category). */
     async upsert(input: UpsertAutonomyGrantInput): Promise<AutonomyGrant> {
         const existing = await this.findOne(

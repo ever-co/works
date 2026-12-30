@@ -4,6 +4,7 @@ import { RecordViewTabs } from '@/components/record-visibility';
 import { parseRecordTab, withRecordTab } from '@/lib/record-visibility';
 import { getTranslations } from 'next-intl/server';
 import { missionsAPI, type Mission, type MissionStatus } from '@/lib/api/missions';
+import { loadErrorText } from '@/lib/api/load-error-text';
 import { MissionsList } from '@/components/missions';
 import { ROUTES } from '@/lib/constants';
 
@@ -76,7 +77,7 @@ export default async function MissionsPage({
             limit: PAGE_SIZE + 1,
         });
     } catch (err) {
-        loadError = err instanceof Error ? err.message : 'Failed to load Missions.';
+        loadError = await loadErrorText(err);
     }
 
     const hasNext = missions.length > PAGE_SIZE;

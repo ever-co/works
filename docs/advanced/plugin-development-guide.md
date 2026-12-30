@@ -58,7 +58,7 @@ flowchart TD
 
 ### Step 1: Scaffold the Package
 
-Create a new work in `packages/plugins/`:
+Create a new folder in `packages/plugins/`:
 
 ```
 packages/plugins/my-provider/

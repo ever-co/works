@@ -168,6 +168,26 @@ describe('NeedsALookList', () => {
         await waitFor(() => expect(screen.getAllByRole('listitem')).toHaveLength(1));
     });
 
+    it('says why it could not load, below the sentence that it did not', () => {
+        render(<NeedsALookList initial={null} initialError="The server is busy." nodes={nodes} />);
+
+        const alert = screen.getByTestId('fleet-needs-a-look-failed');
+        expect(within(alert).getByText('failed')).toBeInTheDocument();
+        expect(within(alert).getByText('The server is busy.')).toBeInTheDocument();
+    });
+
+    it('does not repeat the sentence when trying again gives no reason', async () => {
+        fetchFleetNeedsALookAction.mockRejectedValue(new Error('hidden'));
+        render(<NeedsALookList initial={null} initialError="The server is busy." nodes={nodes} />);
+
+        await userEvent.click(screen.getByTestId('fleet-needs-a-look-retry'));
+
+        await waitFor(() =>
+            expect(screen.queryByText('The server is busy.')).not.toBeInTheDocument(),
+        );
+        expect(screen.getAllByText('failed')).toHaveLength(1);
+    });
+
     it('names an unknown computer generically rather than leaking its id', () => {
         render(
             <NeedsALookList

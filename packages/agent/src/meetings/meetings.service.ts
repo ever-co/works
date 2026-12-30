@@ -10,7 +10,7 @@ import {
 import type { IngestedEventEnvelope } from '@ever-works/contracts';
 import { AiFacadeService } from '../facades/ai.facade';
 import { AgentMemoryFacadeService } from '../facades/agent-memory.facade';
-import { EventIngestService } from '../ingest/event-ingest.service';
+import { EventIngestService, type IngestResult } from '../ingest/event-ingest.service';
 import type { IngestedEvent } from '../entities/ingested-event.entity';
 import { Meeting, MeetingParticipant, MeetingSource } from '../entities/meeting.entity';
 import { FindMeetingsFilters, MeetingRepository } from './meeting.repository';
@@ -275,6 +275,7 @@ export class MeetingsService implements OnModuleInit {
     async ingestTranscript(
         meeting: Meeting,
         transcriptText: string,
+        { isHistory = false }: { isHistory?: boolean } = {},
     ): Promise<IngestTranscriptResult> {
         const text =
             transcriptText.length > MEETING_TRANSCRIPT_MAX_CHARS
@@ -290,7 +291,12 @@ export class MeetingsService implements OnModuleInit {
         }
 
         const memorySaved = await this.trySaveMemory(meeting, summary);
-        const envelopeEmitted = await this.tryEmitTranscriptEnvelope(meeting, text, summary);
+        const envelopeEmitted = await this.tryEmitTranscriptEnvelope(
+            meeting,
+            text,
+            summary,
+            isHistory,
+        );
 
         return {
             meeting,
@@ -347,7 +353,7 @@ export class MeetingsService implements OnModuleInit {
 
         const transcript = typeof payload.transcriptText === 'string' ? payload.transcriptText : '';
         if (transcript.trim().length > 0 && transcript !== meeting.transcriptText) {
-            await this.ingestTranscript(meeting, transcript);
+            await this.ingestTranscript(meeting, transcript, { isHistory: event.isHistory });
         }
     }
 
@@ -444,11 +450,15 @@ export class MeetingsService implements OnModuleInit {
      * provenance) and the spine-side memory one-liner. Content-hashed
      * `sourceEventId`, so re-ingesting the SAME transcript dedupes while
      * a revised transcript lands as a new event. Best-effort.
+     *
+     * The transcript of a recording that was brought in later is history as
+     * well, so it starts no trigger either.
      */
     private async tryEmitTranscriptEnvelope(
         meeting: Meeting,
         transcriptText: string,
         summary: string | undefined,
+        isHistory: boolean,
     ): Promise<boolean> {
         try {
             const contentHash = createHash('sha256')
@@ -476,12 +486,21 @@ export class MeetingsService implements OnModuleInit {
                     ...(summary ? { summary: summary.slice(0, 2000) } : {}),
                 },
             };
-            const result = await this.eventIngest.ingest(meeting.userId, [envelope]);
+            const result = await this.ingestEnvelope(meeting.userId, envelope, isHistory);
             return result.inserted > 0 || result.duplicates > 0;
         } catch (error) {
             this.logBestEffort('Transcript envelope skipped', meeting.id, error);
             return false;
         }
+    }
+
+    private ingestEnvelope(
+        userId: string,
+        envelope: IngestedEventEnvelope,
+        isHistory: boolean,
+    ): Promise<IngestResult> {
+        if (!isHistory) return this.eventIngest.ingest(userId, [envelope]);
+        return this.eventIngest.ingest(userId, [envelope], { historyBefore: new Date() });
     }
 
     // ── Helpers ─────────────────────────────────────────────────────────

@@ -121,6 +121,17 @@ describe('ChatToolResult confirmation card', () => {
         );
     });
 
+    it('says of an ordinary change that it can be changed again', () => {
+        renderIn('de', {
+            toolName: 'putItemInCollection',
+            state: 'output-available',
+            output: { ...DELETE_CONFIRMATION, confirmationKind: 'change' },
+        });
+
+        expect(screen.getByText(/Sie können das jederzeit wieder ändern\./)).toBeInTheDocument();
+        expect(screen.queryByText(/nicht rückgängig/)).not.toBeInTheDocument();
+    });
+
     it('says in German what a privileged change does, and that it was cancelled', () => {
         renderIn('de', {
             toolName: 'updateAgent',
@@ -217,7 +228,7 @@ describe('ChatToolResult result cards', () => {
             output: { totalWorks: 2, totalItems: 40, activeWebsites: 1 },
         });
         expect(screen.getByText('Works')).toBeInTheDocument();
-        expect(screen.getByText('Elemente')).toBeInTheDocument();
+        expect(screen.getByText('Einträge')).toBeInTheDocument();
     });
 
     it('says in German that connecting the git provider failed', async () => {

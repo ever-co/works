@@ -203,7 +203,7 @@ export class ComposioPlugin implements IPlugin, IPipelinePlugin, IFormSchemaProv
 
 			// A toolkit list call is the cheapest way to confirm the API key is accepted
 			// and the user has access to the Composio organization. We cap at 1 result.
-			const toolkits = await client.listToolkits(1);
+			await client.listToolkits(1);
 
 			const userId = trimOrUndefined(settings.defaultUserId);
 			const toolkitSlug = trimOrUndefined(settings.defaultToolkit);
@@ -219,14 +219,15 @@ export class ComposioPlugin implements IPlugin, IPipelinePlugin, IFormSchemaProv
 				return {
 					success: true,
 					message:
-						`Connected to Composio (${toolkits.length} toolkit(s) visible), but no ACTIVE connected account ` +
+						`Connected to Composio, the API key works, but no ACTIVE connected account ` +
 						`for user "${userId}" on toolkit "${toolkitSlug}". Connect it in the Composio dashboard.`
 				};
 			}
 
 			return {
 				success: true,
-				message: `Connected to Composio. ${toolkits.length} toolkit(s) visible. Set a default toolkit + user to verify a specific connection.`
+				message:
+					'Connected to Composio, the API key works. Set a default toolkit + user to verify a specific connection.'
 			};
 		} catch (error) {
 			const message = error instanceof Error ? error.message : 'Connection validation failed';

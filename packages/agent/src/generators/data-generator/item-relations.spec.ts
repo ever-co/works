@@ -34,6 +34,28 @@ describe('item relations', () => {
     });
 
     describe('normalizeItemRelations', () => {
+        it.each([
+            ['C#', 'c-2'],
+            ['c++', 'c-3'],
+            ['C', 'c'],
+            ['c-2', 'c-2'],
+            ['メモ', 'item-1'],
+        ])('points "%s" at the item with that name, whatever its slug is', (item, slug) => {
+            const sameSlugNames = indexRelationTargets([
+                { name: 'C', slug: 'c' },
+                { name: 'C#', slug: 'c-2' },
+                { name: 'C++', slug: 'c-3' },
+                { name: 'メモ', slug: 'item-1' },
+            ]);
+
+            const relations = normalizeItemRelations([{ type: 'alternative_to', item }], {
+                selfSlug: 'kotlin',
+                targets: sameSlugNames,
+            });
+
+            expect(relations).toEqual([{ type: 'alternative_to', item: slug }]);
+        });
+
         it('keeps a relation to an item of the Work and one to an outside product', () => {
             expect(
                 normalizeItemRelations(

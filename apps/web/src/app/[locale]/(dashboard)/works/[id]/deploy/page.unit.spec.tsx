@@ -1,9 +1,22 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
 
-const { getWork, checkCapability } = vi.hoisted(() => ({
+const { getWork, checkCapability, workspace } = vi.hoisted(() => ({
     getWork: vi.fn(),
     checkCapability: vi.fn(),
+    workspace: { current: 'personal' },
+}));
+
+vi.mock('next/headers', () => ({
+    headers: async () => new Headers({ 'x-ever-workspace': workspace.current }),
+}));
+vi.mock('next/navigation', () => ({
+    redirect: (href: string) => {
+        throw new Error(`NEXT_REDIRECT ${href}`);
+    },
+    notFound: () => {
+        throw new Error('NEXT_NOT_FOUND');
+    },
 }));
 
 vi.mock('next-intl/server', () => ({ getTranslations: async () => (key: string) => key }));
@@ -49,6 +62,12 @@ vi.mock('@/components/works/detail/deploy/SubdomainManagement', () => ({
 }));
 vi.mock('@/components/works/detail/deploy/DeployProgressPanel', () => ({
     DeployProgressPanel: () => null,
+}));
+vi.mock('@/components/works/detail/deploy/DeploymentHistory', () => ({
+    DeploymentHistory: ({ workId }: { workId: string }) => `history of ${workId}`,
+}));
+vi.mock('@/components/works/detail/deploy/DeploymentHistoryCard', () => ({
+    DeploymentHistoryLoading: () => null,
 }));
 vi.mock('@/components/works/detail/deploy/app/AppDeployPage', () => ({
     AppDeployPage: () => 'app',
@@ -106,5 +125,49 @@ describe('Deploy page of a temporary account', () => {
         const { container } = await openAsTemporaryAccount();
         expect(container).toHaveTextContent('app');
         expect(screen.getByTestId('account-required-publish')).toBeInTheDocument();
+    });
+});
+
+describe('Deployment history on the Deploy page', () => {
+    beforeEach(() => {
+        getWork.mockResolvedValue({ work });
+    });
+    afterEach(cleanup);
+
+    it.each([
+        ['a website that can be deployed', { canDeploy: true }],
+        ['a website whose token is gone', { canDeploy: false, isShared: false }],
+        ['a shared website whose owner has no token', { canDeploy: false, isShared: true }],
+    ])('is there for %s', async (_, capability) => {
+        checkCapability.mockResolvedValue(capability);
+        const { container } = await openAsTemporaryAccount();
+        expect(container).toHaveTextContent('history of w1');
+    });
+
+    it('is not there for an app, which has a history of its own', async () => {
+        getWork.mockResolvedValue({ work: { ...work, kind: 'app' } });
+        checkCapability.mockResolvedValue({ canDeploy: true });
+        const { container } = await openAsTemporaryAccount();
+        expect(container).not.toHaveTextContent('history of');
+    });
+});
+
+describe('Deploy page of a Work that has no website yet', () => {
+    beforeEach(() => {
+        getWork.mockResolvedValue({
+            work: { ...work, website: null, websiteRepositoryInitialized: false },
+        });
+        checkCapability.mockResolvedValue({ canDeploy: true });
+    });
+
+    it.each([
+        ['org:acme', '/org/acme/works/w1'],
+        ['personal', '/works/w1'],
+    ])('in the workspace %s it opens %s', async (selected, target) => {
+        workspace.current = selected;
+
+        await expect(DeployPage({ params: Promise.resolve({ id: 'w1' }) })).rejects.toThrow(
+            new Error(`NEXT_REDIRECT ${target}`),
+        );
     });
 });

@@ -419,8 +419,8 @@ export interface AppEnvApplyWarning {
  *
  * `notGenerated` is plan §5:799's rotate refusal; `generatorUnavailable` is this
  * service's own and is documented in the class docstring (reported): it answers
- * an App spec generator this build cannot run — the `base64url-raw` and `pkcs12`
- * keypair formats T42 owns — and a keypair whose public half would exceed FR-15's
+ * an App spec generator this build cannot run — the `pkcs12` keypair format T42
+ * owns — and a keypair whose public half would exceed FR-15's
  * 16 KB ceiling.
  */
 export type AppEnvRefusalCode =
@@ -947,7 +947,7 @@ export class AppEnvService {
             try {
                 generated = generateAppEnvValue(resolvedGenerateSpec(generate));
             } catch (error) {
-                // T42 owns the two keypair formats this build refuses.
+                // T42 owns the `pkcs12` keypair format, which this build refuses.
                 this.logger.warn(
                     `App env: generation of ${entry.name} for work ${workId} is unavailable (${errorText(error)}).`,
                 );

@@ -210,4 +210,16 @@ describe('SearchQueryGenerationStep', () => {
 			expect(result.searchQueries).not.toContain('  query with spaces  ');
 		});
 	});
+
+	describe('documents of the Work', () => {
+		it('writes the queries for the topic and the documents together', async () => {
+			const kbBlock = '<kb>\n## Cafés (kb:research/cafes)\nOnly cafés in {name}, like Café Anna.\n</kb>';
+
+			await step.run(mockContext, { ...mockExecContext, kbPrompt: kbBlock });
+
+			const askJson = vi.mocked(mockExecContext.aiFacade.askJson);
+			expect(askJson).toHaveBeenCalledTimes(1);
+			expect(askJson.mock.calls[0][0].endsWith(`\n\n${kbBlock}`)).toBe(true);
+		});
+	});
 });

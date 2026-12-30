@@ -173,7 +173,7 @@ function TemplateCard({
                         </Button>
                     </Link>
                 ) : (
-                    <Button size="sm" variant="ghost" disabled title="Not yet wired">
+                    <Button size="sm" variant="ghost" disabled title={t('notAvailable')}>
                         {t('useTemplate')}
                     </Button>
                 )}

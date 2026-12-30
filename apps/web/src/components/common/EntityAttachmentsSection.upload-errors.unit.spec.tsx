@@ -63,6 +63,6 @@ describe('EntityAttachmentsSection upload errors', () => {
         renderWithUploader(() => Promise.resolve({ id: 'upload-1' }), onAttach);
 
         expect(await screen.findByRole('alert')).toHaveTextContent(/^Upload fehlgeschlagen$/);
-        expect(onAttach).toHaveBeenCalledWith('upload-1');
+        expect(onAttach).toHaveBeenCalledWith('upload-1', 'tool.exe');
     });
 });

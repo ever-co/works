@@ -90,6 +90,15 @@ const REFUSED_FOR_RUN_TOKENS: Record<string, string> = {
 	submit_item: 'commits to the Work data repository outside the task branch',
 	remove_item: 'commits to the Work data repository outside the task branch',
 	update_item: 'commits to the Work data repository outside the task branch',
+	create_category: 'commits to the Work data repository outside the task branch',
+	update_category: 'commits to the Work data repository outside the task branch',
+	delete_category: 'commits to the Work data repository outside the task branch',
+	create_tag: 'commits to the Work data repository outside the task branch',
+	update_tag: 'commits to the Work data repository outside the task branch',
+	delete_tag: 'commits to the Work data repository outside the task branch',
+	create_collection: 'commits to the Work data repository outside the task branch',
+	update_collection: 'commits to the Work data repository outside the task branch',
+	delete_collection: 'commits to the Work data repository outside the task branch',
 	delete_work: 'destructive',
 	delete_comparison: 'destructive',
 	delete_mission: 'destructive',
@@ -177,6 +186,16 @@ const REFUSED_FOR_RUN_TOKENS: Record<string, string> = {
 	fleet_checkouts_changes: "the uncommitted diff of a person's checkout",
 	// Inbound triggers: a trigger starts runs later (configuration a later run inherits).
 	inbound_triggers_github_for_me: 'creates an inbound trigger that starts runs',
+	// The choices for a person's connection; a run token is bound to one Organization.
+	list_organizations: "a person's Organizations (a run token already has its own)",
+	// Workspace activity: each one answers for the whole workspace, a run sees its own Task.
+	search_workspace: 'every record of the workspace',
+	list_feed: "everybody's activity in the workspace",
+	list_runs: 'the runs of every Agent',
+	get_run_stats: 'the totals and spend of every Agent',
+	get_run_receipt: 'the cost, files and citations of any run',
+	list_schedules: "the owner's schedules",
+	get_schedules_health: "the owner's schedules",
 	// FL-11 P2 files: writes on a computer.
 	fleet_files_copy: "writes files on a person's computer",
 	fleet_files_delete: "destructive: deletes files on a person's computer",

@@ -19,7 +19,9 @@ import { PluginsCatalogStep } from './steps/PluginsCatalogStep';
 import { ProfileStep } from './steps/ProfileStep';
 import { RosterStep } from './steps/RosterStep';
 import { CommunicationStep, SLACK_CONNECTOR_PLUGIN_ID } from './steps/CommunicationStep';
+import { discordPluginOf } from './steps/discord-webhook';
 import { CreateWorkStep, type QuickCreateStarted } from './steps/CreateWorkStep';
+import { CaptchaBox } from './CaptchaBox';
 import { useTurnstile } from './use-turnstile';
 import { AI_ICONS, DB_ICONS, DEPLOY_ICONS, STORAGE_ICONS } from './brand-icons';
 import { trackOnboardingEvent } from '@/app/actions/onboarding/track';
@@ -39,12 +41,31 @@ import type { OAuthConnectionInfo } from '@/lib/api/plugins-capabilities/oauth';
 import type { GitProviderConnectionInfo } from '@/lib/api/plugins-capabilities/git-providers';
 import type { PluginDeviceAuthStatus } from '@/lib/api/plugins-capabilities/device-auth';
 import { quickCreateSlugFromPrompt } from '@/lib/works/work-slug.shared';
-import { readPromptHandoff } from './prompt-handoff';
+import {
+    forgetFirstRun,
+    readFirstRun,
+    saveFirstRun,
+    updateFirstRun,
+    type FirstRun,
+} from './first-run-memory';
+import {
+    newCorrelationId,
+    readCorrelationId,
+    readPromptHandoff,
+    withoutLinkLines,
+} from './prompt-handoff';
 import { useCatalogCardTexts } from './use-catalog-card-texts';
-import type { StartedWork } from './generation-console';
+import type { ResumedRun, StartedWork } from './generation-console';
 import { SaveAccountStrip } from '@/components/anonymous/SaveAccountStrip';
 import { useAnonymousAccount } from '@/lib/anonymous/anonymous-account-context';
+import { loadNewVersion, PAGE_IS_LEAVING } from '@/lib/utils/load-new-version';
+import { findLostStart, LONGEST_CREATION_MS } from './lost-start';
+import { START_RUNNING_CODE } from '@/lib/works/start-refusal';
+import type { quickCreateWorkAction } from '@/app/actions/works/quick-create';
+import type { QuickCreateWorkResponse } from '@/lib/api/works';
+import { fetchWorkStatusFromApi, type FetchWorkStatus } from './use-generation-console';
 import type { ConnectSuggestion } from '@/lib/ever-platform/licence-suggestions';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 
 export interface EverWorksOnboardingWizardProps {
     readonly open: boolean;
@@ -62,6 +83,11 @@ export interface EverWorksOnboardingWizardProps {
      * for everyone else. Never a step of its own, and nothing waits for it.
      */
     readonly connectSuggestion?: ConnectSuggestion | null;
+    /**
+     * Set only on the standalone /onboarding page: after a reload or Back, the prompt and the
+     * Work of this account are there again. The dashboard's copy of the wizard keeps nothing.
+     */
+    readonly accountId?: string;
     readonly onClose: () => void;
     /**
      * "Open your Work" from the generation console. `href` is where to land
@@ -84,10 +110,12 @@ export function EverWorksOnboardingWizard({
     initialConnections,
     initialDeviceAuthStatuses,
     connectSuggestion = null,
+    accountId,
     onClose,
     onOpenWork,
 }: EverWorksOnboardingWizardProps) {
     const t = useTranslations('onboarding.setup');
+    const answerOf = useAnswerOf();
     const mounted = useMounted();
     const router = useRouter();
     // EW-617: set only on the standalone /onboarding page for a temporary account. The wizard
@@ -107,11 +135,13 @@ export function EverWorksOnboardingWizard({
     const [deviceAuthStatuses, setDeviceAuthStatuses] = useState(initialDeviceAuthStatuses);
     const [isStatusLoading, setIsStatusLoading] = useState(false);
 
-    // EW-617 G7 — Turnstile token producer. Renders a hidden Managed
-    // widget once at wizard mount; getToken() executes on demand
-    // before each captcha-gated API call. No-ops cleanly when the
-    // server's CAPTCHA_PROVIDER is unset.
+    // EW-617 G7 — Turnstile token producer. getToken() asks on demand
+    // before each captcha-gated API call, in the <CaptchaBox> below when
+    // Cloudflare wants a click. No-ops cleanly when the server's
+    // CAPTCHA_PROVIDER is unset.
     const turnstile = useTurnstile();
+
+    const [resumed] = useState(() => runToResume(accountId));
 
     // EW-617 G8 — correlation UUID minted on wizard mount, threaded
     // into telemetry events server-side so ops can trace the full
@@ -120,23 +150,16 @@ export function EverWorksOnboardingWizard({
     // re-use it so the funnel chain is continuous from
     // `landing_prompt_submit` onwards.
     const correlationId = useMemo(() => {
-        if (typeof window !== 'undefined') {
-            const fromHash = readHashParam(window.location.hash, 'corrId');
-            if (fromHash && /^[A-Za-z0-9_-]{8,64}$/.test(fromHash)) return fromHash;
-        }
-        if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
-            return crypto.randomUUID();
-        }
-        // Fallback for environments without crypto.randomUUID — only
-        // used in legacy browsers / older Node test envs.
-        return `corr-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
-    }, []);
+        const fromHash =
+            typeof window === 'undefined' ? null : readCorrelationId(window.location.hash);
+        return fromHash ?? resumed?.correlationId ?? newCorrelationId();
+    }, [resumed]);
 
     const flow = useOnboardingFlow({
         initial: initialState,
         catalog,
         patchState: async (patch) => {
-            const result = await patchOnboardingState(patch);
+            const result = await answerOf(patchOnboardingState(patch), { canRepeat: true });
             // If the server-action wrapper reports `success: false` (e.g. API
             // 4xx/5xx, validation error), surface it so the user knows their
             // progress wasn't saved. Silent failures previously let the user
@@ -161,7 +184,8 @@ export function EverWorksOnboardingWizard({
     // generation starts by itself (`autoStart` below: they pressed Start on the
     // home page already). Until it starts, "Customize setup" opens the full
     // wizard. Removing the hand-off from the URL below is also what keeps a
-    // reload or Back from starting a second Work. This used to jump straight to
+    // reload or Back from starting a second Work; the tab's first run (`resumed`)
+    // is what brings the prompt back then. This used to jump straight to
     // step 11 of 11 with every earlier step shown as done, which read as the
     // wizard skipping itself. Once per mount, and only while open: the
     // dashboard mounts this wizard closed on every page, and pages such as
@@ -172,31 +196,56 @@ export function EverWorksOnboardingWizard({
     // sanitises and bounds it (control chars stripped, 5000-char cap — the same
     // limit the contract and QuickCreateWorkDto enforce).
     const promptHydratedRef = useRef(false);
+    const filesNoteRef = useRef<string | undefined>(undefined);
+    const leftFilesRef = useRef<readonly string[]>([]);
+    const notAddedText = useCallback(
+        (names: readonly string[]) => t('quickStart.filesNotAdded', { names: names.join(', ') }),
+        [t],
+    );
+    const [promptNotes, setPromptNotes] = useState<readonly string[]>([]);
+    const [fileNotes, setFileNotes] = useState<readonly string[]>([]);
     const startQuickStart = flow.startQuickStart;
     useEffect(() => {
         if (!mounted || !open || promptHydratedRef.current) return;
         if (typeof window === 'undefined') return;
         promptHydratedRef.current = true;
         const handoff = readPromptHandoff(window.location.href);
+        const opening = resumed ?? handoff;
+        if (!opening) return;
+
+        const { prompt, kind, filesNote } = opening;
+        filesNoteRef.current = filesNote;
+        startQuickStart(prompt, kind);
+        if (accountId && !resumed) {
+            saveFirstRun({ accountId, prompt, kind, filesNote, correlationId });
+        }
         if (!handoff) return;
 
-        startQuickStart(handoff.prompt, handoff.kind);
+        const { shortened, filesLeft, leftFiles = [] } = handoff;
+        leftFilesRef.current = leftFiles;
+        if (shortened) setPromptNotes([t('quickStart.promptShortened')]);
+        setFileNotes([
+            ...(handoff.filesNote ? [t('quickStart.filesComing')] : []),
+            ...(filesLeft ? [t('quickStart.filesLeft')] : []),
+            ...(leftFiles.length > 0 ? [notAddedText(leftFiles)] : []),
+        ]);
 
-        // Strip what the hand-off consumed (prompt, corrId, type) so a reload
+        // Strip what the hand-off consumed (prompt, corrId, type, repos, attachments, files) so a reload
         // doesn't re-trigger it and the prompt doesn't leak to analytics
         // referers. corrId was already read into `correlationId` above.
         window.history.replaceState({}, '', handoff.cleanedHref);
-    }, [mounted, open, startQuickStart]);
+    }, [accountId, correlationId, mounted, notAddedText, open, resumed, startQuickStart, t]);
 
     // A started generation pins the wizard to its console: leaving the step
     // would drop the live view, and the Work exists now.
     const [runBusy, setRunBusy] = useState(false);
-    const [startedWork, setStartedWork] = useState<StartedWork | null>(null);
+    const [startedWork, setStartedWork] = useState<StartedWork | null>(resumed?.work ?? null);
     const runLocked = runBusy || startedWork !== null;
     const finishFlow = flow.finish;
 
     const openWork = useCallback(
         (work: StartedWork, href: string) => {
+            updateFirstRun({ opened: true });
             if (onOpenWork) {
                 onOpenWork(work, href);
                 return;
@@ -217,21 +266,37 @@ export function EverWorksOnboardingWizard({
             );
             return;
         }
+        // Closed before the generation was asked for: Back must not start it by itself.
+        updateFirstRun({ tried: true });
         onClose();
     }, [onClose, openWork, startedWork]);
 
     // A "Try again" after a failed run starts another generation; onboarding is
     // completed (and `onboarding_completed` sent) for the first one only.
-    const onboardingCompletedRef = useRef(false);
+    const onboardingCompletedRef = useRef(Boolean(resumed?.work));
+    const { handoffKind } = flow;
+    const startedPrompt = flow.state.prompt;
     const handleGenerationStarted = useCallback(
         (work: StartedWork) => {
             setStartedWork(work);
+            if (accountId) {
+                // Written whole: "Customize setup" dropped what was kept before.
+                saveFirstRun({
+                    accountId,
+                    prompt: startedPrompt || work.name,
+                    kind: handoffKind,
+                    correlationId,
+                    tried: true,
+                    work,
+                    startedAt: new Date().toISOString(),
+                });
+            }
             if (onboardingCompletedRef.current) return;
             onboardingCompletedRef.current = true;
             // Onboarding is done; the wizard stays open on the console.
             finishFlow({ close: false });
         },
-        [finishFlow],
+        [accountId, correlationId, finishFlow, handoffKind, startedPrompt],
     );
 
     const refreshConnections = async (pluginId?: string) => {
@@ -239,8 +304,11 @@ export function EverWorksOnboardingWizard({
         if (target.length === 0) return;
         setIsStatusLoading(true);
         try {
-            const result = await getOnboardingPluginStatuses(
-                target.map((p) => ({ pluginId: p.pluginId, capabilities: p.capabilities })),
+            const result = await answerOf(
+                getOnboardingPluginStatuses(
+                    target.map((p) => ({ pluginId: p.pluginId, capabilities: p.capabilities })),
+                ),
+                { canRepeat: true },
             );
             if (result.success && result.data) {
                 setConnections((prev) => ({ ...prev, ...result.data!.connections }));
@@ -254,7 +322,70 @@ export function EverWorksOnboardingWizard({
         }
     };
 
-    const handoffKind = flow.handoffKind;
+    /** Goes on with the Work of a start whose own answer does not name it. */
+    const followStart = async (waitedMs: number): ReturnType<typeof quickCreateWorkAction> => {
+        const work = await findLostStart(correlationId, waitedMs);
+        if (!work) return { success: false, error: t('console.errors.start') };
+        const generation = { historyId: '', message: '' };
+        return { success: true, data: { status: 'pending', work, generation } };
+    };
+
+    /**
+     * Sends the start. A page older than the server is loaded again and then starts by itself.
+     * When any other start gets no answer, or was sent before and is still creating its Work, that
+     * Work is looked for.
+     */
+    const askForWork = async (
+        input: Parameters<typeof quickCreateWorkAction>[0],
+    ): ReturnType<typeof quickCreateWorkAction> => {
+        const askedAt = Date.now();
+        try {
+            const actions = await import('@/app/actions/works/quick-create');
+            const answer = await actions.quickCreateWorkAction(input);
+            if (answer.code !== START_RUNNING_CODE) return answer;
+            return await followStart(LONGEST_CREATION_MS);
+        } catch (error) {
+            if (accountId && loadNewVersion(error)) {
+                saveFirstRun({
+                    accountId,
+                    prompt: input.prompt,
+                    kind: handoffKind,
+                    filesNote: input.filesNote,
+                    correlationId,
+                });
+                return PAGE_IS_LEAVING;
+            }
+            return followStart(Date.now() - askedAt);
+        }
+    };
+
+    /** The console of the standalone page goes on in the new version: the tab remembers its Work. */
+    const fetchWorkStatus: FetchWorkStatus = async (workId) => {
+        try {
+            return await fetchWorkStatusFromApi(workId);
+        } catch (error) {
+            if (!accountId || !loadNewVersion(error)) throw error;
+            return PAGE_IS_LEAVING;
+        }
+    };
+
+    /** Says under the prompt which of the announced files the new Work really has. */
+    const noteAddedFiles = (files: QuickCreateWorkResponse['files']) => {
+        const comingText = t('quickStart.filesComing');
+        if (!files) {
+            // A start whose own answer got lost: nobody told the page whether a file was left out.
+            setFileNotes((notes) => notes.filter((note) => note !== comingText));
+            return;
+        }
+        const names = [...leftFilesRef.current, ...files.left];
+        // The API refuses the whole note when it is more than an hour old, and then names no file.
+        const isNoteRefused = files.added === 0 && files.left.length === 0;
+        setFileNotes([
+            ...(files.added > 0 ? [comingText] : []),
+            ...(isNoteRefused ? [t('quickStart.filesLeft')] : []),
+            ...(names.length > 0 ? [notAddedText(names)] : []),
+        ]);
+    };
 
     // EW-617 G4: anonymous + claimed users alike can one-click finish. The
     // endpoint reads provider defaults from onboarding state.
@@ -277,10 +408,11 @@ export function EverWorksOnboardingWizard({
                 },
             }),
         );
-        const { quickCreateWorkAction } = await import('@/app/actions/works/quick-create');
-        const result = await quickCreateWorkAction({
-            slug: slugifyPrompt(prompt),
-            name: deriveNameFromPrompt(prompt),
+        updateFirstRun({ prompt, tried: true });
+        const subject = withoutLinkLines(prompt);
+        const result = await askForWork({
+            slug: slugifyPrompt(subject),
+            name: deriveNameFromPrompt(subject),
             description: prompt.slice(0, 500),
             prompt,
             organization: false,
@@ -290,11 +422,13 @@ export function EverWorksOnboardingWizard({
             ...(handoffKind ? { kind: handoffKind } : {}),
             captchaToken: captchaToken || undefined,
             correlationId,
+            ...(filesNoteRef.current ? { filesNote: filesNoteRef.current } : {}),
         });
         if (!result.success) {
             // The message is in the page's language, so the code tells the console what went wrong.
             throw new Error(result.error ?? t('console.errors.start'), { cause: result.code });
         }
+        noteAddedFiles(result.data?.files);
         return {
             workId: result.data?.work.id,
             workSlug: result.data?.work.slug,
@@ -306,6 +440,7 @@ export function EverWorksOnboardingWizard({
     const runHandlers: RunHandlers = {
         onBusyChange: setRunBusy,
         onGenerationStarted: handleGenerationStarted,
+        onWorkMissing: forgetStartedWork,
         onOpenWork: openWork,
     };
 
@@ -348,17 +483,7 @@ export function EverWorksOnboardingWizard({
                 )}
 
                 <div className="grid grid-cols-1 gap-0 md:grid-cols-[260px_minmax(0,1fr)] min-h-[88dvh]">
-                    {quickStart ? (
-                        <QuickStartNav
-                            catalog={catalog}
-                            state={flow.state}
-                            stage={startedWork ? 'open' : runBusy ? 'generating' : 'generate'}
-                            fullStepCount={flow.steps.length}
-                            canCustomize={!runLocked}
-                            onCustomize={flow.customizeSetup}
-                            onClose={handleDismiss}
-                        />
-                    ) : (
+                    {quickStart ? null : (
                         <SideNav
                             steps={flow.steps}
                             activeIndex={stepIndex}
@@ -374,16 +499,22 @@ export function EverWorksOnboardingWizard({
                                 <CreateWorkStep
                                     onLeave={() => flow.finish()}
                                     prompt={flow.state.prompt}
-                                    onPromptChange={flow.setPrompt}
+                                    onPromptChange={(prompt) => {
+                                        flow.setPrompt(prompt);
+                                        updateFirstRun({ prompt });
+                                    }}
                                     intro={t('quickStart.intro')}
+                                    promptNotes={[...promptNotes, ...fileNotes]}
                                     kindLabel={kindLabel}
                                     onQuickCreate={flow.state.prompt ? quickCreate : undefined}
                                     // Only the home-page hand-off opens the quick start, so
                                     // this visitor already pressed Start: generate without
-                                    // a second click, once the captcha widget can produce a
-                                    // token. Where Turnstile never loads, "Generate now"
-                                    // stays as before.
-                                    autoStart={turnstile.ready}
+                                    // a second click, once the captcha script has loaded
+                                    // or turned out to be blocked. After a reload it never
+                                    // starts what was already asked for.
+                                    autoStart={turnstile.ready && !resumed?.tried}
+                                    resumed={resumedRunOf(resumed)}
+                                    fetchWorkStatus={fetchWorkStatus}
                                     {...runHandlers}
                                 />
                             ) : (
@@ -405,6 +536,9 @@ export function EverWorksOnboardingWizard({
                                 />
                             )}
                         </div>
+                        {/* Inside the dialog, which keeps every click outside of it from working,
+                            and outside the scrolling part, so that it is always in sight. */}
+                        <CaptchaBox box={turnstile.box} className="px-4 pb-6" />
                         {quickStart ? null : (
                             <WizardFooter
                                 stepIndex={stepIndex}
@@ -439,6 +573,21 @@ export function EverWorksOnboardingWizard({
                             />
                         )}
                     </section>
+
+                    {quickStart ? (
+                        <QuickStartNav
+                            catalog={catalog}
+                            state={flow.state}
+                            stage={startedWork ? 'open' : runBusy ? 'generating' : 'generate'}
+                            fullStepCount={flow.steps.length}
+                            canCustomize={!runLocked}
+                            onCustomize={() => {
+                                forgetFirstRun();
+                                flow.customizeSetup();
+                            }}
+                            onClose={handleDismiss}
+                        />
+                    ) : null}
                 </div>
             </DialogContent>
         </Dialog>
@@ -448,7 +597,30 @@ export function EverWorksOnboardingWizard({
 interface RunHandlers {
     readonly onBusyChange: (busy: boolean) => void;
     readonly onGenerationStarted: (work: StartedWork) => void;
+    readonly onWorkMissing: () => void;
     readonly onOpenWork: (work: StartedWork, href: string) => void;
+}
+
+/** The run this tab was busy with, unless the address brings a new prompt. */
+function runToResume(accountId: string | undefined): FirstRun | null {
+    if (typeof window === 'undefined' || !accountId) return null;
+    const run = readFirstRun(accountId);
+    if (!run) return null;
+
+    const { hash, href } = window.location;
+    const isAnotherPrompt = readHashParam(hash, 'corrId') !== run.correlationId;
+    if (readPromptHandoff(href) && isAnotherPrompt) return null;
+    return run;
+}
+
+/** The prompt stays: a reload shows it again, ready to be generated anew. */
+function forgetStartedWork(): void {
+    updateFirstRun({ work: undefined, startedAt: undefined, opened: undefined });
+}
+
+function resumedRunOf(run: FirstRun | null): ResumedRun | undefined {
+    if (!run?.work) return undefined;
+    return { work: run.work, startedAt: run.startedAt, opened: run.opened };
 }
 
 // ─── Subcomponents ─────────────────────────────────────────────────────────
@@ -456,7 +628,8 @@ interface RunHandlers {
 /**
  * The prompt-first quick start's side panel: a three-stage path instead of
  * the eleven wizard steps, the defaults the Work will be created with, and
- * the way into the full wizard.
+ * the way into the full wizard. It follows the step in the document, so a
+ * phone shows the running generation first; from `md` on it stands beside it.
  */
 function QuickStartNav({
     catalog,
@@ -500,7 +673,7 @@ function QuickStartNav({
     return (
         <aside
             data-testid="onboarding-quick-start"
-            className="relative flex flex-col bg-surface-secondary/50 dark:bg-surface-secondary-dark/60 border-e border-border dark:border-border-dark"
+            className="relative flex flex-col bg-surface-secondary/50 dark:bg-surface-secondary-dark/60 border-t border-border dark:border-border-dark md:order-first md:border-t-0 md:border-e"
         >
             <div className="px-5 pt-8 pb-5">
                 <span className="inline-flex items-center gap-1.5 text-xs font-medium text-text-muted dark:text-text-muted-dark bg-surface-secondary dark:bg-white/5 px-2.5 py-1 rounded-full mb-3">
@@ -859,8 +1032,9 @@ function StepBody({
             // AW-20 — the one step that hands the user a team rather than
             // more plumbing. It owns its own primary action ("Create my
             // agents") the same way ProfileStep owns its seeding block;
-            // the footer's Skip is what makes it skippable.
-            return <RosterStep />;
+            // the footer's Skip is what makes it skippable. Its "See plans"
+            // leaves for the billing page, which this dialog would cover.
+            return <RosterStep onLeave={() => flow.finish({ dismissed: true })} />;
         case 'communication':
             // Audit item (b) — connect in place. The connector plugin is
             // passed in so the card can render its settings panel + enable
@@ -872,6 +1046,7 @@ function StepBody({
                     slackConnection={connections[SLACK_CONNECTOR_PLUGIN_ID] ?? null}
                     isStatusLoading={isStatusLoading}
                     onConnected={onPluginConnected}
+                    discordPlugin={discordPluginOf(pluginsById)}
                 />
             );
         case 'plugins-catalog':

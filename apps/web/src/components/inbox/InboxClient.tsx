@@ -28,15 +28,19 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { ShowDateTime } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
+import { refreshWhenServerAnswers } from '@/lib/utils/refresh-when-server-answers';
 import {
     INBOX_POLL_INTERVAL_MS,
+    INBOX_ROUTED_MESSAGE_KEY,
     buildDecisionsHref,
     isAwaitingReply,
     isInboxDecisionKind,
     type InboxItem,
     type InboxItemKind,
     type InboxReplyOutcome,
-    type InboxReplyRouted,
+    type InboxUndoOutcome,
+    type LinkedMessage,
+    type MissedMessageLink,
 } from '@/lib/api/inbox.shared';
 import {
     deleteInboxItemAction,
@@ -44,11 +48,14 @@ import {
     setInboxItemReadAction,
 } from '@/app/actions/dashboard/inbox';
 import { InboxAnswerSummary } from './InboxAnswerSummary';
+import { InboxAnswerUndo } from './InboxAnswerUndo';
 import { InboxFleetSource } from './InboxFleetSource';
 import { InboxEmailHeader, InboxIntegrationSource } from './InboxIntegrationSource';
+import { InboxLinkMark, MissedMessage } from './InboxLinkedNotice';
 import { InboxSessionSource } from './InboxSessionSource';
 import { InboxReplyComposer } from './InboxReplyComposer';
 import { InboxSourceFilter, InboxTabs, type InboxView } from './InboxTabs';
+import { InboxWithdrawnAnswers } from './InboxWithdrawnAnswers';
 
 export type { InboxView };
 
@@ -60,6 +67,8 @@ interface InboxClientProps {
     fleetOnly?: boolean;
     /** From `?id=` — the deep link a notification's "Open inbox" lands on. */
     selectedId?: string;
+    /** That message, or why there is none, when `items` does not hold it. */
+    linked?: LinkedMessage | null;
     loadError?: string | null;
 }
 
@@ -100,6 +109,27 @@ function snippet(body: string): string {
     return flat.length > 140 ? `${flat.slice(0, 139)}…` : flat;
 }
 
+function shownMessage(linked: LinkedMessage | null | undefined): InboxItem | null {
+    return linked?.state === 'shown' ? linked.item : null;
+}
+
+function missedMessage(linked: LinkedMessage | null | undefined): MissedMessageLink | null {
+    if (!linked || linked.state === 'shown') return null;
+    return linked;
+}
+
+/** The linked message on top, for as long as the rows below do not hold it themselves. */
+function withLinkedItem(rows: InboxItem[], linkedItem: InboxItem | null): InboxItem[] {
+    if (!linkedItem || rows.some((row) => row.id === linkedItem.id)) return rows;
+    return [linkedItem, ...rows];
+}
+
+/** A link opens its own message or none. */
+function messageToOpen(rows: readonly InboxItem[], selectedId?: string): string | null {
+    if (!selectedId) return rows[0]?.id ?? null;
+    return rows.some((row) => row.id === selectedId) ? selectedId : null;
+}
+
 /**
  * Inbox (operator message center) — the whole `/inbox` surface.
  *
@@ -121,36 +151,78 @@ export function InboxClient({
     view,
     fleetOnly = false,
     selectedId,
+    linked,
     loadError,
 }: InboxClientProps) {
     const t = useTranslations('dashboard.inbox');
     const router = useRouter();
 
     const [rows, setRows] = useState<InboxItem[]>(items);
-    const [activeId, setActiveId] = useState<string | null>(
-        selectedId && items.some((item) => item.id === selectedId)
-            ? selectedId
-            : (items[0]?.id ?? null),
+    const [linkedItem, setLinkedItem] = useState(() => shownMessage(linked));
+    const [missed, setMissed] = useState(() => missedMessage(linked));
+    const [activeId, setActiveId] = useState(() =>
+        messageToOpen(withLinkedItem(items, shownMessage(linked)), selectedId),
     );
     const [busyRowId, setBusyRowId] = useState<string | null>(null);
     const sendingRef = useRef(false);
+    // The link last followed: a new one opens its message, a re-read keeps the one on screen.
+    const followedLinkRef = useRef(selectedId);
+    // Archived, restored or deleted here: a link to one of these has done its work.
+    const doneIdsRef = useRef(new Set<string>());
 
     // The server is the source of truth for the list; re-sync whenever a
     // refresh (poll, revalidate, tab switch) delivers new rows, and keep
     // the open message selected if it survived.
     useEffect(() => {
-        setRows(items);
-        setActiveId((current) => {
-            if (current && items.some((item) => item.id === current)) return current;
-            if (selectedId && items.some((item) => item.id === selectedId)) return selectedId;
-            return items[0]?.id ?? null;
-        });
-    }, [items, selectedId]);
+        const isNewLink = selectedId !== followedLinkRef.current;
+        followedLinkRef.current = selectedId;
+        if (selectedId && isNewLink) doneIdsRef.current.delete(selectedId);
+        const isLinkDone = selectedId !== undefined && doneIdsRef.current.has(selectedId);
+        const openLink = isLinkDone ? null : linked;
+        const openLinkId = isLinkDone ? undefined : selectedId;
+        const heldLinkedItem = linkedItem?.id === openLinkId ? linkedItem : null;
+        // A read that failed says nothing about the message on screen: it stays, with the reply
+        // somebody is writing to it.
+        const isUnread = openLink?.state === 'failed' && heldLinkedItem !== null;
+        const nextLinkedItem = isUnread ? heldLinkedItem : shownMessage(openLink);
+        const nextListed = withLinkedItem(items, nextLinkedItem);
 
+        setRows(items);
+        setLinkedItem(nextLinkedItem);
+        setMissed(missedMessage(openLink));
+        if (openLinkId && isNewLink) {
+            setActiveId(messageToOpen(nextListed, openLinkId));
+            return;
+        }
+        setActiveId((current) => {
+            if (current && nextListed.some((item) => item.id === current)) return current;
+            // Nothing else was chosen since the link was followed: it still opens its own or none.
+            const isOnTheLink = current === null || current === openLinkId;
+            if (isOnTheLink) return messageToOpen(nextListed, openLinkId);
+            return nextListed[0]?.id ?? null;
+        });
+        // `linkedItem` is read, not tracked: only a new answer of the server re-syncs.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [items, selectedId, linked]);
+
+    const listed = useMemo(() => withLinkedItem(rows, linkedItem), [rows, linkedItem]);
     const active = useMemo(
-        () => rows.find((item) => item.id === activeId) ?? null,
-        [rows, activeId],
+        () => listed.find((item) => item.id === activeId) ?? null,
+        [listed, activeId],
     );
+    const linkedOnTopId = listed.length > rows.length ? linkedItem?.id : null;
+
+    /** The same change on the row and on the linked message above the list. */
+    const changeItem = useCallback((id: string, change: (item: InboxItem) => InboxItem) => {
+        setRows((prev) => prev.map((item) => (item.id === id ? change(item) : item)));
+        setLinkedItem((prev) => (prev?.id === id ? change(prev) : prev));
+    }, []);
+
+    const takeOut = useCallback((id: string) => {
+        doneIdsRef.current.add(id);
+        setRows((prev) => prev.filter((row) => row.id !== id));
+        setLinkedItem((prev) => (prev?.id === id ? null : prev));
+    }, []);
 
     // The composer resets itself whenever a different message is opened
     // (it is keyed by the item) — carrying half-typed text into someone
@@ -158,24 +230,24 @@ export function InboxClient({
 
     useEffect(() => {
         const timer = setInterval(() => {
-            if (sendingRef.current) return;
-            router.refresh();
+            void refreshWhenServerAnswers(() => {
+                if (sendingRef.current) return;
+                router.refresh();
+            });
         }, INBOX_POLL_INTERVAL_MS);
         return () => clearInterval(timer);
     }, [router]);
 
     const markRead = useCallback(
         async (id: string) => {
-            setRows((prev) =>
-                prev.map((item) => (item.id === id ? { ...item, unread: false } : item)),
-            );
+            changeItem(id, (item) => ({ ...item, unread: false }));
             try {
                 await setInboxItemReadAction(id, false);
             } catch {
                 // A failed read-flip is cosmetic; the next poll re-syncs.
             }
         },
-        [setRows],
+        [changeItem],
     );
 
     const handleOpen = useCallback(
@@ -189,9 +261,7 @@ export function InboxClient({
     const handleToggleRead = useCallback(
         async (item: InboxItem) => {
             const next = !item.unread;
-            setRows((prev) =>
-                prev.map((row) => (row.id === item.id ? { ...row, unread: next } : row)),
-            );
+            changeItem(item.id, (row) => ({ ...row, unread: next }));
             try {
                 await setInboxItemReadAction(item.id, next);
                 router.refresh();
@@ -200,7 +270,7 @@ export function InboxClient({
                 router.refresh();
             }
         },
-        [router, t],
+        [changeItem, router, t],
     );
 
     const handleArchive = useCallback(
@@ -208,37 +278,39 @@ export function InboxClient({
             setBusyRowId(item.id);
             // The row leaves whichever tab is open either way: archiving
             // drops it out of Active, restoring drops it out of Archived.
-            setRows((prev) => prev.filter((row) => row.id !== item.id));
+            takeOut(item.id);
             try {
                 await setInboxItemArchivedAction(item.id, archived);
                 toast.success(archived ? t('toast.archived') : t('toast.unarchived'));
                 router.refresh();
             } catch {
                 toast.error(t('toast.error'));
+                doneIdsRef.current.delete(item.id);
                 router.refresh();
             } finally {
                 setBusyRowId(null);
             }
         },
-        [router, t],
+        [router, t, takeOut],
     );
 
     const handleDelete = useCallback(
         async (item: InboxItem) => {
             setBusyRowId(item.id);
-            setRows((prev) => prev.filter((row) => row.id !== item.id));
+            takeOut(item.id);
             try {
                 await deleteInboxItemAction(item.id);
                 toast.success(t('toast.deleted'));
                 router.refresh();
             } catch {
                 toast.error(t('toast.error'));
+                doneIdsRef.current.delete(item.id);
                 router.refresh();
             } finally {
                 setBusyRowId(null);
             }
         },
-        [router, t],
+        [router, t, takeOut],
     );
 
     const handleSendingChange = useCallback((sending: boolean) => {
@@ -247,11 +319,22 @@ export function InboxClient({
 
     const handleReplied = useCallback(
         (outcome: InboxReplyOutcome) => {
-            setRows((prev) => prev.map((row) => (row.id === outcome.item.id ? outcome.item : row)));
-            toast.success(t(ROUTED_MESSAGE_KEY[outcome.routed] ?? ROUTED_MESSAGE_KEY.none));
+            changeItem(outcome.item.id, () => outcome.item);
+            toast.success(
+                t(INBOX_ROUTED_MESSAGE_KEY[outcome.routed] ?? INBOX_ROUTED_MESSAGE_KEY.none),
+            );
             router.refresh();
         },
-        [router, t],
+        [changeItem, router, t],
+    );
+
+    const handleUndone = useCallback(
+        ({ item }: InboxUndoOutcome) => {
+            changeItem(item.id, () => item);
+            toast.success(t('decisions.undo.done'));
+            router.refresh();
+        },
+        [changeItem, router, t],
     );
 
     return (
@@ -289,7 +372,7 @@ export function InboxClient({
                     className="rounded-xl border border-border dark:border-border-dark divide-y divide-border dark:divide-border-dark overflow-hidden"
                     data-testid="inbox-list"
                 >
-                    {rows.length === 0 && (
+                    {listed.length === 0 && (
                         <li className="p-8 text-center text-sm text-text-secondary dark:text-text-secondary-dark">
                             {fleetOnly
                                 ? t('sourceFilter.empty')
@@ -298,8 +381,9 @@ export function InboxClient({
                                   : t('empty.active')}
                         </li>
                     )}
-                    {rows.map((item) => {
+                    {listed.map((item) => {
                         const Icon = KIND_ICON[item.kind];
+                        const isArchived = item.status === 'archived';
                         return (
                             <li key={item.id} className="relative">
                                 <button
@@ -359,6 +443,7 @@ export function InboxClient({
                                         <InboxIntegrationSource item={item} compact />
                                         <ShowDateTime value={item.createdAt} />
                                     </div>
+                                    {item.id === linkedOnTopId && <InboxLinkMark />}
                                 </button>
                                 <div className="absolute top-2 end-1">
                                     <DropdownMenu>
@@ -385,15 +470,15 @@ export function InboxClient({
                                             <DropdownMenuItem
                                                 className="gap-2"
                                                 onClick={() =>
-                                                    void handleArchive(item, view !== 'archived')
+                                                    void handleArchive(item, !isArchived)
                                                 }
                                             >
-                                                {view === 'archived' ? (
+                                                {isArchived ? (
                                                     <ArchiveRestore className="w-4 h-4" />
                                                 ) : (
                                                     <Archive className="w-4 h-4" />
                                                 )}
-                                                {view === 'archived'
+                                                {isArchived
                                                     ? t('rowMenu.unarchive')
                                                     : t('rowMenu.archive')}
                                             </DropdownMenuItem>
@@ -413,10 +498,15 @@ export function InboxClient({
                 </ul>
 
                 <section
-                    className="rounded-xl border border-border dark:border-border-dark p-5 min-h-[20rem]"
+                    className={cn(
+                        'rounded-xl border border-border dark:border-border-dark p-5 min-h-[20rem]',
+                        selectedId && 'max-lg:order-first',
+                    )}
                     data-testid="inbox-detail"
                 >
-                    {!active ? (
+                    {!active && missed ? (
+                        <MissedMessage linked={missed} onRetry={() => router.refresh()} />
+                    ) : !active ? (
                         <p className="text-sm text-text-secondary dark:text-text-secondary-dark">
                             {t('detail.none')}
                         </p>
@@ -460,7 +550,18 @@ export function InboxClient({
                                 {active.body}
                             </p>
 
+                            <InboxWithdrawnAnswers item={active} />
+
                             {active.status !== 'open' && <InboxAnswerSummary item={active} />}
+
+                            {active.status === 'answered' && (
+                                <InboxAnswerUndo
+                                    key={`${active.id}:${active.answeredAt}`}
+                                    item={active}
+                                    onSendingChange={handleSendingChange}
+                                    onUndone={handleUndone}
+                                />
+                            )}
 
                             {active.status === 'open' && (
                                 <InboxReplyComposer
@@ -494,20 +595,3 @@ export function InboxClient({
         </div>
     );
 }
-
-/**
- * The API's routing verdict → the sentence the human reads. "Sent" is
- * not good enough here: "the running agent picked it up" and "a new run
- * is answering it" are materially different outcomes, and
- * `already-decided` means the reply changed nothing at all.
- */
-const ROUTED_MESSAGE_KEY = {
-    steered: 'routed.steered',
-    resumed: 'routed.resumed',
-    approved: 'routed.approved',
-    rejected: 'routed.rejected',
-    'escalation-resolved': 'routed.escalationResolved',
-    'already-decided': 'routed.alreadyDecided',
-    'session-answered': 'routed.sessionAnswered',
-    none: 'routed.recorded',
-} as const satisfies Record<InboxReplyRouted, string>;

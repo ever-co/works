@@ -155,6 +155,53 @@ describe('GoalLimitsDialog — the spend cap', () => {
     });
 });
 
+describe('GoalLimitsDialog — the whole numbers', () => {
+    const FIELDS = [
+        ['fields.wallClock', 'wallClockLimitHours'],
+        ['fields.stuckThreshold', 'stuckThresholdIterations'],
+        ['fields.maxConcurrentIterations', 'maxConcurrentIterations'],
+        ['fields.sessionBudget', 'sessionBudgetMinutes'],
+        ['fields.gracePeriod', 'gracePeriodMinutes'],
+    ] as const;
+
+    beforeEach(() => {
+        updateLimits.mockReset();
+        updateLimits.mockResolvedValue(goal());
+        page.locale = 'de';
+    });
+
+    const type = (label: string, value: string) =>
+        fireEvent.change(screen.getByLabelText(label), { target: { value } });
+
+    it.each(FIELDS)('sends 1.200 in %s as twelve hundred', async (label, key) => {
+        open({ goal: goal() });
+        type(label, '1.200');
+        const input = await save();
+        expect(input[key]).toBe(1200);
+    });
+
+    it.each(FIELDS)('saves nothing while %s holds 1,5', (label) => {
+        open({ goal: goal() });
+        type(label, '1,5');
+        fireEvent.click(screen.getByText('save'));
+        expect(updateLimits).not.toHaveBeenCalled();
+        expect(screen.getByLabelText(label)).toHaveDisplayValue('1,5');
+    });
+
+    it.each(FIELDS)(
+        'clears the ceiling when %s is emptied, and keeps a zero',
+        async (label, key) => {
+            open({ goal: goal({ [key]: 7 }) });
+            type(label, '');
+            expect((await save())[key]).toBeNull();
+
+            updateLimits.mockClear();
+            type(label, '0');
+            expect((await save())[key]).toBe(0);
+        },
+    );
+});
+
 describe('GoalLimitsDialog — the routing pin', () => {
     beforeEach(() => {
         updateLimits.mockReset();

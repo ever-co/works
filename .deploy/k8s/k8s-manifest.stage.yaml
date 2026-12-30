@@ -84,6 +84,10 @@ spec:
               value: https://appstage.ever.works
             - name: API_URL
               value: https://apistage.ever.works
+            # The MCP server people connect their assistant to: Settings, API Keys
+            # shows it, and the agent card names it.
+            - name: PUBLIC_MCP_URL
+              value: https://mcpstage.ever.works
             - name: ALLOWED_ORIGINS
               value: https://appstage.ever.works,https://apistage.ever.works
             - name: AUTH_SECRET

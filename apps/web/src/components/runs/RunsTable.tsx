@@ -6,7 +6,7 @@ import { CalendarClock } from 'lucide-react';
 import type { RunLedgerRow } from '@ever-works/contracts';
 import { cn } from '@/lib/utils/cn';
 import { useDurationUnitText } from '@/lib/hooks/use-duration-unit-text';
-import { RunOutcomeBadge, useRunTriggerLabel } from './RunOutcomeBadge';
+import { RunFailureLabel, RunOutcomeBadge, useRunTriggerLabel } from './RunOutcomeBadge';
 import { formatCents, formatRunDuration, runElapsedMs } from './runs.shared';
 
 /**
@@ -159,6 +159,7 @@ export function RunsTable({
                                 </td>
                                 <td className="px-3 py-2 align-top">
                                     <RunOutcomeBadge status={row.status} />
+                                    <RunFailureLabel code={row.failureCode} />
                                 </td>
                             </tr>
                         );

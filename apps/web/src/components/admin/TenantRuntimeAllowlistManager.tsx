@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState, useTransition } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { AlertTriangle, Save, Eraser, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -9,6 +9,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { jobRuntimeProviderLabel } from '@/components/settings/job-runtime-provider-labels';
 import type { TenantJobRuntimeProviderId } from '@/lib/api/tenant-job-runtime';
 import type { TenantRuntimeAllowlistResponse } from '@/lib/api/operator-tenant-runtime-allowlist';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import {
     deleteTenantRuntimeAllowlistEntryAction,
     replaceTenantRuntimeAllowlistAction,
@@ -53,6 +54,8 @@ export function TenantRuntimeAllowlistManager({
     initial,
 }: TenantRuntimeAllowlistManagerProps) {
     const t = useTranslations('dashboard.adminTenantRuntimeAllowlist');
+    const answerOf = useAnswerOf();
+    const locale = useLocale();
     const tRuntime = useTranslations('dashboard.settings.jobRuntime');
     const nodeProviderName = tRuntime('node.providerName');
     const [saved, setSaved] = useState<TenantRuntimeAllowlistResponse>(initial);
@@ -90,7 +93,9 @@ export function TenantRuntimeAllowlistManager({
         // insertion order and the operator UI lists them the same way.
         const ordered: TenantJobRuntimeProviderId[] = KNOWN_PROVIDERS.filter((id) => draft.has(id));
         startTransition(async () => {
-            const result = await replaceTenantRuntimeAllowlistAction(tenantId, ordered);
+            const result = await answerOf(replaceTenantRuntimeAllowlistAction(tenantId, ordered), {
+                canRepeat: true,
+            });
             if (result.success) {
                 setSaved(result.data);
                 setDraft(new Set(result.data.providerIds));
@@ -103,7 +108,9 @@ export function TenantRuntimeAllowlistManager({
 
     function handleClear() {
         startTransition(async () => {
-            const result = await replaceTenantRuntimeAllowlistAction(tenantId, []);
+            const result = await answerOf(replaceTenantRuntimeAllowlistAction(tenantId, []), {
+                canRepeat: true,
+            });
             if (result.success) {
                 setSaved(result.data);
                 setDraft(new Set());
@@ -116,7 +123,10 @@ export function TenantRuntimeAllowlistManager({
 
     function handleDeleteRow(providerId: TenantJobRuntimeProviderId) {
         startTransition(async () => {
-            const result = await deleteTenantRuntimeAllowlistEntryAction(tenantId, providerId);
+            const result = await answerOf(
+                deleteTenantRuntimeAllowlistEntryAction(tenantId, providerId),
+                { canRepeat: true },
+            );
             if (result.success) {
                 setSaved(result.data);
                 setDraft(new Set(result.data.providerIds));
@@ -131,16 +141,15 @@ export function TenantRuntimeAllowlistManager({
     // on/off + saved-list empty/populated — so resolve it once here
     // rather than scattering ternaries through JSX.
     const gatingDisabled = !saved.perTenantGatingEnabled;
-    const savedList = saved.providerIds
-        .map((id) => jobRuntimeProviderLabel(id, nodeProviderName))
-        .join(', ');
+    const savedNames = saved.providerIds.map((id) => jobRuntimeProviderLabel(id, nodeProviderName));
+    const savedList = new Intl.ListFormat(locale, { type: 'conjunction' }).format(savedNames);
 
     return (
         <div className="space-y-8">
             {gatingDisabled ? (
                 <div className="flex items-start gap-2 p-3 bg-warning/10 border border-warning/20 rounded-lg">
                     <AlertTriangle className="w-5 h-5 text-warning flex-shrink-0 mt-0.5" />
-                    <p className="text-sm text-text dark:text-text-dark">
+                    <p className="wrap-anywhere text-sm text-text dark:text-text-dark">
                         {t('gatingDisabledBanner')}
                     </p>
                 </div>

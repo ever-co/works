@@ -32,6 +32,8 @@ import {
 } from '@/lib/task-board-paging';
 import { TaskBranchChip } from './TaskBranchChip';
 import { TaskRunChip } from './TaskRunChip';
+import { isTaskCardStalled, TaskStallFlag, TaskWaitingChip } from './TaskAttentionChips';
+import { TaskParentChip, TaskRecurringChip, TaskSubtasksChip } from './TaskFamilyChips';
 import { GateChip } from './GateChip';
 import { TaskDeliveryChips } from './TaskDeliveryChips';
 import { TaskPrPill } from './TaskPrPill';
@@ -40,7 +42,11 @@ import { TaskDiffSheet } from './TaskDiffSheet';
 import { MoveTaskMenu } from './MoveTaskMenu';
 import { RunWithAgentMenu } from './RunWithAgentMenu';
 import { isRunRefused } from './run-refusal';
+import { withMovedTask } from '@/lib/tasks/task-board-family';
 import { taskRefusalText } from '@/lib/tasks/task-refusal-text.shared';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { useLostStartToast } from '@/lib/hooks/use-lost-start-toast';
+import { isLostAnswer } from '@/lib/lost-answer';
 import { FixOnComputerButton } from './FixOnComputerButton';
 import { useFleetTaskHandoffEnabled } from '@/components/fleet/tasks/handoff-context';
 import {
@@ -201,7 +207,7 @@ const PRIORITY_TONES: Record<TaskPriority, string> = {
     p0: 'bg-danger/20 text-danger',
     p1: 'bg-danger/10 text-danger',
     p2: 'bg-warning/10 text-warning',
-    p3: 'bg-surface-secondary text-text-secondary',
+    p3: 'bg-surface-secondary text-text-secondary dark:bg-white/6',
     p4: 'bg-text-muted/10 text-text-muted',
 };
 
@@ -210,6 +216,7 @@ const PRIORITY_TONES: Record<TaskPriority, string> = {
 function TaskKanbanCard({
     task,
     col,
+    now,
     onMove,
     error,
     onDragStart,
@@ -219,6 +226,8 @@ function TaskKanbanCard({
 }: {
     task: Task;
     col: ColumnDef;
+    /** The instant the stall rule is measured from, the board's own (see `orderedAt`). */
+    now: Date;
     onMove: (to: TaskStatus) => void;
     error: string | null;
     onDragStart?: () => void;
@@ -228,6 +237,7 @@ function TaskKanbanCard({
     onPickerOpenChange: (open: boolean) => void;
 }) {
     const t = useTranslations('dashboard.tasksPage');
+    const router = useRouter();
     const dateTimeText = useDateTimeText();
     const [pending, startTransition] = useTransition();
     const [dragging, setDragging] = useState(false);
@@ -237,12 +247,14 @@ function TaskKanbanCard({
     const runButtonRef = useRef<HTMLDivElement | null>(null);
     const [runMessageSlot, setRunMessageSlot] = useState<HTMLDivElement | null>(null);
     const changedFiles = task.run?.changedFilesCount ?? null;
+    const stalled = isTaskCardStalled(task, now);
     // FL-15 P1 (T-06): "Fix with an agent on this computer" beside Run, when the server allows it.
     const fleetHandoff = useFleetTaskHandoffEnabled();
 
     return (
         <div
-            draggable
+            // A recurring Task is a schedule: it moves on purpose from its menu, never by a drag.
+            draggable={!task.isRecurring}
             // Board dispatch (kanban M3) — the card is focusable so `r`
             // has something to act on. `tabIndex={0}` + a role keeps it
             // reachable by keyboard without turning the whole card into
@@ -284,7 +296,8 @@ function TaskKanbanCard({
             className={cn(
                 'group flex flex-col gap-2 p-3.5 rounded-lg border wrap-break-word',
                 'bg-card dark:bg-card-primary-dark/70',
-                'transition-all duration-150 cursor-grab active:cursor-grabbing',
+                'transition-all duration-150',
+                !task.isRecurring && 'cursor-grab active:cursor-grabbing',
                 'focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/50',
                 col.cardBorderClass,
                 dragging && 'opacity-50',
@@ -318,17 +331,29 @@ function TaskKanbanCard({
                 {task.title}
             </Link>
 
+            {(task.parent || task.subtasks || task.isRecurring) && (
+                <div className="flex flex-wrap gap-1">
+                    <TaskParentChip task={task} />
+                    <TaskSubtasksChip task={task} />
+                    {task.isRecurring && <TaskRecurringChip />}
+                </div>
+            )}
+
             {/* Wave 2 M7 — isolated-branch chip · Wave 2 run cockpit — run
                 chip · Wave 3 M6 — gate chip when the latest run carries a
                 gate verdict · kanban M5 — PR review pill with the CI dot,
                 the one chip that answers "is this reviewable right now?".
-                */}
-            {(task.branchRef ||
+                What waits for the person looking at the board comes first. */}
+            {(task.openDecisions ||
+                stalled ||
+                task.branchRef ||
                 task.run ||
                 task.prNumber != null ||
                 task.dueAt ||
                 task.delivery) && (
                 <div className="flex flex-wrap gap-1">
+                    <TaskWaitingChip task={task} />
+                    {stalled && <TaskStallFlag task={task} now={now} />}
                     {/* EW-P2-3 — due date, red once past (open Tasks only). */}
                     {task.dueAt && <TaskDueChip task={task} />}
                     {task.branchRef && <TaskBranchChip task={task} />}
@@ -366,7 +391,7 @@ function TaskKanbanCard({
                     {(task.labels ?? []).slice(0, 3).map((label) => (
                         <span
                             key={label}
-                            className="text-[10px] px-1.5 py-0.5 rounded bg-surface-secondary dark:bg-surface-secondary-dark text-text-secondary"
+                            className="text-[10px] px-1.5 py-0.5 rounded bg-surface-secondary dark:bg-surface-secondary-dark text-text-secondary dark:text-text-secondary-dark"
                         >
                             {label}
                         </span>
@@ -398,6 +423,7 @@ function TaskKanbanCard({
                             compact
                             open={pickerOpen}
                             onOpenChange={onPickerOpenChange}
+                            onLookForRun={() => router.refresh()}
                             messageSlot={runMessageSlot}
                         />
                     </div>
@@ -427,6 +453,7 @@ function TaskKanbanCard({
 function TaskKanbanColumn({
     col,
     tasks,
+    now,
     total,
     failed = false,
     terminalWindowDays,
@@ -447,6 +474,8 @@ function TaskKanbanColumn({
 }: {
     col: ColumnDef;
     tasks: Task[];
+    /** The board's own clock for the stall rule. */
+    now: Date;
     /**
      * The number in the header. With a column read behind the board it is
      * the column's TRUE total under the active filters; handed a plain list
@@ -484,6 +513,9 @@ function TaskKanbanColumn({
     onDrop: (e: React.DragEvent, status: TaskStatus) => void;
 }) {
     const t = useTranslations('dashboard.tasksPage');
+    const answerOf = useAnswerOf();
+    const tellLostStart = useLostStartToast();
+    const router = useRouter();
     const [visibleCount, setVisibleCount] = useState(MAX_VISIBLE);
     const [batchBusy, setBatchBusy] = useState(false);
     const [batchSummary, setBatchSummary] = useState<string | null>(null);
@@ -517,9 +549,14 @@ function TaskKanbanColumn({
         setBatchBusy(true);
         setBatchSummary(null);
         try {
-            const { results } = await runTasksBatchAction(
-                runAllTargets.map((task) => ({ taskId: task.id })),
+            const result = await answerOf(
+                runTasksBatchAction(runAllTargets.map((task) => ({ taskId: task.id }))),
             );
+            if (isLostAnswer(result)) {
+                tellLostStart(result.error, () => router.refresh());
+                return;
+            }
+            const { results } = result;
             // APW-08 T12 — a refused run (2xx, nothing started) is not "started".
             const started = results.filter((row) => row.ok && !isRunRefused(row.run)).length;
             setBatchSummary(t('board.runAllSummary', { started, total: results.length }));
@@ -667,6 +704,7 @@ function TaskKanbanColumn({
                             key={task.id}
                             task={task}
                             col={col}
+                            now={now}
                             onMove={(to) => onMove(task.id, to)}
                             error={errors[task.id] ?? null}
                             onDragStart={() => onDragStart(task.id)}
@@ -725,6 +763,26 @@ function TaskKanbanColumn({
     );
 }
 
+/** `null` (nothing waits any more) replaces the known decisions; an absent field keeps them. */
+function freshOpenDecisions(fresh: Task, known: Task): Task['openDecisions'] {
+    if (fresh.openDecisions === undefined) return known.openDecisions;
+    return fresh.openDecisions;
+}
+
+/** How many more cards wait for the person after fresh rows came in; negative after an answer. */
+function waitingCardsMoved(cards: Task[], freshRows: Task[]): number {
+    const cardById = new Map(cards.map((card) => [card.id, card]));
+    let moved = 0;
+    for (const fresh of freshRows) {
+        const card = cardById.get(fresh.id);
+        if (!card) continue;
+        const waited = Boolean(card.openDecisions);
+        const waits = Boolean(freshOpenDecisions(fresh, card));
+        moved += Number(waits) - Number(waited);
+    }
+    return moved;
+}
+
 // ─── Main export ───────────────────────────────────────────────────────────
 
 /** Per-status header totals the server computed under the active filters. */
@@ -765,6 +823,8 @@ export interface TasksKanbanViewProps {
     ) => Promise<{ total: number; cards: Task[] } | null>;
     /** Record visibility (EW-P1-3) tab the board shows; run polling reads the same one. */
     view?: RecordListView;
+    /** Called when polling finds that more (or, negative, fewer) cards wait for the person. */
+    onWaitingMoved?: (by: number) => void;
 }
 
 /**
@@ -789,10 +849,15 @@ export function TasksKanbanView({
     pageSize,
     loadColumn,
     view = 'mine',
+    onWaitingMoved,
 }: TasksKanbanViewProps) {
     const t = useTranslations('dashboard.tasksPage');
     const tRefusal = useTranslations('dashboard.tasksPage.refusal');
     const [tasks, setTasks] = useState(initialTasks);
+    const cardsRef = useRef(tasks);
+    useEffect(() => {
+        cardsRef.current = tasks;
+    }, [tasks]);
     const [totals, setTotals] = useState<TasksKanbanTotals | undefined>(initialTotals);
     const [errors, setErrors] = useState<Record<string, string | null>>({});
     const [draggingTaskId, setDraggingTaskId] = useState<string | null>(null);
@@ -833,31 +898,38 @@ export function TasksKanbanView({
     // queued/running run, poll for fresh run telemetry every 10s and merge
     // ONLY the run-related fields by task id (never status/title — those
     // may hold un-flushed optimistic updates from a drag in progress).
-    const mergeRunData = useCallback((rows: Task[]) => {
-        const freshById = new Map(rows.map((row) => [row.id, row]));
-        setTasks((prev) =>
-            prev.map((task) => {
-                const fresh = freshById.get(task.id);
-                if (!fresh) return task;
-                return {
-                    ...task,
-                    run: fresh.run ?? null,
-                    latestRunId: fresh.latestRunId ?? task.latestRunId,
-                    latestRunStatus: fresh.latestRunStatus ?? task.latestRunStatus,
-                    // Kanban M5 — the CI dot rides the same poll. The
-                    // `task-pr-status-sync` cron owns the refresh; the
-                    // board just re-reads the cached verdict, so a check
-                    // going red reaches the card without its own request.
-                    prState: fresh.prState ?? task.prState,
-                    ciState: fresh.ciState ?? task.ciState,
-                    ciCheckedAt: fresh.ciCheckedAt ?? task.ciCheckedAt,
-                    prChecks: fresh.prChecks ?? task.prChecks,
-                    prNumber: fresh.prNumber ?? task.prNumber,
-                    prUrl: fresh.prUrl ?? task.prUrl,
-                };
-            }),
-        );
-    }, []);
+    const mergeRunData = useCallback(
+        (rows: Task[]) => {
+            const moved = waitingCardsMoved(cardsRef.current, rows);
+            if (moved !== 0) onWaitingMoved?.(moved);
+            const freshById = new Map(rows.map((row) => [row.id, row]));
+            setTasks((prev) =>
+                prev.map((task) => {
+                    const fresh = freshById.get(task.id);
+                    if (!fresh) return task;
+                    return {
+                        ...task,
+                        run: fresh.run ?? null,
+                        latestRunId: fresh.latestRunId ?? task.latestRunId,
+                        latestRunStatus: fresh.latestRunStatus ?? task.latestRunStatus,
+                        // Kanban M5 — the CI dot rides the same poll. The
+                        // `task-pr-status-sync` cron owns the refresh; the
+                        // board just re-reads the cached verdict, so a check
+                        // going red reaches the card without its own request.
+                        prState: fresh.prState ?? task.prState,
+                        ciState: fresh.ciState ?? task.ciState,
+                        ciCheckedAt: fresh.ciCheckedAt ?? task.ciCheckedAt,
+                        prChecks: fresh.prChecks ?? task.prChecks,
+                        prNumber: fresh.prNumber ?? task.prNumber,
+                        prUrl: fresh.prUrl ?? task.prUrl,
+                        // A run that stops on a question files the decision as it ends.
+                        openDecisions: freshOpenDecisions(fresh, task),
+                    };
+                }),
+            );
+        },
+        [onWaitingMoved],
+    );
     useTaskRunPolling(tasks, mergeRunData, view);
 
     const grouped = useMemo(() => {
@@ -889,7 +961,10 @@ export function TasksKanbanView({
         const before = tasks.find((t) => t.id === taskId);
         if (!before) return;
         const from = before.status;
-        setTasks((prev) => prev.map((t) => (t.id === taskId ? { ...t, status: to } : t)));
+        // The move is a change: without its own stamp, an old Task dragged into In progress
+        // would read "No movement for 5 days" until the server answers.
+        const movedAt = new Date().toISOString();
+        setTasks((prev) => withMovedTask(prev, taskId, { status: to, updatedAt: movedAt }));
         shiftTotals(from, to);
         setErrors((e) => ({ ...e, [taskId]: null }));
         void (async () => {
@@ -917,7 +992,9 @@ export function TasksKanbanView({
                 return settled;
             });
             if (!result || !result.ok) {
-                setTasks((prev) => prev.map((t) => (t.id === taskId ? { ...t, status: from } : t)));
+                setTasks((prev) =>
+                    withMovedTask(prev, taskId, { status: from, updatedAt: before.updatedAt }),
+                );
                 shiftTotals(to, from);
                 setErrors((e) => ({
                     ...e,
@@ -928,17 +1005,12 @@ export function TasksKanbanView({
                 return;
             }
             setTasks((prev) =>
-                prev.map((t) =>
-                    t.id === taskId
-                        ? {
-                              ...t,
-                              status: result.task.status,
-                              // The server stamped the move; the card sits
-                              // where that stamp puts it, as a re-read would.
-                              updatedAt: result.task.updatedAt ?? t.updatedAt,
-                          }
-                        : t,
-                ),
+                withMovedTask(prev, taskId, {
+                    status: result.task.status,
+                    // The server stamped the move; the card sits
+                    // where that stamp puts it, as a re-read would.
+                    updatedAt: result.task.updatedAt ?? before.updatedAt,
+                }),
             );
             // Board dispatch (kanban M3) — a drag into In Progress
             // fans out to the Task's AGENT ASSIGNEES. With none, the
@@ -1036,6 +1108,7 @@ export function TasksKanbanView({
                             key={col.key}
                             col={col}
                             tasks={columnTasks}
+                            now={orderedAt}
                             total={totals ? (totals[col.key] ?? 0) : columnTasks.length}
                             failed={failedStatuses?.includes(col.key) ?? false}
                             terminalWindowDays={terminalWindowDays}

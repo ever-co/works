@@ -230,7 +230,7 @@ describe('FleetNodeDrawer — billing identity and daily ceiling (fleet cost acc
         await user.click(screen.getByRole('button', { name: '1,23\u00a0$' }));
         page.locale = 'en';
         expect(onSaveCostCeiling).toHaveBeenCalledExactlyOnceWith(123);
-        expect(input).toHaveValue('1.23');
+        expect(input).toHaveValue('1,23');
         expect(screen.queryByRole('alert')).toBeNull();
     });
 });

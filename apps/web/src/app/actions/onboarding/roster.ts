@@ -1,6 +1,8 @@
 'use server';
 
+import { getTranslations } from 'next-intl/server';
 import { onboardingAPI } from '@/lib/api/onboarding';
+import { ApiResponseError } from '@/lib/api/server-api';
 import type {
     ProvisionRosterAccepted,
     ProvisionRosterRequest,
@@ -19,6 +21,16 @@ import type { ActionResult } from '@/app/actions/plugins';
  * "a roster is already being set up" is a different answer from "we could
  * not reach the server", and the user needs the difference.
  */
+
+/** The error name the API gives a setup that is still going, with a 409 (onboarding-roster.controller.ts). */
+const ROSTER_ALREADY_RUNNING = 'roster_provision_in_flight';
+
+function isRosterAlreadyRunning(error: unknown): boolean {
+    if (!(error instanceof ApiResponseError)) return false;
+    const isConflict = error.statusCode === 409;
+    const isAlreadyRunning = error.details?.error === ROSTER_ALREADY_RUNNING;
+    return isConflict && isAlreadyRunning;
+}
 
 /** The proposed roster for this person, plus the lane catalogue. */
 export async function getRosterBlueprints(): Promise<ActionResult<RosterBlueprintsResponse>> {
@@ -54,6 +66,10 @@ export async function provisionRoster(
         return { success: true, data };
     } catch (error) {
         console.error('Failed to start roster provisioning:', error);
+        if (isRosterAlreadyRunning(error)) {
+            const t = await getTranslations('onboarding.rosterStep');
+            return { success: false, error: t('alreadyRunning') };
+        }
         return {
             success: false,
             error: error instanceof Error ? error.message : 'Failed to set up your agents',

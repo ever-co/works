@@ -333,6 +333,15 @@ describe('startSavingWithProvider', () => {
         expect(mocks.setOAuthSaveAccountCookie).not.toHaveBeenCalled();
     });
 
+    it('does not call the session ended when the API does not answer', async () => {
+        mocks.getAuthFromCookie.mockRejectedValue(new Error('no answer'));
+
+        const result = await startSavingWithProvider(OAuthProvider.GITHUB, TERMS);
+
+        expect(result).toEqual({ success: false, error: 'providerFailed' });
+        expect(mocks.getOAuthAuthUrl).not.toHaveBeenCalled();
+    });
+
     it('offers only GitHub and Google', async () => {
         const result = await startSavingWithProvider(OAuthProvider.FACEBOOK, TERMS);
 

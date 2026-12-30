@@ -1,4 +1,5 @@
 import 'server-only';
+import { encodeAddressPart } from '../utils/address-part';
 import { serverFetch, serverMutation } from './server-api';
 import type {
     CreateKbDocumentInput,
@@ -7,6 +8,7 @@ import type {
     KbDocumentDto,
     KbDocumentHistoryResult,
     KbDocumentListFilter,
+    KbInheritanceSettings,
     KbLockMode,
     KbUploadDto,
     UpdateKbDocumentInput,
@@ -24,6 +26,10 @@ import { KB_BASE_CONTENT_HASH_HEADER } from '@ever-works/contracts';
 export interface KbDocumentListResponse {
     items: KbDocumentDto[];
     total: number;
+}
+
+function organizationDocuments(orgId: string): string {
+    return `/organizations/${encodeURIComponent(orgId)}/kb/documents`;
 }
 
 export const kbAPI = {
@@ -105,10 +111,87 @@ export const kbAPI = {
         orgId: string,
         idOrPath: string,
     ): Promise<KbDocumentBodyDto> => {
-        const encodedPath = idOrPath.split('/').map(encodeURIComponent).join('/');
+        const encodedPath = idOrPath.split('/').map(encodeAddressPart).join('/');
         return serverFetch<KbDocumentBodyDto>(
             `/works/${workId}/kb/inheritable/${encodedPath}?orgId=${encodeURIComponent(orgId)}`,
         );
+    },
+
+    /** `GET /api/works/:id/kb/inheritance`: which documents of its organization the Work uses. */
+    getInheritance: async (workId: string): Promise<KbInheritanceSettings> => {
+        return serverFetch<KbInheritanceSettings>(
+            `/works/${encodeURIComponent(workId)}/kb/inheritance`,
+        );
+    },
+
+    /** `PATCH /api/works/:id/kb/inheritance`: a class that is left out keeps its mode. */
+    updateInheritance: async (
+        workId: string,
+        modes: Partial<KbInheritanceSettings['modes']>,
+    ): Promise<KbInheritanceSettings> => {
+        return serverMutation<KbInheritanceSettings>({
+            endpoint: `/works/${encodeURIComponent(workId)}/kb/inheritance`,
+            data: modes,
+            method: 'PATCH',
+            wrapInData: false,
+        });
+    },
+
+    /**
+     * `POST /api/organizations/:orgId/kb/documents`: a company document. A
+     * `legal`, `style` or `seo` one is inherited by every Work.
+     */
+    createOrganizationDocument: async (
+        orgId: string,
+        input: CreateKbDocumentInput,
+    ): Promise<KbDocumentBodyDto> => {
+        return serverMutation<KbDocumentBodyDto>({
+            endpoint: organizationDocuments(orgId),
+            data: input,
+            method: 'POST',
+            wrapInData: false,
+        });
+    },
+
+    /** `GET /api/organizations/:orgId/kb/documents/:idOrPath`: one company document with its text. */
+    getOrganizationDocument: async (
+        orgId: string,
+        idOrPath: string,
+    ): Promise<KbDocumentBodyDto> => {
+        const encodedPath = idOrPath.split('/').map(encodeAddressPart).join('/');
+        return serverFetch<KbDocumentBodyDto>(`${organizationDocuments(orgId)}/${encodedPath}`);
+    },
+
+    /**
+     * `PATCH /api/organizations/:orgId/kb/documents/:docId`. `status:
+     * 'archived'` takes the document away from every Work, another status
+     * brings it back. `baseContentHash` as in {@link kbAPI.updateDocument}.
+     */
+    updateOrganizationDocument: async (
+        orgId: string,
+        docId: string,
+        input: UpdateKbDocumentInput,
+        options: { baseContentHash?: string } = {},
+    ): Promise<KbDocumentBodyDto> => {
+        return serverMutation<KbDocumentBodyDto>({
+            endpoint: `${organizationDocuments(orgId)}/${encodeURIComponent(docId)}`,
+            data: input,
+            method: 'PATCH',
+            wrapInData: false,
+            ...(options.baseContentHash
+                ? { headers: { [KB_BASE_CONTENT_HASH_HEADER]: options.baseContentHash } }
+                : {}),
+        });
+    },
+
+    /** `DELETE /api/organizations/:orgId/kb/documents/:docId`: for good, in every Work. */
+    deleteOrganizationDocument: async (orgId: string, docId: string): Promise<void> => {
+        await serverMutation<void>({
+            endpoint: `${organizationDocuments(orgId)}/${encodeURIComponent(docId)}`,
+            data: {},
+            method: 'DELETE',
+            wrapInData: false,
+        });
     },
 
     /**

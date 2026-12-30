@@ -21,6 +21,22 @@ import {
     SKILL_FILE_CONTENT_READER,
     type SkillFileContentReader,
 } from './agent-tools-skill-file';
+import {
+    createGetActivityTool,
+    WORK_ACTIVITY_READER,
+    type WorkActivityReader,
+} from './agent-tools-activity';
+import {
+    createGetKbDocumentTool,
+    KB_DOCUMENT_READER,
+    type KbDocumentReader,
+} from './agent-tools-kb-document';
+import {
+    ATTACHED_FILE_READER,
+    createGetAttachedFileTool,
+    type AttachedFileReader,
+} from './agent-tools-attached-file';
+import type { OwnWorkRun } from './own-work-run';
 import { SkillFileRepository } from '../database/repositories/skill-file.repository';
 import {
     AGENT_GIT_FACADE,
@@ -65,6 +81,7 @@ import { buildAgentTaskTools, type TaskToolDescriptor } from '../tasks-domain/ag
 import { buildIngestEventTools } from '../ingest/agent-ingest-tools';
 import { buildDigestTools } from '../digest/agent-digest-tools';
 import { buildAgentMemoryTools } from '../services/agent-memory-tools';
+import { buildMemoryFactTools } from '../services/agent-memory-fact-tools';
 import { buildMeetingTools } from '../meetings/agent-meeting-tools';
 import { buildFleetTools } from '../fleet/agent-fleet-tools';
 import { buildFleetMachineTools } from '../fleet/machine/agent-fleet-machine-tools';
@@ -225,8 +242,9 @@ export interface AgentToolDescriptor<TArgs = unknown, TResult = unknown> {
  *   - editAgentFile         (Phase 16.5 — re-uses AgentFileService.write)
  *   - createSubAgent        (Phase 16.8 — sub-Agents always in DRAFT,
  *                            permissions all false)
- *   - getActivity           (Phase 16.9 — placeholder hook)
- *   - getKbDocument         (Phase 16.9 — placeholder hook)
+ *   - getActivity           (activity log of the Agent's own Work)
+ *   - getKbDocument         (documents of the Agent's own Work)
+ *   - getAttachedFile       (files of the run's Task or of the Conversation it answers)
  *
  * createTask / commentOnTask / transitionTask / commitToRepo /
  * openPullRequest + the plugin pass-throughs (searchWeb /
@@ -323,6 +341,18 @@ export class AgentToolService {
         @Optional()
         @Inject(SKILL_FILE_CONTENT_READER)
         private readonly skillFileReader?: SkillFileContentReader,
+        // Bound API-side. Unbound: getKbDocument says that nothing was read.
+        @Optional()
+        @Inject(KB_DOCUMENT_READER)
+        private readonly kbDocumentReader?: KbDocumentReader,
+        // Bound API-side. Unbound: getActivity says that nothing was read.
+        @Optional()
+        @Inject(WORK_ACTIVITY_READER)
+        private readonly workActivityReader?: WorkActivityReader,
+        // Bound API-side. Unbound: getAttachedFile says that nothing was read.
+        @Optional()
+        @Inject(ATTACHED_FILE_READER)
+        private readonly attachedFileReader?: AttachedFileReader,
     ) {}
 
     /**
@@ -373,6 +403,15 @@ export class AgentToolService {
              * fetch, MCP, sub-agent or App Works mutation tool reaches the run.
              */
             appWorkTask?: boolean;
+            /** Set by `resolveGrantedTools`, which applies the App Work policy itself. */
+            appWorkRun?: boolean;
+            /**
+             * The Works of the run's Task and of the Tasks above it, `null` for a Task without
+             * a Work. Missing with a `taskId`: they could not be read.
+             */
+            taskWorkIds?: Array<string | null>;
+            /** The Conversation message the run answers, as the run service set it. */
+            conversationMessageId?: string;
         } = {
             runId: 'no-run',
             editsThisRunByFile: new Set(),
@@ -513,11 +552,28 @@ export class AgentToolService {
             tools.push(this.buildNotifyChannelTool(agent));
         }
 
-        // getActivity + getKbDocument — placeholders that document the
-        // surface; real implementations land alongside the activity
-        // log + KB document read surfaces wiring into this package.
-        tools.push(this.buildGetActivityTool(agent));
-        tools.push(this.buildGetKbDocumentTool(agent));
+        const ownWorkRun: OwnWorkRun = {
+            workId: agent.workId,
+            userId: agent.userId,
+            taskId: runContext.taskId,
+            taskWorkIds: runContext.taskWorkIds,
+            isAppWorkRun: runContext.appWorkTask === true || runContext.appWorkRun === true,
+        };
+        tools.push(
+            createGetActivityTool(this.workActivityReader, ownWorkRun) as AgentToolDescriptor,
+        );
+        tools.push(
+            createGetKbDocumentTool(this.kbDocumentReader, ownWorkRun) as AgentToolDescriptor,
+        );
+        tools.push(
+            createGetAttachedFileTool(this.attachedFileReader, {
+                ...ownWorkRun,
+                agentId: agent.id,
+                agentMissionId: agent.missionId,
+                agentIdeaId: agent.ideaId,
+                conversationMessageId: runContext.conversationMessageId,
+            }) as AgentToolDescriptor,
+        );
 
         // Domain chat tools — the per-entity surfaces the program's DoD
         // requires every new entity to ship with. Appended LAST so the
@@ -632,6 +688,17 @@ export class AgentToolService {
                 buildAgentMemoryTools({
                     agent,
                     facade: memory.facade,
+                    runId: runContext?.runId ?? null,
+                }),
+            );
+        }
+
+        if (sources.memoryFacts) {
+            const memoryFacts = sources.memoryFacts;
+            add('memory-facts', () =>
+                buildMemoryFactTools({
+                    agent,
+                    service: memoryFacts.service,
                     runId: runContext?.runId ?? null,
                 }),
             );
@@ -1091,6 +1158,12 @@ export class AgentToolService {
             ownerChatTurn?: boolean;
             /** See {@link resolveAllowedTools}. */
             appWorkTask?: boolean;
+            /** See {@link resolveAllowedTools}. */
+            taskWorkIds?: Array<string | null>;
+            /** See {@link resolveAllowedTools}. */
+            conversationMessageId?: string;
+            /** A preview of a run: connected tool servers are neither started nor asked. */
+            withoutToolServers?: boolean;
         } = {
             runId: 'no-run',
             editsThisRunByFile: new Set(),
@@ -1108,7 +1181,11 @@ export class AgentToolService {
         // APW-08 T47 — resolved WITHOUT the policy first, so the withheld names can be
         // reported, then split here by the same function `resolveAllowedTools` applies.
         const appWorkTask = runContext.appWorkTask === true;
-        let tools = this.resolveAllowedTools(agent, { ...runContext, appWorkTask: false });
+        let tools = this.resolveAllowedTools(agent, {
+            ...runContext,
+            appWorkTask: false,
+            appWorkRun: appWorkTask,
+        });
         let appWorkPolicy:
             { denied: AppWorkTaskToolDenial[]; counts: AppWorkTaskToolPolicyCounts } | undefined;
         if (appWorkTask) {
@@ -1124,7 +1201,8 @@ export class AgentToolService {
         // broken source contributes zero tools — never a failed run.
         // APW-08 T47 — an App Work run receives no MCP tool at all (FR-69), so the source is
         // not even asked: no stdio server is launched, no remote client is opened for it.
-        if (this.mcpTools && !appWorkTask) {
+        const asksToolServers = !appWorkTask && !runContext.withoutToolServers;
+        if (this.mcpTools && asksToolServers) {
             try {
                 // AW-17 — the run's Task and Mission ride along so a tool
                 // call's usage row lands in the run's receipt, the Task's
@@ -2026,7 +2104,7 @@ export class AgentToolService {
 
     private buildSendEmailTool(agent: Agent): AgentToolDescriptor<
         {
-            to: string[];
+            to?: string[];
             subject: string;
             bodyText?: string;
             cc?: string[];
@@ -2047,7 +2125,8 @@ export class AgentToolService {
                     to: {
                         type: 'array',
                         items: { type: 'string' },
-                        description: 'Recipient email addresses (RFC 5321 mailboxes).',
+                        description:
+                            'Recipient email addresses (RFC 5321 mailboxes). Leave it out when you answer an email with `inReplyToMessageId`: the answer then goes to the address its sender asked for (`email-reply-to`), else to the sender.',
                     },
                     subject: { type: 'string', description: 'Email subject line.' },
                     bodyText: {
@@ -2071,7 +2150,7 @@ export class AgentToolService {
                     fromAddressId: {
                         type: 'string',
                         description:
-                            "Optional tenant_email_addresses id to send from. Defaults to the agent's primary (lowest-priority) outbound assignment.",
+                            "Optional tenant_email_addresses id to send from. Defaults to the address pinned for this agent; without one, an answer leaves from the address the email came to, and any other email from the agent's primary (lowest-priority) outbound assignment.",
                     },
                     inReplyToMessageId: {
                         type: 'string',
@@ -2079,10 +2158,12 @@ export class AgentToolService {
                             'Optional: the email message id this email replies to (for example the inbound email id named in an inbound-email Task). Threads the reply in the recipient\'s mail client (In-Reply-To / References). Keep the subject (a "Re: " prefix is fine).',
                     },
                 },
-                required: ['to', 'subject'],
+                required: ['subject'],
             },
             invoke: async (args) => {
-                if (!Array.isArray(args?.to) || args.to.length === 0) {
+                const hasRecipients = Array.isArray(args?.to) && args.to.length > 0;
+                const isPlainAnswer = Boolean(args?.inReplyToMessageId) && args?.to === undefined;
+                if (!hasRecipients && !isPlainAnswer) {
                     return { error: 'to must be a non-empty array of email addresses.' };
                 }
                 if (!args?.subject || args.subject.trim().length === 0) {
@@ -2355,68 +2436,6 @@ export class AgentToolService {
                 } catch (err) {
                     return { error: err instanceof Error ? err.message : String(err) };
                 }
-            },
-        };
-    }
-
-    private buildGetActivityTool(
-        agent: Agent,
-    ): AgentToolDescriptor<{ since?: string; limit?: number }, { entries: unknown[] }> {
-        return {
-            name: 'getActivity',
-            description:
-                "Read recent activity-log rows for YOUR scope (last 30 days max). Useful when context wasn't injected by default and you need to look up what happened. Returns a compact JSON array.",
-            parameters: {
-                type: 'object',
-                properties: {
-                    since: {
-                        type: 'string',
-                        description: 'ISO timestamp lower bound. Defaults to 24h ago.',
-                    },
-                    // Review-fix C5: integer, not string.
-                    limit: {
-                        type: 'integer',
-                        description: 'Max rows. Defaults to 50, capped at 200.',
-                    },
-                },
-                required: [],
-            },
-            invoke: async () => {
-                // Phase 16 v1 — placeholder. Wires once ActivityLogService
-                // exposes a scope-filterable findRecent() method that this
-                // package can call without a circular import.
-                void agent;
-                return { entries: [] };
-            },
-        };
-    }
-
-    private buildGetKbDocumentTool(
-        agent: Agent,
-    ): AgentToolDescriptor<{ slug: string }, { slug: string; body: string }> {
-        return {
-            name: 'getKbDocument',
-            description:
-                'Fetch the full body of a KB document by slug from a Mission/Work/Idea you have access to. Errors when the slug is not reachable from this Agent.',
-            parameters: {
-                type: 'object',
-                properties: {
-                    slug: {
-                        type: 'string',
-                        description: 'KB document slug (lowercase-with-hyphens).',
-                    },
-                },
-                required: ['slug'],
-            },
-            invoke: async (args) => {
-                void agent;
-                if (!args?.slug) return { error: 'slug is required' };
-                // Phase 16 v1 — placeholder. Wires once KB read surface
-                // is reachable from this package (mirror approach for the
-                // scope filter is the same as getActivity).
-                return {
-                    error: `getKbDocument: not yet available in v1 — slug ${args.slug} unreachable.`,
-                };
             },
         };
     }

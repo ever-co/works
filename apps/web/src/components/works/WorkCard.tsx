@@ -6,6 +6,7 @@ import { getGenerationStatusConfig } from '@/lib/utils/generation-status';
 import { Link, usePathname } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { useTranslations } from 'next-intl';
+import { workKindHasRepository } from '@ever-works/contracts';
 import type { Work } from '@/lib/api/work';
 import {
     GenerateStatusType,
@@ -22,6 +23,7 @@ import { AnimatedClock } from '../ui/AnimatedClock';
 import { HoverPopup } from './detail/items/HoverPopup';
 import { WorkKindBadge } from './shared/WorkKindBadge';
 import { markdownExcerpt } from '@/lib/markdown/markdown-excerpt';
+import { workAccount } from '@/lib/works/work-account.shared';
 
 interface WorkCardProps {
     work: Work;
@@ -39,8 +41,9 @@ const CADENCE_LABELS: Partial<Record<WorkScheduleCadence, string>> = {
     [WorkScheduleCadence.MONTHLY]: '30d',
 };
 
-const formatDate = (date: string, locale: string) => {
+const formatDate = (date: string, locale: string, timeZone: string | undefined) => {
     return new Date(date).toLocaleDateString(locale, {
+        timeZone,
         month: 'short',
         day: 'numeric',
         year: 'numeric',
@@ -157,17 +160,26 @@ function StatusBadge({
     );
 }
 
-const formatScheduledDate = (date: string, locale: string) => {
+const formatScheduledDate = (date: string, locale: string, timeZone: string | undefined) => {
     const d = new Date(date);
-    const datePart = new Intl.DateTimeFormat(locale, { month: 'short', day: 'numeric' }).format(d);
-    const timePart = new Intl.DateTimeFormat(locale, { hour: 'numeric', minute: '2-digit' }).format(
-        d,
-    );
+    const datePart = new Intl.DateTimeFormat(locale, {
+        timeZone,
+        month: 'short',
+        day: 'numeric',
+    }).format(d);
+    const timePart = new Intl.DateTimeFormat(locale, {
+        timeZone,
+        hour: 'numeric',
+        minute: '2-digit',
+    }).format(d);
     return `${datePart}, ${timePart}`;
 };
 
 export function WorkCard({ work }: WorkCardProps) {
     const t = useTranslations('dashboard.workCard');
+    const account = workAccount(work);
+    // A Project has no repository to name and no items to count.
+    const hasRepository = workKindHasRepository(work.kind);
     const tStatus = useTranslations('dashboard.workDetail.status');
     const tSchedule = useTranslations('dashboard.workDetail.schedule.card.summary');
     const pathname = usePathname();
@@ -302,28 +314,32 @@ export function WorkCard({ work }: WorkCardProps) {
                             </h3>
                         </div>
                     </div>
-                    <span className="text-xs text-text-muted dark:text-text-muted-dark shrink-0">
-                        {t('items', { count: work.itemsCount || 0 })}
-                    </span>
+                    {hasRepository && (
+                        <span className="text-xs text-text-muted dark:text-text-muted-dark shrink-0">
+                            {t('items', { count: work.itemsCount || 0 })}
+                        </span>
+                    )}
                 </div>
 
                 <div className="flex-1 mb-4">
                     <div className="flex flex-wrap items-center gap-1.5 mt-0.5 mb-3">
                         <WorkKindBadge kind={work.kind} />
-                        <div className="inline-flex items-center gap-1 bg-primary-400/10 dark:bg-white/10 max-w-full px-1.5 py-0.5 rounded-full">
-                            <Github className="w-3 h-3 shrink-0 text-gray-600 dark:text-gray-200" />
-                            <span
-                                dir="auto"
-                                className="text-xs text-gray-600 dark:text-gray-200 truncate"
-                            >
-                                {work.owner && (
-                                    <span className="text-gray-400 dark:text-gray-400">
-                                        {work.owner}/
-                                    </span>
-                                )}
-                                {work.slug}
-                            </span>
-                        </div>
+                        {hasRepository && (
+                            <div className="inline-flex items-center gap-1 bg-primary-400/10 dark:bg-white/10 max-w-full px-1.5 py-0.5 rounded-full">
+                                <Github className="w-3 h-3 shrink-0 text-gray-600 dark:text-gray-200" />
+                                <span
+                                    dir="auto"
+                                    className="text-xs text-gray-600 dark:text-gray-200 truncate"
+                                >
+                                    {account && (
+                                        <span className="text-gray-400 dark:text-gray-400">
+                                            {account}/
+                                        </span>
+                                    )}
+                                    {work.slug}
+                                </span>
+                            </div>
+                        )}
                     </div>
 
                     <p dir="auto" className="text-xs leading-4.5 line-clamp-2 min-h-[2lh]">

@@ -1,14 +1,17 @@
 import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
 import {
     AgentEscalationRepository,
+    AgentLiveBlockService,
     AgentRunRepository,
     AGENT_NOTES_PREVIEW,
     buildAgentStatus,
     QUEUED_REASON_AGENT_PAUSED,
+    type AgentLiveBlock,
     type AgentNotesPreview,
     type AgentDto,
 } from '@ever-works/agent/agents';
 import { AgentApprovalsService } from '@ever-works/agent/agent-approvals';
+import { TaskRepository } from '@ever-works/agent/tasks-domain';
 import {
     AGENT_HELD_WORK_PAGE_SIZE,
     type AgentHeldWorkDto,
@@ -38,6 +41,19 @@ export interface AgentStatusSource {
     errorCount?: number | null;
     lastRunAt?: Date | null;
     nextHeartbeatAt?: Date | null;
+    /** Set while the heartbeat alone is paused: `nextHeartbeatAt` is kept but will not fire. */
+    heartbeatPausedAt?: Date | null;
+}
+
+/** A paused or archived agent states that, whatever else is true about it. */
+const STATUSES_THAT_SAY_IT_ALL: ReadonlySet<string> = new Set(['paused', 'archived']);
+
+/** Nothing blocks an agent that starts no runs by itself. */
+const STATUSES_THAT_RUN_NOTHING: ReadonlySet<string> = new Set(['draft', 'paused', 'archived']);
+
+function nextRunOf(agent: AgentStatusSource): Date | null {
+    if (agent.heartbeatPausedAt) return null;
+    return agent.nextHeartbeatAt ?? null;
 }
 
 /**
@@ -74,6 +90,8 @@ export class AgentIdentityService {
         @Optional()
         @Inject(AGENT_NOTES_PREVIEW)
         private readonly notes?: AgentNotesPreview,
+        @Optional() private readonly tasks?: TaskRepository,
+        @Optional() private readonly liveBlocks?: AgentLiveBlockService,
     ) {}
 
     /**
@@ -92,6 +110,7 @@ export class AgentIdentityService {
             heldCount?: number;
             openDecisionCount?: number;
             lastFailedRunId?: string | null;
+            liveBlock?: AgentLiveBlock | null;
         } = {},
     ): AgentStatusDto {
         const run = extras.inFlightRun ?? null;
@@ -113,14 +132,49 @@ export class AgentIdentityService {
             openDecisionCount: extras.openDecisionCount ?? 0,
             lastFailedRunId: extras.lastFailedRunId ?? null,
             consecutiveFailures: agent.errorCount ?? 0,
-            nextHeartbeatAt: agent.nextHeartbeatAt ?? null,
+            nextHeartbeatAt: nextRunOf(agent),
             lastRunAt: agent.lastRunAt ?? null,
+            liveBlock: extras.liveBlock ?? null,
+        });
+    }
+
+    /**
+     * The status of every agent on a roster page, from the same inputs the
+     * full card uses, with one query per input for the whole page. Without
+     * them a card on the list would read "Idle" or "Not started" while the
+     * agent's own page reads "Working" or "Waiting on you".
+     */
+    async buildStatuses(userId: string, agents: AgentStatusSource[]): Promise<AgentStatusDto[]> {
+        const undecided = agents.filter((agent) => !STATUSES_THAT_SAY_IT_ALL.has(agent.status));
+        const ids = undecided.map((agent) => agent.id);
+        const neverBeat = undecided.filter((agent) => !agent.lastRunAt).map((agent) => agent.id);
+        const [inFlight, escalations, approvals, ended, liveBlocks] = await Promise.all([
+            this.safe(() => this.runs.listInFlightForAgents(ids), new Map<string, AgentRun[]>()),
+            this.countByAgent(() => this.escalations?.countOpenForAgents(ids, userId)),
+            this.countByAgent(() => this.approvals?.countPendingForAgents(userId, ids)),
+            this.safe(() => this.runs.findLatestEndedForAgents(neverBeat), null),
+            this.liveBlocksOf(userId, undecided),
+        ]);
+        return agents.map((agent) => {
+            const runs = inFlight.get(agent.id) ?? [];
+            const lastRunAt = agent.lastRunAt ?? ended?.get(agent.id)?.finishedAt ?? null;
+            const openDecisionCount =
+                (escalations.get(agent.id) ?? 0) + (approvals.get(agent.id) ?? 0);
+            return this.buildStatus(
+                { ...agent, lastRunAt },
+                {
+                    inFlightRun: runs[0] ?? null,
+                    inFlightCount: runs.length,
+                    openDecisionCount,
+                    liveBlock: liveBlocks.get(agent.id) ?? null,
+                },
+            );
         });
     }
 
     /** Everything the full card paints, in one round trip. */
     async build(agent: AgentDto): Promise<AgentIdentityDto> {
-        const [inFlightRun, inFlightCount, held, openDecisionCount, notesPreview] =
+        const [inFlightRun, inFlightCount, held, openDecisionCount, notesPreview, liveBlocks] =
             await Promise.all([
                 this.safe(() => this.runs.findNewestInFlightForAgent(agent.id), null),
                 this.safe(() => this.runs.countInFlightForAgent(agent.id), 0),
@@ -130,6 +184,7 @@ export class AgentIdentityService {
                 ),
                 this.countOpenDecisions(agent),
                 this.notesPreview(agent.id),
+                this.liveBlocksOf(agent.userId, [agent]),
             ]);
 
         // Only asked for when the reason is going to need it — an agent
@@ -141,13 +196,19 @@ export class AgentIdentityService {
                       ?.id ?? null)
                 : null);
 
-        const status = this.buildStatus(agent, {
-            inFlightRun,
-            inFlightCount,
-            heldCount: held.total,
-            openDecisionCount,
-            lastFailedRunId,
-        });
+        const lastRunAt = agent.lastRunAt ?? (await this.lastEndedRunAt(agent.id));
+
+        const status = this.buildStatus(
+            { ...agent, lastRunAt },
+            {
+                inFlightRun,
+                inFlightCount,
+                heldCount: held.total,
+                openDecisionCount,
+                lastFailedRunId,
+                liveBlock: liveBlocks.get(agent.id) ?? null,
+            },
+        );
 
         return {
             agent: {
@@ -176,7 +237,7 @@ export class AgentIdentityService {
                           startedAt: (inFlightRun.startedAt ?? inFlightRun.createdAt).toISOString(),
                       }
                     : null,
-            nextRunAt: agent.nextHeartbeatAt ? agent.nextHeartbeatAt.toISOString() : null,
+            nextRunAt: nextRunOf(agent)?.toISOString() ?? null,
         };
     }
 
@@ -186,7 +247,28 @@ export class AgentIdentityService {
             () => this.runs.listQueuedForAgent(agentId, QUEUED_REASON_AGENT_PAUSED, limit),
             { total: 0, items: [] as AgentRun[] },
         );
-        return { total: held.total, items: held.items.map(toHeldItem) };
+        const titles = await this.heldTaskTitles(held.items);
+        return {
+            total: held.total,
+            items: held.items.map((run) => toHeldItem(run, titles)),
+        };
+    }
+
+    /**
+     * `agents.lastRunAt` is the heartbeat's own last run: without this, an
+     * agent that only works on assigned tasks would read "has never run".
+     */
+    private async lastEndedRunAt(agentId: string): Promise<Date | null> {
+        const latest = await this.safe(() => this.runs.findLatestEndedForAgents([agentId]), null);
+        return latest?.get(agentId)?.finishedAt ?? null;
+    }
+
+    /** A held run has no summary yet, so the list names it after its Task. */
+    private async heldTaskTitles(runs: AgentRun[]): Promise<Map<string, string>> {
+        const ownerId = runs[0]?.userId;
+        const taskIds = runs.flatMap((run) => (run.taskId ? [run.taskId] : []));
+        if (!this.tasks || !ownerId || taskIds.length === 0) return new Map();
+        return this.safe(() => this.tasks!.findTitlesByIds(ownerId, taskIds), new Map());
     }
 
     /**
@@ -205,6 +287,26 @@ export class AgentIdentityService {
                 : Promise.resolve(0),
         ]);
         return escalations + approvals;
+    }
+
+    /** A reached cap or a refused AI account, for the agents that could be running. */
+    private async liveBlocksOf(
+        userId: string,
+        agents: readonly AgentStatusSource[],
+    ): Promise<Map<string, AgentLiveBlock>> {
+        const none = new Map<string, AgentLiveBlock>();
+        const canRun = agents.filter((agent) => !STATUSES_THAT_RUN_NOTHING.has(agent.status));
+        const ids = canRun.map((agent) => agent.id);
+        const liveBlocks = this.liveBlocks;
+        if (!liveBlocks || ids.length === 0) return none;
+        return this.safe(() => liveBlocks.findForAgents(userId, ids), none);
+    }
+
+    private async countByAgent(
+        read: () => Promise<Map<string, number>> | undefined,
+    ): Promise<Map<string, number>> {
+        const none = new Map<string, number>();
+        return this.safe(async () => (await read()) ?? none, none);
     }
 
     private async notesPreview(agentId: string): Promise<string | null> {
@@ -231,20 +333,23 @@ export class AgentIdentityService {
 /**
  * Which path the held work arrived on, from the run's own trigger kind.
  *
- * `title` is the run's summary — never its error message, and never a
- * credential: a held run has not run, so it has neither.
+ * `title` is the run's summary, or its Task's title — never its error
+ * message, and never a credential: a held run has not run, so it has neither.
  */
-function toHeldItem(run: AgentRun): AgentHeldWorkItemDto {
+function toHeldItem(run: AgentRun, taskTitles: ReadonlyMap<string, string>): AgentHeldWorkItemDto {
     const kind: AgentHeldWorkItemDto['kind'] =
         run.triggerKind === 'chat' || run.triggerKind === 'conversation'
             ? 'chat'
             : run.triggerKind === 'task'
               ? 'task'
               : 'other';
-    return {
+    const taskTitle = run.taskId ? taskTitles.get(run.taskId) : undefined;
+    const item: AgentHeldWorkItemDto = {
         runId: run.id,
         kind,
-        title: run.summary ?? null,
+        title: run.summary ?? taskTitle ?? null,
         heldAt: run.createdAt.toISOString(),
     };
+    if (run.taskId && taskTitle !== undefined) item.taskId = run.taskId;
+    return item;
 }

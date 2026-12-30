@@ -1575,6 +1575,22 @@ describe('AuthService', () => {
             ]);
         });
 
+        it.each([
+            ['no password row', null, false],
+            ['a password row', { providerId: 'credential', password: 'hash' }, true],
+        ])('says whether the person can change a password: %s', async (_name, row, expected) => {
+            // What an account made with a social provider holds: a random one nobody knows.
+            userRepo.findById.mockResolvedValue({ id: 'u', password: 'random-hash' } as any);
+            authAccountRepo.findProviderAccountsByUserId.mockResolvedValue([] as any);
+            authAccountRepo.findProviderAccount.mockResolvedValue(row as any);
+
+            const result = await service.getUserProfile('u');
+
+            expect(authAccountRepo.findProviderAccount).toHaveBeenCalledWith('u', 'credential');
+            expect(result.hasPassword).toBe(expected);
+            expect(JSON.stringify(result)).not.toContain('hash');
+        });
+
         describe('demo block', () => {
             const demoBlock = {
                 expiresAt: '2026-11-21T08:00:00.000Z',
@@ -1640,6 +1656,49 @@ describe('AuthService', () => {
                 const result = await noDemo.getUserProfile('u');
 
                 expect(result.demo).toBeNull();
+            });
+        });
+
+        describe('time zone', () => {
+            beforeEach(() => {
+                userRepo.findById.mockResolvedValue({ id: 'u' } as any);
+                authAccountRepo.findProviderAccountsByUserId.mockResolvedValue([] as any);
+            });
+
+            function withSavedTimezone(findByUser: jest.Mock) {
+                return new AuthService(
+                    userRepo as unknown as UserRepository,
+                    authAccountRepo as unknown as AuthAccountRepository,
+                    emitter as unknown as EventEmitter2,
+                    undefined,
+                    { findByUser } as any,
+                );
+            }
+
+            it('says the zone the person chose in Settings', async () => {
+                const findByUser = jest.fn().mockResolvedValue({ timezone: 'Asia/Tokyo' });
+
+                const result = await withSavedTimezone(findByUser).getUserProfile('u');
+
+                expect(result.timezone).toBe('Asia/Tokyo');
+                expect(findByUser).toHaveBeenCalledWith('u');
+            });
+
+            it('is null when none was chosen', async () => {
+                const findByUser = jest.fn().mockResolvedValue(null);
+
+                const result = await withSavedTimezone(findByUser).getUserProfile('u');
+
+                expect(result.timezone).toBeNull();
+            });
+
+            it('is left out, not null, when it cannot be read', async () => {
+                const findByUser = jest.fn().mockRejectedValue(new Error('no answer'));
+
+                const result = await withSavedTimezone(findByUser).getUserProfile('u');
+
+                expect(result.id).toBe('u');
+                expect(result.timezone).toBeUndefined();
             });
         });
 

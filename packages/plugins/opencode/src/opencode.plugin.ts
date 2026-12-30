@@ -28,7 +28,12 @@ import type {
 	FacadeOptions,
 	IAiFacade
 } from '@ever-works/plugin';
-import { buildSuccessPipelineResult, substituteVariables, buildDefaultCodeEditSystemPrompt } from '@ever-works/plugin';
+import {
+	buildSuccessPipelineResult,
+	substituteVariables,
+	buildDefaultCodeEditSystemPrompt,
+	withBackground
+} from '@ever-works/plugin';
 import { computeWorkspaceFileChanges } from '@ever-works/plugin/code-edit';
 
 import type { OpenCodeStepId } from './types.js';
@@ -384,15 +389,7 @@ export class OpenCodePlugin implements IPlugin, IPipelinePlugin, IFormSchemaProv
 					: DEFAULT_SYSTEM_PROMPT
 			) as typeof DEFAULT_SYSTEM_PROMPT;
 			const baseSystemPrompt = substituteVariables(sysTemplate, buildSystemPromptVariables(promptOptions));
-			// Memory upgrades M3 — session preamble splice. The block
-			// arrives pre-fenced (`<agent_memory>…</agent_memory>`) +
-			// neutralized from the platform's shared recall helper; append
-			// verbatim AFTER template substitution so `{placeholders}`
-			// inside recalled content are never expanded. Absent = nothing
-			// to splice (provider off / toggle off / older orchestrator).
-			const systemPrompt = execContext?.memoryRecall
-				? `${baseSystemPrompt}\n\n${execContext.memoryRecall}`
-				: baseSystemPrompt;
+			const systemPrompt = withBackground(baseSystemPrompt, execContext);
 
 			const userTemplate = (
 				promptFacade
@@ -592,7 +589,7 @@ export class OpenCodePlugin implements IPlugin, IPipelinePlugin, IFormSchemaProv
 		unsupported?: string;
 	}> {
 		const providerConfig = await execContext.aiFacade.getProviderConfig(facadeOptions);
-		if (providerConfig.fetch) {
+		if (providerConfig.fetch && !providerConfig.fetchIsOptional) {
 			// The OpenCode CLI dials `baseUrl` itself; a provider reachable only
 			// through the platform's transport (local AI on the owner's computers)
 			// cannot serve it. Say so instead of sending the CLI to a placeholder.

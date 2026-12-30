@@ -3,7 +3,9 @@
 export * from './agents.module';
 export * from './agents.service';
 export * from './agent-templates';
+export * from './ready-made-agents';
 export * from './agent-templates.service';
+export * from './agent-template-setup-error';
 export * from './role-seeding';
 export * from './role-seeding.service';
 // AW-20 P1 — the roster: blueprints (build-time content), the seam that
@@ -12,10 +14,15 @@ export * from './roster-blueprints';
 export * from './roster-skill-binder.port';
 export * from './roster-provisioning.service';
 export * from './agent-file.service';
+export * from './context-file-history.service';
 export * from './agent-schedule-dispatcher.service';
 export * from './agent-export.service';
 export * from './prompt-assembler.service';
+export * from './context-budget.service';
 export * from './agent-run.service';
+export * from './held-action.executor';
+export * from './run-budget-stop';
+export * from './agent-prompt-preview.service';
 // Session detail (Feature K) — timeline-capture constants + preview
 // helpers, shared with the api-side detail endpoint.
 export * from './run-capture';
@@ -57,12 +64,15 @@ export * from './workflow-ai-decision.adapter';
 // Trigger.dev worker that executes a saved graph has to bind
 // WORKFLOW_NODE_RUNNER too, and a worker cannot import from apps/api.
 export * from './workflow-node.runner';
+export * from './workflow-step-agent';
+export * from './workflow-step-agent.service';
 // What of a run is worth persisting — the cap that keeps a run row from
 // scaling with the size of the data the graph touched.
 export * from './workflow-run-trace';
 // Judgment layer G9 — scoped sub-agent delegation with a typed result.
 export * from './sub-agent-delegation.port';
 export * from './sub-agent-delegation.service';
+export * from './sub-agent-run-wait';
 export * from './run-steering.service';
 export * from './run-credits-precheck';
 // Panic controls (EW-778) — the global stop flag port the gate consults.
@@ -79,6 +89,7 @@ export * from './agent-brake.service';
 export * from './agent-halt.service';
 export * from './agent-halt-classifier';
 export * from './agent-status-reason';
+export * from './agent-live-block.service';
 export * from './agent-notes-preview.port';
 export * from './seat-guard';
 export * from './run-plan-limits';
@@ -92,6 +103,8 @@ export * from './terminal-transcript.module';
 export * from './agent-run-canceller';
 export * from './agent-run-abort';
 export * from './agent-run-sweeper.service';
+export * from './run-failure-code';
+export * from './run-time-limit';
 export * from './agent-run-post-processor';
 export * from './agent-ai-dispatch-facade';
 export * from './agent-git-facade';
@@ -100,6 +113,16 @@ export * from './agent-notify-channel-facade';
 export * from './agent-plugin-tools-facade';
 export * from './agent-tools-skill';
 export * from './agent-tools-skill-file';
+export * from './agent-tools-kb-document';
+export * from './agent-tools-attached-file';
+export * from './attached-file-text';
+export { isOutsideOwnWork } from './own-work-run';
+export * from './person-files.service';
+export * from './person-files.module';
+export * from './run-task-works';
+export * from './memory-fact-run-log';
+export * from './run-scope-description.service';
+export * from './agent-tools-activity';
 export * from './agent-tool.service';
 // Capabilities tab — the static tool catalog, derived from the same
 // assembly `resolveAllowedTools` runs (never hand-maintained).
@@ -111,6 +134,8 @@ export * from './budget-period';
 export * from './guardrails';
 export * from './heartbeat-cron';
 export * from './scorecard';
+export * from './scorecard-counts';
+export * from './agent-scorecard.service';
 export * from './types';
 // Re-export the entity types so api callers don't need a deep import.
 export {
@@ -125,6 +150,7 @@ export {
     type AgentPermissions,
     type AgentScorecardMetric,
     type AgentScorecardPeriod,
+    type AgentScorecardSource,
     type AgentTarget,
 } from '../entities/agent.entity';
 export { AgentBudget, type AgentBudgetIntervalUnit } from '../entities/agent-budget.entity';

@@ -21,9 +21,10 @@ import {
     BadRequestException,
     ConflictException,
     HttpException,
+    Logger,
     NotFoundException,
 } from '@nestjs/common';
-import { WorkGenerationService } from '../work-generation.service';
+import { IMAGE_CAPTURE_BATCH_SIZE, WorkGenerationService } from '../work-generation.service';
 import { GenerateStatusType } from '@src/entities/types';
 import { WorkScheduleBillingMode } from '@src/entities/types';
 import { WorkHistoryActivityType } from '@ever-works/contracts/api';
@@ -31,6 +32,11 @@ import { GenerationMethod } from '@src/items-generator/dto/create-items-generato
 import { createGenerationCancelledError, isGenerationCancelledError } from '@src/utils';
 import { GENERATION_CANCELLED } from '@src/constants/messages';
 import { WorkMemberRole } from '@src/entities/types';
+import {
+    toAccountBudgetExceeded,
+    type AccountBudgetGuardService,
+} from '@src/budgets/account-budget-guard.service';
+import type { UserBudgetSummary } from '@src/budgets/budget.service';
 import type { WorkAccessResult } from '../work-ownership.service';
 import type {
     CreateItemsGeneratorDto,
@@ -107,6 +113,7 @@ describe('WorkGenerationService', () => {
         opts: {
             withDispatcher?: boolean;
             withNotifications?: boolean;
+            accountBudgetGuard?: AccountBudgetGuardService;
         } = {},
     ): WorkGenerationService => {
         const withDispatcher = opts.withDispatcher ?? false;
@@ -135,7 +142,29 @@ describe('WorkGenerationService', () => {
             withNotifications ? notificationService : undefined,
             // EW-742 P3.2 T22 — Optional() stamper, undefined by default.
             withStamper as never,
+            undefined,
+            undefined,
+            opts.accountBudgetGuard,
         );
+    };
+
+    /** An account with overage off that spent $50.12 of its $50.00. */
+    const stoppedAccountGuard = (): AccountBudgetGuardService => {
+        const summary: UserBudgetSummary = {
+            userId: 'user-1',
+            periodStart: '2026-12-01T00:00:00.000Z',
+            periodEnd: '2027-01-01T00:00:00.000Z',
+            currentSpendCents: 5_012,
+            capCents: 5_000,
+            currency: 'usd',
+            percentUsed: 100.24,
+            allowOverage: false,
+            blocked: true,
+        };
+        return {
+            summarize: jest.fn().mockResolvedValue(summary),
+            assertCanSpend: jest.fn().mockRejectedValue(toAccountBudgetExceeded(summary)),
+        } as unknown as AccountBudgetGuardService;
     };
 
     let errorSpy: jest.SpyInstance;
@@ -145,6 +174,9 @@ describe('WorkGenerationService', () => {
         dataGenerator = {
             getConfig: jest.fn(),
             getItems: jest.fn(),
+            saveItemPictures: jest.fn(async (_work, _user, pictures: { slug: string }[]) =>
+                pictures.map((picture) => picture.slug),
+            ),
             updateMarkdownTemplate: jest.fn(),
         };
         markdownGenerator = {
@@ -164,6 +196,10 @@ describe('WorkGenerationService', () => {
         workRepository = {
             findById: jest.fn(),
             update: jest.fn().mockResolvedValue(undefined),
+            claimGenerationStart: jest.fn().mockImplementation(async () => new Date()),
+            renewGenerationStart: jest.fn().mockResolvedValue(undefined),
+            confirmGenerationStart: jest.fn().mockResolvedValue(true),
+            releaseGenerationStart: jest.fn().mockResolvedValue(undefined),
             recordGenerationStartTime: jest.fn().mockResolvedValue(undefined),
             recordGenerationFinishTime: jest.fn().mockResolvedValue(undefined),
             updateGenerateStatus: jest.fn().mockResolvedValue(undefined),
@@ -179,6 +215,7 @@ describe('WorkGenerationService', () => {
         };
         ownershipService = {
             ensureCanEdit: jest.fn(),
+            hasAccess: jest.fn().mockResolvedValue(true),
         };
         workScheduleService = {
             validateRunEntitlement: jest.fn().mockResolvedValue(true),
@@ -195,6 +232,7 @@ describe('WorkGenerationService', () => {
         screenshotFacade = {
             isAvailable: jest.fn().mockReturnValue(true),
             capture: jest.fn(),
+            getScreenshotUrl: jest.fn(),
         };
         aiFacade = {
             askJson: jest.fn(),
@@ -225,6 +263,9 @@ describe('WorkGenerationService', () => {
             notifyAiProviderError: jest.fn().mockResolvedValue(undefined),
             notifyGitAuthExpired: jest.fn().mockResolvedValue(undefined),
             notifyGenerationAccountError: jest.fn().mockResolvedValue(undefined),
+            notifyGenerationFailed: jest.fn().mockResolvedValue(undefined),
+            settleGenerationFailure: jest.fn().mockResolvedValue(undefined),
+            notifyWorkGenerationFinished: jest.fn().mockResolvedValue(undefined),
         };
     });
 
@@ -1127,6 +1168,123 @@ describe('WorkGenerationService', () => {
             expect(result.status).toBe('success');
         });
 
+        it('saves the pictures on their items and says which are there', async () => {
+            const work = buildWork();
+            ownershipService.ensureCanEdit.mockResolvedValue({ work } as any);
+            dataGenerator.getItems.mockResolvedValue([
+                { slug: 'a', name: 'A', source_url: 'https://a.com' },
+                { slug: 'b', name: 'B', source_url: 'https://b.com' },
+                { slug: 'c', name: 'C', source_url: 'https://c.com' },
+            ]);
+            screenshotFacade.capture
+                .mockResolvedValueOnce({ success: true, cacheUrl: 'https://cdn/a.png' })
+                .mockResolvedValueOnce({ success: false, error: 'The page did not open' })
+                .mockResolvedValueOnce({ success: true, cacheUrl: 'https://cdn/c.png' });
+            // Somebody gave `c` a picture while the pages were captured.
+            dataGenerator.saveItemPictures.mockResolvedValue(['a']);
+
+            const service = buildService();
+            const user = buildUser();
+            const result = await service.bulkCaptureImages('work-1', { mode: 'missing' }, user);
+
+            expect(dataGenerator.saveItemPictures).toHaveBeenCalledTimes(1);
+            expect(dataGenerator.saveItemPictures).toHaveBeenCalledWith(
+                work,
+                user,
+                [
+                    { slug: 'a', sourceUrl: 'https://a.com', image: 'https://cdn/a.png' },
+                    { slug: 'c', sourceUrl: 'https://c.com', image: 'https://cdn/c.png' },
+                ],
+                'without-picture',
+            );
+            expect(result).toMatchObject({
+                status: 'partial',
+                successCount: 2,
+                errorCount: 1,
+                savedCount: 1,
+            });
+            expect(result.results).toEqual([
+                expect.objectContaining({ itemSlug: 'a', saved: true }),
+                expect.objectContaining({ itemSlug: 'b', error: 'The page did not open' }),
+                expect.objectContaining({ itemSlug: 'c', saved: false }),
+            ]);
+        });
+
+        it('gives a picture of a provider that answers bytes only an address of this API', async () => {
+            ownershipService.ensureCanEdit.mockResolvedValue({ work: buildWork() } as any);
+            dataGenerator.getItems.mockResolvedValue([
+                { slug: 'a', name: 'A', source_url: 'https://a.com' },
+            ]);
+            screenshotFacade.capture.mockResolvedValue({ success: true, imageBuffer: 'bytes' });
+            screenshotFacade.getScreenshotUrl.mockResolvedValue('https://api.example/a.png');
+
+            const result = await buildService().bulkCaptureImages(
+                'work-1',
+                { mode: 'all' },
+                buildUser(),
+            );
+
+            expect(result.results[0]).toMatchObject({
+                primaryImage: 'https://api.example/a.png',
+                saved: true,
+            });
+            expect(dataGenerator.saveItemPictures.mock.calls[0][3]).toBe('every-item');
+        });
+
+        it('keeps the address of a picture that could not be saved and says why', async () => {
+            jest.spyOn(Logger.prototype, 'error').mockImplementation(() => undefined);
+            ownershipService.ensureCanEdit.mockResolvedValue({ work: buildWork() } as any);
+            dataGenerator.getItems.mockResolvedValue([
+                { slug: 'a', name: 'A', source_url: 'https://a.com' },
+            ]);
+            screenshotFacade.capture.mockResolvedValue({ success: true, cacheUrl: 'cdn' });
+            dataGenerator.saveItemPictures.mockRejectedValue(new Error('push refused'));
+
+            const result = await buildService().bulkCaptureImages(
+                'work-1',
+                { mode: 'missing' },
+                buildUser(),
+            );
+
+            expect(result).toMatchObject({ status: 'error', errorCount: 1, savedCount: 0 });
+            expect(result.results[0]).toMatchObject({
+                primaryImage: 'cdn',
+                saved: false,
+                error: 'The picture could not be saved: push refused',
+            });
+        });
+
+        it('gives up in the background after a batch without a picture, and goes on for a caller who waits', async () => {
+            ownershipService.ensureCanEdit.mockResolvedValue({ work: buildWork() } as any);
+            const items = Array.from({ length: IMAGE_CAPTURE_BATCH_SIZE + 1 }, (_, index) => ({
+                slug: `item-${index}`,
+                name: `Item ${index}`,
+                source_url: `https://item-${index}.example`,
+            }));
+            dataGenerator.getItems.mockResolvedValue(items);
+            screenshotFacade.capture.mockRejectedValue(new Error('provider down'));
+            const onSaved = jest.fn();
+            const service = buildService();
+
+            const inBackground = await service.bulkCaptureImages(
+                'work-1',
+                { mode: 'missing' },
+                buildUser(),
+                { onSaved },
+            );
+            const waitedFor = await service.bulkCaptureImages(
+                'work-1',
+                { mode: 'missing' },
+                buildUser(),
+            );
+
+            expect(inBackground.totalProcessed).toBe(IMAGE_CAPTURE_BATCH_SIZE);
+            expect(inBackground.stoppedEarly).toBe(true);
+            expect(onSaved).not.toHaveBeenCalled();
+            expect(waitedFor.totalProcessed).toBe(IMAGE_CAPTURE_BATCH_SIZE + 1);
+            expect(waitedFor.stoppedEarly).toBeUndefined();
+        });
+
         it('rethrows HttpException verbatim from ensureCanEdit', async () => {
             const err = new BadRequestException('nope');
             ownershipService.ensureCanEdit.mockRejectedValue(err);
@@ -1343,6 +1501,29 @@ describe('WorkGenerationService', () => {
     // ════════════════════════════════════════════════════════════════════
     //  runScheduledUpdate
     // ════════════════════════════════════════════════════════════════════
+    describe('skipOfManualRun', () => {
+        const pausedWork = () => buildWork({ pausedAt: new Date() } as any);
+        const reasonFor = async (work: ReturnType<typeof buildWork>) => {
+            const schedule = buildSchedule({ user: buildUser() as any, work: work as any });
+            const skip = await buildService().skipOfManualRun(schedule);
+            return skip?.reason ?? null;
+        };
+
+        it('names a paused Work and a plan that does not cover the schedule', async () => {
+            expect(await reasonFor(buildWork())).toBeNull();
+            expect(await reasonFor(pausedWork())).toBe('work_paused');
+
+            workScheduleService.validateRunEntitlement.mockResolvedValue(false);
+            expect(await reasonFor(buildWork())).toBe('plan');
+            expect(workScheduleService.finalizeScheduleRun).not.toHaveBeenCalled();
+        });
+
+        it('lets the run start, and record the error, when a check breaks', async () => {
+            workScheduleService.validateRunEntitlement.mockRejectedValue(new Error('no database'));
+            expect(await reasonFor(buildWork())).toBeNull();
+        });
+    });
+
     describe('runScheduledUpdate', () => {
         it('uses schedule.user verbatim when present — does NOT call userRepository.findByIdForScheduledRun', async () => {
             // Avoids an N+1 lookup on the cron path: callers preload the
@@ -1446,6 +1627,22 @@ describe('WorkGenerationService', () => {
                 reason: 'Entitlement check failed — schedule paused',
             });
             expect(dataGenerator.getConfig).not.toHaveBeenCalled();
+        });
+
+        it('skips the slot, without a failure, while the account is stopped at its own monthly cap', async () => {
+            const user = buildUser();
+            const schedule = buildSchedule({ user: user as any, work: buildWork() as any });
+            workScheduleService.validateRunEntitlement.mockResolvedValue(true);
+            const service = buildService({ accountBudgetGuard: stoppedAccountGuard() });
+
+            const result = await service.runScheduledUpdate(schedule);
+
+            expect(result).toMatchObject({ slug: 'best-tools', status: 'skipped' });
+            expect(workScheduleService.finalizeScheduleRun).toHaveBeenCalledWith('schedule-1', {
+                status: 'skipped',
+                reason: expect.stringContaining('monthly spending cap of $50.00'),
+            });
+            expect(workRepository.claimGenerationStart).not.toHaveBeenCalled();
         });
 
         it('skipped envelope falls back to schedule.workId when work.slug missing', async () => {
@@ -2289,7 +2486,7 @@ describe('WorkGenerationService', () => {
     // ════════════════════════════════════════════════════════════════════
     describe('generateItems', () => {
         it('throws ConflictException when work is already in GENERATING status — does NOT create history', async () => {
-            // Pinned: ensureNotAlreadyGenerating is the documented
+            // Pinned: the claim of the start is the documented
             // race-prevention guard. A second concurrent request from the
             // SAME user would otherwise blow up at the data-repo layer
             // (two clones of the same dest dir). Better to fail fast.
@@ -2305,7 +2502,18 @@ describe('WorkGenerationService', () => {
             expect(generationHistoryRepository.createEntry).not.toHaveBeenCalled();
         });
 
-        it('a start refused by the provider check leaves no run row and does not set GENERATING', async () => {
+        it('starts nothing for an account stopped at its own monthly cap, and says which cap', async () => {
+            ownershipService.ensureCanEdit.mockResolvedValue({ work: buildWork() } as any);
+            const service = buildService({ accountBudgetGuard: stoppedAccountGuard() });
+
+            await expect(
+                service.generateItems('work-1', { name: 'X', prompt: 'p' } as any, buildUser()),
+            ).rejects.toThrow('monthly spending cap of $50.00');
+            expect(workRepository.claimGenerationStart).not.toHaveBeenCalled();
+            expect(generationHistoryRepository.createEntry).not.toHaveBeenCalled();
+        });
+
+        it('a start refused by the provider check leaves no run row and gives the Work back', async () => {
             // `createWorkWithAI` sends the user to the Work's Generator tab after a
             // refused start; the retry must find the Work exactly as it was.
             const work = buildWork({ generateStatus: null as any });
@@ -2325,6 +2533,8 @@ describe('WorkGenerationService', () => {
                 ),
             ).rejects.toThrow('not enabled');
             expect(generationHistoryRepository.createEntry).not.toHaveBeenCalled();
+            const startedAt = await workRepository.claimGenerationStart.mock.results[0].value;
+            expect(workRepository.releaseGenerationStart).toHaveBeenCalledWith(work, startedAt);
             expect(workRepository.updateGenerateStatus).not.toHaveBeenCalled();
             expect(generationDispatcher.dispatchWorkGeneration).not.toHaveBeenCalled();
         });
@@ -2346,7 +2556,8 @@ describe('WorkGenerationService', () => {
                 status: 'pending',
                 slug: 'best-tools',
                 parameters: dto,
-                message: "Processing request for 'X'. Check logs or data work for updates.",
+                message:
+                    "Processing request for 'X'. Check logs or the data repository for updates.",
                 historyId: 'h-1',
             });
         });
@@ -3062,23 +3273,148 @@ describe('WorkGenerationService', () => {
             );
         });
 
-        it('does NOT notify on unknown classification', async () => {
-            // Pinned: an "unknown" error must not page the user — random
-            // pipeline crashes (e.g. Zod parse failure on AI output) are
-            // for ops to investigate, not the end-user. A future
-            // catch-all "tell the user something is wrong" refactor
-            // would create alert noise.
+        it('tells about an unknown error once, and never passes on its raw text', async () => {
+            // The settings promise "Generation failed" for every failed run. The
+            // raw text of a pipeline crash is for operators, so it stays out.
             const service = buildService() as any;
-            await service.handleErrorNotification(
-                new Error('TypeError: Cannot read property foo of undefined'),
-                buildUser(),
-                buildWork(),
-            );
+            const crash = new Error('TypeError: Cannot read property foo of undefined');
+            await service.handleErrorNotification(crash, buildUser(), buildWork());
+            await service.handleErrorNotification(crash, buildUser(), buildWork());
 
+            expect(notificationService.notifyGenerationFailed.mock.calls).toEqual([
+                [
+                    {
+                        userId: 'user-1',
+                        workId: 'work-1',
+                        workName: 'Best Tools',
+                        operation: 'generation',
+                    },
+                ],
+            ]);
             expect(notificationService.notifyAiCreditsDepleted).not.toHaveBeenCalled();
             expect(notificationService.notifyAiProviderError).not.toHaveBeenCalled();
             expect(notificationService.notifyGitAuthExpired).not.toHaveBeenCalled();
             expect(notificationService.notifyGenerationAccountError).not.toHaveBeenCalled();
+        });
+
+        it('stays silent about a run the person cancelled', async () => {
+            const service = buildService() as any;
+            await service.handleErrorNotification(
+                createGenerationCancelledError(),
+                buildUser(),
+                buildWork(),
+            );
+
+            expect(notificationService.notifyGenerationFailed).not.toHaveBeenCalled();
+        });
+
+        it('keeps the failed run as it is when the notification cannot be written', async () => {
+            notificationService.notifyGenerationFailed.mockRejectedValue(new Error('no database'));
+            const service = buildService() as any;
+            warnSpy = jest.spyOn(service.logger, 'warn').mockImplementation(() => undefined);
+
+            await expect(
+                service.handleErrorNotification(new Error('boom'), buildUser(), buildWork()),
+            ).resolves.toBeUndefined();
+        });
+    });
+
+    describe('scheduled runs tell their person', () => {
+        const dueSchedule = () =>
+            buildSchedule({
+                user: buildUser(),
+                work: buildWork({
+                    sourceRepository: { type: 'data_repo', url: 'https://example.com/a/b' } as any,
+                }),
+            });
+
+        beforeEach(() => {
+            workRepository.findById.mockResolvedValue(buildWork());
+            generationHistoryRepository.createEntry.mockResolvedValue({ id: 'history-1' });
+        });
+
+        it('about a source update that failed, once', async () => {
+            workImportService.syncWork.mockRejectedValue(new Error('disk full'));
+
+            await expect(buildService().runScheduledUpdate(dueSchedule())).rejects.toThrow(
+                'disk full',
+            );
+
+            expect(notificationService.notifyGenerationFailed).toHaveBeenCalledTimes(1);
+            expect(notificationService.notifyGenerationFailed).toHaveBeenCalledWith(
+                expect.objectContaining({ userId: 'user-1', operation: 'source-sync' }),
+            );
+        });
+
+        it('about a run that could not start, but not when the Work is closed to them', async () => {
+            const schedule = buildSchedule({ user: buildUser(), work: buildWork() });
+            ownershipService.ensureCanEdit.mockRejectedValueOnce(new BadRequestException('broken'));
+            await expect(buildService().runScheduledUpdate(schedule)).rejects.toThrow('broken');
+            expect(notificationService.notifyGenerationFailed).toHaveBeenCalledTimes(1);
+
+            ownershipService.ensureCanEdit.mockRejectedValueOnce(new NotFoundException());
+            ownershipService.hasAccess.mockResolvedValueOnce(false);
+            await expect(buildService().runScheduledUpdate(schedule)).rejects.toThrow();
+            expect(notificationService.notifyGenerationFailed).toHaveBeenCalledTimes(1);
+        });
+
+        it.each([
+            ['stopped', () => workImportService.syncWork.mockRejectedValue(new Error('disk full'))],
+            [
+                'reported an error',
+                () => workImportService.syncWork.mockResolvedValue({ success: false, error: 'no' }),
+            ],
+        ])(
+            'but not somebody who left the Work about its source update that %s',
+            async (_name, fail) => {
+                fail();
+                ownershipService.hasAccess.mockResolvedValue(false);
+
+                await buildService()
+                    .runScheduledUpdate(dueSchedule())
+                    .catch(() => undefined);
+
+                expect(workScheduleService.finalizeScheduleRun).toHaveBeenCalledWith(
+                    'schedule-1',
+                    expect.objectContaining({ status: 'failed' }),
+                );
+                expect(notificationService.notifyGenerationFailed).not.toHaveBeenCalled();
+            },
+        );
+
+        it('about the next failure again after a run that worked', async () => {
+            workImportService.syncWork.mockResolvedValue({ success: true });
+
+            await buildService().runScheduledUpdate(dueSchedule());
+
+            expect(notificationService.settleGenerationFailure.mock.calls).toEqual([
+                ['user-1', 'work-1'],
+                ['creator-1', 'work-1'],
+            ]);
+            expect(notificationService.notifyGenerationFailed).not.toHaveBeenCalled();
+            expect(notificationService.notifyWorkGenerationFinished.mock.calls).toEqual([
+                [
+                    {
+                        userId: 'user-1',
+                        workId: 'work-1',
+                        workName: 'Best Tools',
+                        operation: 'source-sync',
+                    },
+                ],
+            ]);
+        });
+
+        it('but not somebody who left the Work about its source update that worked', async () => {
+            workImportService.syncWork.mockResolvedValue({ success: true });
+            ownershipService.hasAccess.mockResolvedValue(false);
+
+            await buildService().runScheduledUpdate(dueSchedule());
+
+            expect(notificationService.settleGenerationFailure).toHaveBeenCalledWith(
+                'creator-1',
+                'work-1',
+            );
+            expect(notificationService.notifyWorkGenerationFinished).not.toHaveBeenCalled();
         });
     });
 
@@ -3787,6 +4123,33 @@ describe('WorkGenerationService', () => {
                 ]),
             );
             expect(warnSpy).toHaveBeenCalled();
+        });
+
+        it('keeps in the run’s warnings what the website step says it left as it is', async () => {
+            dataGenerator.initialize.mockResolvedValue({
+                success: true,
+                stats: { newItemsCount: 1, updatedItemsCount: 0, totalItemsCount: 1 },
+                hasExistingItems: false,
+                prUpdate: null,
+            });
+            const left = 'apps/web/lib/site.config.ts was changed in the website repository';
+            websiteGenerator.initialize.mockImplementation(
+                async (_work: unknown, _user: unknown, _method: unknown, options: any) => {
+                    options.onWarning(left);
+                },
+            );
+
+            const acc = buildAcc();
+            const service = buildService() as any;
+            await service.executeGenerationPipeline(
+                buildWork(),
+                buildUser(),
+                {} as any,
+                { triggeredBy: 'user' },
+                acc,
+            );
+
+            expect(acc.warnings).toEqual(expect.arrayContaining([left]));
         });
 
         it('rethrows non-recoverable website failures', async () => {

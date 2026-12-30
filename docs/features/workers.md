@@ -60,6 +60,7 @@ These jobs are cron-driven: nothing enqueues them, they simply fire. Times are U
 | `fleet-checkout-reconcile`       | Every 10 minutes, at :07, :17, …  | Marks [checkouts](./fleet-checkouts.md) stuck `creating` for 10 minutes as `missing`, and asks computers again for stale checkout lists.       |
 | `fleet-health-rollup`            | Hourly, at :07                    | Rolls [computer health](./fleet-health.md) samples into hourly rows; deletes raw samples past 7 days and hourly rows past 90 days.             |
 | `fleet-cloud-reconcile`          | Hourly, at :17                    | Asks each cloud computer's provider for its machine. One the provider no longer knows reads `gone`, and its cost stops.                        |
+| `task-stall-sweep`               | Every 6 hours, at :17             | Notifies people once when a [Task](./tasks.md) in progress has not moved for two days, at most 500 a run.                                      |
 | `skill-readiness-sweep`          | Hourly, at :17                    | Re-checks [Skills](./skills-catalog.md) whose readiness badge is missing or more than an hour old, at most 500 a run.                          |
 | `workspace-backup-sweeper`       | Hourly, at :17                    | Expires [backup](./workspace-backup.md) archives past 14 days, fails stalled or overdue backups, prunes records 90 days later.                 |
 | `workflow-run-sweeper`           | Hourly, at :37                    | Marks as `failed` the workflow runs a worker left `queued` or `running` when it died.                                                          |
@@ -72,7 +73,7 @@ These jobs are cron-driven: nothing enqueues them, they simply fire. Times are U
 | `fleet-checkout-bin-purge`       | Daily, 03:23                      | Drops checkout records left in the bin for more than 30 days. It never deletes a folder.                                                       |
 | `kb-reconcile`                   | Daily, 03:42                      | Reconciles [Knowledge Base](./knowledge-base.md) documents against their mirrored files.                                                       |
 | `memory-fact-gc`                 | Daily, 04:13                      | Purges [memory facts](./memory.md) forgotten over 30 days ago, and embeds facts saved while no provider was available.                         |
-| `task-branch-gc`                 | Daily, 04:41                      | Deletes remote `task/*` branches for finished or abandoned Tasks, per the Work's branch-cleanup policy. See [Repositories](./repositories.md). |
+| `task-branch-gc`                 | Daily, 04:41                      | Deletes remote `task/*` branches of finished or abandoned Tasks with nothing left to merge. See [Task isolation](./task-isolation.md#cleanup). |
 | `digest-dispatcher`              | Daily, 07:15                      | Sends the daily [digests](./digests.md); on Mondays the weekly ones ride the same run.                                                         |
 | `memory-consolidation-tick`      | Daily, 08:37                      | Consolidates [Memory](./memory.md) across the workspace.                                                                                       |
 
@@ -90,7 +91,7 @@ Everything else is enqueued by something you — or an Agent — did. The API re
 | `work-import`                   | You [import](./work-import.md) an existing repository or dataset.                   | 2 hours              |
 | `work-onboarding`               | The zero-friction onboarding flow finishes registration.                            | 2 hours              |
 | `kb-backfill-skeleton`          | An operator backfills the Knowledge Base skeleton for a list of Works.              | 2 hours              |
-| `agent-task-execute`            | A Task is assigned to an Agent.                                                     | 60 minutes           |
+| `agent-task-execute`            | A Task is assigned to an Agent.                                                     | 60 minutes (default) |
 | `idea-build-execute`            | An Idea is built into a Work, retried or rebuilt.                                   | 60 minutes           |
 | `run-plugin-operation`          | A [plugin](./plugins.md) operation is declared or called `long-running`.            | 60 minutes           |
 | `terminal-session`              | You open an [Agent Terminal](./agent-terminals.md).                                 | 60 minutes           |
@@ -111,8 +112,9 @@ Everything else is enqueued by something you — or an Agent — did. The API re
 | `notification-channel-delivery` | A [notification](./notifications.md) has to reach a channel.                        | 5 minutes            |
 | `roster-provision`              | The **Your agents** [onboarding](./onboarding.md) step creates a starting team.     | 3 minutes            |
 | `memory-fact-embed`             | A memory fact is created, edited, restored or accepted.                             | 2 minutes            |
+| `skill-capture-from-run`        | A finished run is saved as a [Skill](./skills-catalog.md).                          | 5 minutes            |
 
-Two of those limits are configurable rather than fixed: `agent-heartbeat` uses `AGENT_MAX_RUN_DURATION_SECONDS` (default `1800`), and the platform-wide ceiling for any single job is five hours.
+Two of those limits are configurable rather than fixed: `agent-heartbeat` uses `AGENT_MAX_RUN_DURATION_SECONDS` (default `1800`), and the platform-wide ceiling for any single job is five hours. An Agent with [its own time limit](./agents.md#budgets--guardrails) uses that one for its heartbeats and Task runs instead.
 
 ## How Workers behave
 

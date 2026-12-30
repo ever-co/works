@@ -1,5 +1,6 @@
 import 'server-only';
 import type {
+    ConversationMentionCandidate,
     AgentEscalationDto,
     DecisionConflictReportDto,
     GateStatus,
@@ -63,6 +64,15 @@ export interface TaskRun {
     /** Quality gates (Wave 3 M6) — latest-run gate verdict for the board
      *  chip. `null`/absent = the run has no gate verdict. */
     gateStatus?: GateStatus | null;
+    /** The run stopped on a question to a person; its `status` then reads `completed`. */
+    awaitingInput?: boolean;
+}
+
+/** What waits for the person looking at a Task: how many open decisions, and the oldest one. */
+export interface TaskOpenDecisions {
+    count: number;
+    /** The Inbox item that has waited longest. */
+    firstId: string;
 }
 
 // ── PR insights (kanban M5 / M6) ──────────────────────────────────
@@ -155,6 +165,15 @@ export type RunBatchItemResult =
     | { taskId: string; ok: true; run: RunTaskResult }
     | { taskId: string; ok: false; error: { code: string; message: string } };
 
+/** A recorded send-back. `run` is there only when a new run was asked for with it. */
+export interface TaskRejection {
+    id: string;
+    taskId: string;
+    source: string;
+    createdAt: string;
+    run?: RunBatchItemResult | null;
+}
+
 /**
  * Hand mirror of `TaskLinkedPullRequest` in `@ever-works/agent`
  * (`entities/task.entity.ts`), which apps/web cannot import: the API returns
@@ -182,6 +201,8 @@ export interface TaskLinkedPullRequest {
 export interface Task {
     id: string;
     userId: string;
+    /** `null` for a personal Task. */
+    organizationId?: string | null;
     slug: string;
     title: string;
     description: string | null;
@@ -229,6 +250,13 @@ export interface Task {
     recurrenceMaxOpenInstances?: number | null;
     /** When the latest scheduled fire was skipped by that limit (cleared by the next spawn). */
     recurrenceSkippedAt?: string | null;
+    /** Set while the recurring template is paused. Its cadence is kept, so `nextOccurrenceAt` stays. */
+    recurrencePausedAt?: string | null;
+    /** Set when the platform paused it after too many failures in a row, not a person. */
+    recurrenceAutoPausedAt?: string | null;
+    recurrenceFailureStreak?: number;
+    /** Why the latest failed run of the template failed, without credentials. */
+    recurrenceLastError?: string | null;
     parentRecurringTaskId: string | null;
     /** Schedule mode "Scheduled" — run once at this instant. */
     scheduledAt?: string | null;
@@ -292,6 +320,15 @@ export interface Task {
      * `null` for an untracked Task.
      */
     delivery?: TaskDeliveryEmbed | null;
+    /**
+     * The caller's own open decisions on this Task, on board cards and `includeDecisions=true`
+     * list rows. `null` = nothing waits; absent = not asked for, or it could not be read.
+     */
+    openDecisions?: TaskOpenDecisions | null;
+    /** Board cards only: the direct sub-tasks the reader may see. `null` = it has none. */
+    subtasks?: { done: number; total: number } | null;
+    /** Board cards only: the Task this one is a sub-task of. `null` = none the reader may see. */
+    parent?: { id: string; slug: string; title: string } | null;
     createdAt: string;
     updatedAt: string;
 }
@@ -321,8 +358,12 @@ export interface ListTasksQuery {
     deliveryState?: TaskDeliveryStateFilter | readonly TaskDeliveryStateFilter[];
     /** APW-08 T24 — attach each row's `delivery` (the board chips' inputs). */
     includeDelivery?: boolean;
+    /** Attach each row's `openDecisions` (the board's "Waiting for you" chip). */
+    includeDecisions?: boolean;
     /** Row order: `updatedAt` (the API default — omitted) or `createdAt` (newest first). */
     orderBy?: 'updatedAt' | 'createdAt';
+    /** Only Tasks this Agent takes part in: as assignee, reviewer, approver or own Agent. */
+    involvedAgentId?: string;
 }
 
 function buildQuery(q: ListTasksQuery = {}): string {
@@ -344,8 +385,10 @@ function buildQuery(q: ListTasksQuery = {}): string {
         if (tokens.length > 0) params.set('deliveryState', tokens.join(','));
     }
     if (q.includeDelivery) params.set('includeDelivery', 'true');
+    if (q.includeDecisions) params.set('includeDecisions', 'true');
     if (q.view && q.view !== 'mine') params.set('view', q.view);
     if (q.orderBy === 'createdAt') params.set('orderBy', 'createdAt');
+    if (q.involvedAgentId) params.set('involvedAgentId', q.involvedAgentId);
     const s = params.toString();
     return s ? `?${s}` : '';
 }
@@ -384,10 +427,15 @@ export interface TaskBoardQuery {
     teamId?: string;
     agentId?: string;
     goalId?: string;
-    includeSubtasks?: boolean;
+    /** `true` = every sub-task; `'orphans'` = only those whose parent the filters leave out. */
+    includeSubtasks?: boolean | 'orphans';
     includeTemplates?: boolean;
+    /** Also read the recurring Tasks with their rhythm and next run. */
+    includeRecurring?: boolean;
     includeHidden?: boolean;
     includeCancelled?: boolean;
+    /** Only Tasks with an open decision of the caller. */
+    waitingOnYou?: boolean;
 }
 
 /** One board column: its TRUE total under the filters, and a page of its cards. */
@@ -402,6 +450,29 @@ export interface TaskBoardColumn {
     failed: boolean;
 }
 
+/** A recurring Task as the strip above the board names it. */
+export interface TaskBoardRecurringTask {
+    id: string;
+    slug: string;
+    title: string;
+    /** `ended` = it will not run again. */
+    state: 'active' | 'paused' | 'ended';
+    /** The RRULE or cron the rhythm is worded from; `cadenceHuman` is English only. */
+    cadenceRaw: string | null;
+    cadenceHuman: string;
+    timezone: string;
+    /** `null` unless it is active. */
+    nextOccurrenceAt: string | null;
+    /** The newest Task an ended one made. */
+    lastOccurrenceAt: string | null;
+}
+
+export interface TaskBoardRecurring {
+    total: number;
+    /** By next run, the paused and the ended last; the API names at most 100. */
+    tasks: TaskBoardRecurringTask[];
+}
+
 export interface TaskBoardResult {
     layout: TaskBoardLayout;
     columns: TaskBoardColumn[];
@@ -410,6 +481,13 @@ export interface TaskBoardResult {
     terminalWindowDays: TaskBoardTerminalWindow;
     /** The card order the API applied. */
     sort: TaskBoardSort;
+    /**
+     * Across every column, under the active filters. `null` = could not be counted; the whole
+     * block is absent from an API that does not count yet.
+     */
+    counters?: { waitingOnYou: number | null };
+    /** Only for `includeRecurring`. `null` = it could not be read. */
+    recurring?: TaskBoardRecurring | null;
 }
 
 function buildBoardQuery(q: TaskBoardQuery = {}, extra: Record<string, string> = {}): string {
@@ -436,11 +514,13 @@ function buildBoardQuery(q: TaskBoardQuery = {}, extra: Record<string, string> =
         const value = q[key];
         if (value) params.set(key, value);
     }
+    if (q.includeSubtasks) params.set('includeSubtasks', String(q.includeSubtasks));
     for (const key of [
-        'includeSubtasks',
         'includeTemplates',
+        'includeRecurring',
         'includeHidden',
         'includeCancelled',
+        'waitingOnYou',
     ] as const) {
         if (q[key]) params.set(key, 'true');
     }
@@ -654,6 +734,16 @@ export const tasksAPI = {
         });
     },
 
+    /** 409 when the Agent is an assignee of the Task already. */
+    async addAgentAssignee(id: string, agentId: string) {
+        return serverMutation<{ id: string }>({
+            endpoint: `/tasks/${id}/assignees`,
+            data: { assigneeType: 'agent', assigneeId: agentId },
+            method: 'POST',
+            wrapInData: false,
+        });
+    },
+
     /** Run several Tasks at once — per-item results, never all-or-nothing. */
     async runBatch(items: { taskId: string; agentId?: string | null }[]) {
         return serverMutation<{ results: RunBatchItemResult[] }>({
@@ -664,6 +754,16 @@ export const tasksAPI = {
                     ...(item.agentId ? { agentId: item.agentId } : {}),
                 })),
             },
+            method: 'POST',
+            wrapInData: false,
+        });
+    },
+
+    /** Keep feedback for the next run of the Task; `runNow` starts that run right away. */
+    async reject(id: string, input: { feedback: string; runNow: boolean }) {
+        return serverMutation<TaskRejection>({
+            endpoint: `/tasks/${id}/reject`,
+            data: input,
             method: 'POST',
             wrapInData: false,
         });
@@ -688,13 +788,19 @@ export const tasksAPI = {
         });
     },
 
-    async postChat(id: string, body: string, attachments?: { uploadId: string }[]) {
+    async postChat(id: string, body: string, attachments?: SentTaskChatFile[]) {
         return serverMutation<TaskChatMessage>({
             endpoint: `/tasks/${id}/chat`,
             data: { body, attachments },
             method: 'POST',
             wrapInData: false,
         });
+    },
+
+    async mentionCandidates(id: string, query: string) {
+        return serverFetch<{ candidates: ConversationMentionCandidate[] }>(
+            `/tasks/${id}/mention-candidates?q=${encodeURIComponent(query)}`,
+        );
     },
 
     async editChat(messageId: string, body: string) {
@@ -858,10 +964,11 @@ export const tasksAPI = {
         id: string,
         uploadId: string,
         role: TaskAttachmentRole = 'initial',
+        filename?: string,
     ): Promise<TaskAttachmentRow> {
         return serverMutation<TaskAttachmentRow>({
             endpoint: `/tasks/${id}/attachments`,
-            data: { uploadId, role },
+            data: { uploadId, role, filename },
             method: 'POST',
             wrapInData: false,
         });
@@ -893,6 +1000,8 @@ export type TaskAttachmentRole = 'initial' | 'result';
  */
 export interface TaskSubtaskRow extends Task {
     agentAssigneeIds: string[];
+    /** Their names by id, sent to a reader who does not own the parent Task. */
+    agentAssigneeNames?: Record<string, string>;
     userAssigneeIds: string[];
     approverCount: number;
     approvedCount: number;
@@ -915,15 +1024,28 @@ export interface TaskActivityRow {
     summary: string;
     details?: Record<string, unknown> | null;
     createdAt: string;
+    /** Who did it. Absent from an API that does not name them yet. */
+    actor?: TaskActivityActor | null;
+}
+
+/** Who did what a row of a Task's activity says. */
+export interface TaskActivityActor {
+    kind: 'agent' | 'user' | 'external' | 'system';
+    /** `null` when there is no name to show. */
+    name: string | null;
 }
 
 export interface TaskAttachmentRow {
     id: string;
     taskId: string;
     uploadId: string;
+    /** The name it was attached under; `upload.filename` is the one of the stored file. */
+    filename?: string | null;
     /** `initial` (input, default) | `result` (agent/human output). */
     role?: TaskAttachmentRole;
     createdAt: string;
+    /** Sent to a reader who does not own the Task: whether its Work lets them open the file. */
+    canOpen?: boolean;
     upload?: {
         id: string;
         filename: string;
@@ -945,6 +1067,22 @@ export interface TaskChatMention {
  */
 export type TaskChatAuthorType = TaskAuthorType | 'system';
 
+/** A file to send with a message: an upload of the Work the Task belongs to. */
+export interface SentTaskChatFile {
+    uploadId: string;
+    /** The name the file has on the sender's device. */
+    filename?: string;
+}
+
+/** A file of a message. Only the id is there when nobody can open the file any more. */
+export interface TaskChatFile {
+    uploadId: string;
+    filename?: string | null;
+    mimeType?: string | null;
+    sizeBytes?: number | null;
+    url?: string;
+}
+
 export interface TaskChatMessage {
     id: string;
     taskId: string;
@@ -953,6 +1091,13 @@ export interface TaskChatMessage {
     authorId: string | null;
     /** EW-P1-2 — display attribution for an `'integration'` author. */
     externalAuthor?: { name: string; avatarUrl?: string | null; source: string } | null;
+    /**
+     * The name the app shows for a person or an Agent author: a person's display name, else
+     * their username, never an e-mail address. Absent when there is none to show.
+     */
+    authorName?: string;
+    /** The author is a person or an Agent the account no longer has. */
+    authorDeleted?: true;
     /** For a keyed post, the pre-rendered English — shown when the key cannot be rendered. */
     body: string;
     /**
@@ -964,7 +1109,7 @@ export interface TaskChatMessage {
     /** APW-08 T54 — the values `messageKey`'s copy takes. */
     messageParams?: Record<string, string | number> | null;
     mentions: TaskChatMention[] | null;
-    attachments: { uploadId: string }[] | null;
+    attachments: TaskChatFile[] | null;
     editedAt: string | null;
     createdAt: string;
     updatedAt: string;

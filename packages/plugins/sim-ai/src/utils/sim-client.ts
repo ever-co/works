@@ -1,5 +1,14 @@
 import { SimStudioClient, SimStudioError, type WorkflowExecutionResult } from 'simstudio-ts-sdk';
 import type { SimAiSettings, SimWorkflowInput } from '../types.js';
+import {
+	executeOnOlderRoute,
+	isNotFoundAnswer,
+	isUnknownRoute,
+	readV2Deployment,
+	type OlderExecutionResult,
+	type SimServer,
+	type WorkflowDeploymentState
+} from './older-sim-api.js';
 
 export interface SimExecutionResult {
 	output: unknown;
@@ -19,10 +28,12 @@ interface SimClientOptions {
  */
 export class SimClientWrapper {
 	private readonly client: SimStudioClient;
+	private readonly server: SimServer;
 	private readonly logger: SimClientOptions['logger'];
 
 	constructor(options: SimClientOptions) {
 		this.client = new SimStudioClient({ apiKey: options.apiKey, baseUrl: options.baseUrl });
+		this.server = { apiKey: options.apiKey, baseUrl: withoutTrailingSlash(options.baseUrl) };
 		this.logger = options.logger;
 	}
 
@@ -31,7 +42,7 @@ export class SimClientWrapper {
 		try {
 			const isReady = await this.client.validateWorkflow(workflowId);
 			if (!isReady) {
-				const status = await this.client.getWorkflowStatus(workflowId);
+				const status = await this.readDeploymentState(workflowId);
 				if (!status.isDeployed) {
 					throw new Error(
 						`Workflow "${workflowId}" is not deployed. Deploy it from the SIM dashboard first.`
@@ -85,11 +96,7 @@ export class SimClientWrapper {
 
 			this.logger.log(`Executing workflow "${workflowId}"`);
 
-			const result = await this.client.executeWorkflow(workflowId, input, {
-				timeout: settings.timeoutMs
-			});
-
-			const syncResult = result as WorkflowExecutionResult;
+			const syncResult = await this.runWorkflow(workflowId, input, settings);
 			if (!syncResult.success) {
 				throw new Error(syncResult.error || 'SIM workflow execution failed');
 			}
@@ -107,6 +114,55 @@ export class SimClientWrapper {
 		}
 	}
 
+	/**
+	 * The status route the SDK reads predates the v2 API; a server that only serves v2 answers it
+	 * with a bare 404, and then the v2 deployment resource says the same without starting a run.
+	 */
+	private async readDeploymentState(workflowId: string): Promise<WorkflowDeploymentState> {
+		try {
+			return await this.client.getWorkflowStatus(workflowId);
+		} catch (error) {
+			if (!isUnknownRoute(error)) {
+				throw error;
+			}
+		}
+		return readV2Deployment(this.server, workflowId);
+	}
+
+	/**
+	 * The SDK only speaks the v2 API. A Sim from before it answers the v2 route with a bare 404,
+	 * which means nothing ran, so the same input goes once to the route such a server has.
+	 */
+	private async runWorkflow(
+		workflowId: string,
+		input: SimWorkflowInput,
+		settings: SimAiSettings
+	): Promise<WorkflowExecutionResult | OlderExecutionResult> {
+		try {
+			const result = await this.client.executeWorkflow(workflowId, input, {
+				timeout: settings.timeoutMs
+			});
+			return result as WorkflowExecutionResult;
+		} catch (error) {
+			if (!isUnknownRoute(error)) {
+				throw error;
+			}
+		}
+		this.logger.warn(
+			`SIM has no v2 API at this address; running workflow "${workflowId}" through its older route.`
+		);
+		try {
+			return await executeOnOlderRoute(this.server, workflowId, input, settings.timeoutMs);
+		} catch (error) {
+			if (isNotFoundAnswer(error)) {
+				throw new Error(
+					`Workflow "${workflowId}" was not found on this SIM server. Check the workflow ID and that the workflow is deployed.`
+				);
+			}
+			throw error;
+		}
+	}
+
 	private wrapSimError(error: SimStudioError): Error {
 		const messages: Record<string, string> = {
 			UNAUTHORIZED: 'Invalid SIM API key. Please update your API key in plugin settings.',
@@ -117,4 +173,12 @@ export class SimClientWrapper {
 		};
 		return new Error(messages[error.code ?? ''] ?? `SIM error: ${error.message}`);
 	}
+}
+
+function withoutTrailingSlash(url: string): string {
+	let trimmed = url;
+	while (trimmed.endsWith('/')) {
+		trimmed = trimmed.slice(0, -1);
+	}
+	return trimmed;
 }

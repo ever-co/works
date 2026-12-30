@@ -12,6 +12,7 @@ import {
     IsOptional,
     IsString,
     IsUUID,
+    Matches,
     Max,
     MaxLength,
     Min,
@@ -25,9 +26,12 @@ import {
     TaskPriority,
     TaskStatus,
     type TaskActorType,
+    type TaskApprovalDecision,
+    type TaskReviewDecision,
     type TaskIsolationMode,
 } from '@ever-works/agent/tasks-domain';
 import { AcceptanceCheckDto, TaskExtraRepoDto } from '@ever-works/agent/dto';
+import { SentFileName } from '../common/sent-file-name.decorator';
 
 // Why every field carries `@ApiProperty`: the API build runs no
 // `@nestjs/swagger` CLI plugin, so a DTO field without an explicit decorator
@@ -37,6 +41,8 @@ import { AcceptanceCheckDto, TaskExtraRepoDto } from '@ever-works/agent/dto';
 // nullable unions because `string | null` reflects as `Object`.
 
 const TASK_ACTOR_TYPES: TaskActorType[] = ['user', 'agent'];
+const TASK_APPROVAL_DECISIONS: TaskApprovalDecision[] = ['approved', 'rejected'];
+const TASK_REVIEW_DECISIONS: TaskReviewDecision[] = ['approved', 'requested-changes'];
 const TASK_ISOLATION_MODES: TaskIsolationMode[] = ['on', 'off'];
 
 export class CreateTaskDto {
@@ -649,6 +655,44 @@ export class AddApproverDto {
     approverId: string;
 }
 
+export class TaskMentionCandidatesQueryDto {
+    @ApiPropertyOptional({ maxLength: 80, description: 'A part of a name or a short name.' })
+    @IsOptional()
+    @IsString()
+    @MaxLength(80)
+    q?: string;
+}
+
+export class DecideTaskApprovalDto {
+    @ApiProperty({
+        enum: TASK_APPROVAL_DECISIONS,
+        description: "The caller's own answer to the approval they were asked for.",
+    })
+    @IsIn(TASK_APPROVAL_DECISIONS)
+    decision: TaskApprovalDecision;
+}
+
+export class AnswerTaskReviewDto {
+    @ApiProperty({
+        enum: TASK_REVIEW_DECISIONS,
+        description:
+            "The caller's own answer to the review they were asked for. It is advice: only approvers hold a Task.",
+    })
+    @IsIn(TASK_REVIEW_DECISIONS)
+    state: TaskReviewDecision;
+
+    @ApiPropertyOptional({
+        maxLength: 8000,
+        description:
+            'What to change, required with `requested-changes`. The next run of the Task is given it.',
+    })
+    @ValidateIf((body: AnswerTaskReviewDto) => body.state === 'requested-changes')
+    @IsString()
+    @MaxLength(8000)
+    @Matches(/\S/, { message: 'feedback should say what to change' })
+    feedback?: string;
+}
+
 export class AddBlockerDto {
     @ApiProperty({ format: 'uuid' })
     @IsUUID()
@@ -669,6 +713,9 @@ export class AddAttachmentDto {
     @IsOptional()
     @IsIn(['initial', 'result'])
     role?: 'initial' | 'result';
+
+    @SentFileName()
+    filename?: string | null;
 }
 
 /** Schedule mode "Scheduled" — `POST /api/tasks/:id/schedule`. */
@@ -689,15 +736,19 @@ export class AddRelationDto {
 }
 
 export class TaskChatAttachmentDto {
-    @ApiProperty({ format: 'uuid' })
+    @ApiProperty({ format: 'uuid', description: "An upload of the Task's Work." })
     @IsUUID()
     uploadId: string;
+
+    @SentFileName()
+    filename?: string | null;
 }
 
 export class PostTaskChatDto {
     @ApiProperty({
         maxLength: 16 * 1024,
-        description: 'Message text; @mentions and [[kb]] tokens are parsed server-side.',
+        description:
+            'Message text; @mentions and [[kb]] tokens are parsed server-side. May be empty when files are sent.',
     })
     @IsString()
     @MaxLength(16 * 1024)
@@ -879,7 +930,10 @@ export class TaskBoardQueryDto {
     @IsUUID()
     goalId?: string;
 
-    @ApiPropertyOptional({ description: "'true' flattens sub-tasks into the columns" })
+    @ApiPropertyOptional({
+        description:
+            "'true' flattens sub-tasks into the columns; 'orphans' adds only those whose parent the filters leave out",
+    })
     @IsOptional()
     @IsString()
     includeSubtasks?: string;
@@ -888,6 +942,13 @@ export class TaskBoardQueryDto {
     @IsOptional()
     @IsString()
     includeTemplates?: string;
+
+    @ApiPropertyOptional({
+        description: "'true' also returns the recurring Tasks with their rhythm and next run",
+    })
+    @IsOptional()
+    @IsString()
+    includeRecurring?: string;
 
     @ApiPropertyOptional({ description: "'true' also shows Tasks a trigger keeps off the board" })
     @IsOptional()
@@ -898,6 +959,13 @@ export class TaskBoardQueryDto {
     @IsOptional()
     @IsString()
     includeCancelled?: string;
+
+    @ApiPropertyOptional({
+        description: "'true' keeps only Tasks with an open decision of the caller (My Decisions)",
+    })
+    @IsOptional()
+    @IsString()
+    waitingOnYou?: string;
 }
 
 /** Query for `GET /api/tasks/board/column` — one column, for "show more". */

@@ -327,7 +327,7 @@ screen. Held actions are filed but not yet executed._
 _Delivers spec FR-21 … FR-30: an action held by the ladder is stored verbatim, shown in
 **My Decisions**, and executed byte-for-byte exactly once on approval._
 
-- [ ] **T24. Proposal columns + migration.**
+- [x] **T24. Proposal columns + migration.**
       **Modify** `packages/agent/src/entities/agent-action-proposal.entity.ts` — add `category`,
       `railId`, `rung`, `payloadDigest`, `executionState` (default `'not_required'`), `executedAt`,
       `executionRunId`, `executionError`, `expiresAt`, `staleReason` per [plan §3.4](./plan.md).
@@ -342,8 +342,13 @@ _Delivers spec FR-21 … FR-30: an action held by the ladder is stored verbatim,
       `down()` drops the columns.
       **Test**: **modify** the existing proposal entity spec to assert the default keeps pre-existing
       rows at `not_required`.
+      _Shipped:_ `category`, `railId`, `rung`, `payloadDigest`, `executionState`, `executedAt`,
+      `executionError`, `expiresAt`, `remindedAt` and `staleReason`, with a plain index over
+      (`executionState`, `expiresAt`) that MySQL and SQLite can build too. Of the action types only
+      `publish` was added: messages use the existing `send_message`, and the other kinds are not
+      kept yet. `executionRunId` and `stoppedByRefusalId` were left out, nothing would write them.
 
-- [ ] **T25. Held-action service.**
+- [x] **T25. Held-action service.**
       **Create** `packages/agent/src/safety/held-action.service.ts` — `hold()` (store the resolved
       payload with credentials stripped, compute the digest, set `expiresAt = now + 14 days`,
       `executionState = 'pending'`), `markStale()`, `expire()`, `discardForRungOff()`.
@@ -352,8 +357,11 @@ _Delivers spec FR-21 … FR-30: an action held by the ladder is stored verbatim,
       **Test**: **create** `packages/agent/src/safety/__tests__/held-action.service.spec.ts` — raising
       a rung leaves holds held; lowering to `off` discards with a notice (FR-27); credentials never
       reach the stored payload (FR-21).
+      _Shipped:_ `packages/agent/src/agent-approvals/held-action.service.ts`, next to the proposals
+      it writes. The run loop calls `hold()` after the gate has answered, so the rail itself stays
+      free of writes. Kept are `sendEmail`, `notifyChannel`, `commitToRepo` and `openPullRequest`.
 
-- [ ] **T26. The executor dispatcher.**
+- [x] **T26. The executor dispatcher.**
       **Create** `packages/agent/src/tasks/held-action-execution-dispatcher.ts` (token + interface,
       leaf file, following `packages/agent/src/tasks/webhook-delivery-dispatcher.ts`) and
       `held-action-execution.types.ts`.
@@ -368,10 +376,14 @@ _Delivers spec FR-21 … FR-30: an action held by the ladder is stored verbatim,
       execution context that is never a DTO field, then stamps `executed`/`failed`. Returns an
       `{ ok, error }` envelope rather than throwing, matching
       `packages/tasks/src/tasks/trigger/run-plugin-operation.task.ts`.
+      _Shipped:_ `packages/agent/src/agents/held-action.executor.ts`, which listens to the decided
+      event in the API process, so there is no dispatcher and no background task. The claim is the
+      atomic update above. The gate runs again with `approvedByPerson`, which only answers the
+      ladder: pauses, limits, grants and rules still stop the action.
       **Test**: **create** `packages/agent/src/safety/__tests__/held-action-executor.spec.ts` — a
       second concurrent claim is a no-op; a digest mismatch refuses and never executes.
 
-- [ ] **T27. Approve executes.**
+- [x] **T27. Approve executes.**
       **Modify** `apps/api/src/agent-approvals/agent-approvals.controller.ts` and
       `packages/agent/src/agent-approvals/agent-approvals.service.ts` — after the existing status
       flip, dispatch `HELD_ACTION_EXECUTION_DISPATCHER` when `executionState = 'pending'`.
@@ -383,8 +395,11 @@ _Delivers spec FR-21 … FR-30: an action held by the ladder is stored verbatim,
       rows, already-decided rows still 409, and an unchanged response shape; **modify**
       `packages/agent/src/agent-approvals/__tests__/agent-approvals.service.spec.ts` for the service
       half.
+      _Shipped:_ approving through My Decisions, Home or the API runs the action. **Approve all**
+      skips kept actions, each needs its own look. When the branch moved since, the approval answers
+      409 with `held_action_changed` until it is sent again with `confirmedChange`.
 
-- [ ] **T28. Staleness and expiry sweeper.**
+- [x] **T28. Staleness and expiry sweeper.**
       **Create** `packages/tasks/src/tasks/trigger/held-action-sweeper.task.ts` — a `schedules.task`
       at `*/15 * * * *` marking `staleReason` from the four triggers of FR-26, warning at 7 days
       (`safety.heldActionExpiring`), and discarding at 14 days with a notice on the decision. Uses the
@@ -392,6 +407,12 @@ _Delivers spec FR-21 … FR-30: an action held by the ladder is stored verbatim,
       **Modify** `packages/tasks/src/tasks/trigger/index.ts`.
       **Done when**: a held row crosses each boundary exactly once and the sweeper is idempotent
       across overlapping ticks.
+      _Shipped:_ `apps/api/src/agent-approvals/held-action-sweep-cron.service.ts`, every 15 minutes
+      in the API under a lock of its own, so it needs no job runtime. After 7 days the decision is
+      unread again with one more notification, after 14 it is dropped with a notice. The pass also
+      drops what was switched off, starts an approved action its server never began, and closes one
+      that began more than an hour ago as failed, because it may have been done. `staleReason` is
+      set when the person approves: that is the moment a moved branch matters.
 
 - [ ] **T29. Notification event keys.**
       **Modify** the notification event-type registry consumed by
@@ -407,6 +428,9 @@ _Delivers spec FR-21 … FR-30: an action held by the ladder is stored verbatim,
       `WORKSPACE_CANCEL_IN_FLIGHT`, `SAFETY_HELD_ACTION_EXECUTED`, `SAFETY_REFUSAL_SUMMARY`.
       **No migration** — `actionType` is a free `varchar(50)`; the enum is a TypeScript-side
       constraint only.
+      _Shipped so far:_ `SAFETY_RUNG_CHANGED`, written by `AutonomyGrantService` for a changed and
+      for a withdrawn rung; `SAFETY_HELD_ACTION_EXECUTED` and `SAFETY_HELD_ACTION_FAILED`, written
+      by the executor. The other four wait for the parts that would write them.
       **Modify** the ladder and pause services to emit them via
       `packages/agent/src/activity-log/activity-log.service.ts`. Individual refusals emit **nothing**;
       only the hourly collapsed summary does (FR-68).
@@ -414,6 +438,8 @@ _Delivers spec FR-21 … FR-30: an action held by the ladder is stored verbatim,
       activity namespace.
 
 - [ ] **T31. The held decision card and the Rails block.**
+      _Shipped so far:_ the card, `apps/web/src/components/approvals/HeldActionCard.tsx`, in My
+      Decisions and in the approvals on Home. The **Rails** block of the run receipt is open.
       **Create** `apps/web/src/components/safety/HeldActionPanel.tsx` +
       `HeldActionPanel.unit.spec.tsx` rendering [spec §6.12](./spec.md) — why, the exact payload,
       expiry, and the stale variant with its second confirmation.

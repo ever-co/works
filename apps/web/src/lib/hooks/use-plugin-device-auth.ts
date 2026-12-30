@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { getPluginDeviceAuthStatus, startPluginDeviceAuth } from '@/app/actions/plugins';
 import type { PluginDeviceAuthStatus } from '@/lib/api/plugins-capabilities/device-auth';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 
 interface UsePluginDeviceAuthOptions {
     pluginId: string;
@@ -19,6 +20,7 @@ export function usePluginDeviceAuth({
     startErrorMessage,
     onActivate,
 }: UsePluginDeviceAuthOptions) {
+    const answerOf = useAnswerOf();
     const [status, setStatus] = useState<PluginDeviceAuthStatus | null>(initialStatus);
     const [error, setError] = useState<string | null>(null);
     const [isLoading, setIsLoading] = useState(false);
@@ -72,7 +74,7 @@ export function usePluginDeviceAuth({
         setError(null);
 
         try {
-            const result = await getPluginDeviceAuthStatus(pluginId);
+            const result = await answerOf(getPluginDeviceAuthStatus(pluginId), { canRepeat: true });
             if (!result.success || !result.data) {
                 setError(result.error || loadErrorMessage);
                 return null;
@@ -83,7 +85,7 @@ export function usePluginDeviceAuth({
         } finally {
             setIsLoading(false);
         }
-    }, [loadErrorMessage, openVerificationUri, pluginId]);
+    }, [answerOf, loadErrorMessage, openVerificationUri, pluginId]);
 
     const start = useCallback(async () => {
         setIsStarting(true);
@@ -91,7 +93,7 @@ export function usePluginDeviceAuth({
         handledVerificationUriRef.current = null;
 
         try {
-            const result = await startPluginDeviceAuth(pluginId);
+            const result = await answerOf(startPluginDeviceAuth(pluginId), { canRepeat: true });
             if (!result.success || !result.data) {
                 setError(result.error || startErrorMessage);
                 return null;
@@ -106,7 +108,7 @@ export function usePluginDeviceAuth({
         } finally {
             setIsStarting(false);
         }
-    }, [onActivate, openVerificationUri, pluginId, startErrorMessage]);
+    }, [answerOf, onActivate, openVerificationUri, pluginId, startErrorMessage]);
 
     useEffect(() => {
         if (!status?.pending) {

@@ -212,6 +212,19 @@ describe('AgentFleetSection — preferred node picker', () => {
         expect(screen.getByTestId('capabilities-fleet-node')).not.toBeDisabled();
     });
 
+    it('says that the choice was not saved when a production build hid the reason', async () => {
+        const user = userEvent.setup();
+        setFleetAgentAffinityAction.mockRejectedValue(
+            new Error('An error occurred in the Server Components render. The message is hidden.'),
+        );
+        renderSection();
+
+        await user.click(screen.getByTestId('capabilities-fleet-node'));
+        await user.click(screen.getByRole('option', { name: /Build server/ }));
+
+        await waitFor(() => expect(toastError).toHaveBeenCalledWith('saveFailed'));
+    });
+
     it('shows no hint while the bound node is online', () => {
         renderSection({ affinity: { available: true, nodeId: 'node-1' } });
         expect(screen.queryByTestId('capabilities-fleet-node-hint')).toBeNull();

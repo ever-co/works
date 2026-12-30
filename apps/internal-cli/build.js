@@ -10,7 +10,7 @@ async function buildCLI() {
     const tempDir = path.join(__dirname, 'temp-build');
     const packageJsonPath = path.join(__dirname, 'package.json');
 
-    // Clean build works
+    // Clean build folders
     await fs.remove(buildDir);
     await fs.remove(tempDir);
     await fs.ensureDir(buildDir);
@@ -72,6 +72,9 @@ async function buildCLI() {
 
             // class-transformer optional storage (used by @nestjs/mapped-types)
             'class-transformer/storage',
+
+            // Required by unzipper (below exceljs) inside its S3 reader only, which the CLI never calls
+            '@aws-sdk/client-s3',
 
             // Build Dependencies
             'fs-extra',
@@ -177,11 +180,11 @@ async function buildCLI() {
         await fs.copy(licensePath, path.join(buildDir, 'LICENSE'));
     }
 
-    // Clean up temporary work
+    // Clean up temporary folder
     await fs.remove(tempDir);
 
     console.log('CLI build completed successfully!');
-    console.log(`Output work: ${buildDir}`);
+    console.log(`Output folder: ${buildDir}`);
 }
 
 buildCLI().catch((error) => {

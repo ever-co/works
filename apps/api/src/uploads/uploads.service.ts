@@ -17,6 +17,7 @@ import type { WorkRepoResolver } from '@ever-works/github-storage-plugin';
 import type { OwnershipScope, UserUploadRepository } from '@ever-works/agent/database';
 import { getActiveStorageBackend } from './storage-backend.factory';
 import { ScopeContextService } from '../scope/scope-context.service';
+import { readObjectWithin } from './read-object-within';
 
 /**
  * DI token for the optional `UserUploadRepository`. The UploadsModule provides
@@ -199,6 +200,13 @@ const ALL_VALID_EXTS = [
     'xml',
     'yaml',
 ];
+
+/**
+ * `<sha256>.<ext>` for a file sent through the API, `<uuid>.<ext>` for one the browser sent
+ * straight to the storage.
+ */
+const STORED_UPLOAD_FILENAME =
+    /^(?:[0-9a-f]{64}|[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12})(?:\.[a-z0-9]{1,8})?$/;
 
 const DEFAULT_MAX_SIZE = 5 * 1024 * 1024; // 5 MiB images
 const DEFAULT_MAX_FILE_SIZE = 25 * 1024 * 1024; // 25 MiB non-image files
@@ -532,12 +540,54 @@ export class UploadsService {
         }
 
         const declared = (file.mimetype || '').toLowerCase();
+        const content = this.acceptedContent(file.buffer, declared);
+        const hash = createHash('sha256').update(file.buffer).digest('hex');
+        const filename = `${hash}.${content.ext}`;
+        const backend = await this.getBackend();
+        const workId = opts?.workId;
+        if (workId !== undefined) this.assertValidWorkId(workId);
+        const { key } = await backend.putObject({
+            buffer: file.buffer,
+            filename,
+            mimeType: content.storedMime,
+            size: file.size,
+            ownerId: userId,
+            ...(workId ? { workId } : {}),
+        });
+        await this.recordUpload({
+            userId,
+            sha256: hash,
+            key,
+            originalFilename: file.originalname,
+            mimeType: declared,
+            fileSize: file.size,
+            workId,
+            ownershipScope: opts?.ownershipScope,
+        });
+        const url = workId
+            ? `/api/uploads/${encodeURIComponent(userId)}/${filename}?workId=${encodeURIComponent(workId)}`
+            : `/api/uploads/${encodeURIComponent(userId)}/${filename}`;
+        return {
+            id: hash,
+            url,
+            filename,
+            size: file.size,
+            mimeType: declared, // echo declared MIME so Office docs read as such
+            hash,
+            key,
+        };
+    }
 
+    /**
+     * What bytes of a declared Content-Type are stored as. Refuses a type that is not accepted
+     * and bytes that are not what they are declared to be.
+     */
+    private acceptedContent(buffer: Buffer, declared: string): { storedMime: string; ext: string } {
         // Branch 1: binary type with a known magic-byte signature.
         // Includes images (delegated to the same path as saveImage for
         // uniformity) plus PDF / ZIP / gzip / Office Open XML.
         if (ALLOWED_FILE_BINARY_MIME.has(declared)) {
-            const sniffed = this.sniffMagicBytes(file.buffer);
+            const sniffed = this.sniffMagicBytes(buffer);
             if (!sniffed) {
                 throw new BadRequestException({
                     status: 'error',
@@ -563,44 +613,10 @@ export class UploadsService {
                     )} does not match the file's magic bytes`,
                 });
             }
-            const hash = createHash('sha256').update(file.buffer).digest('hex');
-            const filename = `${hash}.${sniffed.ext}`;
-            const backend = await this.getBackend();
-            const workId = opts?.workId;
-            if (workId !== undefined) this.assertValidWorkId(workId);
             // For Office files the storage type is the ZIP (under-the-hood
             // format); the response echoes the declared MIME so the UI can
             // still show "Word document", not "ZIP archive".
-            const { key } = await backend.putObject({
-                buffer: file.buffer,
-                filename,
-                mimeType: sniffed.mime,
-                size: file.size,
-                ownerId: userId,
-                ...(workId ? { workId } : {}),
-            });
-            await this.recordUpload({
-                userId,
-                sha256: hash,
-                key,
-                originalFilename: file.originalname,
-                mimeType: declared,
-                fileSize: file.size,
-                workId,
-                ownershipScope: opts?.ownershipScope,
-            });
-            const url = workId
-                ? `/api/uploads/${encodeURIComponent(userId)}/${filename}?workId=${encodeURIComponent(workId)}`
-                : `/api/uploads/${encodeURIComponent(userId)}/${filename}`;
-            return {
-                id: hash,
-                url,
-                filename,
-                size: file.size,
-                mimeType: declared, // echo declared MIME so Office docs read as such
-                hash,
-                key,
-            };
+            return { storedMime: sniffed.mime, ext: sniffed.ext };
         }
 
         // Branch 2: text-like declared MIME (no magic bytes to sniff).
@@ -609,7 +625,7 @@ export class UploadsService {
         // mapped from the declared MIME.
         const textExt = TEXT_LIKE_MIMES.get(declared);
         if (textExt) {
-            if (!looksLikeUtf8Text(file.buffer)) {
+            if (!looksLikeUtf8Text(buffer)) {
                 throw new BadRequestException({
                     status: 'error',
                     code: 'NotTextContent',
@@ -618,41 +634,7 @@ export class UploadsService {
                     )} but the buffer is not valid UTF-8 text (NUL bytes or invalid encoding)`,
                 });
             }
-            const hash = createHash('sha256').update(file.buffer).digest('hex');
-            const filename = `${hash}.${textExt}`;
-            const backend = await this.getBackend();
-            const workId = opts?.workId;
-            if (workId !== undefined) this.assertValidWorkId(workId);
-            const { key } = await backend.putObject({
-                buffer: file.buffer,
-                filename,
-                mimeType: declared,
-                size: file.size,
-                ownerId: userId,
-                ...(workId ? { workId } : {}),
-            });
-            await this.recordUpload({
-                userId,
-                sha256: hash,
-                key,
-                originalFilename: file.originalname,
-                mimeType: declared,
-                fileSize: file.size,
-                workId,
-                ownershipScope: opts?.ownershipScope,
-            });
-            const url = workId
-                ? `/api/uploads/${encodeURIComponent(userId)}/${filename}?workId=${encodeURIComponent(workId)}`
-                : `/api/uploads/${encodeURIComponent(userId)}/${filename}`;
-            return {
-                id: hash,
-                url,
-                filename,
-                size: file.size,
-                mimeType: declared,
-                hash,
-                key,
-            };
+            return { storedMime: declared, ext: textExt };
         }
 
         throw new BadRequestException({
@@ -727,6 +709,44 @@ export class UploadsService {
             ? 'application/octet-stream'
             : rawMimeType;
         return { buffer: result.buffer, mimeType };
+    }
+
+    /** The name under which the active storage keeps this person's upload, or null when the id is not theirs. */
+    async ownUploadFilename(userId: string, uploadId: string): Promise<string | null> {
+        this.assertValidUserId(userId);
+        const filename = uploadId.split('/').at(-1) ?? '';
+        if (!STORED_UPLOAD_FILENAME.test(filename)) return null;
+        const backend = await this.getBackend();
+        const key = this.keyOf(backend, userId, filename);
+        const plainKey = `${userId}/${filename}`;
+        const isOwn = uploadId === key || uploadId === plainKey;
+        return isOwn ? filename : null;
+    }
+
+    /**
+     * An upload's bytes, checked like a new upload. A direct-to-storage upload never passed the
+     * API, so neither its size nor its content was checked before.
+     */
+    async readCheckedUpload(userId: string, filename: string, declared: string): Promise<Buffer> {
+        this.assertValidUserId(userId);
+        if (!STORED_UPLOAD_FILENAME.test(filename)) {
+            throw new BadRequestException({
+                status: 'error',
+                code: 'InvalidFilename',
+                message: 'Invalid filename',
+            });
+        }
+        const maxFileSize = Number(process.env.UPLOADS_FILE_MAX_BYTES) || DEFAULT_MAX_FILE_SIZE;
+        const backend = await this.getBackend();
+        const key = this.keyOf(backend, userId, filename);
+        const buffer = await readObjectWithin(backend, key, maxFileSize);
+        this.acceptedContent(buffer, declared);
+        return buffer;
+    }
+
+    private keyOf(backend: IStoragePlugin, userId: string, filename: string): string {
+        if (backend.deriveKey) return backend.deriveKey(userId, filename);
+        return `${userId}/${filename}`;
     }
 
     private sniffMagicBytes(buf: Buffer): { mime: string; ext: string } | null {

@@ -48,6 +48,8 @@ export const AGENT_ENTITY_NAMES: ReadonlyArray<string> = [
     // Self-serve account deletion — the email-link token and the PII-free audit record.
     'AccountDeletionRequest',
     'ActivityLog',
+    // Live Feed (AW-04) — how far each person has seen it, one mark per scope.
+    'FeedReadState',
     // Safety rails (AW-24) — one stored rung per (scope, kind of work).
     'AutonomyGrant',
     // Agents/Skills/Tasks (PR #1019) ──
@@ -81,6 +83,8 @@ export const AGENT_ENTITY_NAMES: ReadonlyArray<string> = [
     'ComposioTriggerSubscription',
     // Agent computers — live views of an Agent's Node
     'ComputerSession',
+    // Earlier versions of the instruction files (AW-07)
+    'ContextFileRevision',
     'Conversation',
     'ConversationMessage',
     // Named Conversations — a person or an Agent taking part in one
@@ -280,6 +284,7 @@ export const AGENT_ENTITY_NAMES: ReadonlyArray<string> = [
     'UpstreamPullRequest',
     'UsageLedgerEntry',
     'User',
+    'UserHomePreference',
     'UserNotificationCategoryMute',
     'UserNotificationPreference',
     'UserNotificationSubscription',

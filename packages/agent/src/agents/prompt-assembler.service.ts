@@ -3,6 +3,7 @@ import type { Agent } from '../entities/agent.entity';
 // Dependency-free helper (skills subpath): renders the one-line
 // `files: name (kind, size); …` manifest for a skill's companion files.
 import { renderSkillFileManifestLine } from '../skills/skill-invocation';
+import { attachedFileLines, attachedFilesBlock, type AttachedFile } from '../utils/attached-files';
 import { defuseFenceLookalikes, fenceUntrustedContent } from '../utils/untrusted-content';
 
 /**
@@ -111,8 +112,15 @@ export interface AssembleInput {
     kind: AgentRunKind;
     /** Filled when kind = task or chat. The Task body / new chat message. */
     immediateInput?: string;
+    /** The files sent with `immediateInput`. The Agent is told about them, not given them. */
+    attachedFiles?: readonly AttachedFile[];
     /** Conversation context for task / chat runs. Newest last. */
-    conversationContext?: Array<{ author: string; body: string; createdAt?: string }>;
+    conversationContext?: Array<{
+        author: string;
+        body: string;
+        createdAt?: string;
+        files?: readonly AttachedFile[];
+    }>;
     /** Resolved active skills (Phase 9 will source this from SkillBindingRepository.resolveActive). */
     skills?: Array<{
         slug: string;
@@ -154,103 +162,150 @@ export interface AssembledPrompt {
     truncations: AssemblyTruncation[];
 }
 
+/** One section of the system message before it is measured. */
+interface PromptSection {
+    name: PromptSegmentName;
+    heading: string;
+    text: string | null | undefined;
+}
+
+export interface SegmentMeasurement {
+    name: PromptSegmentName;
+    heading: string;
+    /** The whole section. */
+    text: string;
+    tokens: number;
+    /** The section's own limit. `null` when only the limit of the whole message applies. */
+    capTokens: number | null;
+    /** What the section's own limit leaves of it. Empty when there is nothing to say. */
+    rendered: string;
+    /** Characters at the start of `text` that no run reads, whichever limit cuts them off. */
+    skippedCharacters: number;
+}
+
+export interface PromptMeasurement {
+    segments: SegmentMeasurement[];
+    systemMessage: string;
+    /** The message before the limit of the whole message. */
+    tokens: number;
+    capTokens: number;
+    /** Characters at the start of the message that its limit cuts off. */
+    skippedCharacters: number;
+}
+
 @Injectable()
 export class PromptAssemblerService {
     private readonly logger = new Logger(PromptAssemblerService.name);
 
     assemble(input: AssembleInput): AssembledPrompt {
-        const truncations: AssemblyTruncation[] = [];
-        const segments: AssembledPrompt['segments'] = [];
-
-        // Per-Agent skill-context override beats the default cap.
-        const skillsCap = input.agent.maxSkillContextTokens ?? SEGMENT_TOKEN_CAPS.skills ?? 4000;
-        const effectiveCaps: Record<PromptSegmentName, number | null> = {
-            ...SEGMENT_TOKEN_CAPS,
-            skills: skillsCap,
-        };
-
-        const pushSegment = (name: PromptSegmentName, raw: string | null | undefined): string => {
-            if (!raw || raw.trim().length === 0) {
-                segments.push({ name, tokens: 0, included: false });
-                return '';
-            }
-            const cap = effectiveCaps[name];
-            const tokens = estimateTokens(raw);
-            if (cap !== null && tokens > cap) {
-                const truncated = truncateTailFirst(raw, cap);
-                truncations.push({
-                    segment: name,
-                    capTokens: cap,
-                    originalTokens: tokens,
-                    truncatedTokens: estimateTokens(truncated),
-                });
-                segments.push({ name, tokens: estimateTokens(truncated), included: true });
-                return truncated;
-            }
-            segments.push({ name, tokens, included: true });
-            return raw;
-        };
-
-        const operatingLoopBody = this.resolveOperatingLoop(input);
-        const toolsBody = this.renderToolsBlock(input);
-        const skillsBody = this.renderSkillsBlock(input);
-        const advancedPromptsBody = this.renderAdvancedPromptsBlock(input);
-        const scopeContextBody = this.renderScopeContextBlock(input);
-        const activityBody = this.renderActivityBlock(input);
-        const runsBody = this.renderRunsBlock(input);
-        const outputContractBody = this.renderOutputContractBlock(input);
-
-        const parts: string[] = [];
-        const add = (
-            heading: string,
-            name: PromptSegmentName,
-            body: string | null | undefined,
-        ): void => {
-            const rendered = pushSegment(name, body);
-            if (rendered) {
-                parts.push(`# ${heading}\n${rendered}`);
-            }
-        };
-
-        add('IDENTITY (SOUL.md)', 'identity', input.agent.soulMd);
-        add('ROLE (AGENTS.md)', 'role', input.agent.agentsMd);
-        add('CAPABILITIES', 'capabilities', input.agent.capabilities);
-        add('OPERATING LOOP', 'operating-loop', operatingLoopBody);
-        add('TOOLS', 'tools', toolsBody);
-        add('ACTIVE SKILLS', 'skills', skillsBody);
-        add('WORK ADVANCED PROMPTS', 'scope-advanced-prompts', advancedPromptsBody);
-        add('SCOPE CONTEXT', 'scope-context', scopeContextBody);
-        add('RECENT ACTIVITY', 'recent-activity', activityBody);
-        add('RECENT RUNS', 'recent-runs', runsBody);
-        add('OUTPUT CONTRACT', 'output-contract', outputContractBody);
-
-        let systemMessage = parts.join('\n\n');
+        const measured = this.measure(input);
+        const segments = measured.segments.map((segment) => ({
+            name: segment.name,
+            tokens: estimateTokens(segment.rendered),
+            included: segment.rendered !== '',
+        }));
+        const truncations = measured.segments.flatMap(truncationOf);
 
         // Enforce the overall TOTAL_SYSTEM_TOKEN_TARGET as a final
         // safety net — uncapped segments (identity / role) can
         // individually fit but their sum might still blow the budget.
-        const totalNow = estimateTokens(systemMessage);
-        if (totalNow > TOTAL_SYSTEM_TOKEN_TARGET) {
-            const before = totalNow;
-            systemMessage = truncateTailFirst(systemMessage, TOTAL_SYSTEM_TOKEN_TARGET);
+        if (measured.tokens > measured.capTokens) {
             truncations.push({
                 segment: 'identity', // attributed to the first uncapped segment for visibility
-                capTokens: TOTAL_SYSTEM_TOKEN_TARGET,
-                originalTokens: before,
-                truncatedTokens: estimateTokens(systemMessage),
+                capTokens: measured.capTokens,
+                originalTokens: measured.tokens,
+                truncatedTokens: estimateTokens(measured.systemMessage),
             });
         }
 
         const userMessage = this.buildUserMessage(input);
 
         return {
-            systemMessage,
+            systemMessage: measured.systemMessage,
             userMessage,
-            totalSystemTokens: estimateTokens(systemMessage),
+            totalSystemTokens: estimateTokens(measured.systemMessage),
             totalUserTokens: estimateTokens(userMessage),
             segments,
             truncations,
         };
+    }
+
+    /**
+     * Write the system message and say how much of each section is in it. A run takes the message
+     * from here and the Instructions tab takes the numbers, so the two always agree.
+     */
+    measure(input: AssembleInput): PromptMeasurement {
+        // Per-Agent skill-context override beats the default cap.
+        const skillsCap = input.agent.maxSkillContextTokens ?? SEGMENT_TOKEN_CAPS.skills ?? 4000;
+        const caps: Record<PromptSegmentName, number | null> = {
+            ...SEGMENT_TOKEN_CAPS,
+            skills: skillsCap,
+        };
+        const segments = this.sectionsOf(input).map(({ name, heading, text }) =>
+            measureSection(name, heading, text ?? '', caps[name]),
+        );
+
+        const message = segments
+            .filter((segment) => segment.rendered !== '')
+            .map((segment) => `${headingLine(segment)}${segment.rendered}`)
+            .join(SECTION_SEPARATOR);
+        const tokens = estimateTokens(message);
+        if (tokens <= TOTAL_SYSTEM_TOKEN_TARGET) {
+            return {
+                segments,
+                systemMessage: message,
+                tokens,
+                capTokens: TOTAL_SYSTEM_TOKEN_TARGET,
+                skippedCharacters: 0,
+            };
+        }
+
+        const skippedCharacters = message.length - TOTAL_SYSTEM_TOKEN_TARGET * CHARACTERS_PER_TOKEN;
+        return {
+            segments: skipStartOfMessage(segments, skippedCharacters),
+            systemMessage: truncateTailFirst(message, TOTAL_SYSTEM_TOKEN_TARGET),
+            tokens,
+            capTokens: TOTAL_SYSTEM_TOKEN_TARGET,
+            skippedCharacters,
+        };
+    }
+
+    /** The sections in the order of {@link PROMPT_SEGMENTS}. */
+    private sectionsOf(input: AssembleInput): PromptSection[] {
+        const { agent } = input;
+        return [
+            { name: 'identity', heading: 'IDENTITY (SOUL.md)', text: agent.soulMd },
+            { name: 'role', heading: 'ROLE (AGENTS.md)', text: agent.agentsMd },
+            { name: 'capabilities', heading: 'CAPABILITIES', text: agent.capabilities },
+            {
+                name: 'operating-loop',
+                heading: 'OPERATING LOOP',
+                text: this.resolveOperatingLoop(input),
+            },
+            { name: 'tools', heading: 'TOOLS', text: this.renderToolsBlock(input) },
+            { name: 'skills', heading: 'ACTIVE SKILLS', text: this.renderSkillsBlock(input) },
+            {
+                name: 'scope-advanced-prompts',
+                heading: 'WORK ADVANCED PROMPTS',
+                text: this.renderAdvancedPromptsBlock(input),
+            },
+            {
+                name: 'scope-context',
+                heading: 'SCOPE CONTEXT',
+                text: this.renderScopeContextBlock(input),
+            },
+            {
+                name: 'recent-activity',
+                heading: 'RECENT ACTIVITY',
+                text: this.renderActivityBlock(input),
+            },
+            { name: 'recent-runs', heading: 'RECENT RUNS', text: this.renderRunsBlock(input) },
+            {
+                name: 'output-contract',
+                heading: 'OUTPUT CONTRACT',
+                text: this.renderOutputContractBlock(input),
+            },
+        ];
     }
 
     private resolveOperatingLoop(input: AssembleInput): string | null {
@@ -406,6 +461,8 @@ export class PromptAssemblerService {
                             : input.immediateInput,
                     );
                 }
+                const files = attachedFilesBlock(input.attachedFiles);
+                if (files) parts.push(files);
                 const ctx = input.conversationContext ?? [];
                 if (ctx.length > 0) {
                     // Security (prompt-injection hardening): turns can come
@@ -425,6 +482,7 @@ export class PromptAssemblerService {
                         parts.push(
                             `<message index="${i}" author="${author}" at="${createdAt}">`,
                             body,
+                            ...turnFileLines(m.files),
                             '</message>',
                         );
                     });
@@ -437,6 +495,76 @@ export class PromptAssemblerService {
 
 // ── Helpers ────────────────────────────────────────────────────────
 
+const EARLIER_FILES_LEAD =
+    'Files sent with this message (names only, the getAttachedFile tool opens them):';
+
+/** The files of an earlier message, for the end of its `<message>` block. */
+function turnFileLines(files: readonly AttachedFile[] | undefined): string[] {
+    const lines = attachedFileLines(files).map(neutralizeTurnField);
+    if (lines.length === 0) return [];
+    return [EARLIER_FILES_LEAD, ...lines];
+}
+
+/** {@link estimateTokens} counts this many characters as one token. */
+const CHARACTERS_PER_TOKEN = 4;
+
+const SECTION_SEPARATOR = '\n\n';
+
+function headingLine(segment: Pick<SegmentMeasurement, 'heading'>): string {
+    return `# ${segment.heading}\n`;
+}
+
+function measureSection(
+    name: PromptSegmentName,
+    heading: string,
+    text: string,
+    capTokens: number | null,
+): SegmentMeasurement {
+    const section = { name, heading, text, capTokens };
+    if (text.trim().length === 0) {
+        return { ...section, tokens: 0, rendered: '', skippedCharacters: 0 };
+    }
+    const tokens = estimateTokens(text);
+    if (capTokens === null || tokens <= capTokens) {
+        return { ...section, tokens, rendered: text, skippedCharacters: 0 };
+    }
+    const skippedCharacters = text.length - capTokens * CHARACTERS_PER_TOKEN;
+    return { ...section, tokens, rendered: truncateTailFirst(text, capTokens), skippedCharacters };
+}
+
+/** The cut a section's own limit makes, or nothing. */
+function truncationOf(segment: SegmentMeasurement): AssemblyTruncation[] {
+    const { name, tokens, capTokens, rendered } = segment;
+    if (capTokens === null || tokens <= capTokens) return [];
+    return [
+        {
+            segment: name,
+            capTokens,
+            originalTokens: tokens,
+            truncatedTokens: estimateTokens(rendered),
+        },
+    ];
+}
+
+/**
+ * Tell each section what it loses when the first `cut` characters of the whole message go: all of
+ * the first sections, the start of the one the cut falls into, nothing of the ones after it.
+ */
+function skipStartOfMessage(segments: SegmentMeasurement[], cut: number): SegmentMeasurement[] {
+    let position = 0;
+    return segments.map((segment) => {
+        if (segment.rendered === '') return segment;
+        const start = position + headingLine(segment).length;
+        position = start + segment.rendered.length + SECTION_SEPARATOR.length;
+        const lost = Math.min(Math.max(0, cut - start), segment.rendered.length);
+        // `rendered` starts with a note when the section's own limit cut it already.
+        const kept = segment.text.length - segment.skippedCharacters;
+        const noteLength = segment.rendered.length - kept;
+        const lostText = Math.max(0, lost - noteLength);
+        return { ...segment, skippedCharacters: segment.skippedCharacters + lostText };
+    });
+}
+
 /**
  * Phase-7 v1 token estimator — char-count / 4. Good enough for budget
  * gates within ~20% of real tokenization for English Markdown. Phase 7
@@ -445,7 +573,11 @@ export class PromptAssemblerService {
  */
 export function estimateTokens(text: string): number {
     if (!text) return 0;
-    return Math.ceil(text.length / 4);
+    return tokensForCharacters(text.length);
+}
+
+export function tokensForCharacters(characters: number): number {
+    return Math.ceil(characters / CHARACTERS_PER_TOKEN);
 }
 
 /**
@@ -453,7 +585,7 @@ export function estimateTokens(text: string): number {
  * drop the BEGINNING. Spec §2 wording: "newest preserved, oldest cut."
  */
 export function truncateTailFirst(text: string, capTokens: number): string {
-    const capChars = capTokens * 4;
+    const capChars = capTokens * CHARACTERS_PER_TOKEN;
     if (text.length <= capChars) return text;
     const sliceFrom = text.length - capChars;
     return `[…truncated ${text.length - capChars} chars…]\n${text.slice(sliceFrom)}`;

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { environmentsAPI, type Environment } from '@/lib/api/environments';
+import { loadErrorText } from '@/lib/api/load-error-text';
 import { EnvironmentsSettings } from '@/components/settings/EnvironmentsSettings';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -24,7 +25,7 @@ export default async function EnvironmentsSettingsPage() {
     try {
         initialEnvironments = await environmentsAPI.list();
     } catch (error) {
-        loadError = error instanceof Error ? error.message : 'Failed to load environments';
+        loadError = await loadErrorText(error);
     }
 
     return <EnvironmentsSettings initialEnvironments={initialEnvironments} loadError={loadError} />;

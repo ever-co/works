@@ -1,6 +1,8 @@
 import { BadRequestException, ConflictException, NotFoundException } from '@nestjs/common';
 import {
     AgentExportService,
+    COPY_MEMBERSHIPS_NOT_SAVED_WARNING,
+    MEMBERSHIPS_NOT_SAVED_WARNING,
     SCHEDULE_KEPT_WARNING,
     SCHEDULE_NOT_IMPORTED_WARNING,
     SCHEDULE_TOO_LONG_KEPT_WARNING,
@@ -14,7 +16,7 @@ import {
     AgentScope,
     AgentStatus,
 } from '../../entities/agent.entity';
-import type { Agent } from '../../entities/agent.entity';
+import type { Agent, AgentTarget } from '../../entities/agent.entity';
 import { ActivityActionType } from '../../entities/activity-log.types';
 import { computeNextHeartbeat } from '../heartbeat-cron';
 
@@ -78,9 +80,14 @@ describe('AgentExportService', () => {
 
     beforeEach(() => {
         agents = {
-            findById: jest.fn(),
+            // The Agent that the last look for a slug found.
+            findById: jest.fn(async () => {
+                const lastLook = agents.findByUserIdAndSlug.mock.results.at(-1);
+                return (await lastLook?.value) ?? null;
+            }),
             findByIdAndUser: jest.fn(),
             findByUserIdAndSlug: jest.fn(),
+            findNamesInScope: jest.fn(async () => []),
             create: jest.fn(),
             updateById: jest.fn(),
         };
@@ -133,6 +140,36 @@ describe('AgentExportService', () => {
             agents.findByIdAndUser.mockResolvedValueOnce(makeAgent());
             const env = await svc.exportOne('u1', 'src-a');
             expect('memoryRecallEnabled' in env.model).toBe(false);
+        });
+
+        it('leaves every id of the workspace out of a portable file', async () => {
+            agents.findByIdAndUser.mockResolvedValueOnce(
+                makeAgent({
+                    targets: [{ type: 'work', id: 'work-1' }],
+                    avatarMode: AgentAvatarMode.IMAGE,
+                    avatarImageUploadId: 'upload-1',
+                }),
+            );
+
+            const env = await svc.exportOne('u1', 'src-a', undefined, { portable: true });
+
+            const text = JSON.stringify(env);
+            for (const id of ['src-a', 'u1', 'work-1', 'upload-1']) {
+                expect(text).not.toContain(`"${id}"`);
+            }
+            expect('targets' in env.runtime).toBe(false);
+            expect(env.avatar.mode).toBe(AgentAvatarMode.INITIALS);
+            expect(env.files.soulMd).toBe('# Who I am\nThe boss.');
+        });
+
+        it('refuses a portable file with a key in the capabilities text', async () => {
+            const withKey = makeAgent({ capabilities: `Use sk-ant-${'a1B2'.repeat(12)}` });
+            agents.findByIdAndUser.mockResolvedValue(withKey);
+
+            await expect(
+                svc.exportOne('u1', 'src-a', undefined, { portable: true }),
+            ).rejects.toThrow(BadRequestException);
+            await expect(svc.exportOne('u1', 'src-a')).resolves.toBeDefined();
         });
     });
 
@@ -298,6 +335,90 @@ describe('AgentExportService', () => {
                 'existing-ceo',
                 expect.objectContaining({ soulMd: '# Hi' }),
             );
+        });
+
+        it('keeps the assignments of an overwritten Agent when the file carries none', async () => {
+            const existing = makeAgent({
+                id: 'existing-ceo',
+                targets: [{ type: 'work', id: 'work-1' }],
+            });
+            agents.findByUserIdAndSlug.mockResolvedValueOnce(existing);
+            agents.findByIdAndUser.mockResolvedValueOnce(existing);
+            const env = baseEnvelope();
+            delete env.runtime.targets;
+
+            await svc.importOne('u1', env, { onConflict: 'overwrite' });
+
+            const [, patch] = agents.updateById.mock.calls[0];
+            expect('targets' in patch).toBe(false);
+        });
+
+        describe('the teams an overwritten Agent belongs to', () => {
+            const SPRING = { type: 'mission', id: 'mission-spring' } as const;
+
+            function overwriteWith(targets: AgentExportEnvelope['runtime']['targets']) {
+                const existing = makeAgent({ id: 'existing-ceo' });
+                agents.findByUserIdAndSlug.mockResolvedValueOnce(existing);
+                agents.findByIdAndUser.mockResolvedValueOnce(existing);
+                const env = baseEnvelope();
+                env.runtime.targets = targets;
+                return svc.importOne('u1', env, { onConflict: 'overwrite' });
+            }
+
+            it('follow the file', async () => {
+                const res = await overwriteWith([SPRING, { type: 'wildcard' }] as AgentTarget[]);
+
+                expect(memberships.replaceForAgent).toHaveBeenCalledWith('existing-ceo', [
+                    { targetType: 'mission', targetId: 'mission-spring' },
+                ]);
+                expect(res).toMatchObject({ warnings: [], leftOut: [] });
+            });
+
+            it('are left with an empty list, and stay when the file names none', async () => {
+                await overwriteWith([]);
+                expect(memberships.replaceForAgent).toHaveBeenCalledWith('existing-ceo', []);
+
+                memberships.replaceForAgent.mockClear();
+                await overwriteWith(undefined);
+                expect(memberships.replaceForAgent).not.toHaveBeenCalled();
+            });
+
+            it('are named in the result when they could not be saved', async () => {
+                memberships.replaceForAgent.mockRejectedValueOnce(new Error('timeout'));
+
+                const res = await overwriteWith([SPRING]);
+
+                expect(res.conflictResolution).toBe('overwritten');
+                expect(res.warnings).toEqual([MEMBERSHIPS_NOT_SAVED_WARNING]);
+                expect(res.leftOut).toEqual(['memberships']);
+            });
+        });
+
+        it('does not tell to replace the Agent a renamed copy was kept apart from', async () => {
+            agents.findByUserIdAndSlug
+                .mockResolvedValueOnce(makeAgent({ id: 'existing-ceo' }))
+                .mockResolvedValueOnce(null);
+            agents.create.mockResolvedValueOnce(makeAgent({ id: 'new-a', slug: 'ceo-2' }));
+            memberships.replaceForAgent.mockRejectedValueOnce(new Error('timeout'));
+            const env = baseEnvelope();
+            env.runtime.targets = [{ type: 'mission', id: 'mission-spring' }];
+
+            const res = await svc.importOne('u1', env, { onConflict: 'rename' });
+
+            expect(res.conflictResolution).toBe('renamed');
+            expect(res.warnings).toEqual([COPY_MEMBERSHIPS_NOT_SAVED_WARNING]);
+            expect(res.leftOut).toEqual(['memberships']);
+        });
+
+        it('creates an Agent without assignments from a file that carries none', async () => {
+            agents.findByUserIdAndSlug.mockResolvedValue(null);
+            agents.create.mockResolvedValueOnce(makeAgent({ id: 'new-a' }));
+            const env = baseEnvelope();
+            delete env.runtime.targets;
+
+            await svc.importOne('u1', env);
+
+            expect(agents.create).toHaveBeenCalledWith(expect.objectContaining({ targets: null }));
         });
 
         describe('a schedule with no upcoming time', () => {
@@ -726,9 +847,99 @@ describe('AgentExportService', () => {
             });
         });
 
+        describe('Agents whose names give one slug', () => {
+            const PLAN = { name: 'План 2026', slug: 'agent-0123456789' };
+            const REPORT = { name: 'Отчёт 2026', slug: '-2026' };
+            let rows: Agent[];
+
+            beforeEach(() => {
+                rows = [];
+                agents.findNamesInScope.mockImplementation(async () => rows);
+                agents.findById.mockImplementation(async (id: string) =>
+                    rows.find((row) => row.id === id),
+                );
+                agents.findByUserIdAndSlug.mockImplementation(
+                    async (_user: string, _scope: string, slug: string) =>
+                        rows.find((row) => row.slug === slug) ?? null,
+                );
+                agents.create.mockImplementation(async (data: Partial<Agent>) => {
+                    const row = makeAgent({ ...data, id: `new-${rows.length}` });
+                    rows.push(row);
+                    return row;
+                });
+            });
+
+            function importSkipping(identity: { name: string; slug: string }) {
+                const envelope = baseEnvelope();
+                Object.assign(envelope.identity, identity);
+                return svc.importOne('u1', envelope, { onConflict: 'skip' });
+            }
+
+            it.each([
+                ['the first one first', [REPORT, PLAN]],
+                ['the second one first', [PLAN, REPORT]],
+            ])('come in once each, %s', async (_order, file) => {
+                for (const identity of file) {
+                    await importSkipping(identity);
+                }
+                for (const identity of file) {
+                    await expect(importSkipping(identity)).rejects.toThrow(ConflictException);
+                }
+
+                expect(rows.map(({ name, slug }) => ({ name, slug }))).toEqual(file);
+            });
+
+            it('are known by their names when the account made them in the other order', async () => {
+                rows.push(
+                    makeAgent({ id: 'a1', name: PLAN.name, slug: '-2026' }),
+                    makeAgent({ id: 'a2', name: REPORT.name, slug: 'agent-9876543210' }),
+                );
+
+                await expect(importSkipping(PLAN)).rejects.toThrow(ConflictException);
+                await expect(importSkipping(REPORT)).rejects.toThrow(ConflictException);
+            });
+
+            it('are known by their names when an older version gave them another slug', async () => {
+                const name = 'Отчёт 2026 (imported)';
+                rows.push(makeAgent({ id: 'a1', name, slug: '-2026-imported' }));
+
+                await expect(importSkipping({ name, slug: '-2026-2' })).rejects.toThrow(
+                    ConflictException,
+                );
+            });
+
+            it('overwrites the one with the same name, not the one with the same slug', async () => {
+                rows.push(
+                    makeAgent({ id: 'a1', name: PLAN.name, slug: '-2026' }),
+                    makeAgent({ id: 'a2', name: REPORT.name, slug: 'agent-9876543210' }),
+                );
+                agents.findByIdAndUser.mockImplementation(async (id: string) =>
+                    rows.find((row) => row.id === id),
+                );
+                const envelope = baseEnvelope();
+                Object.assign(envelope.identity, REPORT);
+
+                await svc.importOne('u1', envelope, { onConflict: 'overwrite' });
+
+                expect(agents.updateById).toHaveBeenCalledTimes(1);
+                expect(agents.updateById).toHaveBeenCalledWith('a2', expect.anything());
+            });
+
+            it('keep their names, also in Latin letters', async () => {
+                rows.push(makeAgent({ id: 'a1', name: 'C++ Reviewer', slug: 'c-reviewer' }));
+
+                await importSkipping({ name: 'C# Reviewer', slug: 'agent-0123456789' });
+
+                expect(rows[1].name).toBe('C# Reviewer');
+                expect(rows[1].slug).toMatch(/^agent-[0-9a-f]{10}$/);
+            });
+        });
+
         describe('isImportSlugTaken', () => {
             it('is true when the account has an Agent with the slug the name gives', async () => {
-                agents.findByUserIdAndSlug.mockResolvedValueOnce(makeAgent());
+                agents.findByUserIdAndSlug.mockResolvedValueOnce(
+                    makeAgent({ name: 'Harbor Writer', slug: 'harbor-writer' }),
+                );
                 const envelope = baseEnvelope();
                 envelope.identity.name = 'Harbor Writer';
                 envelope.identity.slug = 'writer';
@@ -738,6 +949,8 @@ describe('AgentExportService', () => {
                     'u1',
                     AgentScope.TENANT,
                     'harbor-writer',
+                    {},
+                    undefined,
                 );
             });
 
@@ -761,6 +974,73 @@ describe('AgentExportService', () => {
                 await expect(
                     svc.importOne('u1', baseEnvelope(), { onConflict: 'skip' }),
                 ).rejects.toThrow(ConflictException);
+            });
+
+            it('is false for a Work Agent, which an account import refuses, without a lookup', async () => {
+                agents.findByUserIdAndSlug.mockResolvedValue(makeAgent());
+                const envelope = baseEnvelope();
+                envelope.identity.scope = AgentScope.WORK;
+
+                await expect(svc.isImportSlugTaken('u1', envelope)).resolves.toBe(false);
+                expect(agents.findByUserIdAndSlug).not.toHaveBeenCalled();
+                await expect(svc.importOne('u1', envelope, { onConflict: 'skip' })).rejects.toThrow(
+                    BadRequestException,
+                );
+            });
+        });
+
+        describe('accountImportSlugOf', () => {
+            it('gives the slug the name gives', () => {
+                const envelope = baseEnvelope();
+                envelope.identity.name = 'Harbor Writer (imported)';
+                envelope.identity.slug = 'harbor-writer-2';
+
+                expect(svc.accountImportSlugOf(envelope)).toBe('harbor-writer-imported');
+            });
+
+            it.each(['メモ', 'Новый помощник'])('keeps the exported slug of "%s"', (name) => {
+                const envelope = baseEnvelope();
+                envelope.identity.name = name;
+                envelope.identity.slug = 'agent-0123456789';
+
+                expect(svc.accountImportSlugOf(envelope)).toBe('agent-0123456789');
+            });
+
+            it('keeps two Agents apart whose names give one slug', () => {
+                const slugs = ['-2026', 'agent-0123456789'].map((slug, index) => {
+                    const envelope = baseEnvelope();
+                    envelope.identity.name = ['Отчёт 2026', 'План 2026'][index];
+                    envelope.identity.slug = slug;
+                    return svc.accountImportSlugOf(envelope);
+                });
+
+                expect(slugs).toEqual(['-2026', 'agent-0123456789']);
+            });
+
+            it.each(['', '-'])('gives a name of its own when the file says "%s"', (slug) => {
+                const envelope = baseEnvelope();
+                envelope.identity.name = 'メモ';
+                envelope.identity.slug = slug;
+
+                expect(svc.accountImportSlugOf(envelope)).toMatch(/^agent-[0-9a-f]{10}$/);
+            });
+
+            it('gives none for an envelope that is not valid', () => {
+                const envelope = {
+                    ...baseEnvelope(),
+                    version: 2,
+                } as unknown as AgentExportEnvelope;
+
+                expect(svc.accountImportSlugOf(envelope)).toBeNull();
+            });
+
+            it('gives none for an Agent that belonged to a Mission, an Idea or a Work', () => {
+                for (const scope of [AgentScope.MISSION, AgentScope.IDEA, AgentScope.WORK]) {
+                    const envelope = baseEnvelope();
+                    envelope.identity.scope = scope;
+
+                    expect(svc.accountImportSlugOf(envelope)).toBeNull();
+                }
             });
         });
     });

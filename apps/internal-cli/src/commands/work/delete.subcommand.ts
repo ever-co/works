@@ -2,6 +2,11 @@ import { SubCommand, CommandRunner } from 'nest-commander';
 import chalk from 'chalk';
 import ora from 'ora';
 import inquirer from 'inquirer';
+import {
+    deleteRepositoryQuestions,
+    describeKeptRepositories,
+    type WorkRepositoryNames,
+} from '@ever-works/cli-shared';
 import { WorkRepository, UserRepository } from '@ever-works/agent/database';
 import { WorkLifecycleService } from '@ever-works/agent/services';
 import { WorkPromptService } from './work-prompt.service';
@@ -10,7 +15,7 @@ import { handleCliError } from './error';
 
 @SubCommand({
     name: 'delete',
-    description: 'Delete a work and its repositories',
+    description: 'Delete a Work and its repositories',
 })
 export class DeleteSubCommand extends CommandRunner {
     constructor(
@@ -43,12 +48,18 @@ export class DeleteSubCommand extends CommandRunner {
 
             console.log(
                 chalk.green(
-                    `\n✓ Selected work: ${this.workPrompt.formatSelectedWork(work, role, isShared)}`,
+                    `\n✓ Selected Work: ${this.workPrompt.formatSelectedWork(work, role, isShared)}`,
                 ),
             );
 
+            const repositoryNames = {
+                data: `${work.getRepoOwner()}/${work.getDataRepo()}`,
+                markdown: `${work.getRepoOwner('work')}/${work.getMainRepo()}`,
+                website: `${work.getRepoOwner('website')}/${work.getWebsiteRepo()}`,
+            } satisfies WorkRepositoryNames;
+
             // Prompt for deletion options
-            const deleteOptions = await this.promptDeleteOptions();
+            const deleteOptions = await this.promptDeleteOptions(repositoryNames);
 
             // Show what will be deleted
             console.log(chalk.cyan('\n--- Deletion Summary ---'));
@@ -57,15 +68,13 @@ export class DeleteSubCommand extends CommandRunner {
 
             const repositoriesToDelete: string[] = [];
             if (deleteOptions.delete_data_repository) {
-                repositoriesToDelete.push(`${work.getRepoOwner()}/${work.getDataRepo()}`);
+                repositoriesToDelete.push(repositoryNames.data);
             }
             if (deleteOptions.delete_markdown_repository) {
-                repositoriesToDelete.push(`${work.getRepoOwner('work')}/${work.getMainRepo()}`);
+                repositoriesToDelete.push(repositoryNames.markdown);
             }
             if (deleteOptions.delete_website_repository) {
-                repositoriesToDelete.push(
-                    `${work.getRepoOwner('website')}/${work.getWebsiteRepo()}`,
-                );
+                repositoriesToDelete.push(repositoryNames.website);
             }
 
             if (repositoriesToDelete.length > 0) {
@@ -91,7 +100,7 @@ export class DeleteSubCommand extends CommandRunner {
                 {
                     type: 'confirm',
                     name: 'proceed',
-                    message: 'Are you absolutely sure you want to delete this work?',
+                    message: 'Are you absolutely sure you want to delete this Work?',
                     default: false,
                 },
             ]);
@@ -122,7 +131,7 @@ export class DeleteSubCommand extends CommandRunner {
             }
 
             // Perform deletion
-            const spinner = ora('Deleting work and repositories...').start();
+            const spinner = ora('Deleting Work and repositories...').start();
 
             try {
                 const user = await this.userRepository.createOrGetLocalUser();
@@ -153,38 +162,29 @@ export class DeleteSubCommand extends CommandRunner {
                         console.log(chalk.gray(`  • ${repo}`));
                     });
                 }
+
+                const keptRepositories = describeKeptRepositories(result.kept_repositories);
+                if (keptRepositories.length > 0) {
+                    console.log(chalk.gray('\nKept repositories:'));
+                    keptRepositories.forEach((line) => {
+                        console.log(chalk.gray(`  • ${line}`));
+                    });
+                }
             } catch (error) {
                 spinner.stop();
                 throw error;
             }
         } catch (error) {
-            handleCliError(error, 'Failed to delete work');
+            handleCliError(error, 'Failed to delete Work');
             process.exit(1);
         }
     }
 
-    private async promptDeleteOptions() {
+    private async promptDeleteOptions(repositoryNames: WorkRepositoryNames) {
         console.log(chalk.cyan('\n--- Deletion Options ---'));
 
         const answers = await inquirer.prompt([
-            {
-                type: 'confirm',
-                name: 'delete_data_repository',
-                message: 'Delete data repository?',
-                default: true,
-            },
-            {
-                type: 'confirm',
-                name: 'delete_markdown_repository',
-                message: 'Delete markdown repository?',
-                default: true,
-            },
-            {
-                type: 'confirm',
-                name: 'delete_website_repository',
-                message: 'Delete website repository?',
-                default: true,
-            },
+            ...deleteRepositoryQuestions(repositoryNames, true),
             {
                 type: 'input',
                 name: 'reason',
@@ -199,9 +199,9 @@ export class DeleteSubCommand extends CommandRunner {
         ]);
 
         return {
-            delete_data_repository: answers.delete_data_repository,
-            delete_markdown_repository: answers.delete_markdown_repository,
-            delete_website_repository: answers.delete_website_repository,
+            delete_data_repository: answers.delete_data_repository ?? false,
+            delete_markdown_repository: answers.delete_markdown_repository ?? false,
+            delete_website_repository: answers.delete_website_repository ?? false,
             reason: answers.reason.trim() || undefined,
         };
     }

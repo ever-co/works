@@ -30,6 +30,8 @@ Nothing else in the platform talks to a disk or a bucket directly. The API resol
 
 Anonymous uploads mint an anonymous user inline and inherit that user's lifetime (`ANONYMOUS_USER_TTL_DAYS`, default 3 days). When the anonymous-user cleanup schedule reaps the user, the backend's `deleteAllByOwner` sweeps the objects under that owner prefix.
 
+The visitor's account in the app is a different one from the account of these uploads. `POST /api/uploads/files-note`, called with the token of the uploads, answers a signed note for up to 10 of them that is valid for one hour. `POST /api/works/quick-create` takes it as `filesNote`: the API checks each file as if it had been uploaded to the Knowledge Base, adds it there, and lets the first generation read it. The answer names the files that could not be added.
+
 ### Two upload spines, one backend
 
 Uploads are booked into two different tables. The account-scoped spine records `user_uploads` rows — prompt-composer and entity attachments, Memory files, Skill files, every `POST /api/uploads*` route. The Work-scoped spine records `work_knowledge_uploads` rows — Knowledge Base originals, and the Agent avatar images that point at them by id.

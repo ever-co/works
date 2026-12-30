@@ -11,6 +11,8 @@ import {
 import { Link } from '@/i18n/navigation';
 import { DAY_AND_TIME, useDateTimeText } from '@/components/ui/show-datetime';
 import { ROUTES } from '@/lib/constants';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 import {
     loadNotificationMatrix,
     resetNotificationMatrix,
@@ -31,6 +33,7 @@ import { MatrixGroup } from './MatrixGroup';
 import { MatrixRow, type RowState } from './MatrixRow';
 import { QuietHoursRow } from './QuietHoursRow';
 import { ResetDefaultsDialog } from './ResetDefaultsDialog';
+import { TestEmailButton } from './TestEmailButton';
 
 /** Clicks on one row inside this window collapse into one write carrying the final positions. */
 export const MATRIX_SAVE_DEBOUNCE_MS = 400;
@@ -86,6 +89,7 @@ const UNKNOWN_CHANNEL = /unknown or unauthorized notification channel/i;
  */
 export function NotificationMatrix({ initialMatrix }: { initialMatrix: NotificationMatrixDto }) {
     const t = useTranslations('notifications-v2.preferences');
+    const answerOf = useAnswerOf();
     const dateTimeText = useDateTimeText();
 
     const [matrix, setMatrix] = useState<NotificationMatrixDto>(initialMatrix);
@@ -111,6 +115,7 @@ export function NotificationMatrix({ initialMatrix }: { initialMatrix: Notificat
     const gridRef = useRef<HTMLDivElement>(null);
 
     const email = matrix.email;
+    const offersTestEmail = email.availability !== 'not-configured' && email.hasAddress !== false;
     const { visible, overflow } = useMemo(
         () => splitColumns(matrix.columns, matrix.limits.maxColumns),
         [matrix.columns, matrix.limits.maxColumns],
@@ -159,12 +164,12 @@ export function NotificationMatrix({ initialMatrix }: { initialMatrix: Notificat
     }, []);
 
     const refetch = useCallback(async () => {
-        const result = await loadNotificationMatrix();
+        const result = await answerOf(loadNotificationMatrix(), { canRepeat: true });
         if (result.success && result.data) {
             applyServerMatrix(result.data);
         }
         return result.success;
-    }, [applyServerMatrix]);
+    }, [answerOf, applyServerMatrix]);
 
     /** Show a row as saved with `saved` as the value the server stored. */
     const showSaved = useCallback(
@@ -289,7 +294,13 @@ export function NotificationMatrix({ initialMatrix }: { initialMatrix: Notificat
     const unmute = useCallback(
         async (event: NotificationMatrixEventDto) => {
             if (!event.muteCategory) return;
-            const result = await unmuteNotificationCategory(event.muteCategory);
+            const result = await answerOf(unmuteNotificationCategory(event.muteCategory), {
+                canRepeat: true,
+            });
+            if (isLostAnswer(result)) {
+                setRowState(event.key, { status: 'failed', message: result.error });
+                return;
+            }
             if (!result.success) {
                 setRowState(event.key, { status: 'failed' });
                 return;
@@ -304,7 +315,7 @@ export function NotificationMatrix({ initialMatrix }: { initialMatrix: Notificat
                 ),
             }));
         },
-        [setRowState],
+        [answerOf, setRowState],
     );
 
     // Refetch and reconcile after the page was away long enough to be stale.
@@ -383,8 +394,12 @@ export function NotificationMatrix({ initialMatrix }: { initialMatrix: Notificat
 
     const confirmReset = () => {
         startReset(async () => {
-            const result = await resetNotificationMatrix();
+            const result = await answerOf(resetNotificationMatrix(), { canRepeat: true });
             setResetOpen(false);
+            if (isLostAnswer(result)) {
+                setBanner(result.error);
+                return;
+            }
             if (!result.success) {
                 setBanner(t('errors.load'));
                 return;
@@ -494,10 +509,11 @@ export function NotificationMatrix({ initialMatrix }: { initialMatrix: Notificat
                 })}
             </div>
 
-            <footer className="text-sm">
+            <footer className="flex flex-wrap items-start justify-between gap-x-6 gap-y-2 text-sm">
                 <Link href={ROUTES.DASHBOARD_SETTINGS_CHANNELS} className="text-primary underline">
                     {t('links.connectChannel')}
                 </Link>
+                {offersTestEmail && <TestEmailButton />}
             </footer>
 
             <div aria-live="polite" role="status" className="sr-only">

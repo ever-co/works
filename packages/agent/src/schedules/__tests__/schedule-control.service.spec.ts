@@ -7,7 +7,7 @@ import {
 import { ScheduleControlService, parseScheduleId } from '../schedule-control.service';
 import { buildScheduleControls } from '../schedule-controls';
 import type { ScheduleView } from '../schedule-view.types';
-import { ActivityActionType } from '../../entities/activity-log.types';
+import { ActivityActionType, ActivityStatus } from '../../entities/activity-log.types';
 
 const CTX = { userId: 'user-1', tenantId: 'tenant-1', organizationId: 'org-1' };
 const SCOPE = { tenantId: 'tenant-1', organizationId: 'org-1' };
@@ -50,6 +50,14 @@ function build(rows: ScheduleView[]) {
         }),
         pauseRecurrence: jest.fn().mockResolvedValue({}),
         resumeRecurrence: jest.fn().mockResolvedValue({}),
+        duplicateRecurrence: jest
+            .fn()
+            .mockResolvedValue({ id: 'task-2', title: 'Morning inbox scan (copy)' }),
+        reassignRecurrence: jest.fn().mockResolvedValue({
+            changed: true,
+            previousAgentIds: ['agent-1'],
+            agentName: 'Nora',
+        }),
     };
     const agents = {
         getOne: jest.fn().mockResolvedValue({}),
@@ -72,6 +80,12 @@ function build(rows: ScheduleView[]) {
         resume: jest.fn().mockResolvedValue({}),
     };
     const activityLog = { log: jest.fn().mockResolvedValue({}) };
+    const workSchedules = {
+        runUpdate: jest.fn().mockResolvedValue(undefined),
+        pauseUpdates: jest.fn().mockResolvedValue(undefined),
+        resumeUpdates: jest.fn().mockResolvedValue(undefined),
+        syncData: jest.fn().mockResolvedValue({ outcome: 'skipped', reason: 'retry-backoff' }),
+    };
     const service = new ScheduleControlService(
         schedules as never,
         tasks as never,
@@ -81,9 +95,12 @@ function build(rows: ScheduleView[]) {
         missions as never,
         inboundTriggers as never,
         activityLog as never,
+        undefined,
+        workSchedules as never,
     );
     return {
         service,
+        workSchedules,
         schedules,
         tasks,
         agents,
@@ -116,6 +133,80 @@ describe('ScheduleControlService', () => {
         );
         await expect(service.pause(CTX, 'garbage')).rejects.toBeInstanceOf(BadRequestException);
         expect(tasks.pauseRecurrence).not.toHaveBeenCalled();
+    });
+
+    describe('duplicate and reassign', () => {
+        it('copies a recurring Task and writes one activity entry with the copy', async () => {
+            const { service, tasks, activityLog } = build([
+                view({}),
+                view({ id: 'recurring_task:task-2', ownerId: 'task-2' }),
+            ]);
+            const result = await service.duplicate(CTX, 'recurring_task:task-1');
+            expect(tasks.duplicateRecurrence).toHaveBeenCalledWith('user-1', 'task-1', SCOPE);
+            expect(result).toMatchObject({
+                id: 'recurring_task:task-2',
+                name: 'Morning inbox scan (copy)',
+                ownerLink: '/tasks/task-2',
+                schedule: { ownerId: 'task-2' },
+            });
+            expect(activityLog.log).toHaveBeenCalledTimes(1);
+            expect(activityLog.log.mock.calls[0][0]).toMatchObject({
+                userId: 'user-1',
+                actionType: ActivityActionType.SCHEDULE_DUPLICATED,
+                details: {
+                    control: 'duplicate',
+                    scheduleId: 'recurring_task:task-1',
+                    after: { scheduleId: 'recurring_task:task-2', status: 'paused' },
+                },
+            });
+        });
+
+        it('hands it to another Agent and records who had it before', async () => {
+            const { service, tasks, activityLog } = build([view({ agentName: 'Max' })]);
+            await service.reassign(CTX, 'recurring_task:task-1', 'agent-2');
+            expect(tasks.reassignRecurrence).toHaveBeenCalledWith(
+                'user-1',
+                'task-1',
+                'agent-2',
+                SCOPE,
+            );
+            expect(activityLog.log).toHaveBeenCalledTimes(1);
+            expect(activityLog.log.mock.calls[0][0]).toMatchObject({
+                actionType: ActivityActionType.SCHEDULE_REASSIGNED,
+                details: {
+                    before: { agentIds: ['agent-1'], agentName: 'Max' },
+                    after: { agentIds: ['agent-2'], agentName: 'Nora' },
+                },
+            });
+
+            tasks.reassignRecurrence.mockResolvedValueOnce({
+                changed: false,
+                previousAgentIds: ['agent-2'],
+                agentName: 'Nora',
+            });
+            await service.reassign(CTX, 'recurring_task:task-1', 'agent-2');
+            expect(activityLog.log).toHaveBeenCalledTimes(1);
+        });
+
+        it('refuses every other source, and a schedule that is not yours', async () => {
+            const heartbeat = view({
+                id: 'agent_heartbeat:agent-1',
+                sourceType: 'agent_heartbeat',
+            });
+            const command = view({ id: 'node_schedule:cmd-1', sourceType: 'node_schedule' });
+            const { service, tasks } = build([heartbeat, command]);
+            for (const { id } of [heartbeat, command]) {
+                const copy = await service.duplicate(CTX, id).catch((err) => err);
+                expect(copy.getResponse()).toMatchObject({ code: 'SCHEDULE_NOT_DUPLICABLE' });
+                const move = await service.reassign(CTX, id, 'agent-2').catch((err) => err);
+                expect(move.getResponse()).toMatchObject({ code: 'SCHEDULE_NOT_REASSIGNABLE' });
+            }
+            await expect(
+                service.duplicate(CTX, 'recurring_task:someone-else'),
+            ).rejects.toBeInstanceOf(NotFoundException);
+            expect(tasks.duplicateRecurrence).not.toHaveBeenCalled();
+            expect(tasks.reassignRecurrence).not.toHaveBeenCalled();
+        });
     });
 
     describe('run now', () => {
@@ -279,6 +370,111 @@ describe('ScheduleControlService', () => {
             });
             const workError = await service.pause(CTX, work.id).catch((err) => err);
             expect(workError.getResponse()).toMatchObject({ reasonKey: 'managedOnWork' });
+        });
+    });
+
+    describe('the schedules of a Work', () => {
+        const update = (over: Partial<ScheduleView> = {}) =>
+            view({
+                id: 'work_schedule:w-1',
+                sourceType: 'work_schedule',
+                ownerType: 'work',
+                ownerId: 'w-1',
+                ownerLink: '/works/w-1/generator/schedule',
+                ...over,
+            });
+        const ACTOR = { userId: 'user-1' };
+
+        it('runs, pauses and resumes a content update through the Work and records it there', async () => {
+            const active = update();
+            const paused = update({ status: 'paused', enabled: false });
+            const { service, schedules, workSchedules, activityLog } = build([active]);
+
+            const result = await service.runNow(CTX, active.id);
+            expect(workSchedules.runUpdate).toHaveBeenCalledWith('w-1', ACTOR);
+            expect(result).toEqual({
+                kind: 'work-update',
+                scheduleId: active.id,
+                workId: 'w-1',
+                ownerLink: '/works/w-1/generator/schedule',
+                nextRunAt: active.nextRunAt,
+            });
+            expect(activityLog.log).toHaveBeenLastCalledWith(
+                expect.objectContaining({
+                    actionType: ActivityActionType.SCHEDULE_EXECUTED,
+                    workId: 'w-1',
+                }),
+            );
+
+            schedules.findOne.mockResolvedValueOnce(active).mockResolvedValueOnce(paused);
+            expect((await service.pause(CTX, active.id)).status).toBe('paused');
+            expect(workSchedules.pauseUpdates).toHaveBeenCalledWith('w-1', ACTOR);
+
+            schedules.findOne.mockResolvedValueOnce(paused).mockResolvedValueOnce(active);
+            expect((await service.resume(CTX, active.id)).status).toBe('active');
+            expect(workSchedules.resumeUpdates).toHaveBeenCalledWith('w-1', ACTOR);
+        });
+
+        it('answers and records why an update did not start', async () => {
+            const active = update();
+            const { service, workSchedules, activityLog } = build([active]);
+            workSchedules.runUpdate.mockResolvedValue({
+                reason: 'plan',
+                record: 'Entitlement check failed',
+                message: 'Not started: the plan does not cover this schedule. It is paused now.',
+            });
+
+            expect(await service.runNow(CTX, active.id)).toEqual({
+                kind: 'work-update',
+                scheduleId: active.id,
+                workId: 'w-1',
+                ownerLink: '/works/w-1/generator/schedule',
+                nextRunAt: null,
+                skipped: 'plan',
+            });
+            expect(activityLog.log).toHaveBeenCalledTimes(1);
+            expect(activityLog.log).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    actionType: ActivityActionType.SCHEDULE_EXECUTED,
+                    action: 'schedule.not_started',
+                    status: ActivityStatus.CANCELLED,
+                    details: expect.objectContaining({ reason: 'plan' }),
+                }),
+            );
+        });
+
+        it('syncs the data of a Work now and hands on what the sync answered', async () => {
+            const sync = view({
+                id: 'data_sync:w-1',
+                sourceType: 'data_sync',
+                ownerType: 'work',
+                ownerId: 'w-1',
+                ownerLink: '/works/w-1',
+            });
+            const { service, workSchedules, activityLog } = build([sync]);
+            await expect(service.runNow(CTX, sync.id)).resolves.toEqual({
+                kind: 'data-sync',
+                scheduleId: sync.id,
+                workId: 'w-1',
+                ownerLink: '/works/w-1',
+                outcome: 'skipped',
+                reason: 'retry-backoff',
+            });
+            expect(workSchedules.syncData).toHaveBeenCalledWith('w-1', ACTOR);
+            // The sync writes its own entry.
+            expect(activityLog.log).not.toHaveBeenCalled();
+        });
+
+        it('does nothing for a person who may only look at the Work', async () => {
+            const row = update();
+            row.controls = buildScheduleControls({ ...row, workReadOnly: true });
+            const { service, workSchedules } = build([row]);
+            for (const attempt of [service.runNow(CTX, row.id), service.pause(CTX, row.id)]) {
+                const error = await attempt.catch((err) => err);
+                expect(error.getResponse()).toMatchObject({ reasonKey: 'workReadOnly' });
+            }
+            expect(workSchedules.runUpdate).not.toHaveBeenCalled();
+            expect(workSchedules.pauseUpdates).not.toHaveBeenCalled();
         });
     });
 

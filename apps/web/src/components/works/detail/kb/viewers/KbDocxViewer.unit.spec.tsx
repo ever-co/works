@@ -186,11 +186,28 @@ describe('KbDocxViewerCanvas', () => {
             expect(screen.getByTestId('kb-docx-error')).toBeTruthy();
         });
         const err = screen.getByTestId('kb-docx-error');
-        expect(err.textContent).toContain('HTTP 503');
+        expect(err.textContent).toContain('renderFailedWithoutReason');
+        expect(err.textContent).not.toContain('HTTP');
         const link = err.querySelector('a') as HTMLAnchorElement;
         expect(link.href).toBe('https://files.example/x.docx');
         expect(link.getAttribute('download')).toBe('x.docx');
         expect(convertMock).not.toHaveBeenCalled();
+    });
+
+    it('shows no browser text when the connection was lost', async () => {
+        const fetchMock = vi.fn().mockRejectedValue(new TypeError('Failed to fetch'));
+        const { KbDocxViewerCanvas } = await import('./KbDocxViewerCanvas');
+        render(
+            <KbDocxViewerCanvas
+                url="https://files.example/x.docx"
+                filename="x.docx"
+                fetchImpl={fetchMock as unknown as typeof fetch}
+            />,
+        );
+
+        const err = await screen.findByTestId('kb-docx-error');
+        expect(err.textContent).toContain('renderFailedWithoutReason');
+        expect(err.textContent).not.toContain('Failed to fetch');
     });
 
     it('strips disallowed tags before rendering the HTML', async () => {

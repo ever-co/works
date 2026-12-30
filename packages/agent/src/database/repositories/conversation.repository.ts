@@ -1,7 +1,7 @@
 import { BadRequestException, Injectable } from '@nestjs/common';
 import { DISPLAY_ONLY_CONTEXT, hasDisplayOnlyContext } from '@ever-works/contracts';
 import { InjectRepository } from '@nestjs/typeorm';
-import { In, Raw, Repository, type FindOptionsWhere } from 'typeorm';
+import { In, IsNull, Not, Raw, Repository, type FindOptionsWhere } from 'typeorm';
 import type { QueryDeepPartialEntity } from 'typeorm/query-builder/QueryPartialEntity';
 import type {
     ConversationAttachmentRef,
@@ -240,12 +240,17 @@ export class ConversationRepository {
 
     async appendMessage(input: AppendMessageInput): Promise<ConversationMessage> {
         if (hasDisplayOnlyContext(input)) throw new BadRequestException();
-        const message = this.messageRepo.create(withLegacyAuthor(withStorableContent(input)));
+        // Explicit millisecond `createdAt`, as `insertMessage` does: the stream
+        // pages with a millisecond cursor, which a column default does not match.
+        const now = new Date();
+        const message = this.messageRepo.create({
+            ...withLegacyAuthor(withStorableContent(input)),
+            createdAt: now,
+        });
         const saved = await this.messageRepo.save(message);
 
         // Touch the conversation's updatedAt — and its last activity, which
         // named-Conversation lists order by.
-        const now = new Date();
         await this.conversationRepo.update(input.conversationId, {
             updatedAt: now,
             lastMessageAt: now,
@@ -604,6 +609,18 @@ export class ConversationRepository {
             .take(limit)
             .getMany();
         return rows.reverse();
+    }
+
+    /** The last `limit` messages that carry a file, newest first. */
+    async findMessagesWithAttachments(
+        conversationId: string,
+        limit: number,
+    ): Promise<ConversationMessage[]> {
+        return this.messageRepo.find({
+            where: { conversationId, attachments: Not(IsNull()) },
+            order: { createdAt: 'DESC', id: 'DESC' },
+            take: limit,
+        });
     }
 
     async findMessageById(

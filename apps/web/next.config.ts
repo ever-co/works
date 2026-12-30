@@ -151,6 +151,10 @@ const nextConfig: NextConfig = {
             },
         ],
     },
+    // `exceljs` brings `unzipper`, which requires `@aws-sdk/client-s3` inside one function nothing here calls. The web
+    // app does not install that SDK, so a server bundle that takes `exceljs` in cannot be built. The browser gets the
+    // prebuilt file of `exceljs`, which has no `unzipper` in it.
+    serverExternalPackages: ['exceljs'],
     webpack(config, { isServer, webpack }) {
         if (isServer) config.plugins.push(pageOwnersFirst(webpack));
         return config;

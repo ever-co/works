@@ -90,10 +90,13 @@ function renderPicker(props: Partial<React.ComponentProps<typeof WorkSelect>> = 
     );
 }
 
-/** Option values once the picker has loaded (it is disabled while loading). */
+/**
+ * Option values once the picker has loaded (it is disabled while loading). Looked up again each
+ * time: with more than one page of Works, a field with a search takes the place of the `Select`.
+ */
 async function offered(): Promise<string[]> {
+    await waitFor(() => expect(screen.getByTestId('picker')).not.toBeDisabled());
     const select = screen.getByTestId('picker');
-    await waitFor(() => expect(select).not.toBeDisabled());
     return Array.from(select.querySelectorAll('option')).map((o) => o.getAttribute('value') ?? '');
 }
 

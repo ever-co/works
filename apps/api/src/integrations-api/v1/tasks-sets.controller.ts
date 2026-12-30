@@ -85,9 +85,11 @@ type Response = { setHeader(name: string, value: string): unknown };
  * The PUT-set routes of a task (EW-P1-4, contract v1 B.6): each takes the FULL
  * set and answers the task DTO. The difference against the current set goes
  * through the same `TasksService` edge methods as the app, so every edge
- * change keeps its validation (actors in the task's tenant, no blocker cycles
- * — `422`) and records its own child event (`task.assignee.*`,
- * `task.watcher.*`, `task.block.*`, `task.relation.*`).
+ * change keeps its validation (actors in the task's tenant) and records its own
+ * child event (`task.assignee.*`, `task.watcher.*`, `task.block.*`,
+ * `task.relation.*`). One check is the app's alone: it refuses a blocker that
+ * already waits for the task, while a sync writes one task at a time and passes
+ * through that state when it turns a link around.
  */
 @ApiTags('Integrations API v1')
 @Controller('api/integrations/v1/tasks/:id')
@@ -163,7 +165,11 @@ export class IntegrationTaskSetsController {
 
     @Put('watchers')
     @RequireScopes('tasks:write')
-    @ApiOperation({ summary: "Set the task's watchers (the full set of user ids)" })
+    @ApiOperation({
+        summary: "Set the task's watchers (the full set of user ids)",
+        description:
+            'People who watch by their own choice are kept, and the answer lists them too. Everybody else who is not in the set stops watching.',
+    })
     async watchers(
         @CurrentUser() user: AuthenticatedUser,
         @Param('id', ParseUUIDPipe) id: string,
@@ -178,7 +184,9 @@ export class IntegrationTaskSetsController {
                 (row) => row.userId,
             );
             const wanted = [...new Set(dto.userIds)];
-            for (const userId of current.filter((existing) => !wanted.includes(existing))) {
+            const byChoice = await this.tasks.listWatchersByChoice(user.userId, id, scope);
+            const kept = new Set([...wanted, ...byChoice]);
+            for (const userId of current.filter((existing) => !kept.has(existing))) {
                 await this.tasks.removeWatcher(user.userId, id, userId, scope);
             }
             for (const userId of wanted.filter((next) => !current.includes(next))) {
@@ -208,7 +216,7 @@ export class IntegrationTaskSetsController {
             }
             const have = rows.map((block) => block.blockedByTaskId);
             for (const blocker of wanted.filter((next) => !have.includes(next))) {
-                await this.tasks.addBlocker(user.userId, id, blocker, scope);
+                await this.tasks.addBlocker(user.userId, id, blocker, scope, { allowCycle: true });
             }
         });
         return this.answer(user, organizationId, id, res);

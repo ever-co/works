@@ -292,4 +292,14 @@ describe('ClaimForm', () => {
             expect(note).toHaveClass('text-text-secondary', 'dark:text-text-secondary-dark');
         });
     });
+
+    it('stays on the invitation when the connection is lost', async () => {
+        acceptClaim.mockRejectedValue(new TypeError('Failed to fetch'));
+        renderForm();
+        const accept = screen.getByRole('button');
+        await userEvent.click(accept);
+
+        expect(await screen.findByText(messages.api.errors.noAnswer)).toBeInTheDocument();
+        expect(accept).toBeEnabled();
+    });
 });

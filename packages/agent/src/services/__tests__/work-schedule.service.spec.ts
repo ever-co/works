@@ -6,6 +6,7 @@ import { BadRequestException } from '@nestjs/common';
 import { WorkScheduleService } from '../work-schedule.service';
 import { ImportSourceTypeEnum } from '@src/dto/import-work.dto';
 import { REPOSITORY_WORK_REFUSAL } from '@src/works/repository-work-guard';
+import { WorkSchedulePauseReason } from '@src/entities/work-schedule.entity';
 import {
     WorkScheduleBillingMode,
     WorkScheduleCadence,
@@ -717,5 +718,197 @@ describe('WorkScheduleService', () => {
         expect(workRepository.update).not.toHaveBeenCalled();
         expect(dataGeneratorService.getConfig).not.toHaveBeenCalled();
         expect(eventEmitter.emit).not.toHaveBeenCalled();
+    });
+
+    describe('a schedule whose rhythm the plan no longer includes', () => {
+        const storedHourly = {
+            id: 'schedule-1',
+            workId: work.id,
+            userId: user.id,
+            cadence: WorkScheduleCadence.HOURLY,
+            billingMode: WorkScheduleBillingMode.SUBSCRIPTION,
+            status: WorkScheduleStatus.ACTIVE,
+            nextRunAt: new Date('2026-12-28T19:00:00.000Z'),
+            maxFailureBeforePause: 3,
+            alwaysCreatePullRequest: false,
+            providerOverrides: { pipeline: 'removed-pipeline' },
+        };
+        // The form sends every field with each click, also with Stop.
+        const formValues = {
+            cadence: WorkScheduleCadence.HOURLY,
+            billingMode: WorkScheduleBillingMode.SUBSCRIPTION,
+            maxFailureBeforePause: 3,
+            alwaysCreatePullRequest: false,
+            providerOverrides: { pipeline: 'removed-pipeline' },
+        };
+
+        beforeEach(() => {
+            subscriptionService.isEnabled.mockReturnValue(true);
+            subscriptionService.requiresUsageBilling.mockImplementation(
+                (cadence: WorkScheduleCadence, _plan: unknown, mode: WorkScheduleBillingMode) => {
+                    const isIncluded = cadence === WorkScheduleCadence.DAILY;
+                    return !isIncluded && mode !== WorkScheduleBillingMode.USAGE;
+                },
+            );
+            scheduleRepository.findByWorkId.mockResolvedValue(storedHourly);
+            scheduleRepository.upsert.mockImplementation(async (_id: string, values: object) => ({
+                ...storedHourly,
+                ...values,
+            }));
+        });
+
+        it('can be paused, also when its pipeline was removed', async () => {
+            const result = await service.updateSchedule(
+                work.id,
+                { ...formValues, enable: false },
+                user,
+            );
+
+            expect(result.status).toBe(WorkScheduleStatus.PAUSED);
+            expect(scheduleRepository.upsert).toHaveBeenCalledWith(
+                work.id,
+                expect.objectContaining({
+                    status: WorkScheduleStatus.PAUSED,
+                    cadence: WorkScheduleCadence.HOURLY,
+                }),
+            );
+        });
+
+        it('cannot be switched on again', async () => {
+            scheduleRepository.findByWorkId.mockResolvedValue({
+                ...storedHourly,
+                status: WorkScheduleStatus.PAUSED,
+            });
+
+            await expect(
+                service.updateSchedule(work.id, { enable: true }, user),
+            ).rejects.toMatchObject({
+                response: expect.objectContaining({
+                    message: expect.stringContaining('not available on your plan'),
+                }),
+            });
+            expect(scheduleRepository.upsert).not.toHaveBeenCalled();
+        });
+
+        it('cannot be paused with another rhythm the plan does not include', async () => {
+            await expect(
+                service.updateSchedule(
+                    work.id,
+                    { ...formValues, enable: false, cadence: WorkScheduleCadence.EVERY_3_HOURS },
+                    user,
+                ),
+            ).rejects.toBeInstanceOf(BadRequestException);
+            expect(scheduleRepository.upsert).not.toHaveBeenCalled();
+        });
+
+        it('stops at its next run, says that the plan did it, and tells the owner once', async () => {
+            workRepository.findById.mockResolvedValue({ id: work.id, name: 'Price list' });
+
+            const isAllowed = await service.validateRunEntitlement(storedHourly as any, user);
+
+            expect(isAllowed).toBe(false);
+            expect(scheduleRepository.updateById).toHaveBeenCalledWith('schedule-1', {
+                status: WorkScheduleStatus.PAUSED,
+                pausedReason: WorkSchedulePauseReason.PLAN,
+                pausedAt: expect.any(Date),
+                nextRunAt: null,
+            });
+            expect(notificationService.notifySchedulePaused).toHaveBeenCalledTimes(1);
+            expect(notificationService.notifySchedulePaused).toHaveBeenCalledWith(
+                user.id,
+                work.id,
+                'Price list',
+                expect.stringContaining('plan does not include its cadence'),
+            );
+        });
+    });
+
+    describe('why a schedule is paused', () => {
+        const active = {
+            id: 'schedule-1',
+            workId: work.id,
+            userId: user.id,
+            cadence: WorkScheduleCadence.DAILY,
+            billingMode: WorkScheduleBillingMode.SUBSCRIPTION,
+            status: WorkScheduleStatus.ACTIVE,
+            nextRunAt: null,
+            scheduledFor: new Date('2026-12-28T10:00:00.000Z'),
+            failureCount: 2,
+            maxFailureBeforePause: 3,
+        };
+        const stoppedByPlan = {
+            ...active,
+            status: WorkScheduleStatus.PAUSED,
+            pausedReason: WorkSchedulePauseReason.PLAN,
+            pausedAt: new Date('2026-12-01T10:00:00.000Z'),
+        };
+        const save = async (existing: object, dto: object) => {
+            scheduleRepository.findByWorkId.mockResolvedValue(existing);
+            scheduleRepository.upsert.mockImplementation(async (_id: string, values: object) => ({
+                ...existing,
+                ...values,
+            }));
+            const answer = await service.updateSchedule(work.id, dto as any, user);
+            const saved = scheduleRepository.upsert.mock.calls[0][1];
+            expect(answer.pausedReason).toBe(saved.pausedReason);
+            return saved;
+        };
+
+        it('is the person who switches it off, and nothing once it runs again', async () => {
+            expect(await save(active, { enable: false })).toMatchObject({
+                pausedReason: WorkSchedulePauseReason.PERSON,
+                pausedAt: expect.any(Date),
+            });
+
+            scheduleRepository.upsert.mockClear();
+            expect(await save(stoppedByPlan, { enable: true })).toMatchObject({
+                pausedReason: null,
+                pausedAt: null,
+            });
+        });
+
+        it('stays the plan when somebody only changes a setting of the paused schedule', async () => {
+            const saved = await save(stoppedByPlan, { enable: false, maxFailureBeforePause: 5 });
+
+            expect(saved).toMatchObject({
+                pausedReason: WorkSchedulePauseReason.PLAN,
+                pausedAt: stoppedByPlan.pausedAt,
+            });
+        });
+
+        it('is the failures when the limit is reached, unless a person paused it first', async () => {
+            scheduleRepository.findById.mockResolvedValue(active);
+            await service.markRunFailed('schedule-1', 'the build failed');
+            expect(scheduleRepository.updateById.mock.calls[0][1]).toMatchObject({
+                status: WorkScheduleStatus.PAUSED,
+                pausedReason: WorkSchedulePauseReason.FAILURES,
+                pausedAt: expect.any(Date),
+            });
+
+            scheduleRepository.updateById.mockClear();
+            scheduleRepository.findById.mockResolvedValue({
+                ...active,
+                status: WorkScheduleStatus.PAUSED,
+                pausedReason: WorkSchedulePauseReason.PERSON,
+            });
+            await service.markRunFailed('schedule-1', 'the build failed');
+            expect(scheduleRepository.updateById.mock.calls[0][1]).not.toHaveProperty(
+                'pausedReason',
+            );
+        });
+
+        it('is the source when the settings of the Work cannot be read, also without a notice', async () => {
+            scheduleRepository.findByIdForDispatch = jest.fn().mockResolvedValue(active);
+            workRepository.findById.mockResolvedValue({ id: work.id, name: 'Price list' });
+            notificationService.notifySchedulePaused.mockRejectedValue(new Error('no database'));
+
+            await expect(service.pauseSchedule('schedule-1')).resolves.toBeUndefined();
+
+            expect(scheduleRepository.updateById).toHaveBeenCalledWith(
+                'schedule-1',
+                expect.objectContaining({ pausedReason: WorkSchedulePauseReason.SOURCE }),
+            );
+            expect(notificationService.notifySchedulePaused).toHaveBeenCalledTimes(1);
+        });
     });
 });

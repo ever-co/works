@@ -31,12 +31,14 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils/cn';
 import { ROUTES } from '@/lib/constants';
+import { encodeAddressPath } from '@/lib/utils/address-part';
 import { browserApiFetch } from '@/lib/api/browser-api';
 import { updateKbDocumentAction, deleteKbDocumentAction } from '@/app/actions/works/kb-document';
 import { lockKbDocumentAction, unlockKbDocumentAction } from '@/app/actions/works/kb-lock';
 import { unarchiveKbDocumentAction } from '@/app/actions/works/kb-review';
 import { DocumentFilePicker } from '@/components/knowledge/DocumentFilePicker';
 import { knowledgeLibraryClient } from '@/components/knowledge/library-client';
+import { noteLibraryChange } from '@/components/knowledge/reader-state-signal';
 import { shelfBlockReason } from '@/components/knowledge/shelf-block-reason';
 import { useLibraryDocument } from '@/components/knowledge/use-library-document';
 import { menuStart } from './menu-position';
@@ -230,6 +232,7 @@ export function KbDocumentContextMenu({
                     body,
                 });
                 if (result.success && result.data) {
+                    noteLibraryChange();
                     onPatched?.(result.data);
                     router.refresh();
                     return { ok: true as const, data: result.data };
@@ -345,6 +348,7 @@ export function KbDocumentContextMenu({
                     setError(tMenu(renameErrorKey(res.status, payload?.code)));
                     return;
                 }
+                noteLibraryChange();
                 const { linkRewrite, ...moved } = (await res.json()) as KbDocumentMoveResult;
                 setRenameOpen(false);
                 onPatched?.(moved);
@@ -400,7 +404,7 @@ export function KbDocumentContextMenu({
             }
             const data = (await res.json()) as { id: string; path: string };
             router.refresh();
-            router.push(`${ROUTES.DASHBOARD_WORK_KB(workId)}/${data.path}`);
+            router.push(`${ROUTES.DASHBOARD_WORK_KB(workId)}/${encodeAddressPath(data.path)}`);
             closeMenu();
         } catch (err) {
             console.error('Failed to duplicate the document:', err);
@@ -419,6 +423,7 @@ export function KbDocumentContextMenu({
                 path: document.path,
             });
             if (result.success) {
+                noteLibraryChange();
                 setDeleteOpen(false);
                 closeMenu();
                 router.refresh();
@@ -446,6 +451,7 @@ export function KbDocumentContextMenu({
                 path: document.path,
             });
             if (result.success && result.data) {
+                noteLibraryChange();
                 onPatched?.(result.data.document);
                 router.refresh();
                 closeMenu();
@@ -525,6 +531,9 @@ export function KbDocumentContextMenu({
                     fullyLocked={fullyLocked}
                     error={error}
                     labels={{
+                        menu: tLibrary('moreActions', {
+                            title: document.title || document.path,
+                        }),
                         rename: tMenu('rename'),
                         duplicate: tMenu('duplicate'),
                         lock: tMenu('lock'),
@@ -629,6 +638,7 @@ interface ContextMenuPanelProps {
     fullyLocked: boolean;
     error: string | null;
     labels: {
+        menu: string;
         rename: string;
         duplicate: string;
         lock: string;
@@ -708,7 +718,7 @@ const ContextMenuPanel = function ContextMenuPanel({
             data-testid={`kb-workbench-context-menu-${document.id}`}
             role="menu"
             id={menuId}
-            aria-label={`KB document actions for ${document.path}`}
+            aria-label={labels.menu}
             style={{ top: position.y, left: position.x }}
             className={cn(
                 // Without a width of its own the menu is as narrow as the room beside the pointer.

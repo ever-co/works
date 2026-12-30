@@ -413,4 +413,127 @@ describe('ItemExtractionStep', () => {
 			expect(result.extractedWebItems.filter((i) => i.name === 'Duplicate Item').length).toBe(1);
 		});
 	});
+
+	describe('documents of the Work', () => {
+		const KB_BLOCK = '<kb>\n## Cafés (kb:research/cafes)\nCafé Anna, vegan, {topicName} terrace\nBar Dois\n</kb>';
+		const PAGE = createMockWebPage('A page about cafés. '.repeat(10), 'https://guide.example.com');
+
+		const item = (overrides: Record<string, unknown>) => ({
+			description: 'From the web',
+			source_url: null,
+			featured: false,
+			brand: null,
+			brand_logo_url: null,
+			images: [],
+			...overrides
+		});
+
+		/** Answers the call about the documents with one list and every call about a page with the other. */
+		const answers = (documentItems: unknown[], webItems: unknown[]) =>
+			vi.fn().mockImplementation(async (prompt: string) => {
+				const isAboutDocuments = prompt.includes(KB_BLOCK);
+				const items = isAboutDocuments ? documentItems : webItems;
+				return { result: { items }, usage: null, cost: null };
+			});
+
+		const runWithDocuments = (askJson: ReturnType<typeof vi.fn>, webPages: WebPageData[]) => {
+			mockContext.webPages = webPages;
+			const aiFacade = { ...mockExecContext.aiFacade, askJson };
+			return step.run(mockContext, { ...mockExecContext, aiFacade, kbPrompt: KB_BLOCK } as StepExecutionContext);
+		};
+
+		it('puts the items a document lists in the Work, even without any web page', async () => {
+			const askJson = answers([item({ name: 'Café Anna' }), item({ name: 'Bar Dois' })], []);
+
+			const result = await runWithDocuments(askJson, []);
+
+			expect(askJson).toHaveBeenCalledTimes(1);
+			expect(result.extractedWebItems.map((found) => found.name)).toEqual(['Café Anna', 'Bar Dois']);
+			expect(result.warnings).toEqual([]);
+		});
+
+		it('sends the documents once, and never with a page', async () => {
+			const askJson = answers([], []);
+			const otherPage = createMockWebPage('Another page about cafés. '.repeat(10), 'https://other.example.com');
+
+			await runWithDocuments(askJson, [PAGE, otherPage]);
+
+			const prompts = askJson.mock.calls.map(([prompt]) => prompt as string);
+			const withDocuments = prompts.filter((prompt) => prompt.includes(KB_BLOCK));
+			expect(prompts).toHaveLength(3);
+			expect(withDocuments).toHaveLength(1);
+			expect(withDocuments[0].endsWith(`\n\n${KB_BLOCK}`)).toBe(true);
+			expect(withDocuments[0]).toContain('- topic name: "Test Work"');
+		});
+
+		it('keeps what the person wrote and takes the missing link from the web', async () => {
+			const written = item({ name: 'Café Anna', description: 'Vegan, dogs welcome' });
+			const found = item({ name: 'Cafe Anna', source_url: 'https://anna.example.com', brand: 'Anna' });
+			const other = item({ name: 'Third Place', source_url: 'https://third.example.com' });
+
+			const result = await runWithDocuments(answers([written], [other, found]), [PAGE]);
+
+			expect(result.extractedWebItems).toHaveLength(2);
+			expect(result.extractedWebItems[0]).toMatchObject({
+				name: 'Café Anna',
+				description: 'Vegan, dogs welcome',
+				source_url: 'https://anna.example.com',
+				brand: 'Anna'
+			});
+			expect(result.extractedWebItems[1].name).toBe('Third Place');
+		});
+
+		it.each([
+			['names without Latin letters', 'Кафе Анна', 'Бар Борис'],
+			['names that differ in a vowel sign', 'चाय की दुकान', 'चाय का दुकान'],
+			['names that differ in a sign', 'C', 'C#']
+		])('does not mix up %s', async (_what, writtenName, foundName) => {
+			const written = item({ name: writtenName, description: 'Vegan' });
+			const found = item({ name: foundName, source_url: 'https://boris.example.com' });
+
+			const result = await runWithDocuments(answers([written], [found]), [PAGE]);
+
+			expect(result.extractedWebItems.map((one) => [one.name, one.source_url])).toEqual([
+				[writtenName, undefined],
+				[foundName, 'https://boris.example.com']
+			]);
+		});
+
+		it('knows an item again when the page writes its name with other signs', async () => {
+			const written = item({ name: 'Next.js', description: 'What we use' });
+			const found = item({ name: 'NextJS', source_url: 'https://next.example.com' });
+
+			const result = await runWithDocuments(answers([written], [found]), [PAGE]);
+
+			expect(result.extractedWebItems).toHaveLength(1);
+			expect(result.extractedWebItems[0]).toMatchObject({
+				name: 'Next.js',
+				description: 'What we use',
+				source_url: 'https://next.example.com'
+			});
+		});
+
+		it('keeps the items of the pages and says so when the documents cannot be read', async () => {
+			const askJson = vi.fn().mockImplementation(async (prompt: string) => {
+				if (prompt.includes(KB_BLOCK)) throw new Error('503 Service Unavailable');
+				return { result: { items: [item({ name: 'Third Place' })] }, usage: null, cost: null };
+			});
+
+			const result = await runWithDocuments(askJson, [PAGE]);
+
+			expect(result.extractedWebItems.map((found) => found.name)).toEqual(['Third Place']);
+			expect(result.warnings).toEqual([
+				'The items in the documents of this work could not be read: HTTP 503 Service Unavailable'
+			]);
+		});
+
+		it('asks nothing about documents when the AI is not configured', async () => {
+			const askJson = answers([], []);
+			mockExecContext.aiFacade.isConfigured = vi.fn().mockReturnValue(false);
+
+			await runWithDocuments(askJson, []);
+
+			expect(askJson).not.toHaveBeenCalled();
+		});
+	});
 });

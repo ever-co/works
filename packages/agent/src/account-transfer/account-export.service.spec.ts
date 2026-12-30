@@ -7,6 +7,8 @@ jest.mock('../generators/data-generator/data-repository', () => ({
 import { AccountExportService } from './account-export.service';
 import { DataRepository } from '../generators/data-generator/data-repository';
 import { MASKED_SECRET_PREFIX } from './types';
+import { ExportUnreadParts } from './export-unread-parts';
+import { expectPullAfterTheSave } from '../utils/__tests__/hold-turn.fixture';
 
 const dataRepoCreateMock = DataRepository.create as jest.Mock;
 
@@ -22,6 +24,7 @@ const dataRepoCreateMock = DataRepository.create as jest.Mock;
 describe('AccountExportService', () => {
     function makeData(overrides: Record<string, jest.Mock> = {}) {
         return {
+            holdsNoWorkData: jest.fn().mockResolvedValue(false),
             getItems: jest.fn().mockResolvedValue([]),
             getCategories: jest.fn().mockResolvedValue([]),
             getTags: jest.fn().mockResolvedValue([]),
@@ -120,6 +123,16 @@ describe('AccountExportService', () => {
             ...overrides,
         };
     }
+
+    it('reads a Work only once the save that writes in its copy is done', async () => {
+        const { service, mocks } = makeService();
+
+        await expectPullAfterTheSave(
+            { providerId: 'github', owner: 'octocat', repo: 'best-tools-data' },
+            mocks.gitFacade.cloneOrPull,
+            () => service.readWorkRepoContent(makeWork()),
+        );
+    });
 
     describe('exportAccountData — top-level envelope', () => {
         it('throws when the user is not found', async () => {
@@ -696,6 +709,34 @@ describe('AccountExportService', () => {
             expect(w.siteConfig).toBeUndefined();
             expect(w.comparisons).toEqual([]);
             expect(w.markdownTemplate).toBeUndefined();
+            const parts = [
+                'its items',
+                'its categories',
+                'its tags',
+                'its collections',
+                'its settings',
+                'its comparisons',
+                'its Markdown template',
+            ];
+            expect(result.notRead).toEqual(
+                parts.map(
+                    (part) => `Work ${w.slug}: exported without ${part}, which could not be read`,
+                ),
+            );
+        });
+
+        it('takes a missing file for a part the Work does not have', async () => {
+            const missing = () => Object.assign(new Error('no such file'), { code: 'ENOENT' });
+            const { service } = setupOneWork({
+                getItems: jest.fn().mockRejectedValue(missing()),
+                readMarkdownTemplate: jest.fn().mockRejectedValue(missing()),
+            });
+
+            const result = await service.exportAccountData('user-1');
+
+            expect(result.data.works[0].items).toEqual([]);
+            expect(result.data.works[0].markdownTemplate).toBeUndefined();
+            expect(result).not.toHaveProperty('notRead');
         });
 
         it('falls back to the empty-state object when cloneOrPull rejects (export does not abort)', async () => {
@@ -711,6 +752,20 @@ describe('AccountExportService', () => {
             expect(w.siteConfig).toBeUndefined();
             expect(w.comparisons).toEqual([]);
             expect(w.markdownTemplate).toBeUndefined();
+            expect(result.notRead).toEqual([
+                `Work ${w.slug}: exported without its content, which could not be read`,
+            ]);
+        });
+
+        it('names nothing for a Work whose kind has no data repository', async () => {
+            const { service, mocks } = setupOneWork();
+            mocks.workRepository.findByUser.mockResolvedValue([makeWork({ kind: 'app' })]);
+            mocks.gitFacade.cloneOrPull.mockRejectedValue(new Error('repository not found'));
+
+            const result = await service.exportAccountData('user-1');
+
+            expect(result.data.works[0].items).toEqual([]);
+            expect(result).not.toHaveProperty('notRead');
         });
 
         it('falls back to the empty-state object when DataRepository.create rejects', async () => {
@@ -756,6 +811,76 @@ describe('AccountExportService', () => {
             const result = await service.exportAccountData('user-1');
             expect(result.data.works[0].comparisons).toEqual([
                 { id: 'c1', slug: 'a-vs-b', title: 'A vs B', markdown: undefined },
+            ]);
+        });
+
+        it("gives a comparison text it could not read its place in the caller's list", async () => {
+            const { service } = setupOneWork({
+                getComparisons: jest
+                    .fn()
+                    .mockResolvedValue([{ id: 'c1', slug: 'a-vs-b', title: 'A vs B' }]),
+                getComparisonMarkdown: jest.fn().mockRejectedValue(new Error('connection lost')),
+            });
+            const unread = new ExportUnreadParts();
+
+            const result = await service.exportAccountData('user-1', {}, unread);
+
+            expect(unread.places).toEqual([
+                { section: 'comparisons', workSlug: 'best-tools', slug: 'a-vs-b' },
+            ]);
+            expect(result.notRead).toEqual(unread.lines);
+        });
+
+        it("gives a Work part it could not read its place in the caller's list", async () => {
+            const { service } = setupOneWork({
+                getTags: jest.fn().mockRejectedValue(new Error('connection lost')),
+            });
+            const unread = new ExportUnreadParts();
+
+            await service.exportAccountData('user-1', {}, unread);
+
+            expect(unread.places).toEqual([
+                { section: 'works', slug: 'best-tools', field: 'tags' },
+            ]);
+        });
+
+        it('names no part of a Work whose data repository holds no Work data, and keeps the Work for the sync', async () => {
+            const { service } = setupOneWork({
+                holdsNoWorkData: jest.fn().mockResolvedValue(true),
+            });
+            const unread = new ExportUnreadParts();
+
+            const result = await service.exportAccountData('user-1', {}, unread);
+
+            expect(unread.lines).toEqual([]);
+            expect(unread.places).toEqual([]);
+            expect(unread.worksWithEmptyRepository).toEqual(['best-tools']);
+            expect(result.notRead).toBeUndefined();
+            expect(result.data.works[0].items).toEqual([]);
+        });
+
+        it('takes a checkout removed while it is read for content it could not read', async () => {
+            const holdsNoWorkData = jest.fn().mockResolvedValueOnce(false).mockResolvedValue(true);
+            const { service } = setupOneWork({ holdsNoWorkData });
+            const unread = new ExportUnreadParts();
+
+            await service.exportAccountData('user-1', {}, unread);
+
+            expect(unread.places).toEqual([
+                { section: 'works', slug: 'best-tools', field: 'content' },
+            ]);
+            expect(unread.worksWithEmptyRepository).toEqual([]);
+        });
+
+        it('gives the whole content of a Work whose repository could not be read one place', async () => {
+            const { service, mocks } = setupOneWork();
+            mocks.gitFacade.cloneOrPull.mockRejectedValue(new Error('clone failed'));
+            const unread = new ExportUnreadParts();
+
+            await service.exportAccountData('user-1', {}, unread);
+
+            expect(unread.places).toEqual([
+                { section: 'works', slug: 'best-tools', field: 'content' },
             ]);
         });
 
@@ -850,12 +975,16 @@ describe('AccountExportService', () => {
                 includeTasks: true,
                 includeTaskChat: true,
             });
-            expect(tailService.exportTail).toHaveBeenCalledWith('user-1', {
-                includeAgents: true,
-                includeSkills: true,
-                includeTasks: true,
-                includeTaskChat: true,
-            });
+            expect(tailService.exportTail).toHaveBeenCalledWith(
+                'user-1',
+                {
+                    includeAgents: true,
+                    includeSkills: true,
+                    includeTasks: true,
+                    includeTaskChat: true,
+                },
+                expect.any(ExportUnreadParts),
+            );
             expect(result.version).toBe(2);
             expect((result.data as any).agents).toHaveLength(1);
             expect((result.data as any).skills).toHaveLength(1);
@@ -887,6 +1016,26 @@ describe('AccountExportService', () => {
             });
             expect(result.version).toBe(1);
             expect((result.data as any).agents).toBeUndefined();
+            expect(result.notRead).toEqual([
+                'Agents, Skills and Tasks: none exported, because their list could not be read',
+            ]);
+        });
+
+        it('writes the parts the tail could not read into the file', async () => {
+            const { service, tailService } = makeServiceWithTail({});
+            tailService.exportTail.mockImplementationOnce(
+                async (_userId: string, _options: unknown, unread: ExportUnreadParts) => {
+                    unread.exportedWithout('Task T-5', 'its chat messages');
+                    return { tasks: [{ __kind: 'task', slug: 'T-5' }] };
+                },
+            );
+
+            const result = await service.exportAccountData('user-1', { includeTasks: true });
+
+            expect(result.data.tasks).toHaveLength(1);
+            expect(result.notRead).toEqual([
+                'Task T-5: exported without its chat messages, which could not be read',
+            ]);
         });
 
         it('does NOT call tail service when bound but no toggle is set', async () => {

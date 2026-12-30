@@ -99,6 +99,7 @@ One list of columns drives export, the import template, and the import validator
 | `brand`          | No       | string        | Brand or vendor name.                                                         |
 | `brand_logo_url` | No       | URL           | `http(s)` only.                                                               |
 | `images`         | No       | array of URLs | `https://one.example.com/a.png;https://two.example.com/b.png`.                |
+| `price`          | No       | string        | Store Works only. `$24.00` or `Price on request`, see below.                  |
 
 Two conventions are worth committing to memory:
 
@@ -107,7 +108,33 @@ Two conventions are worth committing to memory:
 
 Unparseable booleans degrade to warnings rather than errors; a negative or non-integer `order` is an error.
 
+### The price column of a store
+
+In a `store` Work the export, the sample file and the import have one more column, `price`. No other kind has it: there the export stays as it is and a `price` header is left unmapped.
+
+A price is the text the store shows, up to 40 characters: a number or a currency sign has to be in it (`$24.00`, `24 EUR`, `from €9 a month`), or it is `Price on request`. Anything else is an error on that row. Type the currency into the cell: a plain `24` is imported with a warning, because the store then shows `24` without a currency. That also happens when your spreadsheet only displays the currency sign as cell formatting.
+
+With `Update existing items`, an empty price cell keeps the price the product has. To take a price away, use **Edit price** in the row menu of the product.
+
 On export, an item with exactly one category fills `category` and leaves `categories` empty; an item with several fills `categories` and leaves `category` empty. Both round-trip.
+
+### Which row is which item
+
+A row is an item you already have when it has that item's `slug`, its `source_url` or, with `slug` left empty, its `name`. The preview marks it **Duplicate**, and **Duplicate handling** decides whether it is skipped or written over the item.
+
+**Update existing items** lays the columns of your file over the item, cell by cell:
+
+- A field **without a column** in the file stays as it is. That is so for tags, images or brand when you leave their column out, and always for what the contract has no column for: the price outside a store, the collection, the badges, the links to other items, the body and every field somebody added by hand.
+- A column that is there with an **empty cell** takes the value away: no tags, no images, not featured, no order, no brand, no logo.
+- The `category` column **alone** changes the first category of an item, and its other categories stay. With a `categories` column whose cell is empty, the item is only in the one that `category` names.
+- A row that says what the item already says changes nothing, so a commit holds only the items you really edited.
+- A new `source_url` sets the item's health to _unchecked_; with the same one the last check stays.
+- When the name, the description or the link changes, the page of an item without a text of its own is written again with the new ones. A page somebody wrote stays as it is. A page that cannot be read stays too; the result says how many that were, and the item itself is imported.
+- A field that gets another value counts as changed by hand, so a later update run [leaves it as it is](./items.md#what-a-generation-run-may-overwrite).
+
+Different names can lead to the same slug: "C", "C++" and "C#" all give `c`. The first one gets `c` and the next ones `c-2` and `c-3`, so none of them takes the place of another. Two rows with one name and two source URLs are two items as well. A name without Latin letters gets a slug such as `item-3f9a1c07be`. Importing the same file again finds the same items by their source URL.
+
+When the signs disagree, the `slug` counts first, then the source URL together with the name, then the name, then the source URL alone. With `Update existing items` each item is written once per file: a second row for the same item is reported with its row number and not written, and a row with another name becomes an item of its own.
 
 ### Header aliases
 
@@ -124,6 +151,7 @@ You do not have to rename your spreadsheet's headers before uploading. The auto-
 | `sort order`                                         | `order`          |
 | `brand_logo_url`, `brand logo url`, `brand logo`     | `brand_logo_url` |
 | `image`, `images`, `image_url`, `image_urls`         | `images`         |
+| `price`, `cost` (Store Works only)                   | `price`          |
 | `slug`, `featured`, `order`, `brand`                 | the same field   |
 
 Headers with no match are left unmapped — map them by hand in the wizard, or leave them on `(skip)` and they are ignored.
@@ -157,7 +185,7 @@ The executor clones the Work's **data repository** with the Work owner's credent
 1. Reads `.works/works.yml` to find out whether `autoapproval` is on.
 2. Re-reads the repository's existing items, so a change made between Preview and Confirm cannot slip past duplicate detection.
 3. Creates a branch `items-import-<timestamp>` when a PR will be needed; otherwise checks out the default branch.
-4. Re-validates every row server-side, classifies it as create / update / skip / error, and claims its slug and `source_url` — so two rows in the same file whose names slugify identically cannot silently overwrite each other.
+4. Re-validates every row server-side, classifies it as create / update / skip / error, and claims its slug and `source_url` — so two rows in the same file whose names lead to one slug each get their own.
 5. Writes each item as `data/<slug>/<slug>.yml`, five rows at a time.
 6. Commits once — `Bulk import: N items added`, or `N created, M updated` — and pushes.
 
@@ -205,14 +233,14 @@ Starting from scratch instead of from an export? Use **Download sample CSV** in 
 
 Every route sits on the Works API, requires a session or API key, and is gated by the settings above. See [Works API](../api/works.md) and [API Keys](./api-keys.md).
 
-| Method | Endpoint                                              | Purpose                                                                                                                                                |
-| ------ | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `GET`  | `/api/works/:id/export-items/settings`                | `{ export_enabled }` — what the UI reads to decide whether to render the Export dropdown.                                                              |
-| `GET`  | `/api/works/:id/export-items?format=csv\|xlsx`        | Downloads all items. `404` when export is disabled, `400` on any other `format`.                                                                       |
-| `GET`  | `/api/works/:id/import-items/settings`                | `{ import_enabled, import_max_rows }`, with the cap already clamped to the ceiling.                                                                    |
-| `GET`  | `/api/works/:id/import-items/sample?format=csv\|xlsx` | The import template (`items-import-template.csv` / `.xlsx`).                                                                                           |
-| `POST` | `/api/works/:id/import-items/validate`                | `multipart/form-data`: `file` plus an optional JSON `mapping`. Returns headers, a suggested mapping, per-row validation and a summary. Writes nothing. |
-| `POST` | `/api/works/:id/import-items`                         | Executes an import from `{ rows, duplicate_strategy?, default_status? }`. Returns the counts plus `pr_url` / `pr_number`, or `direct_commit`.          |
+| Method | Endpoint                                              | Purpose                                                                                                                                                                                                                  |
+| ------ | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `GET`  | `/api/works/:id/export-items/settings`                | `{ export_enabled }` — what the UI reads to decide whether to render the Export dropdown.                                                                                                                                |
+| `GET`  | `/api/works/:id/export-items?format=csv\|xlsx`        | Downloads all items. `404` when export is disabled, `400` on any other `format`.                                                                                                                                         |
+| `GET`  | `/api/works/:id/import-items/settings`                | `{ import_enabled, import_max_rows }`, with the cap already clamped to the ceiling.                                                                                                                                      |
+| `GET`  | `/api/works/:id/import-items/sample?format=csv\|xlsx` | The import template (`items-import-template.csv` / `.xlsx`).                                                                                                                                                             |
+| `POST` | `/api/works/:id/import-items/validate`                | `multipart/form-data`: `file` plus an optional JSON `mapping`. Returns headers, a suggested mapping, per-row validation and a summary. Writes nothing.                                                                   |
+| `POST` | `/api/works/:id/import-items`                         | Executes an import from `{ rows, duplicate_strategy?, default_status? }`. Returns the counts plus `pr_url` / `pr_number`, or `direct_commit`, and `pages_not_renewed` when the page of a changed item could not be read. |
 
 Export a directory to CSV:
 
@@ -253,7 +281,7 @@ Use Work Import to bring an existing directory or awesome-list repository onto t
 | `400 code: RowCountExceeded`                               | The file has more rows than `import_max_rows`. Raise the cap (up to 2000) or split the file.                                              |
 | `400 code: ParseError` on an Excel file                    | Legacy `.xls` binary or a password-protected workbook. Re-save as `.xlsx`.                                                                |
 | `400 code: ParseError` on a CSV                            | Not well-formed UTF-8. Re-export from your spreadsheet as UTF-8 CSV.                                                                      |
-| Rows flagged **Duplicate**                                 | An existing item already has that `slug` or `source_url`. Choose `Update existing items` in Confirm to overwrite them.                    |
+| Rows flagged **Duplicate**                                 | An item or an earlier row already has that `slug`, `source_url` or name. Choose `Update existing items` in Confirm to change it.          |
 | Import succeeded but the site is unchanged                 | With `autoapproval` off, the rows are in a pull request. Merge it, then wait for the next build.                                          |
 | Counts came back, but no PR link and no direct-commit note | A quality gate withheld the PR. The rows are committed on the `items-import-<timestamp>` branch; see [Quality Gates](./quality-gates.md). |
 | Everything validated, but nothing was created              | All rows were duplicates under `Skip duplicates`. The executor skips the commit entirely when nothing would change.                       |
@@ -264,7 +292,7 @@ Use Work Import to bring an existing directory or awesome-list repository onto t
 - **The column set is fixed.** Per-directory custom fields are not wired into the mapper yet.
 - **Large files are synchronous.** An import runs inside the HTTP request, which is why the ceiling is 2000 rows; there is no background pathway for bigger files yet.
 - **Row errors are English-only.** The wizard follows the page language, but the reason next to a row that cannot be imported comes from the API in English.
-- **No CLI or MCP surface.** Import and export are dashboard plus REST only today — see [MCP Server](./mcp-server.md) for what is exposed to machines.
+- **No MCP surface.** Import and export have no tool there today; see [MCP Server](./mcp-server.md) for what is exposed to machines. A script uses [`works work items`](../cli/work-commands.md#works-work-items).
 
 ## Related
 

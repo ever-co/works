@@ -14,11 +14,15 @@
  * no behavioural change. Extension, not replacement.
  */
 
+import type { AttachedFile } from '../utils/attached-files';
+
 export interface RunSteerInput {
     runId: string;
     /** Acting user. Every steering write is owner-scoped AND executor-stamped. */
     userId: string;
     message: string;
+    /** The files sent with `message`. Their names reach the run marked as data, never as its words. */
+    attachedFiles?: readonly AttachedFile[];
 }
 
 export interface RunSteerOutcome {

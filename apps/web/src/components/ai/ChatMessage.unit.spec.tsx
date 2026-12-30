@@ -31,6 +31,16 @@ function show(text: string, role: UIMessage['role'] = 'user') {
 
 afterEach(cleanup);
 
+describe('a message', () => {
+    it.each(['user', 'assistant'] as const)('says it is from the %s', (role) => {
+        const { container } = show('Plan my garden', role);
+
+        expect(container.querySelector(`[data-message-role="${role}"]`)?.textContent).toBe(
+            'Plan my garden',
+        );
+    });
+});
+
 describe('a sent message with a file', () => {
     it('shows the text and the file, without the block for the model', () => {
         const { container } = show(`Plan my garden${formatAttachmentsBlock([PLAN])}`);

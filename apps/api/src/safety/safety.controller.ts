@@ -5,6 +5,7 @@ import {
     Get,
     HttpCode,
     HttpStatus,
+    Logger,
     NotFoundException,
     Param,
     Put,
@@ -36,12 +37,14 @@ import {
     SafetyReadinessService,
     WorkspacePauseService,
 } from '@ever-works/agent/safety';
+import { HeldActionService } from '@ever-works/agent/agent-approvals';
 import { TenantRepository } from '@ever-works/agent/database';
 import { CurrentUser } from '../auth/decorators/user.decorator';
 import type { AuthenticatedUser } from '../auth/types/auth.types';
 import { ScopeContextService } from '../scope/scope-context.service';
 import { HumanOnly } from './decorators/human-only.decorator';
 import { HumanActorGuard } from './guards/human-actor.guard';
+import { RefusalAgentsService, type RefusalReader } from './refusal-agents.service';
 import {
     ExpandRefusalGroupQueryDto,
     LadderQueryDto,
@@ -87,6 +90,8 @@ import {
 @Controller('api/safety')
 @UseGuards(HumanActorGuard)
 export class SafetyController {
+    private readonly logger = new Logger(SafetyController.name);
+
     constructor(
         private readonly grants: AutonomyGrantService,
         private readonly refusals: RailRefusalService,
@@ -95,6 +100,8 @@ export class SafetyController {
         private readonly gate: SafetyGateService,
         private readonly scope: ScopeContextService,
         private readonly tenants: TenantRepository,
+        private readonly refusalAgents: RefusalAgentsService,
+        private readonly heldActions: HeldActionService,
     ) {}
 
     @Get('categories')
@@ -150,6 +157,7 @@ export class SafetyController {
                 ladder.status === 'rejected' ||
                 resolvedLadder?.safeMode === true ||
                 (pause.status === 'fulfilled' && pause.value.unverified),
+            workspaceScopeId,
             canEdit: await this.isWorkspaceOwner(auth),
         };
     }
@@ -202,6 +210,7 @@ export class SafetyController {
         // Take effect on this replica immediately; the others expire inside
         // the ten-second cache window (FR-37).
         this.gate.invalidate(auth.userId, workspaceScopeId);
+        await this.dropSwitchedOff(auth.userId);
         return ladder;
     }
 
@@ -228,6 +237,7 @@ export class SafetyController {
             { workspaceScopeId, agentId: query.agentId ?? null },
         );
         this.gate.invalidate(auth.userId, workspaceScopeId);
+        await this.dropSwitchedOff(auth.userId);
         return ladder;
     }
 
@@ -262,7 +272,7 @@ export class SafetyController {
         const from = query.from
             ? new Date(query.from)
             : new Date(to.getTime() - READINESS_WINDOW_DAYS * 24 * 60 * 60 * 1000);
-        return this.refusals.list({
+        const log = await this.refusals.list({
             userId: auth.userId,
             railId: query.railId ?? null,
             category: query.category ?? null,
@@ -271,6 +281,7 @@ export class SafetyController {
             to,
             cursor: query.cursor ?? null,
         });
+        return this.refusalAgents.nameInLog(log, this.refusalReader(auth));
     }
 
     @Get('refusals/:collapseKey')
@@ -281,7 +292,9 @@ export class SafetyController {
         @Param('collapseKey') collapseKey: string,
         @Query() _query: ExpandRefusalGroupQueryDto,
     ): Promise<{ items: RailRefusalDto[] }> {
-        return { items: await this.refusals.expand(auth.userId, collapseKey) };
+        const stops = await this.refusals.expand(auth.userId, collapseKey);
+        const reader = this.refusalReader(auth);
+        return { items: await this.refusalAgents.nameInStops(stops, reader) };
     }
 
     /**
@@ -310,6 +323,14 @@ export class SafetyController {
         return { tenantId, organizationId: this.scope.getOrganizationId() };
     }
 
+    private refusalReader(auth: AuthenticatedUser): RefusalReader {
+        return {
+            userId: auth.userId,
+            tenantId: this.scope.getTenantId() ?? auth.tenantId ?? null,
+            organizationId: this.scope.getOrganizationId(),
+        };
+    }
+
     /**
      * Is the caller the workspace owner?
      *
@@ -330,6 +351,15 @@ export class SafetyController {
             return tenant?.ownerUserId === auth.userId;
         } catch {
             return false;
+        }
+    }
+
+    /** The level is written either way: approving a kept action checks the level again. */
+    private async dropSwitchedOff(userId: string): Promise<void> {
+        try {
+            await this.heldActions.discardSwitchedOff(userId);
+        } catch (error) {
+            this.logger.warn(`Kept actions of ${userId} were not checked: ${String(error)}`);
         }
     }
 

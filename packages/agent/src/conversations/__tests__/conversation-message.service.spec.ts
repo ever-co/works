@@ -693,6 +693,34 @@ describe('ConversationMessageService', () => {
             );
         });
 
+        it('loads the reply context with the files described, in the Conversation’s workspace', async () => {
+            conversations.findByIdForUser.mockResolvedValue({ ...CONVERSATION, ...SCOPE });
+            conversations.findMessageById.mockResolvedValue(stored);
+            conversations.findMessagesPaged.mockResolvedValue([{ id: 'm0' }, stored]);
+
+            const context = await service.loadReplyContext('u1', 'c1', 'm1');
+
+            expect(context?.triggering).toEqual({ ...stored, described: true });
+            expect(context?.recent[1]).toEqual({ ...stored, described: true });
+            for (const [, scope] of resolver.describe.mock.calls) expect(scope).toEqual(SCOPE);
+        });
+
+        it('hands the described files to the Agents a message reaches', async () => {
+            const files = [{ uploadId: 'a'.repeat(64), filename: 'notes.txt', sizeBytes: 12 }];
+            resolver.describe.mockResolvedValue([{ ...stored, attachments: files }]);
+
+            await service.send(
+                'u1',
+                'c1',
+                { body: 'please check this', attachments: stored.attachments },
+                SCOPE,
+            );
+
+            expect(dispatch.dispatch).toHaveBeenCalledWith(
+                expect.objectContaining({ attachedFiles: files }),
+            );
+        });
+
         it('describes the page of messages it lists, in the caller’s scope', async () => {
             conversations.findMessagesPaged.mockResolvedValue([stored]);
             const rows = await service.listMessages('u1', 'c1', { limit: 20 }, SCOPE);
@@ -707,15 +735,14 @@ describe('ConversationMessageService', () => {
             expect(rows[0]).toMatchObject({ described: true });
         });
 
-        it('describes the message a send returns, after storing the bare references', async () => {
-            const result = await service.send(
-                'u1',
-                'c1',
-                { body: 'the deck', attachments: [{ uploadId: 'a'.repeat(64) }] },
-                SCOPE,
-            );
+        it('describes the message a send returns, after storing the references', async () => {
+            const attachments = [
+                { uploadId: 'a'.repeat(64) },
+                { uploadId: 'b'.repeat(64), filename: 'garden plan.png' },
+            ];
+            const result = await service.send('u1', 'c1', { body: 'the deck', attachments }, SCOPE);
             expect(conversations.insertMessage).toHaveBeenCalledWith(
-                expect.objectContaining({ attachments: [{ uploadId: 'a'.repeat(64) }] }),
+                expect.objectContaining({ attachments }),
             );
             expect(result.message).toMatchObject({ described: true });
         });

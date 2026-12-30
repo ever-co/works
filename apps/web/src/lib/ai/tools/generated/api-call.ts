@@ -39,7 +39,6 @@ export const ASSISTANT_RELAY_HEADER_VALUE = 'assistant';
  * instead of throwing and aborting the tool loop.
  */
 export async function callApi(input: ApiCallInput): Promise<ApiCallResult> {
-    const endpoint = buildEndpoint(input);
     // The marker goes with every call, whichever credential follows (it is dropped only in slice c).
     const headers = { [ASSISTANT_RELAY_HEADER]: ASSISTANT_RELAY_HEADER_VALUE };
 
@@ -49,6 +48,7 @@ export async function callApi(input: ApiCallInput): Promise<ApiCallResult> {
     const relay = await getAssistantRelayToken();
 
     const send = async (authToken?: string): Promise<unknown> => {
+        const endpoint = buildEndpoint(input);
         if (input.method === 'GET') {
             return serverFetch<unknown>(endpoint, {
                 method: 'GET',

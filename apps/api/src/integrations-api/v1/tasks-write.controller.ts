@@ -713,7 +713,8 @@ export class IntegrationTasksWriteController {
             user.userId,
             id,
             dto.to,
-            { force: false },
+            // Without `X-Act-As-User` the move is the other system's, not its key owner's.
+            { force: false, actorUserId: principal.actAsUserId },
             this.scope.getScope() as never,
         );
         const moved = await this.resources.get('task', organizationId, id, source);

@@ -9,7 +9,30 @@ const REFUSAL_TEXT_KEYS = {
     TASK_BLOCKERS_OPEN: 'blockersOpen',
     TASK_MOVE_NOT_ALLOWED: 'moveNotAllowed',
     TASK_NOT_PERMITTED: 'notPermitted',
+    TASK_APPROVAL_NOT_ASKED: 'approvalNotAsked',
+    TASK_REVIEW_NOT_ASKED: 'reviewNotAsked',
+    TASK_NOT_IN_REVIEW: 'notInReview',
+    TASK_REVIEW_LIMIT_REACHED: 'reviewLimitReached',
+    TASK_REVIEW_NOT_POSSIBLE: 'reviewNotPossible',
+    TASK_REVIEW_TRY_LATER: 'reviewTryLater',
 } as const satisfies Partial<Record<TaskRefusalCode, string>>;
+
+const PART_NEEDS_WORK: TaskRefusalCode = 'TASK_PART_NEEDS_WORK';
+
+/**
+ * Whether the API refused a part of a Task because it shows its Work, which this reader of the
+ * Task is not in. The Task itself stays open to them.
+ */
+export function isTaskPartRefusal(code: string | null | undefined): boolean {
+    return code === PART_NEEDS_WORK;
+}
+
+const REPOSITORY_CLOSED: TaskRefusalCode = 'TASK_REPOSITORY_CLOSED';
+
+/** Whether the reader's own account at the git provider does not open the Task's repository. */
+export function isTaskRepositoryRefusal(code: string | null | undefined): boolean {
+    return code === REPOSITORY_CLOSED;
+}
 
 type KnownRefusalCode = keyof typeof REFUSAL_TEXT_KEYS;
 

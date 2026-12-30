@@ -197,13 +197,15 @@ export const agentChatReplyTask = task<'agent-chat-reply', AgentChatReplyPayload
 
             const [taskRow, messages] = await Promise.all([
                 tasks.getOne(payload.userId, payload.taskId).catch(() => null),
-                chat.list(payload.userId, payload.taskId, { limit: 20, offset: 0 }).catch(() => []),
+                chat
+                    .list(payload.userId, payload.taskId, { limit: 20, newest: true })
+                    .catch(() => []),
             ]);
-            const orderedMessages = [...messages].reverse();
-            const triggering = orderedMessages.find((m) => m.id === payload.triggeringMessageId);
-            const conversationContext = orderedMessages.map((m) => ({
+            const triggering = messages.find((m) => m.id === payload.triggeringMessageId);
+            const conversationContext = messages.map((m) => ({
                 author: `${m.authorType}:${m.authorId}`,
                 body: m.body,
+                files: m.attachments ?? undefined,
                 createdAt:
                     typeof m.createdAt === 'string'
                         ? m.createdAt
@@ -223,6 +225,7 @@ export const agentChatReplyTask = task<'agent-chat-reply', AgentChatReplyPayload
                 missionId: taskRow?.missionId ?? undefined,
                 chatMessageId: payload.triggeringMessageId,
                 immediateInput,
+                attachedFiles: triggering?.attachments ?? undefined,
                 conversationContext,
                 scopeContext: taskRow
                     ? `Task ${taskRow.slug ?? taskRow.id}: ${taskRow.title}\nStatus: ${taskRow.status}\nPriority: ${taskRow.priority}`
@@ -237,6 +240,9 @@ export const agentChatReplyTask = task<'agent-chat-reply', AgentChatReplyPayload
                 // agent's full tool surface. An ordinary row has no scope
                 // and the call is unchanged.
                 ...(run.delegationScope ? { delegationScope: run.delegationScope } : {}),
+                ...(typeof run.budgetCapCents === 'number'
+                    ? { budgetCapCents: run.budgetCapCents }
+                    : {}),
             });
 
             if (result.status === 'assembled') {

@@ -70,6 +70,7 @@ describe('KnowledgeBaseService — knowledge library revisions and archive', () 
         update: jest.Mock;
         pathExists: jest.Mock;
         findPathNestingClash: jest.Mock;
+        findPathsWithStem: jest.Mock;
         findExistingPath: jest.Mock;
         list: jest.Mock;
         setLock: jest.Mock;
@@ -91,6 +92,7 @@ describe('KnowledgeBaseService — knowledge library revisions and archive', () 
             update: jest.fn(async (_id, patch) => buildDocument(patch)),
             pathExists: jest.fn(async () => false),
             findPathNestingClash: jest.fn(async () => null),
+            findPathsWithStem: jest.fn(async () => []),
             findExistingPath: jest.fn(async () => null),
             list: jest.fn(async () => ({ items: [], total: 0 })),
             setLock: jest.fn(async () => buildDocument({ locked: true })),
@@ -504,6 +506,49 @@ describe('KnowledgeBaseService — knowledge library revisions and archive', () 
                     details: expect.objectContaining({ title: 'Refund policy' }),
                 }),
             );
+        });
+
+        describe('a draft', () => {
+            let row: WorkKnowledgeDocument;
+
+            beforeEach(() => {
+                row = buildDocument({ status: KbDocumentStatus.DRAFT });
+                docRepo.findById.mockImplementation(async () => row);
+                docRepo.update.mockImplementation(async (_id, patch) => {
+                    row = buildDocument({ ...row, ...patch });
+                    return row;
+                });
+            });
+
+            it('comes back as a draft, also after it was archived twice', async () => {
+                await service.archiveDocument(WORK_ID, DOC_ID, USER_ID);
+                const archived = await service.archiveDocument(WORK_ID, DOC_ID, USER_ID);
+                expect(archived).toMatchObject({ status: 'archived', archivedFromStatus: 'draft' });
+
+                const { document } = await service.unarchiveDocument(WORK_ID, DOC_ID, USER_ID);
+                expect(document.status).toBe(KbDocumentStatus.DRAFT);
+                expect(row.metadata).toEqual({ body: BODY });
+            });
+
+            it('comes back as a draft when an edit of its status archived it', async () => {
+                await service.updateDocument(WORK_ID, DOC_ID, USER_ID, {
+                    status: KbDocumentStatus.ARCHIVED,
+                });
+                const { document } = await service.unarchiveDocument(WORK_ID, DOC_ID, USER_ID);
+                expect(document.status).toBe(KbDocumentStatus.DRAFT);
+            });
+
+            it('forgets that it was one once an edit publishes it', async () => {
+                await service.archiveDocument(WORK_ID, DOC_ID, USER_ID);
+                await service.updateDocument(WORK_ID, DOC_ID, USER_ID, {
+                    status: KbDocumentStatus.ACTIVE,
+                });
+                expect(row.status).toBe(KbDocumentStatus.ACTIVE);
+
+                await service.archiveDocument(WORK_ID, DOC_ID, USER_ID);
+                const { document } = await service.unarchiveDocument(WORK_ID, DOC_ID, USER_ID);
+                expect(document.status).toBe(KbDocumentStatus.ACTIVE);
+            });
         });
 
         it('reports restoredToUnfiled when the folder it was archived from is gone', async () => {
