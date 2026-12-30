@@ -78,6 +78,7 @@ class Rebuilder {
 	private content = '';
 	private refusal = '';
 	private readonly calls = new Map<number, ToolCall>();
+	private lastCallIndex: number | null = null;
 	private finish: string | null = null;
 	private usage: Record<string, unknown> | null = null;
 	private chars = 0;
@@ -128,18 +129,42 @@ class Rebuilder {
 		return text;
 	}
 
+	private nextCallIndex(): number {
+		return this.calls.size === 0 ? 0 : Math.max(...this.calls.keys()) + 1;
+	}
+
+	private resolveToolCallIndex(rawIndex: unknown, id: string | undefined, hasName: boolean): number {
+		if (typeof rawIndex === 'number' && Number.isFinite(rawIndex)) return rawIndex;
+		if (id !== undefined) {
+			for (const [index, existing] of this.calls) {
+				if (existing.id === id) return index;
+			}
+			return this.nextCallIndex();
+		}
+		if (this.lastCallIndex !== null) {
+			const active = this.calls.get(this.lastCallIndex);
+			if (hasName && active?.name) return this.nextCallIndex();
+			return this.lastCallIndex;
+		}
+		return 0;
+	}
+
 	private toolCall(part: unknown): void {
 		if (!isRecord(part)) return;
-		const index = typeof part.index === 'number' ? part.index : this.calls.size;
+		const id = typeof part.id === 'string' && part.id ? part.id : undefined;
+		const fn = isRecord(part.function) ? part.function : null;
+		const name = fn && typeof fn.name === 'string' && fn.name ? fn.name : undefined;
+		const index = this.resolveToolCallIndex(part.index, id, name !== undefined);
 		const call = this.calls.get(index) ?? { type: 'function', name: '', arguments: '' };
-		if (typeof part.id === 'string' && part.id) call.id = part.id;
+		if (id) call.id = id;
 		if (typeof part.type === 'string' && part.type) call.type = part.type;
-		if (isRecord(part.function)) {
+		if (fn) {
 			// A name comes once; arguments may come in pieces.
-			if (typeof part.function.name === 'string' && part.function.name) call.name = part.function.name;
-			if (typeof part.function.arguments === 'string') call.arguments += this.counted(part.function.arguments);
+			if (name) call.name = name;
+			if (typeof fn.arguments === 'string') call.arguments += this.counted(fn.arguments);
 		}
 		this.calls.set(index, call);
+		this.lastCallIndex = index;
 	}
 
 	reportedUsage(): EverAiUsage | null {

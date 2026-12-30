@@ -546,6 +546,54 @@ describe('createEverAiFetch: a whole answer is asked as a stream and rebuilt', (
 		]);
 	});
 
+	it('tool calls without index append continuation chunks to the active call and start a new call on a new id', async () => {
+		const service = fakeService(() =>
+			eventStream([
+				chunk({ role: 'assistant', content: '' }),
+				chunk({
+					tool_calls: [{ id: 'call_1', type: 'function', function: { name: 'save_item', arguments: '{"na' } }]
+				}),
+				chunk({ tool_calls: [{ function: { arguments: 'me":"A"}' } }] }),
+				chunk({
+					tool_calls: [
+						{ id: 'call_2', type: 'function', function: { name: 'list_items', arguments: '{"lim' } }
+					]
+				}),
+				chunk({ tool_calls: [{ id: 'call_2', function: { arguments: 'it":5}' } }] }),
+				chunk({}, 'tool_calls'),
+				'[DONE]'
+			])
+		);
+		const response = await createEverAiFetch({ service, call: new EverAiCall() })(...post(REQUEST));
+		const whole = (await response.json()) as Whole;
+		expect(whole.choices[0]?.finish_reason).toBe('tool_calls');
+		expect(whole.choices[0]?.message.tool_calls).toEqual([
+			{ id: 'call_1', type: 'function', function: { name: 'save_item', arguments: '{"name":"A"}' } },
+			{ id: 'call_2', type: 'function', function: { name: 'list_items', arguments: '{"limit":5}' } }
+		]);
+	});
+
+	it('tool calls without index or id start a new call when a new function name arrives', async () => {
+		const service = fakeService(() =>
+			eventStream([
+				chunk({ role: 'assistant', content: '' }),
+				chunk({ tool_calls: [{ type: 'function', function: { name: 'save_item', arguments: '{"na' } }] }),
+				chunk({ tool_calls: [{ function: { arguments: 'me":"A"}' } }] }),
+				chunk({ tool_calls: [{ type: 'function', function: { name: 'list_items', arguments: '{"lim' } }] }),
+				chunk({ tool_calls: [{ function: { arguments: 'it":5}' } }] }),
+				chunk({}, 'tool_calls'),
+				'[DONE]'
+			])
+		);
+		const response = await createEverAiFetch({ service, call: new EverAiCall() })(...post(REQUEST));
+		const whole = (await response.json()) as Whole;
+		expect(whole.choices[0]?.finish_reason).toBe('tool_calls');
+		expect(whole.choices[0]?.message.tool_calls).toEqual([
+			{ type: 'function', function: { name: 'save_item', arguments: '{"name":"A"}' } },
+			{ type: 'function', function: { name: 'list_items', arguments: '{"limit":5}' } }
+		]);
+	});
+
 	it("the model's refusal is kept as its refusal", async () => {
 		const service = fakeService(() =>
 			eventStream([chunk({ refusal: 'I cannot ' }), chunk({ refusal: 'help with that.' }, 'stop'), '[DONE]'])
