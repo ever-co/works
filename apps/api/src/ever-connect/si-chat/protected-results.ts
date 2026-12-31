@@ -96,9 +96,8 @@ type Secrets = Pick<PluginSecretEncService, 'isEnabled' | 'encryptValue' | 'decr
 /** Only sweeps pass a signal. Cancel the lookup on abort. The per-row deadline is
  * one quarter of the removal window divided by 100 (750 ms to 9 s). */
 export type CurrentAuthority = (
-    member: ChatMember,
-    signal?: AbortSignal,
-) => Promise<ChatAuthority | null>;
+    ...request: [member: ChatMember, signal?: AbortSignal]
+) => Promise<((typeof request)[0] & ChatAuthority) | null>;
 
 const incompleteNotice =
     '(r.notice IS NOT NULL AND (r.payload IS NOT NULL OR r.lineage IS NOT NULL OR r.due IS NOT NULL))';
