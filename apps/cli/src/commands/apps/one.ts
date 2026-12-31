@@ -27,10 +27,16 @@ for (const key of [
 const environment = { ...local };
 if (process.env.ONE_APP_PUBLISHER_KEY)
     environment.ONE_APP_PUBLISHER_KEY = process.env.ONE_APP_PUBLISHER_KEY;
-const targetEnvironment = { ...environment };
+const workspaceEnvironment = { ...local };
 for (const key of ['ONE_URL', 'ONE_API_KEY']) {
-    if (process.env[key]) targetEnvironment[key] = process.env[key];
+    if (process.env[key]) workspaceEnvironment[key] = process.env[key];
 }
+
+const installation = {
+    local: environment,
+    workspace: workspaceEnvironment,
+    deployment: { ...environment, ...workspaceEnvironment },
+};
 
 async function run(args: string[], env: NodeJS.ProcessEnv): Promise<void> {
     const exit = await new Promise<number>((resolveExit, reject) => {
@@ -62,8 +68,8 @@ async function run(args: string[], env: NodeJS.ProcessEnv): Promise<void> {
     process.exitCode = exit === 6 ? 3 : exit;
 }
 
-export function runInstall(args: string[], remote: boolean) {
-    return run(args, remote ? targetEnvironment : environment);
+export function runInstall(args: string[], mode: keyof typeof installation) {
+    return run(args, installation[mode]);
 }
 
 export function previewWithOne(root: string, port: number, json: boolean) {

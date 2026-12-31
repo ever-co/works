@@ -77,6 +77,10 @@ command(
         'Trusted public PEM, optional after remembering the publisher',
     )
     .option('--publisher-sha256 <fingerprint>', 'Full SHA-256 of the publisher DER public key')
+    .option(
+        '--publisher-workspace <id>',
+        'Use current One workspace approval for one local GitHub install',
+    )
     .option('--remember-publisher', 'Trust the supplied key for future installs of this repository')
     .option('--release-file <file>', 'Use a downloaded release for offline verification')
     .option('--require-asset-digest', 'Also verify GitHub release metadata and asset digest')

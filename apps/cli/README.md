@@ -113,6 +113,19 @@ checks the latest signed release against the saved key. Without a trusted key th
 installer requests approval. An absolute path in the shell's `ONE_APP_PUBLISHER_KEY`
 can also supply a trusted PEM when no repository key has been saved.
 
+For a local install using your team's current One publisher approval, copy the
+26-character workspace ID from **App publishers** in One. Configure `ONE_URL`
+and `ONE_API_KEY` in your shell. Run the following command with that ID.
+
+```bash
+works apps install "$repo" --via one --publisher-workspace WORKSPACE_ID
+```
+
+One checks the public GitHub attachment (up to 1 MiB) with that workspace on
+every invocation. The App runs locally. This mode does not save a new trust
+decision or replace the named local version. Use `--dry-run` for the plan.
+If the publisher is withdrawn, the next workspace check stops the install.
+
 To save the verified App for offline use and leave its local gateway stopped,
 run the following commands. The first command installs the release and remembers
 the publisher for this repository. The second starts the saved copy.
@@ -159,8 +172,8 @@ The signature covers the package. The publisher supplies the commit identifier.
 
 ## Deploy a signed release with One
 
-Only `--resource`, `--target` and `--server-group` pass the caller's `ONE_URL` and `ONE_API_KEY` to
-One. Set them in your shell. Works excludes its own tokens and ignores project
+The explicit workspace check above and deployment via `--resource`, `--target` or
+`--server-group` pass the caller's `ONE_URL` and `ONE_API_KEY` to One. Set them in your shell. Works excludes its own tokens and ignores project
 `.env` values when launching One. Use `--target tgt_…` for a public digest-pinned
 container and review its plan with `--dry-run`.
 

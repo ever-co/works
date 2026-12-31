@@ -31,6 +31,7 @@ interface Options {
     via?: string;
     publisherKey?: string;
     publisherSha256?: string;
+    publisherWorkspace?: string;
     resource?: string;
     approvePlan?: string;
     rememberPublisher?: boolean;
@@ -55,6 +56,20 @@ export async function installRelease(url: string, options: Options): Promise<voi
     const remote = options.resource !== undefined || placement;
     if (options.run === false && (remote || options.dryRun))
         usage('Use --no-run only for a local install without --dry-run.');
+    if (options.publisherWorkspace !== undefined) {
+        if (!/^[0-7][0-9A-HJKMNP-TV-Z]{25}$/.test(options.publisherWorkspace))
+            usage('Supply the 26-character ID of the One workspace.');
+        if (
+            remote ||
+            options.releaseFile ||
+            options.publisherKey ||
+            options.publisherSha256 !== undefined ||
+            options.rememberPublisher
+        )
+            usage(
+                'Use --publisher-workspace alone for a local GitHub install without a saved publisher decision.',
+            );
+    }
     if (options.publisherSha256 !== undefined) {
         if (!/^(?:sha256:)?[a-fA-F0-9]{64}$/.test(options.publisherSha256))
             usage('Supply the full 64-digit SHA-256 of the publisher DER public key.');
@@ -100,6 +115,7 @@ export async function installRelease(url: string, options: Options): Promise<voi
     const args = ['install', releaseUrl(url)];
     if (options.publisherKey) args.push('--publisher-key', resolve(options.publisherKey));
     if (options.publisherSha256) args.push('--publisher-sha256', options.publisherSha256);
+    if (options.publisherWorkspace) args.push('--publisher-workspace', options.publisherWorkspace);
     if (options.rememberPublisher) args.push('--remember-publisher');
     if (options.requireAssetDigest) args.push('--require-asset-digest');
     if (options.digest !== undefined) {
@@ -118,5 +134,8 @@ export async function installRelease(url: string, options: Options): Promise<voi
     if (options.dryRun) args.push('--dry-run');
     if (options.json) args.push('--json');
 
-    await runInstall(args, remote);
+    await runInstall(
+        args,
+        options.publisherWorkspace ? 'workspace' : remote ? 'deployment' : 'local',
+    );
 }

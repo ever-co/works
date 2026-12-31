@@ -13,6 +13,7 @@ const serverGroup = 'west_2.dev-A';
 const target = 'tgt_01ARZ3NDEKTSV4RRFFQ69G5FAV';
 const approvePlan = 'sha256:' + 'b'.repeat(64);
 const publisherSha256 = 'a'.repeat(64);
+const publisherWorkspace = '01ARZ3NDEKTSV4RRFFQ69G5FAV';
 const exit = process.exitCode;
 afterEach(() => {
     launch.mockReset();
@@ -163,6 +164,40 @@ describe('independent publisher release', () => {
         await running;
     });
 
+    it('uses the shell One connection only for the explicit workspace decision', async () => {
+        vi.stubEnv('ONE_URL', 'https://server.example');
+        vi.stubEnv('ONE_API_KEY', 'one-only');
+        vi.stubEnv('ONE_APP_PUBLISHER_KEY', 'publisher-path');
+        vi.stubEnv('EVER_WORKS_TOKEN', 'test-only');
+        vi.resetModules();
+        const installer = await import('../install');
+        vi.stubEnv('ONE_URL', 'https://project.example');
+        vi.stubEnv('ONE_API_KEY', 'project-value');
+        const child = new EventEmitter();
+        launch.mockReturnValue(child);
+        const running = installer.installRelease(url, {
+            via: 'one',
+            publisherWorkspace,
+            run: false,
+            json: true,
+        });
+        expect(launch.mock.calls[0][1]).toEqual([
+            'install',
+            url,
+            '--publisher-workspace',
+            publisherWorkspace,
+            '--no-run',
+            '--json',
+        ]);
+        const env = launch.mock.calls[0][2].env;
+        expect(env.ONE_URL).toEqual('https://server.example');
+        expect(env.ONE_API_KEY).toEqual('one-only');
+        expect(env).not.toHaveProperty('ONE_APP_PUBLISHER_KEY');
+        expect(env).not.toHaveProperty('EVER_WORKS_TOKEN');
+        child.emit('close', 0);
+        await running;
+    });
+
     it('sends a trusted fingerprint locally without forwarding platform credentials', async () => {
         vi.stubEnv('ONE_API_KEY', 'one-only');
         vi.stubEnv('ONE_URL', 'https://one.example');
@@ -297,6 +332,14 @@ describe('independent publisher release', () => {
             { ...opts, resource, approvePlan: 'wrong' },
             { ...opts, approvePlan },
             { ...opts, publisherSha256 },
+            { via: 'one', publisherWorkspace: 'invalid' },
+            { via: 'one', publisherWorkspace, publisherSha256 },
+            { ...opts, publisherWorkspace },
+            { via: 'one', publisherWorkspace, rememberPublisher: true },
+            { via: 'one', publisherWorkspace, releaseFile: 'offline.json' },
+            { via: 'one', publisherWorkspace, target },
+            { via: 'one', publisherWorkspace, resource },
+            { via: 'one', publisherWorkspace, project, serverGroup },
             { via: 'one', publisherSha256, releaseFile: 'offline.json' },
             { via: 'one', publisherSha256: publisherSha256.slice(0, 16) },
             { via: 'one', publisherSha256: 'x'.repeat(64) },
