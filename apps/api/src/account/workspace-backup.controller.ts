@@ -27,7 +27,6 @@ import {
 import { WorkspaceBackupService } from '@ever-works/agent/account-transfer';
 import { BACKUP_STORAGE, type BackupStorage } from '@ever-works/agent/account-transfer';
 import { Inject, Optional } from '@nestjs/common';
-import type { Readable } from 'node:stream';
 import { CurrentUser } from '../auth/decorators/user.decorator';
 import type { AuthenticatedUser } from '../auth/types/auth.types';
 import { ScopeContextService } from '../scope/scope-context.service';
@@ -44,6 +43,12 @@ type ArchiveResponse = {
     status(code: number): ArchiveResponse;
     json(body: unknown): void;
 };
+
+type RequestScope = Readonly<{
+    userId: string;
+    organizationId: string | null;
+    tenantId: string | null;
+}>;
 
 /**
  * Workspace backup (AW-22) — `POST /api/account/backups` and friends.
@@ -82,11 +87,12 @@ export class WorkspaceBackupController {
         @Res() res: ArchiveResponse,
     ): Promise<void> {
         const scope = this.scope(auth);
-        await this.assertOwner(scope);
+        await this.assertOwner(auth, scope);
         const outcome = await this.backups.create(scope, {
             includeFullHistory: body?.includeFullHistory === true,
         });
 
+        await this.assertOwner(auth, scope);
         switch (outcome.kind) {
             case 'unavailable':
                 // Never a button that always fails (spec FR-46, S-26).
@@ -122,13 +128,14 @@ export class WorkspaceBackupController {
         @Query('cursor') cursor?: string,
     ): Promise<{ backups: BackupDto[]; nextCursor: string | null; limits: unknown }> {
         const scope = this.scope(auth);
-        await this.assertOwner(scope);
+        await this.assertOwner(auth, scope);
         const parsed = Number(limit);
         const page = await this.backups.list(scope, {
             ...(Number.isFinite(parsed) && parsed > 0 ? { limit: parsed } : {}),
             cursor: cursor ?? null,
         });
 
+        await this.assertOwner(auth, scope);
         return {
             backups: page.rows.map(toBackupDto),
             nextCursor: page.nextCursor,
@@ -183,13 +190,8 @@ export class WorkspaceBackupController {
         @Param('id') id: string,
     ): Promise<{ backup: BackupDto }> {
         const scope = this.scope(auth);
-        await this.assertOwner(scope);
-        const backup = await this.backups.get(scope, id);
-        if (!backup) {
-            // Cross-scope reads as absent, never as forbidden: a 403 would
-            // confirm the id exists somewhere.
-            throw new NotFoundException({ code: 'backup_not_found' });
-        }
+        await this.assertOwner(auth, scope);
+        const backup = await this.ownedBackup(auth, scope, id);
         return { backup: toBackupDto(backup) };
     }
 
@@ -203,13 +205,11 @@ export class WorkspaceBackupController {
         @Res() res: ArchiveResponse,
     ): Promise<void> {
         const scope = this.scope(auth);
-        await this.assertOwner(scope);
-        const backup = await this.backups.get(scope, id);
-        if (!backup) {
-            throw new NotFoundException({ code: 'backup_not_found' });
-        }
-
-        if (!(await this.backups.cancel(scope, id))) {
+        await this.assertOwner(auth, scope);
+        await this.ownedBackup(auth, scope, id);
+        const cancelled = await this.backups.cancel(scope, id);
+        await this.assertOwner(auth, scope);
+        if (!cancelled) {
             // It settled a moment ago. Not an error the owner caused.
             res.status(HttpStatus.CONFLICT).json({ code: 'backup_already_finished' });
             return;
@@ -223,11 +223,8 @@ export class WorkspaceBackupController {
     @HttpCode(HttpStatus.NO_CONTENT)
     async remove(@CurrentUser() auth: AuthenticatedUser, @Param('id') id: string): Promise<void> {
         const scope = this.scope(auth);
-        await this.assertOwner(scope);
-        const backup = await this.backups.get(scope, id);
-        if (!backup) {
-            throw new NotFoundException({ code: 'backup_not_found' });
-        }
+        await this.assertOwner(auth, scope);
+        await this.ownedBackup(auth, scope, id);
         await this.backups.deleteArtifact(scope, id);
     }
 
@@ -240,11 +237,8 @@ export class WorkspaceBackupController {
         @Param('id') id: string,
     ): Promise<{ url: string; expiresAt: string }> {
         const scope = this.scope(auth);
-        await this.assertOwner(scope);
-        const backup = await this.backups.get(scope, id);
-        if (!backup) {
-            throw new NotFoundException({ code: 'backup_not_found' });
-        }
+        await this.assertOwner(auth, scope);
+        const backup = await this.ownedBackup(auth, scope, id);
         this.assertDownloadable(backup);
 
         const minted = this.backups.mintDownloadToken(scope, id);
@@ -272,54 +266,72 @@ export class WorkspaceBackupController {
         @Res() res: ArchiveResponse & { pipe?: unknown },
     ): Promise<void> {
         const scope = this.scope(auth);
-        await this.assertOwner(scope);
+        await this.assertOwner(auth, scope);
         if (!token || !this.backups.verifyDownloadToken(scope, id, token)) {
             // A stale link is re-minted by the client without the owner
             // seeing anything unusual (spec S-15).
             throw new ForbiddenException({ code: 'backup_token_invalid' });
         }
 
-        const backup = await this.backups.get(scope, id);
-        if (!backup) {
-            throw new NotFoundException({ code: 'backup_not_found' });
-        }
+        const backup = await this.ownedBackup(auth, scope, id);
         this.assertDownloadable(backup);
         if (!this.storage || !backup.storageKey) {
             throw new ServiceUnavailableException({ code: 'backup_storage_unconfigured' });
         }
 
         const object = await this.storage.getArchiveStream(backup.storageKey);
-        // Built from the archive's OWN manifest, never from anything the
-        // caller sent, so no request value can reach a response header.
-        const filename = buildBackupArchiveFilename(
-            backup.manifestSummary?.workspace?.slug ?? 'workspace',
-            new Date(backup.finishedAt ?? backup.requestedAt).toISOString(),
-            backup.id.slice(0, 6),
-        );
+        try {
+            await this.assertOwner(auth, scope);
+            // Built from the archive's OWN manifest, never from anything the
+            // caller sent, so no request value can reach a response header.
+            const filename = buildBackupArchiveFilename(
+                backup.manifestSummary?.workspace?.slug ?? 'workspace',
+                new Date(backup.finishedAt ?? backup.requestedAt).toISOString(),
+                backup.id.slice(0, 6),
+            );
 
-        res.setHeader('Content-Type', object.mimeType);
-        res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
-        if (object.size !== undefined) {
-            res.setHeader('Content-Length', String(object.size));
-        }
-        if (backup.sha256) {
-            res.setHeader('X-Checksum-Sha256', backup.sha256);
-        }
+            // A storage read and the required audit can each outlive ownership.
+            // Leave the response untouched until the final decision is available.
+            await this.backups.recordDownload(scope, backup);
+            await this.assertOwner(auth, scope);
+            res.setHeader('Content-Type', object.mimeType);
+            res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
+            if (object.size !== undefined) {
+                res.setHeader('Content-Length', String(object.size));
+            }
+            if (backup.sha256) {
+                res.setHeader('X-Checksum-Sha256', backup.sha256);
+            }
 
-        await this.backups.recordDownload(scope, backup);
-        (object.stream as Readable).pipe(res as unknown as NodeJS.WritableStream);
+            object.stream.pipe(res as unknown as NodeJS.WritableStream);
+        } catch (error) {
+            object.stream.destroy();
+            throw error;
+        }
+    }
+
+    private async ownedBackup(auth: AuthenticatedUser, scope: RequestScope, id: string) {
+        const backup = await this.backups.get(scope, id);
+        await this.assertOwner(auth, scope);
+        if (!backup) {
+            // An authorized owner gets the same 404 for an absent or cross-scope id.
+            throw new NotFoundException({ code: 'backup_not_found' });
+        }
+        return backup;
     }
 
     /**
      * Refuse anyone who is not the workspace owner (spec FR-10), with a
      * stable code the card renders its own copy for.
      */
-    private async assertOwner(scope: {
-        userId: string;
-        organizationId: string | null;
-        tenantId: string | null;
-    }): Promise<void> {
-        if (!(await this.backups.isWorkspaceOwner(scope))) {
+    private async assertOwner(auth: AuthenticatedUser, scope: RequestScope): Promise<void> {
+        const owner = await this.backups.isWorkspaceOwner(scope);
+        if (
+            owner !== true ||
+            auth.userId !== scope.userId ||
+            this.scopeContext.getOrganizationId() !== scope.organizationId ||
+            this.scopeContext.getTenantId() !== scope.tenantId
+        ) {
             throw new ForbiddenException({
                 code: 'backup_owner_only',
                 message: 'Only the workspace owner can create or download a backup.',
@@ -332,11 +344,11 @@ export class WorkspaceBackupController {
         if (!auth?.userId) {
             throw new ForbiddenException({ code: 'backup_owner_only' });
         }
-        return {
+        return Object.freeze({
             userId: auth.userId,
             organizationId: this.scopeContext.getOrganizationId(),
             tenantId: this.scopeContext.getTenantId(),
-        };
+        });
     }
 
     /**

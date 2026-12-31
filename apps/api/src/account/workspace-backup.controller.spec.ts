@@ -82,7 +82,7 @@ function res() {
 
 function build(
     overrides: Partial<Record<keyof WorkspaceBackupService, unknown>> = {},
-    options: { organizationId?: string | null; storage?: unknown } = {},
+    options: { organizationId?: string | null; tenantId?: string | null; storage?: unknown } = {},
 ) {
     const service = {
         isWorkspaceOwner: jest.fn().mockResolvedValue(true),
@@ -108,7 +108,7 @@ function build(
 
     const scopeContext = {
         getOrganizationId: () => options.organizationId ?? 'org-1',
-        getTenantId: () => 't1',
+        getTenantId: () => options.tenantId ?? 't1',
     } as unknown as ScopeContextService;
 
     const storage =
@@ -426,4 +426,144 @@ describe('WorkspaceBackupController — what never leaves the server', () => {
             expect(serialised).not.toContain('internal host db-7');
         }
     });
+});
+
+describe('WorkspaceBackupController — ownership at release', () => {
+    it.each(['user', 'tenant', 'organization', 'all'])(
+        'withholds history when the active request scope changes during lookup (%s)',
+        async (changed) => {
+            const auth = { ...AUTH };
+            let organizationId = 'org-1';
+            let tenantId = 't1';
+            const { controller } = build(
+                {
+                    list: () => {
+                        if (changed === 'user' || changed === 'all') auth.userId = 'u2';
+                        if (changed === 'tenant' || changed === 'all') tenantId = 't2';
+                        if (changed === 'organization' || changed === 'all')
+                            organizationId = 'org-2';
+                        return Promise.resolve({ rows: [backup()], nextCursor: null });
+                    },
+                },
+                {
+                    get organizationId() {
+                        return organizationId;
+                    },
+                    get tenantId() {
+                        return tenantId;
+                    },
+                },
+            );
+            await expect(controller.list(auth)).rejects.toMatchObject({
+                response: expect.objectContaining({ code: 'backup_owner_only' }),
+            });
+        },
+    );
+
+    it('checks the same scope before listing and before returning a page', async () => {
+        const { controller, service } = build();
+        const scope = { userId: 'u1', tenantId: 't1', organizationId: 'org-1' };
+        const result = await controller.list(AUTH);
+        expect(result.backups).toHaveLength(1);
+        expect(service.isWorkspaceOwner).toHaveBeenNthCalledWith(1, scope);
+        expect(service.list).toHaveBeenCalledWith(scope, expect.anything());
+        expect(service.isWorkspaceOwner).toHaveBeenNthCalledWith(2, scope);
+    });
+
+    it('does not disclose cancellation status after ownership changes during the action', async () => {
+        let owner = true;
+        const { controller } = build({
+            isWorkspaceOwner: () => Promise.resolve(owner),
+            cancel: () => {
+                owner = false;
+                return Promise.resolve(false);
+            },
+        });
+        const { response, captured } = res();
+        await expect(controller.cancel(AUTH, 'b1', response)).rejects.toThrow(ForbiddenException);
+        expect(captured.body).toBeUndefined();
+    });
+
+    it('withholds newly requested metadata when ownership is lost during creation', async () => {
+        let owner = true;
+        const { controller } = build({
+            isWorkspaceOwner: () => Promise.resolve(owner),
+            create: () => {
+                owner = false;
+                return Promise.resolve({ kind: 'started', backup: backup() });
+            },
+        });
+        const { response, captured } = res();
+        await expect(controller.create(AUTH, {}, response)).rejects.toThrow(ForbiddenException);
+        expect(captured.body).toBeUndefined();
+    });
+
+    it.each(['get', 'cancel', 'remove', 'downloadLink', 'download'] as const)(
+        'rechecks authorization after lookup and before %s',
+        async (action) => {
+            let owner = true;
+            const storage = { getArchiveStream: jest.fn() };
+            const { controller, service } = build(
+                {
+                    isWorkspaceOwner: () => Promise.resolve(owner),
+                    get: () => {
+                        owner = false;
+                        return Promise.resolve(backup());
+                    },
+                },
+                { storage },
+            );
+            const { response, headers, captured } = res();
+            const routes = {
+                get: () => controller.get(AUTH, 'b1'),
+                cancel: () => controller.cancel(AUTH, 'b1', response),
+                remove: () => controller.remove(AUTH, 'b1'),
+                downloadLink: () => controller.downloadLink(AUTH, 'b1'),
+                download: () => controller.download(AUTH, 'b1', 'tok', response),
+            };
+            await expect(routes[action]()).rejects.toMatchObject({
+                response: expect.objectContaining({ code: 'backup_owner_only' }),
+            });
+            expect(service.deleteArtifact).not.toHaveBeenCalled();
+            expect(service.cancel).not.toHaveBeenCalled();
+            expect(service.mintDownloadToken).not.toHaveBeenCalled();
+            expect(storage.getArchiveStream).not.toHaveBeenCalled();
+            expect(headers).toEqual({});
+            expect(captured.body).toBeUndefined();
+        },
+    );
+
+    it.each(['open', 'record', 'error'] as const)(
+        'destroys an undelivered stream without setting archive headers after %s',
+        async (step) => {
+            let owner = true;
+            const stream = Object.assign(Readable.from([Buffer.from('zip')]), { pipe: jest.fn() });
+            const storage = {
+                getArchiveStream: () => {
+                    if (step === 'open') owner = false;
+                    return Promise.resolve({ stream, size: 3, mimeType: 'application/zip' });
+                },
+            };
+            const recordDownload = jest.fn().mockImplementation(() => {
+                if (step === 'error') return Promise.reject(new Error('recording failed'));
+                owner = false;
+                return Promise.resolve();
+            });
+            const { controller } = build(
+                {
+                    isWorkspaceOwner: () => Promise.resolve(owner),
+                    recordDownload,
+                },
+                { storage },
+            );
+            const { response, headers } = res();
+            await expect(controller.download(AUTH, 'b1', 'tok', response)).rejects.toThrow(
+                step === 'error' ? 'recording failed' : ForbiddenException,
+            );
+            expect(stream.destroyed).toBe(true);
+            expect(stream.pipe).not.toHaveBeenCalled();
+            expect(headers).toEqual({});
+            expect(recordDownload).toHaveBeenCalledTimes(step === 'open' ? 0 : 1);
+        },
+    );
 });
