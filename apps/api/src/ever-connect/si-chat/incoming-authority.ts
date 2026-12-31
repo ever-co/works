@@ -18,14 +18,16 @@ export interface IncomingBinding extends ChatMember {
     sendChoicesVersion: string;
 }
 
-type BindingRequest = [scope: Readonly<ChatMember>];
-type BoundedRequest = [...BindingRequest, maxBytes: number];
+type BindingRequest = [scope: Readonly<ChatMember>, signal?: AbortSignal];
+type BoundedRequest = [scope: Readonly<ChatMember>, maxBytes: number, signal?: AbortSignal];
 
 /** Only a byte-bounded request can read the raw incoming projection. */
 type IncomingReader<Request extends BindingRequest | BoundedRequest> = (
     ...args: Request
 ) => Promise<typeof args extends BoundedRequest ? string : IncomingBinding | null>;
 
+/** Forward a supplied sweep signal to the underlying reads. Cancellation
+ * means the decision is unavailable, even if a late reply reports loss. */
 export interface IncomingAuthoritySource {
     /** Resolve fresh membership, tie and committed send policy. Only confirmed loss returns null.
      * The host assigns durable, never reused epochs to each reinstatement. A cached settings
@@ -109,14 +111,25 @@ function decode(expected: IncomingBinding, raw: string): ChatAuthority {
     return accepted;
 }
 
+function checkCancellation(signal?: AbortSignal) {
+    if (signal?.aborted) throw denied();
+}
+
 async function readIncoming(
     source: IncomingAuthoritySource,
     member: Readonly<ChatMember>,
     expected: IncomingBinding,
+    signal?: AbortSignal,
 ): Promise<ChatAuthority | undefined> {
+    checkCancellation(signal);
     try {
-        return decode(expected, await source.committedIncoming(member, limit));
+        const raw = signal
+            ? await source.committedIncoming(member, limit, signal)
+            : await source.committedIncoming(member, limit);
+        checkCancellation(signal);
+        return decode(expected, raw);
     } catch {
+        checkCancellation(signal);
         // An unavailable or invalid projection cannot grant or revoke access.
         // Still check for independent confirmation that the binding ended.
         return undefined;
@@ -125,18 +138,28 @@ async function readIncoming(
 
 /** No startup registration. ProtectedResults keeps only the used epochs and a permanent
  * withdrawal notice. A prior answer, event or successful read is never a cached permit. */
-export function incomingAuthority(source: IncomingAuthoritySource): CurrentAuthority {
-    return async (input) => {
+export function incomingAuthority(source: IncomingAuthoritySource) {
+    return async (input: ChatMember, signal?: AbortSignal): ReturnType<CurrentAuthority> => {
         try {
+            checkCancellation(signal);
             const member = scope(input);
-            const first = await source.currentBinding(member);
+            const current = () => {
+                checkCancellation(signal);
+                return signal
+                    ? source.currentBinding(member, signal)
+                    : source.currentBinding(member);
+            };
+            const first = await current();
+            checkCancellation(signal);
             if (first === null) return null;
             const expected = binding(member, first);
-            const accepted = await readIncoming(source, member, expected);
-            const last = await source.currentBinding(member);
+            const accepted = await readIncoming(source, member, expected, signal);
+            const last = await current();
+            checkCancellation(signal);
             if (last === null) return null;
             if (accepted === undefined) throw denied();
             if (JSON.stringify(binding(member, last)) !== JSON.stringify(expected)) throw denied();
+            checkCancellation(signal);
             return accepted;
         } catch {
             // Neither the host diagnostic nor the rejected projection may enter an API error.

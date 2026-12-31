@@ -18,6 +18,7 @@ import {
     otherOrg,
     otherTenant,
     seedResults,
+    signal,
     two,
 } from './protected-results.helper-spec';
 import type { ChatMember } from './result-policy';
@@ -204,6 +205,113 @@ it('never accepts a changed binding during the lookup or invokes getter-backed f
     expect(await race(member)).toBeNull();
 });
 
+describe('optional cancellation', () => {
+    it('keeps unsignalled call arity and forwards the exact signal after the byte limit', async () => {
+        const calls: unknown[][] = [];
+        const resolve = incomingAuthority({
+            currentBinding: (...args) => {
+                calls.push(args);
+                return Promise.resolve(identity(args[0]));
+            },
+            committedIncoming: (...args) => {
+                calls.push(args);
+                return Promise.resolve(encoded());
+            },
+        });
+        const { signal: active } = new AbortController();
+        const original = await resolve(member);
+        expect(await resolve(member, active)).toEqual(original);
+        expect(calls).toStrictEqual([
+            [member],
+            [member, 1536],
+            [member],
+            [member, active],
+            [member, 1536, active],
+            [member, active],
+        ]);
+        for (const args of calls.slice(3)) expect(args.at(-1)).toBe(active);
+    });
+
+    it('does not contact either reader after cancellation', async () => {
+        const controller = new AbortController();
+        controller.abort(new Error(mark));
+        const read = jest.fn(() => Promise.reject(new Error(mark)));
+        const resolve = incomingAuthority({ currentBinding: read, committedIncoming: read });
+        await expect(resolve(member, controller.signal)).rejects.toThrow(new Error(unavailable));
+        expect(read).not.toHaveBeenCalled();
+    });
+
+    it.each([
+        { stage: 'first binding', stop: 1, reply: 'lost' },
+        { stage: 'first binding', stop: 1, reply: 'active' },
+        { stage: 'projection', stop: 2, reply: 'active' },
+        { stage: 'projection', stop: 2, reply: 'rejected' },
+        { stage: 'last binding', stop: 3, reply: 'lost' },
+        { stage: 'last binding', stop: 3, reply: 'active' },
+    ])('ignores a late $reply response from the $stage', async ({ stop, reply }) => {
+        const controller = new AbortController();
+        const entered = signal();
+        const resume = signal();
+        let reads = 0;
+        const pause = async () => {
+            if (++reads !== stop) return;
+            entered.resolve();
+            await resume.promise;
+            if (reply === 'rejected') throw new Error(mark);
+        };
+        const resolve = incomingAuthority({
+            currentBinding: async () => {
+                await pause();
+                return reads === stop && reply === 'lost' ? null : identity();
+            },
+            committedIncoming: async () => {
+                await pause();
+                return encoded();
+            },
+        });
+        const decision = resolve(member, controller.signal);
+        await entered.promise;
+        controller.abort(new Error(mark));
+        resume.resolve();
+        await expect(decision).rejects.toThrow(new Error(unavailable));
+        await expect(decision).rejects.not.toHaveProperty('cause');
+        expect(reads).toBe(stop);
+    });
+
+    it('does not start the last binding read if cancellation lands after the projection', async () => {
+        const entered = signal();
+        const controller = new AbortController();
+        const binding = jest.fn(() => Promise.resolve(identity()));
+        let deliver!: (projection: string) => void;
+        const projection = new Promise<string>((resolve) => {
+            deliver = resolve;
+        });
+        const resolve = incomingAuthority({
+            currentBinding: binding,
+            committedIncoming: () => {
+                entered.resolve();
+                return projection;
+            },
+        });
+        const decision = resolve(member, controller.signal);
+        await entered.promise;
+        // The projection resumes first. Abort before its caller can request a final binding.
+        deliver(encoded());
+        queueMicrotask(() => controller.abort(new Error(mark)));
+        await expect(decision).rejects.toThrow(new Error(unavailable));
+        expect(binding).toHaveBeenCalledTimes(1);
+    });
+
+    it('still checks for independent loss on an uncancelled projection failure', async () => {
+        const last = jest.fn(() => Promise.resolve(null));
+        const resolve = incomingAuthority(
+            duringLookup(() => Promise.reject(new Error(mark)), last),
+        );
+        expect(await resolve(member, new AbortController().signal)).toBeNull();
+        expect(last).toHaveBeenCalledTimes(1);
+    });
+});
+
 describe('retained answer lifecycle', () => {
     const settings = process.env;
     let db: DataSource;
@@ -234,6 +342,36 @@ describe('retained answer lifecycle', () => {
         process.env = settings;
         if (db.isInitialized) await db.destroy();
     });
+    it('keeps the original row pending when a cancelled binding reports loss', async () => {
+        const active = source(() => Promise.resolve(encoded()));
+        await (
+            await start(active).begin(one)
+        )(answer());
+        const before = await rows();
+        const controller = new AbortController();
+        const resolve = incomingAuthority({
+            ...active,
+            currentBinding: () => {
+                controller.abort(new Error(mark));
+                return Promise.resolve(null);
+            },
+        });
+        const storage = ProtectedResults.create(
+            db,
+            new PluginSecretEncService(),
+            (scope) => resolve(scope, controller.signal),
+            enabled,
+            () => now,
+        );
+        if (!storage) throw new Error('Expected enabled test store');
+        expect(await new RemovalSweepJob(storage).memberLeft(member)).toEqual({
+            checked: 1,
+            pending: 1,
+            removed: 0,
+        });
+        expect(await rows()).toEqual(before);
+    });
+
     it('does not contact an issuer on construction or opt-out', () => {
         const read = jest.fn();
         const resolve = incomingAuthority({ currentBinding: read, committedIncoming: read });
