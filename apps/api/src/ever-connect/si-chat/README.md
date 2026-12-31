@@ -49,6 +49,18 @@ The stored grant history must match the canonical text bound inside the encrypte
 
 The production authority, durable epochs, protected placeholder writer, API guards, event handlers, scheduler, export checks and localized notices still need integration. The current Company SI response carries only a source, record ID and observation time per evidence item. Neither that list nor a receipt proves continuous membership, source availability or grant history. Keep its existing live authorization probe. Do not persist these responses through this adapter. Before integrating any source with independently retractable records, require an authoritative recheck for each record, including edits and expiry.
 
+## Conversation retention
+
+`RetentionJob` is a private, unregistered transaction for a single verified Ever SI chat conversation. No scheduler, endpoint or policy writer uses it. Expiring a conversation deletes the parent and relies on the message, participant and protected result foreign keys to cascade in that transaction. It fails on incomplete cleanup. A notice and an active answer share that lifetime. The independent removal sweep still retires withdrawn answers sooner.
+
+The operator limit `EVER_WORKS_SI_CHAT_RETENTION_D` defaults to 365 days and accepts integers from 1 through 730. The factory needs the exact feature switch, a transaction-bound owner and a warning callback. Invalid limits disable this job and report the key alone. The boot owner must still validate all chat settings together before enabling any feature.
+
+Only a private server inventory may nominate a target with its exact tenant, organization, member, conversation, effective days and policy version. The host must independently verify that this is a dedicated Ever SI chat conversation and lock ownership, policy and any applicable deletion restrictions until commit. Supply `deletionAllowed` only when all checks permit deletion. Return no decision if uncertain. An organization setting must be an authorized shorter duration or explicit null to inherit. A result, a direct thread, a display marker or the target itself cannot authorize deletion.
+
+The job checks both the conversation's last message time and all stored message times. Both must be strictly older than the cutoff. A recent append protects the thread even before its activity summary changes. Missing times, mismatched children, non-private threads and unsent messages keep the conversation. Use the existing UTC timestamp convention. PostgreSQL requires enforced parent keys and coordinated writers. Serialize access to a dedicated SQLite connection while the transaction runs. Retry contention from fresh inventory. Never send a job target or a policy error to an external caller.
+
+The real inventory and locked policy reader, owner or administrator settings, boot validation, daily scheduling, export, account cleanup and run and call retention remain host work. This job is unavailable on unverified drivers, including MySQL.
+
 ## Driver checks
 
 Run the API Jest suites under `ever-connect/si-chat`. Include both `protected-results.spec.ts` for storage and `protected-sweep.spec.ts` for removal and restart behavior. SQLite runs in memory. The database test uses minimal parent tables on SQLite and creates the three PostgreSQL parent tables from the registered Works entity metadata. It replays the migration on a populated table, checks the three indexes and the foreign key, and covers competing writes and removals.

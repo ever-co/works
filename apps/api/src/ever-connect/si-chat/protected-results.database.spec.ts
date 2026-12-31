@@ -1,9 +1,10 @@
 import 'reflect-metadata';
 import { randomBytes, randomUUID } from 'node:crypto';
-import { DataSource, EntitySchema, Table } from 'typeorm';
+import { DataSource, EntitySchema, Table, TableForeignKey } from 'typeorm';
 import { DISPLAY_ONLY_CONTEXT } from '@ever-works/contracts';
 import { PluginSecretEncService } from '@ever-works/agent/plugins';
 import { CreateEverSiChatResults1798510000000 } from '../../migrations/1798510000000-CreateEverSiChatResults';
+import { exerciseRetention } from './jobs/retention.helper-spec';
 import { RemovalSweepJob } from './jobs/removal-sweep.job';
 import { ProtectedResults, type CurrentAuthority } from './protected-results';
 import type { ChatMessage, ProtectedAnswer } from './result-policy';
@@ -83,6 +84,19 @@ async function setup(db: DataSource, message: ChatMessage) {
                 const parent = Table.create(db.getMetadata(name), db.driver);
                 await runner.createTable(parent, false, false, false);
             }
+            // Exercise the same parent key locks and cascade as the registered
+            // message and participant relations without creating unrelated tables.
+            for (const table of ['conversation_messages', 'conversation_participants']) {
+                await runner.createForeignKey(
+                    table,
+                    new TableForeignKey({
+                        columnNames: ['conversationId'],
+                        referencedTableName: 'conversations',
+                        referencedColumnNames: ['id'],
+                        onDelete: 'CASCADE',
+                    }),
+                );
+            }
         } finally {
             await runner.release();
         }
@@ -91,14 +105,14 @@ async function setup(db: DataSource, message: ChatMessage) {
         const id = 'varchar(64)';
         await db.query(`CREATE TABLE conversations (
         id ${id} PRIMARY KEY, "tenantId" ${id}, "organizationId" ${id}, "userId" ${id},
-        kind text DEFAULT 'direct', "contextType" text, "contextId" ${id}, "agentId" ${id})`);
+        "lastMessageAt" text, kind text DEFAULT 'direct', "contextType" text, "contextId" ${id}, "agentId" ${id})`);
         await db.query(`CREATE TABLE conversation_messages (
-        id ${id} PRIMARY KEY, "conversationId" ${id} REFERENCES conversations(id),
+        id ${id} PRIMARY KEY, "conversationId" ${id} REFERENCES conversations(id) ON DELETE CASCADE, "createdAt" text DEFAULT CURRENT_TIMESTAMP,
         "tenantId" ${id}, "organizationId" ${id}, content text, role text DEFAULT 'assistant',
         "authorType" text DEFAULT 'system', "authorId" ${id}, parts text, attachments text,
         mentions text, "replyToMessageId" ${id}, status text DEFAULT 'sent')`);
         await db.query(`CREATE TABLE conversation_participants (
-        "conversationId" ${id}, "participantType" text, "participantId" ${id}, "leftAt" text, "joinedAt" text)`);
+        "conversationId" ${id} REFERENCES conversations(id) ON DELETE CASCADE, "tenantId" ${id}, "organizationId" ${id}, "participantType" text, "participantId" ${id}, "leftAt" text, "joinedAt" text)`);
     }
     const args = pg ? '$1,$2,$3,$4' : '?,?,?,?';
     const { conversationId, messageId, tenantId, organizationId, userId } = message;
@@ -285,6 +299,14 @@ async function exercise(driver: 'postgres' | 'better-sqlite3') {
         );
         await expect(store.begin(message)).rejects.toThrow('Protected answer unavailable');
         await expect(store.read(message)).rejects.toThrow('Protected answer unavailable');
+        await exerciseRetention(
+            db,
+            async (target) => {
+                const save = await store.begin(target);
+                await save(answer('synthetic-retention'));
+            },
+            message,
+        );
     } finally {
         process.env = settings;
         if (db.isInitialized) await db.destroy();
