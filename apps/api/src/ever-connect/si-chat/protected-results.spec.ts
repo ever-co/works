@@ -1,7 +1,7 @@
 import 'reflect-metadata';
 import { deepStrictEqual } from 'node:assert/strict';
 import { randomBytes } from 'node:crypto';
-import { DataSource, SelectQueryBuilder } from 'typeorm';
+import { DataSource } from 'typeorm';
 import { DISPLAY_ONLY_CONTEXT, hasDisplayOnlyContext } from '@ever-works/contracts';
 import { PluginSecretEncService } from '@ever-works/agent/plugins';
 import { ProtectedResults, type CurrentAuthority } from './protected-results';
@@ -371,28 +371,27 @@ it.each([
         checked = true;
         return currentRights;
     });
-    // Interleave a real parent change immediately before the retained row
-    // is fetched for display. Do not stub the result of either statement.
+    // This SQLite fixture shares a single runner. Change the parent just before
+    // the final retained-row read and execute both statements against the database.
     let changed = false;
-    const select = SelectQueryBuilder.prototype.getRawOne;
-    const interleave = {
-        async getRawOne() {
-            if (checked && !changed && this.getQuery().includes('ever_si_chat_results')) {
-                changed = true;
-                await db.query(change, [one.conversationId]);
-            }
-            return select.call(this);
-        },
-    } satisfies ThisType<SelectQueryBuilder<Record<string, unknown>>>;
+    const runner = db.createQueryRunner();
+    const execute = runner.query.bind(runner);
     const query = jest
-        .spyOn(SelectQueryBuilder.prototype, 'getRawOne')
-        .mockImplementation(interleave.getRawOne);
+        .spyOn(runner, 'query')
+        .mockImplementation(async (...args): Promise<unknown> => {
+            if (checked && !changed && args[0].includes('ever_si_chat_results')) {
+                changed = true;
+                await execute(change, [one.conversationId]);
+            }
+            return execute(...args);
+        });
     try {
         await expect(reader.read(one)).rejects.toThrow('Protected answer unavailable');
         expect(changed).toBe(true);
         expect(decrypt).not.toHaveBeenCalled();
     } finally {
         query.mockRestore();
+        await runner.release();
     }
     expect(await job.memberLeft(one)).toEqual({ checked: 1, removed: 1, pending: 0 });
     expect(await job.memberLeft(one)).toEqual({ checked: 0, removed: 0, pending: 0 });
