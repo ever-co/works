@@ -334,6 +334,36 @@ describe('Citation passage selection', () => {
         ]);
     });
 
+    it.each([
+        ['🧭 Overview. ', 'Basic export supports PDF and CSV files. Paid only.', ' Contact us.'],
+        ['🧭 Overview. ', 'Reports cover 3.5 hours. · Paid only.', ' Contact us.'],
+        ['🧭。', '可导出 CSV。仅限付费用户。', '联系我们。'],
+    ])('keeps the signed condition and final stop in %s%s%s', (prefix, excerpt, after) => {
+        const row = source(prefix + excerpt + after);
+        const output = JSON.stringify({ answer: excerpt.slice(0, -1), sources: [row.slug] });
+        const { claims } = groundedAnswer('test', 'v1', [row], output);
+        expect(claims[0].span).toEqual({
+            field: 'description',
+            start: prefix.length,
+            end: prefix.length + excerpt.length,
+        });
+    });
+
+    it('prefers a later exact excerpt and keeps context for repeated variants', () => {
+        const answer = 'Exports files. Paid only';
+        const first = answer + '. · ';
+        expect(slices(answer, [source(first + answer + ' · Contact us.')])).toEqual([answer]);
+        const repeated = first + answer + '.';
+        expect(slices(answer, [source(repeated)])).toEqual([repeated]);
+    });
+
+    it('does not join a partial or noncontiguous condition without its final stop', () => {
+        const lead = 'Basic export supports PDF and CSV files.';
+        const row = source(lead + ' Contact us. Paid only.');
+        expect(slices(lead + ' Contact', [row])).toEqual([lead]);
+        expect(slices(lead + ' Paid only', [row])).toEqual([lead]);
+    });
+
     it('matches consecutive full-width sentences after a supplementary character', () => {
         const excerpt = '可导出 CSV。仅限付费用户。';
         expect(slices(excerpt, [source('🧭。' + excerpt + '联系我们。')])).toEqual([excerpt]);

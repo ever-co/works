@@ -229,6 +229,11 @@ export function citationSpan(source: WorkSiSource, answer: string) {
     let chosen = wholeDescription(text);
     let best = 0;
     const starts = new Set<number>();
+    const stem = withoutPeriod(quote);
+    function quotedStart(end: number, value: string) {
+        const start = end - value.length;
+        return starts.has(start) && text.startsWith(value, start) ? start : undefined;
+    }
     let from = 0;
     // Keep decimals inside a phrase, and separate a KB
     // summary from the directory entry that precedes it. A full-width stop
@@ -241,12 +246,15 @@ export function citationSpan(source: WorkSiSource, answer: string) {
         // An exact quote can include a condition in the next sentence. Require
         // both ends to be passage boundaries before preferring it to word overlap.
         starts.add(from);
-        const start = boundary.index - quote.length;
-        if (starts.has(start) && text.startsWith(quote, start)) return { ...passage, start };
+        const exact = quotedStart(boundary.index, quote);
+        if (exact !== undefined) return { ...passage, start: exact };
         if (part === excerpt) return passage;
-        const matches = passageScore(part, excerpt, terms);
+        // Compare without the final stop but keep it in the signed span.
+        // Keep looking for a later exact quote before accepting this variant.
+        const variant = quotedStart(from + withoutPeriod(part).length, stem);
+        const matches = variant === undefined ? passageScore(part, excerpt, terms) : terms.size + 1;
         // Keep all the context instead of guessing between tied statements.
-        if (matches > best) chosen = passage;
+        if (matches > best) chosen = { ...passage, start: variant ?? from };
         else if (matches === best) chosen = wholeDescription(text);
         best = Math.max(best, matches);
         from = boundary.index + boundary[0].length;
