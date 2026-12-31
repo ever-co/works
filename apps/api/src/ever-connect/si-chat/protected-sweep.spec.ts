@@ -72,14 +72,18 @@ it('refuses non-records and malformed authority without treating them as withdra
     }
 });
 
-it('bounds each check and resumes a serialized cursor after a restart with fresh authority', async () => {
-    for (let i = 0; i < 102; i++) {
+async function insertEntries(count: number) {
+    for (let i = 0; i < count; i++) {
         const ref = { ...one, messageId: 'entry-' + String(i).padStart(3, '0') };
         await insertMessage(db, ref);
         await (
             await results.begin(ref)
         )(answer());
     }
+}
+
+it('bounds each check and resumes a serialized cursor after a restart with fresh authority', async () => {
+    await insertEntries(102);
     const first = await job.memberLeft(one);
     expect(first).toMatchObject({ checked: 100, removed: 0, pending: 0 });
     expect(first.next).toBeDefined();
@@ -181,14 +185,43 @@ it('finds due answers without a live organization list and never opens result bo
     expect(await results.read(two)).toMatchObject({ answer: mark });
 });
 
-it('resumes across tenants past a failed authority and keeps the original due cutoff', async () => {
-    for (let i = 0; i < 100; i++) {
-        const ref = { ...one, messageId: 'entry-' + String(i).padStart(3, '0') };
-        await insertMessage(db, ref);
-        await (
-            await results.begin(ref)
-        )(answer());
+it('requires a safe nonnegative cutoff and a valid clock when resuming a pass', async () => {
+    const start = { mode: 'all-due', cutoff: 0, after: 'entry-099' } as const;
+    for (const invalid of [-1, 0.5, NaN, Infinity, -Infinity, Number.MAX_SAFE_INTEGER + 1]) {
+        await expect(job.catchUpAll({ ...start, cutoff: invalid })).rejects.toThrow(
+            'Protected answer unavailable',
+        );
+        const restart = new RemovalSweepJob(fresh(current, 60, () => invalid));
+        await expect(restart.catchUpAll(start)).rejects.toThrow('Protected answer unavailable');
     }
+    expect(await job.catchUpAll(start)).toEqual({ checked: 0, removed: 0, pending: 0 });
+});
+
+it('restarts from the first due row after a clock setback invalidates a checkpoint', async () => {
+    await insertEntries(101);
+    now += 30 * 60000 + 1;
+    const unavailable = new RemovalSweepJob(fresh(() => Promise.reject(new Error('Offline'))));
+    const first = await unavailable.catchUpAll();
+    expect(first.next).toEqual({ mode: 'all-due', cutoff: now, after: 'entry-099' });
+    now--;
+    grants.delete(key(one));
+    await expect(job.catchUpAll(first.next)).rejects.toThrow('Protected answer unavailable');
+    expect((await rows()).every((row) => row.payload !== null)).toBe(true);
+
+    // The host drops the rejected checkpoint and starts over with the current clock.
+    const retry = await job.catchUpAll();
+    expect(retry).toEqual({
+        checked: 100,
+        removed: 100,
+        pending: 0,
+        next: { mode: 'all-due', cutoff: now, after: 'entry-099' },
+    });
+    expect(await job.catchUpAll(retry.next)).toEqual({ checked: 1, removed: 1, pending: 0 });
+    expect((await rows()).every((row) => row.payload === null)).toBe(true);
+}, 30000);
+
+it('resumes across tenants past a failed authority and keeps the original due cutoff', async () => {
+    await insertEntries(100);
     await (
         await results.begin(otherTenant)
     )(answer());

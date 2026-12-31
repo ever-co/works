@@ -237,6 +237,8 @@ async function exercise(driver: 'postgres' | 'better-sqlite3') {
         ).rejects.toThrow();
 
         // The global catch-up needs only the retained row, even after losing its original event.
+        // Jump one hour past the save so the default 30-minute check is due without waiting.
+        // Both scheduled calls use this clock. The later member event ignores due times.
         const later = () => Date.now() + 60 * 60000;
         const scheduled = ProtectedResults.create(
             db,

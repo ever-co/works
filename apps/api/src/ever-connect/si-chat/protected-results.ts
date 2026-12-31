@@ -17,8 +17,11 @@ import {
 } from './result-policy';
 
 const TABLE = 'ever_si_chat_results';
+function validTimestamp(value: unknown): value is number {
+    return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0;
+}
 function stamp(value: number) {
-    if (!Number.isSafeInteger(value) || value < 0) throw denied();
+    if (!validTimestamp(value)) throw denied();
     return String(value).padStart(16, '0');
 }
 const purpose = 'ever-si-chat-answer-v1';
@@ -90,6 +93,8 @@ type Row = Coordinates & {
 };
 type SweepRow = Coordinates & Pick<Row, 'due' | 'lineage' | 'notice'>;
 type Secrets = Pick<PluginSecretEncService, 'isEnabled' | 'encryptValue' | 'decryptValue'>;
+/** Only sweeps pass a signal. Cancel the lookup on abort. The per-row deadline is
+ * one quarter of the removal window divided by 100 (750 ms to 9 s). */
 export type CurrentAuthority = (
     member: ChatMember,
     signal?: AbortSignal,
@@ -171,10 +176,11 @@ function resume(scope: Organization, mode: SweepMode, next?: SweepCursor) {
 }
 
 function resumeAll(value: unknown, now: number) {
+    if (!validTimestamp(now)) throw denied();
     if (value === undefined) return { cutoff: now, after: undefined };
     if (value === null || typeof value !== 'object' || Array.isArray(value)) throw denied();
     const { mode, cutoff, after } = value as Partial<CatchUpCursor>;
-    if (mode !== 'all-due' || !identifier(after) || typeof cutoff !== 'number' || cutoff > now)
+    if (mode !== 'all-due' || !identifier(after) || !validTimestamp(cutoff) || cutoff > now)
         throw denied();
     return { cutoff, after };
 }
