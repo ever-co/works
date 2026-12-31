@@ -22,7 +22,7 @@ const operatorKey = 'EVER_WORKS_SI_CHAT_RETENTION_D';
 const dayMs = 86_400_000;
 const fields = ['tenantId', 'organizationId', 'userId', 'conversationId'] as const;
 const binding = [...fields, 'policyVersion', 'effectiveDays'] as const;
-const uuid = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/;
+const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
 function values<Key extends string>(
     value: unknown,
