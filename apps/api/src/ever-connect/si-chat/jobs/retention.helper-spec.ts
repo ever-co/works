@@ -1,3 +1,4 @@
+import type { UnaryFunction } from 'rxjs';
 import { randomUUID } from 'node:crypto';
 import type { DataSource, EntityManager } from 'typeorm';
 import { DISPLAY_ONLY_CONTEXT } from '@ever-works/contracts';
@@ -13,14 +14,10 @@ const old = '2026-11-29 12:00:00.000';
  * protected save path and the actual PostgreSQL parent metadata. */
 export async function exerciseRetention(
     db: DataSource,
-    save: (message: ChatMessage) => Promise<void>,
+    save: UnaryFunction<ChatMessage, Promise<void>>,
     other: ChatMessage,
 ) {
     const pg = db.options.type === 'postgres';
-    const sql = (statement: string) => {
-        let n = 0;
-        return pg ? statement.replace(/\?/g, () => '$' + ++n) : statement;
-    };
     const scope = {
         tenantId: randomUUID(),
         organizationId: randomUUID(),
@@ -29,27 +26,13 @@ export async function exerciseRetention(
     };
     const item: RetentionTarget = { ...scope, effectiveDays: 30, policyVersion: 'v1' };
     const message = { ...scope, messageId: randomUUID() };
-    const args = [scope.conversationId, scope.tenantId, scope.organizationId, scope.userId];
-    await db.query(
-        sql(
-            `INSERT INTO conversations (id,"tenantId","organizationId","userId","lastMessageAt") VALUES (?,?,?,?,?)`,
-        ),
-        [...args, old],
-    );
+    const { conversationId, tenantId, organizationId, userId } = scope;
+    await db.sql`INSERT INTO conversations (id,"tenantId","organizationId","userId","lastMessageAt")
+        VALUES (${conversationId},${tenantId},${organizationId},${userId},${old})`;
     const append = (tx: EntityManager, created: string, id = randomUUID()) =>
-        tx.query(
-            sql(`INSERT INTO conversation_messages
-        (id,"conversationId","tenantId","organizationId",content,role,"authorType","createdAt")
-        VALUES (?,?,?,?,?,'assistant','system',?)`),
-            [
-                id,
-                scope.conversationId,
-                scope.tenantId,
-                scope.organizationId,
-                DISPLAY_ONLY_CONTEXT,
-                created,
-            ],
-        );
+        tx.sql<unknown>`INSERT INTO conversation_messages
+            (id,"conversationId","tenantId","organizationId",content,role,"authorType","createdAt")
+            VALUES (${id},${conversationId},${tenantId},${organizationId},${DISPLAY_ONLY_CONTEXT},'assistant','system',${created})`;
     await append(db.manager, old, message.messageId);
     await save(message);
 
@@ -59,11 +42,24 @@ export async function exerciseRetention(
         version text NOT NULL, override_days integer, allowed integer NOT NULL)`);
     const locked: LockedRetention = async (tx, target) => {
         expect(tx.queryRunner?.isTransactionActive).toBe(true);
-        const [decision] = await tx.query(
-            sql(`SELECT version, override_days, allowed FROM synthetic_retention
-            WHERE id=? AND tenant=? AND organization=? AND member_id=?${pg ? ' FOR UPDATE' : ''}`),
-            [target.conversationId, target.tenantId, target.organizationId, target.userId],
-        );
+        const policy = tx
+            .createQueryBuilder()
+            .select([
+                'p.version AS version',
+                'p.override_days AS override_days',
+                'p.allowed AS allowed',
+            ])
+            .from('synthetic_retention', 'p')
+            .where(
+                'p.id=:conversationId AND p.tenant=:tenantId AND p.organization=:organizationId AND p.member_id=:userId',
+            )
+            .setParameters({ ...target });
+        if (pg) policy.setLock('pessimistic_write');
+        const decision = await policy.getRawOne<{
+            version: string;
+            override_days: number | null;
+            allowed: number;
+        }>();
         if (!decision) return null;
         return {
             ...scope,
@@ -81,20 +77,18 @@ export async function exerciseRetention(
     }
     const expire = () => job().expire(item);
     async function present(kept: boolean) {
-        for (const [table, column] of [
-            ['conversations', 'id'],
-            ['conversation_messages', '"conversationId"'],
-            ['ever_si_chat_results', 'conversation_id'],
-        ]) {
-            const rows = await db.query(sql(`SELECT 1 FROM ${table} WHERE ${column}=?`), [
-                scope.conversationId,
-            ]);
-            expect(rows).toHaveLength(kept ? 1 : 0);
-        }
+        const rows = await db.sql<{ kind: string }[]>`
+            SELECT 'parent' AS kind FROM conversations WHERE id=${conversationId}
+            UNION ALL SELECT 'message' FROM conversation_messages WHERE "conversationId"=${conversationId}
+            UNION ALL SELECT 'result' FROM ever_si_chat_results WHERE conversation_id=${conversationId}`;
+        expect(rows.map((row) => row.kind).sort()).toEqual(
+            kept ? ['message', 'parent', 'result'] : [],
+        );
     }
 
     expect(await expire()).toBe(false);
-    await db.query(sql("INSERT INTO synthetic_retention VALUES (?,?,?,?,'v1',NULL,1)"), args);
+    await db.sql`INSERT INTO synthetic_retention VALUES
+        (${conversationId},${tenantId},${organizationId},${userId},'v1',NULL,1)`;
     expect(await job().expire({ ...item, effectiveDays: 365 })).toBe(false);
     expect(await expire()).toBe(false);
     await db.query('UPDATE synthetic_retention SET override_days=30,allowed=0');
@@ -107,10 +101,8 @@ export async function exerciseRetention(
     await present(true);
 
     const changeDate = (time: number) =>
-        db.query(sql('UPDATE conversations SET "lastMessageAt"=? WHERE id=?'), [
-            new Date(time).toISOString().slice(0, 23).replace('T', ' '),
-            scope.conversationId,
-        ]);
+        db.sql<unknown>`UPDATE conversations SET "lastMessageAt"=${new Date(time).toISOString().slice(0, 23).replace('T', ' ')}
+            WHERE id=${conversationId}`;
     await changeDate(now - 30 * day);
     expect(await expire()).toBe(false);
     await changeDate(now - 30 * day - 1);
@@ -138,16 +130,13 @@ export async function exerciseRetention(
         await append(db.manager, latest, recent);
     }
     expect(await expire()).toBe(false);
-    await db.query(sql('DELETE FROM conversation_messages WHERE id=?'), [recent]);
+    await db.sql`DELETE FROM conversation_messages WHERE id=${recent}`;
     await present(true);
 
     // A corrupt second coordinate remains after cascade. The transaction
     // must restore the parent, message and sealed answer on post-check failure.
     const reassign = (id: string) =>
-        db.query(sql('UPDATE ever_si_chat_results SET conversation_id=? WHERE message_id=?'), [
-            id,
-            other.messageId,
-        ]);
+        db.sql<unknown>`UPDATE ever_si_chat_results SET conversation_id=${id} WHERE message_id=${other.messageId}`;
     await reassign(scope.conversationId);
     await expect(expire()).rejects.toThrow('Conversation retention unavailable');
     await reassign(other.conversationId);

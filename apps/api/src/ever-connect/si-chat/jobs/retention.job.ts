@@ -1,3 +1,4 @@
+import type { UnaryFunction } from 'rxjs';
 import type { DataSource, EntityManager } from 'typeorm';
 import { identifier, type ChatMember } from '../result-policy';
 
@@ -17,20 +18,18 @@ export interface RetentionDecision extends RetentionTarget {
     organizationDays: number | null;
 }
 
-export type LockedRetention = (
-    transaction: EntityManager,
-    target: Readonly<RetentionTarget>,
-) => Promise<Readonly<RetentionDecision> | null>;
-
 const operatorKey = 'EVER_WORKS_SI_CHAT_RETENTION_D';
 const dayMs = 86_400_000;
 const fields = ['tenantId', 'organizationId', 'userId', 'conversationId'] as const;
 const binding = [...fields, 'policyVersion', 'effectiveDays'] as const;
 const uuid = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/;
 
-function values(value: object, keys: readonly string[]) {
+function values<Key extends string>(
+    value: unknown,
+    keys: readonly Key[],
+): value is Record<Key, unknown> {
     return (
-        !!value &&
+        value !== null &&
         typeof value === 'object' &&
         !Array.isArray(value) &&
         keys.every((key) => {
@@ -40,57 +39,94 @@ function values(value: object, keys: readonly string[]) {
     );
 }
 
-function authorized(
-    item: RetentionTarget,
-    proof: Readonly<RetentionDecision> | null,
-    days: number,
-) {
+const decisionFields = [...binding, 'surface', 'deletionAllowed', 'organizationDays'] as const;
+
+// Decisions may come from an external reader. Validate plain values even
+// when the TypeScript implementation promises a complete affirmative proof.
+function authorized(item: Readonly<RetentionTarget>, proof: unknown, days: number) {
     if (
-        !proof ||
-        !values(proof, [...binding, 'surface', 'deletionAllowed', 'organizationDays']) ||
+        !values(proof, decisionFields) ||
         proof.surface !== 'ever-si-chat' ||
         proof.deletionAllowed !== true ||
         !binding.every((key) => item[key] === proof[key])
     )
         return false;
     const shorter = proof.organizationDays;
+    // item.effectiveDays has already been checked as an integer in [1,days].
     return shorter === null
         ? item.effectiveDays === days
-        : Number.isSafeInteger(shorter) &&
-              shorter > 0 &&
-              shorter < days &&
-              item.effectiveDays === shorter;
+        : shorter === item.effectiveDays && item.effectiveDays < days;
+}
+
+function operatorDays(raw: unknown) {
+    if (raw === undefined) return 365;
+    if (typeof raw !== 'string' || !/^[1-9][0-9]{0,2}$/.test(raw)) return;
+    const days = Number(raw);
+    return days <= 730 ? days : undefined;
 }
 
 function unavailable() {
     return new Error('Conversation retention unavailable');
 }
 
+function activeRunner(transaction: EntityManager) {
+    const runner = transaction.queryRunner;
+    if (!runner?.isTransactionActive || runner.isReleased) throw unavailable();
+    return runner;
+}
+
+/** An external decision is usable only inside the same active transaction
+ * that locked the conversation. The reader must not manage its lifecycle. */
+class RetentionPolicy {
+    readonly days: number;
+    private readonly decide: LockedRetention;
+
+    constructor(decide: LockedRetention, days: number) {
+        this.decide = decide;
+        this.days = days;
+    }
+
+    readonly read = async (
+        transaction: EntityManager,
+        target: Readonly<RetentionTarget>,
+    ): Promise<Readonly<RetentionDecision> | null> => {
+        const runner = activeRunner(transaction);
+        const decision = await this.decide(transaction, target);
+        if (activeRunner(transaction) !== runner) throw unavailable();
+        return authorized(target, decision, this.days) ? decision : null;
+    };
+}
+
+export type LockedRetention = RetentionPolicy['read'];
+
 /** No discovery, timer, route or default permission source. The verified
  * host must serialize other SQLite writers and coordinate policy locks. */
 export class RetentionJob {
-    private constructor(
-        private readonly db: DataSource,
-        private readonly lock: LockedRetention,
-        private readonly days: number,
-        private readonly clock: () => number,
-    ) {}
+    private readonly db: DataSource;
+    private readonly policy: RetentionPolicy;
+    private readonly clock: () => number;
+
+    private constructor(db: DataSource, lock: LockedRetention, days: number, clock: () => number) {
+        this.db = db;
+        this.policy = new RetentionPolicy(lock, days);
+        this.clock = clock;
+    }
 
     static create(
         db: DataSource,
         lock: LockedRetention,
-        warn: (key: string) => void,
+        warn: UnaryFunction<string, void>,
         env: Pick<NodeJS.ProcessEnv, string> = process.env,
         clock: () => number = Date.now,
     ) {
         if (env.EVER_WORKS_SI_CHAT_ENABLED !== 'true' || typeof lock !== 'function') return;
-        const raw = env[operatorKey] ?? '365';
-        if (typeof raw !== 'string' || !/^[1-9][0-9]{0,2}$/.test(raw) || +raw > 730) {
+        const days = operatorDays(env[operatorKey]);
+        if (days === undefined) {
             warn(operatorKey);
             return;
         }
         if (db.options.type !== 'postgres' && db.options.type !== 'better-sqlite3') return;
-        return new RetentionJob(db, lock, +raw, clock);
+        return new RetentionJob(db, lock, days, clock);
     }
 
     /** true only after a committed cascade. A denial, mismatch, new message
@@ -120,7 +156,7 @@ export class RetentionJob {
                 !identifier(policyVersion) ||
                 !Number.isSafeInteger(effectiveDays) ||
                 effectiveDays < 1 ||
-                effectiveDays > this.days
+                effectiveDays > this.policy.days
             )
                 return false;
             const start = this.clock();
@@ -131,8 +167,7 @@ export class RetentionJob {
                 .replace('T', ' ');
             return await this.db.transaction(async (tx) => {
                 if (!(await this.lockParent(tx, item))) return false;
-                const proof = await this.lock(tx, item);
-                if (!authorized(item, proof, this.days)) return false;
+                if (!(await this.policy.read(tx, item))) return false;
                 await this.lockChildren(tx, item);
                 const now = this.clock();
                 if (!Number.isSafeInteger(now) || now < start) return false;
@@ -156,7 +191,8 @@ export class RetentionJob {
         // on contention and check again in a new transaction after it commits.
         if (this.db.options.type === 'postgres')
             q.setLock('pessimistic_write').setOnLocked('nowait');
-        return !!(await q.getRawOne());
+        const parent = await q.getRawOne<{ id: string }>();
+        return parent?.id === item.conversationId;
     }
 
     private async lockChildren(tx: EntityManager, item: RetentionTarget) {
@@ -183,7 +219,7 @@ export class RetentionJob {
         );
     }
 
-    private old(column: string) {
+    private old(column: '"lastMessageAt"' | 'm."createdAt"') {
         if (this.db.options.type === 'postgres')
             return `isfinite(${column}) AND ${column} < :cutoff`;
         // TypeORM persists UTC text. Reject null, malformed and normalized
@@ -238,22 +274,15 @@ export class RetentionJob {
             .execute();
         if (result.affected === 0) return false;
         if (result.affected !== 1) throw unavailable();
-        // Missing or disabled cascade, or an inconsistent result key, must
-        // roll the parent deletion back, even on an otherwise empty thread.
-        for (const [table, column] of [
-            ['conversation_messages', '"conversationId"'],
-            ['conversation_participants', '"conversationId"'],
-            ['ever_si_chat_results', 'conversation_id'],
-        ]) {
-            const remaining = await tx
-                .createQueryBuilder()
-                .select('1', 'present')
-                .from(table, 's')
-                .where(`s.${column} = :id`, { id: item.conversationId })
-                .limit(1)
-                .getRawOne();
-            if (remaining) throw unavailable();
-        }
+        // Verify the whole cascade in this same transaction. Use one query
+        // with fixed identifiers and driver-bound values on both engines.
+        const remaining = await tx.sql<{ present: number }[]>`
+            SELECT 1 AS present WHERE
+                EXISTS (SELECT 1 FROM conversations WHERE id=${item.conversationId})
+                OR EXISTS (SELECT 1 FROM conversation_messages WHERE "conversationId"=${item.conversationId})
+                OR EXISTS (SELECT 1 FROM conversation_participants WHERE "conversationId"=${item.conversationId})
+                OR EXISTS (SELECT 1 FROM ever_si_chat_results WHERE conversation_id=${item.conversationId})`;
+        if (remaining.length !== 0) throw unavailable();
         return true;
     }
 }

@@ -138,7 +138,8 @@ describe('single verified retention candidate', () => {
 
     it('does not use a stale or altered job input across an async boundary', async () => {
         const request = { ...item };
-        const lock: LockedRetention = (_tx, target) => {
+        const lock: LockedRetention = (tx, target) => {
+            expect(tx.queryRunner?.isTransactionActive).toBe(true);
             expect(Object.isFrozen(target)).toBe(true);
             request.policyVersion = 'changed';
             return Promise.resolve({ ...approved, policyVersion: request.policyVersion });
@@ -176,6 +177,59 @@ describe('single verified retention candidate', () => {
         await db.query(statement);
         expect(await run(() => Promise.resolve(approved)).expire(item)).toBe(false);
         expect(await db.query('SELECT id FROM conversations')).toHaveLength(1);
+    });
+
+    it('never evaluates a computed decision field or accepts a truthy permission value', async () => {
+        const getter = jest.fn().mockReturnValue(true);
+        const decision = Object.defineProperty({ ...approved }, 'deletionAllowed', {
+            enumerable: true,
+            get: getter,
+        });
+        expect(await run(() => Promise.resolve(decision)).expire(item)).toBe(false);
+        expect(getter).not.toHaveBeenCalled();
+        const malformed = Object.assign({}, approved, { deletionAllowed: 'true' });
+        expect(await run(() => Promise.resolve(malformed)).expire(item)).toBe(false);
+        expect(await db.query('SELECT id FROM conversation_messages')).toHaveLength(1);
+    });
+
+    it.each(['commit', 'rollback'])(
+        'refuses to continue after the policy reader ends the transaction with %s',
+        async (action) => {
+            const lock: LockedRetention = async (tx) => {
+                const runner = tx.queryRunner;
+                if (!runner) throw new Error('Expected the job transaction');
+                if (action === 'commit') await runner.commitTransaction();
+                else await runner.rollbackTransaction();
+                return approved;
+            };
+            await expect(run(lock).expire(item)).rejects.toThrow(
+                'Conversation retention unavailable',
+            );
+            expect(await db.query('SELECT id FROM conversations')).toEqual([
+                { id: item.conversationId },
+            ]);
+            expect(await db.query('SELECT id FROM conversation_messages')).toEqual([
+                { id: 'message' },
+            ]);
+            expect(await db.query('SELECT message_id FROM ever_si_chat_results')).toEqual([
+                { message_id: 'message' },
+            ]);
+        },
+    );
+
+    it('rolls back a cascade when a database trigger retained the parent', async () => {
+        await db.query(`CREATE TRIGGER keep_parent AFTER DELETE ON conversations
+           BEGIN INSERT INTO conversations (id) VALUES (old.id); END`);
+        await expect(run(() => Promise.resolve(approved)).expire(item)).rejects.toThrow(
+            'Conversation retention unavailable',
+        );
+        expect(await db.query('SELECT id FROM conversations')).toEqual([
+            { id: item.conversationId },
+        ]);
+        expect(await db.query('SELECT id FROM conversation_messages')).toEqual([{ id: 'message' }]);
+        expect(await db.query('SELECT message_id FROM ever_si_chat_results')).toEqual([
+            { message_id: 'message' },
+        ]);
     });
 
     it('restores the parent if the required cascade was disabled', async () => {
