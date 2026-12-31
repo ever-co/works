@@ -69,15 +69,56 @@ it('prevents duplicate execution, late tool access and fabricated successes', as
     expect(extract).toHaveBeenCalledTimes(1);
 });
 
+function proposalDb() {
+    return new DataSource({
+        type: 'better-sqlite3',
+        database: ':memory:',
+        entities: [WorkSiProposal],
+        synchronize: true,
+    }).initialize();
+}
+
+it.each([
+    ['standard-pipeline', 'agent-pipeline'],
+    ['agent-pipeline', 'standard-pipeline'],
+])('returns the same quotation on %s and a retry on %s', async (first, retry) => {
+    const excerpt = `📘 “${selection.description}” Then ${selection.description} More details.`;
+    const prepared = prepareDraft({ ...source, excerpt }, []);
+    const output = JSON.stringify({
+        name: ` ${selection.name} `,
+        description: ` ${selection.description} `,
+    });
+    const extract = jest.fn().mockResolvedValue(reviewedDraft(scope.release, prepared, output));
+    const db = await proposalDb();
+    try {
+        const store = new ProposalStore(db);
+        const run = (pipeline: string) =>
+            store.once(key, scope, prepared, () =>
+                reviewedPipeline(
+                    pipeline,
+                    async (tool) => {
+                        await tool(false);
+                    },
+                    extract,
+                ),
+            );
+        const initial = await run(first);
+        const replay = await run(retry);
+        expect(extract).toHaveBeenCalledTimes(1);
+        expect(replay).toEqual(initial);
+        expect(initial.item).toEqual({ ...selection, source_url: prepared.source });
+        const { start, end } = initial.evidence;
+        expect(start).toBe(excerpt.indexOf(selection.description));
+        expect(excerpt.slice(start, end)).toBe(initial.item.description);
+    } finally {
+        await db.destroy();
+    }
+});
+
 it.each(['accepted', 'rejected'])(
     'binds %s to one identity, source and release without storing model text',
     async (decision) => {
-        const db = await new DataSource({
-            type: 'better-sqlite3',
-            database: ':memory:',
-            entities: [WorkSiProposal],
-            synchronize: true,
-        }).initialize();
+        const db = await proposalDb();
         try {
             const store = new ProposalStore(db);
             const generate = jest.fn().mockResolvedValue(draft);
