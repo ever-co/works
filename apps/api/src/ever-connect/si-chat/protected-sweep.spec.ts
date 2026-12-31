@@ -104,6 +104,53 @@ it('bounds each check and resumes a serialized cursor after a restart with fresh
     expect((await rows()).every((row) => row.payload === null)).toBe(true);
 }, 30000);
 
+it.each([
+    { minutes: 5, limit: 750 },
+    { minutes: 60, limit: 9000 },
+])(
+    'continues past a stalled authority within a $minutes minute window',
+    async ({ minutes, limit }) => {
+        const initial = fresh(current, minutes);
+        for (const ref of [one, two]) await (await initial.begin(ref))(answer());
+        const [original] = await rows();
+        grants.delete(key(two));
+        now += minutes * 30000;
+        const began = signal();
+        const delayed = signal();
+        let stopped = false;
+        const stalled = fresh(async (member, cancellation?: AbortSignal) => {
+            if (key(member) !== key(one)) return current(member);
+            cancellation?.addEventListener('abort', () => {
+                stopped = true;
+            });
+            began.resolve();
+            await delayed.promise;
+            // A late negative result must not remove a row outside the pass.
+            return null;
+        }, minutes);
+        jest.useFakeTimers({ doNotFake: ['nextTick', 'setImmediate', 'queueMicrotask'] });
+        try {
+            const pass = stalled.catchUpAll();
+            await began.promise;
+            await jest.advanceTimersByTimeAsync(limit - 1);
+            expect(stopped).toBe(false);
+            await jest.advanceTimersByTimeAsync(1);
+            expect(stopped).toBe(true);
+            // Keep the uncooperative read unresolved until the pass has returned.
+            expect(await pass).toEqual({ checked: 2, removed: 1, pending: 1 });
+            expect(jest.getTimerCount()).toBe(0);
+        } finally {
+            delayed.resolve();
+            jest.useRealTimers();
+        }
+        const [kept, retired] = await rows();
+        expect(kept).toEqual(original);
+        expect(retired.payload).toBeNull();
+        expect(await initial.catchUpAll()).toEqual({ checked: 1, removed: 0, pending: 0 });
+        expect(await initial.catchUpAll()).toEqual({ checked: 0, removed: 0, pending: 0 });
+    },
+);
+
 it('finds due answers without a live organization list and never opens result bodies', async () => {
     for (const ref of [one, two, otherOrg, otherTenant]) await (await results.begin(ref))(answer());
     const decrypt = jest.spyOn(secrets, 'decryptValue');

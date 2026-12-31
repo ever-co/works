@@ -90,7 +90,10 @@ type Row = Coordinates & {
 };
 type SweepRow = Coordinates & Pick<Row, 'due' | 'lineage' | 'notice'>;
 type Secrets = Pick<PluginSecretEncService, 'isEnabled' | 'encryptValue' | 'decryptValue'>;
-export type CurrentAuthority = (member: ChatMember) => Promise<ChatAuthority | null>;
+export type CurrentAuthority = (
+    member: ChatMember,
+    signal?: AbortSignal,
+) => Promise<ChatAuthority | null>;
 
 const incompleteNotice =
     '(r.notice IS NOT NULL AND (r.payload IS NOT NULL OR r.lineage IS NOT NULL OR r.due IS NOT NULL))';
@@ -214,10 +217,31 @@ export class ProtectedResults {
         return new ProtectedResults(db, secrets, resolve, clock, Math.floor((+raw * 60000) / 2));
     }
 
-    private async current(ref: ChatMessage) {
+    private async current(ref: ChatMessage, signal?: AbortSignal) {
         const { tenantId, organizationId, userId } = ref;
-        const value = await this.resolve({ tenantId, organizationId, userId });
+        const member = { tenantId, organizationId, userId };
+        const value = signal ? await this.resolve(member, signal) : await this.resolve(member);
         return value === null ? null : authority(ref, value);
+    }
+
+    private async sweepAuthority(ref: ChatMessage) {
+        // Reserve half the check interval for paging and writes, even when
+        // every lookup on both pages stalls. Only race the read, never a
+        // retirement or renewal that might still commit after this returns.
+        const ms = Math.floor(this.checkMs / (2 * maxPages * pageSize));
+        const controller = new AbortController();
+        let timer: ReturnType<typeof setTimeout> | undefined;
+        const expired = new Promise<never>((_, reject) => {
+            timer = setTimeout(() => {
+                reject(denied());
+                controller.abort();
+            }, ms);
+        });
+        try {
+            return await Promise.race([this.current(ref, controller.signal), expired]);
+        } finally {
+            clearTimeout(timer);
+        }
     }
 
     /** A positive snapshot can already be as old as the lookup. Keep its
@@ -394,13 +418,13 @@ export class ProtectedResults {
         return { reason, changed: true };
     }
 
-    private async review(row: SweepRow) {
+    private async review(row: SweepRow, sweeping = false) {
         const ref = reference(row);
         const used = storedAuthority(ref, row.lineage);
         if (!used) return this.remove(row, 'access');
         let live: ChatAuthority | null;
         try {
-            live = await this.current(ref);
+            live = sweeping ? await this.sweepAuthority(ref) : await this.current(ref);
         } catch {
             // Deleting an organization clears the parent scope columns. This independent
             // proof of detachment survives even when the former authority cannot respond.
@@ -487,7 +511,7 @@ export class ProtectedResults {
         // without contacting the authority or rewriting an uncertain row.
         if (row.notice !== null) throw denied();
         const checked = this.positiveDeadline();
-        const reviewed = await this.review(row);
+        const reviewed = await this.review(row, true);
         if ('reason' in reviewed) return reviewed.changed;
         const update = await this.db
             .createQueryBuilder()
