@@ -1,11 +1,12 @@
 /**
  * The licence and the members of a self-hosted installation, as Settings →
- * Ever Platform → Licence and the members notice show them.
+ * Ever Platform → Licence shows them.
  *
  * Everything here is a suggestion. Nothing in Ever Works reads these values to
  * refuse, hold or slow down anything: a self-hosted installation works in full
  * with no account, no licence and no connection, for any number of members and
- * agents. Only the owners and administrators of an installation see them, and
+ * agents. Its members are counted to be shown, and that number is compared with
+ * nothing. Only the owners and administrators of an installation see them, and
  * an installation operated by Ever (`state: 'cloud'`) shows nothing at all,
  * because its plan has seats of its own.
  */
@@ -13,15 +14,25 @@
 import type { EverAiSummaryView } from './ever-ai.js';
 
 /**
- * The number of members a commercial licence includes. An installation with no
- * licence sees the members notice only above this number.
+ * The number of Ever Platform members a licence includes. It says nothing about
+ * the members of an installation, which are unlimited.
+ *
+ * @deprecated Ever Works no longer reads it. Kept for users of this package.
  */
 export const EVER_LICENCE_INCLUDED_MEMBERS = 25;
 
-/** What each member beyond the licence costs a month, in US dollars. */
+/**
+ * What each further Ever Platform member costs a month, in US dollars.
+ *
+ * @deprecated Ever Works no longer reads it. Kept for users of this package.
+ */
 export const EVER_LICENCE_EXTRA_MEMBER_MONTHLY_USD = 5;
 
-/** A dismissed members notice returns no sooner than this many days later. */
+/**
+ * A dismissed members notice returned no sooner than this many days later.
+ *
+ * @deprecated There is no members notice. Kept for users of this package.
+ */
 export const EVER_LICENCE_NOTICE_SNOOZE_DAYS = 30;
 
 /** Where an organization on Ever Platform is managed. */
@@ -39,9 +50,9 @@ export const EVER_PLATFORM_SETTINGS_PATH = '/settings/ever-platform';
  * - `cloud`: operated by Ever. Nothing is shown.
  * - `not_connected`: self-hosted, not connected to Ever Platform.
  * - `no_licence`: connected, and no licence is known to the installation.
- * - `covered`: a licence, and either it covers every member or the number it
- *   covers is unknown (then nobody is ever told they are over it).
- * - `over`: a licence that covers fewer members than the installation has.
+ * - `covered`: a licence, for any number of members.
+ * - `over`: answered by earlier versions only, for a licence that named fewer
+ *   members than the installation had. It means the same as `covered`.
  */
 export const EVER_LICENCE_STATES = ['cloud', 'not_connected', 'no_licence', 'covered', 'over'] as const;
 export type EverLicenceState = (typeof EVER_LICENCE_STATES)[number];
@@ -77,7 +88,10 @@ export interface EverLicenceSummaryView {
 	readonly members: {
 		/** People and active agents of the workspace: the number the Billing page counts as seats. */
 		readonly used: number;
-		/** How many the licence covers; `null` when the installation does not know. */
+		/**
+		 * Always `null`: no number limits the members of a self-hosted
+		 * installation. Earlier versions answered the number a licence names.
+		 */
 		readonly covered: number | null;
 	};
 	readonly state: EverLicenceState;
@@ -103,28 +117,37 @@ export interface EverLicenceStateInput {
 	readonly cloud: boolean;
 	readonly connected: boolean;
 	readonly hasLicence: boolean;
-	readonly used: number;
-	readonly covered: number | null;
+	/** @deprecated Not read: the number of members changes no state. */
+	readonly used?: number;
+	/** @deprecated Not read: the number of members changes no state. */
+	readonly covered?: number | null;
 }
 
-/** The state of an installation. `over` needs a licence and a known number that is smaller than `used`. */
+/** The state of an installation. The number of its members plays no part in it. */
 export function everLicenceStateOf(input: EverLicenceStateInput): EverLicenceState {
 	if (input.cloud) return 'cloud';
 	if (!input.connected) return 'not_connected';
 	if (!input.hasLicence) return 'no_licence';
-	return input.covered !== null && input.used > input.covered ? 'over' : 'covered';
+	return 'covered';
 }
 
 /**
  * The number of members a document's `limits.members` says the licence covers:
  * a whole number of zero or more. `-1` (unlimited as far as the document says),
  * a missing value and anything else are `null`: unknown.
+ *
+ * @deprecated Those are members on Ever Platform, never of an installation, and
+ * Ever Works no longer reads the number. Kept for users of this package.
  */
 export function everLicenceCoveredMembers(limit: unknown): number | null {
 	return typeof limit === 'number' && Number.isSafeInteger(limit) && limit >= 0 ? limit : null;
 }
 
-/** The members notice an owner or administrator sees. */
+/**
+ * The members notice an owner or administrator saw in earlier versions.
+ *
+ * @deprecated There is no members notice. Kept for users of this package.
+ */
 export type EverLicenceNotice =
 	| {
 			/** A licence that covers fewer members than the installation has. */
@@ -146,36 +169,23 @@ export type EverLicenceNotice =
 	  };
 
 /**
- * The members notice for a summary, or `null` when there is nothing to say:
- * at or under the number, on an installation operated by Ever, and whenever
- * the number the licence covers is unknown.
+ * Always `null`: the members of a self-hosted installation are unlimited, so
+ * there is nothing to say about their number, whatever version answered the
+ * summary.
+ *
+ * @deprecated There is no members notice. Kept for users of this package.
  */
 export function everLicenceNoticeOf(
-	summary: Pick<EverLicenceSummaryView, 'state' | 'members'>
+	_summary: Pick<EverLicenceSummaryView, 'state' | 'members'>
 ): EverLicenceNotice | null {
-	const { used, covered } = summary.members;
-	if (summary.state === 'over' && covered !== null && used > covered) {
-		return {
-			kind: 'over_licence',
-			used,
-			covered,
-			gap: used - covered,
-			pricePerMemberUsd: EVER_LICENCE_EXTRA_MEMBER_MONTHLY_USD
-		};
-	}
-	if ((summary.state === 'not_connected' || summary.state === 'no_licence') && used > EVER_LICENCE_INCLUDED_MEMBERS) {
-		return {
-			kind: 'no_licence',
-			used,
-			included: EVER_LICENCE_INCLUDED_MEMBERS,
-			gap: used - EVER_LICENCE_INCLUDED_MEMBERS,
-			pricePerMemberUsd: EVER_LICENCE_EXTRA_MEMBER_MONTHLY_USD
-		};
-	}
 	return null;
 }
 
-/** What is kept when a person dismisses the members notice. */
+/**
+ * What earlier versions kept when a person dismissed the members notice.
+ *
+ * @deprecated There is no members notice. Kept for users of this package.
+ */
 export interface EverLicenceNoticeDismissal {
 	readonly kind: EverLicenceNotice['kind'];
 	/** The gap the notice named when it was dismissed. */
@@ -184,7 +194,11 @@ export interface EverLicenceNoticeDismissal {
 	readonly at: string;
 }
 
-/** What to keep for a notice dismissed at `now`. */
+/**
+ * What to keep for a notice dismissed at `now`.
+ *
+ * @deprecated There is no members notice. Kept for users of this package.
+ */
 export function everLicenceNoticeDismissalOf(
 	notice: EverLicenceNotice,
 	now: Date = new Date()
@@ -197,6 +211,8 @@ export function everLicenceNoticeDismissalOf(
  * only when both hold: {@link EVER_LICENCE_NOTICE_SNOOZE_DAYS} have passed, and
  * the gap is larger than the one dismissed. A dismissal of the other kind of
  * notice, or one that cannot be read, hides nothing.
+ *
+ * @deprecated There is no members notice. Kept for users of this package.
  */
 export function isEverLicenceNoticeDismissed(
 	notice: EverLicenceNotice,
@@ -211,7 +227,11 @@ export function isEverLicenceNoticeDismissed(
 	return notice.gap <= dismissal.gap;
 }
 
-/** A dismissal read back from storage, or `null` when the stored text is not one. */
+/**
+ * A dismissal read back from storage, or `null` when the stored text is not one.
+ *
+ * @deprecated There is no members notice. Kept for users of this package.
+ */
 export function parseEverLicenceNoticeDismissal(raw: string | null | undefined): EverLicenceNoticeDismissal | null {
 	if (!raw) return null;
 	try {

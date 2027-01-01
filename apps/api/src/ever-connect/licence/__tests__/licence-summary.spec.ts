@@ -18,11 +18,7 @@ jest.mock('../../ever-ai/ever-ai.service', () => ({
 }));
 
 import { ForbiddenException, type ExecutionContext } from '@nestjs/common';
-import {
-    EVER_LICENCE_INCLUDED_MEMBERS,
-    everLicenceNoticeOf,
-    type EverAiSummaryView,
-} from '@ever-works/contracts';
+import type { EverAiSummaryView } from '@ever-works/contracts';
 import type { EverConnectInstanceLicence } from '../../entitlements/ever-connect-entitlement.service';
 import { LicenceAudienceGuard } from '../licence-audience.guard';
 import { isEverOperatedInstall } from '../licence-install';
@@ -30,7 +26,7 @@ import { LicenceSummaryService } from '../licence-summary.service';
 
 /**
  * The licence summary of a self-hosted installation
- * (`GET /api/ever-connect/licence-summary`): its five states, who may read
+ * (`GET /api/ever-connect/licence-summary`): its states, who may read
  * it, and that it is made of what the installation already holds, with no
  * request to anything.
  */
@@ -184,7 +180,6 @@ describe('LicenceSummaryService.summary — the states', () => {
                 state: 'cloud',
                 connectAction: 'none',
             });
-            expect(everLicenceNoticeOf(summary)).toBeNull();
             // The dashboard asks on every page: nothing is counted or read for it.
             expect(built.users.findById).not.toHaveBeenCalled();
             expect(built.seats.resolveBillingOwner).not.toHaveBeenCalled();
@@ -241,12 +236,12 @@ describe('LicenceSummaryService.summary — the states', () => {
         expect(await service.summary('operator', SELF_HOSTED)).toMatchObject({
             connected: true,
             licence: null,
-            members: { used: 5, covered: 25 },
+            members: { used: 5, covered: null },
             state: 'no_licence',
         });
     });
 
-    it('covered: a licence that covers every member', async () => {
+    it('covered: a licence, and the members without a number to compare them with', async () => {
         const { service } = build({
             members: 20,
             agents: 5,
@@ -261,7 +256,7 @@ describe('LicenceSummaryService.summary — the states', () => {
                 planCode: 'ever_works_selfhosted_small_business_lifetime',
                 tier: 'paid',
             },
-            members: { used: 25, covered: 25 },
+            members: { used: 25, covered: null },
             state: 'covered',
             connectAction: 'none',
             links: {
@@ -272,17 +267,40 @@ describe('LicenceSummaryService.summary — the states', () => {
         });
     });
 
-    it('over: a licence that covers fewer members than there are', async () => {
-        const { service } = build({
-            members: 22,
-            agents: 5,
-            connection: 'active',
-            document: paid(),
-        });
-        const summary = await service.summary('operator', SELF_HOSTED);
-        expect(summary).toMatchObject({ members: { used: 27, covered: 25 }, state: 'over' });
-        expect(everLicenceNoticeOf(summary)).toMatchObject({ kind: 'over_licence', gap: 2 });
-    });
+    it.each([
+        ['not connected', { connection: 'disconnected' as const }, 'not_connected'],
+        ['connected, no document', { connection: 'active' as const, document: null }, 'no_licence'],
+        [
+            'the community document',
+            { connection: 'active' as const, document: COMMUNITY },
+            'no_licence',
+        ],
+        ['a licence for 25', { connection: 'active' as const, document: paid() }, 'covered'],
+        [
+            'an unlimited licence',
+            { connection: 'active' as const, document: paid({ membersLimit: -1 }) },
+            'covered',
+        ],
+        [
+            'a licence that names no number',
+            { connection: 'active' as const, document: paid({ membersLimit: null }) },
+            'covered',
+        ],
+        [
+            'a document past its grace period',
+            { connection: 'active' as const, document: paid({ status: 'paused' }) },
+            'covered',
+        ],
+    ])(
+        '40 members, %s: they are counted and compared with nothing',
+        async (_name, options, state) => {
+            const { service } = build({ members: 36, agents: 4, ...options });
+            expect(await service.summary('operator', SELF_HOSTED)).toMatchObject({
+                members: { used: 40, covered: null },
+                state,
+            });
+        },
+    );
 
     it('a subscription is a licence with no certificate id', async () => {
         const { service } = build({
@@ -295,49 +313,14 @@ describe('LicenceSummaryService.summary — the states', () => {
         });
     });
 
-    it('covered unknown (-1, or no number): never "over", however many members', async () => {
-        for (const membersLimit of [-1, null]) {
-            const { service } = build({
-                members: 4000,
-                agents: 1000,
-                connection: 'active',
-                document: paid({ membersLimit }),
-            });
-            const summary = await service.summary('operator', SELF_HOSTED);
-            expect(summary).toMatchObject({
-                members: { used: 5000, covered: null },
-                state: 'covered',
-            });
-            expect(everLicenceNoticeOf(summary)).toBeNull();
-        }
-    });
-
-    it('a document past its grace period: the licence is shown, its number is not relied on', async () => {
+    it('a document past its grace period: the licence is still shown', async () => {
         const { service } = build({
-            members: 90,
             connection: 'active',
             document: paid({ status: 'paused' }),
         });
-        const summary = await service.summary('operator', SELF_HOSTED);
-        expect(summary).toMatchObject({
+        expect(await service.summary('operator', SELF_HOSTED)).toMatchObject({
             licence: { ids: ['EVER-WORKS-SB-1A2B3C4D'] },
-            members: { covered: null },
             state: 'covered',
-        });
-        expect(everLicenceNoticeOf(summary)).toBeNull();
-    });
-
-    it('with no licence the notice starts above the number a licence includes', async () => {
-        const at = build({ members: EVER_LICENCE_INCLUDED_MEMBERS, agents: 0 });
-        expect(everLicenceNoticeOf(await at.service.summary('operator', SELF_HOSTED))).toBeNull();
-
-        const above = build({ members: 20, agents: 11 });
-        expect(everLicenceNoticeOf(await above.service.summary('operator', SELF_HOSTED))).toEqual({
-            kind: 'no_licence',
-            used: 31,
-            included: 25,
-            gap: 6,
-            pricePerMemberUsd: 5,
         });
     });
 });
