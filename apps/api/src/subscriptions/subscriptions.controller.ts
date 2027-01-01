@@ -16,6 +16,7 @@ import {
     EntitlementsService,
     PlanSubscriptionService,
     SubscriptionService,
+    hasNoSeatLimitForOneOrganization,
 } from '@ever-works/agent/subscriptions';
 import { AuthenticatedUser } from '@src/auth/types/auth.types';
 import { SubscriptionPlanCode } from '@ever-works/agent/entities';
@@ -116,6 +117,8 @@ export class SubscriptionsController {
                 annualPrice: plan.annualPrice,
                 lifetimePrice: plan.lifetimePrice,
                 seatsIncluded: plan.seatsIncluded,
+                // `seatsIncluded` counts from the second organization on where this is true.
+                seatsUnlimitedForOneOrganization: hasNoSeatLimitForOneOrganization(plan.code),
                 seatMonthlyPrice: plan.seatMonthlyPrice,
                 monthlyCredits: plan.monthlyCredits,
                 overagePricePerRun: plan.overagePricePerRun,
@@ -144,6 +147,7 @@ export class SubscriptionsController {
             annualPrice: plan.annualPrice,
             lifetimePrice: plan.lifetimePrice,
             seatsIncluded: plan.seatsIncluded,
+            seatsUnlimitedForOneOrganization: hasNoSeatLimitForOneOrganization(plan.code),
             seatMonthlyPrice: plan.seatMonthlyPrice,
             monthlyCredits: plan.monthlyCredits,
             overagePricePerRun: plan.overagePricePerRun,
