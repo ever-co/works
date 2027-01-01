@@ -70,7 +70,6 @@ import { AnonymousAccountContext } from '@/lib/anonymous/anonymous-account-conte
 import { AccountRequiredToaster } from '@/components/anonymous/AccountRequiredToaster';
 import type { SaveAccountStripProps } from '@/lib/anonymous/types';
 import { JobRuntimeDegradedBanner } from '@/components/dashboard/JobRuntimeDegradedBanner';
-import { LicenceMembersNotice } from '@/components/dashboard/LicenceMembersNotice';
 import { ModelAccountHealthBanner } from '@/components/dashboard/ModelAccountHealthBanner';
 import { connectSuggestionOf } from '@/lib/ever-platform/licence-suggestions';
 import type { EverLicenceSummaryView } from '@ever-works/contracts';
@@ -788,10 +787,6 @@ export function DashboardLayoutClient({
                                                 configured={jobRuntimeConfigured}
                                             />
                                             <ModelAccountHealthBanner />
-                                            <LicenceMembersNotice
-                                                summary={licenceSummary}
-                                                userId={user.id}
-                                            />
                                             <div className="flex-1 mx-auto w-full px-4 @sm/main:px-6 @3xl/main:px-8 py-6 @3xl/main:py-8 max-w-full @5xl/main:max-w-7xl">
                                                 <ChatPanelProvider
                                                     open={chatOpen}
