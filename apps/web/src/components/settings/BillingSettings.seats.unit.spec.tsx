@@ -43,7 +43,7 @@ const seats: SeatsState = {
     purchasable: true,
 };
 
-function renderSeats() {
+function renderSeats(initialSeats: SeatsState = seats) {
     render(
         <BillingSettings
             paymentsEnabled
@@ -53,7 +53,7 @@ function renderSeats() {
             initialLedger={null}
             initialOverview={null}
             initialInvoices={null}
-            initialSeats={seats}
+            initialSeats={initialSeats}
         />,
     );
 }
@@ -92,5 +92,54 @@ describe('BillingSettings — seats above the API cap', () => {
 
         await waitFor(() => expect(updateSeats).toHaveBeenCalledWith(10_000));
         expect(toastError).not.toHaveBeenCalled();
+    });
+});
+
+describe('BillingSettings — one organization on the Unlimited plan', () => {
+    const noLimit: SeatsState = {
+        ...seats,
+        included: 50,
+        allowance: null,
+        available: null,
+        unlimitedForOneOrganization: true,
+        members: 60,
+        agents: 5,
+        used: 65,
+    };
+
+    beforeEach(() => {
+        updateSeats.mockReset();
+        toastSuccess.mockReset();
+        toastError.mockReset();
+    });
+
+    it('says there is no limit, explains the second organization and sells no seats', () => {
+        renderSeats(noLimit);
+
+        expect(screen.getByTestId('billing-seats-usage').textContent).toBe(
+            'seats.unlimited:{"used":"65"}',
+        );
+        expect(screen.getByTestId('billing-seats-one-organization').textContent).toBe(
+            'seats.oneOrganization:{"included":"50"}',
+        );
+        expect(screen.queryByTestId('billing-seats-input')).toBeNull();
+        expect(screen.queryByText('seats.notManageable')).toBeNull();
+    });
+
+    it('lets the owner release seats bought earlier, below the seats in use', async () => {
+        updateSeats.mockResolvedValue({ success: true, seats: noLimit });
+        renderSeats({ ...noLimit, purchased: 20 });
+
+        expect(screen.getByTestId('billing-seats-one-organization').textContent).toContain(
+            'seats.releaseAdded:{"purchased":"20","included":"50"}',
+        );
+        const input = screen.getByTestId('billing-seats-input') as HTMLInputElement;
+        expect(input.value).toBe('70');
+
+        fireEvent.change(input, { target: { value: '50' } });
+        fireEvent.click(screen.getByTestId('billing-seats-save'));
+
+        await waitFor(() => expect(updateSeats).toHaveBeenCalledWith(50));
+        await waitFor(() => expect(screen.queryByTestId('billing-seats-input')).toBeNull());
     });
 });

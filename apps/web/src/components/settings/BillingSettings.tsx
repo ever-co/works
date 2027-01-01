@@ -68,6 +68,9 @@ import {
     canConfigureAutoRecharge,
     canConfigurePayg,
     canManageSeats,
+    currentSeatTotal,
+    hasSeatsToRelease,
+    smallestSeatTotal,
     canUpgradePlan,
     estimatePaygCents,
     canResumeSubscription,
@@ -230,6 +233,14 @@ function PlanCheckoutSeats({
                     />
                 </div>
             </label>
+            {plan.seatsUnlimitedForOneOrganization ? (
+                <p
+                    className="text-xs text-text-muted dark:text-text-muted-dark"
+                    data-testid={`billing-plan-one-organization-${plan.code}`}
+                >
+                    {t('plans.checkoutSeats.oneOrganization')}
+                </p>
+            ) : null}
             {extra > 0 ? (
                 <p
                     className="text-xs text-text-muted dark:text-text-muted-dark"
@@ -386,7 +397,7 @@ export function BillingSettings({
 
     // ── Seats (billing spec §3.6) — employees OR agents ───────────────
     const [seats, setSeats] = useState<SeatsState | null>(initialSeats);
-    const [seatsInput, setSeatsInput] = useState<FieldNumber>(initialSeats?.allowance ?? null);
+    const [seatsInput, setSeatsInput] = useState<FieldNumber>(currentSeatTotal(initialSeats));
     const [seatsSaving, setSeatsSaving] = useState(false);
     const seatsManageable = canManageSeats(seats, paymentsEnabled);
 
@@ -406,7 +417,7 @@ export function BillingSettings({
             const result = await answerOf(updateSeatsAction(numbers.seats));
             if (result.success && result.seats) {
                 setSeats(result.seats);
-                setSeatsInput(result.seats.allowance);
+                setSeatsInput(currentSeatTotal(result.seats));
                 toast.success(t('seats.saved'));
             } else {
                 toast.error(result.error ?? t('seats.saveError'));
@@ -945,9 +956,13 @@ export function BillingSettings({
                                         // COPY-RULES-2026-10-09: the included Members count is bold.
                                         <li data-testid={`billing-plan-seats-${plan.code}`}>
                                             <strong className="font-semibold text-text dark:text-text-dark">
-                                                {t('plans.seatsIncluded', {
-                                                    count: plan.seatsIncluded,
-                                                })}
+                                                {plan.seatsUnlimitedForOneOrganization
+                                                    ? t('plans.seatsUnlimitedForOneOrganization', {
+                                                          count: plan.seatsIncluded,
+                                                      })
+                                                    : t('plans.seatsIncluded', {
+                                                          count: plan.seatsIncluded,
+                                                      })}
                                             </strong>
                                         </li>
                                     ) : null}
@@ -1365,13 +1380,29 @@ export function BillingSettings({
                                 members: countText(seats.members),
                                 agents: countText(seats.agents),
                             })}
-                            {seats.included !== null
+                            {seats.included !== null && !seats.unlimitedForOneOrganization
                                 ? ` · ${t('seats.included', {
                                       included: countText(seats.included),
                                       purchased: countText(seats.purchased),
                                   })}`
                                 : ''}
                         </p>
+                        {seats.unlimitedForOneOrganization && seats.included !== null ? (
+                            <p
+                                className="text-xs text-text-muted dark:text-text-muted-dark"
+                                data-testid="billing-seats-one-organization"
+                            >
+                                {t('seats.oneOrganization', {
+                                    included: countText(seats.included),
+                                })}
+                                {hasSeatsToRelease(seats)
+                                    ? ` ${t('seats.releaseAdded', {
+                                          purchased: countText(seats.purchased),
+                                          included: countText(seats.included),
+                                      })}`
+                                    : ''}
+                            </p>
+                        ) : null}
                         {seatsManageable ? (
                             <div className="flex flex-wrap items-end gap-3">
                                 <label className="flex flex-col gap-1 text-xs text-text-muted dark:text-text-muted-dark">
@@ -1380,7 +1411,7 @@ export function BillingSettings({
                                         <NumberInput
                                             value={seatsInput}
                                             onChange={setSeatsInput}
-                                            min={seats.used}
+                                            min={smallestSeatTotal(seats)}
                                             max={MAX_SEATS}
                                             isWhole
                                             data-testid="billing-seats-input"
@@ -1409,11 +1440,12 @@ export function BillingSettings({
                                     {t('seats.save')}
                                 </Button>
                             </div>
-                        ) : (
+                        ) : null}
+                        {!seatsManageable && !seats.unlimitedForOneOrganization ? (
                             <p className="text-xs text-text-muted dark:text-text-muted-dark">
                                 {t('seats.notManageable')}
                             </p>
-                        )}
+                        ) : null}
                     </div>
                 </SectionCard>
             ) : null}
