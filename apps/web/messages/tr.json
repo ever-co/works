@@ -9060,6 +9060,7 @@
                     "membersOnly": "{used, plural, one {# üye} other {# üye}}",
                     "membersCounted": "Çalışma alanınızdaki kişiler ve etkin ajanlar",
                     "addMembers": "Üye ekle",
+                    "manage": "Ever Platform’da yönet",
                     "seeLicences": "Lisansları görüntüle",
                     "open": "Aç",
                     "openAddress": "{address} adresini yeni sekmede aç",

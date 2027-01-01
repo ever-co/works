@@ -9846,6 +9846,7 @@
                     "membersOnly": "{used, plural, one {# member} other {# members}}",
                     "membersCounted": "People and active agents of your workspace",
                     "addMembers": "Add members",
+                    "manage": "Manage on Ever Platform",
                     "seeLicences": "See licences",
                     "open": "Open",
                     "openAddress": "Open {address} in a new tab",

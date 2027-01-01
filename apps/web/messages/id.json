@@ -9060,6 +9060,7 @@
                     "membersOnly": "{used, plural, other {# anggota}}",
                     "membersCounted": "Orang dan agen aktif di ruang kerja Anda",
                     "addMembers": "Tambah anggota",
+                    "manage": "Kelola di Ever Platform",
                     "seeLicences": "Lihat lisensi",
                     "open": "Buka",
                     "openAddress": "Buka {address} di tab baru",

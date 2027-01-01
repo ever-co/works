@@ -9060,6 +9060,7 @@
                     "membersOnly": "{used, plural, other {# thành viên}}",
                     "membersCounted": "Người và Agent đang hoạt động trong không gian làm việc của bạn",
                     "addMembers": "Thêm thành viên",
+                    "manage": "Quản lý trên Ever Platform",
                     "seeLicences": "Xem giấy phép",
                     "open": "Mở",
                     "openAddress": "Mở {address} trong thẻ mới",

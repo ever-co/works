@@ -9060,6 +9060,7 @@
                     "membersOnly": "{used, plural, one {# участник} few {# участника} many {# участников} other {# участника}}",
                     "membersCounted": "Люди и активные агенты вашего рабочего пространства",
                     "addMembers": "Добавить участников",
+                    "manage": "Управлять на Ever Platform",
                     "seeLicences": "Посмотреть лицензии",
                     "open": "Открыть",
                     "openAddress": "Открыть {address} в новой вкладке",

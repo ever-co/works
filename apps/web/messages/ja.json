@@ -9060,6 +9060,7 @@
                     "membersOnly": "{used, plural, other {メンバー # 人}}",
                     "membersCounted": "ワークスペース内の人とアクティブなエージェント",
                     "addMembers": "メンバーを追加",
+                    "manage": "Ever Platform で管理",
                     "seeLicences": "ライセンスを確認",
                     "open": "開く",
                     "openAddress": "{address} を新しいタブで開く",

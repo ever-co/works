@@ -9443,6 +9443,7 @@
                     "membersOnly": "{used, plural, one {# Mitglied} other {# Mitglieder}}",
                     "membersCounted": "Personen und aktive Agenten Ihres Arbeitsbereichs",
                     "addMembers": "Mitglieder hinzufügen",
+                    "manage": "Auf Ever Platform verwalten",
                     "seeLicences": "Lizenzen ansehen",
                     "open": "Öffnen",
                     "openAddress": "{address} in einem neuen Tab öffnen",

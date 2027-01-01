@@ -9060,6 +9060,7 @@
                     "membersOnly": "{used, plural, one {# membro} other {# membri}}",
                     "membersCounted": "Persone e agenti attivi del tuo workspace",
                     "addMembers": "Aggiungi membri",
+                    "manage": "Gestisci su Ever Platform",
                     "seeLicences": "Vedi le licenze",
                     "open": "Apri",
                     "openAddress": "Apri {address} in una nuova scheda",

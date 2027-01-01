@@ -9443,6 +9443,7 @@
                     "membersOnly": "{used, plural, one {חבר אחד} two {שני חברים} other {# חברים}}",
                     "membersCounted": "אנשים וסוכנים פעילים בסביבת העבודה שלך",
                     "addMembers": "הוסף חברים",
+                    "manage": "ניהול ב-Ever Platform",
                     "seeLicences": "הצג רישיונות",
                     "open": "פתח",
                     "openAddress": "פתח את {address} בכרטיסייה חדשה",

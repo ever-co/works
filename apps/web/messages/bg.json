@@ -9443,6 +9443,7 @@
                     "membersOnly": "{used, plural, one {# член} other {# членове}}",
                     "membersCounted": "Хората и активните агенти във вашето работно пространство",
                     "addMembers": "Добавяне на членове",
+                    "manage": "Управление в Ever Platform",
                     "seeLicences": "Преглед на лицензите",
                     "open": "Отвори",
                     "openAddress": "Отваряне на {address} в нов раздел",

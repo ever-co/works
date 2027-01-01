@@ -9060,6 +9060,7 @@
                     "membersOnly": "{used, plural, one {# członek} few {# członków} many {# członków} other {# członka}}",
                     "membersCounted": "Osoby i aktywni agenci Twojego obszaru roboczego",
                     "addMembers": "Dodaj członków",
+                    "manage": "Zarządzaj na Ever Platform",
                     "seeLicences": "Zobacz licencje",
                     "open": "Otwórz",
                     "openAddress": "Otwórz {address} w nowej karcie",

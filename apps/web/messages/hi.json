@@ -9060,6 +9060,7 @@
                     "membersOnly": "{used, plural, one {# सदस्य} other {# सदस्य}}",
                     "membersCounted": "आपके वर्कस्पेस के लोग और सक्रिय एजेंट",
                     "addMembers": "सदस्य जोड़ें",
+                    "manage": "Ever Platform पर प्रबंधित करें",
                     "seeLicences": "लाइसेंस देखें",
                     "open": "खोलें",
                     "openAddress": "{address} को नए टैब में खोलें",

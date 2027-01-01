@@ -9060,6 +9060,7 @@
                     "membersOnly": "{used, plural, one {# lid} other {# leden}}",
                     "membersCounted": "Mensen en actieve agenten van je werkruimte",
                     "addMembers": "Leden toevoegen",
+                    "manage": "Beheren op Ever Platform",
                     "seeLicences": "Licenties bekijken",
                     "open": "Openen",
                     "openAddress": "{address} openen in een nieuw tabblad",

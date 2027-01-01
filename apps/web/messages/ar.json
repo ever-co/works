@@ -9443,6 +9443,7 @@
                     "membersOnly": "{used, plural, zero {# عضو} one {عضو واحد} two {عضوان} few {# أعضاء} many {# عضوًا} other {# عضو}}",
                     "membersCounted": "الأشخاص والوكلاء النشطون في مساحة العمل الخاصة بك",
                     "addMembers": "إضافة أعضاء",
+                    "manage": "الإدارة على Ever Platform",
                     "seeLicences": "عرض التراخيص",
                     "open": "فتح",
                     "openAddress": "فتح {address} في علامة تبويب جديدة",

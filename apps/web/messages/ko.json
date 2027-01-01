@@ -9060,6 +9060,7 @@
                     "membersOnly": "{used, plural, other {멤버 #명}}",
                     "membersCounted": "워크스페이스의 사람과 활성 에이전트",
                     "addMembers": "멤버 추가",
+                    "manage": "Ever Platform에서 관리",
                     "seeLicences": "라이선스 보기",
                     "open": "열기",
                     "openAddress": "새 탭에서 {address} 열기",

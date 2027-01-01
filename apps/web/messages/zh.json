@@ -9060,6 +9060,7 @@
                     "membersOnly": "{used, plural, other {# 名成员}}",
                     "membersCounted": "工作区中的人员和活跃智能体",
                     "addMembers": "添加成员",
+                    "manage": "在 Ever Platform 上管理",
                     "seeLicences": "查看许可证",
                     "open": "打开",
                     "openAddress": "在新标签页中打开 {address}",

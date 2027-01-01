@@ -9060,6 +9060,7 @@
                     "membersOnly": "{used, plural, other {สมาชิก # คน}}",
                     "membersCounted": "บุคคลและเอเจนต์ที่ใช้งานอยู่ในเวิร์กสเปซของคุณ",
                     "addMembers": "เพิ่มสมาชิก",
+                    "manage": "จัดการบน Ever Platform",
                     "seeLicences": "ดูใบอนุญาต",
                     "open": "เปิด",
                     "openAddress": "เปิด {address} ในแท็บใหม่",
