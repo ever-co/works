@@ -9439,10 +9439,8 @@
                     "subscription": "الاشتراك",
                     "plan": "الخطة",
                     "members": "الأعضاء",
-                    "membersOf": "الأعضاء: {used, number} من {covered, number}",
                     "membersOnly": "{used, plural, zero {# عضو} one {عضو واحد} two {عضوان} few {# أعضاء} many {# عضوًا} other {# عضو}}",
                     "membersCounted": "الأشخاص والوكلاء النشطون في مساحة العمل الخاصة بك",
-                    "addMembers": "إضافة أعضاء",
                     "manage": "الإدارة على Ever Platform",
                     "seeLicences": "عرض التراخيص",
                     "open": "فتح",
@@ -9450,7 +9448,6 @@
                     "copyAddress": "نسخ العنوان {address}",
                     "addressCopied": "تم نسخ العنوان",
                     "addressNotCopied": "تعذّر النسخ. حدّد العنوان لنسخه.",
-                    "licenceHint": "هل تستخدمه لعملك التجاري؟ يغطي الترخيص {included, number} عضوًا، ثم {price} لكل عضو إضافي شهريًا.",
                     "connect": "الاتصال بـ Ever Platform",
                     "enableModule": "الاتصال مُعطّل في هذا التثبيت. يضبط مشغّله <code>EVER_CONNECT_ENABLED=true</code> لواجهة API ثم يعيد تشغيلها. بعد ذلك يظهر في هذه الصفحة نموذج إدخال رمز الاتصال.",
                     "askAdmin": "يتولّى أحد مشرفي المنصة في هذا التثبيت توصيله بـ Ever Platform من هذه الصفحة.",
@@ -18990,16 +18987,6 @@
                 "tryAgain": "حاول مرة أخرى",
                 "typeToFindMore": "لا تظهر كل العناصر. اكتب اسمًا للعثور على البقية."
             }
-        },
-        "licenceNotice": {
-            "overLicence": "عدد الأعضاء لديك: {used, number}. عدد الأعضاء الذي يغطيه ترخيصك: {covered, number}.",
-            "overLicenceDetail": "أضف {gap, plural, zero {# عضو} one {عضوًا واحدًا} two {عضوين} few {# أعضاء} many {# عضوًا} other {# عضو}}: {price} لكل عضو شهريًا.",
-            "noLicence": "عدد الأعضاء لديك: {used, number}. الاستخدام مجاني بموجب رخصة AGPL.",
-            "noLicenceDetail": "هل تستخدمه لعملك التجاري؟ يغطي الترخيص {included, number} عضوًا، ثم {price} لكل عضو إضافي شهريًا.",
-            "addMembers": "إضافة أعضاء",
-            "seeLicences": "عرض التراخيص",
-            "opensInNewTab": "(يُفتح في علامة تبويب جديدة)",
-            "dismiss": "إغلاق"
         },
         "adminPluginAllowlist": {
             "package": "الحزمة",

@@ -9439,10 +9439,8 @@
                     "subscription": "מנוי",
                     "plan": "תוכנית",
                     "members": "חברים",
-                    "membersOf": "{used, number} מתוך {covered, number} חברים",
                     "membersOnly": "{used, plural, one {חבר אחד} two {שני חברים} other {# חברים}}",
                     "membersCounted": "אנשים וסוכנים פעילים בסביבת העבודה שלך",
-                    "addMembers": "הוסף חברים",
                     "manage": "ניהול ב-Ever Platform",
                     "seeLicences": "הצג רישיונות",
                     "open": "פתח",
@@ -9450,7 +9448,6 @@
                     "copyAddress": "העתק את הכתובת {address}",
                     "addressCopied": "הכתובת הועתקה",
                     "addressNotCopied": "לא ניתן היה להעתיק. בחר את הכתובת כדי להעתיק אותה.",
-                    "licenceHint": "מפעיל את זה עבור העסק שלך? רישיון מכסה {included, number} חברים, ועוד {price} לכל חבר נוסף לחודש.",
                     "connect": "התחבר ל-Ever Platform",
                     "enableModule": "החיבור כבוי בהתקנה הזו. המפעיל שלה מגדיר <code>EVER_CONNECT_ENABLED=true</code> עבור ה-API ומפעיל אותו מחדש. לאחר מכן הטופס להזנת קוד חיבור מופיע בדף הזה.",
                     "askAdmin": "מנהל פלטפורמה של ההתקנה הזו מחבר אותה ל-Ever Platform, בדף הזה.",
@@ -18990,16 +18987,6 @@
                 "tryAgain": "נסה שוב",
                 "typeToFindMore": "לא הכול מוצג. הקלד שם כדי למצוא את השאר."
             }
-        },
-        "licenceNotice": {
-            "overLicence": "מספר החברים שלך: {used, number}. הרישיון שלך מכסה: {covered, number}.",
-            "overLicenceDetail": "הוסיפו {gap, plural, one {חבר אחד} two {שני חברים} other {# חברים}}: {price} לכל חבר לחודש.",
-            "noLicence": "מספר החברים שלך: {used, number}. השימוש חינמי תחת רישיון AGPL.",
-            "noLicenceDetail": "מפעיל את זה עבור העסק שלך? רישיון מכסה {included, number} חברים, ועוד {price} לכל חבר נוסף לחודש.",
-            "addMembers": "הוסף חברים",
-            "seeLicences": "הצג רישיונות",
-            "opensInNewTab": "(נפתח בכרטיסייה חדשה)",
-            "dismiss": "סגור"
         },
         "adminPluginAllowlist": {
             "package": "חבילה",

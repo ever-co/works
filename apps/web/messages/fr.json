@@ -9439,10 +9439,8 @@
                     "subscription": "Abonnement",
                     "plan": "Plan",
                     "members": "Membres",
-                    "membersOf": "{used, number} membres sur {covered, number}",
                     "membersOnly": "{used, plural, one {# membre} other {# membres}}",
                     "membersCounted": "Personnes et agents actifs de votre espace de travail",
-                    "addMembers": "Ajouter des membres",
                     "manage": "Gérer sur Ever Platform",
                     "seeLicences": "Voir les licences",
                     "open": "Ouvrir",
@@ -9450,7 +9448,6 @@
                     "copyAddress": "Copier l'adresse {address}",
                     "addressCopied": "Adresse copiée",
                     "addressNotCopied": "Copie impossible. Sélectionnez l'adresse pour la copier.",
-                    "licenceHint": "Vous l'utilisez pour votre entreprise ? Une licence couvre {included, number} membres, plus {price} par membre supplémentaire et par mois.",
                     "connect": "Connecter à Ever Platform",
                     "enableModule": "La connexion est désactivée sur cette installation. Son opérateur définit <code>EVER_CONNECT_ENABLED=true</code> pour l'API et la redémarre. Le formulaire de saisie d'un code de connexion apparaît alors sur cette page.",
                     "askAdmin": "Un administrateur de la plateforme de cette installation la connecte à Ever Platform, sur cette page.",
@@ -18990,16 +18987,6 @@
                 "tryAgain": "Réessayer",
                 "typeToFindMore": "Tout n’est pas affiché. Tapez un nom pour trouver les autres."
             }
-        },
-        "licenceNotice": {
-            "overLicence": "Vous avez {used, number} membres. Votre licence en couvre {covered, number}.",
-            "overLicenceDetail": "Ajouter {gap, plural, one {# membre} other {# membres}} : {price} par membre et par mois.",
-            "noLicence": "Vous avez {used, number} membres. Gratuit sous AGPL.",
-            "noLicenceDetail": "Vous l’utilisez pour votre entreprise ? Une licence couvre {included, number} membres, plus {price} par membre supplémentaire et par mois.",
-            "addMembers": "Ajouter des membres",
-            "seeLicences": "Voir les licences",
-            "opensInNewTab": "(s’ouvre dans un nouvel onglet)",
-            "dismiss": "Masquer"
         },
         "adminPluginAllowlist": {
             "package": "Paquet",

@@ -9056,10 +9056,8 @@
                     "subscription": "Abonelik",
                     "plan": "Plan",
                     "members": "Üyeler",
-                    "membersOf": "{used, number} / {covered, number} üye",
                     "membersOnly": "{used, plural, one {# üye} other {# üye}}",
                     "membersCounted": "Çalışma alanınızdaki kişiler ve etkin ajanlar",
-                    "addMembers": "Üye ekle",
                     "manage": "Ever Platform’da yönet",
                     "seeLicences": "Lisansları görüntüle",
                     "open": "Aç",
@@ -9067,7 +9065,6 @@
                     "copyAddress": "{address} adresini kopyala",
                     "addressCopied": "Adres kopyalandı",
                     "addressNotCopied": "Kopyalanamadı. Kopyalamak için adresi seçin.",
-                    "licenceHint": "İşletmeniz için mi kullanıyorsunuz? Bir lisans {included, number} üyeyi kapsar; her ek üye için aylık {price} ödenir.",
                     "connect": "Ever Platform’a bağlan",
                     "enableModule": "Bu kurulumda bağlanma kapalı. Kurulumun operatörü API için <code>EVER_CONNECT_ENABLED=true</code> değerini ayarlar ve API’yi yeniden başlatır. Ardından bu sayfada bağlantı kodu formu görünür.",
                     "askAdmin": "Bu kurulumun bir platform yöneticisi, kurulumu bu sayfadan Ever Platform’a bağlar.",
@@ -18991,16 +18988,6 @@
                 "tryAgain": "Yeniden dene",
                 "typeToFindMore": "Tümü gösterilmiyor. Diğerlerini bulmak için bir ad yazın."
             }
-        },
-        "licenceNotice": {
-            "overLicence": "{used, number} üyeniz var. Lisansınız {covered, number} üyeyi kapsıyor.",
-            "overLicenceDetail": "{gap, plural, one {# üye} other {# üye}} ekleyin: üye başına aylık {price}.",
-            "noLicence": "{used, number} üyeniz var. AGPL kapsamında ücretsiz.",
-            "noLicenceDetail": "İşletmeniz için mi kullanıyorsunuz? Bir lisans {included, number} üyeyi kapsar; her ek üye için aylık {price} ödenir.",
-            "addMembers": "Üye ekle",
-            "seeLicences": "Lisansları görüntüle",
-            "opensInNewTab": "(yeni sekmede açılır)",
-            "dismiss": "Kapat"
         },
         "adminPluginAllowlist": {
             "package": "Paket",

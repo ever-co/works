@@ -9056,10 +9056,8 @@
                     "subscription": "Abonnement",
                     "plan": "Abonnement",
                     "members": "Leden",
-                    "membersOf": "{used, number} van {covered, number} leden",
                     "membersOnly": "{used, plural, one {# lid} other {# leden}}",
                     "membersCounted": "Mensen en actieve agenten van je werkruimte",
-                    "addMembers": "Leden toevoegen",
                     "manage": "Beheren op Ever Platform",
                     "seeLicences": "Licenties bekijken",
                     "open": "Openen",
@@ -9067,7 +9065,6 @@
                     "copyAddress": "Het adres {address} kopiëren",
                     "addressCopied": "Adres gekopieerd",
                     "addressNotCopied": "Kopiëren is niet gelukt. Selecteer het adres om het te kopiëren.",
-                    "licenceHint": "Gebruik je het voor je bedrijf? Een licentie dekt {included, number} leden, en elk extra lid kost {price} per maand.",
                     "connect": "Verbinden met Ever Platform",
                     "enableModule": "Verbinden is uitgeschakeld op deze installatie. De operator ervan stelt <code>EVER_CONNECT_ENABLED=true</code> in voor de API en herstart die. Daarna verschijnt het formulier voor een verbindingscode op deze pagina.",
                     "askAdmin": "Een platformbeheerder van deze installatie verbindt haar op deze pagina met Ever Platform.",
@@ -18991,16 +18988,6 @@
                 "tryAgain": "Opnieuw proberen",
                 "typeToFindMore": "Niet alles wordt getoond. Typ een naam om de rest te vinden."
             }
-        },
-        "licenceNotice": {
-            "overLicence": "Je hebt {used, number} leden. Je licentie dekt er {covered, number}.",
-            "overLicenceDetail": "Voeg {gap, plural, one {# lid} other {# leden}} toe: {price} per lid per maand.",
-            "noLicence": "Je hebt {used, number} leden. Gratis onder de AGPL.",
-            "noLicenceDetail": "Gebruik je het voor je bedrijf? Een licentie dekt {included, number} leden, en elk extra lid kost {price} per maand.",
-            "addMembers": "Leden toevoegen",
-            "seeLicences": "Licenties bekijken",
-            "opensInNewTab": "(opent in een nieuw tabblad)",
-            "dismiss": "Sluiten"
         },
         "adminPluginAllowlist": {
             "package": "Pakket",

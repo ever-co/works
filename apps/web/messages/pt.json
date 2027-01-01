@@ -9056,10 +9056,8 @@
                     "subscription": "Assinatura",
                     "plan": "Plano",
                     "members": "Membros",
-                    "membersOf": "{used, number} de {covered, number} membros",
                     "membersOnly": "{used, plural, one {# membro} other {# membros}}",
                     "membersCounted": "Pessoas e agentes ativos do seu workspace",
-                    "addMembers": "Adicionar membros",
                     "manage": "Gerenciar no Ever Platform",
                     "seeLicences": "Ver licenças",
                     "open": "Abrir",
@@ -9067,7 +9065,6 @@
                     "copyAddress": "Copiar o endereço {address}",
                     "addressCopied": "Endereço copiado",
                     "addressNotCopied": "Não foi possível copiar. Selecione o endereço para copiá-lo.",
-                    "licenceHint": "Vai usá-lo na sua empresa? Uma licença cobre {included, number} membros, e cada membro adicional custa {price} por mês.",
                     "connect": "Conectar ao Ever Platform",
                     "enableModule": "A conexão está desativada nesta instalação. O operador dela define <code>EVER_CONNECT_ENABLED=true</code> para a API e a reinicia. O formulário para um código de conexão aparece então nesta página.",
                     "askAdmin": "Um administrador da plataforma desta instalação a conecta ao Ever Platform, nesta página.",
@@ -18991,16 +18988,6 @@
                 "tryAgain": "Tentar novamente",
                 "typeToFindMore": "Nem todos são mostrados. Digite um nome para encontrar os outros."
             }
-        },
-        "licenceNotice": {
-            "overLicence": "Número de membros: {used, number}. Sua licença cobre {covered, number}.",
-            "overLicenceDetail": "Adicione {gap, plural, one {# membro} other {# membros}}: {price} por membro por mês.",
-            "noLicence": "Número de membros: {used, number}. Gratuito sob a AGPL.",
-            "noLicenceDetail": "Vai usá-lo na sua empresa? Uma licença cobre {included, number} membros, e cada membro adicional custa {price} por mês.",
-            "addMembers": "Adicionar membros",
-            "seeLicences": "Ver licenças",
-            "opensInNewTab": "(abre em uma nova aba)",
-            "dismiss": "Dispensar"
         },
         "adminPluginAllowlist": {
             "package": "Pacote",

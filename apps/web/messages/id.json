@@ -9056,10 +9056,8 @@
                     "subscription": "Langganan",
                     "plan": "Paket",
                     "members": "Anggota",
-                    "membersOf": "{used, number} dari {covered, number} anggota",
                     "membersOnly": "{used, plural, other {# anggota}}",
                     "membersCounted": "Orang dan agen aktif di ruang kerja Anda",
-                    "addMembers": "Tambah anggota",
                     "manage": "Kelola di Ever Platform",
                     "seeLicences": "Lihat lisensi",
                     "open": "Buka",
@@ -9067,7 +9065,6 @@
                     "copyAddress": "Salin alamat {address}",
                     "addressCopied": "Alamat disalin",
                     "addressNotCopied": "Tidak dapat menyalin. Pilih alamatnya untuk menyalinnya.",
-                    "licenceHint": "Menjalankannya untuk bisnis Anda? Satu lisensi mencakup {included, number} anggota, dan {price} per anggota tambahan per bulan.",
                     "connect": "Hubungkan ke Ever Platform",
                     "enableModule": "Koneksi dinonaktifkan di instalasi ini. Operatornya menetapkan <code>EVER_CONNECT_ENABLED=true</code> untuk API lalu memulai ulang API. Setelah itu, formulir untuk kode koneksi muncul di halaman ini.",
                     "askAdmin": "Admin platform instalasi ini yang menghubungkannya ke Ever Platform, di halaman ini.",
@@ -18991,16 +18988,6 @@
                 "tryAgain": "Coba lagi",
                 "typeToFindMore": "Tidak semua ditampilkan. Ketik nama untuk menemukan yang lain."
             }
-        },
-        "licenceNotice": {
-            "overLicence": "Anda memiliki {used, number} anggota. Lisensi Anda mencakup {covered, number}.",
-            "overLicenceDetail": "Tambah {gap, plural, other {# anggota}}: {price} per anggota per bulan.",
-            "noLicence": "Anda memiliki {used, number} anggota. Gratis di bawah AGPL.",
-            "noLicenceDetail": "Menjalankannya untuk bisnis Anda? Satu lisensi mencakup {included, number} anggota, dan {price} per anggota tambahan per bulan.",
-            "addMembers": "Tambah anggota",
-            "seeLicences": "Lihat lisensi",
-            "opensInNewTab": "(terbuka di tab baru)",
-            "dismiss": "Tutup"
         },
         "adminPluginAllowlist": {
             "package": "Paket",

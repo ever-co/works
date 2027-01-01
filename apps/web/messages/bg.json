@@ -9439,10 +9439,8 @@
                     "subscription": "Абонамент",
                     "plan": "План",
                     "members": "Членове",
-                    "membersOf": "{used, number} от {covered, number} членове",
                     "membersOnly": "{used, plural, one {# член} other {# членове}}",
                     "membersCounted": "Хората и активните агенти във вашето работно пространство",
-                    "addMembers": "Добавяне на членове",
                     "manage": "Управление в Ever Platform",
                     "seeLicences": "Преглед на лицензите",
                     "open": "Отвори",
@@ -9450,7 +9448,6 @@
                     "copyAddress": "Копиране на адреса {address}",
                     "addressCopied": "Адресът е копиран",
                     "addressNotCopied": "Копирането не успя. Маркирайте адреса, за да го копирате.",
-                    "licenceHint": "Използвате го за бизнеса си? Един лиценз покрива {included, number} членове, а всеки допълнителен член струва {price} на месец.",
                     "connect": "Свързване с Ever Platform",
                     "enableModule": "Свързването е изключено в тази инсталация. Нейният оператор задава <code>EVER_CONNECT_ENABLED=true</code> за API и го рестартира. След това на тази страница се показва формата за код за свързване.",
                     "askAdmin": "Администратор на платформата на тази инсталация я свързва с Ever Platform от тази страница.",
@@ -18990,16 +18987,6 @@
                 "tryAgain": "Опитайте отново",
                 "typeToFindMore": "Не се виждат всички. Въведете име, за да намерите останалите."
             }
-        },
-        "licenceNotice": {
-            "overLicence": "Брой членове: {used, number}. Брой членове, покрити от лиценза ви: {covered, number}.",
-            "overLicenceDetail": "Добавете {gap, plural, one {# член} other {# членове}}: {price} на член на месец.",
-            "noLicence": "Брой членове: {used, number}. Безплатно под лиценза AGPL.",
-            "noLicenceDetail": "Използвате го за бизнеса си? Един лиценз покрива {included, number} членове, а всеки допълнителен член струва {price} на месец.",
-            "addMembers": "Добавяне на членове",
-            "seeLicences": "Преглед на лицензите",
-            "opensInNewTab": "(отваря се в нов раздел)",
-            "dismiss": "Затвори"
         },
         "adminPluginAllowlist": {
             "package": "Пакет",

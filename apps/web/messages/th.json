@@ -9056,10 +9056,8 @@
                     "subscription": "การสมัครสมาชิก",
                     "plan": "แพ็กเกจ",
                     "members": "สมาชิก",
-                    "membersOf": "สมาชิก {used, number} จาก {covered, number} คน",
                     "membersOnly": "{used, plural, other {สมาชิก # คน}}",
                     "membersCounted": "บุคคลและเอเจนต์ที่ใช้งานอยู่ในเวิร์กสเปซของคุณ",
-                    "addMembers": "เพิ่มสมาชิก",
                     "manage": "จัดการบน Ever Platform",
                     "seeLicences": "ดูใบอนุญาต",
                     "open": "เปิด",
@@ -9067,7 +9065,6 @@
                     "copyAddress": "คัดลอกที่อยู่ {address}",
                     "addressCopied": "คัดลอกที่อยู่แล้ว",
                     "addressNotCopied": "คัดลอกไม่ได้ เลือกที่อยู่เพื่อคัดลอก",
-                    "licenceHint": "ใช้งานสำหรับธุรกิจของคุณใช่ไหม? ใบอนุญาตครอบคลุมสมาชิก {included, number} คน และคิด {price} ต่อสมาชิกเพิ่มเติมหนึ่งคนต่อเดือน",
                     "connect": "เชื่อมต่อกับ Ever Platform",
                     "enableModule": "การเชื่อมต่อถูกปิดในการติดตั้งนี้ ผู้ดำเนินการระบบตั้งค่า <code>EVER_CONNECT_ENABLED=true</code> สำหรับ API แล้วรีสตาร์ต จากนั้นแบบฟอร์มสำหรับรหัสเชื่อมต่อจะปรากฏในหน้านี้",
                     "askAdmin": "ผู้ดูแลแพลตฟอร์มของการติดตั้งนี้เป็นผู้เชื่อมต่อการติดตั้งกับ Ever Platform ในหน้านี้",
@@ -18991,16 +18988,6 @@
                 "tryAgain": "ลองอีกครั้ง",
                 "typeToFindMore": "ยังแสดงไม่ครบ พิมพ์ชื่อเพื่อค้นหารายการที่เหลือ"
             }
-        },
-        "licenceNotice": {
-            "overLicence": "คุณมีสมาชิก {used, number} คน ใบอนุญาตของคุณครอบคลุม {covered, number} คน",
-            "overLicenceDetail": "เพิ่ม{gap, plural, other {สมาชิก # คน}}: {price} ต่อสมาชิกหนึ่งคนต่อเดือน",
-            "noLicence": "คุณมีสมาชิก {used, number} คน ใช้งานได้ฟรีภายใต้ AGPL",
-            "noLicenceDetail": "ใช้งานสำหรับธุรกิจของคุณใช่ไหม? ใบอนุญาตครอบคลุมสมาชิก {included, number} คน และคิด {price} ต่อสมาชิกเพิ่มเติมหนึ่งคนต่อเดือน",
-            "addMembers": "เพิ่มสมาชิก",
-            "seeLicences": "ดูใบอนุญาต",
-            "opensInNewTab": "(เปิดในแท็บใหม่)",
-            "dismiss": "ปิด"
         },
         "adminPluginAllowlist": {
             "package": "แพ็กเกจ",
