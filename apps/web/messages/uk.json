@@ -9058,7 +9058,7 @@
                     "members": "Учасники",
                     "membersOnly": "{used, plural, one {# учасник} few {# учасники} many {# учасників} other {# учасника}}",
                     "membersCounted": "Люди та активні агенти вашого робочого простору",
-                    "manage": "Керувати на Ever Platform",
+                    "manage": "Керувати в Ever Platform",
                     "seeLicences": "Переглянути ліцензії",
                     "open": "Відкрити",
                     "openAddress": "Відкрити {address} у новій вкладці",
