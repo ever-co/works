@@ -7985,6 +7985,7 @@
                     "dailyFreeCredits": "קרדיטים חינמיים יומיים בשווי {amount}",
                     "payAsYouGo": "השימוש מחויב מיתרת הקרדיטים שלך",
                     "seatsIncluded": "{count} חברים (עובדים וסוכני AI) כלולים",
+                    "seatsUnlimitedForOneOrganization": "חברים ללא הגבלה (עובדים וסוכני AI) לארגון אחד, {count} בסך הכול החל מהארגון השני",
                     "trial": "ניסיון חינם של {days} יום במינוי הראשון שלך (קרדיטים של תוכנית Free במהלך תקופת הניסיון)",
                     "current": "התוכנית הנוכחית",
                     "switchFree": "מעבר ל-{name}",
@@ -8003,6 +8004,7 @@
                     "checkoutSeats": {
                         "label": "חברים (עובדים וסוכנים)",
                         "extra": "{count} חברים נוספים ב-{price}{period} לכל אחד",
+                        "oneOrganization": "ארגון אחד אינו זקוק לחברים נוספים. הם נספרים החל מהארגון השני.",
                         "total": "סה\"כ {amount}{period}"
                     },
                     "manageSubscription": "ניהול מנוי",
@@ -8112,6 +8114,8 @@
                     "title": "מושבים",
                     "usage": "{used} מתוך {allowance} מושבים בשימוש",
                     "unlimited": "{used} מושבים בשימוש · ללא הגבלה בתוכנית זו",
+                    "oneOrganization": "לארגון אחד אין הגבלת מושבים. החל מהארגון השני כלולים {included} מושבים בסך הכול, וכל מושב נוסף מחויב בתשלום.",
+                    "releaseAdded": "המושבים שנוספו ({purchased}) אינם נחוצים לארגון אחד. קבעו את הסך הכול ל-{included} כדי לשחרר אותם.",
                     "breakdown": "{members} אנשים · {agents} סוכנים",
                     "included": "{included} כלולים + {purchased} נוספו",
                     "totalLabel": "סה\"כ מושבים",

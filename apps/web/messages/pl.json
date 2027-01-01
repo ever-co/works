@@ -7602,6 +7602,7 @@
                     "dailyFreeCredits": "Darmowe kredyty dziennie: {amount}",
                     "payAsYouGo": "Użycie jest rozliczane z salda kredytów",
                     "seatsIncluded": "{count} członków (pracowników i agentów AI) w cenie",
+                    "seatsUnlimitedForOneOrganization": "Członkowie bez limitu (pracownicy i agenci AI) dla jednej organizacji, łącznie {count} od drugiej",
                     "trial": "{days}-dniowy bezpłatny okres próbny przy pierwszej subskrypcji (kredyty planu Free w okresie próbnym)",
                     "current": "Aktualny plan",
                     "switchFree": "Przejdź na {name}",
@@ -7620,6 +7621,7 @@
                     "checkoutSeats": {
                         "label": "Członkowie (pracownicy i agenci AI)",
                         "extra": "Dodatkowi członkowie: {count}, po {price}{period} za każdego",
+                        "oneOrganization": "Jedna organizacja nie potrzebuje dodatkowych członków. Są liczeni od drugiej organizacji.",
                         "total": "Razem: {amount}{period}"
                     },
                     "manageSubscription": "Zarządzaj subskrypcją",
@@ -7729,6 +7731,8 @@
                     "title": "Miejsca",
                     "usage": "Zajęte miejsca: {used} z {allowance}",
                     "unlimited": "Zajęte miejsca: {used} · bez limitu w tym planie",
+                    "oneOrganization": "Jedna organizacja nie ma limitu miejsc. Od drugiej organizacji łączna liczba miejsc w cenie to {included}, a każde dodatkowe jest płatne.",
+                    "releaseAdded": "Dodane miejsca ({purchased}) nie są potrzebne jednej organizacji. Ustaw łączną liczbę na {included}, aby je zwolnić.",
                     "breakdown": "Osoby: {members} · agenci: {agents}",
                     "included": "W cenie: {included} + dokupione: {purchased}",
                     "totalLabel": "Łączna liczba miejsc",

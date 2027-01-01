@@ -7602,6 +7602,7 @@
                     "dailyFreeCredits": "{amount} di crediti gratuiti al giorno",
                     "payAsYouGo": "L'utilizzo viene addebitato sul tuo saldo crediti",
                     "seatsIncluded": "{count} membri (dipendenti e agenti IA) inclusi",
+                    "seatsUnlimitedForOneOrganization": "Membri illimitati (dipendenti e agenti IA) per un'organizzazione, {count} in totale dalla seconda in poi",
                     "trial": "Prova gratuita di {days} giorni sul tuo primo abbonamento (crediti del piano Free durante la prova)",
                     "current": "Piano attuale",
                     "switchFree": "Passa a {name}",
@@ -7620,6 +7621,7 @@
                     "checkoutSeats": {
                         "label": "Membri (dipendenti e agenti IA)",
                         "extra": "{count} membri aggiuntivi a {price}{period} ciascuno",
+                        "oneOrganization": "Una sola organizzazione non ha bisogno di membri aggiuntivi. Contano dalla seconda organizzazione in poi.",
                         "total": "Totale: {amount}{period}"
                     },
                     "manageSubscription": "Gestisci abbonamento",
@@ -7729,6 +7731,8 @@
                     "title": "Posti",
                     "usage": "{used} di {allowance} posti in uso",
                     "unlimited": "{used} posti in uso · illimitati con questo piano",
+                    "oneOrganization": "Una sola organizzazione non ha limiti di posti. Dalla seconda organizzazione in poi sono inclusi {included} posti in totale e ogni posto aggiuntivo viene addebitato.",
+                    "releaseAdded": "I posti aggiunti ({purchased}) non servono per una sola organizzazione. Imposta il totale a {included} per liberarli.",
                     "breakdown": "{members} persone · {agents} agenti",
                     "included": "{included} inclusi + {purchased} aggiunti",
                     "totalLabel": "Posti totali",

@@ -8961,6 +8961,7 @@
                     "dailyFreeCredits": "{amount} daily free credits",
                     "payAsYouGo": "Usage is billed from your credits balance",
                     "seatsIncluded": "{count} Members (Employees and Agents) included",
+                    "seatsUnlimitedForOneOrganization": "Unlimited Members (Employees and Agents) for one organization, {count} in total from the second on",
                     "trial": "{days}-day free trial on your first subscription (Free-plan credits during the trial)",
                     "current": "Current plan",
                     "switchFree": "Switch to {name}",
@@ -8979,6 +8980,7 @@
                     "checkoutSeats": {
                         "label": "Members (Employees and Agents)",
                         "extra": "{count} extra Members at {price}{period} each",
+                        "oneOrganization": "One organization needs no extra Members. They count from the second organization on.",
                         "total": "Total {amount}{period}"
                     },
                     "manageSubscription": "Manage subscription",
@@ -9030,6 +9032,8 @@
                     "title": "Seats",
                     "usage": "{used} of {allowance} seats in use",
                     "unlimited": "{used} seats in use · unlimited on this plan",
+                    "oneOrganization": "One organization has no seat limit. From the second organization on, {included} seats are included in total and each additional one is billed.",
+                    "releaseAdded": "The added seats ({purchased}) are not needed for one organization. Set the total to {included} to release them.",
                     "breakdown": "{members} people · {agents} agents",
                     "included": "{included} included + {purchased} added",
                     "totalLabel": "Total seats",

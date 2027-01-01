@@ -7985,6 +7985,7 @@
                     "dailyFreeCredits": "{amount} de crédits gratuits par jour",
                     "payAsYouGo": "L'utilisation est facturée sur votre solde de crédits",
                     "seatsIncluded": "{count} membres (employés et agents IA) inclus",
+                    "seatsUnlimitedForOneOrganization": "Membres illimités (employés et agents IA) pour une organisation, {count} au total à partir de la deuxième",
                     "trial": "Essai gratuit de {days} jours sur votre premier abonnement (crédits du forfait Free pendant l'essai)",
                     "current": "Forfait actuel",
                     "switchFree": "Passer à {name}",
@@ -8003,6 +8004,7 @@
                     "checkoutSeats": {
                         "label": "Membres (employés et agents IA)",
                         "extra": "{count} membres supplémentaires à {price}{period} chacun",
+                        "oneOrganization": "Une seule organisation n'a pas besoin de membres supplémentaires. Ils comptent à partir de la deuxième organisation.",
                         "total": "Total : {amount}{period}"
                     },
                     "manageSubscription": "Gérer l'abonnement",
@@ -8112,6 +8114,8 @@
                     "title": "Sièges",
                     "usage": "{used} sièges utilisés sur {allowance}",
                     "unlimited": "{used} sièges utilisés · illimités avec ce forfait",
+                    "oneOrganization": "Une seule organisation n'a aucune limite de sièges. À partir de la deuxième organisation, {included} sièges sont inclus au total et chaque siège supplémentaire est facturé.",
+                    "releaseAdded": "Les sièges ajoutés ({purchased}) ne sont pas nécessaires pour une seule organisation. Fixez le total à {included} pour les libérer.",
                     "breakdown": "{members} personnes · {agents} agents",
                     "included": "{included} inclus + {purchased} ajoutés",
                     "totalLabel": "Total des sièges",

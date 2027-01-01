@@ -7985,6 +7985,7 @@
                     "dailyFreeCredits": "{amount} kostenlose Credits pro Tag",
                     "payAsYouGo": "Die Nutzung wird über Ihr Credit-Guthaben abgerechnet",
                     "seatsIncluded": "{count} Mitglieder (Mitarbeitende und KI-Agenten) inklusive",
+                    "seatsUnlimitedForOneOrganization": "Unbegrenzt viele Mitglieder (Mitarbeitende und KI-Agenten) für eine Organisation, ab der zweiten insgesamt {count}",
                     "trial": "{days} Tage kostenlos testen – bei Ihrem ersten Abonnement (Credits des Free-Tarifs während der Testphase)",
                     "current": "Aktueller Plan",
                     "switchFree": "Zu {name} wechseln",
@@ -8003,6 +8004,7 @@
                     "checkoutSeats": {
                         "label": "Mitglieder (Mitarbeitende und KI-Agenten)",
                         "extra": "{count} zusätzliche Mitglieder zu je {price}{period}",
+                        "oneOrganization": "Eine einzelne Organisation braucht keine zusätzlichen Mitglieder. Sie zählen ab der zweiten Organisation.",
                         "total": "Gesamt: {amount}{period}"
                     },
                     "manageSubscription": "Abonnement verwalten",
@@ -8112,6 +8114,8 @@
                     "title": "Plätze",
                     "usage": "{used} von {allowance} Plätzen belegt",
                     "unlimited": "{used} Plätze belegt · unbegrenzt in diesem Plan",
+                    "oneOrganization": "Eine einzelne Organisation hat keine Platzbegrenzung. Ab der zweiten Organisation sind insgesamt {included} Plätze enthalten, jeder weitere wird berechnet.",
+                    "releaseAdded": "Die hinzugefügten Plätze ({purchased}) sind für eine einzelne Organisation nicht nötig. Setzen Sie die Gesamtzahl auf {included}, um sie freizugeben.",
                     "breakdown": "{members} Personen · {agents} Agenten",
                     "included": "{included} inklusive + {purchased} hinzugekauft",
                     "totalLabel": "Plätze insgesamt",

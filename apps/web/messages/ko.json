@@ -7602,6 +7602,7 @@
                     "dailyFreeCredits": "매일 {amount} 상당의 무료 크레딧",
                     "payAsYouGo": "사용량은 크레딧 잔액에서 청구됩니다",
                     "seatsIncluded": "멤버 {count}명(직원 및 AI 에이전트) 포함",
+                    "seatsUnlimitedForOneOrganization": "조직이 하나면 멤버(직원 및 AI 에이전트) 무제한, 두 번째 조직부터는 합계 {count}명",
                     "trial": "첫 구독 시 {days}일 무료 체험 (체험 기간에는 Free 요금제 크레딧)",
                     "current": "현재 플랜",
                     "switchFree": "{name} 플랜으로 전환",
@@ -7620,6 +7621,7 @@
                     "checkoutSeats": {
                         "label": "멤버(직원 및 AI 에이전트)",
                         "extra": "추가 멤버 {count}명, 1명당 {price}{period}",
+                        "oneOrganization": "조직이 하나면 추가 멤버가 필요하지 않습니다. 추가 멤버는 두 번째 조직부터 계산됩니다.",
                         "total": "합계 {amount}{period}"
                     },
                     "manageSubscription": "구독 관리",
@@ -7729,6 +7731,8 @@
                     "title": "좌석",
                     "usage": "좌석 {allowance}개 중 {used}개 사용 중",
                     "unlimited": "좌석 {used}개 사용 중 · 이 플랜은 무제한",
+                    "oneOrganization": "조직이 하나면 좌석 수에 제한이 없습니다. 두 번째 조직부터는 합계 {included}개 좌석이 포함되며 추가 좌석마다 요금이 청구됩니다.",
+                    "releaseAdded": "추가한 좌석({purchased}개)은 조직이 하나일 때 필요하지 않습니다. 해제하려면 합계를 {included}개로 설정하세요.",
                     "breakdown": "사람 {members}명 · 에이전트 {agents}개",
                     "included": "기본 포함 {included}개 + 추가 {purchased}개",
                     "totalLabel": "총 좌석 수",

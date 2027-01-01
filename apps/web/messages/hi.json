@@ -7602,6 +7602,7 @@
                     "dailyFreeCredits": "{amount} के दैनिक मुफ्त क्रेडिट",
                     "payAsYouGo": "उपयोग का बिल आपके क्रेडिट बैलेंस से कटता है",
                     "seatsIncluded": "{count} सदस्य (कर्मचारी और AI एजेंट) शामिल",
+                    "seatsUnlimitedForOneOrganization": "एक संगठन के लिए असीमित सदस्य (कर्मचारी और AI एजेंट), दूसरे संगठन से कुल {count}",
                     "trial": "आपकी पहली सदस्यता पर {days} दिन का निःशुल्क परीक्षण (ट्रायल के दौरान Free प्लान के क्रेडिट)",
                     "current": "वर्तमान प्लान",
                     "switchFree": "{name} पर स्विच करें",
@@ -7620,6 +7621,7 @@
                     "checkoutSeats": {
                         "label": "सदस्य (कर्मचारी और एजेंट)",
                         "extra": "{count} अतिरिक्त सदस्य, प्रत्येक {price}{period}",
+                        "oneOrganization": "एक संगठन को अतिरिक्त सदस्यों की ज़रूरत नहीं है। वे दूसरे संगठन से गिने जाते हैं।",
                         "total": "कुल {amount}{period}"
                     },
                     "manageSubscription": "सदस्यता प्रबंधित करें",
@@ -7729,6 +7731,8 @@
                     "title": "सीटें",
                     "usage": "{allowance} में से {used} सीटें उपयोग में",
                     "unlimited": "{used} सीटें उपयोग में · इस प्लान पर असीमित",
+                    "oneOrganization": "एक संगठन के लिए सीटों की कोई सीमा नहीं है। दूसरे संगठन से कुल {included} सीटें शामिल हैं और हर अतिरिक्त सीट का शुल्क लगता है।",
+                    "releaseAdded": "जोड़ी गई सीटें ({purchased}) एक संगठन के लिए ज़रूरी नहीं हैं। उन्हें छोड़ने के लिए कुल संख्या {included} पर सेट करें।",
                     "breakdown": "{members} लोग · {agents} एजेंट",
                     "included": "{included} शामिल + {purchased} जोड़ी गईं",
                     "totalLabel": "कुल सीटें",

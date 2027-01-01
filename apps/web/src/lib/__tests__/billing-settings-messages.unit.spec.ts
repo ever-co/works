@@ -24,7 +24,7 @@ describeAreaStrings({
         'payg.tierRowOpen': ['nl'],
         'plans.checkoutSeats.total': ['id'],
     },
-    leafCount: 198,
+    leafCount: 202,
     /** Placeholders given a number rather than a text token. */
     numericValues: { count: 3 },
 });
