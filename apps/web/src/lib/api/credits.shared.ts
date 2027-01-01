@@ -215,6 +215,8 @@ export interface SubscriptionPlanListItem {
     /** One-off perpetual licence price. Only `selfhosted_pro` has one. */
     lifetimePrice?: string | null;
     seatsIncluded?: number | null;
+    /** True where one organization has no seat limit and `seatsIncluded` counts from the second on. */
+    seatsUnlimitedForOneOrganization?: boolean;
     seatMonthlyPrice?: string | null;
     monthlyCredits?: number | null;
     overagePricePerRun: string;
