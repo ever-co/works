@@ -12,7 +12,12 @@ export * from './billing/credit-pricebook';
 // The price-list PORT the pricing view reads (bound once in UsageModule).
 export { CREDIT_PRICE_LIST, PublishedCreditPriceList } from '../usage/credit-price-list';
 export type { CreditPriceList } from '../usage/credit-price-list';
-export { estimatePaygCents, getPaygCatalog, paygLookupKey } from './billing/stripe-catalog';
+export {
+    estimatePaygCents,
+    getPaygCatalog,
+    hasNoSeatLimitForOneOrganization,
+    paygLookupKey,
+} from './billing/stripe-catalog';
 export type { CatalogPayg, CatalogPaygTier } from './billing/stripe-catalog';
 export * from './billing/stripe-billing.provider';
 // Signature verification against an arbitrary secret — the shared Stripe

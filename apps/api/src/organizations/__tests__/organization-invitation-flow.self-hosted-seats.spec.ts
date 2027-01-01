@@ -89,6 +89,7 @@ function build(usage: { members: number; agents: number }) {
         } as never,
         userRepository as never,
         tenants as never,
+        { countByTenantId: jest.fn(async () => 1) } as never,
     );
     const invitations = {
         issue: jest.fn(async (input: { email: string }) => {

@@ -8,6 +8,7 @@ import {
     estimatePaygCents,
     findPlan,
     getPaygCatalog,
+    hasNoSeatLimitForOneOrganization,
     paygLookupKey,
     planLookupKey,
     planProductName,
@@ -190,8 +191,8 @@ describe('stripe-catalog', () => {
     });
 
     describe('seats', () => {
-        // 2026-10-05 repricing: Free 15, Pro (Small Business) 25, Enterprise Option 2 50 — on
-        // both hostings, matching every other Ever product.
+        // 2026-10-05 repricing: Free 15, Pro (Small Business) 25, Enterprise 50 from the second
+        // organization on — on both hostings, matching every other Ever product.
         it('includes 15 / 25 / 50 seats on Free / Pro / Enterprise, matching Gauzy', () => {
             expect(plan('cloud', 'free').seatsIncluded).toBe(15);
             expect(plan('cloud', 'pro').seatsIncluded).toBe(25);
@@ -225,7 +226,16 @@ describe('stripe-catalog', () => {
             expect(billableSeats(pro, 25.9)).toBe(0);
         });
 
-        it('never bills a seat on an unbounded plan — that is Enterprise Option 1', () => {
+        it('has no seat limit for one organization on the Unlimited plans only', () => {
+            expect(hasNoSeatLimitForOneOrganization('premium')).toBe(true);
+            expect(hasNoSeatLimitForOneOrganization('selfhosted_enterprise')).toBe(true);
+            for (const code of ['free', 'standard', 'selfhosted_community', 'selfhosted_pro']) {
+                expect(hasNoSeatLimitForOneOrganization(code)).toBe(false);
+            }
+            expect(hasNoSeatLimitForOneOrganization('unknown')).toBe(false);
+        });
+
+        it('never bills a seat on an unbounded plan', () => {
             const community = plan('selfhosted', 'free');
             expect(community.seatsIncluded).toBeNull();
             expect(billableSeats(community, 5000)).toBe(0);

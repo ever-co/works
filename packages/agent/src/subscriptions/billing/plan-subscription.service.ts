@@ -457,7 +457,7 @@ export class PlanSubscriptionService {
      *
      * Seats are clamped against the PLAN's own allowance, on the server, from the stored row — a
      * caller cannot ask for a seat count that bills less than it should, and a plan with unbounded
-     * seats (the Community Edition, and Enterprise "Option 1") always yields zero extras.
+     * seats (the Community Edition) always yields zero extras.
      *
      * Returns empty when the catalog does not know this plan, which leaves the descriptor exactly
      * as it was before the shared account existed.

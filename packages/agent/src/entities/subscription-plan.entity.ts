@@ -85,8 +85,9 @@ export class SubscriptionPlan {
 
     /**
      * Seats — employees OR agents, interchangeably — included before per-seat billing starts.
-     * NULL means UNBOUNDED (the Community Edition, and Enterprise "Option 1": one organization with
-     * unlimited employees and agents). An unbounded plan never emits a seat line item.
+     * NULL means UNBOUNDED (the Community Edition). An unbounded plan never emits a seat line item.
+     * On the Unlimited plans the number counts from the second organization on: one organization
+     * has no seat limit there (`SeatsService`).
      */
     @Column({ type: 'int', nullable: true })
     seatsIncluded: number | null;

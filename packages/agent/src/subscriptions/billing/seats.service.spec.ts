@@ -34,12 +34,35 @@ const ENTERPRISE_UNBOUNDED = {
     seatMonthlyPrice: null,
 };
 
+/** The seeded `premium` row. */
+const UNLIMITED_PLAN = {
+    code: 'premium',
+    displayName: 'Unlimited',
+    hosting: 'cloud',
+    seatsIncluded: 50,
+    seatMonthlyPrice: '10',
+};
+
+function onUnlimitedPlan(seats: number, plan: Record<string, unknown> = UNLIMITED_PLAN) {
+    return {
+        id: 'sub-row-1',
+        userId: 'owner-1',
+        planCode: plan.code,
+        status: SubscriptionStatus.ACTIVE,
+        providerSubscriptionId: 'sub_stripe',
+        providerSeatItemId: seats > 0 ? 'si_seat' : null,
+        seats,
+        plan,
+    };
+}
+
 function makeHarness(
     options: {
         subscription?: Record<string, unknown> | null;
         plan?: Record<string, unknown> | null;
         members?: number;
         agents?: number;
+        organizations?: number;
         tenantId?: string | null;
         subscriptionsEnabled?: boolean;
         configured?: boolean;
@@ -104,6 +127,9 @@ function makeHarness(
     const tenantRepository = {
         findById: jest.fn(async () => ({ id: 'tenant-1', ownerUserId: 'owner-1' })),
     };
+    const organizationRepository = {
+        countByTenantId: jest.fn(async () => options.organizations ?? 1),
+    };
 
     const service = new SeatsService(
         billingProvider as any,
@@ -113,6 +139,7 @@ function makeHarness(
         agentRepository as any,
         userRepository as any,
         tenantRepository as any,
+        organizationRepository as any,
     );
     return {
         service,
@@ -123,6 +150,7 @@ function makeHarness(
         agentRepository,
         userRepository,
         tenantRepository,
+        organizationRepository,
         restoreEnv: () => {
             if (savedEnv === undefined) delete process.env.SUBSCRIPTIONS_ENABLED;
             else process.env.SUBSCRIPTIONS_ENABLED = savedEnv;
@@ -263,6 +291,139 @@ describe('SeatsService.assertSeatAvailable', () => {
         const broken = makeHarness({ members: 99, agents: 99 });
         broken.userSubscriptionRepository.findActiveByUser.mockRejectedValue(new Error('DB down'));
         await expect(broken.service.assertSeatAvailable('owner-1')).resolves.toBeUndefined();
+    });
+});
+
+describe('SeatsService on the Unlimited plan', () => {
+    it.each([0, 1])('has no limit with %i Organizations', async (organizations) => {
+        const h = makeHarness({
+            subscription: onUnlimitedPlan(0),
+            members: 60,
+            agents: 40,
+            organizations,
+        });
+
+        const seats = await h.service.getSeats('owner-1');
+
+        expect(seats).toMatchObject({
+            included: 50,
+            purchased: 0,
+            allowance: null,
+            available: null,
+            unlimitedForOneOrganization: true,
+            used: 100,
+        });
+        expect(h.organizationRepository.countByTenantId).toHaveBeenCalledWith('tenant-1');
+        await expect(h.service.assertSeatAvailable('owner-1', 500)).resolves.toBeUndefined();
+    });
+
+    it('has no limit before the owner has a Tenant', async () => {
+        const h = makeHarness({
+            subscription: onUnlimitedPlan(0),
+            agents: 80,
+            tenantId: null,
+        });
+
+        await expect(h.service.assertSeatAvailable('owner-1')).resolves.toBeUndefined();
+        expect(h.organizationRepository.countByTenantId).not.toHaveBeenCalled();
+    });
+
+    it('counts 50 seats in total from the second Organization on', async () => {
+        const full = makeHarness({
+            subscription: onUnlimitedPlan(0),
+            members: 30,
+            agents: 20,
+            organizations: 2,
+        });
+
+        expect(await full.service.getSeats('owner-1')).toMatchObject({
+            included: 50,
+            allowance: 50,
+            available: 0,
+            unlimitedForOneOrganization: false,
+            seatPriceCents: 1000,
+            purchasable: true,
+        });
+        await expect(full.service.assertSeatAvailable('owner-1')).rejects.toBeInstanceOf(
+            SeatLimitExceededError,
+        );
+
+        const room = makeHarness({
+            subscription: onUnlimitedPlan(0),
+            members: 30,
+            agents: 19,
+            organizations: 2,
+        });
+        await expect(room.service.assertSeatAvailable('owner-1')).resolves.toBeUndefined();
+    });
+
+    it('adds the seats bought on top from the second Organization on', async () => {
+        const h = makeHarness({
+            subscription: onUnlimitedPlan(5),
+            members: 50,
+            agents: 4,
+            organizations: 3,
+        });
+
+        await expect(h.service.assertSeatAvailable('owner-1', 1)).resolves.toBeUndefined();
+        await expect(h.service.assertSeatAvailable('owner-1', 2)).rejects.toBeInstanceOf(
+            SeatLimitExceededError,
+        );
+    });
+
+    it('holds for the self-hosted Unlimited plan too', async () => {
+        const selfHosted = {
+            ...UNLIMITED_PLAN,
+            code: 'selfhosted_enterprise',
+            hosting: 'selfhosted',
+        };
+        const h = makeHarness({ subscription: onUnlimitedPlan(0, selfHosted), members: 90 });
+
+        await expect(h.service.assertSeatAvailable('owner-1')).resolves.toBeUndefined();
+    });
+
+    it('admits when the Organizations cannot be counted', async () => {
+        const h = makeHarness({ subscription: onUnlimitedPlan(0), members: 90 });
+        h.organizationRepository.countByTenantId.mockRejectedValue(new Error('DB down'));
+
+        await expect(h.service.assertSeatAvailable('owner-1')).resolves.toBeUndefined();
+    });
+
+    it('leaves the limit of every other plan alone, and does not count its Organizations', async () => {
+        const h = makeHarness({ members: 25, agents: 0, organizations: 1 });
+
+        expect(await h.service.getSeats('owner-1')).toMatchObject({
+            allowance: 25,
+            unlimitedForOneOrganization: false,
+        });
+        await expect(h.service.assertSeatAvailable('owner-1')).rejects.toBeInstanceOf(
+            SeatLimitExceededError,
+        );
+        expect(h.organizationRepository.countByTenantId).not.toHaveBeenCalled();
+    });
+
+    it('releases seats bought earlier, whatever is in use, while there is one Organization', async () => {
+        const h = makeHarness({ subscription: onUnlimitedPlan(20), members: 65, agents: 0 });
+
+        await h.service.setSeats('owner-1', 50);
+
+        expect(h.billingProvider.updateSeatQuantity).toHaveBeenCalledWith(
+            expect.objectContaining({ seatItemId: 'si_seat', quantity: 0 }),
+        );
+    });
+
+    it('still refuses fewer seats than are in use from the second Organization on', async () => {
+        const h = makeHarness({
+            subscription: onUnlimitedPlan(20),
+            members: 65,
+            agents: 0,
+            organizations: 2,
+        });
+
+        await expect(h.service.setSeats('owner-1', 50)).rejects.toBeInstanceOf(
+            SeatsBelowUsageError,
+        );
+        expect(h.billingProvider.updateSeatQuantity).not.toHaveBeenCalled();
     });
 });
 
