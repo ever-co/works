@@ -175,11 +175,9 @@ export type EverLicenceNotice =
  *
  * @deprecated There is no members notice. Kept for users of this package.
  */
-export function everLicenceNoticeOf(
-	_summary: Pick<EverLicenceSummaryView, 'state' | 'members'>
-): EverLicenceNotice | null {
-	return null;
-}
+export const everLicenceNoticeOf: (
+	summary: Pick<EverLicenceSummaryView, 'state' | 'members'>
+) => EverLicenceNotice | null = () => null;
 
 /**
  * What earlier versions kept when a person dismissed the members notice.
