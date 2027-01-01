@@ -110,8 +110,10 @@ List the active plans for the plan switcher. It also answers when subscriptions 
 
 `plans` holds the cloud plans and `licences` the self-hosted editions. Each entry has `code`, `name`, `hosting`,
 `maxWorks`, `allowedCadences`, `monthlyPrice`, `annualPrice` (the yearly total), `lifetimePrice`, `seatsIncluded`,
-`seatMonthlyPrice`, `monthlyCredits`, `overagePricePerRun`, `currency`, `isCurrent` and `dailyFreeCredits`. A licence
-entry also has `owned`, and its `isCurrent` is always `false`. When subscriptions are disabled, `currentPlanCode` is
+`seatsUnlimitedForOneOrganization`, `seatMonthlyPrice`, `monthlyCredits`, `overagePricePerRun`, `currency`, `isCurrent`
+and `dailyFreeCredits`. Where `seatsUnlimitedForOneOrganization` is `true` (the Unlimited plans), one organization has
+no seat limit and `seatsIncluded` counts for all organizations together from the second on. A licence entry also has
+`owned`, and its `isCurrent` is always `false`. When subscriptions are disabled, `currentPlanCode` is
 `free`.
 
 ### POST `/api/subscriptions/plan`
