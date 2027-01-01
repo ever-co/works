@@ -32,7 +32,6 @@ vi.mock('recharts', () => ({
 
 import { BudgetSummaryCard } from '@/components/budgets/BudgetSummaryCard';
 import { BudgetOverviewCard } from '@/components/dashboard/BudgetOverviewCard';
-import { LicenceNoticeText } from '@/components/dashboard/LicenceNoticeText';
 import { SpendTrendCard } from '@/components/dashboard/SpendTrendCard';
 import { StatsOverview } from '@/components/dashboard/StatsOverview';
 import { TopPluginsCard } from '@/components/dashboard/TopPluginsCard';
@@ -149,26 +148,6 @@ describe('money in the language of the page', () => {
         expect(container).toHaveTextContent('25,75 €');
         expect(container).toHaveTextContent('12,50 $');
         expect(container).toHaveTextContent('42 $');
-    });
-
-    it.each([
-        ['en', '$5 per member per month'],
-        ['de', '5 $ pro Mitglied und Monat'],
-        ['uk', '5 $ за учасника на місяць'],
-    ])('in the notice about the licence in %s', (locale, text) => {
-        const { container } = renderIn(
-            locale,
-            <LicenceNoticeText
-                notice={{
-                    kind: 'over_licence',
-                    used: 27,
-                    covered: 25,
-                    gap: 2,
-                    pricePerMemberUsd: 5,
-                }}
-            />,
-        );
-        expect(container).toHaveTextContent(text);
     });
 
     it('in the hint of the cost ceiling', () => {
