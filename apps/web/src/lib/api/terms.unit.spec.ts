@@ -1,5 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+const incoming = vi.hoisted(() => ({ headers: new Headers() }));
+vi.mock('next/headers', () => ({ headers: async () => incoming.headers }));
 const serverFetch = vi.fn();
 const serverMutation = vi.fn();
 vi.mock('./server-api', () => ({
@@ -22,6 +24,7 @@ const CLAIM = {
 
 describe('termsAPI', () => {
     beforeEach(() => {
+        incoming.headers = new Headers({ 'user-agent': 'Browser/1.0' });
         serverFetch.mockReset();
         serverMutation.mockReset().mockResolvedValue(undefined);
     });
@@ -44,7 +47,7 @@ describe('termsAPI', () => {
         await expect(termsAPI.pendingNotice('en')).resolves.toBeNull();
     });
 
-    it('accepts with the address of the visitor, not of the web server', async () => {
+    it('accepts with the address and the browser of the visitor, not of the web server', async () => {
         await termsAPI.accept(CLAIM);
 
         expect(serverMutation).toHaveBeenCalledWith(
@@ -52,8 +55,18 @@ describe('termsAPI', () => {
                 endpoint: '/terms/accept',
                 method: 'POST',
                 data: { terms: [CLAIM] },
-                headers: { 'X-Forwarded-For': '203.0.113.7' },
+                headers: { 'X-Forwarded-For': '203.0.113.7', 'User-Agent': 'Browser/1.0' },
             }),
+        );
+    });
+
+    it('accepts for a visitor whose browser does not name itself', async () => {
+        incoming.headers = new Headers();
+
+        await termsAPI.accept(CLAIM);
+
+        expect(serverMutation).toHaveBeenCalledWith(
+            expect.objectContaining({ headers: { 'X-Forwarded-For': '203.0.113.7' } }),
         );
     });
 });

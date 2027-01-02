@@ -1,7 +1,9 @@
 import 'server-only';
+import { headers } from 'next/headers';
 import type { TermsAcceptanceClaim, TermsAcceptanceDocument } from './auth';
 import { clientIpHeaders } from './client-ip';
 import { serverFetch, serverMutation } from './server-api';
+import { visitorBrowser } from './sign-in-browser';
 
 /** New Terms the signed-in person has not accepted, from `GET /terms/pending`. */
 export interface PendingTermsDocument extends TermsAcceptanceDocument {
@@ -15,6 +17,14 @@ export interface PendingTermsDocument extends TermsAcceptanceDocument {
 
 /** The new Terms to tell a person about, or `null` when there is nothing to tell. */
 export type PendingTermsNotice = PendingTermsDocument | null;
+
+/** The address and the browser that go on file with an acceptance: the visitor's, not the web server's. */
+async function visitorHeaders(): Promise<Record<string, string>> {
+    const address = await clientIpHeaders();
+    const browser = visitorBrowser(await headers());
+    if (!browser) return address;
+    return { ...address, 'User-Agent': browser };
+}
 
 export const termsAPI = {
     /**
@@ -49,7 +59,7 @@ export const termsAPI = {
             method: 'POST',
             data: { terms: [shown] },
             wrapInData: false,
-            headers: await clientIpHeaders(),
+            headers: await visitorHeaders(),
         });
     },
 };
