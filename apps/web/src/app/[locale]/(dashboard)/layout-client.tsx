@@ -61,7 +61,7 @@ import type { OAuthConnectionInfo } from '@/lib/api/plugins-capabilities/oauth';
 import type { GitProviderConnectionInfo } from '@/lib/api/plugins-capabilities/git-providers';
 import type { PluginDeviceAuthStatus } from '@/lib/api/plugins-capabilities/device-auth';
 import type { ApiVersion } from '@/lib/api/version';
-import type { PendingTermsDocument } from '@/lib/api/terms';
+import type { PendingTermsNotice } from '@/lib/api/terms';
 import { DemoErrorToaster } from '@/components/demo/DemoErrorToaster';
 import { DemoSignUpUrlContext } from '@/lib/demo/demo-sign-up-url';
 import { ChatRetentionContext, type ChatRetention } from '@/lib/ai/chat-disclosure';
@@ -134,7 +134,7 @@ interface DashboardLayoutClientProps {
     /** What's new (AW-14) — unread product changelog entries; null = unknown (no badge). */
     changelogUnreadCount?: number | null;
     /** New Terms of Service this person has not accepted; null = nothing to tell them. */
-    termsNotice?: PendingTermsDocument | null;
+    termsNotice?: PendingTermsNotice;
     /**
      * APW-11 — whether this installation (and this person) has the App Launcher
      * at all. Computed once in the server layout by

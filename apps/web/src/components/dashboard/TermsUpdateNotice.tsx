@@ -5,7 +5,7 @@ import { useFormatter, useTranslations } from 'next-intl';
 import { ExternalLink, FileText } from 'lucide-react';
 import { acceptTerms, markTermsNoticeSeen } from '@/app/actions/terms-notice';
 import { Button } from '@/components/ui/button';
-import type { PendingTermsDocument } from '@/lib/api/terms';
+import type { PendingTermsDocument, PendingTermsNotice } from '@/lib/api/terms';
 import { COMPANY_OWNER_WEBSITE } from '@/lib/constants';
 import { setStored, useStored } from '@/lib/ever-platform/use-stored';
 import { isPutOff, termsNoticeStorageKey } from '@/lib/terms-notice/put-off';
@@ -18,7 +18,7 @@ const LOOK_AGAIN_MS = 1000;
 
 interface TermsUpdateNoticeProps {
     /** The new Terms this person has not accepted; `null` shows nothing. */
-    notice: PendingTermsDocument | null;
+    notice: PendingTermsNotice;
     userId: string;
 }
 
@@ -51,11 +51,14 @@ function PendingNotice({
     const isStorageRead = stored !== undefined;
     if (isClosed || !isStorageRead || isPutOff(stored, new Date())) return null;
 
-    const putOff = () => {
+    const close = () => {
         setClosed(true);
+    };
+    const putOff = () => {
+        close();
         setStored(storageKey, new Date().toISOString());
     };
-    return <NoticeStrip notice={notice} onAccepted={() => setClosed(true)} onLater={putOff} />;
+    return <NoticeStrip notice={notice} onAccepted={close} onLater={putOff} />;
 }
 
 interface NoticeStripProps {

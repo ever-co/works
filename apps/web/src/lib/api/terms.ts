@@ -13,12 +13,15 @@ export interface PendingTermsDocument extends TermsAcceptanceDocument {
     appliesFrom: string;
 }
 
+/** The new Terms to tell a person about, or `null` when there is nothing to tell. */
+export type PendingTermsNotice = PendingTermsDocument | null;
+
 export const termsAPI = {
     /**
      * The new Terms to tell the signed-in person about, or `null`: nothing is announced, they have
      * accepted it, or the answer could not be read. The notice is never a reason for the shell to fail.
      */
-    pendingNotice: async (locale: string): Promise<PendingTermsDocument | null> => {
+    pendingNotice: async (locale: string): Promise<PendingTermsNotice> => {
         try {
             const documents = await serverFetch<PendingTermsDocument[]>(
                 `/terms/pending?locale=${encodeURIComponent(locale)}`,
