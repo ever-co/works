@@ -97,13 +97,12 @@ export function reviewedDraft(
         throw invalid();
     if (names.has(name.trim().toLowerCase())) throw duplicate();
     const item = { name: name.trim(), description: description.trim(), source_url: source };
+    // Replay uses the first occurrence of the trimmed field stored as signed offsets.
+    const start = excerpt.indexOf(item.description);
     return {
         item,
         release,
-        evidence: {
-            start: excerpt.indexOf(description),
-            end: excerpt.indexOf(description) + description.length,
-        },
+        evidence: { start, end: start + item.description.length },
         receipt: digest([release, source, excerpt, item]),
     };
 }

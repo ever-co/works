@@ -1,4 +1,4 @@
-import { prepareDraft, reviewedDraft } from './draft';
+import { InvalidSelection, prepareDraft, reviewedDraft } from './draft';
 
 const source = {
     url: 'https://timer.example.com',
@@ -19,6 +19,20 @@ it('binds draft fields to the submitted source and returns a stable, duplicate-a
         reviewedDraft('r', prepareDraft(source, [{ name: 'timer' }]), JSON.stringify(selection)),
     ).toThrow('already');
 });
+it('requires supported quotes before trimming the displayed fields', () => {
+    const prepared = prepareDraft(source, []);
+    for (const change of [
+        { name: '   ' },
+        { description: ' '.repeat(16) },
+        { name: ' ' + selection.name },
+        { description: ' ' + selection.description },
+    ]) {
+        expect(() =>
+            reviewedDraft('version', prepared, JSON.stringify({ ...selection, ...change })),
+        ).toThrow(InvalidSelection);
+    }
+});
+
 it('refuses invented features, extra actions, unsafe links and non-public excerpts', () => {
     for (const bad of [
         { url: source.url + '?token=hidden' },
