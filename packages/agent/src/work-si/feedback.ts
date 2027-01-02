@@ -1,9 +1,10 @@
 import { ConflictException, ServiceUnavailableException } from '@nestjs/common';
 import type { WorkSiFeedbackTicket, WorkSiReport } from '@ever-works/contracts';
 import { randomUUID } from 'node:crypto';
-import type { DataSource } from 'typeorm';
+import { QueryFailedError, type DataSource } from 'typeorm';
 import { WorkSiFeedback } from '../entities/work-si-feedback.entity';
 import { bad, record, signature, verified } from './evidence';
+import { checkFeedbackWrite, type FeedbackWrite } from './feedback-access';
 
 type Scope = { key: string; binding: string; release: string };
 type Ticket = Omit<WorkSiFeedbackTicket, 'mac'>;
@@ -71,22 +72,29 @@ function validateTicket(scope: Scope, member: string, input: unknown) {
 export class FeedbackStore {
     constructor(private readonly db: DataSource) {}
 
-    async submit(scope: Scope, member: string, input: unknown) {
+    async submit(scope: FeedbackWrite, input: unknown) {
         const { ticket, reason } = record(input, ['ticket', 'reason']);
         if (reason !== 'incorrect' && reason !== 'stale' && reason !== 'citation') throw bad();
-        const report: WorkSiReport = { ...validateTicket(scope, member, ticket), reason };
+        const report: WorkSiReport = { ...validateTicket(scope, scope.actor, ticket), reason };
         const queue = queueFor(scope);
-        const repo = this.db.getRepository(WorkSiFeedback);
         const mac = signature(scope.key, ['feedback-row-v1', queue, report]);
         try {
-            await repo.insert({
-                queue,
-                id: report.id,
-                state: 'pending',
-                report: JSON.stringify({ report, mac }),
+            await this.db.transaction(async (manager) => {
+                await checkFeedbackWrite(manager, scope, false);
+                // The ticket may have expired while waiting for the publication or membership lock.
+                validateTicket(scope, scope.actor, ticket);
+                await manager.getRepository(WorkSiFeedback).insert({
+                    queue,
+                    id: report.id,
+                    state: 'pending',
+                    report: JSON.stringify({ report, mac }),
+                });
             });
         } catch (error) {
-            if (await repo.existsBy({ queue, id: report.id }))
+            if (
+                error instanceof QueryFailedError &&
+                (await this.db.getRepository(WorkSiFeedback).existsBy({ queue, id: report.id }))
+            )
                 throw new ConflictException('Feedback already submitted.');
             throw error;
         }
@@ -111,7 +119,7 @@ export class FeedbackStore {
         });
     }
 
-    async resolve(scope: Scope, input: unknown) {
+    async resolve(scope: FeedbackWrite, input: unknown) {
         const { id, decision } = record(input, ['id', 'decision']);
         if (
             typeof id !== 'string' ||
@@ -119,10 +127,13 @@ export class FeedbackStore {
             (decision !== 'dismissed' && decision !== 'reviewed')
         )
             throw bad();
-        const result = await this.db
-            .getRepository(WorkSiFeedback)
-            .update({ queue: queueFor(scope), id, state: 'pending' }, { state: decision });
-        if (result.affected !== 1) throw new ConflictException('Report unavailable.');
+        await this.db.transaction(async (manager) => {
+            await checkFeedbackWrite(manager, scope, true);
+            const result = await manager
+                .getRepository(WorkSiFeedback)
+                .update({ queue: queueFor(scope), id, state: 'pending' }, { state: decision });
+            if (result.affected !== 1) throw new ConflictException('Report unavailable.');
+        });
         return { decision };
     }
 }

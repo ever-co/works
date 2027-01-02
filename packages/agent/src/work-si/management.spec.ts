@@ -1,7 +1,7 @@
 import 'reflect-metadata';
 import { ForbiddenException } from '@nestjs/common';
 import { WORK_SI_MODEL } from '@ever-works/contracts';
-import { DataSource } from 'typeorm';
+import { DataSource, EntitySchema } from 'typeorm';
 import type { User } from '../entities/user.entity';
 import { WorkSiFeedback } from '../entities/work-si-feedback.entity';
 import { WorkSiRelease } from '../entities/work-si-release.entity';
@@ -44,6 +44,27 @@ const assignment = {
     ],
 };
 
+const parent = new EntitySchema({
+    name: 'Work',
+    columns: {
+        id: { type: String, primary: true },
+        userId: { type: String },
+        tenantId: { type: String, nullable: true },
+        organizationId: { type: String, nullable: true },
+        pausedAt: { type: Date, nullable: true },
+    },
+});
+const grantRow = new EntitySchema({
+    name: 'WorkMember',
+    columns: {
+        id: { type: String, primary: true },
+        workId: { type: String },
+        userId: { type: String },
+        role: { type: String },
+    },
+});
+const membership = { id: 'grant', workId, userId: 'reader', role: 'viewer' };
+
 let db: DataSource;
 let store: ReleaseStore;
 let service: WorkSiService;
@@ -64,9 +85,16 @@ beforeEach(async () => {
     db = await new DataSource({
         type: 'better-sqlite3',
         database: ':memory:',
-        entities: [WorkSiRelease, WorkSiFeedback],
+        entities: [parent, grantRow, WorkSiRelease, WorkSiFeedback],
         synchronize: true,
     }).initialize();
+    await db.getRepository('Work').insert({
+        id: workId,
+        userId: assignment.userId,
+        tenantId: assignment.tenantId,
+        organizationId: assignment.organizationId,
+    });
+    await db.getRepository('WorkMember').insert(membership);
     permitted = true;
     viewer = true;
     paused = false;
@@ -95,7 +123,7 @@ beforeEach(async () => {
             },
             ensureCanView: async () => {
                 if (!viewer) throw new ForbiddenException();
-                return { work: work() };
+                return { work: work(), member: membership };
             },
             ensureIsOwner: async () => ({ work: work() }),
         } as never,
@@ -216,12 +244,15 @@ it('does not submit a signed report when viewing rights lapse during the release
     await expect(service.submitFeedback(workId, reader, input)).resolves.toEqual({
         submitted: true,
     });
+    await expect(service.submitFeedback(workId, reader, input)).rejects.toMatchObject({
+        status: 409,
+    });
     expect(await store.feedback.pending(scope)).toHaveLength(1);
 });
 
 it('does not resolve feedback for a former owner who can still view the Work', async () => {
     const { scope, input: reportInput } = await feedback();
-    await store.feedback.submit(scope, 'reader', reportInput);
+    await service.submitFeedback(workId, { id: 'reader' } as User, reportInput);
     const [report] = await store.feedback.pending(scope);
     const previous = { id: owner } as User;
     onRead(() => {
@@ -238,3 +269,69 @@ it('does not resolve feedback for a former owner who can still view the Work', a
     });
     expect(await store.feedback.pending(scope)).toEqual([]);
 });
+
+it.each(['owner', 'tenant', 'organization', 'pause', 'membership', 'release'] as const)(
+    'refuses a feedback write when %s changes after the service check',
+    async (change) => {
+        const { scope, input } = await feedback();
+        const submit = store.feedback.submit.bind(store.feedback);
+        jest.spyOn(store.feedback, 'submit').mockImplementationOnce(async (...args) => {
+            if (change === 'membership') {
+                await db
+                    .getRepository('WorkMember')
+                    .update({ id: membership.id }, { id: 'reissued' });
+            } else if (change === 'release') {
+                await db.getRepository(WorkSiRelease).increment({ workId }, 'revision', 1);
+            } else {
+                const changes = {
+                    owner: { userId: 'replacement' },
+                    tenant: { tenantId: null },
+                    organization: { organizationId: null },
+                    pause: { pausedAt: new Date() },
+                };
+                await db.getRepository('Work').update({ id: workId }, changes[change]);
+            }
+            return submit(...args);
+        });
+        await expect(
+            service.submitFeedback(workId, { id: 'reader' } as User, input),
+        ).rejects.toMatchObject({
+            status: 409,
+        });
+        expect(await store.feedback.pending(scope)).toEqual([]);
+    },
+);
+
+it('leaves the report pending when ownership changes at the resolution boundary', async () => {
+    const { scope, input } = await feedback();
+    await service.submitFeedback(workId, { id: 'reader' } as User, input);
+    const [report] = await store.feedback.pending(scope);
+    const resolve = store.feedback.resolve.bind(store.feedback);
+    jest.spyOn(store.feedback, 'resolve').mockImplementationOnce(async (...args) => {
+        await db.getRepository('Work').update({ id: workId }, { userId: 'replacement' });
+        return resolve(...args);
+    });
+    await expect(
+        service.resolveFeedback(workId, { id: owner } as User, {
+            id: report.id,
+            decision: 'reviewed',
+        }),
+    ).rejects.toMatchObject({ status: 409 });
+    expect(await store.feedback.pending(scope)).toEqual([report]);
+});
+
+it.each(['{', 'null', '{}'])(
+    'rejects a malformed persisted manifest (%s) during submission',
+    async (manifest) => {
+        const { scope, input } = await feedback();
+        const submit = store.feedback.submit.bind(store.feedback);
+        jest.spyOn(store.feedback, 'submit').mockImplementationOnce(async (...args) => {
+            await db.getRepository(WorkSiRelease).update({ workId }, { manifest });
+            return submit(...args);
+        });
+        await expect(
+            service.submitFeedback(workId, { id: 'reader' } as User, input),
+        ).rejects.toMatchObject({ status: 409 });
+        expect(await store.feedback.pending(scope)).toEqual([]);
+    },
+);
