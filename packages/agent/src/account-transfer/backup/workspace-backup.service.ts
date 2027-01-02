@@ -21,6 +21,10 @@ import {
 } from '../../tasks/workspace-backup-dispatcher';
 import { BACKUP_STORAGE, type BackupStorage } from './backup-storage';
 
+function nonBlankId(value: unknown): value is string {
+    return typeof value === 'string' && value.trim().length > 0;
+}
+
 /**
  * Workspace backup (AW-22) — the lifecycle everything else asks about.
  *
@@ -135,20 +139,26 @@ export class WorkspaceBackupService {
      * controller, and why the answer is returned to the card as data rather
      * than baked into a disabled attribute.
      *
-     * With no tenant repository wired (isolated unit tests, older
-     * deployments) the answer is `true`: the scope predicate already keeps
-     * one member out of another member's backups, so the fallback narrows
-     * nothing it should not.
+     * A personal workspace can predate tenant creation. Once a tenant is
+     * selected, only its current owner qualifies. A missing reader, missing
+     * row or failed lookup cannot establish ownership.
      */
     async isWorkspaceOwner(scope: WorkspaceBackupScope): Promise<boolean> {
-        if (!scope.tenantId || !this.tenants) {
-            return true;
+        if (!nonBlankId(scope.userId)) {
+            return false;
         }
-        const tenant = await this.tenants.findById(scope.tenantId).catch(() => null);
-        if (!tenant) {
-            return true;
+        if (scope.tenantId === null || scope.tenantId === undefined) {
+            return scope.organizationId === null || scope.organizationId === undefined;
         }
-        return tenant.ownerUserId === scope.userId;
+        if (!this.tenants || !nonBlankId(scope.tenantId)) {
+            return false;
+        }
+        try {
+            const tenant = await this.tenants.findById(scope.tenantId);
+            return tenant?.id === scope.tenantId && tenant.ownerUserId === scope.userId;
+        } catch {
+            return false;
+        }
     }
 
     /**
