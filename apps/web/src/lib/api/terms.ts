@@ -42,9 +42,9 @@ export const termsAPI = {
         }
     },
 
-    /** Record that the notice was on the person's screen. Only the first time counts. */
+    /** Record that the notice was on the person's screen. Only the first time counts: the answer is what is on file. */
     markSeen: async (shown: Pick<TermsAcceptanceClaim, 'documentId' | 'version'>) => {
-        return serverMutation<unknown>({
+        return serverMutation<{ appliesFrom: string | null }>({
             endpoint: '/terms/seen',
             method: 'POST',
             data: shown,

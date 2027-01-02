@@ -4,15 +4,20 @@ import { refresh } from 'next/cache';
 import type { TermsAcceptanceClaim } from '@/lib/api/auth';
 import { termsAPI } from '@/lib/api/terms';
 
-/** The notice is on the screen. When this is lost, the next page load that shows it reports it again. */
+/**
+ * The notice is on the screen. Answers the day on file from which the new Terms apply, or `null` when this is lost:
+ * the next page load that shows the notice reports it again.
+ */
 export async function markTermsNoticeSeen({
     documentId,
     version,
-}: Pick<TermsAcceptanceClaim, 'documentId' | 'version'>): Promise<void> {
+}: Pick<TermsAcceptanceClaim, 'documentId' | 'version'>): Promise<string | null> {
     try {
-        await termsAPI.markSeen({ documentId, version });
+        const { appliesFrom } = await termsAPI.markSeen({ documentId, version });
+        return appliesFrom;
     } catch (error) {
         console.error('Failed to record that the notice about new Terms was seen:', error);
+        return null;
     }
 }
 

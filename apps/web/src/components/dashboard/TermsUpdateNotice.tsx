@@ -1,6 +1,14 @@
 'use client';
 
-import { useEffect, useId, useRef, useState, useTransition, type RefObject } from 'react';
+import {
+    useEffect,
+    useId,
+    useRef,
+    useState,
+    useTransition,
+    type Dispatch,
+    type RefObject,
+} from 'react';
 import { useFormatter, useTranslations } from 'next-intl';
 import { ExternalLink, FileText } from 'lucide-react';
 import { acceptTerms, markTermsNoticeSeen } from '@/app/actions/terms-notice';
@@ -74,9 +82,11 @@ function NoticeStrip({ notice, onAccepted, onLater }: NoticeStripProps) {
     const titleRef = useRef<HTMLHeadingElement>(null);
     const [hasFailed, setFailed] = useState(false);
     const [isAccepting, startAccepting] = useTransition();
-    useReportSeen(titleRef, notice);
+    // A tab can wait in the background for days: the day counts from when it was looked at.
+    const [dayOnFile, setDayOnFile] = useState<string | null>(null);
+    useReportSeen(titleRef, notice, setDayOnFile);
 
-    const appliesFrom = format.dateTime(new Date(notice.appliesFrom), {
+    const appliesFrom = format.dateTime(new Date(dayOnFile ?? notice.appliesFrom), {
         dateStyle: 'long',
         timeZone: 'UTC',
     });
@@ -175,6 +185,7 @@ function isCovered(element: HTMLElement): boolean {
 function useReportSeen(
     titleRef: RefObject<HTMLElement | null>,
     { documentId, version, firstSeenAt }: PendingTermsDocument,
+    onRecorded: Dispatch<string | null>,
 ): void {
     useEffect(() => {
         const title = titleRef.current;
@@ -188,7 +199,9 @@ function useReportSeen(
             }
             observer.disconnect();
             // Lost with the connection: the next page load that shows it reports it again.
-            markTermsNoticeSeen({ documentId, version }).catch(() => undefined);
+            markTermsNoticeSeen({ documentId, version })
+                .then(onRecorded)
+                .catch(() => undefined);
         };
         const observer = new IntersectionObserver(
             (entries) => {
@@ -203,5 +216,5 @@ function useReportSeen(
             clearTimeout(nextLook);
             observer.disconnect();
         };
-    }, [titleRef, documentId, version, firstSeenAt]);
+    }, [titleRef, documentId, version, firstSeenAt, onRecorded]);
 }

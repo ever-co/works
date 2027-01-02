@@ -19,7 +19,7 @@ describe('the actions of the notice about new Terms', () => {
     beforeEach(() => {
         refresh.mockReset();
         api.accept.mockReset().mockResolvedValue(undefined);
-        api.markSeen.mockReset().mockResolvedValue(undefined);
+        api.markSeen.mockReset().mockResolvedValue({ appliesFrom: '2027-02-12' });
         vi.spyOn(console, 'error').mockImplementation(() => undefined);
     });
 
@@ -27,7 +27,7 @@ describe('the actions of the notice about new Terms', () => {
 
     it('send the API only the fields of the claim, which refuses any other', async () => {
         await expect(acceptTerms(NOTICE)).resolves.toEqual({ success: true });
-        await markTermsNoticeSeen(NOTICE);
+        await expect(markTermsNoticeSeen(NOTICE)).resolves.toBe('2027-02-12');
 
         expect(api.accept).toHaveBeenCalledWith(CLAIM);
         expect(api.markSeen).toHaveBeenCalledWith({
@@ -52,6 +52,6 @@ describe('the actions of the notice about new Terms', () => {
     it('stay quiet when the first showing could not be reported', async () => {
         api.markSeen.mockRejectedValue(new Error('503'));
 
-        await expect(markTermsNoticeSeen(CLAIM)).resolves.toBeUndefined();
+        await expect(markTermsNoticeSeen(CLAIM)).resolves.toBeNull();
     });
 });

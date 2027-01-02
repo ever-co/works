@@ -1,5 +1,5 @@
 import type { Dispatch } from 'react';
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import messages from '../../../messages/en.json';
@@ -59,7 +59,7 @@ describe('TermsUpdateNotice', () => {
         isUnderDialog = false;
         document.elementFromPoint = () => (isUnderDialog ? document.body : title());
         actions.acceptTerms.mockReset().mockResolvedValue({ success: true });
-        actions.markTermsNoticeSeen.mockReset().mockResolvedValue(undefined);
+        actions.markTermsNoticeSeen.mockReset().mockResolvedValue(null);
         vi.stubGlobal('IntersectionObserver', FakeIntersectionObserver);
     });
 
@@ -177,6 +177,21 @@ describe('TermsUpdateNotice', () => {
                 documentId: NOTICE.documentId,
                 version: NOTICE.version,
             });
+        });
+
+        it('names the day on file from then on, counted from when it was looked at', async () => {
+            actions.markTermsNoticeSeen.mockResolvedValue('2027-02-13');
+            show();
+            reportVisible(1);
+
+            expect(await screen.findByText(/or until February 13, 2027\.$/)).toBeTruthy();
+        });
+
+        it('keeps the day of the page load when the report is lost', async () => {
+            show();
+            await act(async () => reportVisible(1));
+
+            expect(screen.getByText(/or until February 9, 2027\.$/)).toBeTruthy();
         });
 
         it('waits until a dialog over the page is closed', () => {
