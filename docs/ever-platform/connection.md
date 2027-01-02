@@ -88,9 +88,9 @@ The install-request routes (`/api/ever-connect/install-requests`) are described 
 
 ### Licence and members
 
-The same page has a **Licence** section, for the owners and administrators of a
-self-hosted installation: whether it is connected, the licence it has (the
-certificate ids and the plan), how many members it has, and where the licence is
+The same page has a **Membership** section, for the owners and administrators of a
+self-hosted installation: whether it is connected, the membership it has (the
+certificate ids and the plan), how many members it has, and where the membership is
 managed. It is there with or without the connection, and it only informs: no
 licence key is asked for anywhere, and nothing stops working above any number of
 members. What is counted and what is sent are described in

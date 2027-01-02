@@ -8,7 +8,7 @@ description: What a self-hosted Ever Works installation shows its owners and adm
 # Licence and members on a self-hosted installation
 
 Ever Works is free and open source. A self-hosted installation works in full with no account on Ever
-Platform, no licence and no connection, for any number of members and agents.
+Platform, no membership and no connection, for any number of members and agents.
 
 What this page describes is a **suggestion**: the installation tells its owners and administrators
 how many members it has, which membership it has, and where to get or manage one. It never holds
@@ -20,7 +20,7 @@ anything back.
 - **Nothing is blocked.** Inviting a person, accepting an invitation and creating an agent succeed
   whatever the count is. There is no countdown, no reduced mode and no dialog that must be answered.
 - **Nothing is compared.** The members and the companies of a self-hosted installation are unlimited,
-  with a licence or without one. Their number is shown and measured against nothing.
+  with a membership or without one. Their number is shown and measured against nothing.
 - **Nothing is shown to a regular member.** Only owners and administrators see any of it.
 - **Nothing is shown on Ever Works cloud.** An installation operated by Ever has a plan with seats of
   its own and shows none of this.
