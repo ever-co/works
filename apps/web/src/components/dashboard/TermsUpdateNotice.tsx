@@ -68,9 +68,7 @@ function PendingNotice({
         close();
         setStored(storageKey, new Date().toISOString());
     };
-    return (
-        <NoticeStrip ref={stripRef} notice={notice} onAccepted={close} onLater={putOff} />
-    );
+    return <NoticeStrip ref={stripRef} notice={notice} onAccepted={close} onLater={putOff} />;
 }
 
 interface NoticeStripProps {
