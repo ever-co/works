@@ -443,6 +443,7 @@ export class CompanySiClient {
                 if (resumed) {
                     grant = await this.authorize(signal);
                     await recheck();
+                    signal.throwIfAborted();
                 }
                 // Derive the route from the pinned service and validated run id.
                 const response = await this.transport(url + '/stream', {
@@ -494,6 +495,9 @@ export class CompanySiClient {
         let terminated = false;
         try {
             for (let attempt = 0; attempt < 80; attempt++) {
+                if (signal.aborted) throw unavailable();
+                // Membership or the link can change during start and between status reads.
+                await recheck();
                 if (signal.aborted) throw unavailable();
                 const run = await this.call<Run>(url, grant.bearer(), signal);
                 if (run?.run !== runId) throw unavailable();
