@@ -53,6 +53,7 @@ import { AuthAccount } from '../entities/auth-account.entity';
 import { AuthSession } from '../entities/auth-session.entity';
 import { AuthVerification } from '../entities/auth-verification.entity';
 import { TermsAcceptance } from '../entities/terms-acceptance.entity';
+import { TermsNoticeSeen } from '../entities/terms-notice-seen.entity';
 import { GitHubAppInstallation } from '../entities/github-app-installation.entity';
 import { GitHubAppInstallationRepository } from '../entities/github-app-installation-repository.entity';
 import { GitHubAppUserLink } from '../entities/github-app-user-link.entity';
@@ -297,6 +298,7 @@ export const ENTITIES = [
     AuthSession,
     AuthVerification,
     TermsAcceptance,
+    TermsNoticeSeen,
     GitHubAppInstallation,
     GitHubAppInstallationRepository,
     GitHubAppUserLink,

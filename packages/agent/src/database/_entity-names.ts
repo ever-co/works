@@ -276,6 +276,7 @@ export const AGENT_ENTITY_NAMES: ReadonlyArray<string> = [
     // Already in `_entities-inventory.ts`; this list was the missed half
     // of the two-step registration.
     'TermsAcceptance',
+    'TermsNoticeSeen',
     // Tool-grant matrix (audit item G4) — per-scope tool allow/deny rows.
     'ToolGrant',
     // APW-09 Upstream pull requests — one record per proposal / directly-opened
