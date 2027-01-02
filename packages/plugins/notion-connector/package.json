@@ -34,10 +34,10 @@
 	"dependencies": {
 		"@ever-works/contracts": "workspace:*",
 		"@ever-works/plugin": "workspace:*",
-		"@notionhq/client": "^5.34.0"
+		"@notionhq/client": "^5.35.2"
 	},
 	"devDependencies": {
-		"@types/node": "^26.6.11",
+		"@types/node": "^26.6.12",
 		"tsup": "^9.0.0",
 		"typescript": "^5.9.3",
 		"vitest": "^5.1.2"

@@ -33,9 +33,9 @@
 	},
 	"devDependencies": {
 		"@ever-works/plugin": "workspace:*",
-		"@types/node": "^26.6.11",
+		"@types/node": "^26.6.12",
 		"pg": "^8.23.1",
-		"pg-boss": "^12.41.0",
+		"pg-boss": "^12.44.1",
 		"tsup": "^9.0.0",
 		"typescript": "^5.7.3",
 		"vitest": "^5.1.2"

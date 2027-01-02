@@ -33,11 +33,11 @@
 	},
 	"dependencies": {
 		"@ever-works/plugin": "workspace:*",
-		"@langchain/openai": "^1.8.6",
-		"@langchain/core": "^1.5.2"
+		"@langchain/openai": "^1.9.1",
+		"@langchain/core": "^1.5.7"
 	},
 	"devDependencies": {
-		"@types/node": "^26.6.11",
+		"@types/node": "^26.6.12",
 		"tsup": "^9.0.0",
 		"typescript": "^5.9.3",
 		"vitest": "^5.1.2"

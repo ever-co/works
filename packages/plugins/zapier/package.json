@@ -33,15 +33,15 @@
 		"test:coverage": "vitest run --coverage"
 	},
 	"dependencies": {
-		"@zapier/zapier-sdk": "^0.130.3"
+		"@zapier/zapier-sdk": "^0.137.0"
 	},
 	"peerDependencies": {
 		"@ever-works/plugin": "workspace:*"
 	},
 	"devDependencies": {
 		"@ever-works/plugin": "workspace:*",
-		"@types/node": "^26.6.11",
-		"@zapier/zapier-sdk-cli": "^0.93.3",
+		"@types/node": "^26.6.12",
+		"@zapier/zapier-sdk-cli": "^0.99.1",
 		"tsup": "^9.0.0",
 		"typescript": "^5.9.3",
 		"vitest": "^5.1.2"

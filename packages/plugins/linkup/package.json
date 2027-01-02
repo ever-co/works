@@ -36,7 +36,7 @@
 		"@ever-works/plugin": "workspace:*"
 	},
 	"devDependencies": {
-		"@types/node": "^26.6.11",
+		"@types/node": "^26.6.12",
 		"@ever-works/plugin": "workspace:*",
 		"tsup": "^9.0.0",
 		"typescript": "^5.7.3",
