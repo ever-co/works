@@ -28,7 +28,7 @@ export class LicenceSummaryController {
     @Header('Cache-Control', 'no-store')
     @ApiOperation({
         summary:
-            'Whether this installation is connected to Ever Platform, the licence it has, and how many members it has. A suggestion only: nothing is refused because of it.',
+            'Whether this installation is connected to Ever Platform, the membership it has, and how many members it has. A suggestion only: nothing is refused because of it.',
     })
     @ApiResponse({
         status: 403,
