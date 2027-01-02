@@ -63,7 +63,7 @@ export type SubscriptionPlanHosting = 'cloud' | 'selfhosted';
  * plan seed, not a code change.
  *
  * The three `SELFHOSTED_*` codes were added 2026-08-22 when Ever Works gained paid self-hosted
- * editions. A self-hosted commercial licence lifts the buyer's AGPLv3 obligations; the free
+ * editions. A paid self-hosted edition is a membership of Ever Platform; the free
  * Community Edition needs a row so the plan switcher can show it, but it is never bought and has no
  * Stripe object.
  *
@@ -77,11 +77,11 @@ export enum SubscriptionPlanCode {
     STANDARD = 'standard',
     /** Cloud, shown as "Unlimited" (was "Enterprise") — $499/mo or $4,188/yr, 50 seats, 25,000 credits/mo, 90-day free trial. */
     PREMIUM = 'premium',
-    /** Self-hosted Community Edition — free AGPLv3 download, unlimited seats, no Stripe object. */
+    /** Self-hosted Community Edition — free download, unlimited seats, no Stripe object. */
     SELFHOSTED_COMMUNITY = 'selfhosted_community',
-    /** Self-hosted Pro Edition — $49/mo, $408/yr, or a $99 one-time perpetual commercial licence; 25 seats. */
+    /** Self-hosted Pro Edition — $49/mo, $408/yr, or $99 once; 25 seats. */
     SELFHOSTED_PRO = 'selfhosted_pro',
-    /** Self-hosted Unlimited Edition (was "Enterprise Edition") — $499/mo or $4,188/yr commercial licence; 50 seats. */
+    /** Self-hosted Unlimited Edition (was "Enterprise Edition") — $499/mo or $4,188/yr; 50 seats. */
     SELFHOSTED_ENTERPRISE = 'selfhosted_enterprise',
 }
 

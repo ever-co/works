@@ -53,7 +53,7 @@ function writeFixturePlugin(root: string): void {
                         capabilities: ['deployment', 'apps-tier', 'app-dependency'],
                         description: 'Spec fixture',
                         author: { name: 'Ever Works Team' },
-                        license: 'AGPL-3.0',
+                        license: 'Apache-2.0',
                         autoEnable: true,
                         systemPlugin: true,
                         builtIn: true,

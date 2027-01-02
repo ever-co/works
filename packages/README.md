@@ -42,4 +42,4 @@ packages/
 
 ## License
 
-All Ever Works packages are licensed under [GNU AGPL v3.0](../LICENSE). The public CLI ([`apps/cli`](../apps/cli)) is the only exception and is released under MIT.
+All Ever Works packages are licensed under the [Apache License 2.0](../LICENSE). The public CLI ([`apps/cli`](../apps/cli)) is the only exception and is released under MIT.

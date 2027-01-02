@@ -865,7 +865,7 @@ Extract text from Office documents — Word `.docx`, Excel `.xlsx`, PowerPoint `
 
 When a source URL points at an Office document, the content-extractor facade delegates to this plugin: it downloads the file behind an SSRF guard and the byte cap, writes it to a private temp file, opens it with OfficeCLI, and always cleans up the temp file and the OfficeCLI resident afterwards.
 
-The bundled OfficeCLI binary and SDK are Apache-2.0; the Ever Works wrapper is AGPL-3.0. See `packages/plugins/officecli-extractor/README.md` for the full attribution notice.
+The bundled OfficeCLI binary and SDK are Apache-2.0; the Ever Works wrapper is Apache-2.0 too. See `packages/plugins/officecli-extractor/README.md` for the full attribution notice.
 
 ## Data Source
 

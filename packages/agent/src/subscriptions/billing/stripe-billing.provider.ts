@@ -410,7 +410,7 @@ export class StripeBillingProvider extends BillingProvider {
             existingCustomerId: request.customerId,
         });
 
-        // A perpetual commercial licence is bought outright, so it is `mode: payment` and there is
+        // A one-time edition is bought outright, so it is `mode: payment` and there is
         // no subscription for the metadata to live on. Everything downstream is deliberately the
         // SAME kind — `plan-subscription` — because the act is identical: grant this user this
         // plan. `activate()` already accepts a null provider subscription id, and a plan with no

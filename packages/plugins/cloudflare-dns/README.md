@@ -10,7 +10,7 @@ Cloudflare DNS provider plugin for the Ever Works platform.
 | Category     | `dns`                                                                                   |
 | Capabilities | `dns`, `dns-ensure-record`, `dns-remove-record`, `dns-record-exists`, `dns-root-domain` |
 | Author       | Ever Works Team                                                                         |
-| License      | AGPL-3.0                                                                                |
+| License      | Apache-2.0                                                                              |
 | Built-in     | yes                                                                                     |
 | Auto-enable  | no                                                                                      |
 

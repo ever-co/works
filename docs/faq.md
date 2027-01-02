@@ -63,7 +63,7 @@ See [Agents](./features/agents.md) and the ready-made [Agents Catalog](./feature
 
 You do, in two concrete senses.
 
-- **The platform is open source.** Ever Works is licensed **AGPL-3.0** (`LICENSE` at the repository root), so you can read it, fork it and run it yourself.
+- **The platform is open source.** Ever Works is licensed **Apache-2.0** (`LICENSE` at the repository root), so you can read it, fork it and run it yourself.
 - **The output is plain Git.** Every Work is materialised as repositories — for a Work with slug `my-work`: `my-work-data` (YAML items, categories, configuration), `my-work` (the markdown / README repository) and `my-work-website` (the generated site code). They live on your Git provider (GitHub today, through the GitHub plugin or the GitHub App), or on managed Git storage if you chose the managed path.
 
 Your Agents' definition files live in those same repositories, and **Settings → Data management** exports your data or deletes the account outright. See [Git Operations](./features/git-operations.md) and [Data Management](./features/data-management.md).

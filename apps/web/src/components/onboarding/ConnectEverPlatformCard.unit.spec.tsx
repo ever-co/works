@@ -46,7 +46,7 @@ describe('ConnectEverPlatformCard', () => {
             'public profile and handle',
             'free credits',
             'Ever ID sign-in',
-            'licences and members in one place',
+            'your membership and members in one place',
         ]) {
             expect(element).toHaveTextContent(benefit);
         }

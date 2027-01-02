@@ -32,7 +32,7 @@ The paid SaaS providers stay available as opt-in alternatives: [ScreenshotOne](.
 | Candidate                     | License               | Why (not)                                                                                                                                       |
 | ----------------------------- | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Gotenberg**                 | MIT                   | ~13.6k stars, releases every few days, one stateless container, a stable multipart HTTP API, and a pinning proxy that refuses private addresses |
-| Browserless                   | SSPL-1.0 / commercial | Popular, but the SSPL and the commercial licence make it unsuitable as the default of an AGPL platform offered as a service                     |
+| Browserless                   | SSPL-1.0 / commercial | Popular, but the SSPL and the commercial licence make it unsuitable as the default of an open-source platform offered as a service              |
 | Playwright/Puppeteer wrappers | various               | Small projects (hundreds of stars at most) with irregular releases                                                                              |
 
 ## How it works

@@ -11,7 +11,7 @@ Headless browser automation for Ever Works — navigate, extract, screenshot and
 | Capabilities | `browser-automation`  |
 | Provider     | Playwright (Chromium) |
 | Author       | Ever Works Team       |
-| License      | AGPL-3.0              |
+| License      | Apache-2.0            |
 | Built-in     | yes                   |
 
 ## What it does

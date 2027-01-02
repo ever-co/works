@@ -113,8 +113,8 @@ export interface BillingPlanDescriptor {
 
     /**
      * How the plan is bought. `subscription` (the default, and what every caller sent before this
-     * field existed) recurs; `payment` is a one-off perpetual commercial licence that lifts the
-     * buyer's AGPLv3 obligations.
+     * field existed) recurs; `payment` is a one-off purchase: lifetime membership of
+     * Ever Platform.
      *
      * 🛑 Read this from the SKU, never from a marketing toggle position: on self-hosted, the
      * "annual" slot is a yearly subscription on one tier and a one-time licence on another.

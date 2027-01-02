@@ -96,7 +96,7 @@ describe('LicenceMembersNotice', () => {
         const { errors } = renderNotice(over(27, 25));
         const notice = await shown();
         expect(notice).toHaveTextContent(
-            'You have 27 members. Your licence covers 25. Add 2 members: $5 per member per month.',
+            'You have 27 members. Your membership covers 25. Add 2 members: $5 per member per month.',
         );
         expect(notice).toHaveAttribute('role', 'status');
         expect(notice).toHaveAttribute('data-kind', 'over_licence');
@@ -111,13 +111,13 @@ describe('LicenceMembersNotice', () => {
         expect(await shown()).toHaveTextContent('Add 1 member: $5 per member per month.');
     });
 
-    it('no licence above 25 members, connected or not: free under AGPL, and what a licence covers', async () => {
+    it('no licence above 25 members, connected or not: free and open source, and what a licence covers', async () => {
         const { errors, unmount } = renderNotice(summary());
         expect(await shown()).toHaveTextContent(
-            'You have 31 members. Free under AGPL. Running it for your business? A licence covers 25 members, and $5 per additional member per month.',
+            'You have 31 members. Free and open source. Running it for your business? Membership of Ever Platform covers 25 members, and $5 per additional member per month.',
         );
         expect(screen.getByTestId('licence-members-notice-action')).toHaveTextContent(
-            'See licences',
+            'See memberships',
         );
         expect(errors).toEqual([]);
         unmount();
@@ -202,7 +202,7 @@ describe('LicenceMembersNotice', () => {
         renderNotice(summary());
         await shown();
 
-        fireEvent.click(screen.getByRole('button', { name: /^See licences/ }));
+        fireEvent.click(screen.getByRole('button', { name: /^See memberships/ }));
         expect(open).toHaveBeenCalledTimes(1);
         expect(open).toHaveBeenCalledWith(
             'https://ever.works/pricing',

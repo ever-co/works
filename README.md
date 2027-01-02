@@ -2,11 +2,11 @@
 
 [uri_everworks]: https://ever.works
 [uri_docs]: https://docs.ever.works
-[uri_license]: https://www.gnu.org/licenses/agpl-3.0.html
-[uri_license_image]: https://img.shields.io/badge/License-AGPL%20v3-blue.svg
+[uri_license]: https://www.apache.org/licenses/LICENSE-2.0
+[uri_license_image]: https://img.shields.io/badge/License-Apache%202.0-blue.svg
 
 ![visitors](https://visitor-badge.laobi.icu/badge?page_id=ever-co.ever-works-platform)
-[![License: AGPL v3][uri_license_image]][uri_license]
+[![License: Apache 2.0][uri_license_image]][uri_license]
 [![Status](https://img.shields.io/badge/Status-Pre--release-yellow.svg)](https://github.com/ever-co/works/releases)
 [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/ever-co/works)
 [![Gitpod Ready-to-Code](https://img.shields.io/badge/Gitpod-Ready--to--Code-blue?logo=gitpod)](https://gitpod.io/#https://github.com/ever-co/works)
@@ -260,11 +260,11 @@ If you discover any issue regarding security, please disclose the information re
 
 ## 🛡️ License
 
-We support the open-source community. If you're building awesome non-profit/open-source projects, we're happy to help — feel free to contact us at <mailto:ever@ever.co> to make a request.
+Ever® Works™ Platform is open source under the [Apache License, Version 2.0](LICENSE). Copyright © 2025-present, Ever Co. LTD (see [NOTICE](NOTICE)).
 
-This software is available under the [GNU Affero General Public License v3.0](https://www.gnu.org/licenses/agpl-3.0.html) (AGPL-3.0).
+You may use, change and distribute it, in open-source and in closed-source products, under the terms of that license. When you host it yourself, its members and companies are unlimited. Please see [LICENSES.md](LICENSES.md) for more information.
 
-#### Please see [LICENSE](LICENSE) and [LICENSES.md](LICENSES.md) for more information on licenses
+We support the open-source community. If you're building awesome non-profit/open-source projects, we're happy to help with a free hosting option (subject to [acceptance criteria](https://github.com/ever-co/gauzy/wiki/Free-license-and-hosting-for-Non-profit-and-Open-Source-projects)). Feel free to contact us at <mailto:ever@ever.co> to make a request.
 
 ## ™️ Trademarks
 

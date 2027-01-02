@@ -1015,7 +1015,7 @@
             "connect": {
                 "title": "Połącz z Ever Platform",
                 "optional": "(opcjonalnie)",
-                "description": "Współpracuj z innymi organizacjami, zyskaj publiczny profil i unikalną nazwę, darmowe kredyty i logowanie przez Ever ID oraz trzymaj licencje i członków w jednym miejscu. Ever Works działa w pełni także bez tego, a połączyć się możesz później w Ustawieniach.",
+                "description": "Współpracuj z innymi organizacjami, zyskaj publiczny profil i unikalną nazwę, darmowe kredyty i logowanie przez Ever ID oraz zarządzaj swoim członkostwem i członkami organizacji w jednym miejscu. Ever Works działa w pełni także bez tego, a połączyć się możesz później w Ustawieniach.",
                 "operator": "Łączenie włącza operator tej instalacji. W Ustawieniach pokazano, jak to zrobić.",
                 "connect": "Połącz",
                 "notNow": "Nie teraz"
@@ -7766,18 +7766,18 @@
                     "disableConfirm": "Wyłączenie płatności za użycie spowoduje natychmiastowe wystawienie faktury za dotychczasowe użycie."
                 },
                 "licence": {
-                    "title": "Licencja komercyjna (własna instalacja)",
-                    "subtitle": "Uruchamiaj Ever Works na własnej infrastrukturze na podstawie licencji komercyjnej.",
-                    "explainer": "Bezterminowa licencja komercyjna na wdrożenie, które prowadzisz samodzielnie. Znosi obowiązki wynikające z AGPLv3 dla Twojej własnej instalacji i nie zmienia Twojego planu w tej usłudze hostowanej.",
-                    "buyLifetime": "Kup licencję dożywotnią: {price}",
-                    "confirmBody": "Kupujesz jednorazową, bezterminową licencję na WŁASNE wdrożenie. Twój plan i kredyty w tej usłudze hostowanej pozostają dokładnie takie, jak są.",
+                    "title": "Dożywotnie członkostwo (własna instalacja)",
+                    "subtitle": "Korzystaj z Ever Works na własnej infrastrukturze jako dożywotni członek Ever Platform.",
+                    "explainer": "Dzięki jednorazowej opłacie za własną instalację Twoja firma zyskuje dożywotnie członkostwo w Ever Platform. Twój plan w tej usłudze hostowanej pozostaje bez zmian.",
+                    "buyLifetime": "Kup dożywotnie członkostwo — {price}",
+                    "confirmBody": "Kupujesz dożywotnie członkostwo dla WŁASNEJ instalacji za jednorazową opłatą. Twój plan i kredyty w tej usłudze hostowanej pozostają bez zmian.",
                     "confirmCta": "Przejdź do płatności",
                     "cancel": "Anuluj"
                 },
                 "checkoutReturn": {
                     "confirmed": "Płatność potwierdzona. Dziękujemy.",
                     "settling": "Płatność otrzymana. Jest jeszcze rozliczana; ta strona wkrótce to pokaże.",
-                    "licenceBody": "Twoja licencja komercyjna {name} została zapisana przy tej płatności. Dotyczy wdrożenia, które prowadzisz samodzielnie; Twój plan i kredyty w tej usłudze hostowanej się nie zmieniają."
+                    "licenceBody": "Twoje członkostwo {name} zostało powiązane z tą płatnością. Dotyczy ono Twojej własnej instalacji. Twój plan i kredyty w tej usłudze hostowanej pozostają bez zmian."
                 },
                 "refusals": {
                     "paidPlan": "Płatne plany aktywuje się przez rozliczenia i nie można przypisać ich sobie samodzielnie.",
@@ -9046,13 +9046,13 @@
             },
             "everPlatform": {
                 "licence": {
-                    "title": "Licencja",
-                    "description": "Ever Works jest bezpłatny na licencji AGPL. Nic w tej instalacji nie zależy od licencji ani od połączenia z Ever Platform, niezależnie od liczby członków. Tę sekcję widzą tylko jej właściciele i administratorzy.",
+                    "title": "Członkostwo",
+                    "description": "Ever Works jest bezpłatny i ma otwarty kod źródłowy. Wszystkie funkcje tej instalacji działają bez członkostwa i bez połączenia z Ever Platform, niezależnie od liczby członków. Tę sekcję widzą tylko właściciele i administratorzy instalacji.",
                     "connection": "Ever Platform",
                     "connected": "Połączono",
                     "notConnected": "Nie połączono",
-                    "licence": "Licencja",
-                    "noLicence": "Brak licencji",
+                    "licence": "Członkostwo",
+                    "noLicence": "Brak członkostwa",
                     "subscription": "Subskrypcja",
                     "plan": "Plan",
                     "members": "Członkowie",
@@ -9060,13 +9060,13 @@
                     "membersOnly": "{used, plural, one {# członek} few {# członków} many {# członków} other {# członka}}",
                     "membersCounted": "Osoby i aktywni agenci Twojego obszaru roboczego",
                     "addMembers": "Dodaj członków",
-                    "seeLicences": "Zobacz licencje",
+                    "seeLicences": "Zobacz członkostwa",
                     "open": "Otwórz",
                     "openAddress": "Otwórz {address} w nowej karcie",
                     "copyAddress": "Kopiuj adres {address}",
                     "addressCopied": "Skopiowano adres",
                     "addressNotCopied": "Nie udało się skopiować. Zaznacz adres, aby go skopiować.",
-                    "licenceHint": "Używasz go w firmie? Licencja obejmuje {included, number} członków, a każdy dodatkowy członek kosztuje {price} miesięcznie.",
+                    "licenceHint": "Korzystasz z Ever Works w firmie? Liczba osób objętych członkostwem w Ever Platform wynosi {included, number}. Każda dodatkowa osoba kosztuje {price} miesięcznie.",
                     "connect": "Połącz z Ever Platform",
                     "enableModule": "Łączenie jest wyłączone w tej instalacji. Jej operator ustawia <code>EVER_CONNECT_ENABLED=true</code> dla API i uruchamia je ponownie. Wtedy na tej stronie pojawia się formularz kodu połączenia.",
                     "askAdmin": "Administrator platformy tej instalacji łączy ją z Ever Platform na tej stronie.",
@@ -18759,7 +18759,7 @@
             "title": "O aplikacji",
             "product": {
                 "description": "Warsztat dla AI: otwartoźródłowe, rozszerzalne, agentowe środowisko uruchomieniowe, które bada, uruchamia i utrzymuje całe firmy, 24/7.",
-                "license": "Otwarty kod źródłowy, udostępniany na licencji <license>AGPL-3.0</license>"
+                "license": "Otwarty kod źródłowy, udostępniany na licencji <license>Apache-2.0</license>"
             },
             "version": {
                 "title": "Szczegóły wersji",
@@ -18992,12 +18992,12 @@
             }
         },
         "licenceNotice": {
-            "overLicence": "Liczba członków: {used, number}. Liczba członków objętych licencją: {covered, number}.",
+            "overLicence": "Liczba członków wynosi {used, number}. Członkostwo obejmuje {covered, number} os.",
             "overLicenceDetail": "Dodaj {gap, plural, one {# członka} few {# członków} many {# członków} other {# członka}}: {price} za członka miesięcznie.",
-            "noLicence": "Liczba członków: {used, number}. Bezpłatnie na licencji AGPL.",
-            "noLicenceDetail": "Używasz go w firmie? Licencja obejmuje {included, number} członków, a każdy dodatkowy członek kosztuje {price} miesięcznie.",
+            "noLicence": "Liczba członków wynosi {used, number}. Ever Works jest bezpłatny i ma otwarty kod źródłowy.",
+            "noLicenceDetail": "Korzystasz z Ever Works w firmie? Liczba osób objętych członkostwem w Ever Platform wynosi {included, number}. Każda dodatkowa osoba kosztuje {price} miesięcznie.",
             "addMembers": "Dodaj członków",
-            "seeLicences": "Zobacz licencje",
+            "seeLicences": "Zobacz członkostwa",
             "opensInNewTab": "(otwiera się w nowej karcie)",
             "dismiss": "Zamknij"
         },

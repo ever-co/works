@@ -1,55 +1,36 @@
 # License
 
-Copyright © 2025-present, Ever Co. LTD. All rights reserved.
+Copyright © 2025-present, Ever Co. LTD.
 
-This document represents official information about our licensing. Make sure you read and understand it before starting to use the software and source code.
+Ever® Works™ Platform is open source. It is released under the [Apache License, Version 2.0](LICENSE).
 
-- Check more detailed information about licensing in our [Wiki](https://github.com/ever-co/works/wiki/Licensing).
-- You can also ask any questions in the [Issue](https://github.com/ever-co/works/issues/TODO) or [Contact Us](https://github.com/ever-co/works#contact-us).
+- You may use, copy, change and distribute the software for any purpose, in open-source and in closed-source products.
+- You do not have to publish your changes.
+- When you distribute the software or a work based on it, include a copy of the license, keep the copyright and license notices and what the [NOTICE](NOTICE) file says, and mark the files you changed.
+- The license gives you a patent grant from the contributors. It gives you no rights to our trademarks beyond saying where the software comes from (see below).
 
-This software is available under an Open Source License ("Community Edition"). It is suitable if your business can comply with the requirements of corresponding open-source licenses, see more information below (e.g. requirements to release your modifications under the same open-source licenses for the benefit of our community).
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the [LICENSE](LICENSE) file for the full terms.
 
-Alternatively, commercial versions of the Ever Works software must be used in accordance with the terms and conditions of the separate written license agreement between you and Ever Co. LTD. With a commercial license, your source code (including your changes) is kept proprietary. You can purchase a commercial license at <https://ever.works/pricing>.
+Some files and folders state their own license (for example fonts, icons and code that comes from other projects). Where a file or a folder states a license, that license applies to it.
 
-In addition, Ever Co. LTD holds copyright and/or sufficient licenses to all components of the Ever Works Platform, and therefore can grant, at its sole discretion, the ability for companies, individuals, or organizations to create proprietary modules that may be dynamically linked at runtime with the portions of Ever Works Platform which fall under our copyright/license umbrella.
+Versions of this software released before 1 January 2027 were published under the GNU Affero General Public License, version 3 (AGPL-3.0). They stay available under that license.
 
-We support the open-source community. If you're building awesome non-profit/open-source projects, we're happy to help and will provide (subject to [acceptance criteria](https://github.com/ever-co/gauzy/wiki/Free-license-and-hosting-for-Non-profit-and-Open-Source-projects)) Ever Works Enterprise edition license and free hosting option! Feel free to contact us at <mailto:ever@ever.co> to make a request. More details are explained in our [Wiki](https://github.com/ever-co/gauzy/wiki/Free-license-and-hosting-for-Non-profit-and-Open-Source-projects).
+## Paid plans
 
-**The default Ever Works™ Platform license, without a valid Ever Works™ Platform Small Business or Ever Works™ Platform Enterprise License agreement, is the Ever Works™ Platform Community Edition License.**
+The software is free. When you host an App (such as Ever Gauzy or Ever Teams) yourself, its members and companies are unlimited, with or without a plan. You pay only for your own servers.
 
-### _Ever Works Platform Community Edition_ License
+Ever Co. LTD sells services for the software:
 
-Ever Works™ Platform Community Edition available at https://github.com/ever-co/works released under [GNU Affero General Public License v3.0](https://www.gnu.org/licenses/agpl-3.0.txt).
+- **Self-Hosted, Business and Unlimited plans:** membership of Ever Platform, which connects your Apps with each other and with other companies, access to Ever SI, and customer support. These plans count only the members of Ever Platform, people and AI agents.
+- **Self-Hosted, pay once:** lifetime membership of Ever Platform and access to Ever SI for 25 members. Customer support is paid separately.
+- **Cloud**, for the Apps that offer it: we run the App for you. A plan counts everyone who works in the App, people and AI agents.
 
-If you decide to choose the Ever Works™ Platform Community Edition License, you must comply with the following terms:
+Plans and prices: <https://ever.works/pricing>. Ever Platform itself is not open source, the Apps are.
 
-This program is free software: you can redistribute it and/or modify it under the terms of the corresponding licenses described in the LICENSE / LICENSE.md files located in software sub-folders and under the terms of licenses described in individual files.
+A commercial license bought with a single payment before this change stays valid, and its holder is a lifetime
+member of Ever Platform. A commercial license paid as a subscription continues as a membership at the same price.
 
-This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
-
-You should have received a copy of the relevant GNU Licenses along with this program. If not, see <http://www.gnu.org/licenses>.
-
-We suggest checking out a great overview of different open-source licenses at <https://choosealicense.com/licenses>.  
-For example, for AGPL v3 (the strongest copyleft license we use), conditions can be summarized as follows:
-
-- making available complete source code of licensed works and modifications, which include larger works using a licensed work, under the same license.
-- Copyright and license notices must be preserved
-- Contributors provide an express grant of patent rights.
-- When a modified version is used to provide a service over a network, the complete source code of the modified version must be made available.
-
-Please note that some files may be automatically added or installed during the build process (for example, through npm dependencies). Such third-party components are governed by their **own respective licenses**, which may impose additional or more restrictive terms. It is your responsibility to review and comply with the license terms applicable to any third-party dependencies included in this project.
-
-Feel free to [Contact Us](https://github.com/ever-co/works#contact-us) for additional information about used open-source licenses!
-
-### _Ever Works Platform Small Business_ License
-
-Ever Works™ Platform Small Business License can be purchased by small businesses with annual revenues that do not exceed \$1 million and used for single owned Company.
-For more information, please see https://ever.works/pricing or contact us at <mailto:ever@ever.works>.
-
-### _Ever Works Platform Enterprise_ License
-
-Ever Works™ Platform Enterprise License can be purchased by businesses with more than \$1 million in annual revenue and used for an unlimited amount of owned companies.
-For more information, please see https://ever.works/pricing or contact us at <mailto:ever@ever.works>.
+We support the open-source community. Genuine non-profit and open-source projects get membership of Ever Platform free of charge, with no limit on members (AI credits are not included), and we're happy to help with a free hosting option (subject to [acceptance criteria](https://github.com/ever-co/gauzy/wiki/Free-license-and-hosting-for-Non-profit-and-Open-Source-projects)). Feel free to contact us at <mailto:ever@ever.co> to make a request.
 
 ## Credits
 
@@ -59,7 +40,7 @@ Please see [CREDITS.md](CREDITS.md) files for a list of libraries and software i
 
 **Ever**® is a registered trademark of [Ever Co. LTD](https://ever.co).
 **Ever Works**™ is a trademark of [Ever Co. LTD](https://ever.co).
-**Ever® Works Platform™**, **Ever® Works Platform Community™**, **Ever® Works Platform Small Business™** and **Ever® Works Platform Enterprise™** are all trademarks of [Ever Co. LTD](https://ever.co).
+**Ever® Works Platform™**, **Ever® Works Platform Community™**, **Ever® Works Platform Business™** and **Ever® Works Platform Unlimited™** are all trademarks of [Ever Co. LTD](https://ever.co).
 
 The trademarks and logos may only be used with the written permission of Ever Co. LTD. and may not be used to promote or otherwise market competitive products or services. If you wish to use these trademarks and logos you should contact our licensing department at <mailto:legal@ever.co> to determine the necessary steps you must take.
 

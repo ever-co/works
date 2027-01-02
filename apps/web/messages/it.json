@@ -1015,7 +1015,7 @@
             "connect": {
                 "title": "Connetti a Ever Platform",
                 "optional": "(facoltativo)",
-                "description": "Collabora con altre organizzazioni, ottieni un profilo pubblico con il tuo nome utente, crediti gratuiti e l’accesso con Ever ID, e gestisci licenze e membri in un unico posto. Ever Works funziona pienamente anche senza questa connessione, e puoi connetterti più tardi dalle Impostazioni.",
+                "description": "Collabora con altre organizzazioni, ottieni un profilo pubblico con il tuo nome utente, crediti gratuiti e l’accesso con Ever ID, e gestisci la tua adesione e i tuoi membri in un unico posto. Ever Works funziona pienamente anche senza questa connessione, e puoi connetterti più tardi dalle Impostazioni.",
                 "operator": "È l’operatore di questa installazione ad attivare la connessione. Nelle Impostazioni è spiegato come fare.",
                 "connect": "Connetti",
                 "notNow": "Non ora"
@@ -7766,18 +7766,18 @@
                     "disableConfirm": "Disattivando il pagamento a consumo, quanto hai usato finora viene fatturato subito."
                 },
                 "licence": {
-                    "title": "Licenza commerciale (self-hosted)",
-                    "subtitle": "Esegui Ever Works sulla tua infrastruttura con una licenza commerciale.",
-                    "explainer": "Una licenza commerciale perpetua per un'installazione che gestisci tu. Per questa rimuove l'obbligo AGPLv3. Non cambia il tuo piano su questo servizio in hosting.",
-                    "buyLifetime": "Acquista licenza a vita: {price}",
-                    "confirmBody": "Stai acquistando una licenza perpetua una tantum per la TUA installazione. Il tuo piano e i tuoi crediti su questo servizio in hosting restano esattamente come sono.",
+                    "title": "Adesione a vita (self-hosting)",
+                    "subtitle": "Usa Ever Works sulla tua infrastruttura come membro a vita di Ever Platform.",
+                    "explainer": "Un pagamento una tantum per la tua installazione rende la tua azienda membro a vita di Ever Platform. Il tuo piano su questo servizio ospitato rimane invariato.",
+                    "buyLifetime": "Acquista un’adesione a vita — {price}",
+                    "confirmBody": "Stai acquistando con un pagamento una tantum un’adesione a vita per la TUA installazione. Il piano e i crediti su questo servizio ospitato rimangono invariati.",
                     "confirmCta": "Continua al pagamento",
                     "cancel": "Annulla"
                 },
                 "checkoutReturn": {
                     "confirmed": "Pagamento confermato. Grazie.",
                     "settling": "Pagamento ricevuto. È ancora in fase di elaborazione; questa pagina lo mostrerà a breve.",
-                    "licenceBody": "La tua licenza commerciale {name} è registrata su questo pagamento. Si applica all’installazione che gestisci tu; il tuo piano e i tuoi crediti su questo servizio in hosting restano invariati."
+                    "licenceBody": "La tua adesione {name} è associata a questo pagamento. Vale per l’installazione che gestisci tu. Il piano e i crediti su questo servizio ospitato rimangono invariati."
                 },
                 "refusals": {
                     "paidPlan": "I piani a pagamento si attivano tramite la fatturazione e non puoi assegnarteli autonomamente.",
@@ -9046,13 +9046,13 @@
             },
             "everPlatform": {
                 "licence": {
-                    "title": "Licenza",
-                    "description": "Ever Works è gratuito con licenza AGPL. Su questa installazione nulla dipende da una licenza o da una connessione a Ever Platform, qualunque sia il numero di membri. Solo i suoi proprietari e amministratori vedono questa sezione.",
+                    "title": "Adesione",
+                    "description": "Ever Works è gratuito e open source. Tutte le funzioni di questa installazione sono disponibili senza adesione né connessione a Ever Platform, indipendentemente dal numero di membri. Solo i proprietari e gli amministratori dell’installazione vedono questa sezione.",
                     "connection": "Ever Platform",
                     "connected": "Connesso",
                     "notConnected": "Non connesso",
-                    "licence": "Licenza",
-                    "noLicence": "Nessuna licenza",
+                    "licence": "Adesione",
+                    "noLicence": "Nessuna adesione",
                     "subscription": "Abbonamento",
                     "plan": "Piano",
                     "members": "Membri",
@@ -9060,13 +9060,13 @@
                     "membersOnly": "{used, plural, one {# membro} other {# membri}}",
                     "membersCounted": "Persone e agenti attivi del tuo workspace",
                     "addMembers": "Aggiungi membri",
-                    "seeLicences": "Vedi le licenze",
+                    "seeLicences": "Vedi le adesioni",
                     "open": "Apri",
                     "openAddress": "Apri {address} in una nuova scheda",
                     "copyAddress": "Copia l'indirizzo {address}",
                     "addressCopied": "Indirizzo copiato",
                     "addressNotCopied": "Impossibile copiare. Seleziona l'indirizzo per copiarlo.",
-                    "licenceHint": "Lo usi per la tua azienda? Una licenza copre {included, number} membri, più {price} al mese per ogni membro aggiuntivo.",
+                    "licenceHint": "Usi Ever Works per la tua azienda? L’adesione a Ever Platform copre {included, number} membri. Ogni membro aggiuntivo costa {price} al mese.",
                     "connect": "Connetti a Ever Platform",
                     "enableModule": "La connessione è disattivata su questa installazione. Il suo operatore imposta <code>EVER_CONNECT_ENABLED=true</code> per l'API e la riavvia. Il modulo per un codice di connessione compare quindi in questa pagina.",
                     "askAdmin": "Un amministratore della piattaforma di questa installazione la connette a Ever Platform, in questa pagina.",
@@ -18759,7 +18759,7 @@
             "title": "Informazioni",
             "product": {
                 "description": "L'officina per l'IA: un runtime agentico, estensibile e open source che studia, lancia e mantiene intere aziende, 24/7.",
-                "license": "Open source, rilasciato con licenza <license>AGPL-3.0</license>"
+                "license": "Open source, rilasciato con licenza <license>Apache-2.0</license>"
             },
             "version": {
                 "title": "Dettagli della versione",
@@ -18992,12 +18992,12 @@
             }
         },
         "licenceNotice": {
-            "overLicence": "Hai {used, number} membri. La tua licenza ne copre {covered, number}.",
+            "overLicence": "Hai {used, number} membri. La tua adesione ne copre {covered, number}.",
             "overLicenceDetail": "Aggiungi {gap, plural, one {# membro} other {# membri}}: {price} al mese per membro.",
-            "noLicence": "Hai {used, number} membri. Gratis con licenza AGPL.",
-            "noLicenceDetail": "Lo usi per la tua azienda? Una licenza copre {included, number} membri, più {price} al mese per ogni membro aggiuntivo.",
+            "noLicence": "Hai {used, number} membri. Ever Works è gratuito e open source.",
+            "noLicenceDetail": "Usi Ever Works per la tua azienda? L’adesione a Ever Platform copre {included, number} membri. Ogni membro aggiuntivo costa {price} al mese.",
             "addMembers": "Aggiungi membri",
-            "seeLicences": "Vedi le licenze",
+            "seeLicences": "Vedi le adesioni",
             "opensInNewTab": "(si apre in una nuova scheda)",
             "dismiss": "Ignora"
         },
