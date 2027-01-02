@@ -11,7 +11,7 @@ Cloudflare Workers deployment plugin for Ever Works: hosts a Work's static websi
 | Category     | `deployment`                          |
 | Capabilities | `deployment`                          |
 | Author       | Ever Works Team                       |
-| License      | AGPL-3.0                              |
+| License      | Apache-2.0                            |
 | Built-in     | yes (`distribution: core`)            |
 | Auto-enable  | yes (not the default deploy provider) |
 

@@ -10,7 +10,7 @@ Notion Page Extractor - Extract content from Notion pages using the Notion API o
 | Category     | `content-extractor` |
 | Capabilities | `content-extractor` |
 | Author       | Ever Works Team     |
-| License      | AGPL-3.0            |
+| License      | Apache-2.0          |
 | Built-in     | no                  |
 | Auto-enable  | no                  |
 
@@ -71,4 +71,4 @@ pnpm --filter @ever-works/notion-extractor-plugin test
 
 ## License
 
-AGPL-3.0
+Apache-2.0

@@ -10,7 +10,7 @@ Vercel deployment plugin for Ever Works - deploy works to Vercel
 | Category     | `deployment`    |
 | Capabilities | `deployment`    |
 | Author       | Ever Works Team |
-| License      | AGPL-3.0        |
+| License      | Apache-2.0      |
 | Built-in     | yes             |
 | Auto-enable  | yes             |
 
@@ -70,4 +70,4 @@ pnpm --filter @ever-works/vercel-plugin test
 
 ## License
 
-AGPL-3.0
+Apache-2.0

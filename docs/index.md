@@ -10,7 +10,7 @@ slug: /
 
 **Ever Works is the Workshop for AI** — an open agentic runtime that autonomously researches, ships and maintains content-rich websites and Git repositories. The Ever Works Platform is the system behind it. It provides REST APIs, an AI generation pipeline, database management, and deployment tooling — all organized as a **Turborepo + pnpm workspaces** monorepo.
 
-You describe a goal; a standing team of AI [Agents](./features/agents.md) turns it into [Ideas](./features/ideas.md), Ideas into [Works](./features/creating-a-work.md) — a website, landing page, blog, directory, or awesome repo — and then keeps those Works researched, written, improved, and deployed. Code and content both live in Git repositories you own. The platform is open source under **AGPLv3** and can be self-hosted.
+You describe a goal; a standing team of AI [Agents](./features/agents.md) turns it into [Ideas](./features/ideas.md), Ideas into [Works](./features/creating-a-work.md) — a website, landing page, blog, directory, or awesome repo — and then keeps those Works researched, written, improved, and deployed. Code and content both live in Git repositories you own. The platform is open source under **Apache 2.0** and can be self-hosted.
 
 ## Start here
 

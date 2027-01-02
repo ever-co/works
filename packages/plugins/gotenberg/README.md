@@ -11,7 +11,7 @@ Gotenberg screenshot plugin for Ever Works — capture website screenshots with 
 | Capabilities             | `screenshot`    |
 | Default for capabilities | `screenshot`    |
 | Author                   | Ever Works Team |
-| License                  | AGPL-3.0        |
+| License                  | Apache-2.0      |
 | Built-in / System        | yes / yes       |
 | Auto-enable              | yes             |
 

@@ -7,7 +7,7 @@ description: Run the whole platform on your own infrastructure — the five laye
 
 # Self-host with Docker Compose and Kubernetes
 
-Ever Works is AGPLv3 and self-hostable in full. No part of the platform requires the hosted service: the same four container images that run the managed deployment are published to a public registry, and the same Kubernetes manifests that deploy them live in the repository.
+Ever Works is open source (Apache 2.0) and self-hostable in full. No part of the platform requires the hosted service: the same four container images that run the managed deployment are published to a public registry, and the same Kubernetes manifests that deploy them live in the repository.
 
 There are two supported paths, and one honest gap:
 
