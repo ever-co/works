@@ -1,5 +1,6 @@
 import { ConflictException, ServiceUnavailableException } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
+import { isDeepStrictEqual } from 'node:util';
 import { withSummaries } from './knowledge';
 import { publicationSecond, wrongDateUnit } from './publication-dates';
 import { prepareDraft, draftRequest, reviewedDraft } from './draft';
@@ -329,7 +330,14 @@ export class WorkSiRuntime {
 
     private async verifyDelivery(binding: Binding, head: Head, visitor: boolean) {
         const current = await this.head(binding);
-        if (!current.release || current.revision !== head.revision) throw missing();
+        // A failover can return a different signed publication at the same revision.
+        // Match the complete release, including its access digest. Reservations change calls.
+        if (
+            !current.release ||
+            current.revision !== head.revision ||
+            !isDeepStrictEqual(current.release, head.release)
+        )
+            throw missing();
         // A signed snapshot survives a transfer or pause. Recheck the live Work after that read.
         await this.current(binding, visitor);
     }

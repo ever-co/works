@@ -2,7 +2,7 @@ import 'reflect-metadata';
 import { DataSource } from 'typeorm';
 import { WORK_SI_MODEL } from '@ever-works/contracts';
 import { WorkSiRelease } from '../entities/work-si-release.entity';
-import { SiteRegistry } from './bindings';
+import { digest, SiteRegistry } from './bindings';
 import { candidate, groundedAnswer } from './evidence';
 import { HostedModelGateway } from './gateway';
 import { WorkSiRuntime } from './runtime';
@@ -505,6 +505,99 @@ describe('Hosted Work SI', () => {
         );
         await expect(runtime.visitor(origin, query)).rejects.toThrow('integrity');
     });
+
+    it.each([
+        ['manifest', 'release ID'],
+        ['catalog', 'rights'],
+        ['evidence', 'text'],
+        ['admission', 'rights'],
+        ['delivery', 'text'],
+    ])(
+        'withholds %s when a signed replica changes %s at the same revision',
+        async (step, change) => {
+            const site = new SiteRegistry({
+                ...env,
+                WORK_SI_PUBLIC_BINDINGS: JSON.stringify([{ ...assignment, discoverable: true }]),
+            });
+            const reader = new WorkSiRuntime(
+                site,
+                store,
+                new HostedModelGateway(site, post),
+                async () => work,
+                async () => work,
+            );
+            const binding = reader.binding(work);
+            const key = env.WORK_SI_SIGNING_KEY;
+            const knowledge = (access: string) => [
+                {
+                    slug: 'clock',
+                    version: 1,
+                    text: 'Tracks time',
+                    receipt: { source: 'source', revision: 1, access, content: 'summary' },
+                },
+            ];
+            const release = {
+                id: 'release-1',
+                scope: binding.scope,
+                profile: profile.id,
+                deployment: model.id,
+                operation: 'approval',
+                approvedBy: 'manager',
+                activatedAt: new Date().toISOString(),
+                sources: [{ slug: 'clock', title: 'Clock', description: 'Tracks time' }],
+                knowledgeDigest: digest(knowledge('initial')),
+            };
+            const replica = await new DataSource({
+                type: 'better-sqlite3',
+                database: ':memory:',
+                entities: [WorkSiRelease],
+                synchronize: true,
+            }).initialize();
+            try {
+                const other = new ReleaseStore(replica);
+                const next = knowledge(change === 'rights' ? 'changed' : 'initial');
+                jest.spyOn(store, 'knowledge').mockResolvedValue(knowledge('initial'));
+                jest.spyOn(other, 'knowledge').mockResolvedValue(next);
+                await store.publish(binding, key, 0, release);
+                await other.publish(binding, key, 0, {
+                    ...release,
+                    id: change === 'release ID' ? 'release-2' : release.id,
+                    knowledgeDigest: digest(next),
+                    sources:
+                        change === 'text'
+                            ? [{ ...release.sources[0], description: 'Corrected' }]
+                            : release.sources,
+                });
+                const read = store.read.bind(store);
+                const original = await read(binding, key);
+                const replacement = await other.read(binding, key);
+                expect(replacement.revision).toBe(original.revision);
+                expect(replacement.release).toBeDefined();
+                expect(replacement.release).not.toEqual(original.release);
+                let reads = 0;
+                jest.spyOn(store, 'read').mockImplementation((scope, signer) =>
+                    ++reads <= (step === 'delivery' ? 2 : 1)
+                        ? read(scope, signer)
+                        : other.read(scope, signer),
+                );
+                const deliver = () => {
+                    if (step === 'manifest') return reader.manifest(origin);
+                    if (step === 'catalog') return reader.catalogItem(work, 'clock');
+                    if (step === 'evidence')
+                        return reader.publicEvidence('Bearer ' + env.WORK_SI_EVIDENCE_PILOT, {
+                            release: release.id,
+                            question: query.question,
+                        });
+                    return reader.visitor(origin, query);
+                };
+                await expect(deliver()).rejects.toMatchObject({ status: 404 });
+                expect(reads).toBe(step === 'delivery' ? 3 : 2);
+                expect(post).toHaveBeenCalledTimes(step === 'delivery' ? 1 : 0);
+            } finally {
+                await replica.destroy();
+            }
+        },
+    );
 
     it.each(['answer', 'catalog', 'evidence'])(
         'withholds %s when public access changes during the final signed read',
