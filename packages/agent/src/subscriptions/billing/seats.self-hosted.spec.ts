@@ -8,9 +8,9 @@ import { SeatLimitExceededError, SeatsService } from './seats.service';
  *
  * Subscriptions are off there (`SUBSCRIPTIONS_ENABLED` unset: the default of
  * every self-hosting file), so the seat guard that Ever Works cloud enforces
- * must admit everything, however far above 25 the installation is. The
- * installation only suggests a licence (`GET /api/ever-connect/licence-summary`
- * and the members notice); it never holds anyone back.
+ * must admit everything, however far above 25 the installation is. The Billing
+ * page and `GET /api/ever-connect/licence-summary` show the number of members,
+ * and compare it with nothing.
  *
  * The plan row below is the one cloud refuses on: 25 seats included. Each
  * test runs the REAL `SeatsService`, and the last ones the REAL
@@ -132,6 +132,22 @@ describe('self-hosted: the seat guard never refuses', () => {
         const { service } = seatsWith({ members: 400, agents: 600 });
         await expect(service.countUsage('owner-1')).resolves.toEqual({ members: 400, agents: 600 });
     });
+
+    it.each(FAR_ABOVE_25)(
+        'answers the Billing page with no number to compare $members people and $agents agents with',
+        async (usage) => {
+            const { service } = seatsWith(usage);
+
+            await expect(service.getSeats('owner-1')).resolves.toMatchObject({
+                ...usage,
+                used: usage.members + usage.agents,
+                included: null,
+                allowance: null,
+                available: null,
+                purchasable: false,
+            });
+        },
+    );
 
     it('creating agents far above 25 succeeds, one after another', async () => {
         const { service: seats } = seatsWith({ members: 400, agents: 600 });

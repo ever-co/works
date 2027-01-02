@@ -10,7 +10,7 @@ Perplexity Plugin - AI-powered web search with citations
 | Category     | `search`        |
 | Capabilities | `search`        |
 | Author       | Ever Works Team |
-| License      | AGPL-3.0        |
+| License      | Apache-2.0      |
 | Built-in     | yes             |
 | Auto-enable  | no              |
 
@@ -69,4 +69,4 @@ pnpm --filter @ever-works/perplexity-plugin test
 
 ## License
 
-AGPL-3.0
+Apache-2.0

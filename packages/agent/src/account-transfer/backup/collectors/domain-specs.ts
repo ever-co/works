@@ -58,6 +58,11 @@ export const BACKUP_DOMAIN_SPECS: readonly BackupDomainSpec[] = Object.freeze([
                 scope: { by: 'user' as const },
             },
             {
+                file: 'terms-notices-seen.jsonl',
+                entity: 'TermsNoticeSeen',
+                scope: { by: 'user' as const },
+            },
+            {
                 file: 'notification-preferences.jsonl',
                 entity: 'UserNotificationPreference',
                 scope: { by: 'user' as const },

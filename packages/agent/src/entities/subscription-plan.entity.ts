@@ -73,8 +73,8 @@ export class SubscriptionPlan {
     annualPrice: string;
 
     /**
-     * One-time perpetual commercial licence, in the plan currency, lifting the buyer's AGPLv3
-     * obligations. NULL on every plan that is not sold this way — which is all of them except the
+     * One-time purchase (lifetime membership of Ever Platform), in the plan currency.
+     * NULL on every plan that is not sold this way — which is all of them except the
      * self-hosted Pro Edition.
      *
      * 🛑 A row with a `lifetimePrice` is bought in Stripe `mode: payment`, never `subscription`.

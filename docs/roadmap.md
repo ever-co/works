@@ -17,7 +17,7 @@ Ever Works aims to be the open-source, agentic runtime that **researches, ships,
 - **AI-first content generation** that makes it possible to build and maintain large works with minimal manual effort
 - **An autonomous AI workforce** — user-defined [Agents](/features/agents) (CEO, CTO, Researcher, …) that run [Missions](/features/missions), [Ideas](/features/ideas), and [Works](/features/creating-a-work) on a schedule, not just on prompt — see [Autonomous Operation](/features/autonomous-operation)
 - **From idea to business** — beyond websites, planned [Store](/features/store-builder) and [Company](/features/company-builder) builders so a goal can become a registered, AI-run operation
-- **Own everything** — code and content live in your own Git under AGPLv3; a planned [Desktop App](/features/desktop-app) runs the whole stack locally
+- **Own everything** — code and content live in your own Git, and the platform is Apache 2.0; a planned [Desktop App](/features/desktop-app) runs the whole stack locally
 - **A thriving plugin ecosystem** that allows developers to extend the Platform with custom AI providers, data sources, email providers, and integrations
 - **Production-grade website templates** that are beautiful, performant, and fully customizable
 - **Multi-work management** that scales from a single work to hundreds, all managed from a unified backend

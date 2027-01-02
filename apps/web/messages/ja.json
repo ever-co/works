@@ -1015,7 +1015,7 @@
             "connect": {
                 "title": "Ever Platform に接続",
                 "optional": "（任意）",
-                "description": "ほかの組織と協力し、公開プロフィールとハンドル、無料クレジット、Ever ID でのサインインを利用でき、ライセンスとメンバーを 1 か所で管理できます。接続しなくても Ever Works のすべての機能を使えます。あとから「設定」で接続することもできます。",
+                "description": "ほかの組織と協力し、公開プロフィールとハンドル、無料クレジット、Ever ID でのサインインを利用でき、ご自身の会員資格とメンバーを 1 か所で管理できます。接続しなくても Ever Works のすべての機能を使えます。あとから「設定」で接続することもできます。",
                 "operator": "接続機能は、このインストールの運用者が有効にします。方法は「設定」で確認できます。",
                 "connect": "接続",
                 "notNow": "今はしない"
@@ -7770,18 +7770,18 @@
                     "disableConfirm": "従量課金をオフにすると、これまでの使用分がただちに請求されます。"
                 },
                 "licence": {
-                    "title": "商用ライセンス（セルフホスト）",
-                    "subtitle": "商用ライセンスのもとで、Ever Works をご自身のインフラで運用できます。",
-                    "explainer": "ご自身で運用するデプロイ向けの永続的な商用ライセンスです。ご自身のインストールについて AGPLv3 の義務が免除されます。このホスト型サービスのプランは変わりません。",
-                    "buyLifetime": "永久ライセンスを購入（{price}）",
-                    "confirmBody": "ご自身で運用するデプロイ専用の、1 回限りの永久ライセンスを購入しようとしています。このホスト型サービスのプランとクレジットは一切変わりません。",
+                    "title": "終身会員（セルフホスト）",
+                    "subtitle": "Ever Platform の終身会員として、自社のインフラで Ever Works を運用できます。",
+                    "explainer": "ご自身で運用する環境向けの買い切りの会員資格です。一度のお支払いで、貴社は Ever Platform の終身会員になります。このホスト型サービスのプランは変わりません。",
+                    "buyLifetime": "終身会員資格を購入（{price}）",
+                    "confirmBody": "ご自身で運用する環境向けに、終身会員資格を一括払いで購入します。このホスト型サービスのプランとクレジットはそのままです。",
                     "confirmCta": "支払いに進む",
                     "cancel": "キャンセル"
                 },
                 "checkoutReturn": {
                     "confirmed": "お支払いが確認されました。ありがとうございます。",
                     "settling": "お支払いを受け付けました。現在処理中のため、まもなくこのページに反映されます。",
-                    "licenceBody": "{name} 商用ライセンスは、このお支払いに紐づけて記録されました。ご自身で運用するデプロイに適用され、このホスト型サービスのプランとクレジットは変わりません。"
+                    "licenceBody": "{name} の会員資格をこのお支払いに紐づけて記録しました。ご自身で運用する環境に適用されます。このホスト型サービスのプランとクレジットは変わりません。"
                 },
                 "refusals": {
                     "paidPlan": "有料プランは請求手続きで有効になり、ご自身で割り当てることはできません。",
@@ -9050,27 +9050,25 @@
             },
             "everPlatform": {
                 "licence": {
-                    "title": "ライセンス",
-                    "description": "Ever Works は AGPL のもとで無料です。メンバー数にかかわらず、このインストールのどの機能もライセンスや Ever Platform への接続を必要としません。このセクションはオーナーと管理者にのみ表示されます。",
+                    "title": "会員資格",
+                    "description": "Ever Works は無料のオープンソースソフトウェアです。メンバー数にかかわらず、会員登録や Ever Platform への接続なしで、この環境のすべての機能を利用できます。このセクションはオーナーと管理者にのみ表示されます。",
                     "connection": "Ever Platform",
                     "connected": "接続済み",
                     "notConnected": "未接続",
-                    "licence": "ライセンス",
-                    "noLicence": "ライセンスなし",
+                    "licence": "会員資格",
+                    "noLicence": "会員資格なし",
                     "subscription": "サブスクリプション",
                     "plan": "プラン",
                     "members": "メンバー",
-                    "membersOf": "メンバー {used, number} 人 / {covered, number} 人",
                     "membersOnly": "{used, plural, other {メンバー # 人}}",
                     "membersCounted": "ワークスペース内の人とアクティブなエージェント",
-                    "addMembers": "メンバーを追加",
-                    "seeLicences": "ライセンスを確認",
+                    "manage": "Ever Platform で管理",
+                    "seeLicences": "会員資格を見る",
                     "open": "開く",
                     "openAddress": "{address} を新しいタブで開く",
                     "copyAddress": "アドレス {address} をコピー",
                     "addressCopied": "アドレスをコピーしました",
                     "addressNotCopied": "コピーできませんでした。アドレスを選択してコピーしてください。",
-                    "licenceHint": "業務で運用していますか？ライセンスにはメンバー {included, number} 人分が含まれ、追加メンバー 1 人あたり月額 {price} です。",
                     "connect": "Ever Platform に接続",
                     "enableModule": "このインストールでは接続がオフになっています。運用者が API に <code>EVER_CONNECT_ENABLED=true</code> を設定して API を再起動します。その後、接続コードの入力フォームがこのページに表示されます。",
                     "askAdmin": "このインストールのプラットフォーム管理者が、このページから Ever Platform に接続します。",
@@ -18309,6 +18307,17 @@
             "docsLink": "セットアップガイド",
             "dismiss": "閉じる"
         },
+        "termsNotice": {
+            "title": "利用規約が変更されました",
+            "inForce": "現在の規約は、新しい規約に同意いただくまで、または{date}まで有効です。",
+            "read": "新しい規約を読む",
+            "changes": "変更点",
+            "opensInNewTab": "（新しいタブで開きます）",
+            "accept": "同意する",
+            "accepting": "処理中…",
+            "later": "後で",
+            "failed": "同意を記録できませんでした。もう一度お試しください。"
+        },
         "modelAccountBanner": {
             "expires": "{name} は{days, plural, =0 { 1 日以内に} other {あと # 日で}}期限が切れます。",
             "several": "{count, plural, other {# 件}}のプロバイダーアカウントで対応が必要です。",
@@ -18763,7 +18772,7 @@
             "title": "概要",
             "product": {
                 "description": "AI のための工房: 事業全体の調査、リリース、保守を 24/7 で行う、オープンソースで拡張可能なエージェント型ランタイムです。",
-                "license": "オープンソース、<license>AGPL-3.0</license> の下で公開"
+                "license": "オープンソース、<license>Apache-2.0</license> の下で公開"
             },
             "version": {
                 "title": "バージョンの詳細",
@@ -18994,16 +19003,6 @@
                 "tryAgain": "もう一度試す",
                 "typeToFindMore": "すべては表示されていません。名前を入力すると残りを探せます。"
             }
-        },
-        "licenceNotice": {
-            "overLicence": "メンバーは {used, number} 人です。ライセンスの対象は {covered, number} 人までです。",
-            "overLicenceDetail": "{gap, plural, other {メンバーを # 人}}追加してください。メンバー 1 人あたり月額 {price} です。",
-            "noLicence": "メンバーは {used, number} 人です。AGPL のもとで無料です。",
-            "noLicenceDetail": "業務で運用していますか？ライセンスにはメンバー {included, number} 人分が含まれ、追加メンバー 1 人あたり月額 {price} です。",
-            "addMembers": "メンバーを追加",
-            "seeLicences": "ライセンスを確認",
-            "opensInNewTab": "（新しいタブで開きます）",
-            "dismiss": "閉じる"
         },
         "adminPluginAllowlist": {
             "package": "パッケージ",

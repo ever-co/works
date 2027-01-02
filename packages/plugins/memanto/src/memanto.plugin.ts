@@ -274,7 +274,7 @@ export class MemantoPlugin implements IPlugin, IAgentMemoryPlugin {
 			category: this.category,
 			capabilities: [...this.capabilities],
 			author: { name: 'Ever Works Team' },
-			license: 'AGPL-3.0',
+			license: 'Apache-2.0',
 			builtIn: true,
 			// Auto-enabled AND the default — but only used for a scope once a
 			// Memanto server is configured for it (see isConfigured).

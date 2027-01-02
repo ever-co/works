@@ -2,9 +2,10 @@ import type { ReactElement } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { OnboardingStateResponse } from '@ever-works/contracts/api';
 
-const { getWorkStats, getState } = vi.hoisted(() => ({
+const { getWorkStats, getState, pendingNotice } = vi.hoisted(() => ({
     getWorkStats: vi.fn(),
     getState: vi.fn(),
+    pendingNotice: vi.fn(),
 }));
 
 vi.mock('next/headers', () => ({ cookies: async () => ({ get: () => undefined }) }));
@@ -30,6 +31,7 @@ vi.mock('@/lib/api/onboarding', () => ({
     onboardingAPI: { getState, getCatalog: async () => ({}) },
 }));
 vi.mock('@/lib/api/changelog', () => ({ changelogAPI: { unreadCount: async () => null } }));
+vi.mock('@/lib/api/terms', () => ({ termsAPI: { pendingNotice } }));
 vi.mock('@/lib/demo/demo-strip', () => ({ buildDemoStrip: async () => null }));
 vi.mock('@/lib/anonymous/save-account-strip', () => ({ buildSaveAccountStrip: async () => null }));
 vi.mock('@/lib/fleet-flags', () => ({
@@ -50,6 +52,7 @@ import DashboardLayout from './layout';
 interface ShellProps {
     onboardingTotalWorks: number | null;
     initialOnboardingState: OnboardingStateResponse | null;
+    termsNotice: unknown;
 }
 
 const NEVER_CLOSED = { dismissedAt: null, completedAt: null };
@@ -103,5 +106,17 @@ describe('the setup wizard over the dashboard', () => {
 
         getWorkStats.mockResolvedValue({ success: false, totalWorks: 0 });
         expect(await setupWizard()).toEqual({ opens: false, isOffered: false });
+    });
+});
+
+describe('the notice about new Terms', () => {
+    it('reaches the shell, asked for in the language of the page', async () => {
+        const notice = { documentId: 'tos:ever-works', version: '1.2.0' };
+        pendingNotice.mockReset().mockResolvedValue(notice);
+
+        const shell = (await DashboardLayout({ children: null })) as ReactElement<ShellProps>;
+
+        expect(pendingNotice).toHaveBeenCalledWith('en');
+        expect(shell.props.termsNotice).toBe(notice);
     });
 });

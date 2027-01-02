@@ -48,4 +48,4 @@ pnpm --filter @ever-works/pgvector-plugin test
 
 ## License
 
-AGPL-3.0
+Apache-2.0

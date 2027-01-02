@@ -61,6 +61,7 @@ import type { OAuthConnectionInfo } from '@/lib/api/plugins-capabilities/oauth';
 import type { GitProviderConnectionInfo } from '@/lib/api/plugins-capabilities/git-providers';
 import type { PluginDeviceAuthStatus } from '@/lib/api/plugins-capabilities/device-auth';
 import type { ApiVersion } from '@/lib/api/version';
+import type { PendingTermsNotice } from '@/lib/api/terms';
 import { DemoErrorToaster } from '@/components/demo/DemoErrorToaster';
 import { DemoSignUpUrlContext } from '@/lib/demo/demo-sign-up-url';
 import { ChatRetentionContext, type ChatRetention } from '@/lib/ai/chat-disclosure';
@@ -70,8 +71,8 @@ import { AnonymousAccountContext } from '@/lib/anonymous/anonymous-account-conte
 import { AccountRequiredToaster } from '@/components/anonymous/AccountRequiredToaster';
 import type { SaveAccountStripProps } from '@/lib/anonymous/types';
 import { JobRuntimeDegradedBanner } from '@/components/dashboard/JobRuntimeDegradedBanner';
-import { LicenceMembersNotice } from '@/components/dashboard/LicenceMembersNotice';
 import { ModelAccountHealthBanner } from '@/components/dashboard/ModelAccountHealthBanner';
+import { TermsUpdateNotice } from '@/components/dashboard/TermsUpdateNotice';
 import { connectSuggestionOf } from '@/lib/ever-platform/licence-suggestions';
 import type { EverLicenceSummaryView } from '@ever-works/contracts';
 import { ScrollTopOnNavigate } from '@/components/dashboard/ScrollTopOnNavigate';
@@ -131,6 +132,8 @@ interface DashboardLayoutClientProps {
     licenceSummary?: EverLicenceSummaryView | null;
     /** What's new (AW-14) — unread product changelog entries; null = unknown (no badge). */
     changelogUnreadCount?: number | null;
+    /** New Terms of Service this person has not accepted; null = nothing to tell them. */
+    termsNotice?: PendingTermsNotice;
     /**
      * APW-11 — whether this installation (and this person) has the App Launcher
      * at all. Computed once in the server layout by
@@ -199,6 +202,7 @@ export function DashboardLayoutClient({
     saveAccountStrip = null,
     licenceSummary = null,
     changelogUnreadCount = null,
+    termsNotice = null,
     appLauncherEnabled = false,
     fleetHubEnabled = false,
     fleetMachineFactsEnabled = false,
@@ -778,7 +782,7 @@ export function DashboardLayoutClient({
                                     />
 
                                     <main
-                                        className="relative flex-1 flex flex-col overflow-y-auto bg-white dark:bg-surface-dark min-h-0"
+                                        className="relative flex-1 flex flex-col overflow-y-auto bg-white dark:bg-surface-dark min-h-0 focus:outline-none"
                                         id="main-content"
                                     >
                                         {/* Help links (AW-25) anywhere in the page open the
@@ -787,11 +791,11 @@ export function DashboardLayoutClient({
                                             <JobRuntimeDegradedBanner
                                                 configured={jobRuntimeConfigured}
                                             />
-                                            <ModelAccountHealthBanner />
-                                            <LicenceMembersNotice
-                                                summary={licenceSummary}
+                                            <TermsUpdateNotice
+                                                notice={termsNotice}
                                                 userId={user.id}
                                             />
+                                            <ModelAccountHealthBanner />
                                             <div className="flex-1 mx-auto w-full px-4 @sm/main:px-6 @3xl/main:px-8 py-6 @3xl/main:py-8 max-w-full @5xl/main:max-w-7xl">
                                                 <ChatPanelProvider
                                                     open={chatOpen}

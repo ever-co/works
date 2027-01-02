@@ -1015,7 +1015,7 @@
             "connect": {
                 "title": "Ever Platform’a bağlanın",
                 "optional": "(isteğe bağlı)",
-                "description": "Başka kuruluşlarla çalışın; herkese açık bir profil, kullanıcı adı ve ücretsiz krediler edinin, Ever ID ile giriş yapın; lisansları ve üyeleri tek yerde tutun. Ever Works bağlantı olmadan da eksiksiz çalışır ve daha sonra Ayarlar’dan bağlanabilirsiniz.",
+                "description": "Başka kuruluşlarla çalışın, herkese açık bir profil, kullanıcı adı ve ücretsiz krediler edinin. Ever ID ile giriş yapın, üyeliğinizi ve üyelerinizi tek yerden yönetin. Ever Works bağlantı olmadan da eksiksiz çalışır. Ayarlar’dan daha sonra da bağlanabilirsiniz.",
                 "operator": "Bağlanma özelliğini bu kurulumun operatörü açar. Nasıl yapılacağı Ayarlar’da gösterilir.",
                 "connect": "Bağlan",
                 "notNow": "Şimdi değil"
@@ -7770,18 +7770,18 @@
                     "disableConfirm": "Kullandıkça öde kapatıldığında şimdiye kadar kullandıklarınız hemen faturalandırılır."
                 },
                 "licence": {
-                    "title": "Ticari lisans (kendi sunucunuzda)",
-                    "subtitle": "Ever Works’ü ticari lisansla kendi altyapınızda çalıştırın.",
-                    "explainer": "Kendi çalıştırdığınız bir dağıtım için süresiz ticari lisans. Kendi kurulumunuz için AGPLv3 yükümlülüğünü kaldırır; bu barındırılan hizmetteki planınızı değiştirmez.",
-                    "buyLifetime": "Ömür boyu lisans satın al: {price}",
-                    "confirmBody": "KENDİ dağıtımınız için tek seferlik, süresiz bir lisans satın alıyorsunuz. Bu barındırılan hizmetteki planınız ve kredileriniz olduğu gibi kalır.",
+                    "title": "Ömür boyu üyelik (kendi sunucunuzda)",
+                    "subtitle": "Ever Platform’a ömür boyu üye olarak Ever Works’ü kendi altyapınızda çalıştırın.",
+                    "explainer": "Kendi yönettiğiniz kurulum için tek seferlik ödeme yaptığınızda şirketiniz ömür boyu Ever Platform üyesi olur. Bu bulut hizmetindeki planınız değişmez.",
+                    "buyLifetime": "Ömür boyu üyelik satın al — {price}",
+                    "confirmBody": "KENDİ kurulumunuz için tek seferlik ödemeyle ömür boyu üyelik satın alıyorsunuz. Bu bulut hizmetindeki planınız ve kredileriniz olduğu gibi kalır.",
                     "confirmCta": "Ödemeye devam et",
                     "cancel": "İptal"
                 },
                 "checkoutReturn": {
                     "confirmed": "Ödeme onaylandı, teşekkürler.",
                     "settling": "Ödeme alındı. İşlem hâlâ tamamlanıyor; bu sayfa kısa süre içinde bunu yansıtacak.",
-                    "licenceBody": "{name} ticari lisansınız bu ödemeyle kaydedildi. Lisans, kendi çalıştırdığınız dağıtım için geçerlidir; bu barındırılan hizmetteki planınız ve kredileriniz değişmedi."
+                    "licenceBody": "{name} üyeliğiniz bu ödemeyle ilişkilendirildi. Üyelik, kendi yönettiğiniz kurulum için geçerlidir. Bu bulut hizmetindeki planınız ve kredileriniz değişmedi."
                 },
                 "refusals": {
                     "paidPlan": "Ücretli planlar faturalama üzerinden etkinleştirilir, bunları kendinize atayamazsınız.",
@@ -9050,27 +9050,25 @@
             },
             "everPlatform": {
                 "licence": {
-                    "title": "Lisans",
-                    "description": "Ever Works, AGPL kapsamında ücretsizdir. Bu kurulumda hiçbir şey, üye sayısı ne olursa olsun, bir lisansa veya Ever Platform bağlantısına bağlı değildir. Bu bölümü yalnızca kurulumun sahipleri ve yöneticileri görür.",
+                    "title": "Üyelik",
+                    "description": "Ever Works ücretsiz ve açık kaynaklıdır. Üye sayısı ne olursa olsun bu kurulumun tüm özellikleri üyelik veya Ever Platform bağlantısı olmadan çalışır. Bu bölümü yalnızca kurulumun sahipleri ve yöneticileri görür.",
                     "connection": "Ever Platform",
                     "connected": "Bağlı",
                     "notConnected": "Bağlı değil",
-                    "licence": "Lisans",
-                    "noLicence": "Lisans yok",
+                    "licence": "Üyelik",
+                    "noLicence": "Üyelik yok",
                     "subscription": "Abonelik",
                     "plan": "Plan",
                     "members": "Üyeler",
-                    "membersOf": "{used, number} / {covered, number} üye",
                     "membersOnly": "{used, plural, one {# üye} other {# üye}}",
                     "membersCounted": "Çalışma alanınızdaki kişiler ve etkin ajanlar",
-                    "addMembers": "Üye ekle",
-                    "seeLicences": "Lisansları görüntüle",
+                    "manage": "Ever Platform’da yönet",
+                    "seeLicences": "Üyelikleri görüntüle",
                     "open": "Aç",
                     "openAddress": "{address} adresini yeni sekmede aç",
                     "copyAddress": "{address} adresini kopyala",
                     "addressCopied": "Adres kopyalandı",
                     "addressNotCopied": "Kopyalanamadı. Kopyalamak için adresi seçin.",
-                    "licenceHint": "İşletmeniz için mi kullanıyorsunuz? Bir lisans {included, number} üyeyi kapsar; her ek üye için aylık {price} ödenir.",
                     "connect": "Ever Platform’a bağlan",
                     "enableModule": "Bu kurulumda bağlanma kapalı. Kurulumun operatörü API için <code>EVER_CONNECT_ENABLED=true</code> değerini ayarlar ve API’yi yeniden başlatır. Ardından bu sayfada bağlantı kodu formu görünür.",
                     "askAdmin": "Bu kurulumun bir platform yöneticisi, kurulumu bu sayfadan Ever Platform’a bağlar.",
@@ -18309,6 +18307,17 @@
             "docsLink": "Kurulum kılavuzu",
             "dismiss": "Kapat"
         },
+        "termsNotice": {
+            "title": "Hizmet Şartlarımız değişti",
+            "inForce": "Mevcut Şartlarınız, yenilerini kabul edene kadar veya en geç şu tarihe kadar geçerlidir: {date}.",
+            "read": "Yeni Şartları okuyun",
+            "changes": "Neler değişiyor",
+            "opensInNewTab": "(yeni sekmede açılır)",
+            "accept": "Kabul et",
+            "accepting": "Kabul ediliyor…",
+            "later": "Daha sonra",
+            "failed": "Kabulünüzü kaydedemedik. Lütfen tekrar deneyin."
+        },
         "modelAccountBanner": {
             "expires": "{name}, {days, plural, =0 {bir günden kısa süre} one {# gün} other {# gün}} içinde sona eriyor.",
             "several": "{count, plural, one {# sağlayıcı hesabı} other {# sağlayıcı hesabı}} ilginizi bekliyor.",
@@ -18763,7 +18772,7 @@
             "title": "Hakkında",
             "product": {
                 "description": "Yapay zekâ için atölye: işletmeleri baştan sona, 24/7 araştıran, hayata geçiren ve sürdüren, açık kaynaklı, genişletilebilir bir ajan çalışma zamanı ortamı.",
-                "license": "Açık kaynak, <license>AGPL-3.0</license> lisansıyla yayımlanır"
+                "license": "Açık kaynak, <license>Apache-2.0</license> lisansıyla yayımlanır"
             },
             "version": {
                 "title": "Sürüm ayrıntıları",
@@ -18994,16 +19003,6 @@
                 "tryAgain": "Yeniden dene",
                 "typeToFindMore": "Tümü gösterilmiyor. Diğerlerini bulmak için bir ad yazın."
             }
-        },
-        "licenceNotice": {
-            "overLicence": "{used, number} üyeniz var. Lisansınız {covered, number} üyeyi kapsıyor.",
-            "overLicenceDetail": "{gap, plural, one {# üye} other {# üye}} ekleyin: üye başına aylık {price}.",
-            "noLicence": "{used, number} üyeniz var. AGPL kapsamında ücretsiz.",
-            "noLicenceDetail": "İşletmeniz için mi kullanıyorsunuz? Bir lisans {included, number} üyeyi kapsar; her ek üye için aylık {price} ödenir.",
-            "addMembers": "Üye ekle",
-            "seeLicences": "Lisansları görüntüle",
-            "opensInNewTab": "(yeni sekmede açılır)",
-            "dismiss": "Kapat"
         },
         "adminPluginAllowlist": {
             "package": "Paket",

@@ -104,10 +104,7 @@ Contact us at [works@ever.co](mailto:works@ever.co) for enterprise support optio
 
 ## License
 
-Ever Works Platform is available under dual licensing:
-
-- **[AGPL v3](https://www.gnu.org/licenses/agpl-3.0.html)** - For open source use
-- **Commercial License** - For proprietary use, contact [works@ever.co](mailto:works@ever.co)
+Ever Works Platform is open source under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). You may use it in open-source and in closed-source work. Questions: [works@ever.co](mailto:works@ever.co)
 
 ## Contact Information
 

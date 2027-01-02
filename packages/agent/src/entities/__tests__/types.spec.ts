@@ -41,7 +41,7 @@ describe('entities/types', () => {
             expect(literals).toHaveLength(6);
             // Pinned order: the three cloud tiers ascending, then the three self-hosted editions.
             // The self-hosted trio was added 2026-08-22 when Ever Works gained paid self-hosted
-            // editions; a commercial licence lifts the buyer's AGPLv3 obligations.
+            // editions; a paid one is a membership of Ever Platform.
             expect(literals).toEqual([
                 'free',
                 'standard',

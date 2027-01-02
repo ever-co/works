@@ -39,7 +39,7 @@ export type {
 /**
  * Billing cadence for a plan checkout. `lifetime` is a one-off
  * `mode: 'payment'` purchase, and the catalog carries exactly one such SKU:
- * the $99 perpetual self-hosted commercial licence.
+ * the $99 one-time self-hosted edition.
  */
 export type PlanCheckoutInterval = 'monthly' | 'annual' | 'lifetime';
 

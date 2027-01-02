@@ -74,4 +74,4 @@ CI runs only the in-memory suite by default to keep test time predictable.
 
 ## License
 
-AGPL-3.0
+Apache-2.0

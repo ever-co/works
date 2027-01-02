@@ -1015,7 +1015,7 @@
             "connect": {
                 "title": "Hubungkan ke Ever Platform",
                 "optional": "(opsional)",
-                "description": "Bekerja sama dengan organisasi lain, dapatkan profil publik dan nama pengguna, kredit gratis, serta cara masuk dengan Ever ID, dan kelola lisensi serta anggota di satu tempat. Ever Works tetap berfungsi penuh tanpa koneksi ini, dan Anda dapat menghubungkannya nanti dari Pengaturan.",
+                "description": "Bekerja sama dengan organisasi lain, dapatkan profil publik dan nama pengguna, kredit gratis, serta cara masuk dengan Ever ID, dan kelola keanggotaan Anda serta para anggota di satu tempat. Ever Works tetap berfungsi penuh tanpa koneksi ini, dan Anda dapat menghubungkannya nanti dari Pengaturan.",
                 "operator": "Koneksi ini diaktifkan oleh operator instalasi ini. Caranya dijelaskan di Pengaturan.",
                 "connect": "Hubungkan",
                 "notNow": "Nanti saja"
@@ -7770,18 +7770,18 @@
                     "disableConfirm": "Menonaktifkan bayar sesuai pemakaian akan langsung menagihkan pemakaian Anda sejauh ini."
                 },
                 "licence": {
-                    "title": "Lisensi komersial (self-hosted)",
-                    "subtitle": "Jalankan Ever Works di infrastruktur Anda sendiri dengan lisensi komersial.",
-                    "explainer": "Lisensi komersial permanen untuk instalasi yang Anda jalankan sendiri. Lisensi ini menghapus kewajiban AGPLv3 untuk instalasi tersebut dan tidak mengubah paket Anda di layanan hosting ini.",
-                    "buyLifetime": "Beli lisensi seumur hidup: {price}",
-                    "confirmBody": "Anda membeli lisensi permanen sekali bayar untuk instalasi MILIK ANDA SENDIRI. Paket dan kredit Anda di layanan hosting ini tetap persis seperti sekarang.",
+                    "title": "Keanggotaan seumur hidup (self-hosted)",
+                    "subtitle": "Jalankan Ever Works di infrastruktur Anda sendiri sebagai anggota seumur hidup Ever Platform.",
+                    "explainer": "Bayar sekali untuk instalasi yang Anda jalankan sendiri. Perusahaan Anda menjadi anggota seumur hidup Ever Platform. Paket Anda di layanan hosting ini tidak berubah.",
+                    "buyLifetime": "Beli keanggotaan seumur hidup — {price}",
+                    "confirmBody": "Anda membeli keanggotaan seumur hidup dengan sekali bayar untuk instalasi yang Anda jalankan sendiri. Paket dan kredit Anda di layanan hosting ini tetap sama.",
                     "confirmCta": "Lanjutkan ke pembayaran",
                     "cancel": "Batal"
                 },
                 "checkoutReturn": {
                     "confirmed": "Pembayaran dikonfirmasi, terima kasih.",
                     "settling": "Pembayaran diterima. Pembayaran masih diproses; halaman ini akan segera menampilkannya.",
-                    "licenceBody": "Lisensi komersial {name} Anda tercatat pada pembayaran ini. Lisensi ini berlaku untuk instalasi yang Anda jalankan sendiri; paket dan kredit Anda di layanan hosting ini tidak berubah."
+                    "licenceBody": "Keanggotaan {name} Anda tercatat pada pembayaran ini dan berlaku untuk instalasi yang Anda jalankan sendiri. Paket dan kredit Anda di layanan hosting ini tidak berubah."
                 },
                 "refusals": {
                     "paidPlan": "Paket berbayar diaktifkan melalui penagihan dan tidak dapat Anda tetapkan sendiri.",
@@ -9050,27 +9050,25 @@
             },
             "everPlatform": {
                 "licence": {
-                    "title": "Lisensi",
-                    "description": "Ever Works gratis di bawah AGPL. Tidak ada apa pun di instalasi ini yang bergantung pada lisensi atau koneksi ke Ever Platform, berapa pun jumlah anggotanya. Hanya pemilik dan administratornya yang melihat bagian ini.",
+                    "title": "Keanggotaan",
+                    "description": "Ever Works gratis dan bersumber terbuka. Berapa pun jumlah anggotanya, semua fitur pada instalasi ini dapat digunakan tanpa keanggotaan atau koneksi ke Ever Platform. Hanya pemilik dan administrator instalasi ini yang dapat melihat bagian ini.",
                     "connection": "Ever Platform",
                     "connected": "Terhubung",
                     "notConnected": "Tidak terhubung",
-                    "licence": "Lisensi",
-                    "noLicence": "Tidak ada lisensi",
+                    "licence": "Keanggotaan",
+                    "noLicence": "Tidak ada keanggotaan",
                     "subscription": "Langganan",
                     "plan": "Paket",
                     "members": "Anggota",
-                    "membersOf": "{used, number} dari {covered, number} anggota",
                     "membersOnly": "{used, plural, other {# anggota}}",
                     "membersCounted": "Orang dan agen aktif di ruang kerja Anda",
-                    "addMembers": "Tambah anggota",
-                    "seeLicences": "Lihat lisensi",
+                    "manage": "Kelola di Ever Platform",
+                    "seeLicences": "Lihat keanggotaan",
                     "open": "Buka",
                     "openAddress": "Buka {address} di tab baru",
                     "copyAddress": "Salin alamat {address}",
                     "addressCopied": "Alamat disalin",
                     "addressNotCopied": "Tidak dapat menyalin. Pilih alamatnya untuk menyalinnya.",
-                    "licenceHint": "Menjalankannya untuk bisnis Anda? Satu lisensi mencakup {included, number} anggota, dan {price} per anggota tambahan per bulan.",
                     "connect": "Hubungkan ke Ever Platform",
                     "enableModule": "Koneksi dinonaktifkan di instalasi ini. Operatornya menetapkan <code>EVER_CONNECT_ENABLED=true</code> untuk API lalu memulai ulang API. Setelah itu, formulir untuk kode koneksi muncul di halaman ini.",
                     "askAdmin": "Admin platform instalasi ini yang menghubungkannya ke Ever Platform, di halaman ini.",
@@ -18309,6 +18307,17 @@
             "docsLink": "Panduan penyiapan",
             "dismiss": "Tutup"
         },
+        "termsNotice": {
+            "title": "Syarat Layanan kami telah berubah",
+            "inForce": "Syarat Anda saat ini tetap berlaku sampai Anda menerima yang baru, atau sampai {date}.",
+            "read": "Baca Syarat baru",
+            "changes": "Apa yang berubah",
+            "opensInNewTab": "(terbuka di tab baru)",
+            "accept": "Terima",
+            "accepting": "Menerima…",
+            "later": "Nanti",
+            "failed": "Kami tidak dapat mencatat penerimaan Anda. Silakan coba lagi."
+        },
         "modelAccountBanner": {
             "expires": "{name} kedaluwarsa dalam {days, plural, =0 {kurang dari sehari} other {# hari}}.",
             "several": "{count, plural, other {# akun penyedia}} perlu diperhatikan.",
@@ -18763,7 +18772,7 @@
             "title": "Tentang",
             "product": {
                 "description": "Bengkel untuk AI: runtime agen sumber terbuka yang dapat diperluas, yang meriset, meluncurkan, dan memelihara seluruh bisnis, 24/7.",
-                "license": "Sumber terbuka, dirilis dengan lisensi <license>AGPL-3.0</license>"
+                "license": "Sumber terbuka, dirilis dengan lisensi <license>Apache-2.0</license>"
             },
             "version": {
                 "title": "Detail versi",
@@ -18994,16 +19003,6 @@
                 "tryAgain": "Coba lagi",
                 "typeToFindMore": "Tidak semua ditampilkan. Ketik nama untuk menemukan yang lain."
             }
-        },
-        "licenceNotice": {
-            "overLicence": "Anda memiliki {used, number} anggota. Lisensi Anda mencakup {covered, number}.",
-            "overLicenceDetail": "Tambah {gap, plural, other {# anggota}}: {price} per anggota per bulan.",
-            "noLicence": "Anda memiliki {used, number} anggota. Gratis di bawah AGPL.",
-            "noLicenceDetail": "Menjalankannya untuk bisnis Anda? Satu lisensi mencakup {included, number} anggota, dan {price} per anggota tambahan per bulan.",
-            "addMembers": "Tambah anggota",
-            "seeLicences": "Lihat lisensi",
-            "opensInNewTab": "(terbuka di tab baru)",
-            "dismiss": "Tutup"
         },
         "adminPluginAllowlist": {
             "package": "Paket",

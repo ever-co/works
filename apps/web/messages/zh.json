@@ -1015,7 +1015,7 @@
             "connect": {
                 "title": "连接到 Ever Platform",
                 "optional": "（可选）",
-                "description": "与其他组织协作，获得公开个人资料和用户名、免费积分以及 Ever ID 登录，并在一处管理许可证和成员。不连接也能使用 Ever Works 的全部功能，您之后也可以在“设置”中连接。",
+                "description": "与其他组织协作，获得公开个人资料和用户名、免费积分以及 Ever ID 登录，并在一处管理您的会员资格和成员。不连接也能使用 Ever Works 的全部功能，您之后也可以在“设置”中连接。",
                 "operator": "连接功能由此安装的运维人员启用。具体方法请见“设置”。",
                 "connect": "连接",
                 "notNow": "暂不"
@@ -7770,18 +7770,18 @@
                     "disableConfirm": "关闭按量付费后，将立即为您迄今的用量开具发票。"
                 },
                 "licence": {
-                    "title": "商业许可证（自托管）",
-                    "subtitle": "凭商业许可证，在您自己的基础设施上运行 Ever Works。",
-                    "explainer": "适用于您自行运行的部署的永久商业许可证。它免除您自有安装的 AGPLv3 义务，但不会改变您在此托管服务上的套餐。",
-                    "buyLifetime": "购买终身许可证（{price}）",
-                    "confirmBody": "您正在为您自己的部署购买一次性永久许可证。您在此托管服务上的套餐和积分将完全保持不变。",
+                    "title": "终身会员（自托管）",
+                    "subtitle": "成为 Ever Platform 终身会员，在您自己的基础设施上运行 Ever Works。",
+                    "explainer": "为您自行运行的部署一次性付费，您的公司即可成为 Ever Platform 终身会员。您在此托管服务上的套餐不会改变。",
+                    "buyLifetime": "购买终身会员资格（{price}）",
+                    "confirmBody": "您将为自己运行的部署一次性购买终身会员资格。您在此托管服务上的套餐和积分均保持不变。",
                     "confirmCta": "继续付款",
                     "cancel": "取消"
                 },
                 "checkoutReturn": {
                     "confirmed": "付款已确认，谢谢。",
                     "settling": "已收到付款，正在处理中，此页面稍后会更新。",
-                    "licenceBody": "您的 {name} 商业许可证已关联此笔付款记录。它适用于您自行运行的部署，您在此托管服务上的套餐和积分不受影响。"
+                    "licenceBody": "您的 {name} 会员资格已关联此笔付款，适用于您自行运行的部署。您在此托管服务上的套餐和积分不受影响。"
                 },
                 "refusals": {
                     "paidPlan": "付费套餐通过账单页面开通，无法自行分配。",
@@ -9050,27 +9050,25 @@
             },
             "everPlatform": {
                 "licence": {
-                    "title": "许可证",
-                    "description": "Ever Works 依据 AGPL 免费提供。无论成员数量多少，此安装上的任何功能都不依赖许可证或与 Ever Platform 的连接。只有其所有者和管理员可以看到此部分。",
+                    "title": "会员资格",
+                    "description": "Ever Works 是免费开源软件。无论成员数量多少，您都可以使用此安装实例的全部功能，无需成为会员或连接 Ever Platform。只有此实例的所有者和管理员可以看到此部分。",
                     "connection": "Ever Platform",
                     "connected": "已连接",
                     "notConnected": "未连接",
-                    "licence": "许可证",
-                    "noLicence": "无许可证",
+                    "licence": "会员资格",
+                    "noLicence": "暂无会员资格",
                     "subscription": "订阅",
                     "plan": "套餐",
                     "members": "成员",
-                    "membersOf": "{used, number} / {covered, number} 名成员",
                     "membersOnly": "{used, plural, other {# 名成员}}",
                     "membersCounted": "工作区中的人员和活跃智能体",
-                    "addMembers": "添加成员",
-                    "seeLicences": "查看许可证",
+                    "manage": "在 Ever Platform 上管理",
+                    "seeLicences": "查看会员方案",
                     "open": "打开",
                     "openAddress": "在新标签页中打开 {address}",
                     "copyAddress": "复制地址 {address}",
                     "addressCopied": "地址已复制",
                     "addressNotCopied": "无法复制。请选中地址进行复制。",
-                    "licenceHint": "用于企业运营？一个许可证包含 {included, number} 名成员，每增加一名成员每月 {price}。",
                     "connect": "连接到 Ever Platform",
                     "enableModule": "此安装已关闭连接功能。其运维人员需为 API 设置 <code>EVER_CONNECT_ENABLED=true</code> 并重启 API。之后此页面会显示用于输入连接码的表单。",
                     "askAdmin": "此安装的平台管理员会在此页面将其连接到 Ever Platform。",
@@ -18309,6 +18307,17 @@
             "docsLink": "设置指南",
             "dismiss": "关闭"
         },
+        "termsNotice": {
+            "title": "我们的服务条款已更新",
+            "inForce": "在您接受新条款之前，您现有的条款继续有效，最迟至{date}。",
+            "read": "阅读新条款",
+            "changes": "变更内容",
+            "opensInNewTab": "（在新标签页中打开）",
+            "accept": "接受",
+            "accepting": "正在接受…",
+            "later": "稍后",
+            "failed": "未能记录您的接受。请重试。"
+        },
         "modelAccountBanner": {
             "expires": "{name} 将在{days, plural, =0 {一天内} other { # 天后}}过期。",
             "several": "有 {count, plural, other {# 个}}提供商账户需要处理。",
@@ -18763,7 +18772,7 @@
             "title": "关于",
             "product": {
                 "description": "AI 工坊：一个开源、可扩展的智能体式运行时，24/7 研究、交付并维护整个企业。",
-                "license": "开源，依据 <license>AGPL-3.0</license> 发布"
+                "license": "开源，依据 <license>Apache-2.0</license> 发布"
             },
             "version": {
                 "title": "版本详情",
@@ -18994,16 +19003,6 @@
                 "tryAgain": "重试",
                 "typeToFindMore": "未全部显示。输入名称可查找其他内容。"
             }
-        },
-        "licenceNotice": {
-            "overLicence": "您有 {used, number} 名成员。您的许可证涵盖 {covered, number} 名。",
-            "overLicenceDetail": "添加 {gap, plural, other {# 名成员}}：每名成员每月 {price}。",
-            "noLicence": "您有 {used, number} 名成员。依据 AGPL 免费使用。",
-            "noLicenceDetail": "用于企业运营？一个许可证包含 {included, number} 名成员，每增加一名成员每月 {price}。",
-            "addMembers": "添加成员",
-            "seeLicences": "查看许可证",
-            "opensInNewTab": "（在新标签页中打开）",
-            "dismiss": "关闭"
         },
         "adminPluginAllowlist": {
             "package": "软件包",

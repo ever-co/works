@@ -26,6 +26,7 @@ import { OAuthStateService } from './services/oauth-state.service';
 import { AuthSessionGuard } from './guards/auth-session.guard';
 import { TermsAcceptanceService } from '../terms/terms-acceptance.service';
 import { TermsController } from '../terms/terms.controller';
+import { TermsNoticeService } from '../terms/terms-notice.service';
 import { DataSource } from 'typeorm';
 import {
     DatabaseModule,
@@ -114,6 +115,7 @@ import { RelayTokenService } from './relay-token/relay-token.service';
         // AUTH_RUNTIME_INSTANCE token and AuthController depends on it in turn;
         // a separate module would be a cycle for no gain.
         TermsAcceptanceService,
+        TermsNoticeService,
         // APW-12 (Ever ID) — additive: the relying-party services, guards and the
         // providers-field interceptor. `UsernameAllocatorService` is registered
         // here (stateless, DatabaseModule repositories only) to keep AuthModule

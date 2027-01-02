@@ -20,8 +20,8 @@
         "`interval` values:",
         "  monthly  - recurring, month",
         "  annual   - recurring, year",
-        "  lifetime - ONE-TIME, bought in Stripe `mode: payment`. Grants a perpetual commercial licence",
-        "             exempting the buyer from AGPLv3. Fulfilment (sending the licence PDF) is a known",
+        "  lifetime - ONE-TIME, bought in Stripe `mode: payment`. Makes the buyer a lifetime member of",
+        "             Ever Platform. Fulfilment (sending the certificate PDF) is a known",
         "             follow-up across ALL Ever products and is NOT wired up yet.",
         "",
         "Prices are anchored to Ever Gauzy / Ever Teams (owner directive 2026-08-22) so the whole Ever",
@@ -114,7 +114,7 @@
             "seatsIncluded": null,
             "seatCentsPerMonth": null,
             "monthlyCredits": null,
-            "note": "Free AGPLv3 download. Never bought, so it has NO Stripe object - exactly how Gauzy's and Teams' Community Editions are modelled. Unlimited seats. Credits still apply if the deployment uses Ever-hosted AI rather than its own model keys.",
+            "note": "Free download (Apache 2.0). Never bought, so it has NO Stripe object - exactly how Gauzy's and Teams' Community Editions are modelled. Unlimited seats. Credits still apply if the deployment uses Ever-hosted AI rather than its own model keys.",
             "prices": []
         },
         {
@@ -124,7 +124,7 @@
             "seatsIncluded": 25,
             "seatCentsPerMonth": 500,
             "monthlyCredits": 3000,
-            "note": "Commercial licence lifting AGPLv3 obligations. Mirrors Gauzy's self-hosted Small Business Edition: $49/mo, $408/yr (displays $34/mo), $99 one-time lifetime (all unchanged by the 2026-10-05 repricing; seats included 10 -> 25).",
+            "note": "Paid self-hosted edition: membership of Ever Platform. Mirrors Gauzy's self-hosted Small Business Edition: $49/mo, $408/yr (displays $34/mo), $99 one-time lifetime (all unchanged by the 2026-10-05 repricing; seats included 10 -> 25).",
             "prices": [
                 { "interval": "monthly", "amountCents": 4900 },
                 { "interval": "annual", "amountCents": 40800 },
@@ -138,7 +138,7 @@
             "seatsIncluded": 50,
             "seatCentsPerMonth": 1000,
             "monthlyCredits": 25000,
-            "note": "Commercial licence lifting AGPLv3 obligations. Mirrors Gauzy's self-hosted Enterprise Edition ($499 / $4,188 since the 2026-10-05 repricing). Lookup keys co-owned with ever-co/ever-website's catalog.json.",
+            "note": "Paid self-hosted edition: membership of Ever Platform. Mirrors Gauzy's self-hosted Enterprise Edition ($499 / $4,188 since the 2026-10-05 repricing). Lookup keys co-owned with ever-co/ever-website's catalog.json.",
             "prices": [
                 { "interval": "monthly", "amountCents": 49900 },
                 { "interval": "annual", "amountCents": 418800 }

@@ -241,7 +241,7 @@ export class BraveSearchPlugin implements IPlugin, ISearchPlugin {
 			category: this.category,
 			capabilities: [...this.capabilities],
 			author: { name: 'Ever Works Team' },
-			license: 'AGPL-3.0',
+			license: 'Apache-2.0',
 			builtIn: true,
 			systemPlugin: false,
 			autoEnable: false,

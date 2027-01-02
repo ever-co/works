@@ -34,8 +34,8 @@ import { OrganizationInvitationFlowService } from '../organization-invitation-fl
  * Inviting a person, accepting an invitation and a membership Ever Platform
  * sends all ask the seat guard first. With subscriptions off (the default of
  * every self-hosted installation) the guard must admit them all, however far
- * above 25 members the workspace already is. The installation only suggests a
- * licence (the licence summary and the members notice); it holds nobody back.
+ * above 25 members the workspace already is. The installation shows how many
+ * members it has, and compares that number with nothing.
  *
  * The REAL `SeatsService` is bound as the guard, over a plan with 25 seats
  * included: the row Ever Works cloud refuses on. The last test turns

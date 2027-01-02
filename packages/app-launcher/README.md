@@ -67,7 +67,7 @@ Set `data` from `GET /api/me/apps` and the element renders it; the limits (`APP_
 | `lit`       | **BSD-3-Clause** | The component base class. It escapes interpolated values by default (FR-14: no catalog field is ever markup) and its production build is ~15 KB gzipped with this package's own code — inside FR-46's 30 KB budget. | `dependencies`    |
 | `happy-dom` | **MIT**          | The DOM the Vitest suite registers, renders and focuses in (`vitest.config.ts` → `environment: 'happy-dom'`). Test-only, so it is a dev dependency and never reaches a consumer's install.                          | `devDependencies` |
 
-Both are permissive and compatible with this package's AGPL-3.0 licence (`package.json`). This
+Both are permissive and compatible with this package's Apache-2.0 licence (`package.json`). This
 package is `"private": true` in P1; the Wave 3 extraction and its publish credential are T28's.
 
 > The repository's dependency inventory is `LICENSES.md`, whose "Credits" section points at a

@@ -2,7 +2,6 @@ import { Injectable, Optional } from '@nestjs/common';
 import {
     EVER_PLATFORM_SETTINGS_PATH,
     EVER_WORKS_LICENCES_URL,
-    everLicenceCoveredMembers,
     everLicenceStateOf,
     everPlatformBillingUrl,
     type EverAiSummaryView,
@@ -44,14 +43,14 @@ const LICENSED_TIERS: ReadonlySet<string> = new Set(['paid', 'bundle', 'included
 /**
  * The licence summary of a self-hosted installation: whether it is connected
  * to Ever Platform, the licence its verified entitlement document names, and
- * how many members it has next to how many the licence covers.
+ * how many members it has. That number is stated and compared with nothing: the
+ * members of a self-hosted installation are unlimited.
  *
  * **It only reports.** Nothing reads the answer to refuse, hold or slow down
  * anything: inviting a person, accepting an invitation and creating an agent
  * never depend on it (`SeatsService.assertSeatAvailable` is a no-op while
  * subscriptions are off, which is every self-hosted installation). The web
- * app shows the answer to owners and administrators as a card in Settings and
- * as one notice they can dismiss.
+ * app shows the answer to owners and administrators as a card in Settings.
  *
  * - **No request leaves the installation.** Every value is read from the
  *   database: the seat count, the connection row and the stored document. The
@@ -60,9 +59,9 @@ const LICENSED_TIERS: ReadonlySet<string> = new Set(['paid', 'bundle', 'included
  * - **The members counted** are the people and the active agents of the
  *   caller's workspace (Tenant): `SeatsService.countUsage`, the number the
  *   Billing page calls seats. A person in three Organizations is one member.
- * - **The members covered** are `limits.members` of the stored document.
- *   `-1`, no document, and a document past its grace period are unknown
- *   (`null`), and with an unknown number nobody is told they are over it.
+ * - **The members covered** are always `null`. The number a document names
+ *   counts members on Ever Platform, not the ones of this installation. The
+ *   field stays for web apps of earlier versions, which show no "of N" for it.
  * - **Ever AI** (`everAi`, only while `EVER_CONNECT_EVER_AI_ENABLED` is on):
  *   the monthly credits of the stored document's plan and why Ever AI is not
  *   used right now. The balance is not known here (`null`): Ever Platform has
@@ -127,25 +126,13 @@ export class LicenceSummaryService {
                       tier: stored.tier ?? '',
                   }
                 : null;
-        // A document past its grace period may no longer be true: the licence
-        // it names is still shown, the number it covers is not relied on.
-        const covered =
-            stored && stored.status !== 'paused'
-                ? everLicenceCoveredMembers(stored.membersLimit)
-                : null;
         const everAi = await this.everAiView(stored?.planCode ?? null);
-        const state = everLicenceStateOf({
-            cloud,
-            connected,
-            hasLicence: licence !== null,
-            used,
-            covered,
-        });
+        const state = everLicenceStateOf({ cloud, connected, hasLicence: licence !== null });
         return {
             selfHosted: !cloud,
             connected,
             licence,
-            members: { used, covered },
+            members: { used, covered: null },
             state,
             connectAction: this.connectAction(cloud, connected, user?.isPlatformAdmin === true),
             ...(everAi ? { everAi } : {}),

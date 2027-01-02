@@ -36,6 +36,7 @@ export * from './auth-account.entity';
 export * from './auth-session.entity';
 export * from './auth-verification.entity';
 export * from './terms-acceptance.entity';
+export * from './terms-notice-seen.entity';
 export * from './github-app-installation.entity';
 export * from './github-app-installation-repository.entity';
 export * from './github-app-user-link.entity';

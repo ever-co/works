@@ -89,6 +89,8 @@ export class XCatalogService {
 
 ## License posture — platform is AGPLv3; catalog content is MIT
 
+> **Note, 1 January 2027:** the platform is now under the Apache License 2.0 (see `LICENSE` in the repo root). The catalog content stays under MIT. The text below is the decision as it was taken in 2026.
+
 **This is an intentional split. Both halves are deliberate.**
 
 - The **Ever Works platform** (`ever-co/works`) is licensed under **AGPL-3.0** (see `LICENSE` in the repo root, confirmed in `docs/specs/architecture/plugin-sdk.md` and `package.json` plugin manifests). AGPL's copyleft applies to the platform code and to derivative works built on it.

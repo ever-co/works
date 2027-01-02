@@ -10,7 +10,7 @@ OfficeCLI Content Extractor - Extract text from Office documents (`.docx` / `.xl
 | Category      | `content-extractor`   |
 | Capabilities  | `content-extractor`   |
 | Author        | Ever Works Team       |
-| License       | AGPL-3.0              |
+| License       | Apache-2.0            |
 | Built-in      | yes                   |
 | System plugin | no                    |
 | Default       | no                    |
@@ -90,9 +90,8 @@ limitations under the License.
 - Upstream project: <https://github.com/iOfficeAI/OfficeCLI>
 - Full license text: <https://www.apache.org/licenses/LICENSE-2.0>
 
-The Ever Works plugin wrapper itself is licensed under AGPL-3.0 (see below); the
-Apache-2.0 terms above apply only to the bundled OfficeCLI components.
+The Ever Works plugin wrapper itself is licensed under Apache-2.0 too (see below).
 
 ## License
 
-AGPL-3.0
+Apache-2.0

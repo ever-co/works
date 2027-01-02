@@ -1015,7 +1015,7 @@
             "connect": {
                 "title": "Kết nối với Ever Platform",
                 "optional": "(không bắt buộc)",
-                "description": "Làm việc với các tổ chức khác, có hồ sơ công khai và tên người dùng, tín dụng miễn phí và đăng nhập bằng Ever ID, đồng thời quản lý giấy phép và thành viên ở một nơi. Ever Works vẫn hoạt động đầy đủ khi không kết nối, và bạn có thể kết nối sau trong Cài đặt.",
+                "description": "Làm việc với các tổ chức khác, có hồ sơ công khai và tên người dùng, tín dụng miễn phí và đăng nhập bằng Ever ID, đồng thời quản lý gói thành viên của bạn và danh sách thành viên ở một nơi. Ever Works vẫn hoạt động đầy đủ khi không kết nối, và bạn có thể kết nối sau trong Cài đặt.",
                 "operator": "Tính năng kết nối do người vận hành bản cài đặt này bật. Xem cách thực hiện trong Cài đặt.",
                 "connect": "Kết nối",
                 "notNow": "Để sau"
@@ -7770,18 +7770,18 @@
                     "disableConfirm": "Tắt trả theo mức dùng sẽ lập hóa đơn ngay cho phần bạn đã dùng đến thời điểm này."
                 },
                 "licence": {
-                    "title": "Giấy phép thương mại (tự lưu trữ)",
-                    "subtitle": "Chạy Ever Works trên hạ tầng của riêng bạn theo giấy phép thương mại.",
-                    "explainer": "Giấy phép thương mại vĩnh viễn cho bản triển khai do bạn tự vận hành. Giấy phép này miễn nghĩa vụ AGPLv3 cho bản cài đặt của riêng bạn, nhưng không thay đổi gói của bạn trên dịch vụ được lưu trữ này.",
-                    "buyLifetime": "Mua giấy phép trọn đời: {price}",
-                    "confirmBody": "Bạn đang mua giấy phép vĩnh viễn một lần cho bản triển khai của RIÊNG bạn. Gói và tín dụng của bạn trên dịch vụ được lưu trữ này vẫn giữ nguyên.",
+                    "title": "Gói thành viên trọn đời (tự lưu trữ)",
+                    "subtitle": "Chạy Ever Works trên hạ tầng của riêng bạn với tư cách thành viên trọn đời của Ever Platform.",
+                    "explainer": "Thanh toán một lần cho bản triển khai do bạn tự vận hành để công ty bạn trở thành thành viên trọn đời của Ever Platform. Gói của bạn trên dịch vụ lưu trữ này không thay đổi.",
+                    "buyLifetime": "Mua gói thành viên trọn đời — {price}",
+                    "confirmBody": "Bạn đang thanh toán một lần để mua gói thành viên trọn đời cho bản triển khai do chính bạn vận hành. Gói và tín dụng của bạn trên dịch vụ lưu trữ này vẫn giữ nguyên.",
                     "confirmCta": "Tiếp tục thanh toán",
                     "cancel": "Hủy"
                 },
                 "checkoutReturn": {
                     "confirmed": "Đã xác nhận thanh toán, cảm ơn bạn.",
                     "settling": "Đã nhận thanh toán. Giao dịch vẫn đang được xử lý; trang này sẽ sớm cập nhật.",
-                    "licenceBody": "Giấy phép thương mại {name} của bạn đã được ghi nhận cho khoản thanh toán này. Giấy phép áp dụng cho bản triển khai do bạn tự vận hành; gói và tín dụng của bạn trên dịch vụ được lưu trữ này không thay đổi."
+                    "licenceBody": "Gói thành viên {name} của bạn đã được ghi nhận cho khoản thanh toán này. Gói này áp dụng cho bản triển khai do bạn tự vận hành. Gói và tín dụng của bạn trên dịch vụ lưu trữ này không thay đổi."
                 },
                 "refusals": {
                     "paidPlan": "Các gói trả phí được kích hoạt qua thanh toán và bạn không thể tự gán cho mình.",
@@ -9050,27 +9050,25 @@
             },
             "everPlatform": {
                 "licence": {
-                    "title": "Giấy phép",
-                    "description": "Ever Works miễn phí theo giấy phép AGPL. Không có gì trên bản cài đặt này phụ thuộc vào giấy phép hay kết nối với Ever Platform, dù có bao nhiêu thành viên. Chỉ chủ sở hữu và quản trị viên của bản cài đặt mới thấy phần này.",
+                    "title": "Gói thành viên",
+                    "description": "Ever Works là phần mềm mã nguồn mở miễn phí. Dù có bao nhiêu thành viên, bạn vẫn có thể dùng mọi tính năng của bản cài đặt này mà không cần mua gói thành viên hay kết nối với Ever Platform. Chỉ chủ sở hữu và quản trị viên của bản cài đặt mới thấy phần này.",
                     "connection": "Ever Platform",
                     "connected": "Đã kết nối",
                     "notConnected": "Chưa kết nối",
-                    "licence": "Giấy phép",
-                    "noLicence": "Không có giấy phép",
+                    "licence": "Gói thành viên",
+                    "noLicence": "Chưa có gói thành viên",
                     "subscription": "Gói đăng ký",
                     "plan": "Gói",
                     "members": "Thành viên",
-                    "membersOf": "{used, number} / {covered, number} thành viên",
                     "membersOnly": "{used, plural, other {# thành viên}}",
                     "membersCounted": "Người và Agent đang hoạt động trong không gian làm việc của bạn",
-                    "addMembers": "Thêm thành viên",
-                    "seeLicences": "Xem giấy phép",
+                    "manage": "Quản lý trên Ever Platform",
+                    "seeLicences": "Xem các gói thành viên",
                     "open": "Mở",
                     "openAddress": "Mở {address} trong thẻ mới",
                     "copyAddress": "Sao chép địa chỉ {address}",
                     "addressCopied": "Đã sao chép địa chỉ",
                     "addressNotCopied": "Không thể sao chép. Hãy chọn địa chỉ để sao chép.",
-                    "licenceHint": "Bạn dùng cho doanh nghiệp? Một giấy phép bao gồm {included, number} thành viên, và {price} cho mỗi thành viên thêm mỗi tháng.",
                     "connect": "Kết nối với Ever Platform",
                     "enableModule": "Tính năng kết nối đang tắt trên bản cài đặt này. Người vận hành đặt <code>EVER_CONNECT_ENABLED=true</code> cho API rồi khởi động lại API. Sau đó, biểu mẫu nhập mã kết nối sẽ xuất hiện trên trang này.",
                     "askAdmin": "Quản trị viên nền tảng của bản cài đặt này sẽ kết nối nó với Ever Platform trên trang này.",
@@ -18309,6 +18307,17 @@
             "docsLink": "Hướng dẫn thiết lập",
             "dismiss": "Đóng"
         },
+        "termsNotice": {
+            "title": "Điều khoản Dịch vụ của chúng tôi đã thay đổi",
+            "inForce": "Điều khoản hiện tại của bạn vẫn có hiệu lực cho đến khi bạn chấp nhận điều khoản mới, hoặc đến {date}.",
+            "read": "Đọc Điều khoản mới",
+            "changes": "Những thay đổi",
+            "opensInNewTab": "(mở trong thẻ mới)",
+            "accept": "Chấp nhận",
+            "accepting": "Đang chấp nhận…",
+            "later": "Để sau",
+            "failed": "Chúng tôi không thể ghi nhận việc bạn chấp nhận. Vui lòng thử lại."
+        },
         "modelAccountBanner": {
             "expires": "{name} sẽ hết hạn {days, plural, =0 {trong chưa đầy một ngày} other {sau # ngày}}.",
             "several": "{count, plural, other {# tài khoản nhà cung cấp}} cần bạn kiểm tra.",
@@ -18763,7 +18772,7 @@
             "title": "Giới thiệu",
             "product": {
                 "description": "Xưởng làm việc cho AI: một runtime dạng Agent, mã nguồn mở và có thể mở rộng, chuyên nghiên cứu, ra mắt và duy trì toàn bộ doanh nghiệp, 24/7.",
-                "license": "Mã nguồn mở, phát hành theo <license>AGPL-3.0</license>"
+                "license": "Mã nguồn mở, phát hành theo <license>Apache-2.0</license>"
             },
             "version": {
                 "title": "Chi tiết phiên bản",
@@ -18994,16 +19003,6 @@
                 "tryAgain": "Thử lại",
                 "typeToFindMore": "Chưa hiển thị hết. Nhập tên để tìm các mục còn lại."
             }
-        },
-        "licenceNotice": {
-            "overLicence": "Bạn có {used, number} thành viên. Giấy phép của bạn bao gồm {covered, number}.",
-            "overLicenceDetail": "Thêm {gap, plural, other {# thành viên}}: {price} cho mỗi thành viên mỗi tháng.",
-            "noLicence": "Bạn có {used, number} thành viên. Miễn phí theo giấy phép AGPL.",
-            "noLicenceDetail": "Bạn dùng cho doanh nghiệp? Một giấy phép bao gồm {included, number} thành viên, và {price} cho mỗi thành viên thêm mỗi tháng.",
-            "addMembers": "Thêm thành viên",
-            "seeLicences": "Xem giấy phép",
-            "opensInNewTab": "(mở trong thẻ mới)",
-            "dismiss": "Đóng"
         },
         "adminPluginAllowlist": {
             "package": "Gói",

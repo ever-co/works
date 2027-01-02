@@ -1023,7 +1023,7 @@
             "connect": {
                 "title": "Connect to Ever Platform",
                 "optional": "(optional)",
-                "description": "Work with other organizations, get a public profile and handle, free credits and Ever ID sign-in, and keep licences and members in one place. Ever Works works in full without it, and you can connect later from Settings.",
+                "description": "Work with other organizations, get a public profile and handle, free credits and Ever ID sign-in, and keep your membership and members in one place. Ever Works works in full without it, and you can connect later from Settings.",
                 "operator": "Connecting is switched on by this installation's operator. Settings shows how.",
                 "connect": "Connect",
                 "notNow": "Not now"
@@ -9123,18 +9123,18 @@
                     "pageInfo": "Page {page} of {pages}"
                 },
                 "licence": {
-                    "title": "Commercial licence (self-hosted)",
-                    "subtitle": "Run Ever Works on your own infrastructure under a commercial licence.",
-                    "explainer": "A perpetual commercial licence for a deployment you run yourself. It lifts the AGPLv3 obligation for your own installation — it does not change your plan on this hosted service.",
-                    "buyLifetime": "Buy lifetime licence — {price}",
-                    "confirmBody": "You are buying a one-off perpetual licence for your OWN deployment. Your plan and credits on this hosted service stay exactly as they are.",
+                    "title": "Lifetime membership (self-hosted)",
+                    "subtitle": "Run Ever Works on your own infrastructure as a lifetime member of Ever Platform.",
+                    "explainer": "A one-time purchase for a deployment you run yourself. It makes your company a lifetime member of Ever Platform — it does not change your plan on this hosted service.",
+                    "buyLifetime": "Buy lifetime membership — {price}",
+                    "confirmBody": "You are buying a one-off lifetime membership for your OWN deployment. Your plan and credits on this hosted service stay exactly as they are.",
                     "confirmCta": "Continue to payment",
                     "cancel": "Cancel"
                 },
                 "checkoutReturn": {
                     "confirmed": "Payment confirmed — thank you.",
                     "settling": "Payment received. It is still settling; this page will reflect it shortly.",
-                    "licenceBody": "Your {name} commercial licence is recorded against this payment. It applies to the deployment you run yourself — your plan and credits on this hosted service are unchanged."
+                    "licenceBody": "Your {name} membership is recorded against this payment. It applies to the deployment you run yourself — your plan and credits on this hosted service are unchanged."
                 },
                 "refusals": {
                     "paidPlan": "Paid plans are activated through billing and cannot be self-assigned.",
@@ -9836,27 +9836,25 @@
             },
             "everPlatform": {
                 "licence": {
-                    "title": "Licence",
-                    "description": "Ever Works is free under AGPL. Nothing on this installation depends on a licence or on a connection to Ever Platform, for any number of members. Only its owners and administrators see this section.",
+                    "title": "Membership",
+                    "description": "Ever Works is free and open source. Nothing on this installation depends on a membership or on a connection to Ever Platform, for any number of members. Only its owners and administrators see this section.",
                     "connection": "Ever Platform",
                     "connected": "Connected",
                     "notConnected": "Not connected",
-                    "licence": "Licence",
-                    "noLicence": "No licence",
+                    "licence": "Membership",
+                    "noLicence": "No membership",
                     "subscription": "Subscription",
                     "plan": "Plan",
                     "members": "Members",
-                    "membersOf": "{used, number} of {covered, number} members",
                     "membersOnly": "{used, plural, one {# member} other {# members}}",
                     "membersCounted": "People and active agents of your workspace",
-                    "addMembers": "Add members",
-                    "seeLicences": "See licences",
+                    "manage": "Manage on Ever Platform",
+                    "seeLicences": "See memberships",
                     "open": "Open",
                     "openAddress": "Open {address} in a new tab",
                     "copyAddress": "Copy the address {address}",
                     "addressCopied": "Address copied",
                     "addressNotCopied": "Could not copy. Select the address to copy it.",
-                    "licenceHint": "Running it for your business? A licence covers {included, number} members, and {price} per additional member per month.",
                     "connect": "Connect to Ever Platform",
                     "enableModule": "Connecting is switched off on this installation. Its operator sets <code>EVER_CONNECT_ENABLED=true</code> for the API and restarts it. The form for a connect code then appears on this page.",
                     "askAdmin": "A platform administrator of this installation connects it to Ever Platform, on this page.",
@@ -18507,21 +18505,22 @@
             "startingSession": "Starting…",
             "startFailed": "Could not start a terminal session for this run."
         },
-        "licenceNotice": {
-            "overLicence": "You have {used, number} members. Your licence covers {covered, number}.",
-            "overLicenceDetail": "Add {gap, plural, one {# member} other {# members}}: {price} per member per month.",
-            "noLicence": "You have {used, number} members. Free under AGPL.",
-            "noLicenceDetail": "Running it for your business? A licence covers {included, number} members, and {price} per additional member per month.",
-            "addMembers": "Add members",
-            "seeLicences": "See licences",
-            "opensInNewTab": "(opens in a new tab)",
-            "dismiss": "Dismiss"
-        },
         "jobRuntimeBanner": {
             "title": "Background job runtime is not configured.",
             "message": "Agent runs cannot execute on this install until a job runtime (e.g. Trigger.dev credentials) is set up.",
             "docsLink": "Setup guide",
             "dismiss": "Dismiss"
+        },
+        "termsNotice": {
+            "title": "Our Terms of Service have changed",
+            "inForce": "Your present Terms stay in force until you accept the new ones, or until {date}.",
+            "read": "Read the new Terms",
+            "changes": "What changes",
+            "opensInNewTab": "(opens in a new tab)",
+            "accept": "Accept",
+            "accepting": "Accepting…",
+            "later": "Later",
+            "failed": "We could not record your acceptance. Please try again."
         },
         "modelAccountBanner": {
             "expires": "{name} expires in {days, plural, =0 {less than a day} one {# day} other {# days}}.",
@@ -19002,7 +19001,7 @@
             "title": "About",
             "product": {
                 "description": "The Workshop for AI: an open-source, extensible, agentic runtime that researches, ships and maintains entire businesses, 24/7.",
-                "license": "Open source, released under the <license>AGPL-3.0</license>"
+                "license": "Open source, released under the <license>Apache-2.0</license>"
             },
             "version": {
                 "title": "Version details",
