@@ -121,7 +121,7 @@ const MANIFEST: PluginManifest = {
 	category: 'pipeline',
 	capabilities: ['pipeline', 'form-schema-provider'],
 	author: { name: 'Ever Works Team' },
-	license: 'AGPL-3.0',
+	license: 'Apache-2.0',
 	builtIn: true,
 	autoEnable: false,
 	visibility: 'public',

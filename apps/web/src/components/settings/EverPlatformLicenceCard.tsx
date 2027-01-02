@@ -39,7 +39,7 @@ const OUTLINE = 'border border-border dark:border-border-dark';
  *
  * At most one button of the section is filled, the step its state suggests:
  * **Connect to Ever Platform** where the person can connect, **Open** next to
- * "See licences" on a connected installation with no licence. The others are
+ * "See memberships" on a connected installation with no membership. The others are
  * outlined.
  */
 export function EverPlatformLicenceCard({ summary }: { summary: EverLicenceSummaryView }) {

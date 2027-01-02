@@ -361,7 +361,7 @@ export class JinaReaderPlugin implements IPlugin, ISearchPlugin, IContentExtract
 			category: this.category,
 			capabilities: [...this.capabilities],
 			author: { name: 'Ever Works Team' },
-			license: 'AGPL-3.0',
+			license: 'Apache-2.0',
 			builtIn: true,
 			systemPlugin: false,
 			autoEnable: false,

@@ -7,11 +7,11 @@ description: What a self-hosted Ever Works installation shows its owners and adm
 
 # Licence and members on a self-hosted installation
 
-Ever Works is free under AGPL. A self-hosted installation works in full with no account on Ever
+Ever Works is free and open source. A self-hosted installation works in full with no account on Ever
 Platform, no licence and no connection, for any number of members and agents.
 
 What this page describes is a **suggestion**: the installation tells its owners and administrators
-how many members it has, which licence it has, and where to get or manage one. It never holds
+how many members it has, which membership it has, and where to get or manage one. It never holds
 anything back.
 
 ## What is never done
@@ -52,18 +52,18 @@ A regular member and a temporary account see nothing: the API answers them `403`
 
 ## What is shown
 
-### The Licence section of Settings
+### The Membership section of Settings
 
-**Settings → Ever Platform → Licence** shows:
+**Settings → Ever Platform → Membership** shows:
 
-| Row                     | What it says                                                                                     |
-| ----------------------- | ------------------------------------------------------------------------------------------------ |
-| Ever Platform           | **Connected** or **Not connected**.                                                              |
-| Licence                 | The certificate ids (such as `EVER-WORKS-SB-1A2B3C4D`), **Subscription**, or **No licence**.     |
-| Plan                    | The plan of the licence, when there is one.                                                      |
-| Members                 | How many there are, such as **40 members**.                                                      |
-| Manage on Ever Platform | Where the licence is managed, on app.ever.co. Shown for a connected installation with a licence. |
-| See licences            | Where the licences of Ever Works are listed.                                                     |
+| Row                     | What it says                                                                                           |
+| ----------------------- | ------------------------------------------------------------------------------------------------------ |
+| Ever Platform           | **Connected** or **Not connected**.                                                                    |
+| Membership              | The certificate ids (such as `EVER-WORKS-SB-1A2B3C4D`), **Subscription**, or **No membership**.        |
+| Plan                    | The plan of the membership, when there is one.                                                         |
+| Members                 | How many there are, such as **40 members**.                                                            |
+| Manage on Ever Platform | Where the membership is managed, on app.ever.co. Shown for a connected installation with a membership. |
+| See memberships         | Where the memberships for Ever Works are listed.                                                       |
 
 Below the rows, a platform administrator of an installation that is not connected gets **Connect to
 Ever Platform**, which leads to the [form for a connect code](./connection.md#connecting-in-settings)
@@ -77,15 +77,15 @@ installation renders no link to an Ever host, so that opening a page of your ins
 contacts one. Your browser contacts the Ever host when you press **Open**, not before.
 
 At most one button of the section is filled, the step its state suggests: **Connect to Ever
-Platform** where you can connect, **Open** next to See licences on a connected installation with no
-licence.
+Platform** where you can connect, **Open** next to See memberships on a connected installation with no
+membership.
 
 ### The setup wizard
 
 On a self-hosted installation that is not connected, the Welcome step of the setup wizard has one
 optional card for its platform administrator: **Connect to Ever Platform**, with what connecting
 gives (working with other organizations, a public profile and handle, free credits, Ever ID sign-in,
-licences and members in one place) and two buttons of the same weight.
+your membership and members in one place) and two buttons of the same weight.
 
 - **Connect** opens Settings → Ever Platform in a new tab. The setup stays where it was.
 - **Not now** continues the setup at once. The card is not shown to you again.
@@ -96,7 +96,7 @@ The card asks for nothing, and the wizard's own **Next** works the same with or 
 
 | When                                              | What leaves the installation                                                                                              |
 | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| Not connected (the default)                       | Nothing. The count stays in your database, and the Licence section is built from it there.                                |
+| Not connected (the default)                       | Nothing. The count stays in your database, and the Membership section is built from it there.                             |
 | You press **Open**                                | Your browser opens that page in a new tab, as with any address you type. The installation itself sends nothing.           |
 | You connect                                       | What [Connecting Ever Works to Ever Platform](./connection.md#what-connecting-does) describes, and nothing added by this. |
 | Connected, with entitlement documents switched on | The installation reads its signed document from Ever Platform. The member count is not sent for it.                       |
@@ -133,9 +133,9 @@ GET /api/ever-connect/licence-summary
   (connecting is the platform administrator's) or `none` (connected, or operated by Ever).
 - The route is there whether or not `EVER_CONNECT_ENABLED` is set, needs a signed-in owner or
   administrator, and makes no outbound request.
-- A licence is recognised from the installation's entitlement document, which is read only with
+- A membership is recognised from the installation's entitlement document, which is read only with
   `EVER_CONNECT_ENTITLEMENTS_ENABLED=true`. Without it a connected installation reads as having no
-  licence known to it.
+  membership known to it.
 
 An installation counts as operated by Ever, and answers `state: "cloud"`, when
 `EVER_INSTALL_SOURCE=cloud`, when `SUBSCRIPTIONS_ENABLED=true` (the plans and seats of Ever Works

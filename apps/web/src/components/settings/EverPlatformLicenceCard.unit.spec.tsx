@@ -99,7 +99,7 @@ describe('EverPlatformLicenceCard', () => {
             'not_connected',
         );
         expect(text('ever-platform-licence-connection')).toBe('Not connected');
-        expect(text('ever-platform-licence-ids')).toBe('No licence');
+        expect(text('ever-platform-licence-ids')).toBe('No membership');
         expect(text('ever-platform-licence-members')).toBe('7 members');
         expect(screen.queryByTestId('ever-platform-licence-plan')).toBeNull();
         // Managing a licence is for a connected installation that has one.
@@ -136,7 +136,7 @@ describe('EverPlatformLicenceCard', () => {
             }),
         );
         expect(text('ever-platform-licence-connection')).toBe('Connected');
-        expect(text('ever-platform-licence-ids')).toBe('No licence');
+        expect(text('ever-platform-licence-ids')).toBe('No membership');
         expect(screen.queryByTestId('ever-platform-licence-manage')).toBeNull();
     });
 
@@ -245,7 +245,7 @@ describe('EverPlatformLicenceCard', () => {
         expect(isFilled(pricingOpen())).toBe(false);
         cleanup();
 
-        // Connected with no licence: See licences.
+        // Connected with no licence: See memberships.
         renderCard(summary({ connected: true, state: 'no_licence', connectAction: 'none' }));
         expect(isFilled(pricingOpen())).toBe(true);
         cleanup();
@@ -323,7 +323,7 @@ describe('EverPlatformLicenceCard', () => {
         }
         // The rows' labels go with them.
         expect(screen.queryByText('Manage on Ever Platform')).toBeNull();
-        expect(screen.queryByText('See licences')).toBeNull();
+        expect(screen.queryByText('See memberships')).toBeNull();
         expect(open).not.toHaveBeenCalled();
     });
 

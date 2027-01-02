@@ -19,7 +19,7 @@ The `packages/plugins/` folder contains all first-party plugin implementations f
 | **Test runner**     | Vitest                                      |
 | **Plugin contract** | `@ever-works/plugin` (workspace dependency) |
 | **Total plugins**   | 30                                          |
-| **License**         | AGPL-3.0 (individual packages)              |
+| **License**         | Apache-2.0 (individual packages)            |
 
 ## Module Structure
 
@@ -142,7 +142,7 @@ Every plugin declares its identity and capabilities in the `everworks.plugin` fi
 			"capabilities": ["ai-provider"],
 			"description": "OpenAI AI provider plugin for Ever Works platform",
 			"author": { "name": "Ever Works Team" },
-			"license": "AGPL-3.0",
+			"license": "Apache-2.0",
 			"builtIn": true,
 			"autoEnable": false
 		}
@@ -335,7 +335,7 @@ export class MySearchPlugin implements IPlugin {
 			category: this.category,
 			capabilities: [...this.capabilities],
 			author: { name: 'Your Name' },
-			license: 'AGPL-3.0',
+			license: 'Apache-2.0',
 			builtIn: true,
 			autoEnable: false
 		};

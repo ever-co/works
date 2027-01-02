@@ -27,9 +27,9 @@ describe('ever-stats-sink manifest', () => {
 			systemPlugin: true,
 			visibility: 'hidden',
 			distribution: 'core',
-			license: 'AGPL-3.0'
+			license: 'Apache-2.0'
 		});
-		expect(pkg.license).toBe('AGPL-3.0');
+		expect(pkg.license).toBe('Apache-2.0');
 	});
 
 	it('matches the class the platform instantiates', () => {

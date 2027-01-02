@@ -1015,7 +1015,7 @@
             "connect": {
                 "title": "Verbinden met Ever Platform",
                 "optional": "(optioneel)",
-                "description": "Werk samen met andere organisaties, krijg een openbaar profiel met een eigen gebruikersnaam, gratis credits en de mogelijkheid om in te loggen met Ever ID, en beheer licenties en leden op één plek. Ever Works werkt ook volledig zonder deze verbinding, en je kunt later verbinden via Instellingen.",
+                "description": "Werk samen met andere organisaties, krijg een openbaar profiel met een eigen gebruikersnaam, gratis credits en de mogelijkheid om in te loggen met Ever ID, en beheer je lidmaatschap en je leden op één plek. Ever Works werkt ook volledig zonder deze verbinding, en je kunt later verbinden via Instellingen.",
                 "operator": "De operator van deze installatie schakelt het verbinden in. In Instellingen lees je hoe dat werkt.",
                 "connect": "Verbinden",
                 "notNow": "Niet nu"
@@ -7766,18 +7766,18 @@
                     "disableConfirm": "Als je betalen naar gebruik uitschakelt, wordt wat je tot nu toe hebt gebruikt direct gefactureerd."
                 },
                 "licence": {
-                    "title": "Commerciële licentie (zelf gehost)",
-                    "subtitle": "Draai Ever Works op je eigen infrastructuur onder een commerciële licentie.",
-                    "explainer": "Een eeuwigdurende commerciële licentie voor een installatie die je zelf draait. Ze heft de AGPLv3-verplichting op voor je eigen installatie en verandert niets aan je abonnement op deze gehoste dienst.",
-                    "buyLifetime": "Levenslange licentie kopen: {price}",
-                    "confirmBody": "Je koopt een eenmalige, eeuwigdurende licentie voor je EIGEN installatie. Je abonnement en credits op deze gehoste dienst blijven precies zoals ze zijn.",
+                    "title": "Levenslang lidmaatschap (zelf gehost)",
+                    "subtitle": "Draai Ever Works op je eigen infrastructuur als levenslang lid van Ever Platform.",
+                    "explainer": "Met één betaling voor je eigen installatie wordt je bedrijf levenslang lid van Ever Platform. Je abonnement op deze gehoste dienst blijft ongewijzigd.",
+                    "buyLifetime": "Levenslang lidmaatschap kopen — {price}",
+                    "confirmBody": "Je koopt met één betaling een levenslang lidmaatschap voor je EIGEN installatie. Je abonnement en je credits op deze gehoste dienst blijven ongewijzigd.",
                     "confirmCta": "Doorgaan naar betaling",
                     "cancel": "Annuleren"
                 },
                 "checkoutReturn": {
                     "confirmed": "Betaling bevestigd. Bedankt.",
                     "settling": "Betaling ontvangen. Deze wordt nog verwerkt; deze pagina toont dat binnenkort.",
-                    "licenceBody": "Je commerciële licentie {name} is aan deze betaling gekoppeld. Ze geldt voor de installatie die je zelf draait; je abonnement en credits op deze gehoste dienst blijven ongewijzigd."
+                    "licenceBody": "Je lidmaatschap {name} is aan deze betaling gekoppeld. Het geldt voor je eigen installatie. Je abonnement en je credits op deze gehoste dienst blijven ongewijzigd."
                 },
                 "refusals": {
                     "paidPlan": "Betaalde abonnementen worden via de facturering geactiveerd; je kunt ze niet zelf toewijzen.",
@@ -9046,20 +9046,20 @@
             },
             "everPlatform": {
                 "licence": {
-                    "title": "Licentie",
-                    "description": "Ever Works is gratis onder de AGPL. Niets op deze installatie hangt af van een licentie of van een verbinding met Ever Platform, voor elk aantal leden. Alleen de eigenaren en beheerders ervan zien dit onderdeel.",
+                    "title": "Lidmaatschap",
+                    "description": "Ever Works is gratis en open source. Alle functies van deze installatie werken zonder lidmaatschap of verbinding met Ever Platform, ongeacht het aantal leden. Alleen de eigenaren en beheerders van deze installatie zien dit onderdeel.",
                     "connection": "Ever Platform",
                     "connected": "Verbonden",
                     "notConnected": "Niet verbonden",
-                    "licence": "Licentie",
-                    "noLicence": "Geen licentie",
+                    "licence": "Lidmaatschap",
+                    "noLicence": "Geen lidmaatschap",
                     "subscription": "Abonnement",
                     "plan": "Abonnement",
                     "members": "Leden",
                     "membersOnly": "{used, plural, one {# lid} other {# leden}}",
                     "membersCounted": "Mensen en actieve agenten van je werkruimte",
                     "manage": "Beheren op Ever Platform",
-                    "seeLicences": "Licenties bekijken",
+                    "seeLicences": "Lidmaatschappen bekijken",
                     "open": "Openen",
                     "openAddress": "{address} openen in een nieuw tabblad",
                     "copyAddress": "Het adres {address} kopiëren",
@@ -18757,7 +18757,7 @@
             "title": "Info",
             "product": {
                 "description": "De werkplaats voor AI: een uitbreidbare, agentgebaseerde open-source-runtime die complete bedrijven onderzoekt, lanceert en onderhoudt, 24/7.",
-                "license": "Open source, uitgebracht onder de <license>AGPL-3.0</license>"
+                "license": "Open source, uitgebracht onder de <license>Apache-2.0</license>"
             },
             "version": {
                 "title": "Versiegegevens",

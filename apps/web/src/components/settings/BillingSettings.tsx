@@ -554,7 +554,7 @@ export function BillingSettings({
     };
 
     /**
-     * Buy a perpetual self-hosted commercial licence.
+     * Buy a one-time self-hosted edition, with membership of Ever Platform.
      *
      * 🛑 Deliberately NOT wrapped in `useCallback`. A callback memoized on
      * `[upgradeEnabled, t]` (both stable for the mounted component) captures
@@ -1048,7 +1048,7 @@ export function BillingSettings({
                 )}
             </SectionCard>
 
-            {/* ── Commercial licence (self-hosted) ──────────────────────────
+            {/* ── One-time edition (self-hosted) ──────────────────────────
                 Deliberately its own card, BELOW the switcher and never inside
                 it. A licence is not a tier you can switch to: the activation
                 path writes no subscription row and grants no plan, because it

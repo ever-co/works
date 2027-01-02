@@ -88,7 +88,7 @@ The `everworks.plugin` field is how the platform discovers your plugin at startu
 			"author": {
 				"name": "Your Name"
 			},
-			"license": "AGPL-3.0",
+			"license": "Apache-2.0",
 			"builtIn": true,
 			"autoEnable": false,
 			"envVars": [
@@ -273,7 +273,7 @@ export class MySearchPlugin implements IPlugin, ISearchPlugin {
 			category: this.category,
 			capabilities: [...this.capabilities],
 			author: { name: 'Your Name' },
-			license: 'AGPL-3.0',
+			license: 'Apache-2.0',
 			builtIn: true,
 			autoEnable: false,
 			icon: {

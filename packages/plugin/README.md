@@ -299,4 +299,4 @@ import { createMockPluginContext, createTestHarness } from '@ever-works/plugin/t
 
 ## License
 
-AGPL-3.0
+Apache-2.0

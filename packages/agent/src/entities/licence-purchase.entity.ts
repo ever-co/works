@@ -14,7 +14,7 @@ export enum LicencePurchaseStatus {
 }
 
 /**
- * Durable ownership record for one paid self-hosted commercial licence.
+ * Durable ownership record for one paid self-hosted edition.
  *
  * A licence is not a hosted subscription and must never be written to
  * `user_subscriptions`. This separate, provider-correlated record lets the

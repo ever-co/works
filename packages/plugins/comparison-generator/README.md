@@ -10,7 +10,7 @@ Auto-generates SEO-optimized A vs B comparison pages between Work items
 | Category     | `utility`              |
 | Capabilities | _(none)_               |
 | Author       | Ever Works Team        |
-| License      | AGPL-3.0               |
+| License      | Apache-2.0             |
 | Built-in     | yes                    |
 | Auto-enable  | no                     |
 
@@ -78,4 +78,4 @@ pnpm --filter @ever-works/comparison-generator-plugin test
 
 ## License
 
-AGPL-3.0
+Apache-2.0

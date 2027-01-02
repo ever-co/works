@@ -1015,7 +1015,7 @@
             "connect": {
                 "title": "Conectar con Ever Platform",
                 "optional": "(opcional)",
-                "description": "Trabaja con otras organizaciones, consigue un perfil público con tu nombre de usuario, créditos gratis e inicio de sesión con Ever ID, y gestiona las licencias y los miembros en un solo lugar. Ever Works funciona por completo sin esta conexión, y puedes conectarte más tarde desde Configuración.",
+                "description": "Trabaja con otras organizaciones, consigue un perfil público con tu nombre de usuario, créditos gratis e inicio de sesión con Ever ID, y gestiona tu membresía y tus miembros en un solo lugar. Ever Works funciona por completo sin esta conexión, y puedes conectarte más tarde desde Configuración.",
                 "operator": "El operador de esta instalación es quien activa la conexión. En Configuración se explica cómo.",
                 "connect": "Conectar",
                 "notNow": "Ahora no"
@@ -8149,18 +8149,18 @@
                     "disableConfirm": "Al desactivar el pago por uso, se factura de inmediato lo que hayas usado hasta ahora."
                 },
                 "licence": {
-                    "title": "Licencia comercial (autoalojada)",
-                    "subtitle": "Ejecuta Ever Works en tu propia infraestructura con una licencia comercial.",
-                    "explainer": "Una licencia comercial perpetua para una instalación que gestionas tú. Elimina para ella la obligación de la AGPLv3. No cambia tu plan en este servicio alojado.",
-                    "buyLifetime": "Comprar licencia de por vida: {price}",
-                    "confirmBody": "Estás comprando una licencia perpetua de pago único para tu PROPIA instalación. Tu plan y tus créditos en este servicio alojado se quedan exactamente como están.",
+                    "title": "Membresía de por vida (autoalojamiento)",
+                    "subtitle": "Ejecuta Ever Works en tu propia infraestructura como miembro de por vida de Ever Platform.",
+                    "explainer": "Con un pago único por tu propia instalación, tu empresa se convierte en miembro de por vida de Ever Platform. Tu plan en este servicio alojado sigue igual.",
+                    "buyLifetime": "Comprar membresía de por vida — {price}",
+                    "confirmBody": "Vas a comprar una membresía de por vida con un único pago para tu PROPIA instalación. Tu plan y tus créditos en este servicio alojado no cambiarán.",
                     "confirmCta": "Continuar al pago",
                     "cancel": "Cancelar"
                 },
                 "checkoutReturn": {
                     "confirmed": "Pago confirmado. Gracias.",
                     "settling": "Pago recibido. Aún se está procesando; esta página lo reflejará en breve.",
-                    "licenceBody": "Tu licencia comercial {name} quedó registrada con este pago. Se aplica a la instalación que gestionas tú; tu plan y tus créditos en este servicio alojado no cambian."
+                    "licenceBody": "Tu membresía {name} se ha vinculado a este pago. Se aplica a tu propia instalación. Tu plan y tus créditos en este servicio alojado siguen igual."
                 },
                 "refusals": {
                     "paidPlan": "Los planes de pago se activan mediante la facturación y no puedes asignártelos.",
@@ -9429,20 +9429,20 @@
             },
             "everPlatform": {
                 "licence": {
-                    "title": "Licencia",
-                    "description": "Ever Works es gratuito con la licencia AGPL. Nada en esta instalación depende de una licencia ni de una conexión con Ever Platform, sea cual sea el número de miembros. Solo sus propietarios y administradores ven esta sección.",
+                    "title": "Membresía",
+                    "description": "Ever Works es gratuito y de código abierto. Todas las funciones de esta instalación están disponibles sin membresía ni conexión a Ever Platform, independientemente del número de miembros. Solo sus propietarios y administradores ven esta sección.",
                     "connection": "Ever Platform",
                     "connected": "Conectado",
                     "notConnected": "No conectado",
-                    "licence": "Licencia",
-                    "noLicence": "Sin licencia",
+                    "licence": "Membresía",
+                    "noLicence": "Sin membresía",
                     "subscription": "Suscripción",
                     "plan": "Plan",
                     "members": "Miembros",
                     "membersOnly": "{used, plural, one {# miembro} other {# miembros}}",
                     "membersCounted": "Personas y agentes activos de tu espacio de trabajo",
                     "manage": "Gestionar en Ever Platform",
-                    "seeLicences": "Ver licencias",
+                    "seeLicences": "Ver membresías",
                     "open": "Abrir",
                     "openAddress": "Abrir {address} en una pestaña nueva",
                     "copyAddress": "Copiar la dirección {address}",
@@ -18756,7 +18756,7 @@
             "title": "Acerca de",
             "product": {
                 "description": "El taller de la IA: un entorno de ejecución agéntico, extensible y de código abierto que investiga, lanza y mantiene negocios enteros, 24/7.",
-                "license": "Código abierto, publicado bajo la licencia <license>AGPL-3.0</license>"
+                "license": "Código abierto, publicado bajo la licencia <license>Apache-2.0</license>"
             },
             "version": {
                 "title": "Detalles de la versión",

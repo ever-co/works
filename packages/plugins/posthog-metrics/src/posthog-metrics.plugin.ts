@@ -384,7 +384,7 @@ export class PostHogMetricsPlugin implements IMetricsProviderPlugin {
 			category: this.category,
 			capabilities: [...this.capabilities],
 			author: { name: 'Ever Works Team' },
-			license: 'AGPL-3.0',
+			license: 'Apache-2.0',
 			builtIn: true,
 			homepage: 'https://posthog.com',
 			icon: { type: 'emoji', value: '🦔' },

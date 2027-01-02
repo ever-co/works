@@ -111,4 +111,4 @@ pnpm --filter @ever-works/agent test:cov
 
 ## License
 
-AGPL-3.0. See the repository root license for details.
+Apache-2.0. See the repository root license for details.

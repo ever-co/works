@@ -1015,7 +1015,7 @@
             "connect": {
                 "title": "Mit Ever Platform verbinden",
                 "optional": "(optional)",
-                "description": "Arbeiten Sie mit anderen Organisationen zusammen, erhalten Sie ein öffentliches Profil mit eigenem Handle, kostenlose Credits und die Anmeldung mit Ever ID, und verwalten Sie Lizenzen und Mitglieder an einem Ort. Ever Works funktioniert auch ohne diese Verbindung in vollem Umfang, und Sie können sie später in den Einstellungen herstellen.",
+                "description": "Arbeiten Sie mit anderen Organisationen zusammen, erhalten Sie ein öffentliches Profil mit eigenem Handle, kostenlose Credits und die Anmeldung mit Ever ID, und verwalten Sie Ihre Mitgliedschaft und Ihre Mitglieder an einem Ort. Ever Works funktioniert auch ohne diese Verbindung in vollem Umfang, und Sie können sie später in den Einstellungen herstellen.",
                 "operator": "Die Verbindung schaltet der Betreiber dieser Installation frei. Wie das geht, steht in den Einstellungen.",
                 "connect": "Verbinden",
                 "notNow": "Nicht jetzt"
@@ -8149,18 +8149,18 @@
                     "disableConfirm": "Wenn Sie die nutzungsabhängige Abrechnung deaktivieren, wird Ihre bisherige Nutzung sofort in Rechnung gestellt."
                 },
                 "licence": {
-                    "title": "Kommerzielle Lizenz (selbst gehostet)",
-                    "subtitle": "Betreiben Sie Ever Works unter einer kommerziellen Lizenz auf Ihrer eigenen Infrastruktur.",
-                    "explainer": "Eine unbefristete kommerzielle Lizenz für eine Installation, die Sie selbst betreiben. Sie hebt die AGPLv3-Verpflichtung für Ihre eigene Installation auf. Ihren Plan in diesem gehosteten Dienst ändert sie nicht.",
-                    "buyLifetime": "Lebenslange Lizenz kaufen: {price}",
-                    "confirmBody": "Sie kaufen eine einmalige, unbefristete Lizenz für Ihre EIGENE Installation. Ihr Plan und Ihre Credits in diesem gehosteten Dienst bleiben genau so, wie sie sind.",
+                    "title": "Lebenslange Mitgliedschaft (selbst gehostet)",
+                    "subtitle": "Betreiben Sie Ever Works als lebenslanges Mitglied von Ever Platform auf Ihrer eigenen Infrastruktur.",
+                    "explainer": "Mit einer einmaligen Zahlung für Ihre eigene Installation wird Ihr Unternehmen lebenslanges Mitglied von Ever Platform. Ihr Tarif für diesen gehosteten Dienst bleibt unverändert.",
+                    "buyLifetime": "Lebenslange Mitgliedschaft kaufen — {price}",
+                    "confirmBody": "Sie kaufen mit einer einmaligen Zahlung eine lebenslange Mitgliedschaft für Ihre EIGENE Installation. Ihr Tarif und Ihre Credits für diesen gehosteten Dienst bleiben unverändert.",
                     "confirmCta": "Weiter zur Zahlung",
                     "cancel": "Abbrechen"
                 },
                 "checkoutReturn": {
                     "confirmed": "Zahlung bestätigt. Vielen Dank.",
                     "settling": "Zahlung eingegangen. Sie wird noch verbucht; diese Seite zeigt sie in Kürze an.",
-                    "licenceBody": "Ihre kommerzielle Lizenz {name} ist mit dieser Zahlung erfasst. Sie gilt für die Installation, die Sie selbst betreiben. Ihr Plan und Ihre Credits in diesem gehosteten Dienst bleiben unverändert."
+                    "licenceBody": "Ihre Mitgliedschaft {name} wurde dieser Zahlung zugeordnet. Sie gilt für Ihre eigene Installation. Ihr Tarif und Ihre Credits für diesen gehosteten Dienst bleiben unverändert."
                 },
                 "refusals": {
                     "paidPlan": "Kostenpflichtige Pläne werden über die Abrechnung aktiviert und können nicht selbst zugewiesen werden.",
@@ -9429,20 +9429,20 @@
             },
             "everPlatform": {
                 "licence": {
-                    "title": "Lizenz",
-                    "description": "Ever Works ist unter der AGPL kostenlos. Auf dieser Installation hängt nichts von einer Lizenz oder einer Verbindung zu Ever Platform ab, unabhängig von der Anzahl der Mitglieder. Nur ihre Besitzer und Administratoren sehen diesen Bereich.",
+                    "title": "Mitgliedschaft",
+                    "description": "Ever Works ist kostenlos und quelloffen. Unabhängig von der Mitgliederzahl stehen alle Funktionen dieser Installation auch ohne Mitgliedschaft und ohne Verbindung zu Ever Platform zur Verfügung. Nur die Eigentümer und Administratoren dieser Installation sehen diesen Bereich.",
                     "connection": "Ever Platform",
                     "connected": "Verbunden",
                     "notConnected": "Nicht verbunden",
-                    "licence": "Lizenz",
-                    "noLicence": "Keine Lizenz",
+                    "licence": "Mitgliedschaft",
+                    "noLicence": "Keine Mitgliedschaft",
                     "subscription": "Abonnement",
                     "plan": "Plan",
                     "members": "Mitglieder",
                     "membersOnly": "{used, plural, one {# Mitglied} other {# Mitglieder}}",
                     "membersCounted": "Personen und aktive Agenten Ihres Arbeitsbereichs",
                     "manage": "Auf Ever Platform verwalten",
-                    "seeLicences": "Lizenzen ansehen",
+                    "seeLicences": "Mitgliedschaften anzeigen",
                     "open": "Öffnen",
                     "openAddress": "{address} in einem neuen Tab öffnen",
                     "copyAddress": "Adresse {address} kopieren",
@@ -18756,7 +18756,7 @@
             "title": "Info",
             "product": {
                 "description": "Die Werkstatt für KI: eine quelloffene, erweiterbare, agentenbasierte Laufzeitumgebung, die ganze Unternehmen recherchiert, an den Start bringt und betreut, 24/7.",
-                "license": "Open Source, veröffentlicht unter der <license>AGPL-3.0</license>"
+                "license": "Open Source, veröffentlicht unter der <license>Apache-2.0</license>"
             },
             "version": {
                 "title": "Versionsdetails",
