@@ -1,4 +1,5 @@
 import * as similarity from './hybrid';
+import { digest } from './bindings';
 import { consultationAnswer, groundedAnswer, retrieve, visitorRequest } from './evidence';
 
 const sources = [
@@ -64,7 +65,7 @@ describe('Directory evidence limits', () => {
 
 describe('Release-scoped hybrid retrieval', () => {
     const catalog = [
-        ...Array.from({ length: 8 }, (_, i) => ({
+        ...Array.from(Array(8).keys(), (i) => ({
             slug: 'generic-' + i,
             title: 'Desk ' + i,
             description: 'Team calendar.',
@@ -178,6 +179,62 @@ describe('Optional similarity availability', () => {
     });
 });
 
+describe('Public Work consultations', () => {
+    const origin = 'https://directory.example.com';
+    const render = (response: unknown) => consultationAnswer(response, 'v1', sources, origin);
+    const selected = [sources[1], sources[0]];
+    const evidence = selected.map(({ slug, title, description }) => ({
+        id: slug,
+        text: title + ' — ' + description,
+        url: origin + '/item/' + slug,
+    }));
+    const response = { kind: 'public_work', release: 'v1', evidence, unknowns: [] };
+
+    it('preserves SI selection order and quotes each approved listing without provider prose', () => {
+        expect(render({ ...response, answer: 'Unsupported provider prose.' })).toEqual({
+            work_si_release: 'v1',
+            answer: 'Pilot — Supports offline mode for field teams.\nDesk Mode — Tracks work by project.',
+            claims: selected.map((row) => ({
+                source: row.slug,
+                path: '/item/' + row.slug,
+                digest: digest(row),
+                span: { field: 'description', start: 0, end: row.description.length },
+            })),
+        });
+    });
+
+    it('renders the SI no-current-evidence response without an answer field as an abstention', () => {
+        expect(render({ ...response, evidence: [], unknowns: ['no_current_evidence'] })).toEqual({
+            work_si_release: 'v1',
+            answer: 'The published directory does not have enough evidence to answer this question.',
+            claims: [],
+        });
+    });
+
+    it.each([
+        { ...response, evidence: [null] },
+        { ...response, evidence: [evidence[0], 42] },
+        { ...response, evidence: [{ ...evidence[0], text: false }] },
+        { ...response, evidence: [{ ...evidence[0], id: null }] },
+        { ...response, evidence: [{ ...evidence[0], url: [] }] },
+        { ...response, evidence: Array.from({ length: 1 }) },
+        { ...response, evidence: new Array<unknown>(1) },
+        { ...response, evidence: [...evidence, evidence[0]] },
+        { release: 'v1', evidence: [evidence[0], evidence[0]] },
+        { ...response, kind: 'company' },
+        { ...response, audience: 'private' },
+        { ...response, unknowns: ['no_current_evidence'] },
+        { ...response, evidence: [] },
+        { ...response, evidence: [], unknowns: ['unavailable'] },
+        { ...response, evidence: [], unknowns: ['no_current_evidence', 'unavailable'] },
+        { ...response, unknowns: 'no_current_evidence' },
+        { release: 'v1', evidence, kind: 'public_work' },
+        { release: 'v1', evidence, unknowns: [] },
+    ])('refuses repeated or inconsistent evidence without rendering partial claims (%#)', (raw) => {
+        expect(() => render(raw)).toThrow('Work SI is unavailable for this site.');
+    });
+});
+
 describe('Whole public quotations', () => {
     const quote = (row: (typeof sources)[number]) => row.title + ' — ' + row.description;
     const respond = (answer: string, ids: string[], rows = sources) =>
@@ -251,6 +308,86 @@ describe('Citation passage selection', () => {
         ],
     ])('prefers the quoted passage in %s', (description, answer, expected) => {
         expect(slices(answer, [source(description)])).toEqual([expected]);
+    });
+
+    it.each([
+        [' ', ' ', ''],
+        [' · ', ' ', '🧭 Overview. '],
+        ['  ', '  ', '🧭 Overview. '],
+        ['\t\r\n  ', '\t\r\n  ', '🧭 Overview. '],
+    ])('cites all complete passages including the condition across %j', (join, after, prefix) => {
+        const excerpt = 'Basic export supports PDF and CSV files.' + join + 'Paid only.';
+        const row = source(prefix + excerpt + after + 'Contact us.');
+        const output = JSON.stringify({ answer: '  ' + excerpt + '\n', sources: [row.slug] });
+        const { claims } = groundedAnswer('test', 'v1', [row], output);
+        expect(claims).toEqual([
+            {
+                source: row.slug,
+                path: '/item/clock',
+                digest: digest(row),
+                span: {
+                    field: 'description',
+                    start: prefix.length,
+                    end: prefix.length + excerpt.length,
+                },
+            },
+        ]);
+    });
+
+    it.each([
+        ['🧭 Overview. ', 'Basic export supports PDF and CSV files. Paid only.', ' Contact us.'],
+        ['🧭 Overview. ', 'Reports cover 3.5 hours. · Paid only.', ' Contact us.'],
+        ['🧭。', '可导出 CSV。仅限付费用户。', '联系我们。'],
+    ])('keeps the signed condition and final stop in %s%s%s', (prefix, excerpt, after) => {
+        const row = source(prefix + excerpt + after);
+        const output = JSON.stringify({ answer: excerpt.slice(0, -1), sources: [row.slug] });
+        const { claims } = groundedAnswer('test', 'v1', [row], output);
+        expect(claims[0].span).toEqual({
+            field: 'description',
+            start: prefix.length,
+            end: prefix.length + excerpt.length,
+        });
+    });
+
+    it('prefers a later exact excerpt and keeps context for repeated variants', () => {
+        const answer = 'Exports files. Paid only';
+        const first = answer + '. · ';
+        expect(slices(answer, [source(first + answer + ' · Contact us.')])).toEqual([answer]);
+        const repeated = first + answer + '.';
+        expect(slices(answer, [source(repeated)])).toEqual([repeated]);
+    });
+
+    it('does not join a partial or noncontiguous condition without its final stop', () => {
+        const lead = 'Basic export supports PDF and CSV files.';
+        const row = source(lead + ' Contact us. Paid only.');
+        expect(slices(lead + ' Contact', [row])).toEqual([lead]);
+        expect(slices(lead + ' Paid only', [row])).toEqual([lead]);
+    });
+
+    it('matches consecutive full-width sentences after a supplementary character', () => {
+        const excerpt = '可导出 CSV。仅限付费用户。';
+        expect(slices(excerpt, [source('🧭。' + excerpt + '联系我们。')])).toEqual([excerpt]);
+    });
+
+    it('keeps the whole description across normalized line endings', () => {
+        const description = 'Basic export supports PDF and CSV files.\nPaid only.';
+        expect(slices(description.replace('\n', '\r\n'), [source(description)])).toEqual([
+            description,
+        ]);
+    });
+
+    it('does not join partial or noncontiguous passages', () => {
+        const policy = source('Free trials unavailable. Annual subscriptions renew automatically.');
+        expect(slices('unavailable. Annual subscriptions renew automatically.', [policy])).toEqual([
+            'Annual subscriptions renew automatically.',
+        ]);
+        expect(slices('Free trials unavailable. Annual', [policy])).toEqual([
+            'Free trials unavailable.',
+        ]);
+        const split = source('Basic export supports PDF and CSV files. Contact us. Paid only.');
+        expect(slices('Basic export supports PDF and CSV files. Paid only.', [split])).toEqual([
+            'Basic export supports PDF and CSV files.',
+        ]);
     });
 
     it('keeps the complete description when several sentences are quoted', () => {

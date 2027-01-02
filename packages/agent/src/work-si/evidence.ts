@@ -211,15 +211,29 @@ function passageScore(part: string, excerpt: string, terms: Set<string>) {
     return matches;
 }
 
+function trimmedLines(text: string) {
+    return text
+        .split(/\r\n?|[\n\u2028\u2029]/)
+        .map((line) => line.trim())
+        .join('\n');
+}
+
 /** UTF-16 offsets into the approved description. A span identifies evidence,
  * not a claim that the model quoted the source verbatim. */
 export function citationSpan(source: WorkSiSource, answer: string) {
     const text = source.description;
-    const excerpt = answer.trim();
+    const quote = answer.trim();
+    const excerpt = trimmedLines(quote);
     if (!excerpt || withoutPeriod(text) === withoutPeriod(excerpt)) return wholeDescription(text);
     const terms = words(excerpt);
     let chosen = wholeDescription(text);
     let best = 0;
+    const starts = new Set<number>();
+    const stem = withoutPeriod(quote);
+    function quotedStart(end: number, value: string) {
+        const start = end - value.length;
+        return starts.has(start) && text.startsWith(value, start) ? start : undefined;
+    }
     let from = 0;
     // Keep decimals inside a phrase, and separate a KB
     // summary from the directory entry that precedes it. A full-width stop
@@ -229,10 +243,18 @@ export function citationSpan(source: WorkSiSource, answer: string) {
     )) {
         const part = text.slice(from, boundary.index);
         const passage = { field: 'description' as const, start: from, end: boundary.index };
+        // An exact quote can include a condition in the next sentence. Require
+        // both ends to be passage boundaries before preferring it to word overlap.
+        starts.add(from);
+        const exact = quotedStart(boundary.index, quote);
+        if (exact !== undefined) return { ...passage, start: exact };
         if (part === excerpt) return passage;
-        const matches = passageScore(part, excerpt, terms);
+        // Compare without the final stop but keep it in the signed span.
+        // Keep looking for a later exact quote before accepting this variant.
+        const variant = quotedStart(from + withoutPeriod(part).length, stem);
+        const matches = variant === undefined ? passageScore(part, excerpt, terms) : terms.size + 1;
         // Keep all the context instead of guessing between tied statements.
-        if (matches > best) chosen = passage;
+        if (matches > best) chosen = { ...passage, start: variant ?? from };
         else if (matches === best) chosen = wholeDescription(text);
         best = Math.max(best, matches);
         from = boundary.index + boundary[0].length;
@@ -254,13 +276,7 @@ const publicQuote = (row: WorkSiSource) => row.title + ' — ' + row.description
 // Preserve paraphrases and translated answers. A quoted line may itself appear
 // verbatim inside a different approved description.
 function citationContext(answer: string, selected: WorkSiSource[], evidence: WorkSiSource[]) {
-    const block = (text: string) =>
-        '\n' +
-        text
-            .split(/\r\n?|[\n\u2028\u2029]/)
-            .map((line) => line.trim())
-            .join('\n') +
-        '\n';
+    const block = (text: string) => '\n' + trimmedLines(text) + '\n';
     const body = block(answer);
     const quotes = evidence
         .map((row) => block(publicQuote(row)))
@@ -276,7 +292,8 @@ function citationContext(answer: string, selected: WorkSiSource[], evidence: Wor
     }
     // Complete listing quotes describe their own rows. Other citations use
     // only the remaining prose, even when a quote appears more than once.
-    let prose = body;
+    // Preserve original line separators for exact excerpts without listing quotes.
+    let prose = quotes.length ? body : answer;
     for (const quote of quotes.sort((a, b) => b.length - a.length)) {
         while (prose.includes(quote)) prose = prose.replace(quote, '\n');
     }
@@ -332,15 +349,45 @@ export function groundedAnswer(
 
 export const missing = () => new NotFoundException('Work SI is unavailable for this site.');
 
+interface Consultation {
+    release: string;
+    evidence: { id: string; text: string; url: string }[];
+    audience?: unknown;
+    kind?: unknown;
+    unknowns?: unknown;
+}
+
+function quotation(row: unknown): row is Consultation['evidence'][number] {
+    if (!row || typeof row !== 'object' || Array.isArray(row)) return false;
+    const { id, text, url } = row as Record<string, unknown>;
+    return typeof id === 'string' && typeof text === 'string' && typeof url === 'string';
+}
+
+function uniqueQuotations(rows: unknown) {
+    if (!Array.isArray(rows) || rows.length > 6) return false;
+    const ids = new Set<string>();
+    for (const row of rows) {
+        if (!quotation(row) || ids.has(row.id)) return false;
+        ids.add(row.id);
+    }
+    return true;
+}
+
+function consistentOutcome({ kind, unknowns, evidence }: Consultation) {
+    // Older public quotations have neither SI outcome field.
+    if (kind === undefined && unknowns === undefined) return true;
+    if (kind !== 'public_work' || !Array.isArray(unknowns)) return false;
+    if (evidence.length) return unknowns.length === 0;
+    return unknowns.length === 1 && unknowns[0] === 'no_current_evidence';
+}
+
 function verifiedConsultation(value: unknown, releaseId: string) {
-    const response = value as {
-        release: string;
-        evidence: { id: string; text: string; url: string }[];
-    };
+    const response = value as Consultation | null | undefined;
     if (
         response?.release !== releaseId ||
-        !Array.isArray(response.evidence) ||
-        response.evidence.length > 6
+        (response.audience !== undefined && response.audience !== 'public') ||
+        !uniqueQuotations(response.evidence) ||
+        !consistentOutcome(response)
     )
         throw missing();
 
@@ -357,7 +404,7 @@ export function consultationAnswer(
     const response = verifiedConsultation(raw, releaseId);
     if (!response.evidence.length) return abstention(releaseId);
     const citations = response.evidence.map((row) => {
-        const item = approved.find((candidate) => candidate.slug === row?.id);
+        const item = approved.find((candidate) => candidate.slug === row.id);
         if (!item || row.url !== origin + '/item/' + item.slug || row.text !== publicQuote(item))
             throw missing();
         return {
