@@ -1,4 +1,5 @@
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import type { Dispatch } from 'react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import messages from '../../../messages/en.json';
@@ -7,7 +8,7 @@ const actions = vi.hoisted(() => ({ acceptTerms: vi.fn(), markTermsNoticeSeen: v
 vi.mock('@/app/actions/terms-notice', () => actions);
 vi.mock('@/i18n/navigation', () => ({ Link: () => null }));
 
-import type { PendingTermsDocument } from '@/lib/api/terms';
+import type { PendingTermsDocument, PendingTermsNotice } from '@/lib/api/terms';
 import { TermsUpdateNotice } from './TermsUpdateNotice';
 
 const NOTICE: PendingTermsDocument = {
@@ -23,22 +24,24 @@ const NOTICE: PendingTermsDocument = {
 const DAY = 24 * 60 * 60 * 1000;
 
 /** Stands in for the browser's report of how much of the title is on the screen. */
-let reportVisible: (ratio: number) => void;
+let reportVisible: Dispatch<number>;
 let observed: number;
 /** What the browser finds at the place of the title: the title, or a dialog over it. */
 let isUnderDialog: boolean;
 
 class FakeIntersectionObserver {
-    constructor(callback: (entries: { intersectionRatio: number }[]) => void) {
-        reportVisible = (intersectionRatio) => callback([{ intersectionRatio }]);
+    constructor(callback: Dispatch<{ intersectionRatio: number }[]>) {
+        reportVisible = (intersectionRatio) => {
+            callback([{ intersectionRatio }]);
+        };
     }
     observe() {
         observed += 1;
     }
-    disconnect() {}
+    disconnect = vi.fn();
 }
 
-function show(notice: PendingTermsDocument | null = NOTICE, userId = 'marie') {
+function show(notice: PendingTermsNotice = NOTICE, userId = 'marie') {
     return render(
         <NextIntlClientProvider locale="en" messages={messages} timeZone="America/Los_Angeles">
             <TermsUpdateNotice notice={notice} userId={userId} />
@@ -69,7 +72,7 @@ describe('TermsUpdateNotice', () => {
     it('shows nothing when there is nothing to tell', () => {
         const { container } = show(null);
 
-        expect(container.innerHTML).toBe('');
+        expect(container).toBeEmptyDOMElement();
     });
 
     it('names the day the new Terms apply, the same in every time zone, and links both pages', () => {
@@ -99,15 +102,15 @@ describe('TermsUpdateNotice', () => {
         });
 
         it('cannot be pressed twice while it is being recorded', async () => {
-            let finish = (_answer: { success: boolean }) => {};
-            actions.acceptTerms.mockReturnValue(new Promise((resolve) => (finish = resolve)));
+            const answer = Promise.withResolvers<{ success: boolean }>();
+            actions.acceptTerms.mockReturnValue(answer.promise);
             show();
             fireEvent.click(button('Accept'));
 
             const waiting = await screen.findByRole('button', { name: 'Accepting…' });
             expect(waiting.hasAttribute('disabled')).toBe(true);
-            await act(async () => finish({ success: true }));
-            expect(title()).toBeNull();
+            answer.resolve({ success: true });
+            await waitFor(() => expect(title()).toBeNull());
         });
 
         it.each([
