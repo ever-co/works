@@ -18302,6 +18302,17 @@
             "docsLink": "Guía de configuración",
             "dismiss": "Descartar"
         },
+        "termsNotice": {
+            "title": "Nuestros Términos de Servicio han cambiado",
+            "inForce": "Tus Términos actuales siguen vigentes hasta que aceptes los nuevos, o hasta el {date}.",
+            "read": "Leer los nuevos Términos",
+            "changes": "Qué cambia",
+            "opensInNewTab": "(se abre en una pestaña nueva)",
+            "accept": "Aceptar",
+            "accepting": "Aceptando…",
+            "later": "Más tarde",
+            "failed": "No hemos podido registrar tu aceptación. Inténtalo de nuevo."
+        },
         "modelAccountBanner": {
             "expires": "{name} caduca en {days, plural, =0 {menos de un día} one {# día} many {# de días} other {# días}}.",
             "several": "{count, plural, one {# cuenta de proveedor requiere} many {# de cuentas de proveedor requieren} other {# cuentas de proveedor requieren}} tu atención.",

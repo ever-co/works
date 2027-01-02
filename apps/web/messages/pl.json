@@ -18303,6 +18303,17 @@
             "docsLink": "Instrukcja konfiguracji",
             "dismiss": "Zamknij"
         },
+        "termsNotice": {
+            "title": "Nasz Regulamin uległ zmianie",
+            "inForce": "Twój obecny Regulamin obowiązuje do czasu zaakceptowania nowego lub do {date}.",
+            "read": "Przeczytaj nowy Regulamin",
+            "changes": "Co się zmienia",
+            "opensInNewTab": "(otwiera się w nowej karcie)",
+            "accept": "Akceptuję",
+            "accepting": "Akceptowanie…",
+            "later": "Później",
+            "failed": "Nie udało się zapisać Twojej akceptacji. Spróbuj ponownie."
+        },
         "modelAccountBanner": {
             "expires": "{name} wygaśnie za {days, plural, =0 {mniej niż dzień} one {# dzień} few {# dni} many {# dni} other {# dnia}}.",
             "several": "{count, plural, one {# konto u dostawcy wymaga} few {# konta u dostawców wymagają} many {# kont u dostawców wymaga} other {# konta u dostawców wymaga}} uwagi.",

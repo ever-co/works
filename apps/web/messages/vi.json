@@ -18303,6 +18303,17 @@
             "docsLink": "Hướng dẫn thiết lập",
             "dismiss": "Đóng"
         },
+        "termsNotice": {
+            "title": "Điều khoản Dịch vụ của chúng tôi đã thay đổi",
+            "inForce": "Điều khoản hiện tại của bạn vẫn có hiệu lực cho đến khi bạn chấp nhận điều khoản mới, hoặc đến {date}.",
+            "read": "Đọc Điều khoản mới",
+            "changes": "Những thay đổi",
+            "opensInNewTab": "(mở trong thẻ mới)",
+            "accept": "Chấp nhận",
+            "accepting": "Đang chấp nhận…",
+            "later": "Để sau",
+            "failed": "Chúng tôi không thể ghi nhận việc bạn chấp nhận. Vui lòng thử lại."
+        },
         "modelAccountBanner": {
             "expires": "{name} sẽ hết hạn {days, plural, =0 {trong chưa đầy một ngày} other {sau # ngày}}.",
             "several": "{count, plural, other {# tài khoản nhà cung cấp}} cần bạn kiểm tra.",

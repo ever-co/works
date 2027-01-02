@@ -18302,6 +18302,17 @@
             "docsLink": "Guide de configuration",
             "dismiss": "Fermer"
         },
+        "termsNotice": {
+            "title": "Nos Conditions d'utilisation ont changé",
+            "inForce": "Vos Conditions actuelles restent en vigueur jusqu'à ce que vous acceptiez les nouvelles, ou jusqu'au {date}.",
+            "read": "Lire les nouvelles Conditions",
+            "changes": "Ce qui change",
+            "opensInNewTab": "(s’ouvre dans un nouvel onglet)",
+            "accept": "Accepter",
+            "accepting": "Acceptation…",
+            "later": "Plus tard",
+            "failed": "Nous n'avons pas pu enregistrer votre acceptation. Veuillez réessayer."
+        },
         "modelAccountBanner": {
             "expires": "{name} expire dans {days, plural, =0 {moins d’un jour} one {# jour} many {# de jours} other {# jours}}.",
             "several": "{count, plural, one {# compte fournisseur demande} many {# de comptes fournisseur demandent} other {# comptes fournisseur demandent}} votre attention.",

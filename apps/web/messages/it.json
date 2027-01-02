@@ -18303,6 +18303,17 @@
             "docsLink": "Guida alla configurazione",
             "dismiss": "Chiudi"
         },
+        "termsNotice": {
+            "title": "I nostri Termini di Servizio sono cambiati",
+            "inForce": "I tuoi Termini attuali restano in vigore finché non accetti quelli nuovi, o fino a questa data: {date}.",
+            "read": "Leggi i nuovi Termini",
+            "changes": "Cosa cambia",
+            "opensInNewTab": "(si apre in una nuova scheda)",
+            "accept": "Accetta",
+            "accepting": "Accettazione in corso…",
+            "later": "Più tardi",
+            "failed": "Non è stato possibile registrare la tua accettazione. Riprova."
+        },
         "modelAccountBanner": {
             "expires": "{name} scade tra {days, plural, =0 {meno di un giorno} one {# giorno} many {# di giorni} other {# giorni}}.",
             "several": "{count, plural, one {# account presso un provider richiede} many {# di account presso i provider richiedono} other {# account presso i provider richiedono}} la tua attenzione.",
