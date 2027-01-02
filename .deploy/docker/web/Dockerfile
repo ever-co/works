@@ -108,7 +108,7 @@ COPY --from=builder /app/out/full/ .
 # runner stage already copies with public/.
 COPY --from=builder /app/docs ./docs
 # `true` skips the type check inside `next build` (about 20 minutes on a CI server node). Only for an
-# image that is never published, when another job type-checks the same commit. Never set it for a release.
+# image that is never published, never for stage, production or a release.
 ARG WEB_BUILD_SKIP_TYPE_CHECK=false
 ENV WEB_BUILD_SKIP_TYPE_CHECK=$WEB_BUILD_SKIP_TYPE_CHECK
 # Build the apps

@@ -107,7 +107,7 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
     output: BUILD_OUTPUT as NextConfig['output'],
     // Off unless a build asks for it: only for an image that is tested and thrown away, when another
-    // job type-checks the same commit (egress-audit.yml on a push; k8s-build.yml checks the types).
+    // job type-checks the code before it ships (egress-audit.yml on develop; see k8s-build.yml).
     typescript: { ignoreBuildErrors: process.env.WEB_BUILD_SKIP_TYPE_CHECK === 'true' },
     // Keep the proxy's validated request-origin rewrite intact. Without this,
     // Next normalizes next-intl's rewrite back to its internal `localhost`
