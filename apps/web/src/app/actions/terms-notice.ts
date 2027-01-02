@@ -1,5 +1,6 @@
 'use server';
 
+import { refresh } from 'next/cache';
 import type { TermsAcceptanceClaim } from '@/lib/api/auth';
 import { termsAPI } from '@/lib/api/terms';
 
@@ -24,9 +25,12 @@ export async function acceptTerms({
 }: TermsAcceptanceClaim): Promise<{ success: boolean }> {
     try {
         await termsAPI.accept({ documentId, version, sha256, locale });
-        return { success: true };
     } catch (error) {
         console.error('Failed to record the acceptance of the new Terms:', error);
         return { success: false };
     }
+    // The dashboard layout stays in this visitor's router cache with the notice in it: going back
+    // to it from a page outside the dashboard would show the accepted notice again.
+    refresh();
+    return { success: true };
 }
