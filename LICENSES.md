@@ -15,7 +15,7 @@ Some files and folders state their own license (for example fonts, icons and cod
 
 Versions of this software released before 1 January 2027 were published under the GNU Affero General Public License, version 3 (AGPL-3.0). They stay available under that license.
 
-### Paid plans
+## Paid plans
 
 The software is free. When you host an App (such as Ever Gauzy or Ever Teams) yourself, its members and companies are unlimited, with or without a plan. You pay only for your own servers.
 
