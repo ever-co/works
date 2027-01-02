@@ -41,13 +41,13 @@
 		"@ever-works/plugin": "workspace:*"
 	},
 	"dependencies": {
-		"jose": "^6.3.0",
+		"jose": "^6.3.2",
 		"openid-client": "^6.9.1"
 	},
 	"devDependencies": {
 		"@ever-works/plugin": "workspace:*",
-		"@types/node": "^26.6.11",
-		"ajv": "^8.20.0",
+		"@types/node": "^26.6.12",
+		"ajv": "^8.21.0",
 		"ajv-formats": "^3.0.1",
 		"tsup": "^9.0.0",
 		"typescript": "^5.9.3",

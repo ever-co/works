@@ -24,7 +24,7 @@
     "devDependencies": {
         "@types/fs-extra": "^11.0.4",
         "@types/inquirer": "^9.0.9",
-        "@types/node": "^26.6.11",
+        "@types/node": "^26.6.12",
         "esbuild": "^0.28.2",
         "typescript": "^5.9.3",
         "vitest": "^5.1.2"

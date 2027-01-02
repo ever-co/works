@@ -64,14 +64,14 @@
 		"test:coverage": "vitest run --coverage"
 	},
 	"devDependencies": {
-		"@types/node": "^26.6.11",
+		"@types/node": "^26.6.12",
 		"tsup": "^9.0.0",
 		"typescript": "^5.9.3",
 		"vitest": "^5.1.2"
 	},
 	"peerDependencies": {},
 	"dependencies": {
-		"@ever-co/connect-contracts": "1.0.0-rc.8"
+		"@ever-co/connect-contracts": "1.0.0-rc.10"
 	},
 	"publishConfig": {
 		"access": "public"

@@ -37,7 +37,7 @@
 	},
 	"devDependencies": {
 		"@ever-works/contracts": "workspace:*",
-		"@types/node": "^26.6.11",
+		"@types/node": "^26.6.12",
 		"@vitest/coverage-v8": "^5.1.2",
 		"happy-dom": "^21.0.4",
 		"tsup": "^9.0.0",
