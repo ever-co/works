@@ -234,6 +234,7 @@ export class SiteRegistry {
     }
 
     token(profile: Profile) {
+        if (this.env.WORK_SI_ENABLED !== 'true') return;
         const value = this.env[profile.tokenEnv];
         return value && value.length >= 32 ? value : undefined;
     }

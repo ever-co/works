@@ -161,12 +161,19 @@ export class WorkSiRuntime {
         binding: Binding,
         profile: Binding['profiles'][number],
         operation: string,
+        actor: string,
+        recheck: () => void,
     ) {
+        await this.checkManager(binding, actor);
+        recheck();
         const deployment = await this.gateway.provision(profile, binding.workId, operation);
+        await this.checkManager(binding, actor);
+        recheck();
         if (deployment.status === 'pending') return undefined;
         if (deployment.status !== 'ready')
             throw new ServiceUnavailableException('Model provisioning failed.');
         const probe = await this.gateway.inspect(profile, deployment.id);
+        recheck();
         if (probe.status !== 'ready') throw new ConflictException('Model is not ready.');
         return deployment;
     }
@@ -194,7 +201,9 @@ export class WorkSiRuntime {
         const binding = this.binding(work);
         const request = activated(input);
         const profile = binding.profiles.find((row) => row.id === request.profile);
-        if (!profile || !this.registry.token(profile)) throw missing();
+        if (!profile) throw missing();
+        // Keep one authority for the whole attempt, including a replay or a pending reply.
+        const recheck = this.profileGuard(binding, profile, 'directory-answer-v1');
         this.requireCapability(binding, profile.id, 'directory-answer-v1');
         const operation = digest([
             binding.scope,
@@ -207,6 +216,7 @@ export class WorkSiRuntime {
         const current = await this.head(binding);
         if (current.release?.operation === operation) {
             await this.checkManager(binding, actor);
+            recheck();
             return { status: 'ready' as const, id: current.release.id };
         }
         if (request.revision !== current.revision) throw stale();
@@ -223,12 +233,8 @@ export class WorkSiRuntime {
         const selected = new Set(request.slugs);
         const sources = preview.sources.filter((source) => selected.has(source.slug));
         if (sources.length !== selected.size) throw bad();
-        await this.checkManager(binding, actor);
-        const deployment = await this.readyDeployment(binding, profile, operation);
-        if (!deployment) {
-            await this.checkManager(binding, actor);
-            return { status: 'pending' as const };
-        }
+        const deployment = await this.readyDeployment(binding, profile, operation, actor, recheck);
+        if (!deployment) return { status: 'pending' as const };
         const knowledge = await this.revalidatePublication(
             binding,
             request,
@@ -236,6 +242,7 @@ export class WorkSiRuntime {
             selected,
             actor,
         );
+        recheck();
         const id = randomUUID();
         await this.store.publish(binding, this.registry.signingKey!, current.revision, {
             id,
@@ -274,6 +281,14 @@ export class WorkSiRuntime {
     private dispatchGuard(binding: Binding, head: Head, schema: WorkSchema) {
         const profile = binding.profiles.find((row) => row.id === head.release?.profile);
         if (!profile) throw missing();
+        return this.profileGuard(binding, profile, schema);
+    }
+
+    private profileGuard(
+        binding: Binding,
+        profile: Binding['profiles'][number],
+        schema: WorkSchema,
+    ) {
         const delegated = schema === 'public-evidence-v1';
         const grant = this.registry.dispatchGrant(binding, profile, delegated);
         if (!grant) throw missing();

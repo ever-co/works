@@ -8,6 +8,7 @@ import { HostedModelGateway } from './gateway';
 import { WorkSiRuntime } from './runtime';
 import { ReleaseStore } from './store';
 import { compareSources } from './comparison';
+import { planWorkSi } from '../model-routing/model-route-planner.rules';
 
 const origin = 'https://directory.example.com';
 const endpoint = 'https://api.example.com/api/work-si/ask';
@@ -230,6 +231,122 @@ describe('Hosted Work SI', () => {
             'no access',
         );
         expect((await runtime.status(work)).release).toBeUndefined();
+    });
+
+    function activationFixture() {
+        const settings = { ...env };
+        const site = new SiteRegistry(settings);
+        const plan = jest.fn(planWorkSi);
+        const client = new WorkSiRuntime(
+            site,
+            store,
+            new HostedModelGateway(site, post),
+            () => Promise.resolve(work),
+            () => Promise.resolve(work),
+            { planWorkSi: plan },
+        );
+        return { client, settings, plan };
+    }
+
+    it.each([
+        { during: 'preview', loss: 'grant', calls: 0 },
+        { during: 'preview', loss: 'capability', calls: 0 },
+        { during: 'preview', loss: 'enablement', calls: 0 },
+        { during: 'provision', loss: 'grant', calls: 1 },
+        { during: 'provision', loss: 'owner', calls: 1 },
+        { during: 'provision', loss: 'capability', calls: 1 },
+        { during: 'pending', loss: 'grant', calls: 1 },
+        { during: 'inspection', loss: 'grant', calls: 2 },
+        { during: 'publication', loss: 'capability', calls: 2 },
+        { during: 'publication', loss: 'grant', calls: 2 },
+    ])('stops activation on loss of $loss during $during', async ({ during, loss, calls }) => {
+        const { client, settings, plan } = activationFixture();
+        function change(stage: string) {
+            if (stage !== during) return;
+            if (loss === 'capability') plan.mockReturnValue(false);
+            if (loss === 'grant') settings.WORK_SI_TOKEN_PILOT = 'z'.repeat(40);
+            if (loss === 'enablement') settings.WORK_SI_ENABLED = 'false';
+            if (loss === 'owner') work.userId = 'replacement';
+        }
+        post.mockImplementationOnce(() => {
+            change('provision');
+            change('pending');
+            return Promise.resolve(
+                Response.json(during === 'pending' ? { ...model, status: 'pending' } : model),
+            );
+        }).mockImplementationOnce(() => {
+            change('inspection');
+            return Promise.resolve(Response.json(model));
+        });
+        let reads = 0;
+        await expect(
+            client.activate(work, 'manager', grant, () => {
+                change(++reads === 1 ? 'preview' : 'publication');
+                return Promise.resolve(seed);
+            }),
+        ).rejects.toMatchObject({ status: loss === 'capability' ? 503 : 404 });
+        expect(post).toHaveBeenCalledTimes(calls);
+        for (const [, init] of post.mock.calls) {
+            expect(init.headers.Authorization).toBe('Bearer ' + env.WORK_SI_TOKEN_PILOT);
+        }
+        expect(await db.getRepository(WorkSiRelease).count()).toBe(0);
+    });
+
+    it('checks the same grant after a replay read without provisioning or replacing the release', async () => {
+        const { client, settings } = activationFixture();
+        const active = await activate();
+        const read = store.read.bind(store);
+        jest.spyOn(store, 'read').mockImplementationOnce(async (...args) => {
+            const head = await read(...args);
+            settings.WORK_SI_TOKEN_PILOT = '';
+            return head;
+        });
+        await expect(
+            client.activate(work, 'manager', grant, () => Promise.resolve(seed)),
+        ).rejects.toMatchObject({ status: 404 });
+        expect(await activate()).toEqual(active);
+        expect(post).toHaveBeenCalledTimes(2);
+    });
+
+    it('keeps the active release and its budget on refusal and retries the same operation', async () => {
+        const { client, settings } = activationFixture();
+        const active = await activate();
+        await runtime.visitor(origin, query);
+        const retry = () =>
+            client.activate(work, 'manager', { ...grant, revision: 1 }, () =>
+                Promise.resolve(seed),
+            );
+        post.mockImplementationOnce(() => {
+            settings.WORK_SI_TOKEN_PILOT = 'z'.repeat(40);
+            return Promise.resolve(Response.json(model));
+        });
+        await expect(retry()).rejects.toMatchObject({ status: 404 });
+        expect(post).toHaveBeenCalledTimes(4);
+        expect(await runtime.status(work)).toMatchObject({
+            revision: 1,
+            release: { id: active.id, remaining: 1 },
+        });
+        settings.WORK_SI_TOKEN_PILOT = env.WORK_SI_TOKEN_PILOT;
+        const next = await retry();
+        expect(next.status).toBe('ready');
+        expect(await retry()).toEqual(next);
+        expect(post).toHaveBeenCalledTimes(6);
+        const operation = post.mock.calls[3][1].headers['Idempotency-Key'];
+        expect(operation).toMatch(/^[a-f0-9]{64}$/);
+        expect(post.mock.calls[4][1].headers['Idempotency-Key']).toBe(operation);
+    });
+
+    it('blocks new reservations after disablement and still allows manager withdrawal', async () => {
+        const { client, settings } = activationFixture();
+        await activate();
+        settings.WORK_SI_ENABLED = 'false';
+        await expect(client.visitor(origin, query)).rejects.toMatchObject({ status: 404 });
+        expect(post).toHaveBeenCalledTimes(2);
+        expect((await store.read(client.binding(work), env.WORK_SI_SIGNING_KEY)).calls).toBe(0);
+        await expect(client.revoke(work, 'manager', { revision: 1 })).resolves.toEqual({
+            status: 'revoked',
+        });
+        expect(await runtime.availableEndpoint(work)).toBeUndefined();
     });
 
     it('rejects unknown schemas and unconfirmed or mismatched payers before provisioning', () => {
