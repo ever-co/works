@@ -78,9 +78,7 @@ describe('TermsController: new Terms for an existing account', () => {
             throw new BadRequestException('not required');
         });
 
-        await expect(controller.accept(MARIE, { terms: [CLAIM] })).rejects.toThrow(
-            'not required',
-        );
+        await expect(controller.accept(MARIE, { terms: [CLAIM] })).rejects.toThrow('not required');
         expect(termsAcceptance.record).not.toHaveBeenCalled();
     });
 

@@ -13,7 +13,9 @@ describe('TermsAcceptanceService.assertClaimsAreRequired', () => {
     };
 
     it('takes the documents required now, as the API names them for a language', () => {
-        expect(() => service.assertClaimsAreRequired([claimOf('en'), claimOf('pt-BR')])).not.toThrow();
+        expect(() =>
+            service.assertClaimsAreRequired([claimOf('en'), claimOf('pt-BR')]),
+        ).not.toThrow();
     });
 
     it('refuses the published document of another product', () => {
