@@ -92,6 +92,7 @@ export * from './repositories/organization-member.repository';
 // Notifications v2 (EW-650 / EW-663 / EW-664) — email + multi-channel
 // + per-user preference repositories.
 export * from './repositories/tenant-email-address.repository';
+export * from './repositories/terms-notice-seen.repository';
 export * from './repositories/agent-email-assignment.repository';
 export * from './repositories/email-conversation.repository';
 export * from './repositories/email-message.repository';
