@@ -25,6 +25,8 @@ const PRIVACY: RequiredDocument = {
     locale: 'en',
 };
 
+const GERMAN_TERMS: RequiredDocument = { ...TERMS, sha256: 'd'.repeat(64), locale: 'de' };
+
 const acceptanceOf = (version: string, documentId = TERMS.documentId) =>
     ({ documentId, version, sha256: 'c'.repeat(64) }) as AcceptanceRecord;
 
@@ -39,6 +41,7 @@ describe('TermsNoticeService', () => {
     let person: { createdAt: Date; isAnonymous: boolean } | null;
     let accepted: AcceptanceRecord[];
     let seen: Map<string, Date>;
+    let germanTerms: RequiredDocument;
     let service: TermsNoticeService;
 
     const keyOf = ({ userId, documentId, version }: TermsNoticeKey) =>
@@ -50,8 +53,12 @@ describe('TermsNoticeService', () => {
         person = { createdAt: new Date('2026-10-01T10:00:00.000Z'), isAnonymous: false };
         accepted = [];
         seen = new Map();
+        germanTerms = GERMAN_TERMS;
         const termsAcceptance = {
-            getRequiredDocuments: () => [TERMS, PRIVACY],
+            getRequiredDocuments: (locale?: string) => {
+                const terms = locale === 'de' ? germanTerms : TERMS;
+                return [terms, PRIVACY];
+            },
             history: () => Promise.resolve(accepted),
         };
         const users = { findById: () => Promise.resolve(person) };
@@ -106,6 +113,13 @@ describe('TermsNoticeService', () => {
             process.env.TERMS_UPDATE_NOTICE_VERSION = '1.3.0';
 
             await expect(service.pendingFor(MARIE)).resolves.toEqual([]);
+        });
+
+        it('tells people in their language, or in English while that translation is behind', async () => {
+            await expect(service.pendingFor(MARIE, 'de')).resolves.toMatchObject([GERMAN_TERMS]);
+
+            germanTerms = { ...GERMAN_TERMS, version: '1.1.0' };
+            await expect(service.pendingFor(MARIE, 'de')).resolves.toMatchObject([TERMS]);
         });
 
         it('stops once the person accepted this version', async () => {

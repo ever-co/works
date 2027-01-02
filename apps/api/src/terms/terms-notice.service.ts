@@ -122,11 +122,14 @@ export class TermsNoticeService implements OnModuleInit {
         return document ? { document, settings } : null;
     }
 
+    /** In the person's language, or in English while that translation still is of another version. */
     private publishedDocument(version: string, locale?: string): RequiredDocument | null {
-        const published = this.termsAcceptance
-            .getRequiredDocuments(locale)
-            .find(({ documentId }) => documentId === TERMS_DOCUMENT_ID);
-        return published?.version === version ? published : null;
+        const inTheirLanguage = this.termsAcceptance.getRequiredDocuments(locale);
+        const inEnglish = this.termsAcceptance.getRequiredDocuments('en');
+        const published = [...inTheirLanguage, ...inEnglish].find(
+            (document) => document.documentId === TERMS_DOCUMENT_ID && document.version === version,
+        );
+        return published ?? null;
     }
 
     /**
