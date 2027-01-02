@@ -337,6 +337,9 @@ export class EntityBackupCollector implements BackupCollector {
             query: {
                 entity: file.entity,
                 equals,
+                ...(file.entity === 'Conversation'
+                    ? { conversationTenantId: context.scope.tenantId }
+                    : {}),
                 ...(within ? { within } : {}),
                 ...(trim ? { trim } : {}),
                 ...(matchesNothing ? { matchesNothing: true } : {}),
