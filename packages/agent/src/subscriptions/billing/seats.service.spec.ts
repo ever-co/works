@@ -389,6 +389,22 @@ describe('SeatsService on the Unlimited plan', () => {
         await expect(h.service.assertSeatAvailable('owner-1')).resolves.toBeUndefined();
     });
 
+    it('names no seat number and no Organization rule while subscriptions are disabled', async () => {
+        const h = makeHarness({
+            subscription: onUnlimitedPlan(0),
+            members: 60,
+            subscriptionsEnabled: false,
+        });
+
+        expect(await h.service.getSeats('owner-1')).toMatchObject({
+            included: null,
+            allowance: null,
+            available: null,
+            unlimitedForOneOrganization: false,
+        });
+        expect(h.organizationRepository.countByTenantId).not.toHaveBeenCalled();
+    });
+
     it('leaves the limit of every other plan alone, and does not count its Organizations', async () => {
         const h = makeHarness({ members: 25, agents: 0, organizations: 1 });
 

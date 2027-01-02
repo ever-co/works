@@ -133,9 +133,9 @@ export class SeatsService {
 
         const included = this.seatsIncludedFor(plan);
         const purchased = Math.max(0, subscription?.seats ?? 0);
-        const unlimitedForOneOrganization = plan
-            ? await this.isUnlimitedForOneOrganization(plan, userId)
-            : false;
+        const countsSeats = Boolean(plan) && included !== null;
+        const unlimitedForOneOrganization =
+            countsSeats && (await this.isUnlimitedForOneOrganization(plan, userId));
         const hasNoLimit = included === null || unlimitedForOneOrganization;
         const allowance = hasNoLimit ? null : included + purchased;
 
