@@ -29,7 +29,7 @@ const RECORD = {
 };
 
 describe('TermsController: new Terms for an existing account', () => {
-    const termsAcceptance = { assertClaimsArePublished: jest.fn(), record: jest.fn() };
+    const termsAcceptance = { assertClaimsAreRequired: jest.fn(), record: jest.fn() };
     const notice = { pendingFor: jest.fn(), markSeen: jest.fn() };
     const controller = new TermsController(termsAcceptance as never, notice as never);
 
@@ -73,13 +73,13 @@ describe('TermsController: new Terms for an existing account', () => {
         ]);
     });
 
-    it('records nothing for a text that was never published', async () => {
-        termsAcceptance.assertClaimsArePublished.mockImplementation(() => {
-            throw new BadRequestException('never published');
+    it('records nothing for a document that is not required now', async () => {
+        termsAcceptance.assertClaimsAreRequired.mockImplementation(() => {
+            throw new BadRequestException('not required');
         });
 
         await expect(controller.accept(MARIE, { terms: [CLAIM] })).rejects.toThrow(
-            'never published',
+            'not required',
         );
         expect(termsAcceptance.record).not.toHaveBeenCalled();
     });

@@ -118,11 +118,11 @@ export class TermsController {
     @UseGuards(SessionOnlyGuard)
     @ApiBearerAuth('JWT-auth')
     @ApiOperation({
-        summary: 'Record that the signed-in person accepts published legal documents',
+        summary: 'Record that the signed-in person accepts legal documents required now',
         description: 'A repeated call answers the acceptance on file.',
     })
     @ApiResponse({ status: 201, description: 'What is on file, one entry per document.' })
-    @ApiResponse({ status: 400, description: 'A document does not match published text.' })
+    @ApiResponse({ status: 400, description: 'A document is not one that is required now.' })
     @ApiResponse({ status: 403, description: 'Not a signed-in session.' })
     async accept(
         @CurrentUser() auth: AuthenticatedUser,
@@ -130,7 +130,7 @@ export class TermsController {
         @Ip() ip?: string,
         @Headers('user-agent') userAgent?: string,
     ): Promise<AcceptedTermsDocument[]> {
-        this.termsAcceptanceService.assertClaimsArePublished(body.terms);
+        this.termsAcceptanceService.assertClaimsAreRequired(body.terms);
         const records = await this.termsAcceptanceService.record(auth.userId, body.terms, {
             method: 'api',
             ip: ip ?? null,
