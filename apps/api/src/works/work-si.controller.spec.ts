@@ -1,5 +1,5 @@
 import 'reflect-metadata';
-import { randomBytes, createHash } from 'node:crypto';
+import { randomBytes, createHash, randomUUID } from 'node:crypto';
 import { checkTraining } from '../../test/fixtures/work-si-training';
 import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
@@ -380,6 +380,36 @@ it('migrates, publishes, serves and revokes across the anonymous and authenticat
                 },
             ],
         });
+        const requests = [randomUUID(), randomUUID()];
+        for (const id of requests) {
+            const response = await fetch(manifestUrl + '?request_id=' + id, {
+                headers: { origin },
+            });
+            expect(response.status).toBe(200);
+            expect(response.headers.get('cache-control')).toBe('no-store');
+            expect(response.headers.get('access-control-allow-origin')).toBe(origin);
+            expect(response.headers.has('access-control-allow-credentials')).toBe(false);
+            expect(await response.json()).toEqual({ ...discovery, request_id: id });
+        }
+        for (const invalid of [
+            '',
+            'bad',
+            'A1223344-5566-4788-99aa-bbccddeeff00',
+            'a1223344-5566-5788-99aa-bbccddeeff00',
+            randomUUID() + '%0A',
+        ]) {
+            const response = await fetch(manifestUrl + '?request_id=' + invalid, {
+                headers: { origin },
+            });
+            expect(response.status).toBe(400);
+        }
+        const bound = manifestUrl + '?request_id=' + requests[0];
+        const repeated = bound + '&request_id=' + requests[1];
+        const duplicate = await fetch(repeated, { headers: { origin } });
+        expect(duplicate.status).toBe(400);
+        expect(await duplicate.json()).toMatchObject({ message: 'Invalid manifest request ID.' });
+        expect((await fetch(repeated, { headers: machineHeaders })).status).toBe(403);
+        expect((await fetch(bound, { headers: machineHeaders })).status).toBe(403);
         expect((await fetch(manifestUrl, { headers: { origin, ...member } })).status).toBe(403);
         expect(
             (await fetch(manifestUrl, { headers: { origin: 'https://other.example.com' } })).status,
@@ -418,6 +448,8 @@ it('migrates, publishes, serves and revokes across the anonymous and authenticat
         ).toBe(200);
         expect((await ask()).status).toBe(404);
         expect((await fetch(manifestUrl, { headers: { origin } })).status).toBe(404);
+        expect((await fetch(bound, { headers: { origin } })).status).toBe(404);
+        expect((await fetch(repeated, { headers: { origin } })).status).toBe(400);
         expect((await fetch(admin + '/consultation', { headers: member })).status).toBe(404);
         expect((await fetch(admin + '/feedback', { headers: member })).status).toBe(404);
     } finally {

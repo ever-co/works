@@ -1,4 +1,5 @@
 import {
+    BadRequestException,
     Body,
     Controller,
     Get,
@@ -8,6 +9,7 @@ import {
     Param,
     Post,
     Put,
+    Query,
     Req,
     UseGuards,
     ForbiddenException,
@@ -240,15 +242,30 @@ export class WorkSiVisitorController {
     @Header('Cache-Control', 'no-store')
     @Header('Vary', 'Origin')
     @Throttle({ long: { limit: 30, ttl: 60000 } })
-    manifest(
+    async manifest(
         @Headers('origin') origin: string,
         @Headers('authorization') authorization: string,
         @Headers('cookie') cookie: string,
         @Headers('x-api-key') key?: string,
+        @Query('request_id') requestId?: unknown,
     ) {
         if (!origin || authorization || cookie || key)
             throw new ForbiddenException('Use anonymous directory discovery.');
-        return this.si.manifest(origin);
+        // Readers bind each lookup to a new public UUID. An old cached
+        // response must never confirm a later request. Keep the unbound
+        // response shape for existing callers during the rollout.
+        if (
+            requestId !== undefined &&
+            (typeof requestId !== 'string' ||
+                requestId.length !== 36 ||
+                !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(
+                    requestId,
+                ))
+        ) {
+            throw new BadRequestException('Invalid manifest request ID.');
+        }
+        const current = await this.si.manifest(origin);
+        return requestId === undefined ? current : { ...current, request_id: requestId };
     }
 
     @Public()
