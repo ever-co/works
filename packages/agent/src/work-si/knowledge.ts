@@ -142,19 +142,19 @@ export function withSummaries(
     );
     const bySlug = new Map(summaries.map((row) => [row.slug, row]));
     return sources.flatMap((source) => {
+        if (!publicSourceText(source.title + ' ' + source.description)) return [];
         const summary = bySlug.get(source.slug);
         // A missing, future, revoked or expired correction must not resurrect stale facts.
         if (required.has(source.slug) && !summary?.correctedAt) return [];
         if (!summary) return [source];
-        return [
-            {
-                ...source,
-                description: summary.correctedAt
-                    ? summary.text
-                    : publicPrefix(source.description, 600) +
-                      ' · ' +
-                      publicPrefix(summary.text, 600),
-            },
-        ];
+
+        // Keep the historical proof intact. Validate its visible prefix separately.
+        if (summary.correctedAt && summary.text.length > 600) return [];
+        const text = summary.correctedAt ? summary.text : publicPrefix(summary.text, 600);
+        if (!publicSourceText(text)) return [];
+        const description = summary.correctedAt
+            ? text
+            : publicPrefix(source.description, 600) + ' · ' + text;
+        return [{ ...source, description }];
     });
 }

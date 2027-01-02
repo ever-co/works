@@ -11,7 +11,8 @@ export function publicSourceText(text: string) {
 }
 
 /** Keep the public UTF-16 limit without ending on half a supplementary character.
- * A stored KB proof may already stop at the leading surrogate. */
+ * Validate source text first. A stored KB proof can end on the leading
+ * surrogate of a valid pair, so validate its visible prefix after clipping. */
 export function publicPrefix(text: string, limit: number) {
     const last = text.charCodeAt(limit - 1);
     return text.slice(0, last >= 0xd800 && last <= 0xdbff ? limit - 1 : limit);
