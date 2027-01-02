@@ -12562,6 +12562,7 @@
                     "applyDraft": "Diesen Namen und diese Beschreibung verwenden",
                     "manage": "Modell und Quellen verwalten",
                     "profile": "Freigegebene Infrastruktur",
+                    "profileScope": "Diese Auswahl gilt nur für die Inferenz. Ob sich das Modell herunterladen und offline wiederherstellen lässt, wurde nicht geprüft. Das Training erfordert eine separate Genehmigung.",
                     "review": "Verzeichnisquellen prüfen",
                     "active": "{count, plural, one {# freigegebener Eintrag} other {# freigegebene Einträge}} · {remaining, plural, one {# Anfrage übrig} other {# Anfragen übrig}}",
                     "approve": "Geben Sie nur öffentliche Informationen frei. Besucher können den ausgewählten Text sehen. Das Aktivieren eines Modells kann Rechenkosten verursachen und erlaubt bis zu {limit} Anfragen für dieses Release. Es startet kein Training.",

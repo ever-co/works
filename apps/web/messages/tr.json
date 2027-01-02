@@ -12179,6 +12179,7 @@
                     "applyDraft": "Bu adı ve açıklamayı kullan",
                     "manage": "Modeli ve kaynakları yönet",
                     "profile": "Onaylı altyapı",
+                    "profileScope": "Bu seçim yalnızca çıkarım içindir. Modelin indirilebildiği veya çevrimdışı geri yüklenebildiği doğrulanmadı. Eğitim için ayrı onay gerekir.",
                     "review": "Dizin kaynaklarını incele",
                     "active": "{count, plural, one {# onaylı öğe} other {# onaylı öğe}} · {remaining, plural, one {# istek kaldı} other {# istek kaldı}}",
                     "approve": "Yalnızca herkese açık bilgileri onaylayın. Ziyaretçiler seçilen metni görebilir. Bir modeli etkinleştirmek işlem ücretlerine yol açabilir ve bu sürümde en fazla {limit} isteğe izin verir. Eğitim başlatmaz.",

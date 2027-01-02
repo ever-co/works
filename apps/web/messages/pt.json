@@ -12179,6 +12179,7 @@
                     "applyDraft": "Usar este nome e esta descrição",
                     "manage": "Gerenciar modelo e fontes",
                     "profile": "Infraestrutura aprovada",
+                    "profileScope": "Esta escolha vale apenas para inferência. A possibilidade de baixar o modelo ou restaurá-lo offline não foi verificada. O treinamento exige aprovação separada.",
                     "review": "Revisar fontes do diretório",
                     "active": "{count, plural, one {# item aprovado} other {# itens aprovados}} · {remaining, plural, one {# solicitação restante} other {# solicitações restantes}}",
                     "approve": "Aprove somente informações públicas. Os visitantes podem ver o texto selecionado. Ativar um modelo pode gerar cobranças de computação e permite até {limit} solicitações nesta versão. Isso não inicia nenhum treinamento.",

@@ -12179,6 +12179,7 @@
                     "applyDraft": "Użyj tej nazwy i opisu",
                     "manage": "Zarządzaj modelem i źródłami",
                     "profile": "Zatwierdzona infrastruktura",
+                    "profileScope": "Ten wybór dotyczy tylko wnioskowania. Nie sprawdzono, czy model można pobrać lub odtworzyć offline. Trenowanie wymaga osobnej zgody.",
                     "review": "Przejrzyj źródła katalogu",
                     "active": "{count, plural, one {# zatwierdzony element} few {# zatwierdzone elementy} many {# zatwierdzonych elementów} other {# zatwierdzonego elementu}} · {remaining, plural, one {pozostało # żądanie} few {pozostały # żądania} many {pozostało # żądań} other {pozostało # żądania}}",
                     "approve": "Zatwierdzaj tylko informacje publiczne. Odwiedzający widzą zaznaczony tekst. Aktywacja modelu może wiązać się z opłatami za moc obliczeniową i pozwala na maksymalnie {limit} żądań w tym wydaniu. Nie uruchamia trenowania.",

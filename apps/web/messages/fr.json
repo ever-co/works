@@ -12562,6 +12562,7 @@
                     "applyDraft": "Utiliser ce nom et cette description",
                     "manage": "Gérer le modèle et les sources",
                     "profile": "Infrastructure approuvée",
+                    "profileScope": "Ce choix concerne uniquement l’inférence. La possibilité de télécharger le modèle ou de le restaurer hors ligne n’a pas été vérifiée. L’entraînement nécessite une approbation distincte.",
                     "review": "Examiner les sources de l’annuaire",
                     "active": "{count, plural, one {# élément approuvé} other {# éléments approuvés}} · {remaining, plural, one {# requête restante} other {# requêtes restantes}}",
                     "approve": "N’approuvez que des informations publiques. Les visiteurs peuvent voir le texte sélectionné. L’activation d’un modèle peut entraîner des frais de calcul et autorise jusqu’à {limit} requêtes sur cette version. Elle ne lance pas d’entraînement.",
