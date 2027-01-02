@@ -19,15 +19,15 @@ const OUTLINE = 'border border-border dark:border-border-dark';
  * member gets no summary and the page shows no section).
  *
  * **It only informs.** Whether the installation is connected to Ever Platform,
- * the licence its entitlement document names, and how many members it has. The
+ * the membership its entitlement document names, and how many members it has. The
  * members of an installation are unlimited, so their number is stated and
  * compared with nothing, whatever an API of an earlier version answers in
  * `members.covered` or as the state `over`. Nothing on the installation depends
  * on any of it: there is no key to enter, nothing to confirm and no state in
  * which something stops working.
  *
- * The two addresses on Ever hosts (where the licence is managed, and the list of
- * licences) are shown as text, each with **Open**, a button that opens it in a
+ * The two addresses on Ever hosts (where the membership is managed, and the list of
+ * memberships) are shown as text, each with **Open**, a button that opens it in a
  * new tab (`openEverPage`), and a small copy button for a person who opens it
  * from another computer. Neither is a link: a self-hosted installation renders
  * no link to an Ever host (the egress audit's browser leg,

@@ -1,10 +1,10 @@
 /**
  * The licence and the members of a self-hosted installation, as Settings →
- * Ever Platform → Licence shows them.
+ * Ever Platform → Membership shows them.
  *
  * Everything here is a suggestion. Nothing in Ever Works reads these values to
  * refuse, hold or slow down anything: a self-hosted installation works in full
- * with no account, no licence and no connection, for any number of members and
+ * with no account, no membership and no connection, for any number of members and
  * agents. Its members are counted to be shown, and that number is compared with
  * nothing. Only the owners and administrators of an installation see them, and
  * an installation operated by Ever (`state: 'cloud'`) shows nothing at all,
@@ -14,7 +14,7 @@
 import type { EverAiSummaryView } from './ever-ai.js';
 
 /**
- * The number of Ever Platform members a licence includes. It says nothing about
+ * The number of Ever Platform members a membership includes. It says nothing about
  * the members of an installation, which are unlimited.
  *
  * @deprecated Ever Works no longer reads it. Kept for users of this package.
@@ -50,8 +50,8 @@ export const EVER_PLATFORM_SETTINGS_PATH = '/settings/ever-platform';
  * - `cloud`: operated by Ever. Nothing is shown.
  * - `not_connected`: self-hosted, not connected to Ever Platform.
  * - `no_licence`: connected, and no licence is known to the installation.
- * - `covered`: a licence, for any number of members.
- * - `over`: answered by earlier versions only, for a licence that named fewer
+ * - `covered`: a membership, for any number of members.
+ * - `over`: answered by earlier versions only, for a membership that named fewer
  *   members than the installation had. It means the same as `covered`.
  */
 export const EVER_LICENCE_STATES = ['cloud', 'not_connected', 'no_licence', 'covered', 'over'] as const;
@@ -90,7 +90,7 @@ export interface EverLicenceSummaryView {
 		readonly used: number;
 		/**
 		 * Always `null`: no number limits the members of a self-hosted
-		 * installation. Earlier versions answered the number a licence names.
+		 * installation. Earlier versions answered the number a membership names.
 		 */
 		readonly covered: number | null;
 	};
