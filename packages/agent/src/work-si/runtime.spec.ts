@@ -123,6 +123,58 @@ describe('Hosted Work SI', () => {
         await db.destroy();
     });
 
+    it('reports unsupported and unconfigured profiles without a model request or credential details', async () => {
+        const draft = {
+            ...profile,
+            id: 'draft',
+            label: 'Drafts',
+            workPolicy: { payer: 'workspace', schemas: ['directory-draft-v1'] },
+        };
+        const offline = {
+            ...profile,
+            id: 'pending',
+            label: 'Pending',
+            tokenEnv: 'WORK_SI_TOKEN_PENDING',
+        };
+        const config = {
+            ...env,
+            WORK_SI_TOKEN_PENDING: '',
+            WORK_SI_PUBLIC_BINDINGS: JSON.stringify([
+                { ...assignment, profiles: [draft, offline, profile] },
+            ]),
+        };
+        const sites = new SiteRegistry(config);
+        const client = new WorkSiRuntime(
+            sites,
+            store,
+            new HostedModelGateway(sites, post),
+            async () => work,
+            async () => work,
+        );
+        const before = await client.status(work);
+        expect(before.profiles).toEqual([
+            { id: 'draft', label: 'Drafts', unavailable: 'unsupported' },
+            { id: 'pending', label: 'Pending', unavailable: 'unconfigured' },
+            { id: 'pilot', label: 'Self-hosted' },
+        ]);
+        const digest = candidate(client.binding(work).scope, seed).digest;
+        const publish = (id: string) =>
+            client.activate(work, 'manager', { ...grant, digest, profile: id }, () =>
+                Promise.resolve(seed),
+            );
+        await expect(publish('draft')).rejects.toThrow();
+        await expect(publish('pending')).rejects.toThrow();
+        config.WORK_SI_TOKEN_PENDING = 'p'.repeat(40);
+        expect((await client.status(work)).profiles[1]).toEqual({
+            id: 'pending',
+            label: 'Pending',
+        });
+        config.WORK_SI_TOKEN_PENDING = '';
+        await expect(publish('pending')).rejects.toThrow();
+        expect(post).not.toHaveBeenCalled();
+        expect(await client.status(work)).toEqual(before);
+    });
+
     it('requires a new approval after a metadata-only KB change', async () => {
         const binding = runtime.binding(work);
         const listed = {
