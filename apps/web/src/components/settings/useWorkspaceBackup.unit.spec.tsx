@@ -31,6 +31,14 @@ async function pass(milliseconds: number) {
     await act(() => vi.advanceTimersByTimeAsync(milliseconds));
 }
 
+async function resumeTab() {
+    await act(async () => {
+        setTabHidden(true);
+        setTabHidden(false);
+        await vi.advanceTimersByTimeAsync(0);
+    });
+}
+
 async function openPage() {
     const hook = renderHook(() => useWorkspaceBackup());
     await pass(0);
@@ -89,6 +97,147 @@ describe('following a running backup', () => {
         actions.getCurrentWorkspaceBackup.mockClear();
         await pass(60_000);
         expect(actions.getCurrentWorkspaceBackup).not.toHaveBeenCalled();
+    });
+
+    it.each([true, false])(
+        'clears backup details on ownership loss and preserves availability (%s)',
+        async (available) => {
+            const { result } = await openPage();
+            actions.getCurrentWorkspaceBackup.mockResolvedValue(
+                answer(anOverview({ isOwner: false, available })),
+            );
+            actions.getWorkspaceBackupOverview.mockRejectedValue(new Error('offline'));
+
+            await pass(5_000);
+
+            expect(result.current.overview).toEqual(anOverview({ isOwner: false, available }));
+            expect(result.current.finished).toBeNull();
+            expect(actions.getWorkspaceBackupOverview).toHaveBeenCalledTimes(1);
+            await pass(60_000);
+            expect(actions.getCurrentWorkspaceBackup).toHaveBeenCalledTimes(1);
+        },
+    );
+
+    it('ignores a delayed progress response after a newer poll confirms ownership loss', async () => {
+        const { result } = await openPage();
+        const pending = Promise.withResolvers();
+        const refused = anOverview({ isOwner: false });
+        actions.getCurrentWorkspaceBackup
+            .mockReturnValueOnce(pending.promise)
+            .mockResolvedValue(answer(refused));
+        actions.getWorkspaceBackupOverview.mockResolvedValue(answer(refused));
+
+        await pass(5_000);
+        await resumeTab();
+        expect(result.current.overview).toEqual(refused);
+
+        await act(async () => {
+            pending.resolve(answer(anOverview({ backup: running })));
+            await pending.promise;
+        });
+
+        expect(result.current.overview).toEqual(refused);
+        await pass(60_000);
+        expect(actions.getCurrentWorkspaceBackup).toHaveBeenCalledTimes(2);
+    });
+
+    it('ignores a late history refresh and its completion message after ownership loss', async () => {
+        const { result } = await openPage();
+        const pending = Promise.withResolvers();
+        const refused = anOverview({ isOwner: false });
+        actions.getCurrentWorkspaceBackup
+            .mockResolvedValueOnce(answer(anOverview()))
+            .mockResolvedValue(answer(refused));
+        actions.getWorkspaceBackupOverview
+            .mockReturnValueOnce(pending.promise)
+            .mockResolvedValue(answer(refused));
+
+        await pass(5_000);
+        expect(actions.getWorkspaceBackupOverview).toHaveBeenCalledTimes(2);
+        await resumeTab();
+        expect(result.current.overview).toEqual(refused);
+
+        await act(async () => {
+            pending.resolve(answer(anOverview({ history: [ended] })));
+            await pending.promise;
+        });
+
+        expect(result.current.overview).toEqual(refused);
+        expect(result.current.finished).toBeNull();
+    });
+
+    it.each(['cancel', 'deleteFile'] as const)(
+        'discards the pending %s reload after a poll confirms ownership loss',
+        async (operation) => {
+            const ready = aBackup();
+            actions.getWorkspaceBackupOverview.mockResolvedValueOnce(
+                answer(anOverview({ backup: running, history: [running, ready] })),
+            );
+            const { result } = await openPage();
+            const pending = Promise.withResolvers();
+            const refused = anOverview({ isOwner: false });
+            actions.cancelWorkspaceBackup.mockResolvedValue(answer(null));
+            actions.deleteWorkspaceBackupFile.mockResolvedValue(answer(null));
+            actions.getWorkspaceBackupOverview.mockReturnValueOnce(pending.promise);
+            actions.getCurrentWorkspaceBackup.mockResolvedValue(answer(refused));
+
+            const mutation = result.current[operation](
+                operation === 'cancel' ? running.id : ready.id,
+            );
+            await pass(0);
+            expect(actions.getWorkspaceBackupOverview).toHaveBeenCalledTimes(2);
+            await pass(5_000);
+            expect(result.current.overview).toEqual(refused);
+
+            await act(async () => {
+                pending.resolve(answer(anOverview({ history: [ready] })));
+                await mutation;
+            });
+
+            expect(result.current.overview).toEqual(refused);
+            expect(result.current.finished).toBeNull();
+        },
+    );
+
+    it('ignores a delayed first load after Strict Mode remount and ownership loss', async () => {
+        const initial = Promise.withResolvers();
+        actions.getWorkspaceBackupOverview.mockReturnValueOnce(initial.promise);
+        const { result } = renderHook(() => useWorkspaceBackup(), { reactStrictMode: true });
+        await pass(0);
+        expect(actions.getWorkspaceBackupOverview).toHaveBeenCalledTimes(2);
+        expect(result.current.overview?.backup?.id).toBe(running.id);
+
+        const refused = anOverview({ isOwner: false });
+        actions.getCurrentWorkspaceBackup.mockResolvedValue(answer(refused));
+        await pass(5_000);
+        expect(result.current.overview).toEqual(refused);
+        await act(async () => {
+            initial.resolve(answer(anOverview({ backup: running })));
+            await initial.promise;
+        });
+
+        expect(result.current.overview).toEqual(refused);
+    });
+
+    it('accepts a confirmed ownership loss when the overlapping newer poll fails', async () => {
+        const { result } = await openPage();
+        const pending = Promise.withResolvers();
+        const refused = anOverview({ isOwner: false });
+        actions.getCurrentWorkspaceBackup
+            .mockReturnValueOnce(pending.promise)
+            .mockRejectedValueOnce(new Error('offline'));
+
+        await pass(5_000);
+        await resumeTab();
+        expect(result.current.overview?.backup?.id).toBe(running.id);
+        await act(async () => {
+            pending.resolve(answer(refused));
+            await pending.promise;
+        });
+
+        expect(result.current.overview).toEqual(refused);
+        await pass(60_000);
+        expect(actions.getCurrentWorkspaceBackup).toHaveBeenCalledTimes(2);
     });
 
     it('keeps showing the progress when one answer is missing', async () => {
