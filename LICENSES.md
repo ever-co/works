@@ -34,7 +34,7 @@ We support the open-source community. Genuine non-profit and open-source project
 
 ## Credits
 
-Please see [CREDITS.md](CREDITS.md) files for a list of libraries and software included in this program and information about licenses.
+Please see the [credits](apps/docs/credits.md) for a list of libraries and software included in this program and information about licenses.
 
 ## Trademarks
 
