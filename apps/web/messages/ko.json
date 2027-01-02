@@ -18305,6 +18305,17 @@
             "docsLink": "설정 가이드",
             "dismiss": "닫기"
         },
+        "termsNotice": {
+            "title": "이용 약관이 변경되었습니다",
+            "inForce": "현재 약관은 새 약관에 동의하실 때까지 또는 {date}까지 유효합니다.",
+            "read": "새 약관 읽기",
+            "changes": "변경 내용",
+            "opensInNewTab": "(새 탭에서 열림)",
+            "accept": "동의",
+            "accepting": "처리 중…",
+            "later": "나중에",
+            "failed": "동의를 기록하지 못했습니다. 다시 시도해 주세요."
+        },
         "modelAccountBanner": {
             "expires": "{name} 계정이 {days, plural, =0 {하루 안에} other {#일 후}} 만료됩니다.",
             "several": "제공자 계정 {count, plural, other {#개}}에 확인이 필요합니다.",

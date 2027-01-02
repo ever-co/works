@@ -18305,6 +18305,17 @@
             "docsLink": "セットアップガイド",
             "dismiss": "閉じる"
         },
+        "termsNotice": {
+            "title": "利用規約が変更されました",
+            "inForce": "現在の規約は、新しい規約に同意いただくまで、または{date}まで有効です。",
+            "read": "新しい規約を読む",
+            "changes": "変更点",
+            "opensInNewTab": "（新しいタブで開きます）",
+            "accept": "同意する",
+            "accepting": "処理中…",
+            "later": "後で",
+            "failed": "同意を記録できませんでした。もう一度お試しください。"
+        },
         "modelAccountBanner": {
             "expires": "{name} は{days, plural, =0 { 1 日以内に} other {あと # 日で}}期限が切れます。",
             "several": "{count, plural, other {# 件}}のプロバイダーアカウントで対応が必要です。",

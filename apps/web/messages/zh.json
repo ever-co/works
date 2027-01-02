@@ -18305,6 +18305,17 @@
             "docsLink": "设置指南",
             "dismiss": "关闭"
         },
+        "termsNotice": {
+            "title": "我们的服务条款已更新",
+            "inForce": "在您接受新条款之前，您现有的条款继续有效，最迟至{date}。",
+            "read": "阅读新条款",
+            "changes": "变更内容",
+            "opensInNewTab": "（在新标签页中打开）",
+            "accept": "接受",
+            "accepting": "正在接受…",
+            "later": "稍后",
+            "failed": "未能记录您的接受。请重试。"
+        },
         "modelAccountBanner": {
             "expires": "{name} 将在{days, plural, =0 {一天内} other { # 天后}}过期。",
             "several": "有 {count, plural, other {# 个}}提供商账户需要处理。",

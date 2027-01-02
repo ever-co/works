@@ -18305,6 +18305,17 @@
             "docsLink": "Panduan penyiapan",
             "dismiss": "Tutup"
         },
+        "termsNotice": {
+            "title": "Syarat Layanan kami telah berubah",
+            "inForce": "Syarat Anda saat ini tetap berlaku sampai Anda menerima yang baru, atau sampai {date}.",
+            "read": "Baca Syarat baru",
+            "changes": "Apa yang berubah",
+            "opensInNewTab": "(terbuka di tab baru)",
+            "accept": "Terima",
+            "accepting": "Menerima…",
+            "later": "Nanti",
+            "failed": "Kami tidak dapat mencatat penerimaan Anda. Silakan coba lagi."
+        },
         "modelAccountBanner": {
             "expires": "{name} kedaluwarsa dalam {days, plural, =0 {kurang dari sehari} other {# hari}}.",
             "several": "{count, plural, other {# akun penyedia}} perlu diperhatikan.",

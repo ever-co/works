@@ -18305,6 +18305,17 @@
             "docsLink": "Configuratiehandleiding",
             "dismiss": "Sluiten"
         },
+        "termsNotice": {
+            "title": "Onze Gebruiksvoorwaarden zijn gewijzigd",
+            "inForce": "Je huidige voorwaarden blijven van kracht totdat je de nieuwe accepteert, of tot {date}.",
+            "read": "Lees de nieuwe voorwaarden",
+            "changes": "Wat er verandert",
+            "opensInNewTab": "(opent in een nieuw tabblad)",
+            "accept": "Accepteren",
+            "accepting": "Bezig met accepteren…",
+            "later": "Later",
+            "failed": "We konden je acceptatie niet vastleggen. Probeer het opnieuw."
+        },
         "modelAccountBanner": {
             "expires": "{name} verloopt {days, plural, =0 {binnen een dag} one {over # dag} other {over # dagen}}.",
             "several": "{count, plural, one {# account bij een provider heeft} other {# accounts bij providers hebben}} aandacht nodig.",

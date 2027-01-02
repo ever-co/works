@@ -18305,6 +18305,17 @@
             "docsLink": "Kurulum kılavuzu",
             "dismiss": "Kapat"
         },
+        "termsNotice": {
+            "title": "Hizmet Şartlarımız değişti",
+            "inForce": "Mevcut Şartlarınız, yenilerini kabul edene kadar veya en geç şu tarihe kadar geçerlidir: {date}.",
+            "read": "Yeni Şartları okuyun",
+            "changes": "Neler değişiyor",
+            "opensInNewTab": "(yeni sekmede açılır)",
+            "accept": "Kabul et",
+            "accepting": "Kabul ediliyor…",
+            "later": "Daha sonra",
+            "failed": "Kabulünüzü kaydedemedik. Lütfen tekrar deneyin."
+        },
         "modelAccountBanner": {
             "expires": "{name}, {days, plural, =0 {bir günden kısa süre} one {# gün} other {# gün}} içinde sona eriyor.",
             "several": "{count, plural, one {# sağlayıcı hesabı} other {# sağlayıcı hesabı}} ilginizi bekliyor.",
