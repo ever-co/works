@@ -18,7 +18,7 @@ type Env = Readonly<Record<string, string | undefined>>;
  * 3. Demo mode (`DEMO`): a public demo is not somebody's installation.
  *
  * Any one is enough. Wrongly answering "cloud" only hides a suggestion;
- * wrongly answering "self-hosted" would show a licence notice to a cloud
+ * wrongly answering "self-hosted" would suggest a licence to a cloud
  * customer, so the three are joined with OR.
  */
 export function isEverOperatedInstall(env: Env = process.env): boolean {

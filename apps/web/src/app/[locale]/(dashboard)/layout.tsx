@@ -69,9 +69,9 @@ export default async function DashboardLayout({ children }: { children: React.Re
         // instead of each asking again.
         appLauncherEnabled,
         // The licence and the members of a self-hosted installation, for its
-        // owners and administrators only: the members notice and the setup
-        // wizard's "Connect to Ever Platform" card. `null` for everyone else
-        // and on any failure, and then neither is shown.
+        // owners and administrators only: the setup wizard's "Connect to Ever
+        // Platform" card. `null` for everyone else and on any failure, and then
+        // the card is not shown.
         licenceSummary,
     ] = await Promise.all([
         authAPI.getFreshProfile().catch(() => null),
