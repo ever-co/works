@@ -311,7 +311,7 @@ describe('PluginLoaderService', () => {
                 getManifest: jest.fn().mockReturnValue({
                     ...createMockManifest(),
                     homepage: 'https://github.com/example/repo',
-                    license: 'AGPL-3.0',
+                    license: 'Apache-2.0',
                     icon: { type: 'svg', value: '<svg/>' },
                 }),
             };
@@ -333,7 +333,7 @@ describe('PluginLoaderService', () => {
                 plugin,
                 expect.objectContaining({
                     homepage: 'https://github.com/example/repo',
-                    license: 'AGPL-3.0',
+                    license: 'Apache-2.0',
                     icon: { type: 'svg', value: '<svg/>' },
                 }),
                 expect.any(Object),

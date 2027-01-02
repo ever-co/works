@@ -72,8 +72,8 @@ const PAID_CADENCES: WorkScheduleCadence[] = [
  * A "seat" is an employee OR an agent — interchangeable, which is the point of the product.
  * `seatsIncluded: null` means UNBOUNDED and suppresses per-seat billing entirely.
  *
- * On the SELF-HOSTED rows, what is being sold is a commercial licence that lifts the buyer's
- * AGPLv3 obligations. Quota fields there are advisory: a self-hoster owns the database and the
+ * On the SELF-HOSTED rows, what is being sold is membership of Ever Platform.
+ * Quota fields there are advisory: a self-hoster owns the database and the
  * platform cannot meaningfully enforce them. They are seeded so the plan switcher and the licence
  * paperwork describe the same thing.
  */
@@ -153,7 +153,7 @@ const PLAN_SEED_DATA: Array<{
         code: SubscriptionPlanCode.SELFHOSTED_COMMUNITY,
         displayName: 'Community Edition',
         hosting: 'selfhosted',
-        // Free AGPLv3 download with no limits, mirroring Gauzy's Community Edition. Never bought,
+        // Free download with no limits, mirroring Gauzy's Community Edition. Never bought,
         // so it has no Stripe object at all. Quotas are advisory here anyway — a self-hoster owns
         // the database — but the value still has to fit the column. See {@link UNLIMITED_WORKS}.
         maxWorks: UNLIMITED_WORKS,
@@ -173,7 +173,7 @@ const PLAN_SEED_DATA: Array<{
         maxWorks: 5,
         allowedCadences: PAID_CADENCES,
         // Ever Gauzy self-hosted Business Edition: $49/mo, $408/yr (displays "$34/mo"),
-        // or a $99 one-time perpetual commercial licence (UNCHANGED by the 2026-10-05 repricing).
+        // or $99 once (UNCHANGED by the 2026-10-05 repricing).
         // Seats included: 25 since that repricing (was 10), the same as cloud Pro.
         monthlyPrice: '49',
         annualPrice: '408',
@@ -378,7 +378,7 @@ export class SubscriptionService implements OnModuleInit {
     /**
      * The self-hosted editions, as a SEPARATE list from {@link listPlans}.
      *
-     * These are commercial licences for a deployment the buyer runs
+     * These are paid editions for a deployment the buyer runs
      * themselves. They are PURCHASABLE - the $99 perpetual licence is the
      * only lifetime SKU in the whole catalog - but they are never
      * self-assignable, and buying one does not change the tier on this
@@ -596,7 +596,7 @@ export class SubscriptionService implements OnModuleInit {
         //
         // 🛑 The price check alone is NOT sufficient once a self-hosted tier exists. The Community
         // Edition is genuinely free (`monthlyPrice: '0'`) and genuinely unlimited — that is correct
-        // for someone running the AGPLv3 platform on their own hardware, where quotas are advisory
+        // for someone running the platform on their own hardware, where quotas are advisory
         // because they own the database. But it makes the row look self-serviceable to
         // `isPaidPlan()`, so on the HOSTED service any authenticated user could assign it to
         // themselves and receive `maxWorks: 2_147_483_647` plus every cadence — entitlements that
@@ -604,7 +604,7 @@ export class SubscriptionService implements OnModuleInit {
         // `getCadenceAllowances`). That is precisely the free→paid escalation #23 closed.
         //
         // Self-hosted rows exist so the plan switcher and the licence paperwork describe the same
-        // thing. They are never something a user picks: the paid editions are commercial licences
+        // thing. They are never something a user picks: the paid editions are memberships
         // granted through billing, and the Community Edition applies to a deployment this instance
         // is not.
         if (plan.hosting === 'selfhosted') {

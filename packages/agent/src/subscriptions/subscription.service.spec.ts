@@ -349,7 +349,7 @@ describe('SubscriptionService', () => {
                 hosting: 'selfhosted',
                 monthlyPrice: '49',
                 annualPrice: '408',
-                // The ONLY row sold as a perpetual commercial licence. Anything with a
+                // The ONLY row sold for one payment. Anything with a
                 // lifetimePrice is bought in Stripe `mode: payment`, never `subscription`.
                 lifetimePrice: '99',
                 seatsIncluded: 25,
@@ -358,7 +358,7 @@ describe('SubscriptionService', () => {
             });
         });
 
-        it('SELFHOSTED_COMMUNITY is the free AGPLv3 download: unbounded seats, nothing to sell', async () => {
+        it('SELFHOSTED_COMMUNITY is the free download: unbounded seats, nothing to sell', async () => {
             const { service, planRepository } = makeService();
             await service.seedPlans();
             const community = planRepository.upsert.mock.calls
@@ -962,7 +962,7 @@ describe('SubscriptionService', () => {
          *
          * Adding the self-hosted editions introduced a row that is genuinely FREE
          * (`monthlyPrice: '0'`) and genuinely UNLIMITED (`maxWorks` at the int4 ceiling, every
-         * cadence) — correct for someone self-hosting the AGPLv3 platform, where quotas are
+         * cadence) — correct for someone self-hosting the platform, where quotas are
          * advisory because they own the database. But `isPaidPlan()` gates purely on price, so on
          * the HOSTED service that row looked self-serviceable: any authenticated user could POST
          * `{planCode:'selfhosted_community'}` and receive unlimited scheduled works plus hourly

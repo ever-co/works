@@ -99,14 +99,14 @@ describe('EverPlatformLicenceCard', () => {
             'not_connected',
         );
         expect(text('ever-platform-licence-connection')).toBe('Not connected');
-        expect(text('ever-platform-licence-ids')).toBe('No licence');
+        expect(text('ever-platform-licence-ids')).toBe('No membership');
         expect(text('ever-platform-licence-members')).toBe('7 members');
         expect(screen.queryByTestId('ever-platform-licence-plan')).toBeNull();
         // Where members are added is for a connected installation with a licence.
         expect(screen.queryByTestId('ever-platform-licence-add-members')).toBeNull();
         expect(text('ever-platform-licence-pricing')).toBe('ever.works/pricing');
         expect(text('ever-platform-licence-hint')).toBe(
-            'Running it for your business? A licence covers 25 members, and $5 per additional member per month.',
+            'Running it for your business? Membership of Ever Platform covers 25 members, and $5 per additional member per month.',
         );
         const connect = screen.getByRole('link', { name: 'Connect to Ever Platform' });
         expect(connect).toHaveAttribute('href', '/settings/ever-platform#connection');
@@ -140,9 +140,9 @@ describe('EverPlatformLicenceCard', () => {
             }),
         );
         expect(text('ever-platform-licence-connection')).toBe('Connected');
-        expect(text('ever-platform-licence-ids')).toBe('No licence');
+        expect(text('ever-platform-licence-ids')).toBe('No membership');
         expect(text('ever-platform-licence-note')).toBe(
-            'You have 31 members. Free under AGPL. Running it for your business? A licence covers 25 members, and $5 per additional member per month.',
+            'You have 31 members. Free and open source. Running it for your business? Membership of Ever Platform covers 25 members, and $5 per additional member per month.',
         );
         expect(screen.queryByTestId('ever-platform-licence-add-members')).toBeNull();
     });
@@ -168,7 +168,7 @@ describe('EverPlatformLicenceCard', () => {
         renderCard(licensed(27, 25, 'over'));
         expect(text('ever-platform-licence-members')).toBe('27 of 25 members');
         expect(text('ever-platform-licence-note')).toBe(
-            'You have 27 members. Your licence covers 25. Add 2 members: $5 per member per month.',
+            'You have 27 members. Your membership covers 25. Add 2 members: $5 per member per month.',
         );
     });
 
@@ -251,7 +251,7 @@ describe('EverPlatformLicenceCard', () => {
         expect(isFilled(pricingOpen())).toBe(false);
         cleanup();
 
-        // Connected with no licence: See licences.
+        // Connected with no licence: See memberships.
         renderCard(summary({ connected: true, state: 'no_licence', connectAction: 'none' }));
         expect(isFilled(pricingOpen())).toBe(true);
         cleanup();
@@ -335,7 +335,7 @@ describe('EverPlatformLicenceCard', () => {
         }
         // The rows' labels go with them (the note below still says what to do).
         expect(screen.queryByText('Add members')).toBeNull();
-        expect(screen.queryByText('See licences')).toBeNull();
+        expect(screen.queryByText('See memberships')).toBeNull();
         expect(screen.getByTestId('ever-platform-licence-note')).toBeInTheDocument();
         expect(open).not.toHaveBeenCalled();
     });

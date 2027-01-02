@@ -1326,7 +1326,7 @@ export class OidcIdentityPlugin implements IPlugin, IIdentityProviderPlugin {
 			category: this.category,
 			capabilities: [...this.capabilities],
 			author: { name: 'Ever Works Team' },
-			license: 'AGPL-3.0',
+			license: 'Apache-2.0',
 			builtIn: true,
 			// The installation opts in explicitly: discovery lists it disabled (FR-5's
 			// kill switch is the plugin toggle, plan §9.2).

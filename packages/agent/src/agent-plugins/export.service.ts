@@ -175,7 +175,7 @@ export function everWorksMcpDescriptorFiles(
             description: 'Manage Ever Works works, items and deployments over MCP.',
             homepage: 'https://ever.works',
             repository: 'https://github.com/ever-co/works',
-            license: 'AGPL-3.0',
+            license: 'Apache-2.0',
             keywords: ['ever-works', 'mcp', 'works'],
         }),
     );

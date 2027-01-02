@@ -289,7 +289,7 @@ export class StripeMetricsPlugin implements IMetricsProviderPlugin {
 			category: this.category,
 			capabilities: [...this.capabilities],
 			author: { name: 'Ever Works Team' },
-			license: 'AGPL-3.0',
+			license: 'Apache-2.0',
 			builtIn: true,
 			homepage: 'https://stripe.com',
 			icon: { type: 'emoji', value: '💳' },

@@ -289,7 +289,7 @@ describe('oidc-identity plugin discovery shape', () => {
 			description:
 				'OpenID Connect relying party for Ever ID: browser sign-in, connected identities, delegated reads and back-channel logout',
 			author: { name: 'Ever Works Team' },
-			license: 'AGPL-3.0',
+			license: 'Apache-2.0',
 			builtIn: true,
 			autoEnable: false
 		});
