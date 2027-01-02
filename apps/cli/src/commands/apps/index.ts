@@ -1,4 +1,5 @@
 import { Command } from 'commander';
+import { adoptDraft, draftApp } from './draft';
 import { installRelease } from './install';
 import { preview } from './preview';
 import { previewWithOne } from './one';
@@ -22,11 +23,29 @@ command('new <name>', 'Create a new App directory without a login or agent')
     .option('--public', 'Propose public access for a static App')
     .action((name, options) => runApp(options.json, () => newApp(name, options)));
 
+command('draft [name]', 'Propose a private App with One without running project code')
+    .option('--repository <github-url>', 'Inspect a GitHub repository in your One workspace')
+    .option('--ref <ref>', 'Branch, tag or commit to inspect with --repository')
+    .option(
+        '--target-report <file>',
+        'Compare a repository proposal with a saved One target report. Repeat for alternatives',
+        (file: string, previous: string[]) => [...previous, file],
+        [] as string[],
+    )
+    .action((name, options) => runApp(options.json, () => draftApp(name, options)));
+
 command('init [name]', 'Add .works/works.yml to an existing project without replacing files')
-    .option('--starter <id>', 'small (existing Dockerfile) or static (public/index.html)', 'small')
+    .option('--from-draft <digest>', 'Write the exact local proposal reviewed with apps draft')
+    .option('--starter <id>', 'small (existing Dockerfile, default) or static (public/index.html)')
     .option('--port <port>', 'Existing Dockerfile application port')
     .option('--public', 'Propose public access for a static App')
-    .action((name, options) => runApp(options.json, () => initApp(name, options)));
+    .action((name, options) =>
+        runApp(options.json, () =>
+            options.fromDraft === undefined
+                ? initApp(name, options)
+                : adoptDraft(name, options),
+        ),
+    );
 
 command('check', 'Validate .works/works.yml with the shared App rules')
     .option('--rights', 'Show the local development access request without granting it')

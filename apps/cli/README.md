@@ -56,6 +56,46 @@ Both preserve existing files and refuse to replace `.works/works.yml`.
 `check` applies the shared App rules to one UTF-8 YAML document up to 256 KiB without
 aliases or custom tags. Deployment readiness depends on the selected server and target.
 
+## Review a project before adopting it
+
+For a project without an App document, install `ever-one` with `app draft` on PATH.
+Run the following command in the project folder. It works offline and runs no project scripts.
+
+```bash
+works apps draft notes --json
+```
+
+Read the proposed private document, field sources, guesses and questions.
+To write it, use the same folder and App name. Replace `REVIEWED_DIGEST` with the full
+`sha256:…` value in the local report's `digest` field.
+
+```bash
+works apps init notes --from-draft REVIEWED_DIGEST
+works apps check --rights
+```
+
+One checks the proposal again before writing `.works/works.yml`. A changed proposal,
+a different checkout or an existing document stops the write. Review access separately.
+The `--starter`, `--public` and `--port` options cannot modify an accepted draft.
+
+### Inspect a GitHub project before checkout
+
+Set `ONE_URL` and `ONE_API_KEY` in your shell for a One workspace with a GitHub reader
+and `deploy-flow:read` access. Replace the sample repository with yours.
+
+```bash
+works apps draft notes --repository https://github.com/example/notes --ref main --json
+```
+
+Omit `--ref` to use the default branch. The report names one commit and shows which
+document requirements fit your local development target. To compare other targets,
+repeat `--target-report path/to/report.json` for up to 16 reports from the last 24 hours.
+The files stay local. The comparison grants no deployment rights.
+
+The draft command passes One's output through directly. A repository report has no
+acceptance digest. Check out the printed commit and review the local proposal before
+using `--from-draft`. Neither inspection creates a Work or publishes a branch.
+
 ## Create a web App with One
 
 Install the Linux x86-64 preview of `ever-one` with its bundled worker runtime on PATH.

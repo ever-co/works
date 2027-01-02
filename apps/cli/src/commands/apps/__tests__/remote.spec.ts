@@ -112,6 +112,23 @@ describe('trusted App source through the Works HTTP client', () => {
         });
     });
 
+    it('stops on an older deployment API without falling back to owner confirmation', async () => {
+        const key = 'POST /works/' + app + '/deploy/builds/' + buildId;
+        const before = requests.length;
+        const original = routes[key];
+        delete routes[key];
+        try {
+            await expect(deploy(app, buildId, false)).rejects.toMatchObject({
+                code: 'deploy_route_unavailable',
+            });
+            expect(requests.slice(before).filter((request) => request.key.startsWith('POST'))).toEqual([
+                { key, body: {} },
+            ]);
+        } finally {
+            routes[key] = original;
+        }
+    });
+
     it('never sends a create request after a mismatched review', async () => {
         const before = requests.length;
         await expect(

@@ -33,6 +33,11 @@ async function api<T>(path: string, body?: object): Promise<T> {
             ? await client.get<T>(path, config)
             : await client.post<T>(path, body, config);
     if (response.status === 401) person('Run works auth login and try again.');
+    if (response.status === 404 && body !== undefined && path.includes('/deploy/builds/'))
+        throw new AppError(
+            'deploy_route_unavailable',
+            'Check access to the App and Build. The Works server must support deployment by Build ID. No other deployment was requested.',
+        );
     if (response.status < 200 || response.status >= 300) {
         const { code, unmet } = (response.data ?? {}) as {
             code?: string;

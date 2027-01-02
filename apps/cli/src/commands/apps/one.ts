@@ -38,13 +38,13 @@ const installation = {
     deployment: { ...environment, ...workspaceEnvironment },
 };
 
-async function run(args: string[], env: NodeJS.ProcessEnv): Promise<void> {
-    const exit = await new Promise<number>((resolveExit, reject) => {
+async function execute(args: string[], env: NodeJS.ProcessEnv, quiet = false): Promise<number> {
+    return new Promise<number>((resolveExit, reject) => {
         const child = spawn('ever-one', args, {
             cwd: workingDirectory,
             env,
             shell: false,
-            stdio: 'inherit',
+            stdio: quiet ? 'ignore' : 'inherit',
         });
         const interrupt = () => child.kill('SIGINT');
         const terminate = () => child.kill('SIGTERM');
@@ -57,7 +57,7 @@ async function run(args: string[], env: NodeJS.ProcessEnv): Promise<void> {
         child.once('error', () => {
             cleanup();
             reject(
-                new AppError('one_unavailable', 'Install ever-one on PATH to use the One gateway.'),
+                new AppError('one_unavailable', 'Install ever-one on PATH to use this command.'),
             );
         });
         child.once('close', (code) => {
@@ -65,7 +65,33 @@ async function run(args: string[], env: NodeJS.ProcessEnv): Promise<void> {
             resolveExit(code ?? 1);
         });
     });
+}
+
+async function run(args: string[], env: NodeJS.ProcessEnv) {
+    const exit = await execute(args, env);
     process.exitCode = exit === 6 ? 3 : exit;
+}
+
+export function previewDraft(args: string[], repository: boolean) {
+    if (repository && (!workspaceEnvironment.ONE_URL || !workspaceEnvironment.ONE_API_KEY))
+        throw new AppError(
+            'one_workspace_required',
+            'Set ONE_URL and ONE_API_KEY in your shell to inspect a GitHub repository.',
+            2,
+        );
+    return run(['app', 'draft', ...args], repository ? workspaceEnvironment : local);
+}
+
+export async function writeDraft(args: string[]) {
+    // One recomputes the digest in this checkout and owns the exclusive write.
+    // Its init command writes plain text. Keep Works JSON output machine-readable.
+    const exit = await execute(['app', 'init', ...args], local, true);
+    if (exit !== 0)
+        throw new AppError(
+            'draft_not_written',
+            'Check for an existing document, then run works apps draft again in this folder and review the new digest.',
+            exit === 2 ? 2 : 1,
+        );
 }
 
 export function runInstall(args: string[], mode: keyof typeof installation) {
