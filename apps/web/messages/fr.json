@@ -19835,7 +19835,8 @@
                     "followsRules": "Suit ces règles",
                     "ownMode": "Réglage d'approbation propre : {mode}",
                     "ownModeAndLimits": "Réglage d'approbation propre : {mode}. Limites propres."
-                }
+                },
+                "autoSendConfirmPlatform": "Désactiver l'étape d'approbation ? La plateforme est réglée sur « Envoi automatique » : chaque agent sans réglages propres enverra des e-mails que personne n'a lus avant. Les limites d'envoi restent applicables."
             },
             "members": {
                 "title": "Membres",

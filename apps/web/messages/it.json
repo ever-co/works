@@ -19836,7 +19836,8 @@
                     "followsRules": "Segue queste regole",
                     "ownMode": "Impostazione di approvazione propria: {mode}",
                     "ownModeAndLimits": "Impostazione di approvazione propria: {mode}. Limiti propri."
-                }
+                },
+                "autoSendConfirmPlatform": "Disattivare il passaggio di approvazione? La piattaforma è impostata su «Invio automatico»: ogni agente senza impostazioni proprie invierà email che nessuno ha letto prima. I limiti di invio restano validi."
             },
             "members": {
                 "title": "Membri",

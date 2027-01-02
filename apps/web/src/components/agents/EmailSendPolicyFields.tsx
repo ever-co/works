@@ -1,18 +1,31 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { parseCapInput, type EmailApprovalChoice } from '@/lib/agent-email-policy';
+import {
+    parseCapInput,
+    sendsMoreAlone,
+    type EmailApprovalChoice,
+    type MailSentAlone,
+} from '@/lib/agent-email-policy';
+
+interface ApprovalOption<Choice extends EmailApprovalChoice> {
+    value: Choice;
+    label: string;
+    /** What the choice stands for, also when a scope above decides. */
+    sentAlone: MailSentAlone;
+    /** What this choice means when it lets more mail leave alone. Asked before it counts. */
+    confirmText?: string;
+}
 
 interface ApprovalFieldProps<Choice extends EmailApprovalChoice> {
     /** Unique on the page: it groups the radio buttons. */
     name: string;
-    options: readonly { value: Choice; label: string }[];
+    options: readonly ApprovalOption<Choice>[];
     value: Choice;
     onChange: (value: Choice) => void;
-    /** What turning the approval off means here. Asked before the choice counts. */
-    confirmText: string;
-    isConfirming: boolean;
-    onConfirmingChange: (isConfirming: boolean) => void;
+    /** The choice that waits for a yes. */
+    confirming: Choice | null;
+    onConfirmingChange: (choice: Choice | null) => void;
     hint?: string;
     disabled?: boolean;
 }
@@ -23,27 +36,31 @@ export function EmailApprovalField<Choice extends EmailApprovalChoice>({
     options,
     value,
     onChange,
-    confirmText,
-    isConfirming,
+    confirming,
     onConfirmingChange,
     hint,
     disabled,
 }: ApprovalFieldProps<Choice>) {
     const t = useTranslations('dashboard.agentsPage.email');
-    const autoSend = options.find((option) => option.value === 'auto-send');
+    const current = options.find((option) => option.value === value);
+    const asked = options.find((option) => option.value === confirming);
 
-    const choose = (next: Choice) => {
-        if (next === value) return;
+    const choose = (next: ApprovalOption<Choice>) => {
+        if (next.value === value) return;
         // Turning the gate off is the one irreversible-feeling choice here:
         // ask first, and only flip after an explicit yes.
-        const turnsApprovalOff = next === autoSend?.value;
-        onConfirmingChange(turnsApprovalOff);
-        if (!turnsApprovalOff) onChange(next);
+        const sentAloneNow = current?.sentAlone ?? 'nothing';
+        if (sendsMoreAlone(sentAloneNow, next.sentAlone)) {
+            onConfirmingChange(next.value);
+            return;
+        }
+        onConfirmingChange(null);
+        onChange(next.value);
     };
 
-    const turnApprovalOff = () => {
-        if (autoSend) onChange(autoSend.value);
-        onConfirmingChange(false);
+    const turnApprovalOff = (choice: Choice) => {
+        onChange(choice);
+        onConfirmingChange(null);
     };
 
     return (
@@ -56,31 +73,31 @@ export function EmailApprovalField<Choice extends EmailApprovalChoice>({
                         name={name}
                         value={option.value}
                         checked={value === option.value}
-                        onChange={() => choose(option.value)}
+                        onChange={() => choose(option)}
                     />
                     {option.label}
                 </label>
             ))}
             {hint ? <p className="text-xs text-muted-foreground">{hint}</p> : null}
-            {isConfirming ? (
+            {asked ? (
                 <div
                     role="alertdialog"
-                    aria-label={confirmText}
+                    aria-label={asked.confirmText}
                     className="space-y-2 rounded-md border border-red-300 bg-red-50 p-3 text-sm text-red-900 dark:border-red-500/25 dark:bg-red-500/10 dark:text-red-200"
                 >
-                    <p>{confirmText}</p>
+                    <p>{asked.confirmText}</p>
                     <div className="flex gap-2">
                         <button
                             type="button"
                             className="rounded-md border px-2 py-1"
-                            onClick={() => onConfirmingChange(false)}
+                            onClick={() => onConfirmingChange(null)}
                         >
                             {t('policy.keepGate')}
                         </button>
                         <button
                             type="button"
                             className="rounded-md bg-red-700 px-2 py-1 text-white"
-                            onClick={turnApprovalOff}
+                            onClick={() => turnApprovalOff(asked.value)}
                         >
                             {t('policy.turnItOff')}
                         </button>

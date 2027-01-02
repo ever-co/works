@@ -61,7 +61,7 @@ export function AgentEmailSendPolicyPanel({
     const answerOf = useAnswerOf();
     const [policy, setPolicy] = useState(initialPolicy);
     const [mode, setMode] = useState<AgentInboxMode>(initialPolicy?.meter.mode ?? 'draft-review');
-    const [confirmingAutoSend, setConfirmingAutoSend] = useState(false);
+    const [confirmingMode, setConfirmingMode] = useState<AgentInboxMode | null>(null);
     const [caps, setCaps] = useState<Record<AgentInboxCapField, string>>(() =>
         capsToInputs(initialPolicy),
     );
@@ -136,7 +136,7 @@ export function AgentEmailSendPolicyPanel({
                 setPolicy(result.policy);
                 setMode(result.policy.meter.mode);
                 setCaps(capsToInputs(result.policy));
-                setConfirmingAutoSend(false);
+                setConfirmingMode(null);
                 setPolicyNotice({ tone: 'ok', text: t('policy.recommendedApplied') });
             } else {
                 setPolicyNotice({ tone: 'error', text: t('policy.saveFailed') });
@@ -217,14 +217,22 @@ export function AgentEmailSendPolicyPanel({
                 <EmailApprovalField
                     name={`email-mode-${agentId}`}
                     options={[
-                        { value: 'draft-review', label: t('policy.modeDraftReview') },
-                        { value: 'auto-send', label: t('policy.modeAutoSend') },
+                        {
+                            value: 'draft-review',
+                            label: t('policy.modeDraftReview'),
+                            sentAlone: 'nothing',
+                        },
+                        {
+                            value: 'auto-send',
+                            label: t('policy.modeAutoSend'),
+                            sentAlone: 'to-anyone',
+                            confirmText: t('policy.autoSendConfirm'),
+                        },
                     ]}
                     value={mode}
                     onChange={setMode}
-                    confirmText={t('policy.autoSendConfirm')}
-                    isConfirming={confirmingAutoSend}
-                    onConfirmingChange={setConfirmingAutoSend}
+                    confirming={confirmingMode}
+                    onConfirmingChange={setConfirmingMode}
                     hint={t(`policy.modeSource.${meter.modeSource}`)}
                 />
 

@@ -19836,7 +19836,8 @@
                     "followsRules": "이 규칙을 따름",
                     "ownMode": "자체 승인 설정: {mode}",
                     "ownModeAndLimits": "자체 승인 설정: {mode}. 자체 한도 있음."
-                }
+                },
+                "autoSendConfirmPlatform": "승인 게이트를 끌까요? 플랫폼이 ‘자동 발송’으로 설정되어 있어, 자체 설정이 없는 모든 에이전트가 아무도 먼저 읽지 않은 이메일을 보내게 됩니다. 발송 한도는 계속 적용됩니다."
             },
             "members": {
                 "title": "멤버",

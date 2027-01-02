@@ -20013,7 +20013,8 @@
                     "followsRules": "Follows these rules",
                     "ownMode": "Own approval setting: {mode}",
                     "ownModeAndLimits": "Own approval setting: {mode}. Own limits."
-                }
+                },
+                "autoSendConfirmPlatform": "Turn off the approval gate? The platform is set to Auto-send: every agent without settings of its own will send email that nobody has read first. Send limits still apply."
             },
             "members": {
                 "title": "Members",

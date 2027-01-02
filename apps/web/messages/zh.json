@@ -19836,7 +19836,8 @@
                     "followsRules": "遵循这些规则",
                     "ownMode": "自己的审批设置：{mode}",
                     "ownModeAndLimits": "自己的审批设置：{mode}。有自己的限额。"
-                }
+                },
+                "autoSendConfirmPlatform": "关闭审批关卡？平台设置为“自动发送”：所有没有自己设置的智能体都将发送事先无人阅读的电子邮件。发送限额仍然适用。"
             },
             "members": {
                 "title": "成员",

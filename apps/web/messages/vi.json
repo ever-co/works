@@ -19836,7 +19836,8 @@
                     "followsRules": "Tuân theo các quy tắc này",
                     "ownMode": "Thiết lập phê duyệt riêng: {mode}",
                     "ownModeAndLimits": "Thiết lập phê duyệt riêng: {mode}. Giới hạn riêng."
-                }
+                },
+                "autoSendConfirmPlatform": "Tắt bước phê duyệt? Nền tảng đang đặt ở chế độ “Tự động gửi”: mọi Agent không có cài đặt riêng sẽ gửi email mà chưa ai đọc trước. Giới hạn gửi vẫn được áp dụng."
             },
             "members": {
                 "title": "Thành viên",

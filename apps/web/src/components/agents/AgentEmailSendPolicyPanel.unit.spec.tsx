@@ -162,6 +162,15 @@ describe('AgentEmailSendPolicyPanel', () => {
         expect(autoSend).toBeChecked();
     });
 
+    it('does not ask when mail starts to wait for a person', () => {
+        renderPanel(policy());
+        const draftReview = screen.getByRole('radio', { name: 'policy.modeDraftReview' });
+
+        fireEvent.click(draftReview);
+        expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
+        expect(draftReview).toBeChecked();
+    });
+
     it('saves auto-send only after the yes', async () => {
         renderPanel(
             policy({ meter: { ...policy().meter, mode: 'draft-review', modeSource: 'inbox' } }),

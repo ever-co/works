@@ -19836,7 +19836,8 @@
                     "followsRules": "Bu kurallara uyuyor",
                     "ownMode": "Kendi onay ayarı: {mode}",
                     "ownModeAndLimits": "Kendi onay ayarı: {mode}. Kendi sınırları."
-                }
+                },
+                "autoSendConfirmPlatform": "Onay adımı kapatılsın mı? Platform “Otomatik gönderim” olarak ayarlı: kendi ayarları olmayan her ajan, önceden kimsenin okumadığı e-postalar gönderecek. Gönderim sınırları geçerli olmaya devam eder."
             },
             "members": {
                 "title": "Üyeler",

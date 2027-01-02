@@ -19836,7 +19836,8 @@
                     "followsRules": "Stosuje te zasady",
                     "ownMode": "Własne ustawienie zatwierdzania: {mode}",
                     "ownModeAndLimits": "Własne ustawienie zatwierdzania: {mode}. Własne limity."
-                }
+                },
+                "autoSendConfirmPlatform": "Wyłączyć etap zatwierdzania? Platforma jest ustawiona na „Wysyłanie automatyczne”: każdy agent bez własnych ustawień będzie wysyłać e-maile, których nikt wcześniej nie przeczytał. Limity wysyłania nadal obowiązują."
             },
             "members": {
                 "title": "Członkowie",

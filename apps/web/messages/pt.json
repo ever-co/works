@@ -19836,7 +19836,8 @@
                     "followsRules": "Segue estas regras",
                     "ownMode": "Configuração de aprovação própria: {mode}",
                     "ownModeAndLimits": "Configuração de aprovação própria: {mode}. Limites próprios."
-                }
+                },
+                "autoSendConfirmPlatform": "Desativar a etapa de aprovação? A plataforma está em “Envio automático”: todo agente sem configurações próprias enviará e-mails que ninguém leu antes. Os limites de envio continuam valendo."
             },
             "members": {
                 "title": "Membros",

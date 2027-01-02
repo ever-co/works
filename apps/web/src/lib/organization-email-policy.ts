@@ -5,7 +5,12 @@ import type {
     EmailSendCapsOverride,
     EmailSendPolicyOverride,
 } from '@ever-works/contracts';
-import { formatCapInput, parseCapInput, type EmailApprovalChoice } from './agent-email-policy';
+import {
+    formatCapInput,
+    parseCapInput,
+    type EmailApprovalChoice,
+    type MailSentAlone,
+} from './agent-email-policy';
 
 /** What `GET /api/email/organization/send-policy` answers. */
 export interface OrganizationSendPolicyView {
@@ -56,6 +61,15 @@ export function sendPolicyDraft(
         caps[field] = formatCapInput(policy?.caps?.[field]);
     }
     return { mode: policy?.defaultMode ?? 'inherit', caps };
+}
+
+/**
+ * What leaves without a person when the platform decides. Its Auto-send still holds mail to somebody
+ * an Agent has never written to, unless the deployment lifted that, which the page is not told.
+ */
+export function mailSentAloneByPlatform(defaultMode: AgentInboxMode): MailSentAlone {
+    if (defaultMode === 'draft-review') return 'nothing';
+    return 'to-known-people';
 }
 
 export function hasInvalidLimit(draft: OrganizationSendPolicyDraft): boolean {

@@ -19836,7 +19836,8 @@
                     "followsRules": "Volgt deze regels",
                     "ownMode": "Eigen goedkeuringsinstelling: {mode}",
                     "ownModeAndLimits": "Eigen goedkeuringsinstelling: {mode}. Eigen limieten."
-                }
+                },
+                "autoSendConfirmPlatform": "De goedkeuringsstap uitschakelen? Het platform staat op ‘Automatisch verzenden’: elke agent zonder eigen instellingen verzendt dan e-mail die niemand eerst heeft gelezen. De verzendlimieten blijven gelden."
             },
             "members": {
                 "title": "Leden",

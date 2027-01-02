@@ -19835,7 +19835,8 @@
                     "followsRules": "Sigue estas reglas",
                     "ownMode": "Ajuste de aprobación propio: {mode}",
                     "ownModeAndLimits": "Ajuste de aprobación propio: {mode}. Límites propios."
-                }
+                },
+                "autoSendConfirmPlatform": "¿Desactivar el paso de aprobación? La plataforma usa «Envío automático»: cada agente sin ajustes propios enviará correos que nadie ha leído antes. Los límites de envío siguen vigentes."
             },
             "members": {
                 "title": "Miembros",
