@@ -126,4 +126,89 @@ describe('AiOperations — Chat Completions for every model', () => {
 
 		expect(response.choices[0].finishReason).toBe(expected);
 	});
+
+	describe('createStreamingChatCompletion', () => {
+		function stubStreamingChatCompletions(events: Array<Record<string, unknown>>): Sent[] {
+			const sent: Sent[] = [];
+			const sse = [...events.map((e) => `data: ${JSON.stringify(e)}\n\n`), 'data: [DONE]\n\n'].join('');
+			vi.stubGlobal(
+				'fetch',
+				vi.fn(async (url: unknown, init: { body: string }) => {
+					sent.push({ url: String(url), body: JSON.parse(init.body) });
+					return new Response(sse, {
+						status: 200,
+						headers: { 'content-type': 'text/event-stream' }
+					});
+				})
+			);
+			return sent;
+		}
+
+		it('yields a final usage-only chunk and preserves finish_reason from the stream', async () => {
+			stubStreamingChatCompletions([
+				{
+					id: 'c1',
+					object: 'chat.completion.chunk',
+					created: 1,
+					model: 'gpt-4o-mini',
+					choices: [{ index: 0, delta: { role: 'assistant', content: 'Hel' }, finish_reason: null }]
+				},
+				{
+					id: 'c1',
+					object: 'chat.completion.chunk',
+					created: 1,
+					model: 'gpt-4o-mini',
+					choices: [{ index: 0, delta: { content: 'lo' }, finish_reason: 'length' }]
+				},
+				{
+					id: 'c1',
+					object: 'chat.completion.chunk',
+					created: 1,
+					model: 'gpt-4o-mini',
+					choices: [],
+					usage: { prompt_tokens: 1200, completion_tokens: 300, total_tokens: 1500 }
+				}
+			]);
+
+			const chunks = [];
+			for await (const chunk of ops().createStreamingChatCompletion({
+				messages: [{ role: 'user', content: 'hi' }]
+			})) {
+				chunks.push(chunk);
+			}
+
+			const contentChunks = chunks.filter((c) => c.choices.length > 0);
+			const usageChunks = chunks.filter((c) => c.choices.length === 0 && c.usage);
+
+			expect(contentChunks[contentChunks.length - 1]?.choices[0]?.finishReason).toBe('length');
+			expect(usageChunks).toHaveLength(1);
+			expect(usageChunks[0]?.usage).toEqual({
+				promptTokens: 1200,
+				completionTokens: 300,
+				totalTokens: 1500
+			});
+		});
+
+		it('does not emit a usage chunk when the provider omits usage', async () => {
+			stubStreamingChatCompletions([
+				{
+					id: 'c1',
+					object: 'chat.completion.chunk',
+					created: 1,
+					model: 'gpt-4o-mini',
+					choices: [{ index: 0, delta: { role: 'assistant', content: 'OK' }, finish_reason: 'stop' }]
+				}
+			]);
+
+			const chunks = [];
+			for await (const chunk of ops().createStreamingChatCompletion({
+				messages: [{ role: 'user', content: 'hi' }]
+			})) {
+				chunks.push(chunk);
+			}
+
+			expect(chunks.filter((c) => c.choices.length === 0 && c.usage)).toHaveLength(0);
+			expect(chunks[chunks.length - 1]?.choices[0]?.finishReason).toBe('stop');
+		});
+	});
 });

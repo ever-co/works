@@ -569,6 +569,112 @@ describe('AiFacadeService', () => {
 
             expect(chunks).toHaveLength(2);
         });
+
+        it('calculates costCents from streamed usage when provider does not state a cost', async () => {
+            const aiPlugin = createMockAiPlugin('openai-provider', 'OpenAI');
+            aiPlugin.createStreamingChatCompletion = jest
+                .fn()
+                .mockImplementation(async function* () {
+                    yield {
+                        id: 'chunk-1',
+                        model: 'gpt-4',
+                        created: Date.now(),
+                        choices: [{ index: 0, delta: { content: 'Hi' }, finishReason: null }],
+                    };
+                    yield {
+                        id: 'chunk-2',
+                        model: 'gpt-4',
+                        created: Date.now(),
+                        choices: [{ index: 0, delta: {}, finishReason: 'stop' }],
+                    };
+                    yield {
+                        id: 'chunk-3',
+                        model: 'gpt-4',
+                        created: Date.now(),
+                        choices: [],
+                        usage: { promptTokens: 1000, completionTokens: 500, totalTokens: 1500 },
+                    };
+                });
+            const registered = createRegisteredPlugin(aiPlugin, {
+                capabilities: ['ai-provider'],
+            });
+            registry.getByCapability.mockReturnValue([registered]);
+
+            const chunks = [];
+            for await (const chunk of service.createStreamingChatCompletion(
+                { messages: [{ role: 'user', content: 'hello' }] },
+                { userId: 'user-1', workId: 'work-1' },
+            )) {
+                chunks.push(chunk);
+            }
+
+            // Usage-only chunk is not forwarded to the caller
+            expect(chunks).toHaveLength(2);
+            // gpt-4 mock pricing: inputCostPer1k = 0.03, outputCostPer1k = 0.06
+            // (1000 * 0.03 + 500 * 0.06) / 1000 = 0.06 USD = 6 cents
+            expect(pluginUsageService.record).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    workId: 'work-1',
+                    userId: 'user-1',
+                    pluginId: 'openai-provider',
+                    costCents: expect.closeTo(6, 5),
+                    modelId: 'gpt-4',
+                    metadata: expect.objectContaining({
+                        operation: 'createStreamingChatCompletion',
+                        promptTokens: 1000,
+                        completionTokens: 500,
+                    }),
+                }),
+            );
+        });
+
+        it('does not estimate cost when streamed usage marks costUnknown', async () => {
+            const aiPlugin = createMockAiPlugin('openai-provider', 'OpenAI');
+            aiPlugin.createStreamingChatCompletion = jest
+                .fn()
+                .mockImplementation(async function* () {
+                    yield {
+                        id: 'chunk-1',
+                        model: 'gpt-4',
+                        created: Date.now(),
+                        choices: [{ index: 0, delta: { content: 'Hi' }, finishReason: 'stop' }],
+                    };
+                    yield {
+                        id: 'chunk-2',
+                        model: 'gpt-4',
+                        created: Date.now(),
+                        choices: [],
+                        usage: {
+                            promptTokens: 1000,
+                            completionTokens: 500,
+                            totalTokens: 1500,
+                            costUnknown: true,
+                        },
+                    };
+                });
+            const registered = createRegisteredPlugin(aiPlugin, {
+                capabilities: ['ai-provider'],
+            });
+            registry.getByCapability.mockReturnValue([registered]);
+
+            for await (const _chunk of service.createStreamingChatCompletion(
+                { messages: [{ role: 'user', content: 'hello' }] },
+                { userId: 'user-1', workId: 'work-1' },
+            )) {
+                // drain
+            }
+
+            expect(pluginUsageService.record).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    costCents: 0,
+                    metadata: expect.objectContaining({
+                        promptTokens: 1000,
+                        completionTokens: 500,
+                        costUnknown: true,
+                    }),
+                }),
+            );
+        });
     });
 
     describe('provider resolution with active work provider', () => {

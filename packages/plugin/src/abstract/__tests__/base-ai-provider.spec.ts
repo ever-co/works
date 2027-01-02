@@ -135,6 +135,60 @@ describe('BaseAiProvider.askJson', () => {
 	});
 });
 
+describe('BaseAiProvider.createStreamingChatCompletion', () => {
+	it('should emit a trailing usage-only chunk when non-streaming fallback returns usage', async () => {
+		const provider = new TestAiProvider();
+		vi.spyOn(provider, 'createChatCompletion').mockResolvedValue({
+			id: 'chatcmpl-1',
+			model: 'test-model',
+			created: 123,
+			choices: [{ index: 0, message: { role: 'assistant', content: 'hello' }, finishReason: 'stop' }],
+			usage: { promptTokens: 10, completionTokens: 5, totalTokens: 15 }
+		});
+
+		const chunks = [];
+		for await (const chunk of provider.createStreamingChatCompletion({
+			messages: [{ role: 'user', content: 'hi' }]
+		})) {
+			chunks.push(chunk);
+		}
+
+		expect(chunks).toHaveLength(2);
+		expect(chunks[0]).toMatchObject({
+			id: 'chatcmpl-1',
+			model: 'test-model',
+			choices: [{ index: 0, delta: { role: 'assistant', content: 'hello' }, finishReason: 'stop' }]
+		});
+		expect(chunks[1]).toEqual({
+			id: 'chatcmpl-1',
+			model: 'test-model',
+			created: 123,
+			choices: [],
+			usage: { promptTokens: 10, completionTokens: 5, totalTokens: 15 }
+		});
+	});
+
+	it('should not emit a usage chunk when non-streaming fallback omits usage', async () => {
+		const provider = new TestAiProvider();
+		vi.spyOn(provider, 'createChatCompletion').mockResolvedValue({
+			id: 'chatcmpl-2',
+			model: 'test-model',
+			created: 456,
+			choices: [{ index: 0, message: { role: 'assistant', content: 'hello' }, finishReason: 'stop' }]
+		});
+
+		const chunks = [];
+		for await (const chunk of provider.createStreamingChatCompletion({
+			messages: [{ role: 'user', content: 'hi' }]
+		})) {
+			chunks.push(chunk);
+		}
+
+		expect(chunks).toHaveLength(1);
+		expect(chunks[0].usage).toBeUndefined();
+	});
+});
+
 describe('BaseAiProvider.checkCredential', () => {
 	const context = {
 		pluginId: 'test-provider',

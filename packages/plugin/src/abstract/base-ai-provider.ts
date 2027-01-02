@@ -144,6 +144,15 @@ export abstract class BaseAiProvider extends BasePlugin implements IAiProviderPl
 				finishReason: choice.finishReason
 			}))
 		};
+		if (response.usage) {
+			yield {
+				id: response.id,
+				model: response.model,
+				created: response.created,
+				choices: [],
+				usage: response.usage
+			};
+		}
 	}
 
 	async createEmbedding(_options: EmbeddingOptions): Promise<EmbeddingResponse> {

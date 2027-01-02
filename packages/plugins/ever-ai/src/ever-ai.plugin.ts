@@ -202,18 +202,23 @@ export class EverAiPlugin extends BaseAiProvider {
 		await this.ensureAvailable();
 		const call = new EverAiCall();
 		let model = options.model ?? '';
+		let countedUsage: TokenUsage | undefined;
 		try {
 			for await (const chunk of this.loaded().createStreamingChatCompletion(
 				clampOptions(options),
 				this.callConfig(options.settings, call)
 			)) {
 				model = chunk.model || model;
+				if (chunk.usage && chunk.choices.length === 0) {
+					countedUsage = chunk.usage;
+					continue;
+				}
 				yield chunk;
 			}
 		} catch (error) {
 			throw this.failure(error, call);
 		}
-		const { usage } = usageWithCredits(undefined, call.usage);
+		const { usage } = usageWithCredits(countedUsage, call.usage, call.usageUnknown);
 		if (usage) {
 			// The last chunk: no choices, the usage of the whole answer (the facade records it).
 			yield { id: `chatcmpl-${Date.now()}`, model, created: Date.now(), choices: [], usage };

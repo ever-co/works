@@ -135,9 +135,31 @@ describe('EverAiPlugin', () => {
 				stream: true,
 				body: { stream_options: { include_usage: true } }
 			});
-			expect(usages[usages.length - 1]).toMatchObject({
+			expect(usages).toHaveLength(1);
+			expect(usages[0]).toMatchObject({
 				totalTokens: USAGE.total_tokens,
 				costCents: USAGE.credits
+			});
+		});
+
+		it('createStreamingChatCompletion: emits a single usage chunk without costCents when Ever Platform omits credits', async () => {
+			const service = fakeService(() =>
+				streamed(['Hel', 'lo'], { prompt_tokens: 12, completion_tokens: 3, total_tokens: 15 })
+			);
+			const plugin = await loaded(service);
+			let text = '';
+			const usages: unknown[] = [];
+			for await (const chunk of plugin.createStreamingChatCompletion({ messages: MESSAGES, scope: SCOPE })) {
+				const content = chunk.choices[0]?.delta.content;
+				if (typeof content === 'string') text += content;
+				if (chunk.usage) usages.push(chunk.usage);
+			}
+			expect(text).toBe('Hello');
+			expect(usages).toHaveLength(1);
+			expect(usages[0]).toEqual({
+				promptTokens: 12,
+				completionTokens: 3,
+				totalTokens: 15
 			});
 		});
 	});

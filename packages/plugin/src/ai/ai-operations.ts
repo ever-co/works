@@ -33,6 +33,7 @@ import type {
 	ChatMessage,
 	EmbeddingOptions,
 	EmbeddingResponse,
+	TokenUsage,
 	AiModel,
 	AiProviderFetch,
 	AskJsonCompletionResponse
@@ -251,9 +252,27 @@ export class AiOperations {
 
 		let hadToolCalls = false;
 		let isFirstChunk = true;
+		let finalFinishReason: 'stop' | 'length' | 'content_filter' | null = 'stop';
+		let usage: TokenUsage | undefined;
 		const seenToolCallIds = new Map<number, string>();
 
 		for await (const chunk of stream) {
+			const usageMetadata = chunk.usage_metadata as
+				{ input_tokens?: number; output_tokens?: number; total_tokens?: number } | undefined;
+			if (usageMetadata) {
+				const promptTokens = usageMetadata.input_tokens ?? 0;
+				const completionTokens = usageMetadata.output_tokens ?? 0;
+				const totalTokens = usageMetadata.total_tokens ?? promptTokens + completionTokens;
+				if (promptTokens > 0 || completionTokens > 0 || totalTokens > 0) {
+					usage = { promptTokens, completionTokens, totalTokens };
+				}
+			}
+
+			const metadata = chunk.response_metadata as { finish_reason?: unknown } | undefined;
+			if (metadata?.finish_reason !== undefined && metadata.finish_reason !== null) {
+				finalFinishReason = this.finishReasonOf(chunk);
+			}
+
 			const content = typeof chunk.content === 'string' ? chunk.content : '';
 
 			const toolCallChunks = chunk.tool_call_chunks?.length
@@ -307,10 +326,21 @@ export class AiOperations {
 				{
 					index: 0,
 					delta: {},
-					finishReason: hadToolCalls ? 'tool_calls' : 'stop'
+					finishReason: hadToolCalls ? 'tool_calls' : finalFinishReason
 				}
 			]
 		};
+
+		if (usage) {
+			// Usage-only trailing chunk (choices: []); AiFacadeService records it and does not forward it.
+			yield {
+				id: `chatcmpl-${Date.now()}`,
+				model,
+				created: Date.now(),
+				choices: [],
+				usage
+			};
+		}
 	}
 
 	/**
